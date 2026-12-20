@@ -11,7 +11,7 @@ import embeddedRaw from "../../../packs/eaf/assets/packs/embedded-meshes-v2.1.js
 import groupedRaw from "../../core/data/grouped-families-v2.1.json";
 import modelsRaw from "../../core/data/spatial-models-v2.1.json";
 
-export type OpsSubTab = "bi" | "pivot" | "heatmap" | "horizon" | "spatial" | "media";
+export type OpsSubTab = "bi" | "pivot" | "heatmap" | "horizon" | "spatial";
 
 export interface SpatialJumpDetail {
   kind: "zone" | "model" | "part" | "family" | "drill";
@@ -170,12 +170,12 @@ export function CommandPalette({
     }));
 
     const cmdActions: PaletteAction[] = [
-      { id: "t-spatial", scope: ">", group: "Home", label: "Spatial Graph & 3D/2D Viewer", hint: "Viewer", shortcut: "G V", run: () => { onOpsTab("spatial"); onRoute("home"); } },
-      { id: "t-bi", scope: ">", group: "Home", label: "BI Pareto Analytics", hint: "Sub-tab", run: () => { onOpsTab("bi"); onRoute("home"); } },
-      { id: "t-pivot", scope: ">", group: "Home", label: "5-Column Pivot Matrix", hint: "Sub-tab", run: () => { onOpsTab("pivot"); onRoute("home"); } },
-      { id: "t-heat", scope: ">", group: "Home", label: "Leaf-Normalized Bay Heat-Map", hint: "Sub-tab", run: () => { onOpsTab("heatmap"); onRoute("home"); } },
-      { id: "t-hor", scope: ">", group: "Home", label: "Readiness Horizon Timeline", hint: "Sub-tab", run: () => { onOpsTab("horizon"); onRoute("home"); } },
-      { id: "t-media", scope: ">", group: "Home", label: "Corpus media_mappings & Coverage Gaps", hint: "Sub-tab", run: () => { onOpsTab("media"); onRoute("home"); } },
+      { id: "t-spatial", scope: ">", group: "Home", label: "Spatial", hint: "Viewer", shortcut: "G V", run: () => { onOpsTab("spatial"); onRoute("home"); } },
+      { id: "t-bi", scope: ">", group: "Home", label: "Overview", hint: "Sub-tab", run: () => { onOpsTab("bi"); onRoute("home"); } },
+      { id: "t-pivot", scope: ">", group: "Home", label: "Shortfalls by Class", hint: "Sub-tab", run: () => { onOpsTab("pivot"); onRoute("home"); } },
+      { id: "t-heat", scope: ">", group: "Home", label: "Bays", hint: "Sub-tab", run: () => { onOpsTab("heatmap"); onRoute("home"); } },
+      { id: "t-hor", scope: ">", group: "Home", label: "Timeline", hint: "Sub-tab", run: () => { onOpsTab("horizon"); onRoute("home"); } },
+      { id: "t-media", scope: ">", group: "Find", label: "Media Mappings & Coverage Gaps", hint: "Destination", run: () => { onRoute("media"); } },
       { id: "wa-triage", scope: ">", group: "Wave A", label: "A1 Unlocated Triage Inbox", hint: "#/triage", shortcut: "G T", run: () => onRoute("triage") },
       { id: "wa-audit", scope: ">", group: "Wave A", label: "A2 60s FSMAO / CGRI Audit Packet", hint: "#/audit", shortcut: "G A", run: () => onRoute("audit") },
       { id: "wa-custody", scope: ">", group: "Wave A", label: "A3/A4 Custody & Unreturned Spotlight", hint: "#/custody", shortcut: "G C", run: () => onRoute("custody") },

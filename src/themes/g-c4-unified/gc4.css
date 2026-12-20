@@ -14,6 +14,82 @@
   margin-bottom: 12px;
 }
 
+/* Grouped destination model (Lane B, Class N cure): one
+ * navigation form for the shell. Groups are labelled by the
+ * operator's work; rows carry their served count and an
+ * exception badge that renders only while positive. */
+.gc4-nav-groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.gc4-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.gc4-nav-group-label {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted, #6b7280);
+  padding-left: 2px;
+}
+
+.gc4-nav-group-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gc4-nav-count {
+  font-size: 0.72rem;
+  color: var(--muted, #6b7280);
+  margin-left: 2px;
+}
+
+.gc4-nav-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  margin-left: 2px;
+  border-radius: 999px;
+  background: var(--bad, #b91c1c);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Home's inner views ride the same navigation form as the
+ * shell's model (Lane B, N4): a labelled group row, not a
+ * second bespoke stack. */
+.gc4-subtab-bar .gc4-nav-group-label {
+  align-self: center;
+  padding-left: 0;
+  margin-right: 2px;
+}
+
+.gc4-basis-line {
+  font-size: 0.8rem;
+  color: var(--muted, #6b7280);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin-bottom: 12px;
+}
+
 .gc4-ops-wrap,
 .gc4-field-wrap {
   display: flex;

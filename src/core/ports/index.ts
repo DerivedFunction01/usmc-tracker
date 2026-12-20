@@ -34,6 +34,11 @@ export { useSolver, type SolverPort } from "./useSolver";
 export { useLogicForm, type LogicFormPort } from "./useLogicForm";
 export { usePacks, type PacksPort } from "./usePacks";
 export {
+  useNavCounts,
+  type NavExceptionCounts,
+  type NavPopulation,
+} from "./useNavCounts";
+export {
   useRegister,
   type RegisterOptions,
   type RegisterPort,

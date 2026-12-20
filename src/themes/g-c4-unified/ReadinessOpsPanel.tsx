@@ -1,10 +1,10 @@
-/** Readiness Ops Panel combining 6 switchable sub-tabs:
- * 1. BI Pareto Analytics (G-T25)
- * 2. 5-Column Pivot Matrix (G-T26)
- * 3. Leaf-Normalized Bay Heat-Map (G-T27)
- * 4. Pack-Scoped Horizon Timeline (G-T28 / Wave A)
- * 5. Spatial Graph Explorer (D2 spatial-overlay.json)
- * 6. Corpus media_mappings Overlay (assets + coverage gaps)
+/** Readiness Ops Panel: Home's one surface, its inner views
+ * switched by a row in the shell's own navigation form (Lane
+ * B, N4: no second bespoke navigation stack under the
+ * shell's). The views are the operator's work, named for it:
+ * Overview, Shortfalls by Class, Bays, Timeline, Spatial.
+ * Media stands as its own destination in the shell's model
+ * (N2: one surface, one door), not as a Home sub-view.
  * Strictly zero SQL. */
 import type { AnalyticsPort, RegisterOptions } from "../../core/ports";
 import { BiDashboard } from "./BiDashboard";
@@ -12,7 +12,6 @@ import { PivotMatrixTab } from "./ops/PivotMatrixTab";
 import { BayHeatmapTab } from "./ops/BayHeatmapTab";
 import { HorizonTimelineTab } from "./ops/HorizonTimelineTab";
 import { SpatialGraphTab } from "./ops/SpatialGraphTab";
-import { MediaMappingsTab } from "./ops/MediaMappingsTab";
 import type { OpsSubTab } from "./CommandPalette";
 import type { ThemePolarity } from "./types";
 
@@ -39,14 +38,24 @@ export function ReadinessOpsPanel({
 }: ReadinessOpsPanelProps) {
   return (
     <div className="gc4-ops-wrap">
-      <div className="gc4-subtab-bar" role="tablist" aria-label="Readiness Ops sub-tabs">
+      {/* D2 cure: the population content on these views states
+       * its data basis on its face. With no pack loaded, what
+       * renders is demonstration data and reads as such; with
+       * a pack standing, the basis is that pack. */}
+      <p className="gc4-basis-line" data-testid="home-basis-line">
+        {analytics.ready
+          ? `Data basis: the loaded ${analytics.population} pack (${analytics.baseline.totalItems.toLocaleString()} items).`
+          : "Data basis: demonstration data. No pack is loaded."}
+      </p>
+
+      <div className="gc4-subtab-bar" role="tablist" aria-label="Home views">
+        <span className="gc4-nav-group-label" aria-hidden="true">Home</span>
         {([
-          ["bi", "BI Pareto"],
-          ["pivot", "Pivot Matrix"],
-          ["heatmap", "Bay Heat-Map"],
-          ["horizon", "Horizon"],
-          ["spatial", "Spatial Graph"],
-          ["media", "Media Mappings"],
+          ["bi", "Overview"],
+          ["pivot", "Shortfalls by Class"],
+          ["heatmap", "Bays"],
+          ["horizon", "Timeline"],
+          ["spatial", "Spatial"],
         ] as const).map(([key, label]) => (
           <button
             key={key}
@@ -88,10 +97,6 @@ export function ReadinessOpsPanel({
 
       {activeTab === "spatial" && (
         <SpatialGraphTab population={analytics.population} />
-      )}
-
-      {activeTab === "media" && (
-        <MediaMappingsTab population={analytics.population} />
       )}
       </div>
     </div>
