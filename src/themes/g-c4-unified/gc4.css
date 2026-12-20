@@ -183,7 +183,6 @@
   white-space: nowrap;
 }
 
-/* Field Ops HUD */
 .gc4-caution-banner {
   border: 1px solid var(--bi-warn);
   background: rgba(180, 83, 9, 0.1);
@@ -551,7 +550,6 @@
   }
 }
 
-/* Desktop Keyboard Desk inline Item Detail inspector */
 .gc4-desk-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 310px;
@@ -2343,7 +2341,6 @@
   padding-right: 6px;
 }
 
-/* P2-3: Operator / EDIPI input padding on 390px */
 .pp-operator-input {
   padding-inline: 10px;
   min-width: 0;
