@@ -19,6 +19,7 @@ export type ViewKey =
   | "intake"
   | "tribunal"
   | "events"
+  | "targets"
   | "audit-programme";
 
 export const VALID_VIEWS: readonly ViewKey[] = [
@@ -39,6 +40,7 @@ export const VALID_VIEWS: readonly ViewKey[] = [
   "intake",
   "tribunal",
   "events",
+  "targets",
   "audit-programme",
 ] as const;
 

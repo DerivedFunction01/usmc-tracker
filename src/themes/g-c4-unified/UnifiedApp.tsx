@@ -48,6 +48,7 @@ import { IoWorkspacePanel } from "./io/IoWorkspacePanel";
 import { TranscriptionIntakeView } from "./intake/TranscriptionIntakeView";
 import { CountTribunalView } from "./tribunal/CountTribunalView";
 import { EventsView } from "./events/EventsView";
+import { TargetsView } from "./targets/TargetsView";
 import { AuditProgrammeView } from "./audit-programme/AuditProgrammeView";
 import { MmpKanbanBoard } from "./mmp/MmpKanbanBoard";
 import { MmpCalendarView } from "./mmp/MmpCalendarView";
@@ -71,6 +72,7 @@ const NAV_ITEMS: Array<{ key: ViewKey; label: string; icon: React.ReactNode }> =
   { key: "intake", label: "Intake", icon: <PenLine size={15} /> },
   { key: "tribunal", label: "Tribunal", icon: <Scale size={15} /> },
   { key: "events", label: "Events", icon: <ClipboardList size={15} /> },
+  { key: "targets", label: "Targets", icon: <ClipboardList size={15} /> },
   { key: "audit-programme", label: "Audit Prog.", icon: <FileCheck2 size={15} /> },
   { key: "mmp", label: "MMP", icon: <KanbanSquare size={15} /> },
   { key: "wp", label: "Work Pkgs", icon: <Boxes size={15} /> },
@@ -359,6 +361,7 @@ export function UnifiedApp() {
         {view === "intake" && <TranscriptionIntakeView />}
         {view === "tribunal" && <CountTribunalView />}
         {view === "events" && <EventsView />}
+        {view === "targets" && <TargetsView />}
         {view === "audit-programme" && <AuditProgrammeView />}
         {view === "mmp" && (
           <section className="mmp-wrap" data-testid="mmp-workspace-panel" aria-label="MMP Tasks Kanban and Calendar">
