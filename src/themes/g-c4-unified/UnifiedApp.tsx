@@ -18,6 +18,7 @@ import {
   PackageOpen,
   PenLine,
   Scale,
+  ShieldCheck,
   Boxes,
   Printer,
   Search,
@@ -50,6 +51,7 @@ import { CountTribunalView } from "./tribunal/CountTribunalView";
 import { EventsView } from "./events/EventsView";
 import { AuditProgrammeView } from "./audit-programme/AuditProgrammeView";
 import { LoadoutSolverView } from "./loadout/LoadoutSolverView";
+import { GuardrailsView } from "./guardrails/GuardrailsView";
 import { MmpKanbanBoard } from "./mmp/MmpKanbanBoard";
 import { MmpCalendarView } from "./mmp/MmpCalendarView";
 import { INITIAL_MMP_TASKS, buildNodeExceptionMap, type MmpStatus, type MmpTask } from "./mmp/mmpSchema";
@@ -74,6 +76,7 @@ const NAV_ITEMS: Array<{ key: ViewKey; label: string; icon: React.ReactNode }> =
   { key: "events", label: "Events", icon: <ClipboardList size={15} /> },
   { key: "audit-programme", label: "Audit Prog.", icon: <FileCheck2 size={15} /> },
   { key: "loadout", label: "Loadout", icon: <PackageOpen size={15} /> },
+  { key: "guardrails", label: "Guardrails", icon: <ShieldCheck size={15} /> },
   { key: "mmp", label: "MMP", icon: <KanbanSquare size={15} /> },
   { key: "wp", label: "Work Pkgs", icon: <Boxes size={15} /> },
 ];
@@ -363,6 +366,7 @@ export function UnifiedApp() {
         {view === "events" && <EventsView />}
         {view === "audit-programme" && <AuditProgrammeView />}
         {view === "loadout" && <LoadoutSolverView />}
+        {view === "guardrails" && <GuardrailsView />}
         {view === "mmp" && (
           <section className="mmp-wrap" data-testid="mmp-workspace-panel" aria-label="MMP Tasks Kanban and Calendar">
             <div className="mmp-top-bar wa-no-print">
