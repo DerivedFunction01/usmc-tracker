@@ -15,7 +15,8 @@
     "test:db": "node tools/test-db-inline.mjs",
     "test:roundtrip": "node tools/test-roundtrip.mjs",
     "test:intake": "node tools/test-intake-t25.mjs",
-    "test:tribunal": "node tools/test-tribunal-t12.mjs"
+    "test:tribunal": "node tools/test-tribunal-t12.mjs",
+    "test:audit": "node tools/test-audit-t11.mjs"
   },
   "dependencies": {
     "fflate": "^0.8.2",
