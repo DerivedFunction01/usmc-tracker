@@ -23,7 +23,7 @@ import {
   putCustodyEvent,
   putTriageDecision,
   putTurnoverSnapshot,
-} from "../waveA/waveAStore";
+} from "../waveA/packRecords";
 import { useStoreVersion } from "./useStoreSubscription";
 
 export { generateQrSvg } from "../waveA/qrSvg";

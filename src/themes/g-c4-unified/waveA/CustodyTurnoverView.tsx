@@ -1,5 +1,5 @@
 /** A3 (Shift Turnover Diff & Hand-Receipt Binder) + A4 (Tool Checkout / Return / Flag Broken FOD Timer).
- * Strictly zero SQL — all persistence goes through src/core/ports/useCustodyAndTurnover (`eaf-wave-a-v1`). */
+ * Strictly zero SQL — all persistence goes through src/core/ports/useCustodyAndTurnover (pack records via the storage adapter). */
 import { useMemo, useState } from "react";
 import { AlertTriangle, CheckCircle2, ClipboardCheck, Printer, RotateCcw, Wrench } from "lucide-react";
 import { useCustodyAndTurnover, type LoanerUrgencyBand } from "../../../core/ports";
@@ -131,7 +131,7 @@ export function CustodyTurnoverView() {
           <div>
             <h2 className="bi-card-title">Custody &amp; Shift Turnover (A3 / A4)</h2>
             <p className="bi-card-sub">
-              Companion IDB <code>eaf-wave-a-v1</code> ({port.storageBackend}) &middot; Scoped to{" "}
+              Pack records via storage adapter ({port.storageBackend}) &middot; Scoped to{" "}
               <strong>{port.population || "Active Pack"}</strong> &middot; {port.activeLoaners.length} active loaner
               {port.activeLoaners.length === 1 ? "" : "s"} &middot; {port.snapshots.length} turnover snapshot
               {port.snapshots.length === 1 ? "" : "s"}.

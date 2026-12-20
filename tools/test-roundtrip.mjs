@@ -18,6 +18,17 @@
  * (a record write to the eaf-wave-a-v1 side store stands
  * convicted; pack-layer and adapter writes pass).
  *
+ * Wave A level (step 6, lane A): the waveA record writes
+ * (triage decisions, custody events, turnover snapshots) land
+ * through the same adapter path — put/list/delete per kind,
+ * pack scoping, the records standing whole in the adapter's
+ * exported snapshot bytes, and the JSON delta import/export
+ * form round-tripping through the same write path. In Node
+ * the offline adapter degrades to its session-memory fallback
+ * (no IndexedDB), so the leg proves the write path and the
+ * export form; the IndexedDB landing is the same code path in
+ * the browser build.
+ *
  *   node tools/test-roundtrip.mjs
  */
 import { build } from "esbuild";
@@ -35,6 +46,7 @@ async function bundle(entry, name) {
   await build({
     entryPoints: [join(ROOT, entry)],
     bundle: true, format: "esm", platform: "neutral", outfile: out, logLevel: "silent",
+    define: { __BUILD_TARGET__: '"offline-file"' },
   });
   return import(pathToFileURL(out).href);
 }
@@ -182,6 +194,81 @@ console.log("\n== adapter level: the persistence contract ==");
   });
   check("contract: pack-layer and adapter record writes pass; non-record writes stand outside",
     packWrite.ok && adapterWrite.ok && nonRecord.ok);
+}
+
+console.log("\n== wave A records: the persistence rewiring (step 6) ==");
+{
+  const wavea = await bundle("src/core/waveA/packRecords.ts", "packrecords.mjs");
+  const delta = await bundle("src/core/waveA/deltaIo.ts", "deltaio.mjs");
+  const pack = "harness-wavea-pack";
+  const otherPack = "harness-other-pack";
+  const triage = {
+    id: `${pack}:ITM-00001`, packSha256: pack, itemId: "ITM-00001",
+    status: "assigned", suggestedLocationId: "LOC-1", assignedLocationId: "LOC-1",
+    note: "harness triage", operatorId: null, updatedAtIso: "2026-12-20T00:00:00Z",
+  };
+  const custody = {
+    eventId: "CHK-HARNESS-1", packSha256: pack, itemId: "ITM-00002",
+    kind: "checkout", fromPerson: null, toPerson: "Harness Operator",
+    locationId: "LOC-1", dueBackAtIso: "2026-12-20T08:00:00Z",
+    note: "harness loaner", recordedAtIso: "2026-12-20T00:00:00Z",
+    resolvedByEventId: null,
+  };
+  const turnover = {
+    snapshotId: "TRN-HARNESS-1", packSha256: pack, shiftFrom: "Outgoing RO",
+    shiftTo: "Incoming RO", signedAtIso: null, itemCountSnapshot: 1727,
+    openLoanerIds: ["CHK-HARNESS-1"], damagedItemIds: [],
+    unlocatedCountSnapshot: 3, deltaSummaryNote: "harness turnover",
+    createdAtIso: "2026-12-20T00:00:00Z",
+  };
+  await wavea.putTriageDecision(triage);
+  await wavea.putCustodyEvent(custody);
+  await wavea.putTurnoverSnapshot(turnover);
+  const [tList, cList, sList, otherList] = await Promise.all([
+    wavea.listTriageDecisions(pack),
+    wavea.listCustodyEvents(pack),
+    wavea.listTurnoverSnapshots(pack),
+    wavea.listTriageDecisions(otherPack),
+  ]);
+  check("wavea: triage, custody, and turnover writes read back through the pack layer",
+    tList.length === 1 && tList[0].status === "assigned" &&
+      cList.length === 1 && cList[0].kind === "checkout" &&
+      sList.length === 1 && sList[0].itemCountSnapshot === 1727,
+    `triage ${tList.length}, custody ${cList.length}, turnover ${sList.length}`);
+  check("wavea: records stay scoped to their pack",
+    otherList.length === 0, `other pack holds ${otherList.length}`);
+
+  const adapter = wavea.waveARecordsAdapter();
+  const bytes = await adapter.exportBytes(`wave-a-records:${pack}`);
+  const envelope = bytes ? JSON.parse(new TextDecoder().decode(bytes)) : null;
+  check("wavea: the records stand whole in the adapter's exported snapshot",
+    envelope?.mosId === adapter.mosId && envelope?.baseHash === pack &&
+      envelope?.state?.triageDecisions?.[0]?.id === triage.id &&
+      envelope?.state?.custodyEvents?.[0]?.eventId === custody.eventId &&
+      envelope?.state?.turnoverSnapshots?.[0]?.snapshotId === turnover.snapshotId,
+    `adapter ${adapter.backendLabel}`);
+
+  await wavea.deleteTriageDecision(triage.id);
+  const afterDelete = await wavea.listTriageDecisions(pack);
+  check("wavea: a triage delete lands through the same path",
+    afterDelete.length === 0, `${afterDelete.length} remaining`);
+
+  const bundleJson = JSON.stringify({
+    schema: "eaf-wave-a-deltas-v1", exportedAtIso: "2026-12-20T00:00:00Z",
+    packSha256: otherPack,
+    triageDecisions: [{ ...triage, id: `${otherPack}:ITM-00009`, packSha256: otherPack, itemId: "ITM-00009" }],
+    custodyEvents: [{ ...custody, eventId: "CHK-HARNESS-2", packSha256: otherPack }],
+    turnoverSnapshots: [],
+  });
+  const imported = await delta.importWaveADeltasJson(bundleJson);
+  const exportedBack = JSON.parse(await delta.exportWaveADeltasJson(otherPack));
+  check("wavea: the JSON delta import/export form round-trips through the adapter path",
+    imported.imported === 2 &&
+      exportedBack.triageDecisions.length === 1 &&
+      exportedBack.triageDecisions[0].itemId === "ITM-00009" &&
+      exportedBack.custodyEvents.length === 1 &&
+      exportedBack.custodyEvents[0].eventId === "CHK-HARNESS-2",
+    `imported ${imported.imported}`);
 }
 
 console.log(
