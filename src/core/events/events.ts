@@ -662,6 +662,17 @@ export function eventsSnapshotOf(state: EventsState): EventsSnapshotState {
   return { population: state.fixture.population, sessionLines: state.sessionLines };
 }
 
+/** Restore a state from a persisted snapshot over the
+ * population's fixture, so standings persist across the
+ * save/read-back with no silent reset — the load-on-mount
+ * leg of the port form reads this record on a fresh load. */
+export function eventsStateFromSnapshot(fixture: EventsFixture, snap: EventsSnapshotState): EventsState {
+  return {
+    fixture,
+    sessionLines: snap.sessionLines ?? {},
+  };
+}
+
 /**
  * The events surface's only write: the staging sessions'
  * lines (the count acts' record) saved as a snapshot through

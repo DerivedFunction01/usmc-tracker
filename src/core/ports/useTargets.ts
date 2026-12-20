@@ -4,9 +4,15 @@
  * population's snapshot through the persistence contract's
  * sanctioned path (saveThroughAdapter, via core/targets'
  * persistTargets) on an adapter created for the population's
- * own MOS namespace. No write touches a side store. */
+ * own MOS namespace. On mount the port loads each
+ * population's persisted snapshot through the same adapter
+ * (loadThroughAdapter, via the shared useSnapshotRestore
+ * leg), so a fresh load renders the persisted standings
+ * where a snapshot stands and the fixture standings where
+ * none stands. No write touches a side store. */
 import { useCallback, useMemo, useRef, useState } from "react";
 import { createAdapters } from "../../adapters/index";
+import { loadThroughAdapter } from "../contracts/persistence";
 import {
   COUNTER,
   SUPERVISOR,
@@ -16,11 +22,14 @@ import {
   declareTarget,
   initialTargetsState,
   persistTargets,
+  targetsStateFromSnapshot,
   type ActResult,
   type RestatedStanding,
   type TargetsPopulation,
+  type TargetsSnapshotState,
   type TargetsState,
 } from "../targets/targets";
+import { useSnapshotRestore } from "./useSnapshotRestore";
 
 export interface TargetsPort {
   population: TargetsPopulation;
@@ -45,6 +54,20 @@ export function useTargets(): TargetsPort {
   const [version, setVersion] = useState(0);
   const [notice, setNotice] = useState("");
   const [restated, setRestated] = useState<RestatedStanding | null>(null);
+
+  // The load-on-mount leg: a population's persisted snapshot,
+  // where one stands, restores over its fixture standings.
+  useSnapshotRestore(
+    states,
+    () => setVersion((v) => v + 1),
+    async (pop) => {
+      const fixture = TARGETS_FIXTURES[pop];
+      const adapter = createAdapters(fixture.mosId).storage;
+      const envelope = await loadThroughAdapter<TargetsSnapshotState>(adapter, `targets-${pop}`);
+      return envelope ? targetsStateFromSnapshot(fixture, envelope.state) : null;
+    },
+    ["eaf", "motor_t"],
+  );
 
   const state = states.current[population];
 

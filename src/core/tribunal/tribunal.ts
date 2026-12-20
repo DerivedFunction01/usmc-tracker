@@ -613,6 +613,20 @@ export function tribunalSnapshotOf(state: TribunalState): TribunalSnapshotState 
   };
 }
 
+/** Restore a state from a persisted snapshot over the
+ * session's fixture, so standings persist across the
+ * save/read-back with no silent reset — the load-on-mount
+ * leg of the port form reads this record on a fresh load. */
+export function tribunalStateFromSnapshot(fixture: TribunalFixture, snap: TribunalSnapshotState): TribunalState {
+  return {
+    fixture,
+    standing: snap.standing ?? "open",
+    entries: snap.entries ?? {},
+    dispositions: snap.dispositions ?? {},
+    recount: snap.recount ?? null,
+  };
+}
+
 /**
  * The tribunal's only write: the session's record (its entry
  * standings, its authored dispositions, its recount) saved as

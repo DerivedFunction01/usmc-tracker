@@ -3,14 +3,21 @@
  * persists the parent's snapshot through the persistence
  * contract's sanctioned path (saveThroughAdapter, via
  * core/closeout's persistCloseout) on an adapter created
- * for the parent's own MOS namespace. No write touches a
+ * for the parent's own MOS namespace. On mount the port
+ * loads each parent's persisted snapshot through the same
+ * adapter (loadThroughAdapter, via the shared
+ * useSnapshotRestore leg), so a fresh load renders the
+ * persisted standings where a snapshot stands and the
+ * fixture standings where none stands. No write touches a
  * side store. */
 import { useCallback, useMemo, useRef, useState } from "react";
 import { createAdapters } from "../../adapters/index";
+import { loadThroughAdapter } from "../contracts/persistence";
 import {
   CLOSEOUT_FIXTURES,
   closeComplete,
   closeIncomplete,
+  closeoutStateFromSnapshot,
   initialCloseoutState,
   persistCloseout,
   recordBasis,
@@ -20,8 +27,10 @@ import {
   reviewSendBack,
   type ActResult,
   type CloseoutPopulation,
+  type CloseoutSnapshotState,
   type CloseoutState,
 } from "../closeout/closeout";
+import { useSnapshotRestore } from "./useSnapshotRestore";
 
 export interface CloseoutPort {
   population: CloseoutPopulation;
@@ -48,6 +57,20 @@ export function useCloseout(): CloseoutPort {
   const [version, setVersion] = useState(0);
   const [actor, setActor] = useState("Custodian");
   const [notice, setNotice] = useState("");
+
+  // The load-on-mount leg: a parent's persisted snapshot,
+  // where one stands, restores over its fixture standings.
+  useSnapshotRestore(
+    states,
+    () => setVersion((v) => v + 1),
+    async (pop) => {
+      const fixture = CLOSEOUT_FIXTURES[pop];
+      const adapter = createAdapters(fixture.parent.mosId).storage;
+      const envelope = await loadThroughAdapter<CloseoutSnapshotState>(adapter, `closeout-${fixture.parent.id}`);
+      return envelope ? closeoutStateFromSnapshot(fixture, envelope.state) : null;
+    },
+    ["eaf", "motor_t"],
+  );
 
   const state = states.current[population];
 

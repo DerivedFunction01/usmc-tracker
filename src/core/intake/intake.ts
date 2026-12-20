@@ -751,6 +751,25 @@ export function intakeSnapshotOf(state: IntakeState): IntakeSnapshotState {
   };
 }
 
+/** Restore a state from a persisted snapshot over the
+ * period's fixture, so standings persist across the
+ * save/read-back with no silent reset — the load-on-mount
+ * leg of the port form reads this record on a fresh load.
+ * The fixture's artifacts and proposals stand as composed;
+ * the snapshot carries the period's moved standings. */
+export function intakeStateFromSnapshot(fixture: IntakeFixture, snap: IntakeSnapshotState): IntakeState {
+  return {
+    period: snap.period ?? fixture.period,
+    periodStatus: snap.periodStatus ?? "open",
+    artifacts: fixture.artifacts,
+    proposals: fixture.proposals,
+    standings: snap.standings ?? {},
+    landed: snap.landed ?? [],
+    rejections: snap.rejections ?? {},
+    reconciliation: snap.reconciliation ?? null,
+  };
+}
+
 /**
  * The intake's only write: the period's record (its standings,
  * its landed entries with full-chain provenance, its
