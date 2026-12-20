@@ -7,27 +7,37 @@ import {
   ArrowUpDown,
   BarChart3,
   BookOpen,
+  Calendar,
+  CalendarDays,
   ClipboardCheck,
   ClipboardList,
+  Crosshair,
   FileCheck2,
+  Images,
   Inbox,
   Layers,
+  LayoutGrid,
+  ListTree,
   MapPin,
   KanbanSquare,
-  Calendar,
   PackageOpen,
   PenLine,
   Scale,
+  ScanLine,
+  ScrollText,
   ShieldCheck,
   Boxes,
   Printer,
   Search,
+  Wrench,
 } from "lucide-react";
 import {
   useAnalytics,
   useHashRoute,
   useInitStore,
+  useNavCounts,
   usePacks,
+  type NavExceptionCounts,
   type RegisterOptions,
   type ViewKey,
 } from "../../core/ports";
@@ -63,34 +73,105 @@ import { INITIAL_MMP_TASKS, buildNodeExceptionMap, type MmpStatus, type MmpTask 
 import { WorkPackagesPanel } from "./wp/WorkPackagesPanel";
 import type { ThemePolarity } from "./types";
 
-const NAV_ITEMS: Array<{ key: ViewKey; label: string; icon: React.ReactNode }> = [
-  { key: "home", label: "Home", icon: <BarChart3 size={15} /> },
-  { key: "register", label: "Register", icon: <BookOpen size={15} /> },
-  { key: "place", label: "Place", icon: <MapPin size={15} /> },
-  { key: "plates", label: "Plates", icon: <Layers size={15} /> },
-  { key: "sessions", label: "Sessions", icon: <ClipboardList size={15} /> },
-  { key: "identify", label: "Identify", icon: <Search size={15} /> },
-  { key: "triage", label: "Triage", icon: <Inbox size={15} /> },
-  { key: "audit", label: "Audit", icon: <FileCheck2 size={15} /> },
-  { key: "custody", label: "Custody", icon: <ClipboardCheck size={15} /> },
-  { key: "print-studio", label: "Print", icon: <Printer size={15} /> },
-  { key: "media", label: "Media", icon: <ArrowLeftRight size={15} /> },
-  { key: "io", label: "I/O", icon: <ArrowUpDown size={15} /> },
-  { key: "intake", label: "Intake", icon: <PenLine size={15} /> },
-  { key: "tribunal", label: "Tribunal", icon: <Scale size={15} /> },
-  { key: "closeout", label: "Closeout", icon: <ClipboardCheck size={15} /> },
-  { key: "events", label: "Events", icon: <ClipboardList size={15} /> },
-  { key: "targets", label: "Targets", icon: <ClipboardList size={15} /> },
-  { key: "bench", label: "Bench", icon: <ClipboardList size={15} /> },
-  { key: "priority-matrix", label: "Priority Matrix", icon: <ClipboardList size={15} /> },
-  { key: "scan", label: "Scan", icon: <ClipboardList size={15} /> },
-  { key: "audit-programme", label: "Audit Prog.", icon: <FileCheck2 size={15} /> },
-  { key: "loadout", label: "Loadout", icon: <PackageOpen size={15} /> },
-  { key: "guardrails", label: "Guardrails", icon: <ShieldCheck size={15} /> },
-  { key: "logic-form", label: "Logic Form", icon: <PenLine size={15} /> },
-  { key: "mmp", label: "MMP", icon: <KanbanSquare size={15} /> },
-  { key: "wp", label: "Work Pkgs", icon: <Boxes size={15} /> },
-];
+/** The grouped destination model (home-defect register,
+ * Lane B, Class N cure): destinations grouped by the
+ * operator's work (the personas' loops: find, record,
+ * decide, plan, hand off, audit), one icon per destination
+ * and no icon serving two, each row carrying the served
+ * count or exception badge its surface serves (Steam P1,
+ * P3, P4). A badge renders only while its standing is
+ * positive. Audit Packet and Audit Programme are distinct
+ * destinations and carry their acts' own names: the packet
+ * is one audit's record set; the programme is the standing
+ * audit schedule over the register. */
+interface NavDest {
+  key: ViewKey;
+  label: string;
+  icon: React.ReactNode;
+  count?: number;
+  badge?: number;
+  badgeNoun?: string;
+}
+
+interface NavGroup {
+  label: string | null;
+  items: NavDest[];
+}
+
+interface NavStandings {
+  packReady: boolean;
+  itemCount: number;
+  shortfalls: number;
+  unlocated: number;
+  exceptions: NavExceptionCounts;
+  mmpExceptions: number;
+}
+
+function buildNavGroups(s: NavStandings): NavGroup[] {
+  return [
+    {
+      label: null,
+      items: [
+        { key: "home", label: "Home", icon: <BarChart3 size={15} />, badge: s.packReady ? s.shortfalls : 0, badgeNoun: "shortfalls standing" },
+      ],
+    },
+    {
+      label: "Find",
+      items: [
+        { key: "register", label: "Register", icon: <BookOpen size={15} />, count: s.packReady ? s.itemCount : undefined },
+        { key: "place", label: "Place", icon: <MapPin size={15} />, badge: s.packReady ? s.unlocated : 0, badgeNoun: "items unlocated" },
+        { key: "plates", label: "Plates", icon: <Layers size={15} /> },
+        { key: "identify", label: "Identify", icon: <Search size={15} /> },
+        { key: "media", label: "Media", icon: <Images size={15} /> },
+      ],
+    },
+    {
+      label: "Record",
+      items: [
+        { key: "sessions", label: "Sessions", icon: <ClipboardList size={15} /> },
+        { key: "events", label: "Events", icon: <CalendarDays size={15} />, badge: s.exceptions.events, badgeNoun: "requirements blocked" },
+        { key: "scan", label: "Scan", icon: <ScanLine size={15} />, badge: s.exceptions.scan, badgeNoun: "found-item captures standing" },
+        { key: "intake", label: "Intake", icon: <PenLine size={15} />, badge: s.exceptions.intake, badgeNoun: "proposals undecided" },
+      ],
+    },
+    {
+      label: "Decide",
+      items: [
+        { key: "tribunal", label: "Tribunal", icon: <Scale size={15} />, badge: s.exceptions.tribunal, badgeNoun: "counted lines undispositioned" },
+        { key: "closeout", label: "Closeout", icon: <ClipboardCheck size={15} />, badge: s.exceptions.closeout, badgeNoun: "closeouts blocked" },
+        { key: "targets", label: "Targets", icon: <Crosshair size={15} /> },
+      ],
+    },
+    {
+      label: "Plan",
+      items: [
+        { key: "priority-matrix", label: "Priority Matrix", icon: <LayoutGrid size={15} /> },
+        { key: "loadout", label: "Loadout", icon: <PackageOpen size={15} /> },
+        { key: "guardrails", label: "Guardrails", icon: <ShieldCheck size={15} />, badge: s.exceptions.guardrails, badgeNoun: "entries standing open" },
+        { key: "logic-form", label: "Logic Form", icon: <ListTree size={15} /> },
+        { key: "mmp", label: "MMP", icon: <KanbanSquare size={15} />, badge: s.mmpExceptions, badgeNoun: "exception links standing" },
+        { key: "wp", label: "Work Pkgs", icon: <Boxes size={15} /> },
+      ],
+    },
+    {
+      label: "Hand Off",
+      items: [
+        { key: "custody", label: "Custody", icon: <ArrowLeftRight size={15} /> },
+        { key: "bench", label: "Bench", icon: <Wrench size={15} /> },
+        { key: "triage", label: "Triage", icon: <Inbox size={15} /> },
+        { key: "print-studio", label: "Print", icon: <Printer size={15} /> },
+        { key: "io", label: "I/O", icon: <ArrowUpDown size={15} /> },
+      ],
+    },
+    {
+      label: "Audit",
+      items: [
+        { key: "audit", label: "Audit Packet", icon: <FileCheck2 size={15} /> },
+        { key: "audit-programme", label: "Audit Programme", icon: <ScrollText size={15} /> },
+      ],
+    },
+  ];
+}
 
 const POLARITY_ORDER: ThemePolarity[] = ["light", "dark", "nvg"];
 const POLARITY_LABEL: Record<ThemePolarity, string> = { light: "DAY", dark: "DUSK", nvg: "NVG" };
@@ -138,6 +219,16 @@ export function UnifiedApp() {
   const [mmpSubView, setMmpSubView] = useState<"kanban" | "calendar">("kanban");
   const mmpRefDate = "2026-12-20";
   const mmpExceptions = buildNodeExceptionMap(mmpTasks, mmpRefDate);
+  const navPopulation = packs.population === "motor-transport" ? "motor_t" : "eaf";
+  const navExceptions = useNavCounts(navPopulation, view);
+  const navGroups = buildNavGroups({
+    packReady: packs.ready,
+    itemCount: packs.itemCount,
+    shortfalls: analytics.baseline.shortfalls,
+    unlocated: analytics.baseline.unlocated,
+    exceptions: navExceptions,
+    mmpExceptions: Array.from(mmpExceptions.values()).reduce((a, b) => a + b.overdue + b.hold, 0),
+  });
   const chordTimerRef = useRef<number>(0);
 
   useEffect(() => {
@@ -264,20 +355,43 @@ export function UnifiedApp() {
         </div>
 
         <div className="gc4-toolbar-row">
-          <nav className="bi-nav-row" aria-label="Primary routes">
-            {NAV_ITEMS.map((entry) => (
-              <button
-                key={entry.key}
-                type="button"
-                className={view === entry.key ? "bi-nav-btn active" : "bi-nav-btn"}
-                onClick={() => {
-                  if (entry.key !== "register") setDrillItemId(null);
-                  navigate(entry.key);
-                }}
-                aria-current={view === entry.key ? "page" : undefined}
+          <nav className="bi-nav-row gc4-nav-groups" aria-label="Primary routes">
+            {navGroups.map((group) => (
+              <div
+                key={group.label ?? "overview"}
+                className="gc4-nav-group"
+                role="group"
+                aria-label={group.label ?? undefined}
               >
-                {entry.icon} {entry.label}
-              </button>
+                {group.label && <span className="gc4-nav-group-label">{group.label}</span>}
+                <div className="gc4-nav-group-items">
+                  {group.items.map((entry) => (
+                    <button
+                      key={entry.key}
+                      type="button"
+                      className={view === entry.key ? "bi-nav-btn active" : "bi-nav-btn"}
+                      onClick={() => {
+                        if (entry.key !== "register") setDrillItemId(null);
+                        navigate(entry.key);
+                      }}
+                      aria-current={view === entry.key ? "page" : undefined}
+                    >
+                      {entry.icon} {entry.label}
+                      {entry.count !== undefined && (
+                        <span className="gc4-nav-count">{entry.count.toLocaleString()}</span>
+                      )}
+                      {entry.badge !== undefined && entry.badge > 0 && (
+                        <span
+                          className="gc4-nav-badge"
+                          aria-label={`${entry.badge} ${entry.badgeNoun ?? "standing exceptions"}`}
+                        >
+                          {entry.badge}
+                        </span>
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </div>
             ))}
           </nav>
         </div>
