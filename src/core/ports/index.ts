@@ -27,6 +27,7 @@ export { useEvents, type EventsPort } from "./useEvents";
 export { useGuardrails, type GuardrailsPort } from "./useGuardrails";
 export { useAudit, type AuditPort } from "./useAudit";
 export { useSolver, type SolverPort } from "./useSolver";
+export { useLogicForm, type LogicFormPort } from "./useLogicForm";
 export { usePacks, type PacksPort } from "./usePacks";
 export {
   useRegister,

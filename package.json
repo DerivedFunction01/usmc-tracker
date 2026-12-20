@@ -20,7 +20,8 @@
     "test:events": "node tools/test-events-t10.mjs",
     "test:audit": "node tools/test-audit-t11.mjs",
     "test:loadout": "node tools/test-loadout-t19.mjs",
-    "test:guardrails": "node tools/test-guardrails-t22.mjs"
+    "test:guardrails": "node tools/test-guardrails-t22.mjs",
+    "test:logic-form": "node tools/test-logic-form-t24.mjs"
   },
   "dependencies": {
     "fflate": "^0.8.2",

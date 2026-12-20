@@ -22,7 +22,8 @@ export type ViewKey =
   | "events"
   | "audit-programme"
   | "loadout"
-  | "guardrails";
+  | "guardrails"
+  | "logic-form";
 
 export const VALID_VIEWS: readonly ViewKey[] = [
   "home",
@@ -46,6 +47,7 @@ export const VALID_VIEWS: readonly ViewKey[] = [
   "audit-programme",
   "loadout",
   "guardrails",
+  "logic-form",
 ] as const;
 
 export interface ParsedRoute {
