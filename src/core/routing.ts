@@ -18,6 +18,7 @@ export type ViewKey =
   | "wp"
   | "intake"
   | "tribunal"
+  | "closeout"
   | "events"
   | "audit-programme";
 
@@ -38,6 +39,7 @@ export const VALID_VIEWS: readonly ViewKey[] = [
   "wp",
   "intake",
   "tribunal",
+  "closeout",
   "events",
   "audit-programme",
 ] as const;

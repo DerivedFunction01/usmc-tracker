@@ -47,6 +47,7 @@ import { MediaMappingsTab } from "./ops/MediaMappingsTab";
 import { IoWorkspacePanel } from "./io/IoWorkspacePanel";
 import { TranscriptionIntakeView } from "./intake/TranscriptionIntakeView";
 import { CountTribunalView } from "./tribunal/CountTribunalView";
+import { BlockedCloseoutView } from "./closeout/BlockedCloseoutView";
 import { EventsView } from "./events/EventsView";
 import { AuditProgrammeView } from "./audit-programme/AuditProgrammeView";
 import { MmpKanbanBoard } from "./mmp/MmpKanbanBoard";
@@ -70,6 +71,7 @@ const NAV_ITEMS: Array<{ key: ViewKey; label: string; icon: React.ReactNode }> =
   { key: "io", label: "I/O", icon: <ArrowUpDown size={15} /> },
   { key: "intake", label: "Intake", icon: <PenLine size={15} /> },
   { key: "tribunal", label: "Tribunal", icon: <Scale size={15} /> },
+  { key: "closeout", label: "Closeout", icon: <ClipboardCheck size={15} /> },
   { key: "events", label: "Events", icon: <ClipboardList size={15} /> },
   { key: "audit-programme", label: "Audit Prog.", icon: <FileCheck2 size={15} /> },
   { key: "mmp", label: "MMP", icon: <KanbanSquare size={15} /> },
@@ -358,6 +360,7 @@ export function UnifiedApp() {
         {view === "io" && <IoWorkspacePanel operator={operator} />}
         {view === "intake" && <TranscriptionIntakeView />}
         {view === "tribunal" && <CountTribunalView />}
+        {view === "closeout" && <BlockedCloseoutView />}
         {view === "events" && <EventsView />}
         {view === "audit-programme" && <AuditProgrammeView />}
         {view === "mmp" && (
