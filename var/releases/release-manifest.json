@@ -1,0 +1,364 @@
+{
+  "channel": "usmc-tracker releases",
+  "current": "REBASE-0c4e69e",
+  "partition": {
+    "download_cap_bytes": 10000000,
+    "part_size_bytes": 8000000
+  },
+  "releases": [
+    {
+      "bundle": {
+        "form": "partitioned",
+        "md5": "fa08794eefb43a0973ae28df9adc32e9",
+        "name": "usmc-tracker--REBASE-0c4e69e.bundle",
+        "part_count": 1,
+        "part_size": 8000000,
+        "parts": [
+          {
+            "drive_id": "1aR5R852WU2aq4myUKvfFDgoHjMn2E01x",
+            "index": 0,
+            "md5": "fa08794eefb43a0973ae28df9adc32e9",
+            "name": "usmc-tracker--REBASE-0c4e69e.bundle.part-000",
+            "sha256": "2d13c957e6392fd262acc2e1065df6fe74a9b97bb8d170d2538bbf50b1adec16",
+            "size": 1007063
+          }
+        ],
+        "sha256": "2d13c957e6392fd262acc2e1065df6fe74a9b97bb8d170d2538bbf50b1adec16",
+        "size": 1007063
+      },
+      "date_utc": "2026-12-20T21:30:20+00:00",
+      "note": "Restore cure promotion: r6-restore-cure (41fbb9d) merged onto 6ade957 as 0c4e69e; fresh-load restore bound cured on the promoted base (load-on-mount leg over every step-6 port, critic PROMOTE, rebase-restore-verdicts.md); scanner 1206 checks, 0 errors; fifteen harnesses ALL PASS.",
+      "rebase_base": {
+        "branch": "main",
+        "tip": "0c4e69e309285ce639a4eed2151a3f30762dc6a7"
+      },
+      "refs": {
+        "main": "0c4e69e309285ce639a4eed2151a3f30762dc6a7",
+        "r6-lane-a3": "bc597a951cd5038d0bdce9310f3427750b88f802",
+        "r6-lane-a5": "666a7359eb6dc4cb6a3ae72bc0fc1a90291b44e9",
+        "r6-lane-b3": "a9dbd9d2f8afd9a5e7c7457c6c0850e942c83462",
+        "r6-lane-b4": "b2a3a9d6b1e4054e31c4f68f8d69e1926d3a01eb",
+        "r6-lane-b5": "de22f9e501def2e1576c72c296b89f42680284ae",
+        "r6-restore-cure": "41fbb9d22ef2390cad717913e3da3e10728c3760"
+      },
+      "release_id": "REBASE-0c4e69e",
+      "status": "current"
+    },
+    {
+      "bundle": {
+        "form": "partitioned",
+        "md5": "fcbf5d861a56e1a6e8aef4d7e71705a1",
+        "name": "usmc-tracker--REBASE-6ade957.bundle",
+        "part_count": 1,
+        "part_size": 8000000,
+        "parts": [
+          {
+            "drive_id": "1N4O2nDLXAEPe5QCTqA2aKkj8J0qRBJMM",
+            "index": 0,
+            "md5": "fcbf5d861a56e1a6e8aef4d7e71705a1",
+            "name": "usmc-tracker--REBASE-6ade957.bundle.part-000",
+            "sha256": "64b31fe9200bd062b30a1ba5b27d0474b8cb5713ade2ba78e400385d31641842",
+            "size": 994332
+          }
+        ],
+        "sha256": "64b31fe9200bd062b30a1ba5b27d0474b8cb5713ade2ba78e400385d31641842",
+        "size": 994332
+      },
+      "date_utc": "2026-12-20T20:57:06+00:00",
+      "note": "Step 6 wave 5 promotion, completing the surface programme: promoted base 6ade957 = daf462f plus merge 309a8b6 (lane A5, T17 Priority Matrix re-landed, 666a735) and merge 6ade957 (lane B5, T13 Scan-to-Run re-landed, de22f9e; keep-both resolutions in package.json, src/core/routing.ts, src/themes/g-c4-unified/UnifiedApp.tsx). Verified whole on the promoted tree: build and check green (artifact 3,152,681 bytes), scanner 1,202 checks / 0 errors, all eleven step-6 harnesses ALL PASS plus round 14's four, rendered spot checks of both surfaces. On this promotion the head-to-head audit's eight step-6 surfaces stand re-landed and promoted whole; step 6's surface programme stands complete.",
+      "rebase_base": {
+        "branch": "main",
+        "tip": "6ade9579db4852eafd6c43c805f5643d8fefbb5f"
+      },
+      "refs": {
+        "main": "6ade9579db4852eafd6c43c805f5643d8fefbb5f",
+        "r6-lane-a3": "bc597a951cd5038d0bdce9310f3427750b88f802",
+        "r6-lane-a5": "666a7359eb6dc4cb6a3ae72bc0fc1a90291b44e9",
+        "r6-lane-b3": "a9dbd9d2f8afd9a5e7c7457c6c0850e942c83462",
+        "r6-lane-b4": "b2a3a9d6b1e4054e31c4f68f8d69e1926d3a01eb",
+        "r6-lane-b5": "de22f9e501def2e1576c72c296b89f42680284ae"
+      },
+      "release_id": "REBASE-6ade957",
+      "status": "predecessor"
+    },
+    {
+      "bundle": {
+        "form": "partitioned",
+        "md5": "b7008d10395900faa35bb1db9f640cf2",
+        "name": "usmc-tracker--REBASE-daf462f.bundle",
+        "part_count": 1,
+        "part_size": 8000000,
+        "parts": [
+          {
+            "drive_id": "1Ery-UH-JzOnlyvIcoqk-pC4QF2km-eR-",
+            "index": 0,
+            "md5": "b7008d10395900faa35bb1db9f640cf2",
+            "name": "usmc-tracker--REBASE-daf462f.bundle.part-000",
+            "sha256": "fd786bdf9dac8715bb315220846e28c6f312d11d3f0d35526e9a38652cba2644",
+            "size": 950315
+          }
+        ],
+        "sha256": "fd786bdf9dac8715bb315220846e28c6f312d11d3f0d35526e9a38652cba2644",
+        "size": 950315
+      },
+      "date_utc": "2026-12-20T20:24:17+00:00",
+      "note": "Promoted base of the rebase onto Gemini's GC4 line: checkpoint-002 (2bc3961, G-C4 v2.5.1) as base, plus the rebase's landed steps standing in main's history at daf462f: pack re-grounding (d041b6a), register-lock refresh (ddbb687), step-4 pack-discipline contracts and scanner, step-6 waves 1-4 promotions (persistence rewiring, T25, T12, ARTIFACT-FETCH cure closing CB-0, T10, T11, T20, T15), and the round 14 fold F14 (c1aa801). First release cut for the rebased repo; publication step of the rebase record, closing F14's open release leg.",
+      "rebase_base": {
+        "branch": "main",
+        "tip": "daf462f665810657da6f566f81ca61beb3820093"
+      },
+      "refs": {
+        "main": "daf462f665810657da6f566f81ca61beb3820093",
+        "r14-lane-t19": "0f1ab91a4c0ee564f03260afb981e419dfb63e79",
+        "r14-lane-t22": "e981b5111886601b83a9b8796360dd7b66a86cf2",
+        "r14-lane-t23": "cbfd2b03def2dacb493f758be9248ad65008849a",
+        "r14-lane-t24": "efbe92d52b5d765095aad0a711143acfbae7ade3",
+        "r6-lane-a3": "bc597a951cd5038d0bdce9310f3427750b88f802",
+        "r6-lane-a4": "a9fc139e2485f86d991319b8b486b35ca1143d30",
+        "r6-lane-b3": "a9dbd9d2f8afd9a5e7c7457c6c0850e942c83462",
+        "r6-lane-b4": "148c4a7fcf7ba187629d8011ac391da9bfdeea96"
+      },
+      "release_id": "REBASE-daf462f",
+      "retired": {
+        "at": "2026-12-20T21:30:41+00:00",
+        "files": [
+          {
+            "drive_id": "1Ery-UH-JzOnlyvIcoqk-pC4QF2km-eR-",
+            "name": "usmc-tracker--REBASE-daf462f.bundle.part-000",
+            "sha256": "fd786bdf9dac8715bb315220846e28c6f312d11d3f0d35526e9a38652cba2644"
+          }
+        ]
+      },
+      "status": "retired"
+    },
+    {
+      "bundle": {
+        "form": "partitioned",
+        "md5": "174f1634f608bed6ea7df9738c786284",
+        "name": "usmc-tracker--F13-20dce62.bundle",
+        "part_count": 3,
+        "part_size": 8000000,
+        "parts": [
+          {
+            "drive_id": "1RnwvkgouBVuvm-dxzc3DbYBYC0x9kQn-",
+            "index": 0,
+            "md5": "43a3b5d2cc15d2917dedd2a79e737a31",
+            "name": "usmc-tracker--F13-20dce62.bundle.part-000",
+            "sha256": "923227793cb2b48032ecf95d81749b0aab6d0c05f6056c0a4f17bf5275cda038",
+            "size": 8000000
+          },
+          {
+            "drive_id": "1SY0DJzox_yjMb8Cv1qtMyIK08uDvujf4",
+            "index": 1,
+            "md5": "56741c20a1d9453ed83f497d2fc32a2a",
+            "name": "usmc-tracker--F13-20dce62.bundle.part-001",
+            "sha256": "bd60538bc5be5a8ef9ae2b5a96e605f1a5344ff3454248d1ca1eea298a79cbe4",
+            "size": 8000000
+          },
+          {
+            "drive_id": "1f2rUYcUZxtrf7PMYgcwROzM_CkLnNrXV",
+            "index": 2,
+            "md5": "2fcad28e4095b7ac7abc0fe8440ae213",
+            "name": "usmc-tracker--F13-20dce62.bundle.part-002",
+            "sha256": "eb3074f57f2ead79130d7d690f69d896ff717227c36b729f1440ec37867dd794",
+            "size": 3297030
+          }
+        ],
+        "sha256": "51e1ae2659834ce94b4946a894e6118bc8f4157182368206d588fe49f1da701b",
+        "size": 19297030
+      },
+      "date_utc": "2026-12-20T19:51:06+00:00",
+      "note": "F13 fold 20dce62: C13 keeps 1-31 folded (Fork, Desk, Match, Setpoint, Retention, Clearance); traces EAF 156/161, MT 146/150, instrument set only; R18 not met",
+      "rebase_base": {
+        "branch": "r13-fold",
+        "tip": "20dce6256308b28fac2c7c31f3d10d1473b45faf"
+      },
+      "refs": {
+        "main": "3c74845dbfa20e66452a9d61d4922b9c2d8613b8",
+        "r13-fold": "20dce6256308b28fac2c7c31f3d10d1473b45faf"
+      },
+      "release_id": "F13-20dce62",
+      "retired": {
+        "at": "2026-12-20T20:57:23+00:00",
+        "files": [
+          {
+            "drive_id": "1RnwvkgouBVuvm-dxzc3DbYBYC0x9kQn-",
+            "name": "usmc-tracker--F13-20dce62.bundle.part-000",
+            "sha256": "923227793cb2b48032ecf95d81749b0aab6d0c05f6056c0a4f17bf5275cda038"
+          },
+          {
+            "drive_id": "1SY0DJzox_yjMb8Cv1qtMyIK08uDvujf4",
+            "name": "usmc-tracker--F13-20dce62.bundle.part-001",
+            "sha256": "bd60538bc5be5a8ef9ae2b5a96e605f1a5344ff3454248d1ca1eea298a79cbe4"
+          },
+          {
+            "drive_id": "1f2rUYcUZxtrf7PMYgcwROzM_CkLnNrXV",
+            "name": "usmc-tracker--F13-20dce62.bundle.part-002",
+            "sha256": "eb3074f57f2ead79130d7d690f69d896ff717227c36b729f1440ec37867dd794"
+          }
+        ]
+      },
+      "status": "retired"
+    },
+    {
+      "bundle": {
+        "form": "partitioned",
+        "md5": "b5176d8c0b48500ecc35418f667a47a6",
+        "name": "usmc-tracker--F12-960e752.bundle",
+        "part_count": 3,
+        "part_size": 8000000,
+        "parts": [
+          {
+            "drive_id": "17BGURxCLlWrvOx0Otxq7IsnDIIuyzoE8",
+            "index": 0,
+            "md5": "7afa60c256de4390fb4356dfe9e03a58",
+            "name": "usmc-tracker--F12-960e752.bundle.part-000",
+            "sha256": "6c00db1fc7f65375c0839a16fe61363b7ce3ace15f89cf2756c7afcc4200b65a",
+            "size": 8000000
+          },
+          {
+            "drive_id": "10ig-E-NVHtnzMOtqqexlTf01uzyXkI0u",
+            "index": 1,
+            "md5": "a085db88c5fa50859bd7bf73e5663a95",
+            "name": "usmc-tracker--F12-960e752.bundle.part-001",
+            "sha256": "ebb77ba2bc2ffd8b273736f335de6bcf7ea4eb9c6e6b1566f31add13b9c5355c",
+            "size": 8000000
+          },
+          {
+            "drive_id": "11KC1O8PMmmLnajNwnzTRF-ByAOaOYN_0",
+            "index": 2,
+            "md5": "6c1fa13f1099959b07e22097dcde4f46",
+            "name": "usmc-tracker--F12-960e752.bundle.part-002",
+            "sha256": "9ecb69da15112471c97a65b2d42275e476711398fc2fe7db30c9253450630ea9",
+            "size": 3227125
+          }
+        ],
+        "sha256": "d0b45df710d15d132a7910518de99b441a01a67c078565fdc32b4015221ebcfc",
+        "size": 19227125
+      },
+      "date_utc": "2026-12-20T17:30:12+00:00",
+      "note": "Round 12 fold (F12): C12 keeps K12.1a-e, K12.2a-e, K12.3a-f, K12.4a-e, K12.5a-e, K12.6a-e on r12-fold at 960e752; storyboard census 58/58 PASS; traces EAF 134/139, MT 124/128 (standing instrument sets only); round trip closed both populations.",
+      "rebase_base": {
+        "branch": "r12-fold",
+        "tip": "960e7524e815a2a38a2a3be1bd9890ee0d6a5cb8"
+      },
+      "refs": {
+        "main": "3c74845dbfa20e66452a9d61d4922b9c2d8613b8",
+        "r12-fold": "960e7524e815a2a38a2a3be1bd9890ee0d6a5cb8"
+      },
+      "release_id": "F12-960e752",
+      "retired": {
+        "at": "2026-12-20T20:24:26+00:00",
+        "files": [
+          {
+            "drive_id": "17BGURxCLlWrvOx0Otxq7IsnDIIuyzoE8",
+            "name": "usmc-tracker--F12-960e752.bundle.part-000",
+            "sha256": "6c00db1fc7f65375c0839a16fe61363b7ce3ace15f89cf2756c7afcc4200b65a"
+          },
+          {
+            "drive_id": "10ig-E-NVHtnzMOtqqexlTf01uzyXkI0u",
+            "name": "usmc-tracker--F12-960e752.bundle.part-001",
+            "sha256": "ebb77ba2bc2ffd8b273736f335de6bcf7ea4eb9c6e6b1566f31add13b9c5355c"
+          },
+          {
+            "drive_id": "11KC1O8PMmmLnajNwnzTRF-ByAOaOYN_0",
+            "name": "usmc-tracker--F12-960e752.bundle.part-002",
+            "sha256": "9ecb69da15112471c97a65b2d42275e476711398fc2fe7db30c9253450630ea9"
+          }
+        ]
+      },
+      "status": "retired"
+    },
+    {
+      "bundle": {
+        "form": "partitioned",
+        "md5": "62c42086252bb06d86a9e6c79d94926a",
+        "name": "usmc-tracker--F11-57d0849.bundle",
+        "part_count": 3,
+        "part_size": 8000000,
+        "parts": [
+          {
+            "drive_id": "1dLob-TrmSkWC1I0jjydckJmEVM498wVw",
+            "index": 0,
+            "md5": "7fb8269b7cc634d88cd021cbd201d619",
+            "name": "usmc-tracker--F11-57d0849.bundle.part-000",
+            "sha256": "59f800dade463b450b5f82b9145416757b0b528c1c9e2f59e1fc07ac474c89fa",
+            "size": 8000000
+          },
+          {
+            "drive_id": "16YtvDM9gXqNr8w3-8YRQSnVOEdQTSbPP",
+            "index": 1,
+            "md5": "6e79e578afd1e643931ff1a90679f54f",
+            "name": "usmc-tracker--F11-57d0849.bundle.part-001",
+            "sha256": "9e65519dca28d8b90e6a3ddbd6d4c7c0041bf39e8be0e174113b7639064586a6",
+            "size": 8000000
+          },
+          {
+            "drive_id": "12MmmvUs-J1upi2mbhHtOH8ySdzoEEgcT",
+            "index": 2,
+            "md5": "e1047839a3116eb4be83ab0ffeb303e8",
+            "name": "usmc-tracker--F11-57d0849.bundle.part-002",
+            "sha256": "d21604f43e991f7bdfe5e86112d0fab0235eafe413eaefe451c195e92ac04b7d",
+            "size": 3149156
+          }
+        ],
+        "sha256": "a9b913de12a5c6996cc56a7e288fa5abb6e5ce5b83faac6a4658f7206b18e1ba",
+        "size": 19149156
+      },
+      "date_utc": "2026-12-20T15:50:24+00:00",
+      "note": "F11 fold release, re-released in partitioned form 2026-12-20: the singular 19,149,156-byte bundle exceeded Gemini's measured 10 MB consumer-side download cap (Gemini's report, logged in Reports & Audits and mirrored in Docs & Specs), so the same refs and tips (main 3c74845, r11-fold 57d0849) now travel as a 3-part set of at most 8,000,000 bytes per part, merged on Gemini's side by the published merge_release.py. The superseded singular bundle is retired in this run.",
+      "rebase_base": {
+        "branch": "r11-fold",
+        "tip": "57d0849925dc4d1fc84275258fac692de46654a9"
+      },
+      "refs": {
+        "main": "3c74845dbfa20e66452a9d61d4922b9c2d8613b8",
+        "r11-fold": "57d0849925dc4d1fc84275258fac692de46654a9"
+      },
+      "release_id": "F11-57d0849",
+      "retired": {
+        "at": "2026-12-20T19:51:17+00:00",
+        "files": [
+          {
+            "drive_id": "1dLob-TrmSkWC1I0jjydckJmEVM498wVw",
+            "name": "usmc-tracker--F11-57d0849.bundle.part-000",
+            "sha256": "59f800dade463b450b5f82b9145416757b0b528c1c9e2f59e1fc07ac474c89fa"
+          },
+          {
+            "drive_id": "16YtvDM9gXqNr8w3-8YRQSnVOEdQTSbPP",
+            "name": "usmc-tracker--F11-57d0849.bundle.part-001",
+            "sha256": "9e65519dca28d8b90e6a3ddbd6d4c7c0041bf39e8be0e174113b7639064586a6"
+          },
+          {
+            "drive_id": "12MmmvUs-J1upi2mbhHtOH8ySdzoEEgcT",
+            "name": "usmc-tracker--F11-57d0849.bundle.part-002",
+            "sha256": "d21604f43e991f7bdfe5e86112d0fab0235eafe413eaefe451c195e92ac04b7d"
+          }
+        ]
+      },
+      "status": "retired",
+      "superseded_singular": {
+        "drive_id": "17evT3qd9DxYuYxEYUg9spJCtpNc-XdIo",
+        "name": "usmc-tracker--F11-57d0849.bundle",
+        "retired_at": "2026-12-20T16:27:36+00:00",
+        "sha256": "a9b913de12a5c6996cc56a7e288fa5abb6e5ce5b83faac6a4658f7206b18e1ba"
+      }
+    }
+  ],
+  "repo": "eaf-inventory-tracker (GitHub: DerivedFunction01/usmc-tracker, private)",
+  "retention_bundles": 2,
+  "scripts": {
+    "merge_release.py": {
+      "drive_id": "1Litv0pamusAnbL9Sk8TVu5VRB1AJybLe",
+      "md5": "88f6ac32ca9b310d81da534219c4ae19",
+      "sha256": "e5d532834e863f0f68fe2f3d2b2c8e799074747fb1cbd5ee9f59569e39830a2d",
+      "size": 8080
+    },
+    "split_release.py": {
+      "drive_id": "1ADxw1sbe0oIeGQtsKyBaXFhRoOswgl8z",
+      "md5": "6e4351dd95c3fac699d4a49c31e8eeb3",
+      "sha256": "050a4c16a06bfd69197271d2331167d272b2d1d56e866d59332cc878633929c1",
+      "size": 4133
+    }
+  }
+}
