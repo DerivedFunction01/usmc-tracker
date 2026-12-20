@@ -135,13 +135,12 @@ export function EventsView() {
             <h2 className="wa-item-title">Event set</h2>
             {fixture.absence ? <p>{fixture.absence}</p> : null}
             {fixture.events.map((event) => {
-              const counts = eventStanding(state, event);
               return (
                 <div key={event.id} className="wa-chip-row">
                   <span>
                     <span className="gc2-mono">{event.id}</span> {event.endItem} ·{" "}
-                    {event.procedureRef ?? "procedure reference not stated"} · Blocked{" "}
-                    {counts.blocked} · {standingCountsText(event, state)}
+                    {event.procedureRef ?? "procedure reference not stated"} ·{" "}
+                    {standingCountsText(event, state)}
                   </span>
                   <button type="button" className="gc2-btn" onClick={() => openEventAct(event.id)}>
                     Open event
@@ -212,28 +211,32 @@ export function EventsView() {
 
       {openEvent ? (
         <>
-          <section className="gc2-card" aria-label="Event">
-            <h2 className="wa-item-title">
+          <section className="gc2-card" aria-label="Event" style={{ padding: "10px 14px" }}>
+            <h2 className="wa-item-title" style={{ margin: "0 0 4px" }}>
               {openEvent.endItem} · <span className="gc2-mono">{openEvent.id}</span>
             </h2>
-            <dl className="wa-kv">
-              <div><dt>Procedure reference</dt><dd>{openEvent.procedureRef ?? "not stated"}</dd></div>
-              <div><dt>Standing</dt><dd>{standingCountsText(openEvent, state)}</dd></div>
-              <div><dt>Order basis</dt><dd>{openEvent.orderBasis}</dd></div>
-              <div><dt>Composition</dt><dd>{openEvent.composition}</dd></div>
-              <div><dt>Acting persona</dt><dd>{MAINTAINER}</dd></div>
-              {stagingSession ? (
-                <div>
-                  <dt>Staging session</dt>
-                  <dd>
+            <div style={{ fontSize: "0.8rem", lineHeight: 1.3, margin: "0 0 6px" }}>
+              <div>
+                <strong>Procedure reference:</strong> {openEvent.procedureRef ?? "not stated"} ·{" "}
+                <strong>Standing:</strong> {standingCountsText(openEvent, state)} ·{" "}
+                <strong>Acting persona:</strong> {MAINTAINER}
+                {stagingSession ? (
+                  <>
+                    {" "}· <strong>Staging session:</strong>{" "}
                     <span className="gc2-mono">{stagingSession.id}</span> ({stagingSession.standing},
                     scope <span className="gc2-mono">{stagingSession.scopeRef}</span>)
-                  </dd>
-                </div>
-              ) : null}
-            </dl>
-            <p>{SF2_BOUND}</p>
-            {openEvent.id === "EVT-FIX-EAF-1" ? <p>{D1_BOUND}</p> : null}
+                  </>
+                ) : null}
+              </div>
+              <div>
+                <strong>Order basis:</strong> {openEvent.orderBasis}
+              </div>
+              <div>
+                <strong>Composition:</strong> {openEvent.composition}
+              </div>
+              <div>{SF2_BOUND}</div>
+              {openEvent.id === "EVT-FIX-EAF-1" ? <div>{D1_BOUND}</div> : null}
+            </div>
             <div className="wa-chip-row">
               <button
                 type="button"
@@ -293,7 +296,12 @@ export function EventsView() {
                       </td>
                       <td>
                         <span className="wa-chip-row">
-                          <button type="button" className="gc2-btn" onClick={() => openItemAct(req.itemId)}>
+                          <button
+                            type="button"
+                            className="gc2-btn"
+                            style={{ padding: "4px 8px", fontSize: "0.82rem", whiteSpace: "nowrap" }}
+                            onClick={() => openItemAct(req.itemId)}
+                          >
                             Item standing
                           </button>
                           {req.scoped && stagingSession ? (
