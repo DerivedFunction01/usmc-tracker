@@ -40,6 +40,13 @@ const result = await build({
     __API_BASE_URL__: JSON.stringify(API_BASE_URL),
   },
   loader: { ".wasm": "binary", ".css": "text" },
+  // sql.js's inline build (imported in src/core/db.ts) is the
+  // universal Emscripten build: its Node-only legs require
+  // node:fs / node:crypto behind environment detection that is
+  // false in the browser targets this build produces. Marking
+  // the two builtins external lets esbuild drop those legs
+  // instead of failing to resolve them for platform=browser.
+  external: ["node:fs", "node:crypto"],
   write: false,
   logLevel: "info",
 });
