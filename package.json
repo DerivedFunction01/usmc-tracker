@@ -13,7 +13,8 @@
     "check": "tsc --noEmit && eslint src tools build.mjs eslint.config.mjs && node build.mjs --target=offline-file",
     "test:workstate": "node tools/test-workstate.mjs",
     "test:roundtrip": "node tools/test-roundtrip.mjs",
-    "test:intake": "node tools/test-intake-t25.mjs"
+    "test:intake": "node tools/test-intake-t25.mjs",
+    "test:tribunal": "node tools/test-tribunal-t12.mjs"
   },
   "dependencies": {
     "fflate": "^0.8.2",
