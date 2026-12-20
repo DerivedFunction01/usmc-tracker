@@ -1,0 +1,44 @@
+{
+ "schema": "mos-pack-manifest-v1",
+ "mos_id": "MOTOR-T-3521-3531",
+ "pack_namespace": "packs/motor_t/",
+ "population": "motor-transport",
+ "source": "Register of record: eaf-inventory-tracker samples/motor-transport/register/ (items.csv, brands.csv, locations.csv, shortfalls.csv), carried verbatim; byte counts and SHA-256 in the assets list are computed from the carried files.",
+ "register_ver": "reg-2026.12.20",
+ "as_of": "2026-12-18",
+ "as_of_source": "served_as_of of this side's records pack of record built from these CSVs (records-pack-motor-transport, exporter bundle-build)",
+ "row_counts": {
+  "items": 80,
+  "brands": 2,
+  "locations": 10,
+  "shortfalls": 0
+ },
+ "entry_count": 4,
+ "format_counts": {
+  "csv": 4
+ },
+ "assets": [
+  {
+   "path": "assets/register/items.csv",
+   "bytes": 34747,
+   "sha256": "af4b88ec23497375cf13a4b2b0a738ae3e372c5fe27b1832810e7f386b54b0c8"
+  },
+  {
+   "path": "assets/register/brands.csv",
+   "bytes": 641,
+   "sha256": "453c87f10fa6224fb4a64912490fae2f5ac4403d40008353d4a9efd6be4b6c45"
+  },
+  {
+   "path": "assets/register/locations.csv",
+   "bytes": 3337,
+   "sha256": "00cfa5b5139590bacd575fe4d06e67810014360b123d517965c8acf56279b38d"
+  },
+  {
+   "path": "assets/register/shortfalls.csv",
+   "bytes": 181,
+   "sha256": "4eb89fba9242547a47d8aecfa3ea8b5633c15942c6dafafd24b28118eecd23ff"
+  }
+ ],
+ "synthetic_rows": 0,
+ "provenance": "All 80 item rows are the real Motor Transport register population (MT-00001..MT-00080): basis documented 78 / proxy 2, verification provisional 80, as carried in the register of record. No synthetic row stands in this pack; the synthetic fleet_vehicles_60 proof content is not carried. Fields the register does not serve stand unstated in this manifest."
+}

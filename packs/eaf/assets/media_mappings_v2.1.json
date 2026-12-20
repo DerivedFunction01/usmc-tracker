@@ -1,1151 +1,1151 @@
 {
-  "schema": "eaf-media-mappings-v1.8",
-  "packaging_mode": "static_file_url_plus_client_zip_loader",
-  "requires_local_server": false,
-  "zero_runtime_cdn": true,
-  "par12_obj_count": 0,
-  "lod_0_3_fastener_ban_enforced": true,
-  "privacy_excluded_filenames": [
-    "EXCLUDED_PHOTO_18 (held)",
-    "EXCLUDED_PHOTO_33 (held)",
-    "EXCLUDED_PHOTO_36 (held)"
-  ],
-  "entries": [
-    {
-      "path": "packs/embedded-meshes-v1.7.json",
-      "kind": "quantized_mesh_pack",
-      "model_count": 29,
-      "bytes": 418278,
-      "sha256": "b94d643de77de4eb3275c31d3bcc3dec92160306b0928922166df678e828b9e8",
-      "dimensional_claim": false
-    },
-    {
-      "path": "obj/Q1/m31_outer_shell_iter-25.obj",
-      "kind": "obj_mesh",
-      "queue": "Q1",
-      "bytes": 184732,
-      "sha256": "62eaea07f93f77a901ea9e676eff4689e57ebfc6dd7888ae7099396799fa9c69",
-      "dimensional_claim": false
-    },
-    {
-      "path": "obj/Q3A/hmmwv_m998_iter-3.obj",
-      "kind": "obj_mesh",
-      "queue": "Q3A",
-      "bytes": 53796,
-      "sha256": "5529b3c9aa3d2591b44ca8690bff2d539fda8e591fd521be397ca56cf11805a5",
-      "dimensional_claim": false
-    },
-    {
-      "path": "obj/Q3B/geoprobe_outer_shell_iter-2.obj",
-      "kind": "obj_mesh",
-      "queue": "Q3B",
-      "bytes": 64770,
-      "sha256": "1aad83033be02dbe728da69fb7f189a75f29bdeb8b7806a79587fb0dc54be5c7",
-      "dimensional_claim": false
-    },
-    {
-      "path": "obj/Q3B/dcp_f83_iter-2.obj",
-      "kind": "obj_mesh",
-      "queue": "Q3B",
-      "bytes": 16313,
-      "sha256": "7201de70810e3b5c697ac92467b182f101c7fcff8c559d86c2c97dffdba0af6e",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/cnt-01-quadcon_iter-1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q3C",
-      "bytes": 18705,
-      "sha256": "bf4311636c6c3c041cad05c285942816d2a44fdc8965cca16eb10b9017311a0f",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/cnt-02-pallet-box_iter-1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q3C",
-      "bytes": 4197,
-      "sha256": "ad9921dfa0c72f5202092a066782cea38715b1897bb469c584733a019690b25a",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/cnt-03-toolbox-crate_iter-1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q3C",
-      "bytes": 7863,
-      "sha256": "683a46a851e2957f40dea3bb576c2a9354cef7b060829f286b18461f2552b2a8",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/maj-06-vipir-l204_iter-1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q3C",
-      "bytes": 13607,
-      "sha256": "5dc10618ef697dbf922e326050951bb3081a77687ec97bb9c5a4188dbfa3bd23",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/maj-08-mtvr-mk23_iter-1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q3C",
-      "bytes": 32586,
-      "sha256": "0969e6c7aaaf369f348c986fc34a870ce4ed6c65df1a6713c1f5de6f4fc53342",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/sup-01-generator_iter-1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q3C",
-      "bytes": 12002,
-      "sha256": "984ca51b08317547dd08b0b43d87c3b2f806b4742d1c72f3e9e15c4f09ca89c1",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/sup-02-fluid-hazmat_iter-1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q3C",
-      "bytes": 14271,
-      "sha256": "bc7657e9f756fc8f54f022ca8e773304c708e399dba73e7be3ca53807a49960c",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/sup-03-bottle-jack_iter-1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q3C",
-      "bytes": 7344,
-      "sha256": "9e4682266d7efebf150277aa5c6e1226fddc4459fe9cbc36a02a92bb0ee1ba73",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/sup-04-rotary-hammer_iter-1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q3C",
-      "bytes": 5231,
-      "sha256": "0f2b2b1c2d522fc7f9f8567014f61f74871fed2491af1365b8f276e8cff99003",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/sup-05-pull-test-kit_iter-1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q3C",
-      "bytes": 5100,
-      "sha256": "5a69d00346d9a0fcca123402ce6d79f2fc24f395924f98f50cfeb988fc5612c6",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/cnt-01-quadcon_front_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 45943,
-      "sha256": "677491696b3981fa98f5af0723820f61f470cacf6091be2eabc7a9868c6847f2",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/cnt-01-quadcon_side_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 45441,
-      "sha256": "d8dfd87fbd4486562ac7a5e0a2fce4382986d20828a15238211d6a491bb5109d",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/cnt-01-quadcon_top_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 45319,
-      "sha256": "89fe969a3901d7545a6896422feff6ab5b2278d58b847087b6d787ff7f1d62df",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/cnt-02-pallet-box_front_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 10329,
-      "sha256": "0c2f896001b4b0499dbdee7fe2573612162a84930c9896261c0b82242fa649fd",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/cnt-02-pallet-box_side_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 10243,
-      "sha256": "e9825bcb1152542e6d2586efd0ef35f56ec5622032bd0dda36bf3a9af61a9903",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/cnt-02-pallet-box_top_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 10169,
-      "sha256": "4527549b11c8a6e87d88e05915f4746900e3f38a54ed56946084f700be00b146",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/cnt-03-toolbox-crate_front_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 21573,
-      "sha256": "9f4ca4077885059760453619a072b90eaad864ae252a6578a36e235bc3a59a02",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/cnt-03-toolbox-crate_side_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 21299,
-      "sha256": "07e5eaeb1822a0eb3de353f5919fcb9dc774752a50c32143f10f864b7f15ebda",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/cnt-03-toolbox-crate_top_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 21109,
-      "sha256": "21c1aa3c53aba96e7134f03e5ee100233a903bbf41d8bba2fc7c242392cf9276",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/maj-06-vipir-l204_front_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 39357,
-      "sha256": "35f8e1d50d92248bac72c37486d6c847c7dd045c338aaa1428258df22f66885e",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/maj-06-vipir-l204_side_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 39295,
-      "sha256": "709cae231d93ee889c5d0e9e8d1ad79dfd5ffc420d585bf3adcddfdf10002327",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/maj-06-vipir-l204_top_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 39237,
-      "sha256": "34d59a6517254606147c509c943241fa209143cd69b0013358b21cb8ef7ddec1",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/maj-08-mtvr-mk23_front_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 89013,
-      "sha256": "98215b9ece93161190185883f1bd2e34288d27aff41b5f7bbbec3823d79e57d0",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/maj-08-mtvr-mk23_side_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 88315,
-      "sha256": "a02c90711ad8e461b95aa55f34d138d5b49ca35a56dd59ed10be8b3bd577d647",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/maj-08-mtvr-mk23_top_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 87379,
-      "sha256": "14a9a0e58c4c15e167611115eeb277dab1b61d534c432e704f3459a91230c494",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/sup-01-generator_front_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 34231,
-      "sha256": "7df38e4254511409a808fef4e1ace8692eaaad93cea2fde4b815e2095e6fce9e",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/sup-01-generator_side_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 34083,
-      "sha256": "03f9ccf72df6d6a8537c06d48aac6c68ffeeb94777bb438adc6ac04856ac8f6c",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/sup-01-generator_top_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 34037,
-      "sha256": "9a90b8d3d66c4c7a77e3f0044266c1824967decf2cc52c0f1ac8bb15cb804732",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/sup-02-fluid-hazmat_front_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 44331,
-      "sha256": "582cf02c721e6c90fa51e591c0d4c2e10c36a67fbc7e6ef9d1dbb141d4b0ef26",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/sup-02-fluid-hazmat_side_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 44293,
-      "sha256": "d31ea1696720180091abc87f7a7a5b561ab6f0d368aa35e190b31bc1b9b61231",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/sup-02-fluid-hazmat_top_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 43807,
-      "sha256": "0cb838e17029f44ec68edfb8f7bb603d0ce5ce9799a7f6caf505a6e51d9afdfd",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/sup-03-bottle-jack_front_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 23666,
-      "sha256": "c241d6b178e3d8fc2d0387c862e3fe1cadc2a1ba2ed9a8b837864dc5168f32c0",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/sup-03-bottle-jack_side_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 23492,
-      "sha256": "f49bc191ac1b30a26d7b5d4d08afed5745bebf3bfd815664b5e9395b439c114d",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/sup-03-bottle-jack_top_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 23400,
-      "sha256": "af90634345c98e932bd75c1d932211175ea4f5fe2856e1b83b33d23b70b53529",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/sup-04-rotary-hammer_front_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 16517,
-      "sha256": "0c1382bd72236f3bb277f2161be310c0babbf0364aca36d8c6cd5255e9dd3175",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/sup-04-rotary-hammer_side_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 16547,
-      "sha256": "35a99caf3ec11205aca39be844d34f6f28e913e8b9c8d73094f6c1dd0483cd2a",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/sup-04-rotary-hammer_top_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 16589,
-      "sha256": "7a792ddbab86932c4edd3c09a42d5272c3c106f206afb699b347f7ebba1f9127",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/sup-05-pull-test-kit_front_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 15562,
-      "sha256": "9a03f7ac8ee4af79c9d9e61f1130101801d85fac055326371b522784a47aaaca",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/sup-05-pull-test-kit_side_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 15512,
-      "sha256": "c6083a26d12ec04b375d598e4da9b79ae3f7d924c4f7c8c9ce91832c9bda0669",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q3c/sup-05-pull-test-kit_top_iter-1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q3C",
-      "bytes": 15796,
-      "sha256": "f539f07b88b0a7852ca19decfb9540a731f6cf07453f690987bb973cad5be15a",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-01-v1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 2258,
-      "sha256": "9b6a352c7bd0db974d8b50ede052615b2e5742877946411109589afaf0a72d76",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-01-v2.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 2810,
-      "sha256": "4341b0b3fb22d017979a2f2bc656175e442e1af5056ccea3cd8f85c287e0b778",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-01-v3.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 3791,
-      "sha256": "8cb4ae20195ab4e011c3234965fce3d5b7e7d2b22ef83904218a21117ba86172",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-01-v4.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 4058,
-      "sha256": "a0f9830c51842a20f4c8b007befa677814b08150263273e7cff9c14bb73e8bfd",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-01-v5.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 2817,
-      "sha256": "2602ad58ec5aded4b68da06351e8c809c5ab9e67264740f16deec37378ecdff2",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-02-v1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 2802,
-      "sha256": "727616fa01ce2b52fcd82428a1e8b6a0166872622d3622e19554417d6f444a1d",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-02-v2.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 2802,
-      "sha256": "292421d7fe61c27e71fb01cadb8b39cda85a1d95286b5f6e9488657edfc2ab70",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-02-v3.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 2802,
-      "sha256": "6a39d85e5db34c2f226bd19946175deef5fad9e28416c43d5f2159cc73d48a17",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-02-v4.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 810,
-      "sha256": "d469326d499fb57ac330389bbf0518e515d27f3315af82b3051b78f6fffcaf88",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-02-v5.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 484,
-      "sha256": "dab412d891b6e3dd402de5e83286125f7b1b1429a0c0e4af022459d98f94606e",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-03-v1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 3818,
-      "sha256": "d832b46d141d04aee1014f7cc74671265bda6d53528aa5eab95947c88f21f7b2",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-03-v2.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 483,
-      "sha256": "2be87ba7da48697938ea149e7292b2ac9e66ae0f587f93da21d64364bbfa84ea",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-03-v3.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 1644,
-      "sha256": "5448caf29f20ea826e6d14de10e1d6ce0c8aec357f7ba1d78acbd9dfbb2723c1",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-04-v1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 1921,
-      "sha256": "a123f99991305bfcd67b5741d53165c824dec9f2f44ffed2c5e71c1a44a416f0",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-04-v2.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 1901,
-      "sha256": "30210614098dc61e53d4e6b9572e4890b4077b0e85612ba959086d3bd20ae6bd",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-04-v3.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 1921,
-      "sha256": "2381afb9dbc9a4fdc42e24256ea45dc30ebcc45a04725bdd7eba842efe6b52fb",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-04-v4.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 1922,
-      "sha256": "491d5846619a6bdf080fca66d5a095798fb93d3bcc15903dcf0d1ff7fedde230",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-05-v1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 2644,
-      "sha256": "688a3e246193e800527fe254aaef6bb5ec5687984ed78e05a5852af0f2158e97",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-05-v2.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 2644,
-      "sha256": "843ca3c097ba6bdcb23da2124b7db484db9a1e4fa0b588c83a73392718dbf5c4",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-05-v3.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 2644,
-      "sha256": "58484d31398d7b02826c5e744fba6e253e8785d2773af4507bc81a3e4dd87b68",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-06-v1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 2296,
-      "sha256": "efd3cb99fd3acc90da78492693256e661569a41af6de13f67fae4c0ddcd66f91",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-06-v2.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 2296,
-      "sha256": "5897cdfff4c890090f4b549e8d4a3c97b1e4a23923acdf58c58894cbf857967a",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-06-v3.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 1259,
-      "sha256": "efdc6f2656141ad4e387eb0692a7fba71715707ffca69ee44983fc88664f9f0a",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-06-v4.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 2297,
-      "sha256": "7933b1118f43c20e50ec5004c2e345a8bcc8b75f4d835f1b942d86606db64774",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-07-v1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 815,
-      "sha256": "95c9b637431c3d8fea3fae2ec34d210642d552ce7f4edbd0b51dde3b0150183c",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-07-v2.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 815,
-      "sha256": "16e7dc440bd33e4c8e2490b6ba6632ed196b270305004c1173dcc3e3bcbe933f",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-07-v3.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 810,
-      "sha256": "4e1f11516a645ec1369973dbbca0c8c37650c08519bed2e111ae0926e11a5c32",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-08-v1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 2110,
-      "sha256": "d7b69a14965d6202db10596c08f6c7749faaaaedd04097c87fdd68bf96516ac7",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-08-v2.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 811,
-      "sha256": "1dc8cde24e29e92e61752137e9dd025d4f8966162d959b725d2ed1f8ddbb8302",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-08-v3.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 1685,
-      "sha256": "f7e6904dad6159b679a544df3fa28b88e86f6303e325ffbd56c4961fef280fee",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-09-v1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 1470,
-      "sha256": "f146600df8204eb926c618464552c84f2eef9db605946725900b9bd236ee4a1c",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-09-v2.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 811,
-      "sha256": "8f4b9a0d5ec4fdaf8cd0830e96b4c36f1bb9944581fae3aefea82dc89123bb71",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-09-v3.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 2277,
-      "sha256": "17dbc63217c76e5c9a6a8d1351db800cf0dee2c988e48d0dd91c5c086d6567e9",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-10-v1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 1679,
-      "sha256": "f956c4325b676ffb17f303590ed0c6497c1c116f7a55f32071c896777bf37128",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-10-v2.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 809,
-      "sha256": "3a509c8f569b3a8ab6ff6bf8c7e72bc95dfa4af470c23fcef877d8a8e2b485f8",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-10-v3.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 483,
-      "sha256": "8bda6a8493f6ae63c560323a1820804afff5cbe3b63553e18cd34a9881858ac4",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-11-v1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 2284,
-      "sha256": "56597ddb4ab1f00f9c8eebf1ccb4d48f3f8bd7a0dd4ced23b53c3ae7f0c00627",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-11-v2.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 2824,
-      "sha256": "e1da33e02de0d766ada0b6b8887cd16c4f042a2428961cdc587560e2c023f3e8",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-11-v3.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 484,
-      "sha256": "2b95319a05c9d6e31e3d2f02c9007a7c26a1b287df64be06f7604e9a19d03ab1",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-13-v1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 806,
-      "sha256": "21dda7d67468af98f39223542c048711625011ec1926c84f654c4c1d5b3564ce",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-13-v2.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 484,
-      "sha256": "0883fb9a3e1de9c19c1ab617fc327557631fd3931d06dc30b41f5fb159599a10",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-13-v3.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 484,
-      "sha256": "58d1fbebf96297149718bfd28569cbfb909a4f30c3ee0d62bde377b17a11b0da",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-14-v1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 1494,
-      "sha256": "68ee8311974b5be643e6ad9df144645191545322f2656d264cce072898f39268",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-14-v2.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 484,
-      "sha256": "22b9c4df1922cb7878218f7088b5dc56484cfbc6e335228d55bfe959ef0b8757",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-15-v1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 2216,
-      "sha256": "b35faa12cc1f26838d4c4b37d160e1a21c46ab3bac6593a6ed8fbd33c175284f",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-15-v2.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 484,
-      "sha256": "eae42f1e8a7abb7e5db771d84100c73bbff8266d4c49613e68c4538b82bb6f1a",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-16-v1.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 2469,
-      "sha256": "c864297d32c63c2586aca3ae792ee883b0589314aeef607ca5a26e512353c7aa",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-16-v2.obj",
-      "kind": "obj_mesh",
-      "queue": "Q4",
-      "bytes": 484,
-      "sha256": "719e6dff6697a92ca0776fb325918b4c8329eeed3009eebd63099359391dd253",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-01-v1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 3917,
-      "sha256": "5575841bfa6864d0e357c912fc5fe9853f5ecea5f9f26adf63392087ee2a1516",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-01-v2.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 3985,
-      "sha256": "3ee483836c89fd73ed072d16b38578c416c07f0a148b445728951cece4d26685",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-01-v3.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 3556,
-      "sha256": "916d6dbd0d72f89686ac2510484dc909e2e6890197e6b84f37e147bc20d3eb45",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-01-v4.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 3943,
-      "sha256": "b1354e9b2cd5121121157bdb955927cfb6a9c79ca2ac6c3de5a70890f563c2a7",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-01-v5.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 3489,
-      "sha256": "7f4a179cd3fd1300117fee8f9cae6f4f2b6054a66ed8461cd49d9e25ad545871",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-02-v1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 3108,
-      "sha256": "a60628d4a9db3a66f5859ec600db46c1bedfedeae910d8c545b6846f7a9cc339",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-02-v2.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 3108,
-      "sha256": "a5e0c5701bc1a9ceba5a9bff836af151bcdfbb74bac6ec169ece7cfd6ee2e865",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-02-v3.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 3077,
-      "sha256": "ef782d42c0591f440284522da976dfaa0a532df4cc02ca25eb6f1c7c9b7a4faa",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-02-v4.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2806,
-      "sha256": "72dd9ea4a16d173d2ff79a3d72c1109741ef61d04ee6d072d939ea9384506ccd",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-02-v5.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2685,
-      "sha256": "51d89c86343cf820ee71b52ff6135b6fc5e4d17d39b39a045057a265a39a0eac",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-03-v1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 3857,
-      "sha256": "8c4f3c3e604f2a704891392f2f0652330c1c23ba3850af2f01984ccaffeeffab",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-03-v2.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 3377,
-      "sha256": "5d5c316635d2037e8395417326916026632d7953cee197b4dd212b446b7858bb",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-03-v3.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 3301,
-      "sha256": "f49dd837cc33e06ca22c6f7c237d1ad7da364aa357214e78e48d4c57779ef44d",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-04-v1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 3011,
-      "sha256": "b4c9a0353e4c2e85fd77fa7743e038bd1542d7dee9208a98dea4155fdf5c7d9e",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-04-v2.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2992,
-      "sha256": "5c1aa825058f785b6c7f23176f879a6c610623955890f0febf4cd1f15245c69d",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-04-v3.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 3020,
-      "sha256": "20ee556c081aca7120fd0c65a31ba59b4b26e1f2fd61b1a6297f9f7f98146e74",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-04-v4.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 3034,
-      "sha256": "0a16f5553c32af3fcf303cbc9f2f209140d5dfb12e2caa8f48340f1618342473",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-05-v1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 3157,
-      "sha256": "a3156f5ba50c80311108de9abe5673875a68d19a21d89cde2b66b32bfd41c9b5",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-05-v2.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 3164,
-      "sha256": "deb5f58152f8ee782413ca616f6a6112d2c4c2244a7e0b83f100f4e7cac4ef1e",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-05-v3.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 3158,
-      "sha256": "6baab99ea19a6e16709ee364538be39db1efc4b82a8fdc10b9af86d4e14aed16",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-06-v1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2704,
-      "sha256": "6d69f3050fe6a12547eca52e58e0c72905b479fa81139b70937881338358ccf6",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-06-v2.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2590,
-      "sha256": "81afae4642a04e04d958c65fb65d7744b228c7e5a27eb6287b91d0eb1b4afb8d",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-06-v3.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2707,
-      "sha256": "7261cd45fd92e92e802d6026e0bfefbb30210d8c1770c12bc0420e20a7dcdb9e",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-06-v4.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2714,
-      "sha256": "b829c1c94d9d8153a9f24dfc82552fa9b6f53110f21375946c2a41d2811a2a10",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-07-v1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2636,
-      "sha256": "e2d83eb336bdad3773b5c8b400fb72851b7c6f20732b70ba2abe364e6e8813bc",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-07-v2.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2686,
-      "sha256": "ac617c2e55c00ae97f91773af3bd6cd94a3a1d791bf473bd3ca240fd68fc0dbe",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-07-v3.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2698,
-      "sha256": "57ec208570a60e7e1425169b91fccd0fafd9c329be7bd7b3be2c1128a5e30686",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-08-v1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2805,
-      "sha256": "44070a8816f9b2040ade77a7e4f2949ec8a36a94bff747a729889349143984f9",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-08-v2.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2702,
-      "sha256": "8c1c5ceb327809500ceb36d249684ea651a3bbb4bee6978ca26bc9322bd74112",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-08-v3.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2671,
-      "sha256": "6f0b4ab14459779f5c833eae537417fa3958d220aff6d062ca3da3562bbbb768",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-09-v1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2794,
-      "sha256": "4776e6ab0f55ce4fafbc1ca4e602f317e665951d27820151087e4bfa99b3f45b",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-09-v2.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2728,
-      "sha256": "ebec7b5c33c2a425a7b0a7dbb732b7b0e1a6882e923e5c1bc703bf4241bbfae3",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-09-v3.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2711,
-      "sha256": "97c5acb626f65cbcc4218f731188d2cf5d705858b0afc67c82463494572e9d80",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-10-v1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2914,
-      "sha256": "8a77fcdaa35705bd2f936c9e0654e055734aef538bded1819e3f77c44843eec8",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-10-v2.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2872,
-      "sha256": "8e427ff220dd19be7affe49ec71dcec427b8c9ec381bbacc721a9752fd7f482a",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-10-v3.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2886,
-      "sha256": "0e6840dfd7232a5fd5c2177e3fb50fd0720abe62335dde0f356918e9d43a8a71",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-11-v1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2710,
-      "sha256": "12148b62ffb10a72ec4cefa1362a77e98369ffc35c7ff27cc5269267b3773277",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-11-v2.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2704,
-      "sha256": "c8c9306008a982d920f565767aec6cb1375a123ff30be696bba74dfc2332294c",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-11-v3.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2575,
-      "sha256": "844b0bab2ac904db1fd9ac671a0284abb0b525fa21d63c24ac6822b59295241e",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-12-sym.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 3035,
-      "sha256": "38084087e52187585ffb054123867836f0bfde31c8c9ecec1b0a820b55b69180",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-13-v1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2903,
-      "sha256": "cb2dce81cd6d905198f8f48d39e8a6ed9c09538a966c83786515d89083421d72",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-13-v2.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2883,
-      "sha256": "372e12aa71da6fb27620c13244e9445254fba690a0bb2e429207bb9f593b1d75",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-13-v3.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2917,
-      "sha256": "374761b5f9a649f365f2fbcbff17a176e372b6b6b2074630e8dc3ebe97ca9f71",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-14-v1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2920,
-      "sha256": "c93c8d164c275a73adbb166c86e3ef55cac4b01d9ac34b04b62ce3d4ffa18c96",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-14-v2.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2831,
-      "sha256": "40c2d6f275ef19849d65e428f7b05c025e6fb4b61904216da7e73b0b9cb7fbfd",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-15-v1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2986,
-      "sha256": "c8caad09963d0b27f047f6dffbcf8583ae881351db2859c2d2dcf80fff480a63",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-15-v2.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2570,
-      "sha256": "fc92f3a8fa985f3e9bf5e7bcb33bc764d49f38d2f2aadcd10831079a924fac5c",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-16-v1.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2673,
-      "sha256": "7778a6eb18adbcc21e967d7883aac60a4cc9366f8246e01e113146079c0bd7e4",
-      "dimensional_claim": false
-    },
-    {
-      "path": "q4/PAR-16-v2.svg",
-      "kind": "ortho_svg",
-      "queue": "Q4",
-      "bytes": 2632,
-      "sha256": "bcfa7cbb6df4917a44391c69e0f584e8ef9f30ee786de3ccd512438fdcecf1a9",
-      "dimensional_claim": false
-    }
-  ]
+ "schema": "eaf-media-mappings-v1.8",
+ "packaging_mode": "static_file_url_plus_client_zip_loader",
+ "requires_local_server": false,
+ "zero_runtime_cdn": true,
+ "par12_obj_count": 0,
+ "lod_0_3_fastener_ban_enforced": true,
+ "privacy_excluded_filenames": [
+  "EXCLUDED_PHOTO_18 (held)",
+  "EXCLUDED_PHOTO_33 (held)",
+  "EXCLUDED_PHOTO_36 (held)"
+ ],
+ "entries": [
+  {
+   "path": "packs/embedded-meshes-v2.1.json",
+   "kind": "quantized_mesh_pack",
+   "model_count": 29,
+   "bytes": 418278,
+   "sha256": "5d51446cebaf7b83a308b0d56f70d9d87cfd9d2547c0ce87bf41b650bfd590b4",
+   "dimensional_claim": false
+  },
+  {
+   "path": "obj/Q1/m31_outer_shell_iter-25.obj",
+   "kind": "obj_mesh",
+   "queue": "Q1",
+   "bytes": 184732,
+   "sha256": "62eaea07f93f77a901ea9e676eff4689e57ebfc6dd7888ae7099396799fa9c69",
+   "dimensional_claim": false
+  },
+  {
+   "path": "obj/Q3A/hmmwv_m998_iter-3.obj",
+   "kind": "obj_mesh",
+   "queue": "Q3A",
+   "bytes": 53796,
+   "sha256": "5529b3c9aa3d2591b44ca8690bff2d539fda8e591fd521be397ca56cf11805a5",
+   "dimensional_claim": false
+  },
+  {
+   "path": "obj/Q3B/geoprobe_outer_shell_iter-2.obj",
+   "kind": "obj_mesh",
+   "queue": "Q3B",
+   "bytes": 64770,
+   "sha256": "1aad83033be02dbe728da69fb7f189a75f29bdeb8b7806a79587fb0dc54be5c7",
+   "dimensional_claim": false
+  },
+  {
+   "path": "obj/Q3B/dcp_f83_iter-2.obj",
+   "kind": "obj_mesh",
+   "queue": "Q3B",
+   "bytes": 16313,
+   "sha256": "7201de70810e3b5c697ac92467b182f101c7fcff8c559d86c2c97dffdba0af6e",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/cnt-01-quadcon_iter-1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q3C",
+   "bytes": 18705,
+   "sha256": "bf4311636c6c3c041cad05c285942816d2a44fdc8965cca16eb10b9017311a0f",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/cnt-02-pallet-box_iter-1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q3C",
+   "bytes": 4197,
+   "sha256": "ad9921dfa0c72f5202092a066782cea38715b1897bb469c584733a019690b25a",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/cnt-03-toolbox-crate_iter-1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q3C",
+   "bytes": 7863,
+   "sha256": "683a46a851e2957f40dea3bb576c2a9354cef7b060829f286b18461f2552b2a8",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/maj-06-vipir-l204_iter-1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q3C",
+   "bytes": 13607,
+   "sha256": "5dc10618ef697dbf922e326050951bb3081a77687ec97bb9c5a4188dbfa3bd23",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/maj-08-mtvr-mk23_iter-1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q3C",
+   "bytes": 32586,
+   "sha256": "0969e6c7aaaf369f348c986fc34a870ce4ed6c65df1a6713c1f5de6f4fc53342",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/sup-01-generator_iter-1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q3C",
+   "bytes": 12002,
+   "sha256": "984ca51b08317547dd08b0b43d87c3b2f806b4742d1c72f3e9e15c4f09ca89c1",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/sup-02-fluid-hazmat_iter-1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q3C",
+   "bytes": 14271,
+   "sha256": "bc7657e9f756fc8f54f022ca8e773304c708e399dba73e7be3ca53807a49960c",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/sup-03-bottle-jack_iter-1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q3C",
+   "bytes": 7344,
+   "sha256": "9e4682266d7efebf150277aa5c6e1226fddc4459fe9cbc36a02a92bb0ee1ba73",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/sup-04-rotary-hammer_iter-1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q3C",
+   "bytes": 5231,
+   "sha256": "0f2b2b1c2d522fc7f9f8567014f61f74871fed2491af1365b8f276e8cff99003",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/sup-05-pull-test-kit_iter-1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q3C",
+   "bytes": 5100,
+   "sha256": "5a69d00346d9a0fcca123402ce6d79f2fc24f395924f98f50cfeb988fc5612c6",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/cnt-01-quadcon_front_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 45943,
+   "sha256": "677491696b3981fa98f5af0723820f61f470cacf6091be2eabc7a9868c6847f2",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/cnt-01-quadcon_side_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 45441,
+   "sha256": "d8dfd87fbd4486562ac7a5e0a2fce4382986d20828a15238211d6a491bb5109d",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/cnt-01-quadcon_top_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 45319,
+   "sha256": "89fe969a3901d7545a6896422feff6ab5b2278d58b847087b6d787ff7f1d62df",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/cnt-02-pallet-box_front_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 10329,
+   "sha256": "0c2f896001b4b0499dbdee7fe2573612162a84930c9896261c0b82242fa649fd",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/cnt-02-pallet-box_side_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 10243,
+   "sha256": "e9825bcb1152542e6d2586efd0ef35f56ec5622032bd0dda36bf3a9af61a9903",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/cnt-02-pallet-box_top_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 10169,
+   "sha256": "4527549b11c8a6e87d88e05915f4746900e3f38a54ed56946084f700be00b146",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/cnt-03-toolbox-crate_front_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 21577,
+   "sha256": "5977af0de68340521a14778287762ee2a556981b0f27fdd74b69a85903d52091",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/cnt-03-toolbox-crate_side_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 21303,
+   "sha256": "5dda0bcfc830d9cfa2ea4ecfeed1240860da310290180dcb2213087b119a9690",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/cnt-03-toolbox-crate_top_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 21113,
+   "sha256": "962b97d4c6d22d0dc0d7301054c16375fd9980c1bb02f57a019b38d6fc913774",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/maj-06-vipir-l204_front_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 39357,
+   "sha256": "35f8e1d50d92248bac72c37486d6c847c7dd045c338aaa1428258df22f66885e",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/maj-06-vipir-l204_side_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 39295,
+   "sha256": "709cae231d93ee889c5d0e9e8d1ad79dfd5ffc420d585bf3adcddfdf10002327",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/maj-06-vipir-l204_top_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 39237,
+   "sha256": "34d59a6517254606147c509c943241fa209143cd69b0013358b21cb8ef7ddec1",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/maj-08-mtvr-mk23_front_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 89013,
+   "sha256": "98215b9ece93161190185883f1bd2e34288d27aff41b5f7bbbec3823d79e57d0",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/maj-08-mtvr-mk23_side_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 88315,
+   "sha256": "a02c90711ad8e461b95aa55f34d138d5b49ca35a56dd59ed10be8b3bd577d647",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/maj-08-mtvr-mk23_top_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 87379,
+   "sha256": "14a9a0e58c4c15e167611115eeb277dab1b61d534c432e704f3459a91230c494",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/sup-01-generator_front_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 34231,
+   "sha256": "7df38e4254511409a808fef4e1ace8692eaaad93cea2fde4b815e2095e6fce9e",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/sup-01-generator_side_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 34083,
+   "sha256": "03f9ccf72df6d6a8537c06d48aac6c68ffeeb94777bb438adc6ac04856ac8f6c",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/sup-01-generator_top_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 34037,
+   "sha256": "9a90b8d3d66c4c7a77e3f0044266c1824967decf2cc52c0f1ac8bb15cb804732",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/sup-02-fluid-hazmat_front_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 44335,
+   "sha256": "da112233d10c31273eeab82712d1abe6e2e08d7c0fac0bc67c6773c2082f31ff",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/sup-02-fluid-hazmat_side_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 44297,
+   "sha256": "516c7599e88598d3578018da248cb6cd7d3c2e492769c3832b789ce14416511a",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/sup-02-fluid-hazmat_top_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 43811,
+   "sha256": "f0a92c64802add3834fb5f98c3df628afd18b7a4cd2775af58bd939934fc87eb",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/sup-03-bottle-jack_front_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 23666,
+   "sha256": "c241d6b178e3d8fc2d0387c862e3fe1cadc2a1ba2ed9a8b837864dc5168f32c0",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/sup-03-bottle-jack_side_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 23492,
+   "sha256": "f49bc191ac1b30a26d7b5d4d08afed5745bebf3bfd815664b5e9395b439c114d",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/sup-03-bottle-jack_top_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 23400,
+   "sha256": "af90634345c98e932bd75c1d932211175ea4f5fe2856e1b83b33d23b70b53529",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/sup-04-rotary-hammer_front_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 16517,
+   "sha256": "0c1382bd72236f3bb277f2161be310c0babbf0364aca36d8c6cd5255e9dd3175",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/sup-04-rotary-hammer_side_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 16547,
+   "sha256": "35a99caf3ec11205aca39be844d34f6f28e913e8b9c8d73094f6c1dd0483cd2a",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/sup-04-rotary-hammer_top_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 16589,
+   "sha256": "7a792ddbab86932c4edd3c09a42d5272c3c106f206afb699b347f7ebba1f9127",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/sup-05-pull-test-kit_front_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 15566,
+   "sha256": "cc3e9e2aed371deabca6dc4c41954d6805bd6cad7d614ec579b3474294d06021",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/sup-05-pull-test-kit_side_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 15516,
+   "sha256": "cac6e26318021dcd92c3ab46e08ae03f96084d955d0dd56b360cb84f168e6efa",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q3c/sup-05-pull-test-kit_top_iter-1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q3C",
+   "bytes": 15800,
+   "sha256": "ac54d125df7e61e01bfb9f4437d10226af38b4553e248b2b8453411d152e5d16",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-01-v1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 2258,
+   "sha256": "9b6a352c7bd0db974d8b50ede052615b2e5742877946411109589afaf0a72d76",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-01-v2.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 2810,
+   "sha256": "4341b0b3fb22d017979a2f2bc656175e442e1af5056ccea3cd8f85c287e0b778",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-01-v3.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 3791,
+   "sha256": "8cb4ae20195ab4e011c3234965fce3d5b7e7d2b22ef83904218a21117ba86172",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-01-v4.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 4058,
+   "sha256": "a0f9830c51842a20f4c8b007befa677814b08150263273e7cff9c14bb73e8bfd",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-01-v5.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 2817,
+   "sha256": "2602ad58ec5aded4b68da06351e8c809c5ab9e67264740f16deec37378ecdff2",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-02-v1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 2802,
+   "sha256": "727616fa01ce2b52fcd82428a1e8b6a0166872622d3622e19554417d6f444a1d",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-02-v2.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 2802,
+   "sha256": "292421d7fe61c27e71fb01cadb8b39cda85a1d95286b5f6e9488657edfc2ab70",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-02-v3.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 2802,
+   "sha256": "6a39d85e5db34c2f226bd19946175deef5fad9e28416c43d5f2159cc73d48a17",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-02-v4.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 810,
+   "sha256": "d469326d499fb57ac330389bbf0518e515d27f3315af82b3051b78f6fffcaf88",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-02-v5.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 484,
+   "sha256": "dab412d891b6e3dd402de5e83286125f7b1b1429a0c0e4af022459d98f94606e",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-03-v1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 3818,
+   "sha256": "d832b46d141d04aee1014f7cc74671265bda6d53528aa5eab95947c88f21f7b2",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-03-v2.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 483,
+   "sha256": "2be87ba7da48697938ea149e7292b2ac9e66ae0f587f93da21d64364bbfa84ea",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-03-v3.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 1644,
+   "sha256": "5448caf29f20ea826e6d14de10e1d6ce0c8aec357f7ba1d78acbd9dfbb2723c1",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-04-v1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 1921,
+   "sha256": "a123f99991305bfcd67b5741d53165c824dec9f2f44ffed2c5e71c1a44a416f0",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-04-v2.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 1901,
+   "sha256": "30210614098dc61e53d4e6b9572e4890b4077b0e85612ba959086d3bd20ae6bd",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-04-v3.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 1921,
+   "sha256": "2381afb9dbc9a4fdc42e24256ea45dc30ebcc45a04725bdd7eba842efe6b52fb",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-04-v4.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 1922,
+   "sha256": "491d5846619a6bdf080fca66d5a095798fb93d3bcc15903dcf0d1ff7fedde230",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-05-v1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 2644,
+   "sha256": "688a3e246193e800527fe254aaef6bb5ec5687984ed78e05a5852af0f2158e97",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-05-v2.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 2644,
+   "sha256": "843ca3c097ba6bdcb23da2124b7db484db9a1e4fa0b588c83a73392718dbf5c4",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-05-v3.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 2644,
+   "sha256": "58484d31398d7b02826c5e744fba6e253e8785d2773af4507bc81a3e4dd87b68",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-06-v1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 2296,
+   "sha256": "efd3cb99fd3acc90da78492693256e661569a41af6de13f67fae4c0ddcd66f91",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-06-v2.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 2296,
+   "sha256": "5897cdfff4c890090f4b549e8d4a3c97b1e4a23923acdf58c58894cbf857967a",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-06-v3.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 1259,
+   "sha256": "efdc6f2656141ad4e387eb0692a7fba71715707ffca69ee44983fc88664f9f0a",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-06-v4.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 2297,
+   "sha256": "7933b1118f43c20e50ec5004c2e345a8bcc8b75f4d835f1b942d86606db64774",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-07-v1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 815,
+   "sha256": "95c9b637431c3d8fea3fae2ec34d210642d552ce7f4edbd0b51dde3b0150183c",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-07-v2.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 815,
+   "sha256": "16e7dc440bd33e4c8e2490b6ba6632ed196b270305004c1173dcc3e3bcbe933f",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-07-v3.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 810,
+   "sha256": "4e1f11516a645ec1369973dbbca0c8c37650c08519bed2e111ae0926e11a5c32",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-08-v1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 2110,
+   "sha256": "d7b69a14965d6202db10596c08f6c7749faaaaedd04097c87fdd68bf96516ac7",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-08-v2.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 811,
+   "sha256": "1dc8cde24e29e92e61752137e9dd025d4f8966162d959b725d2ed1f8ddbb8302",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-08-v3.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 1685,
+   "sha256": "f7e6904dad6159b679a544df3fa28b88e86f6303e325ffbd56c4961fef280fee",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-09-v1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 1470,
+   "sha256": "f146600df8204eb926c618464552c84f2eef9db605946725900b9bd236ee4a1c",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-09-v2.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 811,
+   "sha256": "8f4b9a0d5ec4fdaf8cd0830e96b4c36f1bb9944581fae3aefea82dc89123bb71",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-09-v3.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 2277,
+   "sha256": "17dbc63217c76e5c9a6a8d1351db800cf0dee2c988e48d0dd91c5c086d6567e9",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-10-v1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 1679,
+   "sha256": "f956c4325b676ffb17f303590ed0c6497c1c116f7a55f32071c896777bf37128",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-10-v2.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 809,
+   "sha256": "3a509c8f569b3a8ab6ff6bf8c7e72bc95dfa4af470c23fcef877d8a8e2b485f8",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-10-v3.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 483,
+   "sha256": "8bda6a8493f6ae63c560323a1820804afff5cbe3b63553e18cd34a9881858ac4",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-11-v1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 2284,
+   "sha256": "56597ddb4ab1f00f9c8eebf1ccb4d48f3f8bd7a0dd4ced23b53c3ae7f0c00627",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-11-v2.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 2824,
+   "sha256": "e1da33e02de0d766ada0b6b8887cd16c4f042a2428961cdc587560e2c023f3e8",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-11-v3.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 484,
+   "sha256": "2b95319a05c9d6e31e3d2f02c9007a7c26a1b287df64be06f7604e9a19d03ab1",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-13-v1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 806,
+   "sha256": "21dda7d67468af98f39223542c048711625011ec1926c84f654c4c1d5b3564ce",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-13-v2.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 484,
+   "sha256": "0883fb9a3e1de9c19c1ab617fc327557631fd3931d06dc30b41f5fb159599a10",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-13-v3.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 484,
+   "sha256": "58d1fbebf96297149718bfd28569cbfb909a4f30c3ee0d62bde377b17a11b0da",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-14-v1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 1494,
+   "sha256": "68ee8311974b5be643e6ad9df144645191545322f2656d264cce072898f39268",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-14-v2.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 484,
+   "sha256": "22b9c4df1922cb7878218f7088b5dc56484cfbc6e335228d55bfe959ef0b8757",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-15-v1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 2216,
+   "sha256": "b35faa12cc1f26838d4c4b37d160e1a21c46ab3bac6593a6ed8fbd33c175284f",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-15-v2.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 484,
+   "sha256": "eae42f1e8a7abb7e5db771d84100c73bbff8266d4c49613e68c4538b82bb6f1a",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-16-v1.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 2469,
+   "sha256": "c864297d32c63c2586aca3ae792ee883b0589314aeef607ca5a26e512353c7aa",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-16-v2.obj",
+   "kind": "obj_mesh",
+   "queue": "Q4",
+   "bytes": 484,
+   "sha256": "719e6dff6697a92ca0776fb325918b4c8329eeed3009eebd63099359391dd253",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-01-v1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 3917,
+   "sha256": "5575841bfa6864d0e357c912fc5fe9853f5ecea5f9f26adf63392087ee2a1516",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-01-v2.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 3985,
+   "sha256": "3ee483836c89fd73ed072d16b38578c416c07f0a148b445728951cece4d26685",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-01-v3.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 3556,
+   "sha256": "916d6dbd0d72f89686ac2510484dc909e2e6890197e6b84f37e147bc20d3eb45",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-01-v4.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 3939,
+   "sha256": "3ba7f96a0742e19d1fa64da6eaa43c1fbdfbe1a96c035757fcd79e7dcfa2a974",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-01-v5.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 3485,
+   "sha256": "a2f32f7a7d398130da8e1be0f7bf5cb7d223bc51499bc28141882538f365bbc0",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-02-v1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 3108,
+   "sha256": "a60628d4a9db3a66f5859ec600db46c1bedfedeae910d8c545b6846f7a9cc339",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-02-v2.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 3108,
+   "sha256": "a5e0c5701bc1a9ceba5a9bff836af151bcdfbb74bac6ec169ece7cfd6ee2e865",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-02-v3.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 3077,
+   "sha256": "ef782d42c0591f440284522da976dfaa0a532df4cc02ca25eb6f1c7c9b7a4faa",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-02-v4.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2806,
+   "sha256": "72dd9ea4a16d173d2ff79a3d72c1109741ef61d04ee6d072d939ea9384506ccd",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-02-v5.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2685,
+   "sha256": "51d89c86343cf820ee71b52ff6135b6fc5e4d17d39b39a045057a265a39a0eac",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-03-v1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 3857,
+   "sha256": "8c4f3c3e604f2a704891392f2f0652330c1c23ba3850af2f01984ccaffeeffab",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-03-v2.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 3377,
+   "sha256": "5d5c316635d2037e8395417326916026632d7953cee197b4dd212b446b7858bb",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-03-v3.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 3301,
+   "sha256": "f49dd837cc33e06ca22c6f7c237d1ad7da364aa357214e78e48d4c57779ef44d",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-04-v1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 3011,
+   "sha256": "b4c9a0353e4c2e85fd77fa7743e038bd1542d7dee9208a98dea4155fdf5c7d9e",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-04-v2.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2992,
+   "sha256": "5c1aa825058f785b6c7f23176f879a6c610623955890f0febf4cd1f15245c69d",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-04-v3.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 3020,
+   "sha256": "20ee556c081aca7120fd0c65a31ba59b4b26e1f2fd61b1a6297f9f7f98146e74",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-04-v4.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 3034,
+   "sha256": "0a16f5553c32af3fcf303cbc9f2f209140d5dfb12e2caa8f48340f1618342473",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-05-v1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 3157,
+   "sha256": "a3156f5ba50c80311108de9abe5673875a68d19a21d89cde2b66b32bfd41c9b5",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-05-v2.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 3164,
+   "sha256": "deb5f58152f8ee782413ca616f6a6112d2c4c2244a7e0b83f100f4e7cac4ef1e",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-05-v3.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 3158,
+   "sha256": "6baab99ea19a6e16709ee364538be39db1efc4b82a8fdc10b9af86d4e14aed16",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-06-v1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2704,
+   "sha256": "6d69f3050fe6a12547eca52e58e0c72905b479fa81139b70937881338358ccf6",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-06-v2.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2590,
+   "sha256": "81afae4642a04e04d958c65fb65d7744b228c7e5a27eb6287b91d0eb1b4afb8d",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-06-v3.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2707,
+   "sha256": "7261cd45fd92e92e802d6026e0bfefbb30210d8c1770c12bc0420e20a7dcdb9e",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-06-v4.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2714,
+   "sha256": "b829c1c94d9d8153a9f24dfc82552fa9b6f53110f21375946c2a41d2811a2a10",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-07-v1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2636,
+   "sha256": "e2d83eb336bdad3773b5c8b400fb72851b7c6f20732b70ba2abe364e6e8813bc",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-07-v2.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2686,
+   "sha256": "ac617c2e55c00ae97f91773af3bd6cd94a3a1d791bf473bd3ca240fd68fc0dbe",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-07-v3.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2698,
+   "sha256": "57ec208570a60e7e1425169b91fccd0fafd9c329be7bd7b3be2c1128a5e30686",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-08-v1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2805,
+   "sha256": "44070a8816f9b2040ade77a7e4f2949ec8a36a94bff747a729889349143984f9",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-08-v2.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2702,
+   "sha256": "8c1c5ceb327809500ceb36d249684ea651a3bbb4bee6978ca26bc9322bd74112",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-08-v3.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2671,
+   "sha256": "6f0b4ab14459779f5c833eae537417fa3958d220aff6d062ca3da3562bbbb768",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-09-v1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2794,
+   "sha256": "4776e6ab0f55ce4fafbc1ca4e602f317e665951d27820151087e4bfa99b3f45b",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-09-v2.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2728,
+   "sha256": "ebec7b5c33c2a425a7b0a7dbb732b7b0e1a6882e923e5c1bc703bf4241bbfae3",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-09-v3.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2711,
+   "sha256": "97c5acb626f65cbcc4218f731188d2cf5d705858b0afc67c82463494572e9d80",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-10-v1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2914,
+   "sha256": "8a77fcdaa35705bd2f936c9e0654e055734aef538bded1819e3f77c44843eec8",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-10-v2.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2872,
+   "sha256": "8e427ff220dd19be7affe49ec71dcec427b8c9ec381bbacc721a9752fd7f482a",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-10-v3.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2886,
+   "sha256": "0e6840dfd7232a5fd5c2177e3fb50fd0720abe62335dde0f356918e9d43a8a71",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-11-v1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2710,
+   "sha256": "12148b62ffb10a72ec4cefa1362a77e98369ffc35c7ff27cc5269267b3773277",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-11-v2.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2704,
+   "sha256": "c8c9306008a982d920f565767aec6cb1375a123ff30be696bba74dfc2332294c",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-11-v3.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2575,
+   "sha256": "844b0bab2ac904db1fd9ac671a0284abb0b525fa21d63c24ac6822b59295241e",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-12-sym.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 3035,
+   "sha256": "38084087e52187585ffb054123867836f0bfde31c8c9ecec1b0a820b55b69180",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-13-v1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2903,
+   "sha256": "cb2dce81cd6d905198f8f48d39e8a6ed9c09538a966c83786515d89083421d72",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-13-v2.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2883,
+   "sha256": "372e12aa71da6fb27620c13244e9445254fba690a0bb2e429207bb9f593b1d75",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-13-v3.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2917,
+   "sha256": "374761b5f9a649f365f2fbcbff17a176e372b6b6b2074630e8dc3ebe97ca9f71",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-14-v1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2920,
+   "sha256": "c93c8d164c275a73adbb166c86e3ef55cac4b01d9ac34b04b62ce3d4ffa18c96",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-14-v2.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2831,
+   "sha256": "40c2d6f275ef19849d65e428f7b05c025e6fb4b61904216da7e73b0b9cb7fbfd",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-15-v1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2986,
+   "sha256": "c8caad09963d0b27f047f6dffbcf8583ae881351db2859c2d2dcf80fff480a63",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-15-v2.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2570,
+   "sha256": "fc92f3a8fa985f3e9bf5e7bcb33bc764d49f38d2f2aadcd10831079a924fac5c",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-16-v1.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2673,
+   "sha256": "7778a6eb18adbcc21e967d7883aac60a4cc9366f8246e01e113146079c0bd7e4",
+   "dimensional_claim": false
+  },
+  {
+   "path": "q4/PAR-16-v2.svg",
+   "kind": "ortho_svg",
+   "queue": "Q4",
+   "bytes": 2632,
+   "sha256": "bcfa7cbb6df4917a44391c69e0f584e8ef9f30ee786de3ccd512438fdcecf1a9",
+   "dimensional_claim": false
+  }
+ ]
 }
