@@ -23,7 +23,8 @@
     "test:loadout": "node tools/test-loadout-t19.mjs",
     "test:guardrails": "node tools/test-guardrails-t22.mjs",
     "test:logic-form": "node tools/test-logic-form-t24.mjs",
-    "test:bench": "node tools/test-bench-t20.mjs"
+    "test:bench": "node tools/test-bench-t20.mjs",
+    "test:matrix": "node tools/test-matrix-t17.mjs"
   },
   "dependencies": {
     "fflate": "^0.8.2",
