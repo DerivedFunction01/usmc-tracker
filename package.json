@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src tools build.mjs eslint.config.mjs",
     "check": "tsc --noEmit && eslint src tools build.mjs eslint.config.mjs && node build.mjs --target=offline-file",
-    "test:workstate": "node tools/test-workstate.mjs"
+    "test:workstate": "node tools/test-workstate.mjs",
+    "test:roundtrip": "node tools/test-roundtrip.mjs"
   },
   "dependencies": {
     "fflate": "^0.8.2",
