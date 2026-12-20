@@ -25,6 +25,7 @@ export { useTribunal, type TribunalPort } from "./useTribunal";
 export { useCloseout, type CloseoutPort } from "./useCloseout";
 export { useEvents, type EventsPort } from "./useEvents";
 export { useGuardrails, type GuardrailsPort } from "./useGuardrails";
+export { useBench, type BenchPort } from "./useBench";
 export { useAudit, type AuditPort } from "./useAudit";
 export { useSolver, type SolverPort } from "./useSolver";
 export { useLogicForm, type LogicFormPort } from "./useLogicForm";
