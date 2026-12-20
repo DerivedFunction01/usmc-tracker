@@ -1,7 +1,7 @@
-/** G-C4 v1.3 Unified Multi-Mode Ops Workspace Shell (Full Wave A A1-A4+A6 + media_mappings + spatial-overlay).
+/** G-C4 v1.3 Unified Ops Workspace Shell (Full Wave A A1-A4+A6 + media_mappings + spatial-overlay).
  * Strictly zero SQL — all data flows through src/core/ports/. */
 import { useEffect, useRef, useState } from "react";
-import { HelpPopover, Kbd } from "./HelpPopover";
+import { Kbd } from "./HelpPopover";
 import {
   ArrowLeftRight,
   ArrowUpDown,
@@ -37,8 +37,7 @@ import { Plates } from "../../views/Plates";
 import { Sessions } from "../../views/Sessions";
 import { Identify } from "../../views/Identify";
 import { PacksPanel } from "../../views/PacksPanel";
-import { CommandPalette, type OpsSubTab, type WorkspaceMode } from "./CommandPalette";
-import { FieldOpsView } from "./FieldOpsView";
+import { CommandPalette, type OpsSubTab } from "./CommandPalette";
 import { ReadinessOpsPanel } from "./ReadinessOpsPanel";
 import { TriageInboxView } from "./waveA/TriageInboxView";
 import { AuditPacketView } from "./waveA/AuditPacketView";
@@ -93,13 +92,26 @@ const NAV_ITEMS: Array<{ key: ViewKey; label: string; icon: React.ReactNode }> =
   { key: "wp", label: "Work Pkgs", icon: <Boxes size={15} /> },
 ];
 
+const POLARITY_ORDER: ThemePolarity[] = ["light", "dark", "nvg"];
+const POLARITY_LABEL: Record<ThemePolarity, string> = { light: "DAY", dark: "DUSK", nvg: "NVG" };
+
+/** The search control's shortcut hint is served only where the platform
+ * has the key it names: Mac serves ⌘K, Windows serves Ctrl+K, touch and
+ * other platforms serve no hint. */
+function searchShortcutHint(): string | null {
+  if (typeof navigator === "undefined") return null;
+  const platform = `${navigator.platform || ""} ${navigator.userAgent || ""}`;
+  if (/Mac|iPhone|iPad/.test(platform)) return "⌘K";
+  if (/Win/.test(platform)) return "Ctrl+K";
+  return null;
+}
+
 export function UnifiedApp() {
   const { view, param, navigate } = useHashRoute();
   const packs = usePacks();
   const analytics = useAnalytics();
 
   const [operator, setOperator] = useState("");
-  const [mode, setMode] = useState<WorkspaceMode>("ops");
   const [opsTab, setOpsTab] = useState<OpsSubTab>("bi");
   const [polarity, setPolarity] = useState<ThemePolarity>(() => {
     if (typeof window === "undefined") return "light";
@@ -109,7 +121,10 @@ export function UnifiedApp() {
     if (p === "nvg" || p === "red") return "nvg";
     return "light";
   });
-  const [motionEnabled, setMotionEnabled] = useState<boolean>(() => {
+  // Motion is governed by the OS preference (and the ?motion=off driver
+  // parameter); there is no shell toggle. The stylesheet's own
+  // prefers-reduced-motion block applies the same standing.
+  const [motionEnabled] = useState<boolean>(() => {
     if (typeof window === "undefined") return true;
     if (new URLSearchParams(window.location.search).get("motion") === "off") return false;
     return !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -166,7 +181,7 @@ export function UnifiedApp() {
         window.clearTimeout(chordTimerRef.current);
         setChordPending(false);
         if (k === "i") { e.preventDefault(); navigate("register"); }
-        else if (k === "v" || k === "m") { e.preventDefault(); setMode("ops"); setOpsTab("spatial"); navigate("home"); }
+        else if (k === "v" || k === "m") { e.preventDefault(); setOpsTab("spatial"); navigate("home"); }
         else if (k === "c") { e.preventDefault(); navigate("custody"); }
         else if (k === "t") { e.preventDefault(); navigate("triage"); }
         else if (k === "a") { e.preventDefault(); navigate("audit"); }
@@ -203,13 +218,9 @@ export function UnifiedApp() {
       <header className="bi-header wa-no-print">
         <div className="bi-header-top">
           <div className="bi-brand">
-            <div className="bi-brand-badge" aria-hidden="true">C4</div>
             <div>
-              <h1 className="bi-title">EAF Ops <HelpPopover label="About EAF Ops" testId="help-app-about">G-C4 v2.5 · Ports & Adapters · Node TS API · Work Packages DAG · Offline Zero-SQL.</HelpPopover></h1>
+              <h1 className="bi-title">EAF Ops</h1>
               {chordPending && <span className="gc4-chord-indicator" data-testid="chord-indicator" title="G chord: I Inventory, V Viewer, C Custody, T Triage, A Audit, O I/O">G → <Kbd>I</Kbd><Kbd>V</Kbd><Kbd>C</Kbd><Kbd>T</Kbd><Kbd>A</Kbd><Kbd>O</Kbd></span>}
-              <div className="bi-subtitle">
-                Offline
-              </div>
             </div>
           </div>
 
@@ -225,32 +236,21 @@ export function UnifiedApp() {
               onClick={() => setPaletteOpen(true)}
               aria-label="Open command palette"
             >
-              &#8984;K / Search
+              <Search size={15} /> Search{searchShortcutHint() ? ` (${searchShortcutHint()})` : ""}
             </button>
-            <div className="bi-polarity-group" role="group" aria-label="Color polarity">
-              {(["light", "dark", "nvg"] as ThemePolarity[]).map((p) => (
-                <button
-                  key={p}
-                  type="button"
-                  data-polarity={p}
-                  data-polarity-label={p === "light" ? "DAY" : p === "dark" ? "DUSK" : "NVG"}
-                  className={polarity === p ? "bi-polarity-btn active" : "bi-polarity-btn"}
-                  onClick={() => setPolarity(p)}
-                  aria-pressed={polarity === p}
-                >
-                  {p === "light" ? "DAY" : p === "dark" ? "DUSK" : "NVG"}
-                </button>
-              ))}
-            </div>
             <button
               type="button"
-              data-motion-toggle
-              aria-pressed={motionEnabled}
-              onClick={() => setMotionEnabled((v) => !v)}
-              className={motionEnabled ? "bi-nav-btn active" : "bi-nav-btn"}
-              title="Toggle motion"
+              data-polarity={polarity}
+              data-polarity-label={POLARITY_LABEL[polarity]}
+              className="bi-polarity-btn active"
+              onClick={() => {
+                const next = POLARITY_ORDER[(POLARITY_ORDER.indexOf(polarity) + 1) % POLARITY_ORDER.length];
+                setPolarity(next);
+              }}
+              aria-label={`Color polarity: ${POLARITY_LABEL[polarity]}. Activate to switch polarity.`}
+              title={`Polarity: ${POLARITY_LABEL[polarity]}`}
             >
-              Motion: {motionEnabled ? "On" : "Off"}
+              {POLARITY_LABEL[polarity]}
             </button>
             <button
               type="button"
@@ -280,29 +280,6 @@ export function UnifiedApp() {
               </button>
             ))}
           </nav>
-
-          <div className="gc4-mode-switcher" role="group" aria-label="Workspace mode">
-            {([
-              ["field", "Field Ops"],
-              ["desk", "Keyboard Desk"],
-              ["ops", "Readiness Ops"],
-            ] as const).map(([m, label]) => (
-              <button
-                key={m}
-                type="button"
-                data-mode={m}
-                className={`gc4-mode-btn${mode === m ? " active" : ""}`}
-                aria-pressed={mode === m}
-                onClick={() => {
-                  setMode(m);
-                  if (m === "desk" && view === "home") navigate("register");
-                  else if (m !== "desk" && view !== "home") navigate("home");
-                }}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
         </div>
       </header>
 
@@ -313,34 +290,23 @@ export function UnifiedApp() {
       )}
 
       <main className="bi-main">
-        <div key={`${view}:${mode}`} className="gc4-panel-enter">
+        <div key={view} className="gc4-panel-enter">
         {view === "home" && (
-          mode === "field" ? (
-            <FieldOpsView
-              analytics={analytics}
-              onDrillClass={(cls) => handleDrillToRegister({ shortfallClass: cls })}
-              onOpenPlace={() => navigate("place")}
-              onOpenSessions={() => navigate("sessions")}
-              onOpenPlates={() => navigate("plates")}
-            />
-          ) : (
-            <ReadinessOpsPanel
-              analytics={analytics}
-              activeTab={opsTab}
-              onTabChange={setOpsTab}
-              onSetPolarity={setPolarity}
-              onDrillToRegister={handleDrillToRegister}
-              onDrillToPlate={handleDrillToPlate}
-              onOpenPlace={() => navigate("place")}
-              onOpenSessions={() => navigate("sessions")}
-            />
-          )
+          <ReadinessOpsPanel
+            analytics={analytics}
+            activeTab={opsTab}
+            onTabChange={setOpsTab}
+            onSetPolarity={setPolarity}
+            onDrillToRegister={handleDrillToRegister}
+            onDrillToPlate={handleDrillToPlate}
+            onOpenPlace={() => navigate("place")}
+            onOpenSessions={() => navigate("sessions")}
+          />
         )}
         {view === "register" && (
           <Register
             initialOptions={drillOptions}
             initialItemId={drillItemId}
-            autoSelectFirst={mode === "desk"}
             onClearExternalFilter={() => {
               setDrillOptions(null);
               setDrillItemId(null);
@@ -417,7 +383,6 @@ export function UnifiedApp() {
                 }}
                 onAddTask={(task) => setMmpTasks((prev) => [...prev, task])}
                 onZoomToNode={(nodeId) => {
-                  setMode("ops");
                   setOpsTab("spatial");
                   navigate("home", nodeId);
                 }}
@@ -428,7 +393,6 @@ export function UnifiedApp() {
                 refDate={mmpRefDate}
                 onImportTasks={(imported) => setMmpTasks(imported)}
                 onZoomToNode={(nodeId) => {
-                  setMode("ops");
                   setOpsTab("spatial");
                   navigate("home", nodeId);
                 }}
@@ -442,7 +406,6 @@ export function UnifiedApp() {
             existingMmpTasks={mmpTasks}
             onSpawnMmpTasks={(added) => setMmpTasks((prev) => [...prev, ...added])}
             onZoomToNode={(nodeId) => {
-              setMode("ops");
               setOpsTab("spatial");
               navigate("home", nodeId);
             }}
@@ -455,7 +418,6 @@ export function UnifiedApp() {
         open={paletteOpen}
         onClose={() => setPaletteOpen(false)}
         packId={analytics.packId}
-        onMode={setMode}
         onRoute={(r) => navigate(r)}
         onOpsTab={setOpsTab}
         onFilterClass={(cls) => setDrillOptions({ shortfallClass: cls })}
