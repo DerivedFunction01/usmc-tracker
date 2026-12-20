@@ -155,7 +155,7 @@ export function MmpCalendarView({
             <ChevronRight size={13} aria-hidden="true" />
           </button>
           <HelpPopover label="Calendar help" testId="help-mmp-calendar">
-            Pure HTML/SVG offline calendar with R3-04 FEFO dots, Drill-Weekend Agenda print sheet, RFC 5545 .ics export, and strict 11-column CSV/TSV import.
+            Drill-Weekend Agenda print sheet, RFC 5545 .ics export, and strict 11-column CSV/TSV import.
           </HelpPopover>
         </div>
 

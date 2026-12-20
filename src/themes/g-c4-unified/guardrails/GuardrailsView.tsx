@@ -176,7 +176,7 @@ export function GuardrailsView() {
       <section className="gc2-card" aria-label="Guarded entry">
         <h2 className="wa-item-title">Guarded entry</h2>
         {!draft || !draftLine ? (
-          <p>No entry stands in programme. Select a line from the library to begin.</p>
+          <p>No entry stands in programme.</p>
         ) : (
           <>
             <dl className="wa-kv">

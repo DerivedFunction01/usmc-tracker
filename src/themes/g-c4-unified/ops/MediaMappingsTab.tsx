@@ -220,7 +220,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
                 </ul>
               </>
             ) : (
-              <p className="bi-card-sub">Select an asset to inspect pointer metadata and normalized [0,1] links.</p>
+              <p className="bi-card-sub">No asset selected.</p>
             )}
           </div>
         </div>
