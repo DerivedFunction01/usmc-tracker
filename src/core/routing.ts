@@ -20,6 +20,7 @@ export type ViewKey =
   | "tribunal"
   | "closeout"
   | "events"
+  | "targets"
   | "audit-programme"
   | "loadout"
   | "guardrails"
@@ -45,6 +46,7 @@ export const VALID_VIEWS: readonly ViewKey[] = [
   "tribunal",
   "closeout",
   "events",
+  "targets",
   "audit-programme",
   "loadout",
   "guardrails",

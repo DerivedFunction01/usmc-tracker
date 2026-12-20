@@ -18,6 +18,7 @@
     "test:tribunal": "node tools/test-tribunal-t12.mjs",
     "test:closeout": "node tools/test-closeout-t23.mjs",
     "test:events": "node tools/test-events-t10.mjs",
+    "test:targets": "node tools/test-targets-t15.mjs",
     "test:audit": "node tools/test-audit-t11.mjs",
     "test:loadout": "node tools/test-loadout-t19.mjs",
     "test:guardrails": "node tools/test-guardrails-t22.mjs",
