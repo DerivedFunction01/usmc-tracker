@@ -17,6 +17,7 @@ import {
   Calendar,
   PackageOpen,
   PenLine,
+  Scale,
   Boxes,
   Printer,
   Search,
@@ -45,6 +46,7 @@ import { PrintStudioView } from "./waveA/PrintStudioView";
 import { MediaMappingsTab } from "./ops/MediaMappingsTab";
 import { IoWorkspacePanel } from "./io/IoWorkspacePanel";
 import { TranscriptionIntakeView } from "./intake/TranscriptionIntakeView";
+import { CountTribunalView } from "./tribunal/CountTribunalView";
 import { MmpKanbanBoard } from "./mmp/MmpKanbanBoard";
 import { MmpCalendarView } from "./mmp/MmpCalendarView";
 import { INITIAL_MMP_TASKS, buildNodeExceptionMap, type MmpStatus, type MmpTask } from "./mmp/mmpSchema";
@@ -65,6 +67,7 @@ const NAV_ITEMS: Array<{ key: ViewKey; label: string; icon: React.ReactNode }> =
   { key: "media", label: "Media", icon: <ArrowLeftRight size={15} /> },
   { key: "io", label: "I/O", icon: <ArrowUpDown size={15} /> },
   { key: "intake", label: "Intake", icon: <PenLine size={15} /> },
+  { key: "tribunal", label: "Tribunal", icon: <Scale size={15} /> },
   { key: "mmp", label: "MMP", icon: <KanbanSquare size={15} /> },
   { key: "wp", label: "Work Pkgs", icon: <Boxes size={15} /> },
 ];
@@ -350,6 +353,7 @@ export function UnifiedApp() {
         {view === "media" && <MediaMappingsTab population={analytics.population} />}
         {view === "io" && <IoWorkspacePanel operator={operator} />}
         {view === "intake" && <TranscriptionIntakeView />}
+        {view === "tribunal" && <CountTribunalView />}
         {view === "mmp" && (
           <section className="mmp-wrap" data-testid="mmp-workspace-panel" aria-label="MMP Tasks Kanban and Calendar">
             <div className="mmp-top-bar wa-no-print">
