@@ -1,0 +1,440 @@
+/** Minimal-copy Work Packages Panel (G-C4 v2.4).
+ * 2px left-border accents, 6px status dots, ?-popover chrome, zero inline explainer paragraphs.
+ * 4 zero-AI authoring paths: Save Selection, Compose Builder, Clone Variant, Smart Paste Intake. */
+import { useMemo, useState } from "react";
+import { Calendar, CheckSquare, Copy, Download, Layers, Plus, Snowflake, Upload } from "lucide-react";
+import { HelpPopover } from "../HelpPopover";
+import { triggerBlobDownload, type MmpTask } from "../mmp/mmpSchema";
+import { triggerFieldCountXlsxDownload, triggerXlsxDownload } from "../io/xlsxWriter";
+import {
+  INITIAL_ARCHETYPES,
+  INITIAL_WP_CATALOG,
+  INITIAL_WP_REQUIREMENTS,
+  INITIAL_WORK_PACKAGES,
+  buildWorkPackageIcs,
+  diffDaysWpIso,
+  parseWpRequirementsDelimited,
+  validateWorkPackageDag,
+  type WorkPackage,
+  type WorkPackageRequirement,
+  type WorkPackageRun,
+} from "./workPackageSchema";
+import {
+  buildWpPullSheetXlsxOptions,
+  detectRunContentions,
+  evaluateWorkPackageRun,
+  spawnWpRunToMmpTasks,
+} from "./workPackageRollup";
+
+export interface WorkPackagesPanelProps {
+  refDate: string;
+  existingMmpTasks: MmpTask[];
+  onSpawnMmpTasks: (tasks: MmpTask[]) => void;
+  onZoomToNode: (nodeId: string, itemId?: string) => void;
+}
+
+const VERDICT_LABEL: Record<WorkPackageRun["verdict"], string> = {
+  GO: "GO",
+  AT_RISK: "AT RISK",
+  NO_GO: "NO-GO",
+};
+
+const VERDICT_TONE: Record<WorkPackageRun["verdict"], "ok" | "warn" | "crit"> = {
+  GO: "ok",
+  AT_RISK: "warn",
+  NO_GO: "crit",
+};
+
+export function WorkPackagesPanel({
+  refDate,
+  existingMmpTasks,
+  onSpawnMmpTasks,
+  onZoomToNode,
+}: WorkPackagesPanelProps) {
+  const [wps, setWps] = useState<WorkPackage[]>(INITIAL_WORK_PACKAGES);
+  const [reqs, setReqs] = useState<WorkPackageRequirement[]>(INITIAL_WP_REQUIREMENTS);
+  const [scaleSites, setScaleSites] = useState<number>(1);
+  const [expandedWpUid, setExpandedWpUid] = useState<string>("WP-FARP-BASE");
+  const [showAllRows, setShowAllRows] = useState<boolean>(false);
+  const [contentionOpen, setContentionOpen] = useState<boolean>(() => typeof window === "undefined" || window.innerWidth >= 768);
+  const [frozenRuns, setFrozenRuns] = useState<Record<string, WorkPackageRun>>({});
+  const [authorMode, setAuthorMode] = useState<"none" | "new" | "save_sel" | "intake">("none");
+  const [statusMsg, setStatusMsg] = useState<string>("");
+  const [errorMsg, setErrorMsg] = useState<string>("");
+
+  // Authoring state
+  const [newName, setNewName] = useState<string>("");
+  const [newChildUid, setNewChildUid] = useState<string>("WP-L204-MOD");
+  const [selectedCatalog, setSelectedCatalog] = useState<Record<string, boolean>>({
+    "SE-PRES-L204": true,
+    "KIT-DCP-F83": true,
+  });
+  const [intakeText, setIntakeText] = useState<string>(
+    "req_uid\twp_uid\tkind\tref_uid\tqty_req\tmin_status\tcriticality\nWPR-0901\tWP-FARP-BASE\tconsumable\tBAT-MN1500\t4\tIN_STOCK\tdegraded",
+  );
+
+  const dagCheck = useMemo(() => validateWorkPackageDag(wps, reqs), [wps, reqs]);
+
+  const runs = useMemo(() => {
+    const raw = wps.map((wp) => {
+      const target = wp.target_dates[0] ?? refDate;
+      if (frozenRuns[wp.wp_uid]) return frozenRuns[wp.wp_uid];
+      return evaluateWorkPackageRun(wp, target, wps, reqs, INITIAL_WP_CATALOG, {
+        refDate,
+        calWarnDays: 30,
+        scaleSites: wp.wp_uid === "WP-FARP-BASE" ? scaleSites : undefined,
+      });
+    });
+    return detectRunContentions(raw, INITIAL_WP_CATALOG);
+  }, [wps, reqs, scaleSites, refDate, frozenRuns]);
+
+  const runByWp = useMemo(() => new Map(runs.map((r) => [r.wp_uid, r])), [runs]);
+
+  const handleCreateCompose = () => {
+    const trimmed = newName.trim();
+    if (!trimmed) { setErrorMsg("Enter package name."); return; }
+    const uid = `WP-CUST-${String(wps.length + 1).padStart(3, "0")}`;
+    const nextWp: WorkPackage = {
+      wp_uid: uid,
+      name: trimmed.slice(0, 72),
+      type: "custom",
+      cadence: "DRILL",
+      lead_time_days: 7,
+      owner_role: "EAF_OPS_LEAD",
+      target_dates: ["2027-01-24"],
+    };
+    const nextReq: WorkPackageRequirement = {
+      req_uid: `WPR-C${String(reqs.length + 1).padStart(3, "0")}`,
+      wp_uid: uid,
+      kind: "sub_package",
+      ref_uid: newChildUid,
+      qty_req: 1,
+      min_status: "FMC",
+      criticality: "go_no_go",
+    };
+    const check = validateWorkPackageDag([...wps, nextWp], [...reqs, nextReq]);
+    if (!check.ok) { setErrorMsg(`${check.errorCode}: ${check.errorMessage}`); return; }
+    setWps((p) => [...p, nextWp]);
+    setReqs((p) => [...p, nextReq]);
+    setExpandedWpUid(uid);
+    setNewName("");
+    setAuthorMode("none");
+    setErrorMsg("");
+    setStatusMsg(`Created ${uid} composing ${newChildUid}.`);
+  };
+
+  const handleSaveSelection = () => {
+    const picked = INITIAL_WP_CATALOG.filter((c) => selectedCatalog[c.uid]);
+    if (picked.length === 0) { setErrorMsg("Select at least one item."); return; }
+    const uid = `WP-SEL-${String(wps.length + 1).padStart(3, "0")}`;
+    const nextWp: WorkPackage = {
+      wp_uid: uid,
+      name: `Saved Selection (${picked.length} items)`,
+      type: "pack_out",
+      cadence: "ONCE",
+      lead_time_days: 5,
+      owner_role: "TOOL_CUST",
+      target_dates: ["2027-01-26"],
+    };
+    const nextReqs: WorkPackageRequirement[] = picked.map((c, idx) => ({
+      req_uid: `WPR-S${String(reqs.length + idx + 1).padStart(3, "0")}`,
+      wp_uid: uid,
+      kind: c.kind,
+      ref_uid: c.uid,
+      qty_req: 1,
+      min_status: c.kind === "equipment" ? "FMC" : "IN_STOCK",
+      criticality: "go_no_go",
+    }));
+    setWps((p) => [...p, nextWp]);
+    setReqs((p) => [...p, ...nextReqs]);
+    setExpandedWpUid(uid);
+    setAuthorMode("none");
+    setErrorMsg("");
+    setStatusMsg(`Saved ${uid} (${picked.length} lines).`);
+  };
+
+  const handleCloneVariant = (baseWp: WorkPackage) => {
+    const uid = `${baseWp.wp_uid}-V${wps.length + 1}`;
+    const variant: WorkPackage = {
+      wp_uid: uid,
+      name: `${baseWp.name} — Variant`.slice(0, 72),
+      type: baseWp.type,
+      cadence: baseWp.cadence,
+      lead_time_days: baseWp.lead_time_days,
+      owner_role: baseWp.owner_role,
+      parent_wp_uid: baseWp.wp_uid,
+      target_dates: ["2027-01-22"],
+      variant_overrides: [
+        { op: "add", patch: { req_uid: `WPR-V${reqs.length + 1}`, kind: "pool_archetype", ref_uid: "ARCH-HMMWV", qty_req: 1, selection_policy: "lowest_usage_furthest_pm", min_status: "FMC", criticality: "go_no_go" } },
+      ],
+    };
+    setWps((p) => [...p, variant]);
+    setExpandedWpUid(uid);
+    setErrorMsg("");
+    setStatusMsg(`Cloned delta-only variant ${uid} -> ${baseWp.wp_uid}.`);
+  };
+
+  const handleIntakePaste = () => {
+    const res = parseWpRequirementsDelimited(intakeText, expandedWpUid || "WP-FARP-BASE");
+    if (!res.ok) { setErrorMsg(`${res.errorCode}: ${res.errorMessage}`); return; }
+    setReqs((p) => [...p, ...res.requirements]);
+    setAuthorMode("none");
+    setErrorMsg("");
+    setStatusMsg(`Staged ${res.requirements.length} intake line(s).`);
+  };
+
+  const handleSpawn = (wp: WorkPackage, run: WorkPackageRun) => {
+    const added = spawnWpRunToMmpTasks(wp, run, refDate, existingMmpTasks);
+    if (added.length === 0) {
+      setErrorMsg("");
+      setStatusMsg(`0 new cards for ${wp.wp_uid} (already spawned or all GO).`);
+      return;
+    }
+    onSpawnMmpTasks(added);
+    setErrorMsg("");
+    setStatusMsg(`Spawned ${added.length} MMP card(s) from ${wp.wp_uid}.`);
+  };
+
+  const handleExportIcs = (wp: WorkPackage, run: WorkPackageRun) => {
+    const fname = `eaf-wp-${wp.wp_uid.toLowerCase()}-${run.target_date}.ics`;
+    triggerBlobDownload(fname, buildWorkPackageIcs(wp, run, `${refDate}T15:00:00Z`), "text/calendar;charset=utf-8");
+    setErrorMsg("");
+    setStatusMsg(`Exported ${fname} (2 milestones).`);
+  };
+
+  const handleExportPullSheet = (wp: WorkPackage, run: WorkPackageRun, kind: "ca" | "b") => {
+    const opts = buildWpPullSheetXlsxOptions(wp, run, refDate);
+    if (kind === "ca") {
+      const fname = `eaf-wp-pullsheet-${wp.wp_uid.toLowerCase()}.xlsx`;
+      triggerXlsxDownload(fname, opts);
+      setStatusMsg(`Exported ${fname} (Seed C+A).`);
+    } else {
+      const fname = `eaf-wp-fieldcount-${wp.wp_uid.toLowerCase()}.xlsx`;
+      triggerFieldCountXlsxDownload(fname, opts);
+      setStatusMsg(`Exported ${fname} (Seed B B&W).`);
+    }
+    setErrorMsg("");
+  };
+
+  const handleFreeze = (wp: WorkPackage, run: WorkPackageRun) => {
+    setFrozenRuns((prev) => ({
+      ...prev,
+      [wp.wp_uid]: { ...run, state: "FROZEN", frozen_at: `${refDate}T15:00:00Z` },
+    }));
+    setErrorMsg("");
+    setStatusMsg(`Frozen snapshot ${run.run_uid}.`);
+  };
+
+  const activeWp = wps.find((w) => w.wp_uid === expandedWpUid) ?? wps[0];
+  const contentionTotal = runs.reduce((acc, r) => acc + r.contention_flags.length, 0);
+
+  return (
+    <section className="wp-wrap" data-testid="wp-workspace-panel" aria-label="Work Packages">
+      <div className="wp-toolbar wa-no-print">
+        <div className="wp-title-group">
+          <span className="wp-heading">WORK PACKAGES</span>
+          <span className="cad-strip-item" data-testid="wp-dag-status">
+            <span className={`cad-dot ${dagCheck.ok ? "mmp-dot-ok" : "mmp-dot-crit"}`} aria-hidden="true" />
+            DAG d={dagCheck.maxDepth}/6
+          </span>
+          <span className="cad-strip-item" data-testid="wp-contention-count">
+            <span className={`cad-dot ${contentionTotal > 0 ? "mmp-dot-crit" : "mmp-dot-ok"}`} aria-hidden="true" />
+            !{contentionTotal}
+          </span>
+          <HelpPopover label="Work Packages help" testId="help-wp-main">
+            Composable DAG sub-packages (depth &lt;= 6), deterministic GO/AT RISK/NO-GO roll-up, parametric Scale preview, pool_archetype selection, usage meters, and Seed C/B .xlsx pull sheets. Zero AI / offline.
+          </HelpPopover>
+        </div>
+
+        <div className="wp-actions">
+          <div className="wp-scale-stepper" role="group" aria-label="Scale sites">
+            <span className="wp-scale-label">Sites:</span>
+            <button type="button" className="amv-mini-btn wp-step-btn" data-testid="wp-scale-dec" onClick={() => setScaleSites((s) => Math.max(1, s - 1))} aria-label="Decrease sites">-</button>
+            <span className="wp-scale-val" data-testid="wp-scale-val">{scaleSites}</span>
+            <button type="button" className="amv-mini-btn wp-step-btn" data-testid="wp-scale-inc" onClick={() => setScaleSites((s) => Math.min(6, s + 1))} aria-label="Increase sites">+</button>
+          </div>
+          <button type="button" className={`amv-mini-btn${authorMode === "new" ? " active" : ""}`} data-testid="wp-btn-new" onClick={() => setAuthorMode((m) => (m === "new" ? "none" : "new"))}>
+            <Plus size={12} aria-hidden="true" /> New
+          </button>
+          <button type="button" className={`amv-mini-btn${authorMode === "save_sel" ? " active" : ""}`} data-testid="wp-btn-save-sel" onClick={() => setAuthorMode((m) => (m === "save_sel" ? "none" : "save_sel"))}>
+            <CheckSquare size={12} aria-hidden="true" /> Save Sel
+          </button>
+          <button type="button" className="amv-mini-btn" data-testid="wp-btn-clone" onClick={() => activeWp && handleCloneVariant(activeWp)}>
+            <Copy size={12} aria-hidden="true" /> Clone Variant
+          </button>
+          <button type="button" className={`amv-mini-btn${authorMode === "intake" ? " active" : ""}`} data-testid="wp-btn-intake" onClick={() => setAuthorMode((m) => (m === "intake" ? "none" : "intake"))}>
+            <Upload size={12} aria-hidden="true" /> Intake
+          </button>
+        </div>
+      </div>
+
+      {statusMsg && <div className="io-status-bar ok wa-no-print" role="status" data-testid="wp-status-msg">{statusMsg}</div>}
+      {errorMsg && <div className="io-status-bar err wa-no-print" role="alert" data-testid="wp-error-msg">{errorMsg}</div>}
+
+      {authorMode === "new" && (
+        <div className="wp-author-bar wa-no-print" data-testid="wp-compose-form">
+          <input className="mmp-input" placeholder="Package name" value={newName} onChange={(e) => setNewName(e.target.value)} />
+          <select className="mmp-input" value={newChildUid} onChange={(e) => setNewChildUid(e.target.value)} aria-label="Child sub-package">
+            {wps.map((w) => <option key={w.wp_uid} value={w.wp_uid}>{w.wp_uid}</option>)}
+          </select>
+          <button type="button" className="bi-nav-btn active" onClick={handleCreateCompose}>Create</button>
+        </div>
+      )}
+
+      {authorMode === "save_sel" && (
+        <div className="wp-author-bar wa-no-print" data-testid="wp-save-sel-form">
+          {INITIAL_WP_CATALOG.slice(0, 6).map((c) => (
+            <label key={c.uid} className="mmp-layer-chk">
+              <input type="checkbox" checked={Boolean(selectedCatalog[c.uid])} onChange={(e) => setSelectedCatalog((p) => ({ ...p, [c.uid]: e.target.checked }))} />
+              <span className="mmp-mono">{c.uid}</span>
+            </label>
+          ))}
+          <button type="button" className="bi-nav-btn active" onClick={handleSaveSelection}>Save Package</button>
+        </div>
+      )}
+
+      {authorMode === "intake" && (
+        <div className="wp-intake-box wa-no-print" data-testid="wp-intake-form">
+          <textarea className="mmp-input wp-intake-ta" rows={3} value={intakeText} onChange={(e) => setIntakeText(e.target.value)} aria-label="Paste TSV or CSV requirements" />
+          <button type="button" className="bi-nav-btn active" onClick={handleIntakePaste}>Validate &amp; Stage</button>
+        </div>
+      )}
+
+      <div className="wp-list" role="list">
+        {wps.map((wp) => {
+          const run = runByWp.get(wp.wp_uid);
+          if (!run) return null;
+          const tone = VERDICT_TONE[run.verdict];
+          const daysOut = diffDaysWpIso(run.target_date, refDate);
+          const isOpen = expandedWpUid === wp.wp_uid;
+          const rows = showAllRows
+            ? run.items_snapshot
+            : run.items_snapshot.filter((i) => !i.passed || i.cal_expiring_in_window);
+
+          return (
+            <div key={wp.wp_uid} className={`wp-item mmp-accent-${tone}${isOpen ? " open" : ""}`} role="listitem" data-testid={`wp-row-${wp.wp_uid}`}>
+              <button
+                type="button"
+                className="wp-row-btn"
+                aria-expanded={isOpen}
+                onClick={() => setExpandedWpUid((cur) => (cur === wp.wp_uid ? "" : wp.wp_uid))}
+              >
+                <span className="wp-row-left">
+                  <span className={`cad-dot mmp-dot-${tone}`} aria-hidden="true" />
+                  <span className="mmp-mono wp-uid">{wp.wp_uid}</span>
+                  <span className="wp-name">{wp.name}</span>
+                  {wp.parent_wp_uid && <span className="wp-tag">DELTA→{wp.parent_wp_uid}</span>}
+                </span>
+                <span className="wp-row-right">
+                  <span className={`mmp-mono wp-verdict wp-v-${tone}`}>{VERDICT_LABEL[run.verdict]}</span>
+                  <span className="mmp-mono">{run.ready_count}/{run.total_count}</span>
+                  <span className="mmp-mono wp-date">{run.target_date}</span>
+                  <span className={`mmp-mono${daysOut <= wp.lead_time_days ? " wp-t-hot" : ""}`}>T-{Math.max(0, daysOut)}d</span>
+                  {run.contention_flags.length > 0 && (
+                    <span className="mmp-mono wp-ovlp" data-testid={`wp-ovlp-${wp.wp_uid}`}>!{run.contention_flags.length}</span>
+                  )}
+                </span>
+              </button>
+
+              {isOpen && (
+                <div className="wp-drawer" data-testid={`wp-drawer-${wp.wp_uid}`}>
+                  <div className="wp-drawer-head">
+                    <span className="mmp-mono">Prep: {run.lead_start_date} · Owner: {wp.owner_role} · State: {run.state}</span>
+                    <label className="mmp-layer-chk">
+                      <input type="checkbox" checked={showAllRows} onChange={(e) => setShowAllRows(e.target.checked)} />
+                      Show all ({run.items_snapshot.length})
+                    </label>
+                  </div>
+
+                  {run.contention_flags.length > 0 && (
+                    <div className="wp-contention-banner" data-testid={`wp-contention-${wp.wp_uid}`}>
+                      <button
+                        type="button"
+                        className="wp-cf-toggle"
+                        aria-expanded={contentionOpen}
+                        data-testid={`wp-contention-toggle-${wp.wp_uid}`}
+                        onClick={() => setContentionOpen((v) => !v)}
+                      >
+                        <span>CONTENTION ({run.contention_flags.length})</span>
+                        <span>{contentionOpen ? "Hide" : "Show"}</span>
+                      </button>
+                      {contentionOpen && (
+                        <div className="wp-cf-list">
+                          {run.contention_flags.map((cf, idx) => (
+                            <div key={idx} className="wp-cf-line">
+                              <span className="cad-dot mmp-dot-crit" aria-hidden="true" />
+                              <span className="mmp-mono">
+                                CONTENTION {cf.ref_uid} ({cf.kind}) · req {cf.combined_req} / avail {cf.available_qty}
+                                {cf.kind === "serialized_overlap" && scaleSites > 1 && wp.wp_uid === "WP-FARP-BASE"
+                                  ? ` · serialized (${scaleSites} sites share 1 asset)`
+                                  : ""}
+                                {" · "}
+                                {cf.conflicting_run_uids.join(" vs ")}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {rows.length === 0 ? (
+                    <div className="wp-empty-ok">All items GO.</div>
+                  ) : (
+                    <div className="wp-lines">
+                      {rows.map((it) => {
+                        const rowTone = !it.passed ? "crit" : it.cal_expiring_in_window ? "warn" : "ok";
+                        return (
+                          <div key={`${it.source_wp_uid}-${it.req_uid}`} className="wp-line">
+                            <span className={`cad-dot mmp-dot-${rowTone}`} aria-hidden="true" />
+                            <span className="mmp-mono wp-line-code">{it.reason_code ?? "OK"}</span>
+                            <span className="mmp-mono">{it.ref_uid}</span>
+                            <span className="mmp-mono">REQ {it.qty_req} / OH {it.on_hand}{it.short_qty > 0 ? ` (-${it.short_qty})` : ""}</span>
+                            <span className="wp-line-meta">
+                              {it.assigned_uids.length > 0 ? `[${it.assigned_uids.join(",")}] ` : ""}
+                              {it.meter_type && it.meter_type !== "none" && it.meter_due !== undefined ? `${it.meter_current ?? 0}/${it.meter_due} ${it.meter_type} ` : ""}
+                              {it.cal_due_date ? `CAL ${it.cal_due_date} ` : ""}
+                              {it.location}
+                            </span>
+                            <button type="button" className="amv-mini-btn wp-zoom-btn" onClick={() => onZoomToNode(it.location.split(" › ")[0] || "Tool Room", it.ref_uid)}>Zoom</button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  <div className="wp-arch-strip">
+                    <Layers size={11} aria-hidden="true" />
+                    {INITIAL_ARCHETYPES.map((a) => (
+                      <span key={a.archetype_uid} className="mmp-mono wp-arch-item" title={`Curb ${a.curb_wt} lb / GVW ${a.gvw} lb / Payload ${a.payload} lb / Tow ${a.tow_rating} lb`}>
+                        {a.archetype_uid} ({a.gvw}lb)
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="wp-drawer-actions">
+                    <button type="button" className="bi-nav-btn active wp-act-btn" data-testid="wp-spawn-mmp-btn" onClick={() => handleSpawn(wp, run)}>
+                      Spawn to MMP
+                    </button>
+                    <button type="button" className="amv-mini-btn wp-act-btn" data-testid="wp-pullsheet-ca-btn" onClick={() => handleExportPullSheet(wp, run, "ca")}>
+                      <Download size={12} aria-hidden="true" /> Pull .xlsx (C+A)
+                    </button>
+                    <button type="button" className="amv-mini-btn wp-act-btn" data-testid="wp-pullsheet-b-btn" onClick={() => handleExportPullSheet(wp, run, "b")}>
+                      <Download size={12} aria-hidden="true" /> Pull .xlsx (B)
+                    </button>
+                    <button type="button" className="amv-mini-btn wp-act-btn" data-testid="wp-export-ics-btn" onClick={() => handleExportIcs(wp, run)}>
+                      <Calendar size={12} aria-hidden="true" /> .ics
+                    </button>
+                    <button type="button" className="amv-mini-btn wp-act-btn" data-testid="wp-freeze-btn" onClick={() => handleFreeze(wp, run)}>
+                      <Snowflake size={12} aria-hidden="true" /> Freeze Run
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

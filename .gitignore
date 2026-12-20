@@ -1,0 +1,35 @@
+# Compiled build artifacts (regenerate via: node build.mjs)
+dist/
+dist-hosted/
+server/dist/
+server/data/
+*.raw.html
+*.html
+!tools/file-origin-probe.html
+
+# Packaged archives & binary snapshots (keep in Releases/ or orphan branch)
+*.zip
+*.tar.gz
+*.db
+*.sqlite
+*.xlsx
+*.xls
+
+# QA evidence, screenshots & raw private field media
+evidence/
+*.png
+*.jpg
+*.jpeg
+*.heic
+*.gif
+*.webp
+
+# Caches & dependencies (keep package-lock.json and build.mjs TRACKED!)
+node_modules/
+__pycache__/
+*.pyc
+.eslintcache
+
+# Generated verification outputs
+ax_skeleton.json
+verification_summary.json

@@ -1,0 +1,34 @@
+{
+  "name": "eaf-tracker-static-app",
+  "private": true,
+  "version": "2.5.1",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs --target=offline-file",
+    "build:hosted": "node build.mjs --target=hosted-web",
+    "build:server": "tsc -p server/tsconfig.json",
+    "start:server": "node server/dist/server/src/index.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tools build.mjs eslint.config.mjs",
+    "check": "tsc --noEmit && eslint src tools build.mjs eslint.config.mjs && node build.mjs --target=offline-file",
+    "test:workstate": "node tools/test-workstate.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2",
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "sql.js": "^1.12.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/sql.js": "^1.4.9",
+    "esbuild": "^0.24.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.76.0"
+  }
+}

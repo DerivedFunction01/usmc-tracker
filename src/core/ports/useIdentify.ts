@@ -1,0 +1,57 @@
+/** Headless port for Identify (fragment lookup) view. */
+import { useCallback, useState } from "react";
+import { store } from "../instance";
+import type { Row } from "../db";
+import { getLocationName, searchIdentifyCandidates } from "../queries";
+import { useStoreVersion } from "./useStoreSubscription";
+
+export interface IdentifyPort {
+  ready: boolean;
+  fragment: string;
+  setFragment: (value: string) => void;
+  candidates: Row[] | null;
+  chosen: Row | null;
+  chosenLocationName: string | null;
+  search: () => void;
+  selectCandidate: (candidate: Row) => void;
+}
+
+export function useIdentify(): IdentifyPort {
+  useStoreVersion();
+  const [fragment, setFragment] = useState("");
+  const [candidates, setCandidates] = useState<Row[] | null>(null);
+  const [chosen, setChosen] = useState<Row | null>(null);
+
+  const search = useCallback(() => {
+    const db = store.db;
+    if (!db) return;
+    const f = fragment.trim();
+    if (!f) {
+      setCandidates(null);
+      return;
+    }
+    setChosen(null);
+    setCandidates(searchIdentifyCandidates(db, f, 50));
+  }, [fragment]);
+
+  const selectCandidate = useCallback((candidate: Row) => {
+    setChosen(candidate);
+  }, []);
+
+  const db = store.db;
+  const chosenLocationName =
+    db && chosen && chosen.location_id
+      ? getLocationName(db, String(chosen.location_id))
+      : null;
+
+  return {
+    ready: Boolean(db),
+    fragment,
+    setFragment,
+    candidates,
+    chosen,
+    chosenLocationName,
+    search,
+    selectCandidate,
+  };
+}

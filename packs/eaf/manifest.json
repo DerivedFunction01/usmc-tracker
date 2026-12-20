@@ -1,0 +1,22 @@
+{
+  "schema": "mos-pack-manifest-v1",
+  "mos_id": "EAF-7011",
+  "pack_namespace": "packs/eaf/",
+  "source_archive": "eaf-spatial-assets-v2.4.zip",
+  "source_archive_sha256": "d342590dc89480412b877474c7aef3e154420f3b3131ff1158eac75c628d596d",
+  "source_archive_bytes": 387065,
+  "assets_ver": "assets-143-clean",
+  "dimensional_claim": false,
+  "par12_obj_count": 0,
+  "entry_count": 143,
+  "format_counts": {
+    "obj": 62,
+    "svg": 79,
+    "json": 2
+  },
+  "privacy_exclusions_enforced": [
+    "#18",
+    "#33",
+    "#36"
+  ]
+}
