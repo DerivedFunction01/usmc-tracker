@@ -51,6 +51,7 @@ import { CountTribunalView } from "./tribunal/CountTribunalView";
 import { BlockedCloseoutView } from "./closeout/BlockedCloseoutView";
 import { EventsView } from "./events/EventsView";
 import { BenchView } from "./bench/BenchView";
+import { ScanView } from "./scan/ScanView";
 import { TargetsView } from "./targets/TargetsView";
 import { AuditProgrammeView } from "./audit-programme/AuditProgrammeView";
 import { LoadoutSolverView } from "./loadout/LoadoutSolverView";
@@ -81,6 +82,7 @@ const NAV_ITEMS: Array<{ key: ViewKey; label: string; icon: React.ReactNode }> =
   { key: "events", label: "Events", icon: <ClipboardList size={15} /> },
   { key: "targets", label: "Targets", icon: <ClipboardList size={15} /> },
   { key: "bench", label: "Bench", icon: <ClipboardList size={15} /> },
+  { key: "scan", label: "Scan", icon: <ClipboardList size={15} /> },
   { key: "audit-programme", label: "Audit Prog.", icon: <FileCheck2 size={15} /> },
   { key: "loadout", label: "Loadout", icon: <PackageOpen size={15} /> },
   { key: "guardrails", label: "Guardrails", icon: <ShieldCheck size={15} /> },
@@ -375,6 +377,7 @@ export function UnifiedApp() {
         {view === "events" && <EventsView />}
         {view === "targets" && <TargetsView />}
         {view === "bench" && <BenchView />}
+        {view === "scan" && <ScanView />}
         {view === "audit-programme" && <AuditProgrammeView />}
         {view === "loadout" && <LoadoutSolverView />}
         {view === "guardrails" && <GuardrailsView />}
