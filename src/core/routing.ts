@@ -18,7 +18,8 @@ export type ViewKey =
   | "wp"
   | "intake"
   | "tribunal"
-  | "events";
+  | "events"
+  | "audit-programme";
 
 export const VALID_VIEWS: readonly ViewKey[] = [
   "home",
@@ -38,6 +39,7 @@ export const VALID_VIEWS: readonly ViewKey[] = [
   "intake",
   "tribunal",
   "events",
+  "audit-programme",
 ] as const;
 
 export interface ParsedRoute {

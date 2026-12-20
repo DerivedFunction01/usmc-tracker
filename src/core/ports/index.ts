@@ -23,6 +23,7 @@ export { useIdentify, type IdentifyPort } from "./useIdentify";
 export { useIntake, type IntakePort } from "./useIntake";
 export { useTribunal, type TribunalPort } from "./useTribunal";
 export { useEvents, type EventsPort } from "./useEvents";
+export { useAudit, type AuditPort } from "./useAudit";
 export { usePacks, type PacksPort } from "./usePacks";
 export {
   useRegister,
