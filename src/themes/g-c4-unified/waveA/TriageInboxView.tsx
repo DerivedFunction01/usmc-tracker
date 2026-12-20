@@ -9,6 +9,7 @@ import {
   type TriageStatus,
   type ViewKey,
 } from "../../../core/ports";
+import { PackGateNotice } from "../PackGateNotice";
 
 interface Props {
   onNavigate: (view: ViewKey, param?: string | null) => void;
@@ -101,7 +102,7 @@ export function TriageInboxView({ onNavigate }: Props) {
   if (!inbox.ready) {
     return (
       <section className="gc2-card">
-        <p>Import a records pack to open the Unlocated Triage Inbox.</p>
+        <PackGateNotice surface="the Unlocated Triage Inbox" />
       </section>
     );
   }

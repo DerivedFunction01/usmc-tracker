@@ -12,7 +12,7 @@ interface Props {
  * image is manufactured for it. */
 export function Plates({ selectedPlateId, onSelectPlate }: Props) {
   const detail = usePlateDetail(selectedPlateId);
-  if (!detail.ready) return <p>Import a records pack to open the register.</p>;
+  if (!detail.ready) return <p>Import a records pack to open Plates.</p>;
 
   if (!selectedPlateId) {
     return (

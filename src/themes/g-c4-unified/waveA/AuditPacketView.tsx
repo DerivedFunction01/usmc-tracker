@@ -2,6 +2,7 @@
  * Purely offline read-only brief with forced light-paper @media print styles. */
 import { ArrowLeft, Printer } from "lucide-react";
 import { useFsmaoPacket, type ViewKey } from "../../../core/ports";
+import { PackGateNotice } from "../PackGateNotice";
 
 interface Props {
   onNavigate: (view: ViewKey, param?: string | null) => void;
@@ -13,7 +14,7 @@ export function AuditPacketView({ onNavigate }: Props) {
   if (!ready || !data) {
     return (
       <section className="gc2-card">
-        <p>Import a records pack to generate the FSMAO / CGRI Inspector Packet.</p>
+        <PackGateNotice surface="the FSMAO / CGRI Inspector Packet" action="generate" />
       </section>
     );
   }

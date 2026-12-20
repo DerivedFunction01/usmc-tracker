@@ -7,39 +7,6 @@
   gap: 8px;
 }
 
-.gc4-mode-switcher {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  padding: 3px;
-  border-radius: 9px;
-  border: 1px solid var(--bi-border);
-  background: var(--bi-surface-2, var(--bi-panel));
-}
-
-.gc4-mode-btn {
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--bi-ink);
-  font-size: 12px;
-  font-weight: 600;
-  padding: 6px 10px;
-  border-radius: 7px;
-  cursor: pointer;
-  min-height: 32px;
-}
-
-.gc4-mode-btn.active {
-  background: var(--bi-accent);
-  color: #ffffff;
-}
-
-:root[data-theme="nvg"] .gc4-mode-btn.active {
-  background: #360d0d;
-  color: #ffb3ad;
-  border-color: #ff7a70;
-}
-
 .gc4-subtab-bar {
   display: flex;
   flex-wrap: wrap;
@@ -457,14 +424,6 @@
   .gc4-axis-labels { padding-left: 0; }
   .gc4-lane { flex-direction: column; align-items: stretch; gap: 4px; }
   .gc4-lane-label { width: auto; }
-  .gc4-mode-switcher { width: 100%; }
-  .gc4-mode-btn { flex: 1; text-align: center; }
-}
-
-:root[data-theme="dark"] .gc4-mode-btn.active {
-  background: #1e3a8a;
-  color: #eff6ff;
-  border-color: #60a5fa;
 }
 
 /* Round 15: Compact single-line scrollable pill rails on mobile (<= 640px) */
@@ -495,7 +454,6 @@
     flex-shrink: 0;
   }
   .bi-nav-row,
-  .gc4-mode-switcher,
   .gc4-subtab-bar {
     display: flex;
     flex-wrap: nowrap;
@@ -506,7 +464,6 @@
     -webkit-overflow-scrolling: touch;
   }
   .bi-nav-row > *,
-  .gc4-mode-switcher > *,
   .gc4-subtab-bar > * {
     flex-shrink: 0;
     white-space: nowrap;
@@ -924,7 +881,7 @@
     color: #000000 !important;
     box-shadow: none !important;
   }
-  .wa-no-print, .bi-header, .bi-drawer, nav, .gc4-mode-switcher, .gc4-subtab-bar {
+  .wa-no-print, .bi-header, .bi-drawer, nav, .gc4-subtab-bar {
     display: none !important;
   }
   .bi-card, .gc2-card, .wa-qr-card, .wa-shadow-table tr, .wa-sig-grid {
@@ -1021,7 +978,7 @@
 [data-theme="nvg"] .wa-fod-amber_4h .wa-fod-arc { stroke: #ff9c9c; }
 [data-theme="nvg"] .wa-fod-red_overdue .wa-fod-arc { stroke: #ff6b6b; }
 
-/* Instant static fallback: in-app toggle ([data-motion="off"]) & OS prefers-reduced-motion */
+/* Instant static fallback: [data-motion="off"] (derived from the OS preference) & the OS media query */
 [data-motion="off"] *,
 [data-motion="off"] *::before,
 [data-motion="off"] *::after {

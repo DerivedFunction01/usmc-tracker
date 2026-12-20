@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useRegister, type RegisterOptions, type Row } from "../core/ports";
+import { PackGateNotice } from "../themes/g-c4-unified/PackGateNotice";
 
 function label(item: Row): string {
   return String(item.canonical_name || item.name_as_written || item.id);
@@ -89,7 +90,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
     setCondNote(reg.itemCondition.conditionNote);
   }, [itemId, reg.itemCondition.conditionCode, reg.itemCondition.conditionNote]);
 
-  if (!reg.ready) return <p>Import a records pack to open the register.</p>;
+  if (!reg.ready) return <PackGateNotice surface="the register" />;
 
   const hasExtFilter = Boolean(
     activeOptions && (

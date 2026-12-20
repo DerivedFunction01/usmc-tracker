@@ -4,9 +4,8 @@
  * real-scale responsive bay SVG, and m31.state.sync v1.0 envelope emitter.
  * Zero SQL, zero runtime CDN, zero privacy hits, LOD 0-3 fastener ban respected. */
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Radio, ShieldCheck, AlertTriangle, Layers, Compass, Package, Wrench } from "lucide-react";
+import { ShieldCheck, AlertTriangle, Layers, Compass, Package, Wrench } from "lucide-react";
 import { AssetModelViewer } from "./AssetModelViewer";
-import { HelpPopover } from "../HelpPopover";
 import { GroupedFamilyAccordion } from "./GroupedFamilyAccordion";
 import { MroTriageCockpit, type PickZoneId } from "./MroTriageCockpit";
 import { RadialQuickMenu, type RadialActionId } from "./RadialQuickMenu";
@@ -41,7 +40,7 @@ function prefersReducedMotionBay(): boolean {
 }
 
 export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
-  const { data, lastSync, emitSync } = useSpatialModels();
+  const { data, emitSync } = useSpatialModels();
   const [activeModelId, setActiveModelId] = useState<string>("M-31");
   const viewerRef = useRef<HTMLDivElement | null>(null);
   const familyRef = useRef<HTMLDivElement | null>(null);
@@ -166,41 +165,23 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
       <div className="sm-head">
         <div>
           <div className="sm-kicker cad-status-strip" data-testid="cad-global-status-strip">
-            <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" />M-31 {m31.iteration} {m31.verdict}</span>
-            <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" />Q2 {q2.iteration} {q2.verdict}</span>
-            <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" />Q3A/3B/3C &middot; Q4 {gq.queue4.iteration} &middot; Q5</span>
-            <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" />{sync.name} v{sync.version}</span>
             <span className="cad-strip-item"><span className={`cad-dot${isMt ? " warn" : " ok"}`} aria-hidden="true" />{isMt ? "MT Reference Scope (NON-EAF Main)" : "EAF Active Scope"}</span>
           </div>
           <h2 className="sm-title">
-            Spatial Models &amp; Bay <HelpPopover label="Spatial Models compliance info" testId="help-spatial-models">Nominal-only (dimensional_claim: false) &middot; Offline Zero-SQL &middot; 0 runtime CDN &middot; 0 privacy hits &middot; LOD 0–3 fastener ban.</HelpPopover>
+            Spatial Models &amp; Bay
           </h2>
           <div className="bi-subtitle">
             Nominal-only &middot; LOD 0–3
           </div>
         </div>
-        <button
-          type="button"
-          className="bi-nav-btn active sm-sync-btn"
-          data-testid="emit-sync-btn"
-          onClick={() => emitSync(isMt ? "MT-MAIN-BLDG" : "M31-MOBILITY-BOX_held", isMt ? "Q2_iter-9" : "M31_iter-25")}
-        >
-          <Radio size={14} aria-hidden="true" /> Emit Sync v{sync.version}
-        </button>
       </div>
-
-      {lastSync && (
-        <div className="sm-sync-banner" role="status" data-testid="sync-status-banner">
-          Sent <code>{lastSync.type}</code> v{lastSync.version} &rarr; <strong>{lastSync.payload.selectedEntityId}</strong> ({lastSync.payload.activeModel}, degraded_to_2d: {String(lastSync.payload.degraded_to_2d)})
-        </div>
-      )}
 
       <div className="sm-grid">
         {/* Card 1: M-31 Hero iter-25 */}
         <article className="sm-card" data-testid="m31-iter25-card">
           <div className="sm-card-head">
             <h3>
-              <Compass size={15} aria-hidden="true" /> M-31 Hero &mdash; {m31.iteration} ({m31.verdict})
+              <Compass size={15} aria-hidden="true" /> M-31 Hero &mdash; {m31.iteration}
             </h3>
             <span className="bi-badge ok">{m31.parity.contract_to_obj_ratio} parity</span>
           </div>
@@ -261,7 +242,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
         <article className="sm-card" data-testid="q2-iter9-card">
           <div className="sm-card-head">
             <h3>
-              <Layers size={15} aria-hidden="true" /> Queue 2 Bay &amp; Yard &mdash; {q2.iteration} ({q2.verdict})
+              <Layers size={15} aria-hidden="true" /> Queue 2 Bay &amp; Yard &mdash; {q2.iteration}
             </h3>
             <span className="bi-badge ok">ARFF {q2.arff_discrepancy.before} &rarr; {q2.arff_discrepancy.after}</span>
           </div>

@@ -319,7 +319,7 @@ export function AssetModelViewer({
       <div className="amv-head">
         <div>
           <div className="amv-title-row">
-            <h3><Box size={15} aria-hidden="true" /> Asset Viewer <HelpPopover label="Asset Viewer shortcuts" testId="help-asset-viewer"><Kbd>1–5</Kbd> views &middot; <Kbd>I</Kbd> isolate &middot; <Kbd>Shift+X</Kbd> slice &middot; <Kbd>F</Kbd> frame &middot; <Kbd>Esc</Kbd> restore. Zero-CDN Canvas2D + local .zip hydrator.</HelpPopover></h3>
+            <h3><Box size={15} aria-hidden="true" /> Asset Viewer <HelpPopover label="Asset Viewer shortcuts" testId="help-asset-viewer"><Kbd>1–5</Kbd> views &middot; <Kbd>I</Kbd> isolate &middot; <Kbd>Shift+X</Kbd> slice &middot; <Kbd>F</Kbd> frame &middot; <Kbd>Esc</Kbd> restore.</HelpPopover></h3>
             <span className="cad-status-inline" data-testid="viewer-pack-status"><span className="cad-dot ok" aria-hidden="true" />{packStatus}</span>
             <input ref={packInputRef} type="file" accept=".zip" hidden data-testid="spatial-zip-input" onChange={(e) => { void handleLoadSpatialZip(e.target.files?.[0] || null); e.currentTarget.value = ""; }} />
             <button type="button" className="amv-mini-btn" data-testid="load-spatial-zip-btn" title="Load local asset .zip" onClick={() => packInputRef.current?.click()}>Load Asset .zip</button>

@@ -16,6 +16,7 @@ import {
   type VarianceDatum,
 } from "./charts";
 import { DrillThroughTable } from "./DrillThroughTable";
+import { PackImportButtons } from "../../views/PackImportButtons";
 import { KpiStrip } from "./KpiStrip";
 import { SlicerBar } from "./SlicerBar";
 import {
@@ -246,7 +247,7 @@ export function BiDashboard({
       <section className="bi-card">
         <h2 className="bi-card-title">Readiness Analytics Dashboard</h2>
         <p className="bi-card-sub">
-          <div className="bi-empty-cta"><span>Import a pack to view KPIs</span><button type="button" className="amv-mini-btn" onClick={() => document.querySelector<HTMLInputElement>('input[type="file"]')?.click()}>Import Pack</button></div>
+          <div className="bi-empty-cta"><span>Import a pack to view KPIs</span><PackImportButtons buttonClassName="amv-mini-btn" /></div>
         </p>
       </section>
     );

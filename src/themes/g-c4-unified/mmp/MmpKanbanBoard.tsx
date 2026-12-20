@@ -146,9 +146,8 @@ export function MmpKanbanBoard({
     <div className="mmp-board-wrap" data-testid="mmp-kanban-board">
       <div className="mmp-board-bar">
         <div className="mmp-keys-hint">
-          <Kbd>j</Kbd><Kbd>k</Kbd> nav &middot; <Kbd>h</Kbd><Kbd>l</Kbd> col &middot; <Kbd>1</Kbd>–<Kbd>5</Kbd> move &middot; <Kbd>Enter</Kbd> zoom
           <HelpPopover label="Kanban help" testId="help-mmp-kanban">
-            Flat 5-column MMP board. Click any card to zoom to its linked asset/room. Moving to Done (5) requires custodian initials.
+            <Kbd>j</Kbd><Kbd>k</Kbd> nav &middot; <Kbd>h</Kbd><Kbd>l</Kbd> col &middot; <Kbd>1</Kbd>–<Kbd>5</Kbd> move &middot; <Kbd>Enter</Kbd> zoom. Moving to Done (5) requires custodian initials.
           </HelpPopover>
         </div>
         <button

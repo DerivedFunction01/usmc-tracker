@@ -9,7 +9,7 @@ import { useHoldBoard } from "../core/ports";
 export function Home() {
   const [open, setOpen] = useState<string | null>(null);
   const board = useHoldBoard();
-  if (!board.ready) return <p>Import a records pack to open the register.</p>;
+  if (!board.ready) return <p>Import a records pack to open Home.</p>;
 
   const group = (key: string, title: string, body: React.ReactNode) => (
     <section className="panel" key={key}>

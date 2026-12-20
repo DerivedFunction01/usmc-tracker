@@ -11,7 +11,7 @@ import { useIdentify } from "../core/ports";
  * next bundle build. */
 export function Identify() {
   const id = useIdentify();
-  if (!id.ready) return <p>Import a records pack to open the register.</p>;
+  if (!id.ready) return <p>Import a records pack to open Identify.</p>;
 
   return (
     <div>

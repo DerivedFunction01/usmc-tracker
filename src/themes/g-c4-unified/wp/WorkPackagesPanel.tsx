@@ -242,7 +242,7 @@ export function WorkPackagesPanel({
             !{contentionTotal}
           </span>
           <HelpPopover label="Work Packages help" testId="help-wp-main">
-            Composable DAG sub-packages (depth &lt;= 6), deterministic GO/AT RISK/NO-GO roll-up, parametric Scale preview, pool_archetype selection, usage meters, and Seed C/B .xlsx pull sheets. Zero AI / offline.
+            Composable DAG sub-packages (depth &lt;= 6), deterministic GO/AT RISK/NO-GO roll-up, parametric Scale preview, pool_archetype selection, usage meters, and Seed C/B .xlsx pull sheets.
           </HelpPopover>
         </div>
 
