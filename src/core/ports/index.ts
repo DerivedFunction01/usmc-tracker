@@ -22,6 +22,7 @@ export {
 export { useIdentify, type IdentifyPort } from "./useIdentify";
 export { useIntake, type IntakePort } from "./useIntake";
 export { useTribunal, type TribunalPort } from "./useTribunal";
+export { useCloseout, type CloseoutPort } from "./useCloseout";
 export { useEvents, type EventsPort } from "./useEvents";
 export { useGuardrails, type GuardrailsPort } from "./useGuardrails";
 export { useAudit, type AuditPort } from "./useAudit";
