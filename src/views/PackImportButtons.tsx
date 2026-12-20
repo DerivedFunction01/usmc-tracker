@@ -33,9 +33,9 @@ export function PackImportButtons({ buttonClassName }: { buttonClassName?: strin
       <button type="button" className={buttonClassName} onClick={() => assetsRef.current?.click()}>
         Import asset pack
       </button>
-      <input ref={recordsRef} type="file" accept=".zip" hidden
+      <input ref={recordsRef} type="file" accept=".zip" hidden data-pack-kind="records"
         onChange={(e) => void pick(e, "records")} />
-      <input ref={assetsRef} type="file" accept=".zip" hidden
+      <input ref={assetsRef} type="file" accept=".zip" hidden data-pack-kind="assets"
         onChange={(e) => void pick(e, "assets")} />
     </>
   );
