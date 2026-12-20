@@ -719,6 +719,20 @@ export function targetsSnapshotOf(state: TargetsState): TargetsSnapshotState {
   };
 }
 
+/** Restore a state from a persisted snapshot over the
+ * population's fixture, so standings persist across the
+ * save/read-back with no silent reset — the load-on-mount
+ * leg of the port form reads this record on a fresh load. */
+export function targetsStateFromSnapshot(fixture: TargetsFixture, snap: TargetsSnapshotState): TargetsState {
+  return {
+    fixture,
+    declared: snap.declared ?? [],
+    sessionLines: snap.sessionLines ?? {},
+    closed: snap.closed ?? [],
+    closedIds: snap.closedIds ?? [],
+  };
+}
+
 /**
  * The targets surface's only write: the target set's record
  * (declarations, the sessions' count lines, target closes)

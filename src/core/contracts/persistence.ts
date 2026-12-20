@@ -101,3 +101,22 @@ export async function saveThroughAdapter<TState = Record<string, unknown>>(
   }
   return adapter.saveSnapshot(snapshot, key);
 }
+
+/**
+ * The sanctioned read path, mirror of saveThroughAdapter: a
+ * snapshot loaded through the boundary's StorageAdapter under
+ * its key, standing only when it exists and its MOS namespace
+ * is the adapter's own. A surface's load-on-mount leg reads
+ * through this form, so a snapshot written under another
+ * namespace never restores here, and where no snapshot stands
+ * the read returns null and the fixture standings stand.
+ */
+export async function loadThroughAdapter<TState = Record<string, unknown>>(
+  adapter: StorageAdapter,
+  key?: string,
+): Promise<StateSnapshotEnvelope<TState> | null> {
+  const envelope = await adapter.loadSnapshot<TState>(key);
+  if (!envelope) return null;
+  if (envelope.mosId !== adapter.mosId) return null;
+  return envelope;
+}

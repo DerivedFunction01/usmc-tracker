@@ -455,6 +455,18 @@ export function matrixSnapshotOf(state: MatrixState): MatrixSnapshotState {
   return { population: state.fixture.population, cells: state.cells, history: state.history };
 }
 
+/** Restore a state from a persisted snapshot over the
+ * population's fixture, so standings persist across the
+ * save/read-back with no silent reset — the load-on-mount
+ * leg of the port form reads this record on a fresh load. */
+export function matrixStateFromSnapshot(fixture: MatrixFixture, snap: MatrixSnapshotState): MatrixState {
+  return {
+    fixture,
+    cells: snap.cells ?? {},
+    history: snap.history ?? [],
+  };
+}
+
 /**
  * The matrix surface's only write: the matrix record (the
  * standing cells and the version record) saved as a snapshot

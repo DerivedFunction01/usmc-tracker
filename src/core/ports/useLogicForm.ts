@@ -5,23 +5,32 @@
  * (saveThroughAdapter, via core/logic-form's
  * persistLogicForm) on an adapter created for the
  * population's own MOS namespace, under the surface's own
- * namespace (`logic-form-<population>`). No write touches a
- * side store. */
+ * namespace (`logic-form-<population>`). On mount the port
+ * loads each population's persisted snapshot through the
+ * same adapter (loadThroughAdapter, via the shared
+ * useSnapshotRestore leg), so a fresh load renders the
+ * persisted record where a snapshot stands and the fixture
+ * standings where none stands. No write touches a side
+ * store. */
 import { useCallback, useMemo, useRef, useState } from "react";
 import { createAdapters } from "../../adapters/index";
+import { loadThroughAdapter } from "../contracts/persistence";
 import {
   LOGIC_FIXTURES,
   MAINTAINER,
   answerQuestion,
   currentQuestion,
+  logicStateFromSnapshot,
   persistLogicForm,
   initialLogicState,
   submitRecord,
   type ActResult,
   type GateResult,
   type LogicPopulation,
+  type LogicSnapshotState,
   type LogicState,
 } from "../logic-form/logicForm";
+import { useSnapshotRestore } from "./useSnapshotRestore";
 
 export interface LogicFormPort {
   population: LogicPopulation;
@@ -47,6 +56,20 @@ export function useLogicForm(): LogicFormPort {
   const [version, setVersion] = useState(0);
   const [notice, setNotice] = useState("");
   const [offending, setOffending] = useState<readonly string[]>([]);
+
+  // The load-on-mount leg: a population's persisted snapshot,
+  // where one stands, restores over its fixture standings.
+  useSnapshotRestore(
+    states,
+    () => setVersion((v) => v + 1),
+    async (pop) => {
+      const fixture = LOGIC_FIXTURES[pop];
+      const adapter = createAdapters(fixture.mosId).storage;
+      const envelope = await loadThroughAdapter<LogicSnapshotState>(adapter, `logic-form-${pop}`);
+      return envelope ? logicStateFromSnapshot(fixture, envelope.state) : null;
+    },
+    ["eaf", "motor_t"],
+  );
 
   const state = states.current[population];
   const current = currentQuestion(state);

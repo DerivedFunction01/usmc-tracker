@@ -5,9 +5,15 @@
  * population's snapshot through the persistence contract's
  * sanctioned path (saveThroughAdapter, via core/solver's
  * persistSolver) on an adapter created for the population's
- * own MOS namespace. No write touches a side store. */
+ * own MOS namespace. On mount the port loads each
+ * population's persisted snapshot through the same adapter
+ * (loadThroughAdapter, via the shared useSnapshotRestore
+ * leg), so a fresh load renders the persisted decision
+ * record where a snapshot stands and the fixture standings
+ * where none stands. No write touches a side store. */
 import { useCallback, useMemo, useRef, useState } from "react";
 import { createAdapters } from "../../adapters/index";
+import { loadThroughAdapter } from "../contracts/persistence";
 import {
   MAINTENANCE_CONTROL,
   SOLVER_FIXTURES,
@@ -19,12 +25,15 @@ import {
   setHolderExcluded,
   setSourceExcluded,
   solve,
+  solverStateFromSnapshot,
   unlockLine,
   type ActResult,
   type CandidateSet,
   type SolverPopulation,
+  type SolverSnapshotState,
   type SolverState,
 } from "../solver/solver";
+import { useSnapshotRestore } from "./useSnapshotRestore";
 
 export interface SolverPort {
   population: SolverPopulation;
@@ -49,6 +58,20 @@ export function useSolver(): SolverPort {
   });
   const [version, setVersion] = useState(0);
   const [notice, setNotice] = useState("");
+
+  // The load-on-mount leg: a population's persisted snapshot,
+  // where one stands, restores over its fixture standings.
+  useSnapshotRestore(
+    states,
+    () => setVersion((v) => v + 1),
+    async (pop) => {
+      const fixture = SOLVER_FIXTURES[pop];
+      const adapter = createAdapters(fixture.mosId).storage;
+      const envelope = await loadThroughAdapter<SolverSnapshotState>(adapter, `solver-${pop}`);
+      return envelope ? solverStateFromSnapshot(fixture, envelope.state) : null;
+    },
+    ["eaf", "motor_t"],
+  );
 
   const state = states.current[population];
   const candidates = useMemo(

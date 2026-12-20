@@ -662,6 +662,17 @@ export function logicSnapshotOf(state: LogicState): LogicSnapshotState {
   return { population: state.fixture.population, record: state.record };
 }
 
+/** Restore a state from a persisted snapshot over the
+ * population's fixture, so the record persists across the
+ * save/read-back with no silent reset — the load-on-mount
+ * leg of the port form reads this record on a fresh load. */
+export function logicStateFromSnapshot(fixture: ContainerFixture, snap: LogicSnapshotState): LogicState {
+  return {
+    fixture,
+    record: snap.record ?? initialLogicState(fixture).record,
+  };
+}
+
 /**
  * The surface's only write: the enumeration record (draft
  * answers as they land, and the submitted record at the gate)

@@ -680,6 +680,28 @@ export interface QualityLogSnapshotState {
   qualityLog: QualityLogEntry[];
 }
 
+/** Restore a state from the persisted snapshots over the
+ * population's fixture, so standings persist across the
+ * save/read-back with no silent reset — the load-on-mount
+ * leg of the port form reads these records on a fresh
+ * load. The two streams restore from their own snapshots,
+ * as they persist: a stream with no snapshot standing
+ * opens in its fixture form. The entry in programme (the
+ * draft) stands outside both snapshots, as the persist
+ * form carries it, and opens standing nowhere. */
+export function guardrailsStateFromSnapshots(
+  fixture: GuardrailsFixture,
+  ops: GuardrailsSnapshotState | null,
+  log: QualityLogSnapshotState | null,
+): GuardrailsState {
+  return {
+    fixture,
+    draft: null,
+    entries: ops?.entries ?? fixture.openAtLoad.map((e) => ({ ...e })),
+    qualityLog: log?.qualityLog ?? [],
+  };
+}
+
 async function persist<T>(
   adapter: StorageAdapter,
   mosId: string,

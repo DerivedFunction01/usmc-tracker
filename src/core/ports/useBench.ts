@@ -2,13 +2,20 @@
  * are the core bench acts; every act persists the population's
  * snapshot through the persistence contract's sanctioned path
  * (saveThroughAdapter, via core/bench's persistBench) on an
- * adapter created for the population's own MOS namespace. No
- * write touches a side store. */
+ * adapter created for the population's own MOS namespace. On
+ * mount the port loads each population's persisted snapshot
+ * through the same adapter (loadThroughAdapter, via the
+ * shared useSnapshotRestore leg), so a fresh load renders
+ * the persisted standings where a snapshot stands and the
+ * fixture standings where none stands. No write touches a
+ * side store. */
 import { useCallback, useMemo, useRef, useState } from "react";
 import { createAdapters } from "../../adapters/index";
+import { loadThroughAdapter } from "../contracts/persistence";
 import {
   BENCH_FIXTURES,
   CUSTODIAN,
+  benchStateFromSnapshot,
   exitBench,
   initialBenchState,
   persistBench,
@@ -16,8 +23,10 @@ import {
   returnItem,
   type ActResult,
   type BenchPopulation,
+  type BenchSnapshotState,
   type BenchState,
 } from "../bench/bench";
+import { useSnapshotRestore } from "./useSnapshotRestore";
 
 export interface BenchPort {
   population: BenchPopulation;
@@ -38,6 +47,20 @@ export function useBench(): BenchPort {
   });
   const [version, setVersion] = useState(0);
   const [notice, setNotice] = useState("");
+
+  // The load-on-mount leg: a population's persisted snapshot,
+  // where one stands, restores over its fixture standings.
+  useSnapshotRestore(
+    states,
+    () => setVersion((v) => v + 1),
+    async (pop) => {
+      const fixture = BENCH_FIXTURES[pop];
+      const adapter = createAdapters(fixture.mosId).storage;
+      const envelope = await loadThroughAdapter<BenchSnapshotState>(adapter, `bench-${pop}`);
+      return envelope ? benchStateFromSnapshot(fixture, envelope.state) : null;
+    },
+    ["eaf", "motor_t"],
+  );
 
   const state = states.current[population];
 

@@ -720,6 +720,17 @@ export function closeoutSnapshotOf(state: CloseoutState): CloseoutSnapshotState 
   return { parent: state.fixture.parent, sessions: state.sessions };
 }
 
+/** Restore a state from a persisted snapshot over the
+ * parent's fixture, so standings persist across the
+ * save/read-back with no silent reset — the load-on-mount
+ * leg of the port form reads this record on a fresh load. */
+export function closeoutStateFromSnapshot(fixture: CloseoutFixture, snap: CloseoutSnapshotState): CloseoutState {
+  return {
+    fixture,
+    sessions: snap.sessions ?? [],
+  };
+}
+
 /**
  * The closeout's only write: the parent's record (its
  * sessions, their standings, their follow-ons and

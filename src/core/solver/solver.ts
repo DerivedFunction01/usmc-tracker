@@ -827,6 +827,21 @@ export function solverSnapshotOf(state: SolverState): SolverSnapshotState {
   return { population: state.fixture.population, decisions: state.decisions };
 }
 
+/** Restore a state from a persisted snapshot over the
+ * population's fixture, so the decision record persists
+ * across the save/read-back with no silent reset — the
+ * load-on-mount leg of the port form reads this record on
+ * a fresh load. The steering constraints stand outside
+ * the persisted record, as the persist form carries them:
+ * a restored state opens with no constraint standing. */
+export function solverStateFromSnapshot(fixture: SolverFixture, snap: SolverSnapshotState): SolverState {
+  return {
+    fixture,
+    constraints: EMPTY_CONSTRAINTS,
+    decisions: snap.decisions ?? [],
+  };
+}
+
 /**
  * The solver surface's only write: the decision records saved
  * as a snapshot through the persistence contract's sanctioned

@@ -4,24 +4,33 @@
  * population's snapshot through the persistence contract's
  * sanctioned path (saveThroughAdapter, via core/matrix's
  * persistMatrix) on an adapter created for the population's
- * own MOS namespace. No write touches a side store. */
+ * own MOS namespace. On mount the port loads each
+ * population's persisted snapshot through the same adapter
+ * (loadThroughAdapter, via the shared useSnapshotRestore
+ * leg), so a fresh load renders the persisted standings
+ * where a snapshot stands and the fixture standings where
+ * none stands. No write touches a side store. */
 import { useCallback, useMemo, useRef, useState } from "react";
 import { createAdapters } from "../../adapters/index";
+import { loadThroughAdapter } from "../contracts/persistence";
 import {
   MATRIX_FIXTURES,
   SESSION_AUTHOR,
   SESSION_DATE,
   changeCell,
   initialMatrixState,
+  matrixStateFromSnapshot,
   persistMatrix,
   standingValueLabel,
   workTypeLabel,
   type ActResult,
   type MatrixPopulation,
+  type MatrixSnapshotState,
   type MatrixState,
   type RestatedRead,
   type WorkTypeId,
 } from "../matrix/matrix";
+import { useSnapshotRestore } from "./useSnapshotRestore";
 
 export interface MatrixPort {
   population: MatrixPopulation;
@@ -48,6 +57,20 @@ export function useMatrix(): MatrixPort {
   const [version, setVersion] = useState(0);
   const [notice, setNotice] = useState("");
   const [restated, setRestated] = useState<RestatedRead | null>(null);
+
+  // The load-on-mount leg: a population's persisted snapshot,
+  // where one stands, restores over its fixture standings.
+  useSnapshotRestore(
+    states,
+    () => setVersion((v) => v + 1),
+    async (pop) => {
+      const fixture = MATRIX_FIXTURES[pop];
+      const adapter = createAdapters(fixture.mosId).storage;
+      const envelope = await loadThroughAdapter<MatrixSnapshotState>(adapter, `matrix-${pop}`);
+      return envelope ? matrixStateFromSnapshot(fixture, envelope.state) : null;
+    },
+    ["eaf", "motor_t"],
+  );
 
   const state = states.current[population];
 

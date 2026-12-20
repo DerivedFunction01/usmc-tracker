@@ -3,23 +3,31 @@
  * lands a record persists the period's snapshot through the
  * persistence contract's sanctioned path (saveThroughAdapter,
  * via core/intake's persistIntake) on an adapter created for
- * the period's own MOS namespace. No write touches a side
- * store. */
+ * the period's own MOS namespace. On mount the port loads
+ * each period's persisted snapshot through the same adapter
+ * (loadThroughAdapter, via the shared useSnapshotRestore
+ * leg), so a fresh load renders the persisted standings
+ * where a snapshot stands and the fixture standings where
+ * none stands. No write touches a side store. */
 import { useCallback, useMemo, useRef, useState } from "react";
 import { createAdapters } from "../../adapters/index";
+import { loadThroughAdapter } from "../contracts/persistence";
 import {
   INTAKE_FIXTURES,
   closeIntake,
   confirmProposal,
   dispositionDisagreement,
   initialIntakeState,
+  intakeStateFromSnapshot,
   persistIntake,
   rejectProposal,
   type ActResult,
   type IntakePopulation,
+  type IntakeSnapshotState,
   type IntakeState,
   type LegSide,
 } from "../intake/intake";
+import { useSnapshotRestore } from "./useSnapshotRestore";
 
 export interface IntakePort {
   population: IntakePopulation;
@@ -51,6 +59,20 @@ export function useIntake(): IntakePort {
   const [confirmer, setConfirmer] = useState(DEFAULT_CONFIRMER.eaf);
   const [confirmerSide, setConfirmerSide] = useState<LegSide>("maintenance");
   const [notice, setNotice] = useState("");
+
+  // The load-on-mount leg: a period's persisted snapshot,
+  // where one stands, restores over its fixture standings.
+  useSnapshotRestore(
+    states,
+    () => setVersion((v) => v + 1),
+    async (pop) => {
+      const fixture = INTAKE_FIXTURES[pop];
+      const adapter = createAdapters(fixture.period.mosId).storage;
+      const envelope = await loadThroughAdapter<IntakeSnapshotState>(adapter, `intake-${fixture.period.id}`);
+      return envelope ? intakeStateFromSnapshot(fixture, envelope.state) : null;
+    },
+    ["eaf", "motor_t"],
+  );
 
   const state = states.current[population];
 

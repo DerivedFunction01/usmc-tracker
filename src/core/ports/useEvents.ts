@@ -3,20 +3,29 @@
  * act persists the population's snapshot through the
  * persistence contract's sanctioned path (saveThroughAdapter,
  * via core/events' persistEvents) on an adapter created for
- * the population's own MOS namespace. No write touches a
+ * the population's own MOS namespace. On mount the port
+ * loads each population's persisted snapshot through the
+ * same adapter (loadThroughAdapter, via the shared
+ * useSnapshotRestore leg), so a fresh load renders the
+ * persisted standings where a snapshot stands and the
+ * fixture standings where none stands. No write touches a
  * side store. */
 import { useCallback, useMemo, useRef, useState } from "react";
 import { createAdapters } from "../../adapters/index";
+import { loadThroughAdapter } from "../contracts/persistence";
 import {
   EVENTS_FIXTURES,
   MAINTAINER,
   countRequirement,
+  eventsStateFromSnapshot,
   initialEventsState,
   persistEvents,
   type ActResult,
   type EventsPopulation,
+  type EventsSnapshotState,
   type EventsState,
 } from "../events/events";
+import { useSnapshotRestore } from "./useSnapshotRestore";
 
 export interface EventsPort {
   population: EventsPopulation;
@@ -35,6 +44,20 @@ export function useEvents(): EventsPort {
   });
   const [version, setVersion] = useState(0);
   const [notice, setNotice] = useState("");
+
+  // The load-on-mount leg: a population's persisted snapshot,
+  // where one stands, restores over its fixture standings.
+  useSnapshotRestore(
+    states,
+    () => setVersion((v) => v + 1),
+    async (pop) => {
+      const fixture = EVENTS_FIXTURES[pop];
+      const adapter = createAdapters(fixture.mosId).storage;
+      const envelope = await loadThroughAdapter<EventsSnapshotState>(adapter, `events-${pop}`);
+      return envelope ? eventsStateFromSnapshot(fixture, envelope.state) : null;
+    },
+    ["eaf", "motor_t"],
+  );
 
   const state = states.current[population];
 

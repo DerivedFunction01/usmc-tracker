@@ -3,10 +3,16 @@
  * persists the session's snapshot through the persistence
  * contract's sanctioned path (saveThroughAdapter, via
  * core/tribunal's persistTribunal) on an adapter created for
- * the session's own MOS namespace. No write touches a side
- * store. */
+ * the session's own MOS namespace. On mount the port loads
+ * each session's persisted snapshot through the same
+ * adapter (loadThroughAdapter, via the shared
+ * useSnapshotRestore leg), so a fresh load renders the
+ * persisted standings where a snapshot stands and the
+ * fixture standings where none stands. No write touches a
+ * side store. */
 import { useCallback, useMemo, useRef, useState } from "react";
 import { createAdapters } from "../../adapters/index";
+import { loadThroughAdapter } from "../contracts/persistence";
 import {
   TRIBUNAL_FIXTURES,
   enterCount,
@@ -18,12 +24,15 @@ import {
   recountSubmit,
   recountZeroCount,
   submitSession,
+  tribunalStateFromSnapshot,
   zeroCount,
   type ActResult,
   type DispositionKind,
   type TribunalPopulation,
+  type TribunalSnapshotState,
   type TribunalState,
 } from "../tribunal/tribunal";
+import { useSnapshotRestore } from "./useSnapshotRestore";
 
 export interface TribunalPort {
   population: TribunalPopulation;
@@ -51,6 +60,20 @@ export function useTribunal(): TribunalPort {
   const [version, setVersion] = useState(0);
   const [actor, setActor] = useState("Custodian");
   const [notice, setNotice] = useState("");
+
+  // The load-on-mount leg: a session's persisted snapshot,
+  // where one stands, restores over its fixture standings.
+  useSnapshotRestore(
+    states,
+    () => setVersion((v) => v + 1),
+    async (pop) => {
+      const fixture = TRIBUNAL_FIXTURES[pop];
+      const adapter = createAdapters(fixture.session.mosId).storage;
+      const envelope = await loadThroughAdapter<TribunalSnapshotState>(adapter, `tribunal-${fixture.session.id}`);
+      return envelope ? tribunalStateFromSnapshot(fixture, envelope.state) : null;
+    },
+    ["eaf", "motor_t"],
+  );
 
   const state = states.current[population];
 

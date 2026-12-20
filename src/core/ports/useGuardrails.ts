@@ -5,9 +5,15 @@
  * log as separate snapshots (persistGuardrails and
  * persistQualityLog, both via saveThroughAdapter) on an
  * adapter created for the population's own MOS namespace.
- * No write touches a side store. */
+ * On mount the port loads each population's two persisted
+ * snapshots through the same adapter (loadThroughAdapter,
+ * via the shared useSnapshotRestore leg), so a fresh load
+ * renders the persisted standings where a snapshot stands
+ * and the fixture standings where none stands. No write
+ * touches a side store. */
 import { useCallback, useMemo, useRef, useState } from "react";
 import { createAdapters } from "../../adapters/index";
+import { loadThroughAdapter } from "../contracts/persistence";
 import {
   ENTRY_AUTHORS,
   GUARDRAILS_FIXTURES,
@@ -16,6 +22,7 @@ import {
   enterKind,
   enterQuantity,
   enterReview,
+  guardrailsStateFromSnapshots,
   initialGuardrailsState,
   nameOverride,
   persistGuardrails,
@@ -25,8 +32,11 @@ import {
   type ActResult,
   type EntryKind,
   type GuardrailsPopulation,
+  type GuardrailsSnapshotState,
   type GuardrailsState,
+  type QualityLogSnapshotState,
 } from "../guardrails/guardrails";
+import { useSnapshotRestore } from "./useSnapshotRestore";
 
 export interface GuardrailsPort {
   population: GuardrailsPopulation;
@@ -54,6 +64,24 @@ export function useGuardrails(): GuardrailsPort {
   const [version, setVersion] = useState(0);
   const [author, setAuthor] = useState<string>(ENTRY_AUTHORS[0]);
   const [notice, setNotice] = useState("");
+
+  // The load-on-mount leg: a population's persisted snapshots
+  // (the operational record and the quality log, each from
+  // its own), where either stands, restore over its fixture
+  // standings.
+  useSnapshotRestore(
+    states,
+    () => setVersion((v) => v + 1),
+    async (pop) => {
+      const fixture = GUARDRAILS_FIXTURES[pop];
+      const adapter = createAdapters(fixture.mosId).storage;
+      const ops = await loadThroughAdapter<GuardrailsSnapshotState>(adapter, `guardrails-${pop}`);
+      const log = await loadThroughAdapter<QualityLogSnapshotState>(adapter, `guardrails-quality-${pop}`);
+      if (!ops && !log) return null;
+      return guardrailsStateFromSnapshots(fixture, ops?.state ?? null, log?.state ?? null);
+    },
+    ["eaf", "motor_t"],
+  );
 
   const state = states.current[population];
 
