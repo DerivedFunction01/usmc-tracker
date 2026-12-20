@@ -26,6 +26,7 @@ export { useCloseout, type CloseoutPort } from "./useCloseout";
 export { useEvents, type EventsPort } from "./useEvents";
 export { useGuardrails, type GuardrailsPort } from "./useGuardrails";
 export { useBench, type BenchPort } from "./useBench";
+export { useScan, type ScanPort } from "./useScan";
 export { useTargets, type TargetsPort } from "./useTargets";
 export { useMatrix, type MatrixPort } from "./useMatrix";
 export { useAudit, type AuditPort } from "./useAudit";

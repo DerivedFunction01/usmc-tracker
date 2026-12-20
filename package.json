@@ -24,7 +24,8 @@
     "test:guardrails": "node tools/test-guardrails-t22.mjs",
     "test:logic-form": "node tools/test-logic-form-t24.mjs",
     "test:bench": "node tools/test-bench-t20.mjs",
-    "test:matrix": "node tools/test-matrix-t17.mjs"
+    "test:matrix": "node tools/test-matrix-t17.mjs",
+    "test:scan": "node tools/test-scan-t13.mjs"
   },
   "dependencies": {
     "fflate": "^0.8.2",
