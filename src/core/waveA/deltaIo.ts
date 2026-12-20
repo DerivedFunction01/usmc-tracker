@@ -1,4 +1,7 @@
-/** Offline Wave A delta bundle export/import (JSON portability across packs). */
+/** Offline Wave A delta bundle export/import (JSON portability across packs).
+ * Reads and writes land on the pack/storage layer via packRecords:
+ * an import is a set of record writes through the StorageAdapter,
+ * never into a browser-local side store. */
 import type { WaveADeltaBundle } from "./types";
 import {
   listCustodyEvents,
@@ -7,7 +10,7 @@ import {
   putCustodyEvent,
   putTriageDecision,
   putTurnoverSnapshot,
-} from "./waveAStore";
+} from "./packRecords";
 
 export async function exportWaveADeltasJson(packSha256: string): Promise<string> {
   const [triageDecisions, custodyEvents, turnoverSnapshots] = await Promise.all([

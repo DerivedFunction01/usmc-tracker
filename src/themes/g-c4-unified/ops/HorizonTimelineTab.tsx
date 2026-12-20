@@ -1,4 +1,4 @@
-/** Pack-Scoped Readiness Horizon Timeline consuming unified zero-SQL useCustodyAndTurnover port (`eaf-wave-a-v1`).
+/** Pack-Scoped Readiness Horizon Timeline consuming unified zero-SQL useCustodyAndTurnover port (pack records via the storage adapter).
  * Strictly scoped to active packId — zero EAF -> MT leakage. */
 import { useState } from "react";
 import { useCustodyAndTurnover, type AnalyticsPort } from "../../../core/ports";
@@ -31,7 +31,7 @@ export function HorizonTimelineTab({ analytics, onOpenSessions }: HorizonTimelin
         <div>
           <h2 className="bi-card-title">Readiness Horizon &amp; Shift Cadence</h2>
           <p className="bi-card-sub">
-            Companion IndexedDB <code>eaf-wave-a-v1</code> ({custody.storageBackend}) scoped strictly to{" "}
+            Pack records via storage adapter ({custody.storageBackend}) scoped strictly to{" "}
             <strong>{analytics.population || "pack"}</strong> ({custody.packId ? custody.packId.slice(0, 12) : "active"}).
           </p>
         </div>

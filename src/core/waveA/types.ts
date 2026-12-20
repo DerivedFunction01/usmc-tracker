@@ -1,5 +1,6 @@
 /** Unified Wave A shared TypeScript contracts (A1, A2, A3, A4, A6).
- * D2 freeze: zero SQLite schema changes. All operational logs live in companion IDB. */
+ * D2 freeze: zero SQLite schema changes. All operational records are
+ * pack records on the pack/storage layer (see packRecords.ts). */
 
 export type PackKey = string; // Active pack SHA-256 / pack_id
 
