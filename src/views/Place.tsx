@@ -11,7 +11,7 @@ interface Props {
  * beside both. Queue items hold no position in the tree. */
 export function Place({ selectedNodeId, onSelectNode }: Props) {
   const tree = useLocationTree(selectedNodeId);
-  if (!tree.ready) return <p>Import a records pack to open the register.</p>;
+  if (!tree.ready) return <p>Import a records pack to open Place.</p>;
 
   const renderNode = (node: LocationTreeNode): React.ReactNode => (
     <li key={node.id}>
