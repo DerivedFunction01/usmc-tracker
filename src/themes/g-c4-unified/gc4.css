@@ -706,7 +706,6 @@
   .bi-controls > * {
     flex-shrink: 0;
   }
-  .bi-nav-row,
   .gc4-subtab-bar {
     display: flex;
     flex-wrap: nowrap;
@@ -716,7 +715,6 @@
     padding-bottom: 2px;
     -webkit-overflow-scrolling: touch;
   }
-  .bi-nav-row > *,
   .gc4-subtab-bar > * {
     flex-shrink: 0;
     white-space: nowrap;
@@ -1123,7 +1121,6 @@
 .wa-check-box { width: 18px; height: 18px; border: 1.5px dashed currentColor; display: inline-block; }
 
 /* Mobile horizontal safety for nav bar */
-.bi-nav-row { flex-wrap: wrap; }
 .bi-main { overflow-x: hidden; }
 
 /* Mandatory light-paper @media print override across ALL polarities */
@@ -1148,12 +1145,12 @@
 /* === R17 Blind Critic P0/P1/P2 Polish === */
 .bi-app { min-height: 100vh; overflow-x: hidden; }
 .bi-main { padding-bottom: 88px; }
-.bi-header, .gc4-toolbar-row, .bi-header-top, .bi-controls, .bi-nav-row, .gc4-subtab-bar {
+.bi-header, .gc4-toolbar-row, .bi-header-top, .bi-controls, .gc4-subtab-bar {
   flex-wrap: wrap;
   max-width: 100%;
   box-sizing: border-box;
 }
-.bi-nav-row, .gc4-subtab-bar { gap: 6px; }
+.gc4-subtab-bar { gap: 6px; }
 .wa-triage-row { flex-wrap: wrap; word-break: break-word; }
 .wa-triage-row > * { min-width: 0; max-width: 100%; }
 
@@ -3688,9 +3685,7 @@
 
 /* Lane E, N6 at phone widths: Home's sub-navigation wraps
  * in its tab form; the earlier mobile rule that set it
- * scrolling sideways does not stand for it. (The .bi-nav-row
- * half of that rule has no shell standing left; surface
- * rows that carry the class keep their own form.) */
+ * scrolling sideways does not stand for it. */
 @media (max-width: 640px) {
   .gc4-subtab-bar {
     flex-wrap: wrap;
