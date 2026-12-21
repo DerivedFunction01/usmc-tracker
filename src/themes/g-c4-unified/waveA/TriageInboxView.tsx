@@ -1,6 +1,6 @@
 /** A1: Guided Unlocated Triage Inbox (#/triage).
  * Keyboard-enabled (j/k/b/u/d/x/s/z) queue over 1,394 EAF / 60 MT unlocated items.
- * Pack records on the pack/storage layer, scoped strictly by pack_id; zero SQLite mutation. */
+ * Unified StorageAdapter scoped strictly by pack_id; zero SQLite mutation. */
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, CheckCircle2, Undo2 } from "lucide-react";
 import {
@@ -9,7 +9,6 @@ import {
   type TriageStatus,
   type ViewKey,
 } from "../../../core/ports";
-import { PackGateNotice } from "../PackGateNotice";
 
 interface Props {
   onNavigate: (view: ViewKey, param?: string | null) => void;
@@ -102,7 +101,7 @@ export function TriageInboxView({ onNavigate }: Props) {
   if (!inbox.ready) {
     return (
       <section className="gc2-card">
-        <PackGateNotice surface="the Unlocated Triage Inbox" />
+        <p>Import a records pack to open the Unlocated Triage Inbox.</p>
       </section>
     );
   }
@@ -125,7 +124,7 @@ export function TriageInboxView({ onNavigate }: Props) {
             {inbox.summary.triagedCount.toLocaleString()} of{" "}
             {inbox.summary.totalUnlocatedFromPack.toLocaleString()} triaged ·{" "}
             {inbox.summary.remainingCount.toLocaleString()} remaining · staged in{" "}
-            <span className="gc2-mono">pack records</span> (zero SQLite mutation)
+            <span className="gc2-mono">StorageAdapter</span> (zero SQLite mutation)
           </div>
         </div>
         <button

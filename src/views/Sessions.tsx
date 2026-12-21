@@ -25,7 +25,7 @@ export function Sessions({ operator, selectedSessionId, onSelectSession }: Props
   const [note, setNote] = useState("");
 
   const cs = useCountSession(selectedSessionId);
-  if (!cs.ready) return <p>Import a records pack to open Sessions.</p>;
+  if (!cs.ready) return <p>Import a records pack to open the register.</p>;
 
   const open = () => {
     if (!scopeId) { setNote("choose a scope first"); return; }

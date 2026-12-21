@@ -11,7 +11,8 @@ import embeddedRaw from "../../../packs/eaf/assets/packs/embedded-meshes-v2.1.js
 import groupedRaw from "../../core/data/grouped-families-v2.1.json";
 import modelsRaw from "../../core/data/spatial-models-v2.1.json";
 
-export type OpsSubTab = "bi" | "pivot" | "heatmap" | "horizon" | "spatial";
+export type WorkspaceMode = "field" | "desk" | "ops";
+export type OpsSubTab = "bi" | "pivot" | "heatmap" | "horizon" | "spatial" | "media";
 
 export interface SpatialJumpDetail {
   kind: "zone" | "model" | "part" | "family" | "drill";
@@ -36,6 +37,7 @@ export interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
   packId: string | null;
+  onMode: (m: WorkspaceMode) => void;
   onRoute: (r: ViewKey) => void;
   onOpsTab: (t: OpsSubTab) => void;
   onFilterClass: (cls: string) => void;
@@ -87,6 +89,7 @@ export function CommandPalette({
   open,
   onClose,
   packId,
+  onMode,
   onRoute,
   onOpsTab,
   onFilterClass,
@@ -108,6 +111,7 @@ export function CommandPalette({
 
   const actions = useMemo<PaletteAction[]>(() => {
     const jumpToSpatial = (detail: SpatialJumpDetail) => {
+      onMode("ops");
       onOpsTab("spatial");
       onRoute("home");
       setTimeout(() => emitSpatialJump(detail), 30);
@@ -170,18 +174,18 @@ export function CommandPalette({
     }));
 
     const cmdActions: PaletteAction[] = [
-      { id: "t-spatial", scope: ">", group: "Home", label: "Spatial", hint: "Viewer", shortcut: "G V", run: () => { onOpsTab("spatial"); onRoute("home"); } },
-      { id: "t-bi", scope: ">", group: "Home", label: "Overview", hint: "Sub-tab", run: () => { onOpsTab("bi"); onRoute("home"); } },
-      { id: "t-pivot", scope: ">", group: "Home", label: "Shortfalls by Class", hint: "Sub-tab", run: () => { onOpsTab("pivot"); onRoute("home"); } },
-      { id: "t-heat", scope: ">", group: "Home", label: "Bays", hint: "Sub-tab", run: () => { onOpsTab("heatmap"); onRoute("home"); } },
-      { id: "t-hor", scope: ">", group: "Home", label: "Timeline", hint: "Sub-tab", run: () => { onOpsTab("horizon"); onRoute("home"); } },
-      { id: "t-media", scope: ">", group: "Find", label: "Media Mappings & Coverage Gaps", hint: "Destination", run: () => { onRoute("media"); } },
+      { id: "t-spatial", scope: ">", group: "Readiness Ops", label: "Spatial Graph & 3D/2D Viewer", hint: "Viewer", shortcut: "G V", run: () => { onMode("ops"); onOpsTab("spatial"); onRoute("home"); } },
+      { id: "t-bi", scope: ">", group: "Readiness Ops", label: "BI Pareto Analytics", hint: "Sub-tab", run: () => { onMode("ops"); onOpsTab("bi"); onRoute("home"); } },
+      { id: "t-pivot", scope: ">", group: "Readiness Ops", label: "5-Column Pivot Matrix", hint: "Sub-tab", run: () => { onMode("ops"); onOpsTab("pivot"); onRoute("home"); } },
+      { id: "t-heat", scope: ">", group: "Readiness Ops", label: "Leaf-Normalized Bay Heat-Map", hint: "Sub-tab", run: () => { onMode("ops"); onOpsTab("heatmap"); onRoute("home"); } },
+      { id: "t-hor", scope: ">", group: "Readiness Ops", label: "Readiness Horizon Timeline", hint: "Sub-tab", run: () => { onMode("ops"); onOpsTab("horizon"); onRoute("home"); } },
+      { id: "t-media", scope: ">", group: "Readiness Ops", label: "Corpus media_mappings & Coverage Gaps", hint: "Sub-tab", run: () => { onMode("ops"); onOpsTab("media"); onRoute("home"); } },
       { id: "wa-triage", scope: ">", group: "Wave A", label: "A1 Unlocated Triage Inbox", hint: "#/triage", shortcut: "G T", run: () => onRoute("triage") },
       { id: "wa-audit", scope: ">", group: "Wave A", label: "A2 60s FSMAO / CGRI Audit Packet", hint: "#/audit", shortcut: "G A", run: () => onRoute("audit") },
       { id: "wa-custody", scope: ">", group: "Wave A", label: "A3/A4 Custody & Unreturned Spotlight", hint: "#/custody", shortcut: "G C", run: () => onRoute("custody") },
       { id: "wa-print", scope: ">", group: "Wave A", label: "A6 Offline SVG QR & Shadow Board", hint: "#/print-studio", run: () => onRoute("print-studio") },
       { id: "r-reg", scope: ">", group: "Routes", label: "Register by System", hint: "#/register", shortcut: "G I", run: () => onRoute("register") },
-      { id: "r-await", scope: ">", group: "Filters", label: "Drill: awaiting_order Shortfalls", hint: "#/register", run: () => { onFilterClass("awaiting_order"); onRoute("register"); } },
+      { id: "r-await", scope: ">", group: "Filters", label: "Drill: awaiting_order Shortfalls", hint: "#/register", run: () => { onFilterClass("awaiting_order"); onMode("desk"); onRoute("register"); } },
       { id: "r-place", scope: ">", group: "Routes", label: "Place / Unlocated Overflow Tray", hint: "#/place", run: () => onRoute("place") },
       { id: "r-plates", scope: ">", group: "Routes", label: "Plates & Raster Inspection", hint: "#/plates", run: () => onRoute("plates") },
       { id: "r-sess", scope: ">", group: "Routes", label: "Count Sessions (Blind LOC-006 / P-485)", hint: "#/sessions", run: () => onRoute("sessions") },
@@ -192,19 +196,19 @@ export function CommandPalette({
 
     const helpActions: PaletteAction[] = [
       { id: "h-gi", scope: "?", group: "Chord", label: "Jump to Inventory Register", hint: "Global", shortcut: "G I", run: () => onRoute("register") },
-      { id: "h-gv", scope: "?", group: "Chord", label: "Jump to 3D/2D Viewer & Spatial Ops", hint: "Global", shortcut: "G V", run: () => { onOpsTab("spatial"); onRoute("home"); } },
+      { id: "h-gv", scope: "?", group: "Chord", label: "Jump to 3D/2D Viewer & Spatial Ops", hint: "Global", shortcut: "G V", run: () => { onMode("ops"); onOpsTab("spatial"); onRoute("home"); } },
       { id: "h-gc", scope: "?", group: "Chord", label: "Jump to Custody & Turn-In", hint: "Global", shortcut: "G C", run: () => onRoute("custody") },
       { id: "h-gt", scope: "?", group: "Chord", label: "Jump to Triage Inbox", hint: "Global", shortcut: "G T", run: () => onRoute("triage") },
       { id: "h-go", scope: "?", group: "Chord", label: "Jump to I/O Round-Trip (Paste/Grid/Print/Export)", hint: "Global", shortcut: "G O", run: () => onRoute("io") },
-      { id: "h-jk", scope: "?", group: "Triage", label: "Move focus down / up & sync camera", hint: "Queue", shortcut: "J / K", run: () => { onOpsTab("spatial"); onRoute("home"); } },
-      { id: "h-iso", scope: "?", group: "3D CAD", label: "Isolate / Ghost others (reversible)", hint: "Viewer", shortcut: "I", run: () => { onOpsTab("spatial"); onRoute("home"); } },
-      { id: "h-slice", scope: "?", group: "3D CAD", label: "Non-destructive Y/Z X-ray clipping slice", hint: "Viewer", shortcut: "Shift+X", run: () => { onOpsTab("spatial"); onRoute("home"); } },
-      { id: "h-zoom", scope: "?", group: "Spatial", label: "Strategic Zoom toggle (Yard -> Bay -> Tool)", hint: "Floorplan", shortcut: "Z / Space", run: () => { onOpsTab("spatial"); onRoute("home"); } },
+      { id: "h-jk", scope: "?", group: "Triage", label: "Move focus down / up & sync camera", hint: "Queue", shortcut: "J / K", run: () => { onMode("ops"); onOpsTab("spatial"); onRoute("home"); } },
+      { id: "h-iso", scope: "?", group: "3D CAD", label: "Isolate / Ghost others (reversible)", hint: "Viewer", shortcut: "I", run: () => { onMode("ops"); onOpsTab("spatial"); onRoute("home"); } },
+      { id: "h-slice", scope: "?", group: "3D CAD", label: "Non-destructive Y/Z X-ray clipping slice", hint: "Viewer", shortcut: "Shift+X", run: () => { onMode("ops"); onOpsTab("spatial"); onRoute("home"); } },
+      { id: "h-zoom", scope: "?", group: "Spatial", label: "Strategic Zoom toggle (Yard -> Bay -> Tool)", hint: "Floorplan", shortcut: "Z / Space", run: () => { onMode("ops"); onOpsTab("spatial"); onRoute("home"); } },
       { id: "h-esc", scope: "?", group: "Global", label: "Restore / Exit Isolate / Back one level", hint: "All views", shortcut: "Esc", run: () => {} },
     ];
 
     return [...roomActions, ...drillActions, ...familyActions, ...assetActions, ...partActions, ...cmdActions, ...helpActions];
-  }, [onRoute, onOpsTab, onFilterClass, onTogglePacks]);
+  }, [onMode, onRoute, onOpsTab, onFilterClass, onTogglePacks]);
 
   const rawTrimmed = query.trim();
   const firstChar = rawTrimmed[0];

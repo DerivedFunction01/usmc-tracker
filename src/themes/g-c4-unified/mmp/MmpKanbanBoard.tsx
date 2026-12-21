@@ -1,7 +1,7 @@
 /** Teams-Planner-Style Hairline 5-Column Kanban Board (G-C4 v2.3).
  * Anti-chip flat rectangles, 2px left-border accent, 6px status dot, keyboard (j/k, h/l, Enter, 1-5),
  * 390px tap column switcher bar, explicit sign-off prompt for Done/Verified, click-to-zoom spatial link. */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, MapPin, Plus } from "lucide-react";
 import { HelpPopover, Kbd } from "../HelpPopover";
 import {
@@ -14,7 +14,7 @@ import {
   type MmpPriority,
   type MmpStatus,
   type MmpTask,
-} from "./mmpSchema";
+} from "../../../core/domain/mmpSchema";
 
 export interface MmpKanbanBoardProps {
   tasks: MmpTask[];
@@ -62,8 +62,8 @@ export function MmpKanbanBoard({
     onMoveTask(task.task_uid, nextStatus);
   };
 
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
+  const keyHandlerRef = useRef<(e: KeyboardEvent) => void>(() => {});
+  keyHandlerRef.current = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT")) return;
       if (e.metaKey || e.ctrlKey || e.altKey || signOffTarget || adding) return;
@@ -107,10 +107,12 @@ export function MmpKanbanBoard({
         e.preventDefault();
         setAdding(true);
       }
-    };
+  };
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => keyHandlerRef.current(e);
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  });
+  }, []);
 
   const handleConfirmSignOff = () => {
     if (!signOffTarget || !signOffInitials.trim()) return;
@@ -146,8 +148,9 @@ export function MmpKanbanBoard({
     <div className="mmp-board-wrap" data-testid="mmp-kanban-board">
       <div className="mmp-board-bar">
         <div className="mmp-keys-hint">
+          <Kbd>J</Kbd><Kbd>K</Kbd> nav &middot; <Kbd>H</Kbd><Kbd>L</Kbd> col &middot; <Kbd>1</Kbd>–<Kbd>5</Kbd> move &middot; <Kbd>Enter</Kbd> zoom
           <HelpPopover label="Kanban help" testId="help-mmp-kanban">
-            <Kbd>j</Kbd><Kbd>k</Kbd> nav &middot; <Kbd>h</Kbd><Kbd>l</Kbd> col &middot; <Kbd>1</Kbd>–<Kbd>5</Kbd> move &middot; <Kbd>Enter</Kbd> zoom. Moving to Done (5) requires custodian initials.
+            Flat 5-column MMP board. Click any card to zoom to its linked asset/room. Moving to Done (5) requires custodian initials.
           </HelpPopover>
         </div>
         <button
@@ -260,9 +263,6 @@ export function MmpKanbanBoard({
                         onClick={() => {
                           setActiveCol(col.key);
                           setFocusedUid(t.task_uid);
-                          if (t.linked_asset_or_loc_uid) {
-                            onZoomToNode(t.linked_asset_or_loc_uid, t.linked_item_uid || undefined);
-                          }
                         }}
                       >
                         <div className="mmp-card-l1">

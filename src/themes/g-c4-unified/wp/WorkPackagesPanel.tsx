@@ -4,8 +4,9 @@
 import { useMemo, useState } from "react";
 import { Calendar, CheckSquare, Copy, Download, Layers, Plus, Snowflake, Upload } from "lucide-react";
 import { HelpPopover } from "../HelpPopover";
-import { triggerBlobDownload, type MmpTask } from "../mmp/mmpSchema";
-import { triggerFieldCountXlsxDownload, triggerXlsxDownload } from "../io/xlsxWriter";
+import { PaginationBar, usePagination } from "../../../ui";
+import { triggerBlobDownload, type MmpTask } from "../../../core/domain/mmpSchema";
+import { triggerFieldCountXlsxDownload, triggerXlsxDownload } from "../../../core/domain/xlsxWriter";
 import {
   INITIAL_ARCHETYPES,
   INITIAL_WP_CATALOG,
@@ -18,13 +19,13 @@ import {
   type WorkPackage,
   type WorkPackageRequirement,
   type WorkPackageRun,
-} from "./workPackageSchema";
+} from "../../../core/domain/workPackageSchema";
 import {
   buildWpPullSheetXlsxOptions,
   detectRunContentions,
   evaluateWorkPackageRun,
   spawnWpRunToMmpTasks,
-} from "./workPackageRollup";
+} from "../../../core/domain/workPackageRollup";
 
 export interface WorkPackagesPanelProps {
   refDate: string;
@@ -56,7 +57,7 @@ export function WorkPackagesPanel({
   const [scaleSites, setScaleSites] = useState<number>(1);
   const [expandedWpUid, setExpandedWpUid] = useState<string>("WP-FARP-BASE");
   const [showAllRows, setShowAllRows] = useState<boolean>(false);
-  const [contentionOpen, setContentionOpen] = useState<boolean>(() => typeof window === "undefined" || window.innerWidth >= 768);
+  const [contentionOpen, setContentionOpen] = useState<boolean>(false);
   const [frozenRuns, setFrozenRuns] = useState<Record<string, WorkPackageRun>>({});
   const [authorMode, setAuthorMode] = useState<"none" | "new" | "save_sel" | "intake">("none");
   const [statusMsg, setStatusMsg] = useState<string>("");
@@ -73,6 +74,7 @@ export function WorkPackagesPanel({
     "req_uid\twp_uid\tkind\tref_uid\tqty_req\tmin_status\tcriticality\nWPR-0901\tWP-FARP-BASE\tconsumable\tBAT-MN1500\t4\tIN_STOCK\tdegraded",
   );
 
+  const wpPager = usePagination(wps, { initialPageSize: 4, pageSizes: [4, 10, 25] });
   const dagCheck = useMemo(() => validateWorkPackageDag(wps, reqs), [wps, reqs]);
 
   const runs = useMemo(() => {
@@ -242,7 +244,7 @@ export function WorkPackagesPanel({
             !{contentionTotal}
           </span>
           <HelpPopover label="Work Packages help" testId="help-wp-main">
-            Composable DAG sub-packages (depth &lt;= 6), deterministic GO/AT RISK/NO-GO roll-up, parametric Scale preview, pool_archetype selection, usage meters, and Seed C/B .xlsx pull sheets.
+            Composable DAG sub-packages (depth &lt;= 6), deterministic GO/AT RISK/NO-GO roll-up, parametric Scale preview, pool_archetype selection, usage meters, and Seed C/B .xlsx pull sheets. Zero AI / offline.
           </HelpPopover>
         </div>
 
@@ -301,7 +303,7 @@ export function WorkPackagesPanel({
       )}
 
       <div className="wp-list" role="list">
-        {wps.map((wp) => {
+        {wpPager.pageItems.map((wp) => {
           const run = runByWp.get(wp.wp_uid);
           if (!run) return null;
           const tone = VERDICT_TONE[run.verdict];
@@ -435,6 +437,16 @@ export function WorkPackagesPanel({
           );
         })}
       </div>
+      <PaginationBar
+        page={wpPager.page}
+        totalPages={wpPager.totalPages}
+        totalItems={wpPager.totalItems}
+        pageSize={wpPager.pageSize}
+        pageSizes={wpPager.pageSizes}
+        onPageChange={wpPager.setPage}
+        onPageSizeChange={wpPager.setPageSize}
+        label="Work packages pagination"
+      />
     </section>
   );
 }

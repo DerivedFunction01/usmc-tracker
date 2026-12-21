@@ -1,8 +1,9 @@
 /** A2: 60-Second FSMAO / CGRI Inspector Export Packet (#/audit).
- * Purely offline read-only brief with forced light-paper @media print styles. */
+ * Purely offline read-only brief with forced light-paper @media print styles.
+ * T10 density cure: Unified UI Kit primitives + compact tables + PaginationBar on broken log. */
 import { ArrowLeft, Printer } from "lucide-react";
 import { useFsmaoPacket, type ViewKey } from "../../../core/ports";
-import { PackGateNotice } from "../PackGateNotice";
+import { Badge, Button, EmptyStrip, Icon, PaginationBar, usePagination } from "../../../ui";
 
 interface Props {
   onNavigate: (view: ViewKey, param?: string | null) => void;
@@ -10,48 +11,47 @@ interface Props {
 
 export function AuditPacketView({ onNavigate }: Props) {
   const { ready, packet: data } = useFsmaoPacket();
+  const damagedPager = usePagination(data?.damagedItems ?? [], { initialPageSize: 8, pageSizes: [8, 12, 25] });
 
   if (!ready || !data) {
     return (
       <section className="gc2-card">
-        <PackGateNotice surface="the FSMAO / CGRI Inspector Packet" action="generate" />
+        <EmptyStrip message="Import a records pack to generate the FSMAO / CGRI Inspector Packet." />
       </section>
     );
   }
 
   return (
-    <div className="wa-stack wa-print-surface">
+    <div className="wa-stack wa-print-surface wa-density-compact">
       <div className="wa-header-bar wa-no-print">
-        <button type="button" className="gc2-btn wa-touch" onClick={() => onNavigate("home")}>
-          <ArrowLeft size={16} aria-hidden="true" />
+        <Button size="compact" onClick={() => onNavigate("home")}>
+          <Icon as={ArrowLeft} size={14} />
           <span>Home</span>
-        </button>
+        </Button>
         <div>
           <h1 className="wa-title">FSMAO / CGRI Inspector Packet</h1>
-          <div className="wa-sub">
-            Print-ready brief
-          </div>
+          <div className="wa-sub">Print-ready brief</div>
         </div>
-        <button type="button" className="gc2-btn wa-touch wa-btn-active" onClick={() => window.print()}>
-          <Printer size={16} aria-hidden="true" />
+        <Button variant="primary" size="compact" onClick={() => window.print()}>
+          <Icon as={Printer} size={14} />
           <span>Print / Save PDF</span>
-        </button>
+        </Button>
       </div>
 
-      <article className="gc2-card wa-audit-sheet">
+      <article className="gc2-card wa-audit-sheet wa-compact-card">
         <header className="wa-audit-head">
           <div>
             <h2 className="wa-audit-h2">USMC EAF — {data.populationLabel} Inspection Brief</h2>
             <p className="wa-sub">Generated: {data.generatedAtIso} · Backend: {data.workingStateBackend}</p>
           </div>
-          <div className="gc2-chip gc2-mono">
+          <Badge tone={data.shortfallCount === 0 ? "ok" : "warn"} mono>
             {data.shortfallCount === 0 ? "NOMINAL (0 SHORTFALLS)" : `${data.shortfallCount} OPEN SHORTFALLS`}
-          </div>
+          </Badge>
         </header>
 
         <section className="wa-audit-block">
-          <h3>1. Pack Integrity & SHA-256 Lineage</h3>
-          <table className="wa-table">
+          <h3>1. Pack Integrity &amp; SHA-256 Lineage</h3>
+          <table className="wa-table wa-table-compact">
             <tbody>
               <tr><th>Population</th><td>{data.populationLabel}</td></tr>
               <tr><th>Active Pack SHA-256</th><td className="gc2-mono wa-break">{data.packSha256}</td></tr>
@@ -67,9 +67,9 @@ export function AuditPacketView({ onNavigate }: Props) {
         <section className="wa-audit-block">
           <h3>2. Open Shortfall Classes ({data.shortfallCount})</h3>
           {data.shortfallsByClass.length === 0 ? (
-            <p className="wa-sub">Zero open shortfalls recorded in {data.populationLabel}.</p>
+            <EmptyStrip message={`Zero open shortfalls recorded in ${data.populationLabel}.`} />
           ) : (
-            <table className="wa-table">
+            <table className="wa-table wa-table-compact">
               <thead>
                 <tr><th>Shortfall Class</th><th>Computed</th><th>Imported</th></tr>
               </thead>
@@ -88,7 +88,7 @@ export function AuditPacketView({ onNavigate }: Props) {
 
         <section className="wa-audit-block">
           <h3>3. KSD Gaps</h3>
-          <table className="wa-table">
+          <table className="wa-table wa-table-compact">
             <tbody>
               <tr><th>Items missing NSN</th><td className="gc2-mono">{data.ksdGaps.missingNsnCount.toLocaleString()}</td></tr>
               <tr><th>Items missing Part Number</th><td className="gc2-mono">{data.ksdGaps.missingPartNumberCount.toLocaleString()}</td></tr>
@@ -100,22 +100,36 @@ export function AuditPacketView({ onNavigate }: Props) {
         <section className="wa-audit-block">
           <h3>4. DAMAGED / Unserviceable &amp; Broken Log ({data.damagedItems.length})</h3>
           {data.damagedItems.length === 0 ? (
-            <p className="wa-sub">No items currently flagged D / F / H or broken in custody log.</p>
+            <EmptyStrip message="No items currently flagged D / F / H or broken in custody log." />
           ) : (
-            <table className="wa-table">
-              <thead>
-                <tr><th>Item ID</th><th>Nomenclature</th><th>Inspection Note</th></tr>
-              </thead>
-              <tbody>
-                {data.damagedItems.map((d) => (
-                  <tr key={d.itemId}>
-                    <td className="gc2-mono">{d.itemId}</td>
-                    <td>{d.nomenclature}</td>
-                    <td>{d.conditionNote ?? "—"}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <>
+              <div className="table-scroll">
+                <table className="wa-table wa-table-compact">
+                  <thead>
+                    <tr><th>Item ID</th><th>Nomenclature</th><th>Inspection Note</th></tr>
+                  </thead>
+                  <tbody>
+                    {damagedPager.pageItems.map((d) => (
+                      <tr key={d.itemId}>
+                        <td className="gc2-mono">{d.itemId}</td>
+                        <td>{d.nomenclature}</td>
+                        <td>{d.conditionNote ?? "—"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <PaginationBar
+                page={damagedPager.page}
+                totalPages={damagedPager.totalPages}
+                totalItems={damagedPager.totalItems}
+                pageSize={damagedPager.pageSize}
+                pageSizes={damagedPager.pageSizes}
+                onPageChange={damagedPager.setPage}
+                onPageSizeChange={damagedPager.setPageSize}
+                label="Damaged items log pagination"
+              />
+            </>
           )}
         </section>
       </article>

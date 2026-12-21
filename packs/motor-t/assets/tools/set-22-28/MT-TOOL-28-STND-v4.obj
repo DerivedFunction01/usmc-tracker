@@ -1,0 +1,17 @@
+# ESCO 10498 Stand Variant 4 (parametric LOD 0)
+# LOD 0-1 proxy silhouette (fastener-free, dimensional_claim: false)
+o MT-TOOL-28-STND-v4
+v -0.155 -0.140 0.000
+v 0.155 -0.140 0.000
+v 0.155 0.140 0.000
+v -0.155 0.140 0.000
+v -0.155 -0.140 0.420
+v 0.155 -0.140 0.420
+v 0.155 0.140 0.420
+v -0.155 0.140 0.420
+f 1 2 3 4
+f 5 8 7 6
+f 1 5 6 2
+f 3 7 8 4
+f 2 6 7 3
+f 1 4 8 5

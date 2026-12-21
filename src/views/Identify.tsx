@@ -1,4 +1,5 @@
 import { useIdentify } from "../core/ports";
+import { cleanText, formatProvenance } from "../core/domain/humanLabels";
 
 /** The identify utility: one fragment entry, present on every
  * surface. The aggregate is the candidate list the register
@@ -11,7 +12,7 @@ import { useIdentify } from "../core/ports";
  * next bundle build. */
 export function Identify() {
   const id = useIdentify();
-  if (!id.ready) return <p>Import a records pack to open Identify.</p>;
+  if (!id.ready) return <p>Import a records pack to open the register.</p>;
 
   return (
     <div>
@@ -29,16 +30,24 @@ export function Identify() {
         <div>
           <h3>Candidates: {id.candidates.length}</h3>
           <ul className="compact">
-            {id.candidates.map((c) => (
-              <li key={String(c.id)}>
-                <button className="linklike" onClick={() => id.selectCandidate(c)}>
-                  {String(c.canonical_name || c.name_as_written)}
-                </button>{" "}
-                {c.part_number ? `part number ${String(c.part_number)}` : ""}
-                {c.nsn ? `, NSN ${String(c.nsn)}` : ""}, basis{" "}
-                {String(c.basis_class ?? "")}, {String(c.verification_status ?? "")}
-              </li>
-            ))}
+            {id.candidates.map((c) => {
+              const part = cleanText(c.part_number);
+              const nsn = cleanText(c.nsn);
+              const prov = formatProvenance(c.basis_class, c.verification_status, null);
+              const details = [
+                part ? `Part ${part}` : "",
+                nsn ? `NSN ${nsn}` : "",
+                prov,
+              ].filter(Boolean).join(" · ");
+              return (
+                <li key={String(c.id)}>
+                  <button className="linklike" onClick={() => id.selectCandidate(c)}>
+                    {String(c.canonical_name || c.name_as_written)}
+                  </button>
+                  {details ? ` — ${details}` : ""}
+                </li>
+              );
+            })}
             {!id.candidates.length && (
               <li>
                 No candidate. The fragment stands unmatched; it enters the
@@ -52,10 +61,9 @@ export function Identify() {
         <section className="panel">
           <h3>{String(id.chosen.canonical_name || id.chosen.name_as_written)}</h3>
           <p>
-            Register ID {String(id.chosen.id)}. Location:{" "}
-            {id.chosenLocationName ?? "no location (in the location-resolution queue)"}
-            . On hand {String(id.chosen.qty_on_hand_raw ?? "")}. Custody and
-            holdings read on the register and place surfaces.
+            Register ID {String(id.chosen.id)} · Location:{" "}
+            {id.chosenLocationName ?? "Unlocated"}
+            {cleanText(id.chosen.qty_on_hand_raw) ? ` · On hand: ${cleanText(id.chosen.qty_on_hand_raw)}` : ""}
           </p>
         </section>
       )}

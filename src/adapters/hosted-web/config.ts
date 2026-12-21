@@ -1,15 +1,20 @@
+export type HostedPackId = "eaf" | "motor-t";
+
 export interface HostedWebConfig {
   apiBaseUrl: string;
   assetsBaseUrl: string;
+  packId: HostedPackId;
   mosId: string;
 }
 
 export function resolveHostedConfig(overrides?: Partial<HostedWebConfig>): HostedWebConfig {
   const apiBaseUrl = (overrides?.apiBaseUrl ?? __API_BASE_URL__ ?? "/api").replace(/\/+$/, "");
-  const assetsBaseUrl = (overrides?.assetsBaseUrl ?? `${apiBaseUrl}/assets`).replace(/\/+$/, "");
+  const packId: HostedPackId = overrides?.packId ?? "motor-t";
+  const assetsBaseUrl = (overrides?.assetsBaseUrl ?? `/packs/${packId}`).replace(/\/+$/, "");
   return {
     apiBaseUrl,
     assetsBaseUrl,
-    mosId: overrides?.mosId ?? "EAF",
+    packId,
+    mosId: overrides?.mosId ?? (packId === "motor-t" ? "MOTOR-T" : "EAF"),
   };
 }

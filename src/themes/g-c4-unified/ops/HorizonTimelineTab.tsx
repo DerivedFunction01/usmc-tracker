@@ -1,7 +1,9 @@
-/** Pack-Scoped Readiness Horizon Timeline consuming unified zero-SQL useCustodyAndTurnover port (pack records via the storage adapter).
- * Strictly scoped to active packId — zero EAF -> MT leakage. */
-import { useState } from "react";
+/** Pack-Scoped Readiness Horizon Timeline consuming unified zero-SQL useCustodyAndTurnover port (StorageAdapter).
+ * Strictly scoped to active packId — zero EAF -> MT leakage.
+ * T10 density cure: Unified UI Kit primitives + PaginationBar (no hard-capped slice). */
+import { useMemo, useState } from "react";
 import { useCustodyAndTurnover, type AnalyticsPort } from "../../../core/ports";
+import { Badge, Button, EmptyStrip, Input, PaginationBar, Select, usePagination } from "../../../ui";
 
 export interface HorizonTimelineTabProps {
   analytics: AnalyticsPort;
@@ -14,6 +16,13 @@ export function HorizonTimelineTab({ analytics, onOpenSessions }: HorizonTimelin
   const [itemId, setItemId] = useState("");
 
   const activeItemId = itemId || custody.itemOptions[0]?.itemId || "";
+  const itemSelectOptions = useMemo(
+    () => custody.itemOptions.slice(0, 40).map((o) => ({ value: o.itemId, label: `${o.itemId} — ${o.nomenclature}` })),
+    [custody.itemOptions]
+  );
+
+  const loanerPager = usePagination(custody.activeLoaners, { initialPageSize: 8, pageSizes: [8, 12, 25] });
+  const snapshotPager = usePagination(custody.snapshots, { initialPageSize: 8, pageSizes: [8, 12, 25] });
 
   const handleLogLoaner = async () => {
     if (!activeItemId || !borrower.trim()) return;
@@ -26,86 +35,119 @@ export function HorizonTimelineTab({ analytics, onOpenSessions }: HorizonTimelin
   };
 
   return (
-    <section className="bi-card" aria-label="Readiness horizon timeline">
-      <div className="bi-card-head">
-        <div>
+    <section className="bi-card wa-density-compact" aria-label="Readiness horizon timeline">
+      <div className="bi-card-head wa-compact-head">
+        <div className="wa-head-title-block">
           <h2 className="bi-card-title">Readiness Horizon &amp; Shift Cadence</h2>
           <p className="bi-card-sub">
-            Pack records via storage adapter ({custody.storageBackend}) scoped strictly to{" "}
-            <strong>{analytics.population || "pack"}</strong> ({custody.packId ? custody.packId.slice(0, 12) : "active"}).
+            <code>StorageAdapter</code> ({custody.storageBackend}) &middot;{" "}
+            <strong>{analytics.population || "pack"}</strong> ({custody.packId ? custody.packId.slice(0, 12) : "active"})
           </p>
         </div>
         <div className="gc4-seg-group">
-          <button type="button" className="bi-nav-btn" onClick={() => void handleSnapshot()}>
+          <Button size="compact" onClick={() => void handleSnapshot()}>
             Save Shift Snapshot
-          </button>
-          <button type="button" className="bi-nav-btn" onClick={onOpenSessions}>
+          </Button>
+          <Button size="compact" onClick={onOpenSessions}>
             Open Sessions &rarr;
-          </button>
+          </Button>
         </div>
       </div>
 
-      <div className="wa-grid-2">
-        <div>
-          <h3>Active Loaners ({custody.activeLoaners.length})</h3>
-          <div className="wa-form-inline">
-            <select
-              className="bi-select"
+      <div className="wa-grid-2 wa-density-grid">
+        <div className="wa-event-col">
+          <div className="wa-section-head">
+            <h3 className="bi-card-title">Active Loaners</h3>
+            <Badge tone="neutral" mono>{custody.activeLoaners.length}</Badge>
+          </div>
+          <div className="wa-form-inline wa-compact-form">
+            <Select
+              compact
+              label="Select item for quick checkout"
               value={activeItemId}
-              onChange={(e) => setItemId(e.target.value)}
-              aria-label="Select item for quick checkout"
-            >
-              {custody.itemOptions.slice(0, 40).map((o) => (
-                <option key={o.itemId} value={o.itemId}>
-                  {o.itemId} — {o.nomenclature}
-                </option>
-              ))}
-            </select>
-            <input
-              className="bi-input"
+              options={itemSelectOptions}
+              onChange={setItemId}
+              className="wa-flex-select"
+            />
+            <Input
               value={borrower}
               onChange={(e) => setBorrower(e.target.value)}
               placeholder="Borrower name"
               aria-label="Borrower name"
+              className="wa-compact-input"
             />
-            <button type="button" className="bi-nav-btn active" onClick={() => void handleLogLoaner()}>
+            <Button variant="primary" size="compact" onClick={() => void handleLogLoaner()}>
               Log Loaner
-            </button>
+            </Button>
           </div>
           {custody.activeLoaners.length === 0 ? (
-            <p className="bi-card-sub">No active loaners logged on this pack.</p>
+            <EmptyStrip message="No active loaners logged on this pack." />
           ) : (
-            <ul className="mm-link-list">
-              {custody.activeLoaners.map((ev) => (
-                <li key={ev.eventId}>
-                  <strong>{ev.itemId}</strong> &rarr; {ev.toPerson} ({ev.elapsedMinutes}m){" "}
-                  <button
-                    type="button"
-                    className="bi-nav-btn"
-                    onClick={() => void custody.returnItem(ev.eventId)}
-                  >
-                    Return
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <>
+              <ul className="wa-event-list" aria-label="Active loaners list">
+                {loanerPager.pageItems.map((ev) => (
+                  <li key={ev.eventId} className="wa-event-row">
+                    <div className="wa-event-main">
+                      <span className="wa-event-id">{ev.itemId}</span>
+                      <span className="wa-event-meta">
+                        &rarr; {ev.toPerson} &middot; <span className="ui-tnum">{ev.elapsedMinutes}m</span>
+                      </span>
+                    </div>
+                    <Button size="compact" onClick={() => void custody.returnItem(ev.eventId)}>
+                      Return
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+              <PaginationBar
+                page={loanerPager.page}
+                totalPages={loanerPager.totalPages}
+                totalItems={loanerPager.totalItems}
+                pageSize={loanerPager.pageSize}
+                pageSizes={loanerPager.pageSizes}
+                onPageChange={loanerPager.setPage}
+                onPageSizeChange={loanerPager.setPageSize}
+                label="Active loaners pagination"
+              />
+            </>
           )}
         </div>
 
-        <div>
-          <h3>Turnover Snapshots ({custody.snapshots.length})</h3>
+        <div className="wa-event-col">
+          <div className="wa-section-head">
+            <h3 className="bi-card-title">Turnover Snapshots</h3>
+            <Badge tone="neutral" mono>{custody.snapshots.length}</Badge>
+          </div>
           {custody.snapshots.length === 0 ? (
-            <p className="bi-card-sub">No turnover snapshots recorded yet.</p>
+            <EmptyStrip message="No turnover snapshots recorded yet." />
           ) : (
-            <ul className="mm-link-list">
-              {custody.snapshots.slice(0, 6).map((sn) => (
-                <li key={sn.snapshotId}>
-                  <strong>{sn.snapshotId}</strong> &middot; {sn.createdAtIso.slice(0, 16).replace("T", " ")}Z &middot;{" "}
-                  {sn.itemCountSnapshot.toLocaleString()} items, {sn.openLoanerIds.length} {sn.openLoanerIds.length === 1 ? 'loaner' : 'loaners'},{" "}
-                  {sn.unlocatedCountSnapshot.toLocaleString()} unlocated
-                </li>
-              ))}
-            </ul>
+            <>
+              <ul className="wa-event-list" aria-label="Turnover snapshots list">
+                {snapshotPager.pageItems.map((sn) => (
+                  <li key={sn.snapshotId} className="wa-event-row">
+                    <div className="wa-event-main">
+                      <span className="wa-event-id">{sn.snapshotId}</span>
+                      <span className="wa-event-meta ui-tnum">
+                        {sn.createdAtIso.slice(0, 16).replace("T", " ")}Z &middot;{" "}
+                        {sn.itemCountSnapshot.toLocaleString()} items &middot;{" "}
+                        {sn.openLoanerIds.length} {sn.openLoanerIds.length === 1 ? "loaner" : "loaners"} &middot;{" "}
+                        {sn.unlocatedCountSnapshot.toLocaleString()} unloc
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <PaginationBar
+                page={snapshotPager.page}
+                totalPages={snapshotPager.totalPages}
+                totalItems={snapshotPager.totalItems}
+                pageSize={snapshotPager.pageSize}
+                pageSizes={snapshotPager.pageSizes}
+                onPageChange={snapshotPager.setPage}
+                onPageSizeChange={snapshotPager.setPageSize}
+                label="Turnover snapshots pagination"
+              />
+            </>
           )}
         </div>
       </div>

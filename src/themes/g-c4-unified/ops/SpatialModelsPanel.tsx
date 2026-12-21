@@ -4,8 +4,9 @@
  * real-scale responsive bay SVG, and m31.state.sync v1.0 envelope emitter.
  * Zero SQL, zero runtime CDN, zero privacy hits, LOD 0-3 fastener ban respected. */
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ShieldCheck, AlertTriangle, Layers, Compass, Package, Wrench } from "lucide-react";
+import { Radio, ShieldCheck, AlertTriangle, Layers, Compass, Package, Wrench } from "lucide-react";
 import { AssetModelViewer } from "./AssetModelViewer";
+import { HelpPopover } from "../HelpPopover";
 import { GroupedFamilyAccordion } from "./GroupedFamilyAccordion";
 import { MroTriageCockpit, type PickZoneId } from "./MroTriageCockpit";
 import { RadialQuickMenu, type RadialActionId } from "./RadialQuickMenu";
@@ -40,7 +41,7 @@ function prefersReducedMotionBay(): boolean {
 }
 
 export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
-  const { data, emitSync } = useSpatialModels();
+  const { data, lastSync, emitSync } = useSpatialModels();
   const [activeModelId, setActiveModelId] = useState<string>("M-31");
   const viewerRef = useRef<HTMLDivElement | null>(null);
   const familyRef = useRef<HTMLDivElement | null>(null);
@@ -165,23 +166,41 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
       <div className="sm-head">
         <div>
           <div className="sm-kicker cad-status-strip" data-testid="cad-global-status-strip">
+            <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" />M-31 {m31.iteration} {m31.verdict}</span>
+            <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" />Q2 {q2.iteration} {q2.verdict}</span>
+            <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" />Q3A/3B/3C &middot; Q4 {gq.queue4.iteration} &middot; Q5</span>
+            <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" />{sync.name} v{sync.version}</span>
             <span className="cad-strip-item"><span className={`cad-dot${isMt ? " warn" : " ok"}`} aria-hidden="true" />{isMt ? "MT Reference Scope (NON-EAF Main)" : "EAF Active Scope"}</span>
           </div>
           <h2 className="sm-title">
-            Spatial Models &amp; Bay
+            Spatial Models &amp; Bay <HelpPopover label="Spatial Models compliance info" testId="help-spatial-models">Nominal-only (dimensional_claim: false) &middot; Offline Zero-SQL &middot; 0 runtime CDN &middot; 0 privacy hits &middot; LOD 0–3 fastener ban.</HelpPopover>
           </h2>
           <div className="bi-subtitle">
             Nominal-only &middot; LOD 0–3
           </div>
         </div>
+        <button
+          type="button"
+          className="bi-nav-btn active sm-sync-btn"
+          data-testid="emit-sync-btn"
+          onClick={() => emitSync(isMt ? "MT-MAIN-BLDG" : "M31-MOBILITY-BOX_held", isMt ? "Q2_iter-9" : "M31_iter-25")}
+        >
+          <Radio size={14} aria-hidden="true" /> Emit Sync v{sync.version}
+        </button>
       </div>
+
+      {lastSync && (
+        <div className="sm-sync-banner" role="status" data-testid="sync-status-banner">
+          Sent <code>{lastSync.type}</code> v{lastSync.version} &rarr; <strong>{lastSync.payload.selectedEntityId}</strong> ({lastSync.payload.activeModel}, degraded_to_2d: {String(lastSync.payload.degraded_to_2d)})
+        </div>
+      )}
 
       <div className="sm-grid">
         {/* Card 1: M-31 Hero iter-25 */}
         <article className="sm-card" data-testid="m31-iter25-card">
           <div className="sm-card-head">
             <h3>
-              <Compass size={15} aria-hidden="true" /> M-31 Hero &mdash; {m31.iteration}
+              <Compass size={15} aria-hidden="true" /> M-31 Hero &mdash; {m31.iteration} ({m31.verdict})
             </h3>
             <span className="bi-badge ok">{m31.parity.contract_to_obj_ratio} parity</span>
           </div>
@@ -242,7 +261,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
         <article className="sm-card" data-testid="q2-iter9-card">
           <div className="sm-card-head">
             <h3>
-              <Layers size={15} aria-hidden="true" /> Queue 2 Bay &amp; Yard &mdash; {q2.iteration}
+              <Layers size={15} aria-hidden="true" /> Queue 2 Bay &amp; Yard &mdash; {q2.iteration} ({q2.verdict})
             </h3>
             <span className="bi-badge ok">ARFF {q2.arff_discrepancy.before} &rarr; {q2.arff_discrepancy.after}</span>
           </div>
@@ -368,7 +387,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
               {bayFocus === "yard" && (
                 <g data-testid="semantic-yard-glyph" aria-hidden="true">
                   <rect x="24" y="30" width="12" height="10" rx="1" fill="var(--bi-accent)" />
-                  <text x="30" y="37" textAnchor="middle" fontSize="5.5" fontWeight="700" fill="#ffffff">EAF</text>
+                  <text x="30" y="37" textAnchor="middle" fontSize="5.5" fontWeight="700" fill="var(--bi-active-ink)">EAF</text>
                 </g>
               )}
               {/* Branch C directed pick-path polyline overlay (1->2->3->4) */}
@@ -389,7 +408,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
                   ].map((pt) => (
                     <g key={`pk-${pt.n}`}>
                       <circle cx={pt.x} cy={pt.y} r="6.2" fill="var(--bi-accent)" stroke="var(--bi-surface)" strokeWidth="1" />
-                      <text x={pt.x} y={pt.y + 2.1} textAnchor="middle" fontSize="6" fontWeight="700" fill="#ffffff">{pt.n}</text>
+                      <text x={pt.x} y={pt.y + 2.1} textAnchor="middle" fontSize="6" fontWeight="700" fill="var(--bi-active-ink)">{pt.n}</text>
                     </g>
                   ))}
                 </g>
@@ -399,19 +418,19 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
                 <g data-testid="bay-base-drill-pins">
                   <g className="sm-bay-clickable" data-testid="drill-pin-0" role="button" tabIndex={0} aria-label="Drill item 1: Red 950 and black cabinet photos" onClick={() => { setActiveDrillIdx(0); focusBayZone("cptl"); }}>
                     <circle cx="65" cy="43" r="5.2" fill="var(--bi-warn)" stroke="var(--bi-surface)" strokeWidth="1" />
-                    <text x="65" y="45.1" textAnchor="middle" fontSize="5.8" fontWeight="700" fill="#ffffff">1</text>
+                    <text x="65" y="45.1" textAnchor="middle" fontSize="5.8" fontWeight="700" fill="var(--bi-active-ink)">1</text>
                   </g>
                   <g className="sm-bay-clickable" data-testid="drill-pin-1" role="button" tabIndex={0} aria-label="Drill item 2: F95 matting panel width" onClick={() => { setActiveDrillIdx(1); focusBayZone("yard06"); }}>
                     <circle cx="272" cy="160" r="5.2" fill="var(--bi-warn)" stroke="var(--bi-surface)" strokeWidth="1" />
-                    <text x="272" y="162.1" textAnchor="middle" fontSize="5.8" fontWeight="700" fill="#ffffff">2</text>
+                    <text x="272" y="162.1" textAnchor="middle" fontSize="5.8" fontWeight="700" fill="var(--bi-active-ink)">2</text>
                   </g>
                   <g className="sm-bay-clickable" data-testid="drill-pin-2" role="button" tabIndex={0} aria-label="Drill item 3: XX-Large calibrated case length" onClick={() => { setActiveDrillIdx(2); focusBayZone("tool"); }}>
                     <circle cx="122" cy="34" r="5.2" fill="var(--bi-warn)" stroke="var(--bi-surface)" strokeWidth="1" />
-                    <text x="122" y="36.1" textAnchor="middle" fontSize="5.8" fontWeight="700" fill="#ffffff">3</text>
+                    <text x="122" y="36.1" textAnchor="middle" fontSize="5.8" fontWeight="700" fill="var(--bi-active-ink)">3</text>
                   </g>
                   <g className="sm-bay-clickable" data-testid="drill-pin-3" role="button" tabIndex={0} aria-label="Drill item 4: Grey Shelf multimeter ITM-01200" onClick={() => { setActiveDrillIdx(3); focusBayZone("tool"); }}>
                     <circle cx="148" cy="79" r="5.2" fill="var(--bi-warn)" stroke="var(--bi-surface)" strokeWidth="1" />
-                    <text x="148" y="81.1" textAnchor="middle" fontSize="5.8" fontWeight="700" fill="#ffffff">4</text>
+                    <text x="148" y="81.1" textAnchor="middle" fontSize="5.8" fontWeight="700" fill="var(--bi-active-ink)">4</text>
                   </g>
                 </g>
               )}

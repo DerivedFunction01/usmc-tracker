@@ -2,21 +2,26 @@
   "schema": "mos-pack-manifest-v1",
   "mos_id": "EAF-7011",
   "pack_namespace": "packs/eaf/",
-  "source_archive": "eaf-spatial-assets-v2.4.zip",
-  "source_archive_sha256": "d342590dc89480412b877474c7aef3e154420f3b3131ff1158eac75c628d596d",
-  "source_archive_bytes": 387065,
-  "assets_ver": "assets-143-clean",
+  "source_archive": "eaf-spatial-assets-v3.3.0.zip",
+  "source_archive_sha256": "abcfa894822701dd356f456e40f75d4d4efb1f63f9b11201e5fbecae918fa472",
+  "source_archive_bytes": 410086,
+  "assets_ver": "assets-162-v3.3.0",
   "dimensional_claim": false,
   "par12_obj_count": 0,
-  "entry_count": 143,
+  "entry_count": 161,
   "format_counts": {
-    "obj": 62,
-    "svg": 79,
-    "json": 2
+    "obj": 71,
+    "svg": 89,
+    "json": 1
   },
   "privacy_exclusions_enforced": [
     "#18",
     "#33",
     "#36"
-  ]
+  ],
+  "starved_clusters_v11_included": true,
+  "itm_01200_proxy_basis": "proxy",
+  "subdirectory_layout_version": "checkpoint-012",
+  "display_name": "EAF Tracker",
+  "entry_count_convention": "assets_only_excluding_manifest"
 }

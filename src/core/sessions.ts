@@ -29,6 +29,7 @@ function today(): string {
 export interface SessionScope {
   locationId?: string;
   kitId?: string;
+  itemId?: string;
 }
 
 export function openCountSession(
@@ -49,6 +50,12 @@ export function openCountSession(
       [scope.kitId]
     );
     scopeRef = `kit:${scope.kitId}`;
+  } else if (scope.itemId) {
+    items = db.query(
+      "SELECT id, qty_on_hand_num FROM items WHERE id = ? ORDER BY id",
+      [scope.itemId]
+    );
+    scopeRef = `item:${scope.itemId}`;
   }
   db.run(
     `INSERT INTO count_sessions (id, scope_location_id, scope_kit_id, scope_ref,

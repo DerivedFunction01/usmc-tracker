@@ -81,11 +81,21 @@ export function useLocationTree(selectedNodeId: string | null): LocationTreePort
     const trayTotal = countNoLocationTray(db);
     const tray = listNoLocationTray(db, 300);
     const selectedNode = selectedNodeId ? getLocationById(db, selectedNodeId) : null;
+    const itemCols = new Set<string>();
+    try {
+      const info = db.query("PRAGMA table_info(items)");
+      for (const r of info) {
+        if (r.name) itemCols.add(String(r.name));
+      }
+    } catch {
+      // Ignore pragma errors on minimal adapters
+    }
+    const ohExpr = itemCols.has("qty_on_hand_raw") ? "i.qty_on_hand_raw" : "NULL AS qty_on_hand_raw";
     const selectedContents = selectedNodeId
       ? itemsInLocationSubtree(
           db,
           selectedNodeId,
-          "i.id, i.canonical_name, i.name_as_written, i.part_number, i.qty_on_hand_raw",
+          `i.id, i.canonical_name, i.name_as_written, i.part_number, ${ohExpr}`,
           "ORDER BY i.id LIMIT 500"
         )
       : [];

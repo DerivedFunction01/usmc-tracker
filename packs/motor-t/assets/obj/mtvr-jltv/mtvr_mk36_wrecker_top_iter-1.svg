@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140">
+  <title>Oshkosh MK36 Wrecker Top Ortho</title>
+  <rect x="20" y="25" width="200" height="90" rx="6" fill="#444d38" stroke="#1f2920" stroke-width="2"/>
+  <rect x="130" y="34" width="62" height="72" rx="4" fill="#3a4533" stroke="#1f2920" stroke-width="1.5"/>
+  <text x="120" y="132" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">Oshkosh MK36 Wrecker TOP (9.40x2.49m)</text>
+</svg>

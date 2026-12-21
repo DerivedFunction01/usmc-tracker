@@ -1,7 +1,19 @@
 /** Corpus media_mappings Explorer (bidirectional Entity <-> Artifact navigation + derived coverage-gaps queue).
- * Strictly zero SQL and zero embedded BLOBs — SHA-256 pointers and normalized [0,1] regions only. */
-import { useEffect, useMemo, useState } from "react";
-import { AlertCircle, ArrowLeftRight, FileImage, Link2 } from "lucide-react";
+ * Wired onto AssetCache (offline IndexedDbCache via store.assetUrl()) and optional hosted lazy PDF.js engine.
+ * Preserves full text selection, copy, and in-page search on manual PDFs with zero runtime PDF.js WASM bloat offline. */
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  Badge,
+  Button,
+  Drawer,
+  MediaViewer,
+  PaginationBar,
+  SplitPane,
+  createHostedPdfEngine,
+  usePagination,
+  type MediaViewerPage,
+} from "../../../ui";
+import { AlertCircle, ArrowLeftRight, FileImage, Link2, Upload } from "lucide-react";
 import {
   useMediaMappings,
   type MediaRelation,
@@ -20,6 +32,12 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
   const [standInOnly, setStandInOnly] = useState(false);
   const [selectedAssetId, setSelectedAssetId] = useState<string>("");
   const [selectedEntityId, setSelectedEntityId] = useState<string>("");
+  const [packStatus, setPackStatus] = useState<string>("");
+  const [mobileViewerOpen, setMobileViewerOpen] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  // Lazy hosted-only PDF.js engine (returns null in offline-file builds; zero WASM bloat)
+  const pdfEngine = useMemo(() => createHostedPdfEngine(), []);
 
   // Reset selection cleanly when switching EAF <-> MT (zero cross-pack leakage)
   useEffect(() => {
@@ -39,7 +57,14 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
     });
   }, [port, standInOnly, relFilter]);
 
-  const activeAsset = port.assetById(selectedAssetId) ?? filteredAssets[0] ?? null;
+  const activeAssetIndex = useMemo(() => {
+    const idx = filteredAssets.findIndex((a) => a.asset_id === selectedAssetId);
+    return idx >= 0 ? idx : 0;
+  }, [filteredAssets, selectedAssetId]);
+
+  const activeAsset = filteredAssets[activeAssetIndex] ?? null;
+  const assetPager = usePagination(filteredAssets, { initialPageSize: 6, pageSizes: [6, 12, 25] });
+
   const assetMappings = useMemo(
     () => (activeAsset ? port.mappingsForAsset(activeAsset.asset_id) : []),
     [activeAsset, port]
@@ -50,8 +75,75 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
     [selectedEntityId, port]
   );
 
+  // Resolve content-addressed media payload URL and optional offline text-layer JSON through port
+  const resolveAssetUrl = port.resolveAssetUrl;
+  const resolveTextLayer = port.resolveTextLayer;
+
+  const handleLoadPackFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const report = await port.loadAssetPack(bytes);
+      setPackStatus(`Loaded ${file.name}: ${report.detail}`);
+    } catch (err) {
+      setPackStatus(`Pack load failed: ${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      e.target.value = "";
+    }
+  };
+
+  const triggerLoadPack = useCallback(() => {
+    fileInputRef.current?.click();
+  }, []);
+
+  const viewerPages: MediaViewerPage[] = useMemo(() => {
+    return filteredAssets.map((a, idx) => {
+      const links = port.mappingsForAsset(a.asset_id);
+      const inferredKey = a.view_key ?? `pages/${a.sha256.slice(0, 2)}/${a.sha256}.webp`;
+      return {
+        id: a.asset_id,
+        title: a.title,
+        sha256: a.sha256,
+        pageNum: a.manual?.page_num ?? idx + 1,
+        figureRef: a.manual?.figure_ref ?? a.plate_id,
+        sectionRef: a.manual?.section_ref ?? a.system,
+        mimeType: a.mime_type ?? "image/webp",
+        docStyle: a.doc_style ?? (a.asset_kind === "photo" ? "photo" : "scan"),
+        storageKey: inferredKey,
+        thumbKey: a.thumb_key,
+        textLayerKey: a.text_layer_key ?? a.manual?.text_layer_key,
+        pdfKey: a.pdf_key ?? a.manual?.pdf_key ?? null,
+        renditionGrade: a.rendition_grade,
+        sourceGrade: a.source_grade,
+        photoStandIn: a.photo_stand_in,
+        provisionalProxy: a.provisional_proxy,
+        regions: links.map((m) => {
+          const reg = m.region ?? { x: 0.05, y: 0.05, w: 0.9, h: 0.9 };
+          return {
+            id: m.mapping_id,
+            label: `${m.relation}:${m.entity_id}`,
+            x: reg.x,
+            y: reg.y,
+            w: reg.w,
+            h: reg.h,
+          };
+        }),
+      };
+    });
+  }, [filteredAssets, port]);
+
   return (
     <section className="bi-card" aria-label="Corpus media mappings explorer">
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept=".zip,application/zip"
+        hidden
+        onChange={handleLoadPackFile}
+        aria-label="Load optional media or manual asset pack zip"
+      />
+
       <div className="bi-card-head">
         <div>
           <h2 className="bi-card-title">
@@ -70,30 +162,39 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
             ["entities", "By Entity"],
             ["gaps", `Coverage Gaps (${port.coverageGaps.length})`],
           ] as const).map(([key, label]) => (
-            <button
+            <Button
               key={key}
-              type="button"
+              size="compact"
+              variant={mode === key ? "primary" : "default"}
               role="tab"
               aria-selected={mode === key}
-              className={`bi-nav-btn${mode === key ? " active" : ""}`}
               onClick={() => setMode(key)}
             >
               {label}
-            </button>
+            </Button>
           ))}
+          <Button size="compact" onClick={triggerLoadPack}>
+            <Upload size={13} /> Load Pack
+          </Button>
         </div>
       </div>
 
+      {packStatus && (
+        <div className="bi-card-sub" role="status" style={{ marginBottom: 6 }}>
+          <Badge tone={packStatus.startsWith("Pack load failed") ? "bad" : "ok"}>{packStatus}</Badge>
+        </div>
+      )}
+
       <div className="gc4-filter-row">
         {(["all", "depicts", "documents", "evidences"] as const).map((r) => (
-          <button
+          <Button
             key={r}
-            type="button"
-            className={`bi-nav-btn${relFilter === r ? " active" : ""}`}
+            size="compact"
+            variant={relFilter === r ? "primary" : "default"}
             onClick={() => setRelFilter(r)}
           >
             {r === "all" ? "All relations" : r}
-          </button>
+          </Button>
         ))}
         <label className="wa-inline-check">
           <input
@@ -106,174 +207,145 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
       </div>
 
       {mode === "assets" && (
-        <div className="wa-grid-2">
-          <div className="mm-list">
-            {filteredAssets.map((a) => (
-              <button
-                key={a.asset_id}
-                type="button"
-                className={`mm-row${activeAsset?.asset_id === a.asset_id ? " active" : ""}`}
-                onClick={() => setSelectedAssetId(a.asset_id)}
-              >
-                <div className="mm-row-top">
-                  <strong><FileImage size={14} /> {a.asset_id}</strong>
-                  <span className={`bi-badge ${a.photo_stand_in ? "warn" : a.provisional_proxy ? "violet" : "ok"}`}>
-                    {a.photo_stand_in ? "photo_stand_in" : a.rendition_state}
-                  </span>
-                </div>
-                <div className="bi-card-sub">{a.title}</div>
-                <div className="mm-meta">
-                  Grade: <code>{a.rendition_grade}</code> &middot; SHA-256: <code>{a.sha256.slice(0, 12)}…</code>
-                </div>
-              </button>
-            ))}
-          </div>
+        <SplitPane
+          primary={
+            <div className="mm-detail">
+              <MediaViewer
+                pages={viewerPages}
+                activeIndex={activeAssetIndex}
+                onPageChange={(idx) => {
+                  const next = filteredAssets[idx];
+                  if (next) setSelectedAssetId(next.asset_id);
+                }}
+                resolveAssetUrl={resolveAssetUrl}
+                resolveTextLayer={resolveTextLayer}
+                pdfEngine={pdfEngine}
+                onRequestLoadPack={triggerLoadPack}
+              />
 
-          <div className="mm-detail">
-            {activeAsset ? (
-              <>
-                <h3 className="bi-card-title">{activeAsset.asset_id} — {activeAsset.title}</h3>
-                <div className="wa-kv-list">
-                  <div><span>SHA-256 Pointer</span><code>{activeAsset.sha256}</code></div>
-                  <div><span>Rendition Grade / State</span><strong>{activeAsset.rendition_grade} / {activeAsset.rendition_state}</strong></div>
-                  <div><span>Stand-In / Proxy</span><strong>{activeAsset.photo_stand_in ? "Yes (photo_stand_in)" : activeAsset.provisional_proxy ? "Provisional proxy" : "No"}</strong></div>
-                  <div><span>Source Pack</span><code>{activeAsset.source_pack}</code></div>
-                  <div><span>BLOBs Embedded</span><strong>false (pointer-only)</strong></div>
-                </div>
+              {activeAsset && (
+                <>
+                  <div className="wa-kv-list" style={{ marginTop: 10 }}>
+                    <div><span>Asset ID</span><code>{activeAsset.asset_id}</code></div>
+                    <div><span>SHA-256 Pointer</span><code>{activeAsset.sha256}</code></div>
+                    <div><span>Rendition Grade / State</span><strong>{activeAsset.rendition_grade} / {activeAsset.rendition_state}</strong></div>
+                    <div><span>Stand-In / Proxy</span><strong>{activeAsset.photo_stand_in ? "Yes (photo_stand_in)" : activeAsset.provisional_proxy ? "Provisional proxy" : "No"}</strong></div>
+                    <div><span>Source Pack</span><code>{activeAsset.source_pack}</code></div>
+                    <div><span>BLOBs Embedded</span><strong>false (pointer-only)</strong></div>
+                  </div>
 
-                <div className="mm-region-box" aria-label="Normalized 0..1 region overlay preview">
-                  <svg viewBox="0 0 100 60" width="100%" height="170" role="img" aria-label="Normalized region frame">
-                    <rect x="0.5" y="0.5" width="99" height="59" rx="2" fill="var(--bi-surface-alt)" stroke="var(--bi-border-strong)" strokeWidth="0.6" />
-                    {[20, 40, 60, 80].map((gx) => (
-                      <line key={`gx-${gx}`} x1={gx} y1="0" x2={gx} y2="60" stroke="var(--bi-grid)" strokeWidth="0.3" strokeDasharray="1.5 1.5" />
+                  <h4>Linked Entities ({assetMappings.length})</h4>
+                  <ul className="mm-link-list">
+                    {assetMappings.map((m) => (
+                      <li key={m.mapping_id}>
+                        <Button
+                          size="compact"
+                          onClick={() => {
+                            setSelectedEntityId(m.entity_id);
+                            setMode("entities");
+                          }}
+                        >
+                          <Link2 size={13} /> <strong>{m.relation}</strong> &rarr; {m.entity_kind}:<code>{m.entity_id}</code>
+                        </Button>
+                        <span className="bi-card-sub">
+                          {m.region ? ` [${m.region.x}, ${m.region.y}, ${m.region.w}, ${m.region.h}]` : ""}
+                          {m.photo_stand_in ? " · photo_stand_in" : ""}
+                        </span>
+                      </li>
                     ))}
-                    {[15, 30, 45].map((gy) => (
-                      <line key={`gy-${gy}`} x1="0" y1={gy} x2="100" y2={gy} stroke="var(--bi-grid)" strokeWidth="0.3" strokeDasharray="1.5 1.5" />
-                    ))}
-                    {assetMappings.map((m, idx) => {
-                      const reg = m.region ?? { x: 0.05, y: 0.05, w: 0.9, h: 0.9 };
-                      const rx = reg.x * 100;
-                      const ry = reg.y * 60;
-                      const rw = Math.max(8, reg.w * 100);
-                      const rh = Math.max(8, reg.h * 60);
-                      const label = `${m.relation}:${m.entity_id}`;
-                      const pillW = Math.min(92, Math.max(22, label.length * 1.9 + 3));
-                      const lx = Math.min(rx + 1, 98 - pillW);
-                      const ly = Math.min(ry + 1 + (idx % 3) * 0.2, 52);
-                      return (
-                        <g key={m.mapping_id}>
-                          <rect
-                            x={rx}
-                            y={ry}
-                            width={rw}
-                            height={rh}
-                            fill="var(--bi-accent-soft)"
-                            fillOpacity="0.65"
-                            stroke="var(--bi-accent)"
-                            strokeWidth="0.55"
-                          />
-                          <rect
-                            x={lx}
-                            y={ly}
-                            width={pillW}
-                            height="5.2"
-                            rx="1"
-                            fill="var(--bi-surface)"
-                            stroke="var(--bi-border-strong)"
-                            strokeWidth="0.25"
-                          />
-                          <text
-                            x={lx + 1.4}
-                            y={ly + 3.6}
-                            fontSize="2.7"
-                            fontWeight="700"
-                            fill="var(--bi-ink)"
-                          >
-                            {label}
-                          </text>
-                        </g>
-                      );
-                    })}
-                  </svg>
-                </div>
-
-                <h4>Linked Entities ({assetMappings.length})</h4>
-                <ul className="mm-link-list">
-                  {assetMappings.map((m) => (
-                    <li key={m.mapping_id}>
-                      <button
-                        type="button"
-                        className="bi-nav-btn"
-                        onClick={() => {
-                          setSelectedEntityId(m.entity_id);
-                          setMode("entities");
-                        }}
-                      >
-                        <Link2 size={13} /> <strong>{m.relation}</strong> &rarr; {m.entity_kind}:<code>{m.entity_id}</code>
-                      </button>
-                      <span className="bi-card-sub">
-                        {m.region ? ` [${m.region.x}, ${m.region.y}, ${m.region.w}, ${m.region.h}]` : ""}
-                        {m.photo_stand_in ? " · photo_stand_in" : ""}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            ) : (
-              <p className="bi-card-sub">No asset selected.</p>
-            )}
-          </div>
-        </div>
+                  </ul>
+                </>
+              )}
+            </div>
+          }
+          secondary={
+            <div className="mm-list">
+              {assetPager.pageItems.map((a) => (
+                <button
+                  key={a.asset_id}
+                  type="button"
+                  className={`mm-row${activeAsset?.asset_id === a.asset_id ? " active" : ""}`}
+                  onClick={() => setSelectedAssetId(a.asset_id)}
+                >
+                  <div className="mm-row-top">
+                    <strong><FileImage size={14} /> {a.asset_id}</strong>
+                    <Badge tone={a.photo_stand_in ? "warn" : a.provisional_proxy ? "violet" : "ok"}>
+                      {a.photo_stand_in ? "photo_stand_in" : a.rendition_state}
+                    </Badge>
+                  </div>
+                  <div className="bi-card-sub">{a.title}</div>
+                  <div className="mm-meta">
+                    Grade: <code>{a.rendition_grade}</code> &middot; SHA-256: <code>{a.sha256.slice(0, 12)}…</code>
+                  </div>
+                </button>
+              ))}
+              <PaginationBar
+                page={assetPager.page}
+                totalPages={assetPager.totalPages}
+                totalItems={assetPager.totalItems}
+                pageSize={assetPager.pageSize}
+                pageSizes={assetPager.pageSizes}
+                onPageChange={assetPager.setPage}
+                onPageSizeChange={assetPager.setPageSize}
+                label="Media assets pagination"
+              />
+            </div>
+          }
+        />
       )}
 
       {mode === "entities" && (
-        <div className="wa-grid-2">
-          <div className="mm-list">
-            {port.uniqueEntities.map((ent) => (
-              <button
-                key={`${ent.entity_kind}:${ent.entity_id}`}
-                type="button"
-                className={`mm-row${selectedEntityId === ent.entity_id ? " active" : ""}`}
-                onClick={() => setSelectedEntityId(ent.entity_id)}
-              >
-                <div className="mm-row-top">
-                  <strong>{ent.entity_kind}: <code>{ent.entity_id}</code></strong>
-                  <span className="bi-badge ok">{ent.count} link{ent.count === 1 ? "" : "s"}</span>
-                </div>
-                <div className="bi-card-sub">{ent.relations.join(" · ")}</div>
-              </button>
-            ))}
-          </div>
-          <div className="mm-detail">
-            <h3 className="bi-card-title">Artifacts Linked to <code>{selectedEntityId || "—"}</code></h3>
-            {entityMappings.length === 0 ? (
-              <p className="bi-card-sub">No media artifacts linked to this entity.</p>
-            ) : (
-              <ul className="mm-link-list">
-                {entityMappings.map((m) => {
-                  const asset = port.assetById(m.asset_id);
-                  return (
-                    <li key={m.mapping_id}>
-                      <button
-                        type="button"
-                        className="bi-nav-btn"
-                        onClick={() => {
-                          setSelectedAssetId(m.asset_id);
-                          setMode("assets");
-                        }}
-                      >
-                        <FileImage size={13} /> {m.relation} &larr; <code>{m.asset_id}</code>
-                      </button>
-                      <span className="bi-card-sub">
-                        {asset ? ` ${asset.title} (${asset.rendition_grade})` : ""}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </div>
-        </div>
+        <SplitPane
+          primary={
+            <div className="mm-list">
+              {port.uniqueEntities.map((ent) => (
+                <button
+                  key={`${ent.entity_kind}:${ent.entity_id}`}
+                  type="button"
+                  className={`mm-row${selectedEntityId === ent.entity_id ? " active" : ""}`}
+                  onClick={() => setSelectedEntityId(ent.entity_id)}
+                >
+                  <div className="mm-row-top">
+                    <strong>{ent.entity_kind}: <code>{ent.entity_id}</code></strong>
+                    <Badge tone="ok">{ent.count} link{ent.count === 1 ? "" : "s"}</Badge>
+                  </div>
+                  <div className="bi-card-sub">{ent.relations.join(" · ")}</div>
+                </button>
+              ))}
+            </div>
+          }
+          secondary={
+            <div className="mm-detail">
+              <h3 className="bi-card-title">Artifacts Linked to <code>{selectedEntityId || "—"}</code></h3>
+              {entityMappings.length === 0 ? (
+                <p className="bi-card-sub">No media artifacts linked to this entity.</p>
+              ) : (
+                <ul className="mm-link-list">
+                  {entityMappings.map((m) => {
+                    const asset = port.assetById(m.asset_id);
+                    return (
+                      <li key={m.mapping_id}>
+                        <Button
+                          size="compact"
+                          onClick={() => {
+                            setSelectedAssetId(m.asset_id);
+                            setMode("assets");
+                            setMobileViewerOpen(true);
+                          }}
+                        >
+                          <FileImage size={13} /> {m.relation} &larr; <code>{m.asset_id}</code>
+                        </Button>
+                        <span className="bi-card-sub">
+                          {asset ? ` ${asset.title} (${asset.rendition_grade})` : ""}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </div>
+          }
+        />
       )}
 
       {mode === "gaps" && (
@@ -297,7 +369,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
                   <td><code>{g.entity_id}</code></td>
                   <td>{g.label}</td>
                   <td>
-                    <span className="bi-badge warn">{g.gap_reason}</span>
+                    <Badge tone="warn">{g.gap_reason}</Badge>
                   </td>
                 </tr>
               ))}
@@ -305,6 +377,26 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
           </table>
         </div>
       )}
+
+      {/* Optional mobile Drawer viewer triggered from entity link jumps */}
+      <Drawer
+        open={mobileViewerOpen && Boolean(activeAsset)}
+        title={activeAsset ? `${activeAsset.asset_id} — ${activeAsset.title}` : "Manual Page"}
+        onClose={() => setMobileViewerOpen(false)}
+      >
+        <MediaViewer
+          pages={viewerPages}
+          activeIndex={activeAssetIndex}
+          onPageChange={(idx) => {
+            const next = filteredAssets[idx];
+            if (next) setSelectedAssetId(next.asset_id);
+          }}
+          resolveAssetUrl={resolveAssetUrl}
+          resolveTextLayer={resolveTextLayer}
+          pdfEngine={pdfEngine}
+          onRequestLoadPack={triggerLoadPack}
+        />
+      </Drawer>
     </section>
   );
 }

@@ -31,16 +31,20 @@
  *   node tools/roundtrip.mjs --population eaf
  */
 import { spawn } from "node:child_process";
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createHash, randomBytes } from "node:crypto";
+import { request as httpRequest } from "node:http";
 import { unzipSync } from "fflate";
+import { buildSyntheticRoundtripPacks } from "./roundtrip-fixture.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const STATIC = join(HERE, "..");
-const SHELL = join(homedir(),
+const DEFAULT_SHELL = join(homedir(),
   ".cache/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell");
+const SHELL = process.env.CHROME_PATH || (existsSync(DEFAULT_SHELL) ? DEFAULT_SHELL : "/usr/bin/chromium");
 
 const population = process.argv.includes("--population")
   ? process.argv[process.argv.indexOf("--population") + 1]
@@ -48,12 +52,119 @@ const population = process.argv.includes("--population")
 const work = join("/tmp", `roundtrip-${population}`);
 mkdirSync(work, { recursive: true });
 
-const appHtml = readFileSync(join(STATIC, "dist", "tracker-app.html"), "utf-8");
-const assetPack = readFileSync(join(STATIC, "packs", population, `asset-pack-${population}.zip`));
-copyFileSync(join(STATIC, "packs", population, `records-pack-${population}.zip`), join(work, "records.zip"));
-copyFileSync(join(STATIC, "packs", population, `asset-pack-${population}.zip`), join(work, "assets.zip"));
+const htmlPath = process.argv.includes("--html")
+  ? process.argv[process.argv.indexOf("--html") + 1]
+  : join(STATIC, "dist", "tracker-app.html");
+const appHtml = readFileSync(htmlPath, "utf-8");
+const canonicalRecords = join(STATIC, "packs", population, `records-pack-${population}.zip`);
+const canonicalAssets = join(STATIC, "packs", population, `asset-pack-${population}.zip`);
+let assetPackBytes;
+let fixtureSource = "canonical";
+if (existsSync(canonicalRecords) && existsSync(canonicalAssets)) {
+  copyFileSync(canonicalRecords, join(work, "records.zip"));
+  copyFileSync(canonicalAssets, join(work, "assets.zip"));
+  assetPackBytes = readFileSync(canonicalAssets).length;
+} else {
+  const built = await buildSyntheticRoundtripPacks(population, work);
+  assetPackBytes = built.assetPackBytes;
+  fixtureSource = built.source;
+  console.log(`NOTE: canonical packs/${population}/{records,asset}-pack-${population}.zip absent; using documented synthetic fixture in ${work} (zero writes to canonical packs/).`);
+}
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function openCdpSocket(wsUrl) {
+  if (typeof globalThis.WebSocket === "function") {
+    return Promise.resolve(globalThis.WebSocket ? new globalThis.WebSocket(wsUrl) : null);
+  }
+  const u = new URL(wsUrl);
+  const key = randomBytes(16).toString("base64");
+  const expectedAccept = createHash("sha1")
+    .update(key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11")
+    .digest("base64");
+  return new Promise((resolve, reject) => {
+    const req = httpRequest({
+      host: u.hostname,
+      port: Number(u.port),
+      path: u.pathname + u.search,
+      headers: {
+        Connection: "Upgrade",
+        Upgrade: "websocket",
+        "Sec-WebSocket-Key": key,
+        "Sec-WebSocket-Version": "13",
+      },
+    });
+    req.on("upgrade", (res, socket) => {
+      if (res.headers["sec-websocket-accept"] !== expectedAccept) {
+        socket.destroy();
+        reject(new Error("Invalid WebSocket accept header"));
+        return;
+      }
+      let buf = Buffer.alloc(0);
+      const listeners = { message: [], close: [] };
+      socket.on("data", (chunk) => {
+        buf = Buffer.concat([buf, chunk]);
+        while (buf.length >= 2) {
+          const opcode = buf[0] & 0x0f;
+          let len = buf[1] & 0x7f;
+          let offset = 2;
+          if (len === 126) {
+            if (buf.length < 4) return;
+            len = buf.readUInt16BE(2);
+            offset = 4;
+          } else if (len === 127) {
+            if (buf.length < 10) return;
+            len = Number(buf.readBigUInt64BE(2));
+            offset = 10;
+          }
+          if (buf.length < offset + len) return;
+          const payload = buf.subarray(offset, offset + len);
+          buf = buf.subarray(offset + len);
+          if (opcode === 1) {
+            const data = payload.toString("utf8");
+            if (wrapper.onmessage) wrapper.onmessage({ data });
+            for (const fn of listeners.message) fn({ data });
+          } else if (opcode === 8) {
+            socket.end();
+          }
+        }
+      });
+      const wrapper = {
+        onmessage: null,
+        onerror: null,
+        onopen: null,
+        send(text) {
+          const payload = Buffer.from(text, "utf8");
+          const mask = randomBytes(4);
+          let header;
+          if (payload.length < 126) {
+            header = Buffer.alloc(2);
+            header[0] = 0x81;
+            header[1] = 0x80 | payload.length;
+          } else if (payload.length < 65536) {
+            header = Buffer.alloc(4);
+            header[0] = 0x81;
+            header[1] = 0x80 | 126;
+            header.writeUInt16BE(payload.length, 2);
+          } else {
+            header = Buffer.alloc(10);
+            header[0] = 0x81;
+            header[1] = 0x80 | 127;
+            header.writeBigUInt64BE(BigInt(payload.length), 2);
+          }
+          const masked = Buffer.alloc(payload.length);
+          for (let i = 0; i < payload.length; i++) masked[i] = payload[i] ^ mask[i & 3];
+          socket.write(Buffer.concat([header, mask, masked]));
+        },
+        close() { socket.end(); },
+      };
+      resolve(wrapper);
+    });
+    req.on("error", reject);
+    req.end();
+  });
+}
+
 
 async function runPhase(html, name, port) {
   const page = join(work, name);
@@ -74,11 +185,13 @@ async function runPhase(html, name, port) {
       if (!wsUrl) await sleep(200);
     }
     if (!wsUrl) throw new Error(`${name}: DevTools endpoint did not come up`);
-    const ws = new WebSocket(wsUrl);
-    await new Promise((resolve, reject) => {
-      ws.onopen = resolve;
-      ws.onerror = reject;
-    });
+    const ws = await openCdpSocket(wsUrl);
+    if (typeof globalThis.WebSocket === "function") {
+      await new Promise((resolve, reject) => {
+        ws.onopen = resolve;
+        ws.onerror = reject;
+      });
+    }
     let seq = 0;
     const pending = new Map();
     ws.onmessage = (event) => {
@@ -343,4 +456,4 @@ if (phase2Results.failed) {
 }
 console.log(`ROUND TRIP CLOSED for population ${population}: ` +
   `session ${phase2Results.sessionId} stands in a fresh browser state; ` +
-  `the asset pack was supplied as issued (${assetPack.length} bytes) and never re-exported.`);
+  `fixture=${fixtureSource}; asset pack (${assetPackBytes} bytes) never re-exported.`);

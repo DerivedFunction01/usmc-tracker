@@ -1,3 +1,6 @@
+import { csvEscape, formulaGuardCell, splitDelimitedLine } from "../../../core/utils/csv";
+import { downloadBlob } from "../../../core/utils/download";
+
 /** Pure Offline Deterministic Matcher, Parser & Formula-Safe Export Helpers (G-C4 v2.1).
  * Zero ML, zero network, zero SheetJS 0.18.5. */
 import type {
@@ -135,22 +138,7 @@ function splitRow(line: string): { format: "tsv" | "csv" | "pipe" | "notes"; cel
     return { format: "pipe", cells };
   }
   if (line.includes(",") && line.split(",").length >= 2) {
-    const out: string[] = [];
-    let cur = "";
-    let inQ = false;
-    for (let i = 0; i < line.length; i++) {
-      const ch = line[i];
-      if (ch === '"') {
-        inQ = !inQ;
-      } else if (ch === "," && !inQ) {
-        out.push(cur.trim());
-        cur = "";
-      } else {
-        cur += ch;
-      }
-    }
-    out.push(cur.trim());
-    return { format: "csv", cells: out };
+    return { format: "csv", cells: splitDelimitedLine(line, ",") };
   }
   return { format: "notes", cells: [line.trim()] };
 }
@@ -320,8 +308,8 @@ export function sanitizeExportCell(value: string | number | null | undefined, gu
   if (value === null || value === undefined) return "";
   const s = String(value);
   if (s === "") return "";
-  const formulaPrefix = /^[=+\-@\t\r]/.test(s);
-  if (formulaPrefix) return `'${s}`;
+  const guarded = formulaGuardCell(s);
+  if (guarded !== s) return guarded;
   if (guardLeadingZeros && isIdCol && /^0\d+$/.test(s)) return `="${s}"`;
   return s;
 }
@@ -361,11 +349,6 @@ export function buildTabMappedTsv(
     lines.push(row.join("\t"));
   }
   return lines.join("\n");
-}
-
-function csvEscape(s: string): string {
-  if (/[",\r\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
-  return s;
 }
 
 export function buildDeltaCsvBom(
@@ -449,13 +432,5 @@ export function buildDeltaJsonPack(
 }
 
 export function triggerTextDownload(filename: string, content: string, mime = "text/plain;charset=utf-8"): void {
-  const blob = new Blob([content], { type: mime });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  window.setTimeout(() => URL.revokeObjectURL(url), 400);
+  downloadBlob(content, filename, mime);
 }

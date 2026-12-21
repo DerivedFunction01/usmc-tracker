@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240" role="img" aria-label="Grey Shelf / MISC 5-Tier Shelving Unit (Proxy) (FRONT ORTHO)" data-asset-id="GREY-SHELF-RACK-UNIT" data-cluster="Grey Shelf / MISC" data-basis="proxy" data-dimensional-claim="false" data-fastener-ban="enforced">
+  <title>Grey Shelf / MISC 5-Tier Shelving Unit (Proxy) - FRONT ORTHO</title>
+  <g id="layer-bg">
+    <rect x="0" y="0" width="360" height="240" rx="6" fill="#14191e"/>
+    <rect x="14" y="14" width="332" height="212" rx="4" fill="#192026" stroke="#2c3742" stroke-width="1"/>
+  </g>
+  <g id="layer-mid" stroke="#242e38" stroke-width="0.6">
+    <line x1="24" y1="26" x2="24" y2="206"/>
+    <line x1="52" y1="26" x2="52" y2="206"/>
+    <line x1="80" y1="26" x2="80" y2="206"/>
+    <line x1="108" y1="26" x2="108" y2="206"/>
+    <line x1="136" y1="26" x2="136" y2="206"/>
+    <line x1="164" y1="26" x2="164" y2="206"/>
+    <line x1="192" y1="26" x2="192" y2="206"/>
+    <line x1="220" y1="26" x2="220" y2="206"/>
+    <line x1="248" y1="26" x2="248" y2="206"/>
+    <line x1="276" y1="26" x2="276" y2="206"/>
+    <line x1="304" y1="26" x2="304" y2="206"/>
+    <line x1="332" y1="26" x2="332" y2="206"/>
+    <line x1="24" y1="26" x2="336" y2="26"/>
+    <line x1="24" y1="54" x2="336" y2="54"/>
+    <line x1="24" y1="82" x2="336" y2="82"/>
+    <line x1="24" y1="110" x2="336" y2="110"/>
+    <line x1="24" y1="138" x2="336" y2="138"/>
+    <line x1="24" y1="166" x2="336" y2="166"/>
+    <line x1="24" y1="194" x2="336" y2="194"/>
+    <line x1="24" y1="196" x2="336" y2="196" stroke="#3c4c5c" stroke-width="1.2" stroke-dasharray="4 3"/>
+  </g>
+  <g id="layer-hero">
+    <rect x="116" y="34" width="8" height="162" fill="#6b7780" stroke="#11161b" stroke-width="1.1"/>
+    <rect x="236" y="34" width="8" height="162" fill="#6b7780" stroke="#11161b" stroke-width="1.1"/>
+    <rect x="116" y="42" width="128" height="6" fill="#84919b" stroke="#11161b" stroke-width="1"/>
+    <rect x="116" y="78" width="128" height="6" fill="#84919b" stroke="#11161b" stroke-width="1"/>
+    <rect x="116" y="114" width="128" height="6" fill="#84919b" stroke="#11161b" stroke-width="1"/>
+    <rect x="116" y="150" width="128" height="6" fill="#84919b" stroke="#11161b" stroke-width="1"/>
+    <rect x="116" y="184" width="128" height="6" fill="#84919b" stroke="#11161b" stroke-width="1"/>
+    <rect x="130" y="96" width="32" height="18" rx="1" fill="#446278" stroke="#11161b" stroke-width="0.9"/>
+    <rect x="172" y="96" width="32" height="18" rx="1" fill="#446278" stroke="#11161b" stroke-width="0.9"/>
+    <rect x="130" y="132" width="44" height="18" rx="1" fill="#525c63" stroke="#11161b" stroke-width="0.9"/>
+    <text x="180" y="25" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#a8c0d8">GREY SHELF (5-TIER)</text>
+  </g>
+  <g id="layer-hud" font-family="ui-monospace, Menlo, monospace">
+    <text x="24" y="218" font-size="8.5" font-weight="700" fill="#d8e1ea">Grey Shelf / MISC | FRONT ORTHO</text>
+    <text x="24" y="229" font-size="7.2" fill="#8b9bae">proxy envelope 1.22 x 1.96 x 0.60 m | 5 tiers</text>
+    <rect x="234" y="210" width="102" height="17" rx="3" fill="#234a3a" stroke="#64d2a3" stroke-width="0.9"/>
+    <text x="285" y="221.5" text-anchor="middle" font-size="7.0" font-weight="700" fill="#f2f6fa">PROXY · DIM=FALSE</text>
+  </g>
+</svg>

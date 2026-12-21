@@ -4,11 +4,7 @@
  * reads for the headless ports live here (G1 zero-SQL views). */
 import type { Row, TrackerDb } from "./db";
 
-/** Natural alphanumeric comparator for part numbers, locations, and kit IDs. */
-const NATURAL_COLLATOR = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
-export function naturalCompare(a: string, b: string): number {
-  return NATURAL_COLLATOR.compare(a, b);
-}
+export { naturalCompare } from "./utils/naturalCompare";
 
 /** Items standing in a location subtree: the recursive descent
  * over the location tree from the named node, the named item
@@ -234,4 +230,93 @@ export function listKits(db: TrackerDb): Row[] {
 
 export function listRequisitions(db: TrackerDb): Row[] {
   return db.query("SELECT id FROM requisitions ORDER BY id");
+}
+
+/* ---- CB-SF9: Pure served kit-split derivation ---- */
+
+export interface KitSplitSummary {
+  kitId: string;
+  memberCount: number;
+  distinctLocations: number;
+  splitStanding: "intact" | "split" | "unlocated";
+  childLocations: Array<{ locationId: string | null; itemCount: number }>;
+}
+
+export function deriveKitSplits(db: TrackerDb): KitSplitSummary[] {
+  let rows: Row[];
+  try {
+    rows = db.query(
+      `SELECT km.kit_id AS kit_id, i.location_id AS location_id, COUNT(*) AS n
+         FROM kit_members km
+         JOIN items i ON i.id = km.item_id
+        GROUP BY km.kit_id, i.location_id
+        ORDER BY km.kit_id, n DESC`
+    );
+  } catch {
+    return [];
+  }
+  const byKit = new Map<string, Array<{ locationId: string | null; itemCount: number }>>();
+  for (const r of rows) {
+    const kitId = String(r.kit_id);
+    const loc = r.location_id === null || r.location_id === undefined ? null : String(r.location_id);
+    const list = byKit.get(kitId) ?? [];
+    list.push({ locationId: loc, itemCount: Number(r.n ?? 0) });
+    byKit.set(kitId, list);
+  }
+  return Array.from(byKit.entries()).map(([kitId, childLocations]) => {
+    const memberCount = childLocations.reduce((acc, c) => acc + c.itemCount, 0);
+    const nonNullLocs = new Set(childLocations.map((c) => c.locationId).filter((l) => l !== null));
+    const hasNull = childLocations.some((c) => c.locationId === null);
+    let splitStanding: KitSplitSummary["splitStanding"] = "intact";
+    if (nonNullLocs.size === 0 && hasNull) splitStanding = "unlocated";
+    else if (nonNullLocs.size > 1 || (nonNullLocs.size >= 1 && hasNull)) splitStanding = "split";
+    return {
+      kitId,
+      memberCount,
+      distinctLocations: nonNullLocs.size,
+      splitStanding,
+      childLocations,
+    };
+  });
+}
+
+/* ---- CB-SF11: Programme-to-record linkage summary ---- */
+
+export function getProgrammeExposureSummary(db: TrackerDb): {
+  linkageStatus: "linked" | "unlinked_register_weight";
+  disclosure: string;
+  programmes: Array<{ programmeId: string; itemCount: number }>;
+  unlinkedCount: number;
+} {
+  const total = countItems(db);
+  if (!hasColumn(db, "items", "programme_id")) {
+    return {
+      linkageStatus: "unlinked_register_weight",
+      disclosure:
+        "No programme_id column is served by this register pack; counts reflect register weight only.",
+      programmes: [],
+      unlinkedCount: total,
+    };
+  }
+  const rows = db.query(
+    `SELECT programme_id, COUNT(*) AS n FROM items
+      GROUP BY programme_id ORDER BY n DESC`
+  );
+  const programmes: Array<{ programmeId: string; itemCount: number }> = [];
+  let unlinkedCount = 0;
+  for (const r of rows) {
+    const pid = r.programme_id ? String(r.programme_id).trim() : "";
+    const n = Number(r.n ?? 0);
+    if (!pid) unlinkedCount += n;
+    else programmes.push({ programmeId: pid, itemCount: n });
+  }
+  return {
+    linkageStatus: programmes.length > 0 ? "linked" : "unlinked_register_weight",
+    disclosure:
+      programmes.length > 0
+        ? "Exposure partitioned by served programme_id column."
+        : "No populated programme_id values found; counts reflect register weight only.",
+    programmes,
+    unlinkedCount,
+  };
 }

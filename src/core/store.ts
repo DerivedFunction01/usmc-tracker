@@ -75,7 +75,7 @@ export class TrackerStore {
 
   private emit(): void {
     this.version += 1;
-    for (const listener of this.listeners) {
+    for (const listener of [...this.listeners]) {
       listener();
     }
   }

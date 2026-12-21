@@ -3,27 +3,22 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { store } from "../instance";
 import { countNoLocationTray, listLocations } from "../queries";
 import type {
-  ActiveLoanerRow,
-  CustodyEventRecord,
   FsmaoPacketData,
-  LoanerUrgencyBand,
+  RequisitionState,
+  TriageDecisionAct,
   TriageDecisionRecord,
   TriageQueueItem,
   TriageQueueSummary,
   TriageStatus,
-  TurnoverDiff,
-  TurnoverSnapshotRecord,
 } from "../waveA/types";
 import {
   deleteTriageDecision,
+  getActiveOperatorId,
   listCustodyEvents,
   listTriageDecisions,
-  listTurnoverSnapshots,
   probeWaveABackend,
-  putCustodyEvent,
   putTriageDecision,
-  putTurnoverSnapshot,
-} from "../waveA/packRecords";
+} from "../waveA/waveAStateAdapter";
 import { useStoreVersion } from "./useStoreSubscription";
 
 export { generateQrSvg } from "../waveA/qrSvg";
@@ -33,20 +28,24 @@ export type {
   CustodyEventRecord,
   FsmaoPacketData,
   LoanerUrgencyBand,
+  TurnoverDiff,
+  TurnoverSnapshotRecord,
+  LifecycleActKind,
+  LifecycleActRecord,
+  LocationMovementRecord,
   PrintableLabelSpec,
+  ProgrammeExposureSummary,
+  ProgrammeLinkageStatus,
+  QueueResolutionAct,
+  RequisitionState,
+  TriageDecisionAct,
   TriageDecisionRecord,
   TriageQueueItem,
   TriageQueueSummary,
   TriageStatus,
-  TurnoverDiff,
-  TurnoverSnapshotRecord,
   WaveADeltaBundle,
+  WaveAState,
 } from "../waveA/types";
-
-function makeEventId(prefix: string): string {
-  const rand = Math.random().toString(36).slice(2, 8).toUpperCase();
-  return `${prefix}-${Date.now().toString(36).toUpperCase()}-${rand}`;
-}
 
 export interface TriageInboxPort {
   ready: boolean;
@@ -60,7 +59,13 @@ export interface TriageInboxPort {
     item: TriageQueueItem,
     status: TriageStatus,
     assignedLocationId: string | null,
-    note: string
+    note: string,
+    meta?: {
+      operatorId?: string;
+      decisionAct?: TriageDecisionAct;
+      requisitionId?: string | null;
+      requisitionState?: RequisitionState | null;
+    }
   ) => Promise<void>;
   undoLast: () => Promise<string | null>;
 }
@@ -191,9 +196,26 @@ export function useTriageInbox(): TriageInboxPort {
       item: TriageQueueItem,
       status: TriageStatus,
       assignedLocationId: string | null,
-      note: string
+      note: string,
+      meta?: {
+        operatorId?: string;
+        decisionAct?: TriageDecisionAct;
+        requisitionId?: string | null;
+        requisitionState?: RequisitionState | null;
+      }
     ) => {
       if (!packId) return;
+      const resolvedOperator = meta?.operatorId?.trim() || getActiveOperatorId(packId);
+      const defaultAct: TriageDecisionAct =
+        status === "assigned"
+          ? "accept"
+          : status === "damaged"
+            ? "flag_damaged"
+            : status === "duplicate"
+              ? "mark_duplicate"
+              : status === "deferred"
+                ? "defer"
+                : "mark_unverified";
       const rec: TriageDecisionRecord = {
         id: `${packId}:${item.itemId}`,
         packSha256: packId,
@@ -202,8 +224,12 @@ export function useTriageInbox(): TriageInboxPort {
         suggestedLocationId: item.suggestedLocationIds[0] ?? null,
         assignedLocationId,
         note,
-        operatorId: null,
+        operatorId: resolvedOperator,
         updatedAtIso: new Date().toISOString(),
+        decisionAct: meta?.decisionAct ?? defaultAct,
+        requisitionId: meta?.requisitionId ?? null,
+        requisitionState: meta?.requisitionState ?? null,
+        servedBy: resolvedOperator,
       };
       await putTriageDecision(rec);
       setUndoStack((prev) => [...prev.slice(-24), rec.id]);
@@ -217,12 +243,12 @@ export function useTriageInbox(): TriageInboxPort {
 
   const undoLast = useCallback(async () => {
     const lastId = undoStack[undoStack.length - 1];
-    if (!lastId) return null;
-    await deleteTriageDecision(lastId);
+    if (!lastId || !packId) return null;
+    await deleteTriageDecision(packId, lastId);
     setUndoStack((prev) => prev.slice(0, -1));
     setDecisions((prev) => prev.filter((x) => x.id !== lastId));
     return lastId;
-  }, [undoStack]);
+  }, [packId, undoStack]);
 
   return {
     ready: Boolean(db),
@@ -251,7 +277,7 @@ export function useFsmaoPacket(): FsmaoPacketPort {
   const [tick, setTick] = useState(0);
   const [triagedCount, setTriagedCount] = useState(0);
   const [activeLoanersCount, setActiveLoanersCount] = useState(0);
-  const [waveABackend, setWaveABackend] = useState<string>("IndexedDB");
+  const [waveABackend, setWaveABackend] = useState<string>("StorageAdapter");
   const [extraDamaged, setExtraDamaged] = useState<
     Array<{ itemId: string; nomenclature: string; conditionNote: string | null }>
   >([]);
@@ -268,7 +294,7 @@ export function useFsmaoPacket(): FsmaoPacketPort {
     let alive = true;
     void (async () => {
       const [backend, triage, custody] = await Promise.all([
-        probeWaveABackend(),
+        probeWaveABackend(packId),
         listTriageDecisions(packId),
         listCustodyEvents(packId),
       ]);
@@ -400,261 +426,12 @@ export function useFsmaoPacket(): FsmaoPacketPort {
   return { ready: Boolean(db), packet, refresh };
 }
 
-export interface CustodyItemOption {
-  itemId: string;
-  nomenclature: string;
-  locationId: string | null;
-}
 
-export interface CustodyAndTurnoverPort {
-  ready: boolean;
-  packId: string;
-  population: string;
-  storageBackend: string;
-  itemOptions: CustodyItemOption[];
-  events: CustodyEventRecord[];
-  activeLoaners: ActiveLoanerRow[];
-  snapshots: TurnoverSnapshotRecord[];
-  latestDiff: TurnoverDiff;
-  totalItems: number;
-  unlocatedCount: number;
-  checkoutItem: (itemId: string, toPerson: string, locationId: string | null, dueHours: number, note: string) => Promise<void>;
-  returnItem: (checkoutEventId: string, note?: string) => Promise<void>;
-  flagBrokenItem: (itemId: string, note: string, checkoutEventId?: string | null) => Promise<void>;
-  createSnapshot: (shiftFrom: string, shiftTo: string, note: string) => Promise<void>;
-  reload: () => Promise<void>;
-}
-
-function computeUrgencyBand(elapsedMinutes: number, dueBackAtIso: string | null): LoanerUrgencyBand {
-  if (dueBackAtIso && Date.now() > Date.parse(dueBackAtIso)) return "red_overdue";
-  if (elapsedMinutes >= 480) return "red_overdue";
-  if (elapsedMinutes >= 240) return "amber_4h";
-  return "nominal";
-}
-
-export function useCustodyAndTurnover(): CustodyAndTurnoverPort {
-  const version = useStoreVersion();
-  const db = store.db;
-  const packId = store.manifest?.pack_id ?? "";
-  const population = store.population || "";
-  const [events, setEvents] = useState<CustodyEventRecord[]>([]);
-  const [snapshots, setSnapshots] = useState<TurnoverSnapshotRecord[]>([]);
-  const [storageBackend, setStorageBackend] = useState<string>("IndexedDB");
-
-  const reload = useCallback(async () => {
-    if (!packId) {
-      setEvents([]);
-      setSnapshots([]);
-      return;
-    }
-    const [backend, ev, sn] = await Promise.all([
-      probeWaveABackend(),
-      listCustodyEvents(packId),
-      listTurnoverSnapshots(packId),
-    ]);
-    setStorageBackend(backend);
-    setEvents(ev.sort((a, b) => b.recordedAtIso.localeCompare(a.recordedAtIso)));
-    setSnapshots(sn.sort((a, b) => b.createdAtIso.localeCompare(a.createdAtIso)));
-  }, [packId]);
-
-  useEffect(() => {
-    void reload();
-  }, [reload, version]);
-
-  const { itemOptions, nameMap, totalItems, unlocatedCount } = useMemo(() => {
-    if (!db) {
-      return {
-        itemOptions: [] as CustodyItemOption[],
-        nameMap: new Map<string, string>(),
-        totalItems: 0,
-        unlocatedCount: 0,
-      };
-    }
-    const rows = db.query(
-      "SELECT id, COALESCE(canonical_name, name_as_written, id) AS nm, location_id " +
-        "FROM items ORDER BY id LIMIT 300"
-    );
-    const nmap = new Map<string, string>();
-    const opts: CustodyItemOption[] = rows.map((r) => {
-      const id = String(r.id);
-      const nm = String(r.nm ?? id);
-      nmap.set(id, nm);
-      return {
-        itemId: id,
-        nomenclature: nm,
-        locationId: r.location_id ? String(r.location_id) : null,
-      };
-    });
-    const tot = Number(db.queryOne("SELECT COUNT(*) AS n FROM items")?.n ?? 0);
-    const unloc = countNoLocationTray(db);
-    return { itemOptions: opts, nameMap: nmap, totalItems: tot, unlocatedCount: unloc };
-  }, [db, version]);
-
-  const activeLoaners = useMemo<ActiveLoanerRow[]>(() => {
-    const now = Date.now();
-    return events
-      .filter((e) => e.kind === "checkout" && !e.resolvedByEventId)
-      .map((e) => {
-        const recMs = Date.parse(e.recordedAtIso);
-        const elapsedMinutes = Math.max(0, Math.round((now - recMs) / 60000));
-        return {
-          eventId: e.eventId,
-          itemId: e.itemId,
-          nomenclature: nameMap.get(e.itemId) ?? e.itemId,
-          toPerson: e.toPerson || "Unspecified",
-          locationId: e.locationId,
-          recordedAtIso: e.recordedAtIso,
-          dueBackAtIso: e.dueBackAtIso,
-          elapsedMinutes,
-          urgencyBand: computeUrgencyBand(elapsedMinutes, e.dueBackAtIso),
-          note: e.note,
-        };
-      })
-      .sort((a, b) => b.elapsedMinutes - a.elapsedMinutes);
-  }, [events, nameMap]);
-
-  const latestDiff = useMemo<TurnoverDiff>(() => {
-    const prev = snapshots[0] ?? null;
-    const prevMs = prev ? Date.parse(prev.createdAtIso) : 0;
-    const afterPrev = (ev: CustodyEventRecord) =>
-      !prev || Date.parse(ev.recordedAtIso) > prevMs;
-    return {
-      previousSnapshotId: prev?.snapshotId ?? null,
-      previousSnapshotAtIso: prev?.createdAtIso ?? null,
-      newLoaners: events.filter((e) => e.kind === "checkout" && afterPrev(e)),
-      returnedSinceLast: events.filter((e) => e.kind === "return" && afterPrev(e)),
-      newlyFlaggedBroken: events.filter((e) => e.kind === "flag_broken" && afterPrev(e)),
-      unlocatedDelta: prev ? unlocatedCount - prev.unlocatedCountSnapshot : 0,
-    };
-  }, [events, snapshots, unlocatedCount]);
-
-  const checkoutItem = useCallback(
-    async (itemId: string, toPerson: string, locationId: string | null, dueHours: number, note: string) => {
-      if (!packId || !itemId.trim() || !toPerson.trim()) return;
-      const now = new Date();
-      const due = new Date(now.getTime() + Math.max(1, dueHours) * 3600000);
-      const rec: CustodyEventRecord = {
-        eventId: makeEventId("CHK"),
-        packSha256: packId,
-        itemId: itemId.trim(),
-        kind: "checkout",
-        fromPerson: null,
-        toPerson: toPerson.trim(),
-        locationId,
-        dueBackAtIso: due.toISOString(),
-        note: note.trim(),
-        recordedAtIso: now.toISOString(),
-        resolvedByEventId: null,
-      };
-      await putCustodyEvent(rec);
-      await reload();
-    },
-    [packId, reload]
-  );
-
-  const returnItem = useCallback(
-    async (checkoutEventId: string, note = "") => {
-      if (!packId) return;
-      const orig = events.find((e) => e.eventId === checkoutEventId);
-      if (!orig) return;
-      const retId = makeEventId("RET");
-      const retEv: CustodyEventRecord = {
-        eventId: retId,
-        packSha256: packId,
-        itemId: orig.itemId,
-        kind: "return",
-        fromPerson: orig.toPerson,
-        toPerson: null,
-        locationId: orig.locationId,
-        dueBackAtIso: null,
-        note: note.trim() || "Returned to crib",
-        recordedAtIso: new Date().toISOString(),
-        resolvedByEventId: null,
-      };
-      const updatedOrig: CustodyEventRecord = {
-        ...orig,
-        resolvedByEventId: retId,
-      };
-      await putCustodyEvent(retEv);
-      await putCustodyEvent(updatedOrig);
-      await reload();
-    },
-    [packId, events, reload]
-  );
-
-  const flagBrokenItem = useCallback(
-    async (itemId: string, note: string, checkoutEventId: string | null = null) => {
-      if (!packId || !itemId.trim()) return;
-      const brkId = makeEventId("BRK");
-      const brkEv: CustodyEventRecord = {
-        eventId: brkId,
-        packSha256: packId,
-        itemId: itemId.trim(),
-        kind: "flag_broken",
-        fromPerson: null,
-        toPerson: null,
-        locationId: null,
-        dueBackAtIso: null,
-        note: note.trim() || "Flagged broken / unserviceable",
-        recordedAtIso: new Date().toISOString(),
-        resolvedByEventId: null,
-      };
-      await putCustodyEvent(brkEv);
-      if (checkoutEventId) {
-        const orig = events.find((e) => e.eventId === checkoutEventId);
-        if (orig) {
-          await putCustodyEvent({ ...orig, resolvedByEventId: brkId });
-        }
-      }
-      await reload();
-    },
-    [packId, events, reload]
-  );
-
-  const createSnapshot = useCallback(
-    async (shiftFrom: string, shiftTo: string, note: string) => {
-      if (!packId) return;
-      const brokenIds = Array.from(
-        new Set(events.filter((e) => e.kind === "flag_broken").map((e) => e.itemId))
-      );
-      const snap: TurnoverSnapshotRecord = {
-        snapshotId: makeEventId("TRN"),
-        packSha256: packId,
-        shiftFrom: shiftFrom.trim() || "Outgoing RO",
-        shiftTo: shiftTo.trim() || "Incoming RO",
-        signedAtIso: null,
-        itemCountSnapshot: totalItems,
-        openLoanerIds: activeLoaners.map((l) => l.eventId),
-        damagedItemIds: brokenIds,
-        unlocatedCountSnapshot: unlocatedCount,
-        deltaSummaryNote: note.trim() || "Unsigned shift turnover draft",
-        createdAtIso: new Date().toISOString(),
-      };
-      await putTurnoverSnapshot(snap);
-      await reload();
-    },
-    [packId, events, totalItems, activeLoaners, unlocatedCount, reload]
-  );
-
-  return {
-    ready: Boolean(db),
-    packId,
-    population,
-    storageBackend,
-    itemOptions,
-    events,
-    activeLoaners,
-    snapshots,
-    latestDiff,
-    totalItems,
-    unlocatedCount,
-    checkoutItem,
-    returnItem,
-    flagBrokenItem,
-    createSnapshot,
-    reload,
-  };
-}
+export {
+  useCustodyAndTurnover,
+  type CustodyAndTurnoverPort,
+  type CustodyItemOption,
+} from "./waveA/useCustodyAndTurnover";
 
 export {
   usePrintStudio,

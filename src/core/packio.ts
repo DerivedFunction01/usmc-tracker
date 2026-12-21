@@ -4,6 +4,7 @@
  * produces the bytes behind a browser download. Declared
  * dependency: fflate (zip read/write, inlined at build). */
 import { unzipSync, zipSync, strToU8, strFromU8 } from "fflate";
+import { downloadBlob } from "./utils/download";
 
 export type PackFiles = Record<string, Uint8Array>;
 
@@ -25,24 +26,13 @@ export interface RecordsManifest {
   exporter: string;
   exported_at: string;
   population: string;
+  display_name?: string;
   db_file: string;
   db_sha256: string;
   db_bytes: number;
   counts: Record<string, number>;
   served_as_of: string;
   served_derivations: string[];
-}
-
-/** The population's name in the pack's own terms, the pairing
- * the tree's registers themselves use (EAF; Motor Transport).
- * The manifest serves the slug; this is its one label home.
- * A population the pairing does not name serves its slug
- * as-is. The shell's identity line is served from this
- * (home-defect register, the identity line). */
-export function populationDisplayName(population: string): string {
-  if (population === "eaf") return "EAF";
-  if (population === "motor-transport") return "Motor Transport";
-  return population;
 }
 
 export interface AssetManifestEntry {
@@ -88,11 +78,5 @@ export function writeAssetPack(
 }
 
 export function download(bytes: Uint8Array, filename: string): void {
-  const blob = new Blob([bytes as BlobPart], { type: "application/zip" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  downloadBlob(bytes, filename, "application/zip");
 }

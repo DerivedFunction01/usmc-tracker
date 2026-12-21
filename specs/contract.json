@@ -1,0 +1,117 @@
+{
+  "schema": "eaf.spec-contract/v1",
+  "checkpoint": "checkpoint-003",
+  "release_id": "EAF-RELEASE-20261220-R3-checkpoint-003",
+  "package_version": "2.6.0",
+  "base_checkpoint": "checkpoint-002",
+  "domain": {
+    "mos_agnostic": true,
+    "modules": [
+      "inventory-register-and-holds",
+      "work-packages-dag",
+      "mmp-kanban-calendar-ics",
+      "zero-vba-ooxml-xlsx-roundtrip",
+      "wave-a-triage-audit-custody-print",
+      "scoped-reference-packs"
+    ],
+    "zero_sql_boundary": {
+      "allowed_layers": ["src/core/**", "src/core/ports/**"],
+      "forbidden_layers": ["src/views/**", "src/themes/**"],
+      "enforced_by": "eslint.config.mjs"
+    }
+  },
+  "targets": {
+    "offline-file": {
+      "build_command": "npm run build",
+      "define_build_target": "offline-file",
+      "api_base_url": "",
+      "output_artifact": "dist/tracker-app.html",
+      "max_bytes": 10485760,
+      "forbidden_patterns": [
+        "hosted-web",
+        "__API_BASE_URL__",
+        "ENABLE_BYOK_AI",
+        "Access-Control-Allow-Origin: *",
+        "navigator.serviceWorker",
+        "https://cdn.",
+        "http://cdn.",
+        "fonts.googleapis.com",
+        "unpkg.com",
+        "jsdelivr.net"
+      ]
+    },
+    "hosted-web": {
+      "build_command": "npm run build:hosted",
+      "server_build_command": "npm run build:server",
+      "define_build_target": "hosted-web",
+      "default_api_base_url": "/api",
+      "output_dir": "dist-hosted",
+      "vercel_entry": "api/index.ts",
+      "vercel_config": "vercel.json",
+      "server_entry": "server/src/index.ts",
+      "cors_policy": "echo ALLOWED_ORIGIN in production; localhost/127.0.0.1 only when NODE_ENV !== 'production'; never wildcard '*'"
+    }
+  },
+  "adapters": {
+    "path": "src/adapters/",
+    "selection_mechanism": "compile-time constant __BUILD_TARGET__ (zero runtime window.location sniffing)",
+    "interfaces": [
+      {
+        "name": "StorageAdapter",
+        "offline": "IndexedDB + user-selected .zip/.xlsx snapshots",
+        "hosted": "HTTP API over StateStore (FileStateStore dev / pluggable DB prod)",
+        "invariant": "Same snapshot bytes, canonical SHA-256 hash, and mosId scoping"
+      },
+      {
+        "name": "AssetsAdapter",
+        "offline": "In-memory .zip loader (fflate / DecompressionStream)",
+        "hosted": "HTTP asset fetch scoped by pack manifest",
+        "invariant": "Same manifest.json and .obj/.svg relative paths"
+      },
+      {
+        "name": "SyncAuthAdapter",
+        "offline": "Single-user manual staging diff",
+        "hosted": "SSO + server sync endpoint",
+        "invariant": "Feeds identical staging diff contract"
+      },
+      {
+        "name": "AiAssistAdapter",
+        "offline": "Copyable external-chat prompt (eaf-refpack-*.zip)",
+        "hosted": "Optional BYOK proxy endpoint (503 disabled unless ENABLE_BYOK_AI is set)",
+        "invariant": "enabledByDefault: false in both targets"
+      }
+    ]
+  },
+  "invariants": {
+    "zero_cdn": true,
+    "zero_vba": true,
+    "max_offline_html_bytes": 10485760,
+    "wcag_aa_contrast": true,
+    "polarities_on_html_root": ["day", "dusk", "nvg"],
+    "mobile_min_width_px": 390,
+    "mobile_max_horizontal_overflow_px": 0,
+    "lod_0_to_3_fastener_ban": true,
+    "excluded_held_photo_ids": ["230200", "230217", "230220"],
+    "excluded_held_photo_labels": ["#18", "#33", "#36"],
+    "zero_addresses_or_gps": true,
+    "zero_par12_obj_files": true,
+    "expected_eaf_pack_assets": {
+      "obj_count": 62,
+      "svg_count": 79,
+      "svg_strict_xml_valid": true
+    }
+  },
+  "acceptance_gates": [
+    "typecheck",
+    "lint",
+    "build:offline",
+    "offline-tree-shake-scan",
+    "build:hosted",
+    "build:server",
+    "node-api-smoke-12",
+    "test:workstate",
+    "svg-strict-xml-79",
+    "cold-start-proof"
+  ],
+  "verify_entrypoint": "npm run verify"
+}

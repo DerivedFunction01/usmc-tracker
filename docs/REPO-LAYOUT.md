@@ -4,7 +4,7 @@
 - `src/` — pure TypeScript/React/CSS/JSON core source + `src/adapters/` build-time edge stubs
 - `scripts/` — standalone `.py` automation, constraint scanner (`scan_eaf_constraints.py`), loop scheduler (`eaf_loop_schedule.py`)
 - `packs/eaf/` — finalized plain-text spatial assets (`.obj`, `.svg`, `.json`) + `manifest.json` (`mos_id: "EAF-7011"`)
-- `packs/motor_t/` — isolated Motor T MOS-agnostic proof pack + `manifest.json` (`mos_id: "MOTOR-T-3521-3531"`)
+- `packs/motor-t/` — isolated Motor T MOS-agnostic proof pack + `manifest.json` (`mos_id: "MOTOR-T-3521-3531"`)
 - `docs/` — `ADAPTER-BOUNDARY.md`, `REPO-LAYOUT.md`
 - `register.lock.json` — pinned pointer to compressed register snapshot on replaceable single-commit orphan branch
 - `RELEASE-MANIFEST.json` — immutable checkpoint manifest & SHA-256 index

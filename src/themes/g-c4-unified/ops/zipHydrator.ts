@@ -1,20 +1,11 @@
-/** Headless client-side .zip unpacker & hydrator (G-C4 v2.1, UX-S10 / closes v1.8 P2-2).
- * Pure offline JS: parses ZIP Central Directory + decompresses via native
- * DecompressionStream('deflate-raw') with pure-JS fflate.inflateSync fallback.
- * Zero CDN, zero local server, zero sibling fetch(). Compatible with both:
- *   - eaf-spatial-assets-v2.1.zip (62 OBJs / 79 SVGs / 2 JSONs)
- *   - Queue 5 eaf-q5-grouped-tools-v1.zip (11 OBJs / 11 SVGs / manifest.json)
+/** Headless client-side .zip hydrator (G-C4 v2.7.0).
+ * Delegates all ZIP unpacking to the single canonical reader (`src/core/packio.ts` -> fflate)
+ * and verifies SHA-256 via `src/core/hash.ts` before unpacking (degrading cleanly to an
+ * entry-count notice if `crypto.subtle` is unavailable under a restricted `file://` context).
+ * Zero hand-rolled EOCD/DecompressionStream logic, zero CDN, zero local server.
  */
-import { inflateSync } from "fflate";
+import { readAndHashZip } from "../../../core/ports";
 import type { EmbeddedMesh } from "./viewerMath";
-
-export interface ZipEntryMeta {
-  name: string;
-  method: number;
-  compSize: number;
-  uncompSize: number;
-  localOffset: number;
-}
 
 export interface Q5InstanceRow {
   id: string;
@@ -42,6 +33,7 @@ export interface Q5FamilyRecord {
 export interface HydratedZipResult {
   fileName: string;
   byteLength: number;
+  sha256: string | null;
   entryCount: number;
   objCount: number;
   svgCount: number;
@@ -51,71 +43,6 @@ export interface HydratedZipResult {
   svgNames: string[];
   q5Families: Q5FamilyRecord[] | null;
   statusLine: string;
-}
-
-function findEocdOffset(view: DataView): number {
-  const minOffset = Math.max(0, view.byteLength - 65557);
-  for (let i = view.byteLength - 22; i >= minOffset; i--) {
-    if (view.getUint32(i, true) === 0x06054b50) return i;
-  }
-  return -1;
-}
-
-export function listZipEntries(buffer: ArrayBuffer): ZipEntryMeta[] {
-  const view = new DataView(buffer);
-  const bytes = new Uint8Array(buffer);
-  const eocd = findEocdOffset(view);
-  if (eocd < 0) throw new Error("Invalid .zip archive (missing EOCD signature)");
-
-  const totalEntries = view.getUint16(eocd + 10, true);
-  const cdOffset = view.getUint32(eocd + 16, true);
-  const decoder = new TextDecoder("utf-8");
-  const entries: ZipEntryMeta[] = [];
-
-  let pos = cdOffset;
-  for (let i = 0; i < totalEntries; i++) {
-    if (pos + 46 > view.byteLength || view.getUint32(pos, true) !== 0x02014b50) break;
-    const method = view.getUint16(pos + 10, true);
-    const compSize = view.getUint32(pos + 20, true);
-    const uncompSize = view.getUint32(pos + 24, true);
-    const nameLen = view.getUint16(pos + 28, true);
-    const extraLen = view.getUint16(pos + 30, true);
-    const commentLen = view.getUint16(pos + 32, true);
-    const localOffset = view.getUint32(pos + 42, true);
-    const name = decoder.decode(bytes.subarray(pos + 46, pos + 46 + nameLen));
-    entries.push({ name, method, compSize, uncompSize, localOffset });
-    pos += 46 + nameLen + extraLen + commentLen;
-  }
-  return entries;
-}
-
-async function decompressEntryBytes(buffer: ArrayBuffer, entry: ZipEntryMeta): Promise<Uint8Array> {
-  const view = new DataView(buffer);
-  const bytes = new Uint8Array(buffer);
-  const loc = entry.localOffset;
-  if (loc + 30 > view.byteLength || view.getUint32(loc, true) !== 0x04034b50) {
-    throw new Error(`Corrupt local header for ${entry.name}`);
-  }
-  const nameLen = view.getUint16(loc + 26, true);
-  const extraLen = view.getUint16(loc + 28, true);
-  const dataStart = loc + 30 + nameLen + extraLen;
-  const rawSlice = bytes.subarray(dataStart, dataStart + entry.compSize);
-
-  if (entry.method === 0) return rawSlice;
-  if (entry.method !== 8) throw new Error(`Unsupported compression method ${entry.method} in ${entry.name}`);
-
-  // Prefer native DecompressionStream('deflate-raw') when available, fallback to pure-JS fflate.
-  if (typeof DecompressionStream !== "undefined") {
-    try {
-      const ds = new DecompressionStream("deflate-raw");
-      const stream = new Blob([rawSlice]).stream().pipeThrough(ds);
-      const outBuf = await new Response(stream).arrayBuffer();
-      return new Uint8Array(outBuf);
-    } catch {
-      return inflateSync(rawSlice);
-    }
-  }
-  return inflateSync(rawSlice);
 }
 
 function inferModelMeta(entryPath: string): { id: string; label: string; queue: string } {
@@ -214,8 +141,12 @@ export function parseObjToEmbeddedMesh(entryPath: string, objText: string): Embe
 }
 
 export async function hydrateSpatialZip(file: File): Promise<HydratedZipResult> {
-  const buffer = await file.arrayBuffer();
-  const entries = listZipEntries(buffer).filter((e) => !e.name.endsWith("/") && !e.name.startsWith("__MACOSX/"));
+  const rawBytes = new Uint8Array(await file.arrayBuffer());
+
+  const { files, sha256, integrityTag } = await readAndHashZip(rawBytes);
+  const entryNames = Object.keys(files).filter(
+    (name) => !name.endsWith("/") && !name.startsWith("__MACOSX/"),
+  );
   const decoder = new TextDecoder("utf-8");
 
   const models: EmbeddedMesh[] = [];
@@ -226,22 +157,20 @@ export async function hydrateSpatialZip(file: File): Promise<HydratedZipResult> 
   let jsonCount = 0;
   let packKind: HydratedZipResult["packKind"] = "generic-zip";
 
-  for (const entry of entries) {
-    const low = entry.name.toLowerCase();
+  for (const name of entryNames) {
+    const low = name.toLowerCase();
     if (low.endsWith(".obj")) {
       objCount++;
-      const bytes = await decompressEntryBytes(buffer, entry);
-      const parsed = parseObjToEmbeddedMesh(entry.name, decoder.decode(bytes));
+      const parsed = parseObjToEmbeddedMesh(name, decoder.decode(files[name]));
       if (parsed) models.push(parsed);
     } else if (low.endsWith(".svg")) {
       svgCount++;
-      svgNames.push(entry.name);
+      svgNames.push(name);
     } else if (low.endsWith(".json")) {
       jsonCount++;
       if (low === "manifest.json" || low.endsWith("/manifest.json")) {
-        const bytes = await decompressEntryBytes(buffer, entry);
         try {
-          const parsed = JSON.parse(decoder.decode(bytes)) as Record<string, unknown>;
+          const parsed = JSON.parse(decoder.decode(files[name])) as Record<string, unknown>;
           if (parsed.queue === "Q5_GROUPED_TOOL_FAMILIES" && Array.isArray(parsed.families)) {
             packKind = "q5-grouped-tools";
             q5Families = (parsed.families as Array<Record<string, unknown>>).map((fam) => ({
@@ -262,7 +191,17 @@ export async function hydrateSpatialZip(file: File): Promise<HydratedZipResult> 
                     n: String(inst.name || inst.n || ""),
                     k: String(inst.kit_membership || inst.k || ""),
                     e: String(inst.etched_or_control_id || inst.e || ""),
-                    s: typeof inst.parsed_size === "object" && inst.parsed_size !== null ? [((inst.parsed_size as Record<string, unknown>).drive_in ? `${String((inst.parsed_size as Record<string, unknown>).drive_in)}" dr` : ""), String((inst.parsed_size as Record<string, unknown>).size_label || "")].filter(Boolean).join(" · ") || String(inst.name || inst.n || "") : String(inst.parsed_size || inst.s || inst.name || ""),
+                    s:
+                      typeof inst.parsed_size === "object" && inst.parsed_size !== null
+                        ? [
+                            (inst.parsed_size as Record<string, unknown>).drive_in
+                              ? `${String((inst.parsed_size as Record<string, unknown>).drive_in)}" dr`
+                              : "",
+                            String((inst.parsed_size as Record<string, unknown>).size_label || ""),
+                          ]
+                            .filter(Boolean)
+                            .join(" · ") || String(inst.name || inst.n || "")
+                        : String(inst.parsed_size || inst.s || inst.name || ""),
                     st: String(inst.status || inst.st || "present"),
                     l: String(inst.location_id || inst.l || ""),
                   }))
@@ -280,13 +219,14 @@ export async function hydrateSpatialZip(file: File): Promise<HydratedZipResult> 
     packKind = "spatial-assets";
   }
 
-  const label = packKind === "q5-grouped-tools" ? "Q5 Grouped" : `${entries.length} entries`;
-  const statusLine = `hydrated ${file.name} · ${objCount} OBJ / ${svgCount} SVG / ${jsonCount} JSON (${label})`;
+  const label = packKind === "q5-grouped-tools" ? "Q5 Grouped" : `${entryNames.length} entries`;
+  const statusLine = `hydrated ${file.name} · ${objCount} OBJ / ${svgCount} SVG / ${jsonCount} JSON (${label}, ${integrityTag})`;
 
   return {
     fileName: file.name,
-    byteLength: buffer.byteLength,
-    entryCount: entries.length,
+    byteLength: rawBytes.byteLength,
+    sha256,
+    entryCount: entryNames.length,
     objCount,
     svgCount,
     jsonCount,

@@ -1,16 +1,13 @@
 /**
- * Build-time Ports & Adapters static app build (G-C4 v2.5).
+ * Build-time Ports & Adapters static app build (G-C4 v3.2.0).
  *
  * Targets:
  *   node build.mjs                         -> dist/tracker-app.html (offline-file)
  *   node build.mjs --target=offline-file   -> dist/tracker-app.html (tree-shakes hosted-web)
- *   node build.mjs --target=hosted-web     -> dist-hosted/tracker-app.html & index.html
- *
- * Optional env / flag for hosted builds:
- *   API_BASE_URL=/api   (default relative /api for Vercel serverless)
+ *   node build.mjs --target=hosted-web     -> dist-hosted/tracker-app.html, index.html & packs/{eaf,motor-t}/
  */
 import { build } from "esbuild";
-import { writeFileSync, mkdirSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -34,25 +31,18 @@ const result = await build({
   target: ["es2022"],
   minify: true,
   treeShaking: true,
+  external: ["node:fs", "node:crypto", "fs", "crypto", "path"],
   define: {
     "process.env.NODE_ENV": '"production"',
     __BUILD_TARGET__: JSON.stringify(TARGET),
     __API_BASE_URL__: JSON.stringify(API_BASE_URL),
   },
-  loader: { ".wasm": "binary", ".css": "text" },
-  // sql.js's inline build (imported in src/core/db.ts) is the
-  // universal Emscripten build: its Node-only legs require
-  // node:fs / node:crypto behind environment detection that is
-  // false in the browser targets this build produces. Marking
-  // the two builtins external lets esbuild drop those legs
-  // instead of failing to resolve them for platform=browser.
-  external: ["node:fs", "node:crypto"],
+  loader: { ".css": "text" },
   write: false,
   logLevel: "info",
 });
 
 let js = new TextDecoder().decode(result.outputFiles[0].contents);
-// Escape literal closing script tags so inline HTML remains valid.
 js = js.replaceAll("</script", "<\\/script");
 
 const html = `<!DOCTYPE html>
@@ -60,7 +50,7 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inventory Tracker</title>
+<title>EAF Inventory Tracker</title>
 </head>
 <body>
 <div id="root"></div>
@@ -72,7 +62,16 @@ ${js}
 `;
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, html);
+
 if (TARGET === "hosted-web") {
   writeFileSync(join(OUT_DIR, "index.html"), html);
+  // Copy static domain packs (eaf & motor-t) into dist-hosted/packs/ for Vercel Edge CDN serving.
+  // offline-file target NEVER includes these meshes/JSONs.
+  for (const packName of ["eaf", "motor-t"]) {
+    const srcPack = join(HERE, "packs", packName);
+    if (existsSync(srcPack)) {
+      cpSync(srcPack, join(OUT_DIR, "packs", packName), { recursive: true, force: true });
+    }
+  }
 }
 console.log(`artifact [${TARGET}]: ${OUT} (${html.length} bytes)`);

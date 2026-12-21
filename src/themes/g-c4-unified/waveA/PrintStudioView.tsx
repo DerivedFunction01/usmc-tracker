@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Printer } from "lucide-react";
 import { usePrintStudio, type ViewKey } from "../../../core/ports";
-import { PackGateNotice } from "../PackGateNotice";
 
 interface Props {
   onNavigate: (view: ViewKey, param?: string | null) => void;
@@ -37,7 +36,7 @@ export function PrintStudioView({ onNavigate }: Props) {
   if (!studio.ready) {
     return (
       <section className="gc2-card">
-        <PackGateNotice surface="Print Studio" />
+        <p>Import a records pack to open Print Studio.</p>
       </section>
     );
   }

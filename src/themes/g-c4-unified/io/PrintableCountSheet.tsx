@@ -130,8 +130,8 @@ export function PrintableCountSheet({
 
         <div className="io-print-footer">
           <span><strong>BATCH_ID:</strong> {batchId}</span>
-          <span><strong>COUNTER / EDIPI:</strong> {operatorLabel || "______________"}</span>
-          <span><strong>VERIFIER / EDIPI:</strong> ______________</span>
+          <span><strong>COUNTER:</strong> {operatorLabel || "______________"}</span>
+          <span><strong>VERIFIER:</strong> ______________</span>
           <span><strong>DATE/TIME:</strong> ______________</span>
           <span><strong>PAGE:</strong> 1 OF 1</span>
         </div>

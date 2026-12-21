@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "outDir": "dist",
+    "rootDir": "..",
+    "types": ["node"]
+  },
+  "include": [
+    "src/**/*.ts",
+    "../api/index.ts",
+    "../src/core/domain/workPackageSchema.ts",
+    "../src/core/domain/workPackageRollup.ts",
+    "../src/core/domain/mmpSchema.ts",
+    "../src/core/domain/xlsxTemplates.ts",
+    "../src/core/domain/xlsxWriter.ts"
+  ]
+}

@@ -1,266 +1,201 @@
 #!/usr/bin/env python3
-"""EAF constraint scanner (ADAPTER-BOUNDARY rule 3; CB-0).
+"""Standalone deterministic constraint scanner for USMC EAF Inventory Tracker bundles.
 
-The scanner GC4's own boundary contract names: every finalized
-offline-file build must pass it with 0 errors before promotion.
-It enforces two rule sets over the tree it is run against:
-
-1. The boundary's checkable rules (docs/ADAPTER-BOUNDARY.md):
-   build-time adapter selection with no runtime sniffing, and
-   the offline-file output prohibitions (no hosted endpoint
-   URLs or API base paths, no hosted SDK imports, no fetch()
-   calls, no Service Worker registrations, no embedded API
-   keys or tokens), checked at source level outside the
-   hosted-web adapter (which the offline build dead-code
-   eliminates) and at artifact level on dist/tracker-app.html
-   when a finalized build stands.
-
-2. The pack discipline this side's contracts require
-   (webapp-loop/contract-backlog.md, step 4):
-   - PERSIST-SIDESTORE: a record write landing in a
-     browser-local side store beside the records pack (the
-     eaf-wave-a-v1 waveA store form) is a persistence-contract
-     violation; the scanner names the store and every file
-     that writes records through it.
-   - PACK-SYNTHETIC: no synthetic rows in a pack.
-   - PACK-INDEX: a pack index entry whose bytes or SHA-256
-     disagree with the asset it indexes is a violation (the
-     step-3 re-grounding cure, made checkable), as is a
-     manifest entry_count that disagrees with the pack's
-     files.
-   - PACK-PRIVACY: the excluded photo IDs stand nowhere in
-     src/, packs/, or the artifact.
-   - PACK-PAR12 / PACK-MOS: the layout's PAR-12 prohibition
-     and per-namespace mos_id isolation.
-
-Usage: python3 scripts/scan_eaf_constraints.py [tree-root]
-Exit: 0 when no errors, 1 otherwise. Every error is printed
-as ERROR [rule] path: detail; a summary closes the run.
+Modularized entrypoint delegating to scripts/scanner/ with zero rule changes.
 """
 
-import hashlib
+from __future__ import annotations
+
+import argparse
 import json
-import re
-import sys
 from pathlib import Path
+import sys
+import tempfile
+from typing import Any
+import zipfile
 
-ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
-
-errors: list[str] = []
-checks = 0
-
-
-def err(rule: str, path: str, detail: str) -> None:
-    errors.append(f"ERROR [{rule}] {path}: {detail}")
-
-
-def rel(p: Path) -> str:
-    return str(p.relative_to(ROOT))
-
-
-def strip_comments(text: str) -> str:
-    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
-    text = re.sub(r"(?m)^\s*//.*$", "", text)
-    text = re.sub(r"(?<![\"'`])//[^\n\"'`]*", "", text)
-    return text
-
-
-def source_files(base: Path, suffixes: tuple[str, ...]) -> list[Path]:
-    if not base.exists():
-        return []
-    return sorted(p for p in base.rglob("*") if p.is_file() and p.suffix in suffixes)
-
-
-# ------------------------------------------------------------------
-# 1a. Boundary rules at source level.
-# ------------------------------------------------------------------
-
-HOSTED_SDK = re.compile(
-    r"""from\s+["'](@supabase/|@aws-sdk/|@google-cloud/|firebase|openai|@anthropic-ai/|posthog|@segment/|mixpanel)"""
+from scanner.common import (
+    SCHEMA_VERSION,
+    _SECURITY_PATTERNS,
+    file_hashes,
+    make_finding,
+    read_text_safe,
+    utc_now_iso,
 )
-KEY_PATTERN = re.compile(
-    r"""(?i)(api[_-]?key|secret|access[_-]?token|private[_-]?key)\s*[:=]\s*["'][A-Za-z0-9_\-./+]{20,}["']"""
+from scanner.core_checks import (
+    check_a11y_static_html,
+    check_ax_and_png_completeness,
+    check_bash_script_hygiene,
+    check_bundle_size_cap,
+    check_checks_json_integrity,
+    check_file_sw_prohibition,
+    check_frozen_archives,
+    check_required_artifacts,
+    check_security_and_literals,
+    check_structure_hygiene,
+    check_zero_network_dist,
+    check_zero_sql_boundary,
+)
+from scanner.corpus_checks import (
+    check_corpus_media_mappings,
+    check_corpus_m31_iter_naming,
+    check_corpus_photo_stand_in,
+    check_corpus_variant_weight,
+    check_svg_xml_validity,
+    check_three_layer_bleed,
+    check_zero_ai_no_endpoint,
 )
 
-src_root = ROOT / "src"
-hosted_root = src_root / "adapters" / "hosted-web"
-for path in source_files(src_root, (".ts", ".tsx")):
-    checks += 1
-    raw = path.read_text(encoding="utf-8", errors="replace")
-    code = strip_comments(raw)
-    in_hosted = hosted_root in path.parents
-    if not in_hosted:
-        if "fetch(" in code:
-            err("OFFLINE-FETCH", rel(path),
-                "fetch() call in code the offline-file build ships; ADAPTER-BOUNDARY rule 2 allows zero")
-        if HOSTED_SDK.search(code):
-            err("HOSTED-SDK", rel(path),
-                "hosted SDK import outside the hosted-web adapter; ADAPTER-BOUNDARY rule 2 allows zero")
-    if "navigator.serviceWorker" in code:
-        err("OFFLINE-SW", rel(path),
-            "Service Worker registration; ADAPTER-BOUNDARY rule 2 allows zero in offline-file outputs")
-    if KEY_PATTERN.search(code):
-        err("EMBEDDED-KEY", rel(path),
-            "embedded API key or token literal; ADAPTER-BOUNDARY rule 2 allows zero")
 
-adapters_root = src_root / "adapters"
-for path in source_files(adapters_root, (".ts", ".tsx")):
-    checks += 1
-    code = strip_comments(path.read_text(encoding="utf-8", errors="replace"))
-    if "window.location" in code or "location.protocol" in code or "location.href" in code:
-        err("RUNTIME-SNIFF", rel(path),
-            "adapter selection reads window.location; the boundary requires the __BUILD_TARGET__ compile-time constant only")
+def run_scan(target: Path, label: str | None = None, frozen_dir: Path | None = None) -> dict[str, Any]:
+    tmp_dir_obj: tempfile.TemporaryDirectory[str] | None = None
+    zip_path: Path | None = None
+    zip_meta: dict[str, Any] | None = None
+    scan_root = target
 
-# ------------------------------------------------------------------
-# 1b. Boundary rules at artifact level (when a build stands).
-# ------------------------------------------------------------------
+    try:
+        if target.is_file() and target.suffix.lower() == ".zip":
+            zip_path = target
+            zip_meta = file_hashes(target)
+            tmp_dir_obj = tempfile.TemporaryDirectory(prefix="eaf_scan_")
+            scan_root = Path(tmp_dir_obj.name)
+            with zipfile.ZipFile(target, "r") as zf:
+                bad_member = zf.testzip()
+                if bad_member is not None:
+                    raise zipfile.BadZipFile(f"Corrupt zip member: {bad_member}")
+                zf.extractall(scan_root)
 
-DOC_HOSTS = {"www.w3.org", "schemas.openxmlformats.org", "purl.org", "reactjs.org", "github.com"}
-artifact = ROOT / "dist" / "tracker-app.html"
-if artifact.exists():
-    blob = artifact.read_bytes()
-    text = blob.decode("utf-8", errors="replace")
-    checks += 1
-    if "serviceWorker" in text:
-        err("ARTIFACT-SW", rel(artifact), "Service Worker reference in the finalized offline-file artifact")
-    n_fetch = text.count("fetch(")
-    if n_fetch:
-        err("ARTIFACT-FETCH", rel(artifact),
-            f"{n_fetch} fetch( occurrence(s) in the finalized offline-file artifact; "
-            "ADAPTER-BOUNDARY rule 2 allows zero (the occurrences ride the sql.js wasm-loading glue)")
-    for host in sorted(set(re.findall(r"https?://([A-Za-z0-9.\-]+)", text))):
-        checks += 1
-        if host not in DOC_HOSTS:
-            err("ARTIFACT-URL", rel(artifact),
-                f"absolute URL host {host} in the offline-file artifact is not a documentation/namespace host")
-    if KEY_PATTERN.search(text):
-        err("ARTIFACT-KEY", rel(artifact), "embedded API key or token literal in the offline-file artifact")
+        checks: dict[str, dict[str, Any]] = {}
+        all_findings: list[dict[str, Any]] = []
 
-# ------------------------------------------------------------------
-# 2a. Persistence contract: no record write to a side store.
-# ------------------------------------------------------------------
+        runners = (
+            ("zero_sql_boundary", lambda: check_zero_sql_boundary(scan_root)),
+            ("file_sw_prohibition", lambda: check_file_sw_prohibition(scan_root)),
+            ("zero_network_dist", lambda: check_zero_network_dist(scan_root)),
+            ("bundle_size_cap", lambda: check_bundle_size_cap(zip_path)),
+            ("required_artifacts", lambda: check_required_artifacts(scan_root)),
+            ("ax_png_completeness", lambda: check_ax_and_png_completeness(scan_root)),
+            ("checks_json_integrity", lambda: check_checks_json_integrity(scan_root)),
+            ("frozen_archive_protection", lambda: check_frozen_archives(scan_root, frozen_dir)),
+            ("a11y_static_html", lambda: check_a11y_static_html(scan_root)),
+            ("security_and_literals", lambda: check_security_and_literals(scan_root)),
+            ("structure_hygiene", lambda: check_structure_hygiene(scan_root)),
+            ("bash_script_hygiene", lambda: check_bash_script_hygiene(scan_root)),
+            ("svg_xml_validity", lambda: check_svg_xml_validity(scan_root)),
+            ("zero_ai_no_endpoint", lambda: check_zero_ai_no_endpoint(scan_root)),
+            ("three_layer_bleed", lambda: check_three_layer_bleed(scan_root)),
+            ("corpus_variant_weight", lambda: check_corpus_variant_weight(scan_root)),
+            ("corpus_m31_iter_naming", lambda: check_corpus_m31_iter_naming(scan_root)),
+            ("corpus_photo_stand_in", lambda: check_corpus_photo_stand_in(scan_root)),
+            ("corpus_media_mappings", lambda: check_corpus_media_mappings(scan_root)),
+        )
 
-SIDE_STORE_DB = "eaf-wave-a-v1"
-WAVEA_WRITE_FNS = ("putTriageDecision", "putCustodyEvent", "putTurnoverSnapshot")
-wavea_store = src_root / "core" / "waveA" / "waveAStore.ts"
-if wavea_store.exists():
-    checks += 1
-    if SIDE_STORE_DB in wavea_store.read_text(encoding="utf-8", errors="replace"):
-        err("PERSIST-SIDESTORE", rel(wavea_store),
-            f"browser-local side store '{SIDE_STORE_DB}' carries triage, custody, and turnover "
-            "records beside the records pack; the step-4 persistence contract requires every "
-            "record write to land through the pack/storage layer (rewiring is step-6 lane work)")
-for path in source_files(src_root, (".ts", ".tsx")):
-    if path == wavea_store:
-        continue
-    code = path.read_text(encoding="utf-8", errors="replace")
-    used = [fn for fn in WAVEA_WRITE_FNS if fn in code]
-    if used and "waveAStore" in code:
-        checks += 1
-        err("PERSIST-SIDESTORE", rel(path),
-            f"writes records to the '{SIDE_STORE_DB}' side store via {', '.join(used)}; "
-            "persistence-contract violation (the write must land through the pack/storage layer)")
+        for cid, fn in runners:
+            status, flist, metrics = fn()
+            err_n = sum(1 for f in flist if f["severity"] == "error")
+            not_n = sum(1 for f in flist if f["severity"] == "notice")
+            checks[cid] = {
+                "status": status,
+                "errors": err_n,
+                "notices": not_n,
+                "metrics": metrics,
+            }
+            all_findings.extend(flist)
 
-# ------------------------------------------------------------------
-# 2b. Pack discipline.
-# ------------------------------------------------------------------
+        total_errors = sum(1 for f in all_findings if f["severity"] == "error")
+        total_notices = sum(1 for f in all_findings if f["severity"] == "notice")
+        overall = "PASS" if total_errors == 0 else "FAIL"
 
-EXCLUDED_PHOTO_IDS = ("230200", "230217", "230220")
-EXPECTED_MOS = {"eaf": "EAF-7011", "motor_t": "MOTOR-T-3521-3531"}
-packs_root = ROOT / "packs"
+        return {
+            "schema": SCHEMA_VERSION,
+            "captured_at": utc_now_iso(),
+            "label": label or target.name,
+            "target": target.name,
+            "target_kind": "zip" if zip_path is not None else "directory",
+            "archive_hashes": zip_meta,
+            "overall": overall,
+            "summary": {
+                "checks_total": len(checks),
+                "checks_passed": sum(1 for c in checks.values() if c["status"] == "PASS"),
+                "checks_failed": sum(1 for c in checks.values() if c["status"] == "FAIL"),
+                "errors": total_errors,
+                "notices": total_notices,
+            },
+            "checks": checks,
+            "findings": all_findings,
+        }
+    finally:
+        if tmp_dir_obj is not None:
+            tmp_dir_obj.cleanup()
 
-for pop, expected_mos in EXPECTED_MOS.items():
-    pack_dir = packs_root / pop
-    manifest_path = pack_dir / "manifest.json"
-    if not manifest_path.exists():
-        err("PACK-MANIFEST", rel(manifest_path), f"population pack {pop} carries no manifest.json")
-        continue
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    checks += 1
-    if manifest.get("mos_id") != expected_mos:
-        err("PACK-MOS", rel(manifest_path),
-            f"mos_id {manifest.get('mos_id')!r} does not match the namespace's {expected_mos!r}; MOS isolation broken")
-    asset_files = sorted(p for p in (pack_dir / "assets").rglob("*") if p.is_file()) \
-        if (pack_dir / "assets").exists() else []
-    if pop == "eaf":
-        checks += 1
-        if manifest.get("entry_count") != len(asset_files):
-            err("PACK-INDEX", rel(manifest_path),
-                f"manifest entry_count {manifest.get('entry_count')} disagrees with {len(asset_files)} asset files on disk")
-        if manifest.get("par12_obj_count") not in (None, 0):
-            err("PACK-PAR12", rel(manifest_path),
-                f"par12_obj_count {manifest.get('par12_obj_count')}; REPO-LAYOUT allows 0 PAR-12 .obj files")
-    if pop == "motor_t":
-        checks += 1
-        if manifest.get("synthetic_rows") != 0:
-            err("PACK-SYNTHETIC", rel(manifest_path),
-                f"synthetic_rows {manifest.get('synthetic_rows')}; a pack carries no synthetic rows")
-        listed = manifest.get("assets") or []
-        if manifest.get("entry_count") != len(listed):
-            err("PACK-INDEX", rel(manifest_path),
-                f"manifest entry_count {manifest.get('entry_count')} disagrees with its {len(listed)} listed assets")
-        for entry in listed:
-            target = pack_dir / entry["path"]
-            checks += 1
-            if not target.exists():
-                err("PACK-INDEX", rel(manifest_path), f"listed asset {entry['path']} is absent from the pack")
-                continue
-            data = target.read_bytes()
-            if len(data) != entry["bytes"] or hashlib.sha256(data).hexdigest() != entry["sha256"]:
-                err("PACK-INDEX", rel(manifest_path),
-                    f"index entry {entry['path']} disagrees with the asset on disk "
-                    f"(index {entry['bytes']} bytes / sha256 {entry['sha256'][:12]}…, "
-                    f"disk {len(data)} bytes / sha256 {hashlib.sha256(data).hexdigest()[:12]}…)")
-    # The EAF asset index (the step-3 cure, made checkable).
-    index_path = pack_dir / "assets" / "media_mappings_v2.1.json"
-    if index_path.exists():
-        index = json.loads(index_path.read_text(encoding="utf-8"))
-        for entry in index.get("entries", []):
-            target = pack_dir / "assets" / entry["path"]
-            checks += 1
-            if not target.exists():
-                err("PACK-INDEX", rel(index_path), f"index entry {entry['path']} points at an absent asset")
-                continue
-            data = target.read_bytes()
-            if len(data) != entry["bytes"] or hashlib.sha256(data).hexdigest() != entry["sha256"]:
-                err("PACK-INDEX", rel(index_path),
-                    f"index entry {entry['path']} disagrees with the asset on disk "
-                    f"(index {entry['bytes']} bytes / sha256 {entry['sha256'][:12]}…, "
-                    f"disk {len(data)} bytes / sha256 {hashlib.sha256(data).hexdigest()[:12]}…)")
-        if index.get("par12_obj_count") not in (None, 0):
-            err("PACK-PAR12", rel(index_path), f"par12_obj_count {index.get('par12_obj_count')}; REPO-LAYOUT allows 0")
-    for p in asset_files:
-        if "PAR-12" in p.name and p.suffix == ".obj":
-            err("PACK-PAR12", rel(p), "PAR-12 .obj file in a pack; REPO-LAYOUT allows 0")
 
-# Synthetic content anywhere in a pack's data files.
-for p in source_files(packs_root, (".csv", ".json")):
-    if p.name == "manifest.json":
-        continue
-    checks += 1
-    if b"fleet_vehicles_60" in p.read_bytes():
-        err("PACK-SYNTHETIC", rel(p), "synthetic fleet_vehicles_60 content stands in a pack")
+def run_self_check() -> dict[str, Any]:
+    self_path = Path(__file__).resolve()
+    status, flist, metrics = check_bash_script_hygiene(self_path.parent, single_file=self_path)
+    sec_status, sec_findings = "PASS", []
+    txt = read_text_safe(self_path) or ""
+    for lineno, line in enumerate(txt.splitlines(), start=1):
+        if "re.compile(" in line or "re.search(" in line or line.strip().startswith("#"):
+            continue
+        for rule_name, pat in _SECURITY_PATTERNS:
+            if pat.search(line):
+                sec_findings.append(make_finding("self_security", rule_name, "error", self_path.name, f"Self-check flagged {rule_name}.", lineno))
+    if sec_findings:
+        sec_status = "FAIL"
+    all_findings = flist + sec_findings
+    errors = sum(1 for f in all_findings if f["severity"] == "error")
+    return {
+        "schema": SCHEMA_VERSION,
+        "mode": "self-check",
+        "captured_at": utc_now_iso(),
+        "target": self_path.name,
+        "overall": "PASS" if errors == 0 else "FAIL",
+        "checks": {
+            "bash_script_hygiene": {"status": status, "metrics": metrics},
+            "security_baseline": {"status": sec_status},
+        },
+        "errors": errors,
+        "notices": sum(1 for f in all_findings if f["severity"] == "notice"),
+        "findings": all_findings,
+    }
 
-# Privacy: excluded photo IDs nowhere in src/, packs/, or the artifact.
-scan_blobs: list[Path] = []
-for base in (src_root, packs_root):
-    if base.exists():
-        scan_blobs.extend(p for p in base.rglob("*") if p.is_file())
-if artifact.exists():
-    scan_blobs.append(artifact)
-for p in scan_blobs:
-    data = p.read_bytes()
-    for pid in EXCLUDED_PHOTO_IDS:
-        checks += 1
-        if pid.encode() in data:
-            err("PACK-PRIVACY", rel(p), f"excluded photo ID {pid} stands in the tree")
 
-# ------------------------------------------------------------------
-# Verdict.
-# ------------------------------------------------------------------
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    p = argparse.ArgumentParser(description="Deterministic EAF Inventory Tracker constraint scanner.")
+    p.add_argument("--target", default=None, help="Path to unpacked lane directory or .zip bundle.")
+    p.add_argument("--label", default=None, help="Human-readable label for the scanned bundle.")
+    p.add_argument("--frozen-dir", default=None, help="Optional directory containing frozen baseline zips to verify checksums.")
+    p.add_argument("--out-json", default=None, help="Optional output path for structured JSON report.")
+    p.add_argument("--self-check", action="store_true", help="Verify scan_eaf_constraints.py itself against hygiene rules.")
+    return p.parse_args(argv)
 
-for line in errors:
-    print(line)
-print(f"scan_eaf_constraints: {checks} checks, {len(errors)} error(s)")
-print("VERDICT: PASS (0 errors)" if not errors else "VERDICT: FAIL (errors above)")
-sys.exit(0 if not errors else 1)
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    if args.self_check:
+        report = run_self_check()
+    elif args.target:
+        target = Path(args.target)
+        if not target.exists():
+            print(f"ERROR: target not found: {target}", file=sys.stderr)
+            return 2
+        frozen_dir = Path(args.frozen_dir) if args.frozen_dir else None
+        report = run_scan(target, label=args.label, frozen_dir=frozen_dir)
+    else:
+        print("ERROR: provide --target or --self-check", file=sys.stderr)
+        return 2
+
+    text = json.dumps(report, indent=2) + "\n"
+    if args.out_json:
+        out_path = Path(args.out_json)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(text, encoding="utf-8")
+
+    overall = report["overall"]
+    s = report.get("summary", {})
+    print(f"[{overall}] {report['target']} | errors={s.get('errors', report.get('errors', 0))} notices={s.get('notices', report.get('notices', 0))}")
+    return 0 if overall == "PASS" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

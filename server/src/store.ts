@@ -1,0 +1,335 @@
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+
+export type AuditSource = "hosted-web" | "demo-reset" | "seed" | "api-import";
+
+export interface StoredStateRecord {
+  pack_id: string;
+  mos_id: string;
+  key: string;
+  version: number;
+  base_hash: string;
+  etag: string;
+  updated_at: string;
+  updated_by?: string;
+  state: Record<string, unknown>;
+}
+
+export interface AuditLogEntry {
+  audit_id: number;
+  pack_id: string;
+  state_key: string;
+  prev_version: number | null;
+  new_version: number;
+  prev_hash: string | null;
+  new_hash: string;
+  actor: string;
+  source: AuditSource;
+  summary: string;
+  diff_json: unknown[];
+  created_at: string;
+}
+
+export interface TriageHoldRecord {
+  hold_id: string;
+  pack_id: string;
+  asset_uid: string | null;
+  hold_type: "NMCM" | "NMCS" | "CAL_OVERDUE" | "SL3_SHORTAGE" | "SAFETY_LOCKOUT" | "MLSR_REVIEW";
+  severity: "P1_CRIT" | "P2_HIGH" | "P3_NORM";
+  status: "OPEN" | "IN_REVIEW" | "WAIVED" | "CLOSED";
+  ero_sr: string | null;
+  parts_eta: string | null;
+  owner_role: string;
+  summary: string;
+  evidence_note: string;
+  version: number;
+  created_at: string;
+  resolved_at: string | null;
+}
+
+export interface CasPutOptions {
+  expectedHash?: string;
+  expectedVersion?: number;
+  actor?: string;
+  source?: AuditSource;
+  summary?: string;
+  diffJson?: unknown[];
+}
+
+export type CasPutResult =
+  | { ok: true; record: StoredStateRecord }
+  | { ok: false; current: StoredStateRecord };
+
+/**
+ * Storage adapter interface for the Node / Vercel Serverless backend.
+ * Swap FileStateStore for PostgresStateStore without changing router logic.
+ */
+export interface StateStore {
+  readonly backendName: string;
+  getState(packId: string, key?: string): Promise<StoredStateRecord>;
+  putState(packId: string, key: string, state: Record<string, unknown>, actor?: string): Promise<StoredStateRecord>;
+  putStateIfMatch(
+    packId: string,
+    key: string,
+    incomingState: Record<string, unknown>,
+    opts?: CasPutOptions,
+  ): Promise<CasPutResult>;
+  listAudit(packId: string, limit?: number): Promise<AuditLogEntry[]>;
+  listTriageHolds(packId: string): Promise<TriageHoldRecord[]>;
+  createTriageHold(
+    packId: string,
+    hold: Omit<TriageHoldRecord, "hold_id" | "pack_id" | "version" | "created_at" | "resolved_at"> & { hold_id?: string },
+  ): Promise<TriageHoldRecord>;
+  resetPackDemo(
+    packId: string,
+    initialState: Record<string, unknown>,
+    actor?: string,
+  ): Promise<StoredStateRecord>;
+}
+
+function canonicalizeValue(value: unknown): unknown {
+  if (Array.isArray(value)) {
+    return value.map((item) => canonicalizeValue(item));
+  }
+  if (value !== null && typeof value === "object") {
+    const sorted: Record<string, unknown> = {};
+    for (const key of Object.keys(value as Record<string, unknown>).sort()) {
+      sorted[key] = canonicalizeValue((value as Record<string, unknown>)[key]);
+    }
+    return sorted;
+  }
+  return value;
+}
+
+export function computeStateHash(state: Record<string, unknown>): string {
+  const canonical = JSON.stringify(canonicalizeValue(state));
+  const hex = createHash("sha256").update(canonical).digest("hex");
+  return `sha256:${hex.slice(0, 16)}`;
+}
+
+export function makeEtag(baseHash: string): string {
+  return `"${baseHash.replace(/^sha256:/, "")}"`;
+}
+
+function normalizePackKey(id: string): string {
+  const lower = (id || "eaf").trim().toLowerCase();
+  if (lower === "motor-t" || lower === "mt" || lower === "hmmwv") return "motor-t";
+  if (lower === "eaf" || lower === "eaf-7011" || lower === "7011") return "eaf";
+  return lower.replace(/[^a-z0-9_-]/g, "") || "eaf";
+}
+
+interface FileStorePayload {
+  states: Record<string, StoredStateRecord>;
+  audit: AuditLogEntry[];
+  triage: TriageHoldRecord[];
+  nextAuditId: number;
+}
+
+export class FileStateStore implements StateStore {
+  readonly backendName = "json-file-store";
+  private readonly filePath: string;
+  private data: FileStorePayload = { states: {}, audit: [], triage: [], nextAuditId: 1 };
+
+  constructor(filePath?: string) {
+    this.filePath = filePath ?? join(process.cwd(), "server", "data", "state-store.json");
+    this.load();
+  }
+
+  private compositeKey(packId: string, key: string): string {
+    return `${normalizePackKey(packId)}:${key}`;
+  }
+
+  private load(): void {
+    if (!existsSync(this.filePath)) return;
+    try {
+      const raw = readFileSync(this.filePath, "utf-8");
+      const parsed = JSON.parse(raw) as Partial<FileStorePayload> & Record<string, unknown>;
+      if (parsed && typeof parsed === "object") {
+        if (parsed.states && typeof parsed.states === "object") {
+          this.data = {
+            states: parsed.states as Record<string, StoredStateRecord>,
+            audit: Array.isArray(parsed.audit) ? parsed.audit : [],
+            triage: Array.isArray(parsed.triage) ? parsed.triage : [],
+            nextAuditId: typeof parsed.nextAuditId === "number" ? parsed.nextAuditId : 1,
+          };
+        } else {
+          // Back-compat migration for v3.0 flat state-store.json
+          this.data = { states: {}, audit: [], triage: [], nextAuditId: 1 };
+        }
+      }
+    } catch {
+      this.data = { states: {}, audit: [], triage: [], nextAuditId: 1 };
+    }
+  }
+
+  private persist(): void {
+    mkdirSync(dirname(this.filePath), { recursive: true });
+    const tmp = `${this.filePath}.tmp`;
+    writeFileSync(tmp, JSON.stringify(this.data, null, 2), "utf-8");
+    renameSync(tmp, this.filePath);
+  }
+
+  async getState(packId: string, key = "default"): Promise<StoredStateRecord> {
+    const pid = normalizePackKey(packId);
+    const ck = this.compositeKey(pid, key);
+    const existing = this.data.states[ck];
+    if (existing) return existing;
+    const initialState: Record<string, unknown> = {
+      pack_id: pid,
+      mos_id: pid === "motor-t" ? "MOTOR-T" : "EAF",
+      register_ver: pid === "motor-t" ? "mt-reg-2026.12.20-cots" : "reg-2026.12.20",
+      assets_ver: pid === "motor-t" ? "mt-assets-154-v3.1.0" : "assets-162-v3.3.0",
+      items: [],
+    };
+    const baseHash = computeStateHash(initialState);
+    const record: StoredStateRecord = {
+      pack_id: pid,
+      mos_id: pid === "motor-t" ? "MOTOR-T" : "EAF",
+      key,
+      version: 1,
+      base_hash: baseHash,
+      etag: makeEtag(baseHash),
+      updated_at: new Date().toISOString(),
+      updated_by: "seed",
+      state: initialState,
+    };
+    this.data.states[ck] = record;
+    this.persist();
+    return record;
+  }
+
+  async putState(
+    packId: string,
+    key: string,
+    state: Record<string, unknown>,
+    actor = "anonymous",
+  ): Promise<StoredStateRecord> {
+    const res = await this.putStateIfMatch(packId, key, state, { actor, source: "hosted-web" });
+    if (res.ok) return res.record;
+    return res.current;
+  }
+
+  async putStateIfMatch(
+    packId: string,
+    key: string,
+    incomingState: Record<string, unknown>,
+    opts: CasPutOptions = {},
+  ): Promise<CasPutResult> {
+    const pid = normalizePackKey(packId);
+    const current = await this.getState(pid, key);
+    const hashMismatch = Boolean(opts.expectedHash && opts.expectedHash !== current.base_hash);
+    const versionMismatch =
+      typeof opts.expectedVersion === "number" && opts.expectedVersion !== current.version;
+    if (hashMismatch || versionMismatch) {
+      return { ok: false, current };
+    }
+    const newHash = computeStateHash(incomingState);
+    const newVersion = current.version + 1;
+    const now = new Date().toISOString();
+    const record: StoredStateRecord = {
+      pack_id: pid,
+      mos_id: current.mos_id,
+      key,
+      version: newVersion,
+      base_hash: newHash,
+      etag: makeEtag(newHash),
+      updated_at: now,
+      updated_by: opts.actor ?? "anonymous",
+      state: incomingState,
+    };
+    this.data.states[this.compositeKey(pid, key)] = record;
+    this.data.audit.unshift({
+      audit_id: this.data.nextAuditId++,
+      pack_id: pid,
+      state_key: key,
+      prev_version: current.version,
+      new_version: newVersion,
+      prev_hash: current.base_hash,
+      new_hash: newHash,
+      actor: opts.actor ?? "anonymous",
+      source: opts.source ?? "hosted-web",
+      summary: opts.summary ?? `State updated to v${newVersion}`,
+      diff_json: opts.diffJson ?? [],
+      created_at: now,
+    });
+    this.persist();
+    return { ok: true, record };
+  }
+
+  async listAudit(packId: string, limit = 50): Promise<AuditLogEntry[]> {
+    const pid = normalizePackKey(packId);
+    return this.data.audit.filter((a) => a.pack_id === pid).slice(0, Math.max(1, Math.min(200, limit)));
+  }
+
+  async listTriageHolds(packId: string): Promise<TriageHoldRecord[]> {
+    const pid = normalizePackKey(packId);
+    return this.data.triage.filter((t) => t.pack_id === pid);
+  }
+
+  async createTriageHold(
+    packId: string,
+    hold: Omit<TriageHoldRecord, "hold_id" | "pack_id" | "version" | "created_at" | "resolved_at"> & { hold_id?: string },
+  ): Promise<TriageHoldRecord> {
+    const pid = normalizePackKey(packId);
+    const created: TriageHoldRecord = {
+      hold_id: hold.hold_id ?? `HOLD-${pid.toUpperCase()}-${Date.now()}`,
+      pack_id: pid,
+      asset_uid: hold.asset_uid,
+      hold_type: hold.hold_type,
+      severity: hold.severity,
+      status: hold.status,
+      ero_sr: hold.ero_sr,
+      parts_eta: hold.parts_eta,
+      owner_role: hold.owner_role,
+      summary: hold.summary,
+      evidence_note: hold.evidence_note,
+      version: 1,
+      created_at: new Date().toISOString(),
+      resolved_at: null,
+    };
+    this.data.triage.unshift(created);
+    this.persist();
+    return created;
+  }
+
+  async resetPackDemo(
+    packId: string,
+    initialState: Record<string, unknown>,
+    actor = "demo-reset",
+  ): Promise<StoredStateRecord> {
+    const pid = normalizePackKey(packId);
+    const current = await this.getState(pid, "default");
+    const newHash = computeStateHash(initialState);
+    const now = new Date().toISOString();
+    const record: StoredStateRecord = {
+      pack_id: pid,
+      mos_id: pid === "motor-t" ? "MOTOR-T" : "EAF",
+      key: "default",
+      version: 1,
+      base_hash: newHash,
+      etag: makeEtag(newHash),
+      updated_at: now,
+      updated_by: actor,
+      state: initialState,
+    };
+    this.data.states[this.compositeKey(pid, "default")] = record;
+    this.data.triage = this.data.triage.filter((t) => t.pack_id !== pid);
+    this.data.audit.unshift({
+      audit_id: this.data.nextAuditId++,
+      pack_id: pid,
+      state_key: "default",
+      prev_version: current.version,
+      new_version: 1,
+      prev_hash: current.base_hash,
+      new_hash: newHash,
+      actor,
+      source: "demo-reset",
+      summary: `Demo state reset for pack ${pid}`,
+      diff_json: [],
+      created_at: now,
+    });
+    this.persist();
+    return record;
+  }
+}

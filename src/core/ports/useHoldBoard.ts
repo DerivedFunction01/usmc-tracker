@@ -68,7 +68,7 @@ export function useHoldBoard(): HoldBoardPort {
   const dues = Array.isArray(duesRaw) ? duesRaw : [];
   const lifecycle = store.served<{ awp_holds?: Row[] }>("lifecycle");
   const queue = store.served<{ total?: number }>("queue");
-  const locQueue = store.served<{ summary?: { total?: number } }>("locations");
+  const locQueue = store.served<{ summary?: { queue_total?: number; total?: number } }>("locations");
   const perClass = shortfalls?.per_class ?? {};
 
   const shortfallGroups: ShortfallGroup[] = Object.entries(perClass).map(
@@ -94,7 +94,7 @@ export function useHoldBoard(): HoldBoardPort {
   );
 
   const nomenclatureQueueTotal = queue?.total ?? 0;
-  const locationQueueTotal = locQueue?.summary?.total ?? 0;
+  const locationQueueTotal = locQueue?.summary?.queue_total ?? locQueue?.summary?.total ?? 0;
 
   return {
     ready: true,

@@ -2,6 +2,7 @@
  * and mobile card-list stack at <= 640px (zero mid-word clipping on 390px). */
 import { ArrowUpRight } from "lucide-react";
 import { isDamagedCondition, type AnalyticsItemRow } from "../../core/ports";
+import { PaginationBar, usePagination } from "../../ui";
 
 interface Props {
   totalFilteredItems: number;
@@ -27,6 +28,7 @@ export function DrillThroughTable({
   onInspectItem,
   onInspectPlate,
 }: Props) {
+  const pager = usePagination(rows, { initialPageSize: 12, pageSizes: [12, 25, 50] });
   return (
     <section className="bi-card" aria-label="Drill-through item register preview">
       <div className="bi-card-head">
@@ -56,7 +58,7 @@ export function DrillThroughTable({
               </tr>
             </thead>
             <tbody>
-              {rows.map((it) => (
+              {pager.pageItems.map((it) => (
                 <tr key={it.id}>
                   <td><code>{it.id}</code></td>
                   <td>{it.label}</td>
@@ -121,7 +123,7 @@ export function DrillThroughTable({
 
       {/* Mobile card-list stack at <= 640px (clean 390px readability) */}
       <div className="bi-mobile-cards">
-        {rows.slice(0, 20).map((it) => (
+        {pager.pageItems.map((it) => (
           <article key={it.id} className="bi-mobile-card">
             <div className="bi-mobile-card-top">
               <code>{it.id}</code>
@@ -164,6 +166,17 @@ export function DrillThroughTable({
           </div>
         )}
       </div>
+
+      <PaginationBar
+        page={pager.page}
+        totalPages={pager.totalPages}
+        totalItems={pager.totalItems}
+        pageSize={pager.pageSize}
+        pageSizes={pager.pageSizes}
+        onPageChange={pager.setPage}
+        onPageSizeChange={pager.setPageSize}
+        label="Records pagination"
+      />
 
       {totalFilteredItems > rows.length && (
         <p className="bi-meta">

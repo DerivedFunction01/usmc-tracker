@@ -5,12 +5,13 @@
  * Responsive at 1440px, 768px, and 390px with zero horizontal overflow. */
 
 :root,
-[data-theme="light"] {
+[data-theme="light"],
+[data-polarity="day"] {
   --bi-bg: #f3f5f8;
   --bi-surface: #ffffff;
   --bi-surface-alt: #edf1f6;
-  --bi-border: #cfd7e3;
-  --bi-border-strong: #9aa8bd;
+  --bi-border: #b8c4d4;
+  --bi-border-strong: #7b8ca3;
   --bi-ink: #17202b;
   --bi-ink-muted: #465366;
   --bi-accent: #0f5ea8;
@@ -37,12 +38,13 @@
   color-scheme: light;
 }
 
-[data-theme="dark"] {
+[data-theme="dark"],
+[data-polarity="dusk"] {
   --bi-bg: #0e141c;
   --bi-surface: #161f2b;
   --bi-surface-alt: #1e2938;
-  --bi-border: #2e3b4e;
-  --bi-border-strong: #4a5c75;
+  --bi-border: #3b4c63;
+  --bi-border-strong: #647a96;
   --bi-ink: #f0f4f8;
   --bi-ink-muted: #b0bfd1;
   --bi-accent: #6cb4f5;
@@ -71,12 +73,13 @@
 
 /* Softened NVG Red-Light polarity: outline-highlighted deep crimson active pills
  * cut dark-room glare while maintaining WCAG AA contrast >= 6.0:1 */
-[data-theme="nvg"] {
+[data-theme="nvg"],
+[data-polarity="nvg"] {
   --bi-bg: #080202;
   --bi-surface: #120505;
   --bi-surface-alt: #1d0808;
-  --bi-border: #591c1c;
-  --bi-border-strong: #8c2d2d;
+  --bi-border: #6e2323;
+  --bi-border-strong: #a83838;
   --bi-ink: #ff9c94;
   --bi-ink-muted: #e57a72;
   --bi-accent: #ff857b;
@@ -226,13 +229,21 @@ html, body {
   box-shadow: inset 0 0 0 1px var(--bi-active-border);
 }
 
+.bi-nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  border-top: 1px solid var(--bi-border);
+  padding-top: 8px;
+}
+
 .bi-nav-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   padding: 5px 10px;
   border-radius: 7px;
-  border: 1px solid var(--bi-border);
+  border: 1px solid var(--bi-border-strong);
   background: var(--bi-surface-alt);
   color: var(--bi-ink);
   font-size: 13px;
@@ -847,6 +858,10 @@ table.kv th {
     font-size: 11px;
     padding: 3px 8px;
   }
+  .bi-nav-row {
+    gap: 4px;
+    padding-top: 6px;
+  }
   .bi-nav-btn {
     padding: 4px 8px;
     font-size: 12px;
@@ -867,15 +882,6 @@ table.kv th {
 }
 
 
-/* === R17 Blind Critic Polish: NVG >= 6.5:1 contrast floor === */
-[data-theme="nvg"] {
-  --bg: #080202;
-  --surface: #120505;
-  --text: #ff9c9c;
-  --muted: #f27474;
-  --accent: #ff6b6b;
-  --border: #7a2929;
-}
 
 
 /* === R21 P0-1: Unify generic tokens with --bi-* across Light / Dark / NVG === */
@@ -899,4 +905,117 @@ table.kv th {
   --ok: var(--bi-ok);
   --warn: var(--bi-warn);
   --bad: var(--bi-bad);
+}
+
+/* GC4-V2.5.1-P2-3: cohesive root polarity chrome across outer top-nav & toggles */
+html,
+body {
+  background: var(--bi-bg);
+  color: var(--bi-ink);
+}
+html[data-polarity="day"] { color-scheme: light; }
+html[data-polarity="dusk"],
+html[data-polarity="nvg"] { color-scheme: dark; }
+.bi-header,
+.bi-header-top,
+.gc4-toolbar-row,
+.bi-polarity-group,
+.bi-polarity-btn {
+  color-scheme: inherit;
+}
+
+/* === G-C4 v2.8.0 (checkpoint-005): Unified aliases, 100-step --z-* scale, focus/active, density === */
+:root,
+[data-theme="light"],
+[data-theme="dark"],
+[data-theme="nvg"],
+[data-polarity="day"],
+[data-polarity="dusk"],
+[data-polarity="nvg"] {
+  --fg: var(--bi-ink);
+  --fg-muted: var(--bi-ink-muted);
+  --bi-muted: var(--bi-ink-muted);
+  --bi-panel: var(--bi-surface);
+  --bi-surface-2: var(--bi-surface-alt);
+  --bi-hover: var(--bi-accent-soft);
+  --bad-soft: var(--bi-bad-soft);
+  --warn-soft: var(--bi-warn-soft);
+  --ok-soft: var(--bi-ok-soft);
+
+  /* Semantic 100-step z-index scale */
+  --z-hide: -1;
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-popover: 500;
+  --z-toast: 600;
+  --z-tooltip: 700;
+
+  /* Consolidated radii & row density tokens */
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+  --row-h-compact: 28px;
+  --row-h-default: 36px;
+  --row-h-touch: 44px;
+  --ui-font-floor: 11px;
+}
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--bi-accent);
+  outline-offset: 2px;
+}
+
+button:active:not(:disabled) {
+  transform: translateY(1px);
+  transition: transform 80ms ease;
+}
+
+[data-motion="off"] button:active:not(:disabled),
+[data-motion="off"] * {
+  transition-duration: 0ms !important;
+  animation-duration: 0ms !important;
+}
+
+/* Single-row honest empty / unlocated status strip (Round 2 Q1-Q4) */
+.bi-empty-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 36px;
+  padding: 4px 10px;
+  background: var(--bi-surface-alt);
+  border: 1px solid var(--bi-border);
+  border-left: 2px solid var(--bi-accent);
+  color: var(--bi-ink-muted);
+  font-size: 12px;
+}
+.bi-empty-strip-msg {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* === G-C4 v2.9.0 (checkpoint-006): Polarity accent-color for native form controls (P1-2) === */
+:root,
+[data-theme="light"],
+[data-polarity="day"] {
+  accent-color: #0f5ea8;
+}
+[data-theme="dark"],
+[data-polarity="dusk"] {
+  accent-color: #6cb4f5;
+}
+[data-theme="nvg"],
+[data-polarity="nvg"] {
+  accent-color: #c94a43;
 }

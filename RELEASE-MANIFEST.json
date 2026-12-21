@@ -1,0 +1,76 @@
+{
+  "schema": "eaf-release-manifest-v1",
+  "release_id": "EAF-RELEASE-20261221-R15-checkpoint-015",
+  "checkpoint_id": "checkpoint-015",
+  "version": "3.7.0",
+  "base_checkpoint": "checkpoint-014 (G-C4 v3.6.0, folder 1s6BtR4pA0nl-bZxgEMXWYBSgVTqh3U0q, tarball 1yZ1dEDmrCrUp5B-de-UtJh-ieTa3l44A)",
+  "immutable": false,
+  "staging_status": "candidate",
+  "verdict": "PASS WITH DOCUMENTED OPEN ITEMS (CB-0 19/19 PASS / 0 errors; npm run verify 13/13 PASS; tools/roundtrip.mjs ROUND TRIP CLOSED via synthetic fixture; Playwright loaded-state operator QA 24/24 PASS, 17 PNGs in evidence/loaded/, 0 console/page errors; CB-SF11, DV-014, and private owner tracker.db roundtrip remain honestly OPEN)",
+  "gates": {
+    "cb0_constraint_scanner": "19/19 PASS, 0 errors (core 11/11 PASS; zero rule weakening)",
+    "cb0_self_check": "PASS (errors=0, notices=0)",
+    "verify_dual_target": "13/13 PASS",
+    "typecheck": "exit 0",
+    "lint": "0 errors, 0 warnings (134 files)",
+    "build_offline": "exit 0 (2367638 B, <10 MiB, 0 forbidden hits)",
+    "build_hosted": "exit 0 (2374002 B)",
+    "build_server": "exit 0",
+    "node_api_smoke_18": "18/18 PASS (health.version === 3.7.0)",
+    "tools_roundtrip_mjs": "ROUND TRIP CLOSED (fixture=synthetic-fixture)",
+    "playwright_loaded_state_qa": "24/24 PASS (1440x900 & 390x844 x DAY/DUSK/NVG; 0px overflow, 0 console/page errors, 17 PNGs saved in evidence/loaded/)"
+  },
+  "artifacts": {
+    "dist_tracker_app_html": {
+      "path": "dist/tracker-app.html",
+      "bytes": 2367638,
+      "sha256": "207270b59197669dc2e159fc92a33475b197c0fda6440b461ed04f20cff5f7f9"
+    },
+    "tracker_app_raw_html": {
+      "path": "tracker-app.raw.html",
+      "bytes": 2367638,
+      "sha256": "207270b59197669dc2e159fc92a33475b197c0fda6440b461ed04f20cff5f7f9"
+    },
+    "dist_hosted_tracker_app_html": {
+      "path": "dist-hosted/tracker-app.html",
+      "bytes": 2374002,
+      "sha256": "fea1d7dfd056a2592698f941c063428765150e3279cad2029cfc6eee2b98f88f"
+    },
+    "loaded_qa_screenshots": {
+      "dir": "evidence/loaded/",
+      "count": 17,
+      "files": [
+        "desktop_day_storage.png",
+        "desktop_day_register.png",
+        "desktop_day_item_detail.png",
+        "desktop_day_place.png",
+        "desktop_dusk_storage.png",
+        "desktop_nvg_storage.png",
+        "mobile_day_storage.png",
+        "mobile_day_register.png",
+        "mobile_day_item_detail.png",
+        "mobile_day_place.png",
+        "mobile_day_nav_open.png",
+        "mobile_dusk_storage.png",
+        "mobile_dusk_item_detail.png",
+        "mobile_dusk_place.png",
+        "mobile_nvg_storage.png",
+        "mobile_nvg_item_detail.png",
+        "mobile_nvg_place.png"
+      ]
+    }
+  },
+  "closed_items": [
+    "Compact storage status line: PacksPanel.tsx now renders 'Storage: Healthy' (or warning) on one crisp line (24.92px height) with technical diagnostics collapsed inside <details>.",
+    "Canonical human-label formatter: Added src/core/domain/humanLabels.ts mapping backend enums (military_nsn_verified -> Verified NSN, nsn_proxy_verified -> Verified Proxy NSN, commercial_proxy -> Commercial Equivalent, IN_STOCK -> In Stock, MISSING -> Missing, UNSERVICEABLE -> Unserviceable, etc.); reused in Register.tsx and Identify.tsx.",
+    "Register detail cleanup: Omitted blank Source/Condition/Identity rows, fixed truncated 'settled by' phrase via formatProvenance(), and replaced 'Not set' with 'Unassigned' in select options / omitted row when empty.",
+    "Place surface readability: Rebuilt Place.tsx with scannable collapsible hierarchy cards, chevrons, aligned Badge counts (singular/plural), contrast-safe selected icons, and PaginationBar for long lists. Also guarded optional qty_on_hand_raw column in useLocationTree.ts via PRAGMA table_info(items) to prevent crash on minimal schemas.",
+    "Mobile 390x844 nav rail sliver fix (DV-022): Enforced strict hidden collapsed state (display: none, width: 0, height: 0, left: 0) on .gc4-nav-rail:not(.is-open) at <=900px with full-width (356px) mobile menu toggle button.",
+    "Version parity (3.7.0 / checkpoint-015): Bumped package.json, server/src/router.ts, scripts/verify-dual-target.mjs, src/ui/ui.css, src/ui/overlays/Popover.tsx, src/themes/g-c4-unified/UnifiedApp.tsx, src/themes/g-c4-unified/gc4.css, and in-tree & external RELEASE-MANIFEST.json."
+  ],
+  "open_items": [
+    "CB-SF11 (programme_id) \u2014 OPEN: no served EAF tracker.db pack in repo supplies programme_id.",
+    "DV-014 (MT-00001..MT-00080 register pack) \u2014 OPEN: packs/motor-t/ remains the 612-row showcase population.",
+    "Private Owner tracker.db Roundtrip \u2014 OPEN: verified against synthetic fixture via tools/roundtrip.mjs."
+  ]
+}

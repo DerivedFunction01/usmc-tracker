@@ -1,6 +1,14 @@
+import { EmptyStrip } from "../ui";
 import { useEffect, useRef, useState } from "react";
 import { useRegister, type RegisterOptions, type Row } from "../core/ports";
-import { PackGateNotice } from "../themes/g-c4-unified/PackGateNotice";
+import {
+  CONDITION_CODE_OPTIONS,
+  cleanText,
+  formatConditionCode,
+  formatProvenance,
+  hasDisplayValue,
+  humanLabel,
+} from "../core/domain/humanLabels";
 
 function label(item: Row): string {
   return String(item.canonical_name || item.name_as_written || item.id);
@@ -8,18 +16,26 @@ function label(item: Row): string {
 
 function fscOf(nsn: unknown): string {
   const digits = String(nsn ?? "").replace(/[^0-9]/g, "");
-  return digits.length >= 4 ? digits.slice(0, 4) : "Unassigned";
+  return digits.length >= 4 ? digits.slice(0, 4) : "—";
 }
 
-const CONDITION_CODES = [
-  { value: "", label: "Not set" },
-  { value: "A", label: "A — Serviceable (New/Ready)" },
-  { value: "B", label: "B — Serviceable (Used)" },
-  { value: "C", label: "C — Priority Issue" },
-  { value: "D", label: "D — Damaged / Test Required" },
-  { value: "F", label: "F — Unserviceable (Repairable)" },
-  { value: "H", label: "H — Unserviceable (Condemned)" },
-];
+function buildIdentityLine(item: Row): string {
+  const parts: string[] = [];
+  if (hasDisplayValue(item.part_number)) parts.push(`Part ${cleanText(item.part_number)}`);
+  if (hasDisplayValue(item.nsn)) parts.push(`NSN ${cleanText(item.nsn)}`);
+  if (hasDisplayValue(item.commercial_equivalent)) {
+    const equivFor = cleanText(item.commercial_equivalent_for);
+    parts.push(
+      equivFor
+        ? `Equivalent ${cleanText(item.commercial_equivalent)} (for ${equivFor})`
+        : `Equivalent ${cleanText(item.commercial_equivalent)}`
+    );
+  }
+  if (hasDisplayValue(item.local_control_number)) {
+    parts.push(`Local control ${cleanText(item.local_control_number)}`);
+  }
+  return parts.join(" · ");
+}
 
 interface Props {
   initialOptions?: RegisterOptions | null;
@@ -90,7 +106,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
     setCondNote(reg.itemCondition.conditionNote);
   }, [itemId, reg.itemCondition.conditionCode, reg.itemCondition.conditionNote]);
 
-  if (!reg.ready) return <PackGateNotice surface="the register" />;
+  if (!reg.ready) return <p>Import a records pack to open the register.</p>;
 
   const hasExtFilter = Boolean(
     activeOptions && (
@@ -105,7 +121,20 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
 
   if (itemId) {
     const item = reg.item;
-    if (!item) return <p>Item not held.</p>;
+    if (!item) return (
+      <EmptyStrip
+        message="Item not held in active register."
+        action={<button type="button" className="linklike" onClick={() => setItemId(null)}>Back to register</button>}
+      />
+    );
+    const identityLine = buildIdentityLine(item);
+    const systemKit = cleanText(item.system_or_kit);
+    const qtyRequired = cleanText(item.qty_required_raw);
+    const qtyOnHand = cleanText(item.qty_on_hand_raw);
+    const conditionText = formatConditionCode(reg.itemCondition.conditionCode);
+    const provenanceText = formatProvenance(item.basis_class, item.verification_status, item.settled_by);
+    const sourceText = cleanText(item.source_ref);
+
     return (
       <div>
         <button className="linklike" onClick={() => setItemId(null)}>
@@ -115,23 +144,13 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
         <table className="kv">
           <tbody>
             <tr><th>Register ID</th><td>{String(item.id)}</td></tr>
-            <tr><th>Identity</th><td>
-              {item.part_number ? `part number ${String(item.part_number)}` : ""}
-              {item.nsn ? `, NSN ${String(item.nsn)}` : ""}
-              {item.commercial_equivalent
-                ? `, commercial equivalent ${String(item.commercial_equivalent)} standing in for ${String(item.commercial_equivalent_for ?? "")}`
-                : ""}
-              {item.local_control_number ? `, local control ${String(item.local_control_number)}` : ""}
-            </td></tr>
-            <tr><th>System or kit</th><td>{String(item.system_or_kit ?? "")}</td></tr>
-            <tr><th>Quantity required</th><td>{String(item.qty_required_raw ?? "not stated")}</td></tr>
-            <tr><th>Quantity on hand</th><td>{String(item.qty_on_hand_raw ?? "not stated")}</td></tr>
-            <tr><th>Condition code</th><td>{reg.itemCondition.conditionCode || "Not set"}</td></tr>
-            <tr><th>Provenance</th><td>
-              basis {String(item.basis_class ?? "")}, {String(item.verification_status ?? "")},
-              settled by {String(item.settled_by ?? "")}
-            </td></tr>
-            <tr><th>Source</th><td>{String(item.source_ref ?? "")}</td></tr>
+            {identityLine && <tr><th>Identity</th><td>{identityLine}</td></tr>}
+            {systemKit && <tr><th>System or kit</th><td>{systemKit}</td></tr>}
+            {qtyRequired && <tr><th>Quantity required</th><td>{qtyRequired}</td></tr>}
+            {qtyOnHand && <tr><th>Quantity on hand</th><td>{qtyOnHand}</td></tr>}
+            {conditionText && <tr><th>Condition code</th><td>{conditionText}</td></tr>}
+            {provenanceText && <tr><th>Provenance</th><td>{provenanceText}</td></tr>}
+            {sourceText && <tr><th>Source</th><td>{sourceText}</td></tr>}
           </tbody>
         </table>
         <section className="panel">
@@ -140,7 +159,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
             <label>
               Code{" "}
               <select value={condCode} onChange={(e) => setCondCode(e.target.value)}>
-                {CONDITION_CODES.map((c) => (
+                {CONDITION_CODE_OPTIONS.map((c) => (
                   <option key={c.value} value={c.value}>{c.label}</option>
                 ))}
               </select>
@@ -199,9 +218,9 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
 
   const showRows = Boolean(system) || hasExtFilter;
   const visible = reg.items.slice(0, 300);
-  const showPartNumber = visible.some((r) => Boolean(r.part_number));
-  const showRequired = visible.some((r) => r.qty_required_raw !== null && r.qty_required_raw !== undefined && r.qty_required_raw !== "");
-  const showOnHand = visible.some((r) => r.qty_on_hand_raw !== null && r.qty_on_hand_raw !== undefined && r.qty_on_hand_raw !== "");
+  const showPartNumber = visible.some((r) => hasDisplayValue(r.part_number));
+  const showRequired = visible.some((r) => hasDisplayValue(r.qty_required_raw));
+  const showOnHand = visible.some((r) => hasDisplayValue(r.qty_on_hand_raw));
 
   return (
     <div>
@@ -209,14 +228,14 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
       {hasExtFilter && (
         <div className="panel bi-drill-banner">
           <span>
-            Drill-through filter active:{" "}
+            Filter active:{" "}
             {[
-              activeOptions?.shortfallClass && `class=${activeOptions.shortfallClass}`,
-              activeOptions?.fscGroup && `FSC=${activeOptions.fscGroup}`,
-              activeOptions?.locationId && `loc=${activeOptions.locationId}`,
-              activeOptions?.conditionStatus && `cond=${activeOptions.conditionStatus}`,
-              activeOptions?.unlocatedOnly && "unlocated only",
-              activeOptions?.search && `query="${activeOptions.search}"`,
+              activeOptions?.shortfallClass && humanLabel(activeOptions.shortfallClass),
+              activeOptions?.fscGroup && `FSC ${activeOptions.fscGroup}`,
+              activeOptions?.locationId && `Location ${activeOptions.locationId}`,
+              activeOptions?.conditionStatus && humanLabel(activeOptions.conditionStatus),
+              activeOptions?.unlocatedOnly && "Unlocated only",
+              activeOptions?.search && `"${activeOptions.search}"`,
             ].filter(Boolean).join(" · ")}{" "}
             ({reg.items.length} matching rows)
           </span>
@@ -230,7 +249,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
           {reg.systems.map((s, i) => (
             <li key={i}>
               <button className="linklike" onClick={() => setSystem({ v: (s.system as string | null) ?? null })}>
-                {String(s.system || "(no system stated)")}
+                {String(s.system || "Unassigned system")}
               </button>{" "}
               {String(s.n)} items
             </li>
@@ -263,6 +282,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
                   {visible.map((item) => {
                     const rowId = String(item.id);
                     const isSelected = autoSelectFirst && isDesktop && inspectedId === rowId;
+                    const stateText = humanLabel(item.verification_status) || "—";
                     return (
                       <tr key={rowId} className={isSelected ? "gc4-row-selected" : undefined}>
                         <td><code>{rowId}</code></td>
@@ -281,11 +301,11 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
                           </button>
                         </td>
                         <td>{fscOf(item.nsn)}</td>
-                        {showPartNumber && <td>{String(item.part_number ?? "")}</td>}
-                        {showRequired && <td>{String(item.qty_required_raw ?? "")}</td>}
-                        {showOnHand && <td>{String(item.qty_on_hand_raw ?? "")}</td>}
-                        <td>{String(item.system_or_kit ?? "")}</td>
-                        <td>{String(item.verification_status ?? "")}</td>
+                        {showPartNumber && <td>{cleanText(item.part_number) || "—"}</td>}
+                        {showRequired && <td>{cleanText(item.qty_required_raw) || "—"}</td>}
+                        {showOnHand && <td>{cleanText(item.qty_on_hand_raw) || "—"}</td>}
+                        <td>{cleanText(item.system_or_kit) || "—"}</td>
+                        <td>{stateText}</td>
                       </tr>
                     );
                   })}
@@ -295,6 +315,12 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
             {autoSelectFirst && isDesktop && inspectedId && (() => {
               const sel = visible.find((r) => String(r.id) === inspectedId) ?? null;
               if (!sel) return null;
+              const selSystem = cleanText(sel.system_or_kit);
+              const selPart = cleanText(sel.part_number);
+              const selReq = cleanText(sel.qty_required_raw);
+              const selOh = cleanText(sel.qty_on_hand_raw);
+              const selState = humanLabel(sel.verification_status);
+              const selFsc = fscOf(sel.nsn);
               return (
                 <aside className="gc4-inspector panel" aria-label="Item Detail inspector">
                   <div className="gc4-inspector-head">
@@ -304,12 +330,12 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
                   <p className="gc4-inspector-title">{label(sel)}</p>
                   <table className="kv">
                     <tbody>
-                      <tr><th>FSC</th><td>{fscOf(sel.nsn)}</td></tr>
-                      <tr><th>System</th><td>{String(sel.system_or_kit ?? "—")}</td></tr>
-                      <tr><th>Part No.</th><td>{String(sel.part_number ?? "—")}</td></tr>
-                      <tr><th>Required</th><td>{String(sel.qty_required_raw ?? "not stated")}</td></tr>
-                      <tr><th>On hand</th><td>{String(sel.qty_on_hand_raw ?? "not stated")}</td></tr>
-                      <tr><th>State</th><td>{String(sel.verification_status ?? "—")}</td></tr>
+                      {selFsc !== "—" && <tr><th>FSC</th><td>{selFsc}</td></tr>}
+                      {selSystem && <tr><th>System</th><td>{selSystem}</td></tr>}
+                      {selPart && <tr><th>Part No.</th><td>{selPart}</td></tr>}
+                      {selReq && <tr><th>Required</th><td>{selReq}</td></tr>}
+                      {selOh && <tr><th>On hand</th><td>{selOh}</td></tr>}
+                      {selState && <tr><th>State</th><td>{selState}</td></tr>}
                     </tbody>
                   </table>
                   <button

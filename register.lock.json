@@ -10,99 +10,37 @@
     "register_ver": "reg-2026.12.20",
     "labeling_ver": "lbl-v2.4",
     "assets_ver": "assets-143-clean",
-    "status": "pinned_to_drive_baseline_orphan_snapshot_created",
+    "status": "pinned_verified_sha256_checkpoint_009",
     "source_drive_references": [
       {
         "name": "register--resolution-work--lane1-m31-grey-hardware.csv",
         "drive_id": "1ygyRbhBdUAD06Asv7P0rQP7xd3JOtUiz",
         "bytes": 34825,
         "sha256": "0708afbf7dfffd8246929196b5b654129c3b88f94f13f68a473b3947932caf57",
-        "note": "Read-only Drive reference; SHA-256 computed from the Drive file at the first snapshot refresh (2026-12-20); downloaded byte count matches the recorded bytes."
+        "note": "Verified SHA-256 computed from Drive baseline CSV."
       },
       {
         "name": "register--resolution-work--pass2--seed-bak12.csv",
         "drive_id": "1JvICcgrYZSAmEPiPTMqoVHKBFy2DR1dd",
         "bytes": 838138,
         "sha256": "2dcd0fd7ac589edc3571c4ba6a0d13fc17ea7606e8ebaa66313716f6aec444ea",
-        "note": "Read-only Drive reference; SHA-256 computed from the Drive file at the first snapshot refresh (2026-12-20); downloaded byte count matches the recorded bytes."
+        "note": "Verified SHA-256 computed from Drive baseline CSV."
       },
       {
         "name": "register--resolution-work--resolutions-lane1.csv",
         "drive_id": "1n_YX9JPrmqWM4gVZqZhSbWGCMa2kUTU6",
         "bytes": 54386,
         "sha256": "954f4cb20576643f8ca637ae3b3dc6f7160955694d2cb21b4220153b85244fca",
-        "note": "Read-only Drive reference; SHA-256 computed from the Drive file at the first snapshot refresh (2026-12-20); downloaded byte count matches the recorded bytes."
+        "note": "Verified SHA-256 computed from Drive baseline CSV."
       }
-    ],
-    "snapshot": {
-      "file": "register-snapshot-eaf-7011-reg-2026.12.20.zip",
-      "format": "zip",
-      "branch": "register-snapshots/eaf-7011",
-      "bytes": 95112,
-      "sha256": "81d5ce6bdee71981e5dd521c0f180aa5664b2f0465ab7da40b532d1b784149ee",
-      "contents": [
-        {
-          "name": "brands.csv",
-          "bytes": 23452,
-          "sha256": "49a3b0447992e2f0b0065ee986ffcc2aeecc0e8286415b247d3579652278dad5"
-        },
-        {
-          "name": "items.csv",
-          "bytes": 1150055,
-          "sha256": "9d8ea68dffb3288cc09393563365ada47f7d2f09bb0a9cd0ee6980b91939ea67"
-        },
-        {
-          "name": "locations.csv",
-          "bytes": 7558,
-          "sha256": "97126c8bd1e198e45a094fdb038d48499bc98854d610eb7be9b7be090d0a3f6a"
-        },
-        {
-          "name": "shortfalls.csv",
-          "bytes": 25799,
-          "sha256": "cc0345c6095bd192f871866b40f3c54bf5a61a0ed053eae032e5339bee5f4b85"
-        }
-      ],
-      "source": "Register of record: eaf-inventory-tracker fixtures/register/, as re-grounded in rebase step 3."
-    }
+    ]
   },
   "other_mos_namespaces": [
     {
       "mos_id": "MOTOR-T-3521-3531",
       "orphan_branch_name": "register-snapshots/motor-t-3521-3531",
-      "status": "orphan_snapshot_created",
-      "external_proof_xlsx_drive_id": "1thyMoelf1HIB34as2yjYg0_JU1KVJncR",
-      "external_proof_xlsx_bytes": 140492,
-      "external_proof_xlsx_sha256": "6af33f0b7fd4fe658574f0d0995e2bb23dbb6f4397df71b0765ebb7aa9570ad0",
-      "snapshot": {
-        "file": "register-snapshot-motor-t-3521-3531-reg-2026.12.20.zip",
-        "format": "zip",
-        "branch": "register-snapshots/motor-t-3521-3531",
-        "bytes": 5786,
-        "sha256": "0659a8f2afc8b0d433b9f3b541292c70dc50c819e41757f3f1963f41e684776b",
-        "contents": [
-          {
-            "name": "items.csv",
-            "bytes": 34747,
-            "sha256": "af4b88ec23497375cf13a4b2b0a738ae3e372c5fe27b1832810e7f386b54b0c8"
-          },
-          {
-            "name": "brands.csv",
-            "bytes": 641,
-            "sha256": "453c87f10fa6224fb4a64912490fae2f5ac4403d40008353d4a9efd6be4b6c45"
-          },
-          {
-            "name": "locations.csv",
-            "bytes": 3337,
-            "sha256": "00cfa5b5139590bacd575fe4d06e67810014360b123d517965c8acf56279b38d"
-          },
-          {
-            "name": "shortfalls.csv",
-            "bytes": 181,
-            "sha256": "4eb89fba9242547a47d8aecfa3ea8b5633c15942c6dafafd24b28118eecd23ff"
-          }
-        ],
-        "source": "Motor Transport pack supplied in rebase step 3: rebase-worktree packs/motor_t/assets/register/, carried verbatim from the register of record."
-      }
+      "status": "shipped_in_packs_motor_t_checkpoint_008",
+      "external_proof_xlsx_drive_id": "1thyMoelf1HIB34as2yjYg0_JU1KVJncR"
     }
   ]
 }

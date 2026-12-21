@@ -1,6 +1,5 @@
-/** Unified Wave A shared TypeScript contracts (A1, A2, A3, A4, A6).
- * D2 freeze: zero SQLite schema changes. All operational records are
- * pack records on the pack/storage layer (see packRecords.ts). */
+/** Unified Wave A shared TypeScript contracts (A1, A2, A3, A4, A6 + CB-SF2/6/7/8/10/11).
+ * Persisted strictly through the compile-time StorageAdapter boundary (StateSnapshotEnvelope). */
 
 export type PackKey = string; // Active pack SHA-256 / pack_id
 
@@ -11,6 +10,22 @@ export type TriageStatus =
   | "deferred"
   | "damaged";
 
+export type TriageDecisionAct =
+  | "order"
+  | "transfer"
+  | "accept"
+  | "defer"
+  | "flag_damaged"
+  | "mark_duplicate"
+  | "mark_unverified";
+
+export type RequisitionState =
+  | "draft"
+  | "requested"
+  | "ordered"
+  | "received"
+  | "cancelled";
+
 export interface TriageDecisionRecord {
   id: string; // `${packSha256}:${itemId}`
   packSha256: PackKey;
@@ -19,8 +34,13 @@ export interface TriageDecisionRecord {
   suggestedLocationId: string | null;
   assignedLocationId: string | null;
   note: string;
-  operatorId: string | null;
+  operatorId: string;
   updatedAtIso: string;
+  // CB-SF2: served decision & requisition act metadata
+  decisionAct?: TriageDecisionAct;
+  requisitionId?: string | null;
+  requisitionState?: RequisitionState | null;
+  servedBy?: string | null;
 }
 
 export interface TriageQueueItem {
@@ -41,7 +61,17 @@ export interface TriageQueueSummary {
   countsByStatus: Record<TriageStatus, number>;
 }
 
-export type CustodyEventKind = "checkout" | "return" | "flag_broken";
+// CB-SF8: extended custody kinds, directing authority, records-travel flag
+export type JobRefKind = "JCN" | "MCN" | "JON" | "WO";
+
+export type CustodyEventKind =
+  | "checkout"
+  | "return"
+  | "flag_broken"
+  | "transfer"
+  | "loan"
+  | "subcustody"
+  | "replacement_issue";
 
 export interface CustodyEventRecord {
   eventId: string;
@@ -55,6 +85,75 @@ export interface CustodyEventRecord {
   note: string;
   recordedAtIso: string;
   resolvedByEventId: string | null;
+  directingAuthority?: string | null;
+  recordsTravel?: boolean;
+  // P0 NAMP TCP §12.1.4.13.2.4 optional fields (backwards compatible)
+  jobRef?: string | null;
+  jobRefKind?: JobRefKind | null;
+  containerId?: string | null;
+  drawerItemNum?: string | null;
+  calDueSnapshot?: string | null;
+  calOverrideRef?: string | null;
+  brokenReportId?: string | null;
+}
+
+// CB-SF6: lifecycle acts beyond flag_broken
+export type LifecycleActKind =
+  | "turn_in"
+  | "cannibalization"
+  | "installation"
+  | "consumption"
+  | "survey"
+  | "disposition"
+  | "calibration_open"
+  | "calibration_close"
+  | "fod_walkdown";
+
+export interface LifecycleActRecord {
+  actId: string;
+  packSha256: PackKey;
+  itemId: string;
+  kind: LifecycleActKind;
+  author: string;
+  note: string;
+  recordedAtIso: string;
+  targetItemId?: string | null;
+  calibrationDueIso?: string | null;
+  fodCount?: number | null;
+}
+
+// CB-SF7: queue resolution acts (nomenclature / location)
+export interface QueueResolutionAct {
+  resolutionId: string;
+  packSha256: PackKey;
+  itemId: string;
+  queue: "nomenclature" | "location";
+  settledValue: string;
+  settledBy: string;
+  settledAtIso: string;
+  note: string;
+}
+
+// CB-SF10: append-only location movement record
+export interface LocationMovementRecord {
+  movementId: string;
+  packSha256: PackKey;
+  itemId: string;
+  fromLocationId: string | null;
+  toLocationId: string;
+  author: string;
+  recordedAtIso: string;
+  reason: string;
+}
+
+// CB-SF11: explicit programme-to-record linkage contract
+export type ProgrammeLinkageStatus = "linked" | "unlinked_register_weight";
+
+export interface ProgrammeExposureSummary {
+  linkageStatus: ProgrammeLinkageStatus;
+  disclosure: string;
+  programmes: Array<{ programmeId: string; itemCount: number }>;
+  unlinkedCount: number;
 }
 
 export type LoanerUrgencyBand = "nominal" | "amber_4h" | "red_overdue";
@@ -72,6 +171,65 @@ export interface ActiveLoanerRow {
   note: string;
 }
 
+
+// P0 NAMP Tool Control Program (TCP) records — COMNAVAIRFORINST 4790.2D §12.1.4.13
+export interface MissingToolReportRecord {
+  mtrId: string;
+  packSha256: PackKey;
+  itemId: string;
+  containerId: string | null;
+  drawerItemNum: string | null;
+  jobRef: string | null;
+  discoveredBy: string;
+  discoveredAtIso: string;
+  bunosSernosWorked: string[];
+  bunosSernosSearched: string[];
+  searchStartedAtIso: string | null;
+  searchCompletedAtIso: string | null;
+  outcome: "OPEN" | "FOUND" | "NOT_FOUND";
+  stopWorkActive: boolean;
+  productionNotifiedIso: string | null;
+  qaNotifiedIso: string | null;
+  logbookEntryMade: boolean;
+  carryoverShiftCount: number;
+  lastBriefedAtIso: string | null;
+  closedBy: string | null;
+  closedAtIso: string | null;
+  resolutionNote: string;
+  retentionUntil: string;
+}
+
+export interface AssetStopWorkLockRecord {
+  lockId: string;
+  packSha256: PackKey;
+  assetRef: string;
+  mtrId: string;
+  reason: string;
+  lockedAtIso: string;
+  clearedAtIso: string | null;
+  clearedBy: string | null;
+  clearanceAuthority: string | null;
+}
+
+export interface BrokenToolReportRecord {
+  btrId: string;
+  packSha256: PackKey;
+  itemId: string;
+  containerId: string | null;
+  drawerItemNum: string | null;
+  reportedBy: string;
+  reportedAtIso: string;
+  conditionSummary: string;
+  missingPieces: boolean;
+  linkedMtrId: string | null;
+  disposition: "PENDING" | "REPAIR" | "REPLACE" | "SURVEY" | "DRMO";
+  replacementAuthorized: boolean;
+  replacementEventId: string | null;
+  reviewedBy: string | null;
+  reviewedAtIso: string | null;
+  retentionUntil: string;
+}
+
 export interface TurnoverSnapshotRecord {
   snapshotId: string;
   packSha256: PackKey;
@@ -84,6 +242,13 @@ export interface TurnoverSnapshotRecord {
   unlocatedCountSnapshot: number;
   deltaSummaryNote: string;
   createdAtIso: string;
+  // P0 NAMP dual-attestation & MTR carryover extensions
+  outgoingRoName?: string | null;
+  outgoingSignedAtIso?: string | null;
+  incomingRoName?: string | null;
+  incomingSignedAtIso?: string | null;
+  openMtrIds?: string[];
+  isLocked?: boolean;
 }
 
 export interface TurnoverDiff {
@@ -124,6 +289,20 @@ export interface PrintableLabelSpec {
   payload: string;
 }
 
+export interface WaveAState {
+  schema: "eaf-wave-a-state-v2";
+  packSha256: PackKey;
+  triageDecisions: TriageDecisionRecord[];
+  custodyEvents: CustodyEventRecord[];
+  turnoverSnapshots: TurnoverSnapshotRecord[];
+  lifecycleActs: LifecycleActRecord[];
+  queueResolutions: QueueResolutionAct[];
+  locationMovements: LocationMovementRecord[];
+  missingToolReports?: MissingToolReportRecord[];
+  assetStopWorkLocks?: AssetStopWorkLockRecord[];
+  brokenToolReports?: BrokenToolReportRecord[];
+}
+
 export interface WaveADeltaBundle {
   schema: "eaf-wave-a-deltas-v1";
   exportedAtIso: string;
@@ -131,4 +310,10 @@ export interface WaveADeltaBundle {
   triageDecisions: TriageDecisionRecord[];
   custodyEvents: CustodyEventRecord[];
   turnoverSnapshots: TurnoverSnapshotRecord[];
+  lifecycleActs?: LifecycleActRecord[];
+  queueResolutions?: QueueResolutionAct[];
+  locationMovements?: LocationMovementRecord[];
+  missingToolReports?: MissingToolReportRecord[];
+  assetStopWorkLocks?: AssetStopWorkLockRecord[];
+  brokenToolReports?: BrokenToolReportRecord[];
 }

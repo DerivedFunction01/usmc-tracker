@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>FILE-ORIGIN-SETTLING-TEST probe</title>
+<pre id="out">running...</pre>
+<script>
+const RUN = new URLSearchParams(location.search).get('run') || 'A';
+const SENT = 'sentinel-' + RUN;
+const lines = [];
+const log = (k, v) => { lines.push(k + ': ' + v); document.getElementById('out').textContent = lines.join('\n'); };
+
+/* Sub-probe worker source, shared by the two worker sub-probes.
+ * mode 'prototype': one file, one sync access handle, in the
+ * directory the prototype's OPFS VFS form would use.
+ * mode 'sahpool': the SAHPool substrate: a pool of sync access
+ * handles over several files in the artifact's fixed VFS
+ * directory. Both post {mode, ok, detail} back. */
+const WORKER_SRC = `
+self.onmessage = async (event) => {
+  const { mode, dirName, sentinel } = event.data;
+  const reply = (ok, detail) => self.postMessage({ mode, ok, detail });
+  try {
+    const root = await navigator.storage.getDirectory();
+    const dir = await root.getDirectoryHandle(dirName, { create: true });
+    if (mode === 'prototype') {
+      const fh = await dir.getFileHandle('fos-prototype.bin', { create: true });
+      const handle = await fh.createSyncAccessHandle();
+      try {
+        handle.truncate(0);
+        const bytes = new TextEncoder().encode(sentinel);
+        handle.write(bytes, { at: 0 });
+        handle.flush();
+        const size = handle.getSize();
+        const buffer = new Uint8Array(size);
+        handle.read(buffer, { at: 0 });
+        const back = new TextDecoder().decode(buffer);
+        reply(back === sentinel, 'sync handle round trip read back: ' + back);
+      } finally { handle.close(); }
+    } else {
+      const handles = [];
+      try {
+        for (let i = 0; i < 3; i++) {
+          const fh = await dir.getFileHandle('fos-pool-' + i + '.bin', { create: true });
+          handles.push(await fh.createSyncAccessHandle());
+        }
+        const bytes = new TextEncoder().encode(sentinel);
+        handles[1].truncate(0);
+        handles[1].write(bytes, { at: 0 });
+        handles[1].flush();
+        const buffer = new Uint8Array(handles[1].getSize());
+        handles[1].read(buffer, { at: 0 });
+        const back = new TextDecoder().decode(buffer);
+        reply(back === sentinel,
+          'pool of ' + handles.length + ' sync handles opened; middle handle read back: ' + back);
+      } finally { for (const h of handles) { try { h.close(); } catch (e) {} } }
+    }
+  } catch (e) {
+    reply(false, 'ERROR ' + (e && e.name) + ': ' + (e && e.message));
+  }
+};
+`;
+
+function runWorkerSubProbe(mode, dirName) {
+  return new Promise((resolve) => {
+    let worker;
+    try {
+      worker = new Worker(URL.createObjectURL(
+        new Blob([WORKER_SRC], { type: 'text/javascript' })));
+    } catch (e) {
+      resolve({ ok: false, detail: 'worker construction ERROR ' + e.name });
+      return;
+    }
+    const timer = setTimeout(() => {
+      worker.terminate();
+      resolve({ ok: false, detail: 'worker did not answer within 10 s' });
+    }, 10000);
+    worker.onmessage = (event) => {
+      clearTimeout(timer);
+      worker.terminate();
+      resolve(event.data);
+    };
+    worker.onerror = (event) => {
+      clearTimeout(timer);
+      worker.terminate();
+      resolve({ ok: false, detail: 'worker ERROR ' + (event.message || 'unknown') });
+    };
+    worker.postMessage({ mode, dirName, sentinel: SENT });
+  });
+}
+
+(async () => {
+  log('origin', location.origin);
+  log('crossOriginIsolated', String(self.crossOriginIsolated));
+  log('SharedArrayBuffer', typeof SharedArrayBuffer);
+  // localStorage
+  try {
+    const prev = localStorage.getItem('fos-sentinel');
+    localStorage.setItem('fos-sentinel', SENT);
+    log('localStorage.previous', prev);
+    log('localStorage.wrote', SENT);
+  } catch (e) { log('localStorage', 'ERROR ' + e.name); }
+  // IndexedDB
+  try {
+    const db = await new Promise((res, rej) => {
+      const r = indexedDB.open('fos-probe', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('kv');
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    });
+    const prev = await new Promise((res, rej) => {
+      const q = db.transaction('kv').objectStore('kv').get('sentinel');
+      q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error);
+    });
+    await new Promise((res, rej) => {
+      const t = db.transaction('kv', 'readwrite');
+      t.objectStore('kv').put(SENT, 'sentinel');
+      t.oncomplete = res; t.onerror = () => rej(t.error);
+    });
+    log('indexedDB.previous', prev);
+    log('indexedDB.wrote', SENT);
+  } catch (e) { log('indexedDB', 'ERROR ' + e.name); }
+  // OPFS (main-thread async surface; sync handles are Worker-only)
+  let opfsOk = false;
+  try {
+    const root = await navigator.storage.getDirectory();
+    const fh = await root.getFileHandle('fos-sentinel.txt', { create: true });
+    let prev = '';
+    try { prev = await (await fh.getFile()).text(); } catch (e) { /* new file */ }
+    const w = await fh.createWritable();
+    await w.write(SENT); await w.close();
+    opfsOk = true;
+    log('opfs.previous', prev);
+    log('opfs.wrote', SENT);
+  } catch (e) { log('opfs', 'ERROR ' + e.name); }
+
+  /* Sub-probe: the OPFS async file form. This is the composite
+   * working-state OPFS member's form: the database as a file,
+   * written and read through the main-thread async surface.
+   * PASS (this step): the write and read-back above succeed.
+   * Survival across sessions is judged at the next run by the
+   * previous value. FAIL selects the composite's next member
+   * (the IndexedDB floor) for this browser. */
+  log('opfsFileForm', opfsOk
+    ? 'PASS (async OPFS file round trip succeeded; this is the composite OPFS member form)'
+    : 'FAIL (async OPFS file form unavailable; the composite selects its next member)');
+
+  /* Sub-probe: the prototype OPFS VFS form (stateful_mcp's
+   * OpfsDb: the official SQLite WASM worker1 promiser opening a
+   * database with vfs "opfs"). That form's documented
+   * prerequisites are a dedicated worker, OPFS sync access
+   * handles inside it, and cross-origin isolation
+   * (SharedArrayBuffer) for the VFS itself; the prototype's own
+   * manual test requires serving over HTTPS or localhost with
+   * COOP/COEP headers. PASS: the worker sync-handle round trip
+   * succeeds AND crossOriginIsolated is true. FAIL names the
+   * failing prerequisite; a FAIL selects the composite's next
+   * member, and no design statement depends on this form. */
+  const proto = await runWorkerSubProbe('prototype', 'fos-prototype-vfs');
+  log('prototypeOpfsVfs.substrate', proto.detail);
+  const protoPass = proto.ok && self.crossOriginIsolated === true;
+  log('prototypeOpfsVfs', protoPass
+    ? 'PASS (worker sync handles round trip and the page is cross-origin isolated)'
+    : 'FAIL (' + [
+        proto.ok ? null : 'worker sync-handle round trip failed',
+        self.crossOriginIsolated === true ? null
+          : 'crossOriginIsolated is false, so the plain opfs VFS cannot install',
+      ].filter(Boolean).join('; ') +
+      '; the composite selects its next member)');
+
+  /* Sub-probe: SAHPool (research section 2.4). The installer leg
+   * (sqlite3.installOpfsSAHPoolVfs with the artifact's fixed VFS
+   * name and directory, an importDb, a read-back) ships with the
+   * SQLite WASM build in the build's first step and is recorded
+   * with the rest; this page prices its substrate, a pool of
+   * sync access handles in a worker over the fixed directory
+   * "tracker-sahpool", which needs no cross-origin isolation.
+   * PASS of the form requires the installer leg's PASS at the
+   * build step. A FAIL of either leg routes the records form to
+   * a later composite member (the OPFS file member, then the
+   * IndexedDB floor) for this browser. */
+  const pool = await runWorkerSubProbe('sahpool', 'tracker-sahpool');
+  log('sahpool.substrate', pool.detail);
+  log('sahpool', pool.ok
+    ? 'SUBSTRATE PASS (sync-handle pool round trip succeeded; the form itself is priced by the installer leg at the build step)'
+    : 'FAIL (sync-handle pool substrate failed; SAHPool cannot serve on this browser)');
+
+  // Cache Storage
+  try {
+    const c = await caches.open('fos-probe');
+    await c.put('/fos-sentinel', new Response(SENT));
+    const got = await (await c.match('/fos-sentinel')).text();
+    log('cacheStorage.roundtrip', got);
+  } catch (e) { log('cacheStorage', 'ERROR ' + e.name); }
+  // Storage manager
+  try {
+    log('storage.persisted', String(await navigator.storage.persisted()));
+    const est = await navigator.storage.estimate();
+    log('storage.estimate', 'usage=' + est.usage + ' quota=' + est.quota);
+    log('storage.persist.request', String(await navigator.storage.persist()));
+    log('storage.persisted.after', String(await navigator.storage.persisted()));
+  } catch (e) { log('storage', 'ERROR ' + e.name); }
+  log('done', RUN);
+})();
+</script>

@@ -1,4 +1,4 @@
-/** G-C4 v1.3 Unified Ops Workspace Shell (Full Wave A A1-A4+A6 + media_mappings + spatial-overlay).
+/** G-C4 v3.7.0 (checkpoint-015) Unified Multi-Mode Ops Workspace Shell.
  * Strictly zero SQL — all data flows through src/core/ports/. */
 import { useEffect, useRef, useState } from "react";
 import { Kbd } from "./HelpPopover";
@@ -7,41 +7,26 @@ import {
   ArrowUpDown,
   BarChart3,
   BookOpen,
+  Boxes,
   Calendar,
-  CalendarDays,
-  ChevronDown,
   ClipboardCheck,
   ClipboardList,
-  Crosshair,
   FileCheck2,
-  Images,
   Inbox,
-  Layers,
-  LayoutGrid,
-  ListTree,
-  MapPin,
   KanbanSquare,
+  Layers,
+  MapPin,
   Menu,
   PackageOpen,
-  PenLine,
-  Scale,
-  ScanLine,
-  ScrollText,
-  Settings,
-  ShieldCheck,
-  Boxes,
   Printer,
   Search,
-  Wrench,
+  X,
 } from "lucide-react";
 import {
   useAnalytics,
   useHashRoute,
   useInitStore,
-  useNavCounts,
   usePacks,
-  populationDisplayName,
-  type NavExceptionCounts,
   type RegisterOptions,
   type ViewKey,
 } from "../../core/ports";
@@ -59,193 +44,80 @@ import { CustodyTurnoverView } from "./waveA/CustodyTurnoverView";
 import { PrintStudioView } from "./waveA/PrintStudioView";
 import { MediaMappingsTab } from "./ops/MediaMappingsTab";
 import { IoWorkspacePanel } from "./io/IoWorkspacePanel";
-import { TranscriptionIntakeView } from "./intake/TranscriptionIntakeView";
-import { CountTribunalView } from "./tribunal/CountTribunalView";
-import { BlockedCloseoutView } from "./closeout/BlockedCloseoutView";
-import { EventsView } from "./events/EventsView";
-import { BenchView } from "./bench/BenchView";
-import { ScanView } from "./scan/ScanView";
-import { TargetsView } from "./targets/TargetsView";
-import { PriorityMatrixView } from "./matrix/PriorityMatrixView";
-import { AuditProgrammeView } from "./audit-programme/AuditProgrammeView";
-import { LoadoutSolverView } from "./loadout/LoadoutSolverView";
-import { GuardrailsView } from "./guardrails/GuardrailsView";
-import { LogicFormView } from "./logic-form/LogicFormView";
 import { MmpKanbanBoard } from "./mmp/MmpKanbanBoard";
 import { MmpCalendarView } from "./mmp/MmpCalendarView";
-import { INITIAL_MMP_TASKS, buildNodeExceptionMap, type MmpStatus, type MmpTask } from "./mmp/mmpSchema";
+import { INITIAL_MMP_TASKS, buildNodeExceptionMap, type MmpStatus, type MmpTask } from "../../core/domain/mmpSchema";
 import { WorkPackagesPanel } from "./wp/WorkPackagesPanel";
 import type { ThemePolarity } from "./types";
 
-/** The grouped destination model (home-defect register,
- * Lane B, Class N cure): destinations grouped by the
- * operator's work (the personas' loops: find, record,
- * decide, plan, hand off, audit), one icon per destination
- * and no icon serving two, each row carrying the served
- * count or exception badge its surface serves (Steam P1,
- * P3, P4). A badge renders only while its standing is
- * positive. Audit Packet and Audit Programme are distinct
- * destinations and carry their acts' own names: the packet
- * is one audit's record set; the programme is the standing
- * audit schedule over the register. */
-interface NavDest {
+interface NavEntry {
   key: ViewKey;
   label: string;
   icon: React.ReactNode;
-  count?: number;
-  badge?: number;
-  badgeNoun?: string;
 }
 
 interface NavGroup {
-  label: string | null;
-  items: NavDest[];
+  id: string;
+  label: string;
+  items: NavEntry[];
 }
 
-interface NavStandings {
-  packReady: boolean;
-  itemCount: number;
-  shortfalls: number;
-  unlocated: number;
-  exceptions: NavExceptionCounts;
-  mmpExceptions: number;
-}
+const NAV_GROUPS: NavGroup[] = [
+  {
+    id: "overview",
+    label: "Ops",
+    items: [
+      { key: "home", label: "Home", icon: <BarChart3 size={14} aria-hidden="true" /> },
+      { key: "triage", label: "Triage", icon: <Inbox size={14} aria-hidden="true" /> },
+      { key: "audit", label: "Audit", icon: <FileCheck2 size={14} aria-hidden="true" /> },
+    ],
+  },
+  {
+    id: "inventory",
+    label: "Inventory",
+    items: [
+      { key: "register", label: "Register", icon: <BookOpen size={14} aria-hidden="true" /> },
+      { key: "place", label: "Place", icon: <MapPin size={14} aria-hidden="true" /> },
+      { key: "plates", label: "Plates", icon: <Layers size={14} aria-hidden="true" /> },
+      { key: "identify", label: "Identify", icon: <Search size={14} aria-hidden="true" /> },
+    ],
+  },
+  {
+    id: "workflow",
+    label: "Workflow",
+    items: [
+      { key: "sessions", label: "Sessions", icon: <ClipboardList size={14} aria-hidden="true" /> },
+      { key: "custody", label: "Custody", icon: <ClipboardCheck size={14} aria-hidden="true" /> },
+      { key: "mmp", label: "MMP", icon: <KanbanSquare size={14} aria-hidden="true" /> },
+      { key: "wp", label: "Work Pkgs", icon: <Boxes size={14} aria-hidden="true" /> },
+    ],
+  },
+  {
+    id: "tools",
+    label: "Tools",
+    items: [
+      { key: "io", label: "I/O", icon: <ArrowUpDown size={14} aria-hidden="true" /> },
+      { key: "media", label: "Media", icon: <ArrowLeftRight size={14} aria-hidden="true" /> },
+      { key: "print-studio", label: "Print", icon: <Printer size={14} aria-hidden="true" /> },
+    ],
+  },
+];
 
-function buildNavGroups(s: NavStandings): NavGroup[] {
-  return [
-    {
-      label: null,
-      items: [
-        { key: "home", label: "Home", icon: <BarChart3 size={15} />, badge: s.packReady ? s.shortfalls : 0, badgeNoun: "shortfalls standing" },
-      ],
-    },
-    {
-      label: "Find",
-      items: [
-        { key: "register", label: "Register", icon: <BookOpen size={15} />, count: s.packReady ? s.itemCount : undefined },
-        { key: "place", label: "Place", icon: <MapPin size={15} />, badge: s.packReady ? s.unlocated : 0, badgeNoun: "items unlocated" },
-        { key: "plates", label: "Plates", icon: <Layers size={15} /> },
-        { key: "identify", label: "Identify", icon: <Search size={15} /> },
-        { key: "media", label: "Media", icon: <Images size={15} /> },
-      ],
-    },
-    {
-      label: "Record",
-      items: [
-        { key: "sessions", label: "Sessions", icon: <ClipboardList size={15} /> },
-        { key: "events", label: "Events", icon: <CalendarDays size={15} />, badge: s.exceptions.events, badgeNoun: "requirements blocked" },
-        { key: "scan", label: "Scan", icon: <ScanLine size={15} />, badge: s.exceptions.scan, badgeNoun: "found-item captures standing" },
-        { key: "intake", label: "Intake", icon: <PenLine size={15} />, badge: s.exceptions.intake, badgeNoun: "proposals undecided" },
-      ],
-    },
-    {
-      label: "Decide",
-      items: [
-        { key: "tribunal", label: "Tribunal", icon: <Scale size={15} />, badge: s.exceptions.tribunal, badgeNoun: "counted lines undispositioned" },
-        { key: "closeout", label: "Closeout", icon: <ClipboardCheck size={15} />, badge: s.exceptions.closeout, badgeNoun: "closeouts blocked" },
-        { key: "targets", label: "Targets", icon: <Crosshair size={15} /> },
-      ],
-    },
-    {
-      label: "Plan",
-      items: [
-        { key: "priority-matrix", label: "Priority Matrix", icon: <LayoutGrid size={15} /> },
-        { key: "loadout", label: "Loadout", icon: <PackageOpen size={15} /> },
-        { key: "guardrails", label: "Guardrails", icon: <ShieldCheck size={15} />, badge: s.exceptions.guardrails, badgeNoun: "entries standing open" },
-        { key: "logic-form", label: "Logic Form", icon: <ListTree size={15} /> },
-        { key: "mmp", label: "MMP", icon: <KanbanSquare size={15} />, badge: s.mmpExceptions, badgeNoun: "exception links standing" },
-        { key: "wp", label: "Work Pkgs", icon: <Boxes size={15} /> },
-      ],
-    },
-    {
-      label: "Hand Off",
-      items: [
-        { key: "custody", label: "Custody", icon: <ArrowLeftRight size={15} /> },
-        { key: "bench", label: "Bench", icon: <Wrench size={15} /> },
-        { key: "triage", label: "Triage", icon: <Inbox size={15} /> },
-        { key: "print-studio", label: "Print", icon: <Printer size={15} /> },
-        { key: "io", label: "I/O", icon: <ArrowUpDown size={15} /> },
-      ],
-    },
-    {
-      label: "Audit",
-      items: [
-        { key: "audit", label: "Audit Packet", icon: <FileCheck2 size={15} /> },
-        { key: "audit-programme", label: "Audit Programme", icon: <ScrollText size={15} /> },
-      ],
-    },
-  ];
-}
+const NAV_ITEMS: NavEntry[] = NAV_GROUPS.flatMap((g) => g.items);
 
-const POLARITY_ORDER: ThemePolarity[] = ["light", "dark", "nvg"];
-const POLARITY_LABEL: Record<ThemePolarity, string> = { light: "DAY", dark: "DUSK", nvg: "NVG" };
+const PACK_DISPLAY_NAMES: Record<string, string> = {
+  eaf: "EAF Tracker",
+  "motor-t": "Motor Transport",
+  motor_t: "Motor Transport",
+};
 
-/** The grouped destination model rendered as a list
- * (home-defect register, Lane E, N6): the rail on desktop
- * and the phone drawer's list are this one component, so
- * the model has one form at every width. Groups stand
- * open with their headings on the face; each destination
- * is a list row carrying its icon, its served count, and
- * its exception badge as text on the row; the selected
- * destination is stated by the row's state. At no width
- * does the model render as a chip strip, scrolling or
- * wrapped. */
-function NavList({ groups, view, onGo }: {
-  groups: NavGroup[];
-  view: ViewKey;
-  onGo: (entry: NavDest) => void;
-}) {
-  return (
-    <>
-      {groups.map((group) => (
-        <div
-          key={group.label ?? "overview"}
-          className="gc4-rail-group"
-          role="group"
-          aria-label={group.label ?? undefined}
-        >
-          {group.label && <div className="gc4-rail-group-label">{group.label}</div>}
-          <ul className="gc4-rail-items">
-            {group.items.map((entry) => (
-              <li key={entry.key}>
-                <button
-                  type="button"
-                  className={view === entry.key ? "gc4-rail-row active" : "gc4-rail-row"}
-                  onClick={() => onGo(entry)}
-                  aria-current={view === entry.key ? "page" : undefined}
-                >
-                  <span className="gc4-rail-icon">{entry.icon}</span>
-                  <span className="gc4-rail-label">{entry.label}</span>
-                  {entry.count !== undefined && (
-                    <span className="gc4-rail-count">{entry.count.toLocaleString()}</span>
-                  )}
-                  {entry.badge !== undefined && entry.badge > 0 && (
-                    <span
-                      className="gc4-rail-badge"
-                      aria-label={`${entry.badge} ${entry.badgeNoun ?? "standing exceptions"}`}
-                    >
-                      {entry.badge}
-                    </span>
-                  )}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </>
-  );
-}
-
-/** The search control's shortcut hint is served only where the platform
- * has the key it names: Mac serves ⌘K, Windows serves Ctrl+K, touch and
- * other platforms serve no hint. */
-function searchShortcutHint(): string | null {
-  if (typeof navigator === "undefined") return null;
-  const platform = `${navigator.platform || ""} ${navigator.userAgent || ""}`;
-  if (/Mac|iPhone|iPad/.test(platform)) return "⌘K";
-  if (/Win/.test(platform)) return "Ctrl+K";
-  return null;
+function formatShellTitle(ready: boolean, population: string, displayName?: string): string {
+  if (!ready) return "Inventory Tracker";
+  const explicit = displayName?.trim();
+  if (explicit) return explicit;
+  const key = population.trim().toLowerCase();
+  if (!key) return "Inventory Tracker";
+  return PACK_DISPLAY_NAMES[key] ?? `${population.trim()} Tracker`;
 }
 
 export function UnifiedApp() {
@@ -263,17 +135,13 @@ export function UnifiedApp() {
     if (p === "nvg" || p === "red") return "nvg";
     return "light";
   });
-  // Motion is governed by the OS preference (and the ?motion=off driver
-  // parameter); there is no shell toggle. The stylesheet's own
-  // prefers-reduced-motion block applies the same standing.
-  const [motionEnabled] = useState<boolean>(() => {
+  const [motionEnabled, setMotionEnabled] = useState<boolean>(() => {
     if (typeof window === "undefined") return true;
     if (new URLSearchParams(window.location.search).get("motion") === "off") return false;
     return !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   });
   const [packsOpen, setPacksOpen] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
-  const [navOpen, setNavOpen] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [drillOptions, setDrillOptions] = useState<RegisterOptions | null>(null);
   const [drillItemId, setDrillItemId] = useState<string | null>(null);
@@ -282,45 +150,27 @@ export function UnifiedApp() {
   const [mmpSubView, setMmpSubView] = useState<"kanban" | "calendar">("kanban");
   const mmpRefDate = "2026-12-20";
   const mmpExceptions = buildNodeExceptionMap(mmpTasks, mmpRefDate);
-  const navPopulation = packs.population === "motor-transport" ? "motor_t" : "eaf";
-  const navExceptions = useNavCounts(navPopulation, view);
-  const navGroups = buildNavGroups({
-    packReady: packs.ready,
-    itemCount: packs.itemCount,
-    shortfalls: analytics.baseline.shortfalls,
-    unlocated: analytics.baseline.unlocated,
-    exceptions: navExceptions,
-    mmpExceptions: Array.from(mmpExceptions.values()).reduce((a, b) => a + b.overdue + b.hold, 0),
-  });
   const chordTimerRef = useRef<number>(0);
 
-  // The identity line is served from the loaded pack's
-  // identity in the pack's own terms (home-defect register,
-  // the identity line): the population's name ahead of the
-  // application's name. No pack stands: the neutral
-  // application name alone, naming no population.
-  const appTitle = packs.ready && packs.population
-    ? `${populationDisplayName(packs.population)} Inventory Tracker`
-    : "Inventory Tracker";
-  const currentDest = navGroups.flatMap((g) => g.items).find((e) => e.key === view);
-
-  useEffect(() => {
-    document.title = appTitle;
-  }, [appTitle]);
+  const shellTitle = formatShellTitle(packs.ready, packs.population, packs.manifest?.display_name);
+  const activeNav = NAV_ITEMS.find((n) => n.key === view) ?? NAV_ITEMS[0];
 
   useEffect(() => {
     useInitStore();
   }, []);
 
   useEffect(() => {
+    const htmlPolarity = polarity === "light" ? "day" : polarity === "dark" ? "dusk" : "nvg";
     document.documentElement.setAttribute("data-theme", polarity);
+    document.documentElement.setAttribute("data-polarity", htmlPolarity);
+    document.documentElement.style.colorScheme = polarity === "light" ? "light" : "dark";
   }, [polarity]);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-motion", motionEnabled ? "on" : "off");
   }, [motionEnabled]);
 
-  // Clear drill filter on pack switch to guarantee zero EAF -> MT leakage
+  // Clear drill filter on pack switch to guarantee zero cross-pack leakage
   useEffect(() => {
     setDrillOptions(null);
     setDrillItemId(null);
@@ -371,6 +221,12 @@ export function UnifiedApp() {
 
   const showPacks = packsOpen;
 
+  const handleSelectRoute = (key: ViewKey) => {
+    if (key !== "register") setDrillItemId(null);
+    setMobileNavOpen(false);
+    navigate(key);
+  };
+
   const handleDrillToRegister = (opts: RegisterOptions, itemId: string | null = null) => {
     setDrillOptions(opts);
     setDrillItemId(itemId);
@@ -381,121 +237,119 @@ export function UnifiedApp() {
     navigate("plates", plateId);
   };
 
-  const goDest = (entry: NavDest) => {
-    if (entry.key !== "register") setDrillItemId(null);
-    setNavOpen(false);
-    navigate(entry.key);
-  };
-
-  const togglePacks = () => {
-    setSettingsOpen(false);
-    setPacksOpen((v) => !v);
-  };
-
-  const toggleSettings = () => {
-    setPacksOpen(false);
-    setSettingsOpen((v) => !v);
-  };
-
   return (
     <div className="bi-app" data-theme={polarity} data-motion={motionEnabled ? "on" : "off"}>
       <header className="bi-header wa-no-print">
         <div className="bi-header-top">
           <div className="bi-brand">
-            <div>
-              <h1 className="bi-title">{appTitle}</h1>
-              {chordPending && <span className="gc4-chord-indicator" data-testid="chord-indicator" title="G chord: I Inventory, V Viewer, C Custody, T Triage, A Audit, O I/O">G → <Kbd>I</Kbd><Kbd>V</Kbd><Kbd>C</Kbd><Kbd>T</Kbd><Kbd>A</Kbd><Kbd>O</Kbd></span>}
-            </div>
+            <h1 className="bi-title" data-testid="shell-title">{shellTitle}</h1>
+            {chordPending && (
+              <span
+                className="gc4-chord-indicator"
+                data-testid="chord-indicator"
+                title="G chord: I Inventory, V Viewer, C Custody, T Triage, A Audit, O I/O"
+              >
+                G &rarr; <Kbd>I</Kbd><Kbd>V</Kbd><Kbd>C</Kbd><Kbd>T</Kbd><Kbd>A</Kbd><Kbd>O</Kbd>
+              </span>
+            )}
           </div>
 
           <div className="bi-controls">
-            <span className="cad-strip-item cad-pop-flat">
+            <span className="cad-strip-item cad-pop-flat" data-testid="pack-status-pill">
               {packs.ready
                 ? `${packs.population} · ${packs.itemCount.toLocaleString()} items`
                 : "No pack loaded"}
             </span>
             <button
               type="button"
-              className="bi-nav-btn"
+              className="gc4-util-btn"
               onClick={() => setPaletteOpen(true)}
               aria-label="Open command palette"
             >
-              <Search size={15} /> Search{searchShortcutHint() ? ` (${searchShortcutHint()})` : ""}
+              &#8984;K / Search
             </button>
             <button
               type="button"
-              onClick={togglePacks}
+              onClick={() => setPacksOpen((v) => !v)}
               aria-expanded={showPacks}
-              className="bi-nav-btn"
+              className={showPacks ? "gc4-util-btn active" : "gc4-util-btn"}
             >
-              <PackageOpen size={15} /> Packs
+              <PackageOpen size={14} aria-hidden="true" /> Packs
             </button>
             <button
               type="button"
-              onClick={toggleSettings}
-              aria-expanded={settingsOpen}
-              aria-label="Settings"
-              className="bi-nav-btn"
+              className="gc4-mobile-nav-toggle"
+              data-testid="mobile-nav-toggle"
+              aria-expanded={mobileNavOpen}
+              aria-controls="gc4-grouped-nav"
+              onClick={() => setMobileNavOpen((v) => !v)}
             >
-              <Settings size={15} /> Settings
+              {mobileNavOpen ? <X size={15} aria-hidden="true" /> : <Menu size={15} aria-hidden="true" />}
+              <span>{activeNav.label}</span>
             </button>
           </div>
         </div>
 
-        <div className="gc4-nav-bar">
-          <button
-            type="button"
-            className="gc4-nav-bar-btn"
-            onClick={() => setNavOpen((v) => !v)}
-            aria-expanded={navOpen}
-            aria-label={`Navigation: ${currentDest?.label ?? ""}. Activate to open the destination list.`}
-          >
-            <Menu size={15} />
-            <span className="gc4-nav-bar-current">{currentDest?.icon} {currentDest?.label}</span>
-            <ChevronDown size={15} />
-          </button>
-        </div>
+        <nav
+          id="gc4-grouped-nav"
+          className={`gc4-nav-rail${mobileNavOpen ? " is-open" : ""}`}
+          aria-label="Primary routes"
+        >
+          {NAV_GROUPS.map((group) => (
+            <div key={group.id} className="gc4-nav-group" role="group" aria-label={group.label}>
+              <span className="gc4-nav-group-label" aria-hidden="true">{group.label}</span>
+              <div className="gc4-nav-group-items">
+                {group.items.map((entry) => (
+                  <button
+                    key={entry.key}
+                    type="button"
+                    className={view === entry.key ? "gc4-nav-item active" : "gc4-nav-item"}
+                    onClick={() => handleSelectRoute(entry.key)}
+                    aria-current={view === entry.key ? "page" : undefined}
+                  >
+                    {entry.icon} <span>{entry.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </nav>
       </header>
 
       {showPacks && (
         <div className="bi-drawer wa-no-print">
           <PacksPanel operator={operator} onOperator={setOperator} />
-        </div>
-      )}
-
-      {settingsOpen && (
-        <div className="bi-drawer wa-no-print">
-          <div className="gc4-settings">
-            <span className="gc4-settings-label" id="gc4-polarity-label">Polarity</span>
-            <div className="gc4-settings-seg" role="radiogroup" aria-labelledby="gc4-polarity-label">
-              {POLARITY_ORDER.map((p) => (
+          <div className="gc4-drawer-settings" data-testid="drawer-settings">
+            <span data-testid="app-version">G-C4 v3.7.0 (checkpoint-015)</span>
+            <div className="bi-polarity-group" role="group" aria-label="Color polarity">
+              {(["light", "dark", "nvg"] as ThemePolarity[]).map((p) => (
                 <button
                   key={p}
                   type="button"
-                  role="radio"
-                  aria-checked={polarity === p}
                   data-polarity={p}
-                  data-polarity-label={POLARITY_LABEL[p]}
-                  className={polarity === p ? "gc4-settings-seg-btn active" : "gc4-settings-seg-btn"}
+                  data-polarity-label={p === "light" ? "DAY" : p === "dark" ? "DUSK" : "NVG"}
+                  className={polarity === p ? "bi-polarity-btn active" : "bi-polarity-btn"}
                   onClick={() => setPolarity(p)}
+                  aria-pressed={polarity === p}
                 >
-                  {POLARITY_LABEL[p]}
+                  {p === "light" ? "DAY" : p === "dark" ? "DUSK" : "NVG"}
                 </button>
               ))}
             </div>
+            <button
+              type="button"
+              data-motion-toggle
+              aria-pressed={motionEnabled}
+              onClick={() => setMotionEnabled((v) => !v)}
+              className={motionEnabled ? "gc4-util-btn active" : "gc4-util-btn"}
+              title="Toggle motion"
+            >
+              Motion: {motionEnabled ? "On" : "Off"}
+            </button>
           </div>
         </div>
       )}
 
-      <div className="gc4-shell-frame">
-        <nav className="gc4-rail wa-no-print" aria-label="Primary routes">
-          <NavList groups={navGroups} view={view} onGo={goDest} />
-        </nav>
-        {navOpen && (
-          <nav className="gc4-nav-drawer wa-no-print" aria-label="Primary routes">
-            <NavList groups={navGroups} view={view} onGo={goDest} />
-          </nav>
-        )}
       <main className="bi-main">
         <div key={view} className="gc4-panel-enter">
         {view === "home" && (
@@ -514,6 +368,7 @@ export function UnifiedApp() {
           <Register
             initialOptions={drillOptions}
             initialItemId={drillItemId}
+            autoSelectFirst={false}
             onClearExternalFilter={() => {
               setDrillOptions(null);
               setDrillItemId(null);
@@ -546,18 +401,6 @@ export function UnifiedApp() {
         {view === "print-studio" && <PrintStudioView onNavigate={navigate} />}
         {view === "media" && <MediaMappingsTab population={analytics.population} />}
         {view === "io" && <IoWorkspacePanel operator={operator} />}
-        {view === "intake" && <TranscriptionIntakeView />}
-        {view === "tribunal" && <CountTribunalView />}
-        {view === "closeout" && <BlockedCloseoutView />}
-        {view === "events" && <EventsView />}
-        {view === "targets" && <TargetsView />}
-        {view === "bench" && <BenchView />}
-        {view === "priority-matrix" && <PriorityMatrixView />}
-        {view === "scan" && <ScanView />}
-        {view === "audit-programme" && <AuditProgrammeView />}
-        {view === "loadout" && <LoadoutSolverView />}
-        {view === "guardrails" && <GuardrailsView />}
-        {view === "logic-form" && <LogicFormView />}
         {view === "mmp" && (
           <section className="mmp-wrap" data-testid="mmp-workspace-panel" aria-label="MMP Tasks Kanban and Calendar">
             <div className="mmp-top-bar wa-no-print">
@@ -620,16 +463,16 @@ export function UnifiedApp() {
         )}
         </div>
       </main>
-      </div>
 
       <CommandPalette
         open={paletteOpen}
         onClose={() => setPaletteOpen(false)}
         packId={analytics.packId}
+        onMode={(m) => { if (m === "desk") navigate("register"); else navigate("home"); }}
         onRoute={(r) => navigate(r)}
         onOpsTab={setOpsTab}
         onFilterClass={(cls) => setDrillOptions({ shortfallClass: cls })}
-        onTogglePacks={togglePacks}
+        onTogglePacks={() => setPacksOpen((v) => !v)}
       />
     </div>
   );

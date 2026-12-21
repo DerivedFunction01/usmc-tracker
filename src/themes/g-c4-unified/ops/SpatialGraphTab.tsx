@@ -223,7 +223,7 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
 
         <section className="panel sg-detail-panel" aria-label="Selected entity spatial inspector">
           {!activeEntity ? (
-            <div className="bi-empty">No entity selected.</div>
+            <div className="bi-empty">Select an entity on the left to traverse its placement graph.</div>
           ) : (
             <div key={`${activeEntity.entity_kind}:${activeEntity.entity_id}:${pulseSeq}`} className="sg-detail-body sg-focus-pulse" data-pulse-seq={pulseSeq}>
               <div className="sg-detail-head">

@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { ExcelCountGrid } from "./ExcelCountGrid";
 import { HelpPopover } from "../HelpPopover";
-import { triggerFieldCountXlsxDownload, triggerXlsxDownload } from "./xlsxWriter";
+import { triggerFieldCountXlsxDownload, triggerXlsxDownload } from "../../../core/domain/xlsxWriter";
 import { PrintableCountSheet } from "./PrintableCountSheet";
 import { SmartPasteImporter } from "./SmartPasteImporter";
 import {
@@ -348,7 +348,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
         <div className="io-card" data-testid="io-export-panel">
           <div className="io-head">
             <div>
-              <h3><Download size={15} aria-hidden="true" /> Exports <HelpPopover label="Exports help" testId="help-io-exports">Formula-guarded .tsv, UTF-8 BOM .csv, eaf-delta-v1 .json, and locked offline OOXML .xlsx.</HelpPopover></h3>
+              <h3><Download size={15} aria-hidden="true" /> Exports <HelpPopover label="Exports help" testId="help-io-exports">Formula-guarded .tsv, UTF-8 BOM .csv, eaf-delta-v1 .json, and locked offline OOXML .xlsx (standard TS + bundled fflate; zero SheetJS/CVEs).</HelpPopover></h3>
               <div className="io-sub">
                 TSV &middot; CSV &middot; JSON &middot; XLSX
               </div>

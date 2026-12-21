@@ -1,6 +1,6 @@
 /** Pure HTML/SVG Offline MMP Calendar, Drill-Weekend Agenda & .ics / CSV / TSV Round-Trip (G-C4 v2.3).
  * Zero external calendar libraries, zero network calls, @media print walkdown stylesheet ready. */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Calendar, ChevronLeft, ChevronRight, Download, ListChecks, Printer, Upload } from "lucide-react";
 import { HelpPopover } from "../HelpPopover";
 import {
@@ -12,7 +12,7 @@ import {
   triggerBlobDownload,
   type MmpCategory,
   type MmpTask,
-} from "./mmpSchema";
+} from "../../../core/domain/mmpSchema";
 
 export interface MmpCalendarViewProps {
   tasks: MmpTask[];
@@ -42,7 +42,7 @@ export function MmpCalendarView({
   onImportTasks,
   onZoomToNode,
 }: MmpCalendarViewProps) {
-  const [subMode, setSubMode] = useState<"month" | "agenda">("month");
+  const [subMode, setSubMode] = useState<"month" | "agenda">(() => (typeof window !== "undefined" && window.innerWidth < 640 ? "agenda" : "month"));
   const [year, setYear] = useState<number>(() => Number(refDate.slice(0, 4)) || 2026);
   const [month, setMonth] = useState<number>(() => (Number(refDate.slice(5, 7)) || 12) - 1);
   const [layers, setLayers] = useState<Record<CalLayer, boolean>>({
@@ -65,16 +65,18 @@ export function MmpCalendarView({
     setMonth(dt.getUTCMonth());
   };
 
+  const calKeyRef = useRef<(e: KeyboardEvent) => void>(() => {});
+  calKeyRef.current = (e: KeyboardEvent) => {
+    const target = e.target as HTMLElement | null;
+    if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT")) return;
+    if (e.key === "[") { e.preventDefault(); stepMonth(-1); }
+    else if (e.key === "]") { e.preventDefault(); stepMonth(1); }
+  };
   useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT")) return;
-      if (e.key === "[") { e.preventDefault(); stepMonth(-1); }
-      else if (e.key === "]") { e.preventDefault(); stepMonth(1); }
-    };
+    const onKeyDown = (e: KeyboardEvent) => calKeyRef.current(e);
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  });
+  }, []);
 
   const cells = useMemo(() => {
     const firstDay = new Date(Date.UTC(year, month, 1)).getUTCDay();
@@ -155,7 +157,7 @@ export function MmpCalendarView({
             <ChevronRight size={13} aria-hidden="true" />
           </button>
           <HelpPopover label="Calendar help" testId="help-mmp-calendar">
-            Drill-Weekend Agenda print sheet, RFC 5545 .ics export, and strict 11-column CSV/TSV import.
+            Pure HTML/SVG offline calendar with R3-04 FEFO dots, Drill-Weekend Agenda print sheet, RFC 5545 .ics export, and strict 11-column CSV/TSV import.
           </HelpPopover>
         </div>
 

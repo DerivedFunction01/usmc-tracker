@@ -1,0 +1,96 @@
+{
+  "release": "G-C4 v2.5",
+  "polarities": [
+    "light",
+    "dark",
+    "nvg"
+  ],
+  "passed": 16,
+  "failed": 0,
+  "total": 16,
+  "console_errors": [],
+  "page_errors": [],
+  "external_requests": [],
+  "checks": [
+    {
+      "name": "adapter_offline_file_wired",
+      "pass": true,
+      "detail": "{\"buildTarget\": \"offline-file\", \"storageKind\": \"offline-file\", \"assetsKind\": \"offline-file\", \"syncMode\": \"single-user-manual\", \"aiEnabledByDefault\": false, \"aiIsEnabled\": false}"
+    },
+    {
+      "name": "packs_collapsed_default",
+      "pass": true,
+      "detail": "aria-expanded=false"
+    },
+    {
+      "name": "overflow_1440_home",
+      "pass": true,
+      "detail": "delta=0px"
+    },
+    {
+      "name": "overflow_1440_wp",
+      "pass": true,
+      "detail": "delta=0px"
+    },
+    {
+      "name": "p2_2_desktop_contention_toggle_expanded",
+      "pass": true,
+      "detail": "expanded=true"
+    },
+    {
+      "name": "p2_2_align_items_flex_start",
+      "pass": true,
+      "detail": "alignItems=flex-start"
+    },
+    {
+      "name": "p2_4_scale2_serialized_clarity",
+      "pass": true,
+      "detail": "found=True"
+    },
+    {
+      "name": "polarity_dusk_nvg_rendered",
+      "pass": true,
+      "detail": "dark + nvg captured"
+    },
+    {
+      "name": "overflow_1440_mmp",
+      "pass": true,
+      "detail": "delta=0px"
+    },
+    {
+      "name": "overflow_390_home",
+      "pass": true,
+      "detail": "delta=0px"
+    },
+    {
+      "name": "overflow_390_wp",
+      "pass": true,
+      "detail": "delta=0px"
+    },
+    {
+      "name": "p2_2_mobile_contention_collapsed_default",
+      "pass": true,
+      "detail": "expanded=false"
+    },
+    {
+      "name": "overflow_390_wp_contention_open",
+      "pass": true,
+      "detail": "delta=0px"
+    },
+    {
+      "name": "zero_console_errors",
+      "pass": true,
+      "detail": "count=0"
+    },
+    {
+      "name": "zero_page_errors",
+      "pass": true,
+      "detail": "count=0"
+    },
+    {
+      "name": "zero_external_network",
+      "pass": true,
+      "detail": "count=0"
+    }
+  ]
+}

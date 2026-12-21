@@ -1,0 +1,555 @@
+import { timingSafeEqual } from "node:crypto";
+import type { IncomingMessage, ServerResponse } from "node:http";
+import { buildMmpIcs } from "../../src/core/domain/mmpSchema";
+import {
+  detectRunContentions,
+  evaluateWorkPackageRun,
+} from "../../src/core/domain/workPackageRollup";
+import { validateWorkPackageDag } from "../../src/core/domain/workPackageSchema";
+import { buildFieldCountXlsxBytes, buildXlsxBytes, type XlsxExportOptions } from "../../src/core/domain/xlsxWriter";
+import { getPackBundle, listPackSummaries, resolvePackId } from "./packRegistry";
+import { computeStateHash, type StateStore, type TriageHoldRecord } from "./store";
+
+export const VERSION = "3.7.0";
+const DEFAULT_REF_DATE = "2026-12-20";
+const JSON_SOFT_CAP_BYTES = Math.floor(1.5 * 1024 * 1024); // 1.5 MB soft cap (413)
+
+class PayloadTooLargeError extends Error {
+  constructor() {
+    super("Payload exceeds 1.5 MB JSON soft cap");
+    this.name = "PayloadTooLargeError";
+  }
+}
+
+function sendJson(res: ServerResponse, status: number, body: unknown, extraHeaders?: Record<string, string>): void {
+  const payload = JSON.stringify(body);
+  res.statusCode = status;
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  res.setHeader("Cache-Control", "no-store");
+  if (extraHeaders) {
+    for (const [k, v] of Object.entries(extraHeaders)) res.setHeader(k, v);
+  }
+  res.end(payload);
+}
+
+function sendBytes(res: ServerResponse, status: number, bytes: Uint8Array, contentType: string, filename: string): void {
+  res.statusCode = status;
+  res.setHeader("Content-Type", contentType);
+  res.setHeader("Content-Disposition", `attachment; filename="${filename}"`);
+  res.setHeader("Content-Length", String(bytes.byteLength));
+  res.end(bytes);
+}
+
+function readJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
+  return new Promise((resolve, reject) => {
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+    let aborted = false;
+    req.on("data", (chunk) => {
+      if (aborted) return;
+      total += chunk.byteLength;
+      if (total > JSON_SOFT_CAP_BYTES) {
+        aborted = true;
+        reject(new PayloadTooLargeError());
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.on("end", () => {
+      if (aborted) return;
+      if (total === 0) {
+        resolve({});
+        return;
+      }
+      const merged = new Uint8Array(total);
+      let offset = 0;
+      for (const c of chunks) {
+        merged.set(c, offset);
+        offset += c.byteLength;
+      }
+      try {
+        const text = new TextDecoder().decode(merged);
+        resolve(JSON.parse(text) as Record<string, unknown>);
+      } catch {
+        reject(new Error("Invalid JSON body"));
+      }
+    });
+    req.on("error", reject);
+  });
+}
+
+function headerStr(req: IncomingMessage, name: string): string {
+  const val = req.headers[name.toLowerCase()];
+  if (Array.isArray(val)) return val[0] ?? "";
+  return val ?? "";
+}
+
+function safeTokenMatch(provided: string, expected: string): boolean {
+  if (!expected || !provided) return false;
+  const a = Buffer.from(provided, "utf-8");
+  const b = Buffer.from(expected, "utf-8");
+  if (a.length !== b.length) return false;
+  return timingSafeEqual(a, b);
+}
+
+function extractBearer(req: IncomingMessage): string {
+  const auth = headerStr(req, "authorization").trim();
+  if (!auth.toLowerCase().startsWith("bearer ")) return "";
+  return auth.slice(7).trim();
+}
+
+function isDemoReadOnly(): boolean {
+  const raw = process.env.DEMO_READ_ONLY;
+  if (raw === "true") return true;
+  if (raw === "false") return false;
+  // Default true in production, false only if explicitly unset in non-prod tests
+  return process.env.NODE_ENV === "production";
+}
+
+function applyCors(req: IncomingMessage, res: ServerResponse): void {
+  const reqOrigin = headerStr(req, "origin").trim();
+  const allowListRaw = (process.env.ALLOWED_ORIGINS || process.env.ALLOWED_ORIGIN || "").trim();
+  const allowList = allowListRaw
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const previewAllowed = process.env.VERCEL_PREVIEW_ALLOWED === "true";
+  const isProd = process.env.NODE_ENV === "production";
+
+  if (reqOrigin && allowList.includes(reqOrigin)) {
+    res.setHeader("Access-Control-Allow-Origin", reqOrigin);
+    res.setHeader("Vary", "Origin");
+  } else if (reqOrigin && previewAllowed && /^https:\/\/eaf-tracker-[a-z0-9-]+\.vercel\.app$/i.test(reqOrigin)) {
+    res.setHeader("Access-Control-Allow-Origin", reqOrigin);
+    res.setHeader("Vary", "Origin");
+  } else if (!isProd && reqOrigin && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(reqOrigin)) {
+    res.setHeader("Access-Control-Allow-Origin", reqOrigin);
+    res.setHeader("Vary", "Origin");
+  }
+  res.setHeader("Access-Control-Allow-Methods", "GET,PUT,POST,OPTIONS");
+  res.setHeader(
+    "Access-Control-Allow-Headers",
+    "Content-Type,Authorization,If-Match,X-MOS-ID,X-Pack-ID,X-BYOK-Key",
+  );
+  res.setHeader("Access-Control-Expose-Headers", "ETag,X-State-Version,X-Pack-ID,Content-Disposition");
+}
+
+function buildDiff(serverState: Record<string, unknown>, clientState: Record<string, unknown>) {
+  const keys = new Set([...Object.keys(serverState), ...Object.keys(clientState)]);
+  const entries: Array<{ key: string; field: string; before: unknown; after: unknown; action: "REVIEW" }> = [];
+  for (const key of [...keys].sort()) {
+    if (JSON.stringify(serverState[key]) !== JSON.stringify(clientState[key])) {
+      entries.push({
+        key,
+        field: key,
+        before: serverState[key] ?? null,
+        after: clientState[key] ?? null,
+        action: "REVIEW",
+      });
+    }
+  }
+  return entries;
+}
+
+export async function handleApiRequest(
+  req: IncomingMessage,
+  res: ServerResponse,
+  store: StateStore,
+): Promise<void> {
+  const method = (req.method ?? "GET").toUpperCase();
+  const rawUrl = req.url ?? "/";
+  const parsed = new URL(rawUrl, "http://127.0.0.1");
+  const pathname = parsed.pathname.replace(/\/+$/, "") || "/";
+
+  const rawPackId = parsed.searchParams.get("pack_id") || headerStr(req, "x-pack-id");
+  const rawMosId = parsed.searchParams.get("mos_id") || headerStr(req, "x-mos-id");
+  const packId = resolvePackId(rawPackId, rawMosId);
+  const pack = getPackBundle(packId);
+  const stateKey = parsed.searchParams.get("key") || "default";
+
+  applyCors(req, res);
+  res.setHeader("X-Pack-ID", packId);
+  if (method === "OPTIONS") {
+    res.statusCode = 204;
+    res.end();
+    return;
+  }
+
+  try {
+    // 1. Health & pack list
+    if (method === "GET" && pathname === "/api/health") {
+      const current = await store.getState(packId, stateKey);
+      sendJson(res, 200, {
+        status: "ok",
+        version: VERSION,
+        pack_id: packId,
+        mos_id: pack.summary.mos_id,
+        register_ver: pack.summary.register_ver,
+        assets_ver: pack.summary.assets_ver,
+        records_base_hash: current.base_hash,
+        state_version: current.version,
+        store_backend: store.backendName,
+        demo_read_only: isDemoReadOnly(),
+        byok_ai_enabled: process.env.ENABLE_BYOK_AI === "true",
+      });
+      return;
+    }
+
+    if (method === "GET" && pathname === "/api/packs") {
+      sendJson(res, 200, {
+        schema: "eaf-packs-list-v1",
+        default_pack_id: resolvePackId(null, null),
+        packs: listPackSummaries(),
+      });
+      return;
+    }
+
+    // 2. State read / atomic optimistic-concurrency write
+    if (method === "GET" && pathname === "/api/state") {
+      const current = await store.getState(packId, stateKey);
+      sendJson(res, 200, current, {
+        ETag: current.etag,
+        "X-State-Version": String(current.version),
+      });
+      return;
+    }
+
+    if (method === "PUT" && pathname === "/api/state") {
+      if (isDemoReadOnly()) {
+        const expected = process.env.DEMO_WRITE_TOKEN ?? "";
+        if (!safeTokenMatch(extractBearer(req), expected)) {
+          sendJson(res, 403, { error: "Demo is read-only", code: "DEMO_READ_ONLY" });
+          return;
+        }
+      }
+      const body = await readJsonBody(req);
+      const targetPack = resolvePackId(
+        typeof body.pack_id === "string" ? body.pack_id : rawPackId,
+        typeof body.mos_id === "string" ? body.mos_id : rawMosId,
+      );
+      const bodyKey = typeof body.key === "string" ? body.key : stateKey;
+      const clientHash = typeof body.base_hash === "string" ? body.base_hash : "";
+      const clientVersion = typeof body.version === "number" ? body.version : undefined;
+      const ifMatch = headerStr(req, "if-match");
+      const incomingState =
+        body.state && typeof body.state === "object" && !Array.isArray(body.state)
+          ? (body.state as Record<string, unknown>)
+          : null;
+      if (!incomingState) {
+        sendJson(res, 400, { error: "Missing state object" });
+        return;
+      }
+
+      // Fast pre-check when ETag header differs from current hash format
+      if (ifMatch) {
+        const cur = await store.getState(targetPack, bodyKey);
+        if (ifMatch !== cur.etag) {
+          const proposedHash = computeStateHash(incomingState);
+          sendJson(
+            res,
+            409,
+            {
+              error: "409 Conflict: ETag mismatch",
+              base_hash: cur.base_hash,
+              etag: cur.etag,
+              version: cur.version,
+              staging_diff: {
+                schema: "eaf-staging-diff-v1",
+                mosId: cur.mos_id,
+                packId: targetPack,
+                baseHash: cur.base_hash,
+                proposedHash,
+                generatedAt: new Date().toISOString(),
+                source: "hosted-web",
+                entries: buildDiff(cur.state, incomingState),
+              },
+            },
+            { ETag: cur.etag, "X-State-Version": String(cur.version) },
+          );
+          return;
+        }
+      }
+
+      const cas = await store.putStateIfMatch(targetPack, bodyKey, incomingState, {
+        expectedHash: clientHash || undefined,
+        expectedVersion: clientVersion,
+        actor: typeof body.actor === "string" ? body.actor : "api-write",
+        source: "hosted-web",
+      });
+      if (!cas.ok) {
+        const proposedHash = computeStateHash(incomingState);
+        sendJson(
+          res,
+          409,
+          {
+            error: "409 Conflict: base_hash or version mismatch",
+            base_hash: cas.current.base_hash,
+            etag: cas.current.etag,
+            version: cas.current.version,
+            staging_diff: {
+              schema: "eaf-staging-diff-v1",
+              mosId: cas.current.mos_id,
+              packId: targetPack,
+              baseHash: cas.current.base_hash,
+              proposedHash,
+              generatedAt: new Date().toISOString(),
+              source: "hosted-web",
+              entries: buildDiff(cas.current.state, incomingState),
+            },
+          },
+          { ETag: cas.current.etag, "X-State-Version": String(cas.current.version) },
+        );
+        return;
+      }
+
+      sendJson(res, 200, cas.record, {
+        ETag: cas.record.etag,
+        "X-State-Version": String(cas.record.version),
+      });
+      return;
+    }
+
+    // 3. Guarded Demo Reset
+    if (method === "POST" && pathname === "/api/demo/reset") {
+      const resetToken = process.env.DEMO_RESET_TOKEN ?? "";
+      if (!safeTokenMatch(extractBearer(req), resetToken)) {
+        sendJson(res, 403, { error: "Invalid or missing DEMO_RESET_TOKEN", code: "RESET_FORBIDDEN" });
+        return;
+      }
+      const initialState: Record<string, unknown> = {
+        pack_id: packId,
+        mos_id: pack.summary.mos_id,
+        register_ver: pack.summary.register_ver,
+        assets_ver: pack.summary.assets_ver,
+        items: [],
+      };
+      const resetRecord = await store.resetPackDemo(packId, initialState, "demo-reset");
+      sendJson(res, 200, { status: "reset", pack_id: packId, record: resetRecord }, {
+        ETag: resetRecord.etag,
+        "X-State-Version": String(resetRecord.version),
+      });
+      return;
+    }
+
+    // 4. Audit log
+    if (method === "GET" && pathname === "/api/audit") {
+      const limit = Number(parsed.searchParams.get("limit") || "50");
+      const entries = await store.listAudit(packId, Number.isFinite(limit) ? limit : 50);
+      sendJson(res, 200, { pack_id: packId, count: entries.length, entries });
+      return;
+    }
+
+    // 5. Inventory list (supports exception-first filtering for GAP-6)
+    if (method === "GET" && pathname === "/api/inventory") {
+      const filter = (parsed.searchParams.get("filter") || "all").toLowerCase();
+      const zone = (parsed.searchParams.get("zone") || "").trim();
+      let rows = pack.inventory_rows;
+      if (zone) rows = rows.filter((r) => r.location_zone === zone);
+      if (filter === "exceptions") {
+        rows = rows.filter((r) => ["NMCM", "NMCS", "HOLD", "MISSING"].includes(r.status));
+      }
+      sendJson(res, 200, {
+        pack_id: packId,
+        mos_id: pack.summary.mos_id,
+        total_rows: pack.inventory_rows.length,
+        filtered_count: rows.length,
+        rows,
+      });
+      return;
+    }
+
+    // 6. Triage holds
+    if (method === "GET" && pathname === "/api/triage") {
+      const live = await store.listTriageHolds(packId);
+      const merged = live.length > 0 ? live : pack.seed_triage_holds.map((h) => ({
+        ...h,
+        pack_id: packId,
+        version: 1,
+        created_at: `${DEFAULT_REF_DATE}T00:00:00.000Z`,
+        resolved_at: null,
+      }));
+      sendJson(res, 200, { pack_id: packId, count: merged.length, holds: merged });
+      return;
+    }
+
+    if (method === "POST" && pathname === "/api/triage") {
+      if (isDemoReadOnly()) {
+        const expected = process.env.DEMO_WRITE_TOKEN ?? "";
+        if (!safeTokenMatch(extractBearer(req), expected)) {
+          sendJson(res, 403, { error: "Demo is read-only", code: "DEMO_READ_ONLY" });
+          return;
+        }
+      }
+      const body = await readJsonBody(req);
+      if (typeof body.summary !== "string" || !body.summary.trim()) {
+        sendJson(res, 400, { error: "Missing triage summary" });
+        return;
+      }
+      const hold = await store.createTriageHold(packId, {
+        asset_uid: typeof body.asset_uid === "string" ? body.asset_uid : null,
+        hold_type: (typeof body.hold_type === "string" ? body.hold_type : "NMCM") as TriageHoldRecord["hold_type"],
+        severity: (typeof body.severity === "string" ? body.severity : "P2_HIGH") as TriageHoldRecord["severity"],
+        status: (typeof body.status === "string" ? body.status : "OPEN") as TriageHoldRecord["status"],
+        ero_sr: typeof body.ero_sr === "string" ? body.ero_sr : null,
+        parts_eta: typeof body.parts_eta === "string" ? body.parts_eta : null,
+        owner_role: typeof body.owner_role === "string" ? body.owner_role : "MT_MAINT_CHIEF",
+        summary: body.summary.trim(),
+        evidence_note: typeof body.evidence_note === "string" ? body.evidence_note : "",
+      });
+      sendJson(res, 201, hold);
+      return;
+    }
+
+    // 7. Work Packages & DAG Roll-Up (pure shared math!)
+    if (method === "GET" && pathname === "/api/work-packages") {
+      const dag = validateWorkPackageDag(pack.work_packages, pack.requirements);
+      sendJson(res, 200, {
+        schema: "eaf-wp-v1.0",
+        pack_id: packId,
+        mos_id: pack.summary.mos_id,
+        work_packages: pack.work_packages,
+        requirements: pack.requirements,
+        catalog_count: pack.catalog.length,
+        dag,
+      });
+      return;
+    }
+
+    if (method === "POST" && pathname === "/api/work-packages/rollup") {
+      const body = await readJsonBody(req);
+      const defaultWp = pack.work_packages[0]?.wp_uid ?? "";
+      const wpUid = typeof body.wp_uid === "string" ? body.wp_uid : defaultWp;
+      const refDate = typeof body.ref_date === "string" ? body.ref_date : DEFAULT_REF_DATE;
+      const scaleSites =
+        typeof body.scale_sites === "number" && body.scale_sites >= 1 ? Math.floor(body.scale_sites) : 1;
+      const current = await store.getState(packId, stateKey);
+
+      const rawRuns = pack.work_packages.map((wp) =>
+        evaluateWorkPackageRun(wp, wp.target_dates[0] ?? refDate, pack.work_packages, pack.requirements, pack.catalog, {
+          refDate,
+          calWarnDays: 30,
+          scaleSites: wp.wp_uid === wpUid ? scaleSites : undefined,
+          baseHashRef: current.base_hash,
+        }),
+      );
+      const runs = detectRunContentions(rawRuns, pack.catalog);
+      const selected = runs.find((r) => r.wp_uid === wpUid) ?? runs[0];
+      sendJson(res, 200, {
+        pack_id: packId,
+        wp_uid: wpUid,
+        scale_sites: scaleSites,
+        base_hash: current.base_hash,
+        run: selected,
+        all_runs_summary: runs.map((r) => ({
+          wp_uid: r.wp_uid,
+          verdict: r.verdict,
+          ready_count: r.ready_count,
+          total_count: r.total_count,
+          contention_count: r.contention_flags.length,
+        })),
+      });
+      return;
+    }
+
+    // 8. MMP Tasks & RFC 5545 .ics export
+    if (method === "GET" && pathname === "/api/mmp/tasks") {
+      sendJson(res, 200, {
+        schema: "eaf-mmp-tasks-v1",
+        pack_id: packId,
+        mos_id: pack.summary.mos_id,
+        count: pack.mmp_tasks.length,
+        tasks: pack.mmp_tasks,
+      });
+      return;
+    }
+
+    if (method === "GET" && pathname === "/api/mmp/ics") {
+      const ics = buildMmpIcs(pack.mmp_tasks);
+      sendBytes(
+        res,
+        200,
+        new TextEncoder().encode(ics),
+        "text/calendar; charset=utf-8",
+        `${packId}-mmp-tasks.ics`,
+      );
+      return;
+    }
+
+    // 9. Locked zero-VBA OOXML .xlsx export (5:2000 bounds, zero EAF leaks in Motor T!)
+    if (method === "GET" && pathname === "/api/export/xlsx") {
+      const mode = parsed.searchParams.get("mode") || "ca";
+      const current = await store.getState(packId, stateKey);
+      const exportOpts: XlsxExportOptions = {
+        sheetName: "Inventory",
+        headers: ["ASSET_ID", "PARENT_SYS", "NSN_PN", "NOMENCLATURE", "CATEGORY", "ZONE", "AUTH_QTY", "ON_HAND_QTY", "STATUS", "CAL_DUE"],
+        rows: pack.inventory_rows.map((r) => [
+          r.uid,
+          r.parent_sys ?? "",
+          r.nsn || r.part_number || r.nsn_pn || "",
+          r.label,
+          r.category,
+          r.location_zone,
+          r.auth_qty,
+          r.on_hand_qty,
+          r.status === "CALIBRATED" || r.status === "IN_STOCK" || r.status === "OK" ? "FMC" : r.status,
+          r.cal_due_date ?? "",
+        ]),
+        meta: {
+          register_ver: pack.summary.register_ver,
+          labeling_ver: pack.summary.labeling_ver,
+          assets_ver: pack.summary.assets_ver,
+          records_base_hash: current.base_hash,
+          mos_id: pack.summary.mos_id,
+          unit_label: `${pack.summary.display_name.toUpperCase()}`,
+          export_ts: new Date().toISOString(),
+          schema_ver: "eaf-xlsx-v1.0",
+          ref_date: DEFAULT_REF_DATE,
+          cal_warn_days: 30,
+          readiness_target_pct: 90,
+        },
+      };
+      const bytes = mode === "b" ? buildFieldCountXlsxBytes(exportOpts) : buildXlsxBytes(exportOpts);
+      sendBytes(
+        res,
+        200,
+        bytes,
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        mode === "b" ? `${packId}-field-count.xlsx` : `${packId}-inventory-ca.xlsx`,
+      );
+      return;
+    }
+
+    // 10. Off-by-default AI proxy (503 before reading body)
+    if (method === "POST" && pathname === "/api/ai") {
+      if (process.env.ENABLE_BYOK_AI !== "true") {
+        sendJson(res, 503, {
+          error: "BYOK AI proxy disabled",
+          message: "Set ENABLE_BYOK_AI=true and supply X-BYOK-Key header to enable.",
+        });
+        return;
+      }
+      const userKey = headerStr(req, "x-byok-key").trim();
+      if (!userKey) {
+        sendJson(res, 400, { error: "Missing X-BYOK-Key header" });
+        return;
+      }
+      const body = await readJsonBody(req);
+      sendJson(res, 200, {
+        mode: "byok-proxy",
+        status: "ready",
+        message: "BYOK request validated (no upstream provider key stored on server).",
+        prompt_chars: typeof body.prompt === "string" ? body.prompt.length : 0,
+      });
+      return;
+    }
+
+    sendJson(res, 404, { error: `Not found: ${method} ${pathname}` });
+  } catch (err) {
+    if (err instanceof PayloadTooLargeError) {
+      sendJson(res, 413, { error: err.message, code: "PAYLOAD_TOO_LARGE" });
+      return;
+    }
+    const message = err instanceof Error ? err.message : "Internal server error";
+    sendJson(res, 500, { error: message });
+  }
+}

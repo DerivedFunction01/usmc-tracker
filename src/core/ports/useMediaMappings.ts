@@ -1,12 +1,30 @@
 /** Headless zero-SQL port for Corpus media_mappings overlay (assets + many-to-many links).
- * Supports bidirectional entity <-> artifact navigation and derived coverage-gaps queue.
- * Strictly zero BLOBs — SHA-256 pointers only, normalized [0,1] regions. */
+ * Supports bidirectional entity <-> artifact navigation, derived coverage-gaps queue,
+ * and additive manual-page / native PDF selectable text-layer pointers.
+ * Strictly zero BLOBs — SHA-256 pointers only, normalized [0,1] regions and text spans. */
 import { useMemo } from "react";
 import mediaRaw from "../data/media-mappings.json";
 import { store } from "../instance";
 import { useStoreVersion } from "./useStoreSubscription";
 
 export type MediaRelation = "depicts" | "documents" | "evidences";
+
+export type MediaAssetKind =
+  | "plate_raster"
+  | "photo"
+  | "diagram"
+  | "manual_page"
+  | "pdf";
+
+export type MediaEntityKind =
+  | "item"
+  | "location"
+  | "plate"
+  | "system"
+  | "archetype"
+  | "work_package_step"
+  | "nsn"
+  | string;
 
 export interface NormalizedRegion {
   x: number;
@@ -15,11 +33,56 @@ export interface NormalizedRegion {
   h: number;
 }
 
-export interface MediaAssetRecord {
+export interface PdfTextSpan {
+  str: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export interface PdfTextLayer {
+  schema?: string;
+  doc_id?: string;
+  page_num: number;
+  width_pt?: number;
+  height_pt?: number;
+  has_text_layer: boolean;
+  full_text: string;
+  spans: PdfTextSpan[];
+}
+
+export interface ManualPageMeta {
+  doc_id: string;
+  doc_title?: string;
+  page_num: number;
+  page_count: number;
+  figure_ref?: string;
+  section_ref?: string;
+  dpi?: number;
+  has_text_layer?: boolean;
+  text_layer_key?: string;
+  pdf_key?: string | null;
+}
+
+export interface MediaAssetExt {
+  mime_type?: "application/pdf" | "image/webp" | "image/png" | "image/jpeg";
+  width_px?: number;
+  height_px?: number;
+  byte_size?: number;
+  thumb_key?: string;
+  view_key?: string;
+  pdf_key?: string;
+  text_layer_key?: string;
+  doc_style?: "scan" | "photo";
+  manual?: ManualPageMeta;
+}
+
+export interface MediaAssetRecord extends MediaAssetExt {
   asset_id: string;
   population: string;
   title: string;
-  asset_kind: string;
+  asset_kind: MediaAssetKind | string;
   source_grade: string | null;
   rendition_grade: string;
   rendition_state: string;
@@ -38,10 +101,12 @@ export interface MediaMappingRecord {
   mapping_id: string;
   population: string;
   asset_id: string;
-  entity_kind: "item" | "location" | "plate" | "system" | string;
+  entity_kind: MediaEntityKind;
   entity_id: string;
   relation: MediaRelation;
   region: NormalizedRegion | null;
+  page_num?: number | null;
+  figure_ref?: string | null;
   photo_stand_in: boolean;
   provisional_proxy: boolean;
   rendition_grade: string;
@@ -100,6 +165,9 @@ export interface MediaMappingsPort {
   mappingsForAsset: (assetId: string) => MediaMappingRecord[];
   mappingsForEntity: (entityId: string) => MediaMappingRecord[];
   uniqueEntities: Array<{ entity_kind: string; entity_id: string; count: number; relations: MediaRelation[] }>;
+  resolveAssetUrl: (storageKey: string, mediaType: string) => Promise<string | null>;
+  resolveTextLayer: (textLayerKey: string) => Promise<{ spans: PdfTextSpan[]; fullText: string } | null>;
+  loadAssetPack: (bytes: Uint8Array) => Promise<{ kind: string; detail: string }>;
 }
 
 export function useMediaMappings(population: string): MediaMappingsPort {
@@ -141,7 +209,6 @@ export function useMediaMappings(population: string): MediaMappingsPort {
       }))
       .sort((a, b) => a.entity_kind.localeCompare(b.entity_kind) || a.entity_id.localeCompare(b.entity_id));
 
-    // Ground-truth coverage-gaps queue reconciled verbatim with media-mappings.json (53 EAF + 7 MT = 60)
     const coverageGaps: CoverageGapRow[] = (PAYLOAD.coverage_gaps ?? [])
       .filter((g) => g.population === populationKey)
       .map((g) => ({
@@ -173,6 +240,21 @@ export function useMediaMappings(population: string): MediaMappingsPort {
       mappingsForAsset: (id) => byAsset.get(id) ?? [],
       mappingsForEntity: (id) => byEntity.get(id) ?? [],
       uniqueEntities,
+      resolveAssetUrl: (storageKey: string, mediaType: string) => store.assetUrl(storageKey, mediaType),
+      resolveTextLayer: async (textLayerKey: string) => {
+        const bytes = await store.payloadFor(textLayerKey);
+        if (!bytes) return null;
+        try {
+          const parsed = JSON.parse(new TextDecoder().decode(bytes)) as PdfTextLayer;
+          return {
+            spans: Array.isArray(parsed.spans) ? parsed.spans : [],
+            fullText: typeof parsed.full_text === "string" ? parsed.full_text : "",
+          };
+        } catch {
+          return null;
+        }
+      },
+      loadAssetPack: (bytes: Uint8Array) => store.loadAssetPack(bytes),
     };
   }, [populationKey, db, version]);
 }

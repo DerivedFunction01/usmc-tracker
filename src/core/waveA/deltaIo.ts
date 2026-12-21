@@ -1,30 +1,28 @@
 /** Offline Wave A delta bundle export/import (JSON portability across packs).
- * Reads and writes land on the pack/storage layer via packRecords:
- * an import is a set of record writes through the StorageAdapter,
- * never into a browser-local side store. */
+ * Persists strictly through the compile-time StorageAdapter boundary. */
 import type { WaveADeltaBundle } from "./types";
 import {
-  listCustodyEvents,
-  listTriageDecisions,
-  listTurnoverSnapshots,
+  appendLocationMovement,
+  loadWaveAState,
   putCustodyEvent,
+  putLifecycleAct,
+  putQueueResolution,
   putTriageDecision,
   putTurnoverSnapshot,
-} from "./packRecords";
+} from "./waveAStateAdapter";
 
 export async function exportWaveADeltasJson(packSha256: string): Promise<string> {
-  const [triageDecisions, custodyEvents, turnoverSnapshots] = await Promise.all([
-    listTriageDecisions(packSha256),
-    listCustodyEvents(packSha256),
-    listTurnoverSnapshots(packSha256),
-  ]);
+  const state = await loadWaveAState(packSha256);
   const bundle: WaveADeltaBundle = {
     schema: "eaf-wave-a-deltas-v1",
     exportedAtIso: new Date().toISOString(),
     packSha256,
-    triageDecisions,
-    custodyEvents,
-    turnoverSnapshots,
+    triageDecisions: state.triageDecisions,
+    custodyEvents: state.custodyEvents,
+    turnoverSnapshots: state.turnoverSnapshots,
+    lifecycleActs: state.lifecycleActs,
+    queueResolutions: state.queueResolutions,
+    locationMovements: state.locationMovements,
   };
   return JSON.stringify(bundle, null, 2);
 }
@@ -42,6 +40,18 @@ export async function importWaveADeltasJson(raw: string): Promise<{ imported: nu
   }
   for (const s of parsed.turnoverSnapshots ?? []) {
     await putTurnoverSnapshot(s);
+    imported += 1;
+  }
+  for (const a of parsed.lifecycleActs ?? []) {
+    await putLifecycleAct(a);
+    imported += 1;
+  }
+  for (const q of parsed.queueResolutions ?? []) {
+    await putQueueResolution(q);
+    imported += 1;
+  }
+  for (const m of parsed.locationMovements ?? []) {
+    await appendLocationMovement(m);
     imported += 1;
   }
   return { imported };
