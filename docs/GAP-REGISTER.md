@@ -844,9 +844,66 @@ unclaimed.
 | ZP-05 | The plate detail's image cannot be enlarged: the held plate image renders as a plain inline image at the column's width, with no zoom, pinch, lightbox, or open act, while the parts table below it keys to the callouts the image carries | G | open | Rule: FC-25 (ii) and (iii), FC-26. Sources: Baymard (images that could not be zoomed sufficiently a direct cause of abandonment; 40 percent of top mobile sites failing pinch/tap zoom); Amazon's and eBay's published enablement thresholds (the zoom exists because the asset resolves finer than its rendering). Evidence: the checkpoint-015 source (Plates.tsx:64-66). Alternative: the plate image opens in the kit's own media viewer form (C6 of the account: inline zoom and pan, the full-screen lightbox), the build's standing form one surface over. Source: own-kit (MediaViewer). Price: 1. Cross-point RP-61 to RP-65 (the detail's composition rows). |
 | ZP-06 | The item detail's photographs never render: photographs held against an item stand as a text list of internal IDs and captions, no image at any size, so the condition evidence the detail serves cannot be looked at, let alone enlarged | G | open | Rule: FC-25 (ii) — the row stands past the rule's floor: the media does not reach the face in any size. Evidence: the checkpoint-015 source (Register.tsx, the photographs block); the checkpoint's loaded mobile item-detail capture reads the same detail form. Alternative: each held photograph renders in the detail and opens in the kit's media viewer form, as ZP-05's cure on the plate. Source: own-kit (MediaViewer). Price: 1. Cross-point RP-57 (the list's composition). |
 
+## 13. From the spatial hiddenness census (SH)
+
+Source: webapp-loop/spatial-hiddenness-account.md
+(SPATIAL-HIDDENNESS-2026-12-21.md in both Drive
+folders), added 2026-12-21 under §2. The owner's
+question (2026-12-21 16:59 EST): with all the 3D
+models and the 2D SVGs made, does the spatial
+capability feel hidden, played from a game, game
+engine, or CAD perspective. The act censused the
+promoted checkpoint-016 tree on main (6b67812) for
+the corpus's presence: the packs hold 308 spatial
+asset files (EAF 161: 71 OBJ, 89 SVG; Motor T 147:
+64 OBJ, 83 SVG), an embedded mesh pack of 29
+loadable EAF models, 7 Motor T archetypes with mesh
+paths, and a Motor T bay and yard scene contract.
+The verdict is hidden, in four ways: by name (no
+destination announces it; the spatial matter is the
+fifth of six sub-tabs inside Home, labelled Spatial
+Graph), by path (two acts and a full panel's scroll
+to the viewer at the panel's foot), by carriage
+(the viewer's embedded pack is an empty constant in
+the shipped bundle; the 29-model pack file is read
+by no code path; the only load act is a file the
+operator supplies), and by extent (no face states
+the corpus's counts or an item's model coverage).
+On Motor T, the population the deployment serves,
+the panel returns an isolation paragraph while the
+pack carries its own corpus whole. The manipulation
+toolset itself (orbit, ViewCube, X-Ray, isolate,
+slice, explode, outliner) was attacked against the
+seeds and stands, recorded in the account, not
+filed. The grading's seeds: War Thunder's hangar
+and Destiny 2's and Tarkov's inspect forms (the
+publishers' sources, through the zoom account
+§2.1), the CAD viewport-first anchor (the
+home-defect register; the design §6.4), T9's ATAK
+extraction, and Figma and VS Code on a narrower
+ground; the game-engine leg is recorded in the
+account as a seed-corpus gap (the specimen register
+holds no engine and no CAD tool), the second such
+gap filed (the first: DV-017's). Four design gaps
+in the adopted design are priced in the account
+(DG-1 the model of record gives the capability no
+home, 1; DG-2 carriage nowhere stated, 0.5; DG-3 no
+extent or coverage statement designed, 0.5; DG-4
+the population condition's loophole, 0.25) and
+stand as the rows' cure forms. All items stand on
+Gemini's line (G), owner unclaimed.
+
+| ID | Gap | Lines | State | Note |
+| --- | --- | --- | --- | --- |
+| SH-01 | The spatial capability has no name in the navigation model: 14 destinations in four groups, none announcing the models or the viewer; the spatial matter stands as the fifth of six sub-tabs inside Home, labelled Spatial Graph, a relation graph's name over the model library | G | open | Seeds: War Thunder's hangar (the vehicle is the surface, its modes layered over it; the zoom account §2.1); T9's ATAK extraction (the map is the whole display, no home separate from it). Evidence: the checkpoint-016 source (UnifiedApp.tsx, the destination model; ReadinessOpsPanel.tsx, the sub-tab bar). Cure form: the design gap DG-1 in the account §5 (the model of record carries the capability as a named entry, its home decided on the record), then the entry rendered under the design §3.2's row-admission rule. Price: 1. Cross-point SN-01 (the model that lost destinations), RP-117. |
+| SH-02 | The 3D viewer ships empty: its embedded pack is an empty constant in the source and in the built artifact ("No models embedded"), the EAF pack's 29-model embedded mesh pack is referenced by no code in src, server, api, tools, or scripts, and the viewer's only load path is a .zip the operator supplies (button or drag-and-drop), so arrival to manipulating a model has no route through the face | G | open | Seeds: CAD viewport-first (the home-defect register's anchor; the design §6.4): the viewport first, its object standing. Evidence: the checkpoint-016 source (AssetModelViewer.tsx, the empty embedded pack and the zip hydrator as its only load path; the tree-wide search for the mesh pack's readers) and the hosted artifact's own strings. The manipulation toolset stands and is not the row (the account §3, H7). Cure form: DG-2's standing-state clause (the viewer opens on the loaded pack's model set; the file-supplied load an additional act, not the only one), then the carriage leg through the pack and ports seam for both populations. Price: 2. Cross-point ZP-01 (the focused form), SH-03, SH-05. |
+| SH-03 | The Motor T branch of the spatial panel hides a pack that carries its own spatial corpus: on the population the deployment serves by default, the panel returns one paragraph ("EAF reference models are hidden to keep packs strictly isolated") while the Motor T pack in the same tree carries 147 asset files, 7 archetypes with mesh and SVG paths, and a bay and yard scene contract | G | open | Evidence: the checkpoint-016 source (SpatialModelsPanel.tsx, the isMt branch) against the pack's own files (packs/motor-t/assets, archetypes.json, bay_yard_scene_contract.json, the manifest's archetype_count 7). The relation graph stands on the population (17 entities, 18 edges); only the models are withheld. Cure form: DG-4 (the design's population condition stated against the pack's own contents; isolation governs data scoping, never a pack's own assets), then the branch cure: the pack's scene contract and archetypes stand in the panel as the EAF population's do. Price: 1. Cross-point SH-02. |
+| SH-04 | No face states the spatial corpus's extent or an item's model coverage: no model count, mesh count, or coverage figure stands on the panel, the viewer, Home, or any destination; the extent statements exist only inside pack manifest files no surface reads aloud, and the item record carries no model standing in either direction | G | open | Seeds: the engines' asset browser announcing its library (recorded in the account as a seed-corpus gap; the narrower ground is Figma's and VS Code's surface membership); the design's own served-count form for destinations (Lane B's model, counts served, badges only while positive). Evidence: the checkpoint-016 source and pack manifests (EAF entry_count 161 with format counts; Motor T assets-154, archetype_count 7, stated in files only); the viewer's face stating "No models embedded" and its inspector "0 loaded" (SH-02's ground). Cure form: DG-3's statement forms (the corpus's counts on the spatial surface, served from the pack manifest; a model standing on the item record in both directions). Price: 1. Cross-point SH-01. |
+| SH-05 | No act on an item record reaches its model: the Register detail offers no inspect-model act and the plate path reaches the plate, not the model; the one path is the command palette's spatial jump, unsigned and undiscoverable except by palette search, landing in the empty viewer of SH-02 | G | open | Seeds: Destiny 2's inspect and Tarkov's inspect (one act from the record to the full-screen inspect, its acts inside; the zoom account §2.1). Evidence: the checkpoint-016 source (CommandPalette.tsx, the jump's only emitter; SpatialModelsPanel.tsx, its listener; the Register and Plates surfaces' acts). Cure form: an inspect act on the item record in the inspect class's form, landing on the model under the design §3.9's jump law with FC-31; rides SH-02's carriage. Price: 1. Cross-point ZP-05, ZP-06 (the plate and photograph legs), SH-02. |
+
 ## Standing counts
 
-424 items: open 403, implemented-unverified 7, closed-verified 11,
+429 items: open 404, implemented-unverified 7, closed-verified 15,
 closed-other 3, claimed 0, superseded 0, carried 0. (Seeded
 2026-12-20 at 163 items; §9's fourteen representation items added
 2026-12-21, all open; the alternatives act added RP-15 to RP-229
@@ -912,6 +969,20 @@ and 12; the standing asks DV-013, DV-014, DV-017, DV-023, and
 DV-028 are graded in place and stand open. The register stands
 at 424 items: 399 open, 7 implemented-unverified, 15
 closed-verified, 3 closed-other.
+Maintenance 2026-12-21 (the spatial hiddenness census,
+spatial-hiddenness-account.md): SH-01 to SH-05 filed
+open in §13, each carrying its seed comparison and
+its cure form; the account's four design gaps (DG-1
+to DG-4) stand priced in the account as the rows'
+cure forms, for the design's next amendment; the
+manipulation toolset, the bay and yard sector plan,
+and the media viewer stand and are recorded in the
+account, not filed. The standing counts head is
+restated in this act to the register's true figures
+(its open count had stood at the pre-seventh-pass
+figure). The register stands at 429 items: 404 open,
+7 implemented-unverified, 15 closed-verified, 3
+closed-other.
 The register's next edition is a
 maintenance act under §2, not a new document: the living copies
 move in place, and every state change lands with its evidence in
