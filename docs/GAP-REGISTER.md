@@ -421,10 +421,44 @@ noted per item.
 | EAFG-B13 | Browser policy lockdown on government PCs | B | open | Blind spot |
 | EAFG-B14 | Autonomous loop hallucination of unverified items | B | open | Blind spot; a governance item over both sides' loops |
 
+## 9. From the representation verdicts (RP)
+
+Source: webapp-loop/representation-verdicts.md (REPRESENTATION-
+VERDICTS-2026-12-21.md in both Drive folders), the grading of the
+deployed checkpoint-013 face's data representation, added
+2026-12-21 under §2 as the register's first maintenance act after
+seeding. The evidence is the owner's loaded-face captures from
+the deployed URL (2026-12-21 07:00 to 07:02 EST) and the deployed
+tree's source. All items stand on Gemini's line (G) as deployed;
+RP-01 and RP-02 were convicted on this side's tree in the
+home-defect register (P2, P1) and cured there, and stand open
+here on G's face. Owner unclaimed throughout. The class is the
+grading basis's fourth family (data representation), recorded in
+WEBAPP-LOOP-PLAN.md §5A in the same act.
+
+| ID | Gap | Lines | State | Note |
+| --- | --- | --- | --- | --- |
+| RP-01 | The Packs panel narrates the working-state composite as operator prose (probes, OPFS internals, sentinel, save-back mechanics) | G | open | Convicted on F as home-defect P2, cured there; stands whole on G's deployed face (CP-30) |
+| RP-02 | The export instruction line stands under the export buttons | G | open | Convicted on F as home-defect P1, cured there; stands on G |
+| RP-03 | The Packs panel's header line serves internal identifiers and cache mechanics as opening text, with a help affordance | G | open | The popover class convicted on F (P3); the header-line form is new on G (CP-01) |
+| RP-04 | The build version string renders in the panel foot, and a Motion button stands outside any settings surface | G | open | Cross-point DV-022's apparatus legs; the version string's packs-area standing was credited at the fourth pass as a header cure |
+| RP-05 | Place renders the location tree and node contents as raw bullet lists, a 95-item node in one undifferentiated run | G | open | New on G; the build's structured-row form stands elsewhere in the same product (CP-06, CP-25) |
+| RP-06 | The no-location tray carries an explanatory sentence in its empty state | G | open | The class convicted and cured on F; this wording is G's own instance |
+| RP-07 | The Register item detail serves the record as a raw field dump in schema order | G | open | New on G |
+| RP-08 | The Provenance row serves internal vocabulary raw (enum strings, status codes) and composes an unfinished value where a field is empty | G | open | No served label mapping at the seam; Register.tsx lines 136 to 137 in the cp013 tree |
+| RP-09 | Empty and unset fields stand on the face: an empty Source row, "Not set" as a standing value | G | open | Honest absence not rendered in its form |
+| RP-10 | Identity joins two identifiers into one character-separated string in one cell | G | open | Separation is structural, never characters |
+| RP-11 | The persistence mechanism is narrated in a section heading ("Condition record (persists in SQLite pack)") | G | open | RP-01's family in heading form |
+| RP-12 | The condition form's note field clips its own placeholder text at phone width | G | open | Form composition at phone width; the truncation bar |
+| RP-13 | A zero count stands as a section heading ("Photographs held against this item: 0") | G | open | An absence carried in heading form |
+| RP-14 | The phone navigation presents as a collapsed rail sliver (a glyph, an empty outline, a chevron) bleeding into every surface | G | open | Cross-point DV-022: the fourth pass credited the navigation leg on the skeleton's 0 px overflow; the deployed face's presentation qualifies the credit, the row's other legs unchanged |
+
 ## Standing counts
 
-163 items: open 143, implemented-unverified 7, closed-verified 10,
-closed-other 3, claimed 0, superseded 0, carried 0. The register's
-next edition is a maintenance act under §2, not a new document: the
-living copies move in place, and every state change lands with its
-evidence in the same act that produced it.
+177 items: open 157, implemented-unverified 7, closed-verified 10,
+closed-other 3, claimed 0, superseded 0, carried 0. (Seeded
+2026-12-20 at 163 items; §9's fourteen representation items added
+2026-12-21, all open.) The register's next edition is a
+maintenance act under §2, not a new document: the living copies
+move in place, and every state change lands with its evidence in
+the same act that produced it.
