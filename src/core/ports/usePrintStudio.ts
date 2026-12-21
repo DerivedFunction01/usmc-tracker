@@ -62,8 +62,13 @@ export function usePrintStudio(): PrintStudioPort {
       };
     });
 
+    const itemCols = new Set<string>();
+    for (const r of db.query("PRAGMA table_info(items)")) {
+      if (r.name) itemCols.add(String(r.name));
+    }
+    const pnExpr = itemCols.has("part_number") ? "part_number" : "NULL AS part_number";
     const sampleItems = db.query(
-      "SELECT id, canonical_name, name_as_written, part_number FROM items ORDER BY id LIMIT 12"
+      `SELECT id, canonical_name, name_as_written, ${pnExpr} FROM items ORDER BY id LIMIT 12`
     );
     const itemLabels = sampleItems.map((r) => {
       const id = String(r.id);
@@ -87,10 +92,17 @@ export function usePrintStudio(): PrintStudioPort {
   const getShadowBoardItems = useCallback(
     (locationId: string): ShadowBoardItem[] => {
       if (!db || !locationId) return [];
+      const itemCols = new Set<string>();
+      for (const r of db.query("PRAGMA table_info(items)")) {
+        if (r.name) itemCols.add(String(r.name));
+      }
+      const pnExpr = itemCols.has("part_number") ? "i.part_number" : "NULL AS part_number";
+      const nsnExpr = itemCols.has("nsn") ? "i.nsn" : "NULL AS nsn";
+      const reqExpr = itemCols.has("qty_required_raw") ? "i.qty_required_raw" : "NULL AS qty_required_raw";
       const rows = itemsInLocationSubtree(
         db,
         locationId,
-        "i.id, i.canonical_name, i.name_as_written, i.part_number, i.nsn, i.qty_required_raw",
+        `i.id, i.canonical_name, i.name_as_written, ${pnExpr}, ${nsnExpr}, ${reqExpr}`,
         "ORDER BY i.id"
       );
       return rows.map((r) => {

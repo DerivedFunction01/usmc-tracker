@@ -26,7 +26,7 @@ npm run verify
 Optional external constraint scanner (when `scan_eaf_constraints.py` is available):
 
 ```bash
-python3 /path/to/scan_eaf_constraints.py --root . --output /tmp/scan_report.json
+python3 scripts/scan_eaf_constraints.py --root . --output out/scan_report.json
 ```
 
 Pass criterion: **`0` errors**.

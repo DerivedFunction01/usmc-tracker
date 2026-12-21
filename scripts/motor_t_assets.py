@@ -3,11 +3,12 @@ from __future__ import annotations
 
 import json
 import math
+import os
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(os.environ.get("EAF_REPO_ROOT", ".")).resolve()
 OUT = ROOT / "packs" / "motor-t"
 REF_DATE = "2026-12-20"
 

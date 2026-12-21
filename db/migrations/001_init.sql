@@ -159,7 +159,7 @@ CREATE TABLE IF NOT EXISTS work_package_requirements (
   criticality       TEXT NOT NULL DEFAULT 'go_no_go' CHECK (criticality IN ('go_no_go', 'degraded', 'nice_to_have')),
   selection_policy  TEXT CHECK (selection_policy IN ('lowest_usage_furthest_pm', 'alphabetical')),
   scale_rule_json   JSONB,
-  meter_type        TEXT CHECK (meter_type IN ('miles', 'hours', 'fuel', 'none')),
+  meter_type        TEXT CHECK (meter_type IN ('miles', 'hours', 'fuel', 'cycles', 'none')),
   notes             TEXT NOT NULL DEFAULT '',
   sort_order        INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (pack_id, req_uid),

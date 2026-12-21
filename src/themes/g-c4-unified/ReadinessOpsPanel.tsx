@@ -1,11 +1,4 @@
-/** Readiness Ops Panel combining 6 switchable sub-tabs:
- * 1. BI Pareto Analytics (G-T25)
- * 2. 5-Column Pivot Matrix (G-T26)
- * 3. Leaf-Normalized Bay Heat-Map (G-T27)
- * 4. Pack-Scoped Horizon Timeline (G-T28 / Wave A)
- * 5. Spatial Graph Explorer (D2 spatial-overlay.json)
- * 6. Corpus media_mappings Overlay (assets + coverage gaps)
- * Strictly zero SQL. */
+/* Readiness Ops Panel combining 6 switchable sub-tabs: */
 import type { AnalyticsPort, RegisterOptions } from "../../core/ports";
 import { BiDashboard } from "./BiDashboard";
 import { PivotMatrixTab } from "./ops/PivotMatrixTab";

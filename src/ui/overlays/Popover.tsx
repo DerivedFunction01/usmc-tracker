@@ -1,4 +1,4 @@
-/** Reusable accessible progressive-disclosure HelpPopover (?) and Kbd pill (G-C4 v3.7.0 / checkpoint-015). */
+/** Reusable accessible progressive-disclosure HelpPopover (?) and Kbd pill (G-C4 v3.8.0 / checkpoint-016). */
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 export interface HelpPopoverProps {

@@ -1,13 +1,6 @@
-/**
- * Build-time Ports & Adapters static app build (G-C4 v3.2.0).
- *
- * Targets:
- *   node build.mjs                         -> dist/tracker-app.html (offline-file)
- *   node build.mjs --target=offline-file   -> dist/tracker-app.html (tree-shakes hosted-web)
- *   node build.mjs --target=hosted-web     -> dist-hosted/tracker-app.html, index.html & packs/{eaf,motor-t}/
- */
+/* Build-time Ports & Adapters static app build (G-C4 v3.2.0). */
 import { build } from "esbuild";
-import { cpSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -23,6 +16,36 @@ const API_BASE_URL = TARGET === "hosted-web" ? (process.env.API_BASE_URL || "/ap
 const OUT_DIR = join(HERE, TARGET === "hosted-web" ? "dist-hosted" : "dist");
 const OUT = join(OUT_DIR, "tracker-app.html");
 
+
+function inlineCssFile(filePath, seen = new Set()) {
+  if (seen.has(filePath)) return "";
+  seen.add(filePath);
+  const raw = readFileSync(filePath, "utf8");
+  const dir = dirname(filePath);
+  return raw.replace(
+    /@import\s+["']([^"']+)["'](?:\s+layer\(([^)]+)\))?\s*;/g,
+    (full, rel, layerName) => {
+      if (/^(?:https?:|data:|\/)/.test(rel)) return full;
+      const target = join(dir, rel);
+      if (!existsSync(target)) {
+        throw new Error(`Missing CSS @import target: ${target} (from ${filePath})`);
+      }
+      const inlined = inlineCssFile(target, seen);
+      return layerName ? `@layer ${layerName.trim()} {\n${inlined}\n}` : inlined;
+    },
+  );
+}
+
+const inlineCssImportsPlugin = {
+  name: "inline-css-imports",
+  setup(buildApi) {
+    buildApi.onLoad({ filter: /\.css$/ }, (args) => ({
+      contents: inlineCssFile(args.path),
+      loader: "text",
+    }));
+  },
+};
+
 const result = await build({
   entryPoints: [join(HERE, "src", "main.tsx")],
   bundle: true,
@@ -37,6 +60,7 @@ const result = await build({
     __BUILD_TARGET__: JSON.stringify(TARGET),
     __API_BASE_URL__: JSON.stringify(API_BASE_URL),
   },
+  plugins: [inlineCssImportsPlugin],
   loader: { ".css": "text" },
   write: false,
   logLevel: "info",

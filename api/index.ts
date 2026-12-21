@@ -1,10 +1,12 @@
 /**
- * Vercel Serverless Function wrapper over server/src/router.ts (G-C4 v3.1.0).
+ * Vercel Serverless Function wrapper over server/src/router.ts (G-C4 v3.8.0).
  *
- * Activates pooled PostgresStateStore when DATABASE_URL is configured;
- * falls back to ephemeral FileStateStore only when DATABASE_URL is unset
- * outside production (for local dev/tests with zero external DB).
+ * Requires DATABASE_URL in production (fails loudly instead of falling back
+ * to ephemeral /tmp storage). Falls back to FileStateStore only outside
+ * production for local development and tests with no external DB.
  */
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { PostgresStateStore } from "../server/src/pgStore";
 import { handleApiRequest } from "../server/src/router";
@@ -12,17 +14,21 @@ import { FileStateStore, type StateStore } from "../server/src/store";
 
 let cachedStore: StateStore | null = null;
 
-function getStore(): StateStore {
-  if (!cachedStore) {
-    if (process.env.DATABASE_URL) {
-      cachedStore = new PostgresStateStore(process.env.DATABASE_URL);
-    } else if (process.env.NODE_ENV !== "production") {
-      cachedStore = new FileStateStore("/tmp/eaf-state-store.json");
-    } else {
-      // Explicit fallback only if deployed before env vars are set
-      cachedStore = new FileStateStore("/tmp/eaf-state-store.json");
-    }
+export function getStore(): StateStore {
+  if (cachedStore) {
+    return cachedStore;
   }
+  if (process.env.DATABASE_URL) {
+    cachedStore = new PostgresStateStore(process.env.DATABASE_URL);
+    return cachedStore;
+  }
+  if (process.env.NODE_ENV === "production") {
+    throw new Error(
+      "FATAL: DATABASE_URL is required when NODE_ENV=production. Refusing to fall back to ephemeral /tmp storage.",
+    );
+  }
+  // Local dev/test fallback only (guaranteed non-production)
+  cachedStore = new FileStateStore(join(tmpdir(), "eaf-state-store.json"));
   return cachedStore;
 }
 

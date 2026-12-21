@@ -4,7 +4,7 @@ import type { AssetManifest, AssetsAdapter } from "../types";
 export class OfflineZipAssetsAdapter implements AssetsAdapter {
   readonly kind = "offline-file" as const;
   readonly mosId: string;
-  private ver = "assets-143-clean";
+  private ver = "assets-pack-clean";
   private readonly entries = new Map<string, Uint8Array>();
 
   constructor(mosId = "EAF") {

@@ -1,17 +1,4 @@
-/** Dual-mode MediaViewer (src/ui/media/MediaViewer.tsx — checkpoint-010).
- *
- * Modes:
- *   1. Native PDF renderer hook (hosted lazy pdfjs-dist canvas + selectable DOM textLayer).
- *   2. Offline-safe raster page + normalized [0,1] selectable text-layer JSON overlay
- *      (real DOM text selection, copy, and in-page search with zero runtime PDF.js WASM bloat).
- *   3. Honest unloaded-pack fallback (EmptyStrip + SHA-256 pointer + [0,1] region wireframe).
- *
- * UX contracts:
- *   - Desktop (1440x900): PaginationBar stepper, collapsible thumb rail (T), zoom/pan + Modal lightbox.
- *   - Mobile (390x844): sticky 44x44 px thumb-zone Prev/Next buttons, pinch/zoom + swipe paging.
- *   - Pure-CSS polarity filters (DAY native, DUSK slate paper, NVG #ff9c94 on #0d0202) applied ONLY
- *     to the raster/canvas layer so the transparent selectable text layer stays aligned and selectable.
- */
+/* Dual-mode MediaViewer (src/ui/media/MediaViewer.tsx — checkpoint-010). */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ChevronLeft,
@@ -561,7 +548,7 @@ export function MediaViewer({
         <div className="ui-mv-meta-badges">
           <Badge tone={activePage.photoStandIn ? "warn" : activePage.provisionalProxy ? "violet" : "ok"}>
             {activePage.photoStandIn
-              ? "photo_stand_in"
+              ? "Stand-In"
               : activePage.provisionalProxy
                 ? "provisional_proxy"
                 : activePage.renditionGrade ?? "pointer"}

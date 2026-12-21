@@ -1,5 +1,5 @@
 /** Extracted KpiStrip component with truthful neutral filter slice copy (no misleading green Δ). */
-import { ArrowUpRight } from "lucide-react";
+// CP016 R5: labeled Register ↗ action link on Items in Slice card
 import { MiniClassBar, ReadinessRing } from "./charts";
 
 export interface KpiCounts {
@@ -69,7 +69,7 @@ export function KpiStrip({
 
   const classSegments = [
     { key: "missing_status", count: live.missingStatus, color: "var(--bi-bar-1)" },
-    { key: "awaiting_order", count: live.awaitingOrder, color: "var(--bi-bar-3)" },
+    { key: "Awaiting Order", count: live.awaitingOrder, color: "var(--bi-bar-3)" },
     { key: "count_vs_design", count: live.countVsDesign, color: "var(--bi-bar-4)" },
     { key: "shipped_zero", count: live.shippedZero, color: "var(--bi-bar-2)" },
   ];
@@ -96,7 +96,7 @@ export function KpiStrip({
         </div>
         <div className="bi-kpi-foot">
           <span className="bi-meta">Located: {live.located.toLocaleString()}</span>
-          <ArrowUpRight size={13} color="var(--bi-accent)" />
+          <span className="bi-inline-link">Register ↗</span>
         </div>
       </button>
 
@@ -152,22 +152,22 @@ export function KpiStrip({
             <div className="bi-kpi-label">Shortfalls</div>
             <div className="bi-kpi-value">{live.shortfalls.toLocaleString()}</div>
           </div>
-          <MiniClassBar
+          <MiniClassBar totalShortfalls={live.shortfalls}
             segments={classSegments}
             label={`Shortfall class breakdown: ${live.shortfalls} total`}
           />
         </div>
         <div className="bi-kpi-foot">
           <span className={`bi-delta ${sfBadge.tone}`}>{sfBadge.text}</span>
-          <span className="bi-meta">{classCount} classes</span>
+          <span className="bi-meta">{classCount} {classCount === 1 ? "class" : "classes"}</span>
         </div>
       </button>
 
       <button
         type="button"
-        className={activeShortfallClass === "awaiting_order" ? "bi-kpi-card is-active" : "bi-kpi-card"}
+        className={activeShortfallClass === "awaiting-order" ? "bi-kpi-card is-active" : "bi-kpi-card"}
         onClick={onToggleAwaitingOrder}
-        title="Filter awaiting_order shortfalls"
+        title="Filter awaiting order shortfalls"
       >
         <div className="bi-kpi-top">
           <div>

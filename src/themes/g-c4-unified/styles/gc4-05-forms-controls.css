@@ -1,0 +1,303 @@
+.amv-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--bi-border-strong);
+  background: var(--bi-surface);
+  color: var(--bi-ink);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.amv-mini-btn.active { background: var(--bi-accent); color: var(--gc4-c-001); border-color: var(--bi-accent); }
+:root[data-theme="dark"] .amv-mini-btn.active { background: var(--gc4-c-013); color: var(--gc4-c-014); border-color: var(--gc4-c-015); }
+:root[data-theme="nvg"] .amv-mini-btn.active { background: var(--gc4-c-002); color: var(--gc4-c-003); border-color: var(--gc4-c-004); }
+.amv-zoom-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--bi-ink);
+}
+.amv-zoom-label input[type="range"] { width: 90px; }
+.amv-stage {
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--bi-border-strong);
+}
+.amv-canvas {
+  display: block;
+  width: 100%;
+  height: 320px;
+  touch-action: none;
+  cursor: grab;
+}
+.amv-canvas:active { cursor: grabbing; }
+.amv-ortho-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.amv-ortho-card {
+  margin: 0;
+  padding: 6px;
+  border-radius: var(--radius-md-sm);
+  border: 1px solid var(--bi-border-strong);
+  background: var(--bi-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.amv-ortho-card figcaption {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--bi-ink-muted);
+  text-transform: uppercase;
+  text-align: center;
+}
+.amv-ortho-svg { display: block; width: 100%; height: auto; }
+.amv-inline-btn {
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--bi-accent);
+  background: var(--bi-surface);
+  color: var(--bi-ink);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.amv-link-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--bi-accent);
+  text-decoration: underline;
+  cursor: pointer;
+  font: inherit;
+}
+:root[data-theme="nvg"] .amv-link-btn { color: var(--gc4-c-003); }
+.sm-par-chip.clickable { cursor: pointer; }
+.sm-par-chip.clickable:hover { border-color: var(--bi-accent); }
+.sm-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--bi-ink-muted);
+}
+.sm-bay-crumbs { margin-bottom: 4px; }
+.sm-crumb-item { display: inline-flex; align-items: center; gap: 5px; }
+.sm-crumb-sep { color: var(--bi-ink-muted); font-weight: 700; }
+.sm-crumb-btn {
+  border: none;
+  background: transparent;
+  padding: 1px 4px;
+  border-radius: var(--radius-sm);
+  color: var(--bi-accent);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sm-crumb-btn.current, .sm-crumb-current { color: var(--bi-ink); font-weight: 700; }
+.sm-crumb-back { margin-left: auto; }
+:root[data-theme="nvg"] .sm-crumb-btn { color: var(--gc4-c-003); }
+.amv-wrap { border-radius: var(--radius-sm); }
+.amv-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border: 1px solid var(--bi-border-strong);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+.amv-seg .amv-mini-btn, .amv-seg .bi-nav-btn { border: none; border-right: 1px solid var(--bi-border-strong); border-radius: 0; }
+.amv-seg .amv-mini-btn:last-child, .amv-seg .bi-nav-btn:last-child { border-right: none; }
+.cad-status-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--bi-ink-muted);
+}
+.cad-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bi-ok);
+}
+.cad-dot.warn { background: var(--bi-warn); }
+.cad-outliner {
+  border: 1px solid var(--bi-border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--bi-surface);
+  font-size: 11px;
+}
+.cad-outliner-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--bi-border-strong);
+  background: var(--bi-surface-alt);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--bi-ink-muted);
+  letter-spacing: 0.04em;
+}
+.cad-outliner-reset {
+  border: 1px solid var(--bi-border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--bi-surface);
+  color: var(--bi-ink);
+  font-size: 10px;
+  padding: 1px 6px;
+  cursor: pointer;
+}
+.cad-outliner-list { max-height: 118px; overflow-y: auto; }
+.cad-tree-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--bi-border);
+  padding: 0 6px;
+}
+.cad-tree-row:last-child { border-bottom: none; }
+.cad-tree-row.child { padding-left: 18px; }
+.cad-tree-row.selected { background: var(--bi-accent-soft); }
+.cad-tree-row.muted .cad-tree-label { opacity: 0.5; text-decoration: line-through; }
+.cad-tree-label {
+  flex: 1;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 3px 4px;
+  color: var(--bi-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+.cad-eye-btn {
+  border: 1px solid var(--bi-border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--bi-surface);
+  color: var(--bi-ink-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  padding: 0 4px;
+  cursor: pointer;
+}
+.cad-inspector {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  border: 1px solid var(--bi-border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--bi-surface);
+  overflow: hidden;
+}
+.cad-inspector > div { padding: 4px 8px; border-right: 1px solid var(--bi-border-strong); min-width: 0; }
+.cad-inspector > div:last-child { border-right: none; }
+.cad-inspector dt {
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--bi-ink-muted);
+  margin: 0;
+}
+.cad-inspector dd {
+  margin: 1px 0 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--bi-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sm-bay-svg text { pointer-events: none; }
+.sm-drill-active {
+  background: var(--bi-warn-soft);
+  border-left: 2px solid var(--bi-warn);
+  padding-left: 5px;
+  font-weight: 600;
+}
+.cad-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.cad-strip-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border: 1px solid var(--bi-border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--bi-surface);
+  color: var(--bi-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.cad-pop-flat { padding: 4px 8px; }
+.gc4-palette {
+  border-radius: var(--radius-xs);
+  background: var(--bi-surface);
+  color: var(--bi-ink);
+  border: 1px solid var(--bi-border-strong);
+}
+.gc4-palette-list { background: var(--bi-surface); }
+.gc4-palette-item { background: var(--bi-surface); }
+.gc4-palette-item:hover { background: var(--bi-accent-soft); }
+.gc4-palette-input { border-radius: var(--radius-xs); }
+.gfa-wrap {
+  border: 1px solid var(--bi-border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--bi-surface);
+  margin: 8px 0 10px;
+}
+.gfa-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--bi-border-strong);
+  background: var(--bi-surface-alt);
+}
+.gfa-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.gfa-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.gfa-search {
+  border: 1px solid var(--bi-border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--bi-surface);
+  color: var(--bi-ink);
+  padding: 3px 7px;
+  font-size: 11px;
+  min-width: 170px;
+}
+@media (max-width: 900px) {
+  .amv-ortho-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .amv-select { max-width: 100%; }
+}
+@media (max-width: 720px) {
+  .cad-inspector { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cad-inspector > div { border-bottom: 1px solid var(--bi-border-strong); }
+}

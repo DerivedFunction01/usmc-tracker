@@ -1,8 +1,4 @@
-/** Pack I/O adapter over fflate. A pack is a zip with a JSON
- * manifest at its root. Reading is by file picker only: the
- * caller hands this adapter the picked file's bytes. Writing
- * produces the bytes behind a browser download. Declared
- * dependency: fflate (zip read/write, inlined at build). */
+/* Pack I/O adapter over fflate. A pack is a zip with a JSON */
 import { unzipSync, zipSync, strToU8, strFromU8 } from "fflate";
 import { downloadBlob } from "./utils/download";
 

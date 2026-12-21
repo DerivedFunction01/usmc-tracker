@@ -1,14 +1,4 @@
-/**
- * Inline sql.js + CB-SF5/9/11 + StorageAdapter Wave A interop test suite.
- * Verifies:
- *   1. sql.js/dist/sql-wasm-inline.js opens, queries, writes, and exports bytes with zero external .wasm.
- *   2. CB-SF5: openCountSession supports per-item (itemId) scope for unlocated, non-kit items.
- *   3. CB-SF9: deriveKitSplits accurately classifies intact, split, and unlocated kits.
- *   4. CB-SF11: getProgrammeExposureSummary returns honest unlinked_register_weight when absent and linked when present.
- *   5. PERSIST-SIDESTORE + CB-SF2/6/7/8/10: Wave A state round-trips through StorageAdapter (StateSnapshotEnvelope).
- *
- *   node tools/test-db-inline.mjs
- */
+/* Inline sql.js + CB-SF5/9/11 + StorageAdapter Wave A interop test suite. */
 import { build } from "esbuild";
 import { webcrypto } from "node:crypto";
 if (!globalThis.crypto?.subtle) { Object.defineProperty(globalThis, "crypto", { value: webcrypto, configurable: true }); }

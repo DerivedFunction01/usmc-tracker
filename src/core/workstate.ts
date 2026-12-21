@@ -1,46 +1,4 @@
-/**
- * Working-state storage: a Composite over member stores.
- *
- * One working-state store interface; the composite holds the
- * member backends and presents them as one store. Members, in
- * selection order:
- *
- *   1. OPFS: the records database as a file in the origin
- *      private file system, the sentinel as a JSON file beside
- *      it. The form follows the stateful_mcp prototype, which
- *      holds a SQLite database in OPFS from the browser; the
- *      member stores the database file itself (the app opens
- *      the bytes in memory, as it does for every member), so
- *      the member's difference from the floor is where the
- *      bytes rest, not how they are read.
- *   2. IndexedDB: the database as a blob, the sentinel beside
- *      it. The floor: no header or Worker requirement, and the
- *      form the settling test has already proven on file://.
- *   3. Session memory: the terminal member. Nothing persists
- *      between sessions; the pack round trip is unaffected.
- *
- * Selection is by probed availability at open, per artifact
- * install, never a build-time commitment: each member's open
- * performs a real round trip against its substrate, and a
- * member that fails at open falls to the next member rather
- * than failing the app. The composite records every attempt
- * (member, outcome, reason) as selection evidence; the
- * storage-status surface displays the selected member and the
- * evidence. Write-back and sentinel semantics are the member
- * contract, identical whichever member serves: save points are
- * the store's, the sentinel is written after the database
- * bytes, and a load returns a state only when both stand.
- * Surfaces and pack logic address the composite only. A later
- * member (the SAHPool VFS form, if the settling test proves it
- * on the target class) joins as another member of this
- * composite, not as a redesign.
- *
- * Naming discipline: the OPFS directory and file names and the
- * IndexedDB database and store names below are constants fixed
- * for all artifact versions (R4's discipline, applied to every
- * member): a change orphans the working state held under the
- * old names and is a defect on its face.
- */
+/* Working-state storage: a Composite over member stores. */
 export interface Sentinel {
   packId: string;
   parentPackId: string | null;
@@ -132,7 +90,7 @@ export class CompositeWorkingState implements WorkingStateStore {
   }
 
   get form(): string {
-    if (!this.selected) return "composite working state (not opened)";
+    if (!this.selected) return "Local Workspace (not opened)";
     const declined = this.selection.attempts
       .filter((a) => !a.ok)
       .map((a) => `${a.member} declined: ${a.reason}`);
@@ -272,7 +230,7 @@ function idbPut(db: IDBDatabase, key: string, value: unknown): Promise<void> {
 }
 
 class IndexedDbWorkingState implements WorkingStateStore {
-  readonly form = "IndexedDB";
+  readonly form = "Local Browser Storage";
   private dbPromise: Promise<IDBDatabase> | null = null;
 
   private db(): Promise<IDBDatabase> {
@@ -300,10 +258,10 @@ export class IndexedDbMember implements WorkingStateMember {
 
   async open(): Promise<WorkingStateStore> {
     if (typeof indexedDB === "undefined") {
-      throw new Error("IndexedDB is not present");
+      throw new Error("Local storage is unavailable in this browser.");
     }
     const store = new IndexedDbWorkingState();
-    await withTimeout(store.load(), "IndexedDB open");
+    await withTimeout(store.load(), "Local storage open");
     return store;
   }
 }

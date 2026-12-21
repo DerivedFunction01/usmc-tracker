@@ -78,7 +78,7 @@ export function PrintableCountSheet({
             {blindMode ? <EyeOff size={12} aria-hidden="true" /> : <Eye size={12} aria-hidden="true" />}
             {blindMode ? " Blind Mode" : " Book Mode"}
           </button>
-          <button type="button" className="bi-nav-btn active" data-testid="io-print-now-btn" onClick={() => window.print()}>
+          <button type="button" className="ui-btn ui-btn-primary" data-testid="io-print-now-btn" onClick={() => window.print()}>
             <Printer size={12} aria-hidden="true" /> Print Sheet
           </button>
         </div>
@@ -118,7 +118,7 @@ export function PrintableCountSheet({
                     <td><code>{item.id}</code></td>
                     <td>{item.name}</td>
                     {!blindMode && <td className="io-mono">{item.bookQty}</td>}
-                    <td className="io-print-zero-cell">&#9744; 0</td>
+                    <td className="io-print-zero-cell">☐ 0</td>
                     <td className="io-print-blank-cell">_______</td>
                     <td className="io-print-note-cell">&nbsp;</td>
                   </tr>

@@ -1,11 +1,4 @@
-/**
- * Synthetic round-trip fixture builder for tools/roundtrip.mjs.
- *
- * Used ONLY when canonical packs/<population>/{records,asset}-pack-<population>.zip
- * are absent (e.g., repository tarball without the owner's private tracker.db and
- * asset store). Writes strictly to the caller-supplied temp directory (never into
- * canonical packs/). All rows are clearly synthetic placeholder records.
- */
+/* Synthetic round-trip fixture builder for tools/roundtrip.mjs. */
 import { createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";

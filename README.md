@@ -56,7 +56,7 @@ npm run start:server
 - Rewrites `/api/(.*)` -> `/api/index` (`api/index.ts`, wrapping `server/src/router.ts`)
 - SPA fallback `/(.*)` -> `/index.html`
 
-> For multi-instance production hosting, replace `FileStateStore("/tmp/eaf-state-store.json")` in `api/index.ts` with a persistent `StateStore` implementation (Postgres / KV / S3).
+> For multi-instance production hosting, replace `FileStateStore(path.join(os.tmpdir(), "eaf-state-store.json"))` in `api/index.ts` with a persistent `StateStore` implementation (Postgres / KV / S3).
 
 ## Full Verification Suite
 

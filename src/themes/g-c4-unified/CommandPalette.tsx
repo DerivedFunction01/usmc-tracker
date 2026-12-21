@@ -1,13 +1,6 @@
-/** Global Scoped Spatial Omni-Finder (`/` and `⌘K`) for G-C4 v2.1 (Branch C spine).
- * Scoped prefixes:
- *   `>` commands / modes / actions
- *   `#` parts / M-31 groups / PNs / tool families
- *   `@` rooms / zones / drill pins
- *   `?` help & keyboard shortcut reference
- * Right-aligned shortcut hints on every entry. Zero SQL, zero CDN. */
+/* Global Scoped Spatial Omni-Finder (`/` and `⌘K`) for G-C4 v2.1 (Branch C spine). */
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { ViewKey } from "../../core/ports";
-import embeddedRaw from "../../../packs/eaf/assets/packs/embedded-meshes-v2.1.json";
+import type { AnalyticsItemRow, ViewKey } from "../../core/ports";
 import groupedRaw from "../../core/data/grouped-families-v2.1.json";
 import modelsRaw from "../../core/data/spatial-models-v2.1.json";
 
@@ -37,6 +30,10 @@ export interface CommandPaletteProps {
   open: boolean;
   onClose: () => void;
   packId: string | null;
+  items?: AnalyticsItemRow[];
+  locations?: Array<{ id: string; name: string }>;
+  onOpenItem?: (itemId: string) => void;
+  onOpenLocation?: (locId: string) => void;
   onMode: (m: WorkspaceMode) => void;
   onRoute: (r: ViewKey) => void;
   onOpsTab: (t: OpsSubTab) => void;
@@ -44,21 +41,10 @@ export interface CommandPaletteProps {
   onTogglePacks: () => void;
 }
 
-const BAY_ROOMS: Array<{ id: string; label: string; hint: string }> = [
-  { id: "yard", label: "Yard Overview (EAF + MT)", hint: "Room / Zone" },
-  { id: "bay", label: "EAF North Bay (20.4x21.4 m)", hint: "Room / Zone" },
-  { id: "office", label: "BAY-16 Office (D1 / D2)", hint: "Room / Zone" },
-  { id: "cptl", label: "CPTL (0-gap trio 3.52/5.60m)", hint: "Room / Zone" },
-  { id: "tool", label: "Tool Room (Grey N-S shelf)", hint: "Room / Zone" },
-  { id: "fuels", label: "Fuels (NON-EAF)", hint: "Room / Zone" },
-  { id: "arff", label: "ARFF (NOT EAF)", hint: "Room / Zone" },
-  { id: "m31_1", label: "M-31 Slot #1", hint: "Room / Zone" },
-  { id: "m31_2", label: "M-31 Slot #2", hint: "Room / Zone" },
-  { id: "yard06", label: "YARD-06 Matting", hint: "Room / Zone" },
-];
+const PACK_ROOMS_BY_ID: Record<string, Array<{ id: string; label: string; hint: string }>> = {};
 
 const SCOPE_META: Record<string, { label: string; placeholder: string }> = {
-  all: { label: "ALL", placeholder: "Search… (> cmd · # part · @ room · ? keys)" },
+  all: { label: "ALL", placeholder: "Search (> cmd · # part · @ room · ?)" },
   ">": { label: "CMD", placeholder: "Commands…" },
   "#": { label: "PART", placeholder: "Parts, PNs…" },
   "@": { label: "ROOM", placeholder: "Rooms…" },
@@ -73,9 +59,13 @@ function emitSpatialJump(detail: SpatialJumpDetail) {
 
 function fuzzyMatch(haystack: string, needle: string): number {
   const h = haystack.toLowerCase();
-  const q = needle.toLowerCase();
+  const q = needle.toLowerCase().trim();
   if (!q) return 50;
-  if (h.includes(q)) return h.indexOf(q) === 0 ? 100 : 80;
+  if (h === q) return 120;
+  if (h.startsWith(q)) return 105;
+  if (h.includes(q)) return 85;
+  // Short queries (<= 4 chars like "mmp" or "wp") require substring match to avoid false positives.
+  if (q.length <= 4) return 0;
   let hi = 0;
   let qi = 0;
   while (hi < h.length && qi < q.length) {
@@ -89,6 +79,10 @@ export function CommandPalette({
   open,
   onClose,
   packId,
+  items = [],
+  locations = [],
+  onOpenItem,
+  onOpenLocation,
   onMode,
   onRoute,
   onOpsTab,
@@ -97,16 +91,39 @@ export function CommandPalette({
 }: CommandPaletteProps) {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const lastActiveRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
     setQuery("");
   }, [packId]);
 
+  const savedScrollYRef = useRef<number>(0);
+
   useEffect(() => {
-    if (open) {
+    if (open && !wasOpenRef.current) {
+      savedScrollYRef.current = window.scrollY;
+      lastActiveRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setQuery("");
-      setTimeout(() => inputRef.current?.focus(), 20);
+      const timer = window.setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 20);
+      wasOpenRef.current = true;
+      return () => window.clearTimeout(timer);
     }
+    if (!open && wasOpenRef.current) {
+      wasOpenRef.current = false;
+      const target = lastActiveRef.current;
+      const prevY = savedScrollYRef.current;
+      lastActiveRef.current = null;
+      window.requestAnimationFrame(() => {
+        if (target && target.isConnected) {
+          target.focus({ preventScroll: true });
+        }
+        if (Math.abs(window.scrollY - prevY) > 1) {
+          window.scrollTo({ top: prevY, behavior: "instant" as ScrollBehavior });
+        }
+      });
+    }
+    return undefined;
   }, [open]);
 
   const actions = useMemo<PaletteAction[]>(() => {
@@ -117,7 +134,10 @@ export function CommandPalette({
       setTimeout(() => emitSpatialJump(detail), 30);
     };
 
-    const roomActions: PaletteAction[] = BAY_ROOMS.map((r) => ({
+    const packKey = (packId ?? "").toLowerCase();
+    const isEafPack = packKey === "eaf" || packKey.startsWith("eaf-");
+    const activeRooms = PACK_ROOMS_BY_ID[packKey] ?? [];
+    const staticRoomActions: PaletteAction[] = activeRooms.map((r) => ({
       id: `room-${r.id}`,
       scope: "@",
       group: "Room",
@@ -128,30 +148,60 @@ export function CommandPalette({
       run: () => jumpToSpatial({ kind: "zone", targetId: r.id }),
     }));
 
-    const modelEntries = Object.values((embeddedRaw as { models: Record<string, { id: string; label: string; queue: string; groups: string[] }> }).models);
-    const assetActions: PaletteAction[] = modelEntries.map((m) => ({
-      id: `asset-${m.id}`,
+    const seenLocs = new Set<string>(activeRooms.map((r) => r.id));
+    const roomActions: PaletteAction[] = [...staticRoomActions];
+    for (const loc of locations) {
+      if (!loc.id || seenLocs.has(loc.id)) continue;
+      seenLocs.add(loc.id);
+      roomActions.push({
+        id: `loc-${loc.id}`,
+        scope: "@",
+        group: "Room",
+        label: loc.name ? `${loc.id} · ${loc.name}` : loc.id,
+        hint: "Place",
+        keywords: `${loc.id} ${loc.name}`,
+        run: () => {
+          if (onOpenLocation) onOpenLocation(loc.id);
+          else onRoute("place");
+        },
+      });
+    }
+    for (const it of items) {
+      const lid = it.locationId || it.rootBayId;
+      const lname = it.locationName || it.rootBayName;
+      if (!lid || seenLocs.has(lid)) continue;
+      seenLocs.add(lid);
+      roomActions.push({
+        id: `loc-${lid}`,
+        scope: "@",
+        group: "Room",
+        label: lname ? `${lid} · ${lname}` : lid,
+        hint: "Place",
+        keywords: `${lid} ${lname}`,
+        run: () => {
+          if (onOpenLocation) onOpenLocation(lid);
+          else onRoute("place");
+        },
+      });
+    }
+
+    const assetActions: PaletteAction[] = [];
+    const partActions: PaletteAction[] = items.slice(0, 120).map((it) => ({
+      id: `item-${it.id}`,
       scope: "#",
-      group: "Asset",
-      label: `${m.id} — ${m.label}`,
-      hint: m.queue,
-      keywords: `${m.id} ${m.queue}`,
-      run: () => jumpToSpatial({ kind: "model", targetId: m.id, modelId: m.id }),
+      group: "Part",
+      label: `${it.id} · ${it.label}`,
+      hint: it.partNumber || it.nsn || "Register",
+      keywords: `${it.id} ${it.label} ${it.partNumber || ""} ${it.nsn || ""} ${it.systemOrKit || ""}`,
+      run: () => {
+        if (onOpenItem) onOpenItem(it.id);
+        else onRoute("register");
+      },
     }));
 
-    const m31 = (embeddedRaw as { models: Record<string, { id: string; groups: string[] }> }).models["M-31"];
-    const partActions: PaletteAction[] = (m31?.groups || []).map((g) => ({
-      id: `part-${g}`,
-      scope: "#",
-      group: "M-31 Part",
-      label: g,
-      hint: "3D Focus",
-      shortcut: "I",
-      keywords: `M-31 ${g}`,
-      run: () => jumpToSpatial({ kind: "part", targetId: g, modelId: "M-31", partName: g }),
-    }));
-
-    const q5Families = (groupedRaw as { families: Array<{ family_id: string; short_name: string; code: string; instance_count: number }> }).families || [];
+    const q5Families = isEafPack
+      ? ((groupedRaw as { families: Array<{ family_id: string; short_name: string; code: string; instance_count: number }> }).families || [])
+      : [];
     const familyActions: PaletteAction[] = q5Families.map((f) => ({
       id: `fam-${f.family_id}`,
       scope: "#",
@@ -162,7 +212,9 @@ export function CommandPalette({
       run: () => jumpToSpatial({ kind: "family", targetId: f.family_id }),
     }));
 
-    const drillItems = (modelsRaw as { queue2_bay_yard?: { open_drill_visit_items?: string[] } }).queue2_bay_yard?.open_drill_visit_items || [];
+    const drillItems = isEafPack
+      ? ((modelsRaw as { queue2_bay_yard?: { open_drill_visit_items?: string[] } }).queue2_bay_yard?.open_drill_visit_items || [])
+      : [];
     const drillActions: PaletteAction[] = drillItems.map((txt, idx) => ({
       id: `drill-${idx}`,
       scope: "@",
@@ -179,17 +231,19 @@ export function CommandPalette({
       { id: "t-pivot", scope: ">", group: "Readiness Ops", label: "5-Column Pivot Matrix", hint: "Sub-tab", run: () => { onMode("ops"); onOpsTab("pivot"); onRoute("home"); } },
       { id: "t-heat", scope: ">", group: "Readiness Ops", label: "Leaf-Normalized Bay Heat-Map", hint: "Sub-tab", run: () => { onMode("ops"); onOpsTab("heatmap"); onRoute("home"); } },
       { id: "t-hor", scope: ">", group: "Readiness Ops", label: "Readiness Horizon Timeline", hint: "Sub-tab", run: () => { onMode("ops"); onOpsTab("horizon"); onRoute("home"); } },
-      { id: "t-media", scope: ">", group: "Readiness Ops", label: "Corpus media_mappings & Coverage Gaps", hint: "Sub-tab", run: () => { onMode("ops"); onOpsTab("media"); onRoute("home"); } },
-      { id: "wa-triage", scope: ">", group: "Wave A", label: "A1 Unlocated Triage Inbox", hint: "#/triage", shortcut: "G T", run: () => onRoute("triage") },
-      { id: "wa-audit", scope: ">", group: "Wave A", label: "A2 60s FSMAO / CGRI Audit Packet", hint: "#/audit", shortcut: "G A", run: () => onRoute("audit") },
-      { id: "wa-custody", scope: ">", group: "Wave A", label: "A3/A4 Custody & Unreturned Spotlight", hint: "#/custody", shortcut: "G C", run: () => onRoute("custody") },
-      { id: "wa-print", scope: ">", group: "Wave A", label: "A6 Offline SVG QR & Shadow Board", hint: "#/print-studio", run: () => onRoute("print-studio") },
+      { id: "t-media", scope: ">", group: "Readiness Ops", label: "Media Mappings & Coverage Gaps", hint: "Sub-tab", run: () => { onMode("ops"); onOpsTab("media"); onRoute("home"); } },
+      { id: "wa-triage", scope: ">", group: "Workflows", label: "Unlocated Triage Inbox", hint: "#/triage", shortcut: "G T", run: () => onRoute("triage") },
+      { id: "wa-audit", scope: ">", group: "Workflows", label: "FSMAO / CGRI Audit Packet", hint: "#/audit", shortcut: "G A", run: () => onRoute("audit") },
+      { id: "wa-custody", scope: ">", group: "Workflows", label: "Custody & Unreturned Spotlight", hint: "#/custody", shortcut: "G C", run: () => onRoute("custody") },
+      { id: "wa-print", scope: ">", group: "Workflows", label: "Offline SVG QR & Shadow Board", hint: "#/print-studio", run: () => onRoute("print-studio") },
       { id: "r-reg", scope: ">", group: "Routes", label: "Register by System", hint: "#/register", shortcut: "G I", run: () => onRoute("register") },
-      { id: "r-await", scope: ">", group: "Filters", label: "Drill: awaiting_order Shortfalls", hint: "#/register", run: () => { onFilterClass("awaiting_order"); onMode("desk"); onRoute("register"); } },
+      { id: "r-await", scope: ">", group: "Filters", label: "Drill: Awaiting Order Shortfalls", hint: "#/register", run: () => { onFilterClass("awaiting-order"); onMode("desk"); onRoute("register"); } },
       { id: "r-place", scope: ">", group: "Routes", label: "Place / Unlocated Overflow Tray", hint: "#/place", run: () => onRoute("place") },
       { id: "r-plates", scope: ">", group: "Routes", label: "Plates & Raster Inspection", hint: "#/plates", run: () => onRoute("plates") },
       { id: "r-sess", scope: ">", group: "Routes", label: "Count Sessions (Blind LOC-006 / P-485)", hint: "#/sessions", run: () => onRoute("sessions") },
       { id: "r-id", scope: ">", group: "Routes", label: "Identify Part Lookup", hint: "#/identify", run: () => onRoute("identify") },
+      { id: "r-mmp", scope: ">", group: "Workflows", label: "MMP — Master Maintenance Plan", hint: "#/mmp", shortcut: "G P", keywords: "mmp master maintenance plan kanban calendar tasks", run: () => onRoute("mmp") },
+      { id: "r-wp", scope: ">", group: "Workflows", label: "Work Pkgs — Work Packages", hint: "#/wp", shortcut: "G W", keywords: "wp work pkgs work packages assemblies", run: () => onRoute("wp") },
       { id: "r-io", scope: ">", group: "I/O Round-Trip", label: "Smart Paste, Grid, Print Sheet & Exports", hint: "#/io", shortcut: "G O", run: () => onRoute("io") },
       { id: "p-open", scope: ">", group: "Packs", label: "Open Packs & Storage Drawer", hint: "PacksPanel", run: () => onTogglePacks() },
     ];
@@ -208,7 +262,7 @@ export function CommandPalette({
     ];
 
     return [...roomActions, ...drillActions, ...familyActions, ...assetActions, ...partActions, ...cmdActions, ...helpActions];
-  }, [onMode, onRoute, onOpsTab, onFilterClass, onTogglePacks]);
+  }, [packId, items, locations, onOpenItem, onOpenLocation, onMode, onRoute, onOpsTab, onFilterClass, onTogglePacks]);
 
   const rawTrimmed = query.trim();
   const firstChar = rawTrimmed[0];
@@ -235,31 +289,6 @@ export function CommandPalette({
   return (
     <div className="gc4-modal-backdrop" role="dialog" aria-modal="true" aria-label="Spatial Omni-Finder" data-testid="spatial-omni-finder" onClick={onClose}>
       <div className="gc4-palette" onClick={(e) => e.stopPropagation()}>
-        <div className="gc4-palette-scopes" role="group" aria-label="Omni-Finder scope prefixes">
-          {([
-            ["", "All"],
-            [">", "> Commands"],
-            ["#", "# Parts/PNs"],
-            ["@", "@ Rooms"],
-            ["?", "? Help"],
-          ] as const).map(([prefix, label]) => {
-            const isCurrent = (activeScope ?? "") === prefix;
-            return (
-              <button
-                key={prefix || "all"}
-                type="button"
-                className={`gc4-scope-btn${isCurrent ? " active" : ""}`}
-                data-testid={`omni-scope-${prefix ? prefix.charCodeAt(0) : "all"}`}
-                onClick={() => {
-                  setQuery(prefix);
-                  inputRef.current?.focus();
-                }}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </div>
         <div className="gc4-palette-head">
           <span className="gc4-scope-badge" data-testid="omni-active-scope">{meta.label}</span>
           <input
@@ -278,6 +307,31 @@ export function CommandPalette({
             }}
           />
           <button type="button" className="amv-mini-btn" onClick={onClose}>Esc</button>
+        </div>
+        <div className="gc4-palette-scopes" role="group" aria-label="Omni-Finder scope prefixes">
+          {([
+            ["", "All"],
+            [">", "> Commands"],
+            ["#", "# Parts/PNs"],
+            ["@", "@ Rooms"],
+            ["?", "? Help"],
+          ] as const).map(([prefix, label]) => {
+            const isCurrent = (activeScope ?? "") === prefix;
+            return (
+              <button
+                key={prefix || "all"}
+                type="button"
+                className={`gc4-scope-btn${isCurrent ? " active" : ""}`}
+                data-testid={`omni-scope-${prefix ? prefix.charCodeAt(0) : "all"}`}
+                onClick={() => {
+                  setQuery(prefix);
+                  inputRef.current?.focus({ preventScroll: true });
+                }}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
         <div className="gc4-palette-list" data-testid="omni-finder-results">
           {filtered.map((a) => (

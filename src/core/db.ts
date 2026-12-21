@@ -1,11 +1,4 @@
-/** Database adapter over sqlite-wasm (sql.js inline build). The records pack
- * carries the tracker's own SQLite database; this adapter opens
- * it in memory, serves row queries to the surfaces, accepts the
- * act layer's writes, and exports the database bytes for the
- * records-pack export. Declared dependency: sql.js inline bundle
- * (`sql-wasm-inline.js`), so no external `.wasm` file or `fetch(`
- * loader glue is emitted into offline artifacts. Degradation: none;
- * without the database the app does not run, and it says so. */
+/* Database adapter over sqlite-wasm (sql.js inline build). The records pack */
 import type { Database } from "sql.js";
 import initSqlJs from "sql.js/dist/sql-wasm-inline.js";
 

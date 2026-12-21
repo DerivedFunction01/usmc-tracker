@@ -121,28 +121,42 @@ export function useTriageInbox(): TriageInboxPort {
       locMap[String(l.id)] = String(l.name ?? l.id);
     }
 
-    const siblingRows = db.query(
-      "SELECT system_or_kit, location_id, COUNT(*) AS n " +
-        "FROM items WHERE location_id IS NOT NULL AND system_or_kit IS NOT NULL " +
-        "GROUP BY system_or_kit, location_id ORDER BY system_or_kit, n DESC"
-    );
+    const itemCols = new Set<string>();
+    const infoRows = db.query("PRAGMA table_info(items)");
+    for (const r of infoRows) {
+      if (r.name) itemCols.add(String(r.name));
+    }
+    const hasSys = itemCols.has("system_or_kit");
+    const hasPn = itemCols.has("part_number");
+    const hasNsn = itemCols.has("nsn");
+
     const siblingMap = new Map<string, string[]>();
-    for (const r of siblingRows) {
-      const sys = String(r.system_or_kit ?? "");
-      const lid = String(r.location_id ?? "");
-      if (!sys || !lid) continue;
-      const list = siblingMap.get(sys) ?? [];
-      if (!list.includes(lid) && list.length < 3) {
-        list.push(lid);
-        siblingMap.set(sys, list);
+    if (hasSys) {
+      const siblingRows = db.query(
+        "SELECT system_or_kit, location_id, COUNT(*) AS n " +
+          "FROM items WHERE location_id IS NOT NULL AND system_or_kit IS NOT NULL " +
+          "GROUP BY system_or_kit, location_id ORDER BY system_or_kit, n DESC"
+      );
+      for (const r of siblingRows) {
+        const sys = String(r.system_or_kit ?? "");
+        const lid = String(r.location_id ?? "");
+        if (!sys || !lid) continue;
+        const list = siblingMap.get(sys) ?? [];
+        if (!list.includes(lid) && list.length < 3) {
+          list.push(lid);
+          siblingMap.set(sys, list);
+        }
       }
     }
 
     const fallbackLocs = locs.slice(0, 2).map((l) => String(l.id));
+    const pnExpr = hasPn ? "part_number" : "NULL AS part_number";
+    const nsnExpr = hasNsn ? "nsn" : "NULL AS nsn";
+    const sysExpr = hasSys ? "system_or_kit" : "NULL AS system_or_kit";
     const rows = db.query(
-      "SELECT id, COALESCE(canonical_name, name_as_written, id) AS nomenclature, " +
-        "part_number, nsn, system_or_kit " +
-        "FROM items WHERE location_id IS NULL ORDER BY id"
+      `SELECT id, COALESCE(canonical_name, name_as_written, id) AS nomenclature, ` +
+        `${pnExpr}, ${nsnExpr}, ${sysExpr} ` +
+        `FROM items WHERE location_id IS NULL ORDER BY id`
     );
 
     const parsed: Omit<TriageQueueItem, "decision">[] = rows.map((r) => {
@@ -336,40 +350,64 @@ export function useFsmaoPacket(): FsmaoPacketPort {
     const totalItems = Number(totalRow?.n ?? 0);
     const unlocatedTotal = countNoLocationTray(db);
 
-    const sfRows = db.query(
-      "SELECT COALESCE(class, 'unspecified') AS cls, COUNT(*) AS n " +
-        "FROM shortfalls GROUP BY cls ORDER BY n DESC"
+    const tables = new Set<string>(
+      db.query("SELECT name FROM sqlite_master WHERE type = 'table'").map((r) => String(r.name ?? ""))
     );
-    const shortfallsByClass = sfRows.map((r) => ({
-      className: String(r.cls),
-      computed: Number(r.n ?? 0),
-      imported: Number(r.n ?? 0),
-    }));
+    const colsOf = (tableName: string): Set<string> => {
+      if (!tables.has(tableName)) return new Set<string>();
+      const set = new Set<string>();
+      for (const r of db.query(`PRAGMA table_info(${tableName})`)) {
+        if (r.name) set.add(String(r.name));
+      }
+      return set;
+    };
+
+    const itemCols = colsOf("items");
+    const sfCols = colsOf("shortfalls");
+    const sfCol = sfCols.has("shortfall_class")
+      ? "shortfall_class"
+      : sfCols.has("class")
+        ? "class"
+        : null;
+    const sfRows = tables.has("shortfalls")
+      ? sfCol
+        ? db.query(
+            `SELECT COALESCE(${sfCol}, 'unspecified') AS cls, COUNT(*) AS n ` +
+              `FROM shortfalls GROUP BY cls ORDER BY n DESC`
+          )
+        : db.query("SELECT 'unspecified' AS cls, COUNT(*) AS n FROM shortfalls")
+      : [];
+    const shortfallsByClass = sfRows
+      .filter((r) => Number(r.n ?? 0) > 0)
+      .map((r) => ({
+        className: String(r.cls),
+        computed: Number(r.n ?? 0),
+        imported: Number(r.n ?? 0),
+      }));
     const shortfallCount = shortfallsByClass.reduce((acc, s) => acc + s.computed, 0);
 
-    const missingNsn = Number(
-      db.queryOne("SELECT COUNT(*) AS n FROM items WHERE nsn IS NULL OR TRIM(nsn) = ''")?.n ?? 0
-    );
-    const missingPn = Number(
-      db.queryOne("SELECT COUNT(*) AS n FROM items WHERE part_number IS NULL OR TRIM(part_number) = ''")?.n ?? 0
-    );
-    const platesTotal = Number(db.queryOne("SELECT COUNT(*) AS n FROM plates")?.n ?? 0);
-    let anchoredPlates: number;
-    try {
-      anchoredPlates = Number(
-        db.queryOne("SELECT COUNT(DISTINCT plate_id) AS n FROM plate_callouts")?.n ?? 0
-      );
-    } catch {
-      anchoredPlates = 0;
-    }
+    const missingNsn = itemCols.has("nsn")
+      ? Number(db.queryOne("SELECT COUNT(*) AS n FROM items WHERE nsn IS NULL OR TRIM(nsn) = ''")?.n ?? 0)
+      : totalItems;
+    const missingPn = itemCols.has("part_number")
+      ? Number(db.queryOne("SELECT COUNT(*) AS n FROM items WHERE part_number IS NULL OR TRIM(part_number) = ''")?.n ?? 0)
+      : totalItems;
+    const platesTotal = tables.has("plates")
+      ? Number(db.queryOne("SELECT COUNT(*) AS n FROM plates")?.n ?? 0)
+      : 0;
+    const anchoredPlates = tables.has("plate_callouts")
+      ? Number(db.queryOne("SELECT COUNT(DISTINCT plate_id) AS n FROM plate_callouts")?.n ?? 0)
+      : 0;
 
     const dbDamaged: Array<{ itemId: string; nomenclature: string; conditionNote: string | null }> = [];
-    try {
+    const clCols = colsOf("count_lines");
+    if (tables.has("count_lines") && clCols.has("condition_code")) {
+      const noteExpr = clCols.has("condition_note") ? "cl.condition_note" : "NULL AS condition_note";
       const dmgRows = db.query(
-        "SELECT cl.item_id, COALESCE(i.canonical_name, i.name_as_written, cl.item_id) AS nm, cl.condition_note " +
-          "FROM count_lines cl LEFT JOIN items i ON i.id = cl.item_id " +
-          "WHERE UPPER(COALESCE(cl.condition_code, '')) = 'DAMAGED' " +
-          "ORDER BY cl.item_id LIMIT 50"
+        `SELECT cl.item_id, COALESCE(i.canonical_name, i.name_as_written, cl.item_id) AS nm, ${noteExpr} ` +
+          `FROM count_lines cl LEFT JOIN items i ON i.id = cl.item_id ` +
+          `WHERE UPPER(COALESCE(cl.condition_code, '')) = 'DAMAGED' ` +
+          `ORDER BY cl.item_id LIMIT 50`
       );
       for (const r of dmgRows) {
         dbDamaged.push({
@@ -378,18 +416,13 @@ export function useFsmaoPacket(): FsmaoPacketPort {
           conditionNote: r.condition_note ? String(r.condition_note) : null,
         });
       }
-    } catch {
-      // Older pack without condition columns
     }
 
-    let closedSessionsCount: number;
-    try {
-      closedSessionsCount = Number(
-        db.queryOne("SELECT COUNT(*) AS n FROM count_sessions WHERE state = 'closed'")?.n ?? 0
-      );
-    } catch {
-      closedSessionsCount = 0;
-    }
+    const csCols = colsOf("count_sessions");
+    const closedSessionsCount =
+      tables.has("count_sessions") && csCols.has("state")
+        ? Number(db.queryOne("SELECT COUNT(*) AS n FROM count_sessions WHERE state = 'closed'")?.n ?? 0)
+        : 0;
 
     const seen = new Set<string>();
     const combinedDamaged = [...dbDamaged, ...extraDamaged].filter((d) => {

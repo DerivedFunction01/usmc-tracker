@@ -1,14 +1,4 @@
-/** Optional lazy PDF.js renderer adapter (hosted-web build only).
- *
- * Strictly gated behind __BUILD_TARGET__ === "hosted-web" so offline-file
- * builds (tracker-app.raw.html) carry ZERO pdfjs-dist / WASM worker bytes
- * and ZERO runtime fetch() calls.
- *
- * In offline-file mode, MediaViewer falls back seamlessly to the pack's
- * normalized [0,1] selectable text-layer JSON overlay on top of the
- * pre-rendered page sheet so text selection, copy, and in-page search
- * remain 100% functional without network or WASM bloat.
- */
+/* Optional lazy PDF.js renderer adapter (hosted-web build only). */
 import type { MediaTextSpan, PdfEngineAdapter } from "./MediaViewer";
 
 interface PdfJsViewport {

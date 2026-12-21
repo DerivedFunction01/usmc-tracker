@@ -118,8 +118,8 @@ export function PrintStudioView({ onNavigate }: Props) {
           <table className="wa-table wa-shadow-table">
             <thead>
               <tr>
-                <th style={{ width: 44 }}>Chk</th>
-                <th style={{ width: 58 }}>QR</th>
+                <th className="gc4-col-chk">Chk</th>
+                <th className="gc4-col-qr">QR</th>
                 <th>ID</th>
                 <th>Nomenclature</th>
                 <th>PN / NSN</th>
@@ -146,7 +146,7 @@ export function PrintStudioView({ onNavigate }: Props) {
               ))}
             </tbody>
           </table>
-          <p className="wa-sub" style={{ marginTop: 8 }}>
+          <p className="wa-sub gc4-mt-8">
             — = qty omitted in source
           </p>
 

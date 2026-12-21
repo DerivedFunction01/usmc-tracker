@@ -384,7 +384,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
             <button type="button" className="amv-mini-btn" data-testid="io-download-json-btn" onClick={handleDownloadJson}>
               <Download size={12} aria-hidden="true" /> Backup eaf-delta-v1 .json
             </button>
-            <button type="button" className="bi-nav-btn active" data-testid="io-download-xlsx-btn" onClick={handleDownloadXlsx} title="Export Seed C+A multi-tab OOXML .xlsx (Summary, Inventory, Staging_Diff, Lists, veryHidden _META)">
+            <button type="button" className="ui-btn ui-btn-primary" data-testid="io-download-xlsx-btn" onClick={handleDownloadXlsx} title="Export Seed C+A multi-tab OOXML .xlsx (Summary, Inventory, Staging_Diff, Lists, veryHidden _META)">
               <Download size={12} aria-hidden="true" /> Export .xlsx
             </button>
             <button type="button" className="amv-mini-btn" data-testid="io-download-xlsx-field-btn" onClick={handleDownloadFieldCountXlsx} title="Export Seed B Print-First B&W Field Count Sheet .xlsx ([ ] 0 box, repeating headers)">

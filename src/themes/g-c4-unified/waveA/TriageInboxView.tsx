@@ -181,12 +181,12 @@ export function TriageInboxView({ onNavigate }: Props) {
           <div className="wa-list-meta gc2-mono">
             Queue ({visible.length} rows) · Keys: j/k move · b assign · u unverified · d damaged · x dup · s skip · z undo
           </div>
-          <ul className="wa-queue-list">
+          <div role="list" className="wa-queue-list">
             {visible.slice(Math.max(0, clampedCursor - 3), Math.max(0, clampedCursor - 3) + 18).map((item) => {
               const isActive = current?.itemId === item.itemId;
               const realIdx = visible.indexOf(item);
               return (
-                <li key={item.itemId}>
+                <div role="listitem" key={item.itemId}>
                   <button
                     type="button"
                     className={`wa-queue-row ${isActive ? "active" : ""}`}
@@ -200,10 +200,10 @@ export function TriageInboxView({ onNavigate }: Props) {
                       {item.decision ? STATUS_LABEL[item.decision.status] : "Pending"}
                     </span>
                   </button>
-                </li>
+                </div>
               );
             })}
-          </ul>
+          </div>
         </section>
 
         <aside className="gc2-card wa-context-rail" aria-label="Selected unlocated item details">

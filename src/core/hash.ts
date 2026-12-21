@@ -1,8 +1,4 @@
-/** SHA-256 over bytes, via SubtleCrypto. A file:// page is a
- * secure context in Edge, Chrome, and Firefox, so subtle is
- * available on the download-and-open route. Where it is absent
- * the app refuses pack import rather than skipping verification:
- * an unverified pack is not imported. */
+/* SHA-256 over bytes, via SubtleCrypto. A file:// page is a */
 
 export function subtleAvailable(): boolean {
   return typeof crypto !== "undefined" && !!crypto.subtle;

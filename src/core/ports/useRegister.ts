@@ -127,6 +127,8 @@ export function useRegister(
       });
     } else if (selectedSystem) {
       items = listItemsBySystem(db, selectedSystem.v);
+    } else {
+      items = listAllItems(db);
     }
 
     const systems = listSystems(db).sort((a, b) =>

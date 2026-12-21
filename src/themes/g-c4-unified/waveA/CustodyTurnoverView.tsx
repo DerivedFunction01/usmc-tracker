@@ -345,11 +345,11 @@ export function CustodyTurnoverView() {
               <EmptyStrip message={unreturnedOnly ? "No active tool loaners on this pack." : "No custody events recorded on this pack."} />
             ) : (
               <>
-                <ul className="wa-event-list" aria-label="Active loaners event log">
+                <div role="list" className="wa-event-list" aria-label="Active loaners event log">
                   {loanerPager.pageItems.map((loan) => {
                     const u = urgencyMeta(loan.urgencyBand);
                     return (
-                      <li key={loan.eventId} className="wa-loaner-row">
+                      <div role="listitem" key={loan.eventId} className="wa-loaner-row">
                         <div className="wa-loaner-row-main">
                           <FodRadialRing elapsedMinutes={loan.elapsedMinutes} urgency={loan.urgencyBand} />
                           <div className="wa-loaner-row-copy">
@@ -380,10 +380,10 @@ export function CustodyTurnoverView() {
                             <Icon as={AlertTriangle} size={12} /> Flag
                           </Button>
                         </div>
-                      </li>
+                      </div>
                     );
                   })}
-                </ul>
+                </div>
                 <PaginationBar
                   page={loanerPager.page}
                   totalPages={loanerPager.totalPages}

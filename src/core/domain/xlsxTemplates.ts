@@ -50,7 +50,7 @@ export function safeXmlText(value: string, formulaGuard = true): string {
 }
 
 export function sanitizeSheetName(name: string): string {
-  const cleaned = name.replace(/[\\/*?:[\]]/g, " ").trim();
+  const cleaned = name.replace(/[\\*?:/[\]]/g, " ").trim();
   return (cleaned || "Export").slice(0, 31);
 }
 
@@ -131,40 +131,7 @@ export function buildCustomPropsXml(meta: XlsxMeta): string {
   );
 }
 
-/**
- * Cell style indices (cellXfs):
- * 0  = default hairline data cell (Calibri 9.5, #0F172A)
- * 1  = primary navy header (Calibri 9.5 bold white on #0F172A)
- * 2  = mono text (@) wrap (Consolas 9, #0F172A)
- * 3  = mono integer (#,##0, right)
- * 4  = secondary slate banner (#1E3A5F, white bold 11pt)
- * 5  = primary navy title banner (#0F172A, white bold 13pt)
- * 6  = soft panel / KPI label (#F1F5F9, #334155 bold 8.5pt)
- * 7  = KPI value mono (#F8FAFC, Consolas 14pt bold #0F172A)
- * 8  = KPI value percent (0.0%, Consolas 14pt bold #0F172A)
- * 9  = editable yellow input tint (#FFFBEB, #0F172A)
- * 10 = zebra text (Calibri 9.5 on #F8FAFC)
- * 11 = mono variance (+#,##0;-#,##0;0, right)
- * 12 = mono date (YYYY-MM-DD, @, center)
- * 13 = percent data (0.0%, right)
- * 14 = B&W print header (bold #000000 on #E5E7EB, thick bottom border)
- * 15 = B&W print write-in cell (white, thin black border, center, 10pt)
- * 16 = B&W print text cell (white, thin black border, wrap, 9.5pt)
- * 17 = B&W print title (bold #000000 13pt, no fill)
- * 18 = slate sub-header (#334155, white bold 9.5pt)
- * 19 = KPI unit label / muted note (#F8FAFC, #475569 8.5pt)
- *
- * Differential formats (dxfId for <cfRule>):
- * 0 = FMC / GREEN / APPLY (#D1E7DD / #0F5132)
- * 1 = NMCM / RED / REJECT / OVERDUE / DUP (#F8D7DA / #842029)
- * 2 = MISSING / AMBER / REVIEW / DUE_SOON (#FFF3CD / #664D03)
- * 3 = HOLD (#E2E3E5 / #383D41)
- * 4 = SKIP (#CFE2FF / #084298)
- * 5 = BLANK_UNCNT (#FEF9C3 / #854D0E)
- * 6 = VARIANCE < 0 (#FEE2E2 / #991B1B)
- * 7 = VARIANCE = 0 (#DCFCE7 / #166534)
- * 8 = VARIANCE > 0 (#DBEAFE / #1E40AF)
- */
+/* Cell style indices (cellXfs): 0..27 map default/header/mono/KPI/status/print styles. */
 export const STYLES_XML =
   `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
   `<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">` +
@@ -240,7 +207,7 @@ export function buildListsSheetXml(meta: XlsxMeta, zones: string[], categories: 
   const statuses = ["FMC", "NMCM", "MISSING", "HOLD", "SKIP", "GREEN", "AMBER", "RED"];
   const confidences = ["HIGH", "MED", "LOW", "MANUAL"];
   const actions = ["APPLY", "REVIEW", "REJECT"];
-  const safeZones = zones.length > 0 ? zones : ["Tool Room", "CPTL Trio", "M-31 #1", "YARD-06", "Bay A"];
+  const safeZones = zones.length > 0 ? zones : ["Tool Room", "CPTL Trio", "Bay 1", "YARD-06", "Bay A"];
   const safeCats = categories.length > 0 ? categories : ["Tools", "Gauges", "Hardware", "Matting", "Safety"];
   const params: Array<[string, string | number]> = [
     ["unit_label", meta.unit_label ?? "GENERIC UNIT / MOS-AGNOSTIC"],

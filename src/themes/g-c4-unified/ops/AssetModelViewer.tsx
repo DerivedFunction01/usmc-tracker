@@ -3,7 +3,7 @@
  * bidirectional hover-to-highlight BOM <-> 3D geometry sync, and non-destructive Shift+X slice. */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Box, Eye, Focus, Layers, RotateCcw, Compass, ScanEye, Scissors } from "lucide-react";
-import embeddedRaw from "../../../../packs/eaf/assets/packs/embedded-meshes-v2.1.json";
+const EMPTY_EMBEDDED_PACK: EmbeddedMeshPack = { version: "2.1", model_count: 0, par12_obj_count: 0, models: {} } as unknown as EmbeddedMeshPack;
 import { CadOutliner } from "./CadOutliner";
 import { ViewCube } from "./ViewCube";
 import { HelpPopover, Kbd } from "../HelpPopover";
@@ -17,7 +17,7 @@ import {
 
 export type { EmbeddedMesh };
 
-const MESH_PACK = embeddedRaw as unknown as EmbeddedMeshPack;
+const MESH_PACK = EMPTY_EMBEDDED_PACK;
 export const EMBEDDED_MODEL_LIST: EmbeddedMesh[] = Object.values(MESH_PACK.models);
 export const EMBEDDED_MODEL_COUNT: number = MESH_PACK.model_count;
 
@@ -36,7 +36,11 @@ export function AssetModelViewer({
   const [hydratedModels, setHydratedModels] = useState<Record<string, EmbeddedMesh>>({});
   const allModelsMap = useMemo(() => ({ ...MESH_PACK.models, ...hydratedModels }), [hydratedModels]);
   const allModelList = useMemo(() => Object.values(allModelsMap), [allModelsMap]);
-  const mesh: EmbeddedMesh = allModelsMap[selectedModelId] || MESH_PACK.models["M-31"];
+  const mesh: EmbeddedMesh = allModelsMap[selectedModelId] || allModelList[0] || {
+    id: "PRIMARY", label: "No Model Loaded", queue: "", basis: "nominal",
+    dimensional_claim: false, vert_count: 0, face_count: 0, group_count: 0,
+    groups: [], center: [0, 0, 0], span: 1, bbox: [0, 0, 0, 0, 0, 0], v: [], f: [],
+  };
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const draggingRef = useRef<{ active: boolean; x: number; y: number }>({ active: false, x: 0, y: 0 });
@@ -63,7 +67,7 @@ export function AssetModelViewer({
   const [hiddenGroups, setHiddenGroups] = useState<Record<number, boolean>>({});
   const [m31Config, setM31Config] = useState<"MOBILE" | "STATIONARY">("MOBILE");
   const [domTheme, setDomTheme] = useState<string>(() => readDomTheme(polarity));
-  const [packStatus, setPackStatus] = useState<string>(`embedded demo (${EMBEDDED_MODEL_COUNT} OBJs)`);
+  const [packStatus, setPackStatus] = useState<string>(EMBEDDED_MODEL_COUNT > 0 ? `embedded (${EMBEDDED_MODEL_COUNT} OBJs)` : "No models embedded");
   const packInputRef = useRef<HTMLInputElement | null>(null);
 
   const handleLoadSpatialZip = async (file: File | null) => {
@@ -218,7 +222,7 @@ export function AssetModelViewer({
     for (let i = 0; i < f.length; i++) {
       const face = f[i], gid = face[0];
       if (hiddenGroups[gid]) continue;
-      if (mesh.id === "M-31" && isMobileHiddenGroup(groups[gid] || "", m31Config)) continue;
+      if (isMobileHiddenGroup(groups[gid] || "", m31Config)) continue;
       const ev = explodeVecs[gid] || [0, 0, 0];
       const ex = ev[0] * explodeScale, ey = ev[1] * explodeScale, ez = ev[2] * explodeScale;
       const pts: Array<[number, number]> = [], pzArr: number[] = [];
@@ -320,12 +324,12 @@ export function AssetModelViewer({
         <div>
           <div className="amv-title-row">
             <h3><Box size={15} aria-hidden="true" /> Asset Viewer <HelpPopover label="Asset Viewer shortcuts" testId="help-asset-viewer"><Kbd>1–5</Kbd> views &middot; <Kbd>I</Kbd> isolate &middot; <Kbd>Shift+X</Kbd> slice &middot; <Kbd>F</Kbd> frame &middot; <Kbd>Esc</Kbd> restore. Zero-CDN Canvas2D + local .zip hydrator.</HelpPopover></h3>
-            <span className="cad-status-inline" data-testid="viewer-pack-status"><span className="cad-dot ok" aria-hidden="true" />{packStatus}</span>
+            <span className="cad-status-inline" data-testid="viewer-pack-status"><span className={`cad-dot ${allModelList.length > 0 ? "ok" : "muted"}`} aria-hidden="true" />{packStatus}</span>
             <input ref={packInputRef} type="file" accept=".zip" hidden data-testid="spatial-zip-input" onChange={(e) => { void handleLoadSpatialZip(e.target.files?.[0] || null); e.currentTarget.value = ""; }} />
             <button type="button" className="amv-mini-btn" data-testid="load-spatial-zip-btn" title="Load local asset .zip" onClick={() => packInputRef.current?.click()}>Load Asset .zip</button>
           </div>
           <div className="amv-sub">
-            Canvas2D &middot; PAR-12: {MESH_PACK.par12_obj_count}
+            Canvas2D &middot; {allModelList.length > 0 ? `PAR-12: ${MESH_PACK.par12_obj_count ?? 0}` : "No models embedded"}
           </div>
         </div>
         <div className="amv-controls-top">
@@ -392,8 +396,8 @@ export function AssetModelViewer({
             <button type="button" className="amv-mini-btn" title="Reset framing (hotkey F frames selected)" onClick={resetAll}><RotateCcw size={12} aria-hidden="true" /> Reset</button>
           </>
         )}
-        {mesh.id === "M-31" && (
-          <div className="amv-seg" role="group" aria-label="M-31 configuration">
+        {mesh.id !== "PRIMARY" && (
+          <div className="amv-seg" role="group" aria-label="Asset configuration">
             <button type="button" className={`amv-mini-btn${m31Config === "MOBILE" ? " active" : ""}`} data-testid="viewer-m31-mobile" onClick={() => setM31Config("MOBILE")}>MOBILE</button>
             <button type="button" className={`amv-mini-btn${m31Config === "STATIONARY" ? " active" : ""}`} data-testid="viewer-m31-stationary" onClick={() => setM31Config("STATIONARY")}>STATIONARY</button>
           </div>
@@ -485,7 +489,7 @@ export function AssetModelViewer({
         <div><dt>Queue</dt><dd>{mesh.queue}</dd></div>
         <div><dt>Topology</dt><dd>{mesh.vert_count.toLocaleString()}v / {mesh.face_count.toLocaleString()}f / {mesh.group_count}g</dd></div>
         <div><dt>Models</dt><dd>{allModelList.length} loaded</dd></div>
-        <div><dt>State / PAR-12</dt><dd>{isolated ? "ISO" : sliceOn ? `SLICE ${slicePct}%` : `${explodePct}%`} &middot; {MESH_PACK.par12_obj_count} OBJs</dd></div>
+        <div><dt>State / PAR-12</dt><dd>{isolated ? "ISO" : sliceOn ? `SLICE ${slicePct}%` : `${explodePct}%`} &middot; {allModelList.length > 0 ? `${MESH_PACK.par12_obj_count ?? 0} OBJs` : "No models"}</dd></div>
       </dl>
     </section>
   );

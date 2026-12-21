@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "contract_version": "1.0.0",
+  "target_checkpoint": "checkpoint-016+",
+  "benchmarks": [
+    "Microsoft Fluent 2 (Office/Windows 11)",
+    "Linear (Dark/Light Hairline Craft)",
+    "Figma / CAD Property Inspectors",
+    "Google Material 3 / Chrome Desktop",
+    "Enterprise WMS / MRO High-Density Grids"
+  ],
+  "ceilings": {
+    "border_box_nesting_depth_max": 3,
+    "tablist_bordered_buttons_max": 0,
+    "stacked_bordered_button_clusters_max": 2,
+    "bordered_button_cluster_threshold": 4,
+    "visible_pills_chips_per_viewport_max": 12,
+    "visible_status_badges_per_card_max": 1,
+    "inline_style_attr_per_tsx_file_max": 2,
+    "inline_style_attr_repo_total_max": 10,
+    "hardcoded_hex_outside_tokens_max": 0,
+    "hardcoded_rgb_outside_tokens_max": 0,
+    "important_overrides_outside_media_max": 0,
+    "raw_ul_in_operational_views_max": 0,
+    "bi_nav_btn_action_reuse_max": 0,
+    "desktop_header_height_px_max": 64,
+    "storage_status_line_height_px_max": 36,
+    "storage_status_max_chars": 36,
+    "min_font_size_px": 10,
+    "inspector_body_font_px_range": [11, 14],
+    "heading_to_body_size_ratio_min": 1.15,
+    "badge_label_max_chars": 16,
+    "ui_border_contrast_min_wcag_1411": 3.0,
+    "body_text_contrast_min_wcag_aa": 4.5,
+    "mobile_390_horizontal_overflow_px_max": 0
+  },
+  "token_files": [
+    "src/themes/g-c4-unified/tokens.css"
+  ],
+  "forbidden_static_badge_labels": [
+    "Clean",
+    "LIVE",
+    "SYNCED",
+    "VERIFIED"
+  ],
+  "forbidden_dom_enums": [
+    "TOOL_CUST",
+    "MECH_LEAD",
+    "SUPPLY_CLK",
+    "PLTSGT",
+    "EAF_OPS_LEAD",
+    "TURN_IN",
+    "PART_SHORT",
+    "CAL_EXPIRED",
+    "CAL_EXPIRING",
+    "HOLD_PARTS",
+    "DONE_VERIFIED",
+    "IN_STOCK",
+    "MANUAL_REVIEW",
+    "EXCLUDED_PHOTO_18",
+    "EXCLUDED_PHOTO_33",
+    "EXCLUDED_PHOTO_36"
+  ],
+  "forbidden_dom_snake_case": [
+    "qty_on_hand",
+    "qty_required",
+    "qty_on_hand_raw",
+    "qty_required_raw",
+    "media_mappings",
+    "photo_stand_in",
+    "awaiting_order",
+    "adjacent_to",
+    "analogue_proxy",
+    "arresting_gear",
+    "contained_in",
+    "bay_yard_context_iter",
+    "bay_yard_scene_contract_iter",
+    "bottom_delta_px",
+    "dcp_f83_iter",
+    "military_nsn_verified",
+    "nsn_proxy_verified",
+    "commercial_proxy",
+    "shortfall_class"
+  ],
+  "forbidden_internal_jargon": [
+    "IndexedDB",
+    "session-memory",
+    "file:// fallback",
+    "composite working state"
+  ],
+  "required_token_prefixes": [
+    "--bi-",
+    "--gc4-"
+  ],
+  "binary_vlm_publish_bar": [
+    "Are primary/secondary sub-tabs rendered as hairline underline tabs or true segmented controls (zero pill-button clouds)?",
+    "Is border nesting kept to <= 3 visible layers with elevation/tonal steps replacing card-inside-card boxes?",
+    "Does every colored status badge match the adjacent numeric KPI value (never green 'Clean' beside non-zero shortfalls)?",
+    "Are all role codes, reason codes, and field labels human-readable prose (zero SCREAMING_CASE / snake_case leaks)?",
+    "Is operational chrome utilitarian and compact (single-line status, zero multi-sentence explainer dumps)?",
+    "Would a Microsoft Fluent 2 / Google Chrome / Linear design reviewer ship this screen unchanged?"
+  ]
+}

@@ -22,7 +22,7 @@
     "sqlite_mutated": false
   },
   "m31_hero": {
-    "model_id": "M-31",
+    "model_id": "PRIMARY-ASSET",
     "iteration": "iter-25",
     "verdict": "PASS",
     "critic_summary": "0 P0 \u00b7 0 P1 \u00b7 P2-1..P2-3 closed \u00b7 P2-4 preserved as explicitly unverified",
@@ -108,7 +108,7 @@
     "arff_discrepancy": {
       "before": "4.04x",
       "after": "1.74x",
-      "comparison": "11.2 m CPTL+Tool vs 6.4328 m M-31 towbar-up"
+      "comparison": "11.2 m CPTL+Tool vs 6.4328 m primary asset towbar-up"
     },
     "layout_assertions": [
       {

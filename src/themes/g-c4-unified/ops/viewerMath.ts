@@ -60,52 +60,37 @@ export function prefersReducedMotion(): boolean {
   return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 }
 
+function readVmToken(name: string): string {
+  if (typeof document !== "undefined" && typeof getComputedStyle === "function") {
+    const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    if (val) return val;
+  }
+  return `var(${name})`;
+}
+
 export function getThemePalette(theme: string) {
-  if (theme === "nvg") {
-    return {
-      bg: "#090202",
-      grid: "#2c0b0b",
-      stroke: "#ff7a70",
-      text: "#ffb3ad",
-      subtext: "#e58a84",
-      fills: ["#471111", "#5c1717", "#3b0e0e", "#6b1c1c", "#4e1414", "#551515"],
-      wire: "#ff8c82",
-      highlight: "#ff4d42",
-      highlightStroke: "#ffd1cc",
-    };
-  }
-  if (theme === "dark") {
-    return {
-      bg: "#0f172a",
-      grid: "#1e293b",
-      stroke: "#93c5fd",
-      text: "#f1f5f9",
-      subtext: "#94a3b8",
-      fills: ["#334155", "#3b82f6", "#475569", "#0f766e", "#64748b", "#4f46e5"],
-      wire: "#bfdbfe",
-      highlight: "#38bdf8",
-      highlightStroke: "#f8fafc",
-    };
-  }
+  const mode = theme === "nvg" ? "nvg" : theme === "dark" ? "dark" : "light";
+  const prefix = `--gc4-vm-${mode}`;
   return {
-    bg: "#f8fafc",
-    grid: "#e2e8f0",
-    stroke: "#1e293b",
-    text: "#0f172a",
-    subtext: "#475569",
-    fills: ["#94a3b8", "#60a5fa", "#cbd5e1", "#5eead4", "#a3b18a", "#93c5fd"],
-    wire: "#1e293b",
-    highlight: "#f59e0b",
-    highlightStroke: "#78350f",
+    bg: readVmToken(`${prefix}-bg`),
+    grid: readVmToken(`${prefix}-grid`),
+    stroke: readVmToken(`${prefix}-stroke`),
+    text: readVmToken(`${prefix}-text`),
+    subtext: readVmToken(`${prefix}-subtext`),
+    fills: [0, 1, 2, 3, 4, 5].map((i) => readVmToken(`${prefix}-fill-${i}`)),
+    wire: readVmToken(`${prefix}-wire`),
+    highlight: readVmToken(`${prefix}-highlight`),
+    highlightStroke: readVmToken(`${prefix}-highlight-stroke`),
   };
 }
 
 export function shadeHex(hex: string, factor: number): string {
+  if (!hex || hex.startsWith("var(")) return hex;
   const n = parseInt(hex.replace("#", ""), 16);
   const r = Math.min(255, Math.max(0, Math.round(((n >> 16) & 255) * factor)));
   const g = Math.min(255, Math.max(0, Math.round(((n >> 8) & 255) * factor)));
   const b = Math.min(255, Math.max(0, Math.round((n & 255) * factor)));
-  return `rgb(${r},${g},${b})`;
+  const h = (n: number) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, "0"); return "#" + h(r) + h(g) + h(b);
 }
 
 export function readDomTheme(fallback?: string): string {
@@ -195,7 +180,7 @@ export function buildOrthoSvgPaths(
   let d = "";
   for (let i = 0; i < f.length; i += stride) {
     const face = f[i];
-    if (mesh.id === "M-31" && isMobileHiddenGroup(groups[face[0]] || "", m31Config)) continue;
+    if (isMobileHiddenGroup(groups[face[0]] || "", m31Config)) continue;
     if (face.length < 4) continue;
     const p0 = proj(face[1]);
     d += `M${p0[0].toFixed(1)},${p0[1].toFixed(1)}`;

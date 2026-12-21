@@ -176,7 +176,7 @@ const PINNED_SEED: Omit<IoCatalogItem, "anchorId">[] = [
     etchedId: "PN:FADH6B",
     name: "Red 6 in Adjustable Wrench (GM-1)",
     familyId: "Q5-FAM-02",
-    room: "M-31 #1",
+    room: "Bay 1",
     pickOrder: 4,
     bookQty: 1,
     unit: "ea",
@@ -227,7 +227,7 @@ export function buildInitialCatalog(): IoCatalogItem[] {
         : stLower.includes("out") || stLower.includes("iss")
           ? "issued"
           : "present";
-      const room = fam.family_id === "Q5-FAM-01" ? "CPTL Trio" : fam.family_id === "Q5-FAM-08" ? "Tool Room" : "M-31 #1";
+      const room = fam.family_id === "Q5-FAM-01" ? "CPTL Trio" : fam.family_id === "Q5-FAM-08" ? "Tool Room" : "Bay 1";
       const pickOrder = room === "Tool Room" ? 1 : room === "CPTL Trio" ? 2 : 3;
       out.push({
         id: inst.id,

@@ -1,5 +1,5 @@
-import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { createHash, randomBytes } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 export type AuditSource = "hosted-web" | "demo-reset" | "seed" | "api-import";
@@ -61,6 +61,16 @@ export type CasPutResult =
   | { ok: true; record: StoredStateRecord }
   | { ok: false; current: StoredStateRecord };
 
+export class MissingPreconditionError extends Error {
+  readonly statusCode: 428 = 428;
+  readonly code = "PRECONDITION_REQUIRED";
+
+  constructor(message = "OCC precondition required (If-Match, base_hash, or version)") {
+    super(message);
+    this.name = "MissingPreconditionError";
+  }
+}
+
 /**
  * Storage adapter interface for the Node / Vercel Serverless backend.
  * Swap FileStateStore for PostgresStateStore without changing router logic.
@@ -73,7 +83,7 @@ export interface StateStore {
     packId: string,
     key: string,
     incomingState: Record<string, unknown>,
-    opts?: CasPutOptions,
+    opts: CasPutOptions,
   ): Promise<CasPutResult>;
   listAudit(packId: string, limit?: number): Promise<AuditLogEntry[]>;
   listTriageHolds(packId: string): Promise<TriageHoldRecord[]>;
@@ -142,32 +152,48 @@ export class FileStateStore implements StateStore {
 
   private load(): void {
     if (!existsSync(this.filePath)) return;
+    const raw = readFileSync(this.filePath, "utf-8");
+    let parsed: Partial<FileStorePayload> & Record<string, unknown>;
     try {
-      const raw = readFileSync(this.filePath, "utf-8");
-      const parsed = JSON.parse(raw) as Partial<FileStorePayload> & Record<string, unknown>;
-      if (parsed && typeof parsed === "object") {
-        if (parsed.states && typeof parsed.states === "object") {
-          this.data = {
-            states: parsed.states as Record<string, StoredStateRecord>,
-            audit: Array.isArray(parsed.audit) ? parsed.audit : [],
-            triage: Array.isArray(parsed.triage) ? parsed.triage : [],
-            nextAuditId: typeof parsed.nextAuditId === "number" ? parsed.nextAuditId : 1,
-          };
-        } else {
-          // Back-compat migration for v3.0 flat state-store.json
-          this.data = { states: {}, audit: [], triage: [], nextAuditId: 1 };
-        }
-      }
-    } catch {
-      this.data = { states: {}, audit: [], triage: [], nextAuditId: 1 };
+      parsed = JSON.parse(raw) as Partial<FileStorePayload> & Record<string, unknown>;
+    } catch (err) {
+      const detail = err instanceof Error ? err.message : String(err);
+      throw new Error(
+        `Corrupt FileStateStore JSON at ${this.filePath}; refusing to silently wipe state (${detail})`,
+      );
+    }
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      throw new Error(`Invalid FileStateStore payload at ${this.filePath}: expected JSON object`);
+    }
+    if (parsed.states && typeof parsed.states === "object" && !Array.isArray(parsed.states)) {
+      this.data = {
+        states: parsed.states as Record<string, StoredStateRecord>,
+        audit: Array.isArray(parsed.audit) ? parsed.audit : [],
+        triage: Array.isArray(parsed.triage) ? parsed.triage : [],
+        nextAuditId: typeof parsed.nextAuditId === "number" ? parsed.nextAuditId : 1,
+      };
+    } else {
+      throw new Error(
+        `Invalid FileStateStore schema at ${this.filePath}: missing 'states' object; refusing to silently wipe state`,
+      );
     }
   }
 
   private persist(): void {
     mkdirSync(dirname(this.filePath), { recursive: true });
-    const tmp = `${this.filePath}.tmp`;
-    writeFileSync(tmp, JSON.stringify(this.data, null, 2), "utf-8");
-    renameSync(tmp, this.filePath);
+    const suffix = `${process.pid}.${randomBytes(6).toString("hex")}`;
+    const tmp = `${this.filePath}.tmp.${suffix}`;
+    try {
+      writeFileSync(tmp, JSON.stringify(this.data, null, 2), "utf-8");
+      renameSync(tmp, this.filePath);
+    } catch (err) {
+      try {
+        if (existsSync(tmp)) unlinkSync(tmp);
+      } catch {
+        // best-effort cleanup of orphaned temp file
+      }
+      throw err;
+    }
   }
 
   async getState(packId: string, key = "default"): Promise<StoredStateRecord> {
@@ -205,9 +231,17 @@ export class FileStateStore implements StateStore {
     state: Record<string, unknown>,
     actor = "anonymous",
   ): Promise<StoredStateRecord> {
-    const res = await this.putStateIfMatch(packId, key, state, { actor, source: "hosted-web" });
-    if (res.ok) return res.record;
-    return res.current;
+    const current = await this.getState(packId, key);
+    const res = await this.putStateIfMatch(packId, key, state, {
+      expectedHash: current.base_hash,
+      expectedVersion: current.version,
+      actor,
+      source: "hosted-web",
+    });
+    if (!res.ok) {
+      throw new Error(`CAS conflict during putState for ${packId}:${key}`);
+    }
+    return res.record;
   }
 
   async putStateIfMatch(
@@ -216,11 +250,17 @@ export class FileStateStore implements StateStore {
     incomingState: Record<string, unknown>,
     opts: CasPutOptions = {},
   ): Promise<CasPutResult> {
+    const hasHash = typeof opts.expectedHash === "string" && opts.expectedHash.trim().length > 0;
+    const hasVersion =
+      typeof opts.expectedVersion === "number" && Number.isInteger(opts.expectedVersion) && opts.expectedVersion >= 1;
+    if (!hasHash && !hasVersion) {
+      throw new MissingPreconditionError();
+    }
+
     const pid = normalizePackKey(packId);
     const current = await this.getState(pid, key);
-    const hashMismatch = Boolean(opts.expectedHash && opts.expectedHash !== current.base_hash);
-    const versionMismatch =
-      typeof opts.expectedVersion === "number" && opts.expectedVersion !== current.version;
+    const hashMismatch = hasHash && opts.expectedHash !== current.base_hash;
+    const versionMismatch = hasVersion && opts.expectedVersion !== current.version;
     if (hashMismatch || versionMismatch) {
       return { ok: false, current };
     }

@@ -32,7 +32,7 @@ export function Sparkline({
       viewBox={`0 0 ${w} ${h}`}
       role="img"
       aria-label={label}
-      style={{ flexShrink: 0 }}
+      className="gc4-shrink-0"
     >
       <polygon points={area} fill={color} opacity="0.16" />
       <polyline
@@ -50,15 +50,24 @@ export function Sparkline({
 export function MiniClassBar({
   segments,
   label,
+  totalShortfalls,
 }: {
   segments: { key: string; count: number; color: string }[];
   label: string;
+  totalShortfalls?: number;
 }) {
   const total = segments.reduce((s, x) => s + x.count, 0);
   if (total <= 0) {
+    if (typeof totalShortfalls === "number" && totalShortfalls > 0) {
+      return (
+        <span className="bi-badge warn" aria-label={label}>
+          {totalShortfalls} open
+        </span>
+      );
+    }
     return (
-      <span className="bi-badge ok" aria-label={label}>
-        Clean
+      <span className="bi-badge neutral" aria-label={label}>
+        0 open
       </span>
     );
   }
@@ -67,12 +76,12 @@ export function MiniClassBar({
   let x = 0;
   return (
     <svg
+      className="gc4-mini-bar-svg"
       width={w}
       height={h}
       viewBox={`0 0 ${w} ${h}`}
       role="img"
       aria-label={label}
-      style={{ flexShrink: 0, borderRadius: 999, overflow: "hidden" }}
     >
       {segments.map((seg) => {
         if (seg.count <= 0) return null;
@@ -115,7 +124,7 @@ export function ReadinessRing({
       viewBox={`0 0 ${size} ${size}`}
       role="img"
       aria-label={label}
-      style={{ flexShrink: 0 }}
+      className="gc4-shrink-0"
     >
       <circle
         cx={size / 2}
@@ -142,7 +151,7 @@ export function ReadinessRing({
         y="50%"
         dominantBaseline="central"
         textAnchor="middle"
-        fontSize="10"
+        fontSize="11"
         fontWeight="700"
         fill="var(--bi-ink)"
       >
@@ -176,6 +185,9 @@ export function abbreviateAxis(label: string): string {
   if (/HMMWV.*end item/i.test(label)) return "HMMWV End";
   if (/MTVR.*repair/i.test(label)) return "MTVR Parts";
   if (/MTVR.*end item/i.test(label)) return "MTVR End";
+  if (/^\(?\s*no system stated\s*\)?$/i.test(label)) return "Unassigned";
+  const arch = label.match(/^ARCH-([A-Z0-9]+)-([A-Z0-9]+)/i);
+  if (arch) return `${arch[1]} ${arch[2]}`;
   const cleaned = label.replace(/\s+/g, " ").trim();
   return cleaned.length > 14 ? `${cleaned.slice(0, 13)}…` : cleaned;
 }
@@ -201,7 +213,24 @@ export function ParetoChart({
 
   const top = data.slice(0, 8);
   const grandTotal = data.reduce((sum, d) => sum + d.count, 0) || 1;
-  const maxVal = Math.max(...top.map((d) => d.count), 1);
+  const rawMax = Math.max(...top.map((d) => d.count), 1);
+  const niceStep = (() => {
+    const rough = rawMax / 4;
+    if (rough <= 1) return 1;
+    const pow = Math.pow(10, Math.floor(Math.log10(rough)));
+    const frac = rough / pow;
+    if (frac <= 1) return pow;
+    if (frac <= 2) return 2 * pow;
+    if (frac <= 2.5) return Math.ceil(2.5 * pow);
+    if (frac <= 5) return 5 * pow;
+    return 10 * pow;
+  })();
+  const yMax = Math.max(niceStep, Math.ceil(rawMax / niceStep) * niceStep);
+  const yTicks: number[] = [];
+  for (let v = 0; v <= yMax; v += niceStep) {
+    yTicks.push(v);
+  }
+  const maxVal = yMax;
 
   const W = 560;
   const H = 248;
@@ -234,10 +263,11 @@ export function ParetoChart({
       aria-label={chartTitle}
     >
       {/* Gridlines */}
-      {[0, 0.25, 0.5, 0.75, 1].map((t) => {
+      {yTicks.map((val) => {
+        const t = maxVal > 0 ? val / maxVal : 0;
         const y = padT + plotH * (1 - t);
         return (
-          <g key={t}>
+          <g key={val}>
             <line
               x1={padL}
               y1={y}
@@ -250,16 +280,16 @@ export function ParetoChart({
               x={padL - 5}
               y={y + 3}
               textAnchor="end"
-              fontSize="10"
+              fontSize="11"
               fill="var(--bi-ink-muted)"
             >
-              {Math.round(maxVal * t)}
+              {val}
             </text>
             <text
               x={W - padR + 5}
               y={y + 3}
               textAnchor="start"
-              fontSize="10"
+              fontSize="11"
               fill="var(--bi-ink-muted)"
             >
               {Math.round(t * 100)}%
@@ -302,7 +332,7 @@ export function ParetoChart({
                 onSelect(d.key);
               }
             }}
-            style={{ cursor: "pointer" }}
+            className="gc4-pointer"
           >
             <rect
               x={bx}
@@ -319,7 +349,7 @@ export function ParetoChart({
               x={bx + barW / 2}
               y={by - 5}
               textAnchor="middle"
-              fontSize="10"
+              fontSize="11"
               fontWeight="700"
               fill="var(--bi-ink)"
             >
@@ -329,7 +359,7 @@ export function ParetoChart({
               x={lx}
               y={ly}
               textAnchor="end"
-              fontSize="9.8"
+              fontSize="11"
               fill="var(--bi-ink-muted)"
               transform={`rotate(-26 ${lx} ${ly})`}
             >
@@ -364,9 +394,9 @@ export function ParetoChart({
       {/* Right-aligned pill badge strictly above plot area — zero bar collision */}
       <g aria-hidden="true">
         <rect
-          x={W - padR - 80}
+          x={W - padR - 88}
           y={4}
-          width={80}
+          width={88}
           height={16}
           rx={8}
           fill="var(--bi-surface)"
@@ -374,18 +404,18 @@ export function ParetoChart({
           strokeWidth="1"
         />
         <line
-          x1={W - padR - 72}
+          x1={W - padR - 80}
           y1={12}
-          x2={W - padR - 60}
+          x2={W - padR - 68}
           y2={12}
           stroke="var(--bi-line)"
           strokeWidth="1.4"
           strokeDasharray="3 2"
         />
         <text
-          x={W - padR - 55}
+          x={W - padR - 63}
           y={15}
-          fontSize="9"
+          fontSize="11"
           fontWeight="700"
           fill="var(--bi-line)"
         >
@@ -413,8 +443,8 @@ export function StackedVarianceChart({
   if (!data.length) {
     return (
       <div className="bi-empty compact">
-        No items in the active slice carry both numeric <code>qty_on_hand</code> and{" "}
-        <code>qty_required</code> values. Honest absence: no synthetic OH/REQ ratio is plotted.
+        No items in the active slice carry both numeric on-hand quantity and required quantity
+        values. Honest absence: no synthetic OH/REQ ratio is plotted.
       </div>
     );
   }
@@ -439,9 +469,9 @@ export function StackedVarianceChart({
     >
       {/* Legend */}
       <rect x={padL} y="4" width="10" height="8" rx="2" fill="var(--bi-ok)" />
-      <text x={padL + 14} y="11" fontSize="9.8" fill="var(--bi-ink-muted)">On hand</text>
+      <text x={padL + 14} y="11" fontSize="11" fill="var(--bi-ink-muted)">On hand</text>
       <rect x={padL + 74} y="4" width="10" height="8" rx="2" fill="var(--bi-bad)" />
-      <text x={padL + 88} y="11" fontSize="9.8" fill="var(--bi-ink-muted)">Shortfall gap (REQ − OH)</text>
+      <text x={padL + 88} y="11" fontSize="11" fill="var(--bi-ink-muted)">Shortfall gap (REQ − OH)</text>
 
       {rows.map((r, i) => {
         const y = padT + i * rowH;
@@ -463,13 +493,13 @@ export function StackedVarianceChart({
                 onSelect(r.id);
               }
             }}
-            style={{ cursor: "pointer" }}
+            className="gc4-pointer"
           >
             <text
               x={padL - 8}
               y={y + 13}
               textAnchor="end"
-              fontSize="9.8"
+              fontSize="11"
               fill="var(--bi-ink)"
             >
               {lbl}
@@ -507,7 +537,7 @@ export function StackedVarianceChart({
             <text
               x={padL + plotW + 6}
               y={y + 13}
-              fontSize="10"
+              fontSize="11"
               fontWeight="700"
               fill="var(--bi-ink)"
             >

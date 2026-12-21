@@ -22,15 +22,21 @@ const DEFAULT_FOCUS: Record<string, { kind: string; id: string }> = {
 
 const CONTAINMENT_RELS = new Set(["contained_in", "stowed_in", "mounted_on", "part_of", "deployed_at"]);
 const TOPOLOGY_RELS = new Set(["adjacent_to", "facing", "across_from", "behind", "above", "below"]);
+const fmtLabel = (v: string): string => v.replace(/[_-]+/g, " ");
 
 export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
   const overlay = useSpatialOverlay(population);
   const [search, setSearch] = useState("");
   const [relationFilter, setRelationFilter] = useState<string>("all");
   const [pulseSeq, setPulseSeq] = useState<number>(0);
-  const [selected, setSelected] = useState<{ kind: string; id: string }>(
-    () => DEFAULT_FOCUS[overlay.populationKey] ?? DEFAULT_FOCUS.eaf
-  );
+  const [selected, setSelected] = useState<{ kind: string; id: string }>(() => {
+    const def = DEFAULT_FOCUS[overlay.populationKey];
+    if (def && overlay.entityMap.has(entityKey(def.kind, def.id))) return def;
+    if (overlay.entities.length > 0) {
+      return { kind: overlay.entities[0].entity_kind, id: overlay.entities[0].entity_id };
+    }
+    return { kind: "item", id: "" };
+  });
 
   // Reset focus and filter cleanly on pack switch (zero EAF -> MT leakage)
   useEffect(() => {
@@ -54,7 +60,7 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
         if (!hasRel) return false;
       }
       if (!q) return true;
-      const roleText = overlay.rolesFor(e.entity_kind, e.entity_id).map((r) => r.role_tag).join(" ");
+      const roleText = overlay.rolesFor(e.entity_kind, e.entity_id).map((r) => `${r.role_tag} ${fmtLabel(r.role_tag)}`).join(" ");
       return `${e.entity_id} ${e.entity_kind} ${e.label} ${e.subtitle ?? ""} ${roleText}`
         .toLowerCase()
         .includes(q);
@@ -101,7 +107,7 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
       >
         <span className="sg-edge-left">
           <span className={`bi-badge ${isPlaceholder ? "warn" : ed.relation === "same_as" ? "violet" : "ok"}`}>
-            {ed.relation}
+            {fmtLabel(ed.relation)}
           </span>
           <ArrowRight size={12} aria-hidden="true" />
           <span className="sg-edge-target">
@@ -111,7 +117,7 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
         <span className="sg-edge-right">
           {isPlaceholder && (
             <span className="bi-badge warn" title="Un-surveyed placeholder edge; zero fabricated dimensions">
-              unverified-placeholder
+              Unverified placeholder
             </span>
           )}
           <span className="sg-edge-kind">{targetKind}</span>
@@ -137,7 +143,7 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
         <div className="sg-kpi">
           <span className="sg-kpi-label">Spatial Edges</span>
           <span className="sg-kpi-val">{overlay.edges.length}</span>
-          <span className="sg-kpi-sub">{overlay.sameAsCount} same_as link{overlay.sameAsCount === 1 ? "" : "s"}</span>
+          <span className="sg-kpi-sub">{overlay.sameAsCount} same-as link{overlay.sameAsCount === 1 ? "" : "s"}</span>
         </div>
         <div className="sg-kpi">
           <span className="sg-kpi-label">Unverified Topology</span>
@@ -147,7 +153,7 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
         <div className="sg-kpi">
           <span className="sg-kpi-label">Scene Bindings</span>
           <span className="sg-kpi-val">{overlay.bindings.length}</span>
-          <span className="sg-kpi-sub">photo / svg_2d / glb_3d / doc</span>
+          <span className="sg-kpi-sub">photo / 2D SVG / 3D GLB / doc</span>
         </div>
       </div>
 
@@ -155,7 +161,7 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
         <input
           type="search"
           aria-label="Search spatial graph entities"
-          placeholder="Search ID, name, or open role_tag (e.g. iso_container, hmmwv, pelican)..."
+          placeholder="Search ID, name, or open role tag (e.g. ISO container, hmmwv, pelican)..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="sg-search"
@@ -175,7 +181,7 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
               className={`bi-bookmark-btn${relationFilter === rel ? " active" : ""}`}
               onClick={() => setRelationFilter(rel)}
             >
-              {rel}
+              {fmtLabel(rel)}
             </button>
           ))}
         </div>
@@ -209,7 +215,7 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
                   </div>
                   <div className="sg-entity-label">{ent.label}</div>
                   <div className="sg-entity-meta">
-                    <span>{entRoles.slice(0, 2).map((r) => r.role_tag).join(", ") || "untagged"}</span>
+                    <span>{entRoles.slice(0, 2).map((r) => fmtLabel(r.role_tag)).join(", ") || "untagged"} </span>
                     <span>{edgeCount} edge{edgeCount === 1 ? "" : "s"}</span>
                   </div>
                 </button>
@@ -266,16 +272,16 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
                                 strokeWidth={ed.relation === "same_as" ? "2" : "1.4"}
                                 strokeDasharray={ed.grade === "unverified-placeholder" ? "4 3" : undefined}
                               />
-                              <rect x={nx - 58} y={ny - 12} width="116" height="24" rx="5" fill="var(--bi-surface)" stroke="var(--bi-border-strong)" strokeWidth="1" />
-                              <text x={nx} y={ny - 1} textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--bi-ink)">{targetId}</text>
-                              <text x={nx} y={ny + 9} textAnchor="middle" fontSize="8" fill="var(--bi-ink-muted)">{ed.relation}</text>
+                              <rect x={nx - 62} y={ny - 14} width="124" height="28" rx="5" fill="var(--bi-surface)" stroke="var(--bi-border-strong)" strokeWidth="1" />
+                              <text x={nx} y={ny - 2} textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--bi-ink)">{targetId}</text>
+                              <text x={nx} y={ny + 10} textAnchor="middle" fontSize="10" fill="var(--bi-ink-muted)">{fmtLabel(ed.relation)}</text>
                             </g>
                           );
                         })}
                         <circle className="sg-ring-outer" cx={cx} cy={cy} r="28" fill="none" stroke="var(--bi-accent)" strokeWidth="2" opacity="0.65" />
-                        <rect x={cx - 56} y={cy - 15} width="112" height="30" rx="7" fill="var(--bi-active-bg)" stroke="var(--bi-active-border)" strokeWidth="1.5" />
+                        <rect x={cx - 60} y={cy - 17} width="120" height="34" rx="7" fill="var(--bi-active-bg)" stroke="var(--bi-active-border)" strokeWidth="1.5" />
                         <text x={cx} y={cy - 1} textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-active-ink)">{activeEntity.entity_id}</text>
-                        <text x={cx} y={cy + 10} textAnchor="middle" fontSize="8.5" fill="var(--bi-active-ink)">{activeEntity.entity_kind}</text>
+                        <text x={cx} y={cy + 10} textAnchor="middle" fontSize="10" fill="var(--bi-active-ink)">{activeEntity.entity_kind}</text>
                       </>
                     );
                   })()}
@@ -283,14 +289,14 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
               </div>
 
               <div className="sg-section">
-                <div className="sg-sec-label">Open role_tag labels (no closed enums)</div>
+                <div className="sg-sec-label">Open role tag labels (no closed enums)</div>
                 <div className="bi-chip-row">
                   {activeRoles.length === 0 ? (
                     <span className="bi-subtitle">No role tags attached.</span>
                   ) : (
                     activeRoles.map((r, i) => (
-                      <span key={`${r.role_tag}-${i}`} className="bi-chip">
-                        {r.role_tag}
+                      <span key={`${fmtLabel(r.role_tag)}-${i}`} className="bi-chip">
+                        {fmtLabel(r.role_tag)}
                       </span>
                     ))
                   )}
@@ -300,7 +306,7 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
               {sameAsEdges.length > 0 && (
                 <div className="sg-section" data-testid="sg-same-as-section">
                   <div className="sg-sec-label">
-                    <Link2 size={13} aria-hidden="true" /> same_as Identity Bridge
+                    <Link2 size={13} aria-hidden="true" /> Same-As Identity Bridge
                   </div>
                   <div className="sg-edge-stack">
                     {sameAsEdges.map((ed) =>
@@ -331,7 +337,7 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
 
               <div className="sg-section">
                 <div className="sg-sec-label">
-                  <ShieldAlert size={13} aria-hidden="true" /> Relative Topology (adjacent_to / facing)
+                  <ShieldAlert size={13} aria-hidden="true" /> Relative Topology (adjacent to / facing)
                 </div>
                 {topologyEdges.length === 0 ? (
                   <div className="bi-subtitle">No relative topology edges for this entity.</div>
@@ -360,15 +366,15 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
                     {activeBindings.map((b) => (
                       <div key={b.binding_id} className="sg-binding-card">
                         <div className="sg-binding-top">
-                          <span className="bi-badge ok">#{b.fallback_rank} {b.media_class}</span>
-                          <span className="bi-badge neutral">R{b.representation_rung} · {b.mode_role}</span>
+                          <span className="bi-badge ok">#{b.fallback_rank} {fmtLabel(b.media_class)} </span>
+                          <span className="bi-badge neutral">R{b.representation_rung} · {fmtLabel(b.mode_role)}</span>
                           <span className={`bi-badge ${b.grade === "unverified-placeholder" ? "warn" : "violet"}`}>
-                            {b.grade}
+                            {fmtLabel(b.grade)} 
                           </span>
                         </div>
                         <div className="sg-binding-meta">
-                          <span><strong>{b.binding_id}</strong> · region: <code>{b.region_kind}</code></span>
-                          <span>provenance: {b.provenance_grade}</span>
+                          <span><strong>{b.binding_id}</strong> · region: <code>{fmtLabel(b.region_kind)}</code> </span>
+                          <span>provenance: {fmtLabel(b.provenance_grade)} </span>
                           {b.degrade_to_binding_id && (
                             <span>degrades to → <code>{b.degrade_to_binding_id}</code></span>
                           )}

@@ -13,6 +13,18 @@ import {
 
 export type SupportedPackId = "eaf" | "motor-t";
 
+export class UnknownPackError extends Error {
+  readonly statusCode: 404 = 404;
+  readonly code = "UNKNOWN_PACK";
+  readonly requested: string;
+
+  constructor(requested: string) {
+    super(`Unknown pack_id or mos_id: "${requested}"`);
+    this.name = "UnknownPackError";
+    this.requested = requested;
+  }
+}
+
 export interface InventorySeedRow {
   uid: string;
   parent_sys: string | null;
@@ -95,17 +107,36 @@ function readJsonFile<T>(filePath: string): T | null {
   }
 }
 
+function matchSupportedPack(value: string): SupportedPackId | null {
+  if (value === "eaf" || value === "eaf-7011" || value === "7011") return "eaf";
+  if (value === "motor-t" || value === "mt" || value === "hmmwv") return "motor-t";
+  return null;
+}
+
+export function getDefaultPackId(): SupportedPackId {
+  return "motor-t";
+}
+
 export function resolvePackId(rawPackId?: string | null, rawMosId?: string | null): SupportedPackId {
   const p = (rawPackId ?? "").trim().toLowerCase();
-  if (p === "eaf" || p === "eaf-7011" || p === "7011") return "eaf";
-  if (p === "motor-t" || p === "mt" || p === "hmmwv") return "motor-t";
+  if (p) {
+    const matched = matchSupportedPack(p);
+    if (!matched) {
+      throw new UnknownPackError((rawPackId ?? "").trim());
+    }
+    return matched;
+  }
 
   const m = (rawMosId ?? "").trim().toLowerCase();
-  if (m === "eaf" || m === "eaf-7011" || m === "7011") return "eaf";
-  if (m === "motor-t" || m === "mt" || m === "hmmwv") return "motor-t";
+  if (m) {
+    const matched = matchSupportedPack(m);
+    if (!matched) {
+      throw new UnknownPackError((rawMosId ?? "").trim());
+    }
+    return matched;
+  }
 
-  const def = (process.env.DEFAULT_PACK_ID ?? "motor-t").trim().toLowerCase();
-  return def === "eaf" ? "eaf" : "motor-t";
+  return getDefaultPackId();
 }
 
 function loadEafBundle(): PackBundle {

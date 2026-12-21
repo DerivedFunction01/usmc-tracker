@@ -1,15 +1,7 @@
 import { useIdentify } from "../core/ports";
 import { cleanText, formatProvenance } from "../core/domain/humanLabels";
 
-/** The identify utility: one fragment entry, present on every
- * surface. The aggregate is the candidate list the register
- * serves for the fragment, each candidate carrying its evidence;
- * the singular is the confirmed item with its holdings. Matching
- * reads served register rows (stored names, numbers, and the
- * variant forms the register itself carries); no similarity
- * score is computed here. The no-match exit files the fragment
- * to the nomenclature queue's terms: it is counted there at the
- * next bundle build. */
+/* The identify utility: one fragment entry, present on every */
 export function Identify() {
   const id = useIdentify();
   if (!id.ready) return <p>Import a records pack to open the register.</p>;
@@ -29,7 +21,7 @@ export function Identify() {
       {id.candidates !== null && (
         <div>
           <h3>Candidates: {id.candidates.length}</h3>
-          <ul className="compact">
+          <div role="list" className="compact">
             {id.candidates.map((c) => {
               const part = cleanText(c.part_number);
               const nsn = cleanText(c.nsn);
@@ -40,21 +32,21 @@ export function Identify() {
                 prov,
               ].filter(Boolean).join(" · ");
               return (
-                <li key={String(c.id)}>
+                <div role="listitem" key={String(c.id)}>
                   <button className="linklike" onClick={() => id.selectCandidate(c)}>
                     {String(c.canonical_name || c.name_as_written)}
                   </button>
                   {details ? ` — ${details}` : ""}
-                </li>
+                </div>
               );
             })}
             {!id.candidates.length && (
-              <li>
+              <div role="listitem">
                 No candidate. The fragment stands unmatched; it enters the
                 nomenclature resolution queue when the register is next built.
-              </li>
+              </div>
             )}
-          </ul>
+          </div>
         </div>
       )}
       {id.chosen && (

@@ -257,7 +257,7 @@ export function GroupedFamilyAccordion({
                       </table>
                       {filteredRows.length > MAX_INLINE_ROWS && (
                         <div className="gfa-more-note">
-                          Showing {MAX_INLINE_ROWS} of {filteredRows.length} rows — use Omni-Finder (<code>/</code> or <code>&#8984;K</code>) or filter box to jump straight to any ID.
+                          Showing {MAX_INLINE_ROWS} of {filteredRows.length} rows — use Omni-Finder (<code>/</code> or <code>⌘K</code>) or filter box to jump straight to any ID.
                         </div>
                       )}
                     </div>

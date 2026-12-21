@@ -1,13 +1,4 @@
-/** Storage adapter: the browser-side asset cache. Payloads are
- * stored by storage key (content-addressed; the key names the
- * hash). Two mechanisms sit behind this seam: IndexedDB where it
- * opens, and a session-memory cache where it does not. The cache
- * is an optimization, never the record: a payload the cache has
- * lost is re-supplied from an asset pack, and the records pack's
- * manifest exchange states which hashes are wanted. Which
- * mechanism a managed browser actually grants on the file://
- * origin is priced by the storage research the plan cites; the
- * surfaces above this seam do not change when it is re-pointed. */
+/* Storage adapter: the browser-side asset cache. Payloads are */
 
 export interface AssetCache {
   readonly form: string;
@@ -27,7 +18,7 @@ class MemoryCache implements AssetCache {
 }
 
 class IndexedDbCache implements AssetCache {
-  readonly form = "IndexedDB";
+  readonly form = "Local Browser Storage";
   private dbPromise: Promise<IDBDatabase>;
 
   constructor() {

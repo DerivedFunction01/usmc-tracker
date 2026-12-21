@@ -5,11 +5,7 @@ interface Props {
   onSelectPlate: (id: string | null) => void;
 }
 
-/** The plate door: the plate index (aggregate) and the one plate
- * with its parts list and its held image (singular). The image
- * resolves from the asset cache by pointer; a plate with no held
- * payload renders its grade and its parts with no image, and no
- * image is manufactured for it. */
+/* The plate door: the plate index (aggregate) and the one plate */
 export function Plates({ selectedPlateId, onSelectPlate }: Props) {
   const detail = usePlateDetail(selectedPlateId);
   if (!detail.ready) return <p>Import a records pack to open the register.</p>;

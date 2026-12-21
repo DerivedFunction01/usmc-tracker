@@ -206,7 +206,7 @@ export function buildMmpIcs(tasks: MmpTask[], stampIso = "2026-12-20T15:00:00Z")
     if (!isValidIsoDate(t.due_date)) continue;
     const start = t.due_date.replace(/-/g, "");
     const end = addDaysIso(t.due_date, 1).replace(/-/g, "");
-    const loc = t.linked_asset_or_loc_uid || "EAF INTERNAL";
+    const loc = t.linked_asset_or_loc_uid || "INTERNAL";
     const desc = [
       `Category: ${t.category}`,
       `Role: ${t.owner_role}`,
@@ -218,7 +218,7 @@ export function buildMmpIcs(tasks: MmpTask[], stampIso = "2026-12-20T15:00:00Z")
       .filter(Boolean)
       .join(" | ");
     lines.push("BEGIN:VEVENT");
-    lines.push(`UID:${t.task_uid}@eaf-tracker.local`);
+    lines.push(`UID:${t.task_uid}@tracker.local`);
     lines.push(`DTSTAMP:${dtStamp}`);
     lines.push(`DTSTART;VALUE=DATE:${start}`);
     lines.push(`DTEND;VALUE=DATE:${end}`);
@@ -278,13 +278,13 @@ export const INITIAL_MMP_TASKS: MmpTask[] = [
   },
   {
     task_uid: "MMP-PMCS-002",
-    title: "M-31 #1 hydraulic line & pin visual PMCS",
+    title: "Primary asset #1 hydraulic line & pin visual PMCS",
     category: "PMCS",
     cadence: "DRILL",
     due_date: "2026-12-20",
     owner_role: "MECH_LEAD",
     status: "IN_PROGRESS",
-    linked_asset_or_loc_uid: "M-31 #1",
+    linked_asset_or_loc_uid: "Bay 1",
     linked_item_uid: "ITM-01484",
     priority: "P2_HIGH",
     notes: "Verify safety pin seating before load test.",
@@ -323,7 +323,7 @@ export const INITIAL_MMP_TASKS: MmpTask[] = [
     due_date: "2026-12-28",
     owner_role: "PLTSGT",
     status: "BACKLOG",
-    linked_asset_or_loc_uid: "M-31 #1",
+    linked_asset_or_loc_uid: "Bay 1",
     linked_item_uid: "",
     priority: "P3_NORM",
     notes: "Prepare signed binder before Q1 checkpoint.",

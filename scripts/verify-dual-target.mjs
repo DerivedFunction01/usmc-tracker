@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Dual-target verification suite for EAF Tracker (checkpoint-015 / G-C4 v3.7.0).
+ * Dual-target verification suite for EAF Tracker (checkpoint-016 / G-C4 v3.8.0).
  * Usage: npm run verify
  */
 import { execFileSync, spawn } from "node:child_process";
@@ -79,7 +79,7 @@ async function runApiSmoke() {
   });
 
   let passed = 0;
-  const total = 18;
+  const total = 22;
   const check = (label, cond, msg) => {
     if (!cond) throw new Error(`${label} failed: ${msg}`);
     passed += 1;
@@ -88,7 +88,11 @@ async function runApiSmoke() {
   try {
     const healthRes = await waitForHealth(baseUrl);
     const health = await healthRes.json();
-    check("1.health_v37", healthRes.status === 200 && health.version === "3.7.0" && health.byok_ai_enabled === false && health.demo_read_only === true, JSON.stringify(health));
+    check(
+      "1.health_v38",
+      healthRes.status === 200 && health.version === "3.8.0" && health.byok_ai_enabled === false && health.demo_read_only === true,
+      JSON.stringify(health),
+    );
 
     const corsRes = await fetch(`${baseUrl}/api/health`, { headers: { Origin: "https://evil.example.net" } });
     const corsEvil = corsRes.headers.get("access-control-allow-origin") || "";
@@ -110,7 +114,7 @@ async function runApiSmoke() {
     });
     check("5.demo_readonly_403", anonPut.status === 403, `status ${anonPut.status}`);
 
-    // Tokenized write succeeds
+    // Tokenized write succeeds with OCC precondition
     const put1Res = await fetch(`${baseUrl}/api/state?pack_id=eaf&key=smoke`, {
       method: "PUT",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${WRITE_TOK}`, "If-Match": st1.etag },
@@ -132,7 +136,7 @@ async function runApiSmoke() {
     const confRes = await fetch(`${baseUrl}/api/state?pack_id=eaf&key=smoke`, {
       method: "PUT",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${WRITE_TOK}`, "If-Match": '"stale-etag"' },
-      body: JSON.stringify({ pack_id: "eaf", key: "smoke", base_hash: "stale", state: { b: "changed" } }),
+      body: JSON.stringify({ pack_id: "eaf", key: "smoke", state: { b: "changed" } }),
     });
     const conf = await confRes.json();
     check("8.put_409_conflict", confRes.status === 409 && conf.staging_diff?.schema === "eaf-staging-diff-v1", `status ${confRes.status}`);
@@ -163,9 +167,10 @@ async function runApiSmoke() {
     const mtInv = await mtInvRes.json();
     check("12.mt_inventory_612_exceptions", mtInvRes.status === 200 && mtInv.total_rows === 612 && mtInv.filtered_count > 0, `total=${mtInv.total_rows} exc=${mtInv.filtered_count}`);
 
-    const mtTriageRes = await fetch(`${baseUrl}/api/triage?pack_id=motor-t`);
-    const mtTriage = await mtTriageRes.json();
-    check("13.mt_triage_holds", mtTriageRes.status === 200 && mtTriage.count >= 10, `count=${mtTriage.count}`);
+    // Triage create & list (no seed resurrection when empty)
+    const mtTriageEmptyRes = await fetch(`${baseUrl}/api/triage?pack_id=motor-t`);
+    const mtTriageEmpty = await mtTriageEmptyRes.json();
+    check("13.mt_triage_empty_no_seed_resurrection", mtTriageEmptyRes.status === 200 && mtTriageEmpty.count === 0, `count=${mtTriageEmpty.count}`);
 
     const mmpRes = await fetch(`${baseUrl}/api/mmp/tasks?pack_id=motor-t`);
     const mmp = await mmpRes.json();
@@ -194,9 +199,39 @@ async function runApiSmoke() {
     });
     check("18.ai_disabled_503", aiRes.status === 503, `status ${aiRes.status}`);
 
-    record("node-api-smoke-18", true, `${passed}/${total} checks PASS`);
+    // Zero-trust negative tests (CP016+)
+    const missingOccRes = await fetch(`${baseUrl}/api/state?pack_id=eaf&key=smoke`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${WRITE_TOK}` },
+      body: JSON.stringify({ pack_id: "eaf", key: "smoke", state: { overwrite: true } }),
+    });
+    check("19.put_missing_occ_428", missingOccRes.status === 428, `status ${missingOccRes.status}`);
+
+    const bogusPackRes = await fetch(`${baseUrl}/api/state?pack_id=eaf-bogus-tenant`);
+    check("20.unknown_pack_404", bogusPackRes.status === 404, `status ${bogusPackRes.status}`);
+
+    const badTriageRes = await fetch(`${baseUrl}/api/triage?pack_id=motor-t`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${WRITE_TOK}` },
+      body: JSON.stringify({ summary: "Bad enum test", hold_type: "INVALID_TYPE" }),
+    });
+    check("21.triage_invalid_enum_400", badTriageRes.status === 400, `status ${badTriageRes.status}`);
+
+    const goodTriageRes = await fetch(`${baseUrl}/api/triage?pack_id=motor-t`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${WRITE_TOK}` },
+      body: JSON.stringify({ summary: "Smoke hold", hold_type: "NMCM", severity: "P2_HIGH", status: "OPEN" }),
+    });
+    await fetch(`${baseUrl}/api/demo/reset?pack_id=motor-t`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${RESET_TOK}` },
+    });
+    const postResetTriage = await (await fetch(`${baseUrl}/api/triage?pack_id=motor-t`)).json();
+    check("22.triage_reset_no_resurrection", goodTriageRes.status === 201 && postResetTriage.count === 0, `create=${goodTriageRes.status} afterReset=${postResetTriage.count}`);
+
+    record("node-api-smoke-22", true, `${passed}/${total} checks PASS`);
   } catch (err) {
-    record("node-api-smoke-18", false, `${passed}/${total} passed before error: ${err.message}`);
+    record("node-api-smoke-22", false, `${passed}/${total} passed before error: ${err.message}`);
   } finally {
     child.kill("SIGTERM");
     await sleep(150);
@@ -207,9 +242,9 @@ async function runApiSmoke() {
 // 1. Typecheck
 runCmd("typecheck", process.execPath, [join(ROOT, "node_modules/typescript/bin/tsc"), "--noEmit"]);
 
-// 2. Lint
+// 2. Lint (includes server/src and api)
 try {
-  const lintArgs = [join(ROOT, "node_modules/eslint/bin/eslint.js"), "src", "tools", "build.mjs", "eslint.config.mjs", "-f", "json"];
+  const lintArgs = [join(ROOT, "node_modules/eslint/bin/eslint.js"), "src", "server/src", "api", "tools", "build.mjs", "eslint.config.mjs", "-f", "json"];
   const raw = execFileSync(process.execPath, lintArgs, { cwd: ROOT, encoding: "utf8", maxBuffer: 20 * 1024 * 1024 });
   const parsed = JSON.parse(raw);
   const errs = parsed.reduce((s, f) => s + (f.errorCount || 0), 0);
@@ -279,7 +314,7 @@ if (hostedOk) {
 // 6. Server build
 const srvOk = runCmd("build:server", "npm", ["run", "build:server"]);
 
-// 7. Node API smoke (18/18)
+// 7. Node API smoke (22/22 including zero-trust negative tests)
 if (srvOk) {
   await runApiSmoke();
 }
@@ -319,17 +354,18 @@ try {
 }
 
 
-// 10. In-repo CB-0 constraint scanner (scripts/scan_eaf_constraints.py)
+// 10. In-repo CB-0 constraint scanner (strict exit code — NEVER swallowed)
 try {
   const tmpScan = join(tmpdir(), `eaf-scan-${Date.now()}.json`);
+  let cb0ExitCode = 0;
   try {
-    execFileSync("python3", ["scripts/scan_eaf_constraints.py", "--target", ".", "--label", "checkpoint-015", "--out-json", tmpScan], {
+    execFileSync("python3", ["scripts/scan_eaf_constraints.py", "--target", ".", "--label", "checkpoint-016", "--out-json", tmpScan], {
       cwd: ROOT,
       encoding: "utf8",
       stdio: "pipe",
     });
-  } catch {
-    // Scanner may exit non-zero for lane-archive-only items (ax_skeleton.json / PNGs) or pack folder density
+  } catch (scanErr) {
+    cb0ExitCode = typeof scanErr.status === "number" ? scanErr.status : 1;
   }
   const scan = JSON.parse(readFileSync(tmpScan, "utf8"));
   rmSync(tmpScan, { force: true });
@@ -347,10 +383,11 @@ try {
     "corpus_media_mappings",
   ];
   const failedCore = requiredPass.filter((k) => scan.checks?.[k]?.status !== "PASS");
+  const ok = cb0ExitCode === 0 && failedCore.length === 0;
   record(
     "cb0-constraint-scanner",
-    failedCore.length === 0,
-    `${scan.summary?.checks_passed ?? 0}/${scan.summary?.checks_total ?? 0} total PASS; core ${requiredPass.length - failedCore.length}/${requiredPass.length} PASS` +
+    ok,
+    `exit ${cb0ExitCode}; ${scan.summary?.checks_passed ?? 0}/${scan.summary?.checks_total ?? 0} total PASS; core ${requiredPass.length - failedCore.length}/${requiredPass.length} PASS` +
       (failedCore.length ? ` (failed: ${failedCore.join(", ")})` : "")
   );
 } catch (err) {

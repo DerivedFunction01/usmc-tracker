@@ -1,3 +1,4 @@
+import { humanLabel } from "../../../core/domain/humanLabels";
 /** Pure HTML/SVG Offline MMP Calendar, Drill-Weekend Agenda & .ics / CSV / TSV Round-Trip (G-C4 v2.3).
  * Zero external calendar libraries, zero network calls, @media print walkdown stylesheet ready. */
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -27,12 +28,12 @@ const MONTH_NAMES = [
   "July", "August", "September", "October", "November", "December",
 ] as const;
 
-type CalLayer = "PMCS" | "CAL" | "INVENTORY" | "TURN_IN";
+type CalLayer = "PMCS" | "CAL" | "INVENTORY" | "TURN-IN";
 
 function layerMatches(cat: MmpCategory, active: Record<CalLayer, boolean>): boolean {
   if (cat === "PMCS") return active.PMCS;
   if (cat === "CAL") return active.CAL;
-  if (cat === "TURN_IN") return active.TURN_IN;
+  if (cat.replace(/_/g, "-") === "TURN-IN") return active["TURN-IN"];
   return active.INVENTORY;
 }
 
@@ -49,7 +50,7 @@ export function MmpCalendarView({
     PMCS: true,
     CAL: true,
     INVENTORY: true,
-    TURN_IN: true,
+    "TURN-IN": true,
   });
   const [statusMsg, setStatusMsg] = useState<string>("");
   const [errorMsg, setErrorMsg] = useState<string>("");
@@ -181,7 +182,7 @@ export function MmpCalendarView({
         </div>
 
         <div className="mmp-cal-actions">
-          <button type="button" className="bi-nav-btn active" data-testid="mmp-export-ics-btn" onClick={handleExportIcs}>
+          <button type="button" className="ui-btn ui-btn-primary" data-testid="mmp-export-ics-btn" onClick={handleExportIcs}>
             <Download size={12} aria-hidden="true" /> .ics
           </button>
           <button type="button" className="amv-mini-btn" data-testid="mmp-export-csv-btn" onClick={() => handleExportDelimited("csv")}>
@@ -205,7 +206,7 @@ export function MmpCalendarView({
           ["PMCS", "PMCS"],
           ["CAL", "CAL / FEFO"],
           ["INVENTORY", "Inv / FSMAO / Safe"],
-          ["TURN_IN", "Turn-In"],
+          ["TURN-IN", "Turn-In"],
         ] as const).map(([key, label]) => (
           <label key={key} className="mmp-layer-chk">
             <input
@@ -288,7 +289,7 @@ export function MmpCalendarView({
                         <td className="mmp-mono">{overdue ? `! ${t.task_uid}` : t.task_uid}</td>
                         <td>{t.title}</td>
                         <td className="mmp-mono">{t.category}</td>
-                        <td className="mmp-mono">{t.owner_role}</td>
+                        <td>{humanLabel(t.owner_role)}</td>
                         <td>{t.linked_asset_or_loc_uid || "—"}</td>
                         <td className="mmp-mono">[ ] _________</td>
                       </tr>

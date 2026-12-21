@@ -1,6 +1,6 @@
-/** G-C4 v3.7.0 (checkpoint-015) Unified Multi-Mode Ops Workspace Shell.
+/** G-C4 v3.8.0 (checkpoint-016) Unified Multi-Mode Ops Workspace Shell.
  * Strictly zero SQL — all data flows through src/core/ports/. */
-import { useEffect, useRef, useState } from "react";
+import { Component, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from "react";
 import { Kbd } from "./HelpPopover";
 import {
   ArrowLeftRight,
@@ -26,7 +26,9 @@ import {
   useAnalytics,
   useHashRoute,
   useInitStore,
+  useLocationTree,
   usePacks,
+  type LocationTreeNode,
   type RegisterOptions,
   type ViewKey,
 } from "../../core/ports";
@@ -46,7 +48,7 @@ import { MediaMappingsTab } from "./ops/MediaMappingsTab";
 import { IoWorkspacePanel } from "./io/IoWorkspacePanel";
 import { MmpKanbanBoard } from "./mmp/MmpKanbanBoard";
 import { MmpCalendarView } from "./mmp/MmpCalendarView";
-import { INITIAL_MMP_TASKS, buildNodeExceptionMap, type MmpStatus, type MmpTask } from "../../core/domain/mmpSchema";
+import { buildNodeExceptionMap, type MmpStatus, type MmpTask } from "../../core/domain/mmpSchema";
 import { WorkPackagesPanel } from "./wp/WorkPackagesPanel";
 import type { ThemePolarity } from "./types";
 
@@ -120,13 +122,94 @@ function formatShellTitle(ready: boolean, population: string, displayName?: stri
   return PACK_DISPLAY_NAMES[key] ?? `${population.trim()} Tracker`;
 }
 
+class RouteErrorBoundary extends Component<
+  { routeKey: string; children: ReactNode; onRecover: () => void },
+  { error: Error | null }
+> {
+  state: { error: Error | null } = { error: null };
+
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    void error;
+    void info;
+  }
+
+  componentDidUpdate(prevProps: { routeKey: string }) {
+    if (prevProps.routeKey !== this.props.routeKey && this.state.error) {
+      this.setState({ error: null });
+    }
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <section className="gc2-card gc4-error-boundary" role="alert" data-testid="route-error-boundary">
+          <h2 className="wa-title">View could not render</h2>
+          <p className="wa-sub">{this.state.error.message}</p>
+          <button
+            type="button"
+            className="ui-btn ui-btn-primary"
+            onClick={() => {
+              this.setState({ error: null });
+              this.props.onRecover();
+            }}
+          >
+            Return to Home
+          </button>
+        </section>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+const VALID_OPS_TABS: ReadonlySet<string> = new Set(["bi", "pivot", "heatmap", "horizon", "spatial", "media"]);
+
+function readPersistedOpsTab(): OpsSubTab {
+  if (typeof window === "undefined") return "bi";
+  const st = window.history.state as { opsTab?: string } | null;
+  if (st?.opsTab && VALID_OPS_TABS.has(st.opsTab)) return st.opsTab as OpsSubTab;
+  const sp = new URLSearchParams(window.location.search);
+  const qTab = sp.get("opsTab");
+  if (qTab && VALID_OPS_TABS.has(qTab)) return qTab as OpsSubTab;
+  const h = window.location.hash || "";
+  const qIdx = h.indexOf("?");
+  if (qIdx >= 0) {
+    const hTab = new URLSearchParams(h.slice(qIdx + 1)).get("opsTab");
+    if (hTab && VALID_OPS_TABS.has(hTab)) return hTab as OpsSubTab;
+  }
+  return "bi";
+}
+
+function readPersistedDrillOptions(): RegisterOptions | null {
+  if (typeof window === "undefined") return null;
+  const st = window.history.state as { drillOptions?: RegisterOptions | null } | null;
+  return st?.drillOptions ?? null;
+}
+
+function flattenLocations(nodes: LocationTreeNode[]): Array<{ id: string; name: string }> {
+  const out: Array<{ id: string; name: string }> = [];
+  const walk = (arr: LocationTreeNode[]) => {
+    for (const n of arr) {
+      out.push({ id: n.id, name: n.name });
+      if (n.children.length > 0) walk(n.children);
+    }
+  };
+  walk(nodes);
+  return out;
+}
+
 export function UnifiedApp() {
   const { view, param, navigate } = useHashRoute();
   const packs = usePacks();
   const analytics = useAnalytics();
+  const locationTree = useLocationTree(null);
 
   const [operator, setOperator] = useState("");
-  const [opsTab, setOpsTab] = useState<OpsSubTab>("bi");
+  const [opsTab, setOpsTab] = useState<OpsSubTab>(readPersistedOpsTab);
   const [polarity, setPolarity] = useState<ThemePolarity>(() => {
     if (typeof window === "undefined") return "light";
     const sp = new URLSearchParams(window.location.search);
@@ -143,20 +226,46 @@ export function UnifiedApp() {
   const [packsOpen, setPacksOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [drillOptions, setDrillOptions] = useState<RegisterOptions | null>(null);
+  const [drillOptions, setDrillOptions] = useState<RegisterOptions | null>(readPersistedDrillOptions);
   const [drillItemId, setDrillItemId] = useState<string | null>(null);
   const [chordPending, setChordPending] = useState(false);
-  const [mmpTasks, setMmpTasks] = useState<MmpTask[]>(INITIAL_MMP_TASKS);
+  const [mmpTasks, setMmpTasks] = useState<MmpTask[]>([]);
   const [mmpSubView, setMmpSubView] = useState<"kanban" | "calendar">("kanban");
   const mmpRefDate = "2026-12-20";
   const mmpExceptions = buildNodeExceptionMap(mmpTasks, mmpRefDate);
   const chordTimerRef = useRef<number>(0);
+  const packsBtnRef = useRef<HTMLButtonElement | null>(null);
+  const packsDrawerRef = useRef<HTMLDivElement | null>(null);
 
   const shellTitle = formatShellTitle(packs.ready, packs.population, packs.manifest?.display_name);
   const activeNav = NAV_ITEMS.find((n) => n.key === view) ?? NAV_ITEMS[0];
 
   useEffect(() => {
     useInitStore();
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const prev = (window.history.state && typeof window.history.state === "object") ? window.history.state : {};
+    window.history.replaceState({ ...prev, opsTab, drillOptions }, "");
+    try {
+      const url = new URL(window.location.href);
+      if (opsTab !== "bi") url.searchParams.set("opsTab", opsTab);
+      else url.searchParams.delete("opsTab");
+      window.history.replaceState({ ...prev, opsTab, drillOptions }, "", url.toString());
+    } catch {
+      // file:// fallback already updated history.state
+    }
+  }, [opsTab, drillOptions]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onPop = () => {
+      setOpsTab(readPersistedOpsTab());
+      setDrillOptions(readPersistedDrillOptions());
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
   }, []);
 
   useEffect(() => {
@@ -170,11 +279,41 @@ export function UnifiedApp() {
     document.documentElement.setAttribute("data-motion", motionEnabled ? "on" : "off");
   }, [motionEnabled]);
 
-  // Clear drill filter on pack switch to guarantee zero cross-pack leakage
+  // Clear drill filter & operational queues on pack switch to guarantee zero cross-pack leakage
   useEffect(() => {
     setDrillOptions(null);
     setDrillItemId(null);
+    setMmpTasks([]);
   }, [analytics.packId]);
+
+  // Dismiss Packs drawer on Escape or outside click and return focus to trigger
+  useEffect(() => {
+    if (!packsOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setPacksOpen(false);
+        packsBtnRef.current?.focus();
+      }
+    };
+    const onDown = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (
+        packsDrawerRef.current &&
+        !packsDrawerRef.current.contains(target) &&
+        packsBtnRef.current &&
+        !packsBtnRef.current.contains(target)
+      ) {
+        setPacksOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("mousedown", onDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("mousedown", onDown);
+    };
+  }, [packsOpen]);
 
   // Global `/` and `⌘K` / `Ctrl+K` command palette bindings
   useEffect(() => {
@@ -266,9 +405,10 @@ export function UnifiedApp() {
               onClick={() => setPaletteOpen(true)}
               aria-label="Open command palette"
             >
-              &#8984;K / Search
+              ⌘K / Search
             </button>
             <button
+              ref={packsBtnRef}
               type="button"
               onClick={() => setPacksOpen((v) => !v)}
               aria-expanded={showPacks}
@@ -317,10 +457,10 @@ export function UnifiedApp() {
       </header>
 
       {showPacks && (
-        <div className="bi-drawer wa-no-print">
+        <div ref={packsDrawerRef} className="bi-drawer wa-no-print" role="dialog" aria-label="Packs and workspace settings">
           <PacksPanel operator={operator} onOperator={setOperator} />
           <div className="gc4-drawer-settings" data-testid="drawer-settings">
-            <span data-testid="app-version">G-C4 v3.7.0 (checkpoint-015)</span>
+            <span data-testid="app-version">G-C4 v3.8.0 (checkpoint-016)</span>
             <div className="bi-polarity-group" role="group" aria-label="Color polarity">
               {(["light", "dark", "nvg"] as ThemePolarity[]).map((p) => (
                 <button
@@ -351,6 +491,7 @@ export function UnifiedApp() {
       )}
 
       <main className="bi-main">
+        <RouteErrorBoundary routeKey={`${view}:${analytics.packId ?? ""}`} onRecover={() => navigate("home")}>
         <div key={view} className="gc4-panel-enter">
         {view === "home" && (
           <ReadinessOpsPanel
@@ -452,6 +593,7 @@ export function UnifiedApp() {
         )}
         {view === "wp" && (
           <WorkPackagesPanel
+            packId={analytics.packId}
             refDate={mmpRefDate}
             existingMmpTasks={mmpTasks}
             onSpawnMmpTasks={(added) => setMmpTasks((prev) => [...prev, ...added])}
@@ -462,12 +604,17 @@ export function UnifiedApp() {
           />
         )}
         </div>
+        </RouteErrorBoundary>
       </main>
 
       <CommandPalette
         open={paletteOpen}
         onClose={() => setPaletteOpen(false)}
         packId={analytics.packId}
+        items={analytics.items}
+        locations={flattenLocations(locationTree.roots)}
+        onOpenItem={(itemId) => handleDrillToRegister({}, itemId)}
+        onOpenLocation={(locId) => navigate("place", locId)}
         onMode={(m) => { if (m === "desk") navigate("register"); else navigate("home"); }}
         onRoute={(r) => navigate(r)}
         onOpsTab={setOpsTab}

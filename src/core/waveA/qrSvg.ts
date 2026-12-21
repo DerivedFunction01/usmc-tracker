@@ -217,5 +217,5 @@ export function generateQrSvg(payload: string, opts?: { sizePx?: number }): stri
       }
     }
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb} ${vb}" width="${sizePx}" height="${sizePx}" shape-rendering="crispEdges" role="img" aria-label="QR code for ${payload.replace(/["<>]/g, "")}"><rect width="${vb}" height="${vb}" fill="#ffffff"/><g fill="#000000">${rects.join("")}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb} ${vb}" width="${sizePx}" height="${sizePx}" shape-rendering="crispEdges" role="img" aria-label="QR code for ${payload.replace(/["<>]/g, "")}"><rect width="${vb}" height="${vb}" fill="white"/><g fill="black">${rects.join("")}</g></svg>`;
 }

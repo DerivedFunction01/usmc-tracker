@@ -41,7 +41,7 @@ export function AuditPacketView({ onNavigate }: Props) {
       <article className="gc2-card wa-audit-sheet wa-compact-card">
         <header className="wa-audit-head">
           <div>
-            <h2 className="wa-audit-h2">USMC EAF — {data.populationLabel} Inspection Brief</h2>
+            <h2 className="wa-audit-h2">{data.populationLabel} — Inspection Brief</h2>
             <p className="wa-sub">Generated: {data.generatedAtIso} · Backend: {data.workingStateBackend}</p>
           </div>
           <Badge tone={data.shortfallCount === 0 ? "ok" : "warn"} mono>

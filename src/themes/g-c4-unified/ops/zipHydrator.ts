@@ -1,9 +1,4 @@
-/** Headless client-side .zip hydrator (G-C4 v2.7.0).
- * Delegates all ZIP unpacking to the single canonical reader (`src/core/packio.ts` -> fflate)
- * and verifies SHA-256 via `src/core/hash.ts` before unpacking (degrading cleanly to an
- * entry-count notice if `crypto.subtle` is unavailable under a restricted `file://` context).
- * Zero hand-rolled EOCD/DecompressionStream logic, zero CDN, zero local server.
- */
+/* Headless client-side .zip hydrator (G-C4 v2.7.0). */
 import { readAndHashZip } from "../../../core/ports";
 import type { EmbeddedMesh } from "./viewerMath";
 

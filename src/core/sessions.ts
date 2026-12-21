@@ -1,17 +1,4 @@
-/** The session act layer: the acts by which register data
- * lawfully changes inside the app. A count session generates its
- * lines from its scope at opening; entry records counted
- * quantities and scan states; the close posts the session with
- * an adjustment record for every variance line, its reason
- * stated. A receipt records against a requisition. A photo
- * attach creates the asset records (original plus a display
- * rendition produced on canvas) and the depicts mapping, and
- * holds the payloads for the asset-delta export. These are act
- * records, written as the paper acts state them; derivations
- * over them are the backend's, recomputed at the next bundle
- * build. Variance shown in the app is arithmetic over served
- * data (counted minus expected), under the render-only
- * carve-out. */
+/* The session act layer: the acts by which register data */
 import type { TrackerDb, Row } from "./db";
 import { sha256Hex } from "./hash";
 import { itemsInLocationSubtree } from "./queries";

@@ -1,31 +1,5 @@
 #!/usr/bin/env python3
-"""Offline PDF Manual-Page Pack Builder with Selectable Text Layer (checkpoint-010).
-
-Produces a content-addressed, STORE-compressed asset pack supporting **full text selection,
-copy, and in-page search** even offline (zero runtime PDF.js WASM bloat in tracker-app.raw.html):
-  - Original native PDF:     assets/pdfs/<sha256[0:2]>/<sha256>.pdf  (for live pdfjs-dist canvas + textLayer)
-  - 320px WebP thumbnails:   assets/thumbs/<sha256[0:2]>/<sha256>.webp
-  - 1600px WebP/PNG sheets:  assets/pages/<sha256[0:2]>/<sha256>.<ext> (instant offline fallback canvas)
-  - Text-layer geometry JSON: assets/text/<sha256[0:2]>/<sha256>.text.json
-      { doc_id, page_num, width_pt, height_pt, full_text, spans: [{ str, x, y, w, h, font_size }] }
-      Normalized [0, 1] top-left coordinates for 1:1 transparent DOM overlay over the page.
-  - SHA-256 manifest JSON:   assets-manifest.json (compatible with store.loadAssetPack())
-  - Optional uncompressed (ZIP_STORED, level 0) asset-pack .zip
-
-Guarantees:
-  - Hard privacy exclusions (#18 / 230200, #33 / 230217, #36 / 230220) enforced.
-  - EXIF / ICC / XMP / tEXt metadata stripped from all output raster images.
-  - Zero PII metadata copied into manifest.
-
-Usage:
-  python3 scripts/prerender-pdf-pages.py \
-    --pdf path/to/manual.pdf \
-    --doc-id TM-9-2320-280-24P \
-    --out-dir build/manual-pack \
-    --format webp \
-    --include-pdf \
-    --zip-out build/manual-pack-v1.zip
-"""
+"""Offline PDF Manual-Page Pack Builder with Selectable Text Layer (checkpoint-010)."""
 from __future__ import annotations
 
 import argparse

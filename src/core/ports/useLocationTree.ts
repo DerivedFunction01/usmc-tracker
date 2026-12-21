@@ -91,11 +91,12 @@ export function useLocationTree(selectedNodeId: string | null): LocationTreePort
       // Ignore pragma errors on minimal adapters
     }
     const ohExpr = itemCols.has("qty_on_hand_raw") ? "i.qty_on_hand_raw" : "NULL AS qty_on_hand_raw";
+    const pnExpr = itemCols.has("part_number") ? "i.part_number" : "NULL AS part_number";
     const selectedContents = selectedNodeId
       ? itemsInLocationSubtree(
           db,
           selectedNodeId,
-          `i.id, i.canonical_name, i.name_as_written, i.part_number, ${ohExpr}`,
+          `i.id, i.canonical_name, i.name_as_written, ${pnExpr}, ${ohExpr}`,
           "ORDER BY i.id LIMIT 500"
         )
       : [];

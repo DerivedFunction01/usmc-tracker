@@ -4,7 +4,7 @@ import { addDaysIso, formatIcsDtStamp, icsEscape, isValidIsoDate } from "../util
 /** Canonical Work Packages Schema, DAG Cycle Check, Variant Resolver, CSV/TSV & .ics Builders (G-C4 v2.4).
  * Pure offline, zero-AI, zero-PII, MOS- & unit-agnostic. Supports Motor T fleet gaps (GAP-2/3/4/5). */
 
-export const WP_SCHEMA_VERSION = "eaf-wp-v1.0";
+export const WP_SCHEMA_VERSION = "wp-v1.0";
 export const WP_MAX_DAG_DEPTH = 6;
 
 export type WorkPackageType = "training_mission" | "annual_exercise" | "monthly_pmcs" | "pack_out" | "custom";
@@ -342,12 +342,12 @@ export function buildWorkPackageIcs(wp: WorkPackage, run: WorkPackageRun, stampI
     const start = dateIso.replace(/-/g, "");
     const end = addDaysIso(dateIso, 1).replace(/-/g, "");
     lines.push("BEGIN:VEVENT");
-    lines.push(`UID:${run.run_uid}-${suffix}@eaf-tracker.local`);
+    lines.push(`UID:${run.run_uid}-${suffix}@tracker.local`);
     lines.push(`DTSTAMP:${dtStamp}`);
     lines.push(`DTSTART;VALUE=DATE:${start}`);
     lines.push(`DTEND;VALUE=DATE:${end}`);
     lines.push(`SUMMARY:${icsEscape(summary)}`);
-    lines.push("LOCATION:EAF INTERNAL");
+    lines.push("LOCATION:INTERNAL");
     lines.push(`DESCRIPTION:${icsEscape(desc)}`);
     if (alarm) {
       lines.push("BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsEscape(summary)}`, "TRIGGER:-P1D", "END:VALARM");
@@ -367,11 +367,11 @@ export const INITIAL_ARCHETYPES: ArchetypeMeta[] = [
 ];
 
 export const INITIAL_WP_CATALOG: WpCatalogItem[] = [
-  { uid: "SE-PRES-L204", kind: "equipment", label: "L-204 VIPIR Package Assembly", status: "FMC", on_hand: 1, location: "Tool Room › Rack A", archetype_uid: "ARCH-L204", cal_due_date: "2027-02-15", meter_type: "hours", meter_current: 42, meter_due: 100 },
-  { uid: "BAT-DL123-3V", kind: "consumable", label: "DL 123 3V Lithium Battery Pack", status: "OK", on_hand: 3, location: "Tool Room › Cab B" },
+  { uid: "EQ-PRIMARY-01", kind: "equipment", label: "L-204 VIPIR Package Assembly", status: "FMC", on_hand: 1, location: "Tool Room › Rack A", archetype_uid: "ARCH-L204", cal_due_date: "2027-02-15", meter_type: "hours", meter_current: 42, meter_due: 100 },
+  { uid: "BAT-PRI-3V", kind: "consumable", label: "DL 123 3V Lithium Battery Pack", status: "OK", on_hand: 3, location: "Tool Room › Cab B" },
   { uid: "BAT-MN1500", kind: "consumable", label: "MN1500 1.5V Alkaline Battery", status: "OK", on_hand: 12, location: "Tool Room › Cab B" },
-  { uid: "CHEM-TTI735", kind: "consumable", label: "TT-I-735 Isopropyl Alcohol", status: "OK", on_hand: 2, location: "Tool Room › HazMat" },
-  { uid: "KIT-DCP-F83", kind: "equipment", label: "DCP-F83 Dual-Mass Kit (Pelican 1720)", status: "FMC", on_hand: 1, location: "Bay 1 › PLT-DCP", archetype_uid: "ARCH-DCP-F83", cal_due_date: "2027-01-12", meter_type: "none" },
+  { uid: "CHEM-ISO-735", kind: "consumable", label: "TT-I-735 Isopropyl Alcohol", status: "OK", on_hand: 2, location: "Tool Room › HazMat" },
+  { uid: "KIT-ASSESS-01", kind: "equipment", label: "DCP-F83 Dual-Mass Kit (Pelican 1720)", status: "FMC", on_hand: 1, location: "Bay 1 › PLT-DCP", archetype_uid: "ARCH-DCP-F83", cal_due_date: "2027-01-12", meter_type: "none" },
   { uid: "PLT-DCP", kind: "equipment", label: "PLT-DCP Pallet LOC-014..016", status: "FMC", on_hand: 1, location: "Bay 1 › LOC-014", cal_due_date: "2027-03-01" },
   { uid: "SE-PRES-F83", kind: "consumable", label: "MIL-PRF-131 Barrier / Tape / Oil", status: "OK", on_hand: 4, location: "Bay 1 › PLT-DCP" },
   { uid: "KIT-COMMON-SOP", kind: "tool_family", label: "Common Field PMCS & Wipe Kit", status: "FMC", on_hand: 2, location: "Tool Room › Shelf C" },
@@ -382,25 +382,25 @@ export const INITIAL_WP_CATALOG: WpCatalogItem[] = [
 
 export const INITIAL_WORK_PACKAGES: WorkPackage[] = [
   {
-    wp_uid: "WP-FARP-BASE",
-    name: "FARP Mission — Baseline",
+    wp_uid: "WP-MISSION-BASE",
+    name: "Mission Package — Baseline",
     type: "training_mission",
     cadence: "DRILL",
     lead_time_days: 14,
-    owner_role: "EAF_OPS_LEAD",
+    owner_role: "OPS_LEAD",
     target_dates: ["2027-01-16"],
     default_scale_params: { sites: 1, lanes: 1, teams: 1, days: 2 },
-    notes: "Composite DAG composing L-204 (SE-PRES-L204), DCP-F83 (KIT-DCP-F83 / PLT-DCP / SE-PRES-F83), and common kit.",
+    notes: "Composite DAG composing L-204 (EQ-PRIMARY-01), DCP-F83 (KIT-ASSESS-01 / PLT-DCP / SE-PRES-F83), and common kit.",
   },
   {
-    wp_uid: "WP-L204-MOD",
+    wp_uid: "WP-MOD-A",
     name: "L-204 VIPIR Preservation Module",
     type: "pack_out",
     cadence: "MONTHLY",
     lead_time_days: 7,
     owner_role: "TOOL_CUST",
     target_dates: ["2027-01-12"],
-    notes: "Grounded in VIPIR-Preservation-Checklist-L204.pdf (SE-PRES-L204). 28-day Level I inspection.",
+    notes: "Grounded in VIPIR-Preservation-Checklist-L204.pdf (EQ-PRIMARY-01). 28-day Level I inspection.",
   },
   {
     wp_uid: "WP-DCP-MOD",
@@ -410,7 +410,7 @@ export const INITIAL_WORK_PACKAGES: WorkPackage[] = [
     lead_time_days: 10,
     owner_role: "SOILS_TECH",
     target_dates: ["2027-01-18"],
-    notes: "Grounded in DCP-Preservation-Checklist-F83.pdf (SE-PRES-F83) & KIT-DCP-F83 / PLT-DCP.",
+    notes: "Grounded in DCP-Preservation-Checklist-F83.pdf (SE-PRES-F83) & KIT-ASSESS-01 / PLT-DCP.",
   },
   {
     wp_uid: "WP-COMMON-KIT",
@@ -423,30 +423,30 @@ export const INITIAL_WORK_PACKAGES: WorkPackage[] = [
     notes: "Fixed baseline consumables & cleaning kit shared across mission packages.",
   },
   {
-    wp_uid: "WP-FARP-HEAVY",
-    name: "FARP Mission — Heavy (Variant)",
+    wp_uid: "WP-MISSION-HEAVY",
+    name: "Mission Package — Heavy (Variant)",
     type: "annual_exercise",
     cadence: "QUARTERLY",
     lead_time_days: 14,
-    owner_role: "EAF_OPS_LEAD",
-    parent_wp_uid: "WP-FARP-BASE",
+    owner_role: "OPS_LEAD",
+    parent_wp_uid: "WP-MISSION-BASE",
     target_dates: ["2027-01-20"],
     default_scale_params: { sites: 2, lanes: 1, teams: 2, days: 3 },
     variant_overrides: [
       { op: "add", patch: { req_uid: "WPR-0201", kind: "pool_archetype", ref_uid: "ARCH-HMMWV", qty_req: 2, selection_policy: "lowest_usage_furthest_pm", min_status: "FMC", criticality: "go_no_go", notes: "Pool request (GAP-3)" } },
     ],
-    notes: "Delta-only variant inheriting WP-FARP-BASE.",
+    notes: "Delta-only variant inheriting WP-MISSION-BASE.",
   },
 ];
 
 export const INITIAL_WP_REQUIREMENTS: WorkPackageRequirement[] = [
-  { req_uid: "WPR-0001", wp_uid: "WP-FARP-BASE", kind: "sub_package", ref_uid: "WP-L204-MOD", qty_req: 1, min_status: "FMC", criticality: "go_no_go" },
-  { req_uid: "WPR-0002", wp_uid: "WP-FARP-BASE", kind: "sub_package", ref_uid: "WP-DCP-MOD", qty_req: 1, min_status: "FMC", criticality: "go_no_go" },
-  { req_uid: "WPR-0003", wp_uid: "WP-FARP-BASE", kind: "sub_package", ref_uid: "WP-COMMON-KIT", qty_req: 1, scale_rule: { scale_basis: "fixed", multiplier: 1, min_qty: 1, round_mode: "exact" }, min_status: "IN_STOCK", criticality: "degraded" },
-  { req_uid: "WPR-0101", wp_uid: "WP-L204-MOD", kind: "equipment", ref_uid: "SE-PRES-L204", qty_req: 1, scale_rule: { scale_basis: "per_site", multiplier: 1, min_qty: 1, round_mode: "ceil", spare_qty: 0 }, min_status: "CALIBRATED", criticality: "go_no_go" },
-  { req_uid: "WPR-0102", wp_uid: "WP-L204-MOD", kind: "consumable", ref_uid: "BAT-DL123-3V", qty_req: 2, scale_rule: { scale_basis: "per_site", multiplier: 1, min_qty: 2, round_mode: "ceil", spare_qty: 1, attrition_pct: 10 }, min_status: "IN_STOCK", criticality: "degraded" },
-  { req_uid: "WPR-0103", wp_uid: "WP-L204-MOD", kind: "consumable", ref_uid: "CHEM-TTI735", qty_req: 1, min_status: "IN_STOCK", criticality: "nice_to_have" },
-  { req_uid: "WPR-0111", wp_uid: "WP-DCP-MOD", kind: "equipment", ref_uid: "KIT-DCP-F83", qty_req: 1, scale_rule: { scale_basis: "per_site", multiplier: 1, min_qty: 1, round_mode: "ceil", spare_qty: 0 }, min_status: "CALIBRATED", criticality: "go_no_go" },
+  { req_uid: "WPR-0001", wp_uid: "WP-MISSION-BASE", kind: "sub_package", ref_uid: "WP-MOD-A", qty_req: 1, min_status: "FMC", criticality: "go_no_go" },
+  { req_uid: "WPR-0002", wp_uid: "WP-MISSION-BASE", kind: "sub_package", ref_uid: "WP-DCP-MOD", qty_req: 1, min_status: "FMC", criticality: "go_no_go" },
+  { req_uid: "WPR-0003", wp_uid: "WP-MISSION-BASE", kind: "sub_package", ref_uid: "WP-COMMON-KIT", qty_req: 1, scale_rule: { scale_basis: "fixed", multiplier: 1, min_qty: 1, round_mode: "exact" }, min_status: "IN_STOCK", criticality: "degraded" },
+  { req_uid: "WPR-0101", wp_uid: "WP-MOD-A", kind: "equipment", ref_uid: "EQ-PRIMARY-01", qty_req: 1, scale_rule: { scale_basis: "per_site", multiplier: 1, min_qty: 1, round_mode: "ceil", spare_qty: 0 }, min_status: "CALIBRATED", criticality: "go_no_go" },
+  { req_uid: "WPR-0102", wp_uid: "WP-MOD-A", kind: "consumable", ref_uid: "BAT-PRI-3V", qty_req: 2, scale_rule: { scale_basis: "per_site", multiplier: 1, min_qty: 2, round_mode: "ceil", spare_qty: 1, attrition_pct: 10 }, min_status: "IN_STOCK", criticality: "degraded" },
+  { req_uid: "WPR-0103", wp_uid: "WP-MOD-A", kind: "consumable", ref_uid: "CHEM-ISO-735", qty_req: 1, min_status: "IN_STOCK", criticality: "nice_to_have" },
+  { req_uid: "WPR-0111", wp_uid: "WP-DCP-MOD", kind: "equipment", ref_uid: "KIT-ASSESS-01", qty_req: 1, scale_rule: { scale_basis: "per_site", multiplier: 1, min_qty: 1, round_mode: "ceil", spare_qty: 0 }, min_status: "CALIBRATED", criticality: "go_no_go" },
   { req_uid: "WPR-0112", wp_uid: "WP-DCP-MOD", kind: "equipment", ref_uid: "PLT-DCP", qty_req: 1, min_status: "FMC", criticality: "go_no_go" },
   { req_uid: "WPR-0113", wp_uid: "WP-DCP-MOD", kind: "consumable", ref_uid: "SE-PRES-F83", qty_req: 2, min_status: "IN_STOCK", criticality: "degraded" },
   { req_uid: "WPR-0121", wp_uid: "WP-COMMON-KIT", kind: "tool_family", ref_uid: "KIT-COMMON-SOP", qty_req: 1, scale_rule: { scale_basis: "fixed", multiplier: 1, min_qty: 1, round_mode: "exact" }, min_status: "IN_STOCK", criticality: "degraded" },

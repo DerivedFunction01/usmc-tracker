@@ -7,6 +7,7 @@ Modularized entrypoint delegating to scripts/scanner/ with zero rule changes.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import sys
@@ -20,7 +21,6 @@ from scanner.common import (
     file_hashes,
     make_finding,
     read_text_safe,
-    utc_now_iso,
 )
 from scanner.core_checks import (
     check_a11y_static_html,
@@ -108,7 +108,7 @@ def run_scan(target: Path, label: str | None = None, frozen_dir: Path | None = N
 
         return {
             "schema": SCHEMA_VERSION,
-            "captured_at": utc_now_iso(),
+            "captured_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "label": label or target.name,
             "target": target.name,
             "target_kind": "zip" if zip_path is not None else "directory",
@@ -147,7 +147,7 @@ def run_self_check() -> dict[str, Any]:
     return {
         "schema": SCHEMA_VERSION,
         "mode": "self-check",
-        "captured_at": utc_now_iso(),
+        "captured_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "target": self_path.name,
         "overall": "PASS" if errors == 0 else "FAIL",
         "checks": {

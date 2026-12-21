@@ -1,76 +1,103 @@
 {
   "schema": "eaf-release-manifest-v1",
-  "release_id": "EAF-RELEASE-20261221-R15-checkpoint-015",
-  "checkpoint_id": "checkpoint-015",
-  "version": "3.7.0",
-  "base_checkpoint": "checkpoint-014 (G-C4 v3.6.0, folder 1s6BtR4pA0nl-bZxgEMXWYBSgVTqh3U0q, tarball 1yZ1dEDmrCrUp5B-de-UtJh-ieTa3l44A)",
+  "release_id": "EAF-RELEASE-20261221-R16-checkpoint-016-r7-candidate",
+  "checkpoint": "checkpoint-016",
+  "checkpoint_id": "checkpoint-016",
+  "candidate_revision": "r7",
+  "version": "3.8.0",
+  "base_checkpoint": "checkpoint-015 (G-C4 v3.7.0, frozen & untouched)",
+  "base_candidate": "eaf-checkpoint-016-r6-candidate-repo-layout.tar.gz (1fqZ-8-6N7z6LPG0NOUHYRr6N6Y7zPF46, SHA-256 038e89a188e9d79a2eef0c7e361da88446645d4a9cb1794c188c2e88e08a2d90, untouched)",
   "immutable": false,
   "staging_status": "candidate",
-  "verdict": "PASS WITH DOCUMENTED OPEN ITEMS (CB-0 19/19 PASS / 0 errors; npm run verify 13/13 PASS; tools/roundtrip.mjs ROUND TRIP CLOSED via synthetic fixture; Playwright loaded-state operator QA 24/24 PASS, 17 PNGs in evidence/loaded/, 0 console/page errors; CB-SF11, DV-014, and private owner tracker.db roundtrip remain honestly OPEN)",
-  "gates": {
-    "cb0_constraint_scanner": "19/19 PASS, 0 errors (core 11/11 PASS; zero rule weakening)",
-    "cb0_self_check": "PASS (errors=0, notices=0)",
-    "verify_dual_target": "13/13 PASS",
-    "typecheck": "exit 0",
-    "lint": "0 errors, 0 warnings (134 files)",
-    "build_offline": "exit 0 (2367638 B, <10 MiB, 0 forbidden hits)",
-    "build_hosted": "exit 0 (2374002 B)",
-    "build_server": "exit 0",
-    "node_api_smoke_18": "18/18 PASS (health.version === 3.7.0)",
-    "tools_roundtrip_mjs": "ROUND TRIP CLOSED (fixture=synthetic-fixture)",
-    "playwright_loaded_state_qa": "24/24 PASS (1440x900 & 390x844 x DAY/DUSK/NVG; 0px overflow, 0 console/page errors, 17 PNGs saved in evidence/loaded/)"
-  },
+  "status": "CANDIDATE_READY_FOR_EVAL",
+  "verdict": "CANDIDATE_READY_FOR_EVAL (builder R7 stabilization pass only; independent blind critic required for PASS)",
+  "generated_at": "2026-12-21T18:22:45Z",
   "artifacts": {
-    "dist_tracker_app_html": {
-      "path": "dist/tracker-app.html",
-      "bytes": 2367638,
-      "sha256": "207270b59197669dc2e159fc92a33475b197c0fda6440b461ed04f20cff5f7f9"
+    "dist/tracker-app.html": {
+      "target": "offline-file",
+      "bytes": 1981045,
+      "sha256": "ce70c3a0b428619e33665724a0f8e93f0db9521e3da572cf9564b08104ff68b4",
+      "drive_url_hits": 0,
+      "css_at_import_hits": 0
     },
-    "tracker_app_raw_html": {
-      "path": "tracker-app.raw.html",
-      "bytes": 2367638,
-      "sha256": "207270b59197669dc2e159fc92a33475b197c0fda6440b461ed04f20cff5f7f9"
-    },
-    "dist_hosted_tracker_app_html": {
-      "path": "dist-hosted/tracker-app.html",
-      "bytes": 2374002,
-      "sha256": "fea1d7dfd056a2592698f941c063428765150e3279cad2029cfc6eee2b98f88f"
-    },
-    "loaded_qa_screenshots": {
-      "dir": "evidence/loaded/",
-      "count": 17,
-      "files": [
-        "desktop_day_storage.png",
-        "desktop_day_register.png",
-        "desktop_day_item_detail.png",
-        "desktop_day_place.png",
-        "desktop_dusk_storage.png",
-        "desktop_nvg_storage.png",
-        "mobile_day_storage.png",
-        "mobile_day_register.png",
-        "mobile_day_item_detail.png",
-        "mobile_day_place.png",
-        "mobile_day_nav_open.png",
-        "mobile_dusk_storage.png",
-        "mobile_dusk_item_detail.png",
-        "mobile_dusk_place.png",
-        "mobile_nvg_storage.png",
-        "mobile_nvg_item_detail.png",
-        "mobile_nvg_place.png"
-      ]
+    "dist-hosted/tracker-app.html": {
+      "target": "hosted-web",
+      "bytes": 1987474,
+      "sha256": "547c8ecba527ef96fa916d650026f98967445319b9cabb82c2b944ef803850ff",
+      "css_at_import_hits": 0
     }
   },
-  "closed_items": [
-    "Compact storage status line: PacksPanel.tsx now renders 'Storage: Healthy' (or warning) on one crisp line (24.92px height) with technical diagnostics collapsed inside <details>.",
-    "Canonical human-label formatter: Added src/core/domain/humanLabels.ts mapping backend enums (military_nsn_verified -> Verified NSN, nsn_proxy_verified -> Verified Proxy NSN, commercial_proxy -> Commercial Equivalent, IN_STOCK -> In Stock, MISSING -> Missing, UNSERVICEABLE -> Unserviceable, etc.); reused in Register.tsx and Identify.tsx.",
-    "Register detail cleanup: Omitted blank Source/Condition/Identity rows, fixed truncated 'settled by' phrase via formatProvenance(), and replaced 'Not set' with 'Unassigned' in select options / omitted row when empty.",
-    "Place surface readability: Rebuilt Place.tsx with scannable collapsible hierarchy cards, chevrons, aligned Badge counts (singular/plural), contrast-safe selected icons, and PaginationBar for long lists. Also guarded optional qty_on_hand_raw column in useLocationTree.ts via PRAGMA table_info(items) to prevent crash on minimal schemas.",
-    "Mobile 390x844 nav rail sliver fix (DV-022): Enforced strict hidden collapsed state (display: none, width: 0, height: 0, left: 0) on .gc4-nav-rail:not(.is-open) at <=900px with full-width (356px) mobile menu toggle button.",
-    "Version parity (3.7.0 / checkpoint-015): Bumped package.json, server/src/router.ts, scripts/verify-dual-target.mjs, src/ui/ui.css, src/ui/overlays/Popover.tsx, src/themes/g-c4-unified/UnifiedApp.tsx, src/themes/g-c4-unified/gc4.css, and in-tree & external RELEASE-MANIFEST.json."
+  "screenshots": {
+    "count": 50,
+    "viewports": [
+      "1440x900",
+      "768x1024",
+      "390x844"
+    ],
+    "themes": [
+      "DAY",
+      "DUSK",
+      "NVG"
+    ],
+    "packs": [
+      "eaf",
+      "motor-t"
+    ],
+    "states": [
+      "home",
+      "register",
+      "place",
+      "register_item_detail",
+      "packs_drawer",
+      "command_palette"
+    ],
+    "drive_folder": "screenshots/"
+  },
+  "harsh_ui_overlay_anti_squish_sweep": {
+    "eaf": {
+      "before": {
+        "P0": 15,
+        "P1": 18,
+        "total": 33
+      },
+      "after": {
+        "P0": 0,
+        "P1": 0,
+        "total": 0
+      },
+      "verdict": "PASS"
+    },
+    "motor-t": {
+      "before": {
+        "P0": 7,
+        "P1": 15,
+        "total": 22
+      },
+      "after": {
+        "P0": 0,
+        "P1": 0,
+        "total": 0
+      },
+      "verdict": "PASS"
+    }
+  },
+  "anti_slop_dom_python_port": {
+    "eaf_desktop_1440x900": "PASS (headerH=62px, overflowX=0px, pageErr=0, consoleErr=0)",
+    "eaf_tablet_768x1024": "PASS (headerH=54px, overflowX=0px, pageErr=0, consoleErr=0)",
+    "eaf_mobile_390x844": "PASS (headerH=118px, overflowX=0px, pageErr=0, consoleErr=0)",
+    "motor-t_desktop_1440x900": "PASS (headerH=62px, overflowX=0px, pageErr=0, consoleErr=0)",
+    "motor-t_tablet_768x1024": "PASS (headerH=54px, overflowX=0px, pageErr=0, consoleErr=0)",
+    "motor-t_mobile_390x844": "PASS (headerH=118px, overflowX=0px, pageErr=0, consoleErr=0)"
+  },
+  "closed_in_r7": [
+    "Core P1-1 (AssetModelViewer.tsx): Neutral/muted cad-dot when model_count===0, status 'No models embedded', par12_obj_count defaulted to 0 with no dangling 'PAR-12:' or '0% \u00b7 OBJs'.",
+    "Core P1-2 (CommandPalette.tsx): Populated # (Parts/PNs) and @ (Rooms) scopes from real loaded items/locations on both eaf and motor-t; explicitly registered MMP (#/mmp) and Work Pkgs (#/wp) with strict short-query matching (0 fuzzy false positives).",
+    "Harsh UI Sweep P0s: Bumped SVG text/labels across charts.tsx, SpatialModelsPanel.tsx, and SpatialGraphTab.tsx so rendered font sizes are >=10px at >=1:1 viewBox scale; portrait spatial views meet >=65vh height floor.",
+    "Harsh UI Sweep P1s: Enforced >=112px table column floor with sticky first ID column inside horizontal scroll wrappers; made html/body overflow-x:clip and header sticky top:0 plus preventScroll focus restoration so CommandPalette Escape preserves window.scrollY (0px drift).",
+    "Core P2s: Persisted opsTab/drillOptions in URL query + history.state across reload/Back/Forward; raised mobile/tablet header touch targets inside <=64px tablet / <=120px mobile header budgets; polished CommandPalette hairline rows and placeholder; fixed mobile register_item_detail capture (6/6 distinct from register.png); deduplicated MT-00001 on mobile Register cards; added right-edge scroll fade masks on horizontal tab strips."
   ],
   "open_items": [
-    "CB-SF11 (programme_id) \u2014 OPEN: no served EAF tracker.db pack in repo supplies programme_id.",
-    "DV-014 (MT-00001..MT-00080 register pack) \u2014 OPEN: packs/motor-t/ remains the 612-row showcase population.",
-    "Private Owner tracker.db Roundtrip \u2014 OPEN: verified against synthetic fixture via tools/roundtrip.mjs."
+    "Node anti_slop_dom CLI (exit 2) \u2014 offline npm playwright package gap in sandbox; verified via live Python Playwright port across all 6 pack\u00d7viewport combos.",
+    "CB-SF11 (programme_id) and DV-013/014/017/023/027/028/032 \u2014 carried from R6."
   ]
 }

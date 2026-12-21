@@ -4,7 +4,7 @@ import type { HostedWebConfig } from "./config";
 export class HostedHttpAssetsAdapter implements AssetsAdapter {
   readonly kind = "hosted-web" as const;
   readonly mosId: string;
-  private ver = "assets-143-clean";
+  private ver = "assets-pack-clean";
   private readonly assetsBaseUrl: string;
   private manifestPaths: string[] = [];
 

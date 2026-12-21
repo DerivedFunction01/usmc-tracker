@@ -40,6 +40,7 @@ export function SlicerBar({
 }: Props) {
   const [showSave, setShowSave] = useState(false);
   const [bmName, setBmName] = useState("");
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const chips: { key: keyof BiSlicers; label: string }[] = [];
   if (slicers.shortfallClass) chips.push({ key: "shortfallClass", label: `Class: ${slicers.shortfallClass}` });
@@ -57,7 +58,7 @@ export function SlicerBar({
     <section className="bi-bar" aria-label="Bookmarks and cross-filtering slicers">
       <div className="bi-bookmark-row">
         <span className="bi-section-label">
-          <Bookmark size={12} style={{ verticalAlign: "-2px" }} /> Bookmarks
+          <Bookmark size={12} className="gc4-icon-va" /> Bookmarks
         </span>
         {bookmarks.map((bm) => (
           <button
@@ -78,13 +79,13 @@ export function SlicerBar({
           + Save view
         </button>
         {showSave && (
-          <span className="row" style={{ margin: 0 }}>
+          <span className="row gc4-m0">
             <input
               value={bmName}
               onChange={(e) => setBmName(e.target.value)}
               placeholder="Bookmark name"
               aria-label="Bookmark name"
-              style={{ width: 150 }}
+              className="gc4-w-150"
             />
             <button
               type="button"
@@ -101,7 +102,16 @@ export function SlicerBar({
         )}
       </div>
 
-      <div className="bi-slicer-grid">
+      <button
+        type="button"
+        className="bi-slicer-toggle"
+        aria-expanded={mobileFiltersOpen}
+        onClick={() => setMobileFiltersOpen((v) => !v)}
+      >
+        <span><Filter size={12} className="gc4-icon-va" /> Filters{chips.length ? ` (${chips.length} active)` : ""}</span>
+        <span>{mobileFiltersOpen ? "Hide" : "Show"}</span>
+      </button>
+      <div className={`bi-slicer-grid${mobileFiltersOpen ? "" : " is-mobile-collapsed"}`}>
         <div className="bi-slicer-field">
           <label htmlFor="bi-slicer-class">Shortfall class</label>
           <select
@@ -168,7 +178,7 @@ export function SlicerBar({
       {hasAnySlicer(slicers) && (
         <div className="bi-chip-row">
           <span className="bi-section-label">
-            <Filter size={11} style={{ verticalAlign: "-1px" }} /> Active
+            <Filter size={11} className="gc4-icon-va" /> Active
           </span>
           {chips.map((chip) => (
             <button
@@ -194,7 +204,7 @@ export function SlicerBar({
               onResetAll();
             }}
           >
-            <RotateCcw size={12} style={{ verticalAlign: "-2px" }} /> Reset all
+            <RotateCcw size={12} className="gc4-icon-va" /> Reset all
           </button>
         </div>
       )}

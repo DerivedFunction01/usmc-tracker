@@ -8,6 +8,7 @@ import {
   useAnalytics,
   type RegisterOptions,
 } from "../../core/ports";
+import { humanLabel } from "../../core/domain/humanLabels";
 import {
   DistributionBars,
   ParetoChart,
@@ -158,7 +159,7 @@ export function BiDashboard({
     located: filteredItems.filter((i) => !i.unlocated).length,
     unlocated: filteredItems.filter((i) => i.unlocated).length,
     shortfalls: filteredShortfalls.length,
-    awaitingOrder: filteredShortfalls.filter((s) => s.shortfallClass === "awaiting_order").length,
+    awaitingOrder: filteredShortfalls.filter((s) => s.shortfallClass.toLowerCase().replace(/_/g, "-") === "awaiting-order").length,
     missingStatus: filteredShortfalls.filter((s) => s.shortfallClass === "missing_status").length,
     countVsDesign: filteredShortfalls.filter((s) => s.shortfallClass === "count_vs_design").length,
     shippedZero: filteredShortfalls.filter((s) => s.shortfallClass === "shipped_zero").length,
@@ -214,7 +215,7 @@ export function BiDashboard({
     return [...map.entries()]
       .map(([key, count]) => ({
         key,
-        label: key.replaceAll("_", " "),
+        label: humanLabel(key) || "Unknown",
         count,
         color: palette[key] ?? "var(--bi-bar-1)",
       }))
@@ -327,7 +328,7 @@ export function BiDashboard({
           />
         </article>
 
-        <article className="bi-card">
+        <article className={unlocatedPareto.length ? "bi-card" : "bi-card bi-card-compact"}>
           <div className="bi-card-head">
             <h2 className="bi-card-title">Unlocated Items Pareto (80/20 Focus)</h2>
             <span className="bi-card-sub">
@@ -362,9 +363,9 @@ export function BiDashboard({
             <h2 className="bi-card-title">Shortfall Class &amp; FSC Breakdown</h2>
             <span className="bi-card-sub">Click any bar to cross-filter dashboard</span>
           </div>
-          <div className="columns" style={{ gap: 10 }}>
+          <div className="columns gc4-gap-10">
             <div>
-              <div className="bi-section-label" style={{ marginBottom: 6 }}>Shortfall Class</div>
+              <div className="bi-section-label gc4-mb-6">Shortfall Class</div>
               <DistributionBars
                 items={sfClassDist}
                 activeKey={slicers.shortfallClass}
@@ -373,7 +374,7 @@ export function BiDashboard({
               />
             </div>
             <div>
-              <div className="bi-section-label" style={{ marginBottom: 6 }}>Top FSC Groups</div>
+              <div className="bi-section-label gc4-mb-6">Top FSC Groups</div>
               <DistributionBars
                 items={fscDist}
                 activeKey={slicers.fscGroup}

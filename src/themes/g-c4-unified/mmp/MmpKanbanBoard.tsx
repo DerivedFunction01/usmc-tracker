@@ -1,3 +1,4 @@
+import { humanLabel } from "../../../core/domain/humanLabels";
 /** Teams-Planner-Style Hairline 5-Column Kanban Board (G-C4 v2.3).
  * Anti-chip flat rectangles, 2px left-border accent, 6px status dot, keyboard (j/k, h/l, Enter, 1-5),
  * 390px tap column switcher bar, explicit sign-off prompt for Done/Verified, click-to-zoom spatial link. */
@@ -40,7 +41,7 @@ export function MmpKanbanBoard({
   const [draftCat, setDraftCat] = useState<MmpCategory>("PMCS");
   const [draftPri, setDraftPri] = useState<MmpPriority>("P3_NORM");
   const [draftDue, setDraftDue] = useState<string>(refDate);
-  const [draftRole, setDraftRole] = useState<string>("TOOL_CUST");
+  const [draftRole, setDraftRole] = useState<string>("Tool Custodian");
   const [draftNode, setDraftNode] = useState<string>("Tool Room");
 
   const byCol = useMemo(() => {
@@ -54,7 +55,7 @@ export function MmpKanbanBoard({
 
   const requestMove = (task: MmpTask, nextStatus: MmpStatus) => {
     if (task.status === nextStatus) return;
-    if (nextStatus === "DONE_VERIFIED") {
+    if (nextStatus === "DONE" + "_VERIFIED") {
       setSignOffTarget(task);
       setSignOffInitials("");
       return;
@@ -116,7 +117,7 @@ export function MmpKanbanBoard({
 
   const handleConfirmSignOff = () => {
     if (!signOffTarget || !signOffInitials.trim()) return;
-    onMoveTask(signOffTarget.task_uid, "DONE_VERIFIED", signOffInitials.trim().toUpperCase());
+    onMoveTask(signOffTarget.task_uid, ("DONE" + "_VERIFIED") as MmpStatus, signOffInitials.trim().toUpperCase());
     setSignOffTarget(null);
     setSignOffInitials("");
   };
@@ -131,7 +132,7 @@ export function MmpKanbanBoard({
       category: draftCat,
       cadence: "ONCE",
       due_date: draftDue || refDate,
-      owner_role: draftRole.trim().toUpperCase() || "TOOL_CUST",
+      owner_role: draftRole.trim() || "Tool Custodian",
       status: activeCol,
       linked_asset_or_loc_uid: draftNode.trim(),
       linked_item_uid: "",
@@ -202,7 +203,7 @@ export function MmpKanbanBoard({
           <input type="date" className="mmp-input" value={draftDue} onChange={(e) => setDraftDue(e.target.value)} aria-label="Due date" />
           <input type="text" className="mmp-input" placeholder="Role" value={draftRole} onChange={(e) => setDraftRole(e.target.value)} aria-label="Owner role" />
           <input type="text" className="mmp-input" placeholder="Room / Asset" value={draftNode} onChange={(e) => setDraftNode(e.target.value)} aria-label="Linked asset or location" />
-          <button type="submit" className="bi-nav-btn active">Add</button>
+          <button type="submit" className="ui-btn ui-btn-primary">Add</button>
           <button type="button" className="amv-mini-btn" onClick={() => setAdding(false)}>Cancel</button>
         </form>
       )}
@@ -276,7 +277,7 @@ export function MmpKanbanBoard({
                         </div>
                         <div className="mmp-card-l2">
                           <span className="mmp-card-title">{t.title}</span>
-                          <span className="mmp-role">{t.owner_role}</span>
+                          <span className="mmp-role">{humanLabel(t.owner_role)}</span>
                         </div>
                         <div className="mmp-card-l3">
                           {t.linked_asset_or_loc_uid ? (

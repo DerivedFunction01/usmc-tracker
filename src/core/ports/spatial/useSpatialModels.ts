@@ -247,7 +247,13 @@ export function useSpatialModels() {
     };
     if (typeof window !== "undefined") {
       window.dispatchEvent(new CustomEvent("m31.state.sync", { detail: envelope }));
-      window.postMessage(envelope, "*");
+      const targetOrigin =
+        window.location.origin && window.location.origin !== "null"
+          ? window.location.origin
+          : null;
+      if (targetOrigin) {
+        window.postMessage(envelope, targetOrigin);
+      }
     }
     setLastSync(envelope);
     return envelope;

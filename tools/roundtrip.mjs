@@ -1,35 +1,4 @@
-/**
- * The round-trip proof (STATIC-DEPLOYMENT.md, MVP proof points
- * 1-6), driven in a headless Chromium from this machine.
- *
- * The harness pages open the artifact from file:// with no
- * server. The driver script fetches the pack files sitting
- * beside the page (the harness runs Chromium with file access
- * enabled for the driver's sake only; the app itself makes no
- * fetch of any kind, which the artifact content scan and the
- * standalone render check establish) and hands the bytes to the
- * app's own API, the same code paths the file pickers call.
- * Exported packs ride back inside the results block. Results are
- * collected over the DevTools protocol in real time; each phase
- * is a separate browser process, so phase 2 is a genuinely fresh
- * browser state.
- *
- *   phase 1: import the records pack and the asset pack; verify
- *   integrity against the manifests; render the served
- *   derivations; resolve a plate image from the cached assets;
- *   close a count session with one variance; attach a
- *   photograph; export the records pack and the asset-delta
- *   pack.
- *   scan: the exported records pack's entries are the database
- *   and its manifest only; the asset-delta pack carries exactly
- *   the new photo's two payloads.
- *   phase 2: a fresh browser process imports the exported
- *   records pack, the original asset pack, and the delta pack,
- *   and shows the closed session, its adjustment, and the photo
- *   record standing.
- *
- *   node tools/roundtrip.mjs --population eaf
- */
+/* The round-trip proof (STATIC-DEPLOYMENT.md, MVP proof points */
 import { spawn } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";

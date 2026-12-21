@@ -7,17 +7,57 @@ import {
 } from "../../src/core/domain/workPackageRollup";
 import { validateWorkPackageDag } from "../../src/core/domain/workPackageSchema";
 import { buildFieldCountXlsxBytes, buildXlsxBytes, type XlsxExportOptions } from "../../src/core/domain/xlsxWriter";
-import { getPackBundle, listPackSummaries, resolvePackId } from "./packRegistry";
-import { computeStateHash, type StateStore, type TriageHoldRecord } from "./store";
+import {
+  UnknownPackError,
+  getDefaultPackId,
+  getPackBundle,
+  listPackSummaries,
+  resolvePackId,
+} from "./packRegistry";
+import {
+  MissingPreconditionError,
+  computeStateHash,
+  type StateStore,
+  type TriageHoldRecord,
+} from "./store";
 
-export const VERSION = "3.7.0";
+export const VERSION = "3.8.0";
 const DEFAULT_REF_DATE = "2026-12-20";
 const JSON_SOFT_CAP_BYTES = Math.floor(1.5 * 1024 * 1024); // 1.5 MB soft cap (413)
+
+const VALID_HOLD_TYPES: ReadonlyArray<TriageHoldRecord["hold_type"]> = [
+  "NMCM",
+  "NMCS",
+  "CAL_OVERDUE",
+  "SL3_SHORTAGE",
+  "SAFETY_LOCKOUT",
+  "MLSR_REVIEW",
+];
+const VALID_SEVERITIES: ReadonlyArray<TriageHoldRecord["severity"]> = [
+  "P1_CRIT",
+  "P2_HIGH",
+  "P3_NORM",
+];
+const VALID_TRIAGE_STATUSES: ReadonlyArray<TriageHoldRecord["status"]> = [
+  "OPEN",
+  "IN_REVIEW",
+  "WAIVED",
+  "CLOSED",
+];
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 class PayloadTooLargeError extends Error {
   constructor() {
     super("Payload exceeds 1.5 MB JSON soft cap");
     this.name = "PayloadTooLargeError";
+  }
+}
+
+class BadRequestError extends Error {
+  readonly statusCode: 400 = 400;
+  constructor(message: string) {
+    super(message);
+    this.name = "BadRequestError";
   }
 }
 
@@ -69,9 +109,14 @@ function readJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
       }
       try {
         const text = new TextDecoder().decode(merged);
-        resolve(JSON.parse(text) as Record<string, unknown>);
+        const parsed = JSON.parse(text);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+          reject(new BadRequestError("JSON body must be an object"));
+          return;
+        }
+        resolve(parsed as Record<string, unknown>);
       } catch {
-        reject(new Error("Invalid JSON body"));
+        reject(new BadRequestError("Invalid JSON body"));
       }
     });
     req.on("error", reject);
@@ -82,6 +127,31 @@ function headerStr(req: IncomingMessage, name: string): string {
   const val = req.headers[name.toLowerCase()];
   if (Array.isArray(val)) return val[0] ?? "";
   return val ?? "";
+}
+
+function normalizeIfMatchToHash(ifMatchHeader: string): string {
+  const stripped = ifMatchHeader.replace(/^W\//i, "").trim().replace(/^"|"$/g, "");
+  if (!stripped) return "";
+  return stripped.startsWith("sha256:") ? stripped : `sha256:${stripped}`;
+}
+
+function validateEnum<T extends string>(
+  raw: unknown,
+  fallback: T,
+  allowed: ReadonlyArray<T>,
+  fieldName: string,
+): T {
+  if (raw === undefined || raw === null || raw === "") {
+    return fallback;
+  }
+  if (typeof raw !== "string") {
+    throw new BadRequestError(`Invalid ${fieldName}: expected string`);
+  }
+  const found = allowed.find((v) => v === raw);
+  if (!found) {
+    throw new BadRequestError(`Invalid ${fieldName}: "${raw}". Allowed: ${allowed.join(", ")}`);
+  }
+  return found;
 }
 
 function safeTokenMatch(provided: string, expected: string): boolean {
@@ -161,14 +231,7 @@ export async function handleApiRequest(
   const parsed = new URL(rawUrl, "http://127.0.0.1");
   const pathname = parsed.pathname.replace(/\/+$/, "") || "/";
 
-  const rawPackId = parsed.searchParams.get("pack_id") || headerStr(req, "x-pack-id");
-  const rawMosId = parsed.searchParams.get("mos_id") || headerStr(req, "x-mos-id");
-  const packId = resolvePackId(rawPackId, rawMosId);
-  const pack = getPackBundle(packId);
-  const stateKey = parsed.searchParams.get("key") || "default";
-
   applyCors(req, res);
-  res.setHeader("X-Pack-ID", packId);
   if (method === "OPTIONS") {
     res.statusCode = 204;
     res.end();
@@ -176,6 +239,13 @@ export async function handleApiRequest(
   }
 
   try {
+    const rawPackId = parsed.searchParams.get("pack_id") || headerStr(req, "x-pack-id");
+    const rawMosId = parsed.searchParams.get("mos_id") || headerStr(req, "x-mos-id");
+    const packId = resolvePackId(rawPackId, rawMosId);
+    const pack = getPackBundle(packId);
+    const stateKey = parsed.searchParams.get("key") || "default";
+    res.setHeader("X-Pack-ID", packId);
+
     // 1. Health & pack list
     if (method === "GET" && pathname === "/api/health") {
       const current = await store.getState(packId, stateKey);
@@ -198,7 +268,7 @@ export async function handleApiRequest(
     if (method === "GET" && pathname === "/api/packs") {
       sendJson(res, 200, {
         schema: "eaf-packs-list-v1",
-        default_pack_id: resolvePackId(null, null),
+        default_pack_id: getDefaultPackId(),
         packs: listPackSummaries(),
       });
       return;
@@ -228,9 +298,12 @@ export async function handleApiRequest(
         typeof body.mos_id === "string" ? body.mos_id : rawMosId,
       );
       const bodyKey = typeof body.key === "string" ? body.key : stateKey;
-      const clientHash = typeof body.base_hash === "string" ? body.base_hash : "";
-      const clientVersion = typeof body.version === "number" ? body.version : undefined;
-      const ifMatch = headerStr(req, "if-match");
+      const clientHash = typeof body.base_hash === "string" ? body.base_hash.trim() : "";
+      const clientVersion =
+        typeof body.version === "number" && Number.isInteger(body.version) && body.version >= 1
+          ? body.version
+          : undefined;
+      const ifMatchHash = normalizeIfMatchToHash(headerStr(req, "if-match"));
       const incomingState =
         body.state && typeof body.state === "object" && !Array.isArray(body.state)
           ? (body.state as Record<string, unknown>)
@@ -240,38 +313,26 @@ export async function handleApiRequest(
         return;
       }
 
-      // Fast pre-check when ETag header differs from current hash format
-      if (ifMatch) {
-        const cur = await store.getState(targetPack, bodyKey);
-        if (ifMatch !== cur.etag) {
-          const proposedHash = computeStateHash(incomingState);
-          sendJson(
-            res,
-            409,
-            {
-              error: "409 Conflict: ETag mismatch",
-              base_hash: cur.base_hash,
-              etag: cur.etag,
-              version: cur.version,
-              staging_diff: {
-                schema: "eaf-staging-diff-v1",
-                mosId: cur.mos_id,
-                packId: targetPack,
-                baseHash: cur.base_hash,
-                proposedHash,
-                generatedAt: new Date().toISOString(),
-                source: "hosted-web",
-                entries: buildDiff(cur.state, incomingState),
-              },
-            },
-            { ETag: cur.etag, "X-State-Version": String(cur.version) },
-          );
-          return;
-        }
+      // Mandatory OCC precondition (no unconditional last-write-wins overwrite)
+      if (!ifMatchHash && !clientHash && clientVersion === undefined) {
+        sendJson(res, 428, {
+          error: "Missing required OCC precondition (If-Match header, base_hash, or version)",
+          code: "PRECONDITION_REQUIRED",
+        });
+        return;
       }
 
+      if (ifMatchHash && clientHash && ifMatchHash !== clientHash) {
+        sendJson(res, 409, {
+          error: "409 Conflict: If-Match header disagrees with body.base_hash",
+          code: "PRECONDITION_MISMATCH",
+        });
+        return;
+      }
+
+      const expectedHash = ifMatchHash || clientHash || undefined;
       const cas = await store.putStateIfMatch(targetPack, bodyKey, incomingState, {
-        expectedHash: clientHash || undefined,
+        expectedHash,
         expectedVersion: clientVersion,
         actor: typeof body.actor === "string" ? body.actor : "api-write",
         source: "hosted-web",
@@ -282,7 +343,7 @@ export async function handleApiRequest(
           res,
           409,
           {
-            error: "409 Conflict: base_hash or version mismatch",
+            error: "409 Conflict: ETag, base_hash, or version mismatch",
             base_hash: cas.current.base_hash,
             etag: cas.current.etag,
             version: cas.current.version,
@@ -358,17 +419,10 @@ export async function handleApiRequest(
       return;
     }
 
-    // 6. Triage holds
+    // 6. Triage holds (never resurrect deleted seed holds when live.length === 0)
     if (method === "GET" && pathname === "/api/triage") {
       const live = await store.listTriageHolds(packId);
-      const merged = live.length > 0 ? live : pack.seed_triage_holds.map((h) => ({
-        ...h,
-        pack_id: packId,
-        version: 1,
-        created_at: `${DEFAULT_REF_DATE}T00:00:00.000Z`,
-        resolved_at: null,
-      }));
-      sendJson(res, 200, { pack_id: packId, count: merged.length, holds: merged });
+      sendJson(res, 200, { pack_id: packId, count: live.length, holds: live });
       return;
     }
 
@@ -385,14 +439,32 @@ export async function handleApiRequest(
         sendJson(res, 400, { error: "Missing triage summary" });
         return;
       }
+
+      const holdType = validateEnum(body.hold_type, "NMCM", VALID_HOLD_TYPES, "hold_type");
+      const severity = validateEnum(body.severity, "P2_HIGH", VALID_SEVERITIES, "severity");
+      const status = validateEnum(body.status, "OPEN", VALID_TRIAGE_STATUSES, "status");
+
+      let partsEta: string | null = null;
+      if (body.parts_eta !== undefined && body.parts_eta !== null && body.parts_eta !== "") {
+        if (typeof body.parts_eta !== "string" || !ISO_DATE_RE.test(body.parts_eta)) {
+          sendJson(res, 400, { error: "Invalid parts_eta: expected YYYY-MM-DD" });
+          return;
+        }
+        partsEta = body.parts_eta;
+      }
+
+      const defaultOwnerRole = packId === "motor-t" ? "MT_MAINT_CHIEF" : "MAINT_CHIEF";
       const hold = await store.createTriageHold(packId, {
         asset_uid: typeof body.asset_uid === "string" ? body.asset_uid : null,
-        hold_type: (typeof body.hold_type === "string" ? body.hold_type : "NMCM") as TriageHoldRecord["hold_type"],
-        severity: (typeof body.severity === "string" ? body.severity : "P2_HIGH") as TriageHoldRecord["severity"],
-        status: (typeof body.status === "string" ? body.status : "OPEN") as TriageHoldRecord["status"],
+        hold_type: holdType,
+        severity,
+        status,
         ero_sr: typeof body.ero_sr === "string" ? body.ero_sr : null,
-        parts_eta: typeof body.parts_eta === "string" ? body.parts_eta : null,
-        owner_role: typeof body.owner_role === "string" ? body.owner_role : "MT_MAINT_CHIEF",
+        parts_eta: partsEta,
+        owner_role:
+          typeof body.owner_role === "string" && body.owner_role.trim()
+            ? body.owner_role.trim()
+            : defaultOwnerRole,
         summary: body.summary.trim(),
         evidence_note: typeof body.evidence_note === "string" ? body.evidence_note : "",
       });
@@ -549,7 +621,19 @@ export async function handleApiRequest(
       sendJson(res, 413, { error: err.message, code: "PAYLOAD_TOO_LARGE" });
       return;
     }
-    const message = err instanceof Error ? err.message : "Internal server error";
-    sendJson(res, 500, { error: message });
+    if (err instanceof UnknownPackError) {
+      sendJson(res, err.statusCode, { error: err.message, code: err.code });
+      return;
+    }
+    if (err instanceof MissingPreconditionError) {
+      sendJson(res, err.statusCode, { error: err.message, code: err.code });
+      return;
+    }
+    if (err instanceof BadRequestError) {
+      sendJson(res, err.statusCode, { error: err.message, code: "BAD_REQUEST" });
+      return;
+    }
+    console.error("[api-error]", err);
+    sendJson(res, 500, { error: "Internal server error", code: "INTERNAL_ERROR" });
   }
 }

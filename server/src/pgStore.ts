@@ -1,5 +1,6 @@
 import { Pool, type PoolClient } from "pg";
 import {
+  MissingPreconditionError,
   computeStateHash,
   makeEtag,
   type AuditLogEntry,
@@ -19,9 +20,12 @@ function getSharedPool(connectionString: string): Pool {
       max: 1,
       idleTimeoutMillis: 10_000,
       connectionTimeoutMillis: 5_000,
-      ssl: connectionString.includes("sslmode=require") || connectionString.includes("neon.tech") || connectionString.includes("supabase.")
-        ? { rejectUnauthorized: true }
-        : undefined,
+      ssl:
+        connectionString.includes("sslmode=require") ||
+        connectionString.includes("ssl=true") ||
+        process.env.PGSSLMODE === "require"
+          ? { rejectUnauthorized: true }
+          : undefined,
     });
   }
   return globalForPg.__eafPgPool;
@@ -47,8 +51,8 @@ function mapStateRow(row: Record<string, unknown>, mosIdFallback: string): Store
 }
 
 /**
- * Pooled Postgres StateStore (Neon -pooler / Supabase :6543 / Postgres 15+).
- * Uses single-statement atomic conditional UPDATE for race-free 409 Conflict handling.
+ * Pooled Postgres StateStore (Postgres 15+ pooled connection).
+ * Enforces mandatory atomic OCC predicates inside a single transaction.
  */
 export class PostgresStateStore implements StateStore {
   readonly backendName = "postgres-pooled";
@@ -122,8 +126,17 @@ export class PostgresStateStore implements StateStore {
     state: Record<string, unknown>,
     actor = "anonymous",
   ): Promise<StoredStateRecord> {
-    const res = await this.putStateIfMatch(packId, key, state, { actor, source: "hosted-web" });
-    return res.ok ? res.record : res.current;
+    const current = await this.getState(packId, key);
+    const res = await this.putStateIfMatch(packId, key, state, {
+      expectedHash: current.base_hash,
+      expectedVersion: current.version,
+      actor,
+      source: "hosted-web",
+    });
+    if (!res.ok) {
+      throw new Error(`CAS conflict during putState for ${packId}:${key}`);
+    }
+    return res.record;
   }
 
   async putStateIfMatch(
@@ -132,6 +145,13 @@ export class PostgresStateStore implements StateStore {
     incomingState: Record<string, unknown>,
     opts: CasPutOptions = {},
   ): Promise<CasPutResult> {
+    const hasHash = typeof opts.expectedHash === "string" && opts.expectedHash.trim().length > 0;
+    const hasVersion =
+      typeof opts.expectedVersion === "number" && Number.isInteger(opts.expectedVersion) && opts.expectedVersion >= 1;
+    if (!hasHash && !hasVersion) {
+      throw new MissingPreconditionError();
+    }
+
     const client = await this.pool.connect();
     const mosId = packId === "motor-t" ? "MOTOR-T" : "EAF";
     try {
@@ -141,7 +161,18 @@ export class PostgresStateStore implements StateStore {
       const newEtag = makeEtag(newHash);
       const actor = opts.actor ?? "anonymous";
 
-      // Atomic conditional UPDATE — zero race window under concurrent serverless PUTs
+      // Explicit non-nullable OCC WHERE clauses executed atomically inside transaction
+      const predicates: string[] = ["pack_id = $1", "state_key = $2"];
+      const params: unknown[] = [packId, key, newHash, newEtag, JSON.stringify(incomingState), actor];
+      if (hasHash) {
+        params.push(opts.expectedHash);
+        predicates.push(`base_hash = $${params.length}`);
+      }
+      if (hasVersion) {
+        params.push(opts.expectedVersion);
+        predicates.push(`version = $${params.length}`);
+      }
+
       const updated = await client.query(
         `UPDATE pack_states
             SET version    = version + 1,
@@ -150,21 +181,9 @@ export class PostgresStateStore implements StateStore {
                 state_json = $5::jsonb,
                 updated_by = $6,
                 updated_at = now()
-          WHERE pack_id    = $1
-            AND state_key  = $2
-            AND ($7::text   IS NULL OR base_hash = $7)
-            AND ($8::bigint IS NULL OR version   = $8)
+          WHERE ${predicates.join("\n            AND ")}
           RETURNING pack_id, state_key, version, base_hash, etag, state_json, updated_by, updated_at`,
-        [
-          packId,
-          key,
-          newHash,
-          newEtag,
-          JSON.stringify(incomingState),
-          actor,
-          opts.expectedHash ?? null,
-          typeof opts.expectedVersion === "number" ? opts.expectedVersion : null,
-        ],
+        params,
       );
 
       if (!updated.rowCount || updated.rowCount === 0) {
@@ -256,7 +275,11 @@ export class PostgresStateStore implements StateStore {
       evidence_note: String(r.evidence_note ?? ""),
       version: Number(r.version),
       created_at: r.created_at instanceof Date ? r.created_at.toISOString() : String(r.created_at),
-      resolved_at: r.resolved_at ? (r.resolved_at instanceof Date ? r.resolved_at.toISOString() : String(r.resolved_at)) : null,
+      resolved_at: r.resolved_at
+        ? r.resolved_at instanceof Date
+          ? r.resolved_at.toISOString()
+          : String(r.resolved_at)
+        : null,
     }));
   }
 
@@ -272,8 +295,17 @@ export class PostgresStateStore implements StateStore {
        RETURNING hold_id, pack_id, asset_uid, hold_type, severity, status, ero_sr, parts_eta,
                  owner_role, summary, evidence_note, version, created_at, resolved_at`,
       [
-        holdId, packId, hold.asset_uid, hold.hold_type, hold.severity, hold.status,
-        hold.ero_sr, hold.parts_eta, hold.owner_role, hold.summary, hold.evidence_note,
+        holdId,
+        packId,
+        hold.asset_uid,
+        hold.hold_type,
+        hold.severity,
+        hold.status,
+        hold.ero_sr,
+        hold.parts_eta,
+        hold.owner_role,
+        hold.summary,
+        hold.evidence_note,
       ],
     );
     const r = res.rows[0] as Record<string, unknown>;
@@ -320,6 +352,7 @@ export class PostgresStateStore implements StateStore {
           RETURNING pack_id, state_key, version, base_hash, etag, state_json, updated_by, updated_at`,
         [packId, newHash, newEtag, JSON.stringify(initialState), actor],
       );
+      await client.query(`DELETE FROM triage_holds WHERE pack_id = $1`, [packId]);
       await client.query(
         `INSERT INTO state_audit_log
            (pack_id, state_key, prev_version, new_version, prev_hash, new_hash, actor, source, summary, diff_json)

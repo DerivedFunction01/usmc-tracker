@@ -84,9 +84,9 @@ export function HorizonTimelineTab({ analytics, onOpenSessions }: HorizonTimelin
             <EmptyStrip message="No active loaners logged on this pack." />
           ) : (
             <>
-              <ul className="wa-event-list" aria-label="Active loaners list">
+              <div role="list" className="wa-event-list" aria-label="Active loaners list">
                 {loanerPager.pageItems.map((ev) => (
-                  <li key={ev.eventId} className="wa-event-row">
+                  <div role="listitem" key={ev.eventId} className="wa-event-row">
                     <div className="wa-event-main">
                       <span className="wa-event-id">{ev.itemId}</span>
                       <span className="wa-event-meta">
@@ -96,9 +96,9 @@ export function HorizonTimelineTab({ analytics, onOpenSessions }: HorizonTimelin
                     <Button size="compact" onClick={() => void custody.returnItem(ev.eventId)}>
                       Return
                     </Button>
-                  </li>
+                  </div>
                 ))}
-              </ul>
+              </div>
               <PaginationBar
                 page={loanerPager.page}
                 totalPages={loanerPager.totalPages}
@@ -122,9 +122,9 @@ export function HorizonTimelineTab({ analytics, onOpenSessions }: HorizonTimelin
             <EmptyStrip message="No turnover snapshots recorded yet." />
           ) : (
             <>
-              <ul className="wa-event-list" aria-label="Turnover snapshots list">
+              <div role="list" className="wa-event-list" aria-label="Turnover snapshots list">
                 {snapshotPager.pageItems.map((sn) => (
-                  <li key={sn.snapshotId} className="wa-event-row">
+                  <div role="listitem" key={sn.snapshotId} className="wa-event-row">
                     <div className="wa-event-main">
                       <span className="wa-event-id">{sn.snapshotId}</span>
                       <span className="wa-event-meta ui-tnum">
@@ -134,9 +134,9 @@ export function HorizonTimelineTab({ analytics, onOpenSessions }: HorizonTimelin
                         {sn.unlocatedCountSnapshot.toLocaleString()} unloc
                       </span>
                     </div>
-                  </li>
+                  </div>
                 ))}
-              </ul>
+              </div>
               <PaginationBar
                 page={snapshotPager.page}
                 totalPages={snapshotPager.totalPages}

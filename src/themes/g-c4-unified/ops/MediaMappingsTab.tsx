@@ -147,12 +147,12 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
       <div className="bi-card-head">
         <div>
           <h2 className="bi-card-title">
-            <ArrowLeftRight size={16} /> Corpus <code>media_mappings</code> Overlay
+            <ArrowLeftRight size={16} /> Corpus Media Mappings Overlay
           </h2>
           <p className="bi-card-sub">
             {port.assets.length} pointer-only assets (zero BLOBs) &middot; {port.mappings.length} many-to-many links
-            (<code>depicts</code> {port.relationCounts.depicts}, <code>documents</code> {port.relationCounts.documents},{" "}
-            <code>evidences</code> {port.relationCounts.evidences}) &middot; {port.standInCount} <code>photo_stand_in</code>{" "}
+            (depicts {port.relationCounts.depicts}, documents {port.relationCounts.documents},{" "}
+            supporting evidence {port.relationCounts.evidences}) &middot; {port.standInCount} photo stand-in{" "}
             &middot; {port.coverageGaps.length} coverage gaps.
           </p>
         </div>
@@ -180,7 +180,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
       </div>
 
       {packStatus && (
-        <div className="bi-card-sub" role="status" style={{ marginBottom: 6 }}>
+        <div className="bi-card-sub gc4-mb-6" role="status">
           <Badge tone={packStatus.startsWith("Pack load failed") ? "bad" : "ok"}>{packStatus}</Badge>
         </div>
       )}
@@ -202,7 +202,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
             checked={standInOnly}
             onChange={(e) => setStandInOnly(e.target.checked)}
           />
-          <code>photo_stand_in</code> / provisional only
+          photo stand-in / provisional only
         </label>
       </div>
 
@@ -225,19 +225,19 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
 
               {activeAsset && (
                 <>
-                  <div className="wa-kv-list" style={{ marginTop: 10 }}>
+                  <div className="wa-kv-list gc4-mt-10">
                     <div><span>Asset ID</span><code>{activeAsset.asset_id}</code></div>
                     <div><span>SHA-256 Pointer</span><code>{activeAsset.sha256}</code></div>
                     <div><span>Rendition Grade / State</span><strong>{activeAsset.rendition_grade} / {activeAsset.rendition_state}</strong></div>
-                    <div><span>Stand-In / Proxy</span><strong>{activeAsset.photo_stand_in ? "Yes (photo_stand_in)" : activeAsset.provisional_proxy ? "Provisional proxy" : "No"}</strong></div>
+                    <div><span>Stand-In / Proxy</span><strong>{activeAsset.photo_stand_in ? "Yes (stand-in)" : activeAsset.provisional_proxy ? "Provisional proxy" : "No"}</strong></div>
                     <div><span>Source Pack</span><code>{activeAsset.source_pack}</code></div>
                     <div><span>BLOBs Embedded</span><strong>false (pointer-only)</strong></div>
                   </div>
 
                   <h4>Linked Entities ({assetMappings.length})</h4>
-                  <ul className="mm-link-list">
+                  <div role="list" className="mm-link-list">
                     {assetMappings.map((m) => (
-                      <li key={m.mapping_id}>
+                      <div role="listitem" key={m.mapping_id}>
                         <Button
                           size="compact"
                           onClick={() => {
@@ -249,11 +249,11 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
                         </Button>
                         <span className="bi-card-sub">
                           {m.region ? ` [${m.region.x}, ${m.region.y}, ${m.region.w}, ${m.region.h}]` : ""}
-                          {m.photo_stand_in ? " · photo_stand_in" : ""}
+                          {m.photo_stand_in ? " · stand-in" : ""}
                         </span>
-                      </li>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 </>
               )}
             </div>
@@ -270,7 +270,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
                   <div className="mm-row-top">
                     <strong><FileImage size={14} /> {a.asset_id}</strong>
                     <Badge tone={a.photo_stand_in ? "warn" : a.provisional_proxy ? "violet" : "ok"}>
-                      {a.photo_stand_in ? "photo_stand_in" : a.rendition_state}
+                      {a.photo_stand_in ? "Stand-In" : a.rendition_state}
                     </Badge>
                   </div>
                   <div className="bi-card-sub">{a.title}</div>
@@ -320,11 +320,11 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
               {entityMappings.length === 0 ? (
                 <p className="bi-card-sub">No media artifacts linked to this entity.</p>
               ) : (
-                <ul className="mm-link-list">
+                <div role="list" className="mm-link-list">
                   {entityMappings.map((m) => {
                     const asset = port.assetById(m.asset_id);
                     return (
-                      <li key={m.mapping_id}>
+                      <div role="listitem" key={m.mapping_id}>
                         <Button
                           size="compact"
                           onClick={() => {
@@ -338,10 +338,10 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
                         <span className="bi-card-sub">
                           {asset ? ` ${asset.title} (${asset.rendition_grade})` : ""}
                         </span>
-                      </li>
+                      </div>
                     );
                   })}
-                </ul>
+                </div>
               )}
             </div>
           }

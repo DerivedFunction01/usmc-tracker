@@ -1,27 +1,4 @@
-/**
- * JS bundle builders (STATIC-DEPLOYMENT.md): assemble the records
- * pack and the asset pack for one population.
- *
- * The records pack carries the tracker's own SQLite database: a
- * copy of the base database (built by the Python importer, this
- * pass) with the backend's derivation outputs materialized into
- * the served_derivations table and a pack_lineage row naming the
- * parent pack. The pack's identity is the sha256 of the final
- * database bytes, stated in records-manifest.json.
- *
- * The asset pack carries payloads under the package's carry rule
- * (tools/build_package.py is the reference form): renditions and
- * standalone payloads travel, hash-verified; originals travel as
- * manifest entries only; ranges share their parent's key;
- * tombstoned and not-stored records carry no payload; a pending
- * intake record refuses the build. Entries are stored, never
- * deflated: the payloads are already compressed.
- *
- * Usage:
- *   node build-packs.mjs --db base.db --derivations DIR \
- *     --population eaf --exporter NAME --out-dir DIR \
- *     [--assets-root DIR] [--parent-pack ID] [--as-of DATE]
- */
+/* JS bundle builders (STATIC-DEPLOYMENT.md): assemble the records */
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";

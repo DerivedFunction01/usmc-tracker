@@ -1,8 +1,4 @@
-/** Verified Spatial Models Reference Panel for G-C4 v1.6.
- * Integrates read-only M-31 iter-25 (PASS) + Queue 2 iter-9 (PASS) manifests,
- * open drill-visit items verbatim, P2-4 unverified flag, #35 tire tear read-only overlay,
- * real-scale responsive bay SVG, and m31.state.sync v1.0 envelope emitter.
- * Zero SQL, zero runtime CDN, zero privacy hits, LOD 0-3 fastener ban respected. */
+/* Verified Spatial Models Reference Panel for G-C4 v1.6. */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Radio, ShieldCheck, AlertTriangle, Layers, Compass, Package, Wrench } from "lucide-react";
 import { AssetModelViewer } from "./AssetModelViewer";
@@ -15,6 +11,30 @@ import type { Q5FamilyRecord } from "./zipHydrator";
 import groupedRaw from "../../../core/data/grouped-families-v2.1.json";
 import type { SpatialJumpDetail } from "../CommandPalette";
 import { useSpatialModels } from "../../../core/ports";
+
+
+function DriveAnchorRef({ driveId }: { driveId: string }) {
+  if (__BUILD_TARGET__ === "hosted-web") {
+    return (
+      <a
+        className="sm-anchor-link"
+        href={`https://drive.google.com/file/d/${driveId}/view`}
+        target="_blank"
+        rel="noreferrer"
+        title={driveId}
+        data-drive-id={driveId}
+      >
+        Drive ref
+      </a>
+    );
+  }
+  return (
+    <span className="sm-anchor-link" title={`Drive ID: ${driveId}`} data-drive-id={driveId}>
+      Drive ref
+    </span>
+  );
+}
+
 
 export interface SpatialModelsPanelProps {
   population: string;
@@ -29,8 +49,8 @@ const BAY_FOCUS_ZONES: Record<BayFocusId, { label: string; parent: BayFocusId | 
   tool: { label: "Tool Room", parent: "bay", vb: [104, 16, 74, 86] },
   fuels: { label: "Fuels (NON-EAF)", parent: "bay", vb: [166, 18, 70, 82] },
   arff: { label: "ARFF (NOT EAF)", parent: "bay", vb: [20, 114, 54, 72] },
-  m31_1: { label: "M-31 #1", parent: "bay", vb: [80, 114, 60, 74] },
-  m31_2: { label: "M-31 #2", parent: "bay", vb: [142, 114, 60, 74] },
+  m31_1: { label: "Slot #1", parent: "bay", vb: [80, 114, 60, 74] },
+  m31_2: { label: "Slot #2", parent: "bay", vb: [142, 114, 60, 74] },
   yard06: { label: "YARD-06 Matting", parent: "yard", vb: [252, 142, 166, 58] },
 };
 
@@ -40,9 +60,11 @@ function prefersReducedMotionBay(): boolean {
   return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 }
 
+const fmtMeta = (v: string): string => v.replace(/_/g, " ");
+
 export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
   const { data, lastSync, emitSync } = useSpatialModels();
-  const [activeModelId, setActiveModelId] = useState<string>("M-31");
+  const [activeModelId, setActiveModelId] = useState<string>("PRIMARY-ASSET");
   const viewerRef = useRef<HTMLDivElement | null>(null);
   const familyRef = useRef<HTMLDivElement | null>(null);
   const [requestedPartName, setRequestedPartName] = useState<string | null>(null);
@@ -125,9 +147,9 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
         emitSync(detail.modelId, detail.modelId);
         viewerRef.current?.scrollIntoView({ behavior: prefersReducedMotionBay() ? "auto" : "smooth", block: "nearest" });
       } else if (detail.kind === "part" && detail.partName) {
-        setActiveModelId(detail.modelId || "M-31");
+        setActiveModelId(detail.modelId || m31.model_id);
         setRequestedPartName(detail.partName);
-        emitSync(detail.partName, detail.modelId || "M-31");
+        emitSync(detail.partName, detail.modelId || m31.model_id);
         viewerRef.current?.scrollIntoView({ behavior: prefersReducedMotionBay() ? "auto" : "smooth", block: "nearest" });
       } else if (detail.kind === "drill" && typeof detail.drillIdx === "number") {
         setActiveDrillIdx(detail.drillIdx);
@@ -156,24 +178,42 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
   const { m31_hero: m31, queue2_bay_yard: q2, graduated_queues: gq, hygiene, sync_protocol: sync } = data;
   const isMt = population.toLowerCase().includes("motor") || population.toLowerCase() === "mt";
 
+  if (isMt) {
+    return (
+      <section className="panel sm-wrap" data-testid="spatial-models-mt-empty" aria-label="Spatial Models">
+        <div className="sm-head">
+          <div>
+            <h2 className="sm-title">Spatial Models &amp; Bay</h2>
+            <div className="bi-subtitle">Active pack: {population || "Motor Transport"}</div>
+          </div>
+        </div>
+        <div className="sm-card">
+          <p className="wa-sub">
+            No bay or equipment mesh contract is attached to this pack yet. EAF reference models are hidden to keep packs strictly isolated.
+          </p>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section
       className="panel sm-wrap"
       data-testid="spatial-models-v16-panel"
       data-sync-protocol={`${sync.name}:${sync.version}`}
-      aria-label="Verified Spatial Models M-31 iter-25 and Queue 2 iter-9"
+      aria-label="Verified Spatial Models"
     >
       <div className="sm-head">
         <div>
           <div className="sm-kicker cad-status-strip" data-testid="cad-global-status-strip">
-            <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" />M-31 {m31.iteration} {m31.verdict}</span>
+            <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" />{m31.model_id} {m31.iteration} {m31.verdict}</span>
             <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" />Q2 {q2.iteration} {q2.verdict}</span>
-            <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" />Q3A/3B/3C &middot; Q4 {gq.queue4.iteration} &middot; Q5</span>
+            <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" />Q3A/3B/3C &middot; Q4 {fmtMeta(gq.queue4.iteration)} &middot; Q5</span>
             <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" />{sync.name} v{sync.version}</span>
             <span className="cad-strip-item"><span className={`cad-dot${isMt ? " warn" : " ok"}`} aria-hidden="true" />{isMt ? "MT Reference Scope (NON-EAF Main)" : "EAF Active Scope"}</span>
           </div>
           <h2 className="sm-title">
-            Spatial Models &amp; Bay <HelpPopover label="Spatial Models compliance info" testId="help-spatial-models">Nominal-only (dimensional_claim: false) &middot; Offline Zero-SQL &middot; 0 runtime CDN &middot; 0 privacy hits &middot; LOD 0–3 fastener ban.</HelpPopover>
+            Spatial Models &amp; Bay <HelpPopover label="Spatial Models compliance info" testId="help-spatial-models">Nominal-only (dimensional claim: false) &middot; Offline Zero-SQL &middot; 0 runtime CDN &middot; 0 privacy hits &middot; LOD 0–3 fastener ban.</HelpPopover>
           </h2>
           <div className="bi-subtitle">
             Nominal-only &middot; LOD 0–3
@@ -196,11 +236,11 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
       )}
 
       <div className="sm-grid">
-        {/* Card 1: M-31 Hero iter-25 */}
+        {/* Card 1: Primary Hero Asset */}
         <article className="sm-card" data-testid="m31-iter25-card">
           <div className="sm-card-head">
             <h3>
-              <Compass size={15} aria-hidden="true" /> M-31 Hero &mdash; {m31.iteration} ({m31.verdict})
+              <Compass size={15} aria-hidden="true" /> {m31.model_id} Hero &mdash; {m31.iteration} ({m31.verdict})
             </h3>
             <span className="bi-badge ok">{m31.parity.contract_to_obj_ratio} parity</span>
           </div>
@@ -237,7 +277,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
               <div key={`${ov.entity_id}-${idx}`} className="sm-callout neutral" data-testid="m31-status-overlay">
                 <ShieldCheck size={14} aria-hidden="true" />
                 <div>
-                  <strong>Read-only <code>status_overlays</code> &middot; {ov.entity_id}</strong>
+                  <strong>Read-only status overlays &middot; {ov.entity_id}</strong>
                   <div className="sm-callout-text">{ov.condition_note}</div>
                 </div>
               </div>
@@ -246,14 +286,14 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
 
           <div className="sm-anchors">
             <div className="sm-anchors-label">Read-only Drive anchors</div>
-            <ul className="sm-anchor-list">
+            <div role="list" className="sm-anchor-list">
               {Object.entries(m31.drive_anchors).map(([k, a]) => (
-                <li key={k}>
-                  <span>{a.title}</span>
-                  <code>{a.drive_id}</code>
-                </li>
+                <div role="listitem" key={k}>
+                  <span>{fmtMeta(a.title)} </span>
+                  <DriveAnchorRef driveId={a.drive_id} />
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         </article>
 
@@ -313,81 +353,81 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
               role="img"
               aria-label="EAF North Bay 20.4 by 21.4 meters versus Motor T Others 53.0 by 22.5 meters non-EAF"
             >
-              {/* Background yard frame */}
+              {/* Background yard_frame */}
               <rect x="4" y="4" width="532" height="207" rx="6" fill="var(--bi-surface-alt)" stroke="var(--bi-border-strong)" strokeWidth="1" />
               {/* Left: EAF North Bay 20.4 x 21.4 m */}
               <rect x="18" y="24" width="214" height="170" rx="4" fill="var(--bi-surface)" stroke="var(--bi-accent)" strokeWidth="2" />
-              <text x="125" y="18" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--bi-ink)">EAF North Bay · 20.4 &times; 21.4 m (67 &times; 70 ft)</text>
+              <text x="125" y="18" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-ink)">EAF North Bay · 20.4 &times; 21.4 m (67 &times; 70 ft)</text>
               {/* West Office Strip BAY-16 (0.0 px flush) */}
               <rect className="sm-bay-clickable" data-testid="bay-zone-office" x="18" y="24" width="38" height="68" fill="var(--bi-accent-soft)" stroke="var(--bi-accent)" strokeWidth="1.2" onClick={() => focusBayZone("office")} />
-              <text x="37" y="46" textAnchor="middle" fontSize="7.2" fontWeight="700" fill="var(--bi-ink)">BAY-16</text>
-              <text x="37" y="56" textAnchor="middle" fontSize="6.5" fill="var(--bi-ink-muted)">D1 / D2</text>
+              <text x="37" y="46" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-ink)">BAY-16</text>
+              <text x="37" y="56" textAnchor="middle" fontSize="10.5" fill="var(--bi-ink-muted)">D1 / D2</text>
               <line x1="21" y1="74" x2="53" y2="74" stroke="var(--bi-ink-muted)" strokeWidth="1" strokeDasharray="3 2" />
-              <text x="37" y="84" textAnchor="middle" fontSize="6" fill="var(--bi-ink-muted)">~3rd?</text>
+              <text x="37" y="84" textAnchor="middle" fontSize="10.5" fill="var(--bi-ink-muted)">~3rd?</text>
               {/* CPTL north trio flush zero-gap (P2-3 breathing-room polish) */}
               <rect className="sm-bay-clickable" data-testid="bay-zone-cptl" x="56" y="24" width="54" height="68" fill="var(--bi-surface-alt)" stroke="var(--bi-border-strong)" strokeWidth="1" onClick={() => focusBayZone("cptl")} />
               <rect x="61" y="26" width="12" height="8" fill="var(--bi-border-strong)" />
               <rect x="73" y="26" width="18" height="9" fill="var(--bi-accent)" />
               <rect x="91" y="26" width="14" height="8" fill="var(--bi-warn)" />
-              <text x="83" y="50" textAnchor="middle" fontSize="7.4" fontWeight="700" fill="var(--bi-ink)">CPTL</text>
-              <text x="83" y="64" textAnchor="middle" fontSize="5.9" fill="var(--bi-ink-muted)">0-gap trio</text>
-              <text x="83" y="76" textAnchor="middle" fontSize="5.6" fill="var(--bi-ink-muted)">3.52 / 5.60m</text>
+              <text x="83" y="50" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-ink)">CPTL</text>
+              <text x="83" y="64" textAnchor="middle" fontSize="10.5" fill="var(--bi-ink-muted)">0-gap trio</text>
+              <text x="83" y="76" textAnchor="middle" fontSize="10.5" fill="var(--bi-ink-muted)">3.52 / 5.60m</text>
               {/* Tool room + Grey 6.75m shelf N-S */}
               <rect className="sm-bay-clickable" data-testid="bay-zone-tool" x="110" y="24" width="60" height="68" fill="var(--bi-surface-alt)" stroke="var(--bi-border-strong)" strokeWidth="1" onClick={() => focusBayZone("tool")} />
-              <text x="140" y="42" textAnchor="middle" fontSize="7.5" fontWeight="700" fill="var(--bi-ink)">Tool</text>
+              <text x="140" y="42" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-ink)">Tool</text>
               <rect x="158" y="30" width="9" height="54" fill="var(--bi-ink-muted)" />
-              <text x="128" y="51" textAnchor="middle" fontSize="5.8" fill="var(--bi-ink-muted)">Grey N–S</text>
-              <text x="128" y="59" textAnchor="middle" fontSize="5.5" fill="var(--bi-ink-muted)" data-testid="tool-dim-label">6.75m/8m</text>
+              <text x="128" y="51" textAnchor="middle" fontSize="10.5" fill="var(--bi-ink-muted)">Grey N–S</text>
+              <text x="128" y="59" textAnchor="middle" fontSize="10.5" fill="var(--bi-ink-muted)" data-testid="tool-dim-label">6.75m/8m</text>
               <line x1="143" y1="57" x2="158" y2="57" stroke="var(--bi-ink-muted)" strokeWidth="0.6" strokeDasharray="2 1" />
               {/* Fuels (NOT EAF) */}
               <rect className="sm-bay-clickable" data-testid="bay-zone-fuels" x="170" y="24" width="62" height="68" fill="var(--bi-warn-soft)" stroke="var(--bi-warn)" strokeWidth="1" onClick={() => focusBayZone("fuels")} />
-              <text x="201" y="56" textAnchor="middle" fontSize="7.2" fontWeight="700" fill="var(--bi-warn)">Fuels</text>
-              <text x="201" y="66" textAnchor="middle" fontSize="6" fill="var(--bi-warn)">NON-EAF</text>
+              <text x="201" y="56" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-warn)">Fuels</text>
+              <text x="201" y="66" textAnchor="middle" fontSize="10.5" fill="var(--bi-warn)">NON-EAF</text>
               {/* Open BAY-18 corridor */}
-              <text x="48" y="106" textAnchor="middle" fontSize="6.4" fontWeight="700" fill="var(--bi-ok)">BAY-18 open</text>
-              {/* SW ARFF + twin M-31 slots */}
+              <text x="48" y="106" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-ok)">BAY-18 open</text>
+              {/* SW ARFF + twin primary asset slots */}
               <rect className="sm-bay-clickable" data-testid="bay-zone-arff" x="24" y="122" width="44" height="58" rx="2" fill="var(--bi-warn-soft)" stroke="var(--bi-warn)" strokeWidth="1" strokeDasharray="3 2" onClick={() => focusBayZone("arff")} />
-              <text x="46" y="149" textAnchor="middle" fontSize="7" fontWeight="700" fill="var(--bi-warn)">ARFF</text>
-              <text x="46" y="159" textAnchor="middle" fontSize="5.8" fill="var(--bi-warn)">NOT EAF</text>
-              <g className="sm-bay-clickable" role="button" tabIndex={0} aria-label="Open M-31 slot 1 in interactive 3D/2D viewer" data-testid="bay-click-m31-1" onClick={() => { focusBayZone("m31_1"); openModel("M-31", "M31-UNIT-1"); }} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModel("M-31", "M31-UNIT-1"); } }}>
+              <text x="46" y="149" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-warn)">ARFF</text>
+              <text x="46" y="159" textAnchor="middle" fontSize="10.5" fill="var(--bi-warn)">NOT EAF</text>
+              <g className="sm-bay-clickable" role="button" tabIndex={0} aria-label="Open primary asset slot 1 in interactive 3D/2D viewer" data-testid="bay-click-m31-1" onClick={() => { focusBayZone("m31_1"); openModel(m31.model_id, "UNIT-1"); }} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModel(m31.model_id, "UNIT-1"); } }}>
                 <rect x="86" y="120" width="48" height="60" rx="2" fill="var(--bi-ok-soft)" stroke="var(--bi-ok)" strokeWidth="1.4" />
-                <text x="110" y="148" textAnchor="middle" fontSize="7.2" fontWeight="700" fill="var(--bi-ok)">M-31 #1</text>
-                <text x="110" y="158" textAnchor="middle" fontSize="5.8" fill="var(--bi-ok)">iter-25</text>
+                <text x="110" y="148" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-ok)">Slot #1</text>
+                <text x="110" y="158" textAnchor="middle" fontSize="10.5" fill="var(--bi-ok)">iter-25</text>
               </g>
-              <g className="sm-bay-clickable" role="button" tabIndex={0} aria-label="Open M-31 slot 2 in interactive 3D/2D viewer" data-testid="bay-click-m31-2" onClick={() => { focusBayZone("m31_2"); openModel("M-31", "M31-UNIT-2"); }} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModel("M-31", "M31-UNIT-2"); } }}>
+              <g className="sm-bay-clickable" role="button" tabIndex={0} aria-label="Open primary asset slot 2 in interactive 3D/2D viewer" data-testid="bay-click-m31-2" onClick={() => { focusBayZone("m31_2"); openModel(m31.model_id, "UNIT-2"); }} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModel(m31.model_id, "UNIT-2"); } }}>
                 <rect x="148" y="120" width="48" height="60" rx="2" fill="var(--bi-ok-soft)" stroke="var(--bi-ok)" strokeWidth="1.4" />
-                <text x="172" y="148" textAnchor="middle" fontSize="7.2" fontWeight="700" fill="var(--bi-ok)">M-31 #2</text>
-                <text x="172" y="158" textAnchor="middle" fontSize="5.8" fill="var(--bi-ok)">iter-25</text>
+                <text x="172" y="148" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-ok)">Slot #2</text>
+                <text x="172" y="158" textAnchor="middle" fontSize="10.5" fill="var(--bi-ok)">iter-25</text>
               </g>
               {/* South doors 60% */}
               <line x1="60" y1="194" x2="104" y2="194" stroke="var(--bi-ink)" strokeWidth="3.5" />
               <line x1="146" y1="194" x2="190" y2="194" stroke="var(--bi-ink)" strokeWidth="3.5" />
-              <text x="125" y="206" textAnchor="middle" fontSize="6.8" fill="var(--bi-ink-muted)">South Doors 12.2 m (60%) · 4.1 m clear/side</text>
+              <text x="125" y="206" textAnchor="middle" fontSize="10.5" fill="var(--bi-ink-muted)">South Doors 12.2 m (60%) · 4.1 m clear/side</text>
 
               {/* Right: Motor T / Others (NON-EAF) + YARD-06 */}
               <rect x="260" y="24" width="260" height="112" rx="4" fill="var(--bi-surface)" stroke="var(--bi-border-strong)" strokeWidth="1.5" strokeDasharray="5 3" />
               <text x="390" y="72" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--bi-ink)">Motor T / Others</text>
-              <text x="390" y="88" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--bi-warn)">NON-EAF · 53.0 &times; 22.5 m (174 &times; 74 ft)</text>
-              <text x="390" y="104" textAnchor="middle" fontSize="7.5" fill="var(--bi-ink-muted)">Aerial ISO proxy · 0.1232 m/px (n=7)</text>
+              <text x="390" y="88" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-warn)">NON-EAF · 53.0 &times; 22.5 m (174 &times; 74 ft)</text>
+              <text x="390" y="104" textAnchor="middle" fontSize="10.5" fill="var(--bi-ink-muted)">Aerial ISO proxy · 0.1232 m/px (n=7)</text>
 
               {/* YARD-06 Matting */}
               <rect className="sm-bay-clickable" data-testid="bay-zone-yard06" x="260" y="150" width="150" height="44" rx="4" fill="var(--bi-accent-soft)" stroke="var(--bi-accent)" strokeWidth="1.2" onClick={() => focusBayZone("yard06")} />
-              <text x="342" y="170" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="var(--bi-ink)">YARD-06 · EAF Matting</text>
-              <text x="335" y="182" textAnchor="middle" fontSize="6.8" fill="var(--bi-ink-muted)">Banded Matting Packs · 0 privacy hits</text>
+              <text x="342" y="170" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-ink)">YARD-06 · EAF Matting</text>
+              <text x="335" y="182" textAnchor="middle" fontSize="10.5" fill="var(--bi-ink-muted)">Banded Matting Packs · 0 privacy hits</text>
 
               {/* 20ft ISO Ref (P2-2: text-anchor=end with x<=viewBoxWidth-12, hidden in zoomed bay views) */}
               {(bayFocus === "yard" || bayFocus === "yard06") && (
                 <g data-testid="bay-iso-ref-group">
                   <rect x="424" y="150" width="96" height="44" rx="4" fill="var(--bi-surface)" stroke="var(--bi-border-strong)" strokeWidth="1" />
-                  <text x="508" y="170" textAnchor="end" fontSize="8" fontWeight="700" fill="var(--bi-ink)">20 ft ISO Ref</text>
-                  <text x="508" y="182" textAnchor="end" fontSize="6.8" fill="var(--bi-ink-muted)">Scale proxy only</text>
+                  <text x="508" y="170" textAnchor="end" fontSize="10.5" fontWeight="700" fill="var(--bi-ink)">20 ft ISO Ref</text>
+                  <text x="508" y="182" textAnchor="end" fontSize="10.5" fill="var(--bi-ink-muted)">Scale proxy only</text>
                 </g>
               )}
               {/* Branch B semantic glyph badge swapped at wide yard zoom threshold */}
               {bayFocus === "yard" && (
                 <g data-testid="semantic-yard-glyph" aria-hidden="true">
                   <rect x="24" y="30" width="12" height="10" rx="1" fill="var(--bi-accent)" />
-                  <text x="30" y="37" textAnchor="middle" fontSize="5.5" fontWeight="700" fill="var(--bi-active-ink)">EAF</text>
+                  <text x="30" y="37" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-active-ink)">EAF</text>
                 </g>
               )}
               {/* Branch C directed pick-path polyline overlay (1->2->3->4) */}
@@ -408,7 +448,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
                   ].map((pt) => (
                     <g key={`pk-${pt.n}`}>
                       <circle cx={pt.x} cy={pt.y} r="6.2" fill="var(--bi-accent)" stroke="var(--bi-surface)" strokeWidth="1" />
-                      <text x={pt.x} y={pt.y + 2.1} textAnchor="middle" fontSize="6" fontWeight="700" fill="var(--bi-active-ink)">{pt.n}</text>
+                      <text x={pt.x} y={pt.y + 2.1} textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-active-ink)">{pt.n}</text>
                     </g>
                   ))}
                 </g>
@@ -418,53 +458,53 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
                 <g data-testid="bay-base-drill-pins">
                   <g className="sm-bay-clickable" data-testid="drill-pin-0" role="button" tabIndex={0} aria-label="Drill item 1: Red 950 and black cabinet photos" onClick={() => { setActiveDrillIdx(0); focusBayZone("cptl"); }}>
                     <circle cx="65" cy="43" r="5.2" fill="var(--bi-warn)" stroke="var(--bi-surface)" strokeWidth="1" />
-                    <text x="65" y="45.1" textAnchor="middle" fontSize="5.8" fontWeight="700" fill="var(--bi-active-ink)">1</text>
+                    <text x="65" y="45.1" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-active-ink)">1</text>
                   </g>
                   <g className="sm-bay-clickable" data-testid="drill-pin-1" role="button" tabIndex={0} aria-label="Drill item 2: F95 matting panel width" onClick={() => { setActiveDrillIdx(1); focusBayZone("yard06"); }}>
                     <circle cx="272" cy="160" r="5.2" fill="var(--bi-warn)" stroke="var(--bi-surface)" strokeWidth="1" />
-                    <text x="272" y="162.1" textAnchor="middle" fontSize="5.8" fontWeight="700" fill="var(--bi-active-ink)">2</text>
+                    <text x="272" y="162.1" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-active-ink)">2</text>
                   </g>
                   <g className="sm-bay-clickable" data-testid="drill-pin-2" role="button" tabIndex={0} aria-label="Drill item 3: XX-Large calibrated case length" onClick={() => { setActiveDrillIdx(2); focusBayZone("tool"); }}>
                     <circle cx="122" cy="34" r="5.2" fill="var(--bi-warn)" stroke="var(--bi-surface)" strokeWidth="1" />
-                    <text x="122" y="36.1" textAnchor="middle" fontSize="5.8" fontWeight="700" fill="var(--bi-active-ink)">3</text>
+                    <text x="122" y="36.1" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-active-ink)">3</text>
                   </g>
                   <g className="sm-bay-clickable" data-testid="drill-pin-3" role="button" tabIndex={0} aria-label="Drill item 4: Grey Shelf multimeter ITM-01200" onClick={() => { setActiveDrillIdx(3); focusBayZone("tool"); }}>
                     <circle cx="148" cy="79" r="5.2" fill="var(--bi-warn)" stroke="var(--bi-surface)" strokeWidth="1" />
-                    <text x="148" y="81.1" textAnchor="middle" fontSize="5.8" fontWeight="700" fill="var(--bi-active-ink)">4</text>
+                    <text x="148" y="81.1" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-active-ink)">4</text>
                   </g>
                 </g>
               )}
             </svg>
           </div>
 
-          <ul className="sm-assert-list">
+          <div role="list" className="sm-assert-list">
             {q2.layout_assertions.map((a) => (
-              <li key={a.id}>
+              <div role="listitem" key={a.id}>
                 <span className="bi-badge ok">{a.status}</span>
-                <span><strong>{a.label}:</strong> {a.detail}</span>
-              </li>
+                <span><strong>{a.label}:</strong> {fmtMeta(a.detail)}</span>
+              </div>
             ))}
-          </ul>
+          </div>
 
           <div className="sm-drill-box" data-testid="q2-open-drill-items">
             <div className="sm-anchors-label">Drill-Visit Items (4)</div>
             <ol className="sm-drill-list">
               {q2.open_drill_visit_items.map((item, idx) => (
-                <li key={idx} className={activeDrillIdx === idx ? "sm-drill-active" : undefined} data-testid={`drill-item-${idx}`}>{item}</li>
+                <div role="listitem" key={idx} className={activeDrillIdx === idx ? "sm-drill-active" : undefined} data-testid={`drill-item-${idx}`}>{item}</div>
               ))}
             </ol>
           </div>
 
           <div className="sm-anchors">
             <div className="sm-anchors-label">Read-only Drive anchors</div>
-            <ul className="sm-anchor-list">
+            <div role="list" className="sm-anchor-list">
               {Object.entries(q2.drive_anchors).map(([k, a]) => (
-                <li key={k}>
-                  <span>{a.title}</span>
-                  <code>{a.drive_id}</code>
-                </li>
+                <div role="listitem" key={k}>
+                  <span>{fmtMeta(a.title)} </span>
+                  <DriveAnchorRef driveId={a.drive_id} />
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         </article>
       </div>
@@ -475,7 +515,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
         onFocusPickZone={(z: PickZoneId) => focusBayZone(z)}
         showPickPathOverlay={showPickPath}
         onTogglePickPathOverlay={() => setShowPickPath((v) => !v)}
-        onInspectM31={() => openModel("M-31", "M31-UNIT-1")}
+        onInspectM31={() => openModel(m31.model_id, "UNIT-1")}
       />
 
       {/* Real Offline Interactive 3D / 2D Asset Viewer (29 real OBJs embedded) */}
@@ -502,7 +542,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
             <Package size={15} aria-hidden="true" /> Graduated Queues &mdash; 3A, 3B, 3C &amp; 4 (Proxy Reference Coverage)
           </h3>
           <span className="bi-badge neutral">
-            basis: &quot;proxy&quot; &middot; dimensional_claim: false
+            basis: &quot;proxy&quot; &middot; dimensional claim: false
           </span>
         </div>
 
@@ -510,74 +550,74 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
           {/* Queue 3A */}
           <article className="sm-card" data-testid="q3a-card">
             <div className="sm-card-head">
-              <h3>{gq.queue3a.title}</h3>
-              <span className="bi-badge ok">{gq.queue3a.iteration} &middot; {gq.queue3a.status}</span>
+              <h3>{fmtMeta(gq.queue3a.title)}</h3>
+              <span className="bi-badge ok">{fmtMeta(gq.queue3a.iteration)} &middot; {fmtMeta(gq.queue3a.status)}</span>
             </div>
             <div className="sm-q-meta">
-              <span>basis: <code>{gq.queue3a.basis}</code></span>
-              <span>dimensional_claim: <code>{String(gq.queue3a.dimensional_claim)}</code></span>
+              <span>basis: <code>{fmtMeta(gq.queue3a.basis)}</code> </span>
+              <span>dimensional claim: <code>{String(gq.queue3a.dimensional_claim)}</code> </span>
               <button type="button" className="amv-inline-btn" data-testid="open-q3a-hmmwv" onClick={() => openModel("MT-M998", "MT-M998")}>View 3D/2D</button>
             </div>
-            <ul className="sm-q-list">
+            <div role="list" className="sm-q-list">
               {gq.queue3a.items.map((it) => (
-                <li key={it.entity_id}>
-                  <strong>{it.label}</strong> (<code>{it.entity_id}</code>) &mdash; {it.rows} rows &middot; {it.detail}
-                </li>
+                <div role="listitem" key={it.entity_id}>
+                  <strong>{fmtMeta(it.label)}</strong> (<code>{it.entity_id}</code>) &mdash; {it.rows} rows &middot; {fmtMeta(it.detail)}
+                </div>
               ))}
-            </ul>
+            </div>
             <div className="sm-anchors">
               <div className="sm-anchors-label">Read-only Drive anchors ({gq.queue3a.folder_id})</div>
-              <ul className="sm-anchor-list">
+              <div role="list" className="sm-anchor-list">
                 {Object.entries(gq.queue3a.drive_anchors).map(([k, a]) => (
-                  <li key={k}>
-                    <span>{a.title}</span>
-                    <code>{a.drive_id}</code>
-                  </li>
+                  <div role="listitem" key={k}>
+                    <span>{fmtMeta(a.title)} </span>
+                    <DriveAnchorRef driveId={a.drive_id} />
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
           </article>
 
           {/* Queue 3B */}
           <article className="sm-card" data-testid="q3b-card">
             <div className="sm-card-head">
-              <h3>{gq.queue3b.title}</h3>
-              <span className="bi-badge ok">{gq.queue3b.iteration} &middot; {gq.queue3b.status}</span>
+              <h3>{fmtMeta(gq.queue3b.title)}</h3>
+              <span className="bi-badge ok">{fmtMeta(gq.queue3b.iteration)} &middot; {fmtMeta(gq.queue3b.status)}</span>
             </div>
             <div className="sm-q-meta">
-              <span>basis: <code>{gq.queue3b.basis}</code></span>
-              <span>dimensional_claim: <code>{String(gq.queue3b.dimensional_claim)}</code></span>
+              <span>basis: <code>{fmtMeta(gq.queue3b.basis)}</code> </span>
+              <span>dimensional claim: <code>{String(gq.queue3b.dimensional_claim)}</code> </span>
               <span>{gq.queue3b.dcp_roster_count}/51 DCP roster &middot; {gq.queue3b.entity_id_count} IDs</span>
             </div>
-            <ul className="sm-q-list">
+            <div role="list" className="sm-q-list">
               {gq.queue3b.items.map((m) => (
-                <li key={m.file}>
-                  <strong>{m.system}</strong> &mdash; {m.verts.toLocaleString()}v / {m.faces.toLocaleString()}f / {m.groups}g (<code>{m.basis}</code>) <button type="button" className="amv-inline-btn" onClick={() => openModel(m.file.includes("geoprobe") ? "MAJ-02-GEOPROBE" : "MAJ-01-DCP-F83", m.file.includes("geoprobe") ? "MAJ-02-GEOPROBE" : "MAJ-01-DCP-F83")}>3D/2D</button>
-                </li>
+                <div role="listitem" key={m.file}>
+                  <strong>{fmtMeta(m.system)}</strong> &mdash; {m.verts.toLocaleString()}v / {m.faces.toLocaleString()}f / {m.groups}g (<code>{fmtMeta(m.basis)}</code>) <button type="button" className="amv-inline-btn" onClick={() => openModel(m.file.includes("geoprobe") ? "MAJ-02-GEOPROBE" : "MAJ-01-DCP-F83", m.file.includes("geoprobe") ? "MAJ-02-GEOPROBE" : "MAJ-01-DCP-F83")}>3D/2D</button>
+                </div>
               ))}
-            </ul>
+            </div>
             <div className="sm-anchors">
               <div className="sm-anchors-label">Read-only Drive anchors ({gq.queue3b.folder_id})</div>
-              <ul className="sm-anchor-list">
+              <div role="list" className="sm-anchor-list">
                 {Object.entries(gq.queue3b.drive_anchors).map(([k, a]) => (
-                  <li key={k}>
-                    <span>{a.title}</span>
-                    <code>{a.drive_id}</code>
-                  </li>
+                  <div role="listitem" key={k}>
+                    <span>{fmtMeta(a.title)} </span>
+                    <DriveAnchorRef driveId={a.drive_id} />
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
           </article>
 
           {/* Queue 3C */}
           <article className="sm-card" data-testid="q3c-card">
             <div className="sm-card-head">
-              <h3>{gq.queue3c.title}</h3>
-              <span className="bi-badge ok">{gq.queue3c.iteration} &middot; {gq.queue3c.total_proxied_rows} rows</span>
+              <h3>{fmtMeta(gq.queue3c.title)}</h3>
+              <span className="bi-badge ok">{fmtMeta(gq.queue3c.iteration)} &middot; {gq.queue3c.total_proxied_rows} rows</span>
             </div>
             <div className="sm-q-meta">
-              <span>basis: <code>{gq.queue3c.basis}</code></span>
-              <span>dimensional_claim: <code>{String(gq.queue3c.dimensional_claim)}</code></span>
+              <span>basis: <code>{fmtMeta(gq.queue3c.basis)}</code> </span>
+              <span>dimensional claim: <code>{String(gq.queue3c.dimensional_claim)}</code> </span>
               <span>{gq.queue3c.obj_count} OBJs &middot; {gq.queue3c.ortho_svg_count} SVGs ({gq.queue3c.eaf_rows} EAF / {gq.queue3c.mt_rows} MT)</span>
             </div>
             <div className="sm-q-table-wrap">
@@ -602,14 +642,14 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
             </div>
             <div className="sm-anchors">
               <div className="sm-anchors-label">Read-only Drive anchors ({gq.queue3c.folder_id})</div>
-              <ul className="sm-anchor-list">
+              <div role="list" className="sm-anchor-list">
                 {Object.entries(gq.queue3c.drive_anchors).map(([k, a]) => (
-                  <li key={k}>
-                    <span>{a.title}</span>
-                    <code>{a.drive_id}</code>
-                  </li>
+                  <div role="listitem" key={k}>
+                    <span>{fmtMeta(a.title)} </span>
+                    <DriveAnchorRef driveId={a.drive_id} />
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
           </article>
         </div>
@@ -618,15 +658,15 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
         <article className="sm-card sm-q4-card" data-testid="q4-card">
           <div className="sm-card-head">
             <h3>
-              <Wrench size={15} aria-hidden="true" /> {gq.queue4.title} &mdash; {gq.queue4.iteration} ({gq.queue4.status})
+              <Wrench size={15} aria-hidden="true" /> {fmtMeta(gq.queue4.title)} &mdash; {fmtMeta(gq.queue4.iteration)} ({fmtMeta(gq.queue4.status)})
             </h3>
             <span className="bi-badge ok">
               {gq.queue4.family_count} families &middot; {gq.queue4.svg_count} SVGs &middot; {gq.queue4.obj_count} OBJs &middot; {gq.queue4.total_rows.toLocaleString()} rows
             </span>
           </div>
           <div className="sm-q-meta">
-            <span>basis: <code>{gq.queue4.basis}</code></span>
-            <span>dimensional_claim: <code>{String(gq.queue4.dimensional_claim)}</code></span>
+            <span>basis: <code>{fmtMeta(gq.queue4.basis)}</code> </span>
+            <span>dimensional claim: <code>{String(gq.queue4.dimensional_claim)}</code> </span>
             <span>modeled: <strong>{gq.queue4.modeled_template_rows}</strong> rows</span>
             <span className="bi-badge warn">
               PAR-12 LOD 0–3 BAN: {gq.queue4.banned_fastener_rows} rows &middot; {gq.queue4.par12_obj_count} OBJs
@@ -665,14 +705,14 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
           </div>
           <div className="sm-anchors">
             <div className="sm-anchors-label">Read-only Drive anchors ({gq.queue4.folder_id})</div>
-            <ul className="sm-anchor-list sm-anchor-grid">
+            <div role="list" className="sm-anchor-list sm-anchor-grid">
               {Object.entries(gq.queue4.drive_anchors).map(([k, a]) => (
-                <li key={k}>
-                  <span>{a.title}</span>
-                  <code>{a.drive_id}</code>
-                </li>
+                <div role="listitem" key={k}>
+                  <span>{fmtMeta(a.title)} </span>
+                  <DriveAnchorRef driveId={a.drive_id} />
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         </article>
       </div>
@@ -681,7 +721,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
       <RadialQuickMenu
         lastActionLabel={radialLast}
         onAction={(act: RadialActionId) => {
-          if (act === "inspect") openModel("M-31", "M31-UNIT-1");
+          if (act === "inspect") openModel(m31.model_id, "UNIT-1");
           else if (act === "pin") focusBayZone("tool");
           setRadialLast(`Action: ${act.replace("_", " ")}`);
         }}

@@ -1,21 +1,12 @@
-"""This-side prep for the JS bundle builders (STATIC-DEPLOYMENT.md,
-translation table: the importer and the derivations stay Python in
-this pass; the pack assembly is JS).
-
-Builds a population's base database with the Python importer and
-dumps every derivation the static app serves as JSON, for
-tools/build-packs.mjs to materialize into the records pack.
-
-    python3 prep.py --register-dir DIR --fixtures-dir DIR \
-        --db OUT.db --derivations-dir DIR [--as-of YYYY-MM-DD]
-"""
+"""This-side prep for the JS bundle builders (STATIC-DEPLOYMENT.md,"""
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[3]
+REPO = Path(os.environ.get("EAF_REPO_ROOT", ".")).resolve()
 sys.path.insert(0, str(REPO))
 
 from tracker import importer, store  # noqa: E402

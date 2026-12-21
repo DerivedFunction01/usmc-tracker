@@ -1,22 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone deterministic constraint scanner for USMC EAF Inventory Tracker bundles.
-
-Enforces rules consolidated from DerivedFunction01/spec-driven-starter, EAF
-MASTER-PLAN.md (G1/D2/D3), Round 11/12 release requirements, and Fiesta
-bash/script-hygiene rules.
-
-Hard boundaries:
-- Python stdlib only; zero third-party dependencies.
-- Read-only against scanned directories and zip archives.
-- Zero network calls; offline deterministic verification only.
-- Self-compliant with Fiesta bash/script-hygiene rules (zero inline Python flags,
-  zero heredocs, zero pipes, zero && chaining, zero bare git commands).
-
-Usage:
-    python3 scan_eaf_constraints.py --target path/to/bundle.zip --out-json report.json
-    python3 scan_eaf_constraints.py --target path/to/unpacked_dir --label G-C2-v1.3
-    python3 scan_eaf_constraints.py --self-check --out-json self_check.json
-"""
+"""Standalone deterministic constraint scanner for USMC EAF Inventory Tracker bundles."""
 
 from __future__ import annotations
 
@@ -129,10 +112,6 @@ _PLACEHOLDER_MARKERS = (
     "example", "placeholder", "changeme", "change-me", "xxxx",
     "dummy", "sample", "test", "fake", "none", "null",
 )
-
-
-def utc_now_iso() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def file_hashes(path: Path) -> dict[str, Any]:

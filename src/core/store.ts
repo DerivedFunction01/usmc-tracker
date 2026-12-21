@@ -1,10 +1,4 @@
-/** The application store: the working state behind the surfaces.
- * Holds the opened records database, the records pack's lineage,
- * the asset cache, and the session's new asset payloads. All pack
- * integrity is verified here, at import, against the manifests:
- * a pack whose database hash does not match its manifest is
- * refused, and an asset payload whose hash does not match its
- * manifest entry is refused. */
+/* The application store: the working state behind the surfaces. */
 import { TrackerDb, type Row } from "./db";
 import { openAssetCache, type AssetCache } from "./assets";
 import {
@@ -30,10 +24,7 @@ export interface RequiredAsset {
   kind: string;
 }
 
-/** The storage detection sequence's results (STATIC-DEPLOYMENT.md,
- * the storage-status surface): what this browser's storage did,
- * observed at open. Usage is measured; no quota figure is carried,
- * because the reported quota is not the enforceable limit. */
+/* The storage detection sequence's results (STATIC-DEPLOYMENT.md, */
 export interface StorageReport {
   persisted: boolean | null;
   usageBytes: number | null;
@@ -172,11 +163,7 @@ export class TrackerStore {
     } catch { /* localStorage on file:// is undefined behavior; tolerated */ }
   }
 
-  /** A records-mutating act has landed: the working state is
-   * newer than the last export until the next export. Persistent
-   * storage is requested here, at the first such act, per the
-   * documented guidance; the standing result is displayed and
-   * changes nothing but export prompt weight. */
+  /* A records-mutating act has landed: the working state is */
   async afterMutation(): Promise<void> {
     if (this.sentinel) this.sentinel.dirty = true;
     this.emit();
@@ -320,10 +307,7 @@ export class TrackerStore {
     return url;
   }
 
-  /** The display form of a plate's depicts media: a rendition
-   * stands in for its original wherever one is recorded. Reads
-   * register rows only; the selection rule is the plate
-   * contract's, the data is the register's. */
+  /* The display form of a plate's depicts media: a rendition */
   plateImages(plateId: string): Row[] {
     if (!this.db) return [];
     return this.db.query(

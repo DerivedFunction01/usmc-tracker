@@ -1,16 +1,8 @@
-"""Register-content comparison: the JS bundle builder's records
-pack against the Python importer's base database.
-
-Every table the Python schema carries must hash identically in
-both databases (canonical JSON of rows in rowid order). The two
-tables the JS builder adds (served_derivations, pack_lineage) are
-the named difference, reported, not compared.
-
-    python3 compare_packs.py BASE.db RECORDS-PACK.zip
-"""
+"""Register-content comparison: the JS bundle builder's records"""
 
 import hashlib
 import json
+import tempfile
 import sqlite3
 import sys
 import zipfile
@@ -27,7 +19,7 @@ def table_hash(conn, table):
 
 def main():
     base_path, pack_path = sys.argv[1], sys.argv[2]
-    tmp = Path("/tmp/_pack_compare.db")
+    tmp = Path(tempfile.gettempdir()) / "_pack_compare.db"
     with zipfile.ZipFile(pack_path) as zf:
         manifest = json.loads(zf.read("records-manifest.json"))
         tmp.write_bytes(zf.read("tracker.db"))

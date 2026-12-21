@@ -1,14 +1,4 @@
-/**
- * Adapter-level tests for the working-state composite
- * (src/core/workstate.ts): member selection by probed
- * availability, fallback on a member failing at open, the
- * selection evidence, and save/load delegation to the selected
- * member only. The real OPFS member is exercised against an
- * in-memory OPFS stub and against a getDirectory that throws
- * the SecurityError the file:// probe recorded.
- *
- *   node tools/test-workstate.mjs
- */
+/* Adapter-level tests for the working-state composite */
 import { build } from "esbuild";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

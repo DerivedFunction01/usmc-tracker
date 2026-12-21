@@ -2,6 +2,7 @@
  * and mobile card-list stack at <= 640px (zero mid-word clipping on 390px). */
 import { ArrowUpRight } from "lucide-react";
 import { isDamagedCondition, type AnalyticsItemRow } from "../../core/ports";
+import { humanLabel } from "../../core/domain/humanLabels";
 import { PaginationBar, usePagination } from "../../ui";
 
 interface Props {
@@ -15,7 +16,7 @@ interface Props {
 
 function classBadgeTone(cls: string | null): "bad" | "warn" | "violet" | "neutral" {
   if (cls === "shipped_zero") return "bad";
-  if (cls === "awaiting_order") return "warn";
+  if (cls.toLowerCase().replace(/_/g, "-") === "awaiting-order") return "warn";
   if (cls === "count_vs_design") return "violet";
   return "neutral";
 }
@@ -35,8 +36,8 @@ export function DrillThroughTable({
         <h2 className="bi-card-title">
           Drill-Through Queue ({totalFilteredItems.toLocaleString()} items, {totalFilteredShortfalls} shortfalls)
         </h2>
-        <button type="button" onClick={onOpenFilteredRegister}>
-          Open filtered Register <ArrowUpRight size={13} style={{ verticalAlign: "-2px" }} />
+        <button type="button" className="linklike" onClick={onOpenFilteredRegister}>
+          Open filtered Register <ArrowUpRight size={13} className="gc4-icon-va" />
         </button>
       </div>
 
@@ -66,11 +67,15 @@ export function DrillThroughTable({
                   <td>{it.rootBayName}</td>
                   <td>
                     {it.shortfallClass ? (
-                      <span className={`bi-badge ${classBadgeTone(it.shortfallClass)}`}>
-                        {it.shortfallClass.replaceAll("_", " ")}
+                      <span className={`bi-status-tag ${classBadgeTone(it.shortfallClass)}`}>
+                        <span className="bi-status-dot" aria-hidden="true" />
+                        {humanLabel(it.shortfallClass) || "Unknown"}
                       </span>
                     ) : (
-                      <span className="bi-badge ok">nominal</span>
+                      <span className="bi-status-tag ok">
+                        <span className="bi-status-dot" aria-hidden="true" />
+                        Nominal
+                      </span>
                     )}
                   </td>
                   <td>
@@ -80,7 +85,7 @@ export function DrillThroughTable({
                   </td>
                   <td>
                     {it.conditionCode ? (
-                      <span className={`bi-badge ${isDamagedCondition(it.conditionCode) ? "bad" : "ok"}`}>
+                      <span className={`bi-status-tag ${isDamagedCondition(it.conditionCode) ? "bad" : "ok"}`}>
                         {it.conditionCode}
                       </span>
                     ) : (
@@ -88,7 +93,7 @@ export function DrillThroughTable({
                     )}
                   </td>
                   <td>
-                    <span className="row" style={{ margin: 0, gap: 6 }}>
+                    <span className="row gc4-row-tight">
                       <button
                         type="button"
                         className="linklike"
@@ -128,11 +133,15 @@ export function DrillThroughTable({
             <div className="bi-mobile-card-top">
               <code>{it.id}</code>
               {it.shortfallClass ? (
-                <span className={`bi-badge ${classBadgeTone(it.shortfallClass)}`}>
-                  {it.shortfallClass.replaceAll("_", " ")}
+                <span className={`bi-status-tag ${classBadgeTone(it.shortfallClass)}`}>
+                  <span className="bi-status-dot" aria-hidden="true" />
+                  {humanLabel(it.shortfallClass) || "Unknown"}
                 </span>
               ) : (
-                <span className="bi-badge ok">nominal</span>
+                <span className="bi-status-tag ok">
+                  <span className="bi-status-dot" aria-hidden="true" />
+                  Nominal
+                </span>
               )}
             </div>
             <div className="bi-mobile-card-title">{it.label}</div>

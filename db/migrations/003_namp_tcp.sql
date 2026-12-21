@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS tool_custody_events (
   resolved_by_event   TEXT,
   note                TEXT NOT NULL DEFAULT '',
   recorded_at         TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (pack_id, event_id),
   CONSTRAINT chk_tce_checkout_fields CHECK (
     kind NOT IN ('checkout', 'replacement_issue')
     OR (
@@ -84,12 +85,13 @@ CREATE TABLE IF NOT EXISTS missing_tool_reports (
   closed_at             TIMESTAMPTZ,
   resolution_note       TEXT NOT NULL DEFAULT '',
   retention_until       DATE NOT NULL DEFAULT ((now() AT TIME ZONE 'UTC')::date + 365),
+  UNIQUE (pack_id, mtr_id),
   CONSTRAINT chk_mtr_retention_1yr CHECK (retention_until >= (discovered_at AT TIME ZONE 'UTC')::date + 365),
   CONSTRAINT chk_mtr_close_requires_search CHECK (
     outcome = 'OPEN'
     OR (
       search_completed_at IS NOT NULL
-      AND jsonb_array_length(bunos_sernos_searched) >= 0
+      AND jsonb_array_length(bunos_sernos_searched) > 0
       AND closed_by IS NOT NULL
       AND stop_work_active = FALSE
     )
@@ -102,17 +104,18 @@ CREATE INDEX IF NOT EXISTS idx_mtr_retention
   ON missing_tool_reports (pack_id, retention_until);
 
 
--- 3. Asset Stop-Work Locks (hard freeze tied to open MTRs)
+-- 3. Asset Stop-Work Locks (hard freeze tied to open MTRs, composite pack-scoped FK)
 CREATE TABLE IF NOT EXISTS asset_stop_work_locks (
   lock_id             TEXT PRIMARY KEY,
   pack_id             TEXT NOT NULL REFERENCES packs(pack_id) ON DELETE CASCADE,
   asset_ref           TEXT NOT NULL, -- BUNO, SERNO, or inventory_items.uid
-  mtr_id              TEXT NOT NULL REFERENCES missing_tool_reports(mtr_id) ON DELETE RESTRICT,
+  mtr_id              TEXT NOT NULL,
   reason              TEXT NOT NULL,
   locked_at           TIMESTAMPTZ NOT NULL DEFAULT now(),
   cleared_at          TIMESTAMPTZ,
   cleared_by          TEXT,
-  clearance_authority TEXT
+  clearance_authority TEXT,
+  FOREIGN KEY (pack_id, mtr_id) REFERENCES missing_tool_reports(pack_id, mtr_id) ON DELETE RESTRICT
 );
 CREATE INDEX IF NOT EXISTS idx_stop_work_active
   ON asset_stop_work_locks (pack_id, asset_ref)
@@ -130,13 +133,15 @@ CREATE TABLE IF NOT EXISTS broken_tool_reports (
   reported_at            TIMESTAMPTZ NOT NULL DEFAULT now(),
   condition_summary      TEXT NOT NULL,
   missing_pieces         BOOLEAN NOT NULL DEFAULT FALSE,
-  linked_mtr_id          TEXT REFERENCES missing_tool_reports(mtr_id) ON DELETE RESTRICT,
+  linked_mtr_id          TEXT,
   disposition            TEXT NOT NULL DEFAULT 'PENDING' CHECK (disposition IN ('PENDING', 'REPAIR', 'REPLACE', 'SURVEY', 'DRMO')),
   replacement_authorized BOOLEAN NOT NULL DEFAULT FALSE,
-  replacement_event_id   TEXT REFERENCES tool_custody_events(event_id) ON DELETE SET NULL,
+  replacement_event_id   TEXT,
   reviewed_by            TEXT,
   reviewed_at            TIMESTAMPTZ,
   retention_until        DATE NOT NULL DEFAULT ((now() AT TIME ZONE 'UTC')::date + 365),
+  FOREIGN KEY (pack_id, linked_mtr_id) REFERENCES missing_tool_reports(pack_id, mtr_id) ON DELETE RESTRICT,
+  FOREIGN KEY (pack_id, replacement_event_id) REFERENCES tool_custody_events(pack_id, event_id) ON DELETE SET NULL (replacement_event_id),
   CONSTRAINT chk_btr_missing_piece_mtr CHECK (
     missing_pieces = FALSE OR linked_mtr_id IS NOT NULL
   ),

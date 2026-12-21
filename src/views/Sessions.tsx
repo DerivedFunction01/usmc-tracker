@@ -7,11 +7,7 @@ interface Props {
   onSelectSession: (id: string | null) => void;
 }
 
-/** The session layer: the session list (aggregate), the one
- * session line by line (singular), and the receiving act. Lines
- * render in position order, in the order the physical work
- * walks. The close is the posting moment: it states what it
- * created. */
+/* The session layer: the session list (aggregate), the one */
 export function Sessions({ operator, selectedSessionId, onSelectSession }: Props) {
   const [scopeKind, setScopeKind] = useState<"location" | "kit">("location");
   const [scopeId, setScopeId] = useState("");
@@ -98,19 +94,19 @@ export function Sessions({ operator, selectedSessionId, onSelectSession }: Props
 
       <section className="panel">
         <h3>Sessions on record: {cs.sessions.length}</h3>
-        <ul className="compact">
+        <div role="list" className="compact">
           {cs.sessions.map((s) => (
-            <li key={String(s.id)}>
+            <div role="listitem" key={String(s.id)}>
               <button className="linklike" onClick={() => { onSelectSession(String(s.id)); setSummary(null); }}>
                 {String(s.id)}
               </button>{" "}
               {String(s.state)}, scope {String(s.scope_ref ?? "")}, opened{" "}
               {String(s.opened_on ?? "")}
               {s.closed_on ? `, closed ${String(s.closed_on)}` : ""}
-            </li>
+            </div>
           ))}
-          {!cs.sessions.length && <li>No sessions stand on record.</li>}
-        </ul>
+          {!cs.sessions.length && <div role="listitem">No sessions stand on record.</div>}
+        </div>
       </section>
 
       {cs.session && (

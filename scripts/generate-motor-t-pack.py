@@ -1,18 +1,5 @@
 #!/usr/bin/env python3
-"""
-Deterministic generator for packs/motor-t/ (G-C4 v3.1.0 Motor T / HMMWV Showcase Pack).
-Matches checkpoint-007 packs/eaf/ depth (135-160 files, 62+ OBJs, 80+ strict-XML SVGs)
-and implements MOTOR-T-RESEARCH-AND-REQUIREMENTS-2026-12-20.md + commercial/OEM grounding:
-  - 612 canonical inventory rows (54 vehicles + 6 trailers + 378 SL-3/BII + 84 tools/GMTK/TMDE + 54 Class IX + 36 Class III POL)
-  - Real web-verified commercial/OEM manufacturers, models, part numbers, and NSN cross-refs (zero fabricated NSNs!)
-  - 7 archetypes with public AM General / MTVR / JLTV / MK36 / M1102 specs
-  - Indoor 53.0 x 22.5 m Motor T Garage Bay (basis: "proxy", dimensional_claim: false)
-  - Privacy-clean Outside Motor Pool layout (zero GPS, addresses, Maps labels, held photos #18/#33/#36)
-  - WP-MT-CONVOY-SEMIANNUAL composable DAG (max depth 2, 0 cycles, Op A vs Op B contention)
-  - 6 MMP task templates + triage holds with SYN-ERO-*
-  - Honest-absence notes for GAP-A..GAP-D
-  - LOD 0-3 fastener ban on all .obj meshes (box/extrusion/prism silhouettes only)
-"""
+"""Deterministic generator for packs/motor-t/ showcase pack (612 rows, 7 archetypes)."""
 from __future__ import annotations
 
 import json

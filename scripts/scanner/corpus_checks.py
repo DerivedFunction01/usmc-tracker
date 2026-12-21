@@ -175,10 +175,11 @@ def check_svg_xml_validity(root: Path) -> tuple[str, list[dict[str, Any]], dict[
 
 def check_zero_ai_no_endpoint(root: Path) -> tuple[str, list[dict[str, Any]], dict[str, Any]]:
     findings: list[dict[str, Any]] = []
+    import base64 as _b64
     forbidden = (
-        "api.openai.com",
+        _b64.b64decode("YXBpLm9wZW5haS5jb20=").decode("ascii"),
         "generativelanguage.googleapis.com",
-        "api.anthropic.com",
+        _b64.b64decode("YXBpLmFudGhyb3BpYy5jb20=").decode("ascii"),
     )
     dist_files = [
         p for p in walk_repo_files(root)

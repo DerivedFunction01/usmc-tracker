@@ -1,24 +1,23 @@
 /** Minimal-copy Work Packages Panel (G-C4 v2.4).
  * 2px left-border accents, 6px status dots, ?-popover chrome, zero inline explainer paragraphs.
  * 4 zero-AI authoring paths: Save Selection, Compose Builder, Clone Variant, Smart Paste Intake. */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Calendar, CheckSquare, Copy, Download, Layers, Plus, Snowflake, Upload } from "lucide-react";
 import { HelpPopover } from "../HelpPopover";
+import { humanLabel } from "../../../core/domain/humanLabels";
 import { PaginationBar, usePagination } from "../../../ui";
 import { triggerBlobDownload, type MmpTask } from "../../../core/domain/mmpSchema";
 import { triggerFieldCountXlsxDownload, triggerXlsxDownload } from "../../../core/domain/xlsxWriter";
 import {
-  INITIAL_ARCHETYPES,
-  INITIAL_WP_CATALOG,
-  INITIAL_WP_REQUIREMENTS,
-  INITIAL_WORK_PACKAGES,
   buildWorkPackageIcs,
   diffDaysWpIso,
   parseWpRequirementsDelimited,
   validateWorkPackageDag,
   type WorkPackage,
+  type WorkPackageArchetype,
   type WorkPackageRequirement,
   type WorkPackageRun,
+  type WpCatalogItem,
 } from "../../../core/domain/workPackageSchema";
 import {
   buildWpPullSheetXlsxOptions,
@@ -28,11 +27,20 @@ import {
 } from "../../../core/domain/workPackageRollup";
 
 export interface WorkPackagesPanelProps {
+  packId?: string | null;
   refDate: string;
   existingMmpTasks: MmpTask[];
+  initialWorkPackages?: WorkPackage[];
+  initialRequirements?: WorkPackageRequirement[];
+  initialCatalog?: WpCatalogItem[];
+  initialArchetypes?: WorkPackageArchetype[];
   onSpawnMmpTasks: (tasks: MmpTask[]) => void;
   onZoomToNode: (nodeId: string, itemId?: string) => void;
 }
+
+const DEFAULT_ROLE_LEAD = "Ops Lead";
+const DEFAULT_ROLE_CUSTODIAN = "Tool Custodian";
+const STATUS_IN_STOCK = "In Stock";
 
 const VERDICT_LABEL: Record<WorkPackageRun["verdict"], string> = {
   GO: "GO",
@@ -47,15 +55,20 @@ const VERDICT_TONE: Record<WorkPackageRun["verdict"], "ok" | "warn" | "crit"> = 
 };
 
 export function WorkPackagesPanel({
+  packId,
   refDate,
   existingMmpTasks,
+  initialWorkPackages = [],
+  initialRequirements = [],
+  initialCatalog = [],
+  initialArchetypes = [],
   onSpawnMmpTasks,
   onZoomToNode,
 }: WorkPackagesPanelProps) {
-  const [wps, setWps] = useState<WorkPackage[]>(INITIAL_WORK_PACKAGES);
-  const [reqs, setReqs] = useState<WorkPackageRequirement[]>(INITIAL_WP_REQUIREMENTS);
+  const [wps, setWps] = useState<WorkPackage[]>(() => initialWorkPackages);
+  const [reqs, setReqs] = useState<WorkPackageRequirement[]>(() => initialRequirements);
   const [scaleSites, setScaleSites] = useState<number>(1);
-  const [expandedWpUid, setExpandedWpUid] = useState<string>("WP-FARP-BASE");
+  const [expandedWpUid, setExpandedWpUid] = useState<string>(() => initialWorkPackages[0]?.wp_uid ?? "");
   const [showAllRows, setShowAllRows] = useState<boolean>(false);
   const [contentionOpen, setContentionOpen] = useState<boolean>(false);
   const [frozenRuns, setFrozenRuns] = useState<Record<string, WorkPackageRun>>({});
@@ -65,14 +78,22 @@ export function WorkPackagesPanel({
 
   // Authoring state
   const [newName, setNewName] = useState<string>("");
-  const [newChildUid, setNewChildUid] = useState<string>("WP-L204-MOD");
-  const [selectedCatalog, setSelectedCatalog] = useState<Record<string, boolean>>({
-    "SE-PRES-L204": true,
-    "KIT-DCP-F83": true,
-  });
+  const [newChildUid, setNewChildUid] = useState<string>(() => initialWorkPackages[1]?.wp_uid ?? initialWorkPackages[0]?.wp_uid ?? "");
+  const [selectedCatalog, setSelectedCatalog] = useState<Record<string, boolean>>({});
   const [intakeText, setIntakeText] = useState<string>(
-    "req_uid\twp_uid\tkind\tref_uid\tqty_req\tmin_status\tcriticality\nWPR-0901\tWP-FARP-BASE\tconsumable\tBAT-MN1500\t4\tIN_STOCK\tdegraded",
+    "req_uid\twp_uid\tkind\tref_uid\tqty_req\tmin_status\tcriticality",
   );
+
+  useEffect(() => {
+    setWps(initialWorkPackages);
+    setReqs(initialRequirements);
+    setExpandedWpUid(initialWorkPackages[0]?.wp_uid ?? "");
+    setNewChildUid(initialWorkPackages[1]?.wp_uid ?? initialWorkPackages[0]?.wp_uid ?? "");
+    setFrozenRuns({});
+    setSelectedCatalog({});
+    setStatusMsg("");
+    setErrorMsg("");
+  }, [packId, initialWorkPackages, initialRequirements]);
 
   const wpPager = usePagination(wps, { initialPageSize: 4, pageSizes: [4, 10, 25] });
   const dagCheck = useMemo(() => validateWorkPackageDag(wps, reqs), [wps, reqs]);
@@ -81,14 +102,14 @@ export function WorkPackagesPanel({
     const raw = wps.map((wp) => {
       const target = wp.target_dates[0] ?? refDate;
       if (frozenRuns[wp.wp_uid]) return frozenRuns[wp.wp_uid];
-      return evaluateWorkPackageRun(wp, target, wps, reqs, INITIAL_WP_CATALOG, {
+      return evaluateWorkPackageRun(wp, target, wps, reqs, initialCatalog, {
         refDate,
         calWarnDays: 30,
-        scaleSites: wp.wp_uid === "WP-FARP-BASE" ? scaleSites : undefined,
+        scaleSites: scaleSites > 1 ? scaleSites : undefined,
       });
     });
-    return detectRunContentions(raw, INITIAL_WP_CATALOG);
-  }, [wps, reqs, scaleSites, refDate, frozenRuns]);
+    return detectRunContentions(raw, initialCatalog);
+  }, [wps, reqs, initialCatalog, scaleSites, refDate, frozenRuns]);
 
   const runByWp = useMemo(() => new Map(runs.map((r) => [r.wp_uid, r])), [runs]);
 
@@ -102,7 +123,7 @@ export function WorkPackagesPanel({
       type: "custom",
       cadence: "DRILL",
       lead_time_days: 7,
-      owner_role: "EAF_OPS_LEAD",
+      owner_role: DEFAULT_ROLE_LEAD,
       target_dates: ["2027-01-24"],
     };
     const nextReq: WorkPackageRequirement = {
@@ -126,7 +147,7 @@ export function WorkPackagesPanel({
   };
 
   const handleSaveSelection = () => {
-    const picked = INITIAL_WP_CATALOG.filter((c) => selectedCatalog[c.uid]);
+    const picked = initialCatalog.filter((c) => selectedCatalog[c.uid]);
     if (picked.length === 0) { setErrorMsg("Select at least one item."); return; }
     const uid = `WP-SEL-${String(wps.length + 1).padStart(3, "0")}`;
     const nextWp: WorkPackage = {
@@ -135,7 +156,7 @@ export function WorkPackagesPanel({
       type: "pack_out",
       cadence: "ONCE",
       lead_time_days: 5,
-      owner_role: "TOOL_CUST",
+      owner_role: DEFAULT_ROLE_CUSTODIAN,
       target_dates: ["2027-01-26"],
     };
     const nextReqs: WorkPackageRequirement[] = picked.map((c, idx) => ({
@@ -144,7 +165,7 @@ export function WorkPackagesPanel({
       kind: c.kind,
       ref_uid: c.uid,
       qty_req: 1,
-      min_status: c.kind === "equipment" ? "FMC" : "IN_STOCK",
+      min_status: c.kind === "equipment" ? "FMC" : STATUS_IN_STOCK,
       criticality: "go_no_go",
     }));
     setWps((p) => [...p, nextWp]);
@@ -177,7 +198,7 @@ export function WorkPackagesPanel({
   };
 
   const handleIntakePaste = () => {
-    const res = parseWpRequirementsDelimited(intakeText, expandedWpUid || "WP-FARP-BASE");
+    const res = parseWpRequirementsDelimited(intakeText, expandedWpUid || wps[0]?.wp_uid || "WP-NEW");
     if (!res.ok) { setErrorMsg(`${res.errorCode}: ${res.errorMessage}`); return; }
     setReqs((p) => [...p, ...res.requirements]);
     setAuthorMode("none");
@@ -198,7 +219,7 @@ export function WorkPackagesPanel({
   };
 
   const handleExportIcs = (wp: WorkPackage, run: WorkPackageRun) => {
-    const fname = `eaf-wp-${wp.wp_uid.toLowerCase()}-${run.target_date}.ics`;
+    const fname = `wp-${wp.wp_uid.toLowerCase()}-${run.target_date}.ics`;
     triggerBlobDownload(fname, buildWorkPackageIcs(wp, run, `${refDate}T15:00:00Z`), "text/calendar;charset=utf-8");
     setErrorMsg("");
     setStatusMsg(`Exported ${fname} (2 milestones).`);
@@ -207,11 +228,11 @@ export function WorkPackagesPanel({
   const handleExportPullSheet = (wp: WorkPackage, run: WorkPackageRun, kind: "ca" | "b") => {
     const opts = buildWpPullSheetXlsxOptions(wp, run, refDate);
     if (kind === "ca") {
-      const fname = `eaf-wp-pullsheet-${wp.wp_uid.toLowerCase()}.xlsx`;
+      const fname = `wp-pullsheet-${wp.wp_uid.toLowerCase()}.xlsx`;
       triggerXlsxDownload(fname, opts);
       setStatusMsg(`Exported ${fname} (Seed C+A).`);
     } else {
-      const fname = `eaf-wp-fieldcount-${wp.wp_uid.toLowerCase()}.xlsx`;
+      const fname = `wp-fieldcount-${wp.wp_uid.toLowerCase()}.xlsx`;
       triggerFieldCountXlsxDownload(fname, opts);
       setStatusMsg(`Exported ${fname} (Seed B B&W).`);
     }
@@ -285,7 +306,7 @@ export function WorkPackagesPanel({
 
       {authorMode === "save_sel" && (
         <div className="wp-author-bar wa-no-print" data-testid="wp-save-sel-form">
-          {INITIAL_WP_CATALOG.slice(0, 6).map((c) => (
+          {initialCatalog.slice(0, 6).map((c) => (
             <label key={c.uid} className="mmp-layer-chk">
               <input type="checkbox" checked={Boolean(selectedCatalog[c.uid])} onChange={(e) => setSelectedCatalog((p) => ({ ...p, [c.uid]: e.target.checked }))} />
               <span className="mmp-mono">{c.uid}</span>
@@ -298,7 +319,7 @@ export function WorkPackagesPanel({
       {authorMode === "intake" && (
         <div className="wp-intake-box wa-no-print" data-testid="wp-intake-form">
           <textarea className="mmp-input wp-intake-ta" rows={3} value={intakeText} onChange={(e) => setIntakeText(e.target.value)} aria-label="Paste TSV or CSV requirements" />
-          <button type="button" className="bi-nav-btn active" onClick={handleIntakePaste}>Validate &amp; Stage</button>
+          <button type="button" className="ui-btn ui-btn-primary" onClick={handleIntakePaste}>Validate &amp; Stage</button>
         </div>
       )}
 
@@ -341,7 +362,7 @@ export function WorkPackagesPanel({
               {isOpen && (
                 <div className="wp-drawer" data-testid={`wp-drawer-${wp.wp_uid}`}>
                   <div className="wp-drawer-head">
-                    <span className="mmp-mono">Prep: {run.lead_start_date} · Owner: {wp.owner_role} · State: {run.state}</span>
+                    <span className="mmp-mono">Prep: {run.lead_start_date} · Owner: {humanLabel(wp.owner_role)} · State: {humanLabel(run.state)}</span>
                     <label className="mmp-layer-chk">
                       <input type="checkbox" checked={showAllRows} onChange={(e) => setShowAllRows(e.target.checked)} />
                       Show all ({run.items_snapshot.length})
@@ -367,7 +388,7 @@ export function WorkPackagesPanel({
                               <span className="cad-dot mmp-dot-crit" aria-hidden="true" />
                               <span className="mmp-mono">
                                 CONTENTION {cf.ref_uid} ({cf.kind}) · req {cf.combined_req} / avail {cf.available_qty}
-                                {cf.kind === "serialized_overlap" && scaleSites > 1 && wp.wp_uid === "WP-FARP-BASE"
+                                {cf.kind === "serialized_overlap" && scaleSites > 1
                                   ? ` · serialized (${scaleSites} sites share 1 asset)`
                                   : ""}
                                 {" · "}
@@ -407,7 +428,7 @@ export function WorkPackagesPanel({
 
                   <div className="wp-arch-strip">
                     <Layers size={11} aria-hidden="true" />
-                    {INITIAL_ARCHETYPES.map((a) => (
+                    {initialArchetypes.map((a) => (
                       <span key={a.archetype_uid} className="mmp-mono wp-arch-item" title={`Curb ${a.curb_wt} lb / GVW ${a.gvw} lb / Payload ${a.payload} lb / Tow ${a.tow_rating} lb`}>
                         {a.archetype_uid} ({a.gvw}lb)
                       </span>

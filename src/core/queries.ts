@@ -152,6 +152,17 @@ export function listSystems(db: TrackerDb): Row[] {
 }
 
 export function listItemsBySystem(db: TrackerDb, system: string | null): Row[] {
+  const itemCols = new Set<string>();
+  try {
+    for (const r of db.query("PRAGMA table_info(items)")) {
+      if (r.name) itemCols.add(String(r.name));
+    }
+  } catch {
+    // Ignore pragma errors on minimal adapters
+  }
+  if (!itemCols.has("system_or_kit")) {
+    return system === null ? db.query("SELECT * FROM items ORDER BY id") : [];
+  }
   return system === null
     ? db.query("SELECT * FROM items WHERE system_or_kit IS NULL ORDER BY id")
     : db.query("SELECT * FROM items WHERE system_or_kit = ? ORDER BY id", [system]);

@@ -121,7 +121,7 @@ export function PivotMatrixTab({ analytics, onDrillClass }: PivotMatrixTabProps)
             <tr>
               <th>{rowAxis === "system" ? "System / Kit" : rowAxis === "bay" ? "Location Bay" : "FSC Group"}</th>
               {PIVOT_COLS.map((c) => (
-                <th key={c} style={{ textAlign: "right" }}>
+                <th key={c} className="gc4-ta-right">
                   {c === "nominal" ? (
                     COL_LABELS[c]
                   ) : (
@@ -131,7 +131,7 @@ export function PivotMatrixTab({ analytics, onDrillClass }: PivotMatrixTabProps)
                   )}
                 </th>
               ))}
-              <th style={{ textAlign: "right" }}>Row Total</th>
+              <th className="gc4-ta-right">Row Total</th>
             </tr>
           </thead>
           <tbody>
@@ -139,7 +139,7 @@ export function PivotMatrixTab({ analytics, onDrillClass }: PivotMatrixTabProps)
               <tr key={row.label}>
                 <td className="gc4-pivot-label" title={row.label}>{row.label}</td>
                 {PIVOT_COLS.map((c) => (
-                  <td key={c} style={{ textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
+                  <td key={c} className="gc4-num-cell">
                     {row.counts[c] > 0 ? (
                       c === "nominal" ? (
                         row.counts[c].toLocaleString()
@@ -153,7 +153,7 @@ export function PivotMatrixTab({ analytics, onDrillClass }: PivotMatrixTabProps)
                     )}
                   </td>
                 ))}
-                <td style={{ textAlign: "right", fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>
+                <td className="gc4-num-cell-bold">
                   {row.rowTotal.toLocaleString()}
                 </td>
               </tr>
@@ -163,11 +163,11 @@ export function PivotMatrixTab({ analytics, onDrillClass }: PivotMatrixTabProps)
             <tr className="gc4-pivot-total">
               <td>Grand Total ({matrix.entries.length} rows)</td>
               {PIVOT_COLS.map((c) => (
-                <td key={c} style={{ textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
+                <td key={c} className="gc4-num-cell">
                   {matrix.colTotals[c].toLocaleString()}
                 </td>
               ))}
-              <td style={{ textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
+              <td className="gc4-num-cell">
                 {matrix.grandTotal.toLocaleString()}
               </td>
             </tr>
@@ -176,8 +176,8 @@ export function PivotMatrixTab({ analytics, onDrillClass }: PivotMatrixTabProps)
       </div>
 
       {isCapped && (
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 10, fontSize: 12 }}>
-          <span style={{ color: "var(--bi-muted)" }}>
+        <div className="gc4-pivot-foot">
+          <span className="gc4-muted-text">
             Showing {visibleEntries.length} of {matrix.entries.length} rows
           </span>
           <button type="button" className="bi-link-btn" onClick={() => setShowAll((v) => !v)}>

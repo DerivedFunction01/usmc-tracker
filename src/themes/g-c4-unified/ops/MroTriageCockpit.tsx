@@ -1,9 +1,4 @@
-/** Branch C — Pinned Split-Pane MRO Triage & Pick-Path Speedrunner (G-C4 v2.1).
- * Features:
- *   - j/k triage navigation + Space instant peek (zero modal chains)
- *   - Single-screen Issue / Turn-In flow with 6px calibration due/overdue dots
- *   - Directed pick-path numbering (1→2→3→4) for grouped pre-maintenance kit loadout
- *   - Inline NAVSUP P-485 BEFORE / AFTER / DISPOSITION diff drawer (blind-mode toggle) */
+/* Branch C — Pinned Split-Pane MRO Triage & Pick-Path Speedrunner (G-C4 v2.1). */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Eye, EyeOff, FileDiff, Route, ScanBarcode } from "lucide-react";
 
@@ -27,83 +22,7 @@ export interface MroQueueItem {
   lastHolder: string;
 }
 
-const INITIAL_QUEUE: MroQueueItem[] = [
-  {
-    id: "ITM-01200",
-    etchedId: "EAF-01200",
-    name: "Digital Multimeter (Grey N-S Shelf)",
-    zone: "tool",
-    zoneLabel: "Tool Room",
-    pickOrder: 1,
-    status: "cal_hold",
-    calibration: "overdue",
-    calNote: "Cal overdue 14d · verify sticker",
-    p485Before: "LOC: UNLOCATED · STAT: UNKNOWN",
-    p485After: "LOC: TOOL-GREY-S2 · STAT: CAL HOLD",
-    p485Disposition: "Tag out / route to calibration lab",
-    lastHolder: "Tool Crib",
-  },
-  {
-    id: "ITM-01058",
-    etchedId: "EAF-01058",
-    name: "Ratchet Wrench 3/4 in Drive",
-    zone: "tool",
-    zoneLabel: "Tool Room",
-    pickOrder: 2,
-    status: "issued",
-    calibration: "ok",
-    calNote: "Serviceable · etched verified",
-    p485Before: "LOC: TOOL-CAB-A · STAT: IN CRIB",
-    p485After: "LOC: BAY-M31-1 · STAT: ISSUED",
-    p485Disposition: "Active hand-receipt checkout",
-    lastHolder: "Maint. Team A",
-  },
-  {
-    id: "ITM-00989",
-    etchedId: "EAF-00989",
-    name: "Socket 3/4 in Drive 1-7/8 in 12pt",
-    zone: "cptl",
-    zoneLabel: "CPTL Trio",
-    pickOrder: 3,
-    status: "missing",
-    calibration: "due",
-    calNote: "Due inspection in 5d · shadow ghost",
-    p485Before: "LOC: CPTL-BOX-2 · STAT: PRESENT",
-    p485After: "LOC: CPTL-BOX-2 · STAT: MISSING",
-    p485Disposition: "FOD sweep + missing-tool report",
-    lastHolder: "Unassigned",
-  },
-  {
-    id: "ITM-01484",
-    etchedId: "PN:FADH6B",
-    name: "Red 6 in Adjustable Wrench (GM-1)",
-    zone: "m31_1",
-    zoneLabel: "M-31 #1",
-    pickOrder: 4,
-    status: "in_crib",
-    calibration: "ok",
-    calNote: "Pre-maint kit ready",
-    p485Before: "LOC: GM-1-DRW3 · STAT: PRESENT",
-    p485After: "LOC: GM-1-DRW3 · STAT: VERIFIED",
-    p485Disposition: "No discrepancy — retain on shelf",
-    lastHolder: "Tool Crib",
-  },
-  {
-    id: "ITM-00612",
-    etchedId: "YARD-F95",
-    name: "F95 Banded Matting Panel Spec",
-    zone: "yard06",
-    zoneLabel: "YARD-06",
-    pickOrder: 4,
-    status: "in_crib",
-    calibration: "due",
-    calNote: "Dimension check pending drill visit",
-    p485Before: "LOC: YARD-06 · STAT: UNVERIFIED",
-    p485After: "LOC: YARD-06 · STAT: BANDED",
-    p485Disposition: "Verify panel width on next drill",
-    lastHolder: "Yard Ops",
-  },
-];
+const EMPTY_QUEUE: MroQueueItem[] = [];
 
 const STATUS_LABEL: Record<TriageItemStatus, string> = {
   in_crib: "In Crib",
@@ -113,6 +32,8 @@ const STATUS_LABEL: Record<TriageItemStatus, string> = {
 };
 
 export interface MroTriageCockpitProps {
+  packId?: string | null;
+  initialItems?: MroQueueItem[];
   onFocusPickZone: (zone: PickZoneId) => void;
   showPickPathOverlay: boolean;
   onTogglePickPathOverlay: () => void;
@@ -120,12 +41,19 @@ export interface MroTriageCockpitProps {
 }
 
 export function MroTriageCockpit({
+  packId,
+  initialItems,
   onFocusPickZone,
   showPickPathOverlay,
   onTogglePickPathOverlay,
   onInspectM31,
 }: MroTriageCockpitProps) {
-  const [items, setItems] = useState<MroQueueItem[]>(INITIAL_QUEUE);
+  const [items, setItems] = useState<MroQueueItem[]>(() => initialItems ?? EMPTY_QUEUE);
+
+  useEffect(() => {
+    setItems(initialItems ?? EMPTY_QUEUE);
+    setCursor(0);
+  }, [packId, initialItems]);
   const [cursor, setCursor] = useState(0);
   const [peekOpen, setPeekOpen] = useState(true);
   const [p485Open, setP485Open] = useState(false);
@@ -254,7 +182,7 @@ export function MroTriageCockpit({
               data-testid="mro-scan-input"
               value={scanCode}
               onChange={(e) => setScanCode(e.target.value)}
-              placeholder="Scan / ID (ITM-01058)"
+              placeholder="Scan / ID"
               aria-label="Barcode or etched ID quick scan"
               onKeyDown={(e) => {
                 if (e.key === "Enter") handleScanSubmit();
@@ -295,7 +223,7 @@ export function MroTriageCockpit({
         {([
           { step: 1, zone: "tool" as PickZoneId, text: "Tool Room" },
           { step: 2, zone: "cptl" as PickZoneId, text: "CPTL Trio" },
-          { step: 3, zone: "m31_1" as PickZoneId, text: "M-31 #1" },
+          { step: 3, zone: "m31_1" as PickZoneId, text: "Bay 1" },
           { step: 4, zone: "yard06" as PickZoneId, text: "YARD-06" },
         ]).map((stop, idx) => (
           <span key={stop.step} className="mro-pick-stop-wrap">

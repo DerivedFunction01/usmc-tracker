@@ -1,10 +1,4 @@
-/** Zero-dependency canonical OOXML (.xlsx) writer using bundled fflate (G-C4 v2.3).
- * Implements the Winning Seed C + A + B Design (XLSX-TEMPLATE-DESIGN-SPEC-2026-12-20.md):
- *  - Multi-tab Seed C backbone: Summary, Inventory, Staging_Diff, Lists, protected veryHidden _META
- *  - Seed A tactical slate styling (hairline gridlines, monospace IDs, semantic <cfRule> rules)
- *  - Optional Seed B Print-First Field Count Sheet B&W .xlsx export ([ ] 0 box, repeating headers)
- *  - Pure OOXML docProps/core.xml + docProps/custom.xml metadata (zero VBA / zero .xlsm macros)
- *  - Zero SheetJS / zero third-party spreadsheet dependencies; P2-6 formula-guard sanitization */
+/** Zero-dependency OOXML (.xlsx) writer using bundled fflate (Seed C+A+B, zero macros). */
 import { strToU8, zipSync } from "fflate";
 import { downloadBlob } from "../utils/download";
 import {
@@ -80,20 +74,19 @@ const DEFAULT_LEGEND_ROWS: [string, string][] = [
   ["Engine", "Locked offline OOXML writer (standard TS + bundled fflate). Zero SheetJS / zero VBA."],
 ];
 
-const DEFAULT_ZONES = ["Tool Room", "CPTL Trio", "M-31 #1", "YARD-06", "Bay A"];
-const DEFAULT_CATEGORIES = ["Tools", "Gauges", "Hardware", "Matting", "Safety"];
+const DEFAULT_CATEGORIES = ["General"];
 
 function resolveMeta(opts: XlsxExportOptions): XlsxMeta {
   const nowIso = new Date().toISOString();
   const refDate = opts.meta?.ref_date ?? nowIso.slice(0, 10);
   return {
-    register_ver: opts.meta?.register_ver ?? "reg-2026.12.20",
-    labeling_ver: opts.meta?.labeling_ver ?? "lbl-v2.4",
-    assets_ver: opts.meta?.assets_ver ?? "assets-143-clean",
-    records_base_hash: opts.meta?.records_base_hash ?? "sha256:eaf-gc4-v24-local",
+    register_ver: opts.meta?.register_ver ?? "unversioned",
+    labeling_ver: opts.meta?.labeling_ver ?? "unversioned",
+    assets_ver: opts.meta?.assets_ver ?? "none",
+    records_base_hash: opts.meta?.records_base_hash ?? "sha256:unspecified",
     mos_id: opts.meta?.mos_id ?? "MOS-GENERIC",
     export_ts: opts.meta?.export_ts ?? nowIso,
-    schema_ver: opts.meta?.schema_ver ?? "eaf-xlsx-v1.0",
+    schema_ver: opts.meta?.schema_ver ?? "tracker-xlsx-v1.0",
     ref_date: refDate,
     unit_label: opts.meta?.unit_label ?? "GENERIC UNIT / MOS-AGNOSTIC",
     cal_warn_days: opts.meta?.cal_warn_days ?? 30,
@@ -138,7 +131,7 @@ function extractInventoryRows(opts: XlsxExportOptions): XlsxInventoryRow[] {
   return opts.rows.map((row, idx) => {
     const assetId = String((iId >= 0 ? row[iId] : row[0]) ?? `AST-${String(idx + 1).padStart(3, "0")}`);
     const nomenclature = String((iName >= 0 ? row[iName] : "") ?? assetId);
-    const zone = String((iZone >= 0 ? row[iZone] : "") ?? "Tool Room");
+    const zone = String((iZone >= 0 ? row[iZone] : "") ?? "Unassigned");
     const authRaw = iBefore >= 0 ? row[iBefore] : 1;
     const authNum = authRaw !== "" && authRaw !== null && authRaw !== undefined && Number.isFinite(Number(authRaw)) ? Number(authRaw) : 0;
     const afterRaw = iAfter >= 0 ? row[iAfter] : null;
@@ -555,8 +548,10 @@ export function buildXlsxBytes(opts: XlsxExportOptions): Uint8Array {
   const formulaGuard = opts.formulaGuard ?? true;
   const meta = resolveMeta(opts);
   const items = extractInventoryRows(opts);
-  const zones = Array.from(new Set([...DEFAULT_ZONES, ...items.map((i) => i.zone).filter(Boolean)])).slice(0, 18);
-  const categories = Array.from(new Set([...DEFAULT_CATEGORIES, ...items.map((i) => i.category).filter(Boolean)])).slice(0, 8);
+  const itemZones = Array.from(new Set(items.map((i) => i.zone).filter(Boolean))).slice(0, 18);
+  const zones = itemZones.length > 0 ? itemZones : ["Unassigned"];
+  const itemCats = Array.from(new Set(items.map((i) => i.category).filter(Boolean))).slice(0, 8);
+  const categories = itemCats.length > 0 ? itemCats : DEFAULT_CATEGORIES;
   const stagingRows: XlsxStagingDiffRow[] =
     opts.stagingDiffRows ??
     items
@@ -603,8 +598,10 @@ export function buildFieldCountXlsxBytes(opts: XlsxExportOptions): Uint8Array {
   const formulaGuard = opts.formulaGuard ?? true;
   const meta = resolveMeta(opts);
   const items = extractInventoryRows(opts);
-  const zones = Array.from(new Set([...DEFAULT_ZONES, ...items.map((i) => i.zone).filter(Boolean)])).slice(0, 18);
-  const categories = Array.from(new Set([...DEFAULT_CATEGORIES, ...items.map((i) => i.category).filter(Boolean)])).slice(0, 8);
+  const itemZones = Array.from(new Set(items.map((i) => i.zone).filter(Boolean))).slice(0, 18);
+  const zones = itemZones.length > 0 ? itemZones : ["Unassigned"];
+  const itemCats = Array.from(new Set(items.map((i) => i.category).filter(Boolean))).slice(0, 8);
+  const categories = itemCats.length > 0 ? itemCats : DEFAULT_CATEGORIES;
   const fcEnd = Math.max(6, items.length + 6);
   const printTitles =
     `<definedNames>` +

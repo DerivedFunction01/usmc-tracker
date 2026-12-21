@@ -145,7 +145,7 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
           aria-label="Smart Paste input text"
         />
         <div className="io-paste-side">
-          <button type="button" className="bi-nav-btn active" data-testid="io-stage-btn" onClick={() => runStage(rawText)}>
+          <button type="button" className="ui-btn ui-btn-primary" data-testid="io-stage-btn" onClick={() => runStage(rawText)}>
             Stage &amp; Validate Diff
           </button>
           <button

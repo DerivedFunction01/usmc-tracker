@@ -28,7 +28,7 @@ function readJson(p) {
 
 const client = new pg.Client({
   connectionString: connStr,
-  ssl: connStr.includes("sslmode=require") || connStr.includes("neon.tech") || connStr.includes("supabase.")
+  ssl: connStr.includes("sslmode=require") || connStr.includes("ssl=true") || process.env.PGSSLMODE === "require"
     ? { rejectUnauthorized: true }
     : undefined,
 });
