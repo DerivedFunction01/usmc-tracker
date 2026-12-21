@@ -1,38 +1,233 @@
 /* G-C4 Unified Multi-Mode Ops additive styles (paired with tokens.css) */
-.gc4-toolbar-row {
+/* The shell's frame (Lane E, N6 and the placement rule):
+ * the destination zone is a list, never a chip strip. On
+ * desktop a left rail carries the grouped model as a
+ * vertical list in headed groups beside the work zone;
+ * on phone a compact bar carries the current destination
+ * and the drawer behind its open carries the same list.
+ * At no width does navigation scroll or wrap sideways. */
+.gc4-shell-frame {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
+  align-items: flex-start;
+  min-width: 0;
 }
 
+.gc4-shell-frame .bi-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.gc4-rail {
+  flex: 0 0 216px;
+  width: 216px;
+  box-sizing: border-box;
+  background: var(--bi-surface);
+  border: 1px solid var(--bi-border);
+  border-radius: 10px;
+  box-shadow: var(--bi-shadow);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  position: sticky;
+  top: 12px;
+}
+
+.gc4-rail-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.gc4-rail-group-label {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted, #6b7280);
+  padding: 0 8px 2px;
+}
+
+.gc4-rail-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.gc4-rail-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: none;
+  border-left: 3px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--bi-ink);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gc4-rail-row:hover {
+  background: var(--bi-surface-alt);
+}
+
+.gc4-rail-row.active {
+  background: var(--bi-active-bg);
+  border-left-color: var(--bi-accent, #2563eb);
+  color: var(--bi-active-ink);
+  font-weight: 600;
+}
+
+.gc4-rail-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+.gc4-rail-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gc4-rail-count {
+  font-size: 0.72rem;
+  color: var(--muted, #6b7280);
+}
+
+.gc4-rail-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--bad, #b91c1c);
+}
+
+/* The phone bar: the current destination and one open.
+ * Hidden wherever the rail stands. */
+.gc4-nav-bar {
+  display: none;
+}
+
+.gc4-nav-bar-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.gc4-nav-bar-current {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* The phone drawer carries the rail's list in the same
+ * form, in flow above the work zone. */
+.gc4-nav-drawer {
+  display: none;
+}
+
+/* The settings surface (the placement rule): configuration
+ * stands behind one shell open, in the drawer's form.
+ * Polarity is a three-state control naming each state for
+ * direct selection. */
+.gc4-settings {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gc4-settings-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted, #6b7280);
+}
+
+.gc4-settings-seg {
+  display: inline-flex;
+}
+
+.gc4-settings-seg-btn {
+  border-radius: 0;
+  font-weight: 600;
+}
+
+.gc4-settings-seg-btn:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.gc4-settings-seg-btn:last-child {
+  border-radius: 0 6px 6px 0;
+}
+
+.gc4-settings-seg-btn.active {
+  background: var(--bi-active-bg);
+  border-color: var(--bi-active-border);
+  color: var(--bi-active-ink);
+}
+
+@media (max-width: 900px) {
+  .gc4-rail {
+    display: none;
+  }
+  .gc4-nav-bar {
+    display: block;
+  }
+  .gc4-nav-drawer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1 1 auto;
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--bi-surface);
+    border: 1px solid var(--bi-border);
+    border-radius: 10px;
+    box-shadow: var(--bi-shadow);
+    padding: 10px 8px;
+    margin-bottom: 12px;
+  }
+  .gc4-shell-frame {
+    flex-direction: column;
+  }
+  .gc4-shell-frame .bi-main {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* Home's inner views ride the same navigation form as the
+ * shell's model (Lane B, N4): a labelled group row, not a
+ * second bespoke stack. Lane E: the row is a tab form of
+ * the list model, flat rows stated by an underline state,
+ * never pills, and it wraps rather than scrolls. */
 .gc4-subtab-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  align-items: center;
+  gap: 2px 4px;
   margin-bottom: 12px;
-}
-
-/* Grouped destination model (Lane B, Class N cure): one
- * navigation form for the shell. Groups are labelled by the
- * operator's work; rows carry their served count and an
- * exception badge that renders only while positive. */
-.gc4-nav-groups {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 6px 14px;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.gc4-nav-group {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-  max-width: 100%;
+  border-bottom: 1px solid var(--bi-border);
 }
 
 .gc4-nav-group-label {
@@ -44,41 +239,24 @@
   padding-left: 2px;
 }
 
-.gc4-nav-group-items {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.gc4-nav-count {
-  font-size: 0.72rem;
-  color: var(--muted, #6b7280);
-  margin-left: 2px;
-}
-
-.gc4-nav-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
-  margin-left: 2px;
-  border-radius: 999px;
-  background: var(--bad, #b91c1c);
-  color: #fff;
-  font-size: 0.7rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
-/* Home's inner views ride the same navigation form as the
- * shell's model (Lane B, N4): a labelled group row, not a
- * second bespoke stack. */
 .gc4-subtab-bar .gc4-nav-group-label {
   align-self: center;
   padding-left: 0;
   margin-right: 2px;
+}
+
+.gc4-subtab-bar .bi-nav-btn {
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  padding: 6px 8px;
+}
+
+.gc4-subtab-bar .bi-nav-btn.active {
+  background: transparent;
+  border-bottom-color: var(--bi-accent, #2563eb);
+  color: var(--bi-active-ink);
 }
 
 .gc4-basis-line {
@@ -3506,4 +3684,22 @@
   .wp-drawer-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wp-act-btn { min-height: 44px; justify-content: center; }
   .wp-row-right { width: 100%; justify-content: space-between; }
+}
+
+/* Lane E, N6 at phone widths: Home's sub-navigation wraps
+ * in its tab form; the earlier mobile rule that set it
+ * scrolling sideways does not stand for it. (The .bi-nav-row
+ * half of that rule has no shell standing left; surface
+ * rows that carry the class keep their own form.) */
+@media (max-width: 640px) {
+  .gc4-subtab-bar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    width: auto;
+    padding-bottom: 0;
+  }
+  .gc4-subtab-bar > * {
+    flex-shrink: 1;
+    white-space: normal;
+  }
 }

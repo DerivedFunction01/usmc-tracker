@@ -9,6 +9,7 @@ import {
   BookOpen,
   Calendar,
   CalendarDays,
+  ChevronDown,
   ClipboardCheck,
   ClipboardList,
   Crosshair,
@@ -20,11 +21,13 @@ import {
   ListTree,
   MapPin,
   KanbanSquare,
+  Menu,
   PackageOpen,
   PenLine,
   Scale,
   ScanLine,
   ScrollText,
+  Settings,
   ShieldCheck,
   Boxes,
   Printer,
@@ -37,6 +40,7 @@ import {
   useInitStore,
   useNavCounts,
   usePacks,
+  populationDisplayName,
   type NavExceptionCounts,
   type RegisterOptions,
   type ViewKey,
@@ -176,6 +180,63 @@ function buildNavGroups(s: NavStandings): NavGroup[] {
 const POLARITY_ORDER: ThemePolarity[] = ["light", "dark", "nvg"];
 const POLARITY_LABEL: Record<ThemePolarity, string> = { light: "DAY", dark: "DUSK", nvg: "NVG" };
 
+/** The grouped destination model rendered as a list
+ * (home-defect register, Lane E, N6): the rail on desktop
+ * and the phone drawer's list are this one component, so
+ * the model has one form at every width. Groups stand
+ * open with their headings on the face; each destination
+ * is a list row carrying its icon, its served count, and
+ * its exception badge as text on the row; the selected
+ * destination is stated by the row's state. At no width
+ * does the model render as a chip strip, scrolling or
+ * wrapped. */
+function NavList({ groups, view, onGo }: {
+  groups: NavGroup[];
+  view: ViewKey;
+  onGo: (entry: NavDest) => void;
+}) {
+  return (
+    <>
+      {groups.map((group) => (
+        <div
+          key={group.label ?? "overview"}
+          className="gc4-rail-group"
+          role="group"
+          aria-label={group.label ?? undefined}
+        >
+          {group.label && <div className="gc4-rail-group-label">{group.label}</div>}
+          <ul className="gc4-rail-items">
+            {group.items.map((entry) => (
+              <li key={entry.key}>
+                <button
+                  type="button"
+                  className={view === entry.key ? "gc4-rail-row active" : "gc4-rail-row"}
+                  onClick={() => onGo(entry)}
+                  aria-current={view === entry.key ? "page" : undefined}
+                >
+                  <span className="gc4-rail-icon">{entry.icon}</span>
+                  <span className="gc4-rail-label">{entry.label}</span>
+                  {entry.count !== undefined && (
+                    <span className="gc4-rail-count">{entry.count.toLocaleString()}</span>
+                  )}
+                  {entry.badge !== undefined && entry.badge > 0 && (
+                    <span
+                      className="gc4-rail-badge"
+                      aria-label={`${entry.badge} ${entry.badgeNoun ?? "standing exceptions"}`}
+                    >
+                      {entry.badge}
+                    </span>
+                  )}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </>
+  );
+}
+
 /** The search control's shortcut hint is served only where the platform
  * has the key it names: Mac serves ⌘K, Windows serves Ctrl+K, touch and
  * other platforms serve no hint. */
@@ -211,6 +272,8 @@ export function UnifiedApp() {
     return !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   });
   const [packsOpen, setPacksOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [navOpen, setNavOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [drillOptions, setDrillOptions] = useState<RegisterOptions | null>(null);
   const [drillItemId, setDrillItemId] = useState<string | null>(null);
@@ -230,6 +293,20 @@ export function UnifiedApp() {
     mmpExceptions: Array.from(mmpExceptions.values()).reduce((a, b) => a + b.overdue + b.hold, 0),
   });
   const chordTimerRef = useRef<number>(0);
+
+  // The identity line is served from the loaded pack's
+  // identity in the pack's own terms (home-defect register,
+  // the identity line): the population's name ahead of the
+  // application's name. No pack stands: the neutral
+  // application name alone, naming no population.
+  const appTitle = packs.ready && packs.population
+    ? `${populationDisplayName(packs.population)} Inventory Tracker`
+    : "Inventory Tracker";
+  const currentDest = navGroups.flatMap((g) => g.items).find((e) => e.key === view);
+
+  useEffect(() => {
+    document.title = appTitle;
+  }, [appTitle]);
 
   useEffect(() => {
     useInitStore();
@@ -304,13 +381,29 @@ export function UnifiedApp() {
     navigate("plates", plateId);
   };
 
+  const goDest = (entry: NavDest) => {
+    if (entry.key !== "register") setDrillItemId(null);
+    setNavOpen(false);
+    navigate(entry.key);
+  };
+
+  const togglePacks = () => {
+    setSettingsOpen(false);
+    setPacksOpen((v) => !v);
+  };
+
+  const toggleSettings = () => {
+    setPacksOpen(false);
+    setSettingsOpen((v) => !v);
+  };
+
   return (
     <div className="bi-app" data-theme={polarity} data-motion={motionEnabled ? "on" : "off"}>
       <header className="bi-header wa-no-print">
         <div className="bi-header-top">
           <div className="bi-brand">
             <div>
-              <h1 className="bi-title">EAF Ops</h1>
+              <h1 className="bi-title">{appTitle}</h1>
               {chordPending && <span className="gc4-chord-indicator" data-testid="chord-indicator" title="G chord: I Inventory, V Viewer, C Custody, T Triage, A Audit, O I/O">G → <Kbd>I</Kbd><Kbd>V</Kbd><Kbd>C</Kbd><Kbd>T</Kbd><Kbd>A</Kbd><Kbd>O</Kbd></span>}
             </div>
           </div>
@@ -331,69 +424,36 @@ export function UnifiedApp() {
             </button>
             <button
               type="button"
-              data-polarity={polarity}
-              data-polarity-label={POLARITY_LABEL[polarity]}
-              className="bi-polarity-btn active"
-              onClick={() => {
-                const next = POLARITY_ORDER[(POLARITY_ORDER.indexOf(polarity) + 1) % POLARITY_ORDER.length];
-                setPolarity(next);
-              }}
-              aria-label={`Color polarity: ${POLARITY_LABEL[polarity]}. Activate to switch polarity.`}
-              title={`Polarity: ${POLARITY_LABEL[polarity]}`}
-            >
-              {POLARITY_LABEL[polarity]}
-            </button>
-            <button
-              type="button"
-              onClick={() => setPacksOpen((v) => !v)}
+              onClick={togglePacks}
               aria-expanded={showPacks}
               className="bi-nav-btn"
             >
               <PackageOpen size={15} /> Packs
             </button>
+            <button
+              type="button"
+              onClick={toggleSettings}
+              aria-expanded={settingsOpen}
+              aria-label="Settings"
+              className="bi-nav-btn"
+            >
+              <Settings size={15} /> Settings
+            </button>
           </div>
         </div>
 
-        <div className="gc4-toolbar-row">
-          <nav className="bi-nav-row gc4-nav-groups" aria-label="Primary routes">
-            {navGroups.map((group) => (
-              <div
-                key={group.label ?? "overview"}
-                className="gc4-nav-group"
-                role="group"
-                aria-label={group.label ?? undefined}
-              >
-                {group.label && <span className="gc4-nav-group-label">{group.label}</span>}
-                <div className="gc4-nav-group-items">
-                  {group.items.map((entry) => (
-                    <button
-                      key={entry.key}
-                      type="button"
-                      className={view === entry.key ? "bi-nav-btn active" : "bi-nav-btn"}
-                      onClick={() => {
-                        if (entry.key !== "register") setDrillItemId(null);
-                        navigate(entry.key);
-                      }}
-                      aria-current={view === entry.key ? "page" : undefined}
-                    >
-                      {entry.icon} {entry.label}
-                      {entry.count !== undefined && (
-                        <span className="gc4-nav-count">{entry.count.toLocaleString()}</span>
-                      )}
-                      {entry.badge !== undefined && entry.badge > 0 && (
-                        <span
-                          className="gc4-nav-badge"
-                          aria-label={`${entry.badge} ${entry.badgeNoun ?? "standing exceptions"}`}
-                        >
-                          {entry.badge}
-                        </span>
-                      )}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </nav>
+        <div className="gc4-nav-bar">
+          <button
+            type="button"
+            className="gc4-nav-bar-btn"
+            onClick={() => setNavOpen((v) => !v)}
+            aria-expanded={navOpen}
+            aria-label={`Navigation: ${currentDest?.label ?? ""}. Activate to open the destination list.`}
+          >
+            <Menu size={15} />
+            <span className="gc4-nav-bar-current">{currentDest?.icon} {currentDest?.label}</span>
+            <ChevronDown size={15} />
+          </button>
         </div>
       </header>
 
@@ -403,6 +463,39 @@ export function UnifiedApp() {
         </div>
       )}
 
+      {settingsOpen && (
+        <div className="bi-drawer wa-no-print">
+          <div className="gc4-settings">
+            <span className="gc4-settings-label" id="gc4-polarity-label">Polarity</span>
+            <div className="gc4-settings-seg" role="radiogroup" aria-labelledby="gc4-polarity-label">
+              {POLARITY_ORDER.map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  role="radio"
+                  aria-checked={polarity === p}
+                  data-polarity={p}
+                  data-polarity-label={POLARITY_LABEL[p]}
+                  className={polarity === p ? "gc4-settings-seg-btn active" : "gc4-settings-seg-btn"}
+                  onClick={() => setPolarity(p)}
+                >
+                  {POLARITY_LABEL[p]}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="gc4-shell-frame">
+        <nav className="gc4-rail wa-no-print" aria-label="Primary routes">
+          <NavList groups={navGroups} view={view} onGo={goDest} />
+        </nav>
+        {navOpen && (
+          <nav className="gc4-nav-drawer wa-no-print" aria-label="Primary routes">
+            <NavList groups={navGroups} view={view} onGo={goDest} />
+          </nav>
+        )}
       <main className="bi-main">
         <div key={view} className="gc4-panel-enter">
         {view === "home" && (
@@ -527,6 +620,7 @@ export function UnifiedApp() {
         )}
         </div>
       </main>
+      </div>
 
       <CommandPalette
         open={paletteOpen}
@@ -535,7 +629,7 @@ export function UnifiedApp() {
         onRoute={(r) => navigate(r)}
         onOpsTab={setOpsTab}
         onFilterClass={(cls) => setDrillOptions({ shortfallClass: cls })}
-        onTogglePacks={() => setPacksOpen((v) => !v)}
+        onTogglePacks={togglePacks}
       />
     </div>
   );

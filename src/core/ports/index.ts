@@ -33,6 +33,7 @@ export { useAudit, type AuditPort } from "./useAudit";
 export { useSolver, type SolverPort } from "./useSolver";
 export { useLogicForm, type LogicFormPort } from "./useLogicForm";
 export { usePacks, type PacksPort } from "./usePacks";
+export { populationDisplayName } from "../packio";
 export {
   useNavCounts,
   type NavExceptionCounts,

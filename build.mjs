@@ -60,7 +60,7 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EAF Inventory Tracker</title>
+<title>Inventory Tracker</title>
 </head>
 <body>
 <div id="root"></div>
