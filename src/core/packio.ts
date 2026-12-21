@@ -33,6 +33,18 @@ export interface RecordsManifest {
   served_derivations: string[];
 }
 
+/** The population's name in the pack's own terms, the pairing
+ * the tree's registers themselves use (EAF; Motor Transport).
+ * The manifest serves the slug; this is its one label home.
+ * A population the pairing does not name serves its slug
+ * as-is. The shell's identity line is served from this
+ * (home-defect register, the identity line). */
+export function populationDisplayName(population: string): string {
+  if (population === "eaf") return "EAF";
+  if (population === "motor-transport") return "Motor Transport";
+  return population;
+}
+
 export interface AssetManifestEntry {
   id: string;
   storage_key: string;
