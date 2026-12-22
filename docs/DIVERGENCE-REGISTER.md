@@ -1031,6 +1031,38 @@ this act and no row is eligible (the standing closed rows
 are held on the citation limb, each cited in standing
 records); no row moves to the archive.
 
+The OH-01 R3 candidate pass, the WAVE1 candidate
+pass, and the documents pass (gemini-critic-oh01-r3.md,
+gemini-critic-wave1.md, gemini-critic-docs.md,
+2026-12-22; the grading the checkpoint watch owed
+over the arrivals its 2026-12-22 15:34 EST run
+recorded as ungraded): 1 row is filed open: DV-046
+(Gemini's documents declare Gemini's own register
+copy canonical and the register-integrity items
+closed on it, and its living operations contract
+claims precedence over the shared record; the
+registrar decision of pass 14 stands and the
+canonical register stands unedited). Candidate
+notes appended to DV-041 (the battery leg stands
+on both new candidate lines: the blocking scanner
+stands in neither the OH-01 R3 tree nor the WAVE1
+tree nor its base, and the OH-01 R3 built
+tarball's 1,112 entries carry no READY_FOR_AUDIT.json,
+the DA panel's R2 P0 class repeated in the tarball
+leg) and DV-045 (the WAVE1 candidate carries the
+base's finalized manifest unchanged at matching
+versions, the stale-identity form; the OH-01 R3
+candidate carries it against 3.16.0-oh01-r3 with
+its artifacts table now contradicting the rebuilt
+tree it stands in). The register stands at 46 rows
+all-time: 35 standing whole (25 open, 10 closed),
+11 closed residues, 12 archived; standing whole
+plus residues equals the all-time total. Pruning
+(the V3 form): no row closes in this act and no row
+is eligible (the standing closed rows are held on
+the citation limb, each cited in standing records);
+no row moves to the archive.
+
 ## DV-001. PERSIST-SIDESTORE: pack-level satisfaction of the side-store closure
 
 - Subject: checkpoint-009's closure of PERSIST-SIDESTORE
@@ -3413,3 +3445,65 @@ records); no row moves to the archive.
   package version, with this side's cp016
   manifest-version leg passing over its tree. Price:
   0.25 (the packaging stamp act, on DV-034's cure form).
+
+## DV-046. Gemini's documents declare a Gemini-side canonical register and contract precedence over the shared record
+
+- Subject: the claim, standing in
+  DEVILS-ADVOCATE-CRITIC-OH01-R2-2026-12-22.md,
+  EAF-CONSOLIDATED-REMEDIATION-PLAN-2026-12-22.md,
+  EAF-BACKEND-ARCHITECTURE-EXHAUSTION-CONTRACT-
+  2026-12-22.md, and the refreshed
+  EAF-CANONICAL-OPERATIONS-CONTRACT.md (Docs &
+  Specs, modified 2026-12-22T21:02:34Z), that
+  Gemini's own promoted gap register copy (file
+  1BbxnbrophQzQa5FELnQJQf3J8FBX6ZV-) is the active
+  canonical gap register, that the canonical copy
+  (file 1oKmcglWaDM88niX1zTQoQKVHM711s_KX) stands
+  retired to the folder named trash, that the
+  register-integrity items (the RP-128..RP-132
+  duplicate IDs, the count mismatches, the
+  unmapped aliases) stand closed on that copy's
+  lint PASS, and that the living operations
+  contract governs over any stored schedule
+  prompt, memory, or prior report.
+- This side's position: the lint figures run over
+  Gemini's own register copy, whose RP-128 to
+  RP-132 rename contradicts the standing registrar
+  decision of pass 14 (gemini-critic-14.md) and
+  whose counts are a partial parse (graded in
+  gemini-critic-oh01-r1.md, finding 6, and held in
+  gemini-critic-oh01-r2.md, finding 6). The
+  canonical register stands at its pass-14 face
+  (475 items, the five IDs standing as two rows
+  each, the counts as restated there); its Drive
+  copy was displaced into the folder named trash
+  by the other side's housekeeping and restored to
+  Reports & Audits by an owner-approved act on
+  2026-12-22, byte-identical to home, and it rides
+  the standing sync. A closure claim whose evidence
+  is a different register than the one it names is
+  a claim that fell; the items it names stand in
+  their prior state. The operations contract's
+  precedence claim stands on Gemini's line only:
+  this side's registers, indexes, registrar
+  decisions, and standing rulings are not
+  superseded by a document on the other side's
+  line. Evidence: gemini-critic-docs.md, findings
+  3 and 4.
+- Gemini's position: as stated in the four
+  documents above; the DA panel's headline reads
+  the register closures a "Major Closure", the
+  remediation plan carries them as its Wave 0
+  standing invariants, and the refreshed contract
+  declares itself the single living source of
+  truth for all tracker loops and sessions.
+- State: open (filed by the documents pass,
+  gemini-critic-docs.md, finding 3, 2026-12-22).
+- Closing evidence: a Gemini document withdrawing
+  the canonicality and precedence claims, or a
+  registrar-form reconciliation of the two
+  register copies executed as a register act on
+  the canonical register itself (the rename and
+  count questions decided in the register's own
+  maintenance form, not by a copy's lint). Price:
+  0.25 (the registrar reconciliation act).
