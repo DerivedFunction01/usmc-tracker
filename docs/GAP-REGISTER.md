@@ -2270,3 +2270,36 @@ item moves to the archive. The register stands at
 closed-verified 29, closed-other 3; rows standing
 whole 469, closed residue lines 13, archive rows 13,
 all-time total 482.
+
+Maintenance 2026-12-22 (the register-face cure):
+the status distribution in the code-quality audit
+paragraph above does not survive a mechanical
+parse of this file (its figures, open 446,
+implemented-unverified 7, closed-verified 29,
+closed-other 3, sum to 485 against its own 482
+headline) and is replaced. By mechanical parse of
+this file as it stands: over the 474 standing
+whole row entries, open 447,
+implemented-unverified 6, closed-verified 18,
+closed-other 3, claimed 0, superseded 0, carried
+0. The four reconciling numbers stand verified:
+standing whole 469 unique IDs (474 row entries),
+closed residue lines 13, archive rows 13,
+all-time total 482; the residue set and the
+archive set are the identical 13 IDs, and the
+five RP-128 to RP-132 duplicate pairs stand
+recorded as-is under the registrar decision, one
+open census row and one closed-verified pass-11
+filing row per ID, so no unique-ID status
+distribution exists. The 13 residue rows' archive
+states are closed-verified 12 and closed 1
+(RP-14). This restatement supersedes the audit
+paragraph's distribution figures only; its four
+reconciling numbers stand as parsed. No row is
+altered in this act and no item closes or moves.
+Pruning (the V3 form): no row closed in this act,
+no closed row was eligible on the citation limb,
+and no row moves to the archive. The register
+stands at 482 items all-time: standing whole 469
+unique IDs (474 row entries), closed residue
+lines 13, archive rows 13.
