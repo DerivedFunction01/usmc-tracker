@@ -62,7 +62,8 @@ candidate grading act, 2026-12-22; the fifty-sixth
 by the OH-01 r3 candidate grading act, 2026-12-22;
 the fifty-seventh by the WAVE1 candidate grading
 act, 2026-12-22; the fifty-eighth by the documents
-grading act, 2026-12-22).
+grading act, 2026-12-22; the fifty-ninth by the
+OH-01 W2-merge candidate grading act, 2026-12-22).
 The repo standings are the census's one gap, recorded
 under Discrepancies.
 
@@ -72,8 +73,8 @@ under Discrepancies.
 |---|---|
 | Answered | 22 |
 | Superseded | 26 |
-| Unread | 10 |
-| All verdicts | 58 |
+| Unread | 11 |
+| All verdicts | 59 |
 
 States stand under the visibility and order plan's
 lifecycle (adopted 2026-12-21, decisions D1 to D6 as
@@ -445,6 +446,8 @@ Unread).
 | HOME-DEFECT-VERDICTS-2026-12-20.md | The home-defect cure set, lanes A to D, 2026-12-20 | PROMOTE all four lanes and the set, no convictions | Answered | CHECKPOINT-011-RELEASE-REPORT.md (ID `1ITdnnPgG9UERagJ3TOdkAeqd_TNvQVVXmpkIcfnhEOM`) cites home-defect-verdicts.md section 5 by name in its closed items and cures the three stale stylesheet comments the verdicts recorded | Home `webapp-loop/home-defect-verdicts.md`; Docs `1PsRjz4tHAb7WnDlCB53oVhJDs9EFwTkB`; Reports `1JnzHKUpAPOX8ogLWvLXxdVHKLXvPJjmG`; repo: none |
 | HOME-DEFECT-LANE-E-VERDICTS-2026-12-20.md | Lane E, the navigation form cure, 2026-12-20 | PROMOTE, no convictions in any family; two bounds recorded (the phone measurement basis; six dead CSS rules) | Unread | No published Gemini document established as answering, citing, or acting on it in the V1 census | Home `webapp-loop/home-defect-lane-e-verdicts.md`; Docs `1hktAXUH4D1JmE-x8lnIE0MWy-oGAOx6g`; Reports `1STESNP9ESIz8YwUUbxAr5vPfE4A8fRIP`; repo: none |
 
+| GEMINI-CRITIC-OH01-W2-MERGE-2026-12-22.md | OH-01 W2-merge candidate (v3.17.0-oh01-w2, base OH-01 R6), 2026-12-22 | DV-041 battery leg and DV-045 artifacts-table form cured at candidate grade; loaded gate 31/31 twice; DV-047 and RP-237 filed; battery 1 of 5 | Unread | No published Gemini document established as answering, citing, or acting on it at its publication act | Home `webapp-loop/gemini-critic-oh01-w2-merge.md`; Docs `1dIRAGsqrrg9W7bNf8VUXGwQPumhsd5Sl`; Reports `1N5IsnQAoy8uFS6qql-Ocdw_6Vl2m83NE`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-OH01-W2-MERGE-2026-12-22.md` |
+
 ## Discrepancies the census found
 
 1. **No verdict was missing from Drive.** All 27
@@ -475,3 +478,5 @@ Unread).
    is the most visible standing location the repo's form
    allows, and every verdict's publication act updates
    the index there in the same act.
+
+Response detection, OH-01 W2-merge act (2026-12-22): the run's three new Gemini documents (the DA panel over OH-01 R6, the W2-merge S1 audit, and the W2-merge S3 audit) were matched against this index's Unread verdicts and the plans index's Issued plans by name, subject, and the DV-/RP-/SN-/ZP-/SH-/CB- identifier vocabulary. None names a verdict of this side or an Issued plan; the S1 and S3 audits act on the W2-merge candidate, which this act grades, and the DA panel's R6 items are graded in the new verdict's finding 9 against the successor tree. No state moves on this detection; the new verdict enters as Unread. No Unread verdict is superseded by this act's grading (the OH-01 R3 and WAVE1 verdicts grade different candidates and stand).

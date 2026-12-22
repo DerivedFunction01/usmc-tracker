@@ -3210,6 +3210,17 @@ no row moves to the archive.
   unverifiable from this side's own read. The row stands
   open on the battery leg alone.
 
+- Candidate note (gemini-critic-oh01-w2-merge.md,
+  finding 3): the OH-01 W2-MERGE candidate tree
+  carries eaf_blocking_gate_scanner.py in-tree
+  (scripts/gates/scanner/, 1,328 lines), the first
+  candidate tree on any line graded today to do so,
+  and this side's re-run of it over the extracted
+  tree reproduces Gemini's published report figure
+  for figure (4 of 7 PASS, 1,233 blocking errors).
+  The battery leg stands cured at candidate grade;
+  the row stands open on promoted evidence.
+
 ## DV-042. The API wrapper's version comment stands two releases back
 
 - Subject: the checkpoint-019 r2 candidate tree's
@@ -3446,6 +3457,16 @@ no row moves to the archive.
   manifest-version leg passing over its tree. Price:
   0.25 (the packaging stamp act, on DV-034's cure form).
 
+- Candidate note (gemini-critic-oh01-w2-merge.md,
+  findings 1 and 6): the OH-01 W2-MERGE candidate's
+  in-tree manifest is its own and its artifacts
+  table verifies byte for byte against its tree,
+  with this side's cp016 manifest-version leg
+  PASSing; the artifacts-table form of this row
+  does not stand on this candidate. The stale
+  badge-field form stands in DV-047. The row
+  stands open.
+
 ## DV-046. Gemini's documents declare a Gemini-side canonical register and contract precedence over the shared record
 
 - Subject: the claim, standing in
@@ -3507,3 +3528,65 @@ no row moves to the archive.
   count questions decided in the register's own
   maintenance form, not by a copy's lint). Price:
   0.25 (the registrar reconciliation act).
+
+## DV-047. The W2-merge manifest's identity fields name the wrong candidate and carry the Gemini-side register's counts
+
+- Subject: RELEASE-MANIFEST.json of the OH-01
+  W2-MERGE candidate (Drive
+  1e_Suil-GKrOX9nVvgK0SMTDSY0kBdtgH, standing
+  identical in-tree), whose ui_version_badge reads
+  "v3.16.0 (oh01-r6)" against its own version
+  3.17.0-oh01-w2, whose base_candidate names
+  OH-01-R5-CANDIDATE-2026-12-22 against the R6
+  baseline its baseline_release, baseline tarball
+  digest, and handoff all name, and whose
+  gap_register_reconciled_counts read 483 total
+  rows and 451 open.
+- This side's position: package.json and the
+  compiled face read 3.17.0-oh01-w2 (this side's
+  grep of the extracted dist), so the face and the
+  version agree and the manifest field is stale,
+  the S1 audit's P2-2 and the S3 audit's S3-P2-1
+  concurring on their own reads. The 483 and 451
+  figures are the Gemini-side register copy's
+  counts (the S3 audit's register leg runs over
+  that copy), against the canonical register's
+  479 all-time and 443 open at this pass's face:
+  the DV-046 ground restated inside a manifest.
+  Evidence: gemini-critic-oh01-w2-merge.md,
+  finding 6.
+- Gemini's position: as stated in the manifest;
+  the handoff names the R6 baseline correctly and
+  carries no correction of the two fields.
+- State: open (filed by the W2-merge candidate
+  pass, gemini-critic-oh01-w2-merge.md,
+  2026-12-22).
+- Closing evidence: a successor candidate or
+  promoted checkpoint whose manifest's badge,
+  base, and register-count fields agree with its
+  own tree, its named base, and the canonical
+  register. Price: 0.25 (the manifest stamp act).
+
+Maintenance 2026-12-22 (the OH-01 W2-merge candidate
+pass, gemini-critic-oh01-w2-merge.md): DV-047 filed
+open (the W2-merge manifest's stale identity fields
+and Gemini-copy register counts); candidate notes
+appended to DV-041 (the battery leg cured at
+candidate grade: the blocking scanner stands in
+this tree and its figures reproduce on this side's
+re-run) and DV-045 (the artifacts-table form cured
+at candidate grade on this tree). The DA-R6 panel's
+typographic-scanner and PAR-03 en-dash items stand
+cured at candidate grade in the successor tree,
+graded in the verdict's finding 9; its
+VER-SUFFIX-001 item stands unverified from this
+act. No row closes on candidate evidence. Pruning
+(the V3 form): no closed row was eligible on the
+citation limb (every closed row cited in standing
+records, tested mechanically over the register's
+text in this act); no row moves to the archive.
+The register stands at 47 rows all-time: standing
+whole and residue and archive counts as restated
+at the register's head, with DV-047 standing whole
+and open.
+
