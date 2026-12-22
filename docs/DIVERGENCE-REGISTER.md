@@ -1697,6 +1697,8 @@ no row moves to the archive.
   stands in src/, and the loaded evidence still begins
   from an import act.
 
+Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): partially cured — the identity leg stands in manifest form (display_name 'EAF Tracker'); the population-identity leg stands in part (evidence/ax_skeleton.json pack_pill 'eaf (65 items)') and the pack-gated boot face is a runtime leg. The row stands.
+
 ## DV-024. The EAF pack manifest's source_archive digest
 
 - Subject: packs/eaf/manifest.json's source_archive
@@ -2404,6 +2406,8 @@ no row moves to the archive.
   captures, or evidence of any kind, so the capture leg
   stands unmet and the row stands open as pass 12 left it.
 
+Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): the WRAPUP candidate manifest's claim that this row stands reopened FALLS on re-verification under §5G — the pass-13 promoted closure stands; the candidate tree's evidence is its base candidate's (skeleton naming OH-01-R6), which reopens nothing. DV-031-class ground standing in the candidate tree itself (the skeleton's version split; evidence/loaded's captures standing as byte-identical cross-pack pairs) is recorded in the reconciliation record for the promoted pass; it does not move this row.
+
 ## DV-032. The motor-t pack's entry_count convention
 
 - Subject: packs/motor-t/manifest.json's entry_count
@@ -2444,6 +2448,8 @@ no row moves to the archive.
   to packs/motor-t/manifest.json, matching the eaf pack;
   this row's convention leg stands at candidate grade,
   its remaining legs standing. The row stands open.
+
+Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): cured at candidate grade — the motor-t manifests state entry_count_convention on their face and entry_count 154 = 64 + 83 + 7. Closure awaits promoted evidence.
 
 ## DV-033. Origin main stale against the checkpoint line
 
@@ -2513,6 +2519,8 @@ no row moves to the archive.
 - Successor accounting 2026-12-22 (pass 13): checkpoint-022's tree whole on main at 5998bea over 56d36d2, tree bc0959dd, fresh-clone verified (587 tracked files), published as checkpoint fold-009 (EAF-RELEASE-20261222-fold-009) with channel twin REBASE-5998bea; the pre-advance main preserved in the rebase archive bundle usmc-tracker-pre-main-advance-cp022-2026-12-22.bundle (SHA-256 b73c9e754f429bb6ab9063387b35d74465aa38a44cf464ffba5382c63910914c, bundle-verified with clone-from-bundle proof before the push). DA-CP21F-01 stands cured in this promotion (this side's own promote_release.py --check run over the promoted tree returns rc 0, CHECK PASS, IMMUTABLE, artifacts 5). The fold line's deltas stand accounted in fold-009's evidence record in the same form; none re-landed by hand.
 
 - Successor accounting 2026-12-22 (pass 14): checkpoint-023's tree whole on main at 969a7b1 over 5998bea, tree 8e0052f1, fresh-clone verified (590 tracked files), published as checkpoint fold-010 (EAF-RELEASE-20261222-1151-fold-010) with channel twin REBASE-969a7b1; the pre-advance main preserved in the rebase archive bundle usmc-tracker-pre-main-advance-cp023-2026-12-22.bundle (SHA-256 9fdaf74b160c0b3f19ad29935e3688589b64fac04dcfb9c15d093b396ccf4e19, bundle-verified with clone-from-bundle proof before the push). Each fold-line delta stands accounted in fold-010's evidence record: carried in the new base already (the fold-009 base whole, in 969a7b1's ancestry), superseded by the checkpoint line's own later form (fold-009's checkpoint form, superseded by fold-010 in the series index), or standing as a re-land item under the correction plan's claim protocol (none arising from this advance); none re-landed by hand.
+
+Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): the WRAPUP candidate manifest's claim that this row stands reopened FALLS — a static candidate tree carries no evidence about origin main, and the fold-010 successor accounting on this row stands uncontradicted.
 
 ## DV-034. The checkpoint-016 candidate's in-tree manifest identity
 
@@ -2973,6 +2981,8 @@ no row moves to the archive.
   record shape minted in the theme, read by this
   side's census (IP-8's verification form).
 
+Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): partially cured — a single model home stands at src/models/; backward-compatible re-export shims remain at the legacy paths on the candidate's own document, so the re-minting is consolidated, not eliminated. The row stands.
+
 ## DV-039. Two component systems
 
 - State: OPEN (filed by the layout and separation
@@ -3002,6 +3012,8 @@ no row moves to the archive.
   once across src/ui and the theme, the shell and
   views building from the one system, and the shim
   files gone (IP-8's verification form).
+
+Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): partially cured — src/ui stands with 30 files and views import from it in part; the theme still implements its own surface components, so the two-component-systems ground stands in part. The row stands.
 
 ## DV-040. The layout documents describe a tree that is not this one
 
@@ -3221,6 +3233,8 @@ no row moves to the archive.
   The battery leg stands cured at candidate grade;
   the row stands open on promoted evidence.
 
+Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): partially cured on this tree — server/src/router.ts stands at 22,761 bytes and the blocking scanner stands in tree at scripts/gates/scanner/; the battery leg stands (no gate report in the candidate's evidence/ carries a server-compile or zero-byte leg). The row stands.
+
 ## DV-042. The API wrapper's version comment stands two releases back
 
 - Subject: the checkpoint-019 r2 candidate tree's
@@ -3420,6 +3434,8 @@ no row moves to the archive.
   side's comparison; the row's closing leg stands met
   on promoted evidence).
 
+Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): the WRAPUP candidate manifest's claim that this row stands reopened FALLS on re-verification under §5G — the pass-14 promoted closure stands; the candidate tree's captures are its base candidate's and match neither the checkpoint-022 nor the checkpoint-023 r5 hashes, and no WRAPUP-run evidence stands in the tree.
+
 ## DV-045. The OH-01 candidate's in-tree manifest is its base checkpoint's finalized manifest
 
 - Subject: the OH-01 R1 and R2 candidate trees'
@@ -3466,6 +3482,8 @@ no row moves to the archive.
   does not stand on this candidate. The stale
   badge-field form stands in DV-047. The row
   stands open.
+
+Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): cured at candidate grade — the in-tree RELEASE-MANIFEST.json is the candidate's own (release_id oh01-w2-wrapup-candidate, version 3.17.0-oh01-w2 matching package.json), not a base checkpoint's finalized manifest, and its artifacts table matches the tree (both artifact hashes verified byte-for-byte). Closure awaits promoted evidence.
 
 ## DV-046. Gemini's documents declare a Gemini-side canonical register and contract precedence over the shared record
 
@@ -3589,4 +3607,43 @@ The register stands at 47 rows all-time: standing
 whole and residue and archive counts as restated
 at the register's head, with DV-047 standing whole
 and open.
+
+Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): this row's ground stands verified in its successor form — the WRAPUP manifest's register counts (483 total, 483 unique, 451 open) fall against the canonical parse (485 row entries, 480 unique IDs, 445 open standing whole rows), its carried list drops the open rows RP-236 and RP-237 while adding rename forms (RP-128-P11 and kin) the registrar decision does not adopt, and it lists eight promoted closures as reopened, all eight fallen on re-verification in the reconciliation act. The badge and base legs stand cured in part (version 3.17.0-oh01-w2; base_candidate OH-01-R6). The row stands.
+
+Maintenance, the register reconciliation act,
+2026-12-22 (REGISTER-RECONCILIATION-2026-12-22.md):
+the register's 26 open rows re-tested against the
+OH-01-W2-WRAPUP candidate's tree (the latest
+staged release standing in Drive; folder
+1jafD8iW6NjP1u-dLYJWjs2Sd6EOg0vWr) over the
+promoted checkpoint-023 basis: 2 cured at
+candidate grade (DV-032, DV-045, notes on their
+rows), 4 partially cured (DV-023, DV-038, DV-039,
+DV-041), 16 standing with their ground re-verified
+present in the tree, and 4 untestable from a
+static tree (DV-013, DV-014, DV-015, DV-017). No
+row closes on candidate evidence. The candidate
+manifest's reopening claims against this register
+(DV-031, DV-033, DV-044) fall on re-verification
+under §5G, notes on their rows; the promoted
+closures stand. DV-047's ground stands verified in
+its successor form, note on its row. Settled face,
+by mechanical parse of this file in the same act:
+standing whole 36 (26 open, 10 closed), closed
+residue lines 11, archive rows 12, all-time total
+47; standing whole plus residues equals the
+all-time total. The one exception to the
+residue/archive equality is DV-026, named here on
+the face: its pre-reopening whole row stands in
+the archive (batch 1) and its reopened, re-closed
+row stands whole in this register, recorded as-is
+under the registrar form with no deletion from
+either home. The circulating all-time forms 44,
+45, and 46 were each correct at their filing
+stage in one sequence; 47 is settled. Pruning
+(the V3 form): no row moves to the archive. The
+register stands at 47 rows all-time: 36 standing
+whole (26 open, 10 closed), 11 closed residues, 12
+archived (the twelfth being DV-026's
+pre-reopening row).
 

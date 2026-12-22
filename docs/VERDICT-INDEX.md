@@ -480,3 +480,6 @@ Unread).
    the index there in the same act.
 
 Response detection, OH-01 W2-merge act (2026-12-22): the run's three new Gemini documents (the DA panel over OH-01 R6, the W2-merge S1 audit, and the W2-merge S3 audit) were matched against this index's Unread verdicts and the plans index's Issued plans by name, subject, and the DV-/RP-/SN-/ZP-/SH-/CB- identifier vocabulary. None names a verdict of this side or an Issued plan; the S1 and S3 audits act on the W2-merge candidate, which this act grades, and the DA panel's R6 items are graded in the new verdict's finding 9 against the successor tree. No state moves on this detection; the new verdict enters as Unread. No Unread verdict is superseded by this act's grading (the OH-01 R3 and WAVE1 verdicts grade different candidates and stand).
+
+Register reconciliation act (2026-12-22): the reconciliation record (REGISTER-RECONCILIATION-2026-12-22.md) re-tested every open row of both registers against the OH-01-W2-WRAPUP candidate, re-verified the candidate manifest's eight reopening claims (all eight fallen), and settled both registers' counts by mechanical parse. The act issues no verdict and answers none: no verdict in this index changes state on it, and the index's head counts stand as the OH-01 W2-merge act left them (59 verdicts).
+
