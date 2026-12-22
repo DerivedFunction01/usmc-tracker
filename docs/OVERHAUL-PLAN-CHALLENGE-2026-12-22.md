@@ -611,6 +611,17 @@ none of these stands by being listed here.
     section 10's IP-6 map, section 2's priced-risk
     sentence, and the FFF #383 pointer (F-5, F-9,
     F-10, F-11, F-15, F-19).
+11. The fixture-label ruling carried (owner ruling,
+    2026-12-22 10:41 EST): the plan states where its
+    fixture populations' presentation is specified
+    (OH-01's packaging, OH-09's Motor T seed) and
+    confirms the ruling's cures (gap register FL-01 to
+    FL-04) are claimed by a named step or expressly
+    left standing; no population the plan builds
+    presents itself under synthetic, fictional, or
+    fake, provenance carried structurally. Added to
+    this list by the ruling's act, 2026-12-22; priced
+    inside the erratum act's 1.5.
 
 The erratum act that carries most of these is priced
 at 1.5 (F-3), the register disambiguation at 0.5

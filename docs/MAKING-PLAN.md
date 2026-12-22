@@ -202,7 +202,7 @@ product as a pack and as data, and in no other form.
   population-shaped behavior. The acceptance form for any
   change to population-shaped machinery is the third-
   population test: a further population, carried as a
-  fictional fixture pack, is addable with zero code change,
+  fixture pack, is addable with zero code change,
   its addition touching pack data and the pack registry
   only. A change that cannot pass the third-population test
   is specific by construction, whatever its other merits.
@@ -257,7 +257,12 @@ product as a pack and as data, and in no other form.
   fields are defined. Enforcement: the stand-in carriage
   scanner in §2.5 (field presence and face citation), with
   the presentation judgement itself graded in the
-  correction plan's passes.
+  correction plan's passes. Amendment (2026-12-22): the
+  fixture-label ruling (loop plan §5D) strikes
+  "synthetic" from this rule's provenance terms; a
+  stand-in's nature is carried in the data's structural
+  provenance classes, and no value presents itself under
+  synthetic, fictional, or fake.
 
 
 ## 2. The scanner suite
@@ -298,7 +303,7 @@ parts:
   scanner whose population cannot be derived does not
   stand.
 - **Every scanner carries a self-test.** In Steam's form:
-  a `--self-test` run against a synthetic fixture tree
+  a `--self-test` run against a fixture tree
   seeded with its defect class, asserting the class is
   flagged and a clean tree is empty. A scanner that cannot
   produce its measurement has not run.
@@ -527,7 +532,9 @@ record or its class's governor; UNANCHORED and DIVERGENT
 are filings for a ruling, not scanner verdicts), persona
 journeys and interaction cost, the irreversibility audit
 (adopted as a periodic manual practice in the starter's
-misclick-audit form), and every entailment judgement. The
+misclick-audit form), the comment-prose review (§2.6:
+whether a standing comment carries what the code cannot
+say), and every entailment judgement. The
 registry (§5.2) records these as manual legs beside the
 scanners, so a gate green is never read as covering them:
 each instrument's enumeration boundary stands on the
@@ -609,6 +616,38 @@ growth in the forms the references proved:
 - **prose-length.** Docstring and comment caps. Origin:
   the starter's prose_length scanner, in the form of
   Steam's prose-length leg.
+- **comment-prose.** Rule: a comment carries only what
+  the code cannot say (a contract, a provenance, a
+  non-obvious constraint); a comment that restates the
+  code, narrates the architecture, names a dropped form,
+  or records history is a finding. prose-length caps a
+  comment's length; this scanner convicts its content
+  classes, and the two are distinct legs. Mechanized
+  subset: comments naming a dropped form, checked
+  against the dropped-form name set the registry
+  document (§5.2) carries as data (surfaces, modes, and
+  classes that no longer render, as the register
+  records them); comments standing in or heading a
+  stylesheet rule block whose selectors are dead, read
+  jointly with dead-classes; prose markers (version
+  and build-generation strings, phase and lane tags,
+  dated and checkpoint references); and a per-file
+  comment-share census at notice severity. The
+  judgement remainder (whether a standing comment
+  carries a contract, a provenance, or a constraint,
+  against restating the code or narrating the
+  architecture) is not mechanized: it is a manual leg,
+  comment-prose review, recorded in the registry
+  beside this scanner in §2.4's manual form, and the
+  correction plan's class CC-1 carries its verdict
+  form. Origin: new; its marker mechanics are adapted
+  from the starter's prose_length scanner and Steam's
+  prose-length leg, read at the source, neither of
+  which convicts content classes. Type specimens: the
+  three stylesheet comments the home-defect fold
+  struck for naming dropped forms, and the comment the
+  Lane E critic found standing over the dead
+  navigation class.
 - **time-ownership.** Date and time derivations live in
   the one home module the registry names; foreign calendar
   machinery outside it is a finding. Origin: Steam's
@@ -631,15 +670,15 @@ growth in the forms the references proved:
 
 ### 2.7 The suite as counted
 
-Fifty-five named scanners and rendered legs: 17 by
+Fifty-six named scanners and rendered legs: 17 by
 decomposition of the standing scanner (§2.1), 5
 specificity (§2.2), 7 contract (§2.3), 12 shell and
 apparatus (§2.4: 5 mechanized census scanners and 7
-rendered legs), 5 data and provenance (§2.5), and 9
+rendered legs), 5 data and provenance (§2.5), and 10
 hygiene (§2.6), plus the denylist leg specified in §3,
 which stands in the registry as the suite's backstop
 member. By origin: 17 existing in decomposed form, 26
-adapted from a named starter, Steam, or critic source, 12
+adapted from a named starter, Steam, or critic source, 13
 new, and the denylist leg adapted from Steam's leg over
 the starter's provisioning form. Manual legs are recorded
 in the registry beside the scanners (§2.4), outside the
@@ -689,7 +728,7 @@ the path, the line, and the category only.
 **The cure form for a hit.** A hit is cured by class, not
 by the literal: the content is re-homed to untracked state
 where it is a source of record, and the tracked copy is
-regenerated from the fixed fictional fixture set, never
+regenerated from the fixed fixture set, never
 snapshotted from the running system. A tracked file whose
 content derives from live state is the defect, whatever
 its filename. History is rewritten once, against the
@@ -898,8 +937,9 @@ claims in the correction plan's claim form.
   it cures no leak itself. The leaks the scanners convict
   (the audit's W1, W4, W7 class) are correction work,
   claimed under the correction plan, graded by its P-10.
-- **S5. The hygiene suite** (1). The nine of §2.6 except
-  python-absence, which lands at S8.
+- **S5. The hygiene suite** (1). The ten of §2.6 except
+  python-absence, which lands at S8; the comment-prose
+  scanner lands inside this step's standing price.
 - **S6. The data and provenance scanners** (1.5). The five
   of §2.5.
 - **S7. The rendered legs and the mechanized census
@@ -935,7 +975,7 @@ named dependencies:
 | Correction pass | Consumes | Standing |
 | --- | --- | --- |
 | P-01 Shell, identity, settings, first run | nav-form, chrome-membership (S7) | Proceeds on manual legs; its scanner cells wait for S7 |
-| P-02 Navigation, palette, search, component system | nav-form, component-roles, duplicate-labels, header-actions (S7) | Proceeds on manual legs; scanner cells wait for S7 |
+| P-02 Navigation, palette, search, component system | nav-form, component-roles, duplicate-labels, header-actions (S7); comment-prose (S5), for CC-1's mechanical census | Proceeds on manual legs; scanner cells wait for S7, and CC-1's mechanical census waits for S5 |
 | P-03 Home, readiness, events | register-drift, provenance-diff (S6) | Proceeds on drives; the drift verdict waits for S6 |
 | P-04 Register, queues, levels | provenance-diff, register-drift (S6) | Payload legs proceed manually; the scanner form waits for S6 |
 | P-05 Count sessions and close | The gate's 0-error form only | Proceeds |
@@ -968,7 +1008,7 @@ stand, each named rather than blended:
    the tree load, and the counts they serve agree with the
    register of record under register-drift. The
    third-population test (R2) runs on the cadence the
-   registry names, not per change: a fictional fixture pack
+   registry names, not per change: a fixture pack
    added with zero code change, exercised, and removed,
    its run recorded in the registry document.
 4. For a checkpoint to be called made: manifest-identity

@@ -957,7 +957,7 @@ stand on this side's own programme record (B).
 | MT-03 | CAGE is carried nowhere: no field in the fixture pack's seed schema, none in the register's schema (25 columns), none in any view, so the Repair Parts List row's third identifier can never land in the tracker | G | open | Evidence: tree-wide search of src, server, and packs/motor-t (the string stands only as the physical parts cage in prose). Cure form: CAGE as a served field in both schemas, the register's rows populated from their source basis, and the item identity block carrying it as its own element beside part number and NSN (RP-10's structural form). Price: 1.5. Cross-point RP-10. |
 | MT-04 | The fixture pack's per-row provenance class (catalog_ref_type: military NSN verified, NSN proxy verified, OEM verified, commercial verified, commercial proxy) is carried in the seed and served on no surface, so the operator cannot tell a TM-verified row from a proxy row where the pack is the population in front of them | G | open | Evidence: inventory_seed.json's counts_by_ref_type against a tree-wide read for the field's consumers (the generator script alone). Cure form: the class served as a label and state on the row's surfaces through the shared label layer, in the RP-08 family's cured form; no prose, per the owner's bound on this section. Price: 1 (rides RP-08's mapping). Cross-point RP-08, RP-66 (the register side's served provenance, which stands). |
 | MT-05 | The plate detail's parts table omits NSN (its columns are callout, item, part number), the lookup's decisive identifier, so the figure-first path costs a second surface per part | G | open | Evidence: Plates.tsx, the parts table's three columns, against listPlateParts serving the item rows whole (the NSN stands on the row, unserved on this surface). Cure form: NSN as its own column in the plate parts table, served from the item row, its absence in RP-53's cured form. Price: 0.5. Cross-point RP-61 (the same surface's empty cells), RP-53 (closed). |
-| MT-06 | No parts-request handoff exists: the item row cannot produce the packet that ends the re-entry into GCSS-MC, and ERO/SR stands only as pre-seeded synthetic strings on fixture holds | G | open | Evidence: a tree-wide search of src returns no LTI surface, no NAVMC 10560 form, no Service Request or ERO creation, and no Parts Request act; triage_holds.json's ero_sr values are SYN-ERO strings on seeded holds. Bound: the GCSS-MC submission itself stands outside the tracker under the anti-persona ruling (the supply system is not replaced). Cure form: a parts-request packet generated from the item row (NSN, part number, CAGE under MT-03, quantity, the discrepancy note) in the standing export machinery's form, carried out of the tracker without re-entry of the identity. Price: 2. Cross-point DV-003 (CB-SF2, the requisition leg's standing form), MT-03. |
+| MT-06 | No parts-request handoff exists: the item row cannot produce the packet that ends the re-entry into GCSS-MC, and ERO/SR stands only as pre-seeded strings on fixture holds | G | open | Evidence: a tree-wide search of src returns no LTI surface, no NAVMC 10560 form, no Service Request or ERO creation, and no Parts Request act; triage_holds.json's ero_sr values are SYN-ERO strings on seeded holds. Bound: the GCSS-MC submission itself stands outside the tracker under the anti-persona ruling (the supply system is not replaced). Cure form: a parts-request packet generated from the item row (NSN, part number, CAGE under MT-03, quantity, the discrepancy note) in the standing export machinery's form, carried out of the tracker without re-entry of the identity. Price: 2. Cross-point DV-003 (CB-SF2, the requisition leg's standing form), MT-03. |
 | MT-07 | personas.md carries no Motor T maintainer persona: the standing set is nine EAF/NAMP-side personas, and the parts-lookup job (the 3521/3531 maintainer population's core supply task) is no persona's stated work | B | open | Evidence: personas.md read whole (2026-12-19 standing text); the audit's part 1 names the task under this gap. Cure form: the persona authored from the governing documents' evidence (the RPSTL, LTI, and GCSS-MC workflow the incumbent's books name), with its work, surfaces, and design pressure stated in the set's form, and entered in the set. A persona-deepening act stood commissioned in parallel (2026-12-22) and reconciles to this row when it lands. Price: 0.5. |
 | MT-08 | No tracker critic instance file exists in the harsh_ui_critic instances form, and no counted task drive (clicks, taps, scrolls, repeated entries per persona task) had ever been run on the tracker before this audit | B | open | Evidence: no instance file stands for the tracker in any carrier's instances home, against Steam's steampower-v1-only instance (surfaces, flows, personas for the acceptance walk) and steampowernj instance (the clicks/steps burden scored at its line 19); the coverage account in the audit's part 3 (the RP rows priced presentation, the palette scope was graded for existence, the personas served flow comparison, none ran a counted task). Cure form: the instance file authored (the tracker's surfaces, flows, and personas declared; the counted-cost leg named for the lookup and its kin tasks), homed where the skill's instance layer reads it. Price: 0.5. |
 | MT-09 | The F144 media asset record's fields stand shifted in both baked copies: title reads "documented" and the figure's descriptive sentence sits in rendition_grade, where every sibling plate carries the figure title in title and a grade token in rendition_grade | G | open | Evidence: src/core/data/media-mappings.json and src/core/data/spatial-overlay.json, the AST-MT-PLT-MT-F144 record read against AST-MT-PLT-MT-F169's. Cure form: the record repaired at its source and both baked copies regenerated from it, the figure's title standing in title. Price: 0.25. The carriage leg stands at MT-01. |
@@ -1011,6 +1011,68 @@ on this side's record (B).
 | MA-16 | A parallel count surface counts a fiction: the I/O Excel count grid works over a capped 28-item seed catalogue held in page state, never the register, and its counts leave as downloaded files without reaching a session, a count line, or the register | B | open | Evidence: ExcelCountGrid.tsx, ioTypes.ts (the PINNED_SEED catalogue), IoWorkspacePanel.tsx (the useState-held batch), checkpoint-021 tree. Cure form: the grid bound to the register and the open session as its lines' fast entry form, or the surface retired in favour of MA-14's confirm form; a count that cannot post is not a count surface. Price: 1. Cross-point MA-14, MA-15, IO rows in §6. |
 | MA-17 | Citations are inert: a register item's source_ref renders as free text with no document, page, or figure field to target; a plate's source document is not rendered; the spatial overlay's scene bindings (13, two carrying page and figure payloads) render as plain text; the media tab fabricates its citation face (page from list index, figure from plate ID, PDF key null); and the tree's only source link opens a Drive file at its top for model artifacts, so no citation anywhere opens the source document at the snippet, page, or figure it cites, and a cited image cannot be opened from its citation (Register photographs render as text rows) | B | open | Evidence: Register.tsx (the source row, the photograph rows), Plates.tsx, SpatialGraphTab.tsx (the binding source div), MediaMappingsTab.tsx (the fabricated page fields), media-mappings.json (no manual or key fields on any of 16 assets), SpatialModelsPanel.tsx (DriveAnchorRef), checkpoint-021 tree; the plan's citation binding at docs/SPATIAL-REPRESENTATION.md (the substrate's region form). Cure form: structured citation targets as served fields (document asset, page, figure, region) on items, plates, and bindings, and one citation element that resolves the target and opens the document at its page and figure (or the image) in the viewer, wired on every surface that renders a citation. Price: 2.5. Cross-point MA-06, MA-18. |
 | MA-18 | No named-point layer exists: media regions are per-citation rectangles with no name (labels synthesized from relation and entity ID, 16 of 60 sharing one full-frame rectangle), rendering only in the viewer's numbered boxes whose click navigates nowhere, while the plate surface fetches plate_callouts and renders a count sentence over a bare image and the plate_callouts schema carries no coordinates, so the M31 deck's callout form (an open ring on the part, a leader to a numbered badge in dead space, declared once per image and rendered wherever the image is cited) has no counterpart in the build | B | open | Evidence: media-mappings.json (the region census), MediaViewer.tsx and MediaMappingsTab.tsx (the box rendering and synthesized labels), Plates.tsx (the count sentence), the plate_callouts schema in the tree's fixtures, checkpoint-021 tree; the standard on record in ~/memory/topics/eaf-m31.md (owner ruling 2026-12-08). Cure form: named points declared once per image (point, label, item binding, coordinates carried on plate_callouts and the media mappings), and one overlay component in the M31 form consumed by Plates, the viewer, and Register photographs, a point's act landing on its item under MA-02 and MA-03. Price: 2.5. Cross-point MA-02, MA-03, MA-07. |
+
+## 16. From the fixture-label ruling (FL)
+
+Source: the owner's ruling of 2026-12-22 10:41 EST
+(a fixture population does not call itself synthetic,
+fictional, or fake), recorded as a standing rule in
+the loop plan's §5D and the master plan's §6D and
+reconciled there with the stand-in rule of 2026-12-20.
+The census the rows rest on ran over three locations.
+(a) The build as it stands on main at checkpoint-022
+(the published tree; the deployed staging copy
+identical file for file): 138 occurrences of the three
+words in 34 files (synthetic 95, fake 43, fictional
+0). Exactly one unique string is displayed on a served
+surface (FL-01; four occurrences counting its compiled
+bundle copies, and the string is a denial, not a
+label); 18 occurrences stand in served seed data
+(FL-02), 14 in served asset files whose header text no
+surface renders (FL-03), 4 in a data-only fixture
+population whose directory name is itself the label
+(FL-04), and 13 in the tree's own documentation of
+that population (riding FL-04). The remaining 85 stand
+in code only (test builders, test doubles, scanner
+word-lists, and 33 incidental substrings in minified
+bundles that are not labels at all); no row is filed
+on a code-only instance, no operator surface or served
+payload carrying one, and the generators of the served
+instances ride their rows. (b) This side's standing
+documents: 52 hit lines, 70 occurrences, 17 files; 11
+lines in this side's own voice labelling a fixture
+population, 23 quoting Gemini or the build, 18
+analytical (the stand-in rule's own text, scanner
+names, concept discussion). The own-voice instances
+stand amended in the ruling's act: the fixture bounds
+restated in the loop plan §2, the making plan (four
+places), the layout proposal, and the
+flow-navigation design; the stand-in rule's terms
+amended by note in the correction plan and the making
+plan's R7; the descriptions at MT-06 and in the
+parts-lookup audit restated. Quoted and analytical
+instances stand as the records they are; the verdict
+files' 36 occurrences stand in the graded record,
+outside this section; the rebase record's negative
+assertions (the packs carry no such rows) stand as
+dated scan records. (c) Gemini's published checkpoint
+documents: 4 occurrences all-time, none at
+checkpoint-022, and no Gemini document instructing or
+describing such a label on a served surface; the two
+population-adjacent instances (checkpoint-016's
+manifest verification note, checkpoint-017 r5's
+critic) stand in Gemini's own published record and
+take no row. No cure adds explainer prose, per the
+owner's standing bound; every cure carries provenance
+structurally. The UI-displayed subtotal is FL-01 alone
+at 0.25; the section is priced 1.5 in all.
+
+| ID | Gap | Lines | State | Note |
+| --- | --- | --- | --- | --- |
+| FL-01 | The one UI-displayed instance: the unified theme's StackedVarianceChart empty state reads "Honest absence: no synthetic OH/REQ ratio is plotted", the banned word standing on a served operator face (in a denial, not as a population label; the ruling's sharpening prices every UI-displayed instance a cure regardless) | B | open | Evidence: src/themes/g-c4-unified/charts.tsx:447 in the checkpoint-022 tree, and its compiled copies in dist/tracker-app.html, dist-hosted/tracker-app.html, and dist-hosted/index.html. Cure form: the notice restated without the banned word (the absence stated plainly: no OH/REQ ratio is plotted); no provenance is owed on that surface and none is added. Vehicle: the checkpoint line's ordinary work; the theme ground is claimed by overhaul OH-02 if it lands first. Price: 0.25. Cross-point OH-02. |
+| FL-02 | The Motor T triage holds label themselves in served data: evidence_note reads "Synthetic hold seeded for 2026-12-20" on all nine holds (18 occurrences counting the hosted copy), served by GET /api/triage and as the hosted pack file, and the holds' ero_sr values carry the same word in abbreviated identifier form (SYN-ERO-2101 and kin) | B | open | Evidence: packs/motor-t/triage_holds.json (the nine evidence_note values), server/src/packRegistry.ts and server/src/store.ts (the field served), scripts/generate-motor-t-pack.py:193 (the generator string), checkpoint-022 tree; no frontend component renders the field in this tree, so the label stands in the served payload and the hosted file. Cure form: the note restated in operator terms (the hold's ground and waiver reference, as the record carries them), the ero_sr values restated in requisition form, and the holds carrying their provenance as a served class on the record in the RP-08 family's form, so the fact the word carried is carried structurally; the generator string cured with its product. Vehicle: the checkpoint line's ordinary work. Price: 0.5. Cross-point OH-09 (Motor T whole), MT-04. |
+| FL-03 | The Motor T spatial assets label themselves in their file headers: "(synthetic LOD 0 proxy)" on all seven LOD-0 vehicle and trailer meshes (14 occurrences counting the hosted copies); the files are served and the header text is rendered on no surface | B | open | Evidence: packs/motor-t/assets/obj/ (the seven .obj headers), scripts/motor_t_assets.py:130 (the generator), checkpoint-022 tree; the EAF assets' header form (basis and photo_stand_in carried as fields) is the tree's own structural carriage. Cure form: the headers restated "(LOD 0 proxy)", provenance carried by the assets' basis fields as the EAF assets carry it; the generator cured with its product. Vehicle: the checkpoint line's ordinary work. Price: 0.25. Cross-point MA-06 (the shipped media corpus). |
+| FL-04 | A whole fixture population stands under the banned word as its name: the fixtures/synthetic/ directory, its pack metadata (unit_label "SYNTHETIC MOTOR T FLEET (60 VEH)", a classification value carrying "SYNTHETIC EXAMPLES ONLY", the notes sentence, the array key fleet_vehicles_60_synthetic), its own README's self-description, and the tree documents that describe it by that name | B | open | Evidence: fixtures/synthetic/motor_t_work_packages.json (:6, :7, :203, :643), fixtures/synthetic/README.md, README.md:78, AGENTS.md:35, ADAPTER-BOUNDARY.md:28, checkpoint-022 tree; the population is data-only (not served, excluded from production manifests on its own attestation). Cure form: the population renamed in realistic terms (directory, keys, unit_label, and classification restated to match, the classification carrying its attestation without the banned word), its non-canonical standing carried by its manifest position and attestation fields, structurally; the describing documents restated with the name. Vehicle: the checkpoint line's ordinary work. Price: 0.5. Cross-point DV-013 (the round-trip verification population). |
 
 ## Standing counts
 
@@ -1889,3 +1951,29 @@ The register stands at 474 items: open 441,
 implemented-unverified 7, closed-verified 26,
 closed-other 3; rows standing whole 461, closed
 residue lines 13, archive rows 13, all-time total 474.
+
+Maintenance 2026-12-22 (the fixture-label ruling
+act): the owner's ruling of 2026-12-22 10:41 EST (a
+fixture population does not call itself synthetic,
+fictional, or fake) carried into the programme.
+FL-01 to FL-04 filed open in §16 on the
+three-location census the section's preamble records;
+the UI-displayed subtotal is FL-01 alone at 0.25 and
+the section is priced 1.5 in all. This side's
+own-voice instances stand amended in the same act
+(the fixture bounds restated in the loop plan §2, the
+making plan, the layout proposal, and the
+flow-navigation design; the new standing rule at loop
+plan §5D and master plan §6D; the stand-in rule's
+terms amended by note in the correction plan and the
+making plan's R7; MT-06's description restated in
+§14; the overhaul challenge's author list gaining an
+eleventh item). Pruning (the V3 form): the
+eligibility test ran over the standing closed set; no
+item was eligible (each closed item cited in standing
+records, its holding limb the citation limb), and no
+item moves to the archive. The register stands at
+478 items: open 445, implemented-unverified 7,
+closed-verified 26, closed-other 3; rows standing
+whole 465, closed residue lines 13, archive rows 13,
+all-time total 478.

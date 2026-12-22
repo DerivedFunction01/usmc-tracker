@@ -25,7 +25,7 @@ against the tree that carries them.
 | specs/ | 4 | contract.json, invariants, acceptance gates, one augmentation |
 | db/ | 3 | SQL migrations |
 | docs/ | 2 | REPO-LAYOUT.md, SE-CHECKLIST-INTEGRATION.md |
-| fixtures/ | 2 | Isolated synthetic fixtures |
+| fixtures/ | 2 | Isolated fixtures |
 | api/ | 1 | The Vercel serverless wrapper |
 
 Inside src/: core carries the domain (5 files under

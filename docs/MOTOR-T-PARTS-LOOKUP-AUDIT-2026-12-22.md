@@ -166,7 +166,7 @@ for any part of this bullet: no LTI surface, no
 NAVMC 10560 form, no Service Request or ERO
 creation, no Parts Request act, no GCSS-MC handoff
 in src, searched whole. ERO and SR stand only as
-pre-seeded synthetic strings on fixture holds
+pre-seeded strings on fixture holds
 (SYN-ERO-2101 and kin) and as a null field on all
 but 10 fixture rows: read-only evidence of acts
 taken in GCSS-MC, never an act the tracker performs.

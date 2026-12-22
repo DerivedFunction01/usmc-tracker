@@ -14,9 +14,11 @@
 
 6. **The starting deployment is a state, not a correction.** The URL serves this side's patched checkpoint-009 application: Postgres-backed, Motor T population standing, pack-derived title standing after the sentinel cure, old checkpoint shell still standing. Fold-001 stands published as a checkpoint in Drive and on GitHub at `da4523b`; it is not the deployed face. The correction starts from those facts. No step in this plan silently moves the deployment.
 
+7. **Comment prose is a flagged class of its own.** Code changes; its docs almost never change at the same time, and the comments inside the code are the docs nearest the change and the least often changed with it, so comment prose is where the drift lives: comments naming dropped forms, comments standing over dead rules, comments narrating an architecture the code no longer has. The record carries the specimens on both lines (the fold's struck stylesheet comments, the Lane E critic's dead-rule comment, checkpoint-011's own comment tidy carried as a named delta). The class is inventoried below as cross-cutting class CC-1; it is not a component, and no claim is taken on it apart from the component it stands in.
+
 ## Decisions
 
-- **D1. One inventory.** CP-01 to CP-47 are the correction universe for the flagged record as it stands at this plan's reading. A later flag enters by a register amendment that assigns it to an existing CP entry or mints the next CP number. No side opens correction work from a raw register row without its CP entry.
+- **D1. One inventory.** CP-01 to CP-47 are the correction universe for the flagged record as it stands at this plan's reading, plus one cross-cutting class, CC-1 (comment prose), which rides the components it stands in and takes no claim of its own. A later flag enters by a register amendment that assigns it to an existing CP entry or mints the next CP number. No side opens correction work from a raw register row without its CP entry.
 - **D2. Twelve parallel passes.** The inventory is partitioned into 12 grading passes, P-01 to P-12, defined in the pass section. The passes run concurrently after one short serial spine that fixes build identities, contracts, and the claim board.
 - **D3. Audit-only passes.** A pass issues verdicts and evidence. It does not fix, patch, or prototype in the graded tree. A pass that discovers it cannot complete its matrix reports a run-shape failure or the applicable cap; it does not narrow its scope quietly.
 - **D4. Claim before code.** No correction code starts on a component until its pass verdict stands and the component is either unclaimed or claimed by the side starting the work, under the claim protocol in this plan.
@@ -57,6 +59,22 @@ The defect class is presentation only, in three forms:
 3. A claim about the population of record is graded on the claim, not the content. Where a showcase population is claimed or allowed to be read as the register of record, the flag stands on the claim and on any face that performs the conflation (DV-014's class, CP-37). Where the populations stand distinguished on the face and in the manifest, that leg stands.
 
 Every pass grades by this rule. Data-realism and provenance legs in the harsh critic's census ask whether the face claims more than the data is; they do not ask whether the data is real. Entries whose only source flag was the existence of proxy or stand-in content are re-marked in this inventory as stand-in presentation entries, and the passes grade their faces, manifests, and provenance carriage.
+
+**Amendment (2026-12-22, the fixture-label ruling).** The owner's ruling of 2026-12-22 10:41 EST strikes "synthetic" from this rule's admissible provenance terms (form 1 above, and the summary at this plan's head): a fixture population does not call itself synthetic, fictional, or fake. The rule's substance stands unchanged: a stand-in's existence is never a flag, and presentation remains the defect class. What changes is the vocabulary of carriage: provenance is carried in the data's structural provenance classes (the per-row class, the stand-in badge of the RP-08 family's cured form), and no fixture population presents itself under the banned words, on a face, in served data, or in its name. The reconciliation and census stand in the loop plan's §5D and gap register §16.
+
+## The comment-prose class (owner ruling, 2026-12-20 23:58 EST)
+
+**Comment prose is where documentation drift lives.** Code changes, but docs almost never do at the same time, and the comments inside the code are the docs nearest the change and the least often changed with it. The class is cross-cutting: it stands in source and stylesheet files across the surface and machinery components, so it is inventoried as a named class, **CC-1**, not as a component. It takes no claim of its own; a comment-prose cure lands inside the claim of the component the comment stands in, and its findings file to that component's owning pass.
+
+Specimens standing in the record:
+
+- The home-defect fold struck, as its tidy, three stylesheet comments naming dropped forms: "Field Ops HUD", "Desktop Keyboard Desk inline Item Detail inspector", and "P2-3: Operator / EDIPI input padding" (home-defect verdicts, the bound the fold carried).
+- The Lane E critic found six dead `.bi-nav-row` stylesheet rules plus a comment at `gc4.css:3691` standing over a class no component renders; the fold struck the rules, the comment, and two further rules over the same dead class in tokens.css (Lane E verdicts, bound 2).
+- Checkpoint-011 carried a "gc4.css comment tidy" as a named delta in its own bill (gemini-critic-2): the other line pays the same drift by hand, checkpoint by checkpoint, because no standing rule or census carries the class on either line.
+
+**Verdict form.** A comment stands only where it carries what the code cannot say: a contract, a provenance, or a non-obvious constraint. A comment that restates the code, narrates the architecture, names a dropped form, or records history is cut. The class verdict is issued per occurrence (stands, or cut) and rolls into the verdict of the component the occurrence stands in, in the verdict vocabulary the pass section defines: a component whose only open comment-prose occurrences are cuts prices inside its own correction, and a component with no occurrences, or whose occurrences all stand, carries no comment-prose price. The making plan's comment-prose scanner (its §2.6) is this class's mechanical leg; the stands-or-cut judgement on a standing comment is the manual remainder the scanner registry records beside that scanner.
+
+Current state: **Open as a class (B).** Two hand cures stand on F (the home-defect fold tidy and the Lane E fold tidy); checkpoint-011's tidy stands on G. No census of the class stands on either line, and neither line's gate carries a rule against its return.
 
 ## Grading basis common to every pass
 
@@ -132,6 +150,8 @@ The inventory is the deduplication of every standing flag. Source keys: **DV** d
 
 Inventory shape: 47 components. By primary family: shell, navigation, settings, search, and component system, CP-01 to CP-07 (7); surface families, CP-08 to CP-27 (20); persistence, adapter, identity, and server machinery, CP-28 to CP-34 (7); instruments, packs, and release identity, CP-35 to CP-39 (5); print, export, and downtime forms, CP-40 to CP-44 (5); legacy and carried micro-defects, CP-45 to CP-47 (3).
 
+Cross-cutting class: **CC-1 Comment prose** (stated in full in the comment-prose section above). It rides every component whose source or stylesheets carry comments, in the main CP-01 to CP-27 and CP-35; its census is owned by P-02, and its occurrences file to the component each stands in.
+
 
 ## The parallel grading passes
 
@@ -140,6 +160,8 @@ Inventory shape: 47 components. By primary family: shell, navigation, settings, 
 **Pass count: 12.** The partition follows the evidence, not the org chart. Two components share a pass only when grading them uses the same builds, the same evidence instruments, and the same persona journeys or contract legs, and when neither component's grading writes state the other reads. Every pass is audit-only and works on its own copies and evidence packet, so no pass shares mutable state with another. Components whose flags span families carry one primary pass; cross-references are named in the inventory and the primary pass owns the verdict, with the cross-referenced pass receiving the finding as evidence, never as a second verdict.
 
 The passes are grouped so that the expensive evidence is produced once per pass and reused inside it: rendered drives serve the shell, navigation, and surface passes; pack round trips serve the act and persistence passes; artifact and payload censuses serve the instrument and pack passes; produced documents serve the output passes. Splitting further would re-drive the same builds for single components; merging further would put unlike evidence (a served act's round trip and a shell's rendered census) in one run and blur the verdicts.
+
+One cross-cutting class stands outside the component partition: CC-1 (comment prose) is owned by P-02, whose source census produces its occurrence list over both builds. An occurrence files as a finding to the component it stands in, and its stands-or-cut disposition rolls into that component's verdict; the class takes no verdict and no claim of its own.
 
 ### Verdict vocabulary and prices
 
@@ -158,7 +180,7 @@ Run verdicts remain the harsh critic's closed vocabulary (`passed`, `partial`, `
 | Pass | Components | Grading basis, beyond the common basis | Evidence form | Verdict output |
 |---|---|---|---|---|
 | P-01 Shell, identity, settings, and first run | CP-01, CP-02, CP-04, CP-07; CP-32's face leg as evidence | HDR classes S, P, C, E, D as the register's own test (determined behaviour, operator and moment, zone); the placement rule; the identity-line ruling; chrome membership, shell singularity, content discipline, and empty-state honesty legs; the reference shells named in HDR Class S as anchors | Fresh-profile rendered drives of both builds at phone, tablet, and desktop widths in every polarity; element-by-element chrome inventory against the register; first-run and no-pack states; the settings surface exercised; title read in no-pack and both loaded-pack states on F, and as published on G | Per-component verdicts; a chrome census table (element, class, zone, disposition direction); the settings model's graded remainder stated as scopes and record, not as a surface sketch |
-| P-02 Navigation, palette, search, and component system | CP-03, CP-05, CP-06 | Navigation architecture and component-role legs with their published bars; duplicate-label and header-action census legs; SF12's governance question (one kit, one gate); IO-32's object model (one search, the record behind every result, persisted queries as views, never copies) | Rendered nav census at all widths (overflow and wrap measured, never estimated); every destination exercised; palette verb census against the act inventory; search drives over register objects with hostile real names; token and component census from computed styles and source, with the gate's enumeration boundary recorded | Verdicts; the act-to-palette-verb census; the component-governance direction stated as kit and gate form, per SF12's own disposition |
+| P-02 Navigation, palette, search, and component system | CP-03, CP-05, CP-06; CC-1 (comment prose, cross-cutting) | Navigation architecture and component-role legs with their published bars; duplicate-label and header-action census legs; SF12's governance question (one kit, one gate); IO-32's object model (one search, the record behind every result, persisted queries as views, never copies); CC-1's verdict form (a comment stands only on a contract, a provenance, or a non-obvious constraint) | Rendered nav census at all widths (overflow and wrap measured, never estimated); every destination exercised; palette verb census against the act inventory; search drives over register objects with hostile real names; token and component census from computed styles and source, with the gate's enumeration boundary recorded; comment census over both builds' source and stylesheets (dropped-form names, comments standing over dead rules, prose markers), occurrences filed per component | Verdicts; the act-to-palette-verb census; the component-governance direction stated as kit and gate form, per SF12's own disposition; CC-1's occurrence list with a stands-or-cut disposition per occurrence |
 | P-03 Home, readiness, and events | CP-08, CP-46; CP-07's Home leg as evidence | Density priced as the register prices it (the bill entire on one screen with its rows standing); data-basis honesty under the stand-in rule; IO-29's report forms (Pareto, pivot, heat-map, horizon) graded as operator surfaces, purpose: operator console | Pack-loaded drives on both populations, the priced event opened, density measured loaded and empty with the empty state never standing in for the loaded leg; the matrix surface measured at 1560x950 and 1920x1080; report surfaces driven with the register's real standings | Verdicts; the density leg closed or kept open on loaded evidence only; CP-46's blemish confirmed, re-priced, or cleared at its named widths |
 | P-04 Register, queues, and levels | CP-09, CP-10, CP-11 | Served-shape and provenance legs (rendered records against served payloads); parameter completeness for level standings; non-computable rendered as a state, never zero; the queues' disposition forms in SF7 and SF13 | Payload diffs for register, queue, and level standings; queue surfaces driven as work lists; register edit absence proven by act census, not by a missing button; level standings computed from served fields or shown non-computable | Verdicts; for CP-10, the queue-as-destination question answered separately from the settlement-act question, since SCF flags the first and CB-SF7 the second |
 | P-05 Count sessions and close | CP-12, CP-13, CP-47 | The count contracts (CB-SF5's scope satisfaction form; IO-02 and IO-05 to IO-09's programme elements, each on its own evidence); blindness and adjudication as persona journeys for the Maintainer, Custodian, Supervisor, and Auditor; CP-47 as a provenance-face reading | Session drives on fixture and register populations including the three unscoped EAF items; blind and recount journeys at Level A or B; close and sign-off states exercised; the tribunal evidence face read at element level with its crop | Verdicts per programme element inside CP-13, rolled to one component verdict with the elements' standings stated; CP-47 confirmed or cleared on the rendered face |
@@ -258,3 +280,24 @@ This plan is published in three places, in the same act, so both sides work from
 - the public repository, `github.com/DerivedFunction01/usmc-tracker`, as `docs/CORRECTION-PLAN.md` on the branch `correction-plan-2026-12-20`, a documentation commit that touches no code, so Gemini can read the plan where it works and the claim registry can stand beside it under CP-39's eventual disposition.
 
 No `tools/drive_sync.py` change is made in this act: the code-edit pause covers it, and the dated Drive publications above are this plan's Drive form. If a later act registers the plan as a living corpus copy, it does so as its own act and records it in the inventory.
+
+## Amendment (2026-12-21): the canonical gap register
+
+The programme's gaps now stand in one canonical register:
+webapp-loop/gap-register.md, published to Drive Docs & Specs and
+Reports & Audits as GAP-REGISTER-2026-12-20.md (living copies,
+maintained in place) and in the public repository at
+docs/GAP-REGISTER.md. It indexes every gap in every standing
+register (the divergence register, the contract backlog, the
+standing findings, the I/O register, this plan's components and
+CC-1, and the EAF gap register) under one schema and one state set,
+with a closure rule: implemented is a claim, and closed-verified
+requires evidence named in the item and readable by the other side.
+
+For this plan's protocol the amendment is operative in two places.
+A claim taken under the claim form above is recorded in the gap
+register in the same act (the component's state moves to claimed,
+with the claim's pointer), and a correction's landing moves its
+component and every source item consolidated into it in the same
+act as its evidence. The registers remain the evidence layer; the
+gap register is where a gap's standing is known.
