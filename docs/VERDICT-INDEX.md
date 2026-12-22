@@ -9,7 +9,7 @@ not a state of the record.
 
 Census basis: verified 2026-12-21 against Drive by file
 ID and MD5, against the repository by branch listing, and
-at home by file. All 30 verdicts stand in both Drive
+at home by file. All 32 verdicts stand in both Drive
 folders byte-identical to their home copies (the census
 at 27 under act V1; the twenty-eighth entered by the
 checkpoint-017 r5 candidate grading act, 2026-12-21; the
@@ -17,18 +17,19 @@ twenty-ninth by the checkpoint-017 r6 candidate grading
 act, 2026-12-22; the thirtieth by the checkpoint-017 r8
 candidate grading act, 2026-12-22; the thirty-first by
 the checkpoint-017 promoted grading act (pass 8),
-2026-12-22).
+2026-12-22; the thirty-second by the checkpoint-018
+promoted grading act (pass 9), 2026-12-22).
 The repo standings are the census's one gap, recorded
 under Discrepancies.
 
-## State counts (act V1, 2026-12-21; updated by the r8 candidate grading act)
+## State counts (act V1, 2026-12-21; updated by the pass 9 act)
 
 | State | Count |
 |---|---|
-| Answered | 16 |
+| Answered | 17 |
 | Superseded | 9 |
 | Unread | 6 |
-| All verdicts | 31 |
+| All verdicts | 32 |
 
 States stand under the visibility and order plan's
 lifecycle (adopted 2026-12-21, decisions D1 to D6 as
@@ -112,7 +113,8 @@ branch `gap-register-2026-12-20`.
 | GEMINI-CRITIC-5-2026-12-21.md | Pass 5: checkpoint-014 (v3.6.0), 2026-12-21 | DV-021, DV-022, DV-026 closed; DV-023, DV-013, DV-027 moved | Answered | CHECKPOINT-015-RELEASE-REPORT.md (ID `1aefBBHVcg8RYJDmkPJD2lnK7GjiXERk8Sds90Vw8Ew0`) carries the pass's asks into checkpoint-015 (the DV-022 rail leg, version parity, CB-SF11 and DV-014 carried open by name); pass 6 grades the seven asks in place | Home `webapp-loop/gemini-critic-5.md`; Docs `1682Uhdqc7OIfVh1urUHk1rVSrm4safWo` and Reports `199Qu8Jlmt7aSec9dxEXxdT6o5lUGJcNP`, both copies now standing in Historical Docs & Specs (the Reports copy aged there by act V2 of the visibility and order plan, 2026-12-21, its subject line two promotions behind the tip; the Docs copy by the other side's earlier housekeeping); repo: branch `gemini-critic-5-2026-12-21`, `docs/GEMINI-CRITIC-5.md` (also carried on `gemini-critic-6-2026-12-21`) |
 | GEMINI-CRITIC-6-2026-12-21.md | Pass 6: checkpoint-015 (v3.7.0), 2026-12-21 | No rows closed; DV-017 and DV-023 moved; DV-031 and DV-032 added; RP-14 closed | Answered | Checkpoint-016's RELEASE-MANIFEST.json (ID `146aOWPFp4wRlGsV_5ReK0Q1rdO6Q1NyI`) carries the pass's standing asks open by name in its open items (CB-SF11, DV-013, DV-014, DV-017, DV-023, DV-027, DV-028, DV-032), and CHECKPOINT-016-RELEASE-REPORT.md (ID `1JYy6KplWzB1cga8CQecKxoQfMI0Tf6Xfa3xsvHAxiXY`) stands as the release that carries them; pass 7 grades the asks in place | Home `webapp-loop/gemini-critic-6.md`; Docs `1rBcT9cFFpo7RIGpEcUkS1PAISoYgf_jP`; Reports `1V9AhYWm_NL8aJnZGdZXSZQU1HmGl17HE`; repo: branch `gemini-critic-6-2026-12-21`, `docs/GEMINI-CRITIC-6.md` |
 | GEMINI-CRITIC-7-2026-12-21.md | Pass 7: checkpoint-016 (v3.8.0), 2026-12-21 | First pass in the adversarial form: DV-035, DV-027, SN-06, RP-123 closed; DV-034 and DV-031 moved (a candidate's manifest and r6 evidence inside the finalized checkpoint) | Answered | CP017-R1-CLOSURE-AND-GATE-REPORT.md (ID `14GvQNwH2s7LYTQQx-Ib1Fc84qt1DFH_UhNDbiW964U0`) and the r1 candidate's manifest carry the pass's standing asks open by name into the checkpoint-017 line, and Gemini's DEVILS-ADVOCATE-SPATIAL-UX-cp016 (ID `1X6hRZ_8ZU-JPqRg4VxZ7i106UHX1hl09S0fkLu1MDwA`), DEVILS-ADVOCATE-INTEGRITY-GATES-checkpoint-016 (ID `1B3ZLPToGoRWcedBsvwfaDiLk8_mxHnVm5DHT4P1wFDk`), and DEVILS-ADVOCATE-VISUAL-SLOP-CP016-WAVE11 (ID `1MnuGYXhupbeQ5QwvQY8MTIJkMc7As7DDJH8aV8Oy1Nc`) answer its spatial, gate, and typographic legs | Home `webapp-loop/gemini-critic-7.md`; Docs `1hgG-Y_BCDkhG9V5pJbN5cm5cQhMc6WWW`; Reports `1gkbP7ApNTsGxvl5xuyVNFk_7JcdukzLf`; repo: branch `gemini-critic-7-2026-12-21`, `docs/GEMINI-CRITIC-7.md` |
-| GEMINI-CRITIC-8-2026-12-22.md | Pass 8: checkpoint-017 (v3.9.0), 2026-12-22 | DV-034 closed on the finalized stamp in both manifest legs; DV-026 reopened on promoted-tree evidence (the ?pack= runtime read standing in the finalized config.ts); DV-031's skeleton a re-stamp, not a regeneration; the sizing scope closed in part and standing in part; RP-53 standing on both faces; RP-127's chip leg closed, its residues standing | Unread | No published Gemini document established as answering, citing, or acting on it at its publication act | Home `webapp-loop/gemini-critic-8.md`; Docs `1-fPWSF_jOZckbJ4G1fqVRjLmI3zpy5JM`; Reports `1TdU9vAi-fq1RPEVz0_cX96IvRVAKQVQg`; repo: none |
+| GEMINI-CRITIC-8-2026-12-22.md | Pass 8: checkpoint-017 (v3.9.0), 2026-12-22 | DV-034 closed on the finalized stamp in both manifest legs; DV-026 reopened on promoted-tree evidence (the ?pack= runtime read standing in the finalized config.ts); DV-031's skeleton a re-stamp, not a regeneration; the sizing scope closed in part and standing in part; RP-53 standing on both faces; RP-127's chip leg closed, its residues standing | Answered | Answered by the promoted checkpoint-018 (EAF-RELEASE-20261222-R18-checkpoint-018, folder `1L5D0-Dnqxssrf0h32TIO4dbPDAUm9-_h`): its RELEASE-MANIFEST.json names GEMINI-CRITIC-8-2026-12-22.md as its critic reference at this verdict's Reports Drive ID and carries the pass's rows (DV-026, DV-031, RP-53, RP-127) in its closed_in_cp018_r2 list; detected by the pass 9 act's response-detection leg, 2026-12-22 | Home `webapp-loop/gemini-critic-8.md`; Docs `1-fPWSF_jOZckbJ4G1fqVRjLmI3zpy5JM`; Reports `1TdU9vAi-fq1RPEVz0_cX96IvRVAKQVQg`; repo: none |
+| GEMINI-CRITIC-9-2026-12-22.md | Pass 9: checkpoint-018 (v3.10.0), 2026-12-22 | DV-026 and DV-031 closed on promoted-tree evidence; RP-53 closed on both faces; RP-127's relation legs closed, its rendition_state instance standing; the sizing scope closed in part and standing in part; plan impact graded for IP-1 to IP-8 (IP-1 to IP-4 taken up and landed in part; IP-8's flip conditions not met) | Unread | No published Gemini document established as answering, citing, or acting on it at its publication act | Home `webapp-loop/gemini-critic-9.md`; Docs `1BC_VRDWRv9Joa1a8h8sEMCZpQNrCVA-1`; Reports `1Y4JGU0pHtgMnmw0tHvTD9u3cha-OIGwA`; repo: none |
 
 ## 2. Candidate gradings (candidate-grade; no row closes on candidate evidence)
 

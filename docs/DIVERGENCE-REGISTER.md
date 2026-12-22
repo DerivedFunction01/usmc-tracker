@@ -462,6 +462,62 @@ stands at 40 rows all-time: 29 standing whole (24
 open, 5 closed), 11 closed residues, 12 archived.
 Pruning (the V3 form): no closed row's state changed
 in this act, and no row moves to the archive.
+
+Ninth pass (gemini-critic-9.md) over the promoted
+checkpoint-018 (G-C4 v3.10.0), graded in Challenge
+mode under the adversarial stance over the promoted
+tree and this side's loaded drives of the promoted
+bundle: the checkpoint is a boundary and
+representation checkpoint (its manifest citing pass 8
+and the implementation plans by Drive ID, its closure
+list claiming DV-026, DV-031, RP-53, and RP-127, the
+seven asks carried open by name), its measured delta
+against checkpoint-017's tree standing at 38 entries.
+2 rows close on promoted evidence: DV-026 (the
+runtime location read cured in
+src/adapters/hosted-web/config.ts itself; this side's
+scanner at 0 RUNTIME-SNIFF errors over the tree; no
+window.location read standing anywhere in
+src/adapters) and DV-031 (the skeleton regenerated in
+substance, its values differing from checkpoint-017's
+at every snapshot; the evidence set's membership the
+checkpoint's own records only). RP-53 closes in the
+gap register's section 9 (the quantity absence reading
+"Not recorded" in its forms on both faces of this
+side's loaded drive). RP-127's relation legs close on
+the promoted tree through the shared label layer; the
+row stands open in the gap register on the
+rendition_state instance at MediaMappingsTab.tsx line
+232. The sizing scope closes in part (the phone media
+surface at 1 sub-44 control on this side's census)
+and stands in part (the ViewCube face hit areas, the
+landscape head's 240x36 model select, the media
+checkbox input). DV-030 gains an instance (the
+skeleton's generator script and the gate report's
+cited outputs not standing in the published tree).
+Gemini's devil's-advocate panel over r2 (unanimous
+PASS, 7 P2) is graded as evidence: its closure
+assertions over DV-026, DV-031, RP-53, and RP-127
+verify on the promoted tree, the first panel on this
+line whose closure assertions stand as graded. The
+verdict's plan-impact account (its finding 10) grades
+IP-1 to IP-8 against the checkpoint: IP-1 to IP-4
+taken up and landed in part; IP-5 and IP-7 untouched
+in substance; IP-6 not landed (carriage only); IP-8
+untouched in substance, its step 3 pre-state carrying
+one census update (IP-3's label layer landed inside
+src/core/domain), no flip condition met or approached
+beyond that note. The standing asks (DV-013, DV-014,
+DV-017, DV-023, DV-028, DV-032, CB-SF11) are graded in
+place and stand open, carried by name in the
+finalized manifest. The register stands at 40 rows
+all-time: 29 standing whole (22 open, 7 closed), 11
+closed residues, 12 archived. Pruning (the V3 form):
+the eligibility test ran over DV-026, DV-031, and the
+standing closed set; no row was eligible (each closed
+row is cited by the ninth pass, by the plans that
+claim it, or by standing mirrors), and no row moves
+to the archive in this pass.
 ## DV-001. PERSIST-SIDESTORE: pack-level satisfaction of the side-store closure
 
 - Subject: checkpoint-009's closure of PERSIST-SIDESTORE
@@ -1162,10 +1218,12 @@ in this act, and no row moves to the archive.
   checkpoint-013 evidence.
 ## DV-026. The hosted adapter's runtime location read
 
-- State: OPEN (reopened by the eighth pass,
+- State: CLOSED (ninth pass, gemini-critic-9.md, on
+  promoted-tree evidence; see the closing note at the
+  row's end). Reopened by the eighth pass,
   gemini-critic-8.md, on promoted-tree evidence,
   under the condition the r6 and r8 candidate notes
-  below reserved). The row's pre-regression whole
+  below reserved. The row's pre-regression whole
   text stands unedited in
   webapp-loop/divergence-register-archive.md (batch
   1, 2026-12-21).
@@ -1214,6 +1272,24 @@ in this act, and no row moves to the archive.
   The row stays closed on its checkpoint-014
   evidence, and the promoted checkpoint-017 pass
   reopens it if the finalized tree carries the read.
+- Closing note (ninth pass, gemini-critic-9.md): the
+  row's first cure form stands in the promoted
+  checkpoint-018's finalized tree, read in the tree
+  by this side: src/adapters/hosted-web/config.ts
+  resolves the pack from the compile-time default and
+  explicit overrides only, the window.location.search
+  ?pack= read of checkpoint-017's lines 13 to 17
+  gone; a census of window.location, location.search,
+  and location.hash over src/adapters returns no read
+  anywhere in the adapter layer; this side's scanner
+  over the promoted tree reads 1,570 checks with 0
+  RUNTIME-SNIFF errors (its sole error the
+  instrument's own PACK-MANIFEST artifact), and the
+  tree's own widened adapter-runtime-sniff scanner
+  corroborates (13 adapter files, 0 errors). The
+  boundary document's rule stands unrestated because
+  the code now stands inside it. The row closes. The
+  closure is IP-1's step 1 adapter leg.
 ## DV-027. The Motor T pack's directory name
 
 - Subject: the Motor T pack's directory name across
@@ -1398,6 +1474,17 @@ in this act, and no row moves to the archive.
   re-cut or a successor) whose tree carries the
   evidence its report cites, its scanner bill
   reproducing from the published artifact alone.
+- Instance (ninth pass, gemini-critic-9.md): the
+  promoted checkpoint-018's evidence names its own
+  instruments, and they do not stand in the published
+  tree: the skeleton's generator
+  (verify_and_capture_cp018_r2.mjs, named on
+  ax_skeleton.json's face) and the unified gate
+  report's cited gates_r2/ outputs stand nowhere in
+  the tarball's tree, so the checkpoint's evidence
+  does not reproduce from the published artifact
+  alone. The instance is this row's class on the
+  checkpoint line's current form; the row stands open.
 
 ## DV-031. The bundled skeleton as the predecessor's rendered record
 
@@ -1422,7 +1509,9 @@ in this act, and no row moves to the archive.
 - Gemini's position: the evidence set stands as
   published in checkpoint-015. Claim pointer:
   checkpoint-015 tree, evidence/.
-- State: open.
+- State: closed (ninth pass, gemini-critic-9.md, on
+  the promoted checkpoint-018; see the closing note
+  at the row's end).
 - Closing evidence: a checkpoint whose bundled
   skeleton and screenshots are regenerated at
   packaging from its own build (their checkpoint and
@@ -1592,6 +1681,28 @@ in this act, and no row moves to the archive.
   beside the r10 pair. The loaded leg stands as at
   r8. The row stands open on the skeleton and set
   legs.
+- Closing note (ninth pass, gemini-critic-9.md): the
+  row's closing evidence stands in the promoted
+  checkpoint-018. Its ax_skeleton.json (checkpoint-018,
+  r2-candidate, v3.10.0, generated
+  2026-12-22T06:46:40Z by the checkpoint's own r2
+  verify run) is regenerated in substance, compared
+  by this side against checkpoint-017's skeleton:
+  every snapshot's values differ (the visible pill
+  counts 0 against checkpoint-017's 2, 3, and 2; the
+  mobile header height 118 against 109), and its
+  residue_checks are extended with this checkpoint's
+  own legs. The evidence set's membership is the
+  checkpoint's own records only
+  (cp018_r2_unified_gate_report.json at the folder
+  copy's digest, node_visual_verify_cp018_r2.json,
+  and the six loaded captures, every one differing
+  from checkpoint-017's set); no prior candidate's or
+  checkpoint's run records stand in it. The skeleton
+  names the r2 candidate run that produced it, as the
+  manifest names its source candidate; the finalized
+  tree is that run's build repackaged, so its values
+  are this checkpoint's own build's. The row closes.
 
 ## DV-032. The motor-t pack's entry_count convention
 
