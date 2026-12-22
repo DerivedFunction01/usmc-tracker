@@ -41,10 +41,8 @@ export interface CommandPaletteProps {
   onTogglePacks: () => void;
 }
 
-const PACK_ROOMS_BY_ID: Record<string, Array<{ id: string; label: string; hint: string }>> = {};
-
 const SCOPE_META: Record<string, { label: string; placeholder: string }> = {
-  all: { label: "ALL", placeholder: "Search (> cmd · # part · @ room · ?)" },
+  all: { label: "", placeholder: "Search (> cmd | # part | @ room | ?)" },
   ">": { label: "CMD", placeholder: "Commands…" },
   "#": { label: "PART", placeholder: "Parts, PNs…" },
   "@": { label: "ROOM", placeholder: "Rooms…" },
@@ -99,11 +97,31 @@ export function CommandPalette({
   }, [packId]);
 
   const savedScrollYRef = useRef<number>(0);
+  const pushedHistoryRef = useRef<boolean>(false);
+  const closedByPopRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const onPopState = () => {
+      if (pushedHistoryRef.current) {
+        pushedHistoryRef.current = false;
+        closedByPopRef.current = true;
+        onClose();
+      }
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [open, onClose]);
 
   useEffect(() => {
     if (open && !wasOpenRef.current) {
       savedScrollYRef.current = window.scrollY;
       lastActiveRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      closedByPopRef.current = false;
+      if (typeof window !== "undefined" && window.history && typeof window.history.pushState === "function") {
+        window.history.pushState({ ...(window.history.state || {}), __gc4CmdPalette: true }, "");
+        pushedHistoryRef.current = true;
+      }
       setQuery("");
       const timer = window.setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 20);
       wasOpenRef.current = true;
@@ -113,14 +131,26 @@ export function CommandPalette({
       wasOpenRef.current = false;
       const target = lastActiveRef.current;
       const prevY = savedScrollYRef.current;
+      const wasPop = closedByPopRef.current;
       lastActiveRef.current = null;
-      window.requestAnimationFrame(() => {
-        if (target && target.isConnected) {
-          target.focus({ preventScroll: true });
+      closedByPopRef.current = false;
+      if (!wasPop && pushedHistoryRef.current) {
+        pushedHistoryRef.current = false;
+        if (window.history.state && window.history.state.__gc4CmdPalette) {
+          window.history.back();
         }
+      }
+      const restore = () => {
         if (Math.abs(window.scrollY - prevY) > 1) {
           window.scrollTo({ top: prevY, behavior: "instant" as ScrollBehavior });
         }
+        if (target && target.isConnected) {
+          target.focus({ preventScroll: true });
+        }
+      };
+      window.requestAnimationFrame(() => {
+        restore();
+        window.setTimeout(restore, 30);
       });
     }
     return undefined;
@@ -134,32 +164,21 @@ export function CommandPalette({
       setTimeout(() => emitSpatialJump(detail), 30);
     };
 
-    const packKey = (packId ?? "").toLowerCase();
-    const isEafPack = packKey === "eaf" || packKey.startsWith("eaf-");
-    const activeRooms = PACK_ROOMS_BY_ID[packKey] ?? [];
-    const staticRoomActions: PaletteAction[] = activeRooms.map((r) => ({
-      id: `room-${r.id}`,
-      scope: "@",
-      group: "Room",
-      label: r.label,
-      hint: "Frame",
-      shortcut: r.id === "yard" ? "Z" : undefined,
-      keywords: r.id,
-      run: () => jumpToSpatial({ kind: "zone", targetId: r.id }),
-    }));
-
-    const seenLocs = new Set<string>(activeRooms.map((r) => r.id));
-    const roomActions: PaletteAction[] = [...staticRoomActions];
+    const isEafPack = (packId ?? "").toLowerCase().startsWith("eaf");
+    const seenLocs = new Set<string>();
+    const roomActions: PaletteAction[] = [];
     for (const loc of locations) {
       if (!loc.id || seenLocs.has(loc.id)) continue;
       seenLocs.add(loc.id);
+      const dId = loc.id === "__unlocated__" ? "Unlocated" : loc.id;
+      const dName = loc.name && loc.name !== "__unlocated__" ? loc.name : "";
       roomActions.push({
         id: `loc-${loc.id}`,
         scope: "@",
         group: "Room",
-        label: loc.name ? `${loc.id} · ${loc.name}` : loc.id,
+        label: dId === "Unlocated" ? "Unlocated" : (dName ? `${dId} | ${dName}` : dId),
         hint: "Place",
-        keywords: `${loc.id} ${loc.name}`,
+        keywords: `${dId} ${dName}`,
         run: () => {
           if (onOpenLocation) onOpenLocation(loc.id);
           else onRoute("place");
@@ -171,13 +190,15 @@ export function CommandPalette({
       const lname = it.locationName || it.rootBayName;
       if (!lid || seenLocs.has(lid)) continue;
       seenLocs.add(lid);
+      const displayLid = lid === "__unlocated__" ? "Unlocated" : lid;
+      const displayLname = lname && lname !== "__unlocated__" ? lname : "";
       roomActions.push({
         id: `loc-${lid}`,
         scope: "@",
         group: "Room",
-        label: lname ? `${lid} · ${lname}` : lid,
+        label: displayLid === "Unlocated" ? "Unlocated" : (displayLname ? `${displayLid} | ${displayLname}` : displayLid),
         hint: "Place",
-        keywords: `${lid} ${lname}`,
+        keywords: `${displayLid} ${displayLname}`,
         run: () => {
           if (onOpenLocation) onOpenLocation(lid);
           else onRoute("place");
@@ -190,7 +211,7 @@ export function CommandPalette({
       id: `item-${it.id}`,
       scope: "#",
       group: "Part",
-      label: `${it.id} · ${it.label}`,
+      label: it.label && it.label.trim() !== it.id.trim() ? `${it.id} | ${it.label}` : (it.systemOrKit ? `${it.id} | ${it.systemOrKit}` : it.id),
       hint: it.partNumber || it.nsn || "Register",
       keywords: `${it.id} ${it.label} ${it.partNumber || ""} ${it.nsn || ""} ${it.systemOrKit || ""}`,
       run: () => {
@@ -206,7 +227,7 @@ export function CommandPalette({
       id: `fam-${f.family_id}`,
       scope: "#",
       group: "Tool Family",
-      label: `${f.family_id} · ${f.short_name} (${f.instance_count})`,
+      label: `${f.family_id} | ${f.short_name} (${f.instance_count})`,
       hint: "Accordion",
       keywords: `${f.family_id} ${f.code} ${f.short_name}`,
       run: () => jumpToSpatial({ kind: "family", targetId: f.family_id }),
@@ -226,31 +247,31 @@ export function CommandPalette({
     }));
 
     const cmdActions: PaletteAction[] = [
-      { id: "t-spatial", scope: ">", group: "Readiness Ops", label: "Spatial Graph & 3D/2D Viewer", hint: "Viewer", shortcut: "G V", run: () => { onMode("ops"); onOpsTab("spatial"); onRoute("home"); } },
+      { id: "t-spatial", scope: ">", group: "Readiness Ops", label: "Spatial Graph & 3D/2D Viewer", hint: "Ops view", shortcut: "G S", run: () => { onMode("ops"); onOpsTab("spatial"); onRoute("home"); } },
       { id: "t-bi", scope: ">", group: "Readiness Ops", label: "BI Pareto Analytics", hint: "Sub-tab", run: () => { onMode("ops"); onOpsTab("bi"); onRoute("home"); } },
       { id: "t-pivot", scope: ">", group: "Readiness Ops", label: "5-Column Pivot Matrix", hint: "Sub-tab", run: () => { onMode("ops"); onOpsTab("pivot"); onRoute("home"); } },
       { id: "t-heat", scope: ">", group: "Readiness Ops", label: "Leaf-Normalized Bay Heat-Map", hint: "Sub-tab", run: () => { onMode("ops"); onOpsTab("heatmap"); onRoute("home"); } },
       { id: "t-hor", scope: ">", group: "Readiness Ops", label: "Readiness Horizon Timeline", hint: "Sub-tab", run: () => { onMode("ops"); onOpsTab("horizon"); onRoute("home"); } },
       { id: "t-media", scope: ">", group: "Readiness Ops", label: "Media Mappings & Coverage Gaps", hint: "Sub-tab", run: () => { onMode("ops"); onOpsTab("media"); onRoute("home"); } },
-      { id: "wa-triage", scope: ">", group: "Workflows", label: "Unlocated Triage Inbox", hint: "#/triage", shortcut: "G T", run: () => onRoute("triage") },
-      { id: "wa-audit", scope: ">", group: "Workflows", label: "FSMAO / CGRI Audit Packet", hint: "#/audit", shortcut: "G A", run: () => onRoute("audit") },
-      { id: "wa-custody", scope: ">", group: "Workflows", label: "Custody & Unreturned Spotlight", hint: "#/custody", shortcut: "G C", run: () => onRoute("custody") },
-      { id: "wa-print", scope: ">", group: "Workflows", label: "Offline SVG QR & Shadow Board", hint: "#/print-studio", run: () => onRoute("print-studio") },
-      { id: "r-reg", scope: ">", group: "Routes", label: "Register by System", hint: "#/register", shortcut: "G I", run: () => onRoute("register") },
-      { id: "r-await", scope: ">", group: "Filters", label: "Drill: Awaiting Order Shortfalls", hint: "#/register", run: () => { onFilterClass("awaiting-order"); onMode("desk"); onRoute("register"); } },
-      { id: "r-place", scope: ">", group: "Routes", label: "Place / Unlocated Overflow Tray", hint: "#/place", run: () => onRoute("place") },
-      { id: "r-plates", scope: ">", group: "Routes", label: "Plates & Raster Inspection", hint: "#/plates", run: () => onRoute("plates") },
-      { id: "r-sess", scope: ">", group: "Routes", label: "Count Sessions (Blind LOC-006 / P-485)", hint: "#/sessions", run: () => onRoute("sessions") },
-      { id: "r-id", scope: ">", group: "Routes", label: "Identify Part Lookup", hint: "#/identify", run: () => onRoute("identify") },
-      { id: "r-mmp", scope: ">", group: "Workflows", label: "MMP — Master Maintenance Plan", hint: "#/mmp", shortcut: "G P", keywords: "mmp master maintenance plan kanban calendar tasks", run: () => onRoute("mmp") },
-      { id: "r-wp", scope: ">", group: "Workflows", label: "Work Pkgs — Work Packages", hint: "#/wp", shortcut: "G W", keywords: "wp work pkgs work packages assemblies", run: () => onRoute("wp") },
-      { id: "r-io", scope: ">", group: "I/O Round-Trip", label: "Smart Paste, Grid, Print Sheet & Exports", hint: "#/io", shortcut: "G O", run: () => onRoute("io") },
-      { id: "p-open", scope: ">", group: "Packs", label: "Open Packs & Storage Drawer", hint: "PacksPanel", run: () => onTogglePacks() },
+      { id: "wa-triage", scope: ">", group: "Workflows", label: "Unlocated Triage Inbox", hint: "Workflow", shortcut: "G T", run: () => onRoute("triage") },
+      { id: "wa-audit", scope: ">", group: "Workflows", label: "FSMAO / CGRI Audit Packet", hint: "Audit", shortcut: "G A", run: () => onRoute("audit") },
+      { id: "wa-custody", scope: ">", group: "Workflows", label: "Custody & Unreturned Spotlight", hint: "Custody", shortcut: "G C", run: () => onRoute("custody") },
+      { id: "wa-print", scope: ">", group: "Workflows", label: "Offline SVG QR & Shadow Board", hint: "Print", run: () => onRoute("print-studio") },
+      { id: "r-reg", scope: ">", group: "Routes", label: "Register by System", hint: "Register", shortcut: "G R", run: () => onRoute("register") },
+      { id: "r-await", scope: ">", group: "Filters", label: "Drill: Awaiting Order Shortfalls", hint: "Filtered view", run: () => { onFilterClass("awaiting-order"); onMode("desk"); onRoute("register"); } },
+      { id: "r-place", scope: ">", group: "Routes", label: "Place / Unlocated Overflow Tray", hint: "Locations", shortcut: "G P", run: () => onRoute("place") },
+      { id: "r-plates", scope: ">", group: "Routes", label: "Plates & Raster Inspection", hint: "Plates", run: () => onRoute("plates") },
+      { id: "r-sess", scope: ">", group: "Routes", label: "Count Sessions (Blind Count)", hint: "Sessions", run: () => onRoute("sessions") },
+      { id: "r-id", scope: ">", group: "Routes", label: "Identify Part Lookup", hint: "Lookup", run: () => onRoute("identify") },
+      { id: "r-mmp", scope: ">", group: "Workflows", label: "MMP - Master Maintenance Plan", hint: "Maintenance", shortcut: "G M", keywords: "mmp master maintenance plan kanban calendar tasks", run: () => onRoute("mmp") },
+      { id: "r-wp", scope: ">", group: "Workflows", label: "Work Pkgs - Work Packages", hint: "Packages", shortcut: "G W", keywords: "wp work pkgs work packages assemblies", run: () => onRoute("wp") },
+      { id: "r-io", scope: ">", group: "I/O Round-Trip", label: "Smart Paste, Grid, Print Sheet & Exports", hint: "I/O Tools", shortcut: "G O", run: () => onRoute("io") },
+      { id: "p-open", scope: ">", group: "Packs", label: "Open Packs & Storage Drawer", hint: "Drawer", run: () => onTogglePacks() },
     ];
 
     const helpActions: PaletteAction[] = [
-      { id: "h-gi", scope: "?", group: "Chord", label: "Jump to Inventory Register", hint: "Global", shortcut: "G I", run: () => onRoute("register") },
-      { id: "h-gv", scope: "?", group: "Chord", label: "Jump to 3D/2D Viewer & Spatial Ops", hint: "Global", shortcut: "G V", run: () => { onMode("ops"); onOpsTab("spatial"); onRoute("home"); } },
+      { id: "h-gi", scope: "?", group: "Chord", label: "Jump to Inventory Register", hint: "Global", shortcut: "G R", run: () => onRoute("register") },
+      { id: "h-gv", scope: "?", group: "Chord", label: "Jump to 3D/2D Viewer & Spatial Ops", hint: "Global", shortcut: "G S", run: () => { onMode("ops"); onOpsTab("spatial"); onRoute("home"); } },
       { id: "h-gc", scope: "?", group: "Chord", label: "Jump to Custody & Turn-In", hint: "Global", shortcut: "G C", run: () => onRoute("custody") },
       { id: "h-gt", scope: "?", group: "Chord", label: "Jump to Triage Inbox", hint: "Global", shortcut: "G T", run: () => onRoute("triage") },
       { id: "h-go", scope: "?", group: "Chord", label: "Jump to I/O Round-Trip (Paste/Grid/Print/Export)", hint: "Global", shortcut: "G O", run: () => onRoute("io") },
@@ -261,7 +282,7 @@ export function CommandPalette({
       { id: "h-esc", scope: "?", group: "Global", label: "Restore / Exit Isolate / Back one level", hint: "All views", shortcut: "Esc", run: () => {} },
     ];
 
-    return [...roomActions, ...drillActions, ...familyActions, ...assetActions, ...partActions, ...cmdActions, ...helpActions];
+    return [...cmdActions, ...roomActions, ...drillActions, ...familyActions, ...assetActions, ...partActions, ...helpActions];
   }, [packId, items, locations, onOpenItem, onOpenLocation, onMode, onRoute, onOpsTab, onFilterClass, onTogglePacks]);
 
   const rawTrimmed = query.trim();
@@ -334,26 +355,29 @@ export function CommandPalette({
           })}
         </div>
         <div className="gc4-palette-list" data-testid="omni-finder-results">
-          {filtered.map((a) => (
-            <button
-              key={a.id}
-              type="button"
-              className="gc4-palette-item"
-              data-testid={`omni-item-${a.id}`}
-              onClick={() => {
-                a.run();
-                onClose();
-              }}
-            >
-              <span>
-                <span className="gc4-palette-group">{a.scope} {a.group}</span> {a.label}
-              </span>
-              <span className="gc4-palette-right">
-                <span className="gc4-palette-hint">{a.hint}</span>
-                {a.shortcut && <kbd className="gc4-kbd">{a.shortcut}</kbd>}
-              </span>
-            </button>
-          ))}
+          {filtered.map((a, idx) => {
+            const showHdr = idx === 0 || filtered[idx - 1].group !== a.group;
+            return (
+              <div key={a.id}>
+                {showHdr && <div className="gc4-palette-section-hdr" aria-hidden="true">{a.group}</div>}
+                <button
+                  type="button"
+                  className="gc4-palette-item"
+                  data-testid={`omni-item-${a.id}`}
+                  onClick={() => {
+                    a.run();
+                    onClose();
+                  }}
+                >
+                  <span>{a.label}</span>
+                  <span className="gc4-palette-right">
+                    <span className="gc4-palette-hint">{a.hint}</span>
+                    {a.shortcut && <kbd className="gc4-kbd">{a.shortcut}</kbd>}
+                  </span>
+                </button>
+              </div>
+            );
+          })}
           {filtered.length === 0 && <div className="gc4-palette-empty">No matching spatial target or command.</div>}
         </div>
       </div>

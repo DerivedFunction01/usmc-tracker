@@ -11,7 +11,7 @@
       "ero_sr": "SYN-ERO-2101",
       "parts_eta": null,
       "owner_role": "MT_MAINT_CHIEF",
-      "summary": "AM General M1152A1 Cargo #13 NMCM \u2014 SYN-ERO-2101",
+      "summary": "AM General M1152A1 Cargo #13 NMCM - SYN-ERO-2101",
       "evidence_note": "Synthetic hold seeded for 2026-12-20."
     },
     {
@@ -23,7 +23,7 @@
       "ero_sr": "SYN-ERO-2102",
       "parts_eta": "2027-01-08",
       "owner_role": "MT_SUPPLY_REP",
-      "summary": "AM General M1152A1 Cargo #14 NMCS \u2014 SYN-ERO-2102 (ETA 2027-01-08)",
+      "summary": "AM General M1152A1 Cargo #14 NMCS - SYN-ERO-2102 (ETA 2027-01-08)",
       "evidence_note": "Synthetic hold seeded for 2026-12-20."
     },
     {
@@ -35,7 +35,7 @@
       "ero_sr": "SYN-ERO-2103",
       "parts_eta": null,
       "owner_role": "MT_MAINT_CHIEF",
-      "summary": "AM General M1151A1 Armament B1 #08 HOLD \u2014 SYN-ERO-2103",
+      "summary": "AM General M1151A1 Armament B1 #08 HOLD - SYN-ERO-2103",
       "evidence_note": "Synthetic hold seeded for 2026-12-20. Waiver: SYN-MLSR-008"
     },
     {
@@ -47,7 +47,7 @@
       "ero_sr": "SYN-ERO-2104",
       "parts_eta": null,
       "owner_role": "MT_MAINT_CHIEF",
-      "summary": "AM General M1165A1 Command #06 NMCM \u2014 SYN-ERO-2104",
+      "summary": "AM General M1165A1 Command #06 NMCM - SYN-ERO-2104",
       "evidence_note": "Synthetic hold seeded for 2026-12-20."
     },
     {
@@ -59,7 +59,7 @@
       "ero_sr": "SYN-ERO-2201",
       "parts_eta": null,
       "owner_role": "MT_MAINT_CHIEF",
-      "summary": "Oshkosh MTVR 7-Ton #14 NMCM \u2014 SYN-ERO-2201",
+      "summary": "Oshkosh MTVR 7-Ton #14 NMCM - SYN-ERO-2201",
       "evidence_note": "Synthetic hold seeded for 2026-12-20."
     },
     {
@@ -71,7 +71,7 @@
       "ero_sr": "SYN-ERO-2202",
       "parts_eta": "2027-01-12",
       "owner_role": "MT_SUPPLY_REP",
-      "summary": "Oshkosh MTVR 7-Ton #15 NMCS \u2014 SYN-ERO-2202 (ETA 2027-01-12)",
+      "summary": "Oshkosh MTVR 7-Ton #15 NMCS - SYN-ERO-2202 (ETA 2027-01-12)",
       "evidence_note": "Synthetic hold seeded for 2026-12-20."
     },
     {
@@ -83,7 +83,7 @@
       "ero_sr": "SYN-ERO-2203",
       "parts_eta": null,
       "owner_role": "MT_MAINT_CHIEF",
-      "summary": "Oshkosh MTVR 7-Ton #16 HOLD \u2014 SYN-ERO-2203",
+      "summary": "Oshkosh MTVR 7-Ton #16 HOLD - SYN-ERO-2203",
       "evidence_note": "Synthetic hold seeded for 2026-12-20. Waiver: SYN-MLSR-016"
     },
     {
@@ -95,7 +95,7 @@
       "ero_sr": "SYN-ERO-2204",
       "parts_eta": null,
       "owner_role": "MT_MAINT_CHIEF",
-      "summary": "Oshkosh JLTV #08 NMCM \u2014 SYN-ERO-2204",
+      "summary": "Oshkosh JLTV #08 NMCM - SYN-ERO-2204",
       "evidence_note": "Synthetic hold seeded for 2026-12-20."
     },
     {
@@ -107,7 +107,7 @@
       "ero_sr": "SYN-ERO-2302",
       "parts_eta": null,
       "owner_role": "MT_MAINT_CHIEF",
-      "summary": "Oshkosh MTVR MK36 Wrecker #02 NMCM \u2014 SYN-ERO-2302",
+      "summary": "Oshkosh MTVR MK36 Wrecker #02 NMCM - SYN-ERO-2302",
       "evidence_note": "Synthetic hold seeded for 2026-12-20."
     },
     {

@@ -1,6 +1,6 @@
 /** 5-Column Multi-Axis Pivot Matrix for G-C4 Readiness Ops.
  * Cross-foots items + unmapped shortfalls cleanly (1,734 grand total on EAF, 80 on MT).
- * Strictly zero SQL — operates solely on AnalyticsPort rows. */
+ * Strictly zero SQL - operates solely on AnalyticsPort rows. */
 import { useMemo, useState } from "react";
 import type { AnalyticsPort } from "../../../core/ports";
 
@@ -149,7 +149,7 @@ export function PivotMatrixTab({ analytics, onDrillClass }: PivotMatrixTabProps)
                         </button>
                       )
                     ) : (
-                      <span className="gc4-zero-cell">&middot;</span>
+                      <span className="gc4-zero-cell">|</span>
                     )}
                   </td>
                 ))}

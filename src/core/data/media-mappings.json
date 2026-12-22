@@ -38,7 +38,7 @@
       "system": "AM-2 matting",
       "end_item_ref": null,
       "verification_status": "provisional",
-      "notes": "Pointer-only raster reference (zero BLOB embedded; D2 freeze)."
+      "notes": "External image reference (not embedded)."
     },
     {
       "asset_id": "AST-EAF-PLT-BAK12",
@@ -74,7 +74,7 @@
       "system": "DCP-F83",
       "end_item_ref": null,
       "verification_status": "provisional",
-      "notes": "Pointer-only raster reference (zero BLOB embedded; D2 freeze)."
+      "notes": "External image reference (not embedded)."
     },
     {
       "asset_id": "AST-EAF-PLT-E28",
@@ -110,7 +110,7 @@
       "system": "F-95 / PSA Flat Top",
       "end_item_ref": null,
       "verification_status": "provisional",
-      "notes": "Pointer-only raster reference (zero BLOB embedded; D2 freeze)."
+      "notes": "External image reference (not embedded)."
     },
     {
       "asset_id": "AST-EAF-PLT-GEOPROBE",
@@ -128,7 +128,7 @@
       "system": "Geoprobe",
       "end_item_ref": null,
       "verification_status": "provisional",
-      "notes": "Pointer-only raster reference (zero BLOB embedded; D2 freeze)."
+      "notes": "External image reference (not embedded)."
     },
     {
       "asset_id": "AST-EAF-PLT-LIGHTING",
@@ -146,7 +146,7 @@
       "system": "Expeditionary lighting",
       "end_item_ref": null,
       "verification_status": "provisional",
-      "notes": "Pointer-only raster reference (zero BLOB embedded; D2 freeze)."
+      "notes": "External image reference (not embedded)."
     },
     {
       "asset_id": "AST-EAF-PLT-M31-PROXY",
@@ -182,7 +182,7 @@
       "system": "GM Toolkit, Toolbox, tool-room stock",
       "end_item_ref": null,
       "verification_status": "provisional",
-      "notes": "Pointer-only raster reference (zero BLOB embedded; D2 freeze)."
+      "notes": "External image reference (not embedded)."
     },
     {
       "asset_id": "AST-EAF-PLT-VIPIR",
@@ -200,7 +200,7 @@
       "system": "VIPIR-L204",
       "end_item_ref": null,
       "verification_status": "provisional",
-      "notes": "Pointer-only raster reference (zero BLOB embedded; D2 freeze)."
+      "notes": "External image reference (not embedded)."
     },
     {
       "asset_id": "AST-MT-PLT-MT-APPB",
@@ -218,7 +218,7 @@
       "system": "HMMWV M998 series",
       "end_item_ref": null,
       "verification_status": "provisional",
-      "notes": "Pointer-only raster reference (zero BLOB embedded; D2 freeze)."
+      "notes": "External image reference (not embedded)."
     },
     {
       "asset_id": "AST-MT-PLT-MT-F144",
@@ -236,7 +236,7 @@
       "system": "HMMWV M998 series",
       "end_item_ref": null,
       "verification_status": "provisional",
-      "notes": "Pointer-only raster reference (zero BLOB embedded; D2 freeze)."
+      "notes": "External image reference (not embedded)."
     },
     {
       "asset_id": "AST-MT-PLT-MT-F169",
@@ -254,7 +254,7 @@
       "system": "HMMWV M998 series",
       "end_item_ref": null,
       "verification_status": "provisional",
-      "notes": "Pointer-only raster reference (zero BLOB embedded; D2 freeze)."
+      "notes": "External image reference (not embedded)."
     },
     {
       "asset_id": "AST-MT-PLT-MT-F20",
@@ -272,7 +272,7 @@
       "system": "HMMWV M998 series",
       "end_item_ref": null,
       "verification_status": "provisional",
-      "notes": "Pointer-only raster reference (zero BLOB embedded; D2 freeze)."
+      "notes": "External image reference (not embedded)."
     },
     {
       "asset_id": "AST-MT-PLT-MT-F333",
@@ -290,7 +290,7 @@
       "system": "HMMWV M998 series",
       "end_item_ref": null,
       "verification_status": "provisional",
-      "notes": "Pointer-only raster reference (zero BLOB embedded; D2 freeze)."
+      "notes": "External image reference (not embedded)."
     },
     {
       "asset_id": "AST-MT-PLT-MT-MTVR",
@@ -569,7 +569,7 @@
       "provisional_proxy": true,
       "rendition_grade": "own",
       "confidence": "provisional",
-      "note": "Container documents pointer for Container yard \u2014 outdoor shipping containers (normalized [0,1], provisional proxy region).",
+      "note": "Container documents pointer for Container yard - outdoor shipping containers (normalized [0,1], provisional proxy region).",
       "kind": "documents"
     },
     {
@@ -1129,7 +1129,7 @@
       "provisional_proxy": true,
       "rendition_grade": "own",
       "confidence": "provisional",
-      "note": "Container documents pointer for Tool room \u2014 tool cabinet (normalized [0,1], provisional proxy region).",
+      "note": "Container documents pointer for Tool room - tool cabinet (normalized [0,1], provisional proxy region).",
       "kind": "documents"
     },
     {
@@ -1169,7 +1169,7 @@
       "provisional_proxy": true,
       "rendition_grade": "unofficial",
       "confidence": "provisional",
-      "note": "Container documents pointer for Parts cage \u2014 Shelf A (normalized [0,1], provisional proxy region).",
+      "note": "Container documents pointer for Parts cage - Shelf A (normalized [0,1], provisional proxy region).",
       "kind": "documents"
     },
     {
@@ -1189,7 +1189,7 @@
       "provisional_proxy": true,
       "rendition_grade": "TM 9-2320-280-24P Fig. 144 (Front Control Arms, Ball Joints, and Mounting Hardware): the system's own public RPSTL figure; figure = plate, item number = callout",
       "confidence": "provisional",
-      "note": "Container evidences pointer for Parts cage \u2014 Shelf B (normalized [0,1], provisional proxy region).",
+      "note": "Container evidences pointer for Parts cage - Shelf B (normalized [0,1], provisional proxy region).",
       "kind": "evidences"
     },
     {
@@ -1770,28 +1770,28 @@
       "population": "eaf",
       "entity_kind": "location",
       "entity_id": "LOC-033",
-      "label": "Grey Shelf \u2014 Gray Box",
+      "label": "Grey Shelf - Gray Box",
       "gap_reason": "no_media_mapping"
     },
     {
       "population": "eaf",
       "entity_kind": "location",
       "entity_id": "LOC-034",
-      "label": "Grey Shelf \u2014 Miscellaneous",
+      "label": "Grey Shelf - Miscellaneous",
       "gap_reason": "no_media_mapping"
     },
     {
       "population": "eaf",
       "entity_kind": "location",
       "entity_id": "LOC-035",
-      "label": "Grey Shelf \u2014 PPE Crates",
+      "label": "Grey Shelf - PPE Crates",
       "gap_reason": "no_media_mapping"
     },
     {
       "population": "eaf",
       "entity_kind": "location",
       "entity_id": "LOC-036",
-      "label": "Grey Shelf \u2014 wall-mounted",
+      "label": "Grey Shelf - wall-mounted",
       "gap_reason": "no_media_mapping"
     },
     {
@@ -1931,7 +1931,7 @@
       "population": "mt",
       "entity_kind": "location",
       "entity_id": "LOC-MT-010",
-      "label": "Vehicle stowage \u2014 HMMWV BII",
+      "label": "Vehicle stowage - HMMWV BII",
       "gap_reason": "no_media_mapping"
     }
   ]

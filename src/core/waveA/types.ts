@@ -172,7 +172,7 @@ export interface ActiveLoanerRow {
 }
 
 
-// P0 NAMP Tool Control Program (TCP) records — COMNAVAIRFORINST 4790.2D §12.1.4.13
+// P0 NAMP Tool Control Program (TCP) records - COMNAVAIRFORINST 4790.2D §12.1.4.13
 export interface MissingToolReportRecord {
   mtrId: string;
   packSha256: PackKey;

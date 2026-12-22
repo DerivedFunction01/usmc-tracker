@@ -1,0 +1,329 @@
+/* checkpoint-017 r10-candidate polish: zero hex outside tokens, zero rgba(), zero !important. */
+
+/* 1. R8-HOME-LAYOUT-01 & R9-HOME-FOLD-01: Compact desktop Home Pareto so Drill-Through Queue + >=1 data row sit < 900px on BOTH packs */
+@media (min-width: 1100px) {
+  .bi-pareto-svg,
+  .bi-chart-wrap svg {
+    max-height: 98px;
+  }
+  .bi-main-grid > .bi-card,
+  .bi-chart-grid > .bi-card,
+  .bi-charts-row > .bi-card {
+    padding: 4px 10px;
+    gap: 2px;
+  }
+  .bi-kpi-strip { gap: 4px; }
+  .bi-kpi-card { padding: 4px 10px; }
+  .bi-bar { padding: 4px 10px; gap: 4px; }
+  .bi-card-head { margin-bottom: 1px; }
+  .bi-breakdown-list { gap: 2px; }
+  .bi-breakdown-row { padding: 2px 0; }
+}
+
+/* 2. R7-P2-7: Thumbnail rail chip spacing */
+.ui-mv-rail { gap: 8px; }
+.ui-mv-rail button { display: inline-flex; align-items: center; gap: 6px; }
+
+/* 3. DA-R8-P1-04: Mobile 390x844 Home KPI stack -> compact 2x2 grid so Shortfall Pareto bars render above 844px fold */
+@media (max-width: 600px) {
+  html body .bi-kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  html body .bi-kpi-card {
+    padding: 6px 8px;
+    min-width: 0;
+    gap: 2px;
+  }
+  html body .bi-kpi-foot {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  html body .bi-kpi-value {
+    font-size: 20px;
+    line-height: 1.1;
+  }
+  html body .bi-kpi-sub {
+    font-size: 10px;
+  }
+}
+
+/* 4. DA-R8-P1-03: Mobile 390x844 header buttons >=44px tall + trailing fade cue mask on bookmark strip */
+@media (max-width: 640px) {
+  html body header.bi-header,
+  html body .bi-header {
+    padding: 2px 8px;
+    gap: 1px;
+  }
+  html body .bi-header-top {
+    padding: 0;
+    gap: 2px;
+  }
+  html body .bi-header .bi-brand {
+    line-height: 1.05;
+    margin: 0;
+  }
+  html body .bi-header .bi-subtitle {
+    margin: 0;
+    line-height: 1.05;
+  }
+  html body .bi-header .gc4-util-btn,
+  html body .bi-header .gc4-mobile-nav-toggle {
+    min-height: 44px;
+    height: 44px;
+    padding: 0 8px;
+    margin: 0;
+  }
+  html body .bi-bookmark-row {
+    padding-right: 28px;
+    -webkit-mask-image: linear-gradient(to right, black 0%, black 86%, transparent 100%);
+    mask-image: linear-gradient(to right, black 0%, black 86%, transparent 100%);
+  }
+}
+
+/* 5. DA-R8-P1-02: >=44px touch targets on BI Import Pack, ViewCube, ? HelpPopover, and #/media controls */
+@media (max-width: 768px), (pointer: coarse) {
+  html body .bi-import-pack-btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 12px;
+  }
+  html body .vc-wrap {
+    transform: none;
+  }
+  html body .vc-lock-btn {
+    min-height: 44px;
+    min-width: 58px;
+    padding: 0 10px;
+  }
+  html body .help-pop-btn,
+  html body .sm-wrap button.help-pop-btn,
+  html body .amv-wrap button.help-pop-btn,
+  html body .amv-fullscreen-backdrop button.help-pop-btn {
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  html body .mm-tabs button,
+  html body .gc4-filter-row .ui-btn,
+  html body .gc4-filter-row button {
+    min-height: 44px;
+    padding: 0 10px;
+  }
+  html body .wa-inline-check {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 8px;
+    cursor: pointer;
+  }
+  html body .wa-inline-check input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    min-height: 20px;
+  }
+}
+@media (max-width: 768px) and (orientation: portrait) {
+  html body .vc-svg {
+    width: 112px;
+    height: 112px;
+  }
+}
+
+/* 6. R7-FS-CLIP-01 & R8-FS-CHROME-01: Unclipped fullscreen Spatial dialog with bottom breathing room */
+[data-testid="viewer-fullscreen-dialog"] {
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 24px;
+  box-sizing: border-box;
+}
+[data-testid="viewer-fullscreen-dialog"] .amv-stage {
+  flex: 1 1 auto;
+  min-height: 200px;
+  max-height: 52vh;
+}
+[data-testid="viewer-fullscreen-dialog"] .amv-meta-grid,
+[data-testid="viewer-fullscreen-dialog"] .amv-info-bar,
+[data-testid="viewer-fullscreen-dialog"] .cad-inspector {
+  flex: 0 0 auto;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+/* 7. R6-LAND-05, R8-P2-03, DA-R8-P1-02 & DA-R8-P1-01: 844x390 landscape Spatial fold */
+@media (max-height: 500px) and (orientation: landscape) {
+  html body,
+  html body .bi-shell,
+  html body .bi-app,
+  html body .gc4-shell {
+    padding-top: 1px;
+    padding-bottom: 1px;
+    gap: 1px;
+  }
+  html body header.bi-header,
+  html body .bi-header {
+    height: 36px;
+    min-height: 36px;
+    padding: 1px 8px;
+    margin: 0;
+  }
+  html body .gc4-subtab-bar,
+  html body .bi-subnav {
+    height: 36px;
+    min-height: 36px;
+    padding: 0 6px;
+    margin: 0;
+    gap: 4px;
+    align-items: center;
+  }
+  html body .gc4-subtab-bar button,
+  html body .bi-subnav button {
+    height: 36px;
+    min-height: 36px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+  html body .sm-wrap,
+  html body .sm-panel,
+  html body .bi-card,
+  html body .amv-wrap,
+  html body .amv-panel,
+  html body .amv-card,
+  html body .amv-root {
+    padding: 2px 6px;
+    margin: 0;
+    gap: 2px;
+  }
+  html body .sm-head,
+  html body .sm-wrap > .sm-head {
+    display: none;
+  }
+  html body .amv-head {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: auto;
+    min-height: 38px;
+    padding: 2px 4px;
+    margin: 0;
+    gap: 6px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: visible;
+  }
+  html body .amv-head h3 {
+    font-size: 12px;
+    line-height: 1.2;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  html body .amv-head .amv-title-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  html body .amv-head .amv-controls-top {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+  html body .amv-head .amv-select-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+  }
+  html body .amv-head .bi-card-sub,
+  html body .amv-head .amv-subtitle,
+  html body .amv-head .amv-sub,
+  html body .amv-head .cad-status-inline,
+  html body .amv-select-note,
+  html body .sm-mt-banner,
+  html body .sm-note {
+    display: none;
+  }
+  html body .amv-head select.amv-select {
+    height: 36px;
+    min-height: 36px;
+    max-width: 240px;
+    padding: 0 6px;
+    font-size: 11px;
+    line-height: 1.2;
+  }
+  html body .amv-head button {
+    height: 36px;
+    min-height: 36px;
+    padding: 0 8px;
+    font-size: 11px;
+    line-height: 1.2;
+  }
+  html body .amv-toolbar-compact {
+    height: 38px;
+    min-height: 38px;
+    padding: 1px 4px;
+    margin: 0;
+    gap: 4px;
+    align-items: center;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  html body .amv-toolbar-compact button {
+    height: 36px;
+    min-height: 36px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+  html body .amv-stage {
+    height: 204px;
+    min-height: 198px;
+    margin: 0;
+  }
+  html body .amv-canvas {
+    height: 204px;
+    min-height: 198px;
+    max-height: 240px;
+  }
+  /* DA-R8-P1-01 / R9-P2-01: Keep compact ViewCube visible inside 844x390 fullscreen dialog */
+  html body [data-testid="viewer-fullscreen-dialog"] .vc-wrap {
+    display: block;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 4;
+  }
+  html body [data-testid="viewer-fullscreen-dialog"] .vc-svg {
+    width: 72px;
+    height: 72px;
+  }
+  html body [data-testid="viewer-fullscreen-dialog"] .vc-lock-btn {
+    min-height: 28px;
+    height: 28px;
+    padding: 0 6px;
+    font-size: 10px;
+  }
+  html body [data-testid="viewer-fullscreen-dialog"] .amv-stage,
+  html body [data-testid="viewer-fullscreen-dialog"] .amv-canvas {
+    height: 240px;
+    min-height: 224px;
+    max-height: 66vh;
+  }
+  html body .gc4-main,
+  html body main {
+    padding-top: 1px;
+    padding-bottom: 2px;
+  }
+}

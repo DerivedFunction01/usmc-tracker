@@ -51,7 +51,7 @@ export function PrintStudioView({ onNavigate }: Props) {
           <span>Place</span>
         </button>
         <div>
-          <h1 className="wa-title">Print Studio — QR &amp; Shadow Board</h1>
+          <h1 className="wa-title">Print Studio - QR &amp; Shadow Board</h1>
           <div className="wa-sub">
             Offline SVG QR
           </div>
@@ -94,7 +94,7 @@ export function PrintStudioView({ onNavigate }: Props) {
             >
               {studio.locations.map((loc) => (
                 <option key={loc.id} value={loc.id}>
-                  {loc.id} — {loc.name} ({loc.itemCount} items)
+                  {loc.id} - {loc.name} ({loc.itemCount} items)
                 </option>
               ))}
             </select>
@@ -107,10 +107,10 @@ export function PrintStudioView({ onNavigate }: Props) {
           <header className="wa-audit-head">
             <div>
               <h2 className="wa-audit-h2">
-                Shadow Board Checklist — {activeLocMeta?.name ?? selectedLoc} ({selectedLoc})
+                Shadow Board Checklist - {activeLocMeta?.name ?? selectedLoc} ({selectedLoc})
               </h2>
               <p className="wa-sub">
-                {boardItems.length} items · dashed check boxes for laminated wet-erase grease pencil checks
+                {boardItems.length} items | dashed check boxes for laminated wet-erase grease pencil checks
               </p>
             </div>
             <span className="gc2-chip gc2-mono">{studio.populationPrefix}:{selectedLoc}</span>
@@ -139,15 +139,15 @@ export function PrintStudioView({ onNavigate }: Props) {
                   <td className="gc2-mono">{it.id}</td>
                   <td>{it.nomenclature}</td>
                   <td className="gc2-mono">
-                    {it.partNumber ?? "—"} / {it.nsn ?? "—"}
+                    {it.partNumber ?? "-"} / {it.nsn ?? "-"}
                   </td>
-                  <td className="gc2-mono">{it.qtyRequired ?? "—"}</td>
+                  <td className="gc2-mono">{it.qtyRequired ?? "-"}</td>
                 </tr>
               ))}
             </tbody>
           </table>
           <p className="wa-sub gc4-mt-8">
-            — = qty omitted in source
+            - = qty omitted in source
           </p>
 
         </section>
@@ -162,7 +162,7 @@ export function PrintStudioView({ onNavigate }: Props) {
               <div className="wa-qr-meta">
                 <div className="gc2-mono wa-qr-id">{lbl.id}</div>
                 <div className="wa-qr-title">{lbl.title}</div>
-                <div className="wa-qr-sub">{lbl.subtitle ?? "—"}</div>
+                <div className="wa-qr-sub">{lbl.subtitle ?? "-"}</div>
                 <div className="gc2-mono wa-qr-payload">{lbl.payload}</div>
               </div>
             </article>

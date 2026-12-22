@@ -122,7 +122,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
           const reg = m.region ?? { x: 0.05, y: 0.05, w: 0.9, h: 0.9 };
           return {
             id: m.mapping_id,
-            label: `${m.relation}:${m.entity_id}`,
+            label: `${m.relation === "evidences" ? "Evidence for" : m.relation === "depicts" ? "Depicts" : m.relation === "documents" ? "Documents" : m.relation} ${m.entity_id}`,
             x: reg.x,
             y: reg.y,
             w: reg.w,
@@ -150,10 +150,10 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
             <ArrowLeftRight size={16} /> Corpus Media Mappings Overlay
           </h2>
           <p className="bi-card-sub">
-            {port.assets.length} pointer-only assets (zero BLOBs) &middot; {port.mappings.length} many-to-many links
+            {port.assets.length} pointer-only assets (external links) | {port.mappings.length} many-to-many links
             (depicts {port.relationCounts.depicts}, documents {port.relationCounts.documents},{" "}
-            supporting evidence {port.relationCounts.evidences}) &middot; {port.standInCount} photo stand-in{" "}
-            &middot; {port.coverageGaps.length} coverage gaps.
+            supporting evidence {port.relationCounts.evidences}) | {port.standInCount} photo stand-in{" "}
+            | {port.coverageGaps.length} coverage gaps.
           </p>
         </div>
         <div className="gc4-seg-group" role="tablist" aria-label="Media mappings views">
@@ -193,7 +193,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
             variant={relFilter === r ? "primary" : "default"}
             onClick={() => setRelFilter(r)}
           >
-            {r === "all" ? "All relations" : r}
+            {r === "all" ? "All relations" : r === "evidences" ? "Evidence for" : r === "depicts" ? "Depicts" : "Documents"}
           </Button>
         ))}
         <label className="wa-inline-check">
@@ -245,11 +245,11 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
                             setMode("entities");
                           }}
                         >
-                          <Link2 size={13} /> <strong>{m.relation}</strong> &rarr; {m.entity_kind}:<code>{m.entity_id}</code>
+                          <Link2 size={13} /> <strong>{m.relation === "evidences" ? "Evidence for" : m.relation}</strong> &rarr; {m.entity_kind}:<code>{m.entity_id}</code>
                         </Button>
                         <span className="bi-card-sub">
                           {m.region ? ` [${m.region.x}, ${m.region.y}, ${m.region.w}, ${m.region.h}]` : ""}
-                          {m.photo_stand_in ? " · stand-in" : ""}
+                          {m.photo_stand_in ? " | stand-in" : ""}
                         </span>
                       </div>
                     ))}
@@ -275,7 +275,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
                   </div>
                   <div className="bi-card-sub">{a.title}</div>
                   <div className="mm-meta">
-                    Grade: <code>{a.rendition_grade}</code> &middot; SHA-256: <code>{a.sha256.slice(0, 12)}…</code>
+                    Grade: <code>{a.rendition_grade}</code> | SHA-256: <code>{a.sha256.slice(0, 12)}…</code>
                   </div>
                 </button>
               ))}
@@ -309,14 +309,14 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
                     <strong>{ent.entity_kind}: <code>{ent.entity_id}</code></strong>
                     <Badge tone="ok">{ent.count} link{ent.count === 1 ? "" : "s"}</Badge>
                   </div>
-                  <div className="bi-card-sub">{ent.relations.join(" · ")}</div>
+                  <div className="bi-card-sub">{ent.relations.join(" | ")}</div>
                 </button>
               ))}
             </div>
           }
           secondary={
             <div className="mm-detail">
-              <h3 className="bi-card-title">Artifacts Linked to <code>{selectedEntityId || "—"}</code></h3>
+              <h3 className="bi-card-title">Artifacts Linked to <code>{selectedEntityId || "-"}</code></h3>
               {entityMappings.length === 0 ? (
                 <p className="bi-card-sub">No media artifacts linked to this entity.</p>
               ) : (
@@ -381,7 +381,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
       {/* Optional mobile Drawer viewer triggered from entity link jumps */}
       <Drawer
         open={mobileViewerOpen && Boolean(activeAsset)}
-        title={activeAsset ? `${activeAsset.asset_id} — ${activeAsset.title}` : "Manual Page"}
+        title={activeAsset ? `${activeAsset.asset_id} - ${activeAsset.title}` : "Manual Page"}
         onClose={() => setMobileViewerOpen(false)}
       >
         <MediaViewer

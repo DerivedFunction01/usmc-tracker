@@ -77,7 +77,7 @@ export function usePrintStudio(): PrintStudioPort {
         id,
         kind: "item" as const,
         title: String(r.canonical_name || r.name_as_written || id),
-        subtitle: r.part_number ? `PN ${String(r.part_number)}` : "PN —",
+        subtitle: r.part_number ? `PN ${String(r.part_number)}` : "PN -",
         payload,
         qrSvg: generateQrSvg(payload, { sizePx: 76 }),
       };

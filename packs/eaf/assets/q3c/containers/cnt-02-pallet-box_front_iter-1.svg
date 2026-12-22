@@ -106,6 +106,6 @@
     <polygon points="250.7,190.0 109.3,190.0 109.3,173.4 250.7,173.4" fill="#8e734e" fill-opacity="0.94"/>
     <polygon points="250.7,37.5 109.3,37.5 109.3,32.0 250.7,32.0" fill="#6f583a" fill-opacity="0.94"/>
   </g>
-  <text x="12" y="14" font-family="monospace" font-size="10" fill="#d9e4d8">CNT-02-PALLET-BOX · FRONT</text>
+  <text x="12" y="14" font-family="monospace" font-size="10" fill="#d9e4d8">CNT-02-PALLET-BOX | FRONT</text>
   <text x="12" y="232" font-family="monospace" font-size="9" fill="#95a899">~1.02 m x ~1.14 m (proxy, dim_claim: false)</text>
 </svg>

@@ -1,0 +1,438 @@
+/* checkpoint-017 (G-C4 v3.9.0, r5) polish & landscape-first spatial viewer layer */
+
+.amv-stage {
+  position: relative;
+  min-height: 280px;
+  aspect-ratio: 16 / 9;
+  max-height: 520px;
+  width: 100%;
+  background: var(--bi-surface);
+  overflow: hidden;
+}
+
+.amv-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+
+.amv-canvas:active {
+  cursor: grabbing;
+}
+
+.amv-canvas.orbit-locked {
+  cursor: crosshair;
+}
+
+html body .amv-stage .amv-canvas {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  display: block;
+}
+
+.amv-hud-top {
+  max-width: calc(100% - 108px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.amv-hud-bottom {
+  max-width: calc(100% - 140px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.amv-stage-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 6;
+}
+
+.amv-stage-zoom .amv-mini-btn {
+  min-width: 36px;
+  min-height: 36px;
+  justify-content: center;
+  background: var(--bi-bg);
+  border: 1px solid var(--bi-line);
+  padding: 0 10px;
+}
+
+.amv-toolbar-compact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--bi-line);
+}
+
+.amv-tools-drawer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--bi-bg);
+  border-bottom: 1px solid var(--bi-line);
+}
+
+.amv-fullscreen-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bi-bg);
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  gap: 8px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.amv-fullscreen-backdrop .amv-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: 1px solid var(--bi-line);
+}
+
+.amv-fullscreen-backdrop .amv-stage {
+  flex: 1 1 auto;
+  aspect-ratio: auto;
+  max-height: none;
+  min-height: 240px;
+  height: 100%;
+}
+
+.amv-portrait-hint {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--bi-ink-muted);
+  background: var(--bi-surface);
+  border: 1px solid var(--bi-line);
+  border-radius: 6px;
+}
+
+.amv-portrait-hint button {
+  min-height: 44px;
+  min-width: 64px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+.amv-mt-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.amv-mt-arch-card {
+  border: 1px solid var(--bi-line);
+  border-radius: 6px;
+  padding: 10px;
+  background: var(--bi-surface);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 44px;
+}
+
+.amv-mt-arch-card.active {
+  border-color: var(--bi-accent);
+  background: var(--bi-bg);
+}
+
+.amv-mt-arch-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--bi-ink);
+}
+
+.amv-mt-arch-meta {
+  font-size: 11px;
+  color: var(--bi-ink-muted);
+}
+
+/* Drill list buttons (accessible >=44px tap targets replacing tiny SVG pins) */
+.sm-drill-btn {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 6px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.sm-drill-btn:hover,
+.sm-drill-btn:focus-visible {
+  background: var(--bi-surface-alt);
+}
+
+.sm-bay-pin {
+  cursor: pointer;
+}
+
+/* Compact visible help bubble (22x22) with expanded 44x44 transparent tap target (P2-B) */
+html body .help-pop-btn {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+html body .help-pop-btn::after {
+  content: "";
+  position: absolute;
+  inset: -11px;
+}
+
+/* Tablet/narrow Register right-edge scroll cue and tighter column fit for Qty (OH / REQ) */
+.reg-scroll-wrap {
+  position: relative;
+}
+
+.reg-scroll-cue {
+  display: none;
+  font-size: 11px;
+  color: var(--bi-ink-muted);
+  text-align: right;
+  padding: 2px 6px 4px;
+}
+
+@media (max-width: 1024px) {
+  .reg-scroll-cue {
+    display: block;
+  }
+
+  .reg-scroll-wrap::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 24px;
+    pointer-events: none;
+    background: linear-gradient(to left, var(--bi-bg), transparent);
+  }
+
+  html body .reg-table th,
+  html body .reg-table td {
+    padding: 6px 6px;
+    font-size: 12px;
+  }
+}
+
+/* WCAG 2.2 SC 2.5.8 strict >=44x44px touch targets across mobile (390x844), landscape (844x390), and tablet (768x1024) */
+@media (max-width: 1024px), (max-height: 500px), (pointer: coarse) {
+  html body .vc-wrap {
+    display: none;
+  }
+
+  html body .gc4-util-btn,
+  html body .gc4-mobile-nav-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  html body .bi-bookmark-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  html body .mro-scan-input,
+  html body .gfa-search,
+  html body .sg-search,
+  html body .sg-edge-btn,
+  html body .sm-wrap select.amv-select,
+  html body .amv-fullscreen-backdrop select.amv-select {
+    min-height: 44px;
+    height: 44px;
+    box-sizing: border-box;
+    font-size: 13px;
+  }
+
+  html body .sm-wrap a.sm-anchor-link,
+  html body .sm-wrap span.sm-anchor-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 6px;
+  }
+
+  html body .amv-wrap .amv-mini-btn,
+  html body .amv-wrap .amv-seg .bi-nav-btn,
+  html body .amv-fullscreen-backdrop .amv-mini-btn,
+  html body .amv-fullscreen-backdrop .amv-seg .bi-nav-btn,
+  html body .sm-wrap .amv-mini-btn,
+  html body .sm-wrap .mro-pick-step-btn,
+  html body .sm-wrap .sm-crumb-btn,
+  html body .sm-wrap .amv-inline-btn,
+  html body .sm-wrap .amv-link-btn,
+  html body .sm-wrap .gfa-row-btn,
+  html body .bi-subnav .bi-nav-btn,
+  html body .bi-tab-row .bi-nav-btn,
+  html body .gc4-subtab-bar .bi-nav-btn,
+  html body .sm-sync-btn,
+  html body .amv-stage-zoom .amv-mini-btn,
+  html body .gc4-ops-subtabs .bi-nav-btn,
+  html body .sm-wrap button,
+  html body .sg-wrap button,
+  html body .amv-fullscreen-backdrop button {
+    min-width: 44px;
+    min-height: 44px;
+    padding-left: 10px;
+    padding-right: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Keep compact visual help bubble inside the broad button selector */
+  html body .sm-wrap button.help-pop-btn,
+  html body .amv-wrap button.help-pop-btn,
+  html body .amv-fullscreen-backdrop button.help-pop-btn {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    min-height: 22px;
+    padding: 0;
+  }
+
+  html body .bi-subnav,
+  html body .bi-tab-row,
+  html body .gc4-ops-subtabs,
+  html body .gc4-subtab-bar {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 4px;
+  }
+
+  html body .bi-subnav .bi-nav-btn,
+  html body .bi-tab-row .bi-nav-btn,
+  html body .gc4-ops-subtabs .bi-nav-btn,
+  html body .gc4-subtab-bar .bi-nav-btn {
+    padding: 0 10px;
+    font-size: 12px;
+    flex: 0 0 auto;
+  }
+}
+
+/* Mobile 390x844 canvas sizing & portrait hint */
+@media (max-width: 640px) {
+  html body .amv-stage {
+    height: 260px;
+    min-height: 260px;
+    max-height: 260px;
+    aspect-ratio: auto;
+  }
+
+  html body .amv-hud-top {
+    max-width: calc(100% - 20px);
+    font-size: 11px;
+  }
+
+  html body .amv-hud-detail,
+  html body .amv-hud-bottom,
+  html body .vc-wrap {
+    display: none;
+  }
+
+  .amv-toolbar-compact .amv-seg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .amv-fullscreen-backdrop .amv-portrait-hint {
+    display: flex;
+  }
+}
+
+/* Landscape phone (844x390) fullscreen breathable layout */
+@media (max-height: 500px) and (orientation: landscape) {
+  .amv-fullscreen-backdrop {
+    padding: 6px;
+    gap: 4px;
+  }
+
+  .amv-fullscreen-backdrop .amv-head {
+    padding: 4px 10px;
+  }
+
+  .amv-fullscreen-backdrop .amv-sub,
+  .amv-fullscreen-backdrop .cad-inspector {
+    display: none;
+  }
+
+  html body .amv-fullscreen-backdrop .amv-stage {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 180px;
+  }
+}
+
+/* Mobile horizontal scroll cue and right-edge fade for floorplan SVG (P2-A) */
+.sm-svg-scroll-shell {
+  position: relative;
+}
+
+.sm-svg-scroll-cue {
+  display: none;
+  font-size: 11px;
+  color: var(--bi-ink-muted);
+  text-align: right;
+  padding: 2px 6px 4px;
+}
+
+@media (max-width: 640px) {
+  .sm-svg-scroll-cue {
+    display: block;
+  }
+
+  .sm-svg-scroll-shell::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 28px;
+    pointer-events: none;
+    background: linear-gradient(to left, var(--bi-surface), transparent);
+  }
+}

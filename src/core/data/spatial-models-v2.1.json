@@ -2,7 +2,7 @@
   "schema": "eaf-spatial-models-v2.1",
   "tracker_version": "G-C4 v2.1",
   "sync_protocol": {
-    "name": "m31.state.sync",
+    "name": "Spatial State Sync",
     "version": "1.0",
     "transport": "postMessage+CustomEvent",
     "degraded_to_2d_supported": true
@@ -12,9 +12,9 @@
     "runtime_cdn_count": 0,
     "privacy_hits": 0,
     "excluded_photos": [
-      "EXCLUDED_PHOTO_18 (held)",
-      "EXCLUDED_PHOTO_33 (held)",
-      "EXCLUDED_PHOTO_36 (held)"
+      "Excluded photo 18 (held)",
+      "Excluded photo 33 (held)",
+      "Excluded photo 36 (held)"
     ],
     "lod_0_3_fastener_ban_respected": true,
     "motion_off_query_supported": true,
@@ -23,9 +23,9 @@
   },
   "m31_hero": {
     "model_id": "PRIMARY-ASSET",
-    "iteration": "iter-25",
+    "iteration": "current",
     "verdict": "PASS",
-    "critic_summary": "0 P0 \u00b7 0 P1 \u00b7 P2-1..P2-3 closed \u00b7 P2-4 preserved as explicitly unverified",
+    "critic_summary": "0 P0 | 0 P1 | P2-1..P2-3 closed | P2-4 preserved as explicitly unverified",
     "parity": {
       "status": "PASS",
       "groups_checked": 34,
@@ -56,7 +56,7 @@
         "entity_id": "M31-WHEELS",
         "read_only": true,
         "condition_code": "DAMAGED",
-        "condition_note": "R28 #35 (IMG_20261219_230219.heic): tire sidewall chunked defect (read-only overlay; wheel mesh remains nominal)."
+        "condition_note": "Photo #35: tire sidewall chunked defect (read-only overlay; wheel mesh remains nominal)."
       }
     ],
     "artifact_sha256": {
@@ -65,28 +65,28 @@
     },
     "drive_anchors": {
       "html": {
-        "title": "m31_hybrid_3d_2d_iter-25.html",
+        "title": "Primary Asset Hybrid 3D/2D Viewer",
         "drive_id": "14H_E5Xp2bXWMAo6341yC6SXGco8DdT5N"
       },
       "obj": {
-        "title": "m31_outer_shell_iter-25.obj",
+        "title": "Primary Asset Outer Shell Model",
         "drive_id": "1pH8_D8eIHu1MSG_33EyDqIdZ4wTPqTRt"
       },
       "manifest": {
-        "title": "reference_manifest_iter-25.json",
+        "title": "Primary Asset Reference Manifest",
         "drive_id": "1KmOBNTDfuZJ4H3xZbvRPJzsh-l4kfvko"
       },
       "critic_report": {
-        "title": "M31-BLIND-CRITIC-ITER25.md",
+        "title": "Model Reference Notes",
         "drive_id": "1pBhkt1kgGD84s4sdT1WkVBkNz_3aHz6w5a1YJZ87IFE"
       }
     }
   },
   "queue2_bay_yard": {
     "model_id": "Q2_BAY_SETUP",
-    "iteration": "iter-9",
+    "iteration": "current",
     "verdict": "PASS",
-    "critic_summary": "0 P0 \u00b7 0 P1 \u00b7 0 P2 blockers",
+    "critic_summary": "0 P0 | 0 P1 | 0 P2 blockers",
     "dimensional_claim": false,
     "basis": "proxy",
     "buildings": {
@@ -155,19 +155,19 @@
     },
     "drive_anchors": {
       "html": {
-        "title": "bay_yard_context_iter-9.html",
+        "title": "Bay & Yard Context Viewer",
         "drive_id": "1YeOl6J7m_pA6vjIDBiN2yE8sxUvhzaE1"
       },
       "contract": {
-        "title": "bay_yard_scene_contract_iter-9.json",
+        "title": "Bay & Yard Scene Contract",
         "drive_id": "1FKzlAdTNhj1iXeasnzU_tqUOJLWrVmRD"
       },
       "manifest": {
-        "title": "reference_manifest_iter-9.json",
+        "title": "Bay & Yard Reference Manifest",
         "drive_id": "1FnXOb1HUV6QPr4sBYb0zfndOzGzsze-E"
       },
       "critic_report": {
-        "title": "Q2-BLIND-CRITIC-ITER9.md",
+        "title": "Assembly Reference Notes",
         "drive_id": "1zoUUHVPDg7wPUII4NcHY_wT2hZa2lHKS4l2oly69B3A"
       }
     }
@@ -175,7 +175,7 @@
   "graduated_queues": {
     "queue3a": {
       "queue_id": "Q3A",
-      "title": "Queue 3A \u2014 HMMWV M998, 20 ft ISO & Matting",
+      "title": "Queue 3A - HMMWV M998, 20 ft ISO & Matting",
       "iteration": "iter-3",
       "status": "GRADUATED",
       "basis": "proxy",
@@ -189,14 +189,14 @@
           "entity_id": "MT-M998 / MAJ-07",
           "label": "HMMWV M998 + 6.2L/6.5L V8 Engine Bay",
           "rows": 66,
-          "detail": "1,408v / 924f OBJ \u00b7 peelable hood",
+          "detail": "1,408v / 924f OBJ | peelable hood",
           "basis": "proxy"
         },
         {
           "entity_id": "LOC-013 / MAJ-03",
           "label": "20 ft Dry Freight ISO Container",
           "rows": 1,
-          "detail": "Corrugation ribs \u00b7 ISO 1161 castings",
+          "detail": "Corrugation ribs | ISO 1161 castings",
           "basis": "proxy"
         },
         {
@@ -235,7 +235,7 @@
     },
     "queue3b": {
       "queue_id": "Q3B",
-      "title": "Queue 3B \u2014 DCP-F83 & Geoprobe Rig",
+      "title": "Queue 3B - DCP-F83 & Geoprobe Rig",
       "iteration": "iter-2",
       "status": "GRADUATED",
       "basis": "proxy",
@@ -284,7 +284,7 @@
     },
     "queue3c": {
       "queue_id": "Q3C",
-      "title": "Queue 3C \u2014 Support Equipment, Containers & Vehicles",
+      "title": "Queue 3C - Support Equipment, Containers & Vehicles",
       "iteration": "iter-1",
       "status": "GRADUATED",
       "basis": "proxy",
@@ -408,7 +408,7 @@
     },
     "queue4": {
       "queue_id": "Q4",
-      "title": "Queue 4 \u2014 Parametric Tool Families (PAR-01..16)",
+      "title": "Queue 4 - Parametric Tool Families (PAR-01..16)",
       "iteration": "iter-3",
       "status": "PASS",
       "basis": "proxy",
@@ -522,9 +522,9 @@
           "discrete_mesh_allowed": true
         },
         {
-          "entity_id": "PAR-12",
+          "entity_id": "FASTENERS",
           "short_name": "Fasteners (BANNED)",
-          "name": "Fasteners & Common Hardware \u2014 LOD 0\u20133 BAN",
+          "name": "Fasteners & Common Hardware (excluded from 3D)",
           "rows": 268,
           "variants": 1,
           "basis": "held",

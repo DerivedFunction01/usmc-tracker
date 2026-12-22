@@ -90,7 +90,7 @@ async function runApiSmoke() {
     const health = await healthRes.json();
     check(
       "1.health_v38",
-      healthRes.status === 200 && health.version === "3.8.0" && health.byok_ai_enabled === false && health.demo_read_only === true,
+      healthRes.status === 200 && health.version === "3.9.0" && health.byok_ai_enabled === false && health.demo_read_only === true,
       JSON.stringify(health),
     );
 
@@ -359,7 +359,7 @@ try {
   const tmpScan = join(tmpdir(), `eaf-scan-${Date.now()}.json`);
   let cb0ExitCode = 0;
   try {
-    execFileSync("python3", ["scripts/scan_eaf_constraints.py", "--target", ".", "--label", "checkpoint-016", "--out-json", tmpScan], {
+    execFileSync("python3", ["scripts/scan_eaf_constraints.py", "--target", ".", "--label", "checkpoint-017", "--out-json", tmpScan], {
       cwd: ROOT,
       encoding: "utf8",
       stdio: "pipe",

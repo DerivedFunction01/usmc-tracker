@@ -36,6 +36,22 @@ function inlineCssFile(filePath, seen = new Set()) {
   );
 }
 
+const virtualEmbeddedMeshesPlugin = {
+  name: "virtual-embedded-meshes",
+  setup(buildApi) {
+    buildApi.onResolve({ filter: /^virtual:embedded-meshes-/ }, (args) => ({
+      path: args.path,
+      namespace: "embedded-meshes",
+    }));
+    buildApi.onLoad({ filter: /.*/, namespace: "embedded-meshes" }, (args) => {
+      const rel = args.path === "virtual:embedded-meshes-mt"
+        ? join(HERE, "packs", "motor-t", "embedded-meshes-mt.json")
+        : join(HERE, "packs", "eaf", "assets", "packs", "embedded-meshes-v2.1.json");
+      return { contents: readFileSync(rel, "utf8"), loader: "json" };
+    });
+  },
+};
+
 const inlineCssImportsPlugin = {
   name: "inline-css-imports",
   setup(buildApi) {
@@ -60,7 +76,7 @@ const result = await build({
     __BUILD_TARGET__: JSON.stringify(TARGET),
     __API_BASE_URL__: JSON.stringify(API_BASE_URL),
   },
-  plugins: [inlineCssImportsPlugin],
+  plugins: [inlineCssImportsPlugin, virtualEmbeddedMeshesPlugin],
   loader: { ".css": "text" },
   write: false,
   logLevel: "info",

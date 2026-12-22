@@ -1,4 +1,4 @@
-/** Branch B — 390px-only 5-wedge radial quick-action menu (G-C4 v2.1).
+/** Branch B - 390px-only 5-wedge radial quick-action menu (G-C4 v2.1).
  * Touch-safe 44px+ targets, muted in NVG, zero audio/glow/particles, hairline CAD chrome. */
 import { useState } from "react";
 import { createPortal } from "react-dom";

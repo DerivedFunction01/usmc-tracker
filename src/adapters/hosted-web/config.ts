@@ -9,7 +9,12 @@ export interface HostedWebConfig {
 
 export function resolveHostedConfig(overrides?: Partial<HostedWebConfig>): HostedWebConfig {
   const apiBaseUrl = (overrides?.apiBaseUrl ?? __API_BASE_URL__ ?? "/api").replace(/\/+$/, "");
-  const packId: HostedPackId = overrides?.packId ?? "motor-t";
+  let urlPack: HostedPackId | undefined;
+  if (typeof window !== "undefined") {
+    const qp = (new URLSearchParams(window.location.search).get("pack") || "").toLowerCase();
+    if (qp === "eaf" || qp === "motor-t") urlPack = qp;
+  }
+  const packId: HostedPackId = overrides?.packId ?? urlPack ?? "motor-t";
   const assetsBaseUrl = (overrides?.assetsBaseUrl ?? `/packs/${packId}`).replace(/\/+$/, "");
   return {
     apiBaseUrl,

@@ -1,5 +1,5 @@
 /** Round 2 I/O Round-Trip Types, Catalog Builder & Export Profiles (G-C4 v2.1).
- * Pure offline file:// TypeScript — zero SQL, zero CDN, zero SheetJS 0.18.5. */
+ * Pure offline file:// TypeScript - zero SQL, zero CDN, zero SheetJS 0.18.5. */
 import groupedRaw from "../../../core/data/grouped-families-v2.1.json";
 
 export type IoCellState = "skip" | "zero" | "qty";

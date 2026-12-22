@@ -1,4 +1,4 @@
-/* Branch C — Pinned Split-Pane MRO Triage & Pick-Path Speedrunner (G-C4 v2.1). */
+/* Branch C - Pinned Split-Pane MRO Triage & Pick-Path Speedrunner (G-C4 v2.1). */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Eye, EyeOff, FileDiff, Route, ScanBarcode } from "lucide-react";
 
@@ -92,7 +92,7 @@ export function MroTriageCockpit({
           ? {
               ...it,
               status: nextStatus,
-              p485After: `LOC: ${it.zoneLabel.toUpperCase()} · STAT: ${STATUS_LABEL[nextStatus].toUpperCase()}`,
+              p485After: `LOC: ${it.zoneLabel.toUpperCase()} | STAT: ${STATUS_LABEL[nextStatus].toUpperCase()}`,
             }
           : it,
       ),
@@ -276,7 +276,7 @@ export function MroTriageCockpit({
                     <code>{item.id}</code> <span>{item.name}</span>
                   </div>
                   <div className="mro-row-sub">
-                    {item.etchedId} &middot; {item.zoneLabel} &middot; {STATUS_LABEL[item.status]}
+                    {item.etchedId} | {item.zoneLabel} | {STATUS_LABEL[item.status]}
                   </div>
                 </div>
                 <div className="mro-row-actions">
@@ -312,7 +312,7 @@ export function MroTriageCockpit({
             <div className="mro-detail-head">
               <div>
                 <div className="mro-detail-kicker">
-                  STOP {activeItem.pickOrder} &middot; {activeItem.zoneLabel.toUpperCase()}
+                  STOP {activeItem.pickOrder} | {activeItem.zoneLabel.toUpperCase()}
                 </div>
                 <h4 className="mro-detail-title">{activeItem.name}</h4>
               </div>
@@ -336,7 +336,7 @@ export function MroTriageCockpit({
                   </span>
                 </dd>
               </div>
-              <div><dt>Status</dt><dd>{STATUS_LABEL[activeItem.status]} &middot; {activeItem.lastHolder}</dd></div>
+              <div><dt>Status</dt><dd>{STATUS_LABEL[activeItem.status]} | {activeItem.lastHolder}</dd></div>
             </dl>
             <div className="mro-detail-btns">
               <button type="button" className="amv-mini-btn active" onClick={() => updateStatus(activeItem.id, "in_crib")}>
@@ -371,7 +371,7 @@ export function MroTriageCockpit({
       {p485Open && activeItem && (
         <div className="mro-p485-drawer" data-testid="mro-p485-drawer" role="region" aria-label="NAVSUP P-485 inline diff drawer">
           <div className="mro-p485-head">
-            <span>NAVSUP P-485 &middot; <strong>{activeItem.id}</strong> ({activeItem.etchedId})</span>
+            <span>NAVSUP P-485 | <strong>{activeItem.id}</strong> ({activeItem.etchedId})</span>
             <button
               type="button"
               className={`amv-mini-btn${blindMode ? " active" : ""}`}

@@ -67,7 +67,7 @@ function scoreCandidates(query: string, catalog: IoCatalogItem[]): MatchCandidat
   }
   if (normHits.length === 1) return normHits;
 
-  // 3. Token-scored fuzzy match (50-85%) — never auto-applies below 90%
+  // 3. Token-scored fuzzy match (50-85%) - never auto-applies below 90%
   const qTokens = tokenize(raw);
   if (qTokens.length === 0) return [];
   const scored: MatchCandidate[] = [];
@@ -107,7 +107,7 @@ function parseQtyToken(rawQty: string, rawLine: string): {
 } {
   const t = rawQty.trim();
   const lineLower = rawLine.toLowerCase();
-  if (!t || t === "-" || t === "—" || t === "?" || t === "ok" || t === "✓" || t === "[ ]") {
+  if (!t || t === "-" || t === "-" || t === "?" || t === "ok" || t === "✓" || t === "[ ]") {
     if (lineLower.includes("missing") || lineLower.includes("zero")) {
       return { state: "skip", qty: null, flags: ["BLANK_VS_ZERO"], rejectReason: "Confirm SKIP vs 0 MISSING" };
     }

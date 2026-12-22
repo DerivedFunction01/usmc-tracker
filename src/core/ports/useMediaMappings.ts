@@ -1,7 +1,7 @@
 /** Headless zero-SQL port for Corpus media_mappings overlay (assets + many-to-many links).
  * Supports bidirectional entity <-> artifact navigation, derived coverage-gaps queue,
  * and additive manual-page / native PDF selectable text-layer pointers.
- * Strictly zero BLOBs — SHA-256 pointers only, normalized [0,1] regions and text spans. */
+ * Strictly zero BLOBs - SHA-256 pointers only, normalized [0,1] regions and text spans. */
 import { useMemo } from "react";
 import mediaRaw from "../data/media-mappings.json";
 import { store } from "../instance";

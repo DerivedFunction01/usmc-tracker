@@ -274,7 +274,7 @@ export const INITIAL_MMP_TASKS: MmpTask[] = [
     linked_asset_or_loc_uid: "Tool Room",
     linked_item_uid: "ITM-01200",
     priority: "P1_CRIT",
-    notes: "Overdue — hold issue until TM sticker verified.",
+    notes: "Overdue - hold issue until TM sticker verified.",
   },
   {
     task_uid: "MMP-PMCS-002",

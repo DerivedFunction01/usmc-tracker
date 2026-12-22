@@ -1,4 +1,4 @@
-/** Branch A — Compact 64x64px hairline SVG ViewCube + Lock Orbit toggle (G-C4 v2.1).
+/** Branch A - Compact 64x64px hairline SVG ViewCube + Lock Orbit toggle (G-C4 v2.1).
  * Zero CDN, zero glow/particles, ortho/iso snaps, touch-safe orbit lock for 390px. */
 import { Lock, Unlock } from "lucide-react";
 import type { Preset } from "./viewerMath";
@@ -84,7 +84,7 @@ export function ViewCube({
         <circle
           cx="32"
           cy="28"
-          r="5"
+          r="4.5"
           className={`vc-corner${activePreset === "iso" ? " active" : ""}`}
           data-testid="viewcube-face-iso"
           role="button"
@@ -104,8 +104,8 @@ export function ViewCube({
           onClick={() => onSnapPreset("rear")}
           onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSnapPreset("rear"); } }}
         >
-          <rect x="6" y="51" width="24" height="11" rx="1" className={`vc-pill${activePreset === "rear" ? " active" : ""}`} />
-          <text x="18" y="58.8" textAnchor="middle" className="vc-sub">REAR</text>
+          <rect x="6" y="49" width="26" height="14" rx="1" className={`vc-pill${activePreset === "rear" ? " active" : ""}`} />
+          <text x="18" y="58.5" textAnchor="middle" className="vc-sub">REAR</text>
         </g>
         <g
           className="vc-mini-action"
@@ -116,8 +116,8 @@ export function ViewCube({
           onClick={onFit}
           onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onFit(); } }}
         >
-          <rect x="34" y="51" width="24" height="11" rx="1" className="vc-pill" />
-          <text x="46" y="58.8" textAnchor="middle" className="vc-sub">FIT</text>
+          <rect x="34" y="49" width="26" height="14" rx="1" className="vc-pill" />
+          <text x="46" y="58.5" textAnchor="middle" className="vc-sub">FIT</text>
         </g>
       </svg>
     </div>

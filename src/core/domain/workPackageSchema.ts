@@ -354,8 +354,8 @@ export function buildWorkPackageIcs(wp: WorkPackage, run: WorkPackageRun, stampI
     }
     lines.push("END:VEVENT");
   };
-  emitEvent("prep", run.lead_start_date, `[WP] ${wp.name} — Prep Gate`, `Owner: ${wp.owner_role} | WP: ${wp.wp_uid} | Verdict: ${run.verdict}`, false);
-  emitEvent("exec", run.target_date, `[WP] ${wp.name} — ${run.verdict}`, `Ready: ${run.ready_count}/${run.total_count} | Contention: ${run.contention_flags.length} | Hash: ${run.base_hash_ref}`, run.verdict === "NO_GO");
+  emitEvent("prep", run.lead_start_date, `[WP] ${wp.name} - Prep Gate`, `Owner: ${wp.owner_role} | WP: ${wp.wp_uid} | Verdict: ${run.verdict}`, false);
+  emitEvent("exec", run.target_date, `[WP] ${wp.name} - ${run.verdict}`, `Ready: ${run.ready_count}/${run.total_count} | Contention: ${run.contention_flags.length} | Hash: ${run.base_hash_ref}`, run.verdict === "NO_GO");
   lines.push("END:VCALENDAR");
   return lines.join("\r\n") + "\r\n";
 }
@@ -375,15 +375,15 @@ export const INITIAL_WP_CATALOG: WpCatalogItem[] = [
   { uid: "PLT-DCP", kind: "equipment", label: "PLT-DCP Pallet LOC-014..016", status: "FMC", on_hand: 1, location: "Bay 1 › LOC-014", cal_due_date: "2027-03-01" },
   { uid: "SE-PRES-F83", kind: "consumable", label: "MIL-PRF-131 Barrier / Tape / Oil", status: "OK", on_hand: 4, location: "Bay 1 › PLT-DCP" },
   { uid: "KIT-COMMON-SOP", kind: "tool_family", label: "Common Field PMCS & Wipe Kit", status: "FMC", on_hand: 2, location: "Tool Room › Shelf C" },
-  { uid: "SYN-MT-01", kind: "equipment", label: "Utility Pool Truck 01 (SYN)", status: "FMC", on_hand: 1, location: "Lot A › Row 1", archetype_uid: "ARCH-HMMWV", meter_type: "miles", meter_current: 2450, meter_due: 6000, ero_sr: "—", sl3_waiver: "NONE" },
-  { uid: "SYN-MT-02", kind: "equipment", label: "Utility Pool Truck 02 (SYN)", status: "FMC", on_hand: 1, location: "Lot A › Row 1", archetype_uid: "ARCH-HMMWV", meter_type: "miles", meter_current: 5980, meter_due: 6000, ero_sr: "—", sl3_waiver: "NONE" },
+  { uid: "SYN-MT-01", kind: "equipment", label: "Utility Pool Truck 01 (SYN)", status: "FMC", on_hand: 1, location: "Lot A › Row 1", archetype_uid: "ARCH-HMMWV", meter_type: "miles", meter_current: 2450, meter_due: 6000, ero_sr: "-", sl3_waiver: "NONE" },
+  { uid: "SYN-MT-02", kind: "equipment", label: "Utility Pool Truck 02 (SYN)", status: "FMC", on_hand: 1, location: "Lot A › Row 1", archetype_uid: "ARCH-HMMWV", meter_type: "miles", meter_current: 5980, meter_due: 6000, ero_sr: "-", sl3_waiver: "NONE" },
   { uid: "SYN-MT-03", kind: "equipment", label: "Utility Pool Truck 03 (SYN)", status: "NMCS", on_hand: 0, location: "Bay 3 › Rack 1", archetype_uid: "ARCH-HMMWV", meter_type: "miles", meter_current: 6120, meter_due: 6000, ero_sr: "ERO-SYN-041", nmcs_eta: "2027-01-22", sl3_waiver: "WAIVER-PENDING" },
 ];
 
 export const INITIAL_WORK_PACKAGES: WorkPackage[] = [
   {
     wp_uid: "WP-MISSION-BASE",
-    name: "Mission Package — Baseline",
+    name: "Mission Package - Baseline",
     type: "training_mission",
     cadence: "DRILL",
     lead_time_days: 14,
@@ -424,7 +424,7 @@ export const INITIAL_WORK_PACKAGES: WorkPackage[] = [
   },
   {
     wp_uid: "WP-MISSION-HEAVY",
-    name: "Mission Package — Heavy (Variant)",
+    name: "Mission Package - Heavy (Variant)",
     type: "annual_exercise",
     cadence: "QUARTERLY",
     lead_time_days: 14,

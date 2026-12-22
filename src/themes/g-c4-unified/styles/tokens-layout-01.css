@@ -1,6 +1,6 @@
 /* G-T25 v1.1 Power BI Readiness Analytics Dashboard
  * Pure offline CSS tokens across 3 polarities:
- *   Light (default), Dark, Red-Light (NVG — softened low-glare active pills)
+ *   Light (default), Dark, Red-Light (NVG - softened low-glare active pills)
  * All foreground/background pairs target WCAG AA >= 4.5:1.
  * Responsive at 1440px, 768px, and 390px with zero horizontal overflow. */
 :root, [data-theme="light"], [data-theme="dark"], [data-theme="nvg"], *, *::before, *::after { box-sizing: border-box; }

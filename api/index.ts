@@ -1,10 +1,4 @@
-/**
- * Vercel Serverless Function wrapper over server/src/router.ts (G-C4 v3.8.0).
- *
- * Requires DATABASE_URL in production (fails loudly instead of falling back
- * to ephemeral /tmp storage). Falls back to FileStateStore only outside
- * production for local development and tests with no external DB.
- */
+/** Vercel Serverless Function wrapper over server/src/router.ts (G-C4 v3.9.0). */
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { IncomingMessage, ServerResponse } from "node:http";

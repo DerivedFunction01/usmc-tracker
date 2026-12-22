@@ -35,8 +35,8 @@ export function CadOutliner({
     >
       <div className="cad-outliner-head">
         <span>
-          OUTLINER &middot; {modelId}
-          {isolated ? " · ISOLATED" : ""}
+          OUTLINER | {modelId}
+          {isolated ? " | ISOLATED" : ""}
         </span>
         <button type="button" className="cad-outliner-reset" onClick={onShowAll}>
           Show All

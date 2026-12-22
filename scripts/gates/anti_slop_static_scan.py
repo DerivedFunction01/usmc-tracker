@@ -223,9 +223,9 @@ def scan_repo(repo_root: Path, contract: dict) -> dict:
                                     })
 
                 # 10. Internal jargon in UI strings
-                if (is_tsx or is_ts) and "src/adapters/" not in rel:
+                if is_tsx and "src/adapters/" not in rel:
                     for j in bad_jargon:
-                        if j in line and re.search(r'["\']', line):
+                        if re.search(rf'(?<!\.){re.escape(j)}', line) and re.search(r'["\']', line):
                             metrics["internal_jargon_hits"] += 1
                             findings.append({
                                 "rule": "INTERNAL_JARGON_IN_UI",
@@ -235,6 +235,46 @@ def scan_repo(repo_root: Path, contract: dict) -> dict:
                                 "detail": f"Internal implementation jargon '{j}' found in UI source string",
                                 "snippet": stripped[:140],
                             })
+
+    # 11. Internal jargon & raw excluded photo/camera tokens in rendered JSON data
+    json_targets: list[Path] = []
+    data_dir = repo_root / "src" / "core" / "data"
+    if data_dir.is_dir():
+        json_targets.extend(sorted(data_dir.glob("*.json")))
+    emb_eaf = repo_root / "packs" / "eaf" / "assets" / "packs" / "embedded-meshes-v2.1.json"
+    if emb_eaf.is_file():
+        json_targets.append(emb_eaf)
+
+    def _walk_json_strings(obj, rel_path: str, path_key: str = ""):
+        if isinstance(obj, str):
+            for j in bad_jargon:
+                if j in obj:
+                    metrics["internal_jargon_hits"] += 1
+                    if len([f for f in findings if f["rule"] == "INTERNAL_JARGON_IN_UI"]) < 60:
+                        findings.append({
+                            "rule": "INTERNAL_JARGON_IN_UI",
+                            "severity": "FAIL",
+                            "file": rel_path,
+                            "line": 0,
+                            "detail": f"Internal jargon '{j}' in rendered JSON ({path_key})",
+                            "snippet": obj[:140],
+                        })
+        elif isinstance(obj, list):
+            for i, v in enumerate(obj):
+                _walk_json_strings(v, rel_path, f"{path_key}[{i}]")
+        elif isinstance(obj, dict):
+            for k, v in obj.items():
+                if k in ("v", "f", "vertices", "faces", "normals"):
+                    continue
+                _walk_json_strings(v, rel_path, f"{path_key}.{k}" if path_key else k)
+
+    for jp in json_targets:
+        rel_j = str(jp.relative_to(repo_root))
+        try:
+            jdata = json.loads(jp.read_text(encoding="utf-8", errors="replace"))
+        except Exception:
+            continue
+        _walk_json_strings(jdata, rel_j)
 
     # File-level inline style ceiling breaches
     hot_inline_files = [

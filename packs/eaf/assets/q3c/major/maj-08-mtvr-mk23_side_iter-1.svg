@@ -892,6 +892,6 @@
     <polygon points="107.0,95.7 110.7,95.7 110.7,95.7 107.0,95.7" fill="#3a3f38" fill-opacity="0.94"/>
     <polygon points="107.0,95.7 110.7,95.7 110.7,82.5 107.0,82.5" fill="#3a3f38" fill-opacity="0.94"/>
   </g>
-  <text x="12" y="14" font-family="monospace" font-size="10" fill="#d9e4d8">MAJ-08-MTVR-MK23 · SIDE</text>
+  <text x="12" y="14" font-family="monospace" font-size="10" fill="#d9e4d8">MAJ-08-MTVR-MK23 | SIDE</text>
   <text x="12" y="232" font-family="monospace" font-size="9" fill="#95a899">~8.05 m x ~3.49 m (proxy, dim_claim: false)</text>
 </svg>

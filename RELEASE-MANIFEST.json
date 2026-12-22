@@ -1,38 +1,50 @@
 {
   "schema": "eaf-release-manifest-v1",
-  "release_id": "EAF-RELEASE-20261221-R16-checkpoint-016-r7-candidate",
-  "checkpoint": "checkpoint-016",
-  "checkpoint_id": "checkpoint-016",
-  "candidate_revision": "r7",
-  "version": "3.8.0",
-  "base_checkpoint": "checkpoint-015 (G-C4 v3.7.0, frozen & untouched)",
-  "base_candidate": "eaf-checkpoint-016-r6-candidate-repo-layout.tar.gz (1fqZ-8-6N7z6LPG0NOUHYRr6N6Y7zPF46, SHA-256 038e89a188e9d79a2eef0c7e361da88446645d4a9cb1794c188c2e88e08a2d90, untouched)",
-  "immutable": false,
-  "staging_status": "candidate",
-  "status": "CANDIDATE_READY_FOR_EVAL",
-  "verdict": "CANDIDATE_READY_FOR_EVAL (builder R7 stabilization pass only; independent blind critic required for PASS)",
-  "generated_at": "2026-12-21T18:22:45Z",
+  "release_id": "EAF-RELEASE-20261222-R17-checkpoint-017",
+  "checkpoint": "checkpoint-017",
+  "checkpoint_id": "checkpoint-017",
+  "candidate_revision": null,
+  "version": "3.9.0",
+  "base_checkpoint": "checkpoint-016 (G-C4 v3.8.0, frozen & untouched, SHA-256 d57de43baff19e08023e8a31f7a05f8187299c92f16fcfebe6cd7ac50d8c1973)",
+  "immutable": true,
+  "staging_status": "finalized",
+  "status": "FINALIZED_PASS",
+  "verdict": "FINALIZED_PASS (unanimous 3/3 independent Devil's Advocate Critic PASS: 0 P0 | 0 P1 | 6 P2)",
+  "generated_at": "2026-12-22T05:55:58Z",
   "artifacts": {
     "dist/tracker-app.html": {
       "target": "offline-file",
-      "bytes": 1981045,
-      "sha256": "ce70c3a0b428619e33665724a0f8e93f0db9521e3da572cf9564b08104ff68b4",
+      "bytes": 2424769,
+      "sha256": "2f398ac1b83e72f035b33f659df0f1732bf9761af9574363ec3ef52c5c551d31",
       "drive_url_hits": 0,
-      "css_at_import_hits": 0
+      "css_at_import_hits": 0,
+      "em_dash_hits": 0,
+      "middot_hits": 0
     },
     "dist-hosted/tracker-app.html": {
       "target": "hosted-web",
-      "bytes": 1987474,
-      "sha256": "547c8ecba527ef96fa916d650026f98967445319b9cabb82c2b944ef803850ff",
-      "css_at_import_hits": 0
+      "bytes": 2431440,
+      "sha256": "9523e5584f9ed9e3daee5c22963dac95c417bfdb9d05f09bad7b27cbea45433f",
+      "css_at_import_hits": 0,
+      "em_dash_hits": 0,
+      "middot_hits": 0
+    },
+    "dist-hosted/index.html": {
+      "target": "hosted-web",
+      "bytes": 2431440,
+      "sha256": "9523e5584f9ed9e3daee5c22963dac95c417bfdb9d05f09bad7b27cbea45433f",
+      "css_at_import_hits": 0,
+      "em_dash_hits": 0,
+      "middot_hits": 0
     }
   },
   "screenshots": {
-    "count": 50,
+    "count": 56,
     "viewports": [
       "1440x900",
       "768x1024",
-      "390x844"
+      "390x844",
+      "844x390"
     ],
     "themes": [
       "DAY",
@@ -43,61 +55,62 @@
       "eaf",
       "motor-t"
     ],
-    "states": [
-      "home",
-      "register",
-      "place",
-      "register_item_detail",
-      "packs_drawer",
-      "command_palette"
-    ],
     "drive_folder": "screenshots/"
   },
-  "harsh_ui_overlay_anti_squish_sweep": {
-    "eaf": {
-      "before": {
-        "P0": 15,
-        "P1": 18,
-        "total": 33
-      },
-      "after": {
-        "P0": 0,
-        "P1": 0,
-        "total": 0
-      },
-      "verdict": "PASS"
-    },
-    "motor-t": {
-      "before": {
-        "P0": 7,
-        "P1": 15,
-        "total": 22
-      },
-      "after": {
-        "P0": 0,
-        "P1": 0,
-        "total": 0
-      },
-      "verdict": "PASS"
-    }
-  },
-  "anti_slop_dom_python_port": {
-    "eaf_desktop_1440x900": "PASS (headerH=62px, overflowX=0px, pageErr=0, consoleErr=0)",
-    "eaf_tablet_768x1024": "PASS (headerH=54px, overflowX=0px, pageErr=0, consoleErr=0)",
-    "eaf_mobile_390x844": "PASS (headerH=118px, overflowX=0px, pageErr=0, consoleErr=0)",
-    "motor-t_desktop_1440x900": "PASS (headerH=62px, overflowX=0px, pageErr=0, consoleErr=0)",
-    "motor-t_tablet_768x1024": "PASS (headerH=54px, overflowX=0px, pageErr=0, consoleErr=0)",
-    "motor-t_mobile_390x844": "PASS (headerH=118px, overflowX=0px, pageErr=0, consoleErr=0)"
-  },
-  "closed_in_r7": [
-    "Core P1-1 (AssetModelViewer.tsx): Neutral/muted cad-dot when model_count===0, status 'No models embedded', par12_obj_count defaulted to 0 with no dangling 'PAR-12:' or '0% \u00b7 OBJs'.",
-    "Core P1-2 (CommandPalette.tsx): Populated # (Parts/PNs) and @ (Rooms) scopes from real loaded items/locations on both eaf and motor-t; explicitly registered MMP (#/mmp) and Work Pkgs (#/wp) with strict short-query matching (0 fuzzy false positives).",
-    "Harsh UI Sweep P0s: Bumped SVG text/labels across charts.tsx, SpatialModelsPanel.tsx, and SpatialGraphTab.tsx so rendered font sizes are >=10px at >=1:1 viewBox scale; portrait spatial views meet >=65vh height floor.",
-    "Harsh UI Sweep P1s: Enforced >=112px table column floor with sticky first ID column inside horizontal scroll wrappers; made html/body overflow-x:clip and header sticky top:0 plus preventScroll focus restoration so CommandPalette Escape preserves window.scrollY (0px drift).",
-    "Core P2s: Persisted opsTab/drillOptions in URL query + history.state across reload/Back/Forward; raised mobile/tablet header touch targets inside <=64px tablet / <=120px mobile header budgets; polished CommandPalette hairline rows and placeholder; fixed mobile register_item_detail capture (6/6 distinct from register.png); deduplicated MT-00001 on mobile Register cards; added right-edge scroll fade masks on horizontal tab strips."
-  ],
   "open_items": [
-    "Node anti_slop_dom CLI (exit 2) \u2014 offline npm playwright package gap in sandbox; verified via live Python Playwright port across all 6 pack\u00d7viewport combos.",
-    "CB-SF11 (programme_id) and DV-013/014/017/023/027/028/032 \u2014 carried from R6."
+    "Carried non-blocking P2 polish items: R10-P2-TOUCH-01, R10-P2-MOB-PARETO-01, R10-P2-MOB-VC-OVERLAP-01, R10-P2-VERIFY-SEL-01, R10-P2-01, R10-P2-02.",
+    "Carried standing asks: CB-SF11, DV-013, DV-014, DV-017, DV-023, DV-028, DV-032."
+  ],
+  "deadline_iso": null,
+  "closed_in_cp017_r10": [
+    "DA-R8-P1-02: enlarged touch targets across 844x390 landscape (36px subtab/toolbar/amv-head buttons/select while keeping canvas >=195px visible), 390x844 spatial (>=44px .vc-lock-btn and .help-pop-btn, 112x112px portrait .vc-svg with enlarged ISO/REAR/FIT hit areas), and #/media (>=44px tabs/filter buttons and checkbox label).",
+    "DA-R8-P1-03: enlarged mobile 390x844 header buttons (.gc4-util-btn, .gc4-mobile-nav-toggle) to 44px tall and added trailing fade mask on .bi-bookmark-row so 'Night Shift' fades cleanly.",
+    "DA-R8-P1-04: switched mobile 390x844 .bi-kpi-grid to compact 2x2 grid so Shortfall Pareto bars render visibly above the 844px fold.",
+    "R8-MEDIA-CHROME-01 / R9-P2-02: suppressed bare 'none' pill left of PLT-AM2 / AM-2 matting in MediaViewer.tsx.",
+    "R8-CP-CHORD-01: unified G S / G V chord split in CommandPalette.tsx onto G S.",
+    "DA-R8-P1-01 / R9-P2-01: displayed compact 72x72px ViewCube inside viewer-fullscreen-dialog on 844x390 landscape.",
+    "R9-HOME-FOLD-01: tightened desktop 1440x900 Pareto card height (98px) and padding so Drill-Through Queue data row peeks above y=900 on both eaf and motor-t.",
+    "R9-S1-P2-PYCACHE-01 & R9-S1-P2-AX-TS-01: excluded __pycache__/*.pyc from release tarball and updated evidence/ax_skeleton.json generated_at timestamp."
+  ],
+  "source_candidate_folder_id": "1V29WX-Cl3N3mTUx_SkMTSvRMUJv7AKVY",
+  "source_candidate_tarball_sha256": "ed3ffd08704fd92df4de7eee3f371fd0cbfce98f81c95385fa75f39b58fee20d",
+  "promoted_at": "2026-12-22T05:55:58Z",
+  "critic_panel": {
+    "report_title": "DEVILS-ADVOCATE-CRITIC-CP017-R10-PASS-2026-12-22.md",
+    "unanimous_verdict": "PASS",
+    "p0": 0,
+    "p1": 0,
+    "p2": 6,
+    "specialists": [
+      {
+        "name": "Specialist 1/3 (Structural & Gate Integrity)",
+        "verdict": "PASS",
+        "p0": 0,
+        "p1": 0,
+        "p2": 0
+      },
+      {
+        "name": "Specialist 2/3 (Visual & Flow, Node Playwright)",
+        "verdict": "PASS",
+        "p0": 0,
+        "p1": 0,
+        "p2": 2
+      },
+      {
+        "name": "Specialist 3/3 (Component & Intent Critic)",
+        "verdict": "PASS",
+        "p0": 0,
+        "p1": 0,
+        "p2": 4
+      }
+    ]
+  },
+  "carried_p2_items": [
+    "R10-P2-TOUCH-01",
+    "R10-P2-MOB-PARETO-01",
+    "R10-P2-MOB-VC-OVERLAP-01",
+    "R10-P2-VERIFY-SEL-01",
+    "R10-P2-01",
+    "R10-P2-02"
   ]
 }

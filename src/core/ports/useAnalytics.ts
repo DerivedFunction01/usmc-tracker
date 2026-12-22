@@ -223,7 +223,7 @@ export function useAnalytics(): AnalyticsPort {
         nameAsWritten: String(sf.name_as_written ?? ""),
         partNumber: String(sf.part_number ?? ""),
         systemOrKit: String(sf.system_or_kit || linked?.systemOrKit || "(No system stated)"),
-        shortfallClass: String(sf.class ?? "unknown"),
+        shortfallClass: String(sf.class ?? sf.shortfall_class ?? "unknown"),
         locationId: linked?.locationId ?? null,
         locationName: linked?.rootBayName ?? "No location assigned",
         fscGroup: linked?.fscGroup ?? "Unassigned",

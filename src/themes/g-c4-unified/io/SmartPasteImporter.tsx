@@ -1,4 +1,4 @@
-/** IO-S01 — Smart Paste & Diff Importer (G-C4 v2.1).
+/** IO-S01 - Smart Paste & Diff Importer (G-C4 v2.1).
  * Parses messy Notes app lines, AI photo transcriptions (TSV/CSV/pipe), and Excel pastes
  * into a BEFORE / AFTER / VARIANCE / CONFIDENCE staging table with amber flags,
  * partial commit + rejected-rows.csv download, and 1-click copyable AI prompt. */
@@ -98,7 +98,7 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
     if (updates.length === 0) return;
     const isTsv = rawText.includes("\t");
     onCommitRows(updates, isTsv ? "paper_ai" : "notes", `Partial commit: ${updates.length} applied, ${rejectedRows.length} rejected`);
-    setCommitMsg(`${updates.length} committed · ${rejectedRows.length} rejected`);
+    setCommitMsg(`${updates.length} committed | ${rejectedRows.length} rejected`);
   };
 
   const handleDownloadRejected = () => {
@@ -112,7 +112,7 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
         <div>
           <h3><FileInput size={15} aria-hidden="true" /> Smart Paste <HelpPopover label="Smart Paste help" testId="help-smart-paste">Offline TSV, CSV, JSON, or notes matcher with exact/normalized/fuzzy scoring, partial commit, and rejected-rows.csv download. Zero built-in AI calls.</HelpPopover></h3>
           <div className="io-sub">
-            Offline &middot; TSV/CSV/JSON
+            Offline | TSV/CSV/JSON
           </div>
         </div>
         <div className="io-actions">
@@ -193,17 +193,17 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
             <tbody>
               {staged.map((r) => {
                 const matched = r.selectedItemId ? catalogById.get(r.selectedItemId) : null;
-                const beforeText = !matched ? "—" : blindMode ? "MASKED" : String(matched.bookQty);
+                const beforeText = !matched ? "-" : blindMode ? "MASKED" : String(matched.bookQty);
                 const afterText = r.afterState === "skip" ? "SKIP" : r.afterState === "zero" ? "0 MISSING" : String(r.afterQty);
                 const varVal = matched && (r.afterState === "qty" || r.afterState === "zero") ? (r.afterQty ?? 0) - matched.bookQty : null;
-                const varText = blindMode || varVal === null ? "—" : varVal > 0 ? `+${varVal}` : String(varVal);
+                const varText = blindMode || varVal === null ? "-" : varVal > 0 ? `+${varVal}` : String(varVal);
                 return (
                   <tr key={r.rowNum} className={r.flags.length > 0 ? "io-row-flagged" : undefined} data-testid={`io-stage-row-${r.rowNum}`}>
                     <td><code>#{r.rowNum}</code></td>
                     <td className="io-src-cell"><code>{r.sourceText}</code></td>
                     <td>
                       {matched && !r.flags.includes("AMBIGUOUS") ? (
-                        <span className="io-name-ellipsis" title={matched.name}><code>{matched.id}</code> &middot; {matched.name}</span>
+                        <span className="io-name-ellipsis" title={matched.name}><code>{matched.id}</code> | {matched.name}</span>
                       ) : (
                         <select
                           className="amv-select io-inline-select"

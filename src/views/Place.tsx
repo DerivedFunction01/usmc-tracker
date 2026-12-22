@@ -82,7 +82,14 @@ export function Place({ selectedNodeId, onSelectNode }: Props) {
       <div className="place-head">
         <h2>Place</h2>
         <span className="place-head-meta">
-          {tree.roots.length} top-level locations · {tree.trayTotal.toLocaleString()} unlocated
+          {tree.roots.length} top-level locations | {tree.trayTotal.toLocaleString()} unlocated{" "}
+          <button
+            type="button"
+            className="amv-mini-btn"
+            onClick={() => { window.location.hash = "#/home?opsTab=spatial"; }}
+          >
+            Open Spatial Map ↗
+          </button>
         </span>
       </div>
       <div className="place-grid">

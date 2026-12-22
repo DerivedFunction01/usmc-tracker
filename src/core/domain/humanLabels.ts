@@ -1,5 +1,5 @@
 /** Single canonical human-label formatter for backend enums and operator fields.
- * Reused across all views — zero duplicated switch maps. */
+ * Reused across all views - zero duplicated switch maps. */
 
 const ENUM_LABELS: Record<string, string> = {
   // Basis / provenance classes
@@ -77,12 +77,12 @@ const ACRONYMS = new Set([
 ]);
 
 const CONDITION_LABELS: Record<string, string> = {
-  A: "A — Serviceable (New/Ready)",
-  B: "B — Serviceable (Used)",
-  C: "C — Priority Issue",
-  D: "D — Damaged / Test Required",
-  F: "F — Unserviceable (Repairable)",
-  H: "H — Unserviceable (Condemned)",
+  A: "A - Serviceable (New/Ready)",
+  B: "B - Serviceable (Used)",
+  C: "C - Priority Issue",
+  D: "D - Damaged / Test Required",
+  F: "F - Unserviceable (Repairable)",
+  H: "H - Unserviceable (Condemned)",
 };
 
 export const CONDITION_CODE_OPTIONS: ReadonlyArray<{ value: string; label: string }> = [
@@ -143,5 +143,5 @@ export function formatProvenance(
   if (basis) parts.push(basis);
   if (status && status.toLowerCase() !== basis.toLowerCase()) parts.push(status);
   if (settled) parts.push(`Settled by ${settled}`);
-  return parts.join(" · ");
+  return parts.join(" | ");
 }

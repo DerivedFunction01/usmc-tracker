@@ -27,7 +27,7 @@ export class HostedByokAiAssistAdapter implements AiAssistAdapter {
 
   buildPrompt(contextSummary: string, userQuestion: string): string {
     return [
-      `[EAF Tracker BYOK Review — MOS: ${this.mosId}]`,
+      `[EAF Tracker BYOK Review - MOS: ${this.mosId}]`,
       contextSummary.trim(),
       "",
       userQuestion.trim(),

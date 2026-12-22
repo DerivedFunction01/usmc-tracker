@@ -15,3 +15,7 @@
 @import "./styles/gc4-10-mmp-kanban.css" layer(components);
 @import "./styles/gc4-11-work-packages.css" layer(components);
 @import "./styles/gc4-12-r7-stabilization.css" layer(responsive);
+@import "./styles/gc4-13-cp017-polish.css" layer(responsive);
+@import "./styles/gc4-14-r6-polish.css" layer(responsive);
+@import "./styles/gc4-15-r7-polish.css" layer(responsive);
+@import "./styles/gc4-16-r8-polish.css" layer(responsive);

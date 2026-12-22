@@ -163,66 +163,67 @@ export function KpiStrip({
         </div>
       </button>
 
-      <button
-        type="button"
-        className={activeShortfallClass === "awaiting-order" ? "bi-kpi-card is-active" : "bi-kpi-card"}
-        onClick={onToggleAwaitingOrder}
-        title="Filter awaiting order shortfalls"
-      >
-        <div className="bi-kpi-top">
-          <div>
-            <div className="bi-kpi-label">Awaiting Order</div>
-            <div className="bi-kpi-value">{live.awaitingOrder.toLocaleString()}</div>
+      {live.awaitingOrder > 0 && (
+        <button
+          type="button"
+          className={activeShortfallClass === "awaiting-order" ? "bi-kpi-card is-active" : "bi-kpi-card"}
+          onClick={onToggleAwaitingOrder}
+          title="Filter awaiting order shortfalls"
+        >
+          <div className="bi-kpi-top">
+            <div>
+              <div className="bi-kpi-label">Awaiting Order</div>
+              <div className="bi-kpi-value">{live.awaitingOrder.toLocaleString()}</div>
+            </div>
+            <ReadinessRing value={live.awaitingOrder} total={Math.max(1, live.shortfalls)} color="var(--bi-warn)" label={`${live.awaitingOrder} awaiting order`} />
           </div>
-          <ReadinessRing
-            value={live.awaitingOrder}
-            total={Math.max(1, live.shortfalls)}
-            color="var(--bi-warn)"
-            label={`${live.awaitingOrder} awaiting order`}
-          />
-        </div>
-        <div className="bi-kpi-foot">
-          <span className={`bi-delta ${awBadge.tone}`}>{awBadge.text}</span>
-        </div>
-      </button>
-
-      <button
-        type="button"
-        className={activeCondition === "D" ? "bi-kpi-card is-active" : "bi-kpi-card"}
-        onClick={onToggleDamaged}
-        title="Filter damaged condition items"
-      >
-        <div className="bi-kpi-top">
-          <div>
-            <div className="bi-kpi-label">Damaged / Bad</div>
-            <div className="bi-kpi-value">{live.damaged.toLocaleString()}</div>
+          <div className="bi-kpi-foot">
+            <span className={`bi-delta ${awBadge.tone}`}>{awBadge.text}</span>
           </div>
-          <span className={live.damaged > 0 ? "bi-badge bad" : "bi-badge ok"}>
-            {live.damaged > 0 ? `${live.damaged} flagged` : "0 flagged"}
-          </span>
-        </div>
-        <div className="bi-kpi-foot">
-          <span className={`bi-delta ${dmgBadge.tone}`}>{dmgBadge.text}</span>
-        </div>
-      </button>
-
-      <div className="bi-kpi-card is-static">
-        <div className="bi-kpi-top">
-          <div>
-            <div className="bi-kpi-label">OH/REQ Pairs</div>
-            <div className="bi-kpi-value">{live.pairedQty.toLocaleString()}</div>
+        </button>
+      )}
+      {live.damaged > 0 && (
+        <button
+          type="button"
+          className={activeCondition === "D" ? "bi-kpi-card is-active" : "bi-kpi-card"}
+          onClick={onToggleDamaged}
+          title="Filter damaged condition items"
+        >
+          <div className="bi-kpi-top">
+            <div>
+              <div className="bi-kpi-label">Damaged / Bad</div>
+              <div className="bi-kpi-value">{live.damaged.toLocaleString()}</div>
+            </div>
+            <span className="bi-badge bad">{live.damaged} flagged</span>
           </div>
-          <ReadinessRing
-            value={live.pairedQty}
-            total={Math.max(1, live.items)}
-            color="var(--bi-accent)"
-            label={`${live.pairedQty} items with both numeric OH and REQ`}
-          />
+          <div className="bi-kpi-foot">
+            <span className={`bi-delta ${dmgBadge.tone}`}>{dmgBadge.text}</span>
+          </div>
+        </button>
+      )}
+      {live.pairedQty > 0 && (
+        <div className="bi-kpi-card is-static">
+          <div className="bi-kpi-top">
+            <div>
+              <div className="bi-kpi-label">OH/REQ Pairs</div>
+              <div className="bi-kpi-value">{live.pairedQty.toLocaleString()}</div>
+            </div>
+            <ReadinessRing value={live.pairedQty} total={Math.max(1, live.items)} color="var(--bi-accent)" label={`${live.pairedQty} items with both numeric OH and REQ`} />
+          </div>
+          <div className="bi-kpi-foot">
+            <span className="bi-meta">Numeric pairs only</span>
+          </div>
         </div>
-        <div className="bi-kpi-foot">
-          <span className="bi-meta">Numeric pairs only</span>
+      )}
+      {(live.awaitingOrder === 0 || live.damaged === 0 || live.pairedQty === 0) && (
+        <div className="bi-zero-kpi-strip" role="note" aria-label="Zero-count metrics">
+          {[
+            live.awaitingOrder === 0 ? "Awaiting Order: 0" : null,
+            live.damaged === 0 ? "Damaged / Bad: 0" : null,
+            live.pairedQty === 0 ? "OH/REQ Variance Pairs: 0" : null,
+          ].filter(Boolean).join(" | ")}
         </div>
-      </div>
+      )}
     </section>
   );
 }

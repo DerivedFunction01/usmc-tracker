@@ -72,10 +72,11 @@ export function BiDashboard({
     setActiveBookmarkId("preset-all");
   }, [analytics.population]);
 
-  const allBookmarks = useMemo(
-    () => [...PRESET_BOOKMARKS, ...customBookmarks],
-    [customBookmarks]
-  );
+  const allBookmarks = useMemo(() => {
+    const isMt = /motor[-_ ]?t|^mt$/i.test(String(analytics.population ?? ""));
+    const filteredPresets = PRESET_BOOKMARKS.filter((bm) => isMt || bm.id !== "preset-mt-clean");
+    return [...filteredPresets, ...customBookmarks];
+  }, [analytics.population, customBookmarks]);
 
   const updateSlicer = <K extends keyof BiSlicers>(key: K, value: BiSlicers[K]) => {
     setActiveBookmarkId("");
@@ -247,7 +248,7 @@ export function BiDashboard({
       <section className="bi-card">
         <h2 className="bi-card-title">Readiness Analytics Dashboard</h2>
         <p className="bi-card-sub">
-          <div className="bi-empty-cta"><span>Import a pack to view KPIs</span><button type="button" className="amv-mini-btn" onClick={() => document.querySelector<HTMLInputElement>('input[type="file"]')?.click()}>Import Pack</button></div>
+          <div className="bi-empty-cta"><span>Import a pack to view KPIs</span><button type="button" className="amv-mini-btn bi-import-pack-btn" onClick={() => document.querySelector<HTMLInputElement>('input[type="file"]')?.click()}>Import Pack</button></div>
         </p>
       </section>
     );
@@ -328,35 +329,39 @@ export function BiDashboard({
           />
         </article>
 
-        <article className={unlocatedPareto.length ? "bi-card" : "bi-card bi-card-compact"}>
-          <div className="bi-card-head">
-            <h2 className="bi-card-title">Unlocated Items Pareto (80/20 Focus)</h2>
-            <span className="bi-card-sub">
-              {liveCounts.unlocated.toLocaleString()} unlocated by system/container — click to filter
-            </span>
-          </div>
-          <ParetoChart
-            data={unlocatedPareto}
-            barColor="var(--bi-bar-1)"
-            activeKey={slicers.systemOrKit}
-            onSelect={(key) => updateSlicer("systemOrKit", slicers.systemOrKit === key ? null : key)}
-            emptyText="No unlocated items in the active slice."
-            chartTitle="Unlocated items Pareto chart ranking systems driving unlocated inventory"
-          />
-        </article>
+        {(liveCounts.unlocated > 0 || unlocatedPareto.length > 0) && (
+          <article className="bi-card">
+            <div className="bi-card-head">
+              <h2 className="bi-card-title">Unlocated Items Pareto (80/20 Focus)</h2>
+              <span className="bi-card-sub">
+                {liveCounts.unlocated.toLocaleString()} unlocated by system/container - click to filter
+              </span>
+            </div>
+            <ParetoChart
+              data={unlocatedPareto}
+              barColor="var(--bi-bar-1)"
+              activeKey={slicers.systemOrKit}
+              onSelect={(key) => updateSlicer("systemOrKit", slicers.systemOrKit === key ? null : key)}
+              emptyText="No unlocated items in the active slice."
+              chartTitle="Unlocated items Pareto chart ranking systems driving unlocated inventory"
+            />
+          </article>
+        )}
 
-        <article className="bi-card">
-          <div className="bi-card-head">
-            <h2 className="bi-card-title">On-Hand vs. Required Variance</h2>
-            <span className="bi-card-sub">
-              {varianceBars.length} paired item(s) — click bar to inspect in Register
-            </span>
-          </div>
-          <StackedVarianceChart
-            data={varianceBars}
-            onSelect={(itemId) => onDrillToRegister(currentRegisterOptions(), itemId)}
-          />
-        </article>
+        {varianceBars.length > 0 && (
+          <article className="bi-card">
+            <div className="bi-card-head">
+              <h2 className="bi-card-title">On-Hand vs. Required Variance</h2>
+              <span className="bi-card-sub">
+                {varianceBars.length} paired item(s) - click bar to inspect in Register
+              </span>
+            </div>
+            <StackedVarianceChart
+              data={varianceBars}
+              onSelect={(itemId) => onDrillToRegister(currentRegisterOptions(), itemId)}
+            />
+          </article>
+        )}
 
         <article className="bi-card">
           <div className="bi-card-head">

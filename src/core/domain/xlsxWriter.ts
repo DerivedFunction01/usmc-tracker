@@ -154,7 +154,7 @@ function extractInventoryRows(opts: XlsxExportOptions): XlsxInventoryRow[] {
 
 function buildSummarySheetXml(meta: XlsxMeta, categories: string[], formulaGuard: boolean): string {
   const rows: string[] = [];
-  rows.push(`<row r="1" ht="28" customHeight="1">${strCell("A1", `${meta.unit_label ?? "UNIT"} — READINESS & RECONCILIATION SUMMARY`, 5, formulaGuard)}</row>`);
+  rows.push(`<row r="1" ht="28" customHeight="1">${strCell("A1", `${meta.unit_label ?? "UNIT"} - READINESS & RECONCILIATION SUMMARY`, 5, formulaGuard)}</row>`);
   rows.push(`<row r="2" ht="18" customHeight="1">${strCell("A2", `MOS: ${meta.mos_id}  |  Schema: ${meta.schema_ver}  |  Snapshot: ${meta.ref_date}  |  Zero-Dep OOXML (No VBA)`, 4, formulaGuard)}</row>`);
   rows.push(`<row r="3" ht="8" customHeight="1"/>`);
   // Row 4: KPI headers
@@ -273,7 +273,7 @@ function buildInventorySheetXml(meta: XlsxMeta, items: XlsxInventoryRow[], formu
   ];
   const widths = [14, 14, 16, 34, 13, 15, 11, 16, 11, 12, 13, 15, 12, 12];
   const rows: string[] = [];
-  rows.push(`<row r="1" ht="24" customHeight="1">${strCell("A1", `${meta.unit_label ?? "UNIT"} — CANONICAL INVENTORY REGISTER (SUPERPOWERS ON TYPING)`, 5, formulaGuard)}</row>`);
+  rows.push(`<row r="1" ht="24" customHeight="1">${strCell("A1", `${meta.unit_label ?? "UNIT"} - CANONICAL INVENTORY REGISTER (SUPERPOWERS ON TYPING)`, 5, formulaGuard)}</row>`);
   rows.push(`<row r="2" ht="16" customHeight="1">${strCell("A2", "Blank ON_HAND_QTY = Uncounted (never coerced to 0). Enter 0 explicitly for verified zero. Dropdowns & conditional formatting active rows 5..2000.", 4, formulaGuard)}</row>`);
   rows.push(`<row r="3" ht="6" customHeight="1"/>`);
   rows.push(`<row r="4" ht="22" customHeight="1">${headers.map((h, i) => strCell(`${String.fromCharCode(65 + i)}4`, h, 1, formulaGuard)).join("")}</row>`);
@@ -368,7 +368,7 @@ function buildStagingDiffSheetXml(meta: XlsxMeta, diffs: XlsxStagingDiffRow[], f
   const headers = ["DIFF_ID", "ASSET_ID", "FIELD", "BEFORE", "AFTER", "VARIANCE", "CONFIDENCE", "REASON", "ACTION", "OPERATOR"];
   const widths = [12, 14, 14, 12, 12, 11, 13, 28, 12, 15];
   const rows: string[] = [];
-  rows.push(`<row r="1" ht="24" customHeight="1">${strCell("A1", `${meta.unit_label ?? "UNIT"} — STAGING DIFF / DUAL-PATH RECONCILIATION`, 5, formulaGuard)}</row>`);
+  rows.push(`<row r="1" ht="24" customHeight="1">${strCell("A1", `${meta.unit_label ?? "UNIT"} - STAGING DIFF / DUAL-PATH RECONCILIATION`, 5, formulaGuard)}</row>`);
   rows.push(`<row r="2" ht="16" customHeight="1">${strCell("A2", "Stage proposed updates here before applying to Inventory. ACTION dropdown drives APPLY / REVIEW / REJECT.", 4, formulaGuard)}</row>`);
   rows.push(`<row r="3" ht="6" customHeight="1"/>`);
   rows.push(`<row r="4" ht="22" customHeight="1">${headers.map((h, i) => strCell(`${String.fromCharCode(65 + i)}4`, h, 18, formulaGuard)).join("")}</row>`);
@@ -432,7 +432,7 @@ function buildFieldCountSheetXml(meta: XlsxMeta, items: XlsxInventoryRow[], form
   const headers = ["ANCHOR / ID", "NOMENCLATURE / SPEC", "ZONE", "AUTH", "[ ] 0  (ZERO)", "COUNTED QTY", "NOTE / INIT"];
   const widths = [15, 36, 15, 9, 14, 15, 22];
   const rows: string[] = [];
-  rows.push(`<row r="1" ht="26" customHeight="1">${strCell("A1", `${meta.unit_label ?? "UNIT"} — FIELD COUNT SHEET (PRINT-FIRST B&W)`, 17, formulaGuard)}</row>`);
+  rows.push(`<row r="1" ht="26" customHeight="1">${strCell("A1", `${meta.unit_label ?? "UNIT"} - FIELD COUNT SHEET (PRINT-FIRST B&W)`, 17, formulaGuard)}</row>`);
   rows.push(`<row r="2" ht="18" customHeight="1">${strCell("A2", `Date: ${meta.ref_date}   |   MOS: ${meta.mos_id}   |   Rule: Check [ ] 0 for verified zero; leave blank if uncounted.`, 16, formulaGuard)}</row>`);
   rows.push(`<row r="3" ht="6" customHeight="1"/>`);
   rows.push(`<row r="4" ht="24" customHeight="1">${headers.map((h, i) => strCell(`${String.fromCharCode(65 + i)}4`, h, 14, formulaGuard)).join("")}</row>`);

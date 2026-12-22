@@ -20,7 +20,7 @@ export class OfflinePromptAiAssistAdapter implements AiAssistAdapter {
 
   buildPrompt(contextSummary: string, userQuestion: string): string {
     return [
-      `[EAF Tracker External Review Prompt — MOS: ${this.mosId}]`,
+      `[EAF Tracker External Review Prompt - MOS: ${this.mosId}]`,
       "Use only the attached exported snapshot/refpack data. Do not invent asset IDs or dates.",
       "",
       "Context:",

@@ -166,6 +166,6 @@
     <polygon points="134.3,111.0 136.4,104.8 139.7,107.1" fill="#c43b2a" fill-opacity="0.94"/>
     <polygon points="134.3,111.0 139.7,107.1 140.9,111.0" fill="#c43b2a" fill-opacity="0.94"/>
   </g>
-  <text x="12" y="14" font-family="monospace" font-size="10" fill="#d9e4d8">SUP-05-PULL-TEST-KIT · TOP</text>
+  <text x="12" y="14" font-family="monospace" font-size="10" fill="#d9e4d8">SUP-05-PULL-TEST-KIT | TOP</text>
   <text x="12" y="232" font-family="monospace" font-size="9" fill="#95a899">~0.81 m x ~0.18 m (proxy, dim_claim: false)</text>
 </svg>

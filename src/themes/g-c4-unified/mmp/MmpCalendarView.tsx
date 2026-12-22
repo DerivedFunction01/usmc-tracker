@@ -253,7 +253,7 @@ export function MmpCalendarView({
                             onClick={() => t.linked_asset_or_loc_uid && onZoomToNode(t.linked_asset_or_loc_uid, t.linked_item_uid || undefined)}
                           >
                             <span className={`cad-dot mmp-dot-${tone}`} aria-hidden="true" />
-                            <span className="mmp-cal-ev-text">{t.category} · {t.title}</span>
+                            <span className="mmp-cal-ev-text">{t.category} | {t.title}</span>
                           </button>
                         );
                       })}
@@ -269,7 +269,7 @@ export function MmpCalendarView({
         <div className="mmp-agenda-wrap" data-testid="mmp-agenda-view">
           {agendaGroups.map(([date, list]) => (
             <div key={date} className="mmp-agenda-day">
-              <div className="mmp-agenda-date">{date}{date === refDate ? " · TODAY" : ""}</div>
+              <div className="mmp-agenda-date">{date}{date === refDate ? " | TODAY" : ""}</div>
               <table className="sm-q-table mmp-agenda-table">
                 <thead>
                   <tr>
@@ -290,7 +290,7 @@ export function MmpCalendarView({
                         <td>{t.title}</td>
                         <td className="mmp-mono">{t.category}</td>
                         <td>{humanLabel(t.owner_role)}</td>
-                        <td>{t.linked_asset_or_loc_uid || "—"}</td>
+                        <td>{t.linked_asset_or_loc_uid || "-"}</td>
                         <td className="mmp-mono">[ ] _________</td>
                       </tr>
                     );

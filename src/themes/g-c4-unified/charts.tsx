@@ -155,7 +155,7 @@ export function ReadinessRing({
         fontWeight="700"
         fill="var(--bi-ink)"
       >
-        {total > 0 ? `${pct}%` : "—"}
+        {total > 0 ? `${pct}%` : "-"}
       </text>
     </svg>
   );
@@ -365,7 +365,7 @@ export function ParetoChart({
             >
               {shortLabel}
             </text>
-            <title>{`${d.label}: ${d.count} (${Math.round((d.count / grandTotal) * 100)}%) — click to filter`}</title>
+            <title>{`${d.label}: ${d.count} (${Math.round((d.count / grandTotal) * 100)}%) - click to filter`}</title>
           </g>
         );
       })}
@@ -391,7 +391,7 @@ export function ParetoChart({
         />
       ))}
 
-      {/* Right-aligned pill badge strictly above plot area — zero bar collision */}
+      {/* Right-aligned pill badge strictly above plot area - zero bar collision */}
       <g aria-hidden="true">
         <rect
           x={W - padR - 88}
@@ -479,7 +479,7 @@ export function StackedVarianceChart({
         const gap = Math.max(0, r.required - r.onHand);
         const gapW = (gap / maxTotal) * plotW;
         const baseName = r.label.length > 20 ? `${r.label.slice(0, 19)}…` : r.label;
-        const lbl = `${r.id} · ${baseName}`;
+        const lbl = `${r.id} | ${baseName}`;
         return (
           <g
             key={r.id}
@@ -583,7 +583,7 @@ export function DistributionBars({
             type="button"
             className={active ? "bi-dist-btn active" : "bi-dist-btn"}
             onClick={() => onSelect(d.key)}
-            title={`${d.label}: ${d.count} — click to cross-filter`}
+            title={`${d.label}: ${d.count} - click to cross-filter`}
           >
             <span className="bi-dist-label">{d.label}</span>
             <span className="bi-dist-track">

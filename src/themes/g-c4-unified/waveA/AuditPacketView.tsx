@@ -9,6 +9,17 @@ interface Props {
   onNavigate: (view: ViewKey, param?: string | null) => void;
 }
 
+const SHORTFALL_CLASS_LABELS: Record<string, string> = {
+  nominal: "Nominal",
+  missing_status: "Missing Status",
+  awaiting_order: "Awaiting Order",
+  count_vs_design: "Count vs Design",
+  shipped_zero: "Shipped Zero",
+};
+
+const formatShortfallClass = (cls: string): string =>
+  SHORTFALL_CLASS_LABELS[cls] ?? cls.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
 export function AuditPacketView({ onNavigate }: Props) {
   const { ready, packet: data } = useFsmaoPacket();
   const damagedPager = usePagination(data?.damagedItems ?? [], { initialPageSize: 8, pageSizes: [8, 12, 25] });
@@ -41,8 +52,8 @@ export function AuditPacketView({ onNavigate }: Props) {
       <article className="gc2-card wa-audit-sheet wa-compact-card">
         <header className="wa-audit-head">
           <div>
-            <h2 className="wa-audit-h2">{data.populationLabel} — Inspection Brief</h2>
-            <p className="wa-sub">Generated: {data.generatedAtIso} · Backend: {data.workingStateBackend}</p>
+            <h2 className="wa-audit-h2">{data.populationLabel} - Inspection Brief</h2>
+            <p className="wa-sub">Generated: {data.generatedAtIso} | Storage: Local browser (offline)</p>
           </div>
           <Badge tone={data.shortfallCount === 0 ? "ok" : "warn"} mono>
             {data.shortfallCount === 0 ? "NOMINAL (0 SHORTFALLS)" : `${data.shortfallCount} OPEN SHORTFALLS`}
@@ -76,7 +87,7 @@ export function AuditPacketView({ onNavigate }: Props) {
               <tbody>
                 {data.shortfallsByClass.map((row) => (
                   <tr key={row.className}>
-                    <td className="gc2-mono">{row.className}</td>
+                    <td>{formatShortfallClass(row.className)}</td>
                     <td className="gc2-mono">{row.computed}</td>
                     <td className="gc2-mono">{row.imported}</td>
                   </tr>
@@ -113,7 +124,7 @@ export function AuditPacketView({ onNavigate }: Props) {
                       <tr key={d.itemId}>
                         <td className="gc2-mono">{d.itemId}</td>
                         <td>{d.nomenclature}</td>
-                        <td>{d.conditionNote ?? "—"}</td>
+                        <td>{d.conditionNote ?? "-"}</td>
                       </tr>
                     ))}
                   </tbody>

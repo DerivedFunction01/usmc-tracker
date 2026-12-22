@@ -43,7 +43,7 @@ function buildIdentityLine(item: Row): string {
   if (hasDisplayValue(item.local_control_number)) {
     parts.push(`Local control ${cleanText(item.local_control_number)}`);
   }
-  return parts.join(" · ");
+  return parts.join(" | ");
 }
 
 function qtyDisplay(item: Row): string {
@@ -51,8 +51,8 @@ function qtyDisplay(item: Row): string {
   const req = cleanText(item.qty_required_raw);
   if (oh && req) return `${oh} / ${req}`;
   if (oh) return `${oh} OH`;
-  if (req) return `— / ${req}`;
-  return "—";
+  if (req) return `- / ${req}`;
+  return "-";
 }
 
 function partNsnDisplay(item: Row): { primary: string; secondary: string } {
@@ -61,7 +61,7 @@ function partNsnDisplay(item: Row): { primary: string; secondary: string } {
   if (pn && nsn) return { primary: pn, secondary: nsn };
   if (pn) return { primary: pn, secondary: "" };
   if (nsn) return { primary: nsn, secondary: "" };
-  return { primary: "—", secondary: "" };
+  return { primary: "-", secondary: "" };
 }
 
 interface Props {
@@ -288,7 +288,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
       <div className="reg-header">
         <h2>Register</h2>
         <span className="reg-meta">
-          {filteredItems.length.toLocaleString()} item{filteredItems.length === 1 ? "" : "s"} across {reg.systems.length} system{reg.systems.length === 1 ? "" : "s"} · Verification status shown (open item for condition code)
+          {filteredItems.length.toLocaleString()} item{filteredItems.length === 1 ? "" : "s"} across {reg.systems.length} system{reg.systems.length === 1 ? "" : "s"} | Verification status shown (open item for condition code)
         </span>
       </div>
 
@@ -299,11 +299,11 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
             {[
               activeOptions?.shortfallClass && humanLabel(activeOptions.shortfallClass),
               activeOptions?.fscGroup && `FSC ${activeOptions.fscGroup}`,
-              activeOptions?.locationId && `Location ${activeOptions.locationId}`,
+              activeOptions?.locationId && `Location ${activeOptions.locationId === "__unlocated__" ? "Unlocated" : activeOptions.locationId}`,
               activeOptions?.conditionStatus && humanLabel(activeOptions.conditionStatus),
               activeOptions?.unlocatedOnly && "Unlocated only",
               activeOptions?.search && `"${activeOptions.search}"`,
-            ].filter(Boolean).join(" · ")}{" "}
+            ].filter(Boolean).join(" | ")}{" "}
             ({reg.items.length} matching rows)
           </span>
           {onClearExternalFilter && (
@@ -377,7 +377,12 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
 
       <div className={selectedRow ? "gc4-desk-split" : undefined}>
         <div className="bi-card">
+          {(() => {
+            const hasAnyQty = pager.pageItems.some((it) => qtyDisplay(it) !== "-");
+            return (
           <div className="bi-desktop-table">
+            {hasAnyQty && <div className="reg-scroll-cue" aria-hidden="true">Scroll right for Qty (OH / REQ) -&gt;</div>}
+            <div className="reg-scroll-wrap">
             <div className="table-scroll">
               <table className="reg-table">
                 <thead>
@@ -387,7 +392,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
                     <th>Part / NSN</th>
                     <th>Category / Location</th>
                     <th title="Verification status (distinct from condition code and shortfalls)">Status</th>
-                    <th>Qty (OH / REQ)</th>
+                    {hasAnyQty && <th>Qty (OH / REQ)</th>}
                   </tr>
                 </thead>
                 <tbody>
@@ -414,7 +419,13 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
                               }
                             }}
                           >
-                            {label(item)}
+                            {label(item).trim() !== rowId.trim()
+                              ? label(item)
+                              : sysName.startsWith("ARCH-")
+                                ? `${sysName.replace(/^ARCH-/, "").replace(/-/g, " ")}`
+                                : sysName !== "Unassigned"
+                                  ? `${sysName} item`
+                                  : "Open item details"}
                           </button>
                         </td>
                         <td>
@@ -426,12 +437,12 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
                           {fsc && <div className="reg-subline">FSC {fsc}</div>}
                         </td>
                         <td>
-                          <span className={`bi-status-tag ${tone}`} title="Verification status — open item for condition code and provenance">
+                          <span className={`bi-status-tag ${tone}`} title="Verification status - open item for condition code and provenance">
                             <span className="bi-status-dot" aria-hidden="true" />
                             {stateText}
                           </span>
                         </td>
-                        <td className="reg-num">{qtyDisplay(item)}</td>
+                        {hasAnyQty && <td className="reg-num">{qtyDisplay(item)}</td>}
                       </tr>
                     );
                   })}
@@ -445,7 +456,10 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
                 </tbody>
               </table>
             </div>
+            </div>
           </div>
+            );
+          })()}
 
           <div className="bi-mobile-cards">
             {pager.pageItems.map((item) => {
@@ -474,8 +488,8 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
                   </div>
                   <div className="bi-mobile-card-meta">
                     <span>{sysName}</span>
-                    {ids.primary !== "—" && <span>{ids.primary}</span>}
-                    <span>Qty: {qtyDisplay(item)}</span>
+                    {ids.primary !== "-" && <span>{ids.primary}</span>}
+                    {qtyDisplay(item) !== "-" && <span>Qty: {qtyDisplay(item)}</span>}
                   </div>
                 </article>
               );
@@ -511,7 +525,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
                 <h3>Item Detail</h3>
                 <code>{String(selectedRow.id)}</code>
               </div>
-              <p className="gc4-inspector-title">{label(selectedRow)}</p>
+              <p className="gc4-inspector-title">{label(selectedRow).trim() !== String(selectedRow.id).trim() ? label(selectedRow) : (selSystem || "Record details")}</p>
               <table className="kv">
                 <tbody>
                   {selFsc && <tr><th>FSC</th><td>{selFsc}</td></tr>}

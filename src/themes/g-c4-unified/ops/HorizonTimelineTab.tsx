@@ -1,5 +1,5 @@
 /** Pack-Scoped Readiness Horizon Timeline consuming unified zero-SQL useCustodyAndTurnover port (StorageAdapter).
- * Strictly scoped to active packId — zero EAF -> MT leakage.
+ * Strictly scoped to active packId - zero EAF -> MT leakage.
  * T10 density cure: Unified UI Kit primitives + PaginationBar (no hard-capped slice). */
 import { useMemo, useState } from "react";
 import { useCustodyAndTurnover, type AnalyticsPort } from "../../../core/ports";
@@ -17,7 +17,7 @@ export function HorizonTimelineTab({ analytics, onOpenSessions }: HorizonTimelin
 
   const activeItemId = itemId || custody.itemOptions[0]?.itemId || "";
   const itemSelectOptions = useMemo(
-    () => custody.itemOptions.slice(0, 40).map((o) => ({ value: o.itemId, label: `${o.itemId} — ${o.nomenclature}` })),
+    () => custody.itemOptions.slice(0, 40).map((o) => ({ value: o.itemId, label: `${o.itemId} - ${o.nomenclature}` })),
     [custody.itemOptions]
   );
 
@@ -40,7 +40,7 @@ export function HorizonTimelineTab({ analytics, onOpenSessions }: HorizonTimelin
         <div className="wa-head-title-block">
           <h2 className="bi-card-title">Readiness Horizon &amp; Shift Cadence</h2>
           <p className="bi-card-sub">
-            <code>StorageAdapter</code> ({custody.storageBackend}) &middot;{" "}
+            <code>StorageAdapter</code> ({custody.storageBackend}) |{" "}
             <strong>{analytics.population || "pack"}</strong> ({custody.packId ? custody.packId.slice(0, 12) : "active"})
           </p>
         </div>
@@ -90,7 +90,7 @@ export function HorizonTimelineTab({ analytics, onOpenSessions }: HorizonTimelin
                     <div className="wa-event-main">
                       <span className="wa-event-id">{ev.itemId}</span>
                       <span className="wa-event-meta">
-                        &rarr; {ev.toPerson} &middot; <span className="ui-tnum">{ev.elapsedMinutes}m</span>
+                        &rarr; {ev.toPerson} | <span className="ui-tnum">{ev.elapsedMinutes}m</span>
                       </span>
                     </div>
                     <Button size="compact" onClick={() => void custody.returnItem(ev.eventId)}>
@@ -128,9 +128,9 @@ export function HorizonTimelineTab({ analytics, onOpenSessions }: HorizonTimelin
                     <div className="wa-event-main">
                       <span className="wa-event-id">{sn.snapshotId}</span>
                       <span className="wa-event-meta ui-tnum">
-                        {sn.createdAtIso.slice(0, 16).replace("T", " ")}Z &middot;{" "}
-                        {sn.itemCountSnapshot.toLocaleString()} items &middot;{" "}
-                        {sn.openLoanerIds.length} {sn.openLoanerIds.length === 1 ? "loaner" : "loaners"} &middot;{" "}
+                        {sn.createdAtIso.slice(0, 16).replace("T", " ")}Z |{" "}
+                        {sn.itemCountSnapshot.toLocaleString()} items |{" "}
+                        {sn.openLoanerIds.length} {sn.openLoanerIds.length === 1 ? "loaner" : "loaners"} |{" "}
                         {sn.unlocatedCountSnapshot.toLocaleString()} unloc
                       </span>
                     </div>

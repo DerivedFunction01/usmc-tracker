@@ -178,6 +178,6 @@
     <polygon points="182.7,92.8 185.0,99.7 188.6,97.1" fill="#25292b" fill-opacity="0.94"/>
     <polygon points="182.7,92.8 188.6,97.1 190.0,92.8" fill="#25292b" fill-opacity="0.94"/>
   </g>
-  <text x="12" y="14" font-family="monospace" font-size="10" fill="#d9e4d8">SUP-04-ROTARY-HAMMER · SIDE</text>
+  <text x="12" y="14" font-family="monospace" font-size="10" fill="#d9e4d8">SUP-04-ROTARY-HAMMER | SIDE</text>
   <text x="12" y="232" font-family="monospace" font-size="9" fill="#95a899">~0.82 m x ~0.22 m (proxy, dim_claim: false)</text>
 </svg>

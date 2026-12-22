@@ -100,7 +100,25 @@ def _summarize_playwright(report: dict[str, Any] | None) -> str:
 def _summarize_anti_slop_dom(report: dict[str, Any] | None) -> str:
     if not report:
         return "no report"
-    verdict = report.get("verdict", "?")
+    verdict = report.get("overall") or report.get("verdict") or "?"
+    results = report.get("results")
+    if isinstance(results, list) and results:
+        parts = []
+        for r in results:
+            if not isinstance(r, dict):
+                continue
+            name = r.get("label") or r.get("viewport") or r.get("profile") or "run"
+            checks = r.get("checks")
+            if isinstance(checks, dict):
+                passed = sum(1 for v in checks.values() if v is True or (isinstance(v, dict) and v.get("ok") is True) or (isinstance(v, dict) and v.get("pass") is True))
+                parts.append(f"{name}={passed}/{len(checks)}")
+            elif isinstance(checks, list):
+                passed = sum(1 for v in checks if isinstance(v, dict) and (v.get("ok") is True or v.get("pass") is True or v.get("status") == "PASS"))
+                parts.append(f"{name}={passed}/{len(checks)}")
+            else:
+                parts.append(f"{name}={r.get('status') or r.get('overall') or ('PASS' if r.get('pass') else 'FAIL')}")
+        if parts:
+            return f"{verdict}, " + ", ".join(parts)
     violations = report.get("violations")
     if isinstance(violations, list):
         return f"{verdict}, violations={len(violations)}"
@@ -236,10 +254,10 @@ def run_playwright_loaded(target: Path, _label: str, out_dir: Path) -> dict[str,
 
     eaf_zip = fixtures_dir / "eaf-records.zip"
     mt_zip = fixtures_dir / "motor-t-records.zip"
-    pw_script = SCRIPT_DIR / "e2e" / "playwright_loaded_gate.py"
+    pw_script = SCRIPT_DIR / "e2e" / "playwright_loaded_gate.mjs"
     pw_rc, pw_out, pw_err, _ = _run_subprocess(
         [
-            sys.executable,
+            "node",
             str(pw_script),
             "--html",
             str(html_path),
@@ -400,7 +418,7 @@ def print_summary_table(results: list[dict[str, Any]], wall_s: float) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Unified parallel gate runner for EAF Tracker CP016+")
     parser.add_argument("--target", required=True, help="Path to target repo root")
-    parser.add_argument("--label", default="checkpoint-016", help="Label for reports")
+    parser.add_argument("--label", default="checkpoint-017", help="Label for reports")
     parser.add_argument("--out-dir", default="", help="Output directory for unified-gate-report.json and sub-reports")
     parser.add_argument("--max-workers", type=int, default=7, help="Max parallel gate workers")
     parser.add_argument("--skip-playwright", action="store_true", help="Run static gates only (non-default)")

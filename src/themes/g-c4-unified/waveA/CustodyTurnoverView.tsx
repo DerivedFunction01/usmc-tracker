@@ -1,5 +1,5 @@
 /** A3 (Shift Turnover Diff & Hand-Receipt Binder) + A4 (Tool Checkout / Return / Flag Broken FOD Timer).
- * Strictly zero SQL — all persistence goes through src/core/ports/useCustodyAndTurnover (StorageAdapter).
+ * Strictly zero SQL - all persistence goes through src/core/ports/useCustodyAndTurnover (StorageAdapter).
  * T10 density cure: Unified UI Kit primitives + compact single-row event layout + PaginationBar. */
 import { useMemo, useState } from "react";
 import { AlertTriangle, CheckCircle2, ClipboardCheck, Printer, RotateCcw, Wrench } from "lucide-react";
@@ -102,7 +102,7 @@ export function CustodyTurnoverView() {
   }, [selectedItemId, port.itemOptions]);
 
   const itemSelectOptions = useMemo(
-    () => port.itemOptions.map((o) => ({ value: o.itemId, label: `${o.itemId} — ${o.nomenclature}` })),
+    () => port.itemOptions.map((o) => ({ value: o.itemId, label: `${o.itemId} - ${o.nomenclature}` })),
     [port.itemOptions]
   );
 
@@ -126,7 +126,7 @@ export function CustodyTurnoverView() {
       dueBackAtIso: e.dueBackAtIso,
       elapsedMinutes: Math.max(0, Math.round((Date.now() - Date.parse(e.recordedAtIso)) / 60000)),
       urgencyBand: (e.resolvedByEventId || e.kind === "return" ? "nominal" : "amber_4h") as LoanerUrgencyBand,
-      note: e.kind === "return" ? `RETURNED${e.note ? ` · ${e.note}` : ""}` : e.note,
+      note: e.kind === "return" ? `RETURNED${e.note ? ` | ${e.note}` : ""}` : e.note,
       isClosed: Boolean(e.resolvedByEventId) || e.kind === "return",
     }));
   }, [unreturnedOnly, port.activeLoaners, port.events, port.itemOptions]);
@@ -139,7 +139,7 @@ export function CustodyTurnoverView() {
       return;
     }
     if (calBlocked) {
-      setBanner("CAL OVERDUE — LOCKED. Enter a supervisor waiver reference to override calibration lockout.");
+      setBanner("CAL OVERDUE - LOCKED. Enter a supervisor waiver reference to override calibration lockout.");
       return;
     }
     await port.checkoutItem(activeItemId, borrower.trim(), selectedOpt?.locationId ?? null, dueHours, note, {
@@ -195,9 +195,9 @@ export function CustodyTurnoverView() {
           <div className="wa-head-title-block">
             <h2 className="bi-card-title">Custody &amp; Shift Turnover (A3 / A4)</h2>
             <p className="bi-card-sub">
-              <code>StorageAdapter</code> ({port.storageBackend}) &middot;{" "}
-              <strong>{port.population || "Active Pack"}</strong> &middot; {port.activeLoaners.length} loaner
-              {port.activeLoaners.length === 1 ? "" : "s"} &middot; {port.snapshots.length} snapshot
+              <code>StorageAdapter</code> ({port.storageBackend}) |{" "}
+              <strong>{port.population || "Active Pack"}</strong> | {port.activeLoaners.length} loaner
+              {port.activeLoaners.length === 1 ? "" : "s"} | {port.snapshots.length} snapshot
               {port.snapshots.length === 1 ? "" : "s"}
             </p>
           </div>
@@ -284,7 +284,7 @@ export function CustodyTurnoverView() {
               {isCalOverdue && (
                 <div className="wa-unsigned-banner" role="alert" data-testid="custody-cal-lockout-banner">
                   <Icon as={AlertTriangle} size={14} />
-                  <strong>CAL OVERDUE — LOCKED</strong> ({selectedOpt?.calDueDate})
+                  <strong>CAL OVERDUE - LOCKED</strong> ({selectedOpt?.calDueDate})
                   <Input
                     value={calOverrideRef}
                     onChange={(e) => setCalOverrideRef(e.target.value)}
@@ -328,7 +328,7 @@ export function CustodyTurnoverView() {
           <div className="bi-card wa-compact-card">
             <div className="bi-card-head wa-compact-head">
               <div className="wa-section-head">
-                <h3 className="bi-card-title">Active Loaners — Longest Out First</h3>
+                <h3 className="bi-card-title">Active Loaners - Longest Out First</h3>
                 <Badge tone="neutral" mono>{port.activeLoaners.length}</Badge>
               </div>
               <Button
@@ -358,10 +358,10 @@ export function CustodyTurnoverView() {
                               <span className="wa-loaner-nomen">{loan.nomenclature}</span>
                             </div>
                             <div className="wa-event-meta">
-                              <strong>{loan.toPerson}</strong> &middot;{" "}
+                              <strong>{loan.toPerson}</strong> |{" "}
                               <span className="ui-tnum">{formatElapsed(loan.elapsedMinutes)}</span>
-                              {loan.locationId ? ` · Bay ${loan.locationId}` : ""}
-                              {loan.note ? ` · ${loan.note}` : ""}
+                              {loan.locationId ? ` | Bay ${loan.locationId}` : ""}
+                              {loan.note ? ` | ${loan.note}` : ""}
                             </div>
                           </div>
                         </div>
@@ -404,7 +404,7 @@ export function CustodyTurnoverView() {
         <div className="wa-turnover-wrap">
           <div className="wa-unsigned-banner" role="alert">
             <Icon as={AlertTriangle} size={16} />
-            <strong>UNSIGNED DRAFT — NOT LEGALLY BINDING</strong> until signed on paper (or future Wave B5 CAC/PKI).
+            <strong>UNSIGNED DRAFT - NOT LEGALLY BINDING</strong> until signed on paper (or future Wave B5 CAC/PKI).
           </div>
 
           <div className="bi-card wa-no-print wa-compact-card">
@@ -466,7 +466,7 @@ export function CustodyTurnoverView() {
               </div>
               {port.latestDiff.newLoaners.length > 0 && (
                 <p className="bi-card-sub">
-                  New loaners: {port.latestDiff.newLoaners.map((e) => `${e.itemId} (${e.toPerson ?? "—"})`).join(", ")}
+                  New loaners: {port.latestDiff.newLoaners.map((e) => `${e.itemId} (${e.toPerson ?? "-"})`).join(", ")}
                 </p>
               )}
               {port.latestDiff.returnedSinceLast.length > 0 && (
@@ -485,7 +485,7 @@ export function CustodyTurnoverView() {
           <div className="bi-card wa-print-only-block">
             <h3 className="bi-card-title">Sub-Custody Hand-Receipt Wet-Signature Block</h3>
             <p className="bi-card-sub">
-              Population: {port.population} &middot; Pack: <code>{port.packId.slice(0, 16)}…</code> &middot; Status: UNSIGNED DRAFT
+              Population: {port.population} | Pack: <code>{port.packId.slice(0, 16)}…</code> | Status: UNSIGNED DRAFT
             </p>
             <div className="wa-sig-grid">
               <div className="wa-sig-line">Outgoing RO Signature &amp; Rank</div>

@@ -1,6 +1,6 @@
 /** Spatial Graph Explorer tab for G-C4 v1.2 (R16).
  * Reads D2-safe open-ended spatial-overlay.json via useSpatialOverlay port.
- * Strictly zero SQL — zero closed enums, zero fabricated metric dimensions. */
+ * Strictly zero SQL - zero closed enums, zero fabricated metric dimensions. */
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, GitBranch, Layers, Link2, MapPin, ShieldAlert } from "lucide-react";
 import { SpatialModelsPanel } from "./SpatialModelsPanel";
@@ -131,31 +131,27 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
       <SpatialModelsPanel population={population} />
       <div className="sg-kpi-row">
         <div className="sg-kpi">
-          <span className="sg-kpi-label">Overlay Schema</span>
-          <span className="sg-kpi-val">D2 Sidecar</span>
-          <span className="sg-kpi-sub">Zero SQLite mutation</span>
-        </div>
-        <div className="sg-kpi">
           <span className="sg-kpi-label">Graph Entities</span>
           <span className="sg-kpi-val">{overlay.entities.length}</span>
-          <span className="sg-kpi-sub">{overlay.roles.length} open role tags</span>
+          <span className="sg-kpi-sub">{overlay.roles.length} role tags</span>
         </div>
         <div className="sg-kpi">
           <span className="sg-kpi-label">Spatial Edges</span>
           <span className="sg-kpi-val">{overlay.edges.length}</span>
-          <span className="sg-kpi-sub">{overlay.sameAsCount} same-as link{overlay.sameAsCount === 1 ? "" : "s"}</span>
-        </div>
-        <div className="sg-kpi">
-          <span className="sg-kpi-label">Unverified Topology</span>
-          <span className="sg-kpi-val">{overlay.placeholderEdgeCount}</span>
-          <span className="sg-kpi-sub">0 fabricated dimensions</span>
+          <span className="sg-kpi-sub">{overlay.sameAsCount} linked</span>
         </div>
         <div className="sg-kpi">
           <span className="sg-kpi-label">Scene Bindings</span>
           <span className="sg-kpi-val">{overlay.bindings.length}</span>
-          <span className="sg-kpi-sub">photo / 2D SVG / 3D GLB / doc</span>
+          <span className="sg-kpi-sub">Photo, 2D SVG, 3D, doc</span>
         </div>
       </div>
+      <details className="sg-provenance-disclosure">
+        <summary>Overlay provenance &amp; schema details</summary>
+        <div className="sg-provenance-body">
+          Schema: D2 sidecar (read-only over loaded pack) | Unverified edges: {overlay.placeholderEdgeCount} | Dimensions: measured/sourced only.
+        </div>
+      </details>
 
       <div className="panel sg-filter-bar">
         <input
@@ -272,16 +268,16 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
                                 strokeWidth={ed.relation === "same_as" ? "2" : "1.4"}
                                 strokeDasharray={ed.grade === "unverified-placeholder" ? "4 3" : undefined}
                               />
-                              <rect x={nx - 62} y={ny - 14} width="124" height="28" rx="5" fill="var(--bi-surface)" stroke="var(--bi-border-strong)" strokeWidth="1" />
-                              <text x={nx} y={ny - 2} textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--bi-ink)">{targetId}</text>
-                              <text x={nx} y={ny + 10} textAnchor="middle" fontSize="10" fill="var(--bi-ink-muted)">{fmtLabel(ed.relation)}</text>
+                              <rect x={nx - 62} y={ny - 19} width="124" height="38" rx="5" fill="var(--bi-surface)" stroke="var(--bi-border-strong)" strokeWidth="1" />
+                              <text x={nx} y={ny - 4} textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--bi-ink)">{targetId}</text>
+                              <text x={nx} y={ny + 13} textAnchor="middle" fontSize="9" fill="var(--bi-ink-muted)">{fmtLabel(ed.relation)}</text>
                             </g>
                           );
                         })}
                         <circle className="sg-ring-outer" cx={cx} cy={cy} r="28" fill="none" stroke="var(--bi-accent)" strokeWidth="2" opacity="0.65" />
-                        <rect x={cx - 60} y={cy - 17} width="120" height="34" rx="7" fill="var(--bi-active-bg)" stroke="var(--bi-active-border)" strokeWidth="1.5" />
-                        <text x={cx} y={cy - 1} textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-active-ink)">{activeEntity.entity_id}</text>
-                        <text x={cx} y={cy + 10} textAnchor="middle" fontSize="10" fill="var(--bi-active-ink)">{activeEntity.entity_kind}</text>
+                        <rect x={cx - 64} y={cy - 22} width="128" height="44" rx="7" fill="var(--bi-active-bg)" stroke="var(--bi-active-border)" strokeWidth="1.5" />
+                        <text x={cx} y={cy - 5} textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--bi-active-ink)">{activeEntity.entity_id}</text>
+                        <text x={cx} y={cy + 14} textAnchor="middle" fontSize="9.5" fill="var(--bi-active-ink)">{activeEntity.entity_kind}</text>
                       </>
                     );
                   })()}
@@ -367,13 +363,13 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
                       <div key={b.binding_id} className="sg-binding-card">
                         <div className="sg-binding-top">
                           <span className="bi-badge ok">#{b.fallback_rank} {fmtLabel(b.media_class)} </span>
-                          <span className="bi-badge neutral">R{b.representation_rung} · {fmtLabel(b.mode_role)}</span>
+                          <span className="bi-badge neutral">R{b.representation_rung} | {fmtLabel(b.mode_role)}</span>
                           <span className={`bi-badge ${b.grade === "unverified-placeholder" ? "warn" : "violet"}`}>
                             {fmtLabel(b.grade)} 
                           </span>
                         </div>
                         <div className="sg-binding-meta">
-                          <span><strong>{b.binding_id}</strong> · region: <code>{fmtLabel(b.region_kind)}</code> </span>
+                          <span><strong>{b.binding_id}</strong> | region: <code>{fmtLabel(b.region_kind)}</code> </span>
                           <span>provenance: {fmtLabel(b.provenance_grade)} </span>
                           {b.degrade_to_binding_id && (
                             <span>degrades to → <code>{b.degrade_to_binding_id}</code></span>

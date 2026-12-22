@@ -122,8 +122,8 @@ export function TriageInboxView({ onNavigate }: Props) {
           <h1 className="wa-title">Unlocated Triage Inbox</h1>
           <div className="wa-sub">
             {inbox.summary.triagedCount.toLocaleString()} of{" "}
-            {inbox.summary.totalUnlocatedFromPack.toLocaleString()} triaged ·{" "}
-            {inbox.summary.remainingCount.toLocaleString()} remaining · staged in{" "}
+            {inbox.summary.totalUnlocatedFromPack.toLocaleString()} triaged |{" "}
+            {inbox.summary.remainingCount.toLocaleString()} remaining | staged in{" "}
             <span className="gc2-mono">StorageAdapter</span> (zero SQLite mutation)
           </div>
         </div>
@@ -179,7 +179,7 @@ export function TriageInboxView({ onNavigate }: Props) {
       <div className="wa-triage-grid">
         <section className="gc2-card wa-queue-panel" aria-label="Unlocated item queue">
           <div className="wa-list-meta gc2-mono">
-            Queue ({visible.length} rows) · Keys: j/k move · b assign · u unverified · d damaged · x dup · s skip · z undo
+            Queue ({visible.length} rows) | Keys: j/k move | b assign | u unverified | d damaged | x dup | s skip | z undo
           </div>
           <div role="list" className="wa-queue-list">
             {visible.slice(Math.max(0, clampedCursor - 3), Math.max(0, clampedCursor - 3) + 18).map((item) => {
@@ -217,9 +217,9 @@ export function TriageInboxView({ onNavigate }: Props) {
               </div>
               <h2 className="wa-item-title">{current.nomenclature}</h2>
               <dl className="wa-kv">
-                <div><dt>Part Number</dt><dd className="gc2-mono">{current.partNumber ?? "—"}</dd></div>
-                <div><dt>NSN</dt><dd className="gc2-mono">{current.nsn ?? "—"}</dd></div>
-                <div><dt>System / Kit</dt><dd>{current.systemLabel ?? "—"}</dd></div>
+                <div><dt>Part Number</dt><dd className="gc2-mono">{current.partNumber ?? "-"}</dd></div>
+                <div><dt>NSN</dt><dd className="gc2-mono">{current.nsn ?? "-"}</dd></div>
+                <div><dt>System / Kit</dt><dd>{current.systemLabel ?? "-"}</dd></div>
               </dl>
 
               <div className="wa-suggest-box">
@@ -233,7 +233,7 @@ export function TriageInboxView({ onNavigate }: Props) {
                         className="gc2-btn wa-touch"
                         onClick={() => void act("assigned", locId)}
                       >
-                        Assign {locId} · {inbox.locationNames[locId] ?? locId}
+                        Assign {locId} | {inbox.locationNames[locId] ?? locId}
                       </button>
                     ))
                   ) : (

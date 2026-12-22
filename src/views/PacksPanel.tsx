@@ -49,7 +49,7 @@ export function PacksPanel({ operator, onOperator }: Props) {
         <input
           value={operator}
           onChange={(e) => onOperator(e.target.value)}
-          placeholder="Operator name"
+          placeholder="Operator / EDIPI"
           className="pp-operator-input"
         />
       </label>
@@ -64,7 +64,7 @@ export function PacksPanel({ operator, onOperator }: Props) {
       <div className="pp-meta-bar" data-testid="pack-summary-line">
         {packs.manifest && (
           <span className="pp-pack-meta-inline">
-            {packs.population} · {packs.manifest.counts.items.toLocaleString()} items{" "}
+            {packs.population} | {packs.manifest.counts.items.toLocaleString()} items{" "}
             <HelpPopover label="Storage durability help" testId="help-storage">
               Browser storage is a cache, not the record. Export records and asset-delta packs to save changes.
             </HelpPopover>
@@ -120,7 +120,7 @@ export function PacksPanel({ operator, onOperator }: Props) {
             </div>
           )}
           {packs.sentinel?.dirty && (
-            <div role="listitem" className="warn">Unsaved changes — export pack to keep changes.</div>
+            <div role="listitem" className="warn">Unsaved changes - export pack to keep changes.</div>
           )}
         </div>
       </details>
@@ -133,7 +133,7 @@ export function PacksPanel({ operator, onOperator }: Props) {
       {packs.missing.length > 0 && (
         <details className="pp-tech-details">
           <summary className="pp-tech-summary">
-            {packs.missing.length} asset payload{packs.missing.length === 1 ? "" : "s"} needed — import asset pack or delta
+            {packs.missing.length} asset payload{packs.missing.length === 1 ? "" : "s"} needed - import asset pack or delta
           </summary>
           <div role="list" className="compact">
             {packs.missing.slice(0, 8).map((a) => (

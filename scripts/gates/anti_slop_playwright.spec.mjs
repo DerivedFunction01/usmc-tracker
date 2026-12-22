@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* anti_slop_playwright.spec.mjs — Computed-style DOM Anti-Slop Gate for EAF Tracker (checkpoint-016+). */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -192,7 +192,7 @@ export async function runAntiSlopDomAudit(page, contract, label = "default") {
       // 9. Raw enum, snake_case, and internal jargon in visible operator DOM
       const foundEnums = badEnums.filter((tok) => new RegExp(`\\b${tok}\\b`).test(bodyText));
       const foundSnakes = badSnakes.filter((tok) => bodyText.includes(tok));
-      const foundJargon = badJargon.filter((tok) => new RegExp(tok, "i").test(bodyText));
+      const foundJargon = badJargon.filter((tok) => bodyText.toLowerCase().includes(tok.toLowerCase()));
 
       // 10. Design token presence on :root
       const rootStyle = getComputedStyle(document.documentElement);
@@ -358,7 +358,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const jsonIdx = args.indexOf("--json");
   const jsonOut = jsonIdx >= 0 ? args[jsonIdx + 1] : null;
   const chrIdx = args.indexOf("--chromium");
-  const executablePath = chrIdx >= 0 ? args[chrIdx + 1] : undefined;
+  const executablePath = chrIdx >= 0 ? args[chrIdx + 1] : ["/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome"].find((p) => existsSync(p));
 
   if (!target) {
     console.error("Usage: node anti_slop_playwright.spec.mjs <url-or-html-path> [--chromium /usr/bin/chromium] [--json out.json]");
@@ -369,13 +369,13 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   try {
     ({ chromium } = await import("playwright"));
   } catch {
-    console.error("Playwright npm package not found. Install via `npm i -D playwright` or run via pytest/python playwright.");
+    console.error("Playwright npm package not found. Run `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install -D playwright@1.52.0`.");
     process.exit(2);
   }
 
   const contract = loadContract();
   const url = /^https?:|^file:/.test(target) ? target : pathToFileURL(resolve(target)).href;
-  const browser = await chromium.launch({ executablePath, headless: true });
+  const browser = await chromium.launch({ executablePath, headless: true, args: ["--no-sandbox", "--allow-file-access-from-files", "--disable-dev-shm-usage"] });
   const results = [];
   try {
     for (const vp of [

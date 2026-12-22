@@ -1,4 +1,4 @@
-/** IO-S03 — Excel-Grid Keyboard Entry & Paste Column (G-C4 v2.1).
+/** IO-S03 - Excel-Grid Keyboard Entry & Paste Column (G-C4 v2.1).
  * Rapid Tab/Enter/Up/Down navigation, Ctrl/Cmd+V vertical column paste with row-count validation,
  * +1 tally shortcut, and explicit SKIP vs 0 MISSING state. */
 import { useRef, useState } from "react";
@@ -67,7 +67,7 @@ export function ExcelCountGrid({
     <div className="io-card" data-testid="io-excel-grid-panel">
       <div className="io-head">
         <div>
-          <h3><Grid3x3 size={15} aria-hidden="true" /> Count Grid <HelpPopover label="Count Grid keyboard help" testId="help-count-grid"><Kbd>Tab</Kbd> <Kbd>Enter</Kbd> <Kbd>↑↓</Kbd> move &middot; <Kbd>+</Kbd> tally +1 &middot; <Kbd>Space</Kbd> toggles SKIP vs 0 MISSING &middot; paste column with <Kbd>Ctrl/Cmd+V</Kbd>.</HelpPopover></h3>
+          <h3><Grid3x3 size={15} aria-hidden="true" /> Count Grid <HelpPopover label="Count Grid keyboard help" testId="help-count-grid"><Kbd>Tab</Kbd> <Kbd>Enter</Kbd> <Kbd>↑↓</Kbd> move | <Kbd>+</Kbd> tally +1 | <Kbd>Space</Kbd> toggles SKIP vs 0 MISSING | paste column with <Kbd>Ctrl/Cmd+V</Kbd>.</HelpPopover></h3>
           <div className="io-sub">
             Keys: <Kbd>Tab</Kbd> <Kbd>↑↓</Kbd> <Kbd>+</Kbd> <Kbd>Space</Kbd>
           </div>
@@ -193,7 +193,7 @@ export function ExcelCountGrid({
                       {entry.state === "skip" ? "SKIP" : entry.state === "zero" ? "0 MISSING" : "COUNTED"}
                     </span>
                   </td>
-                  <td className="io-mono">{blindMode || varVal === null ? "—" : varVal > 0 ? `+${varVal}` : varVal}</td>
+                  <td className="io-mono">{blindMode || varVal === null ? "-" : varVal > 0 ? `+${varVal}` : varVal}</td>
                   <td>
                     <input
                       ref={(el) => { noteRefs.current[idx] = el; }}

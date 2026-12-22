@@ -1,5 +1,5 @@
-/** G-C4 v3.8.0 (checkpoint-016) Unified Multi-Mode Ops Workspace Shell.
- * Strictly zero SQL — all data flows through src/core/ports/. */
+/** G-C4 v3.9.0 (checkpoint-017) Unified Multi-Mode Ops Workspace Shell.
+ * Strictly zero SQL - all data flows through src/core/ports/. */
 import { Component, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from "react";
 import { Kbd } from "./HelpPopover";
 import {
@@ -264,8 +264,29 @@ export function UnifiedApp() {
       setOpsTab(readPersistedOpsTab());
       setDrillOptions(readPersistedDrillOptions());
     };
+    const onHash = () => {
+      const h = window.location.hash || "";
+      if (h === "#/home" || h === "#home" || h === "") {
+        const sp = new URLSearchParams(window.location.search);
+        if (sp.has("opsTab")) {
+          sp.delete("opsTab");
+          setOpsTab("bi");
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.delete("opsTab");
+            window.history.replaceState({ ...(window.history.state || {}), opsTab: "bi" }, "", url.toString());
+          } catch {
+            // file:// fallback
+          }
+        }
+      }
+    };
     window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
+    window.addEventListener("hashchange", onHash);
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      window.removeEventListener("hashchange", onHash);
+    };
   }, []);
 
   useEffect(() => {
@@ -396,16 +417,30 @@ export function UnifiedApp() {
           <div className="bi-controls">
             <span className="cad-strip-item cad-pop-flat" data-testid="pack-status-pill">
               {packs.ready
-                ? `${packs.population} · ${packs.itemCount.toLocaleString()} items`
+                ? `${packs.population} | ${packs.itemCount.toLocaleString()} items`
                 : "No pack loaded"}
             </span>
+            <div className="bi-polarity-group gc4-header-polarity" role="group" aria-label="Theme polarity">
+              {(["light", "dark", "nvg"] as ThemePolarity[]).map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  data-header-polarity={p}
+                  className={polarity === p ? "bi-polarity-btn active" : "bi-polarity-btn"}
+                  onClick={() => setPolarity(p)}
+                  aria-pressed={polarity === p}
+                >
+                  {p === "light" ? "DAY" : p === "dark" ? "DUSK" : "NVG"}
+                </button>
+              ))}
+            </div>
             <button
               type="button"
               className="gc4-util-btn"
               onClick={() => setPaletteOpen(true)}
               aria-label="Open command palette"
             >
-              ⌘K / Search
+              <span className="gc4-search-lbl-full">⌘K / Search</span><span className="gc4-search-lbl-compact">Search</span>
             </button>
             <button
               ref={packsBtnRef}
@@ -457,11 +492,13 @@ export function UnifiedApp() {
       </header>
 
       {showPacks && (
+        <>
+        <div className="bi-drawer-scrim wa-no-print" aria-hidden="true" onClick={() => setPacksOpen(false)} />
         <div ref={packsDrawerRef} className="bi-drawer wa-no-print" role="dialog" aria-label="Packs and workspace settings">
           <PacksPanel operator={operator} onOperator={setOperator} />
           <div className="gc4-drawer-settings" data-testid="drawer-settings">
-            <span data-testid="app-version">G-C4 v3.8.0 (checkpoint-016)</span>
-            <div className="bi-polarity-group" role="group" aria-label="Color polarity">
+            <span data-testid="app-version">G-C4 v3.9.0 (checkpoint-017)</span>
+            <div className="bi-polarity-group gc4-drawer-polarity" role="group" aria-label="Color polarity">
               {(["light", "dark", "nvg"] as ThemePolarity[]).map((p) => (
                 <button
                   key={p}
@@ -488,6 +525,7 @@ export function UnifiedApp() {
             </button>
           </div>
         </div>
+        </>
       )}
 
       <main className="bi-main">
@@ -567,7 +605,7 @@ export function UnifiedApp() {
                   setMmpTasks((prev) =>
                     prev.map((t) =>
                       t.task_uid === uid
-                        ? { ...t, status: nextStatus, notes: signOffInitials ? `${t.notes ? t.notes + " · " : ""}Verified ${signOffInitials}` : t.notes }
+                        ? { ...t, status: nextStatus, notes: signOffInitials ? `${t.notes ? t.notes + " | " : ""}Verified ${signOffInitials}` : t.notes }
                         : t,
                     ),
                   );

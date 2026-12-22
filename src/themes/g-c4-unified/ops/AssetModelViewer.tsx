@@ -1,9 +1,11 @@
-/** Zero-CDN Interactive 3D/2D Mesh & Orthographic SVG Viewer (G-C4 v2.1).
- * Branch A Precision CAD: 64x64 hairline ViewCube + Lock Orbit, reversible Isolate (I / Esc),
- * bidirectional hover-to-highlight BOM <-> 3D geometry sync, and non-destructive Shift+X slice. */
+/** Zero-CDN Interactive 3D/2D Mesh & Orthographic SVG Viewer (G-C4 v3.9.0 / checkpoint-017).
+ * Embedded pack meshes (29 EAF / 7 Motor T) render on first load with wheel zoom, drag orbit,
+ * Shift-drag / 2-finger pan, pinch zoom, simplified chrome, and landscape-first fullscreen mode. */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Box, Eye, Focus, Layers, RotateCcw, Compass, ScanEye, Scissors } from "lucide-react";
-const EMPTY_EMBEDDED_PACK: EmbeddedMeshPack = { version: "2.1", model_count: 0, par12_obj_count: 0, models: {} } as unknown as EmbeddedMeshPack;
+import { createPortal } from "react-dom";
+import { Box, Eye, Focus, Layers, Maximize2, Minimize2, Minus, Plus, RotateCcw, Compass, ScanEye, Scissors, SlidersHorizontal } from "lucide-react";
+import eafMeshesRaw from "virtual:embedded-meshes-eaf";
+import mtMeshesRaw from "virtual:embedded-meshes-mt";
 import { CadOutliner } from "./CadOutliner";
 import { ViewCube } from "./ViewCube";
 import { HelpPopover, Kbd } from "../HelpPopover";
@@ -17,9 +19,12 @@ import {
 
 export type { EmbeddedMesh };
 
-const MESH_PACK = EMPTY_EMBEDDED_PACK;
-export const EMBEDDED_MODEL_LIST: EmbeddedMesh[] = Object.values(MESH_PACK.models);
-export const EMBEDDED_MODEL_COUNT: number = MESH_PACK.model_count;
+const EAF_MESH_PACK = eafMeshesRaw as unknown as EmbeddedMeshPack;
+const MT_MESH_PACK = mtMeshesRaw as unknown as EmbeddedMeshPack;
+
+export const EMBEDDED_MODEL_LIST: EmbeddedMesh[] = Object.values(EAF_MESH_PACK.models);
+export const EMBEDDED_MODEL_COUNT: number = EAF_MESH_PACK.model_count;
+export const MT_EMBEDDED_MODEL_COUNT: number = MT_MESH_PACK.model_count;
 
 export interface AssetModelViewerProps {
   selectedModelId: string;
@@ -28,13 +33,53 @@ export interface AssetModelViewerProps {
   onClearRequestedPart?: () => void;
   onQ5FamiliesLoaded?: (families: Q5FamilyRecord[]) => void;
   polarity?: "light" | "dark" | "nvg";
+  population?: string;
+}
+
+function normalizeZUpToYUp(m: EmbeddedMesh): EmbeddedMesh {
+  const srcV = m.v || [];
+  const nv = new Array<number>(srcV.length);
+  let minX = Infinity, minY = Infinity, minZ = Infinity;
+  let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+  for (let i = 0; i + 2 < srcV.length; i += 3) {
+    const nx = srcV[i];
+    const ny = srcV[i + 2];
+    const nz = -srcV[i + 1];
+    nv[i] = nx;
+    nv[i + 1] = ny;
+    nv[i + 2] = nz;
+    if (nx < minX) minX = nx; if (nx > maxX) maxX = nx;
+    if (ny < minY) minY = ny; if (ny > maxY) maxY = ny;
+    if (nz < minZ) minZ = nz; if (nz > maxZ) maxZ = nz;
+  }
+  if (!Number.isFinite(minX)) return m;
+  const cx = (minX + maxX) / 2;
+  const cy = (minY + maxY) / 2;
+  const cz = (minZ + maxZ) / 2;
+  const span = Math.max(0.1, maxX - minX, maxY - minY, maxZ - minZ);
+  return {
+    ...m,
+    v: nv,
+    bbox: [minX, minY, minZ, maxX, maxY, maxZ],
+    center: [cx, cy, cz],
+    span,
+  };
 }
 
 export function AssetModelViewer({
-  selectedModelId, onSelectModel, requestedPartName, onClearRequestedPart, onQ5FamiliesLoaded, polarity,
+  selectedModelId, onSelectModel, requestedPartName, onClearRequestedPart, onQ5FamiliesLoaded, polarity, population = "eaf",
 }: AssetModelViewerProps) {
+  const isMtPack = population.toLowerCase().includes("motor") || population.toLowerCase() === "mt";
+  const activeMeshPack: EmbeddedMeshPack = isMtPack ? MT_MESH_PACK : EAF_MESH_PACK;
+
   const [hydratedModels, setHydratedModels] = useState<Record<string, EmbeddedMesh>>({});
-  const allModelsMap = useMemo(() => ({ ...MESH_PACK.models, ...hydratedModels }), [hydratedModels]);
+  const allModelsMap = useMemo(() => {
+    const base: Record<string, EmbeddedMesh> = {};
+    for (const [k, v] of Object.entries(activeMeshPack.models)) {
+      base[k] = isMtPack ? normalizeZUpToYUp(v) : v;
+    }
+    return { ...base, ...hydratedModels };
+  }, [activeMeshPack, hydratedModels, isMtPack]);
   const allModelList = useMemo(() => Object.values(allModelsMap), [allModelsMap]);
   const mesh: EmbeddedMesh = allModelsMap[selectedModelId] || allModelList[0] || {
     id: "PRIMARY", label: "No Model Loaded", queue: "", basis: "nominal",
@@ -43,7 +88,10 @@ export function AssetModelViewer({
   };
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const draggingRef = useRef<{ active: boolean; x: number; y: number }>({ active: false, x: 0, y: 0 });
+  const expandBtnRef = useRef<HTMLButtonElement | null>(null);
+  const draggingRef = useRef<{ active: boolean; pan: boolean; x: number; y: number }>({ active: false, pan: false, x: 0, y: 0 });
+  const pointersRef = useRef<Map<number, { x: number; y: number }>>(new Map());
+  const pinchDistRef = useRef<number | null>(null);
   const groupCentroidsRef = useRef<Array<{ gid: number; sx: number; sy: number }>>([]);
   const focusAnimRef = useRef<number>(0);
 
@@ -52,6 +100,7 @@ export function AssetModelViewer({
   const [yaw, setYaw] = useState(PRESET_ANGLES.iso.yaw);
   const [pitch, setPitch] = useState(PRESET_ANGLES.iso.pitch);
   const [zoom, setZoom] = useState(1.0);
+  const [pan, setPan] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [explodePct, setExplodePct] = useState(0);
   const [wireframe, setWireframe] = useState(false);
   const [xray, setXray] = useState(false);
@@ -60,15 +109,28 @@ export function AssetModelViewer({
   const [sliceAxis, setSliceAxis] = useState<"y" | "z">("y");
   const [isolated, setIsolated] = useState(false);
   const [lockOrbit, setLockOrbit] = useState(false);
-  const [showHud, setShowHud] = useState(true);
+  const [showHud, setShowHud] = useState(false);
   const [showParts, setShowParts] = useState(false);
+  const [showTools, setShowTools] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
+  const [hintDismissed, setHintDismissed] = useState(false);
   const [activeGroupIdx, setActiveGroupIdx] = useState<number | null>(null);
   const [hoveredGroupIdx, setHoveredGroupIdx] = useState<number | null>(null);
   const [hiddenGroups, setHiddenGroups] = useState<Record<number, boolean>>({});
   const [m31Config, setM31Config] = useState<"MOBILE" | "STATIONARY">("MOBILE");
   const [domTheme, setDomTheme] = useState<string>(() => readDomTheme(polarity));
-  const [packStatus, setPackStatus] = useState<string>(EMBEDDED_MODEL_COUNT > 0 ? `embedded (${EMBEDDED_MODEL_COUNT} OBJs)` : "No models embedded");
+  const [canvasSize, setCanvasSize] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
+  const [packStatus, setPackStatus] = useState<string>(
+    `${activeMeshPack.model_count} embedded (${isMtPack ? "Motor T" : "EAF"})`,
+  );
   const packInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    setHydratedModels({});
+    setPackStatus(`${activeMeshPack.model_count} embedded (${isMtPack ? "Motor T" : "EAF"})`);
+    setPan({ x: 0, y: 0 });
+    setZoom(1.0);
+  }, [isMtPack, activeMeshPack.model_count]);
 
   const handleLoadSpatialZip = async (file: File | null) => {
     if (!file) return;
@@ -114,71 +176,145 @@ export function AssetModelViewer({
   }, []);
 
   useEffect(() => () => { if (focusAnimRef.current) cancelAnimationFrame(focusAnimRef.current); }, []);
+
   useEffect(() => {
-    setActiveGroupIdx(null); setHoveredGroupIdx(null); setIsolated(false); setHiddenGroups({}); setExplodePct(0);
-    animateFocusTo({ cx: mesh.center[0], cy: mesh.center[1], cz: mesh.center[2], span: mesh.span });
-  }, [mesh.id, mesh.center, mesh.span, animateFocusTo]);
+    setDomTheme(readDomTheme(polarity));
+    if (polarity) return;
+    if (typeof MutationObserver === "undefined") return;
+    const obs = new MutationObserver(() => setDomTheme(readDomTheme()));
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-polarity", "class"] });
+    return () => obs.disconnect();
+  }, [polarity]);
+
+  useEffect(() => {
+    setActiveGroupIdx(null); setHoveredGroupIdx(null); setHiddenGroups({}); setIsolated(false);
+    setPan({ x: 0, y: 0 });
+    setCamFocus({ cx: mesh.center[0], cy: mesh.center[1], cz: mesh.center[2], span: mesh.span });
+  }, [mesh.id]);
 
   useEffect(() => {
     if (!requestedPartName) return;
     const idx = mesh.groups.findIndex((g) => g.toLowerCase() === requestedPartName.toLowerCase());
-    if (idx >= 0) { setViewMode("3d"); setShowParts(true); setActiveGroupIdx(idx); onClearRequestedPart?.(); }
-  }, [requestedPartName, mesh.groups, onClearRequestedPart]);
+    if (idx >= 0) {
+      setActiveGroupIdx(idx); setShowParts(true);
+      const gb = computeGroupBounds(mesh, idx);
+      if (gb) animateFocusTo({ cx: gb.center[0], cy: gb.center[1], cz: gb.center[2], span: gb.span });
+    }
+    onClearRequestedPart?.();
+  }, [requestedPartName, mesh, onClearRequestedPart, animateFocusTo]);
 
-  useEffect(() => {
-    if (activeGroupIdx === null) { animateFocusTo({ cx: mesh.center[0], cy: mesh.center[1], cz: mesh.center[2], span: mesh.span }); return; }
-    const b = computeGroupBounds(mesh, activeGroupIdx);
-    animateFocusTo({ cx: b.center[0], cy: b.center[1], cz: b.center[2], span: b.span * 1.15 });
-  }, [activeGroupIdx, mesh, animateFocusTo]);
+  const applyPreset = useCallback((p: Preset) => {
+    setPreset(p); setYaw(PRESET_ANGLES[p].yaw); setPitch(PRESET_ANGLES[p].pitch);
+  }, []);
 
-  const applyPreset = useCallback((p: Preset) => { setPreset(p); setYaw(PRESET_ANGLES[p].yaw); setPitch(PRESET_ANGLES[p].pitch); }, []);
   const frameSelected = useCallback(() => {
+    setPan({ x: 0, y: 0 });
+    if (activeGroupIdx !== null) {
+      const gb = computeGroupBounds(mesh, activeGroupIdx);
+      if (gb) { animateFocusTo({ cx: gb.center[0], cy: gb.center[1], cz: gb.center[2], span: gb.span }); return; }
+    }
     setZoom(1.0);
-    if (activeGroupIdx === null) animateFocusTo({ cx: mesh.center[0], cy: mesh.center[1], cz: mesh.center[2], span: mesh.span });
-    else { const b = computeGroupBounds(mesh, activeGroupIdx); animateFocusTo({ cx: b.center[0], cy: b.center[1], cz: b.center[2], span: b.span * 1.15 }); }
-  }, [activeGroupIdx, mesh, animateFocusTo]);
-
-  const resetAll = useCallback(() => {
-    setActiveGroupIdx(null); setHoveredGroupIdx(null); setIsolated(false); setSliceOn(false); setExplodePct(0);
-    applyPreset("iso"); setZoom(1.0);
     animateFocusTo({ cx: mesh.center[0], cy: mesh.center[1], cz: mesh.center[2], span: mesh.span });
-  }, [applyPreset, mesh, animateFocusTo]);
+  }, [activeGroupIdx, mesh, animateFocusTo]);
 
   const toggleIsolate = useCallback(() => {
     setIsolated((prev) => {
       if (prev) return false;
-      if (activeGroupIdx === null && hoveredGroupIdx !== null) setActiveGroupIdx(hoveredGroupIdx);
-      else if (activeGroupIdx === null && mesh.groups.length > 0) setActiveGroupIdx(0);
+      if (activeGroupIdx === null && mesh.group_count > 0) setActiveGroupIdx(0);
       return true;
     });
-  }, [activeGroupIdx, hoveredGroupIdx, mesh.groups.length]);
+  }, [activeGroupIdx, mesh.group_count]);
 
-  useEffect(() => {
-    setDomTheme(readDomTheme(polarity));
-    if (typeof document === "undefined" || typeof MutationObserver === "undefined") return;
-    const mo = new MutationObserver(() => setDomTheme(readDomTheme()));
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    return () => mo.disconnect();
-  }, [polarity]);
+  const resetAll = useCallback(() => {
+    setPreset("iso"); setYaw(PRESET_ANGLES.iso.yaw); setPitch(PRESET_ANGLES.iso.pitch);
+    setZoom(1.0); setPan({ x: 0, y: 0 }); setExplodePct(0); setSliceOn(false); setXray(false);
+    setWireframe(false); setIsolated(false); setActiveGroupIdx(null); setHiddenGroups({});
+    animateFocusTo({ cx: mesh.center[0], cy: mesh.center[1], cz: mesh.center[2], span: mesh.span });
+  }, [mesh, animateFocusTo]);
 
+  const openFullscreen = useCallback(() => {
+    setFullscreen(true);
+    setHintDismissed(false);
+    try {
+      const orient = screen.orientation as unknown as { lock?: (mode: string) => Promise<void> } | undefined;
+      if (orient && typeof orient.lock === "function" && window.innerWidth < window.innerHeight) {
+        orient.lock("landscape").catch(() => {});
+      }
+    } catch {
+      // Orientation lock is optional and only attempted inside user gesture
+    }
+  }, []);
+
+  const closeFullscreen = useCallback(() => {
+    setFullscreen(false);
+    try {
+      const orient = screen.orientation as unknown as { unlock?: () => void } | undefined;
+      if (orient && typeof orient.unlock === "function") orient.unlock();
+    } catch {
+      // Ignore unlock failure
+    }
+    requestAnimationFrame(() => expandBtnRef.current?.focus({ preventScroll: true }));
+  }, []);
+
+  // Keep canvas backing store matched to displayed CSS box on resize (prevents stretched wheels)
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-      const t = e.target as HTMLElement | null;
-      if (t && (["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName) || t.isContentEditable)) return;
-      const k = e.key.toLowerCase();
-      if (k === "1" || k === "2" || k === "3" || k === "4" || k === "5") applyPreset(PRESET_ORDER[parseInt(k, 10) - 1]);
-      else if (k === "f") frameSelected();
-      else if (k === "x" && e.shiftKey) { e.preventDefault(); setSliceOn((prev) => !prev); }
-      else if (k === "x") setXray((prev) => !prev);
-      else if (k === "i") { e.preventDefault(); toggleIsolate(); }
-      else if (k === "h") setShowHud((prev) => !prev);
-      else if (k === "escape" && (isolated || activeGroupIdx !== null || sliceOn)) { setIsolated(false); setActiveGroupIdx(null); setSliceOn(false); }
+    const canvas = canvasRef.current;
+    if (!canvas || viewMode !== "3d") return;
+    const syncSize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const nw = Math.round(rect.width);
+      const nh = Math.round(rect.height);
+      if (nw > 0 && nh > 0) {
+        setCanvasSize((prev) => (prev.w === nw && prev.h === nh ? prev : { w: nw, h: nh }));
+      }
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [applyPreset, frameSelected, toggleIsolate, activeGroupIdx, isolated, sliceOn]);
+    syncSize();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(syncSize) : null;
+    if (ro) ro.observe(canvas);
+    window.addEventListener("resize", syncSize);
+    return () => {
+      if (ro) ro.disconnect();
+      window.removeEventListener("resize", syncSize);
+    };
+  }, [viewMode, fullscreen, mesh.id]);
+
+  // Non-passive wheel zoom on canvas
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || viewMode !== "3d") return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.1 : 0.9;
+      setZoom((prev) => Math.max(0.4, Math.min(4.0, Number((prev * factor).toFixed(2)))));
+    };
+    canvas.addEventListener("wheel", onWheel, { passive: false });
+    return () => canvas.removeEventListener("wheel", onWheel);
+  }, [viewMode, fullscreen]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "Escape") {
+        if (fullscreen) { closeFullscreen(); return; }
+        if (isolated || activeGroupIdx !== null) { setIsolated(false); setActiveGroupIdx(null); frameSelected(); }
+        return;
+      }
+      if (viewMode !== "3d") return;
+      if (e.key === "1") applyPreset("iso");
+      else if (e.key === "2") applyPreset("front");
+      else if (e.key === "3") applyPreset("side");
+      else if (e.key === "4") applyPreset("rear");
+      else if (e.key === "5") applyPreset("top");
+      else if (e.key === "i" || e.key === "I") toggleIsolate();
+      else if (e.key === "x" && !e.shiftKey) setXray((p) => !p);
+      else if (e.key === "X" && e.shiftKey) setSliceOn((p) => !p);
+      else if (e.key === "f" || e.key === "F") frameSelected();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [viewMode, fullscreen, closeFullscreen, isolated, activeGroupIdx, applyPreset, toggleIsolate, frameSelected]);
 
   useEffect(() => {
     if (viewMode !== "3d") return;
@@ -187,58 +323,45 @@ export function AssetModelViewer({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const dpr = typeof window !== "undefined" ? Math.min(2, window.devicePixelRatio || 1) : 1;
-    const rect = canvas.getBoundingClientRect();
-    const w = Math.max(240, Math.round(rect.width || 760));
-    const h = Math.max(220, Math.round(rect.height || 320));
-    const targetW = Math.round(w * dpr);
-    const targetH = Math.round(h * dpr);
-    if (canvas.width !== targetW || canvas.height !== targetH) {
-      canvas.width = targetW;
-      canvas.height = targetH;
-    }
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const pal = getThemePalette(domTheme);
+    const rect = canvas.getBoundingClientRect();
+    const targetW = Math.max(1, Math.round(rect.width || canvasSize.w || canvas.width));
+    const targetH = Math.max(1, Math.round(rect.height || canvasSize.h || canvas.height));
+    if (canvas.width !== targetW || canvas.height !== targetH) { canvas.width = targetW; canvas.height = targetH; }
+    const W = canvas.width, H = canvas.height;
     ctx.fillStyle = pal.bg;
-    ctx.fillRect(0, 0, w, h);
+    ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = pal.grid;
     ctx.lineWidth = 1;
-    for (let x = 40; x < w; x += 40) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-    for (let y = 40; y < h; y += 40) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+    for (let x = 24; x < W; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 24; y < H; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const portraitPad = W <= 440 ? 0.84 : 1.0;
+    const scale = ((Math.min(W, H) * (isMtPack ? 0.84 : 0.70) * portraitPad) / Math.max(0.1, camFocus.span)) * zoom;
+    const cxScreen = W * (W <= 440 ? 0.46 : 0.5) + pan.x, cyScreen = H * (W <= 440 ? 0.55 : 0.50) + pan.y;
     const { v, f, groups, bbox } = mesh;
-    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-    const explodeScale = explodePct / 100;
-    const effSpan = camFocus.span * (1 + explodeScale * 0.45);
-    const scale = (Math.min(w, h) * 0.72 * zoom) / Math.max(effSpan, 0.01);
-    const cxScreen = w * 0.5, cyScreen = h * 0.53;
-    const sliceThresh = sliceAxis === "y"
-      ? bbox[1] + (bbox[4] - bbox[1]) * (slicePct / 100)
-      : bbox[2] + (bbox[5] - bbox[2]) * (slicePct / 100);
+    const explodeScale = (explodePct / 100) * mesh.span * 0.55;
+    const axisMin = sliceAxis === "y" ? bbox[1] : bbox[2];
+    const axisMax = sliceAxis === "y" ? bbox[4] : bbox[5];
+    const sliceThresh = axisMin + (axisMax - axisMin) * (slicePct / 100);
     const focusGid = hoveredGroupIdx !== null ? hoveredGroupIdx : activeGroupIdx;
+
     const drawList: Array<{ z: number; gid: number; pts: Array<[number, number]>; shade: number; clipped: boolean }> = [];
     const gAcc = new Map<number, { sx: number; sy: number; n: number }>();
 
-    for (let i = 0; i < f.length; i++) {
-      const face = f[i], gid = face[0];
-      if (hiddenGroups[gid]) continue;
-      if (isMobileHiddenGroup(groups[gid] || "", m31Config)) continue;
-      const ev = explodeVecs[gid] || [0, 0, 0];
-      const ex = ev[0] * explodeScale, ey = ev[1] * explodeScale, ez = ev[2] * explodeScale;
+    const pushProjectedFace = (gid: number, wpts: Array<[number, number, number]>, clipped: boolean) => {
       const pts: Array<[number, number]> = [], pzArr: number[] = [];
-      let zsum = 0, coordSum = 0;
-      for (let k = 1; k < face.length; k++) {
-        const vi = face[k] * 3;
-        const wx = v[vi] + ex, wy = v[vi + 1] + ey, wz = v[vi + 2] + ez;
-        coordSum += sliceAxis === "y" ? wy : wz;
-        const dx = wx - camFocus.cx, dy = wy - camFocus.cy, dz = wz - camFocus.cz;
+      let zsum = 0;
+      for (let k = 0; k < wpts.length; k++) {
+        const dx = wpts[k][0] - camFocus.cx, dy = wpts[k][1] - camFocus.cy, dz = wpts[k][2] - camFocus.cz;
         const rx = dx * cy - dz * sy, rz0 = dx * sy + dz * cy;
         const ry = dy * cp - rz0 * sp, rz = dy * sp + rz0 * cp;
         pts.push([cxScreen + rx * scale, cyScreen - ry * scale]);
         pzArr.push(rz); zsum += rz;
       }
-      if (pts.length < 3) continue;
-      const clipped = sliceOn && (coordSum / pts.length) > sliceThresh;
+      if (pts.length < 3) return;
       const acc = gAcc.get(gid) || { sx: 0, sy: 0, n: 0 };
       acc.sx += pts[0][0]; acc.sy += pts[0][1]; acc.n += 1;
       gAcc.set(gid, acc);
@@ -248,6 +371,50 @@ export function AssetModelViewer({
       const len = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
       const shade = 0.58 + 0.52 * Math.abs((nx * 0.35 + ny * -0.55 + nz * 0.75) / len);
       drawList.push({ z: zsum / pts.length, gid, pts, shade, clipped });
+    };
+
+    const subdivThresh = Math.max(0.45, mesh.span * 0.14);
+    for (let i = 0; i < f.length; i++) {
+      const face = f[i], gid = face[0];
+      if (hiddenGroups[gid]) continue;
+      if (isMobileHiddenGroup(groups[gid] || "", m31Config)) continue;
+      const ev = explodeVecs[gid] || [0, 0, 0];
+      const ex = ev[0] * explodeScale, ey = ev[1] * explodeScale, ez = ev[2] * explodeScale;
+      const wpts: Array<[number, number, number]> = [];
+      let coordSum = 0;
+      for (let k = 1; k < face.length; k++) {
+        const vi = face[k] * 3;
+        const wx = v[vi] + ex, wy = v[vi + 1] + ey, wz = v[vi + 2] + ez;
+        wpts.push([wx, wy, wz]);
+        coordSum += sliceAxis === "y" ? wy : wz;
+      }
+      if (wpts.length < 3) continue;
+      const clipped = sliceOn && (coordSum / wpts.length) > sliceThresh;
+      if (isMtPack && wpts.length === 4) {
+        const d01 = Math.hypot(wpts[1][0] - wpts[0][0], wpts[1][1] - wpts[0][1], wpts[1][2] - wpts[0][2]);
+        const d12 = Math.hypot(wpts[2][0] - wpts[1][0], wpts[2][1] - wpts[1][1], wpts[2][2] - wpts[1][2]);
+        if (d01 > subdivThresh || d12 > subdivThresh) {
+          const nu = Math.max(1, Math.min(4, Math.ceil(d01 / subdivThresh)));
+          const nv = Math.max(1, Math.min(4, Math.ceil(d12 / subdivThresh)));
+          const bilerp = (u: number, t: number): [number, number, number] => [
+            (1 - u) * (1 - t) * wpts[0][0] + u * (1 - t) * wpts[1][0] + u * t * wpts[2][0] + (1 - u) * t * wpts[3][0],
+            (1 - u) * (1 - t) * wpts[0][1] + u * (1 - t) * wpts[1][1] + u * t * wpts[2][1] + (1 - u) * t * wpts[3][1],
+            (1 - u) * (1 - t) * wpts[0][2] + u * (1 - t) * wpts[1][2] + u * t * wpts[2][2] + (1 - u) * t * wpts[3][2],
+          ];
+          for (let iu = 0; iu < nu; iu++) {
+            for (let iv = 0; iv < nv; iv++) {
+              pushProjectedFace(gid, [
+                bilerp(iu / nu, iv / nv),
+                bilerp((iu + 1) / nu, iv / nv),
+                bilerp((iu + 1) / nu, (iv + 1) / nv),
+                bilerp(iu / nu, (iv + 1) / nv),
+              ], clipped);
+            }
+          }
+          continue;
+        }
+      }
+      pushProjectedFace(gid, wpts, clipped);
     }
     groupCentroidsRef.current = Array.from(gAcc.entries()).map(([gid, a]) => ({ gid, sx: a.sx / a.n, sy: a.sy / a.n }));
     drawList.sort((a, b) => a.z - b.z);
@@ -282,17 +449,15 @@ export function AssetModelViewer({
       }
     }
     ctx.globalAlpha = 1;
-
-    // HUD text rendered as crisp HTML overlay inside .amv-stage (0 horizontal stretch)
-  }, [mesh, viewMode, yaw, pitch, zoom, explodePct, explodeVecs, wireframe, xray, sliceOn, slicePct, sliceAxis, isolated, showHud, activeGroupIdx, hoveredGroupIdx, hiddenGroups, camFocus, m31Config, domTheme]);
+  }, [mesh, viewMode, yaw, pitch, zoom, pan, explodePct, explodeVecs, wireframe, xray, sliceOn, slicePct, sliceAxis, isolated, showHud, activeGroupIdx, hoveredGroupIdx, hiddenGroups, camFocus, m31Config, domTheme, fullscreen, canvasSize]);
 
   const hitTestGroup = (clientX: number, clientY: number): number | null => {
     const canvas = canvasRef.current;
     if (!canvas || groupCentroidsRef.current.length === 0) return null;
     const rect = canvas.getBoundingClientRect();
-    const x = clientX - rect.left;
-    const y = clientY - rect.top;
-    let best: number | null = null, bestD = 34;
+    const x = ((clientX - rect.left) / rect.width) * canvas.width;
+    const y = ((clientY - rect.top) / rect.height) * canvas.height;
+    let best: number | null = null, bestD = 42;
     for (const c of groupCentroidsRef.current) {
       const d = Math.hypot(c.sx - x, c.sy - y);
       if (d < bestD) { bestD = d; best = c.gid; }
@@ -309,12 +474,13 @@ export function AssetModelViewer({
     return axes.map((a) => ({ ...a, d: buildOrthoSvgPaths(mesh, a.key, m31Config) }));
   }, [mesh, viewMode, m31Config]);
 
-  return (
+  const viewerContent = (
     <section
       className="amv-wrap" data-testid="interactive-3d-2d-viewer" data-active-model={mesh.id}
       data-model-count={String(allModelList.length)} data-xray={xray ? "on" : "off"}
       data-isolate={isolated ? "on" : "off"} data-slice={sliceOn ? "on" : "off"}
-      data-explode-pct={String(explodePct)} data-hovered-part={hoveredGroupIdx !== null ? mesh.groups[hoveredGroupIdx] : "none"}
+      data-explode-pct={String(explodePct)} data-fullscreen={fullscreen ? "on" : "off"}
+      data-hovered-part={hoveredGroupIdx !== null ? mesh.groups[hoveredGroupIdx] : "none"}
       data-focused-part={activeGroupIdx !== null ? mesh.groups[activeGroupIdx] : "all"}
       onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => { e.preventDefault(); void handleLoadSpatialZip(e.dataTransfer.files?.[0] || null); }}
@@ -323,86 +489,104 @@ export function AssetModelViewer({
       <div className="amv-head">
         <div>
           <div className="amv-title-row">
-            <h3><Box size={15} aria-hidden="true" /> Asset Viewer <HelpPopover label="Asset Viewer shortcuts" testId="help-asset-viewer"><Kbd>1–5</Kbd> views &middot; <Kbd>I</Kbd> isolate &middot; <Kbd>Shift+X</Kbd> slice &middot; <Kbd>F</Kbd> frame &middot; <Kbd>Esc</Kbd> restore. Zero-CDN Canvas2D + local .zip hydrator.</HelpPopover></h3>
-            <span className="cad-status-inline" data-testid="viewer-pack-status"><span className={`cad-dot ${allModelList.length > 0 ? "ok" : "muted"}`} aria-hidden="true" />{packStatus}</span>
-            <input ref={packInputRef} type="file" accept=".zip" hidden data-testid="spatial-zip-input" onChange={(e) => { void handleLoadSpatialZip(e.target.files?.[0] || null); e.currentTarget.value = ""; }} />
-            <button type="button" className="amv-mini-btn" data-testid="load-spatial-zip-btn" title="Load local asset .zip" onClick={() => packInputRef.current?.click()}>Load Asset .zip</button>
+            <h3>
+              <Box size={15} aria-hidden="true" /> Asset Viewer{" "}
+              <HelpPopover label="Asset Viewer shortcuts" testId="help-asset-viewer">
+                <Kbd>1-5</Kbd> views | <Kbd>I</Kbd> isolate | <Kbd>Shift+X</Kbd> slice | <Kbd>F</Kbd> frame | Wheel zoom | Shift+drag pan | <Kbd>Esc</Kbd> restore.
+              </HelpPopover>
+            </h3>
+            <span className="cad-status-inline" data-testid="viewer-pack-status">
+              <span className={`cad-dot ${allModelList.length > 0 ? "ok" : "muted"}`} aria-hidden="true" />
+              {packStatus}
+            </span>
           </div>
           <div className="amv-sub">
-            Canvas2D &middot; {allModelList.length > 0 ? `PAR-12: ${MESH_PACK.par12_obj_count ?? 0}` : "No models embedded"}
+            {mesh.label} | {allModelList.length} models
           </div>
         </div>
         <div className="amv-controls-top">
           <label className="amv-select-label">
-            <span className="amv-select-text">Select 3D Model</span>
+            <span className="amv-select-text">Model</span>
             <select className="amv-select" data-testid="viewer-model-select" value={mesh.id} onChange={(e) => onSelectModel(e.target.value)}>
               {allModelList.map((m) => (
-                <option key={m.id} value={m.id}>[{m.queue}] {m.label} ({m.vert_count}v/{m.face_count}f)</option>
+                <option key={m.id} value={m.id}>[{m.queue}] {m.label}</option>
               ))}
             </select>
           </label>
           <div className="amv-seg" role="group" aria-label="Viewer mode">
             <button type="button" className={`bi-nav-btn${viewMode === "3d" ? " active" : ""}`} data-testid="viewer-mode-3d" onClick={() => setViewMode("3d")}>
-              <Compass size={13} aria-hidden="true" /> 3D Orbit
+              <Compass size={13} aria-hidden="true" /> 3D
             </button>
             <button type="button" className={`bi-nav-btn${viewMode === "2d" ? " active" : ""}`} data-testid="viewer-mode-2d" onClick={() => setViewMode("2d")}>
-              <Layers size={13} aria-hidden="true" /> 2D 5-View SVG
+              <Layers size={13} aria-hidden="true" /> 2D
             </button>
           </div>
+          <button
+            ref={expandBtnRef}
+            type="button"
+            className="amv-mini-btn"
+            data-testid="viewer-fullscreen-btn"
+            aria-label={fullscreen ? "Exit fullscreen viewer" : "Expand fullscreen landscape viewer"}
+            onClick={() => (fullscreen ? closeFullscreen() : openFullscreen())}
+          >
+            {fullscreen ? <Minimize2 size={13} aria-hidden="true" /> : <Maximize2 size={13} aria-hidden="true" />}
+            {fullscreen ? " Close" : " Expand"}
+          </button>
         </div>
       </div>
 
-      {viewMode === "3d" && (
-        <div className="sm-breadcrumb" data-testid="viewer-breadcrumb" aria-label="Model focus breadcrumb">
-          <button type="button" className={`sm-crumb-btn${activeGroupIdx === null ? " current" : ""}`} onClick={() => { setActiveGroupIdx(null); setIsolated(false); }}>{mesh.id}</button>
-          {activeGroupIdx !== null && (
-            <>
-              <span className="sm-crumb-sep" aria-hidden="true">&rsaquo;</span>
-              <span className="sm-crumb-current">{mesh.groups[activeGroupIdx]}{isolated ? " (isolated)" : ""}</span>
-              <button type="button" className="amv-mini-btn sm-crumb-back" data-testid="viewer-zoom-back-btn" onClick={() => { setIsolated(false); setActiveGroupIdx(null); }}>Restore (Esc)</button>
-            </>
-          )}
+      {fullscreen && !hintDismissed && (
+        <div className="amv-portrait-hint" role="status">
+          <span>Rotate to landscape for a wider view.</span>
+          <button type="button" className="amv-mini-btn" onClick={() => setHintDismissed(true)}>Dismiss</button>
         </div>
       )}
 
-      <div className="amv-toolbar">
-        {viewMode === "3d" && (
-          <>
-            <div className="amv-seg" role="group" aria-label="Camera presets">
-              {PRESET_ORDER.map((p, idx) => (
-                <button key={p} type="button" className={`amv-mini-btn${preset === p ? " active" : ""}`} title={`Snap to ${p.toUpperCase()} (hotkey ${idx + 1})`} onClick={() => applyPreset(p)}>
-                  {p.toUpperCase()}
-                </button>
-              ))}
-            </div>
-            <button type="button" className={`amv-mini-btn${wireframe ? " active" : ""}`} data-testid="viewer-wireframe-btn" onClick={() => setWireframe((w) => !w)}>
-              <Eye size={12} aria-hidden="true" /> {wireframe ? "Wireframe" : "Shaded"}
-            </button>
-            <button type="button" className={`amv-mini-btn${xray ? " active" : ""}`} data-testid="viewer-xray-btn" title="Toggle X-ray (hotkey X)" onClick={() => setXray((p) => !p)}>
-              <ScanEye size={12} aria-hidden="true" /> X-Ray
-            </button>
-            <button type="button" className={`amv-mini-btn${isolated ? " active" : ""}`} data-testid="viewer-isolate-btn" title="Isolate / Ghost others (hotkey I, Esc restores)" onClick={toggleIsolate}>
-              <Focus size={12} aria-hidden="true" /> Isolate (I)
-            </button>
-            <button type="button" className={`amv-mini-btn${sliceOn ? " active" : ""}`} data-testid="viewer-slice-btn" title="Non-destructive clipping slice (hotkey Shift+X)" onClick={() => setSliceOn((p) => !p)}>
-              <Scissors size={12} aria-hidden="true" /> Slice
-            </button>
-            <button type="button" className={`amv-mini-btn${showHud ? " active" : ""}`} data-testid="viewer-hud-btn" onClick={() => setShowHud((p) => !p)}>HUD</button>
-            <button type="button" className={`amv-mini-btn${showParts ? " active" : ""}`} data-testid="viewer-parts-toggle" onClick={() => setShowParts((p) => !p)}>
-              Outliner ({mesh.group_count})
-            </button>
-            <label className="amv-zoom-label">Zoom <input type="range" min={0.5} max={2.4} step={0.1} value={zoom} onChange={(e) => setZoom(parseFloat(e.target.value))} aria-label="Model zoom" /></label>
-            <label className="amv-zoom-label">Explode {explodePct}% <input type="range" min={0} max={100} step={5} value={explodePct} data-testid="viewer-explode-slider" onChange={(e) => setExplodePct(parseInt(e.target.value, 10))} aria-label="Exploded assembly separation" /></label>
-            <button type="button" className="amv-mini-btn" title="Reset framing (hotkey F frames selected)" onClick={resetAll}><RotateCcw size={12} aria-hidden="true" /> Reset</button>
-          </>
-        )}
-        {mesh.id !== "PRIMARY" && (
-          <div className="amv-seg" role="group" aria-label="Asset configuration">
-            <button type="button" className={`amv-mini-btn${m31Config === "MOBILE" ? " active" : ""}`} data-testid="viewer-m31-mobile" onClick={() => setM31Config("MOBILE")}>MOBILE</button>
-            <button type="button" className={`amv-mini-btn${m31Config === "STATIONARY" ? " active" : ""}`} data-testid="viewer-m31-stationary" onClick={() => setM31Config("STATIONARY")}>STATIONARY</button>
-          </div>
-        )}
+      <div className="amv-toolbar-compact">
+        {/* Camera presets unified into Onshape-style ViewCube */}
+        <button type="button" className={`amv-mini-btn${showParts ? " active" : ""}`} data-testid="viewer-parts-toggle" onClick={() => setShowParts((p) => !p)}>
+          Parts ({mesh.group_count})
+        </button>
+        <button type="button" className={`amv-mini-btn${showTools ? " active" : ""}`} data-testid="viewer-tools-toggle" aria-expanded={showTools} onClick={() => setShowTools((p) => !p)}>
+          <SlidersHorizontal size={12} aria-hidden="true" /> Tools
+        </button>
+        <button type="button" className="amv-mini-btn" title="Reset view (hotkey F frames selected)" onClick={resetAll}>
+          <RotateCcw size={12} aria-hidden="true" /> Reset
+        </button>
+        <input ref={packInputRef} type="file" accept=".zip" hidden data-testid="spatial-zip-input" onChange={(e) => { void handleLoadSpatialZip(e.target.files?.[0] || null); e.currentTarget.value = ""; }} />
+        <button type="button" className="amv-mini-btn" data-testid="load-spatial-zip-btn" title="Load local asset .zip" onClick={() => packInputRef.current?.click()}>
+          Load .zip
+        </button>
       </div>
+
+      {showTools && viewMode === "3d" && (
+        <div className="amv-tools-drawer" data-testid="viewer-tools-drawer">
+          <button type="button" className={`amv-mini-btn${wireframe ? " active" : ""}`} data-testid="viewer-wireframe-btn" onClick={() => setWireframe((w) => !w)}>
+            <Eye size={12} aria-hidden="true" /> {wireframe ? "Wireframe" : "Shaded"}
+          </button>
+          <button type="button" className={`amv-mini-btn${xray ? " active" : ""}`} data-testid="viewer-xray-btn" onClick={() => setXray((p) => !p)}>
+            <ScanEye size={12} aria-hidden="true" /> X-Ray
+          </button>
+          <button type="button" className={`amv-mini-btn${isolated ? " active" : ""}`} data-testid="viewer-isolate-btn" onClick={toggleIsolate}>
+            <Focus size={12} aria-hidden="true" /> Isolate
+          </button>
+          <button type="button" className={`amv-mini-btn${sliceOn ? " active" : ""}`} data-testid="viewer-slice-btn" onClick={() => setSliceOn((p) => !p)}>
+            <Scissors size={12} aria-hidden="true" /> Slice
+          </button>
+          <button type="button" className={`amv-mini-btn${showHud ? " active" : ""}`} data-testid="viewer-hud-btn" onClick={() => setShowHud((p) => !p)}>
+            HUD
+          </button>
+          <label className="amv-zoom-label">
+            Explode {explodePct}% <input type="range" min={0} max={100} step={5} value={explodePct} data-testid="viewer-explode-slider" onChange={(e) => setExplodePct(parseInt(e.target.value, 10))} aria-label="Exploded assembly separation" />
+          </label>
+          {!isMtPack && mesh.id !== "PRIMARY" && (
+            <div className="amv-seg" role="group" aria-label="Asset configuration">
+              <button type="button" className={`amv-mini-btn${m31Config === "MOBILE" ? " active" : ""}`} data-testid="viewer-m31-mobile" onClick={() => setM31Config("MOBILE")}>MOBILE</button>
+              <button type="button" className={`amv-mini-btn${m31Config === "STATIONARY" ? " active" : ""}`} data-testid="viewer-m31-stationary" onClick={() => setM31Config("STATIONARY")}>STATIONARY</button>
+            </div>
+          )}
+        </div>
+      )}
 
       {viewMode === "3d" && sliceOn && (
         <div className="amv-slice-bar" data-testid="viewer-slice-bar" aria-label="Non-destructive section slice controls">
@@ -428,19 +612,36 @@ export function AssetModelViewer({
       {viewMode === "3d" ? (
         <div className="amv-stage">
           <canvas
-            ref={canvasRef} width={760} height={320}
+            ref={canvasRef} width={960} height={540}
             className={`amv-canvas${lockOrbit ? " orbit-locked" : ""}`}
             data-testid="viewer-3d-canvas"
             onPointerDown={(e) => {
+              pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+              if (pointersRef.current.size === 2) {
+                const pts = Array.from(pointersRef.current.values());
+                pinchDistRef.current = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+                return;
+              }
               if (lockOrbit) {
                 const hit = hitTestGroup(e.clientX, e.clientY);
                 if (hit !== null) setActiveGroupIdx(hit);
                 return;
               }
-              draggingRef.current = { active: true, x: e.clientX, y: e.clientY };
+              draggingRef.current = { active: true, pan: e.shiftKey || e.button === 1 || e.button === 2, x: e.clientX, y: e.clientY };
               (e.target as HTMLElement).setPointerCapture(e.pointerId);
             }}
             onPointerMove={(e) => {
+              if (pointersRef.current.has(e.pointerId)) {
+                pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+              }
+              if (pointersRef.current.size === 2 && pinchDistRef.current) {
+                const pts = Array.from(pointersRef.current.values());
+                const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+                const ratio = dist / Math.max(10, pinchDistRef.current);
+                pinchDistRef.current = dist;
+                setZoom((prev) => Math.max(0.4, Math.min(4.0, Number((prev * ratio).toFixed(2)))));
+                return;
+              }
               if (!draggingRef.current.active) {
                 const hit = hitTestGroup(e.clientX, e.clientY);
                 if (hit !== hoveredGroupIdx) setHoveredGroupIdx(hit);
@@ -448,27 +649,43 @@ export function AssetModelViewer({
               }
               const dx = e.clientX - draggingRef.current.x, dy = e.clientY - draggingRef.current.y;
               draggingRef.current.x = e.clientX; draggingRef.current.y = e.clientY;
-              setYaw((prev) => prev + dx * 0.012);
-              setPitch((prev) => Math.max(-1.52, Math.min(1.52, prev + dy * 0.01)));
+              if (draggingRef.current.pan) {
+                setPan((prev) => ({ x: prev.x + dx, y: prev.y + dy }));
+              } else {
+                setYaw((prev) => prev + dx * 0.012);
+                setPitch((prev) => Math.max(-1.52, Math.min(1.52, prev + dy * 0.01)));
+              }
             }}
-            onPointerUp={() => { draggingRef.current.active = false; }}
-            onPointerCancel={() => { draggingRef.current.active = false; }}
+            onPointerUp={(e) => {
+              pointersRef.current.delete(e.pointerId);
+              if (pointersRef.current.size < 2) pinchDistRef.current = null;
+              draggingRef.current.active = false;
+            }}
+            onPointerCancel={(e) => {
+              pointersRef.current.delete(e.pointerId);
+              pinchDistRef.current = null;
+              draggingRef.current.active = false;
+            }}
             onPointerLeave={() => { draggingRef.current.active = false; setHoveredGroupIdx(null); }}
           />
           {showHud && (
             <>
               <div className="amv-hud-top" data-testid="viewer-hud-top">
-                {mesh.id} &middot; {mesh.vert_count.toLocaleString()}v / {mesh.face_count.toLocaleString()}f / {mesh.group_count}g
-                {(hoveredGroupIdx !== null || activeGroupIdx !== null) ? ` · focus: ${mesh.groups[hoveredGroupIdx ?? activeGroupIdx ?? 0]}` : ""}
-                {isolated ? " · ISOLATED" : ""}
-                {sliceOn ? ` · slice ${sliceAxis.toUpperCase()}:${slicePct}%` : ""}
-                {explodePct > 0 ? ` · explode: ${explodePct}%` : ""}
+                <span>{mesh.id} | {Math.round(zoom * 100)}%</span>
+                <span className="amv-hud-detail"> | {mesh.vert_count.toLocaleString()}v / {mesh.face_count.toLocaleString()}f / {mesh.group_count}g</span>
+                {(hoveredGroupIdx !== null || activeGroupIdx !== null) ? ` | focus: ${mesh.groups[hoveredGroupIdx ?? activeGroupIdx ?? 0]}` : ""}
+                {isolated ? " | ISOLATED" : ""}
               </div>
               <div className="amv-hud-bottom" data-testid="viewer-hud-bottom">
-                basis: {mesh.basis} · [1-5] [I] [F]
+                basis: {mesh.basis} | drag orbit | shift+drag pan | wheel/pinch zoom
               </div>
             </>
           )}
+          <div className="amv-stage-zoom" role="group" aria-label="Zoom controls">
+            <button type="button" className="amv-mini-btn" data-testid="viewer-zoom-out" aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(0.4, Number((z * 0.85).toFixed(2))))}><Minus size={13} aria-hidden="true" /></button>
+            <button type="button" className="amv-mini-btn" data-testid="viewer-zoom-in" aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(4.0, Number((z * 1.18).toFixed(2))))}><Plus size={13} aria-hidden="true" /></button>
+            <button type="button" className="amv-mini-btn" data-testid="viewer-zoom-fit" aria-label="Fit view" onClick={frameSelected}>Fit</button>
+          </div>
           <ViewCube activePreset={preset} lockOrbit={lockOrbit} onSnapPreset={applyPreset} onFit={frameSelected} onToggleLockOrbit={() => setLockOrbit((v) => !v)} />
         </div>
       ) : (
@@ -489,8 +706,18 @@ export function AssetModelViewer({
         <div><dt>Queue</dt><dd>{mesh.queue}</dd></div>
         <div><dt>Topology</dt><dd>{mesh.vert_count.toLocaleString()}v / {mesh.face_count.toLocaleString()}f / {mesh.group_count}g</dd></div>
         <div><dt>Models</dt><dd>{allModelList.length} loaded</dd></div>
-        <div><dt>State / PAR-12</dt><dd>{isolated ? "ISO" : sliceOn ? `SLICE ${slicePct}%` : `${explodePct}%`} &middot; {allModelList.length > 0 ? `${MESH_PACK.par12_obj_count ?? 0} OBJs` : "No models"}</dd></div>
+        <div><dt>Basis</dt><dd>{mesh.basis || "Nominal"}</dd></div>
       </dl>
     </section>
   );
+
+  if (fullscreen && typeof document !== "undefined") {
+    return createPortal(
+      <div className="amv-fullscreen-backdrop" role="dialog" aria-modal="true" aria-label="Fullscreen Landscape Asset Viewer" data-testid="viewer-fullscreen-dialog">
+        {viewerContent}
+      </div>,
+      document.body,
+    );
+  }
+  return viewerContent;
 }

@@ -1,4 +1,4 @@
-/* Dual-mode MediaViewer (src/ui/media/MediaViewer.tsx — checkpoint-010). */
+/* Dual-mode MediaViewer (src/ui/media/MediaViewer.tsx - checkpoint-010). */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ChevronLeft,
@@ -121,6 +121,22 @@ export function MediaViewer({
   const [railOpen, setRailOpen] = useState(true);
   const [showOverlay, setShowOverlay] = useState(true);
   const [originalPaper, setOriginalPaper] = useState(false);
+  const [domPolarity, setDomPolarity] = useState<string>(() => {
+    if (typeof document === "undefined") return "light";
+    return document.documentElement.getAttribute("data-polarity") || document.documentElement.getAttribute("data-theme") || "light";
+  });
+  useEffect(() => {
+    if (typeof document === "undefined" || typeof MutationObserver === "undefined") return;
+    const sync = () => {
+      const p = document.documentElement.getAttribute("data-polarity") || document.documentElement.getAttribute("data-theme") || "light";
+      setDomPolarity(p);
+    };
+    sync();
+    const obs = new MutationObserver(sync);
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-polarity", "data-theme"] });
+    return () => obs.disconnect();
+  }, []);
+  const isNvgActive = (polarityOverride || domPolarity) === "nvg";
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -359,7 +375,7 @@ export function MediaViewer({
     () =>
       pages.map((p, i) => ({
         value: String(i),
-        label: `p.${p.pageNum} — ${p.figureRef ? `${p.figureRef} · ` : ""}${p.title.slice(0, 36)}`,
+        label: `p.${p.pageNum} - ${p.figureRef ? `${p.figureRef} | ` : ""}${p.title.slice(0, 36)}`,
       })),
     [pages]
   );
@@ -479,7 +495,7 @@ export function MediaViewer({
                   })}
               </svg>
               <div className="ui-mv-empty-banner">
-                <span>Pointer-only · SHA-256 <code>{activePage.sha256.slice(0, 12)}…</code></span>
+                <span>Pointer-only | SHA-256 <code>{activePage.sha256.slice(0, 12)}…</code></span>
                 {onRequestLoadPack && (
                   <Button size="compact" onClick={onRequestLoadPack}>
                     <Upload size={12} /> Load Media Pack
@@ -546,19 +562,27 @@ export function MediaViewer({
       {/* Header metadata & grade honesty strip */}
       <div className="ui-mv-header">
         <div className="ui-mv-meta-badges">
-          <Badge tone={activePage.photoStandIn ? "warn" : activePage.provisionalProxy ? "violet" : "ok"}>
-            {activePage.photoStandIn
+          {(() => {
+            const label = activePage.photoStandIn
               ? "Stand-In"
               : activePage.provisionalProxy
                 ? "provisional_proxy"
-                : activePage.renditionGrade ?? "pointer"}
-          </Badge>
-          {activePage.sourceGrade && <Badge>src: {activePage.sourceGrade}</Badge>}
+                : (activePage.renditionGrade ?? "pointer");
+            if (!label || label.trim().toLowerCase() === "none") return null;
+            return (
+              <Badge tone={activePage.photoStandIn ? "warn" : activePage.provisionalProxy ? "violet" : "ok"}>
+                {label}
+              </Badge>
+            );
+          })()}
+          {activePage.sourceGrade && activePage.sourceGrade.toLowerCase() !== "none" && <Badge>src: {activePage.sourceGrade}</Badge>}
           {activePage.figureRef && <Badge tone="accent">{activePage.figureRef}</Badge>}
           {activePage.sectionRef && <Badge mono>{activePage.sectionRef}</Badge>}
-          <span className="ui-mv-nvg-note">
-            NVG filter active — color cues suppressed
-          </span>
+          {isNvgActive && (
+            <span className="ui-mv-nvg-note">
+              NVG filter active - color cues suppressed
+            </span>
+          )}
           {loadedTextSpans.length > 0 && (
             <Badge tone="ok">{loadedTextSpans.length} selectable tokens</Badge>
           )}
@@ -678,7 +702,7 @@ export function MediaViewer({
                 ) : (
                   <span className="ui-mv-thumb-fallback ui-tnum">p.{p.pageNum}</span>
                 )}
-                <span className="ui-mv-thumb-caption">{p.figureRef || `p.${p.pageNum}`}</span>
+                <span className="ui-mv-thumb-caption">{p.figureRef ? ` ${p.figureRef}` : ` p.${p.pageNum}`}</span>
               </button>
             ))}
           </nav>
@@ -719,12 +743,12 @@ export function MediaViewer({
       {/* Full-screen zoom/pan lightbox Modal */}
       <Modal
         open={lightboxOpen}
-        title={`${activePage.title} — Page ${activePage.pageNum}`}
+        title={`${activePage.title} - Page ${activePage.pageNum}`}
         onClose={() => setLightboxOpen(false)}
       >
         <div className="ui-mv-lightbox">
           <div className="ui-toolbar">
-            <strong>{activePage.id} — {activePage.title}</strong>
+            <strong>{activePage.id} - {activePage.title}</strong>
             <Button size="compact" onClick={() => setLightboxOpen(false)}>Close</Button>
           </div>
           {renderCanvasBody()}

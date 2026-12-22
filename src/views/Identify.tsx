@@ -30,13 +30,13 @@ export function Identify() {
                 part ? `Part ${part}` : "",
                 nsn ? `NSN ${nsn}` : "",
                 prov,
-              ].filter(Boolean).join(" · ");
+              ].filter(Boolean).join(" | ");
               return (
                 <div role="listitem" key={String(c.id)}>
                   <button className="linklike" onClick={() => id.selectCandidate(c)}>
                     {String(c.canonical_name || c.name_as_written)}
                   </button>
-                  {details ? ` — ${details}` : ""}
+                  {details ? ` - ${details}` : ""}
                 </div>
               );
             })}
@@ -53,9 +53,9 @@ export function Identify() {
         <section className="panel">
           <h3>{String(id.chosen.canonical_name || id.chosen.name_as_written)}</h3>
           <p>
-            Register ID {String(id.chosen.id)} · Location:{" "}
+            Register ID {String(id.chosen.id)} | Location:{" "}
             {id.chosenLocationName ?? "Unlocated"}
-            {cleanText(id.chosen.qty_on_hand_raw) ? ` · On hand: ${cleanText(id.chosen.qty_on_hand_raw)}` : ""}
+            {cleanText(id.chosen.qty_on_hand_raw) ? ` | On hand: ${cleanText(id.chosen.qty_on_hand_raw)}` : ""}
           </p>
         </section>
       )}

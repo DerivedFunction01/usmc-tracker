@@ -195,7 +195,7 @@ export async function hydrateSpatialZip(file: File): Promise<HydratedZipResult> 
                             String((inst.parsed_size as Record<string, unknown>).size_label || ""),
                           ]
                             .filter(Boolean)
-                            .join(" · ") || String(inst.name || inst.n || "")
+                            .join(" | ") || String(inst.name || inst.n || "")
                         : String(inst.parsed_size || inst.s || inst.name || ""),
                     st: String(inst.status || inst.st || "present"),
                     l: String(inst.location_id || inst.l || ""),
@@ -215,7 +215,7 @@ export async function hydrateSpatialZip(file: File): Promise<HydratedZipResult> 
   }
 
   const label = packKind === "q5-grouped-tools" ? "Q5 Grouped" : `${entryNames.length} entries`;
-  const statusLine = `hydrated ${file.name} · ${objCount} OBJ / ${svgCount} SVG / ${jsonCount} JSON (${label}, ${integrityTag})`;
+  const statusLine = `hydrated ${file.name} | ${objCount} OBJ / ${svgCount} SVG / ${jsonCount} JSON (${label}, ${integrityTag})`;
 
   return {
     fileName: file.name,

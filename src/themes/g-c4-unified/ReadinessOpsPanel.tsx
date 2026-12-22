@@ -38,7 +38,7 @@ export function ReadinessOpsPanel({
           ["pivot", "Pivot Matrix"],
           ["heatmap", "Bay Heat-Map"],
           ["horizon", "Horizon"],
-          ["spatial", "Spatial Graph"],
+          ["spatial", "Spatial"],
           ["media", "Media Mappings"],
         ] as const).map(([key, label]) => (
           <button

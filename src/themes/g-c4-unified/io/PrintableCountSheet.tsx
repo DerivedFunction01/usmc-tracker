@@ -1,4 +1,4 @@
-/** IO-S02 — AI-Friendly Printable Count Sheet (@media print) (G-C4 v2.1).
+/** IO-S02 - AI-Friendly Printable Count Sheet (@media print) (G-C4 v2.1).
  * Grouped by pick-path/room/Q5-FAM-*, short anchor IDs (A01...), blind vs book toggle,
  * separate [ ] 0 box vs blank write-in line, and 1-line AI-read header. */
 import { useMemo, useState } from "react";
@@ -30,7 +30,7 @@ export function PrintableCountSheet({
     for (const item of catalog) {
       const key =
         groupBy === "pick"
-          ? `Pick-Path Stop ${item.pickOrder} · ${item.room}`
+          ? `Pick-Path Stop ${item.pickOrder} | ${item.room}`
           : groupBy === "room"
             ? item.room
             : item.familyId;
@@ -47,7 +47,7 @@ export function PrintableCountSheet({
         <div>
           <h3><Printer size={15} aria-hidden="true" /> Count Sheet <HelpPopover label="Count Sheet help" testId="help-print-sheet">Crisp black-on-white @media print grid with short anchor IDs and separate [ ] 0 box vs blank skip line.</HelpPopover></h3>
           <div className="io-sub">
-            Print-ready &middot; Blank = skip
+            Print-ready | Blank = skip
           </div>
         </div>
         <div className="io-actions">

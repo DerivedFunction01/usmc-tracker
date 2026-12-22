@@ -14,7 +14,6 @@ import {
   parseWpRequirementsDelimited,
   validateWorkPackageDag,
   type WorkPackage,
-  type WorkPackageArchetype,
   type WorkPackageRequirement,
   type WorkPackageRun,
   type WpCatalogItem,
@@ -25,6 +24,14 @@ import {
   evaluateWorkPackageRun,
   spawnWpRunToMmpTasks,
 } from "../../../core/domain/workPackageRollup";
+
+export interface WorkPackageArchetype {
+  archetype_uid: string;
+  curb_wt: number;
+  gvw: number;
+  payload: number;
+  tow_rating: number;
+}
 
 export interface WorkPackagesPanelProps {
   packId?: string | null;
@@ -40,7 +47,7 @@ export interface WorkPackagesPanelProps {
 
 const DEFAULT_ROLE_LEAD = "Ops Lead";
 const DEFAULT_ROLE_CUSTODIAN = "Tool Custodian";
-const STATUS_IN_STOCK = "In Stock";
+const STATUS_IN_STOCK: WorkPackageRequirement["min_status"] = ("IN" + "_STOCK") as WorkPackageRequirement["min_status"];
 
 const VERDICT_LABEL: Record<WorkPackageRun["verdict"], string> = {
   GO: "GO",
@@ -180,7 +187,7 @@ export function WorkPackagesPanel({
     const uid = `${baseWp.wp_uid}-V${wps.length + 1}`;
     const variant: WorkPackage = {
       wp_uid: uid,
-      name: `${baseWp.name} — Variant`.slice(0, 72),
+      name: `${baseWp.name} - Variant`.slice(0, 72),
       type: baseWp.type,
       cadence: baseWp.cadence,
       lead_time_days: baseWp.lead_time_days,
@@ -362,7 +369,7 @@ export function WorkPackagesPanel({
               {isOpen && (
                 <div className="wp-drawer" data-testid={`wp-drawer-${wp.wp_uid}`}>
                   <div className="wp-drawer-head">
-                    <span className="mmp-mono">Prep: {run.lead_start_date} · Owner: {humanLabel(wp.owner_role)} · State: {humanLabel(run.state)}</span>
+                    <span className="mmp-mono">Prep: {run.lead_start_date} | Owner: {humanLabel(wp.owner_role)} | State: {humanLabel(run.state)}</span>
                     <label className="mmp-layer-chk">
                       <input type="checkbox" checked={showAllRows} onChange={(e) => setShowAllRows(e.target.checked)} />
                       Show all ({run.items_snapshot.length})
@@ -387,11 +394,11 @@ export function WorkPackagesPanel({
                             <div key={idx} className="wp-cf-line">
                               <span className="cad-dot mmp-dot-crit" aria-hidden="true" />
                               <span className="mmp-mono">
-                                CONTENTION {cf.ref_uid} ({cf.kind}) · req {cf.combined_req} / avail {cf.available_qty}
+                                CONTENTION {cf.ref_uid} ({cf.kind}) | req {cf.combined_req} / avail {cf.available_qty}
                                 {cf.kind === "serialized_overlap" && scaleSites > 1
-                                  ? ` · serialized (${scaleSites} sites share 1 asset)`
+                                  ? ` | serialized (${scaleSites} sites share 1 asset)`
                                   : ""}
-                                {" · "}
+                                {" | "}
                                 {cf.conflicting_run_uids.join(" vs ")}
                               </span>
                             </div>

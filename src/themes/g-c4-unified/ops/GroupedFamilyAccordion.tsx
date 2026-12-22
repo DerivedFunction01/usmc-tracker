@@ -73,7 +73,7 @@ export function GroupedFamilyAccordion({
           </span>
           <span className="cad-status-inline" data-testid="gfa-delta-counts">
             <span className={`cad-dot${totals.totalUnreturned > 0 ? " warn" : " ok"}`} aria-hidden="true" />
-            {totals.totalUnreturned} unreturned &middot; {totals.totalReturned} returned
+            {totals.totalUnreturned} unreturned | {totals.totalReturned} returned
           </span>
           {hydratedFromZip && (
             <span className="cad-status-inline">
@@ -131,7 +131,7 @@ export function GroupedFamilyAccordion({
             const ghostSlots = shownRows.slice(0, 12);
             const kitText = Object.entries(fam.kit_breakdown)
               .map(([k, v]) => `${k === "etched_tool_set" ? "Etched" : k}: ${v}`)
-              .join(" · ");
+              .join(" | ");
 
             return (
               <div
@@ -154,7 +154,7 @@ export function GroupedFamilyAccordion({
                   <span className="gfa-kits">{kitText}</span>
                   <span className="gfa-count">
                     {fam.instance_count} items
-                    {unretCount > 0 ? ` · ${unretCount} delta` : ""}
+                    {unretCount > 0 ? ` | ${unretCount} delta` : ""}
                   </span>
                 </button>
 
@@ -162,7 +162,7 @@ export function GroupedFamilyAccordion({
                   <div className="gfa-panel" data-testid={`gfa-panel-${fam.family_id}`}>
                     <div className="gfa-panel-head">
                       <span>
-                        {fam.name} &middot; {fam.mesh_stats.vertices}v / {fam.mesh_stats.faces}f &middot; 0 PAR-12 OBJs
+                        {fam.name} | {fam.mesh_stats.vertices}v / {fam.mesh_stats.faces}f
                       </span>
                       <button
                         type="button"
@@ -231,7 +231,7 @@ export function GroupedFamilyAccordion({
                                 <td><code>{row.id}</code></td>
                                 <td className="gfa-spec-cell">{row.s || row.n}</td>
                                 <td>{row.k === "etched_tool_set" ? "Etched" : row.k}</td>
-                                <td><code>{row.e || "—"}</code></td>
+                                <td><code>{row.e || "-"}</code></td>
                                 <td>
                                   <span className="cad-status-inline">
                                     <span className={`cad-dot${unret ? " warn" : " ok"}`} aria-hidden="true" />
@@ -257,7 +257,7 @@ export function GroupedFamilyAccordion({
                       </table>
                       {filteredRows.length > MAX_INLINE_ROWS && (
                         <div className="gfa-more-note">
-                          Showing {MAX_INLINE_ROWS} of {filteredRows.length} rows — use Omni-Finder (<code>/</code> or <code>⌘K</code>) or filter box to jump straight to any ID.
+                          Showing {MAX_INLINE_ROWS} of {filteredRows.length} rows - use Omni-Finder (<code>/</code> or <code>⌘K</code>) or filter box to jump straight to any ID.
                         </div>
                       )}
                     </div>

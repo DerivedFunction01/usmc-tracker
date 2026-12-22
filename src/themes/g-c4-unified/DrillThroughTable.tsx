@@ -15,6 +15,7 @@ interface Props {
 }
 
 function classBadgeTone(cls: string | null): "bad" | "warn" | "violet" | "neutral" {
+  if (!cls) return "neutral";
   if (cls === "shipped_zero") return "bad";
   if (cls.toLowerCase().replace(/_/g, "-") === "awaiting-order") return "warn";
   if (cls === "count_vs_design") return "violet";
@@ -80,7 +81,7 @@ export function DrillThroughTable({
                   </td>
                   <td>
                     {it.qtyOnHandRaw || it.qtyRequiredRaw
-                      ? `${it.qtyOnHandRaw || "—"} / ${it.qtyRequiredRaw || "—"}`
+                      ? `${it.qtyOnHandRaw || "-"} / ${it.qtyRequiredRaw || "-"}`
                       : "not paired"}
                   </td>
                   <td>
@@ -89,7 +90,7 @@ export function DrillThroughTable({
                         {it.conditionCode}
                       </span>
                     ) : (
-                      <span className="bi-meta">—</span>
+                      <span className="bi-meta">-</span>
                     )}
                   </td>
                   <td>
