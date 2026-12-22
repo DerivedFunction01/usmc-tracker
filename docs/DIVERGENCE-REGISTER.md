@@ -1752,6 +1752,14 @@ to the archive in this pass.
   carried forward in fold-004's evidence record, re-land items
   reading against the adopted flow-navigation design's sections
   beside their CP homes.
+- Successor accounting (2026-12-22, the pass 9 main-advance
+  act): checkpoint-018's tree whole on main at 4275fc6 over
+  156d16d, fresh-clone verified (tree 9c6d135e), published as
+  checkpoint fold-005 (EAF-RELEASE-20261222-0216-fold-005)
+  with channel twin REBASE-4275fc6; the delta accounting
+  carried forward in fold-005's evidence record, re-land items
+  reading against the adopted flow-navigation design's sections
+  beside their CP homes.
 ## DV-034. The checkpoint-016 candidate's in-tree manifest identity
 
 - Subject: the checkpoint-016 r3 candidate's
