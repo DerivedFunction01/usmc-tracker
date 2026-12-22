@@ -1611,6 +1611,14 @@ archive in this pass.
   under the pruning lifecycle. The row stands whole and unedited
   in webapp-loop/divergence-register-archive.md (batch 1,
   2026-12-21), consumed by gemini-critic-7.md (the pass 7 main-advance act’s successor accounting, recorded on the row).
+- Successor accounting (2026-12-22, the pass 8 main-advance
+  act): checkpoint-017's tree whole on main at 156d16d over
+  6b67812, fresh-clone verified (tree 40cdf699), published as
+  checkpoint fold-004 (EAF-RELEASE-20261222-0122-fold-004)
+  with channel twin REBASE-156d16d; the delta accounting
+  carried forward in fold-004's evidence record, re-land items
+  reading against the adopted flow-navigation design's sections
+  beside their CP homes.
 ## DV-034. The checkpoint-016 candidate's in-tree manifest identity
 
 - Subject: the checkpoint-016 r3 candidate's
