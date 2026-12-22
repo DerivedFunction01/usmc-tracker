@@ -800,6 +800,39 @@ standing record, so it is not eligible; the test
 over the standing closed set returns none besides;
 no row moves to the archive.
 
+Twelfth pass (gemini-critic-12.md) over the promoted
+checkpoint-021 (G-C4 v3.13.0), graded in Challenge mode
+over the promoted tree, this side's scanner re-run, and
+this side's live drive of the deployed face: the
+finalized form stands (the parent_candidate field that
+stood against the form at pass 11 stands cured), the
+promotion is the r1 candidate plus the stamp in three
+entries, and the checkpoint's whole substance is the
+five pass-11 filings' cures. No divergence row closes
+in this register in this pass: the five closures stand
+in the gap register's section 9 (RP-128 to RP-132,
+closed-verified), and one row is filed there (RP-230,
+the panel's tablet inspector nit). DV-031 carries a
+promoted note (the pins and header legs cured; all six
+bundled loaded captures checkpoint-020's byte for byte
+and four of six skeleton snapshots identical at every
+value, so the row stands open and the DA panel's
+closure claim over it is graded an overclaim); DV-041
+and DV-042 carry promoted notes (the tree legs met,
+the battery leg and the wrapper comment standing);
+DV-033's successor accounting carries the fold-008
+advance in the gap register's section 3 mirror and in
+fold-008's evidence record. The seven asks are carried
+open by name. The register stands at 42 rows all-time:
+31 standing whole (25 open, 6 closed), 11 closed
+residues, 12 archived. Pruning (the V3 form): no row
+closes in this pass; the eligibility test over the
+standing closed set returns none (each closed row is
+cited in standing verdicts, this verdict, or the gap
+register's mirrors; DV-034, consumed by this pass's
+grading over its ground, stands held on the citation
+limb); no row moves to the archive.
+
 ## DV-001. PERSIST-SIDESTORE: pack-level satisfaction of the side-store closure
 
 - Subject: checkpoint-009's closure of PERSIST-SIDESTORE
@@ -2119,6 +2152,23 @@ no row moves to the archive.
   row stands open on its snapshot and
   desktop-capture legs.
 
+- Promoted note (twelfth pass, gemini-critic-12.md,
+  finding 4): on the promoted checkpoint-021 the pins
+  leg is cured (register.lock.json reads
+  pinned_verified_sha256_checkpoint_021_r1 and
+  shipped_in_packs_motor_t_checkpoint_021_r1), the
+  manifest candidate fields are aligned, and the
+  skeleton header is the checkpoint's own; the capture
+  leg stands whole: all six bundled loaded captures in
+  evidence/loaded/ are checkpoint-020's files byte for
+  byte, and four of six skeleton snapshots are identical
+  to checkpoint-020's at every value (the two mobile
+  snapshots differ only in header_height_px and
+  header_polarity). The DA-CP021-R1 panel's VERIFIED
+  CLOSED over this row verified the pins and header legs
+  only and is graded an overclaim against the row's
+  closing evidence. The row stands open.
+
 ## DV-032. The motor-t pack's entry_count convention
 
 - Subject: packs/motor-t/manifest.json's entry_count
@@ -2190,6 +2240,25 @@ no row moves to the archive.
   own later form (the cp019 tree), re-land items standing
   under the correction plan's claim protocol against the
   adopted flow-navigation design; none re-landed by hand.
+
+- Successor accounting (2026-12-22, the pass 12 main-advance
+  act): checkpoint-021's tree whole on main at 56d36d2 over
+  8e63751, fast-forward pushed and fresh-clone verified
+  (tree 3e5d2070, 586 tracked files, write-tree comparison
+  proof before the commit), published as checkpoint
+  fold-008 (EAF-RELEASE-20261222-0722-fold-008) with channel
+  twin REBASE-56d36d2; the pre-advance main preserved in
+  the rebase archive bundle
+  usmc-tracker-pre-main-advance-cp021-2026-12-22.bundle
+  (SHA-256 104839839fb0a3ea447c31feeb35ab4dcd4af09addf5364effb64bd4a5873e77,
+  bundle-verified, clone-proven before the push);
+  DA-FOLD007-01's HEAD symref stands exported in
+  fold-008's bundle, its cure applied at packaging; the
+  delta accounting carried forward in fold-008's evidence
+  record, each fold-line delta superseded by the
+  checkpoint line's own later form, re-land items standing
+  under the correction plan's claim protocol; none
+  re-landed by hand.
 
 ## DV-034. The checkpoint-016 candidate's in-tree manifest identity
 
