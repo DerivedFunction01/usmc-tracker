@@ -116,8 +116,8 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
         </span>
         <span className="sg-edge-right">
           {isPlaceholder && (
-            <span className="bi-badge warn" title="Un-surveyed placeholder edge; zero fabricated dimensions">
-              Unverified placeholder
+            <span className="bi-badge warn" title="Unsurveyed edge; zero fabricated dimensions">
+              Unverified link
             </span>
           )}
           <span className="sg-edge-kind">{targetKind}</span>
@@ -268,16 +268,16 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
                                 strokeWidth={ed.relation === "same_as" ? "2" : "1.4"}
                                 strokeDasharray={ed.grade === "unverified-placeholder" ? "4 3" : undefined}
                               />
-                              <rect x={nx - 62} y={ny - 19} width="124" height="38" rx="5" fill="var(--bi-surface)" stroke="var(--bi-border-strong)" strokeWidth="1" />
-                              <text x={nx} y={ny - 4} textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--bi-ink)">{targetId}</text>
-                              <text x={nx} y={ny + 13} textAnchor="middle" fontSize="9" fill="var(--bi-ink-muted)">{fmtLabel(ed.relation)}</text>
+                              <rect x={nx - 64} y={ny - 20} width="128" height="40" rx="5" fill="var(--bi-surface)" stroke="var(--bi-border-strong)" strokeWidth="1" />
+                              <text x={nx} y={ny - 3} textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-ink)">{targetId}</text>
+                              <text x={nx} y={ny + 13} textAnchor="middle" fontSize="10.5" fill="var(--bi-ink-muted)">{fmtLabel(ed.relation)}</text>
                             </g>
                           );
                         })}
                         <circle className="sg-ring-outer" cx={cx} cy={cy} r="28" fill="none" stroke="var(--bi-accent)" strokeWidth="2" opacity="0.65" />
                         <rect x={cx - 64} y={cy - 22} width="128" height="44" rx="7" fill="var(--bi-active-bg)" stroke="var(--bi-active-border)" strokeWidth="1.5" />
-                        <text x={cx} y={cy - 5} textAnchor="middle" fontSize="10" fontWeight="700" fill="var(--bi-active-ink)">{activeEntity.entity_id}</text>
-                        <text x={cx} y={cy + 14} textAnchor="middle" fontSize="9.5" fill="var(--bi-active-ink)">{activeEntity.entity_kind}</text>
+                        <text x={cx} y={cy - 5} textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-active-ink)">{activeEntity.entity_id}</text>
+                        <text x={cx} y={cy + 14} textAnchor="middle" fontSize="10.5" fill="var(--bi-active-ink)">{activeEntity.entity_kind}</text>
                       </>
                     );
                   })()}
@@ -365,7 +365,7 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
                           <span className="bi-badge ok">#{b.fallback_rank} {fmtLabel(b.media_class)} </span>
                           <span className="bi-badge neutral">R{b.representation_rung} | {fmtLabel(b.mode_role)}</span>
                           <span className={`bi-badge ${b.grade === "unverified-placeholder" ? "warn" : "violet"}`}>
-                            {fmtLabel(b.grade)} 
+                            {b.grade === "unverified-placeholder" ? "unverified link" : fmtLabel(b.grade)} 
                           </span>
                         </div>
                         <div className="sg-binding-meta">

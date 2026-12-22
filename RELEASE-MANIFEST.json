@@ -1,47 +1,46 @@
 {
   "schema": "eaf-release-manifest-v1",
-  "release_id": "EAF-RELEASE-20261222-R18-checkpoint-018",
-  "checkpoint": "checkpoint-018",
-  "candidate_revision": null,
-  "version": "3.10.0",
-  "status": "FINALIZED_PASS",
-  "immutable": true,
-  "staging_status": "finalized",
+  "release_id": "EAF-RELEASE-20261222-R19-checkpoint-019-r6-candidate",
+  "checkpoint": "checkpoint-019",
+  "candidate_revision": "r6-candidate",
+  "candidate": "r6-candidate",
+  "version": "3.11.0",
+  "status": "CANDIDATE_READY_FOR_EVAL",
+  "immutable": false,
+  "staging_status": "candidate",
   "deadline_iso": null,
-  "generated_at": "2026-12-22T06:54:00Z",
+  "generated_at": "2026-12-22T09:46:28Z",
   "base_checkpoint": {
-    "checkpoint": "checkpoint-017",
-    "drive_folder_id": "1I8-1frNE50cftHz_ht7BKZfSthCQjiaj",
-    "tarball_drive_id": "1raIEI0jfHwUxzZxBJX-6xtQzCFlzd7or",
-    "tarball_sha256": "f61a35198470804cd81e6d2be8a6fb99f09be5a1b6d79b51cd69fd41a5f0f0e7",
-    "prior_candidate": "checkpoint-018 r1-candidate (1hQFVKLvRlRiAkX4juggo162acujgQjpL)",
-    "fold_004_folder_id": "1_NkOLp8FwCqYW_-Xy6z_WRYES_rUvC95",
-    "fold_004_main_commit": "156d16d",
-    "fold_004_scan_report_id": "1qiTm1Mli6s5LyaPdWZDu7FIrWa9AWabW"
+    "checkpoint": "checkpoint-018",
+    "folder_id": "1L5D0-Dnqxssrf0h32TIO4dbPDAUm9-_h",
+    "tarball_id": "1mv9CTGiUVWsRWIj0buDmThRF_Qi2DVSg"
   },
-  "critic_reference": {
-    "document": "GEMINI-CRITIC-8-2026-12-22.md",
-    "drive_file_id": "1TdU9vAi-fq1RPEVz0_cX96IvRVAKQVQg"
+  "parent_checkpoint": "checkpoint-019-r5-candidate (1caCDyBHcO5bysnXlnsPiFbnJZYbPiHEI)",
+  "parent_release_folder_id": "1caCDyBHcO5bysnXlnsPiFbnJZYbPiHEI",
+  "parent_tarball_id": "1eMNW9iCcJnIPnqXCOIAwYl3vR3QwIWad",
+  "supersedes_candidate": {
+    "release_id": "EAF-RELEASE-20261222-R19-checkpoint-019-r5-candidate",
+    "folder_id": "1caCDyBHcO5bysnXlnsPiFbnJZYbPiHEI",
+    "tarball_id": "1eMNW9iCcJnIPnqXCOIAwYl3vR3QwIWad"
   },
+  "critic_reference": "DEVILS-ADVOCATE-CRITIC-CP019-R5-2026-12-22.md (1DMH2FlFKju3Nnlot3hpX55Fyl9qjmLeD63uFePhRZkE)",
   "implementation_plans_reference": {
     "document": "IMPLEMENTATION-PLANS-2026-12-22.md",
     "docs_specs_id": "1a_Ja5lA-BQdCY0Sj3-0_RRJqipAMWXph",
     "reports_audits_id": "1OxZQ4NKP8d_pdp9vXRObJFhNiHBnIJmv"
   },
-  "closed_in_cp018_r2": [
-    "R18-S1-P1-PORTABILITY-01",
-    "R18-MOB-PARETO-CLIP-01",
-    "DV-026",
-    "ASD-20261222-DV026",
-    "DV-031",
-    "RP-53",
-    "RP-127",
-    "R10-P2-TOUCH-01",
-    "R10-P2-MOB-PARETO-01",
-    "R10-P2-MOB-VC-OVERLAP-01",
-    "R10-P2-VERIFY-SEL-01",
-    "R10-P2-01",
-    "R10-P2-02"
+  "closed_in_cp019_r6": [
+    "DA-CP19R5-01",
+    "DA-CP19R5-02",
+    "DA-CP19R5-03",
+    "DA-CP19R5-04",
+    "DA-CP19R5-05"
+  ],
+  "closed_in_cp019_r5": [
+    "DA-CP19R4-02",
+    "DA-CP19R4-03",
+    "DA-CP19R4-04",
+    "DA-CP19R4-05 (chip clip)"
   ],
   "open_asks_carried": [
     "CB-SF11",
@@ -53,74 +52,43 @@
     "DV-032"
   ],
   "playwright_engine": "node-npm-playwright@1.52.0 (/usr/bin/chromium, zero Python Playwright)",
-  "screenshots_count": 56,
+  "screenshots_count": 57,
+  "screenshots": {
+    "count": 57,
+    "eaf": 29,
+    "motor_t": 28,
+    "engine": "node-npm-playwright-core@1.52.0 + /usr/bin/chromium"
+  },
+  "offline_artifact": {
+    "file": "tracker-app.html",
+    "bytes": 2446159,
+    "sha256": "c73e7c7dcfaff652532440823cd0928b1c12b2502bebe27f70ebbb1b00ee4a68"
+  },
+  "hosted_artifact": {
+    "file": "hosted-tracker-app.html",
+    "bytes": 2452683,
+    "sha256": "011496a8b47ee4dbd4852c58fd3625f10ed3f2eb41cc294c5edcf94b5c1c38f7"
+  },
   "artifacts": {
     "dist/tracker-app.html": {
-      "bytes": 2427632,
-      "sha256": "246cbc39688693d37bb74a69ccbe6972b5ee424f97a9d79c4fe5a62330ec2437"
+      "bytes": 2446159,
+      "sha256": "c73e7c7dcfaff652532440823cd0928b1c12b2502bebe27f70ebbb1b00ee4a68"
     },
     "dist-hosted/tracker-app.html": {
-      "bytes": 2434156,
-      "sha256": "100c11043737d767eee7ec010a571f7bae010d4b55fee8173d74a69c5a346589"
+      "bytes": 2452683,
+      "sha256": "011496a8b47ee4dbd4852c58fd3625f10ed3f2eb41cc294c5edcf94b5c1c38f7"
     },
     "dist-hosted/index.html": {
-      "bytes": 2434156,
-      "sha256": "100c11043737d767eee7ec010a571f7bae010d4b55fee8173d74a69c5a346589"
+      "bytes": 2452683,
+      "sha256": "011496a8b47ee4dbd4852c58fd3625f10ed3f2eb41cc294c5edcf94b5c1c38f7"
+    },
+    "server/src/router.ts": {
+      "bytes": 22791,
+      "sha256": "55308ec1cd5cc2a02946c2c537d1f28707ee941e26a16e1bbb68d3e6401f668b"
+    },
+    "server/dist/server/src/router.js": {
+      "bytes": 24800,
+      "sha256": "909fcfb9accb5f396db91639cf2102fb791caed3150b79ac227cc3ae5353fa6c"
     }
-  },
-  "source_candidate_folder_id": "1XOnxngDl3AF-N2lHdSmsqQpIwsiuV7g8",
-  "source_candidate_tarball_sha256": "4b18d54bc976643b3bec6f9b7bd099a81dd6cbfe544d9dba0fc7a74cccd57462",
-  "verdict": "FINALIZED_PASS (unanimous 3/3 independent Devil's Advocate Critic PASS: 0 P0 | 0 P1 | 7 P2)",
-  "promoted_at": "2026-12-22T06:54:00Z",
-  "critic_panel": {
-    "report_title": "DEVILS-ADVOCATE-CRITIC-CP018-R2-PASS-2026-12-22.md",
-    "unanimous_verdict": "PASS",
-    "p0": 0,
-    "p1": 0,
-    "p2": 7,
-    "specialists": [
-      {
-        "name": "Specialist 1/3 (Structural & Gate Integrity)",
-        "verdict": "PASS",
-        "p0": 0,
-        "p1": 0,
-        "p2": 1
-      },
-      {
-        "name": "Specialist 2/3 (Visual & Flow, Node Playwright)",
-        "verdict": "PASS",
-        "p0": 0,
-        "p1": 0,
-        "p2": 2
-      },
-      {
-        "name": "Specialist 3/3 (Component & Intent Critic)",
-        "verdict": "PASS",
-        "p0": 0,
-        "p1": 0,
-        "p2": 4
-      }
-    ]
-  },
-  "related_refs": {
-    "gemini_critic_8": "1TdU9vAi-fq1RPEVz0_cX96IvRVAKQVQg",
-    "implementation_plans": [
-      "1a_Ja5lA-BQdCY0Sj3-0_RRJqipAMWXph",
-      "1OxZQ4NKP8d_pdp9vXRObJFhNiHBnIJmv"
-    ],
-    "fold_004": "1_NkOLp8FwCqYW_-Xy6z_WRYES_rUvC95"
-  },
-  "carried_p2_items": [
-    "R18-S1-P2-VV-ESC-01",
-    "R10-P2-MOB-VC-OVERLAP-01",
-    "CP018-R2-P2-META-RAW",
-    "CP18-R2-P2-MMT-RAW-STATE",
-    "CP18-R2-P2-VC-SNAP-SIZE",
-    "CP18-R2-P2-MOTORT-SPEC",
-    "CP18-R2-P2-IP-REMAINDER"
-  ],
-  "open_items": [
-    "Carried non-blocking P2 polish items: R18-S1-P2-VV-ESC-01, R10-P2-MOB-VC-OVERLAP-01, CP018-R2-P2-META-RAW, CP18-R2-P2-MMT-RAW-STATE, CP18-R2-P2-VC-SNAP-SIZE, CP18-R2-P2-MOTORT-SPEC, CP18-R2-P2-IP-REMAINDER.",
-    "IP-1..IP-7 remain honestly open/in-progress per IMPLEMENTATION-PLANS-2026-12-22.md."
-  ]
+  }
 }

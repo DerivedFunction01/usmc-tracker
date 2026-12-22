@@ -1,4 +1,4 @@
-/* checkpoint-018 r2-candidate polish: zero hex outside tokens, zero rgba(), zero !important. */
+/* checkpoint-019 r2-candidate polish: zero hex outside tokens, zero rgba(), zero !important. */
 
 /* 1. R8-HOME-LAYOUT-01 & R9-HOME-FOLD-01: Compact desktop Home Pareto so Drill-Through Queue + >=1 data row sit < 900px on BOTH packs */
 @media (min-width: 1100px) {
@@ -118,6 +118,7 @@
   }
   html body .vc-lock-btn {
     min-height: 44px;
+    height: 44px;
     min-width: 58px;
     padding: 0 10px;
   }
@@ -197,8 +198,8 @@
     right: 2px;
   }
   html body .vc-svg {
-    width: 80px;
-    height: 80px;
+    width: 100px;
+    height: 100px;
   }
   html body [data-testid="viewer-fullscreen-dialog"] .vc-svg {
     width: 112px;
@@ -385,9 +386,9 @@
     margin: 0;
   }
   html body .amv-canvas {
-    height: 198px;
-    min-height: 196px;
-    max-height: 240px;
+    height: 244px;
+    min-height: 240px;
+    max-height: 280px;
   }
   /* DA-R8-P1-01 & IP-4: Compact ViewCube visible inside 844x390 fullscreen dialog with 44px Orbit hit target */
   html body [data-testid="viewer-fullscreen-dialog"] .vc-wrap {
@@ -398,21 +399,22 @@
     z-index: 4;
   }
   html body [data-testid="viewer-fullscreen-dialog"] .vc-svg {
-    width: 72px;
-    height: 72px;
+    width: 100px;
+    height: 100px;
   }
   html body [data-testid="viewer-fullscreen-dialog"] .vc-lock-btn {
     position: relative;
-    min-height: 28px;
-    height: 28px;
-    padding: 0 6px;
-    font-size: 10px;
+    min-height: 44px;
+    height: 44px;
+    min-width: 58px;
+    padding: 0 10px;
+    font-size: 11px;
     overflow: visible;
   }
   html body [data-testid="viewer-fullscreen-dialog"] .vc-lock-btn::after {
     content: "";
     position: absolute;
-    inset: -8px 0;
+    inset: -9px -4px;
   }
   html body [data-testid="viewer-fullscreen-dialog"] .amv-stage,
   html body [data-testid="viewer-fullscreen-dialog"] .amv-canvas {

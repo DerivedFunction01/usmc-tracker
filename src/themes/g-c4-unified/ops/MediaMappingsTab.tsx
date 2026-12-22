@@ -145,18 +145,22 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
         aria-label="Load optional media or manual asset pack zip"
       />
 
-      <div className="bi-card-head">
+      <div className="bi-card-head mm-compact-head">
         <div>
           <h2 className="bi-card-title">
             <ArrowLeftRight size={16} /> Corpus Media Mappings Overlay
           </h2>
-          <p className="bi-card-sub">
+          <p className="bi-card-sub mm-sub-desktop">
             {port.assets.length} pointer-only assets (external links) | {port.mappings.length} many-to-many links
             ({humanLabel("depicts")} {port.relationCounts.depicts}, {humanLabel("documents")} {port.relationCounts.documents},{" "}
             {humanLabel("evidences")} {port.relationCounts.evidences}) | {port.standInCount} photo stand-in{" "}
             | {port.coverageGaps.length} coverage gaps.
           </p>
         </div>
+      </div>
+
+      <details className="mm-filters-details" open={typeof window === "undefined" ? true : (window.innerWidth > 640 && window.innerHeight > 500)}>
+        <summary className="mm-filters-summary">Filters &amp; Views ({port.assets.length})</summary>
         <div className="gc4-seg-group" role="tablist" aria-label="Media mappings views">
           {([
             ["assets", "By Asset"],
@@ -178,7 +182,6 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
             <Upload size={13} /> Load Pack
           </Button>
         </div>
-      </div>
 
       {packStatus && (
         <div className="bi-card-sub gc4-mb-6" role="status">
@@ -206,6 +209,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
           photo stand-in / provisional only
         </label>
       </div>
+      </details>
 
       {mode === "assets" && (
         <SplitPane
@@ -229,7 +233,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
                   <div className="wa-kv-list gc4-mt-10">
                     <div><span>Asset ID</span><code>{activeAsset.asset_id}</code></div>
                     <div><span>SHA-256 Pointer</span><code>{activeAsset.sha256}</code></div>
-                    <div><span>Rendition Grade / State</span><strong>{activeAsset.rendition_grade} / {activeAsset.rendition_state}</strong></div>
+                    <div><span>Rendition Grade / State</span><strong>{humanLabel(activeAsset.rendition_grade)} / {humanLabel(activeAsset.rendition_state)}</strong></div>
                     <div><span>Stand-In / Proxy</span><strong>{activeAsset.photo_stand_in ? "Yes (stand-in)" : activeAsset.provisional_proxy ? "Provisional proxy" : "No"}</strong></div>
                     <div><span>Source Pack</span><code>{activeAsset.source_pack}</code></div>
                     <div><span>BLOBs Embedded</span><strong>false (pointer-only)</strong></div>
@@ -276,7 +280,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
                   </div>
                   <div className="bi-card-sub">{a.title}</div>
                   <div className="mm-meta">
-                    Grade: <code>{a.rendition_grade}</code> | SHA-256: <code>{a.sha256.slice(0, 12)}…</code>
+                    Grade: <code>{humanLabel(a.rendition_grade)}</code> | SHA-256: <code>{a.sha256.slice(0, 12)}…</code>
                   </div>
                 </button>
               ))}
@@ -337,7 +341,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
                           <FileImage size={13} /> {humanLabel(m.relation)} &larr; <code>{m.asset_id}</code>
                         </Button>
                         <span className="bi-card-sub">
-                          {asset ? ` ${asset.title} (${asset.rendition_grade})` : ""}
+                          {asset ? ` ${asset.title} (${humanLabel(asset.rendition_grade)})` : ""}
                         </span>
                       </div>
                     );

@@ -20,7 +20,6 @@ import { IconButton } from "../primitives/IconButton";
 import { Input } from "../primitives/Input";
 import { Kbd } from "../primitives/Kbd";
 import { Select } from "../primitives/Select";
-import { PaginationBar } from "../layout/PaginationBar";
 import { EmptyStrip } from "../overlays/EmptyStrip";
 import { Modal } from "../overlays/Modal";
 
@@ -118,7 +117,7 @@ export function MediaViewer({
   const safeIndex = Math.max(0, Math.min(Math.max(0, pages.length - 1), activeIndex));
   const activePage = pages[safeIndex] ?? null;
 
-  const [railOpen, setRailOpen] = useState(true);
+  const [railOpen, setRailOpen] = useState(false);
   const [showOverlay, setShowOverlay] = useState(true);
   const [originalPaper, setOriginalPaper] = useState(false);
   const [domPolarity, setDomPolarity] = useState<string>(() => {
@@ -141,6 +140,7 @@ export function MediaViewer({
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [activeRegionId, setActiveRegionId] = useState<string | null>(null);
   const [imgUrl, setImgUrl] = useState<string | null>(null);
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [thumbUrls, setThumbUrls] = useState<Record<string, string>>({});
@@ -168,6 +168,7 @@ export function MediaViewer({
     setLoadedFullText(activePage?.fullText ?? "");
     setZoom(1);
     setPan({ x: 0, y: 0 });
+    setActiveRegionId(null);
 
     if (!activePage || isExcluded) return;
 
@@ -447,60 +448,41 @@ export function MediaViewer({
               draggable={false}
             />
           ) : (
-            <div className="ui-mv-wireframe" aria-label="Unloaded media pack normalized region wireframe">
-              <svg viewBox="0 0 100 60" width="100%" height="100%" role="img" aria-label="Normalized 0..1 region frame">
-                <rect x="0.5" y="0.5" width="99" height="59" rx="2" fill="var(--bi-surface-alt)" stroke="var(--bi-border-strong)" strokeWidth="0.6" />
-                {[20, 40, 60, 80].map((gx) => (
-                  <line key={`gx-${gx}`} x1={gx} y1="0" x2={gx} y2="60" stroke="var(--bi-grid)" strokeWidth="0.3" strokeDasharray="1.5 1.5" />
-                ))}
-                {[15, 30, 45].map((gy) => (
-                  <line key={`gy-${gy}`} x1="0" y1={gy} x2="100" y2={gy} stroke="var(--bi-grid)" strokeWidth="0.3" strokeDasharray="1.5 1.5" />
-                ))}
-                {showOverlay &&
-                  (activePage.regions ?? []).map((reg, idx) => {
-                    const rx = reg.x * 100;
-                    const ry = reg.y * 60;
-                    const rw = Math.max(8, reg.w * 100);
-                    const rh = Math.max(8, reg.h * 60);
-                    const pillW = Math.min(92, Math.max(22, reg.label.length * 1.9 + 3));
-                    const lx = Math.min(rx + 1, 98 - pillW);
-                    const ly = Math.min(ry + 1 + (idx % 3) * 0.2, 52);
-                    return (
-                      <g key={reg.id}>
-                        <rect
-                          x={rx}
-                          y={ry}
-                          width={rw}
-                          height={rh}
-                          fill="var(--bi-accent-soft)"
-                          fillOpacity="0.65"
-                          stroke="var(--bi-accent)"
-                          strokeWidth="0.55"
-                        />
-                        <rect
-                          x={lx}
-                          y={ly}
-                          width={pillW}
-                          height="5.2"
-                          rx="1"
-                          fill="var(--bi-surface)"
-                          stroke="var(--bi-border-strong)"
-                          strokeWidth="0.25"
-                        />
-                        <text x={lx + 1.4} y={ly + 3.6} fontSize="2.7" fontWeight="700" fill="var(--bi-ink)">
-                          {reg.label}
-                        </text>
-                      </g>
-                    );
-                  })}
-              </svg>
-              <div className="ui-mv-empty-banner">
-                <span>Pointer-only | SHA-256 <code>{activePage.sha256.slice(0, 12)}…</code></span>
-                {onRequestLoadPack && (
-                  <Button size="compact" onClick={onRequestLoadPack}>
-                    <Upload size={12} /> Load Media Pack
-                  </Button>
+            <div className="ui-mv-wireframe" aria-label="Pointer-only plate reference frame">
+              <div className="ui-mv-wireframe-note">
+                <strong>No public plate image</strong>
+                <span>Pointer-only asset. Region outlines below show normalized reference bounds.</span>
+              </div>
+              <div className="ui-mv-wireframe-surface" role="img" aria-label="Normalized region reference frame">
+                {showOverlay && (activePage.regions ?? []).length > 0 && (
+                  <div className="ui-mv-hotspot-layer">
+                    {(activePage.regions ?? []).map((reg, idx) => {
+                      const isActive = activeRegionId === reg.id;
+                      const cornerClass = ["is-corner-tl", "is-corner-tr", "is-corner-br", "is-corner-bl"][idx % 4];
+                      return (
+                        <div
+                          key={reg.id}
+                          className={`ui-mv-region-box ${cornerClass}${isActive ? " is-active" : ""}`}
+                          style={{
+                            left: `${reg.x * 100}%`,
+                            top: `${reg.y * 100}%`,
+                            width: `${Math.max(10, reg.w * 100)}%`,
+                            height: `${Math.max(12, reg.h * 100)}%`,
+                          }}
+                          title={reg.label}
+                          onMouseEnter={() => setActiveRegionId(reg.id)}
+                          onMouseLeave={() => setActiveRegionId((cur) => (cur === reg.id ? null : cur))}
+                          onClick={() => setActiveRegionId((cur) => (cur === reg.id ? null : reg.id))}
+                        >
+                          <span className={`ui-mv-region-idx ${cornerClass} ui-tnum`}>{idx + 1}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
                 )}
+              </div>
+              <div className="ui-mv-empty-banner">
+                <span>Pointer-only | SHA-256 <code>{activePage.sha256.slice(0, 12)}...</code></span>
               </div>
             </div>
           )}
@@ -508,18 +490,19 @@ export function MediaViewer({
           {/* Region callout overlays on top of real rendered PDF/image */}
           {(hasRealCanvas || hasRealImage) && showOverlay && (activePage.regions ?? []).length > 0 && (
             <div className="ui-mv-hotspot-layer" aria-hidden="true">
-              {(activePage.regions ?? []).map((reg) => (
+              {(activePage.regions ?? []).map((reg, idx) => (
                 <div
                   key={reg.id}
-                  className="ui-mv-hotspot"
+                  className={`ui-mv-region-box${activeRegionId === reg.id ? " is-active" : ""}`}
                   style={{
                     left: `${reg.x * 100}%`,
                     top: `${reg.y * 100}%`,
                     width: `${reg.w * 100}%`,
                     height: `${reg.h * 100}%`,
                   }}
+                  title={reg.label}
                 >
-                  <span className="ui-mv-hotspot-label">{reg.label}</span>
+                  <span className="ui-mv-region-idx ui-tnum">{idx + 1}</span>
                 </div>
               ))}
             </div>
@@ -629,7 +612,7 @@ export function MediaViewer({
               onClick={() => setOriginalPaper((v) => !v)}
               title="Toggle inverted slate paper vs dimmed original paper in DUSK mode"
             >
-              {originalPaper ? "Inverted" : "Orig Paper"}
+              {originalPaper ? "Inverted" : "Paper"}
             </Button>
           )}
           <IconButton
@@ -643,16 +626,17 @@ export function MediaViewer({
 
       {/* Stepper + figure jump + in-page text search (no endless vertical PDF scroll) */}
       <div className="ui-mv-nav-row">
-        <PaginationBar
-          page={safeIndex + 1}
-          totalPages={pages.length}
-          totalItems={pages.length}
-          pageSize={1}
-          pageSizes={[1]}
-          onPageChange={(next) => onPageChange(Math.max(0, Math.min(pages.length - 1, next - 1)))}
-          onPageSizeChange={() => undefined}
-          label="Manual page stepper"
-        />
+        <div className="ui-mv-pager" role="group" aria-label="Manual page stepper">
+          <Button size="compact" onClick={goPrev} disabled={safeIndex === 0} aria-label="Previous page">
+            <ChevronLeft size={14} /> Prev
+          </Button>
+          <span className="ui-mv-pager-count ui-tnum">
+            {safeIndex + 1} / {pages.length}
+          </span>
+          <Button size="compact" onClick={goNext} disabled={safeIndex >= pages.length - 1} aria-label="Next page">
+            Next <ChevronRight size={14} />
+          </Button>
+        </div>
         {pages.length > 1 && (
           <Select
             label="Jump to figure or page"
@@ -708,7 +692,32 @@ export function MediaViewer({
           </nav>
         )}
 
-        <div className="ui-mv-canvas-wrap">{renderCanvasBody()}</div>
+        <div className="ui-mv-canvas-wrap">
+          {renderCanvasBody()}
+          {showOverlay && (activePage.regions ?? []).length > 0 && (
+            <div className="ui-mv-region-legend" role="list" aria-label="Region annotations">
+              {(activePage.regions ?? []).map((reg, idx) => {
+                const isActive = activeRegionId === reg.id;
+                return (
+                  <button
+                    key={reg.id}
+                    type="button"
+                    role="listitem"
+                    className={`ui-mv-hotspot-label${isActive ? " is-active" : ""}`}
+                    onMouseEnter={() => setActiveRegionId(reg.id)}
+                    onMouseLeave={() => setActiveRegionId((cur) => (cur === reg.id ? null : cur))}
+                    onFocus={() => setActiveRegionId(reg.id)}
+                    onBlur={() => setActiveRegionId((cur) => (cur === reg.id ? null : cur))}
+                    onClick={() => setActiveRegionId((cur) => (cur === reg.id ? null : reg.id))}
+                  >
+                    <span className="ui-mv-legend-num ui-tnum">{idx + 1}</span>
+                    <span>{reg.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Accessible hidden full-text copy aid when text layer spans are absent but fullText exists */}

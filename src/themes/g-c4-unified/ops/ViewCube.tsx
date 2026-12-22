@@ -1,5 +1,5 @@
-/** Branch A - Compact 64x64px hairline SVG ViewCube + Lock Orbit toggle (G-C4 v2.1).
- * Zero CDN, zero glow/particles, ortho/iso snaps, touch-safe orbit lock for 390px. */
+/** Branch A - Crisp hairline SVG ViewCube + Lock Orbit toggle (G-C4 v3.11.0).
+ * Zero CDN, zero glow/particles, >=10px effective SVG labels, touch-safe 44px orbit lock. */
 import { Lock, Unlock } from "lucide-react";
 import type { Preset } from "./viewerMath";
 
@@ -28,14 +28,14 @@ export function ViewCube({
         onClick={onToggleLockOrbit}
         title={lockOrbit ? "Orbit locked for touch/scroll" : "Lock 3D orbit"}
       >
-        {lockOrbit ? <Lock size={11} aria-hidden="true" /> : <Unlock size={11} aria-hidden="true" />}
+        {lockOrbit ? <Lock size={13} aria-hidden="true" /> : <Unlock size={13} aria-hidden="true" />}
         <span>{lockOrbit ? "Locked" : "Orbit"}</span>
       </button>
 
       <svg
-        width="64"
-        height="64"
-        viewBox="0 0 64 66"
+        width="100"
+        height="100"
+        viewBox="0 0 100 104"
         className="vc-svg"
         data-testid="viewcube-svg"
         role="group"
@@ -43,7 +43,7 @@ export function ViewCube({
       >
         {/* Isometric Top face */}
         <polygon
-          points="32,8 52,18 32,28 12,18"
+          points="50,6 88,24 50,42 12,24"
           className={`vc-face${activePreset === "top" ? " active" : ""}`}
           data-testid="viewcube-face-top"
           role="button"
@@ -52,11 +52,11 @@ export function ViewCube({
           onClick={() => onSnapPreset("top")}
           onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSnapPreset("top"); } }}
         />
-        <text x="32" y="20.5" textAnchor="middle" className="vc-label" pointerEvents="none">TOP</text>
+        <text x="50" y="28" textAnchor="middle" className="vc-label" pointerEvents="none">TOP</text>
 
         {/* Isometric Front-Left face */}
         <polygon
-          points="12,18 32,28 32,48 12,38"
+          points="12,24 50,42 50,72 12,54"
           className={`vc-face${activePreset === "front" ? " active" : ""}`}
           data-testid="viewcube-face-front"
           role="button"
@@ -65,11 +65,11 @@ export function ViewCube({
           onClick={() => onSnapPreset("front")}
           onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSnapPreset("front"); } }}
         />
-        <text x="22" y="36" textAnchor="middle" className="vc-label" pointerEvents="none">FRT</text>
+        <text x="31" y="53" textAnchor="middle" className="vc-label" pointerEvents="none">FRT</text>
 
         {/* Isometric Side-Right face */}
         <polygon
-          points="32,28 52,18 52,38 32,48"
+          points="50,42 88,24 88,54 50,72"
           className={`vc-face${activePreset === "side" ? " active" : ""}`}
           data-testid="viewcube-face-side"
           role="button"
@@ -78,9 +78,9 @@ export function ViewCube({
           onClick={() => onSnapPreset("side")}
           onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSnapPreset("side"); } }}
         />
-        <text x="42" y="36" textAnchor="middle" className="vc-label" pointerEvents="none">SIDE</text>
+        <text x="69" y="53" textAnchor="middle" className="vc-label" pointerEvents="none">SIDE</text>
 
-        {/* Corner ISO snap (larger transparent hit target preserves legibility) */}
+        {/* Corner ISO snap positioned on top vertex so FRT/SIDE labels stay unobstructed */}
         <g
           className="vc-iso-action"
           data-testid="viewcube-face-iso"
@@ -90,17 +90,17 @@ export function ViewCube({
           onClick={() => onSnapPreset("iso")}
           onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSnapPreset("iso"); } }}
         >
-          <circle cx="32" cy="28" r="10" fill="transparent" stroke="none" />
+          <circle cx="50" cy="6" r="10" fill="transparent" stroke="none" />
           <circle
-            cx="32"
-            cy="28"
-            r="4.5"
+            cx="50"
+            cy="6"
+            r="4"
             className={`vc-corner${activePreset === "iso" ? " active" : ""}`}
             pointerEvents="none"
           />
         </g>
 
-        {/* Quick REAR / FIT bottom row */}
+        {/* Quick REAR / FIT bottom row with >=10px effective label font */}
         <g
           className="vc-mini-action"
           data-testid="viewcube-face-rear"
@@ -110,8 +110,8 @@ export function ViewCube({
           onClick={() => onSnapPreset("rear")}
           onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSnapPreset("rear"); } }}
         >
-          <rect x="6" y="49" width="26" height="16" rx="1" className={`vc-pill${activePreset === "rear" ? " active" : ""}`} />
-          <text x="18" y="59.5" textAnchor="middle" className="vc-sub">REAR</text>
+          <rect x="6" y="76" width="42" height="24" rx="2" className={`vc-pill${activePreset === "rear" ? " active" : ""}`} />
+          <text x="27" y="92" textAnchor="middle" className="vc-sub">REAR</text>
         </g>
         <g
           className="vc-mini-action"
@@ -122,8 +122,8 @@ export function ViewCube({
           onClick={onFit}
           onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onFit(); } }}
         >
-          <rect x="34" y="49" width="26" height="16" rx="1" className="vc-pill" />
-          <text x="46" y="59.5" textAnchor="middle" className="vc-sub">FIT</text>
+          <rect x="52" y="76" width="42" height="24" rx="2" className="vc-pill" />
+          <text x="73" y="92" textAnchor="middle" className="vc-sub">FIT</text>
         </g>
       </svg>
     </div>

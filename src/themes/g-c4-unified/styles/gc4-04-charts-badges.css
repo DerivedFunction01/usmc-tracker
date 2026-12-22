@@ -68,7 +68,7 @@
   display: block;
   width: 100%;
   height: auto;
-  max-height: 210px;
+  max-height: none;
 }
 .sm-assert-list {
   list-style: none;

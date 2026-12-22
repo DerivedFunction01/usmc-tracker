@@ -147,7 +147,7 @@ async function runSuite(htmlPath, eafZip, mtZip, outDir) {
     const ov0 = await getOverflowX(page);
     record(
       "L-00:unloaded-shell",
-      pillText.includes("No pack loaded") && ov0 === 0 ? "PASS" : "FAIL",
+      pillText.includes("Embedded assets active | No inventory pack") && ov0 === 0 ? "PASS" : "FAIL",
       `pill='${pillText.trim()}', overflowX=${ov0}`,
     );
 

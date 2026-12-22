@@ -1,0 +1,746 @@
+/* === checkpoint-019 r1-candidate: DA-CP18-P1-01..04 + P2-01 === */
+
+/* DA-CP18-P1-01: Linear/Figma-grade MediaViewer chrome & fixed-pixel CSS region overlays */
+.ui-mv-root {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  outline: none;
+}
+.ui-mv-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--bi-border);
+}
+.ui-mv-meta-badges,
+.ui-mv-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.ui-mv-zoom-readout {
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 40px;
+  text-align: center;
+  color: var(--bi-ink-muted);
+}
+.ui-mv-nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ui-mv-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+.ui-mv-pager-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bi-ink-muted);
+  min-width: 44px;
+  text-align: center;
+  white-space: nowrap;
+}
+.ui-mv-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 180px;
+  max-width: 300px;
+  color: var(--bi-ink-muted);
+}
+.ui-mv-search .ui-input {
+  width: 100%;
+  min-height: 30px;
+  font-size: 12px;
+}
+.ui-mv-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-width: 0;
+}
+@media (min-width: 641px) {
+  .ui-mv-body.has-rail {
+    grid-template-columns: 112px minmax(0, 1fr);
+    align-items: start;
+  }
+  .ui-mv-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 440px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .ui-mv-thumb {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    width: 100%;
+    padding: 5px 8px;
+    border: 1px solid var(--bi-border);
+    border-radius: 6px;
+    background: var(--bi-surface-alt);
+    color: var(--bi-ink);
+    font-size: 11px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .ui-mv-thumb.active {
+    border-color: var(--bi-accent);
+    background: var(--bi-accent-soft);
+  }
+  .ui-mv-thumb-fallback {
+    font-weight: 700;
+    font-size: 11px;
+    color: var(--bi-ink-muted);
+  }
+  .ui-mv-thumb-caption {
+    font-size: 10.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 92px;
+  }
+  .ui-mv-mobile-bar {
+    display: none;
+  }
+}
+.ui-mv-canvas-wrap {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--bi-border-strong);
+  border-radius: 8px;
+  background: var(--bi-surface);
+}
+.ui-mv-stage {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--bi-surface);
+}
+.ui-mv-transform {
+  position: relative;
+  width: 100%;
+  transform-origin: center center;
+}
+.ui-mv-wireframe {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+}
+.ui-mv-wireframe-surface {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 220px;
+  max-height: 360px;
+  border: 1px dashed var(--bi-border-strong);
+  border-radius: 8px;
+  background: var(--bi-surface-alt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.ui-mv-wireframe-note {
+  position: relative;
+  z-index: 2;
+  align-self: flex-end;
+  margin-bottom: 10px;
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--bi-surface);
+  border: 1px solid var(--bi-border);
+  text-align: center;
+  pointer-events: none;
+  max-width: calc(100% - 20px);
+}
+.ui-mv-wireframe-note strong {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--bi-ink);
+}
+.ui-mv-wireframe-note span {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--bi-ink-muted);
+}
+.ui-mv-hotspot-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ui-mv-region-box {
+  position: absolute;
+  border: 1.5px solid var(--bi-accent);
+  background: var(--bi-accent-soft);
+  opacity: 0.55;
+  border-radius: 4px;
+  pointer-events: auto;
+  transition: opacity 0.12s ease, border-width 0.12s ease;
+}
+.ui-mv-region-box.is-active,
+.ui-mv-region-box:hover {
+  opacity: 0.95;
+  border-width: 2px;
+  z-index: 3;
+}
+.ui-mv-region-idx {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 999px;
+  background: var(--bi-surface);
+  color: var(--bi-accent);
+  border: 1px solid var(--bi-accent);
+}
+.ui-mv-region-box.is-active .ui-mv-region-idx {
+  background: var(--bi-accent);
+  color: var(--bi-surface);
+}
+.ui-mv-region-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--bi-border);
+  background: var(--bi-surface-alt);
+}
+.ui-mv-hotspot-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  font-size: 11.5px;
+  line-height: 1.25;
+  font-weight: 600;
+  background: var(--bi-surface);
+  color: var(--bi-ink);
+  border: 1px solid var(--bi-border-strong);
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ui-mv-hotspot-label.is-active,
+.ui-mv-hotspot-label:hover,
+.ui-mv-hotspot-label:focus-visible {
+  border-color: var(--bi-accent);
+  background: var(--bi-accent-soft);
+  outline: none;
+}
+.ui-mv-legend-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--bi-surface-alt);
+  color: var(--bi-accent);
+  border: 1px solid var(--bi-accent);
+}
+.ui-mv-empty-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  font-size: 11.5px;
+  background: var(--bi-surface-alt);
+  border: 1px solid var(--bi-border);
+  border-radius: 6px;
+  color: var(--bi-ink-muted);
+}
+.ui-mv-nvg-note {
+  display: none;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--bi-warn);
+  padding: 2px 6px;
+  border: 1px solid var(--bi-warn);
+  border-radius: 4px;
+  background: var(--bi-warn-soft);
+}
+[data-theme="nvg"] .ui-mv-nvg-note,
+[data-polarity="nvg"] .ui-mv-nvg-note {
+  display: inline-flex;
+  align-items: center;
+}
+.ui-mv-hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+  color: var(--bi-ink-muted);
+  padding-top: 2px;
+}
+
+/* DA-CP18-P1-02: Mobile 390x844 #/media compact chrome so plate sits ABOVE the 844px fold */
+@media (max-width: 640px) {
+  .ui-mv-hints { display: none; }
+  html body .gc4-seg-group,
+  html body .gc4-filter-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+  html body .gc4-seg-group::-webkit-scrollbar,
+  html body .gc4-filter-row::-webkit-scrollbar {
+    display: none;
+  }
+  html body .gc4-seg-group > *,
+  html body .gc4-filter-row > * {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .ui-mv-controls {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+  .ui-mv-controls::-webkit-scrollbar { display: none; }
+  .ui-mv-controls > * { flex: 0 0 auto; }
+  .ui-mv-rail {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 6px;
+    padding: 2px 0;
+    max-height: 48px;
+  }
+  .ui-mv-rail::-webkit-scrollbar { display: none; }
+  .ui-mv-stage { padding: 8px; }
+  .ui-mv-wireframe-surface {
+    min-height: 170px;
+    max-height: 220px;
+  }
+  /* DA-CP18-P2-01: Remove mid-word mask clip on mobile Home Night Shift bookmark */
+  html body .bi-bookmark-row {
+    mask-image: none;
+    -webkit-mask-image: none;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 6px;
+    padding: 2px 2px 4px;
+  }
+  html body .bi-bookmark-row .bi-bm-label {
+    font-size: 0;
+    gap: 0;
+  }
+  html body .bi-bookmark-row button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding-left: 7px;
+    padding-right: 7px;
+    font-size: 11.5px;
+  }
+  html body .bi-bookmark-row {
+    gap: 4px;
+  }
+  /* DA-CP18-P1-03: Invisible hit target expansion on ViewCube REAR/FIT + help buttons */
+  .vc-fit-btn,
+  button[data-testid="viewcube-face-rear"],
+  button[data-testid="viewcube-fit-btn"] {
+    position: relative;
+  }
+  button[data-testid="viewcube-face-rear"],
+  button[data-testid="viewcube-fit-btn"] {
+    min-height: 20px;
+    min-width: 32px;
+  }
+  .vc-fit-btn::after,
+  button[data-testid="viewcube-face-rear"]::after,
+  button[data-testid="viewcube-fit-btn"]::after {
+    content: "";
+    position: absolute;
+    inset: -13px -8px;
+  }
+}
+
+/* DA-CP18-P1-04 & ASD-CP019-03: Landscape 844x390 header buttons >= 44px hit height without clipping */
+@media (max-height: 500px) {
+  html body .bi-header-top button,
+  html body .bi-controls button,
+  html body .bi-nav-btn,
+  html body .bi-search-btn,
+  html body header button:not(.help-pop-btn),
+  html body .gc4-topbar button:not(.help-pop-btn),
+  html body .gc4-header button:not(.help-pop-btn) {
+    min-height: 44px;
+  }
+  html body .bi-header-top,
+  html body .bi-controls {
+    align-items: center;
+  }
+}
+
+/* === checkpoint-019 r3-candidate: DA-CP19R2 P0/P1/P2 root fixes === */
+
+/* DA-CP19R2-P0-02: Enforce >= 10px effective ViewCube SVG text globally */
+html body .vc-svg {
+  width: 100px;
+  height: 100px;
+}
+html body .vc-svg .vc-label {
+  font-size: 10.5px;
+  font-weight: 700;
+}
+html body .vc-svg .vc-sub {
+  font-size: 10px;
+  font-weight: 700;
+}
+html body .vc-lock-btn {
+  min-height: 44px;
+  height: 44px;
+  min-width: 58px;
+  padding: 0 10px;
+  font-size: 11px;
+}
+
+/* DA-CP19R2-P1-01: Import Pack >= 44px globally */
+html body .bi-import-pack-btn {
+  min-height: 44px;
+  height: 44px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* DA-CP19R2-P0-03: Non-overlapping corner badges + note strip above wireframe */
+.ui-mv-wireframe-note {
+  align-self: stretch;
+  margin-bottom: 0;
+  border-radius: 6px;
+  justify-content: flex-start;
+  text-align: left;
+}
+.ui-mv-region-idx.is-corner-tl { top: -8px; left: -8px; right: auto; bottom: auto; }
+.ui-mv-region-idx.is-corner-tr { top: -8px; right: -8px; left: auto; bottom: auto; }
+.ui-mv-region-idx.is-corner-br { bottom: -8px; right: -8px; top: auto; left: auto; }
+.ui-mv-region-idx.is-corner-bl { bottom: -8px; left: -8px; top: auto; right: auto; }
+.ui-mv-wireframe-surface { overflow: visible; }
+
+/* DA-CP19R2-P1-02: Prevent Load / Paper clipping on narrow viewports & >= 44px media controls */
+.gc4-seg-group button,
+.ui-mv-controls button,
+.ui-mv-controls .ui-btn,
+.ui-mv-nav-row button,
+.ui-mv-nav-row select {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  html body .gc4-seg-group {
+    padding-right: 10px;
+    gap: 6px;
+  }
+  html body .gc4-seg-group button,
+  html body .ui-mv-controls button,
+  html body .ui-mv-nav-row button,
+  html body .ui-mv-nav-row select {
+    min-height: 44px;
+    height: 44px;
+  }
+  /* DA-CP19R2-P1-03: Dock mobile inline ViewCube clear of M-31 silhouette */
+  html body .amv-wrap:not([data-fullscreen="true"]) .vc-wrap {
+    position: static;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* DA-CP19R2-P0-01 & P1-01: Landscape 844x390 header buttons >= 44px & canvas >= 240px */
+@media (max-height: 500px) {
+  html body header.bi-header button,
+  html body .bi-header .gc4-util-btn,
+  html body .bi-header .gc4-mobile-nav-toggle,
+  html body .bi-header .bi-polarity-btn,
+  html body .bi-header-top button,
+  html body .bi-controls button,
+  html body .bi-nav-btn,
+  html body .bi-search-btn {
+    min-height: 44px;
+    height: 44px;
+  }
+  html body .gc4-seg-group button,
+  html body .ui-mv-controls button,
+  html body .ui-mv-nav-row button {
+    min-height: 44px;
+    height: 44px;
+  }
+  html body .amv-stage {
+    min-height: 244px;
+  }
+  html body .amv-canvas {
+    height: 244px;
+    min-height: 240px;
+    max-height: 280px;
+  }
+}
+
+/* === checkpoint-019 r5-candidate: DA-CP19R4 P0/P1/P2 fixes === */
+
+/* DA-CP19R4-01: sm-bay-svg renders >= 1:1 scale WITHOUT 1em body blowup */
+html body .sm-bay-svg {
+  min-width: 740px;
+  min-height: 340px;
+  max-height: none;
+  height: auto;
+}
+html body .sm-svg-scroll-shell {
+  overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* DA-CP19R4-05/06: Wrap spatial relation pills and isolate scroll list painting */
+html body .sg-rel-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 100%;
+  overflow-x: visible;
+}
+html body .sg-entity-list {
+  contain: layout paint;
+}
+
+/* DA-CP19R4-04: Collapsible #/media filters & views so wireframe stage starts above fold */
+.mm-filters-details {
+  margin-bottom: 8px;
+}
+.mm-filters-summary {
+  display: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  padding: 0 12px;
+  min-height: 44px;
+  line-height: 44px;
+  border: 1px solid var(--bi-border-strong);
+  border-radius: 6px;
+  background: var(--bi-surface-alt);
+  color: var(--bi-ink);
+  list-style: none;
+}
+.mm-filters-details[open] .mm-filters-summary {
+  margin-bottom: 6px;
+}
+@media (max-width: 640px), (max-height: 500px) {
+  .mm-filters-summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mm-sub-desktop {
+    display: none;
+  }
+  html body .mm-compact-head {
+    margin-bottom: 4px;
+    padding-bottom: 2px;
+  }
+  html body .ui-mv-controls {
+    display: flex;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    max-width: 100%;
+    gap: 4px;
+    padding-bottom: 4px;
+  }
+  html body .ui-mv-controls button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 4px 6px;
+  }
+  html body .ui-mv-page-strip,
+  html body .ui-mv-search-row {
+    display: none;
+  }
+}
+
+/* Mobile <= 640px: wrap buttons cleanly with >= 44px tap targets and 0 right-edge clipping */
+@media (max-width: 640px) {
+  html body .gc4-seg-group,
+  html body .gc4-filter-row {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    max-width: 100%;
+    padding-right: 0;
+    gap: 6px;
+  }
+  html body .gc4-seg-group > *,
+  html body .gc4-filter-row > * {
+    flex: 0 1 auto;
+    max-width: 100%;
+  }
+  html body .gc4-seg-group button,
+  html body .gc4-filter-row button,
+  html body .ui-mv-controls button,
+  html body .ui-mv-hotspot-label {
+    min-height: 44px;
+    height: auto;
+    min-width: 44px;
+    padding: 6px 10px;
+    white-space: nowrap;
+  }
+  html body .sg-edge-list,
+  html body .sg-filter-row,
+  html body .sm-chip-row,
+  html body .bi-chip-row {
+    flex-wrap: wrap;
+    max-width: 100%;
+    overflow-x: visible;
+  }
+}
+
+/* Landscape <= 500px height: canvas >= 246px inner height, normal-flow toolbar, clean header wrap */
+@media (max-height: 500px) {
+  html body .bi-top-bar,
+  html body header {
+    row-gap: 4px;
+    padding-bottom: 4px;
+  }
+  html body .gc4-filter-row button,
+  html body .ui-mv-hotspot-label,
+  html body .ui-mv-region-legend button,
+  html body .gc4-seg-group button,
+  html body .ui-mv-controls button,
+  html body .ui-mv-nav-row button,
+  html body .bi-card button:not(.help-pop-btn),
+  html body .amv-toolbar-compact button {
+    min-height: 44px;
+    height: auto;
+  }
+  html body .amv-wrap {
+    gap: 2px;
+  }
+  html body .amv-stage {
+    position: relative;
+    min-height: 244px;
+  }
+  html body .amv-canvas {
+    height: 246px;
+    min-height: 244px;
+    max-height: 256px;
+    box-sizing: border-box;
+  }
+  html body .amv-toolbar-compact {
+    display: none;
+  }
+}
+
+/* DA-CP19R4-07: Crisp ViewCube mini action targets */
+html body .vc-svg .vc-mini-action rect {
+  stroke-width: 1.2;
+}
+html body .vc-svg .vc-mini-action text {
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+/* === checkpoint-019 r6-candidate: DA-CP19R5 P0/P1/P2 fixes === */
+
+/* DA-CP19R5-05: Full-width Bay & Yard card on desktop so 740px sm-bay-svg shows 20 ft ISO without scroll */
+@media (min-width: 1024px) {
+  html body .sm-bay-card-full {
+    grid-column: 1 / -1;
+  }
+  html body .sm-bay-svg {
+    width: 100%;
+    max-width: 960px;
+    min-width: 740px;
+    height: auto;
+    margin: 0 auto;
+    display: block;
+  }
+}
+
+/* DA-CP19R5-02: Eliminate scroll-container raw rect overlaps on tablet/mobile/landscape #/home?opsTab=spatial */
+@media (max-width: 1024px) {
+  html body .sg-entity-list {
+    max-height: none;
+    overflow-y: visible;
+  }
+}
+
+/* DA-CP19R5-02: Landscape header row spacing so DAY/DUSK never overlap Media Mappings */
+@media (max-height: 500px) {
+  html body .bi-header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  html body .bi-header-top {
+    margin-bottom: 4px;
+    padding-bottom: 4px;
+    row-gap: 6px;
+  }
+}
+
+/* DA-CP19R5-02: Keep quick-action FAB clear of LOC-028/029 entity cards on mobile */
+@media (max-width: 640px) {
+  html body .bi-header {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    gap: 4px;
+  }
+  html body .sg-entity-list {
+    padding-bottom: 72px;
+  }
+  html body .rqm-trigger {
+    bottom: 10px;
+    right: 10px;
+  }
+}

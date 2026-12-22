@@ -132,8 +132,8 @@
   }
   html body .bi-header .gc4-util-btn,
   html body .bi-header .gc4-mobile-nav-toggle {
-    min-height: 32px;
-    height: 32px;
+    min-height: 44px;
+    height: 44px;
     font-size: 11px;
     padding: 0 8px;
   }
@@ -146,11 +146,11 @@
     margin-bottom: 2px;
   }
   html body .amv-stage {
-    min-height: 215px;
+    min-height: 244px;
   }
   html body .amv-canvas {
-    height: 56vh;
-    min-height: 215px;
+    height: 244px;
+    min-height: 240px;
     max-height: 300px;
   }
   html body .amv-toolbar-compact {

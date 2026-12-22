@@ -390,32 +390,158 @@
     opacity: 0.55;
     border-radius: var(--radius-xs);
   }
-  .ui-mv-hotspot-label {
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    padding: 1px 4px;
-    font-size: 10px;
-    font-weight: 700;
-    background: var(--bi-surface);
-    color: var(--bi-ink);
-    border: 1px solid var(--bi-border-strong);
-    border-radius: var(--radius-xs);
-    white-space: nowrap;
-  }
-  .ui-mv-wireframe { position: relative; width: 100%; min-height: 210px; }
-  .ui-mv-empty-banner {
-    position: absolute;
-    right: 8px;
-    bottom: 8px;
+  .ui-mv-pager {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 4px 8px;
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+  .ui-mv-pager-count {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--bi-ink-muted);
+    min-width: 44px;
+    text-align: center;
+  }
+  .ui-mv-region-box {
+    position: absolute;
+    border: 1.5px solid var(--bi-accent);
+    background: var(--bi-accent-soft);
+    opacity: 0.72;
+    border-radius: var(--radius-xs, 3px);
+    pointer-events: auto;
+    transition: opacity 0.12s ease, border-width 0.12s ease;
+  }
+  .ui-mv-region-box.is-active,
+  .ui-mv-region-box:hover {
+    opacity: 1;
+    border-width: 2px;
+    z-index: 3;
+  }
+  .ui-mv-region-idx {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
     font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    border-radius: 999px;
     background: var(--bi-surface);
+    color: var(--bi-accent);
+    border: 1px solid var(--bi-accent);
+  }
+  .ui-mv-region-box.is-active .ui-mv-region-idx {
+    background: var(--bi-accent);
+    color: var(--bi-surface);
+  }
+  .ui-mv-region-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-top: 1px solid var(--bi-border);
+    background: var(--bi-surface);
+  }
+  .ui-mv-hotspot-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    font-size: 11.5px;
+    line-height: 1.25;
+    font-weight: 600;
+    background: var(--bi-surface-alt);
+    color: var(--bi-ink);
     border: 1px solid var(--bi-border-strong);
-    border-radius: var(--radius-sm, 4px);
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .ui-mv-hotspot-label.is-active,
+  .ui-mv-hotspot-label:hover,
+  .ui-mv-hotspot-label:focus-visible {
+    border-color: var(--bi-accent);
+    background: var(--bi-accent-soft);
+    color: var(--bi-ink);
+    outline: none;
+  }
+  .ui-mv-legend-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 3px;
+    font-size: 10.5px;
+    font-weight: 700;
+    border-radius: 999px;
+    background: var(--bi-surface);
+    color: var(--bi-accent);
+    border: 1px solid var(--bi-accent);
+  }
+  .ui-mv-wireframe {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 4px 0;
+  }
+  .ui-mv-wireframe-surface {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 220px;
+    max-height: 360px;
+    border: 1px dashed var(--bi-border-strong);
+    border-radius: var(--radius-sm, 6px);
+    background: var(--bi-surface-alt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .ui-mv-wireframe-note {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm, 6px);
+    background: var(--bi-surface);
+    border: 1px solid var(--bi-border);
+    text-align: center;
+    pointer-events: none;
+  }
+  .ui-mv-wireframe-note strong {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--bi-ink);
+  }
+  .ui-mv-wireframe-note span {
+    font-size: 11px;
+    color: var(--bi-ink-muted);
+  }
+  .ui-mv-empty-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    font-size: 11.5px;
+    background: var(--bi-surface);
+    border: 1px solid var(--bi-border);
+    border-radius: var(--radius-sm, 6px);
     color: var(--bi-ink-muted);
   }
   .ui-mv-plain-text {

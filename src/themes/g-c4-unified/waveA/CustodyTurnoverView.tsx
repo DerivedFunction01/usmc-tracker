@@ -22,7 +22,7 @@ type CustodyTab = "loaners" | "turnover";
 
 function urgencyMeta(band: LoanerUrgencyBand): { symbol: string; label: string; shortLabel: string; tone: BadgeTone } {
   if (band === "red_overdue") return { symbol: "■", label: "Overdue (>8h)", shortLabel: ">8h", tone: "bad" };
-  if (band === "amber_4h") return { symbol: "◆", label: "Due Soon (4–8h)", shortLabel: "4–8h", tone: "warn" };
+  if (band === "amber_4h") return { symbol: "◆", label: "Due Soon (4-8h)", shortLabel: "4-8h", tone: "warn" };
   return { symbol: "●", label: "Nominal (<4h)", shortLabel: "<4h", tone: "ok" };
 }
 

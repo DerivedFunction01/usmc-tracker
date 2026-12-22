@@ -64,6 +64,10 @@ const ENUM_LABELS: Record<string, string> = {
   published: "Published",
   unpublished: "Unpublished",
   not_embedded: "Pointer-Only",
+  own: "Owned Source",
+  unofficial: "Unofficial",
+  complete: "Complete",
+  none: "None",
 };
 
 const ACRONYMS = new Set([
