@@ -1007,6 +1007,30 @@ later standing record, and every standing closed row is
 cited in standing records, tested mechanically in this
 act); no row moves to the archive.
 
+OH-01 candidate passes (gemini-critic-oh01-r1.md and
+gemini-critic-oh01-r2.md) over the OH-01 R1 candidate
+(base checkpoint-021) and the OH-01 R2 candidate (rebased
+onto checkpoint-023), graded as candidates of the overhaul
+plan's step OH-01: no row closes on candidate evidence.
+1 row is filed open: DV-045 (the candidates' in-tree
+manifest is the base checkpoint's finalized manifest, and
+this side's cp016 manifest-version leg FAILs on both
+trees). Candidate notes appended to DV-042 (the R1
+candidate carries its ground whole, the wrapper comment
+at G-C4 v3.9.0; the R2 candidate carries the cure at
+candidate grade, the wrapper at v3.15.0; the row stays
+closed on its checkpoint-023 promoted evidence) and
+DV-041 (the battery leg stands in both candidates: their
+blocking scanner stands in neither tree, only in R1's
+Drive folder and, per the R2 closure, in Gemini's scripts
+folder). The register stands at 45 rows all-time: 34
+standing whole (24 open, 10 closed), 11 closed residues,
+12 archived; standing whole plus residues equals the
+all-time total. Pruning (the V3 form): no row closes in
+this act and no row is eligible (the standing closed rows
+are held on the citation limb, each cited in standing
+records); no row moves to the archive.
+
 ## DV-001. PERSIST-SIDESTORE: pack-level satisfaction of the side-store closure
 
 - Subject: checkpoint-009's closure of PERSIST-SIDESTORE
@@ -3136,6 +3160,23 @@ act); no row moves to the archive.
   its battery is the same seven gates, the two new
   instruments standing nowhere in the promoted tree;
   the row stands open on the battery leg alone.
+- Candidate note (gemini-critic-oh01-r1.md, finding 4):
+  the battery leg stands for the OH-01 line as for the
+  checkpoint line: the candidate's blocking gate scanner
+  (a 936-line, seven-gate instrument, read in the pass)
+  stands in the candidate's Drive folder, not in its
+  tree, and no dom geometry instrument stands in the
+  tree either. The row stands open on the battery leg
+  alone.
+- Candidate note (gemini-critic-oh01-r2.md, finding 6):
+  the battery leg stands for the second OH-01 candidate
+  running: the blocking gate scanner stands in R1's
+  folder and, on the R2 closure's own face, in Gemini's
+  scripts folder (.gemini/scripts), but in neither
+  candidate's tree, and its R2 report reached this side
+  as a 0-byte download, so its 7-of-7 figure stands
+  unverifiable from this side's own read. The row stands
+  open on the battery leg alone.
 
 ## DV-042. The API wrapper's version comment stands two releases back
 
@@ -3234,6 +3275,18 @@ act); no row moves to the archive.
   compiled server/dist/api/index.js carries the same;
   the row's closing leg stands met on promoted
   evidence).
+- Candidate note (gemini-critic-oh01-r1.md, finding 4):
+  the OH-01 R1 candidate carries this row's ground
+  whole at candidate grade: its tree's api/index.ts
+  opens at G-C4 v3.9.0 against the candidate's own
+  3.16.0-oh01-r1. The row stays closed on its
+  checkpoint-023 promoted evidence; the candidate line
+  does not carry the cure.
+- Candidate note (gemini-critic-oh01-r2.md, finding 3):
+  the OH-01 R2 candidate carries the cure at candidate
+  grade: its tree's api/index.ts wrapper comment stands
+  at G-C4 v3.15.0. The row stays closed on its
+  checkpoint-023 promoted evidence and does not move.
 
 ## DV-043. The checkpoint-022 r1 candidate publishes an empty folder
 - Filed by the checkpoint-022 r1 candidate pass
@@ -3323,3 +3376,40 @@ act); no row moves to the archive.
   checkpoint-022's on every file, verified by this
   side's comparison; the row's closing leg stands met
   on promoted evidence).
+
+## DV-045. The OH-01 candidate's in-tree manifest is its base checkpoint's finalized manifest
+
+- Subject: the OH-01 R1 and R2 candidate trees'
+  in-tree RELEASE-MANIFEST.json against their package
+  versions.
+- This side's position: the R1 candidate's in-tree
+  manifest is checkpoint-021's finalized manifest
+  (release_id EAF-RELEASE-20261222-R21-checkpoint-021,
+  version 3.13.0, FINALIZED_IMMUTABLE) standing against
+  package.json version 3.16.0-oh01-r1; the R2
+  candidate's in-tree manifest is checkpoint-023's
+  finalized manifest (version 3.15.0,
+  FINALIZED_IMMUTABLE) standing against package.json
+  version 3.16.0-oh01-r2. Each manifest's artifacts
+  table verifies byte for byte against its extracted
+  tree, which proves the served artifacts are the base
+  checkpoint's unchanged, not that a candidate manifest
+  stands. This side's cp016 static leg
+  (manifest_version_matches_release) FAILs on both
+  trees in consequence. The DV-034 class in its
+  candidate form. Evidence: gemini-critic-oh01-r1.md,
+  finding 5; gemini-critic-oh01-r2.md, finding 5.
+- Gemini's position: the candidates' standalone folder
+  manifests and closure notes stand as published in
+  their candidate folders; no candidate manifest stands
+  in either tree.
+- State: open (filed at candidate grade by the OH-01
+  R1 candidate pass, gemini-critic-oh01-r1.md, finding
+  5; standing on the R2 candidate in the same form,
+  gemini-critic-oh01-r2.md, finding 5).
+- Closing evidence: a promoted checkpoint (or a
+  candidate carried to promotion) whose in-tree
+  manifest is its own, its version standing against its
+  package version, with this side's cp016
+  manifest-version leg passing over its tree. Price:
+  0.25 (the packaging stamp act, on DV-034's cure form).
