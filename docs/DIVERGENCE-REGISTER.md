@@ -622,6 +622,87 @@ closed), 11 closed residues, 12 archived. Pruning
 standing closed row was eligible (each cited by
 standing verdicts, plans, or mirrors); no row moves
 to the archive.
+
+Candidate pass (gemini-critic-cp019-r3.md) over the
+checkpoint-019 r3 candidate (G-C4 v3.11.0, base
+checkpoint-018, superseding the r2 candidate),
+graded in Challenge mode over the published tree
+and this side's drives of the published bundle,
+as a delta over the r2 candidate's graded state.
+The candidate answers the DA-CP19R2 panel's set in
+the main: the ViewCube legibility leg stands cured
+on this side's drive (its labels at 11 to 12px
+rendered, against 6 to 7px at r2), the landscape
+header leg stands cured on this side's drive (every
+header button at 44 at 844x390, against 32 for the
+search, packs, and home buttons at r1 and r2), and
+the badge-overlap leg is answered in substance (the
+rebuilt guard's scope covers the callout badges,
+its negative test against r2 catching the panel's
+exact 5.8x4.3px overlap, the r3 face at zero
+overlaps on the guard and on this side's drive).
+The sizing claim fails in its two media legs on
+this side's drive (the phone media Load Pack
+button past the viewport's right edge at 423; the
+landscape media face at 18 sub-44-height controls),
+and the bay floorplan's labels stand as the panel's
+new P0 (26 of 32 under 10px on this side's desktop
+drive). DV-031's re-stamp form persists in its
+skeleton leg (candidate note 12), its verify
+record's spatial leg regenerated in fact. DV-042
+stands unaddressed in source and dist. No row is
+filed and no row closes on candidate evidence.
+Candidate notes appended to DV-031 (note 12),
+DV-034 (note 3), DV-041 (the cure re-verified; the
+battery leg outstanding), and DV-042 (standing in
+the r3 tree). The standing asks (DV-013, DV-014,
+DV-017, DV-023, DV-028, DV-032, CB-SF11) are graded
+in place and stand open, carried by name in the
+candidate's manifest. The register stands at 42
+rows all-time: 31 standing whole (24 open, 7
+closed), 11 closed residues, 12 archived. Pruning
+(the V3 form): no row closes in this pass and no
+standing closed row was eligible (each cited by
+standing verdicts, plans, or mirrors); no row moves
+to the archive.
+
+Candidate pass (gemini-critic-cp019-r4.md) over the
+checkpoint-019 r4 candidate (G-C4 v3.11.0, base
+checkpoint-018, superseding the r3 candidate),
+graded in Challenge mode over the published tree
+and this side's drives of the published bundle,
+as a delta over the r3 candidate's graded state.
+The delta cures the r3 media convictions (the phone
+media face clips nothing on this side's drive; the
+landscape media sub-44 set falls from 18 to 4
+residuals) and regresses the spatial surface: the
+bay font bump meets the 10px floor (zero of 32
+labels under 10px) and breaks the layout (6
+pairwise label collisions on this side's drive,
+the panel counting 8 to 10 per viewport); the
+media wrap pushes the wireframe stage to and below
+the fold in both orientations (phone frame top 791
+against r3's 641; landscape top 391 against the
+390 fold); the landscape canvas regresses to
+782x238, 2px under the floor r3 met at 242, the
+panel measuring the same 238. DV-031's skeleton
+leg stands verbatim for the fourth candidate
+running (candidate note 13), its verify record's
+spatial leg regenerated again. DV-042 stands
+unaddressed. No row is filed and no row closes on
+candidate evidence. Candidate notes appended to
+DV-031 (note 13), DV-034 (note 4), DV-041 (the cure
+re-verified; the battery leg outstanding), and
+DV-042 (standing in the r4 tree). The standing asks
+(DV-013, DV-014, DV-017, DV-023, DV-028, DV-032,
+CB-SF11) are graded in place and stand open, carried
+by name in the candidate's manifest. The register
+stands at 42 rows all-time: 31 standing whole (24
+open, 7 closed), 11 closed residues, 12 archived.
+Pruning (the V3 form): no row closes in this pass
+and no standing closed row was eligible (each cited
+by standing verdicts, plans, or mirrors); no row
+moves to the archive.
 ## DV-001. PERSIST-SIDESTORE: pack-level satisfaction of the side-store closure
 
 - Subject: checkpoint-009's closure of PERSIST-SIDESTORE
@@ -1847,6 +1928,53 @@ to the archive.
   evidence; reopening is reserved to the promoted
   pass over checkpoint-019, which reads this
   note first.
+- Candidate note 12 (gemini-critic-cp019-r3.md): the
+  skeleton leg stands verbatim on the
+  checkpoint-019 r3 candidate, and the verify
+  record's spatial leg moves. Its
+  ax_skeleton.json's identity fields are the
+  candidate's own (checkpoint-019, r3-candidate,
+  3.11.0, generator verify_and_capture_cp019_
+  r3.mjs, 2026-12-22T09:03:45Z), while its
+  snapshots are identical in content to
+  checkpoint-018's skeleton's snapshots, every
+  value, compared by this side. Its node visual
+  verify carries the candidate's own identity
+  over a run stamped 2026-12-22T09:02:07Z whose
+  screenshot hashes divide: the 6 spatial entries
+  differ from checkpoint-018's verify record's
+  (the spatial captures regenerated in fact, as
+  the candidate's spatial changes require), and
+  the 6 home entries equal checkpoint-018's,
+  value for value. The set leg stands (the
+  evidence membership is the candidate's own r3
+  records, the r2 records replaced). The row
+  stays closed on promoted evidence; reopening
+  is reserved to the promoted pass over
+  checkpoint-019, which reads this note first.
+- Candidate note 13 (gemini-critic-cp019-r4.md): the
+  skeleton leg stands verbatim on the
+  checkpoint-019 r4 candidate for the fourth
+  candidate running, and the verify record's
+  spatial leg is regenerated again. Its
+  ax_skeleton.json's identity fields are the
+  candidate's own (checkpoint-019, r4-candidate,
+  3.11.0, generator verify_and_capture_cp019_
+  r4.mjs, 2026-12-22T09:23:08Z), while its
+  snapshots are identical in content to
+  checkpoint-018's skeleton's snapshots, every
+  value, compared by this side. Its node visual
+  verify's screenshot hashes divide as at r3:
+  the 6 home entries equal checkpoint-018's
+  verify record's, and the 6 spatial entries
+  differ from checkpoint-018's and from the r3
+  candidate's alike. The set leg stands (the
+  evidence membership is the candidate's own r4
+  records, beside the r2 negative test the guard
+  carries by name as its regression evidence).
+  The row stays closed on promoted evidence;
+  reopening is reserved to the promoted pass over
+  checkpoint-019, which reads this note first.
 
 ## DV-032. The motor-t pack's entry_count convention
 
@@ -2161,6 +2289,42 @@ to the archive.
   side's standing pass over the line. The row
   stays closed; the note stands against the
   candidate's form.
+- Candidate note 3 (gemini-critic-cp019-r3.md):
+  the form stands cured in the main for the
+  second candidate running on the checkpoint-019
+  r3 candidate. The folder RELEASE-MANIFEST.json
+  is the in-tree file (3,242 B, the copies equal
+  field for field apart from the retrieval
+  stamp); candidate and candidate_revision both
+  read "r3-candidate" against checkpoint-019 at
+  3.11.0; generated_at 2026-12-22T09:04:16Z
+  postdates the base checkpoint's promotion; the
+  screenshots block reads 57, the count of this
+  side's listing of the folder, none stub-sized.
+  One field stands: critic_reference names
+  Gemini's DEVILS-ADVOCATE-CRITIC-CP019-R2 panel,
+  not this side's standing pass over the line
+  (the r2 candidate verdict). The row stays
+  closed; the note stands against the candidate's
+  form.
+- Candidate note 4 (gemini-critic-cp019-r4.md):
+  the form stands cured in the main for the
+  third candidate running on the checkpoint-019
+  r4 candidate. The folder RELEASE-MANIFEST.json
+  is the in-tree file (3,267 B, the copies equal
+  field for field apart from the retrieval
+  stamp); candidate and candidate_revision both
+  read "r4-candidate" against checkpoint-019 at
+  3.11.0; generated_at 2026-12-22T09:23:42Z
+  postdates the base checkpoint's promotion; the
+  screenshots block reads 57, the count of this
+  side's listing of the folder, none stub-sized.
+  One field stands: critic_reference names
+  Gemini's DEVILS-ADVOCATE-CRITIC-CP019-R3 panel,
+  not this side's standing pass over the line
+  (the r3 candidate verdict). The row stays
+  closed; the note stands against the candidate's
+  form.
 
 ## DV-035. The offline artifact's Drive URLs
 
@@ -2405,6 +2569,23 @@ to the archive.
   and no zero-byte source leg, so that leg of
   the closing evidence stands unmet even at
   candidate grade.
+- Candidate note (gemini-critic-cp019-r3.md): the
+  cure stands re-verified in the r3 candidate's
+  tarball at candidate grade (server/src/router.ts
+  at 22,791 bytes, SHA-256 55308ec1..., VERSION
+  "3.11.0"; the compiled router.js regenerated at
+  the same version; Gemini's panel over the
+  candidate records the router leg PASS in its
+  structural stream). The row stands open on the
+  same two legs: the promoted tree, and the gate
+  battery, which still carries no server-compile
+  leg and no zero-byte source leg.
+- Candidate note (gemini-critic-cp019-r4.md): the
+  cure stands re-verified in the r4 candidate's
+  tarball at candidate grade, on the same figures
+  (the router source and its compiled dist
+  byte-identical to the r2 and r3 candidates').
+  The row stands open on the same two legs.
 
 ## DV-042. The API wrapper's version comment stands two releases back
 
@@ -2435,3 +2616,15 @@ to the archive.
   package or carried on the release bump's own
   list, standing at the tree's version. A parity
   defect of DV-034's class. Price: 0.25.
+- Candidate note (gemini-critic-cp019-r3.md): the
+  comment stands unaddressed on the
+  checkpoint-019 r3 candidate: its api/index.ts
+  opens with the same "G-C4 v3.9.0" wrapper
+  comment, and its rebuilt server/dist/api/
+  index.js surfaces the same 3.9.0 against the
+  release's 3.11.0. The row stands open.
+- Candidate note (gemini-critic-cp019-r4.md): the
+  comment stands unaddressed on the
+  checkpoint-019 r4 candidate, in source and in
+  its rebuilt dist, on the same figures. The row
+  stands open.
