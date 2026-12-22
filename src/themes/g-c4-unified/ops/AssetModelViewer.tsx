@@ -492,7 +492,7 @@ export function AssetModelViewer({
             <h3>
               <Box size={15} aria-hidden="true" /> Asset Viewer{" "}
               <HelpPopover label="Asset Viewer shortcuts" testId="help-asset-viewer">
-                <Kbd>1-5</Kbd> views | <Kbd>I</Kbd> isolate | <Kbd>Shift+X</Kbd> slice | <Kbd>F</Kbd> frame | Wheel zoom | Shift+drag pan | <Kbd>Esc</Kbd> restore.
+                <Kbd>1-5</Kbd> views, <Kbd>I</Kbd> isolate, <Kbd>Shift+X</Kbd> slice, <Kbd>F</Kbd> frame, Wheel zoom, Shift+drag pan, <Kbd>Esc</Kbd> restore.
               </HelpPopover>
             </h3>
             <span className="cad-status-inline" data-testid="viewer-pack-status">
@@ -501,7 +501,7 @@ export function AssetModelViewer({
             </span>
           </div>
           <div className="amv-sub">
-            {mesh.label} | {allModelList.length} models
+            {mesh.label} ({allModelList.length} models)
           </div>
         </div>
         <div className="amv-controls-top">
@@ -671,13 +671,13 @@ export function AssetModelViewer({
           {showHud && (
             <>
               <div className="amv-hud-top" data-testid="viewer-hud-top">
-                <span>{mesh.id} | {Math.round(zoom * 100)}%</span>
-                <span className="amv-hud-detail"> | {mesh.vert_count.toLocaleString()}v / {mesh.face_count.toLocaleString()}f / {mesh.group_count}g</span>
-                {(hoveredGroupIdx !== null || activeGroupIdx !== null) ? ` | focus: ${mesh.groups[hoveredGroupIdx ?? activeGroupIdx ?? 0]}` : ""}
-                {isolated ? " | ISOLATED" : ""}
+                <span>{mesh.id} ({Math.round(zoom * 100)}%)</span>
+                <span className="amv-hud-detail">, {mesh.vert_count.toLocaleString()}v / {mesh.face_count.toLocaleString()}f / {mesh.group_count}g</span>
+                {(hoveredGroupIdx !== null || activeGroupIdx !== null) ? `, focus: ${mesh.groups[hoveredGroupIdx ?? activeGroupIdx ?? 0]}` : ""}
+                {isolated ? " (ISOLATED)" : ""}
               </div>
               <div className="amv-hud-bottom" data-testid="viewer-hud-bottom">
-                basis: {mesh.basis} | drag orbit | shift+drag pan | wheel/pinch zoom
+                basis: {mesh.basis}. Drag orbit, shift+drag pan, wheel/pinch zoom.
               </div>
             </>
           )}

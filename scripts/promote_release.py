@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Promote a candidate RELEASE-MANIFEST.json to FINALIZED_IMMUTABLE and optionally
-repackage the release tarball with the stamped manifest inside the archive (DV-034 cure)."""
+repackage the release tarball with the stamped manifest inside the archive (DV-034 cure).
+
+Supports standalone `--check` immutability and SHA-256 parity inspection without requiring
+promotion-only flags (--release-id, --critic-ref).
+"""
 from __future__ import annotations
 
 import argparse
@@ -53,13 +57,30 @@ def build_tarball(repo: Path, out_tar: Path) -> tuple[int, str, int]:
     return size, digest, count
 
 
+def verify_tarball_parity(manifest_path: Path, tar_path: Path) -> tuple[bool, str]:
+    if not tar_path.is_file():
+        return False, f"Missing tarball: {tar_path}"
+    disk_sha = sha256_file(manifest_path)
+    with tarfile.open(tar_path, "r:gz") as tf:
+        try:
+            member = tf.extractfile("RELEASE-MANIFEST.json")
+        except KeyError:
+            return False, f"RELEASE-MANIFEST.json missing inside tarball: {tar_path}"
+        if member is None:
+            return False, f"RELEASE-MANIFEST.json unreadable inside tarball: {tar_path}"
+        tar_sha = hashlib.sha256(member.read()).hexdigest()
+    if disk_sha != tar_sha:
+        return False, f"SHA-256 mismatch: disk={disk_sha} vs tarball={tar_sha}"
+    return True, f"SHA-256 parity OK ({disk_sha})"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Promote candidate RELEASE-MANIFEST.json to FINALIZED_IMMUTABLE and optionally stamp a release tarball."
     )
     parser.add_argument("--repo", default=".", help="Path to repo root")
-    parser.add_argument("--release-id", required=True, help="Final release ID (must not contain 'candidate')")
-    parser.add_argument("--critic-ref", required=True, help="Independent critic Drive file ID or filename")
+    parser.add_argument("--release-id", default=None, help="Final release ID (required for promotion; optional with --check)")
+    parser.add_argument("--critic-ref", default=None, help="Independent critic Drive file ID or filename (required for promotion; optional with --check)")
     parser.add_argument("--critic-verdict", default="PASS_WITH_P2_NOTES", help="Critic verdict label (default: PASS_WITH_P2_NOTES)")
     parser.add_argument("--critic-report-id", default=None, help="Optional Drive file ID for critic report")
     parser.add_argument("--status", default="FINALIZED_IMMUTABLE", help="Manifest status (default: FINALIZED_IMMUTABLE)")
@@ -67,13 +88,9 @@ def main() -> int:
     parser.add_argument("--screenshots-dir", default=None, help="Optional path to screenshots/ directory to verify & count PNGs")
     parser.add_argument("--min-screenshots", type=int, default=32, help="Minimum required PNG screenshots (default: 32)")
     parser.add_argument("--gate-report", default=None, help="Optional path to unified-gate-report.json to verify PASS status")
-    parser.add_argument("--package-tarball", default=None, help="Output .tar.gz path to package with stamped RELEASE-MANIFEST.json inside")
-    parser.add_argument("--check", action="store_true", help="Read-only dry-run validation without modifying RELEASE-MANIFEST.json or writing tarball")
+    parser.add_argument("--package-tarball", default=None, help="Output .tar.gz path to package (or inspect parity with --check)")
+    parser.add_argument("--check", action="store_true", help="Standalone read-only immutability and SHA-256 parity check without modifying files")
     args = parser.parse_args()
-
-    if "candidate" in args.release_id.lower():
-        print(f"ERROR: --release-id must not contain 'candidate': {args.release_id}", file=sys.stderr)
-        return 2
 
     repo = Path(args.repo).resolve()
     manifest_path = repo / "RELEASE-MANIFEST.json"
@@ -82,8 +99,49 @@ def main() -> int:
         return 2
 
     data = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if data.get("immutable") is True:
-        print("ERROR: Refusing to re-promote an already immutable: true manifest.", file=sys.stderr)
+    is_immutable = data.get("immutable") is True
+
+    # DA-CP21F-01: Standalone --check mode works without --release-id / --critic-ref
+    if args.check and not args.release_id and not args.critic_ref:
+        artifacts = data.get("artifacts", {})
+        bad_artifacts = []
+        for rel_path, meta in artifacts.items():
+            fp = repo / rel_path
+            if not fp.is_file():
+                bad_artifacts.append(f"missing:{rel_path}")
+            elif meta.get("sha256") and sha256_file(fp) != meta.get("sha256"):
+                bad_artifacts.append(f"sha_mismatch:{rel_path}")
+        if bad_artifacts:
+            print(f"CHECK FAIL: artifact mismatch(es): {', '.join(bad_artifacts)}", file=sys.stderr)
+            return 2
+        tar_msg = ""
+        if args.package_tarball:
+            ok, msg = verify_tarball_parity(manifest_path, Path(args.package_tarball).resolve())
+            if not ok:
+                print(f"CHECK FAIL: {msg}", file=sys.stderr)
+                return 2
+            tar_msg = f", {msg}"
+        state_label = "IMMUTABLE (re-promotion refused)" if is_immutable else "MUTABLE_CANDIDATE (eligible for promotion)"
+        print(
+            f"CHECK PASS: {manifest_path.name} release_id={data.get('release_id')} "
+            f"status={data.get('status')} state={state_label} artifacts={len(artifacts)}{tar_msg}"
+        )
+        return 0
+
+    if not args.release_id or not args.critic_ref:
+        print("ERROR: --release-id and --critic-ref are required when promoting (omit both for standalone --check).", file=sys.stderr)
+        return 2
+
+    if "candidate" in args.release_id.lower():
+        print(f"ERROR: --release-id must not contain 'candidate': {args.release_id}", file=sys.stderr)
+        return 2
+
+    if is_immutable:
+        print(
+            f"ERROR: Refusing to re-promote immutable release {data.get('release_id')} "
+            f"(immutable: true, status: {data.get('status')}).",
+            file=sys.stderr,
+        )
         return 2
 
     required_artifacts = ["dist/tracker-app.html", "dist-hosted/tracker-app.html", "dist-hosted/index.html"]

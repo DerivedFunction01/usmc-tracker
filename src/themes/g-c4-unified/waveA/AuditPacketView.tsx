@@ -53,7 +53,7 @@ export function AuditPacketView({ onNavigate }: Props) {
         <header className="wa-audit-head">
           <div>
             <h2 className="wa-audit-h2">{data.populationLabel} - Inspection Brief</h2>
-            <p className="wa-sub">Generated: {data.generatedAtIso} | Storage: Local browser (offline)</p>
+            <p className="wa-sub">Generated: {data.generatedAtIso}. Storage: Local browser (offline).</p>
           </div>
           <Badge tone={data.shortfallCount === 0 ? "ok" : "warn"} mono>
             {data.shortfallCount === 0 ? "NOMINAL (0 SHORTFALLS)" : `${data.shortfallCount} OPEN SHORTFALLS`}

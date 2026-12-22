@@ -251,9 +251,12 @@ html body .gc4-packs-offline-dot {
   }
   html body .cad-inspector > div:nth-child(1) { order: 1; }
   html body .cad-inspector > div:nth-child(2) { order: 2; }
-  html body .cad-inspector > div:nth-child(4) { order: 3; }
+  html body .cad-inspector > div:nth-child(4) { order: 3; border-right: none; }
   html body .cad-inspector > div:nth-child(3) { order: 4; grid-column: span 2; }
-  html body .cad-inspector > div:nth-child(5) { order: 5; }
+  html body .cad-inspector > div:nth-child(5) { order: 5; border-right: none; }
+  html body .cad-inspector > div:nth-child(1),
+  html body .cad-inspector > div:nth-child(2),
+  html body .cad-inspector > div:nth-child(4) { border-bottom: 1px solid var(--bi-border-strong); }
   html body .cad-inspector dd {
     white-space: normal;
     overflow: visible;

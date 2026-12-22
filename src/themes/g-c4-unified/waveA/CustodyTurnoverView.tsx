@@ -126,7 +126,7 @@ export function CustodyTurnoverView() {
       dueBackAtIso: e.dueBackAtIso,
       elapsedMinutes: Math.max(0, Math.round((Date.now() - Date.parse(e.recordedAtIso)) / 60000)),
       urgencyBand: (e.resolvedByEventId || e.kind === "return" ? "nominal" : "amber_4h") as LoanerUrgencyBand,
-      note: e.kind === "return" ? `RETURNED${e.note ? ` | ${e.note}` : ""}` : e.note,
+      note: e.kind === "return" ? `RETURNED${e.note ? `: ${e.note}` : ""}` : e.note,
       isClosed: Boolean(e.resolvedByEventId) || e.kind === "return",
     }));
   }, [unreturnedOnly, port.activeLoaners, port.events, port.itemOptions]);
@@ -195,9 +195,9 @@ export function CustodyTurnoverView() {
           <div className="wa-head-title-block">
             <h2 className="bi-card-title">Custody &amp; Shift Turnover (A3 / A4)</h2>
             <p className="bi-card-sub">
-              <code>StorageAdapter</code> ({port.storageBackend}) |{" "}
-              <strong>{port.population || "Active Pack"}</strong> | {port.activeLoaners.length} loaner
-              {port.activeLoaners.length === 1 ? "" : "s"} | {port.snapshots.length} snapshot
+              <code>StorageAdapter</code> ({port.storageBackend}):{" "}
+              <strong>{port.population || "Active Pack"}</strong>, {port.activeLoaners.length} loaner
+              {port.activeLoaners.length === 1 ? "" : "s"}, {port.snapshots.length} snapshot
               {port.snapshots.length === 1 ? "" : "s"}
             </p>
           </div>
@@ -358,10 +358,10 @@ export function CustodyTurnoverView() {
                               <span className="wa-loaner-nomen">{loan.nomenclature}</span>
                             </div>
                             <div className="wa-event-meta">
-                              <strong>{loan.toPerson}</strong> |{" "}
+                              <strong>{loan.toPerson}</strong>,{" "}
                               <span className="ui-tnum">{formatElapsed(loan.elapsedMinutes)}</span>
-                              {loan.locationId ? ` | Bay ${loan.locationId}` : ""}
-                              {loan.note ? ` | ${loan.note}` : ""}
+                              {loan.locationId ? `, Bay ${loan.locationId}` : ""}
+                              {loan.note ? `, ${loan.note}` : ""}
                             </div>
                           </div>
                         </div>
@@ -485,7 +485,7 @@ export function CustodyTurnoverView() {
           <div className="bi-card wa-print-only-block">
             <h3 className="bi-card-title">Sub-Custody Hand-Receipt Wet-Signature Block</h3>
             <p className="bi-card-sub">
-              Population: {port.population} | Pack: <code>{port.packId.slice(0, 16)}…</code> | Status: UNSIGNED DRAFT
+              Population: {port.population}, Pack: <code>{port.packId.slice(0, 16)}…</code>, Status: UNSIGNED DRAFT
             </p>
             <div className="wa-sig-grid">
               <div className="wa-sig-line">Outgoing RO Signature &amp; Rank</div>

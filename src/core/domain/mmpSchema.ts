@@ -216,7 +216,7 @@ export function buildMmpIcs(tasks: MmpTask[], stampIso = "2026-12-20T15:00:00Z")
       t.notes ? `Note: ${t.notes}` : "",
     ]
       .filter(Boolean)
-      .join(" | ");
+      .join("; ");
     lines.push("BEGIN:VEVENT");
     lines.push(`UID:${t.task_uid}@tracker.local`);
     lines.push(`DTSTAMP:${dtStamp}`);

@@ -22,7 +22,7 @@ interface HeatCell {
 function shortBayLabel(raw: string): string {
   const s = raw.trim();
   const f70 = s.match(/F70\s+container\s*\((?:sheet\s*(\d+))/i);
-  if (f70) return `F70 | Sheet ${f70[1]}`;
+  if (f70) return `F70 (Sheet ${f70[1]})`;
   if (/VIPIR-L204/i.test(s)) return "VIPIR-L204 Kit";
   if (/DCP-F83.*Pelican/i.test(s)) return "DCP-F83 (Pelican)";
   if (/Grey Banding Tools/i.test(s)) return "Grey Banding Tools";
@@ -92,7 +92,7 @@ export function BayHeatmapTab({ analytics, onOpenPlace }: BayHeatmapTabProps) {
         <div className="gc4-tray-banner">
           <div>
             <strong>Overflow Stash Tray (Strictly Separated):</strong> {unlocatedTray.count.toLocaleString()} unlocated items
-            {unlocatedTray.shortfalls > 0 ? ` | ${unlocatedTray.shortfalls} shortfall items` : ""}
+            {unlocatedTray.shortfalls > 0 ? ` (${unlocatedTray.shortfalls} shortfall items)` : ""}
           </div>
           <button type="button" className="bi-link-btn" onClick={onOpenPlace}>Inspect tray &rarr;</button>
         </div>

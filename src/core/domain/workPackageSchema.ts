@@ -354,8 +354,8 @@ export function buildWorkPackageIcs(wp: WorkPackage, run: WorkPackageRun, stampI
     }
     lines.push("END:VEVENT");
   };
-  emitEvent("prep", run.lead_start_date, `[WP] ${wp.name} - Prep Gate`, `Owner: ${wp.owner_role} | WP: ${wp.wp_uid} | Verdict: ${run.verdict}`, false);
-  emitEvent("exec", run.target_date, `[WP] ${wp.name} - ${run.verdict}`, `Ready: ${run.ready_count}/${run.total_count} | Contention: ${run.contention_flags.length} | Hash: ${run.base_hash_ref}`, run.verdict === "NO_GO");
+  emitEvent("prep", run.lead_start_date, `[WP] ${wp.name} - Prep Gate`, `Owner: ${wp.owner_role}, WP: ${wp.wp_uid}, Verdict: ${run.verdict}`, false);
+  emitEvent("exec", run.target_date, `[WP] ${wp.name} - ${run.verdict}`, `Ready: ${run.ready_count}/${run.total_count}, Contention: ${run.contention_flags.length}, Hash: ${run.base_hash_ref}`, run.verdict === "NO_GO");
   lines.push("END:VCALENDAR");
   return lines.join("\r\n") + "\r\n";
 }

@@ -368,7 +368,7 @@ export function buildWpPullSheetXlsxOptions(wp: WorkPackage, run: WorkPackageRun
     assetId: it.req_uid,
     parentSys: it.source_wp_uid,
     nsnPn: it.ref_uid,
-    nomenclature: `${it.kind} | ${it.reason_code ?? "OK"}${it.assigned_uids.length ? ` [${it.assigned_uids.join(",")}]` : ""}`,
+    nomenclature: `${it.kind} (${it.reason_code ?? "OK"})${it.assigned_uids.length ? ` [${it.assigned_uids.join(",")}]` : ""}`,
     category: it.kind === "equipment" || it.kind === "pool_archetype" ? "Gauges" : "Tools",
     zone: it.location.split(" › ")[0] || "Unassigned",
     authQty: it.qty_req,
@@ -389,7 +389,7 @@ export function buildWpPullSheetXlsxOptions(wp: WorkPackage, run: WorkPackageRun
     legendRows: [
       ["Work Package", `${wp.wp_uid} - ${wp.name}`],
       ["Target / Prep Gate", `${run.target_date} / ${run.lead_start_date}`],
-      ["Verdict / Contention", `${run.verdict} (${run.ready_count}/${run.total_count}) | ${run.contention_flags.length} contention flags`],
+      ["Verdict / Contention", `${run.verdict} (${run.ready_count}/${run.total_count}), ${run.contention_flags.length} contention flags`],
       ["Engine", "Zero-dep OOXML (fflate). Guard formulas 5..2000. Zero VBA."],
     ],
   };

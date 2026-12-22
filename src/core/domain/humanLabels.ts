@@ -158,5 +158,5 @@ export function formatProvenance(
   if (basis) parts.push(basis);
   if (status && status.toLowerCase() !== basis.toLowerCase()) parts.push(status);
   if (settled) parts.push(`Settled by ${settled}`);
-  return parts.join(" | ");
+  return parts.join(", ");
 }

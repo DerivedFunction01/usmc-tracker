@@ -42,7 +42,7 @@ export interface CommandPaletteProps {
 }
 
 const SCOPE_META: Record<string, { label: string; placeholder: string }> = {
-  all: { label: "", placeholder: "Search (> cmd | # part | @ room | ?)" },
+  all: { label: "", placeholder: "Search (> cmd, # part, @ room, ?)" },
   ">": { label: "CMD", placeholder: "Commands…" },
   "#": { label: "PART", placeholder: "Parts, PNs…" },
   "@": { label: "ROOM", placeholder: "Rooms…" },
@@ -176,7 +176,7 @@ export function CommandPalette({
         id: `loc-${loc.id}`,
         scope: "@",
         group: "Room",
-        label: dId === "Unlocated" ? "Unlocated" : (dName ? `${dId} | ${dName}` : dId),
+        label: dId === "Unlocated" ? "Unlocated" : (dName ? `${dId}: ${dName}` : dId),
         hint: "Place",
         keywords: `${dId} ${dName}`,
         run: () => {
@@ -196,7 +196,7 @@ export function CommandPalette({
         id: `loc-${lid}`,
         scope: "@",
         group: "Room",
-        label: displayLid === "Unlocated" ? "Unlocated" : (displayLname ? `${displayLid} | ${displayLname}` : displayLid),
+        label: displayLid === "Unlocated" ? "Unlocated" : (displayLname ? `${displayLid}: ${displayLname}` : displayLid),
         hint: "Place",
         keywords: `${displayLid} ${displayLname}`,
         run: () => {
@@ -211,7 +211,7 @@ export function CommandPalette({
       id: `item-${it.id}`,
       scope: "#",
       group: "Part",
-      label: it.label && it.label.trim() !== it.id.trim() ? `${it.id} | ${it.label}` : (it.systemOrKit ? `${it.id} | ${it.systemOrKit}` : it.id),
+      label: it.label && it.label.trim() !== it.id.trim() ? `${it.id}: ${it.label}` : (it.systemOrKit ? `${it.id}: ${it.systemOrKit}` : it.id),
       hint: it.partNumber || it.nsn || "Register",
       keywords: `${it.id} ${it.label} ${it.partNumber || ""} ${it.nsn || ""} ${it.systemOrKit || ""}`,
       run: () => {
@@ -227,7 +227,7 @@ export function CommandPalette({
       id: `fam-${f.family_id}`,
       scope: "#",
       group: "Tool Family",
-      label: `${f.family_id} | ${f.short_name} (${f.instance_count})`,
+      label: `${f.family_id}: ${f.short_name} (${f.instance_count})`,
       hint: "Accordion",
       keywords: `${f.family_id} ${f.code} ${f.short_name}`,
       run: () => jumpToSpatial({ kind: "family", targetId: f.family_id }),

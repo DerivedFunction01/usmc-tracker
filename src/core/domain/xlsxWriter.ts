@@ -67,7 +67,7 @@ export interface XlsxExportOptions {
 }
 
 const DEFAULT_LEGEND_ROWS: [string, string][] = [
-  ["Canonical TSV/CSV Contract", "ANCHOR_ID | ITM_ID | QTY | ZERO | NOTE (blank=skip, ?=unclear)"],
+  ["Canonical TSV/CSV Contract", "ANCHOR_ID, ITM_ID, QTY, ZERO, NOTE (blank=skip, ?=unclear)"],
   ["Leading Zeros", "IDs, NSNs, PNs, and notes are stored as t=\"inlineStr\" with @ text format."],
   ["Formula Guard", "Untrusted text starting with =, +, -, @, tab, or CR is prefixed with apostrophe (')."],
   ["Superpowers", "Pre-wired <cfRule> & dataValidation across rows 5..2000; IF guard formulas 5..2000."],
@@ -155,7 +155,7 @@ function extractInventoryRows(opts: XlsxExportOptions): XlsxInventoryRow[] {
 function buildSummarySheetXml(meta: XlsxMeta, categories: string[], formulaGuard: boolean): string {
   const rows: string[] = [];
   rows.push(`<row r="1" ht="28" customHeight="1">${strCell("A1", `${meta.unit_label ?? "UNIT"} - READINESS & RECONCILIATION SUMMARY`, 5, formulaGuard)}</row>`);
-  rows.push(`<row r="2" ht="18" customHeight="1">${strCell("A2", `MOS: ${meta.mos_id}  |  Schema: ${meta.schema_ver}  |  Snapshot: ${meta.ref_date}  |  Zero-Dep OOXML (No VBA)`, 4, formulaGuard)}</row>`);
+  rows.push(`<row r="2" ht="18" customHeight="1">${strCell("A2", `MOS: ${meta.mos_id}, Schema: ${meta.schema_ver}, Snapshot: ${meta.ref_date}, Zero-Dep OOXML (No VBA)`, 4, formulaGuard)}</row>`);
   rows.push(`<row r="3" ht="8" customHeight="1"/>`);
   // Row 4: KPI headers
   rows.push(
@@ -433,7 +433,7 @@ function buildFieldCountSheetXml(meta: XlsxMeta, items: XlsxInventoryRow[], form
   const widths = [15, 36, 15, 9, 14, 15, 22];
   const rows: string[] = [];
   rows.push(`<row r="1" ht="26" customHeight="1">${strCell("A1", `${meta.unit_label ?? "UNIT"} - FIELD COUNT SHEET (PRINT-FIRST B&W)`, 17, formulaGuard)}</row>`);
-  rows.push(`<row r="2" ht="18" customHeight="1">${strCell("A2", `Date: ${meta.ref_date}   |   MOS: ${meta.mos_id}   |   Rule: Check [ ] 0 for verified zero; leave blank if uncounted.`, 16, formulaGuard)}</row>`);
+  rows.push(`<row r="2" ht="18" customHeight="1">${strCell("A2", `Date: ${meta.ref_date}, MOS: ${meta.mos_id}, Rule: Check [ ] 0 for verified zero; leave blank if uncounted.`, 16, formulaGuard)}</row>`);
   rows.push(`<row r="3" ht="6" customHeight="1"/>`);
   rows.push(`<row r="4" ht="24" customHeight="1">${headers.map((h, i) => strCell(`${String.fromCharCode(65 + i)}4`, h, 14, formulaGuard)).join("")}</row>`);
 

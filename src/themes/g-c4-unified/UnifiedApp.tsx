@@ -1,4 +1,4 @@
-/** G-C4 v3.13.0 (checkpoint-021) Unified Multi-Mode Ops Workspace Shell.
+/** G-C4 v3.14.0 (checkpoint-022) Unified Multi-Mode Ops Workspace Shell.
  * Strictly zero SQL - all data flows through src/core/ports/. */
 import { Component, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from "react";
 import { Kbd } from "./HelpPopover";
@@ -417,8 +417,8 @@ export function UnifiedApp() {
           <div className="bi-controls">
             <span className="cad-strip-item cad-pop-flat" data-testid="pack-status-pill">
               {packs.ready
-                ? `${packs.population} | ${packs.itemCount.toLocaleString()} items`
-                : "Embedded assets active | No inventory pack"}
+                ? `${packs.population} (${packs.itemCount.toLocaleString()} items)`
+                : "Embedded assets active. No inventory pack."}
             </span>
             <div className="bi-polarity-group gc4-header-polarity" role="group" aria-label="Theme polarity">
               {(["light", "dark", "nvg"] as ThemePolarity[]).map((p) => (
@@ -506,7 +506,7 @@ export function UnifiedApp() {
         <div ref={packsDrawerRef} className="bi-drawer wa-no-print" role="dialog" aria-label="Packs and workspace settings">
           <PacksPanel operator={operator} onOperator={setOperator} />
           <div className="gc4-drawer-settings" data-testid="drawer-settings">
-            <span data-testid="app-version">G-C4 v3.13.0 (checkpoint-021)</span>
+            <span data-testid="app-version">G-C4 v3.14.0 (checkpoint-022)</span>
             <div className="bi-polarity-group gc4-drawer-polarity" role="group" aria-label="Color polarity">
               {(["light", "dark", "nvg"] as ThemePolarity[]).map((p) => (
                 <button
@@ -614,7 +614,7 @@ export function UnifiedApp() {
                   setMmpTasks((prev) =>
                     prev.map((t) =>
                       t.task_uid === uid
-                        ? { ...t, status: nextStatus, notes: signOffInitials ? `${t.notes ? t.notes + " | " : ""}Verified ${signOffInitials}` : t.notes }
+                        ? { ...t, status: nextStatus, notes: signOffInitials ? `${t.notes ? t.notes + "; " : ""}Verified ${signOffInitials}` : t.notes }
                         : t,
                     ),
                   );

@@ -1,32 +1,37 @@
 {
   "schema": "eaf-release-manifest-v1",
-  "release_id": "EAF-RELEASE-20261222-R21-checkpoint-021",
-  "checkpoint": "checkpoint-021",
+  "release_id": "EAF-RELEASE-20261222-R22-checkpoint-022",
+  "checkpoint": "checkpoint-022",
   "candidate_revision": null,
   "candidate": null,
-  "version": "3.13.0",
+  "version": "3.14.0",
   "status": "FINALIZED_IMMUTABLE",
   "immutable": true,
   "staging_status": "finalized",
   "deadline_iso": null,
-  "generated_at": "2026-12-22T12:04:03Z",
+  "generated_at": "2026-12-22T14:24:32Z",
   "base_checkpoint": {
-    "checkpoint": "checkpoint-020",
-    "folder_id": "1BfIsp7TAwOgsNMYQvFPQ1lweWFwKo5Xc",
-    "tarball_id": "10FmWsEnU6pLgrysMJZr1_QND0npBflZQ",
-    "tarball_sha256": "915861abd7c7ed335f3d8ff9e69bede1e60f92e6c4e9f74cbf00e0666773c312"
+    "checkpoint": "checkpoint-021",
+    "folder_id": "1IlodkM6jLBN0tzt0-bXjGjfLr1b91Fdy",
+    "tarball_id": "1IeIXuvyzSlQn8vswFbzT2vyGTiEA5lLP",
+    "tarball_sha256": "fbaa2ab132176dd9813533ed45997f9365982363402ce55cd801338a88956e4d"
   },
-  "parent_candidate": "194qh7E1ZCF1OMSHqRvPdtRfnWofYxGY6",
+  "parent_candidate": null,
   "promoted_from_candidate_revision": "r1-candidate",
-  "critic_reference": "DEVILS-ADVOCATE-CRITIC-CP021-R1-2026-12-22.md",
-  "closed_in_cp021_r1": [
-    "DA-CP20R2-01 (compact \u25cf Offline cue inside Packs on <=1024px zero-pack #/home & landscape spatial views)",
-    "DA-CP20F-01 (portrait mobile 390x844 ViewCube rail cleanly above 844px bottom fold: bottom=818 <= 844)",
-    "DA-CP20F-02 (tablet 768x1024 TOPOLOGY cell 4,668v / 2,892f / 34g unclipped in balanced 2-row inspector)",
-    "DA-CP20F-03 (restored accessible compact DAY/DUSK/NVG polarity toggle on portrait mobile 390x844, headerH=117px, 0 overlaps)",
-    "DA-CP20F-04 (human-readable spatial hero labels: Primary Asset Hero Overview & P2-4 | Mobility Box (held, unverified))",
-    "DA-FOLD007-02 / DV-031 (updated stale register.lock.json pins, aligned parent_candidate & promoted_from_candidate_revision, fresh ax_skeleton.json header)"
+  "critic_reference": "DEVILS-ADVOCATE-CRITIC-CP022-R1-FINAL-EVAL-2026-12-22.md",
+  "closed_in_cp022_r1": [
+    "DV-031 (freshly regenerated all 6 evidence/loaded/*.png and all 6 ax_skeleton.json snapshots from live cp022 build)",
+    "RP-230 / DA-CP21R1-01 (removed faint double right border on tablet 768x1024 MODELS: 29 loaded metadata cell)",
+    "DA-CP21F-01 (standalone promote_release.py --check immutability and SHA-256 parity inspection without requiring promotion flags)",
+    "UI-BAN-PIPE (removed all rendered UI pipe separators across src/ and JSON data; added scripts/typographic-separators.mjs; verified em_dash=0, en_dash=0, middot=0, pipe=0 both statically and in live DOM)"
   ],
+  "typographic_separators": {
+    "em_dash": 0,
+    "en_dash": 0,
+    "middot": 0,
+    "pipe": 0,
+    "verdict": "PASS"
+  },
   "open_asks_carried": [
     "CB-SF11",
     "DV-013",
@@ -37,49 +42,45 @@
     "DV-032"
   ],
   "playwright_engine": "node-npm-playwright-core@1.52.0 (/usr/bin/chromium, zero Python Playwright)",
+  "screenshots_count": 63,
+  "media_overlay_guard": "media_overlay_guard_cp022_r1.json",
   "offline_artifact": {
     "file": "tracker-app.html",
-    "bytes": 2454616,
-    "sha256": "3cdf697b3ad666c0be1c75d9cf06046de7be9ed9c5938ac86fe8d24ba66ea35d"
+    "bytes": 2454544,
+    "sha256": "f6998da112f8a2d49359ca1f1001663de6d93bb1333afd61a307b50adacc3192"
   },
   "hosted_artifact": {
     "file": "hosted-tracker-app.html",
-    "bytes": 2461140,
-    "sha256": "973741e660da59a6abd5c865680fc2ffc8b09f7d8804b3ad29d64dd8f5f9821b"
+    "bytes": 2461068,
+    "sha256": "c68050a0b49e19564f801015bc68415cb984f9212954d7a8e8601891cad6bb23"
   },
   "artifacts": {
     "dist/tracker-app.html": {
-      "bytes": 2454616,
-      "sha256": "3cdf697b3ad666c0be1c75d9cf06046de7be9ed9c5938ac86fe8d24ba66ea35d"
+      "bytes": 2454544,
+      "sha256": "f6998da112f8a2d49359ca1f1001663de6d93bb1333afd61a307b50adacc3192"
     },
     "dist-hosted/tracker-app.html": {
-      "bytes": 2461140,
-      "sha256": "973741e660da59a6abd5c865680fc2ffc8b09f7d8804b3ad29d64dd8f5f9821b"
+      "bytes": 2461068,
+      "sha256": "c68050a0b49e19564f801015bc68415cb984f9212954d7a8e8601891cad6bb23"
     },
     "dist-hosted/index.html": {
-      "bytes": 2461140,
-      "sha256": "973741e660da59a6abd5c865680fc2ffc8b09f7d8804b3ad29d64dd8f5f9821b"
+      "bytes": 2461068,
+      "sha256": "c68050a0b49e19564f801015bc68415cb984f9212954d7a8e8601891cad6bb23"
     },
     "server/src/router.ts": {
       "bytes": 22791,
-      "sha256": "66c27ef40e1a9e2fddac3c438aaaac007eeda788988f513837b5a6c3039a4cc9"
+      "sha256": "98ced99bb4f4b6e4393c94145517853d2f2cb1f4faa7fe35df4a5ceb6fc9784c"
     },
     "server/dist/server/src/router.js": {
       "bytes": 24800,
-      "sha256": "9140b8cf6215881612bf6cbc884dcaaa29bb909c20626397c00918d91be41635"
+      "sha256": "dafeb75428dc5519f113739038035eac076c701c9605022c6636f51ac3fce7c3"
     }
   },
-  "media_overlay_guard": "media_overlay_guard_cp021_r1.json",
-  "open_notes_final": [
-    "DA-CP21R1-01: Cosmetic P2 double right border on tablet MODELS: 29 loaded",
-    "DA-FOLD007-01: HEAD symref noted for fold-008"
-  ],
-  "critic_verdict": "PASS_WITH_MINOR_P2_NIT",
-  "critic_report_id": "1ebW1tk6QotNU9NrxAaFuou6ig78V_B5Nmjr5dCPM75A",
-  "promoted_at": "2026-12-22T12:04:03Z",
-  "finalized_at": "2026-12-22T12:04:03Z",
+  "critic_verdict": "PASS_WITH_MINOR_P2_NOTES",
+  "critic_report_id": "1LRJOdb8r_6EeZoK-KHmr5Zqb_c-zypq-gxFxkJaSakU",
+  "promoted_at": "2026-12-22T14:24:32Z",
+  "finalized_at": "2026-12-22T14:24:32Z",
   "screenshots": {
     "count": 63
-  },
-  "screenshots_count": 63
+  }
 }

@@ -376,7 +376,7 @@ export function MediaViewer({
     () =>
       pages.map((p, i) => ({
         value: String(i),
-        label: `p.${p.pageNum} - ${p.figureRef ? `${p.figureRef} | ` : ""}${p.title.slice(0, 36)}`,
+        label: `p.${p.pageNum} - ${p.figureRef ? `${p.figureRef}: ` : ""}${p.title.slice(0, 36)}`,
       })),
     [pages]
   );
@@ -482,7 +482,7 @@ export function MediaViewer({
                 )}
               </div>
               <div className="ui-mv-empty-banner">
-                <span>Pointer-only | SHA-256 <code>{activePage.sha256.slice(0, 12)}...</code></span>
+                <span>Pointer-only, SHA-256 <code>{activePage.sha256.slice(0, 12)}...</code></span>
               </div>
             </div>
           )}

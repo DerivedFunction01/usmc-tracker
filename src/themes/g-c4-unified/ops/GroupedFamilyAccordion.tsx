@@ -73,7 +73,7 @@ export function GroupedFamilyAccordion({
           </span>
           <span className="cad-status-inline" data-testid="gfa-delta-counts">
             <span className={`cad-dot${totals.totalUnreturned > 0 ? " warn" : " ok"}`} aria-hidden="true" />
-            {totals.totalUnreturned} unreturned | {totals.totalReturned} returned
+            {totals.totalUnreturned} unreturned, {totals.totalReturned} returned
           </span>
           {hydratedFromZip && (
             <span className="cad-status-inline">
@@ -131,7 +131,7 @@ export function GroupedFamilyAccordion({
             const ghostSlots = shownRows.slice(0, 12);
             const kitText = Object.entries(fam.kit_breakdown)
               .map(([k, v]) => `${k === "etched_tool_set" ? "Etched" : k}: ${v}`)
-              .join(" | ");
+              .join(", ");
 
             return (
               <div
@@ -154,7 +154,7 @@ export function GroupedFamilyAccordion({
                   <span className="gfa-kits">{kitText}</span>
                   <span className="gfa-count">
                     {fam.instance_count} items
-                    {unretCount > 0 ? ` | ${unretCount} delta` : ""}
+                    {unretCount > 0 ? `, ${unretCount} delta` : ""}
                   </span>
                 </button>
 
@@ -162,7 +162,7 @@ export function GroupedFamilyAccordion({
                   <div className="gfa-panel" data-testid={`gfa-panel-${fam.family_id}`}>
                     <div className="gfa-panel-head">
                       <span>
-                        {fam.name} | {fam.mesh_stats.vertices}v / {fam.mesh_stats.faces}f
+                        {fam.name} ({fam.mesh_stats.vertices}v / {fam.mesh_stats.faces}f)
                       </span>
                       <button
                         type="button"

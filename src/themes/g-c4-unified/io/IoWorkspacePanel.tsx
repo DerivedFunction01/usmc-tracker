@@ -350,7 +350,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
             <div>
               <h3><Download size={15} aria-hidden="true" /> Exports <HelpPopover label="Exports help" testId="help-io-exports">Formula-guarded .tsv, UTF-8 BOM .csv, eaf-delta-v1 .json, and locked offline OOXML .xlsx (standard TS + bundled fflate; zero SheetJS/CVEs).</HelpPopover></h3>
               <div className="io-sub">
-                TSV | CSV | JSON | XLSX
+                TSV, CSV, JSON, XLSX
               </div>
             </div>
             <label className="io-check-label">
@@ -393,7 +393,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
           </div>
 
           <div className="io-status-bar ok" data-testid="io-xlsx-ready-note">
-            <Check size={13} aria-hidden="true" /> Seed C+A+B OOXML .xlsx ready | Summary + Inventory + Staging_Diff + Lists + _META | zero SheetJS / zero VBA
+            <Check size={13} aria-hidden="true" /> Seed C+A+B OOXML .xlsx ready (Summary, Inventory, Staging_Diff, Lists, _META; zero SheetJS, zero VBA)
           </div>
 
           {exportMsg && (
@@ -419,13 +419,13 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
             <div>
               <h3><History size={15} aria-hidden="true" /> Audit Log <HelpPopover label="Audit Log help" testId="help-io-audit">Undo appends a compensating reversal batch instead of deleting history so every change remains auditable.</HelpPopover></h3>
               <div className="io-sub">
-                Append-only | Reversible
+                Append-only, reversible
               </div>
             </div>
           </div>
 
           {auditLog.length === 0 ? (
-            <div className="gfa-empty">No batches yet | <button type="button" className="amv-link-btn" onClick={() => setActiveTab("paste")}>Go to Paste →</button></div>
+            <div className="gfa-empty">No batches yet. <button type="button" className="amv-link-btn" onClick={() => setActiveTab("paste")}>Go to Paste →</button></div>
           ) : (
             <div className="io-table-wrap">
               <table className="sm-q-table" aria-label="Immutable batch audit log">

@@ -149,7 +149,7 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
       <details className="sg-provenance-disclosure">
         <summary>Overlay provenance &amp; schema details</summary>
         <div className="sg-provenance-body">
-          Schema: D2 sidecar (read-only over loaded pack) | Unverified edges: {overlay.placeholderEdgeCount} | Dimensions: measured/sourced only.
+          Schema: D2 sidecar (read-only over loaded pack). Unverified edges: {overlay.placeholderEdgeCount}. Dimensions: measured/sourced only.
         </div>
       </details>
 
@@ -363,13 +363,13 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
                       <div key={b.binding_id} className="sg-binding-card">
                         <div className="sg-binding-top">
                           <span className="bi-badge ok">#{b.fallback_rank} {fmtLabel(b.media_class)} </span>
-                          <span className="bi-badge neutral">R{b.representation_rung} | {fmtLabel(b.mode_role)}</span>
+                          <span className="bi-badge neutral">R{b.representation_rung}: {fmtLabel(b.mode_role)}</span>
                           <span className={`bi-badge ${b.grade === "unverified-placeholder" ? "warn" : "violet"}`}>
                             {b.grade === "unverified-placeholder" ? "unverified link" : fmtLabel(b.grade)} 
                           </span>
                         </div>
                         <div className="sg-binding-meta">
-                          <span><strong>{b.binding_id}</strong> | region: <code>{fmtLabel(b.region_kind)}</code> </span>
+                          <span><strong>{b.binding_id}</strong>, region: <code>{fmtLabel(b.region_kind)}</code> </span>
                           <span>provenance: {fmtLabel(b.provenance_grade)} </span>
                           {b.degrade_to_binding_id && (
                             <span>degrades to → <code>{b.degrade_to_binding_id}</code></span>

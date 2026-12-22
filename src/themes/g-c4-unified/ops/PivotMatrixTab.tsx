@@ -149,7 +149,7 @@ export function PivotMatrixTab({ analytics, onDrillClass }: PivotMatrixTabProps)
                         </button>
                       )
                     ) : (
-                      <span className="gc4-zero-cell">|</span>
+                      <span className="gc4-zero-cell">0</span>
                     )}
                   </td>
                 ))}

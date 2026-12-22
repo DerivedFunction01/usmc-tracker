@@ -369,8 +369,13 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   try {
     ({ chromium } = await import("playwright"));
   } catch {
+    try {
+      const { createRequire } = await import("node:module");
+      ({ chromium } = createRequire(import.meta.url)("playwright-core"));
+    } catch {
     console.error("Playwright npm package not found. Run `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install -D playwright@1.52.0`.");
     process.exit(2);
+    }
   }
 
   const contract = loadContract();

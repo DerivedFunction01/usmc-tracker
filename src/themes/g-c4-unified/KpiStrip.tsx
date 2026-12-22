@@ -221,7 +221,7 @@ export function KpiStrip({
             live.awaitingOrder === 0 ? "Awaiting Order: 0" : null,
             live.damaged === 0 ? "Damaged / Bad: 0" : null,
             live.pairedQty === 0 ? "OH/REQ Variance Pairs: 0" : null,
-          ].filter(Boolean).join(" | ")}
+          ].filter(Boolean).join(", ")}
         </div>
       )}
     </section>

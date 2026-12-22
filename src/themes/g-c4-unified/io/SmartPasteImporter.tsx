@@ -98,7 +98,7 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
     if (updates.length === 0) return;
     const isTsv = rawText.includes("\t");
     onCommitRows(updates, isTsv ? "paper_ai" : "notes", `Partial commit: ${updates.length} applied, ${rejectedRows.length} rejected`);
-    setCommitMsg(`${updates.length} committed | ${rejectedRows.length} rejected`);
+    setCommitMsg(`${updates.length} committed, ${rejectedRows.length} rejected`);
   };
 
   const handleDownloadRejected = () => {
@@ -112,7 +112,7 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
         <div>
           <h3><FileInput size={15} aria-hidden="true" /> Smart Paste <HelpPopover label="Smart Paste help" testId="help-smart-paste">Offline TSV, CSV, JSON, or notes matcher with exact/normalized/fuzzy scoring, partial commit, and rejected-rows.csv download. Zero built-in AI calls.</HelpPopover></h3>
           <div className="io-sub">
-            Offline | TSV/CSV/JSON
+            Offline (TSV, CSV, JSON)
           </div>
         </div>
         <div className="io-actions">
@@ -203,7 +203,7 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
                     <td className="io-src-cell"><code>{r.sourceText}</code></td>
                     <td>
                       {matched && !r.flags.includes("AMBIGUOUS") ? (
-                        <span className="io-name-ellipsis" title={matched.name}><code>{matched.id}</code> | {matched.name}</span>
+                        <span className="io-name-ellipsis" title={matched.name}><code>{matched.id}</code>: {matched.name}</span>
                       ) : (
                         <select
                           className="amv-select io-inline-select"

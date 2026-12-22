@@ -64,7 +64,7 @@ export function PacksPanel({ operator, onOperator }: Props) {
       <div className="pp-meta-bar" data-testid="pack-summary-line">
         {packs.manifest && (
           <span className="pp-pack-meta-inline">
-            {packs.population} | {packs.manifest.counts.items.toLocaleString()} items{" "}
+            {packs.population} ({packs.manifest.counts.items.toLocaleString()} items){" "}
             <HelpPopover label="Storage durability help" testId="help-storage">
               Browser storage is a cache, not the record. Export records and asset-delta packs to save changes.
             </HelpPopover>

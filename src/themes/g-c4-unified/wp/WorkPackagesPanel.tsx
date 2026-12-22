@@ -369,7 +369,7 @@ export function WorkPackagesPanel({
               {isOpen && (
                 <div className="wp-drawer" data-testid={`wp-drawer-${wp.wp_uid}`}>
                   <div className="wp-drawer-head">
-                    <span className="mmp-mono">Prep: {run.lead_start_date} | Owner: {humanLabel(wp.owner_role)} | State: {humanLabel(run.state)}</span>
+                    <span className="mmp-mono">Prep: {run.lead_start_date}, Owner: {humanLabel(wp.owner_role)}, State: {humanLabel(run.state)}</span>
                     <label className="mmp-layer-chk">
                       <input type="checkbox" checked={showAllRows} onChange={(e) => setShowAllRows(e.target.checked)} />
                       Show all ({run.items_snapshot.length})
@@ -394,11 +394,11 @@ export function WorkPackagesPanel({
                             <div key={idx} className="wp-cf-line">
                               <span className="cad-dot mmp-dot-crit" aria-hidden="true" />
                               <span className="mmp-mono">
-                                CONTENTION {cf.ref_uid} ({cf.kind}) | req {cf.combined_req} / avail {cf.available_qty}
+                                CONTENTION {cf.ref_uid} ({cf.kind}): req {cf.combined_req} / avail {cf.available_qty}
                                 {cf.kind === "serialized_overlap" && scaleSites > 1
-                                  ? ` | serialized (${scaleSites} sites share 1 asset)`
+                                  ? `, serialized (${scaleSites} sites share 1 asset)`
                                   : ""}
-                                {" | "}
+                                {", "}
                                 {cf.conflicting_run_uids.join(" vs ")}
                               </span>
                             </div>

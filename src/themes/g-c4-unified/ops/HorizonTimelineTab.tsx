@@ -40,7 +40,7 @@ export function HorizonTimelineTab({ analytics, onOpenSessions }: HorizonTimelin
         <div className="wa-head-title-block">
           <h2 className="bi-card-title">Readiness Horizon &amp; Shift Cadence</h2>
           <p className="bi-card-sub">
-            <code>StorageAdapter</code> ({custody.storageBackend}) |{" "}
+            <code>StorageAdapter</code> ({custody.storageBackend}):{" "}
             <strong>{analytics.population || "pack"}</strong> ({custody.packId ? custody.packId.slice(0, 12) : "active"})
           </p>
         </div>
@@ -90,7 +90,7 @@ export function HorizonTimelineTab({ analytics, onOpenSessions }: HorizonTimelin
                     <div className="wa-event-main">
                       <span className="wa-event-id">{ev.itemId}</span>
                       <span className="wa-event-meta">
-                        &rarr; {ev.toPerson} | <span className="ui-tnum">{ev.elapsedMinutes}m</span>
+                        &rarr; {ev.toPerson} (<span className="ui-tnum">{ev.elapsedMinutes}m</span>)
                       </span>
                     </div>
                     <Button size="compact" onClick={() => void custody.returnItem(ev.eventId)}>
@@ -128,9 +128,9 @@ export function HorizonTimelineTab({ analytics, onOpenSessions }: HorizonTimelin
                     <div className="wa-event-main">
                       <span className="wa-event-id">{sn.snapshotId}</span>
                       <span className="wa-event-meta ui-tnum">
-                        {sn.createdAtIso.slice(0, 16).replace("T", " ")}Z |{" "}
-                        {sn.itemCountSnapshot.toLocaleString()} items |{" "}
-                        {sn.openLoanerIds.length} {sn.openLoanerIds.length === 1 ? "loaner" : "loaners"} |{" "}
+                        {sn.createdAtIso.slice(0, 16).replace("T", " ")}Z,{" "}
+                        {sn.itemCountSnapshot.toLocaleString()} items,{" "}
+                        {sn.openLoanerIds.length} {sn.openLoanerIds.length === 1 ? "loaner" : "loaners"},{" "}
                         {sn.unlocatedCountSnapshot.toLocaleString()} unloc
                       </span>
                     </div>

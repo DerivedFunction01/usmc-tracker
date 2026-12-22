@@ -149,7 +149,7 @@ export function MmpKanbanBoard({
     <div className="mmp-board-wrap" data-testid="mmp-kanban-board">
       <div className="mmp-board-bar">
         <div className="mmp-keys-hint">
-          <Kbd>J</Kbd><Kbd>K</Kbd> nav | <Kbd>H</Kbd><Kbd>L</Kbd> col | <Kbd>1</Kbd>-<Kbd>5</Kbd> move | <Kbd>Enter</Kbd> zoom
+          <Kbd>J</Kbd><Kbd>K</Kbd> nav, <Kbd>H</Kbd><Kbd>L</Kbd> col, <Kbd>1</Kbd>-<Kbd>5</Kbd> move, <Kbd>Enter</Kbd> zoom
           <HelpPopover label="Kanban help" testId="help-mmp-kanban">
             Flat 5-column MMP board. Click any card to zoom to its linked asset/room. Moving to Done (5) requires custodian initials.
           </HelpPopover>
@@ -283,7 +283,7 @@ export function MmpKanbanBoard({
                           {t.linked_asset_or_loc_uid ? (
                             <span className="mmp-crumb">
                               <MapPin size={10} aria-hidden="true" /> {t.linked_asset_or_loc_uid}
-                              {t.linked_item_uid ? ` | ${t.linked_item_uid}` : ""}
+                              {t.linked_item_uid ? `, ${t.linked_item_uid}` : ""}
                             </span>
                           ) : (
                             <span className="mmp-crumb muted">Unlinked</span>
@@ -296,7 +296,7 @@ export function MmpKanbanBoard({
                             onChange={(e) => requestMove(t, e.target.value as MmpStatus)}
                           >
                             {MMP_KANBAN_COLUMNS.map((opt) => (
-                              <option key={opt.key} value={opt.key}>{opt.num} | {opt.shortLabel}</option>
+                              <option key={opt.key} value={opt.key}>{opt.num}. {opt.shortLabel}</option>
                             ))}
                           </select>
                         </div>

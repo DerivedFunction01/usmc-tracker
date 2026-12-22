@@ -151,10 +151,10 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
             <ArrowLeftRight size={16} /> Corpus Media Mappings Overlay
           </h2>
           <p className="bi-card-sub mm-sub-desktop">
-            {port.assets.length} pointer-only assets (external links) | {port.mappings.length} many-to-many links
+            {port.assets.length} pointer-only assets (external links), {port.mappings.length} many-to-many links
             ({humanLabel("depicts")} {port.relationCounts.depicts}, {humanLabel("documents")} {port.relationCounts.documents},{" "}
-            {humanLabel("evidences")} {port.relationCounts.evidences}) | {port.standInCount} photo stand-in{" "}
-            | {port.coverageGaps.length} coverage gaps.
+            {humanLabel("evidences")} {port.relationCounts.evidences}), {port.standInCount} photo stand-in{" "}
+            , {port.coverageGaps.length} coverage gaps.
           </p>
         </div>
       </div>
@@ -254,7 +254,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
                         </Button>
                         <span className="bi-card-sub">
                           {m.region ? ` [${m.region.x}, ${m.region.y}, ${m.region.w}, ${m.region.h}]` : ""}
-                          {m.photo_stand_in ? " | stand-in" : ""}
+                          {m.photo_stand_in ? " (stand-in)" : ""}
                         </span>
                       </div>
                     ))}
@@ -280,7 +280,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
                   </div>
                   <div className="bi-card-sub">{a.title}</div>
                   <div className="mm-meta">
-                    Grade: <code>{humanLabel(a.rendition_grade)}</code> | SHA-256: <code>{a.sha256.slice(0, 12)}…</code>
+                    Grade: <code>{humanLabel(a.rendition_grade)}</code>, SHA-256: <code>{a.sha256.slice(0, 12)}…</code>
                   </div>
                 </button>
               ))}
@@ -314,7 +314,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
                     <strong>{ent.entity_kind}: <code>{ent.entity_id}</code></strong>
                     <Badge tone="ok">{ent.count} link{ent.count === 1 ? "" : "s"}</Badge>
                   </div>
-                  <div className="bi-card-sub">{ent.relations.map(humanLabel).join(" | ")}</div>
+                  <div className="bi-card-sub">{ent.relations.map(humanLabel).join(", ")}</div>
                 </button>
               ))}
             </div>

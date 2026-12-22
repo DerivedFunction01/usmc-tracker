@@ -6,7 +6,14 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { chromium } from "playwright";
+import { createRequire } from "node:module";
+const _req = createRequire(import.meta.url);
+let chromium;
+try { ({ chromium } = await import("playwright")); } catch {
+  try { ({ chromium } = await import("playwright-core")); } catch {
+    ({ chromium } = _req("playwright-core"));
+  }
+}
 
 const SCREAMING_ENUM_RE =
   /\b(?:MECH_LEAD|SUPPLY_CLK|TOOL_CUST|PLTSGT|TURN_IN|HOLD_PARTS|THIS_DRILL|IN_PROGRESS|DONE_VERIFIED|EAF_OPS_LEAD|PART_SHORT|CAL_EXPIRED|CAL_EXPIRING|IN_STOCK)\b/g;
@@ -147,7 +154,7 @@ async function runSuite(htmlPath, eafZip, mtZip, outDir) {
     const ov0 = await getOverflowX(page);
     record(
       "L-00:unloaded-shell",
-      pillText.includes("Embedded assets active | No inventory pack") && ov0 === 0 ? "PASS" : "FAIL",
+      pillText.includes("Embedded assets active. No inventory pack.") && ov0 === 0 ? "PASS" : "FAIL",
       `pill='${pillText.trim()}', overflowX=${ov0}`,
     );
 

@@ -25,7 +25,7 @@
     "model_id": "PRIMARY-ASSET",
     "iteration": "current",
     "verdict": "PASS",
-    "critic_summary": "0 P0 | 0 P1 | P2-1..P2-3 closed | P2-4 preserved as explicitly unverified",
+    "critic_summary": "0 P0, 0 P1, P2-1..P2-3 closed, P2-4 preserved as explicitly unverified",
     "parity": {
       "status": "PASS",
       "groups_checked": 34,
@@ -86,7 +86,7 @@
     "model_id": "Q2_BAY_SETUP",
     "iteration": "current",
     "verdict": "PASS",
-    "critic_summary": "0 P0 | 0 P1 | 0 P2 blockers",
+    "critic_summary": "0 P0, 0 P1, 0 P2 blockers",
     "dimensional_claim": false,
     "basis": "proxy",
     "buildings": {
@@ -189,14 +189,14 @@
           "entity_id": "MT-M998 / MAJ-07",
           "label": "HMMWV M998 + 6.2L/6.5L V8 Engine Bay",
           "rows": 66,
-          "detail": "1,408v / 924f OBJ | peelable hood",
+          "detail": "1,408v / 924f OBJ, peelable hood",
           "basis": "proxy"
         },
         {
           "entity_id": "LOC-013 / MAJ-03",
           "label": "20 ft Dry Freight ISO Container",
           "rows": 1,
-          "detail": "Corrugation ribs | ISO 1161 castings",
+          "detail": "Corrugation ribs, ISO 1161 castings",
           "basis": "proxy"
         },
         {

@@ -30,7 +30,7 @@ export function PrintableCountSheet({
     for (const item of catalog) {
       const key =
         groupBy === "pick"
-          ? `Pick-Path Stop ${item.pickOrder} | ${item.room}`
+          ? `Pick-Path Stop ${item.pickOrder}: ${item.room}`
           : groupBy === "room"
             ? item.room
             : item.familyId;
@@ -47,7 +47,7 @@ export function PrintableCountSheet({
         <div>
           <h3><Printer size={15} aria-hidden="true" /> Count Sheet <HelpPopover label="Count Sheet help" testId="help-print-sheet">Crisp black-on-white @media print grid with short anchor IDs and separate [ ] 0 box vs blank skip line.</HelpPopover></h3>
           <div className="io-sub">
-            Print-ready | Blank = skip
+            Print-ready (blank = skip)
           </div>
         </div>
         <div className="io-actions">
@@ -86,7 +86,7 @@ export function PrintableCountSheet({
 
       <div className="io-print-surface" data-testid="io-print-surface" data-blind={blindMode ? "true" : "false"}>
         <div className="io-ai-header" data-testid="io-ai-read-header">
-          AI-TSV: {CANONICAL_TSV_COLUMNS.join(" | ")} (blank=skip, ?=unclear)
+          AI-TSV: {CANONICAL_TSV_COLUMNS.join(", ")} (blank=skip, ?=unclear)
         </div>
 
         <div className="io-print-meta">

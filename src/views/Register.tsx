@@ -43,7 +43,7 @@ function buildIdentityLine(item: Row): string {
   if (hasDisplayValue(item.local_control_number)) {
     parts.push(`Local control ${cleanText(item.local_control_number)}`);
   }
-  return parts.join(" | ");
+  return parts.join(", ");
 }
 
 function qtyDisplay(item: Row): string {
@@ -288,7 +288,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
       <div className="reg-header">
         <h2>Register</h2>
         <span className="reg-meta">
-          {filteredItems.length.toLocaleString()} item{filteredItems.length === 1 ? "" : "s"} across {reg.systems.length} system{reg.systems.length === 1 ? "" : "s"} | Verification status shown (open item for condition code)
+          {filteredItems.length.toLocaleString()} item{filteredItems.length === 1 ? "" : "s"} across {reg.systems.length} system{reg.systems.length === 1 ? "" : "s"}. Verification status shown (open item for condition code)
         </span>
       </div>
 
@@ -303,7 +303,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
               activeOptions?.conditionStatus && humanLabel(activeOptions.conditionStatus),
               activeOptions?.unlocatedOnly && "Unlocated only",
               activeOptions?.search && `"${activeOptions.search}"`,
-            ].filter(Boolean).join(" | ")}{" "}
+            ].filter(Boolean).join(", ")}{" "}
             ({reg.items.length} matching rows)
           </span>
           {onClearExternalFilter && (

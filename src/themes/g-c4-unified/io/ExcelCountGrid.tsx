@@ -67,7 +67,7 @@ export function ExcelCountGrid({
     <div className="io-card" data-testid="io-excel-grid-panel">
       <div className="io-head">
         <div>
-          <h3><Grid3x3 size={15} aria-hidden="true" /> Count Grid <HelpPopover label="Count Grid keyboard help" testId="help-count-grid"><Kbd>Tab</Kbd> <Kbd>Enter</Kbd> <Kbd>↑↓</Kbd> move | <Kbd>+</Kbd> tally +1 | <Kbd>Space</Kbd> toggles SKIP vs 0 MISSING | paste column with <Kbd>Ctrl/Cmd+V</Kbd>.</HelpPopover></h3>
+          <h3><Grid3x3 size={15} aria-hidden="true" /> Count Grid <HelpPopover label="Count Grid keyboard help" testId="help-count-grid"><Kbd>Tab</Kbd> <Kbd>Enter</Kbd> <Kbd>↑↓</Kbd> move, <Kbd>+</Kbd> tally +1, <Kbd>Space</Kbd> toggles SKIP vs 0 MISSING, paste column with <Kbd>Ctrl/Cmd+V</Kbd>.</HelpPopover></h3>
           <div className="io-sub">
             Keys: <Kbd>Tab</Kbd> <Kbd>↑↓</Kbd> <Kbd>+</Kbd> <Kbd>Space</Kbd>
           </div>

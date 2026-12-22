@@ -189,7 +189,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
         <div className="sm-head">
           <div>
             <h2 className="sm-title">Spatial Models &amp; Fleet Archetypes</h2>
-            <div className="bi-subtitle">Active pack: {population || "Motor Transport"} | 7 embedded vehicle archetypes | nominal only</div>
+            <div className="bi-subtitle">Active pack: {population || "Motor Transport"}. 7 embedded vehicle archetypes, nominal only.</div>
           </div>
         </div>
         <div ref={viewerRef}>
@@ -211,7 +211,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
               onClick={() => setActiveModelId(a.id)}
             >
               <span className="amv-mt-arch-title">{a.label}</span>
-              <span className="amv-mt-arch-meta">{a.family} | {a.dims}</span>
+              <span className="amv-mt-arch-meta">{a.family}, {a.dims}</span>
             </button>
           ))}
         </div>
@@ -232,7 +232,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
             Spatial Models &amp; Bay <HelpPopover label="Spatial Models info" testId="help-spatial-models">Nominal reference models for offline inspection (not dimensional drawings).</HelpPopover>
           </h2>
           <div className="bi-subtitle">
-            EAF Active Scope | Nominal reference models | Offline
+            EAF Active Scope: nominal reference models (offline)
           </div>
         </div>
         <button
@@ -302,7 +302,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
               <div key={flag.id} className="sm-callout warn" data-testid="p2-4-flag">
                 <AlertTriangle size={14} aria-hidden="true" />
                 <div>
-                  <strong>{flag.id} | {flag.entity_id.replace(/^M31-/, "").replace(/_held$/, "").replace(/-/g, " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())} ({flag.status === "unverified" ? "held, unverified" : flag.status})</strong>
+                  <strong>{flag.id}: {flag.entity_id.replace(/^M31-/, "").replace(/_held$/, "").replace(/-/g, " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())} ({flag.status === "unverified" ? "held, unverified" : flag.status})</strong>
                   <div className="sm-callout-text">{flag.note}</div>
                 </div>
               </div>
@@ -311,7 +311,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
               <div key={`${ov.entity_id}-${idx}`} className="sm-callout neutral" data-testid="m31-status-overlay">
                 <ShieldCheck size={14} aria-hidden="true" />
                 <div>
-                  <strong>Read-only status overlays | {ov.entity_id}</strong>
+                  <strong>Read-only status overlays: {ov.entity_id}</strong>
                   <div className="sm-callout-text">{ov.condition_note}</div>
                 </div>
               </div>
@@ -393,7 +393,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
               <rect x="4" y="4" width="732" height="332" rx="6" fill="var(--bi-surface-alt)" stroke="var(--bi-border-strong)" strokeWidth="1" />
               {/* Left: EAF North Bay 20.4 x 21.4 m */}
               <rect x="18" y="34" width="356" height="270" rx="4" fill="var(--bi-surface)" stroke="var(--bi-accent)" strokeWidth="2" />
-              <text x="196" y="23" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--bi-ink)">EAF North Bay | 20.4 &times; 21.4 m (67 &times; 70 ft)</text>
+              <text x="196" y="23" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--bi-ink)">EAF North Bay: 20.4 &times; 21.4 m (67 &times; 70 ft)</text>
               {/* West Office Strip BAY-16 (0.0 px flush) */}
               <rect className="sm-bay-clickable" data-testid="bay-zone-office" x="24" y="44" width="80" height="90" fill="var(--bi-accent-soft)" stroke="var(--bi-accent)" strokeWidth="1.2" onClick={() => focusBayZone("office")} />
               <text x="64" y="79" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-ink)">BAY-16</text>
@@ -438,13 +438,13 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
               {/* South doors 60% */}
               <line x1="78" y1="304" x2="150" y2="304" stroke="var(--bi-ink)" strokeWidth="3.5" />
               <line x1="242" y1="304" x2="314" y2="304" stroke="var(--bi-ink)" strokeWidth="3.5" />
-              <text x="196" y="324" textAnchor="middle" fontSize="10.5" fill="var(--bi-ink-muted)">South Doors 12.2 m (60%) | 4.1 m clear/side</text>
+              <text x="196" y="324" textAnchor="middle" fontSize="10.5" fill="var(--bi-ink-muted)">South Doors 12.2 m (60%), 4.1 m clear/side</text>
 
               {/* Right: Motor T / Others (NON-EAF) + YARD-06 */}
               <rect x="404" y="34" width="318" height="136" rx="4" fill="var(--bi-surface)" stroke="var(--bi-border-strong)" strokeWidth="1.5" strokeDasharray="5 3" />
               <text x="563" y="79" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--bi-ink)">Motor T / Others</text>
-              <text x="563" y="106" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-warn)">NON-EAF | 53.0 &times; 22.5 m (174 &times; 74 ft)</text>
-              <text x="563" y="131" textAnchor="middle" fontSize="10.5" fill="var(--bi-ink-muted)">Aerial ISO proxy | 0.1232 m/px (n=7)</text>
+              <text x="563" y="106" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-warn)">NON-EAF: 53.0 &times; 22.5 m (174 &times; 74 ft)</text>
+              <text x="563" y="131" textAnchor="middle" fontSize="10.5" fill="var(--bi-ink-muted)">Aerial ISO proxy, 0.1232 m/px (n=7)</text>
 
               {/* YARD-06 Matting */}
               <rect className="sm-bay-clickable" data-testid="bay-zone-yard06" x="404" y="196" width="186" height="84" rx="4" fill="var(--bi-accent-soft)" stroke="var(--bi-accent)" strokeWidth="1.2" onClick={() => focusBayZone("yard06")} />
@@ -557,14 +557,14 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
 
 
 
-      {/* Graduated Support & Parametric Queues (3A | 3B | 3C | 4) */}
+      {/* Graduated Support & Parametric Queues (3A, 3B, 3C, 4) */}
       <div className="sm-q-section" data-testid="graduated-queues-section">
         <div className="sm-q-head">
           <h3>
             <Package size={15} aria-hidden="true" /> Graduated Queues - 3A, 3B, 3C &amp; 4 (Proxy Reference Coverage)
           </h3>
           <span className="bi-badge neutral">
-            basis: &quot;proxy&quot; | dimensional claim: false
+            basis: &quot;proxy&quot;, dimensional claim: false
           </span>
         </div>
 
@@ -573,7 +573,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
           <article className="sm-card" data-testid="q3a-card">
             <div className="sm-card-head">
               <h3>{fmtMeta(gq.queue3a.title)}</h3>
-              <span className="bi-badge ok">{fmtMeta(gq.queue3a.iteration)} | {fmtMeta(gq.queue3a.status)}</span>
+              <span className="bi-badge ok">{fmtMeta(gq.queue3a.iteration)} ({fmtMeta(gq.queue3a.status)})</span>
             </div>
             <div className="sm-q-meta">
               <span>basis: <code>{fmtMeta(gq.queue3a.basis)}</code> </span>
@@ -583,7 +583,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
             <div role="list" className="sm-q-list">
               {gq.queue3a.items.map((it) => (
                 <div role="listitem" key={it.entity_id}>
-                  <strong>{fmtMeta(it.label)}</strong> (<code>{it.entity_id}</code>) - {it.rows} rows | {fmtMeta(it.detail)}
+                  <strong>{fmtMeta(it.label)}</strong> (<code>{it.entity_id}</code>) - {it.rows} rows, {fmtMeta(it.detail)}
                 </div>
               ))}
             </div>
@@ -604,12 +604,12 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
           <article className="sm-card" data-testid="q3b-card">
             <div className="sm-card-head">
               <h3>{fmtMeta(gq.queue3b.title)}</h3>
-              <span className="bi-badge ok">{fmtMeta(gq.queue3b.iteration)} | {fmtMeta(gq.queue3b.status)}</span>
+              <span className="bi-badge ok">{fmtMeta(gq.queue3b.iteration)} ({fmtMeta(gq.queue3b.status)})</span>
             </div>
             <div className="sm-q-meta">
               <span>basis: <code>{fmtMeta(gq.queue3b.basis)}</code> </span>
               <span>dimensional claim: <code>{String(gq.queue3b.dimensional_claim)}</code> </span>
-              <span>{gq.queue3b.dcp_roster_count}/51 DCP roster | {gq.queue3b.entity_id_count} IDs</span>
+              <span>{gq.queue3b.dcp_roster_count}/51 DCP roster, {gq.queue3b.entity_id_count} IDs</span>
             </div>
             <div role="list" className="sm-q-list">
               {gq.queue3b.items.map((m) => (
@@ -640,7 +640,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
             <div className="sm-q-meta">
               <span>basis: <code>{fmtMeta(gq.queue3c.basis)}</code> </span>
               <span>dimensional claim: <code>{String(gq.queue3c.dimensional_claim)}</code> </span>
-              <span>{gq.queue3c.obj_count} models | {gq.queue3c.ortho_svg_count} plans ({gq.queue3c.eaf_rows} EAF / {gq.queue3c.mt_rows} MT)</span>
+              <span>{gq.queue3c.obj_count} models, {gq.queue3c.ortho_svg_count} plans ({gq.queue3c.eaf_rows} EAF / {gq.queue3c.mt_rows} MT)</span>
             </div>
             <div className="sm-q-table-wrap">
               <table className="sm-q-table" aria-label="Queue 3C proxy asset models">
@@ -683,7 +683,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
               <Wrench size={15} aria-hidden="true" /> {fmtMeta(gq.queue4.title)}
             </h3>
             <span className="bi-badge ok">
-              {gq.queue4.family_count} families | {gq.queue4.svg_count} plans | {gq.queue4.obj_count} models | {gq.queue4.total_rows.toLocaleString()} rows
+              {gq.queue4.family_count} families, {gq.queue4.svg_count} plans, {gq.queue4.obj_count} models, {gq.queue4.total_rows.toLocaleString()} rows
             </span>
           </div>
           <div className="sm-q-meta">
@@ -720,7 +720,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
                 </div>
                 <div className="sm-par-name">{fam.short_name}</div>
                 <div className="sm-par-sub">
-                  {fam.discrete_mesh_allowed ? `${fam.variants} var | ${fam.basis}` : "Excluded (no mesh)"}
+                  {fam.discrete_mesh_allowed ? `${fam.variants} var, ${fam.basis}` : "Excluded (no mesh)"}
                 </div>
               </div>
             ))}

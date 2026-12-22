@@ -479,7 +479,7 @@ export function StackedVarianceChart({
         const gap = Math.max(0, r.required - r.onHand);
         const gapW = (gap / maxTotal) * plotW;
         const baseName = r.label.length > 20 ? `${r.label.slice(0, 19)}…` : r.label;
-        const lbl = `${r.id} | ${baseName}`;
+        const lbl = `${r.id}: ${baseName}`;
         return (
           <g
             key={r.id}

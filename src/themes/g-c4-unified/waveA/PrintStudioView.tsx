@@ -110,7 +110,7 @@ export function PrintStudioView({ onNavigate }: Props) {
                 Shadow Board Checklist - {activeLocMeta?.name ?? selectedLoc} ({selectedLoc})
               </h2>
               <p className="wa-sub">
-                {boardItems.length} items | dashed check boxes for laminated wet-erase grease pencil checks
+                {boardItems.length} items (dashed check boxes for laminated wet-erase grease pencil checks)
               </p>
             </div>
             <span className="gc2-chip gc2-mono">{studio.populationPrefix}:{selectedLoc}</span>
