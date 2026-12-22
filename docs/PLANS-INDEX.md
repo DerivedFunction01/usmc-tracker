@@ -13,8 +13,10 @@ home, the publication inventory's recorded Drive IDs,
 and the repository by branch listing. Seven standalone
 plans stood at the census; seven more entered
 2026-12-22 (IP-1 to IP-7, the implementation plans
-for the checkpoint line's standing open rows), for
-fourteen in all. Cure plans attached to convictions are not
+for the checkpoint line's standing open rows), and
+one more the same day (IP-8, the directory contract,
+entered by the layout and separation audit act), for
+fifteen in all. Cure plans attached to convictions are not
 duplicated here: under the adversarial form's third
 part, every conviction carries a priced cure or a stated
 reason, and those cures already live as gap register
@@ -27,15 +29,15 @@ register as their home. The sibling verdict index
 critic verdicts under the same form with its own
 states, and the two indexes cross-name each other.
 
-## State counts (act V1, 2026-12-21; updated by the implementation plans act, 2026-12-22)
+## State counts (act V1, 2026-12-21; updated by the implementation plans act and the layout and separation audit act, 2026-12-22)
 
 | State | Count |
 |---|---|
-| Issued | 12 |
+| Issued | 13 |
 | Taken up | 2 |
 | Landed | 0 |
 | Superseded | 0 |
-| All plans | 14 |
+| All plans | 15 |
 
 States stand under the visibility and order plan's
 lifecycle (adopted 2026-12-21, decisions D1 to D6 as
@@ -82,3 +84,4 @@ branch `gap-register-2026-12-20`.
 | IMPLEMENTATION-PLANS-2026-12-22.md, IP-5 | Spatial completion: the design amendment and the build, 2026-12-22 | Claims SH-01 to SH-05, DG-1 to DG-4, ZP-01 to ZP-06: the design amendment first (the named entry, carriage, extent, population condition), then the destination, coverage, the inspect act, and the zoom legs whole. Price 9.25 on the register's own figures | Issued | Issued in the implementation plans act, 2026-12-22; no published Gemini document established as citing or carrying it | Home `webapp-loop/implementation-plans.md` section IP-5; Docs `1a_Ja5lA-BQdCY0Sj3-0_RRJqipAMWXph`; Reports `1OxZQ4NKP8d_pdp9vXRObJFhNiHBnIJmv`; repo: none |
 | IMPLEMENTATION-PLANS-2026-12-22.md, IP-6 | The standing asks: closures whose evidence has never stood, 2026-12-22 | Claims DV-013, DV-014, DV-017, DV-023, CB-SF11, CC-1: the recorded round trip, the 80-row register pack beside the showcase, the loaded density proof, the boot, the linkage field, the comment layer. Price 6 | Issued | Issued in the implementation plans act, 2026-12-22; no published Gemini document established as citing or carrying it | Home `webapp-loop/implementation-plans.md` section IP-6; Docs `1a_Ja5lA-BQdCY0Sj3-0_RRJqipAMWXph`; Reports `1OxZQ4NKP8d_pdp9vXRObJFhNiHBnIJmv`; repo: none |
 | IMPLEMENTATION-PLANS-2026-12-22.md, IP-7 | The act layer: satisfaction proven by performed acts, 2026-12-22 | Claims DV-001, DV-003 to DV-009 and their CB and SF mirrors: the decision, count, lifecycle, queue, custody, kit-split, and movement acts built as served acts, each shipping with its pack round-trip record. Price 7 | Issued | Issued in the implementation plans act, 2026-12-22; no published Gemini document established as citing or carrying it | Home `webapp-loop/implementation-plans.md` section IP-7; Docs `1a_Ja5lA-BQdCY0Sj3-0_RRJqipAMWXph`; Reports `1OxZQ4NKP8d_pdp9vXRObJFhNiHBnIJmv`; repo: none |
+| IMPLEMENTATION-PLANS-2026-12-22.md, IP-8 | The directory contract: models, components, and the seam between them, 2026-12-22 | Claims DV-036 to DV-040, filed by the layout and separation audit: the directory contract restated as allowlist import rules with gate enforcement that scans this tree, one model home in core/domain, the ports seam closed in its letter, the core's outward import inverted, one component system, the layout documents restated against the tree, the vendored scanner bundle re-homed. Price 6 | Issued | Issued in the layout and separation audit act, 2026-12-22; no published Gemini document established as citing or carrying it | Home `webapp-loop/implementation-plans.md` section IP-8; Docs `1a_Ja5lA-BQdCY0Sj3-0_RRJqipAMWXph`; Reports `1OxZQ4NKP8d_pdp9vXRObJFhNiHBnIJmv`; audit: home `webapp-loop/layout-separation-audit.md`, Docs and Reports as LAYOUT-SEPARATION-AUDIT-2026-12-22.md; repo: none |

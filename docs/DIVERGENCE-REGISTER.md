@@ -440,6 +440,28 @@ standing closed set; no row was eligible (each is
 cited in standing verdicts, this verdict, or the
 gap register's mirrors), and no row moves to the
 archive in this pass.
+
+Layout and separation audit (2026-12-22,
+layout-separation-audit.md, published as
+LAYOUT-SEPARATION-AUDIT-2026-12-22.md): a fresh-clone
+census of the promoted checkpoint-017 tree at origin
+main 156d16d, measuring the directory layout and the
+model and component separation against the tree's own
+boundary documents, the Steam programme's layout
+censused the same way, and the external bars
+(hexagonal architecture; Bulletproof React's project
+structure; Feature-Sliced Design's layers). 5 rows
+added (DV-036 to DV-040), all open, each claimed by
+IP-8 in implementation-plans.md. Acquittals recorded
+in the audit and not filed: the adapters' own imports
+(they reach nothing in core), the server's separation
+(server/src imports core/domain only), and the
+generated, evidence, and fixture placement (nothing
+of the kind tracked; fixtures isolated). The register
+stands at 40 rows all-time: 29 standing whole (24
+open, 5 closed), 11 closed residues, 12 archived.
+Pruning (the V3 form): no closed row's state changed
+in this act, and no row moves to the archive.
 ## DV-001. PERSIST-SIDESTORE: pack-level satisfaction of the side-store closure
 
 - Subject: checkpoint-009's closure of PERSIST-SIDESTORE
@@ -1849,3 +1871,182 @@ archive in this pass.
   under the pruning lifecycle. The row stands whole and unedited
   in webapp-loop/divergence-register-archive.md (batch 1,
   2026-12-21), consumed by gemini-critic-cp017-r1.md (the checkpoint-017 candidate’s offline artifact verified over this row’s ground).
+
+## DV-036. The ports seam bypassed in its letter
+
+- State: OPEN (filed by the layout and separation
+  audit, 2026-12-22, layout-separation-audit.md,
+  verdict 3).
+- This side's position: ADAPTER-BOUNDARY.md's
+  repository boundary map allows src/views/ and
+  src/themes/ exactly two import sources,
+  src/core/ports/** and src/adapters/types. The
+  promoted checkpoint-017 tree (origin main 156d16d,
+  fresh-clone census) reaches core outside the ports
+  in 23 import statements from views and themes:
+  derivation and writing machinery called directly
+  from components (buildNodeExceptionMap from
+  core/domain/mmpSchema into UnifiedApp.tsx;
+  workPackageRollup, workPackageSchema, and
+  xlsxWriter into wp/WorkPackagesPanel.tsx;
+  xlsxWriter into io/IoWorkspacePanel.tsx;
+  humanLabels across six component files), domain
+  data imported as raw JSON (core/data
+  grouped-families and spatial-models JSON into
+  CommandPalette.tsx, ops/SpatialModelsPanel.tsx,
+  and io/ioTypes.ts), core/utils into io/ioMatcher.ts,
+  and core/waveA/types into waveA/CustodyTurnoverView.tsx.
+  One component keeps its own storage outside the
+  StorageAdapter (BiDashboard.tsx lines 42 and 53,
+  localStorage bookmarks). The mechanism the tree
+  cites as the boundary's enforcement, the ESLint G1
+  block, is a denylist of ten named core modules
+  (store, db, instance, queries, sessions, packio,
+  workstate, assets, hash, routing) scoped to views
+  and themes: none of the reaches above names one of
+  the ten, so all of them pass the gate. The seam's
+  substance holds (no SQL, store, or fetch in any
+  component, measured at zero); its letter does not.
+- Gemini's position: the boundary map's allowed
+  imports table, standing unrevised in the promoted
+  tree, and the G1 block's comment naming it the
+  boundary's enforcement.
+- Closing evidence: a promoted checkpoint whose
+  tree this side's import census reads at zero
+  non-port core imports from views, themes, and ui,
+  with the gate carrying allowlist zones over src/
+  at zero findings in its report (IP-8's
+  verification form).
+
+## DV-037. The core imports the adapter layer
+
+- State: OPEN (filed by the layout and separation
+  audit, 2026-12-22, layout-separation-audit.md,
+  verdict 1).
+- This side's position: src/core/waveA/
+  waveAStateAdapter.ts line 4 imports createAdapters,
+  the AdapterBundle type, and the StateSnapshotEnvelope
+  type from ../../adapters: a core module constructs
+  the adapter bundle itself. Under the hexagonal
+  contract ADAPTER-BOUNDARY.md claims (adapters
+  selected at build time, the core behind its ports),
+  dependencies point from the adapters toward the
+  core, never from the core toward the adapters. The
+  adapters' own imports are clean in the same census
+  (src/adapters imports nothing from core); the
+  inversion stands in one file, in the core. DV-026
+  (the hosted adapter's runtime location read) is
+  this boundary's other standing instance and is
+  cited, not re-filed.
+- Gemini's position: no document in the tree names
+  the core's reach into the adapters; the boundary
+  document states the compile-time rule the import
+  runs against.
+- Closing evidence: a promoted checkpoint whose
+  tree reads zero imports of src/adapters from
+  src/core under this side's census, the bundle
+  reaching the waveA state adapter through the ports
+  seam or by injection at the composition root
+  (IP-8's verification form).
+
+## DV-038. No single home for the domain model
+
+- State: OPEN (filed by the layout and separation
+  audit, 2026-12-22, layout-separation-audit.md,
+  verdict 2).
+- This side's position: the promoted checkpoint-017
+  tree carries no model module. core/db.ts types a
+  row as Record<string, unknown>; each port mints
+  its own projection of the inventory record
+  (AnalyticsItemRow in core/ports/useAnalytics.ts,
+  ShadowBoardItem in usePrintStudio.ts,
+  MediaMappingRecord in useMediaMappings.ts, the
+  Q3A, Q3B, Q3C, and Q4 item types inside
+  core/ports/spatial/useSpatialModels.ts), and the
+  theme mints its own again (IoCatalogItem and
+  AuditDiffItem in themes/g-c4-unified/io/ioTypes.ts,
+  MroQueueItem in ops/MroTriageCockpit.tsx,
+  Q5FamilyRecord in ops/zipHydrator.ts). The census
+  counts 143 type declarations in src/core and 74 in
+  src/themes, with no file either side can point to
+  as the record's definition: a reader reconciles
+  the projections by hand. core/domain exists (five
+  files) and the server shares it properly; the
+  entity model itself stands in no home.
+- Gemini's position: no document in the tree names
+  a model home; the per-port and per-theme shapes
+  stand as the tree's form.
+- Closing evidence: a promoted checkpoint whose
+  tree carries the record shapes defined once under
+  src/core/domain, the ports' projections derived
+  from or re-exported from that home, and no
+  record shape minted in the theme, read by this
+  side's census (IP-8's verification form).
+
+## DV-039. Two component systems
+
+- State: OPEN (filed by the layout and separation
+  audit, 2026-12-22, layout-separation-audit.md,
+  verdict 4).
+- This side's position: the promoted checkpoint-017
+  tree carries a component kit (src/ui, 26 files:
+  primitives, layout, overlays, media) and an app
+  shell that does not build from it. The theme
+  consumes the kit through exactly 3 re-export shim
+  files (HelpPopover.tsx re-exporting the kit's
+  Popover and Kbd; ops/RadialQuickMenu.tsx
+  re-exporting the kit's overlay) and otherwise
+  implements its own surface components in place
+  (charts.tsx, KpiStrip, SlicerBar,
+  DrillThroughTable, and the drawer, modal, and dock
+  forms carried as theme CSS classes across 16
+  stylesheets). The views consume the kit zero
+  times. A change to a kit primitive has no
+  predictable reach into the product surface,
+  because the surface is not built from it.
+- Gemini's position: the kit stands in the tree as
+  src/ui with its own index; no document names which
+  system is the component layer of record.
+- Closing evidence: a promoted checkpoint whose
+  component-name census reads each component exactly
+  once across src/ui and the theme, the shell and
+  views building from the one system, and the shim
+  files gone (IP-8's verification form).
+
+## DV-040. The layout documents describe a tree that is not this one
+
+- State: OPEN (filed by the layout and separation
+  audit, 2026-12-22, layout-separation-audit.md,
+  verdict 7).
+- This side's position: ADAPTER-BOUNDARY.md and
+  AGENTS.md are checkpoint-007 texts (G-C4 v3.0.0)
+  standing unrevised over the promoted checkpoint-017
+  tree (v3.9.0); docs/REPO-LAYOUT.md is a
+  checkpoint-001 text. Their checkable claims fail
+  against the fresh-clone census: the boundary map's
+  pack counts read 62 .obj and 79 .svg where the
+  tree carries 71 and 89; the AGENTS server listing
+  (index, router, store, node-shims) omits
+  packRegistry.ts and pgStore.ts; the AGENTS claim
+  that the server shares src/themes/*/io, mmp, wp
+  directly is false (server/src imports core/domain
+  only, measured); and the boundary map's
+  allowed-imports table is the rule DV-036 measures
+  the tree breaking while the cited enforcement
+  cannot see it. The same defect stands in machinery
+  form: scripts/gates/sds_bundle (43 files vendored
+  from the spec starter's scanner set for a
+  different repo shape) carries a layers scanner
+  whose scope is a Python backend/ tree that does
+  not exist in this repo, so the tree's one
+  layer-boundary instrument cannot read the tree it
+  stands in.
+- Gemini's position: the documents stand in the
+  promoted tree as its layout of record.
+- Closing evidence: a promoted checkpoint whose
+  layout documents name the checkpoint they stand
+  in, whose checkable claims (counts, listings,
+  allowed imports) re-derive from that tree under
+  this side's census, and whose tree carries no
+  layer instrument scoped to a tree that does not
+  exist in it (IP-8's verification form).
