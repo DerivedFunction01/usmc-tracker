@@ -567,6 +567,61 @@ closed), 11 closed residues, 12 archived. Pruning
 standing closed row was eligible (each cited by
 standing verdicts, plans, or mirrors); no row moves
 to the archive.
+
+Candidate pass (gemini-critic-cp019-r2.md) over the
+checkpoint-019 r2 candidate (G-C4 v3.11.0, base
+checkpoint-018, superseding the r1 candidate),
+graded in Challenge mode over the published tree
+and this side's drives of the published bundle,
+as a delta over the r1 candidate's graded state.
+DV-041's cure verifies in the tarball at
+candidate grade (server/src/router.ts at 22,791
+bytes, SHA-256 55308ec1..., VERSION "3.11.0"; the
+compiled router.js regenerated at the same
+version), independently concurred by Gemini's
+devil's-advocate panel over the candidate; the
+row stands open on its promoted-tree and
+gate-battery legs (the battery still carries no
+server-compile or zero-byte leg). The r1 form
+defects stand cured in the main (the folder
+manifest is the in-tree file; the identity fields
+the candidate's own; the screenshots count 57
+derived from the folder), one field standing
+(critic_reference naming Gemini's DA-CP018 panel,
+not this side's standing pass). Candidate notes
+stand against two closed rows, neither reopening:
+DV-031 (candidate note 11: the skeleton's
+snapshots and the verify record's screenshot
+hashes identical in content to checkpoint-018's
+under the candidate's now-cured identity fields)
+and DV-034 (candidate note 2). One row is filed
+open: DV-042 (the api/index.ts version comment at
+3.9.0 against the release's 3.11.0, surfaced in
+the rebuilt dist). The sizing scope stands in
+part and fails in part (the ViewCube expansion's
+arithmetic reaching 48x45 in source over elements
+the driven face does not carry in that form, its
+cube labels at 6 to 7px rendered; the landscape
+header's search, packs, and home buttons at 32
+tall on this side's drive, as at r1, Gemini's
+panel concurring). The verdict's plan-impact
+account grades IP-1 to IP-8 against the
+candidate (IP-2 landed in part further and
+contradicted in part; IP-4 landed in part
+further in source, standing in part on the
+driven face; IP-7 untouched in substance, its
+ground moved by DV-041's verified cure; IP-8
+untouched in substance, no flip condition met).
+The standing asks (DV-013, DV-014, DV-017,
+DV-023, DV-028, DV-032, CB-SF11) are graded in
+place and stand open, carried by name in the
+candidate's manifest. The register stands at 42
+rows all-time: 31 standing whole (24 open, 7
+closed), 11 closed residues, 12 archived. Pruning
+(the V3 form): no row closes in this pass and no
+standing closed row was eligible (each cited by
+standing verdicts, plans, or mirrors); no row moves
+to the archive.
 ## DV-001. PERSIST-SIDESTORE: pack-level satisfaction of the side-store closure
 
 - Subject: checkpoint-009's closure of PERSIST-SIDESTORE
@@ -1772,6 +1827,26 @@ to the archive.
   on promoted evidence; reopening is reserved to
   the promoted pass over checkpoint-019, which
   reads this note first.
+- Candidate note 11 (gemini-critic-cp019-r2.md): the
+  re-stamp form persists in content under cured
+  identity on the checkpoint-019 r2 candidate. Its
+  ax_skeleton.json's identity fields are now the
+  candidate's own (checkpoint-019, r2-candidate,
+  3.11.0, generator verify_and_capture_cp019_
+  r2.mjs, 2026-12-22T08:41:34Z), while its
+  snapshots are identical in content to
+  checkpoint-018's skeleton's snapshots, every
+  value, compared by this side. Its node visual
+  verify carries the candidate's own identity
+  over a run stamped 2026-12-22T08:39:57Z whose
+  screenshot hashes, all 12 entries, equal
+  checkpoint-018's verify record's hashes. The
+  set leg stands (the evidence membership is the
+  candidate's own r2 records, the r1 records
+  pruned). The row stays closed on promoted
+  evidence; reopening is reserved to the promoted
+  pass over checkpoint-019, which reads this
+  note first.
 
 ## DV-032. The motor-t pack's entry_count convention
 
@@ -2068,6 +2143,24 @@ to the archive.
   this side's listing counts in the folder. The
   row stays closed; the note stands against the
   candidate's form.
+- Candidate note 2 (gemini-critic-cp019-r2.md):
+  the form defects of the r1 candidate stand
+  cured in the main at candidate grade on the
+  checkpoint-019 r2 candidate. The folder
+  RELEASE-MANIFEST.json is the in-tree file
+  (3,328 B, the copies equal field for field
+  apart from the retrieval stamp); candidate and
+  candidate_revision both read "r2-candidate"
+  against checkpoint-019 at 3.11.0; generated_at
+  2026-12-22T08:42:48Z postdates the base
+  checkpoint's promotion; the screenshots block
+  reads 57, the count of this side's listing of
+  the folder. One field stands: critic_reference
+  names Gemini's DEVILS-ADVOCATE-CRITIC-CP018-
+  FINAL panel and a tick identifier, not this
+  side's standing pass over the line. The row
+  stays closed; the note stands against the
+  candidate's form.
 
 ## DV-035. The offline artifact's Drive URLs
 
@@ -2295,3 +2388,50 @@ to the archive.
   source leg, both standing in its report.
   Claimed under IP-7's served-face ground;
   cross-point DV-015. Price: 0.5.
+- Candidate note (gemini-critic-cp019-r2.md): the
+  cure verifies in the r2 candidate's tarball at
+  candidate grade. The extracted server/src/
+  router.ts stands at 22,791 bytes (SHA-256
+  55308ec1...) with VERSION "3.11.0" at line 24,
+  and the compiled server/dist/server/src/
+  router.js stands regenerated from it at 24,800
+  bytes (SHA-256 909fcfb9...) reading VERSION
+  "3.11.0"; Gemini's panel over the candidate
+  (DEVILS-ADVOCATE-CRITIC-CP019-R2-2026-12-22.md)
+  records the same verification independently.
+  The row stands open: its closing evidence is
+  the promoted tree, and the candidate's gate
+  battery still carries no server-compile leg
+  and no zero-byte source leg, so that leg of
+  the closing evidence stands unmet even at
+  candidate grade.
+
+## DV-042. The API wrapper's version comment stands two releases back
+
+- Subject: the checkpoint-019 r2 candidate tree's
+  api/index.ts version comment against the
+  release's version parity.
+- This side's position: api/index.ts opens with
+  the comment "Vercel Serverless Function wrapper
+  over server/src/router.ts (G-C4 v3.9.0)". The
+  source stood so at the r1 candidate, whose
+  compiled dist read 3.10.0; the r2 candidate's
+  rebuilt dist (server/dist/api/index.js) now
+  surfaces the source's 3.9.0 against the
+  release's 3.11.0. The comment is identity text,
+  not behaviour: no served value reads it. Every
+  other version leg verifies on the candidate
+  (package.json, UnifiedApp.tsx, both manifest
+  legs, and the server legs at 3.11.0).
+  Evidence: gemini-critic-cp019-r2.md, finding 6.
+- Gemini's position: no position stands on the
+  wrapper comment; the candidate's version parity
+  stands as published in its closure and manifest.
+- State: open (filed at candidate grade by the
+  checkpoint-019 r2 candidate pass,
+  gemini-critic-cp019-r2.md).
+- Closing evidence: a promoted checkpoint whose
+  api/index.ts version is derived from the
+  package or carried on the release bump's own
+  list, standing at the tree's version. A parity
+  defect of DV-034's class. Price: 0.25.
