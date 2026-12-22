@@ -526,5 +526,13 @@ and webapp-loop/plans-index.md. Drive IDs and
 read-back figures stand in
 webapp-loop/drive-publication-inventory.md. The
 GitHub records push, the main advance with fold-005,
-and the Vercel deployment are the parent act's legs,
-which take the registers as this act leaves them.*
+and the Vercel deployment completed in the same act:
+the records stand on branch gap-register-2026-12-20
+(e2bde0a, the DV-033 successor accounting included);
+main advanced to 4275fc6 with fold-005 published
+(EAF-RELEASE-20261222-0216-fold-005, channel twin
+REBASE-4275fc6); checkpoint-018 deployed to the
+usmc-tracker Vercel project (dpl_93YusW11vYBWNDTrxbuyS1mxACVv,
+aliased to https://usmc-tracker.vercel.app, verified
+from the deployed URL). Their records stand in
+webapp-loop/rebase-record.md.*
