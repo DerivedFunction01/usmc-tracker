@@ -10,7 +10,7 @@
     "register_ver": "reg-2026.12.20",
     "labeling_ver": "lbl-v2.4",
     "assets_ver": "assets-143-clean",
-    "status": "pinned_verified_sha256_checkpoint_009",
+    "status": "pinned_verified_sha256_checkpoint_021_r1",
     "source_drive_references": [
       {
         "name": "register--resolution-work--lane1-m31-grey-hardware.csv",
@@ -39,7 +39,7 @@
     {
       "mos_id": "MOTOR-T-3521-3531",
       "orphan_branch_name": "register-snapshots/motor-t-3521-3531",
-      "status": "shipped_in_packs_motor_t_checkpoint_008",
+      "status": "shipped_in_packs_motor_t_checkpoint_021_r1",
       "external_proof_xlsx_drive_id": "1thyMoelf1HIB34as2yjYg0_JU1KVJncR"
     }
   ]

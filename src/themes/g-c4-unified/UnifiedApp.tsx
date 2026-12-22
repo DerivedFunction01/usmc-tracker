@@ -1,4 +1,4 @@
-/** G-C4 v3.12.0 (checkpoint-020) Unified Multi-Mode Ops Workspace Shell.
+/** G-C4 v3.13.0 (checkpoint-021) Unified Multi-Mode Ops Workspace Shell.
  * Strictly zero SQL - all data flows through src/core/ports/. */
 import { Component, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from "react";
 import { Kbd } from "./HelpPopover";
@@ -450,6 +450,15 @@ export function UnifiedApp() {
               className={showPacks ? "gc4-util-btn active" : "gc4-util-btn"}
             >
               <PackageOpen size={14} aria-hidden="true" /> Packs
+              {!packs.ready && (
+                <span
+                  className="gc4-packs-offline-cue"
+                  data-testid="packs-offline-cue"
+                  aria-label="Offline, no inventory pack loaded"
+                >
+                  <span className="gc4-packs-offline-dot" aria-hidden="true" />Offline
+                </span>
+              )}
             </button>
             <button
               type="button"
@@ -497,7 +506,7 @@ export function UnifiedApp() {
         <div ref={packsDrawerRef} className="bi-drawer wa-no-print" role="dialog" aria-label="Packs and workspace settings">
           <PacksPanel operator={operator} onOperator={setOperator} />
           <div className="gc4-drawer-settings" data-testid="drawer-settings">
-            <span data-testid="app-version">G-C4 v3.12.0 (checkpoint-020)</span>
+            <span data-testid="app-version">G-C4 v3.13.0 (checkpoint-021)</span>
             <div className="bi-polarity-group gc4-drawer-polarity" role="group" aria-label="Color polarity">
               {(["light", "dark", "nvg"] as ThemePolarity[]).map((p) => (
                 <button

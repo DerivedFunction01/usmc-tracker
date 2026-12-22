@@ -274,7 +274,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
         <article className="sm-card" data-testid="m31-iter25-card">
           <div className="sm-card-head">
             <h3>
-              <Compass size={15} aria-hidden="true" /> {m31.model_id} Hero Overview
+              <Compass size={15} aria-hidden="true" /> {m31.model_id === "PRIMARY-ASSET" ? "Primary Asset Hero Overview" : `${m31.model_id} Hero Overview`}
             </h3>
             <span className="bi-badge ok">{m31.parity.contract_to_obj_ratio} parity</span>
           </div>
@@ -302,7 +302,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
               <div key={flag.id} className="sm-callout warn" data-testid="p2-4-flag">
                 <AlertTriangle size={14} aria-hidden="true" />
                 <div>
-                  <strong>{flag.id} | {flag.entity_id} ({flag.status})</strong>
+                  <strong>{flag.id} | {flag.entity_id.replace(/^M31-/, "").replace(/_held$/, "").replace(/-/g, " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())} ({flag.status === "unverified" ? "held, unverified" : flag.status})</strong>
                   <div className="sm-callout-text">{flag.note}</div>
                 </div>
               </div>

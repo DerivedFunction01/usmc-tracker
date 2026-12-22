@@ -212,3 +212,146 @@ html body .vc-action-btn.active {
     font-size: 11px;
   }
 }
+
+/* === checkpoint-021 r1-candidate: DA-CP20R2-01, DA-CP20F-01..04 === */
+
+/* DA-CP20R2-01: Compact Offline cue inside Packs on <=1024px zero-pack views */
+html body .gc4-packs-offline-cue {
+  display: none;
+  align-items: center;
+  gap: 3px;
+  margin-left: 4px;
+  padding: 1px 5px;
+  font: 700 10px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--bi-ink-muted);
+  background: var(--bi-surface-alt);
+  border: 1px solid var(--bi-border-strong);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+html body .gc4-packs-offline-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bi-warn);
+  display: inline-block;
+  flex-shrink: 0;
+}
+@media (max-width: 1024px) {
+  html body .gc4-packs-offline-cue {
+    display: inline-flex;
+  }
+}
+
+/* DA-CP20F-02: Tablet 768x1024 TOPOLOGY metadata cell unclipped */
+@media (min-width: 641px) and (max-width: 1024px) {
+  html body .cad-inspector {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+  html body .cad-inspector > div:nth-child(1) { order: 1; }
+  html body .cad-inspector > div:nth-child(2) { order: 2; }
+  html body .cad-inspector > div:nth-child(4) { order: 3; }
+  html body .cad-inspector > div:nth-child(3) { order: 4; grid-column: span 2; }
+  html body .cad-inspector > div:nth-child(5) { order: 5; }
+  html body .cad-inspector dd {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+}
+
+/* DA-CP20F-01 & DA-CP20F-03: Mobile portrait 390x844 */
+@media (max-width: 640px) {
+  /* Restore compact DAY/DUSK/NVG polarity toggle inside mobile header row 1 */
+  html body .bi-header-top .bi-brand {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  html body .bi-header-top .bi-title {
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  html body .bi-header-top .bi-controls {
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    min-width: 0;
+  }
+  html body .gc4-header-polarity {
+    display: inline-flex;
+    flex: 0 0 auto;
+    order: 0;
+    margin: 0;
+    padding: 0;
+  }
+  html body .gc4-header-polarity .bi-polarity-btn {
+    min-width: 34px;
+    min-height: 44px;
+    height: 44px;
+    padding: 0 4px;
+    font-size: 10px;
+    line-height: 1;
+  }
+  html body .bi-header .gc4-util-btn,
+  html body .bi-header .gc4-mobile-nav-toggle {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+  html body .bi-header .gc4-util-btn,
+  html body .bi-header .gc4-mobile-nav-toggle {
+    min-height: 44px;
+    height: 44px;
+    padding: 0 5px;
+    font-size: 10.5px;
+    gap: 3px;
+    white-space: nowrap;
+  }
+  html body .gc4-packs-offline-cue {
+    display: inline-flex;
+    margin-left: 2px;
+    padding: 1px 3px;
+    font-size: 10px;
+  }
+  /* Tighten mobile 3D stage height so stacked ViewCube rail sits above 844px fold */
+  html body .amv-stage {
+    min-height: 196px;
+    height: 196px;
+  }
+  html body .amv-canvas {
+    height: 196px;
+    min-height: 196px;
+    max-height: 204px;
+  }
+  html body .amv-toolbar-compact {
+    padding: 3px 6px;
+    gap: 4px;
+  }
+  html body .amv-head {
+    padding: 4px 6px;
+    gap: 2px;
+  }
+}
+
+/* Landscape <= 500px height: keep compact Offline cue neat & >=44px controls untouched */
+@media (max-height: 500px) {
+  html body .gc4-packs-offline-cue {
+    display: inline-flex;
+    padding: 1px 4px;
+    font-size: 10px;
+  }
+  html body .amv-stage {
+    height: 244px;
+    min-height: 244px;
+  }
+  html body .amv-canvas {
+    height: 244px;
+    min-height: 244px;
+    max-height: 256px;
+  }
+}

@@ -1,4 +1,4 @@
-/** Branch A - Crisp hairline SVG ViewCube + Lock Orbit toggle (G-C4 v3.12.0).
+/** Branch A - Crisp hairline SVG ViewCube + Lock Orbit toggle (G-C4 v3.13.0).
  * Zero CDN, zero glow/particles, >=10px effective SVG labels, touch-safe 44px controls. */
 import { Lock, Unlock } from "lucide-react";
 import type { Preset } from "./viewerMath";
