@@ -610,7 +610,7 @@ export function AssetModelViewer({
       )}
 
       {viewMode === "3d" ? (
-        <div className="amv-stage">
+        <div className="amv-stage-layout"><div className="amv-stage">
           <canvas
             ref={canvasRef} width={960} height={540}
             className={`amv-canvas${lockOrbit ? " orbit-locked" : ""}`}
@@ -684,9 +684,11 @@ export function AssetModelViewer({
           <div className="amv-stage-zoom" role="group" aria-label="Zoom controls">
             <button type="button" className="amv-mini-btn" data-testid="viewer-zoom-out" aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(0.4, Number((z * 0.85).toFixed(2))))}><Minus size={13} aria-hidden="true" /></button>
             <button type="button" className="amv-mini-btn" data-testid="viewer-zoom-in" aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(4.0, Number((z * 1.18).toFixed(2))))}><Plus size={13} aria-hidden="true" /></button>
-            <button type="button" className="amv-mini-btn" data-testid="viewer-zoom-fit" aria-label="Fit view" onClick={frameSelected}>Fit</button>
           </div>
+        </div>
+        <aside className="amv-vc-rail" aria-label="View orientation controls">
           <ViewCube activePreset={preset} lockOrbit={lockOrbit} onSnapPreset={applyPreset} onFit={frameSelected} onToggleLockOrbit={() => setLockOrbit((v) => !v)} />
+        </aside>
         </div>
       ) : (
         <div className="amv-ortho-grid" data-testid="viewer-2d-ortho-grid">

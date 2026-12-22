@@ -1,0 +1,214 @@
+/* === checkpoint-020 r2-candidate: DA-CP20R1-01, DA-CP20R1-02, DA-CP20R1-03 === */
+
+/* Non-overlapping ViewCube dock rail beside 3D stage across all viewports */
+html body .amv-stage-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+html body .amv-stage-layout > .amv-stage {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+html body .amv-vc-rail {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+html body .amv-vc-rail .vc-wrap,
+html body .vc-wrap {
+  position: static;
+  top: auto;
+  right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transform: none;
+  padding: 6px;
+  width: 112px;
+  box-sizing: border-box;
+  background: var(--bi-surface);
+  border: 1px solid var(--bi-border-strong);
+  border-radius: var(--radius-xs);
+}
+html body .vc-wrap .vc-svg {
+  width: 96px;
+  height: 74px;
+  display: block;
+}
+html body .vc-wrap .vc-label {
+  font-size: 11px;
+  font-weight: 700;
+}
+html body .vc-wrap .vc-lock-btn {
+  width: 100%;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 6px;
+  box-sizing: border-box;
+}
+html body .vc-action-row {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  width: 100%;
+}
+html body .vc-action-btn {
+  flex: 1 1 0;
+  min-height: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 4px;
+  font: 700 10.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--bi-ink);
+  background: var(--bi-surface-alt);
+  border: 1px solid var(--bi-border-strong);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+html body .vc-action-btn.active {
+  color: var(--bi-surface);
+  background: var(--bi-accent);
+  border-color: var(--bi-accent);
+}
+
+
+/* DA-CP20R1-01: Prevent verbose pack status pill from overlapping header title on tablet/compact widths */
+@media (max-width: 1024px) {
+  html body .bi-header-top .cad-pop-flat {
+    display: none;
+  }
+  html body .bi-header-top {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  html body .bi-header-top .bi-brand {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+  html body .bi-header-top .bi-title {
+    white-space: nowrap;
+  }
+  html body .bi-header-top .bi-controls {
+    flex: 0 1 auto;
+    min-width: 0;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+}
+
+/* Mobile portrait: stack compact horizontal ViewCube dock cleanly below canvas (zero overlap, >=44px targets) */
+@media (max-width: 640px) {
+  html body .amv-stage-layout {
+    flex-direction: column;
+    gap: 6px;
+  }
+  html body .amv-vc-rail {
+    width: 100%;
+  }
+  html body .amv-vc-rail .vc-wrap,
+  html body .vc-wrap {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    width: 100%;
+    padding: 4px 6px;
+    gap: 6px;
+  }
+  html body .vc-wrap .vc-lock-btn {
+    width: auto;
+    min-width: 68px;
+    flex: 0 0 auto;
+  }
+  html body .vc-wrap .vc-svg {
+    width: 82px;
+    height: 62px;
+    flex: 0 0 auto;
+  }
+  html body .vc-wrap .vc-label {
+    font-size: 12.2px;
+  }
+  html body .vc-action-row {
+    width: auto;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+  }
+  /* DA-CP19R6-03: Tighten mobile header vertical chrome under 120px ceiling while preserving >=44px touch targets */
+  html body header.bi-header {
+    padding-top: 2px;
+    padding-bottom: 2px;
+    gap: 0;
+    row-gap: 0;
+  }
+  html body .bi-header-top {
+    flex-wrap: wrap;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    gap: 2px;
+    row-gap: 2px;
+  }
+  html body .bi-header .gc4-row-2,
+  html body .bi-header .bi-controls {
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+    gap: 2px;
+  }
+}
+
+/* Tablet 768x1024: Bay card responsive full-width so 20 ft ISO fits without horizontal scroll */
+@media (min-width: 700px) {
+  html body .sm-bay-card-full {
+    grid-column: 1 / -1;
+  }
+  html body .sm-bay-svg {
+    width: 100%;
+    max-width: 960px;
+    min-width: 0;
+    height: auto;
+    margin: 0 auto;
+    display: block;
+  }
+  html body .sm-svg-scroll-cue {
+    display: none;
+  }
+  html body .sm-bay-svg text {
+    font-size: 11px;
+  }
+}
+
+/* Landscape <= 500px height: Keep ViewCube rail beside 246px canvas with zero overlap */
+@media (max-height: 500px) {
+  html body .amv-stage-layout {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 6px;
+  }
+  html body .amv-vc-rail .vc-wrap,
+  html body .vc-wrap {
+    width: 112px;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 4px;
+    gap: 4px;
+  }
+  html body .vc-wrap .vc-svg {
+    width: 92px;
+    height: 70px;
+  }
+  html body .vc-wrap .vc-label {
+    font-size: 11px;
+  }
+}

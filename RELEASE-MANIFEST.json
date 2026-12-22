@@ -1,46 +1,37 @@
 {
   "schema": "eaf-release-manifest-v1",
-  "release_id": "EAF-RELEASE-20261222-R19-checkpoint-019-r6-candidate",
-  "checkpoint": "checkpoint-019",
-  "candidate_revision": "r6-candidate",
-  "candidate": "r6-candidate",
-  "version": "3.11.0",
-  "status": "CANDIDATE_READY_FOR_EVAL",
-  "immutable": false,
-  "staging_status": "candidate",
+  "release_id": "EAF-RELEASE-20261222-R20-checkpoint-020",
+  "checkpoint": "checkpoint-020",
+  "candidate_revision": null,
+  "candidate": null,
+  "version": "3.12.0",
+  "status": "FINALIZED_IMMUTABLE",
+  "immutable": true,
+  "staging_status": "finalized",
   "deadline_iso": null,
-  "generated_at": "2026-12-22T09:46:28Z",
+  "generated_at": "2026-12-22T10:32:57Z",
   "base_checkpoint": {
-    "checkpoint": "checkpoint-018",
-    "folder_id": "1L5D0-Dnqxssrf0h32TIO4dbPDAUm9-_h",
-    "tarball_id": "1mv9CTGiUVWsRWIj0buDmThRF_Qi2DVSg"
+    "checkpoint": "checkpoint-019",
+    "folder_id": "1WohlfkbpLvOy12ZxhP1AWx1Tl1YG8xnF",
+    "tarball_id": "1Li12-3ZxS2OuIbuSVpQi3aix-7Sj96rC",
+    "tarball_sha256": "f57b3b02d5abade462ccbba1edb499f59e92f3f5ac7bc19998b9d44f1e461fb8"
   },
-  "parent_checkpoint": "checkpoint-019-r5-candidate (1caCDyBHcO5bysnXlnsPiFbnJZYbPiHEI)",
-  "parent_release_folder_id": "1caCDyBHcO5bysnXlnsPiFbnJZYbPiHEI",
-  "parent_tarball_id": "1eMNW9iCcJnIPnqXCOIAwYl3vR3QwIWad",
-  "supersedes_candidate": {
-    "release_id": "EAF-RELEASE-20261222-R19-checkpoint-019-r5-candidate",
-    "folder_id": "1caCDyBHcO5bysnXlnsPiFbnJZYbPiHEI",
-    "tarball_id": "1eMNW9iCcJnIPnqXCOIAwYl3vR3QwIWad"
+  "parent_candidate": {
+    "candidate": "r1-candidate",
+    "folder_id": "1wOZucLXDgmpNijIKVeHw5qdP2_YL2hOQ",
+    "tarball_id": "1-k9Vb8nwfaKO-qy-50SxCxis4WHXzM-u",
+    "tarball_sha256": "07b7f4a0282337d45185104d5c2db5297bcf5118aff302f97ee50a400c627fda"
   },
-  "critic_reference": "DEVILS-ADVOCATE-CRITIC-CP019-R5-2026-12-22.md (1DMH2FlFKju3Nnlot3hpX55Fyl9qjmLeD63uFePhRZkE)",
-  "implementation_plans_reference": {
-    "document": "IMPLEMENTATION-PLANS-2026-12-22.md",
-    "docs_specs_id": "1a_Ja5lA-BQdCY0Sj3-0_RRJqipAMWXph",
-    "reports_audits_id": "1OxZQ4NKP8d_pdp9vXRObJFhNiHBnIJmv"
-  },
-  "closed_in_cp019_r6": [
-    "DA-CP19R5-01",
-    "DA-CP19R5-02",
-    "DA-CP19R5-03",
-    "DA-CP19R5-04",
-    "DA-CP19R5-05"
+  "critic_reference": "DEVILS-ADVOCATE-CRITIC-CP020-R2-2026-12-22.md",
+  "closed_in_cp020_r2": [
+    "DA-CP20R1-01 (P1 tablet_768x1024 header status-pill vs Inventory Tracker title collision)",
+    "DA-CP20R1-02 (P2 RELEASE-MANIFEST.json evaluated_notes.DA-CP19R6-03 reconciled to live 112px / 13.3%)",
+    "DA-CP20R1-03 (P2 deduplicated FIT/Fit button: single canonical >=44px FIT in .amv-vc-rail)"
   ],
-  "closed_in_cp019_r5": [
-    "DA-CP19R4-02",
-    "DA-CP19R4-03",
-    "DA-CP19R4-04",
-    "DA-CP19R4-05 (chip clip)"
+  "closed_in_cp020_r1": [
+    "ASD-20261222-CP20-BAY-HSCROLL (DA-CP19R6-01)",
+    "ASD-20261222-CP20-VIEWCUBE (DA-CP19R6-02)",
+    "ASD-20261222-DV034-TARBALL-STAMP"
   ],
   "open_asks_carried": [
     "CB-SF11",
@@ -51,44 +42,54 @@
     "DV-028",
     "DV-032"
   ],
+  "evaluated_notes": {
+    "DA-CP19R6-03": "mobile_390x844 header height measured live at 112px (13.3% of 844px, down from 118px / 14.0%, clearing <=120px budget) while preserving >=44px touch targets with zero clipping or wrapping overlap.",
+    "DA-CP20R1-01": "Verified 0 header text/title/pill/button bounding-box overlaps across desktop_1440x900, tablet_768x1024, mobile_390x844, and landscape_844x390 on both #/home and #/home?opsTab=spatial (including zero-pack mode).",
+    "DA-CP20R1-03": "Removed duplicate viewer-zoom-fit button inside .amv-stage-zoom; retained single canonical >=44px FIT button inside .amv-vc-rail."
+  },
   "playwright_engine": "node-npm-playwright@1.52.0 (/usr/bin/chromium, zero Python Playwright)",
-  "screenshots_count": 57,
+  "screenshots_count": 58,
   "screenshots": {
-    "count": 57,
-    "eaf": 29,
+    "count": 58,
+    "eaf": 30,
     "motor_t": 28,
     "engine": "node-npm-playwright-core@1.52.0 + /usr/bin/chromium"
   },
   "offline_artifact": {
     "file": "tracker-app.html",
-    "bytes": 2446159,
-    "sha256": "c73e7c7dcfaff652532440823cd0928b1c12b2502bebe27f70ebbb1b00ee4a68"
+    "bytes": 2450573,
+    "sha256": "510030e53d844e49ed1dabde5aa5a9511a29701fa139a18bf55a2b06c861ef23"
   },
   "hosted_artifact": {
     "file": "hosted-tracker-app.html",
-    "bytes": 2452683,
-    "sha256": "011496a8b47ee4dbd4852c58fd3625f10ed3f2eb41cc294c5edcf94b5c1c38f7"
+    "bytes": 2457097,
+    "sha256": "2a7218740cb149d1b5e802f3adfec10366f57509f50f53a5a0143d5e9724697f"
   },
   "artifacts": {
     "dist/tracker-app.html": {
-      "bytes": 2446159,
-      "sha256": "c73e7c7dcfaff652532440823cd0928b1c12b2502bebe27f70ebbb1b00ee4a68"
+      "bytes": 2450573,
+      "sha256": "510030e53d844e49ed1dabde5aa5a9511a29701fa139a18bf55a2b06c861ef23"
     },
     "dist-hosted/tracker-app.html": {
-      "bytes": 2452683,
-      "sha256": "011496a8b47ee4dbd4852c58fd3625f10ed3f2eb41cc294c5edcf94b5c1c38f7"
+      "bytes": 2457097,
+      "sha256": "2a7218740cb149d1b5e802f3adfec10366f57509f50f53a5a0143d5e9724697f"
     },
     "dist-hosted/index.html": {
-      "bytes": 2452683,
-      "sha256": "011496a8b47ee4dbd4852c58fd3625f10ed3f2eb41cc294c5edcf94b5c1c38f7"
+      "bytes": 2457097,
+      "sha256": "2a7218740cb149d1b5e802f3adfec10366f57509f50f53a5a0143d5e9724697f"
     },
     "server/src/router.ts": {
       "bytes": 22791,
-      "sha256": "55308ec1cd5cc2a02946c2c537d1f28707ee941e26a16e1bbb68d3e6401f668b"
+      "sha256": "6d772178b33169d0d1fe1b519bfcd0478751c488dc7c6bea96197bf545a8b941"
     },
     "server/dist/server/src/router.js": {
       "bytes": 24800,
-      "sha256": "909fcfb9accb5f396db91639cf2102fb791caed3150b79ac227cc3ae5353fa6c"
+      "sha256": "aa75efeeaabb14ae341921f922ce417ae7c385afc1fd46133ee189799bc1a029"
     }
-  }
+  },
+  "promoted_from_candidate_revision": "r2-candidate",
+  "critic_verdict": "PASS_WITH_P2_NOTE",
+  "critic_report_id": "1mBQj-VrqS5mCtVH5m10r7fKM_JSxOtKzCmuB23Jd288",
+  "promoted_at": "2026-12-22T10:32:57Z",
+  "finalized_at": "2026-12-22T10:32:57Z"
 }

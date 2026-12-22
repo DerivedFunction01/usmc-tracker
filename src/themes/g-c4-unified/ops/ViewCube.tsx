@@ -1,5 +1,5 @@
-/** Branch A - Crisp hairline SVG ViewCube + Lock Orbit toggle (G-C4 v3.11.0).
- * Zero CDN, zero glow/particles, >=10px effective SVG labels, touch-safe 44px orbit lock. */
+/** Branch A - Crisp hairline SVG ViewCube + Lock Orbit toggle (G-C4 v3.12.0).
+ * Zero CDN, zero glow/particles, >=10px effective SVG labels, touch-safe 44px controls. */
 import { Lock, Unlock } from "lucide-react";
 import type { Preset } from "./viewerMath";
 
@@ -33,9 +33,9 @@ export function ViewCube({
       </button>
 
       <svg
-        width="100"
-        height="100"
-        viewBox="0 0 100 104"
+        width="92"
+        height="72"
+        viewBox="0 0 100 76"
         className="vc-svg"
         data-testid="viewcube-svg"
         role="group"
@@ -99,33 +99,28 @@ export function ViewCube({
             pointerEvents="none"
           />
         </g>
+      </svg>
 
-        {/* Quick REAR / FIT bottom row with >=10px effective label font */}
-        <g
-          className="vc-mini-action"
+      <div className="vc-action-row" role="group" aria-label="Quick camera presets">
+        <button
+          type="button"
+          className={`vc-action-btn${activePreset === "rear" ? " active" : ""}`}
           data-testid="viewcube-face-rear"
-          role="button"
-          tabIndex={0}
           aria-label="Snap to Rear view"
           onClick={() => onSnapPreset("rear")}
-          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSnapPreset("rear"); } }}
         >
-          <rect x="6" y="76" width="42" height="24" rx="2" className={`vc-pill${activePreset === "rear" ? " active" : ""}`} />
-          <text x="27" y="92" textAnchor="middle" className="vc-sub">REAR</text>
-        </g>
-        <g
-          className="vc-mini-action"
+          REAR
+        </button>
+        <button
+          type="button"
+          className="vc-action-btn"
           data-testid="viewcube-fit-btn"
-          role="button"
-          tabIndex={0}
           aria-label="Fit model to viewport"
           onClick={onFit}
-          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onFit(); } }}
         >
-          <rect x="52" y="76" width="42" height="24" rx="2" className="vc-pill" />
-          <text x="73" y="92" textAnchor="middle" className="vc-sub">FIT</text>
-        </g>
-      </svg>
+          FIT
+        </button>
+      </div>
     </div>
   );
 }

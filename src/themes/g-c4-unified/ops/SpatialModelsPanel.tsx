@@ -332,7 +332,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
         </article>
 
         {/* Card 2: Queue 2 Bay & Yard iter-9 */}
-        <article className="sm-card" data-testid="q2-iter9-card">
+        <article className="sm-card sm-bay-card-full" data-testid="q2-iter9-card">
           <div className="sm-card-head">
             <h3>
               <Layers size={15} aria-hidden="true" /> Queue 2 Bay &amp; Yard
