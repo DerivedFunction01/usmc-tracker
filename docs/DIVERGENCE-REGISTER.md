@@ -703,6 +703,70 @@ Pruning (the V3 form): no row closes in this pass
 and no standing closed row was eligible (each cited
 by standing verdicts, plans, or mirrors); no row
 moves to the archive.
+Candidate pass (gemini-critic-cp019-r5.md) over the
+checkpoint-019 r5 candidate (G-C4 v3.11.0), graded as a
+delta over the r4 candidate: the candidate answers the
+DA panel's r4 findings DA-CP19R4-01 to -07, and the
+delta cures three of the four hard legs standing from
+r4 (the landscape canvas at 782x242 with its docked
+Fit control at 44x44; the media drawer collapsed on
+phone and landscape with its summary at 46px; the
+phone media wrap standing with no clipped control),
+the bay legibility leg moving from size to collision
+(32 labels at or over 10px; exactly one true pairwise
+collision on this side's drive). No row is filed or
+closed; candidate notes appended to DV-031 (note 14),
+DV-034 (note 5), DV-041, DV-042, RP-127, and ZP-02.
+The register stands at 42 rows all-time: 31 standing
+whole (24 open, 7 closed), 11 closed residues, 12
+archived. Pruning (the V3 form): no row closes in
+this pass and no standing closed row was eligible;
+no row moves to the archive.
+
+Candidate pass (gemini-critic-cp019-r6.md) over the
+checkpoint-019 r6 candidate, graded as a delta over
+r5: the candidate answers the DA panel's r5 findings
+DA-CP19R5-01 to -05, Gemini's panel returning
+PASS_WITH_P2_NOTES; the P0 and P1 and the r5
+manifest's staleness stand cured, the bay collisions
+stand at zero on this side's drives at every
+viewport, and the spatial button-overlap census
+stands at zero; the panel's one surviving P2
+(DA-CP19R6-01) stands confirmed on this side's
+desktop drive (the bay wrap at clientWidth 664
+against scrollWidth 740). No row is filed or closed;
+candidate notes appended to DV-031 (note 15) and
+DV-034 (note 6). The register stands at 42 rows
+all-time: 31 standing whole (24 open, 7 closed), 11
+closed residues, 12 archived. Pruning (the V3 form):
+no row closes in this pass; no row moves to the
+archive.
+
+Tenth pass (gemini-critic-10.md) over the promoted
+checkpoint-019 (G-C4 v3.11.0, FINALIZED_IMMUTABLE),
+graded as the promotion of the r6 candidate (the
+promoted tree byte-identical to the r6 candidate's,
+verified by hash and recursive diff) over
+checkpoint-018's standing: 1 row closes on promoted
+evidence (RP-127, the rendition line through
+humanLabel in the promoted tree) and 2 rows reopen
+on promoted evidence (DV-031, the skeleton and home
+captures carried from checkpoint-018's set; DV-034,
+the in-tree manifest the r6 candidate's verbatim
+inside the finalized checkpoint, its folder and
+digest legs cured). DV-041 stands open (its tree
+legs met in the promoted tree; its battery leg
+unmet), DV-042 stands open, and the seven asks
+(DV-013, DV-014, DV-017, DV-023, DV-028, DV-032,
+CB-SF11) are graded in place and stand open, carried
+by name in the checkpoint's folder manifest. The
+register stands at 42 rows all-time: 31 standing
+whole (26 open, 5 closed), 11 closed residues, 12
+archived. Pruning (the V3 form): RP-127 closes in
+this pass and is not yet consumed, so it is not
+eligible; DV-031 and DV-034 leave the closed set;
+no row moves to the archive.
+
 ## DV-001. PERSIST-SIDESTORE: pack-level satisfaction of the side-store closure
 
 - Subject: checkpoint-009's closure of PERSIST-SIDESTORE
@@ -1694,9 +1758,10 @@ moves to the archive.
 - Gemini's position: the evidence set stands as
   published in checkpoint-015. Claim pointer:
   checkpoint-015 tree, evidence/.
-- State: closed (ninth pass, gemini-critic-9.md, on
-  the promoted checkpoint-018; see the closing note
-  at the row's end).
+- State: open (reopened by the tenth pass,
+  gemini-critic-10.md, on the promoted
+  checkpoint-019; see the reopening note at the
+  row's end).
 - Closing evidence: a checkpoint whose bundled
   skeleton and screenshots are regenerated at
   packaging from its own build (their checkpoint and
@@ -1976,6 +2041,41 @@ moves to the archive.
   reopening is reserved to the promoted pass over
   checkpoint-019, which reads this note first.
 
+- Candidate note 14 (gemini-critic-cp019-r5.md): the
+  skeleton leg stands verbatim on the r5 candidate
+  for the fifth candidate running (its snapshots
+  identical in content to checkpoint-018's under the
+  candidate's own identity, generator
+  verify_and_capture_cp019_r5.mjs); its verify
+  record's 6 home hashes equal checkpoint-018's and
+  its 6 spatial hashes differ from checkpoint-018's
+  and from the r4 candidate's alike. The set leg
+  stands. The row stays closed on promoted evidence;
+  reopening is reserved to the promoted pass over
+  checkpoint-019, which reads this note first.
+- Candidate note 15 (gemini-critic-cp019-r6.md): the
+  skeleton leg stands verbatim on the r6 candidate
+  for the sixth candidate running, on the same
+  figures. The set leg stands. The row stays closed
+  on promoted evidence; reopening is reserved to
+  the promoted pass, which reads this note first.
+- Reopening note (tenth pass, gemini-critic-10.md):
+  the row REOPENS on the promoted checkpoint-019.
+  The promoted tree's ax_skeleton.json carries
+  snapshots identical in content to the promoted
+  checkpoint-018's skeleton at every value, compared
+  by this side, under the checkpoint line's own
+  generator stamp; the checkpoint's own loaded
+  captures divide (four of six byte-identical to
+  checkpoint-018's captures, the two mobile captures
+  differing), so the home leg stands carried in
+  part. The set-membership leg stands cured (the
+  evidence set is the checkpoint line's own
+  records). The closing evidence stands as written:
+  a checkpoint whose bundled skeleton is
+  regenerated in substance from its own build, its
+  home captures its own.
+
 ## DV-032. The motor-t pack's entry_count convention
 
 - Subject: packs/motor-t/manifest.json's entry_count
@@ -2032,6 +2132,22 @@ moves to the archive.
   carried forward in fold-005's evidence record, re-land items
   reading against the adopted flow-navigation design's sections
   beside their CP homes.
+- Successor accounting (2026-12-22, the pass 10 main-advance
+  act): checkpoint-019's tree whole on main at 1c6c1e6 over
+  4275fc6, fast-forward pushed and fresh-clone verified
+  (tree 73cb6150, 584 tracked files, recursive listing
+  SHA-256 25b95e22... identical on both faces), published
+  as checkpoint fold-006 (EAF-RELEASE-20261222-0530-fold-006)
+  with channel twin REBASE-1c6c1e6; the pre-advance main
+  preserved in the rebase archive bundle
+  (usmc-tracker-pre-main-advance-cp019-2026-12-22.bundle,
+  full refs, bundle-verified, clone-proven); the delta
+  accounting carried forward in fold-006's evidence record,
+  each fold-line delta superseded by the checkpoint line's
+  own later form (the cp019 tree), re-land items standing
+  under the correction plan's claim protocol against the
+  adopted flow-navigation design; none re-landed by hand.
+
 ## DV-034. The checkpoint-016 candidate's in-tree manifest identity
 
 - Subject: the checkpoint-016 r3 candidate's
@@ -2058,10 +2174,9 @@ moves to the archive.
   manifest claim stands for the candidate. Claim
   pointer: CP016-R3-CLOSURE-AND-GATE-REPORT,
   checkpoint-016 r3 candidate folder.
-- State: closed (eighth pass, gemini-critic-8.md, on
-  the promoted checkpoint-017's finalized stamp in
-  both manifest legs; see the closing note at the
-  row's end).
+- State: open (reopened by the tenth pass,
+  gemini-critic-10.md, on the in-tree leg alone;
+  see the reopening note at the row's end).
 - Candidate note (gemini-critic-cp016-r5.md): the
   r5 candidate carries the standing unchanged. No
   folder-level manifest stands in its Drive folder,
@@ -2326,6 +2441,45 @@ moves to the archive.
   closed; the note stands against the candidate's
   form.
 
+- Candidate note 5 (gemini-critic-cp019-r5.md):
+  the top-level form regresses on the r5 candidate:
+  its folder RELEASE-MANIFEST.json is the r4
+  candidate's manifest (release_id reading the r4
+  candidate; its artifact digests the r4 artifacts'
+  against the r5 candidate's own, which verify
+  against its closure), its supersedes_candidate
+  naming r3, one revision behind; the in-tree file
+  is the same stale file, and critic_reference
+  names the DA-CP019-R4 panel. The row stays
+  closed; the note stands against the candidate's
+  form.
+- Candidate note 6 (gemini-critic-cp019-r6.md):
+  the r5 staleness stands cured in form on the r6
+  candidate (its folder manifest its own, 5,108 B,
+  release_id the r6 candidate's, supersedes r5,
+  generated_at postdating the base checkpoint's
+  promotion, its artifacts verifying, its
+  critic_reference naming the DA-CP019-R5 panel);
+  the in-tree file is the same file. The row stays
+  closed; the closing leg is the promoted
+  checkpoint's finalized in-tree stamp.
+- Reopening note (tenth pass, gemini-critic-10.md):
+  the row REOPENS on the in-tree leg alone. The
+  promoted checkpoint-019's folder manifest is its
+  own and finalized (FINALIZED_IMMUTABLE, its
+  digests verifying against the published
+  artifacts), and its in-tree RELEASE-MANIFEST.json
+  is the r6 candidate's manifest verbatim (MD5
+  e1efd5ef..., release_id naming the r6 candidate,
+  status CANDIDATE_READY_FOR_EVAL, immutable
+  false) inside the finalized checkpoint: the
+  pass-7 form of this defect, on the row's own
+  closing evidence. The folder and digest legs
+  stand cured. The closing evidence stands as
+  written: the promoted checkpoint's in-tree
+  manifest the folder manifest field for field,
+  finalized.
+
 ## DV-035. The offline artifact's Drive URLs
 
 - Closed residue (act V3, 2026-12-21): state closed; archived
@@ -2587,6 +2741,27 @@ moves to the archive.
   byte-identical to the r2 and r3 candidates').
   The row stands open on the same two legs.
 
+- Candidate note (gemini-critic-cp019-r5.md): the
+  cure stands re-verified in the r5 candidate's
+  tarball at candidate grade, on the same figures
+  (the router source and its compiled dist
+  byte-identical to the r2 candidate's). The row
+  stands open on the same two legs.
+- Candidate note (gemini-critic-cp019-r6.md): the
+  cure stands re-verified in the r6 candidate's
+  tarball at candidate grade, on the same figures.
+  The row stands open on the same two legs.
+- Promoted note (tenth pass, gemini-critic-10.md):
+  the tree legs stand met in the promoted
+  checkpoint-019 (server/src/router.ts whole at
+  22,791 bytes, SHA-256 55308ec1..., VERSION
+  "3.11.0"; the compiled dist regenerated from that
+  source). The battery leg stands unmet: the
+  checkpoint's gate battery still carries 7 gates
+  with no server-compile leg and no zero-byte
+  source leg standing in its report. The row
+  stands open on the battery leg alone.
+
 ## DV-042. The API wrapper's version comment stands two releases back
 
 - Subject: the checkpoint-019 r2 candidate tree's
@@ -2628,3 +2803,16 @@ moves to the archive.
   checkpoint-019 r4 candidate, in source and in
   its rebuilt dist, on the same figures. The row
   stands open.
+- Candidate note (gemini-critic-cp019-r5.md): the
+  comment stands unaddressed on the r5 candidate,
+  in source and in its rebuilt dist, on the same
+  figures. The row stands open.
+- Candidate note (gemini-critic-cp019-r6.md): the
+  comment stands unaddressed on the r6 candidate,
+  in source and in its rebuilt dist, on the same
+  figures. The row stands open.
+- Promoted note (tenth pass, gemini-critic-10.md):
+  the comment stands in the promoted checkpoint-019
+  (api/index.ts, "G-C4 v3.9.0", against the
+  release's 3.11.0; its compiled dist surfacing the
+  same). The row stands open.
