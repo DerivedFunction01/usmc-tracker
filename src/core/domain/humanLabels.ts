@@ -53,6 +53,17 @@ const ENUM_LABELS: Record<string, string> = {
   source_register: "Source Register",
   pack_import: "Pack Import",
   supply_catalog: "Supply Catalog",
+
+  // Media relations & rendition states (IP-3 shared label layer)
+  depicts: "Depicts",
+  documents: "Documents",
+  evidences: "Evidence for",
+  stand_in: "Stand-In",
+  provisional_proxy: "Provisional Proxy",
+  canonical: "Canonical",
+  published: "Published",
+  unpublished: "Unpublished",
+  not_embedded: "Pointer-Only",
 };
 
 const ACRONYMS = new Set([

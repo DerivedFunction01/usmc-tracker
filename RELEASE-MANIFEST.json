@@ -1,93 +1,90 @@
 {
   "schema": "eaf-release-manifest-v1",
-  "release_id": "EAF-RELEASE-20261222-R17-checkpoint-017",
-  "checkpoint": "checkpoint-017",
-  "checkpoint_id": "checkpoint-017",
+  "release_id": "EAF-RELEASE-20261222-R18-checkpoint-018",
+  "checkpoint": "checkpoint-018",
   "candidate_revision": null,
-  "version": "3.9.0",
-  "base_checkpoint": "checkpoint-016 (G-C4 v3.8.0, frozen & untouched, SHA-256 d57de43baff19e08023e8a31f7a05f8187299c92f16fcfebe6cd7ac50d8c1973)",
+  "version": "3.10.0",
+  "status": "FINALIZED_PASS",
   "immutable": true,
   "staging_status": "finalized",
-  "status": "FINALIZED_PASS",
-  "verdict": "FINALIZED_PASS (unanimous 3/3 independent Devil's Advocate Critic PASS: 0 P0 | 0 P1 | 6 P2)",
-  "generated_at": "2026-12-22T05:55:58Z",
+  "deadline_iso": null,
+  "generated_at": "2026-12-22T06:54:00Z",
+  "base_checkpoint": {
+    "checkpoint": "checkpoint-017",
+    "drive_folder_id": "1I8-1frNE50cftHz_ht7BKZfSthCQjiaj",
+    "tarball_drive_id": "1raIEI0jfHwUxzZxBJX-6xtQzCFlzd7or",
+    "tarball_sha256": "f61a35198470804cd81e6d2be8a6fb99f09be5a1b6d79b51cd69fd41a5f0f0e7",
+    "prior_candidate": "checkpoint-018 r1-candidate (1hQFVKLvRlRiAkX4juggo162acujgQjpL)",
+    "fold_004_folder_id": "1_NkOLp8FwCqYW_-Xy6z_WRYES_rUvC95",
+    "fold_004_main_commit": "156d16d",
+    "fold_004_scan_report_id": "1qiTm1Mli6s5LyaPdWZDu7FIrWa9AWabW"
+  },
+  "critic_reference": {
+    "document": "GEMINI-CRITIC-8-2026-12-22.md",
+    "drive_file_id": "1TdU9vAi-fq1RPEVz0_cX96IvRVAKQVQg"
+  },
+  "implementation_plans_reference": {
+    "document": "IMPLEMENTATION-PLANS-2026-12-22.md",
+    "docs_specs_id": "1a_Ja5lA-BQdCY0Sj3-0_RRJqipAMWXph",
+    "reports_audits_id": "1OxZQ4NKP8d_pdp9vXRObJFhNiHBnIJmv"
+  },
+  "closed_in_cp018_r2": [
+    "R18-S1-P1-PORTABILITY-01",
+    "R18-MOB-PARETO-CLIP-01",
+    "DV-026",
+    "ASD-20261222-DV026",
+    "DV-031",
+    "RP-53",
+    "RP-127",
+    "R10-P2-TOUCH-01",
+    "R10-P2-MOB-PARETO-01",
+    "R10-P2-MOB-VC-OVERLAP-01",
+    "R10-P2-VERIFY-SEL-01",
+    "R10-P2-01",
+    "R10-P2-02"
+  ],
+  "open_asks_carried": [
+    "CB-SF11",
+    "DV-013",
+    "DV-014",
+    "DV-017",
+    "DV-023",
+    "DV-028",
+    "DV-032"
+  ],
+  "playwright_engine": "node-npm-playwright@1.52.0 (/usr/bin/chromium, zero Python Playwright)",
+  "screenshots_count": 56,
   "artifacts": {
     "dist/tracker-app.html": {
-      "target": "offline-file",
-      "bytes": 2424769,
-      "sha256": "2f398ac1b83e72f035b33f659df0f1732bf9761af9574363ec3ef52c5c551d31",
-      "drive_url_hits": 0,
-      "css_at_import_hits": 0,
-      "em_dash_hits": 0,
-      "middot_hits": 0
+      "bytes": 2427632,
+      "sha256": "246cbc39688693d37bb74a69ccbe6972b5ee424f97a9d79c4fe5a62330ec2437"
     },
     "dist-hosted/tracker-app.html": {
-      "target": "hosted-web",
-      "bytes": 2431440,
-      "sha256": "9523e5584f9ed9e3daee5c22963dac95c417bfdb9d05f09bad7b27cbea45433f",
-      "css_at_import_hits": 0,
-      "em_dash_hits": 0,
-      "middot_hits": 0
+      "bytes": 2434156,
+      "sha256": "100c11043737d767eee7ec010a571f7bae010d4b55fee8173d74a69c5a346589"
     },
     "dist-hosted/index.html": {
-      "target": "hosted-web",
-      "bytes": 2431440,
-      "sha256": "9523e5584f9ed9e3daee5c22963dac95c417bfdb9d05f09bad7b27cbea45433f",
-      "css_at_import_hits": 0,
-      "em_dash_hits": 0,
-      "middot_hits": 0
+      "bytes": 2434156,
+      "sha256": "100c11043737d767eee7ec010a571f7bae010d4b55fee8173d74a69c5a346589"
     }
   },
-  "screenshots": {
-    "count": 56,
-    "viewports": [
-      "1440x900",
-      "768x1024",
-      "390x844",
-      "844x390"
-    ],
-    "themes": [
-      "DAY",
-      "DUSK",
-      "NVG"
-    ],
-    "packs": [
-      "eaf",
-      "motor-t"
-    ],
-    "drive_folder": "screenshots/"
-  },
-  "open_items": [
-    "Carried non-blocking P2 polish items: R10-P2-TOUCH-01, R10-P2-MOB-PARETO-01, R10-P2-MOB-VC-OVERLAP-01, R10-P2-VERIFY-SEL-01, R10-P2-01, R10-P2-02.",
-    "Carried standing asks: CB-SF11, DV-013, DV-014, DV-017, DV-023, DV-028, DV-032."
-  ],
-  "deadline_iso": null,
-  "closed_in_cp017_r10": [
-    "DA-R8-P1-02: enlarged touch targets across 844x390 landscape (36px subtab/toolbar/amv-head buttons/select while keeping canvas >=195px visible), 390x844 spatial (>=44px .vc-lock-btn and .help-pop-btn, 112x112px portrait .vc-svg with enlarged ISO/REAR/FIT hit areas), and #/media (>=44px tabs/filter buttons and checkbox label).",
-    "DA-R8-P1-03: enlarged mobile 390x844 header buttons (.gc4-util-btn, .gc4-mobile-nav-toggle) to 44px tall and added trailing fade mask on .bi-bookmark-row so 'Night Shift' fades cleanly.",
-    "DA-R8-P1-04: switched mobile 390x844 .bi-kpi-grid to compact 2x2 grid so Shortfall Pareto bars render visibly above the 844px fold.",
-    "R8-MEDIA-CHROME-01 / R9-P2-02: suppressed bare 'none' pill left of PLT-AM2 / AM-2 matting in MediaViewer.tsx.",
-    "R8-CP-CHORD-01: unified G S / G V chord split in CommandPalette.tsx onto G S.",
-    "DA-R8-P1-01 / R9-P2-01: displayed compact 72x72px ViewCube inside viewer-fullscreen-dialog on 844x390 landscape.",
-    "R9-HOME-FOLD-01: tightened desktop 1440x900 Pareto card height (98px) and padding so Drill-Through Queue data row peeks above y=900 on both eaf and motor-t.",
-    "R9-S1-P2-PYCACHE-01 & R9-S1-P2-AX-TS-01: excluded __pycache__/*.pyc from release tarball and updated evidence/ax_skeleton.json generated_at timestamp."
-  ],
-  "source_candidate_folder_id": "1V29WX-Cl3N3mTUx_SkMTSvRMUJv7AKVY",
-  "source_candidate_tarball_sha256": "ed3ffd08704fd92df4de7eee3f371fd0cbfce98f81c95385fa75f39b58fee20d",
-  "promoted_at": "2026-12-22T05:55:58Z",
+  "source_candidate_folder_id": "1XOnxngDl3AF-N2lHdSmsqQpIwsiuV7g8",
+  "source_candidate_tarball_sha256": "4b18d54bc976643b3bec6f9b7bd099a81dd6cbfe544d9dba0fc7a74cccd57462",
+  "verdict": "FINALIZED_PASS (unanimous 3/3 independent Devil's Advocate Critic PASS: 0 P0 | 0 P1 | 7 P2)",
+  "promoted_at": "2026-12-22T06:54:00Z",
   "critic_panel": {
-    "report_title": "DEVILS-ADVOCATE-CRITIC-CP017-R10-PASS-2026-12-22.md",
+    "report_title": "DEVILS-ADVOCATE-CRITIC-CP018-R2-PASS-2026-12-22.md",
     "unanimous_verdict": "PASS",
     "p0": 0,
     "p1": 0,
-    "p2": 6,
+    "p2": 7,
     "specialists": [
       {
         "name": "Specialist 1/3 (Structural & Gate Integrity)",
         "verdict": "PASS",
         "p0": 0,
         "p1": 0,
-        "p2": 0
+        "p2": 1
       },
       {
         "name": "Specialist 2/3 (Visual & Flow, Node Playwright)",
@@ -105,12 +102,25 @@
       }
     ]
   },
+  "related_refs": {
+    "gemini_critic_8": "1TdU9vAi-fq1RPEVz0_cX96IvRVAKQVQg",
+    "implementation_plans": [
+      "1a_Ja5lA-BQdCY0Sj3-0_RRJqipAMWXph",
+      "1OxZQ4NKP8d_pdp9vXRObJFhNiHBnIJmv"
+    ],
+    "fold_004": "1_NkOLp8FwCqYW_-Xy6z_WRYES_rUvC95"
+  },
   "carried_p2_items": [
-    "R10-P2-TOUCH-01",
-    "R10-P2-MOB-PARETO-01",
+    "R18-S1-P2-VV-ESC-01",
     "R10-P2-MOB-VC-OVERLAP-01",
-    "R10-P2-VERIFY-SEL-01",
-    "R10-P2-01",
-    "R10-P2-02"
+    "CP018-R2-P2-META-RAW",
+    "CP18-R2-P2-MMT-RAW-STATE",
+    "CP18-R2-P2-VC-SNAP-SIZE",
+    "CP18-R2-P2-MOTORT-SPEC",
+    "CP18-R2-P2-IP-REMAINDER"
+  ],
+  "open_items": [
+    "Carried non-blocking P2 polish items: R18-S1-P2-VV-ESC-01, R10-P2-MOB-VC-OVERLAP-01, CP018-R2-P2-META-RAW, CP18-R2-P2-MMT-RAW-STATE, CP18-R2-P2-VC-SNAP-SIZE, CP18-R2-P2-MOTORT-SPEC, CP18-R2-P2-IP-REMAINDER.",
+    "IP-1..IP-7 remain honestly open/in-progress per IMPLEMENTATION-PLANS-2026-12-22.md."
   ]
 }

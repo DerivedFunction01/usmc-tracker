@@ -35,7 +35,7 @@ export function ViewCube({
       <svg
         width="64"
         height="64"
-        viewBox="0 0 64 64"
+        viewBox="0 0 64 66"
         className="vc-svg"
         data-testid="viewcube-svg"
         role="group"
@@ -80,19 +80,25 @@ export function ViewCube({
         />
         <text x="42" y="36" textAnchor="middle" className="vc-label" pointerEvents="none">SIDE</text>
 
-        {/* Corner ISO snap */}
-        <circle
-          cx="32"
-          cy="28"
-          r="4.5"
-          className={`vc-corner${activePreset === "iso" ? " active" : ""}`}
+        {/* Corner ISO snap (larger transparent hit target preserves legibility) */}
+        <g
+          className="vc-iso-action"
           data-testid="viewcube-face-iso"
           role="button"
           tabIndex={0}
           aria-label="Snap to Isometric view"
           onClick={() => onSnapPreset("iso")}
           onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSnapPreset("iso"); } }}
-        />
+        >
+          <circle cx="32" cy="28" r="10" fill="transparent" stroke="none" />
+          <circle
+            cx="32"
+            cy="28"
+            r="4.5"
+            className={`vc-corner${activePreset === "iso" ? " active" : ""}`}
+            pointerEvents="none"
+          />
+        </g>
 
         {/* Quick REAR / FIT bottom row */}
         <g
@@ -104,8 +110,8 @@ export function ViewCube({
           onClick={() => onSnapPreset("rear")}
           onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSnapPreset("rear"); } }}
         >
-          <rect x="6" y="49" width="26" height="14" rx="1" className={`vc-pill${activePreset === "rear" ? " active" : ""}`} />
-          <text x="18" y="58.5" textAnchor="middle" className="vc-sub">REAR</text>
+          <rect x="6" y="49" width="26" height="16" rx="1" className={`vc-pill${activePreset === "rear" ? " active" : ""}`} />
+          <text x="18" y="59.5" textAnchor="middle" className="vc-sub">REAR</text>
         </g>
         <g
           className="vc-mini-action"
@@ -116,8 +122,8 @@ export function ViewCube({
           onClick={onFit}
           onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onFit(); } }}
         >
-          <rect x="34" y="49" width="26" height="14" rx="1" className="vc-pill" />
-          <text x="46" y="58.5" textAnchor="middle" className="vc-sub">FIT</text>
+          <rect x="34" y="49" width="26" height="16" rx="1" className="vc-pill" />
+          <text x="46" y="59.5" textAnchor="middle" className="vc-sub">FIT</text>
         </g>
       </svg>
     </div>

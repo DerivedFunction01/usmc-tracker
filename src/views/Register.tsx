@@ -51,8 +51,8 @@ function qtyDisplay(item: Row): string {
   const req = cleanText(item.qty_required_raw);
   if (oh && req) return `${oh} / ${req}`;
   if (oh) return `${oh} OH`;
-  if (req) return `- / ${req}`;
-  return "-";
+  if (req) return `Not recorded / ${req}`;
+  return "Not recorded";
 }
 
 function partNsnDisplay(item: Row): { primary: string; secondary: string } {
@@ -378,7 +378,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
       <div className={selectedRow ? "gc4-desk-split" : undefined}>
         <div className="bi-card">
           {(() => {
-            const hasAnyQty = pager.pageItems.some((it) => qtyDisplay(it) !== "-");
+            const hasAnyQty = pager.pageItems.some((it) => qtyDisplay(it) !== "Not recorded");
             return (
           <div className="bi-desktop-table">
             {hasAnyQty && <div className="reg-scroll-cue" aria-hidden="true">Scroll right for Qty (OH / REQ) -&gt;</div>}
@@ -489,7 +489,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
                   <div className="bi-mobile-card-meta">
                     <span>{sysName}</span>
                     {ids.primary !== "-" && <span>{ids.primary}</span>}
-                    {qtyDisplay(item) !== "-" && <span>Qty: {qtyDisplay(item)}</span>}
+                    {qtyDisplay(item) !== "Not recorded" && <span>Qty: {qtyDisplay(item)}</span>}
                   </div>
                 </article>
               );

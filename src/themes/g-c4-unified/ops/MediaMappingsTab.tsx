@@ -1,3 +1,4 @@
+import { humanLabel } from "../../../core/domain/humanLabels";
 /** Corpus media_mappings Explorer (bidirectional Entity <-> Artifact navigation + derived coverage-gaps queue).
  * Wired onto AssetCache (offline IndexedDbCache via store.assetUrl()) and optional hosted lazy PDF.js engine.
  * Preserves full text selection, copy, and in-page search on manual PDFs with zero runtime PDF.js WASM bloat offline. */
@@ -122,7 +123,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
           const reg = m.region ?? { x: 0.05, y: 0.05, w: 0.9, h: 0.9 };
           return {
             id: m.mapping_id,
-            label: `${m.relation === "evidences" ? "Evidence for" : m.relation === "depicts" ? "Depicts" : m.relation === "documents" ? "Documents" : m.relation} ${m.entity_id}`,
+            label: `${humanLabel(m.relation)} ${m.entity_id}`,
             x: reg.x,
             y: reg.y,
             w: reg.w,
@@ -151,8 +152,8 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
           </h2>
           <p className="bi-card-sub">
             {port.assets.length} pointer-only assets (external links) | {port.mappings.length} many-to-many links
-            (depicts {port.relationCounts.depicts}, documents {port.relationCounts.documents},{" "}
-            supporting evidence {port.relationCounts.evidences}) | {port.standInCount} photo stand-in{" "}
+            ({humanLabel("depicts")} {port.relationCounts.depicts}, {humanLabel("documents")} {port.relationCounts.documents},{" "}
+            {humanLabel("evidences")} {port.relationCounts.evidences}) | {port.standInCount} photo stand-in{" "}
             | {port.coverageGaps.length} coverage gaps.
           </p>
         </div>
@@ -193,7 +194,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
             variant={relFilter === r ? "primary" : "default"}
             onClick={() => setRelFilter(r)}
           >
-            {r === "all" ? "All relations" : r === "evidences" ? "Evidence for" : r === "depicts" ? "Depicts" : "Documents"}
+            {r === "all" ? "All relations" : humanLabel(r)}
           </Button>
         ))}
         <label className="wa-inline-check">
@@ -245,7 +246,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
                             setMode("entities");
                           }}
                         >
-                          <Link2 size={13} /> <strong>{m.relation === "evidences" ? "Evidence for" : m.relation}</strong> &rarr; {m.entity_kind}:<code>{m.entity_id}</code>
+                          <Link2 size={13} /> <strong>{humanLabel(m.relation)}</strong> &rarr; {m.entity_kind}:<code>{m.entity_id}</code>
                         </Button>
                         <span className="bi-card-sub">
                           {m.region ? ` [${m.region.x}, ${m.region.y}, ${m.region.w}, ${m.region.h}]` : ""}
@@ -270,7 +271,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
                   <div className="mm-row-top">
                     <strong><FileImage size={14} /> {a.asset_id}</strong>
                     <Badge tone={a.photo_stand_in ? "warn" : a.provisional_proxy ? "violet" : "ok"}>
-                      {a.photo_stand_in ? "Stand-In" : a.rendition_state}
+                      {a.photo_stand_in ? "Stand-In" : (humanLabel(a.rendition_state) || "Unknown")}
                     </Badge>
                   </div>
                   <div className="bi-card-sub">{a.title}</div>
@@ -309,7 +310,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
                     <strong>{ent.entity_kind}: <code>{ent.entity_id}</code></strong>
                     <Badge tone="ok">{ent.count} link{ent.count === 1 ? "" : "s"}</Badge>
                   </div>
-                  <div className="bi-card-sub">{ent.relations.join(" | ")}</div>
+                  <div className="bi-card-sub">{ent.relations.map(humanLabel).join(" | ")}</div>
                 </button>
               ))}
             </div>
@@ -333,7 +334,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
                             setMobileViewerOpen(true);
                           }}
                         >
-                          <FileImage size={13} /> {m.relation} &larr; <code>{m.asset_id}</code>
+                          <FileImage size={13} /> {humanLabel(m.relation)} &larr; <code>{m.asset_id}</code>
                         </Button>
                         <span className="bi-card-sub">
                           {asset ? ` ${asset.title} (${asset.rendition_grade})` : ""}

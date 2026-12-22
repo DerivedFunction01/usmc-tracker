@@ -1,4 +1,4 @@
-/* checkpoint-017 r10-candidate polish: zero hex outside tokens, zero rgba(), zero !important. */
+/* checkpoint-018 r2-candidate polish: zero hex outside tokens, zero rgba(), zero !important. */
 
 /* 1. R8-HOME-LAYOUT-01 & R9-HOME-FOLD-01: Compact desktop Home Pareto so Drill-Through Queue + >=1 data row sit < 900px on BOTH packs */
 @media (min-width: 1100px) {
@@ -24,7 +24,7 @@
 .ui-mv-rail { gap: 8px; }
 .ui-mv-rail button { display: inline-flex; align-items: center; gap: 6px; }
 
-/* 3. DA-R8-P1-04: Mobile 390x844 Home KPI stack -> compact 2x2 grid so Shortfall Pareto bars render above 844px fold */
+/* 3. DA-R8-P1-04 & R18-MOB-PARETO-CLIP-01: Mobile 390x844 Home KPI 2x2 grid + responsive Pareto SVG (zero right-edge clipping) */
 @media (max-width: 600px) {
   html body .bi-kpi-strip {
     display: grid;
@@ -46,6 +46,30 @@
   }
   html body .bi-kpi-sub {
     font-size: 10px;
+  }
+  html body .bi-chart-grid > .bi-card {
+    padding: 6px 8px;
+    gap: 4px;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+  html body .bi-chart-grid .bi-chart-wrap {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  html body .bi-chart-grid .bi-card-head {
+    margin-bottom: 0;
+  }
+  html body .bi-chart-grid svg.bi-chart-svg {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: 175px;
+    margin-top: 0;
   }
 }
 
@@ -82,7 +106,7 @@
   }
 }
 
-/* 5. DA-R8-P1-02: >=44px touch targets on BI Import Pack, ViewCube, ? HelpPopover, and #/media controls */
+/* 5. DA-R8-P1-02 & IP-4: Clean 22px visible ? icon with 44x44px invisible hit target + >=44px touch controls */
 @media (max-width: 768px), (pointer: coarse) {
   html body .bi-import-pack-btn {
     min-height: 44px;
@@ -101,19 +125,54 @@
   html body .sm-wrap button.help-pop-btn,
   html body .amv-wrap button.help-pop-btn,
   html body .amv-fullscreen-backdrop button.help-pop-btn {
-    min-width: 44px;
-    min-height: 44px;
-    width: 44px;
-    height: 44px;
+    position: relative;
+    min-width: 22px;
+    min-height: 22px;
+    width: 22px;
+    height: 22px;
+    margin: 0 11px;
+    padding: 0;
+    overflow: visible;
     display: inline-flex;
     align-items: center;
     justify-content: center;
   }
+  html body .help-pop-btn::after,
+  html body .sm-wrap button.help-pop-btn::after,
+  html body .amv-wrap button.help-pop-btn::after,
+  html body .amv-fullscreen-backdrop button.help-pop-btn::after {
+    content: "";
+    position: absolute;
+    inset: -11px;
+  }
+  html body .gc4-seg-group button,
   html body .mm-tabs button,
   html body .gc4-filter-row .ui-btn,
   html body .gc4-filter-row button {
     min-height: 44px;
+    height: 44px;
     padding: 0 10px;
+  }
+  html body .mm-row {
+    min-height: 44px;
+    padding: 8px 10px;
+  }
+  html body .mm-link-list button,
+  html body .ui-mv-rail button {
+    min-height: 44px;
+    padding: 6px 10px;
+  }
+  html body .gc4-pagination .gc4-pg-btn,
+  html body .gc4-pagination button,
+  html body .gc4-pagination select,
+  html body .ui-btn-touch,
+  html body .ui-select-compact,
+  html body .ui-mv-root button,
+  html body .ui-mv-root select,
+  html body .ui-mv-root input[type="search"],
+  html body input[type="search"] {
+    min-height: 44px;
+    min-width: 44px;
   }
   html body .wa-inline-check {
     min-height: 44px;
@@ -124,42 +183,52 @@
     cursor: pointer;
   }
   html body .wa-inline-check input[type="checkbox"] {
-    width: 20px;
-    height: 20px;
-    min-width: 20px;
-    min-height: 20px;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
   }
 }
+
+/* R10-P2-MOB-VC-OVERLAP-01: 80px inline ViewCube clears M-31 nose/wheel on 390x844 portrait; 112px in fullscreen */
 @media (max-width: 768px) and (orientation: portrait) {
+  html body .vc-wrap {
+    top: 2px;
+    right: 2px;
+  }
   html body .vc-svg {
+    width: 80px;
+    height: 80px;
+  }
+  html body [data-testid="viewer-fullscreen-dialog"] .vc-svg {
     width: 112px;
     height: 112px;
   }
 }
 
-/* 6. R7-FS-CLIP-01 & R8-FS-CHROME-01: Unclipped fullscreen Spatial dialog with bottom breathing room */
+/* 6. R7-FS-CLIP-01, R8-FS-CHROME-01 & R10-P2-02: Unclipped fullscreen Spatial dialog */
 [data-testid="viewer-fullscreen-dialog"] {
   display: flex;
   flex-direction: column;
   overflow-y: auto;
   overflow-x: hidden;
-  padding-bottom: 24px;
+  padding-bottom: 16px;
   box-sizing: border-box;
 }
 [data-testid="viewer-fullscreen-dialog"] .amv-stage {
   flex: 1 1 auto;
   min-height: 200px;
-  max-height: 52vh;
+  max-height: 54vh;
 }
 [data-testid="viewer-fullscreen-dialog"] .amv-meta-grid,
 [data-testid="viewer-fullscreen-dialog"] .amv-info-bar,
 [data-testid="viewer-fullscreen-dialog"] .cad-inspector {
   flex: 0 0 auto;
-  padding-bottom: 10px;
-  margin-bottom: 12px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
 }
 
-/* 7. R6-LAND-05, R8-P2-03, DA-R8-P1-02 & DA-R8-P1-01: 844x390 landscape Spatial fold */
+/* 7. R6-LAND-05, R8-P2-03, DA-R8-P1-02, DA-R8-P1-01 & IP-4: 844x390 landscape Spatial fold */
 @media (max-height: 500px) and (orientation: landscape) {
   html body,
   html body .bi-shell,
@@ -213,14 +282,13 @@
     justify-content: space-between;
     align-items: center;
     height: auto;
-    min-height: 38px;
-    padding: 2px 4px;
+    min-height: 44px;
+    padding: 0 4px;
     margin: 0;
     gap: 6px;
     flex-wrap: nowrap;
     white-space: nowrap;
-    overflow-x: auto;
-    overflow-y: visible;
+    overflow: visible;
   }
   html body .amv-head h3 {
     font-size: 12px;
@@ -271,6 +339,30 @@
     font-size: 11px;
     line-height: 1.2;
   }
+  /* Crisp 22px visible circle with 44x44px invisible hit target via ::after */
+  html body .amv-head button.help-pop-btn,
+  html body .sm-wrap button.help-pop-btn,
+  html body .amv-wrap button.help-pop-btn {
+    position: relative;
+    min-width: 22px;
+    min-height: 22px;
+    width: 22px;
+    height: 22px;
+    margin: 0 11px;
+    padding: 0;
+    overflow: visible;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  html body .amv-head button.help-pop-btn::after,
+  html body .sm-wrap button.help-pop-btn::after,
+  html body .amv-wrap button.help-pop-btn::after {
+    content: "";
+    position: absolute;
+    inset: -11px;
+  }
   html body .amv-toolbar-compact {
     height: 38px;
     min-height: 38px;
@@ -288,16 +380,16 @@
     font-size: 11px;
   }
   html body .amv-stage {
-    height: 204px;
-    min-height: 198px;
+    height: 198px;
+    min-height: 196px;
     margin: 0;
   }
   html body .amv-canvas {
-    height: 204px;
-    min-height: 198px;
+    height: 198px;
+    min-height: 196px;
     max-height: 240px;
   }
-  /* DA-R8-P1-01 / R9-P2-01: Keep compact ViewCube visible inside 844x390 fullscreen dialog */
+  /* DA-R8-P1-01 & IP-4: Compact ViewCube visible inside 844x390 fullscreen dialog with 44px Orbit hit target */
   html body [data-testid="viewer-fullscreen-dialog"] .vc-wrap {
     display: block;
     position: absolute;
@@ -310,14 +402,21 @@
     height: 72px;
   }
   html body [data-testid="viewer-fullscreen-dialog"] .vc-lock-btn {
+    position: relative;
     min-height: 28px;
     height: 28px;
     padding: 0 6px;
     font-size: 10px;
+    overflow: visible;
+  }
+  html body [data-testid="viewer-fullscreen-dialog"] .vc-lock-btn::after {
+    content: "";
+    position: absolute;
+    inset: -8px 0;
   }
   html body [data-testid="viewer-fullscreen-dialog"] .amv-stage,
   html body [data-testid="viewer-fullscreen-dialog"] .amv-canvas {
-    height: 240px;
+    height: 244px;
     min-height: 224px;
     max-height: 66vh;
   }
