@@ -9,19 +9,21 @@ not a state of the record.
 
 Census basis: verified 2026-12-21 against Drive by file
 ID and MD5, against the repository by branch listing, and
-at home by file. All 27 verdicts stand in both Drive
-folders byte-identical to their home copies. The repo
-standings are the census's one gap, recorded under
-Discrepancies.
+at home by file. All 28 verdicts stand in both Drive
+folders byte-identical to their home copies (the census
+at 27 under act V1; the twenty-eighth entered by the
+checkpoint-017 r5 candidate grading act, 2026-12-21).
+The repo standings are the census's one gap, recorded
+under Discrepancies.
 
-## State counts (act V1, 2026-12-21)
+## State counts (act V1, 2026-12-21; updated by the r5 candidate grading act)
 
 | State | Count |
 |---|---|
-| Answered | 17 |
-| Superseded | 5 |
-| Unread | 5 |
-| All verdicts | 27 |
+| Answered | 16 |
+| Superseded | 6 |
+| Unread | 6 |
+| All verdicts | 28 |
 
 States stand under the visibility and order plan's
 lifecycle (adopted 2026-12-21, decisions D1 to D6 as
@@ -75,7 +77,8 @@ branch `gap-register-2026-12-20`.
 | GEMINI-CRITIC-CP016-R6-2026-12-21.md | Checkpoint-016 r6 candidate, 2026-12-21 | Does not earn PASS: the candidate publishes no repo tree, so every tree claim stands unverifiable at candidate grade | Superseded | Superseded by GEMINI-CRITIC-7-2026-12-21.md, the promoted checkpoint-016 pass over the same subject | Home `webapp-loop/gemini-critic-cp016-r6.md`; Docs `1sLt0GCD2tdGwqaMjlFrE5I4gWMjySfZI`; Reports `11BmqGRp_dD1seoJkHz1smNw3rKrNcGE6`; repo: none |
 | GEMINI-CRITIC-CP016-R7-2026-12-21.md | Checkpoint-016 r7 candidate, 2026-12-21 | Does not earn PASS: r6's incomplete form repeated exactly (no tarball; the screenshots folder empty against 50 claimed captures) | Superseded | Superseded by GEMINI-CRITIC-7-2026-12-21.md, the promoted checkpoint-016 pass; checkpoint-016 was promoted from this candidate | Home `webapp-loop/gemini-critic-cp016-r7.md`; Docs `161cNrZJpVTsbI7yIVqlfhVU9VUwSMlqS`; Reports `1fnTzQfmX-qUrbvSrPbKhIiIoCG49JHBY`; repo: none |
 | GEMINI-CRITIC-CP017-R1-2026-12-21.md | Checkpoint-017 r1 candidate (v3.9.0), 2026-12-21 | The strongest candidate on the line; form complete; answers DV-034 in both legs and SH-02/SH-03 at candidate grade; no row closes on candidate evidence | Superseded | Superseded by GEMINI-CRITIC-CP017-R3-2026-12-21.md, the later grading over the checkpoint-017 candidate line | Home `webapp-loop/gemini-critic-cp017-r1.md`; Docs `1ykFrX9zX6pYuR8-U4Pj63cU9QXQ8wZDT`; Reports `1G_Z_TSbIg6zSHYhgjz_krGZl6kX4-lwe`; repo: none |
-| GEMINI-CRITIC-CP017-R3-2026-12-21.md | Checkpoint-017 r3 candidate (v3.9.0), 2026-12-21 | Form complete; answers the r2 audit set on the measured surfaces; DV-026 regresses (the `?pack=` runtime read reintroduced) | Answered | DEVILS-ADVOCATE-CRITIC-CP017-R5-2026-12-21.md (ID `1WHY6lsnFN7S9FRSIy9pkysBGGucS6lEeGc33txmqUZ0`) cites this verdict by its Drive ID and carries its two standing items (DV-026, the runtime `?pack=` read; DV-031, the in-tree evidence lag) as named promotion conditions | Home `webapp-loop/gemini-critic-cp017-r3.md`; Docs `1s1s1BtFUGLT4-1LFqI5u5oYJfFf7U38u`; Reports `1ANGmDdRgNOeS1RkbBC-RD0PyuAdBZOKX`; repo: none |
+| GEMINI-CRITIC-CP017-R3-2026-12-21.md | Checkpoint-017 r3 candidate (v3.9.0), 2026-12-21 | Form complete; answers the r2 audit set on the measured surfaces; DV-026 regresses (the `?pack=` runtime read reintroduced) | Superseded | Superseded by GEMINI-CRITIC-CP017-R5-2026-12-21.md, the later grading over the checkpoint-017 candidate line (the r3 grading was answered before supersession: DEVILS-ADVOCATE-CRITIC-CP017-R5-2026-12-21.md, ID `1WHY6lsnFN7S9FRSIy9pkysBGGucS6lEeGc33txmqUZ0`, cites it by its Drive ID and carries its two standing items, DV-026 and DV-031, as named promotion conditions) | Home `webapp-loop/gemini-critic-cp017-r3.md`; Docs `1s1s1BtFUGLT4-1LFqI5u5oYJfFf7U38u`; Reports `1ANGmDdRgNOeS1RkbBC-RD0PyuAdBZOKX`; repo: none |
+| GEMINI-CRITIC-CP017-R5-2026-12-21.md | Checkpoint-017 r5 candidate (v3.9.0), 2026-12-21 | Form complete; the r3 convictions on the sizing gate, the bay-SVG collisions, and the palette Back leg fall; DV-026 stands regressed for the second candidate running; the sizing scope stands on the BI button and the media controls | Unread | No published Gemini document established as answering, citing, or acting on it at its publication act | Home `webapp-loop/gemini-critic-cp017-r5.md`; Docs `1kBwzGKIuJqBjC-FOhHXsiDUT3kCKX3Vq`; Reports `1sli1OwTb-S26PgZ-gyxPrSzLcQpAYlmS`; repo: none |
 
 ## 3. Critic-form accounts
 
