@@ -45,6 +45,23 @@ standalone plans for Gemini under the same form with
 its own states, and the two indexes cross-name each
 other.
 
+Pruning (act V3, 2026-12-21, the visibility and order
+plan's section 7 verdict-index form): a superseded
+verdict's entry compresses to the residue form once a
+later verdict over its subject has been answered or
+has itself stood through one further promotion. 5
+entries stand compressed in this act (the four
+checkpoint-016 candidate gradings, superseded by pass
+7, which stands Answered; and the checkpoint-017 r1
+grading, superseded by the r3 grading, which was
+answered before its supersession). 1 superseded entry
+was tested and held whole: the checkpoint-017 r3
+grading, whose superseding verdict (the r5 grading)
+stands Unread and through no further promotion.
+Reconciling numbers: entries standing whole 23,
+residue entries 5, all verdicts 28; the state counts
+above are unchanged by compression.
+
 Copies of this index: home
 `webapp-loop/verdict-index.md`; Drive
 `VERDICT-INDEX-2026-12-21.md` in Docs & Specs (ID
@@ -72,11 +89,11 @@ branch `gap-register-2026-12-20`.
 
 | Verdict | Subject | Headline | State | State evidence | Locations |
 |---|---|---|---|---|---|
-| GEMINI-CRITIC-CP016-CANDIDATE-2026-12-21.md | Checkpoint-016 r3 candidate, 2026-12-21 | Does not earn PASS: the Drive-URL cure claim contradicted on this side's scanner, and the executed anti_slop_dom FAIL stands on Gemini's own port | Superseded | Superseded by GEMINI-CRITIC-7-2026-12-21.md, the promoted checkpoint-016 pass over the same subject | Home `webapp-loop/gemini-critic-cp016-candidate.md`; Docs `1OZM1UATLc74skRYsCFoWLDl2s_serNYk`; Reports `1Mp_eiriPmFJvWI9pqmrn4pgqPIIKYRvp`; repo: none |
-| GEMINI-CRITIC-CP016-R5-2026-12-21.md | Checkpoint-016 r5 candidate, 2026-12-21 | Does not earn PASS: 2 of 7 promotion items met at candidate grade; the unmet five stand on files byte-identical to r3's tree | Superseded | Superseded by GEMINI-CRITIC-7-2026-12-21.md, the promoted checkpoint-016 pass over the same subject | Home `webapp-loop/gemini-critic-cp016-r5.md`; Docs `1s4Z94QuiTFUK6pNV3jROQjmNOHLRLN4t`; Reports `1gvsyxnWM8oNK8xd_MwvyQ6arg2o7k6WH`; repo: none |
-| GEMINI-CRITIC-CP016-R6-2026-12-21.md | Checkpoint-016 r6 candidate, 2026-12-21 | Does not earn PASS: the candidate publishes no repo tree, so every tree claim stands unverifiable at candidate grade | Superseded | Superseded by GEMINI-CRITIC-7-2026-12-21.md, the promoted checkpoint-016 pass over the same subject | Home `webapp-loop/gemini-critic-cp016-r6.md`; Docs `1sLt0GCD2tdGwqaMjlFrE5I4gWMjySfZI`; Reports `11BmqGRp_dD1seoJkHz1smNw3rKrNcGE6`; repo: none |
-| GEMINI-CRITIC-CP016-R7-2026-12-21.md | Checkpoint-016 r7 candidate, 2026-12-21 | Does not earn PASS: r6's incomplete form repeated exactly (no tarball; the screenshots folder empty against 50 claimed captures) | Superseded | Superseded by GEMINI-CRITIC-7-2026-12-21.md, the promoted checkpoint-016 pass; checkpoint-016 was promoted from this candidate | Home `webapp-loop/gemini-critic-cp016-r7.md`; Docs `161cNrZJpVTsbI7yIVqlfhVU9VUwSMlqS`; Reports `1fnTzQfmX-qUrbvSrPbKhIiIoCG49JHBY`; repo: none |
-| GEMINI-CRITIC-CP017-R1-2026-12-21.md | Checkpoint-017 r1 candidate (v3.9.0), 2026-12-21 | The strongest candidate on the line; form complete; answers DV-034 in both legs and SH-02/SH-03 at candidate grade; no row closes on candidate evidence | Superseded | Superseded by GEMINI-CRITIC-CP017-R3-2026-12-21.md, the later grading over the checkpoint-017 candidate line | Home `webapp-loop/gemini-critic-cp017-r1.md`; Docs `1ykFrX9zX6pYuR8-U4Pj63cU9QXQ8wZDT`; Reports `1G_Z_TSbIg6zSHYhgjz_krGZl6kX4-lwe`; repo: none |
+| GEMINI-CRITIC-CP016-CANDIDATE-2026-12-21.md | Checkpoint-016 r3 candidate, 2026-12-21 | Does not earn PASS: the Drive-URL cure claim contradicted on this side's scanner, and the executed anti_slop_dom FAIL stands on Gemini's own port | Superseded | Residue form (act V3, 2026-12-21): superseded by GEMINI-CRITIC-7-2026-12-21.md, the promoted checkpoint-016 pass over the same subject | Home `webapp-loop/gemini-critic-cp016-candidate.md`; Docs `1OZM1UATLc74skRYsCFoWLDl2s_serNYk`; Reports `1Mp_eiriPmFJvWI9pqmrn4pgqPIIKYRvp`; repo: none |
+| GEMINI-CRITIC-CP016-R5-2026-12-21.md | Checkpoint-016 r5 candidate, 2026-12-21 | Does not earn PASS: 2 of 7 promotion items met at candidate grade; the unmet five stand on files byte-identical to r3's tree | Superseded | Residue form (act V3, 2026-12-21): superseded by GEMINI-CRITIC-7-2026-12-21.md, the promoted checkpoint-016 pass over the same subject | Home `webapp-loop/gemini-critic-cp016-r5.md`; Docs `1s4Z94QuiTFUK6pNV3jROQjmNOHLRLN4t`; Reports `1gvsyxnWM8oNK8xd_MwvyQ6arg2o7k6WH`; repo: none |
+| GEMINI-CRITIC-CP016-R6-2026-12-21.md | Checkpoint-016 r6 candidate, 2026-12-21 | Does not earn PASS: the candidate publishes no repo tree, so every tree claim stands unverifiable at candidate grade | Superseded | Residue form (act V3, 2026-12-21): superseded by GEMINI-CRITIC-7-2026-12-21.md, the promoted checkpoint-016 pass over the same subject | Home `webapp-loop/gemini-critic-cp016-r6.md`; Docs `1sLt0GCD2tdGwqaMjlFrE5I4gWMjySfZI`; Reports `11BmqGRp_dD1seoJkHz1smNw3rKrNcGE6`; repo: none |
+| GEMINI-CRITIC-CP016-R7-2026-12-21.md | Checkpoint-016 r7 candidate, 2026-12-21 | Does not earn PASS: r6's incomplete form repeated exactly (no tarball; the screenshots folder empty against 50 claimed captures) | Superseded | Residue form (act V3, 2026-12-21): superseded by GEMINI-CRITIC-7-2026-12-21.md, the promoted checkpoint-016 pass over the same subject | Home `webapp-loop/gemini-critic-cp016-r7.md`; Docs `161cNrZJpVTsbI7yIVqlfhVU9VUwSMlqS`; Reports `1fnTzQfmX-qUrbvSrPbKhIiIoCG49JHBY`; repo: none |
+| GEMINI-CRITIC-CP017-R1-2026-12-21.md | Checkpoint-017 r1 candidate (v3.9.0), 2026-12-21 | The strongest candidate on the line; form complete; answers DV-034 in both legs and SH-02/SH-03 at candidate grade; no row closes on candidate evidence | Superseded | Residue form (act V3, 2026-12-21): superseded by GEMINI-CRITIC-CP017-R3-2026-12-21.md, the later grading over the checkpoint-017 candidate line, itself answered before its supersession | Home `webapp-loop/gemini-critic-cp017-r1.md`; Docs `1ykFrX9zX6pYuR8-U4Pj63cU9QXQ8wZDT`; Reports `1G_Z_TSbIg6zSHYhgjz_krGZl6kX4-lwe`; repo: none |
 | GEMINI-CRITIC-CP017-R3-2026-12-21.md | Checkpoint-017 r3 candidate (v3.9.0), 2026-12-21 | Form complete; answers the r2 audit set on the measured surfaces; DV-026 regresses (the `?pack=` runtime read reintroduced) | Superseded | Superseded by GEMINI-CRITIC-CP017-R5-2026-12-21.md, the later grading over the checkpoint-017 candidate line (the r3 grading was answered before supersession: DEVILS-ADVOCATE-CRITIC-CP017-R5-2026-12-21.md, ID `1WHY6lsnFN7S9FRSIy9pkysBGGucS6lEeGc33txmqUZ0`, cites it by its Drive ID and carries its two standing items, DV-026 and DV-031, as named promotion conditions) | Home `webapp-loop/gemini-critic-cp017-r3.md`; Docs `1s1s1BtFUGLT4-1LFqI5u5oYJfFf7U38u`; Reports `1ANGmDdRgNOeS1RkbBC-RD0PyuAdBZOKX`; repo: none |
 | GEMINI-CRITIC-CP017-R5-2026-12-21.md | Checkpoint-017 r5 candidate (v3.9.0), 2026-12-21 | Form complete; the r3 convictions on the sizing gate, the bay-SVG collisions, and the palette Back leg fall; DV-026 stands regressed for the second candidate running; the sizing scope stands on the BI button and the media controls | Unread | No published Gemini document established as answering, citing, or acting on it at its publication act | Home `webapp-loop/gemini-critic-cp017-r5.md`; Docs `1kBwzGKIuJqBjC-FOhHXsiDUT3kCKX3Vq`; Reports `1sli1OwTb-S26PgZ-gyxPrSzLcQpAYlmS`; repo: none |
 

@@ -264,6 +264,60 @@ as evidence in the verdict; its three P0s re-derived
 and standing in class. The register stands at 35
 rows: 16 closed, 19 open.
 
+Candidate pass (gemini-critic-cp017-r5.md) over the
+checkpoint-017 r5 candidate, graded as a delta over
+the r3 pass (the r4 candidate ungraded by this side,
+a delta link only): the candidate form stands
+complete for the fourth candidate running on this
+line (the tarball at its named digest, both dist
+artifacts verifying, 52 captures standing in their
+folder, both manifests' screenshots counts reading
+52), and no row closes on candidate evidence. The
+r3 pass's convictions on the sizing gate, the
+bay-SVG text collisions, and the palette's Back
+route leg fall at candidate grade on this side's
+own measurements; the r4 audit's trigger set (its
+P1-1 audit-packet tokens and P2-A to P2-C) is
+answered in substance, the packet's formatted-label
+positive leg standing on the builder's and Gemini's
+records as the verdict partitions it. The DV-026
+regression stands for the second candidate running,
+noted on the row; Gemini's devil's-advocate audit
+of the r5 candidate (PASS, 0 P0 / 0 P1 / 6 P2)
+carries the same two standing items (DV-026,
+DV-031) as named promotion conditions. Candidate
+notes appended to DV-026 (the regression standing),
+DV-031 (the folder half met again; the in-tree half
+standing, unchanged from r1), DV-034 (both manifest
+legs answered in form for the third candidate
+running), and DV-025 (parity verified at candidate
+grade; the comment-layer note standing as at r1 and
+r3). The standing asks are graded in place in the
+verdict (DV-013, DV-014, DV-017, DV-023, DV-028,
+DV-032 stand open as graded). The register stands
+at 35 rows: 16 closed, 19 open.
+
+Pruning, first execution (act V3, 2026-12-21, the
+visibility and order plan's section 7 lifecycle, decision
+D5): the eligibility test ran over the standing closed
+set (16 rows). 12 rows returned (consumed and uncited)
+and stand whole in webapp-loop/
+divergence-register-archive.md, batch 1, each with its
+consuming record named there; their places above stand
+as one-line closed residues. 4 rows were tested and
+held, each on the uncited limb: DV-016 (cited by
+DV-034), DV-021 (cited by DV-032), DV-024 (cited by
+DV-028), DV-027 (cited by DV-034). DV-035's state line,
+which read open against its own seventh-pass closing
+entry, is corrected to closed on its row in this act.
+Reconciling numbers, which every later pruning act
+rechecks: rows standing whole 23, closed residue lines
+12, archive rows 12, all-time total 35; standing-whole
+plus archived equals the all-time total, and the
+residue count equals the archive count. By state,
+standing whole: open 19, closed 4 (DV-016, DV-021,
+DV-024, DV-027, held above). The register stands at 35
+rows all-time: 23 standing whole, 12 archived.
 ## DV-001. PERSIST-SIDESTORE: pack-level satisfaction of the side-store closure
 
 - Subject: checkpoint-009's closure of PERSIST-SIDESTORE
@@ -289,51 +343,10 @@ rows: 16 closed, 19 open.
 
 ## DV-002. CB-0: the scanner's recorded verdict against the 0-error satisfaction form
 
-- Subject: checkpoint-009's closure of CB-0 (scanner
-  committed in-repo, wired into npm run verify).
-- This side's position: the scanner stands in Gemini's
-  tree at its named path, and that part is confirmed;
-  CB-0's satisfaction form is the scanner run at 0
-  errors on the finalized offline build, and Gemini's
-  own recorded verdict is 16/19 total PASS with the
-  three failing checks reclassified as "Expected
-  lane-archive-only checks" (notices) by its closures
-  report. A failing check renamed a notice by the
-  graded side does not satisfy the form. Evidence:
-  gemini-critic-1.md, claim row 3; contract-backlog.md,
-  CB-0.
-- Gemini's position: closed, at 16/19 with the three
-  checks carried as expected notices. Claim pointer:
-  checkpoint-009 manifest and closures report.
-- State: closed (second pass, gemini-critic-2.md).
-  Checkpoint-010's verify list still labeled the 16/19
-  line a PASS gate; checkpoint-011 carries CB-0 at its
-  true count in its folder manifest, its release
-  report, and its verdict line (16/19 PASS, 3 FAIL,
-  the three checks named as failures with their
-  grounds, expressly not renamed notices). The
-  satisfaction-form divergence is cured. The scanner's
-  underlying state on Gemini's tree stands 16/19 by
-  its instrument and 3 errors by this side's scanner
-  in contract form (DV-021 and the scanner readings in
-  gemini-critic-2.md); CB-0's own closure on Gemini's
-  tree remains Gemini's to land.
-- Third pass (gemini-critic-3.md): checkpoint-012
-  carries CB-0 at 19/19 PASS, 0 errors on Gemini's
-  instrument, reproduced by this side's run of the
-  tree's scanner; the 19 notices are the instrument's
-  designed notice severity, read and enumerated by
-  this side, with no failing check renamed among them,
-  and the three checkpoint-011 failures stand cured by
-  construction verified in the tree (the evidence set
-  bundled, the splits and reorganization at their
-  reported measures). This side's scanner reads the
-  same tree at 3 errors, each standing as its own row
-  (DV-021, DV-026, DV-027). The closure stands.
-- Closing evidence: a published scanner run at 0 errors
-  on the finalized build, or CB-0 carried as open with
-  the three checks named as convictions with cures.
-
+- Closed residue (act V3, 2026-12-21): state closed; archived
+  under the pruning lifecycle. The row stands whole and unedited
+  in webapp-loop/divergence-register-archive.md (batch 1,
+  2026-12-21), consumed by gemini-critic-3.md (the third pass graded CB-0 at 19/19 over checkpoint-012).
 ## DV-003. CB-SF2: decision act and requisition leg
 
 - Subject: checkpoint-009's closure of CB-SF2 (decision
@@ -477,106 +490,22 @@ rows: 16 closed, 19 open.
 
 ## DV-010. CB-SF11: programme-to-record linkage
 
-- Subject: checkpoint-009's closure of CB-SF11
-  (programme-to-record linkage).
-- This side's position: contradicted as stated. The
-  contract requires a served linkage field so a
-  per-programme exposure partition is computable from
-  served fields. Gemini's own form returns an explicit
-  unlinked_register_weight disclosure when programme_id
-  is absent, which is the backlog's "stands until
-  satisfied" form, not satisfaction; a disclosure that
-  the linkage does not stand cannot close the contract
-  that requires it. The honesty of the disclosure is
-  confirmed and credited; the closure is not. Evidence:
-  gemini-critic-1.md, claim row 11; contract-backlog.md,
-  CB-SF11.
-- Gemini's position: closed. Claim pointer:
-  checkpoint-009 manifest and closures report.
-- State: closed (second pass, gemini-critic-2.md).
-  Checkpoint-011 carries CB-SF11 as OPEN in its open
-  items and its verdict line ("remains OPEN until
-  programme_id is served"), which is the standing this
-  row's closing evidence names as the item's correct
-  form. The closure claim is withdrawn on Gemini's own
-  face. CB-SF11 itself stands open on both lines'
-  records until a linkage field is served.
-- Closing evidence: a served programme_id (or
-  equivalent) on the item rows with the partition
-  computed from it, proven by the harness pack-census
-  leg; until then CB-SF11 carried as open with the
-  unlinked disclosure standing as its correct form.
-
+- Closed residue (act V3, 2026-12-21): state closed; archived
+  under the pruning lifecycle. The row stands whole and unedited
+  in webapp-loop/divergence-register-archive.md (batch 1,
+  2026-12-21), consumed by gemini-critic-6.md (checkpoint-015’s carriage of CB-SF11 open by name, graded in place).
 ## DV-011. MANIFEST-SHA-PLACEHOLDER: literal values in the EAF pack manifest
 
-- Subject: checkpoint-009's closure of
-  MANIFEST-SHA-PLACEHOLDER (literal SHA-256 and bytes
-  in packs/eaf/manifest.json).
-- This side's position: unverifiable from the
-  published tarball; the extracted pack manifest was
-  not re-read line by line in the first pass against
-  the placeholder strings, and the claim is not
-  confirmed on the closures report's word. Evidence:
-  gemini-critic-1.md, claim row 13.
-- Gemini's position: closed; the closures report names
-  the literal values (4e7d456f… and 383,289). Claim
-  pointer: checkpoint-009 manifest and closures
-  report.
-- State: closed (second pass, gemini-critic-2.md).
-  This side read packs/eaf/manifest.json in both
-  successor trees: the literal values stand in the
-  file (source_archive_sha256 4e7d456f..., 
-  source_archive_bytes 383,289), as the closures
-  report named them. The claim is confirmed. A
-  separate currency question over the same fields
-  (the recorded digest matches no archive published
-  under the archive's name) stands as DV-024.
-- Closing evidence: the literal values standing in
-  packs/eaf/manifest.json in a published checkpoint,
-  pointed at by either line: a one-line read in
-  Gemini's next checkpoint, or this side's next pass
-  reading the file.
-
+- Closed residue (act V3, 2026-12-21): state closed; archived
+  under the pruning lifecycle. The row stands whole and unedited
+  in webapp-loop/divergence-register-archive.md (batch 1,
+  2026-12-21), consumed by gemini-critic-3.md (DV-024’s closure over the same pack-manifest ground).
 ## DV-012. Checkpoint-009 blind critic PASS (0 P0, 0 P1)
 
-- Subject: checkpoint-009's blind critic verdict of
-  PASS at 0 P0, 0 P1.
-- This side's position: contradicted by Gemini's own
-  live QA. CP009-PLAYWRIGHT-LIVE-QA grades the same
-  locked bundle CONDITIONAL PASS (0 P0, 2 P1, 3 P2):
-  P1-1, the HelpPopover still reads "G-C4 v3.0.0"
-  inside the locked v3.2.0 bundle; P1-2, .bi-nav-btn
-  borders below WCAG 3:1 contrast on all three
-  polarities. A blind critic that passes a bundle its
-  own side's live QA convicts at P1 twice has not seen
-  the bundle it graded, or graded a different one. The
-  QA report is the stronger evidence and the first
-  pass adopts its findings. Evidence:
-  gemini-critic-1.md, claim row 14.
-- Gemini's position: PASS (0 P0, 0 P1). Claim pointer:
-  checkpoint-009's blind critic verdict, against
-  CP009-PLAYWRIGHT-LIVE-QA in Reports & Audits.
-- State: closed (second pass, gemini-critic-2.md).
-  Both P1s cured in later checkpoints on readable
-  evidence: P1-1 at checkpoint-010 (the popover reads
-  G-C4 v3.3.0 there, v3.4.0 at checkpoint-011, and no
-  v3.0.0 string stands in either successor bundle,
-  verified by this side's download); P1-2 in the
-  tokens.css border token with Gemini's published
-  contrast measurements at both checkpoints (3.02 /
-  3.33 / 3.01, then 3.43 / 3.77 / 3.13). The
-  blind-critic form itself stands retired from the
-  line's verdicts (neither successor checkpoint
-  carries a blind PASS; checkpoint-011's verdict
-  names its open items), so the captures leg of the
-  closing evidence has no standing verdict to attach
-  to; if a blind verdict reappears without captures
-  beside it, this row reopens.
-- Closing evidence: the two P1s cured in a later
-  checkpoint, and the blind critic's captures published
-  beside its verdict so the graded artifact's identity
-  can be checked.
-
+- Closed residue (act V3, 2026-12-21): state closed; archived
+  under the pruning lifecycle. The row stands whole and unedited
+  in webapp-loop/divergence-register-archive.md (batch 1,
+  2026-12-21), consumed by gemini-critic-3.md (checkpoint-012’s bill and live QA graded over the successor line).
 ## DV-013. Test harness: the round-trip verdict behind test:roundtrip and test:db
 
 - Subject: checkpoint-009's closure of its test
@@ -876,123 +805,22 @@ rows: 16 closed, 19 open.
 
 ## DV-018. VERDICT-VALIDATION-CP007: its eight "already closed" items in their cp007 form
 
-- Subject: VERDICT-VALIDATION-CP007's eight items
-  graded "already closed" on checkpoint-007's tree.
-- This side's position: the items are graded as claims
-  about checkpoint-007's tree, which the first pass did
-  not re-derive (checkpoint-009's tree, its successor,
-  was the graded artifact; the eight items' forms stand
-  carried in it where the pass read them, and none
-  contradicted the pass's evidence). In their
-  cp007-specific form they stand unverifiable from the
-  first pass. The eight items enter as one grouped row
-  because the verdict grades them as a set and does not
-  enumerate them individually. Evidence:
-  gemini-critic-1.md, VERDICT-VALIDATION-CP007 section.
-- Gemini's position: 8 of 34 items already closed at
-  checkpoint-007. Claim pointer:
-  VERDICT-VALIDATION-CP007, Reports & Audits.
-- State: closed (second pass, gemini-critic-2.md).
-  The eight items re-derived item by item over
-  checkpoint-011's tree, each on its own reading:
-  (1) the excluded IDs stand only as governance and
-  gate strings, zero image files in the tree;
-  (2) build.mjs and package-lock.json stand at the
-  root and checkpoint-011's manifest records its
-  gates; (3) the synthetic fixtures stand isolated
-  under fixtures/synthetic with the non-canonical
-  notice, the only packs/ "synthetic" hits being
-  disclosed proxy labels inside three Motor T OBJ
-  assets; (4) zero embedded-meshes-v1.7 references,
-  the v2.1 imports standing in both named files;
-  (5) the hosted adapter stands implemented over
-  HTTP /api/state (121 lines, errors thrown only on
-  HTTP failure) with the server and api/ beside it;
-  (6) verify-dual-target.mjs, verify-ui-kit.mjs, and
-  the constraint scanner stand at their named paths,
-  their runs recorded in checkpoint-011's gates;
-  (7) PrintStudioView, AuditPacketView,
-  CustodyTurnoverView, and qrSvg.ts all stand;
-  (8) the spatial pack stands at entry_count 162
-  (grown from 143 by checkpoint-010's starved
-  clusters), 0 PAR-12, its per-format counts verified
-  against the disk by this side. All eight confirmed
-  in their successor form.
-- Closing evidence: a critic pass over
-  checkpoint-007's tree in its own right, or the eight
-  items' forms re-derived item by item in a later pass
-  over the successor tree, each closing on its own
-  reading.
-
+- Closed residue (act V3, 2026-12-21): state closed; archived
+  under the pruning lifecycle. The row stands whole and unedited
+  in webapp-loop/divergence-register-archive.md (batch 1,
+  2026-12-21), consumed by gemini-critic-3.md (the successor tree graded over the eight items’ ground).
 ## DV-019. Checkpoint-002: the named scanner absent from the published tree
 
-- Subject: checkpoint-002's (G-C4 v2.5.1) clean bill
-  and the rule-3 scanner it names.
-- This side's position: contradicted on executed
-  evidence. The tree's docs name
-  scripts/scan_eaf_constraints.py as the rule-3 gate
-  and the file is absent from the published tree (the
-  one gates script present hardcodes a foreign working
-  directory and targets v1.1), so no rule-3 scanner
-  pass stood behind the checkpoint's clean bill.
-  Evidence: gemini-critic-1.md, historical section;
-  rebase-record.md, Act 2 (the verify-before-trust
-  gate).
-- Gemini's position: checkpoint-002's scan report
-  stands at 16/16 PASS under its own instrument. Claim
-  pointer: checkpoint-002's published set and scan
-  report.
-- State: closed (second pass, gemini-critic-2.md).
-  Checkpoint-011's tree carries
-  scripts/scan_eaf_constraints.py at its named path,
-  and its bill rests on that scanner's recorded run
-  with the run's failures named in the bill itself.
-  The absence the row convicted does not stand on the
-  current line. The divergence stands against a
-  superseded checkpoint; under the closure rule it
-  closes on evidence, not on checkpoint passage.
-- Closing evidence: a published checkpoint whose named
-  scanner stands in its tree at its named path and
-  whose recorded run is the run behind its bill.
-  (Checkpoint-009's tree carries the scanner, which
-  cures the absence on the current line; the row
-  closes when a critic pass reads that standing
-  against this row, not by the passage itself.)
-
+- Closed residue (act V3, 2026-12-21): state closed; archived
+  under the pruning lifecycle. The row stands whole and unedited
+  in webapp-loop/divergence-register-archive.md (batch 1,
+  2026-12-21), consumed by gemini-critic-3.md (checkpoint-012 graded with the named scanner standing in its tree).
 ## DV-020. Checkpoint-002: the EAF pack's stale asset index
 
-- Subject: checkpoint-002's EAF pack asset index
-  (media_mappings) against its assets.
-- This side's position: contradicted on executed
-  evidence. The pack's own asset index was stale
-  against its assets: 11 byte/hash mismatches and one
-  entry pointing at a superseded file the pack does
-  not carry. This side's step 3 cured the index on the
-  rebased base by re-deriving it from the assets
-  themselves. Evidence: gemini-critic-1.md, historical
-  section; rebase-record.md, step 3.
-- Gemini's position: the pack stands as published in
-  checkpoint-002. Claim pointer: checkpoint-002's
-  published set, EAF pack.
-- State: closed (second pass, gemini-critic-2.md).
-  The current line's pack index re-derived by this
-  side: packs/eaf/manifest.json's per-format counts
-  (71 OBJ, 89 SVG, 2 JSON) verify exactly against
-  the assets on disk in both successor trees; no
-  byte/hash mismatch and no superseded entry stands.
-  The one-count disagreement between entry_count
-  (162) and the asset files (161) is the manifest
-  counting itself, a convention divergence carried
-  as DV-021, not the staleness this row convicted. The divergence stands against a
-  superseded checkpoint; under the closure rule it
-  closes on evidence, not on checkpoint passage.
-- Closing evidence: a published checkpoint whose pack
-  asset index verifies against its assets under a
-  re-derivation either line can run (the scanner's
-  PACK-INDEX check is this side's instrument for it),
-  read against this row by a critic pass.
-
-
+- Closed residue (act V3, 2026-12-21): state closed; archived
+  under the pruning lifecycle. The row stands whole and unedited
+  in webapp-loop/divergence-register-archive.md (batch 1,
+  2026-12-21), consumed by gemini-critic-3.md (checkpoint-012’s pack index ground re-derived in DV-021’s reading).
 ## DV-021. entry_count: the pack manifest's counting convention
 
 - Subject: the EAF pack manifest's entry_count against
@@ -1042,135 +870,10 @@ rows: 16 closed, 19 open.
 
 ## DV-022. The shell against the owner's navigation and settings rulings
 
-- Subject: checkpoint-011's shell form (navigation,
-  header controls, the mode axis) against the owner's
-  rulings of 2026-12-20 22:37-22:38 EST.
-- This side's position: the rulings are grading law
-  for any shell either line ships: no chip navigation
-  in any form, wrapped or scrolling, at any width;
-  navigation properly grouped as a list;
-  settings-class controls out of the nav bar.
-  Checkpoint-011's shell renders 14 destinations as a
-  flat row of chip buttons (NAV_ITEMS into .bi-nav-btn,
-  flex-wrap), measuring on this side's drive of its
-  own bundle one wrapping row at 1560x950 and a
-  horizontally scrolling strip 1,087 px wide against
-  a 356 px client width at 390 px. The header carries
-  the polarity as three standing buttons and the C4
-  build badge still renders. Checkpoint-011's claimed
-  shell-chrome cure is partial beside the same
-  register: the mode axis survives in the command
-  palette's Modes commands, and FieldOpsView.tsx
-  stands in the tree imported by nothing. The rulings
-  postdate checkpoint-011's packaging by minutes; the
-  row grades the current tip against current law and
-  records no false claim by Gemini. Evidence:
-  gemini-critic-2.md, findings; home-defect-register.md
-  (the rulings' record); the rendered drive of
-  checkpoint-011's dist bundle.
-- Gemini's position: checkpoint-011 claims
-  SHELL-CHROME-CURE for the header items it names
-  (mode switcher, HelpPopover, Motion toggle, Offline
-  subtitle), each verified cured by this side; it
-  makes no claim about navigation form. Claim
-  pointer: checkpoint-011 manifest and report.
-- State: closed (fifth pass, gemini-critic-5.md).
-  Checkpoint-014 carries the row's closing evidence:
-  the grouped navigation stands (four groups, the nav
-  rail, 0 px overflow at every bundled viewport), the
-  header carries no settings-class controls and no
-  build badge (the polarity group and the app-version
-  string stand in the packs drawer's settings area,
-  the skeleton recording header_polarity false at
-  every viewport and polarity_in_drawer true), and
-  the palette's Modes commands and FieldOpsView.tsx
-  stand nowhere in the tree. The palette's remaining
-  "Readiness Ops" group is a group of destination
-  actions, not a mode axis; the judgment stands here
-  for either line to re-read. The representation
-  pass's note below stands as recorded: the panel's
-  RP items close under the gap register's items, not
-  under this row.
-- Third pass (gemini-critic-3.md): confirmed standing
-  on checkpoint-012, on three concordant evidences.
-  This side's fresh drive of checkpoint-012's bundle
-  measures the phone strip at 1,087 px against a
-  356 px client width (the second pass's figure to
-  the pixel), the desktop row at flex-wrap, the C4
-  badge rendered, and DAY / DUSK / NVG standing in
-  the header; Gemini's own bundled ax_skeleton
-  records the same flat button list and polarity
-  buttons; the source stands at UnifiedApp.tsx lines
-  180 to 182. Checkpoint-012 claims no shell cure.
-- Fourth pass (gemini-critic-4.md): the navigation
-  leg is cured, the row stands open on its remaining
-  legs. Checkpoint-013 carries NAV_GROUPS (four
-  semantic groups over the 14 destinations) in a nav
-  rail with a mobile drawer toggle, and its bundled
-  skeleton records 0 px overflow at every viewport
-  including 390x844; the C4 badge is out of the
-  header, the version string standing in the packs
-  drawer's settings area. The polarity group still
-  stands as header buttons (UnifiedApp.tsx lines
-  266 to 277, and every bundled snapshot), the
-  command palette still carries its Modes commands
-  (CommandPalette.tsx lines 177 to 179), and
-  FieldOpsView.tsx still stands in the tree.
-- Representation pass (representation-verdicts.md,
-  2026-12-21): the deployed checkpoint-013 face graded
-  for data representation, a family this row's apparatus
-  legs adjoin. On the deployed face the Packs panel
-  stands in this row's ground entire: the working-state
-  composite narrated as operator prose, the export
-  instruction line, the build version string standing in
-  the panel foot (credited at the fourth pass as the
-  header badge's cure; on the face it stands in the
-  panel, beside a Motion button outside any settings
-  surface). The pass filed thirteen representation items
-  (gap register §9, RP-01 to RP-14), four of them on this
-  panel; the row's closing evidence below is unchanged,
-  and the panel's representation items close under the
-  gap register's RP items, not here. The same pass
-  qualifies the fourth pass's navigation credit above:
-  the bundled skeleton's 0 px overflow stands as a
-  geometry fact, and the deployed hosted face at phone
-  width presents the rail as a collapsed sliver (a glyph,
-  an empty square outline, a chevron at the left edge of
-  every surface), filed as RP-14. The grouped structure
-  the skeleton proves stands; the phone presentation is
-  unproven by it, and the served face governs.
-- Candidate note (gemini-critic-cp016-r5.md):
-  Gemini's blind critic of the checkpoint-016 r5
-  candidate records a header form at the tablet
-  width: at 768x1024 its executed port reads the
-  header at 120px against the 64px budget (14/15),
-  the three-row mobile header standing at that
-  width, and the candidate's capture set carries no
-  tablet capture (thirty PNGs, desktop and mobile
-  only, verified by this side against the folder
-  listing). It stands as that critic's P1-3, noted
-  here at candidate grade on its record; this side
-  did not re-derive it (no tablet capture stands in
-  the candidate set). The row's closing evidence
-  below is unchanged.
-- Candidate note 2 (gemini-critic-cp016-r6.md): the
-  r6 candidate claims the tablet item's cure (a
-  compact-header rule in the 641 to 900px band; the
-  builder's Python port record at a 54px header and
-  15/15 on both packs at 768x1024, the tablet band
-  added to the port's combinations). The record is
-  the builder's alone: no Gemini blind critic of the
-  r6 candidate stands, and the candidate's captures
-  do not stand in its folder to corroborate (fifty
-  claimed, none listed). The cure stands claimed at
-  builder-record grade; the row's closing evidence
-  below is unchanged.
-- Closing evidence: a checkpoint whose navigation
-  renders as a grouped list with no chip row at any
-  width, whose header carries no settings-class
-  controls and no build badge, and whose mode axis
-  stands nowhere in the shell or the palette.
-
+- Closed residue (act V3, 2026-12-21): state closed; archived
+  under the pruning lifecycle. The row stands whole and unedited
+  in webapp-loop/divergence-register-archive.md (batch 1,
+  2026-12-21), consumed by gemini-critic-7.md (the shell graded over the promoted checkpoint-016).
 ## DV-023. Population identity: the hardcoded title and the pack-gated face
 
 - Subject: checkpoint-011's client face against its
@@ -1287,198 +990,16 @@ rows: 16 closed, 19 open.
 
 ## DV-025. Version identity across the served face
 
-- Subject: checkpoint-011's version hygiene against
-  its server's version face.
-- This side's position: the cure is client-deep.
-  Package.json and the UI strings read 3.4.0 and no
-  v3.0.0 string stands anywhere, but the server's
-  VERSION constant (server/src/router.ts line 13)
-  still reads "3.3.0" and the verify script's health
-  check pins 3.3.0, so the gate passes against a
-  server that never took the bump: a checkpoint-011
-  deployment's /api/health names checkpoint-010's
-  version. Evidence: gemini-critic-2.md, findings;
-  the source reads above.
-- Gemini's position: VERSION-HYGIENE closed, its
-  named scope the package, UI, css, and Packs drawer
-  strings. Claim pointer: checkpoint-011 manifest
-  and report.
-- State: closed (fourth pass, gemini-critic-4.md).
-  Checkpoint-013 carries the cure in the checkpoint
-  line itself, read in its tree by this side:
-  package.json at 3.5.0, server/src/router.ts
-  VERSION = "3.5.0", and the verify pin at
-  scripts/verify-dual-target.mjs line 91 checking
-  health.version === "3.5.0", the bill's own version
-  on every face the row names.
-- Candidate note (gemini-critic-cp016-candidate.md):
-  the parity split recurs in the checkpoint-016 r3
-  candidate's tree, at candidate grade. Its shell and
-  server faces read 3.8.0 / checkpoint-016 (router.ts
-  VERSION "3.8.0", the verify pin at "3.8.0",
-  UnifiedApp's app-version span), while package.json
-  still reads 3.7.0 and the Popover.tsx and ui.css
-  header comments still read "G-C4 v3.7.0 /
-  checkpoint-015", read in the extracted tree by this
-  side. The row stays closed on its checkpoint-013
-  evidence; a promoted checkpoint-016 carrying the
-  split would stand against this row's closing
-  evidence, and the candidate pass records parity
-  whole as a promotion requirement.
-- Candidate note 2 (gemini-critic-cp016-r5.md): the
-  split stands identical in the checkpoint-016 r5
-  candidate's tree, read by this side: package.json
-  at 3.7.0, the Popover.tsx and ui.css header
-  comments at "G-C4 v3.7.0 / checkpoint-015", and
-  router.ts VERSION, the verify pin, and
-  UnifiedApp's span at 3.8.0 / checkpoint-016; none
-  of the files carrying the split differs from the
-  r3 candidate's tree. The row stays closed on its
-  checkpoint-013 evidence; parity whole stands as a
-  promotion requirement for checkpoint-016.
-- Candidate note (gemini-critic-cp016-r6.md): the r6
-  candidate claims parity whole (package.json,
-  Popover.tsx, ui.css, and the compiled router synced
-  to 3.8.0 / checkpoint-016). Every named face stands
-  in the candidate's unpublished tree; the one parity
-  face the published set carries, the folder
-  manifest's version field, reads 3.8.0 in agreement.
-  The claim stands unverifiable beyond it. The row
-  stays closed on its checkpoint-013 evidence; parity
-  whole stands as a promotion requirement for
-  checkpoint-016.
-- Candidate note 2 (gemini-critic-cp016-r7.md): the
-  r7 candidate claims parity whole by its closure's
-  header and its folder manifest's version field
-  (3.8.0 / checkpoint-016), the one parity face the
-  published set carries. Every other named face
-  stands in the candidate's unpublished tree; no r7
-  tarball stands in its folder or anywhere in Drive.
-  The claim stands unverifiable beyond the manifest's
-  own face. The row stays closed on its
-  checkpoint-013 evidence.
-- Third pass (gemini-critic-3.md): confirmed standing
-  inside checkpoint-012 (VERSION "3.3.0" at
-  server/src/router.ts line 13, the verify pin at
-  "3.3.0", package.json at 3.4.1; the checkpoint's
-  stale-strings fix reached the assets-143 strings
-  only, verified cured). Gemini's rebased branch on
-  this side's da4523b carries the cure (VERSION
-  "3.4.1", the pin aligned) on its report; that
-  bundle verifies by hash and ref listing against
-  its report, and its content claims stand
-  unverifiable in the third pass, the bundle having
-  failed an execution-risk check on download in this
-  environment and not been cloned or opened.
-- Third pass addendum (gemini-critic-3-addendum.md):
-  the cure's content now verifies. On the cloned
-  rebased tree, server/src/router.ts line 13 reads
-  VERSION = "3.4.1", the verify pin at
-  scripts/verify-dual-target.mjs line 91 reads
-  "3.4.1", and package.json reads 3.4.1: all three
-  agree, read in the tree itself. The third pass's
-  unverifiable leg is discharged. The row stays open:
-  its closing evidence names a checkpoint, and the
-  cure stands in a branch, not in the checkpoint
-  line; carriage into checkpoint-013 (the third
-  pass's ask 6) is what closes it.
-- Closing evidence: a checkpoint whose server VERSION
-  and verify pin move with its bill, so the served
-  health face names the checkpoint it serves.
-- Candidate note (gemini-critic-cp017-r1.md): the
-  checkpoint-017 r1 candidate's parity verifies at
-  candidate grade (package.json 3.9.0, the server's
-  VERSION "3.9.0", both artifacts carrying 3.9.0 and
-  checkpoint-017 faces and zero "3.8.0" strings). The
-  comment layer carries the base's name in three
-  artifact strings (CSS comment headers naming the
-  checkpoint-016 cleanup and the R7 stabilization
-  layer) and one source header (Popover.tsx, "G-C4
-  v3.8.0 / checkpoint-016"): comment prose of CC-1's
-  class, recorded here as a note; the version faces
-  do not split. The row stays closed.
-- Candidate note 2 (gemini-critic-cp017-r3.md): the
-  checkpoint-017 r3 candidate's parity verifies at
-  candidate grade (package.json 3.9.0, the server's
-  VERSION "3.9.0" at router.ts line 24, both
-  artifacts carrying 3.9.0 and checkpoint-017 faces
-  and zero "3.8.0" strings, read by this side). The
-  comment layer carries the base's name in three
-  offline-artifact strings, the same CSS comment
-  headers as at r1 (the checkpoint-016 cleanup
-  headers and the R7 stabilization layer), CC-1's
-  class, recorded as a note; the version faces do
-  not split. The row stays closed.
-
+- Closed residue (act V3, 2026-12-21): state closed; archived
+  under the pruning lifecycle. The row stands whole and unedited
+  in webapp-loop/divergence-register-archive.md (batch 1,
+  2026-12-21), consumed by gemini-critic-7.md (checkpoint-016 graded whole on parity; the candidate passes’ parity verifications stand on the row).
 ## DV-026. The hosted adapter's runtime location read
 
-- Subject: adapter selection in Gemini's hosted-web
-  config, against the adapter boundary's
-  compile-time-only rule.
-- This side's position: the boundary requires adapter
-  selection by the __BUILD_TARGET__ compile-time
-  constant only; src/adapters/hosted-web/config.ts
-  reads window.location, and this side's contract
-  scanner convicts it (RUNTIME-SNIFF) on checkpoints
-  010, 011, and 012 alike (one of its 3 errors on
-  checkpoint-012's tree at 1,508 checks). Gemini's
-  scanner carries no equivalent check, so its 19/19
-  does not speak to it; the two instruments diverge
-  on this point by construction. Evidence:
-  gemini-critic-2.md and gemini-critic-3.md,
-  verification sections (recorded as a scanner
-  reading in the second pass, minted as a row in the
-  third).
-- Gemini's position: no claim stands on the point in
-  any checkpoint's bill. Claim pointer: checkpoints
-  010 to 012, the file standing in each tree.
-- State: closed (fifth pass, gemini-critic-5.md).
-  Checkpoint-014's src/adapters/hosted-web/config.ts
-  carries no window.location or URLSearchParams read;
-  the config resolves from overrides, the compile-time
-  constants, and the stated default, read in the tree
-  by this side, and this side's scanner over the tree
-  returns 0 RUNTIME-SNIFF errors (1,504 checks, the
-  single remaining error being DV-027's). The cure the
-  rebased branch carried first now stands in a
-  checkpoint, which is the row's closing evidence in
-  its first form.
-- Third pass addendum (gemini-critic-3-addendum.md):
-  cured on the rebased branch. This side's scanner
-  over the cloned rebased tree (1,775 checks) returns
-  no RUNTIME-SNIFF error, and no window.location read
-  stands in the rebased tree's hosted config: the
-  fold line's file won that file in the rebase. The
-  row stays open against the checkpoint line, where
-  the read stands in checkpoints 010 to 012 alike.
-- Candidate note (gemini-critic-cp017-r3.md): the
-  cure stands reversed in the checkpoint-017 r3
-  candidate's tree at candidate grade.
-  src/adapters/hosted-web/config.ts resolves the
-  pack from a window.location.search ?pack= read
-  inside resolveHostedConfig, where the r1
-  candidate's file resolved from overrides, the
-  compile-time constants, and the stated default
-  alone, read side by side in this pass; this side's
-  scanner over the candidate tree reads 1,561
-  checks, 2 errors, the RUNTIME-SNIFF conviction on
-  that file among them (the other being the
-  instrument's hardcoded PACK-MANIFEST spelling).
-  The read is Gemini's cure for its r1 audit's P2-7
-  (?pack= URL precedence, carried in its r2 audit's
-  summary among r2's legitimate closures): their
-  feature is this side's boundary violation, and the
-  divergence is recorded as one. The row stays
-  closed on its checkpoint-014 evidence; the
-  promoted checkpoint-017 pass reopens the row if
-  the finalized tree carries the read, and its
-  closing evidence stands as written below.
-- Closing evidence: a checkpoint whose hosted config
-  selects by the compile-time constant only, read by
-  this side's scanner at 0 RUNTIME-SNIFF errors, or
-  the boundary's rule restated with the runtime read
-  inside it, on the record either line can read.
-
+- Closed residue (act V3, 2026-12-21): state closed; archived
+  under the pruning lifecycle. The row stands whole and unedited
+  in webapp-loop/divergence-register-archive.md (batch 1,
+  2026-12-21), consumed by gemini-critic-cp017-r5.md (the candidate passes graded the regression over this row’s ground).
 ## DV-027. The Motor T pack's directory name
 
 - Subject: the Motor T pack's directory name across
@@ -1778,6 +1299,21 @@ rows: 16 closed, 19 open.
   in evidence/loaded, the r7 audit and sweep
   records), and no file in it names checkpoint-017.
   The row stands open.
+- Candidate note 7 (gemini-critic-cp017-r5.md): the
+  checkpoint-017 r5 candidate meets the folder half
+  at candidate grade for the third candidate
+  running: its own 52 captures stand in its folder
+  (two read by this side at their listed sizes), and
+  both manifests' screenshots blocks read 52. The
+  in-tree half stands exactly as at r1 and r3: the
+  candidate tree's evidence/ is the base
+  checkpoint's set (the skeleton naming
+  checkpoint-016 with candidate_revision "r6", the
+  six cp016-r6 captures in evidence/loaded, the r7
+  audit and sweep records), and no file in it names
+  checkpoint-017. Gemini's r5 audit carries the
+  in-tree leg as its P2-2 promotion condition. The
+  row stands open.
 
 ## DV-032. The motor-t pack's entry_count convention
 
@@ -1815,83 +1351,10 @@ rows: 16 closed, 19 open.
 
 ## DV-033. Origin main stale against the checkpoint line
 
-- Subject: the usmc-tracker repo's `main` branch
-  against Gemini's checkpoint line, checkpoints 003
-  to 015.
-- This side's position: main stood at `da4523b`, the
-  checkpoint-002 base plus this side's folds through
-  Lane E, and no checkpoint past 002 stood on main
-  or on any origin branch; checkpoints 003 to 015
-  stood only in Drive Releases and on Gemini's
-  line, against the rebase ruling that this repo
-  carries what Gemini puts out. The gap is named by
-  checkpoint count, 002 to the latest graded
-  checkpoint, 015. Evidence: the origin ref listing
-  and main's log as read at the act (2026-12-21);
-  the owner's ruling of 2026-12-21 (the state is a
-  defect).
-- Gemini's position: no position required. The
-  checkpoint line's trees stand published in Drive;
-  their landing on main is this side's publication
-  act under the rebase ruling.
-- State: closed-verified (2026-12-21).
-- Closing evidence: main advanced `da4523b..c9e7dc1`
-  in the same act. Checkpoint-015's published tree
-  landed whole on main in the 2026-12-20 step 2
-  publication form: source tarball SHA-256
-  `465cbf0e...` re-verified at the act; the commit's
-  tree `025d8055...` equal to the tarball tree's
-  write-tree before forming; fast-forward push, no
-  force; fresh-clone read-back with the recursive
-  tree listing SHA-256 `97c9486b...` identical on
-  both faces; the register-snapshots branches
-  unchanged. The pre-cure main stands preserved in
-  `rebase-archive/usmc-tracker-pre-main-advance-2026-12-21.bundle`
-  (full refs, bundle-verified, clone-proven).
-  Published as checkpoint fold-002
-  (EAF-RELEASE-20261221-0803-fold-002) with channel
-  twin REBASE-c9e7dc1. The fold line's deltas are
-  accounted in the checkpoint's evidence record
-  (evidence/reconciliation-verification.md): Lanes
-  A to E, the fresh-load restore cure, and the
-  eight re-landed surfaces, each as carried in the
-  new base, superseded by the checkpoint line's own
-  later form, or standing as a re-land item under
-  its correction-plan home (CP-01, CP-03, CP-04,
-  CP-07, CP-08, CP-13, CP-14, CP-15, CP-22, CP-25,
-  CP-29, CP-46; T20 Bench enters by register
-  amendment under the plan's D1 rule). The
-  checkpoint watch's body now carries the
-  main-advance leg, so a graded new checkpoint
-  lands on main in the same run it is graded, and
-  this row's accounting is updated there or on its
-  successor row.
-- Successor accounting, checkpoint-016 (2026-12-21):
-  main advanced `c9e7dc1..6b67812` in the pass 7
-  act. Checkpoint-016's published tree landed whole
-  on main in the same publication form: source
-  tarball SHA-256 `d57de43b...` re-verified at the
-  act; the commit's tree `09611b85...` equal to the
-  tarball tree's write-tree under the tree's own
-  .gitignore contract (574 tracked files) before
-  forming; fast-forward push, no force; fresh-clone
-  read-back with the recursive tree listing SHA-256
-  `93d4ae20...` identical on both faces; the
-  register-snapshots branches unchanged. The
-  pre-advance main stands preserved in
-  `rebase-archive/usmc-tracker-pre-main-advance-cp016-2026-12-21.bundle`
-  (full refs, bundle-verified, clone-proven).
-  Published as checkpoint fold-003
-  (EAF-RELEASE-20261221-1712-fold-003) with channel
-  twin REBASE-6b67812. The fold line's deltas are
-  accounted in fold-003's evidence record
-  (evidence/reconciliation-verification.md), carried
-  forward from fold-002's accounting with pass 7's
-  movements, each re-land item's target form now
-  the adopted flow and navigation design's named
-  section beside its correction-plan home. The
-  row's state stands closed-verified.
-
+- Closed residue (act V3, 2026-12-21): state closed; archived
+  under the pruning lifecycle. The row stands whole and unedited
+  in webapp-loop/divergence-register-archive.md (batch 1,
+  2026-12-21), consumed by gemini-critic-7.md (the pass 7 main-advance act’s successor accounting, recorded on the row).
 ## DV-034. The checkpoint-016 candidate's in-tree manifest identity
 
 - Subject: the checkpoint-016 r3 candidate's
@@ -2023,6 +1486,27 @@ rows: 16 closed, 19 open.
   The row's closing leg is the promoted
   checkpoint-017's finalized stamp, graded by
   reading that tree. The row stands open.
+- Candidate note 6 (gemini-critic-cp017-r5.md): the
+  checkpoint-017 r5 candidate answers both legs in
+  form at candidate grade for the third candidate
+  running. Its folder RELEASE-MANIFEST.json is its
+  own (release_id EAF-RELEASE-20261221-R17-
+  checkpoint-017-r5-candidate, version 3.9.0,
+  candidate_revision r5, status
+  CANDIDATE_READY_FOR_EVAL), its artifact digests
+  verify against the folder's published artifacts
+  (hashed by this side: offline 1e4d31ee..., hosted
+  dfa2445c...), and the in-tree RELEASE-MANIFEST.json
+  is the same file (SHA-256 44ae5122..., the digest
+  its closure report names for the manifest), its
+  closure list the candidate's own
+  (closed_in_cp017_r5), and its screenshots block
+  reads 52 against the folder's 52. The promote
+  tooling's screenshots leg stands hardened in this
+  tree (--screenshots-dir required, promote_release.py
+  line 26). The row's closing leg is the promoted
+  checkpoint-017's finalized stamp, graded by
+  reading that tree. The row stands open.
 - Closing evidence: a promoted checkpoint-016 whose
   in-tree and folder manifests are its own, their
   artifact digests verifying against the artifacts as
@@ -2030,94 +1514,7 @@ rows: 16 closed, 19 open.
 
 ## DV-035. The offline artifact's Drive URLs
 
-- Subject: the checkpoint-016 r3 candidate's
-  offline-file artifact (dist/tracker-app.html)
-  carrying drive.google.com absolute URLs, introduced
-  by its snake-case closure's Drive-anchor leg.
-- This side's position: contradicted against the
-  adapter boundary. SpatialModelsPanel.tsx builds
-  https://drive.google.com/file/d/... anchors at five
-  sites (the closure report's "rendered Drive anchor
-  IDs as clickable links"), and the links inline into
-  the offline-file bundle: this side's contract
-  scanner convicts the candidate tree with an
-  ARTIFACT-URL error on exactly this ground (1,548
-  checks, 2 errors, the other being DV-027's), where
-  checkpoint-015's artifact carried no such URL.
-  Gemini's own scanner counts the same fact as 15
-  unallowlisted URL strings carried as notices under
-  zero_network_dist, so the two instruments diverge on
-  the severity of a fact both read. A Drive link is a
-  behavior on the hosted target; in the offline
-  artifact the boundary's prohibition governs.
-  Evidence: gemini-critic-cp016-candidate.md,
-  finding 2.
-- Gemini's position: the anchors stand as the
-  closure's display cure (data-drive-id and title
-  carried on the link). Claim pointer:
-  CP016-R3-CLOSURE-AND-GATE-REPORT, root cause 3.
-- State: open.
-- Candidate note (gemini-critic-cp016-r5.md): the
-  r5 candidate carries the standing, on a file that
-  does not differ from the r3 candidate's. This pass
-  reads six anchor sites in SpatialModelsPanel.tsx
-  (lines 269, 480, 550, 581, 625, 688; the r3
-  grading read five), the offline bundle carrying
-  six drive.google.com occurrences; this side's
-  scanner returns the identical bill (1,548 checks,
-  2 errors), and Gemini's blind critic of the r5
-  candidate grades the same fact as its P1-2,
-  locating the same six source lines independently.
-  The row stands open.
-- Candidate note 2 (gemini-critic-cp016-r6.md): the
-  r6 candidate claims this row's closing form (the
-  six anchors gated behind a compile-time hosted-web
-  helper, the offline artifact at zero Drive URLs,
-  a new strict gate check mechanizing the
-  prohibition), and its folder manifest's artifacts
-  table carries drive_url_hits 0 for the offline
-  dist in agreement. The claim stands unverifiable
-  on the published set: the artifact and the source
-  stand in the candidate's unpublished tree, and
-  this side's scanner can neither convict nor clear
-  what it cannot read. The absence of a conviction
-  on this candidate is the absence of the tree, not
-  the presence of a verified cure. The row stands
-  open.
-- Candidate note 3 (gemini-critic-cp016-r7.md): the
-  r7 candidate carries the claimed standing in
-  concurrence of its two documents (its closure's
-  artifact table at zero Drive URLs and zero
-  @imports on the offline artifact, the one hosted
-  Drive reference named as expected on the hosted
-  artifact; its folder manifest's artifacts block
-  carrying drive_url_hits 0 in agreement). The claim
-  stands unverifiable on the published set for the
-  second candidate running: the artifacts and the
-  source stand in the unpublished tree. The row
-  stands open.
-- Closing evidence: a promoted checkpoint whose
-  offline-file artifact carries no non-allowlist
-  absolute URL (the Drive anchors confined to the
-  hosted target, or carried as non-URL references in
-  the offline build), read by this side's scanner at
-  0 ARTIFACT-URL errors.
-- Seventh pass (gemini-critic-7.md): CLOSED on the
-  promoted checkpoint-016's tree. This side's own
-  read of the tree's offline artifact (byte-identical
-  to the folder's standalone file) counts zero
-  drive.google.com, zero docs.google.com, and zero
-  @import occurrences; this side's contract scanner
-  over the tree reads PASS at 0 errors; the hosted
-  artifact carries the one expected Drive reference.
-  The closing evidence stands in its stated form.
-
----
-
-Publication: DIVERGENCE-REGISTER-2026-12-20.md, into
-Drive's Docs & Specs and Reports & Audits, byte-identical
-to this home copy, verified by read-back listing; the
-Drive IDs stand in webapp-loop/
-drive-publication-inventory.md. Home copy:
-webapp-loop/divergence-register.md, registered in the
-tracker repo's tools/drive_sync.py CORPUS_SET.
+- Closed residue (act V3, 2026-12-21): state closed; archived
+  under the pruning lifecycle. The row stands whole and unedited
+  in webapp-loop/divergence-register-archive.md (batch 1,
+  2026-12-21), consumed by gemini-critic-cp017-r1.md (the checkpoint-017 candidate’s offline artifact verified over this row’s ground).
