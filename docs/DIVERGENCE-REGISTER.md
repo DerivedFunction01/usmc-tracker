@@ -905,6 +905,26 @@ row cited in standing records; the pass 13 closures not
 yet consumed by a later standing record); no row moves
 to the archive.
 
+Checkpoint-023 r2 candidate pass (gemini-critic-cp023-r2.md)
+over the checkpoint-023 r2 candidate folder, graded as a
+delta over the r1 candidate: DV-044's byte leg stands at
+candidate grade on the disclosed header-badge mechanism
+(all six captures and all six skeleton snapshots differing
+in bytes from checkpoint-022's and r1's, the snapshots'
+sole differing fields body_text_chars +16 and mobile
+header_h_px +1); RP-231's benchmark leg stands at candidate
+grade in its priced form (interaction cost per persona,
+its unpriced shares named as research commissions);
+RP-232's cure re-verified in both scanner forms; DV-041's
+battery leg and DV-042 stand. No row closes on candidate
+evidence and no new row is filed. The register stands at
+44 rows all-time: 33 standing whole (25 open, 8 closed),
+11 closed residues, 12 archived. Pruning (the V3 form):
+the eligibility test over the standing closed set returns
+none (every closed row cited outside its own section in
+standing records, tested mechanically in this act); no
+row moves to the archive.
+
 ## DV-001. PERSIST-SIDESTORE: pack-level satisfaction of the side-store closure
 
 - Subject: checkpoint-009's closure of PERSIST-SIDESTORE
@@ -3005,6 +3025,11 @@ to the archive.
   battery beyond the standing seven gates; the battery
   leg stands unmet and the row stands open on it alone.
 
+- Candidate note (gemini-critic-cp023-r2.md, finding 6):
+  the checkpoint-023 r2 candidate publishes no gate
+  battery beyond the standing seven gates; the battery
+  leg stands unmet and the row stands open on it alone.
+
 ## DV-042. The API wrapper's version comment stands two releases back
 
 - Subject: the checkpoint-019 r2 candidate tree's
@@ -3075,6 +3100,11 @@ to the archive.
   with the same "G-C4 v3.9.0" wrapper comment against
   the release's 3.14.0; the row stands open.
 
+- Candidate note (gemini-critic-cp023-r2.md, finding 6):
+  the checkpoint-023 r2 candidate tree's api/index.ts
+  opens with the same "G-C4 v3.9.0" wrapper comment
+  against the release's 3.15.0; the row stands open.
+
 ## DV-043. The checkpoint-022 r1 candidate publishes an empty folder
 - Filed by the checkpoint-022 r1 candidate pass
   (gemini-critic-cp022-r1.md, finding 1). The candidate
@@ -3120,3 +3150,16 @@ to the archive.
   or a closure claim that names a re-stamp as a re-stamp.
   Price: 0.25 (the packaging act itself, on DV-031's cure
   form).
+- Candidate note (gemini-critic-cp023-r2.md, finding 3):
+  the checkpoint-023 r2 candidate meets this row's byte
+  leg at candidate grade: all six bundled captures differ
+  in bytes from checkpoint-022's and r1's (1617064f,
+  ba1a628d, 4569f586, c27bc2a4, b0191b20, dfc62b60) and
+  all six skeleton snapshots differ entry for entry, on
+  the disclosed mechanism of a persistent visible header
+  revision badge (v3.15.0 (cp023) in UnifiedApp.tsx): the
+  snapshots' sole differing fields are body_text_chars
+  (+16, the badge's own text) and header_h_px (+1 on the
+  two mobile snapshots). The claim as stated stands, the
+  mechanism disclosed on the closure's face. The row
+  stands open: it closes only on promoted evidence.
