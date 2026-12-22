@@ -767,6 +767,39 @@ this pass and is not yet consumed, so it is not
 eligible; DV-031 and DV-034 leave the closed set;
 no row moves to the archive.
 
+Eleventh pass (gemini-critic-11.md) over the promoted
+checkpoint-020 (G-C4 v3.12.0, FINALIZED_IMMUTABLE),
+graded as the promotion of the r2 candidate (the
+promoted tree differing from the r2 candidate's in
+exactly the manifest stamp and the skeleton header,
+verified by hash and recursive diff) over
+checkpoint-019's standing, with the r1 and r2
+candidates graded in their own passes in the same
+act: 1 row closes on promoted evidence (DV-034, the
+in-tree manifest the finalized checkpoint's own,
+stamped inside the tarball at promotion, the form
+that reopened the row at passes 7 and 10 cured at
+its root). DV-031 stands open (the skeleton header
+stamped for this checkpoint; its snapshots differing
+from checkpoint-019's only in the mobile header
+height, and two of six bundled loaded home captures
+checkpoint-019's files byte for byte). DV-041 stands
+open (its tree legs met in the promoted tree; its
+battery leg unmet), DV-042 stands open, five
+representation rows are filed in the gap register
+(RP-128 to RP-132, from Gemini's final panel's four
+new P2s and its carried note), and the seven asks
+(DV-013, DV-014, DV-017, DV-023, DV-028, DV-032,
+CB-SF11) are graded in place and stand open, carried
+by name in the checkpoint's folder manifest. The
+register stands at 42 rows all-time: 31 standing
+whole (25 open, 6 closed), 11 closed residues, 12
+archived. Pruning (the V3 form): DV-034 closes in
+this pass and is not yet consumed by a later
+standing record, so it is not eligible; the test
+over the standing closed set returns none besides;
+no row moves to the archive.
+
 ## DV-001. PERSIST-SIDESTORE: pack-level satisfaction of the side-store closure
 
 - Subject: checkpoint-009's closure of PERSIST-SIDESTORE
@@ -2075,6 +2108,16 @@ no row moves to the archive.
   a checkpoint whose bundled skeleton is
   regenerated in substance from its own build, its
   home captures its own.
+- Promoted note (gemini-critic-11.md): the
+  promoted checkpoint-020's skeleton header is
+  stamped for this checkpoint (checkpoint-020 /
+  final / 3.12.0, generated at promotion), but its
+  snapshots differ from checkpoint-019's only in
+  the mobile snapshots' header_height_px, and the
+  evidence set's two desktop loaded home captures
+  are checkpoint-019's files byte for byte. The
+  row stands open on its snapshot and
+  desktop-capture legs.
 
 ## DV-032. The motor-t pack's entry_count convention
 
@@ -2174,9 +2217,18 @@ no row moves to the archive.
   manifest claim stands for the candidate. Claim
   pointer: CP016-R3-CLOSURE-AND-GATE-REPORT,
   checkpoint-016 r3 candidate folder.
-- State: open (reopened by the tenth pass,
-  gemini-critic-10.md, on the in-tree leg alone;
-  see the reopening note at the row's end).
+- State: closed (closed by the eleventh pass,
+  gemini-critic-11.md, finding 3: the promoted
+  checkpoint-020's in-tree RELEASE-MANIFEST.json
+  is the finalized checkpoint's own, stamped
+  inside the tarball at promotion by
+  scripts/promote_release.py --package-tarball,
+  its artifacts table verifying against the
+  published artifacts hashed by this side; one
+  form note stands on the closed row, the
+  manifest's parent_candidate block naming the
+  r1 candidate where promoted_from_candidate_
+  revision correctly reads r2-candidate).
 - Candidate note (gemini-critic-cp016-r5.md): the
   r5 candidate carries the standing unchanged. No
   folder-level manifest stands in its Drive folder,
@@ -2761,6 +2813,15 @@ no row moves to the archive.
   with no server-compile leg and no zero-byte
   source leg standing in its report. The row
   stands open on the battery leg alone.
+- Promoted note (gemini-critic-11.md): the tree
+  legs stand met in the promoted checkpoint-020
+  (router.ts whole at 22,791 bytes, VERSION
+  3.12.0, SHA-256 6d772178...; the dist
+  regenerated at the manifest's digests); the
+  battery leg stands unmet (the unified gate
+  report still carries the same seven gates, no
+  server-compile or zero-byte leg). The row
+  stands open on the battery leg alone.
 
 ## DV-042. The API wrapper's version comment stands two releases back
 
@@ -2816,3 +2877,8 @@ no row moves to the archive.
   (api/index.ts, "G-C4 v3.9.0", against the
   release's 3.11.0; its compiled dist surfacing the
   same). The row stands open.
+- Promoted note (gemini-critic-11.md): the
+  comment stands in the promoted checkpoint-020
+  (api/index.ts, G-C4 v3.9.0, against 3.12.0).
+  The row stands open.
+
