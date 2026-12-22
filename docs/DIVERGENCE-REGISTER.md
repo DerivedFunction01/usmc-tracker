@@ -856,6 +856,35 @@ closed row cited in standing records; the pass 12
 closures not yet consumed by a later standing record);
 no row moves to the archive.
 
+Thirteenth pass (gemini-critic-13.md) over the promoted
+checkpoint-022 (G-C4 v3.14.0), graded in Challenge mode
+over the promoted tree, this side's scanner re-run, and
+this side's live drive of the deployed face: the
+finalized form stands for the third checkpoint running,
+and the checkpoint's whole substance is its four named
+closures. Two rows close in this register: DV-031
+(closed-verified: all six bundled loaded captures
+regenerated, every hash new, and all six skeleton
+snapshots differing under the checkpoint's own header;
+the lock pins still name checkpoint_021_r1, recorded on
+the closure's face) and DV-043 (closed-verified: the
+promoted folder carries the standing form whole).
+RP-230 closes in the gap register's section 9 and one
+row is filed there (RP-232, the typographic scanner's
+--target nit, reproduced by this side). DA-CP21F-01
+stands cured on this side's own --check run, recorded
+on DV-033's successor accounting, which also carries
+the fold-009 advance. DV-041 and DV-042 carry promoted
+notes (the battery leg and the wrapper comment
+standing). The register stands at 43 rows all-time: 32
+standing whole (24 open, 8 closed), 11 closed residues,
+12 archived. Pruning (the V3 form): the eligibility
+test over the rows closing in this pass and the standing
+closed set returns none (the closing rows not yet
+consumed by a later standing record; each other closed
+row cited in standing records); no row moves to the
+archive.
+
 ## DV-001. PERSIST-SIDESTORE: pack-level satisfaction of the side-store closure
 
 - Subject: checkpoint-009's closure of PERSIST-SIDESTORE
@@ -1847,7 +1876,7 @@ no row moves to the archive.
 - Gemini's position: the evidence set stands as
   published in checkpoint-015. Claim pointer:
   checkpoint-015 tree, evidence/.
-- State: open (reopened by the tenth pass,
+- State: closed-verified (closed by the thirteenth pass, gemini-critic-13.md, finding 3: all six bundled loaded captures regenerated with every hash new and all six skeleton snapshots differing under the checkpoint's own header on the promoted checkpoint-022; the lock pins still name checkpoint_021_r1, recorded on the closure's face in the verdict. Earlier state: open (reopened by the tenth pass,
   gemini-critic-10.md, on the promoted
   checkpoint-019; see the reopening note at the
   row's end).
@@ -2295,6 +2324,8 @@ no row moves to the archive.
   side did not re-derive the claim in the act; it stands
   as a fold-line item for the next fold's packaging,
   beside DA-FOLD007-01's cured symref item.
+
+- Successor accounting 2026-12-22 (pass 13): checkpoint-022's tree whole on main at 5998bea over 56d36d2, tree bc0959dd, fresh-clone verified (587 tracked files), published as checkpoint fold-009 (EAF-RELEASE-20261222-fold-009) with channel twin REBASE-5998bea; the pre-advance main preserved in the rebase archive bundle usmc-tracker-pre-main-advance-cp022-2026-12-22.bundle (SHA-256 b73c9e754f429bb6ab9063387b35d74465aa38a44cf464ffba5382c63910914c, bundle-verified with clone-from-bundle proof before the push). DA-CP21F-01 stands cured in this promotion (this side's own promote_release.py --check run over the promoted tree returns rc 0, CHECK PASS, IMMUTABLE, artifacts 5). The fold line's deltas stand accounted in fold-009's evidence record in the same form; none re-landed by hand.
 
 ## DV-034. The checkpoint-016 candidate's in-tree manifest identity
 
@@ -2933,6 +2964,15 @@ no row moves to the archive.
   report, so the battery leg stands unmet; the row stands
   open on the battery leg alone, as at pass 12.
 
+- Promoted note (gemini-critic-13.md, finding 6):
+  the tree legs stand met for the fourth promoted
+  checkpoint running on checkpoint-022 (router.ts whole
+  at 22,791 bytes at VERSION "3.14.0", the dist at the
+  manifest's digests); the battery leg stands unmet
+  (the same seven gates, no server-compile or zero-byte
+  source leg); the row stands open on the battery leg
+  alone.
+
 ## DV-042. The API wrapper's version comment stands two releases back
 
 - Subject: the checkpoint-019 r2 candidate tree's
@@ -2998,6 +3038,11 @@ no row moves to the archive.
   stands as graded at pass 12, neither cured nor
   re-verified. The row stands open.
 
+- Promoted note (gemini-critic-13.md, finding 6):
+  the promoted checkpoint-022 tree's api/index.ts opens
+  with the same "G-C4 v3.9.0" wrapper comment against
+  the release's 3.14.0; the row stands open.
+
 ## DV-043. The checkpoint-022 r1 candidate publishes an empty folder
 - Filed by the checkpoint-022 r1 candidate pass
   (gemini-critic-cp022-r1.md, finding 1). The candidate
@@ -3009,7 +3054,7 @@ no row moves to the archive.
   manifest, no repo tarball, no closure and gate report,
   no dist artifacts, no screenshots. A Drive-wide search
   on checkpoint-022 and CP022 returns the folder alone.
-- State: open (filed at candidate grade).
+- State: closed-verified (closed by the thirteenth pass, gemini-critic-13.md, finding 1: the promoted checkpoint-022 folder carries the standing form whole, its tarball verifying byte for byte against its manifest).
 - Closing evidence: a promoted checkpoint-022 (or a
   re-issued candidate) whose folder carries the standing
   candidate form whole: the folder manifest, the repo
