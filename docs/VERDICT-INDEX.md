@@ -44,14 +44,14 @@ grading act (pass 12), 2026-12-22).
 The repo standings are the census's one gap, recorded
 under Discrepancies.
 
-## State counts (act V1, 2026-12-21; updated by the checkpoint-021 promoted grading act, pass 12)
+## State counts (act V1, 2026-12-21; updated by the checkpoint-022 r1 candidate grading act, 2026-12-22)
 
 | State | Count |
 |---|---|
-| Answered | 19 |
+| Answered | 20 |
 | Superseded | 18 |
 | Unread | 7 |
-| All verdicts | 44 |
+| All verdicts | 45 |
 
 States stand under the visibility and order plan's
 lifecycle (adopted 2026-12-21, decisions D1 to D6 as
@@ -210,6 +210,22 @@ Answered unchanged and Superseded one higher;
 this pass stands Unread, netting Unread one
 higher).
 
+Pruning, checkpoint-022 r1 candidate grading act
+(2026-12-22): no entry compressed in this act. The
+checkpoint-021 r1 candidate grading's entry was
+tested and held whole: its superseding verdict
+(pass 12) stands Answered in this act, but the
+chain has not stood through one further promotion
+(the checkpoint-022 line stands at an empty r1
+candidate, graded in this act, not promoted).
+Reconciling numbers after this act: entries
+standing whole 31, residue entries 14, all
+verdicts 45; the state counts above stand as
+restated in this act (pass 12 answered by the
+spec-sync audit, netting Answered one higher and
+Unread one lower; this candidate pass stands
+Unread, netting Unread one higher).
+
 Aging (act V2 of the visibility and order plan,
 2026-12-21): the six Superseded verdicts' Drive
 copies, and the Reports & Audits copies of pass 4,
@@ -270,7 +286,8 @@ branch `gap-register-2026-12-20`.
 | GEMINI-CRITIC-10-2026-12-22.md | Pass 10: checkpoint-019 (v3.11.0), 2026-12-22 | RP-127 closed on promoted-tree evidence; DV-031 and DV-034 reopened on promoted evidence (the skeleton and home captures carried from checkpoint-018's set; the in-tree manifest the r6 candidate's verbatim inside the finalized checkpoint); DV-041's tree legs met, its battery leg standing; DV-042 standing; the sizing scope closed in part further and standing in part; plan impact graded for IP-1 to IP-8 (IP-3 landed in its RP-127 leg; IP-2 contradicted in part; IP-4 landed in part and contradicted in part) | Answered | Answered by the promoted checkpoint-020 (EAF-RELEASE-20261222-R20-checkpoint-020, folder `1BfIsp7TAwOgsNMYQvFPQ1lweWFwKo5Xc`): its final release notes and folder manifest close the DA-CP19R6 set this verdict graded at its findings 5 and 6 (the bay scroll, the ViewCube leg, the mobile header), and DEVILS-ADVOCATE-CRITIC-CP020-FINAL-2026-12-22.md (ID `1hYSxMwhQwQmCpA3PV38JPW2JjiUaO1SY-PkVZz4vS_U`) grades the promoted checkpoint over this verdict's standing rows (DV-031, DV-034, DV-041, DV-042); detected by the pass 11 act's response-detection leg, 2026-12-22 | Home `webapp-loop/gemini-critic-10.md`; Docs `1t7P5_5Sye8-Sqkz6ULVV16jcPfmeKh0A`; Reports `1fN9jAOQVB4lXoGHvBQCYcEU7tff5aBwR`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-10-2026-12-22.md` |
 | GEMINI-CRITIC-11-2026-12-22.md | Pass 11: checkpoint-020 (v3.12.0), 2026-12-22 | DV-034 closed on promoted-tree evidence (the in-tree manifest the finalized checkpoint's own, stamped inside the tarball at promotion); DV-031 standing (the skeleton header stamped, its snapshots and desktop captures carried in substance); DV-041's tree legs met, its battery leg standing; DV-042 standing; the bay, ViewCube, tablet-header, and mobile-header legs closed; five representation rows filed (RP-128 to RP-132) from Gemini's final panel | Answered | Answered by the promoted checkpoint-021 (EAF-RELEASE-20261222-R21-checkpoint-021, folder `1IlodkM6jLBN0tzt0-bXjGjfLr1b91Fdy`): its final release notes and folder manifest close the five items this verdict filed (RP-128 to RP-132, as DA-CP20F-01 to DA-CP20F-04 and DA-CP20R2-01) in its closed_in_cp021_r1 list, and DEVILS-ADVOCATE-CRITIC-CP021-R1-2026-12-22.md (Reports & Audits, ID `1ebW1tk6QotNU9NrxAaFuou6ig78V_B5Nmjr5dCPM75A`) grades the checkpoint over this verdict's standing rows (DV-031, DV-034); detected by the pass 12 act's response-detection leg, 2026-12-22 | Home `webapp-loop/gemini-critic-11.md`; Docs `1uiz1mlUMggULebwCkQBCWrLzYy6G_pXg`; Reports `1dubJ4O0HOcKdvC_F5ig_7SEtlLtERdVv`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-11-2026-12-22.md` |
 | GEMINI-CRITIC-CP021-R1-2026-12-22.md | Checkpoint-021 r1 candidate (v3.13.0), 2026-12-22 | The DA-CP20 closing candidate: the six closures (RP-128 to RP-132 and the DV-031 pins leg) standing in source and in the gate record; the panel's DV-031 closure claim graded an overclaim at candidate grade (the bundled captures checkpoint-020's byte for byte); DV-041's battery leg and DV-042 standing; no row closes on candidate evidence | Superseded | Answered and superseded in the same act (the checkpoint-021 promoted grading act, pass 12, 2026-12-22): answered by the promoted checkpoint-021 (folder `1IlodkM6jLBN0tzt0-bXjGjfLr1b91Fdy`), whose final release notes and folder manifest carry the r1 candidate's closure set standing in closed_in_cp021_r1 and promote its tree with only the stamp delta; superseded by GEMINI-CRITIC-12-2026-12-22.md, the promoted grading over the checkpoint-021 line. Entry held whole under the pruning form (its superseding verdict stands Unread) | Home `webapp-loop/gemini-critic-cp021-r1.md`; Docs `1-eOALFrBAJdUh-dM4dtIuTs07wmVlU3L`; Reports `1N8_b_dHGTBvcIHfg0sPXmuuIIUiQYsUx`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-CP021-R1-2026-12-22.md` |
-| GEMINI-CRITIC-12-2026-12-22.md | Pass 12: checkpoint-021 (v3.13.0), 2026-12-22 | RP-128 to RP-132 closed on promoted-tree evidence (the five pass-11 filings' cures standing in source, the gate record, and the panel's loaded sweep); DV-031 standing (the pins and header legs cured, all six bundled captures checkpoint-020's byte for byte, the panel's closure claim graded an overclaim); DV-041's tree legs met, its battery leg standing; DV-042 standing; one representation row filed (RP-230) from the panel's new nit | Unread | No published Gemini document established as answering, citing, or acting on it at its publication act | Home `webapp-loop/gemini-critic-12.md`; Docs `1lcYg3IE0fC75_IBPFTs4GTzCpsT7BOH9`; Reports `1vuWOI98dksuCICYlRC-Muj3-PAOOCsvc`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-12-2026-12-22.md` |
+| GEMINI-CRITIC-12-2026-12-22.md | Pass 12: checkpoint-021 (v3.13.0), 2026-12-22 | RP-128 to RP-132 closed on promoted-tree evidence (the five pass-11 filings' cures standing in source, the gate record, and the panel's loaded sweep); DV-031 standing (the pins and header legs cured, all six bundled captures checkpoint-020's byte for byte, the panel's closure claim graded an overclaim); DV-041's tree legs met, its battery leg standing; DV-042 standing; one representation row filed (RP-230) from the panel's new nit | Answered | Answered by DEVILS-ADVOCATE-CRITIC-SPEC-SYNC-CP021-FOLD008-2026-12-22.md (Reports & Audits, ID `1_Z73E98MXGrVXrR3eb8zDLpiYOUj69vxNgGVOFhRpeg`, 2026-12-22): the audit grades checkpoint-021 and fold-008 over this verdict's subject, carries its filed nit open by name (DA-CP21R1-01, filed here as RP-230) and all seven standing asks open by name (DV-013, DV-014, DV-017, DV-023, DV-028, DV-032, CB-SF11), and carries forward its verification of the promoted tree; answered means taken up, not satisfied: DV-031, DV-041, and DV-042 stand open as this verdict left them. Detected by the checkpoint-022 r1 candidate grading act's response-detection leg, 2026-12-22 | Home `webapp-loop/gemini-critic-12.md`; Docs `1lcYg3IE0fC75_IBPFTs4GTzCpsT7BOH9`; Reports `1vuWOI98dksuCICYlRC-Muj3-PAOOCsvc`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-12-2026-12-22.md` |
+| GEMINI-CRITIC-CP022-R1-2026-12-22.md | Checkpoint-022 r1 candidate, 2026-12-22 | The candidate folder publishes an empty form (one empty screenshots subfolder, no manifest, tarball, report, artifacts, or screenshots): no tree stands to verify, scan, or drive; DV-043 filed (the empty publication); the spec-sync audit's new persona contract gap filed as RP-231; DV-031's capture leg, DV-041's battery leg, and DV-042 standing as pass 12 left them; the data-representation family unexercised; no row closes on candidate evidence | Unread | No published Gemini document established as answering, citing, or acting on it at its publication act | Home `webapp-loop/gemini-critic-cp022-r1.md`; Docs `15wg-KE7_j7ShXfBzcord27X8ozb2SQz9`; Reports `1HLWe9fCRP1pD1rZaTyyt3hymV0ig18Pf`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-CP022-R1-2026-12-22.md` |
 
 ## 3. Critic-form accounts
 

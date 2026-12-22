@@ -833,6 +833,29 @@ register's mirrors; DV-034, consumed by this pass's
 grading over its ground, stands held on the citation
 limb); no row moves to the archive.
 
+Checkpoint-022 r1 candidate pass (gemini-critic-cp022-r1.md)
+over the checkpoint-022 r1 candidate folder: the folder
+publishes an empty form (one empty screenshots subfolder
+and nothing else), so no tree stands to verify, scan, or
+drive, and every tree claim stands unverifiable at
+candidate grade. One row is filed in this pass: DV-043
+(the empty candidate publication). DV-031, DV-041, and
+DV-042 carry candidate notes (no evidence of any kind
+stands in the candidate; their legs stand as pass 12
+left them). DV-033 carries a fold-line note (the
+spec-sync audit's DA-CP21F-01, promote_release.py's
+missing --check dry-run flag, carried to the next fold's
+packaging). The spec-sync audit's new persona contract
+gap DA-SPEC-20261222-01 is filed in the gap register's
+section 9 as RP-231. No row closes on candidate
+evidence. The register stands at 43 rows all-time: 32
+standing whole (26 open, 6 closed), 11 closed residues,
+12 archived. Pruning (the V3 form): the eligibility
+test over the standing closed set returns none (each
+closed row cited in standing records; the pass 12
+closures not yet consumed by a later standing record);
+no row moves to the archive.
+
 ## DV-001. PERSIST-SIDESTORE: pack-level satisfaction of the side-store closure
 
 - Subject: checkpoint-009's closure of PERSIST-SIDESTORE
@@ -2169,6 +2192,11 @@ limb); no row moves to the archive.
   only and is graded an overclaim against the row's
   closing evidence. The row stands open.
 
+- Candidate note (gemini-critic-cp022-r1.md, finding 4):
+  the checkpoint-022 r1 candidate publishes no skeleton,
+  captures, or evidence of any kind, so the capture leg
+  stands unmet and the row stands open as pass 12 left it.
+
 ## DV-032. The motor-t pack's entry_count convention
 
 - Subject: packs/motor-t/manifest.json's entry_count
@@ -2259,6 +2287,14 @@ limb); no row moves to the archive.
   checkpoint line's own later form, re-land items standing
   under the correction plan's claim protocol; none
   re-landed by hand.
+
+- Fold-line note (2026-12-22, the spec-sync audit act):
+  Gemini's DEVILS-ADVOCATE-CRITIC-SPEC-SYNC-CP021-FOLD008
+  audit carries DA-CP21F-01 (P2) open: scripts/
+  promote_release.py lacks a --check dry-run flag. This
+  side did not re-derive the claim in the act; it stands
+  as a fold-line item for the next fold's packaging,
+  beside DA-FOLD007-01's cured symref item.
 
 ## DV-034. The checkpoint-016 candidate's in-tree manifest identity
 
@@ -2892,6 +2928,11 @@ limb); no row moves to the archive.
   server-compile or zero-byte leg). The row
   stands open on the battery leg alone.
 
+- Candidate note (gemini-critic-cp022-r1.md, finding 4):
+  the checkpoint-022 r1 candidate publishes no gate
+  report, so the battery leg stands unmet; the row stands
+  open on the battery leg alone, as at pass 12.
+
 ## DV-042. The API wrapper's version comment stands two releases back
 
 - Subject: the checkpoint-019 r2 candidate tree's
@@ -2951,3 +2992,28 @@ limb); no row moves to the archive.
   (api/index.ts, G-C4 v3.9.0, against 3.12.0).
   The row stands open.
 
+- Candidate note (gemini-critic-cp022-r1.md, finding 4):
+  the checkpoint-022 r1 candidate publishes no tree, so
+  no api/index.ts stands to read; the wrapper comment
+  stands as graded at pass 12, neither cured nor
+  re-verified. The row stands open.
+
+## DV-043. The checkpoint-022 r1 candidate publishes an empty folder
+- Filed by the checkpoint-022 r1 candidate pass
+  (gemini-critic-cp022-r1.md, finding 1). The candidate
+  folder EAF-RELEASE-20261222-R22-checkpoint-022-r1-candidate
+  (ID 1QT0BBKmGH7LO4UTPXV6P2wegh_eVbfsR, created
+  2026-12-22T14:02:45.664Z) contains, on this side's
+  recursive Drive listing, one subfolder (screenshots)
+  whose listing is empty, and nothing else: no folder
+  manifest, no repo tarball, no closure and gate report,
+  no dist artifacts, no screenshots. A Drive-wide search
+  on checkpoint-022 and CP022 returns the folder alone.
+- State: open (filed at candidate grade).
+- Closing evidence: a promoted checkpoint-022 (or a
+  re-issued candidate) whose folder carries the standing
+  candidate form whole: the folder manifest, the repo
+  tarball at its named digest verifying byte for byte,
+  the closure and gate report, and its screenshots
+  standing in their folder. Price: 0.25 (the packaging
+  act itself, on the checkpoint-016 r6 form's cure).
