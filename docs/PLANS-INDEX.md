@@ -11,7 +11,10 @@ record.
 Census basis: verified 2026-12-21 against the research
 home, the publication inventory's recorded Drive IDs,
 and the repository by branch listing. Seven standalone
-plans stand. Cure plans attached to convictions are not
+plans stood at the census; seven more entered
+2026-12-22 (IP-1 to IP-7, the implementation plans
+for the checkpoint line's standing open rows), for
+fourteen in all. Cure plans attached to convictions are not
 duplicated here: under the adversarial form's third
 part, every conviction carries a priced cure or a stated
 reason, and those cures already live as gap register
@@ -24,15 +27,15 @@ register as their home. The sibling verdict index
 critic verdicts under the same form with its own
 states, and the two indexes cross-name each other.
 
-## State counts (act V1, 2026-12-21)
+## State counts (act V1, 2026-12-21; updated by the implementation plans act, 2026-12-22)
 
 | State | Count |
 |---|---|
-| Issued | 5 |
+| Issued | 12 |
 | Taken up | 2 |
 | Landed | 0 |
 | Superseded | 0 |
-| All plans | 7 |
+| All plans | 14 |
 
 States stand under the visibility and order plan's
 lifecycle (adopted 2026-12-21, decisions D1 to D6 as
@@ -72,3 +75,10 @@ branch `gap-register-2026-12-20`.
 | CHECKPOINT-LAYOUT-REDESIGN-2026-12-20.md | The checkpoint-layout redesign, 2026-12-20 | One checkpoint form, retention newest 3 per lineage with publication bases pinned, the series index; a proposal beside Gemini's release-train plan, not adopted | Issued | No published Gemini document established as citing it in the V1 census; the other side's release-train plan stands as its own competing form | Home `webapp-loop/checkpoint-layout-redesign.md`; Docs `1qQ0eAXp3qGrd3kfhC4d3px_ZlvB4-3Tp`; Reports `1RZ0JSFP07BwiSy0QcqIkR-q7Qbntt7JW`; Corpus `checkpoint-layout-redesign.md`; repo: none |
 | FLOW-NAVIGATION-DESIGN-2026-12-21.md | The flow and navigation design, 2026-12-21 | The programme's flow and navigation design of record (owner adoption 2026-12-21); the grading basis for the flow and navigation legs and the target form the correction plan's named legs build to | Taken up | CP017-R1-CLOSURE-AND-GATE-REPORT.md (ID `14GvQNwH2s7LYTQQx-Ib1Fc84qt1DFH_UhNDbiW964U0`) carries its spatial fullscreen and navigation legs into the checkpoint-017 r1 candidate, and CP017-R3-CLOSURE-AND-GATE-REPORT.md (ID `1HyniUWEwzOq7g3_9SKDKoLsshasYETL3h1Ajqj7An3g`) carries its sub-tab and command-palette legs into r3; no promoted checkpoint carries it yet, so it is taken up, not landed | Home `webapp-loop/flow-navigation-design.md`; Docs `19Wf-XXnq387v12pMKtLwsjTwGp4GL6zD`; Reports `1YWHp41SRRO1AbJR-zfXVpOrojRXkTJB6`; repo: none |
 | VISIBILITY-AND-ORDER-PLAN-2026-12-21.md | The visibility and order plan, 2026-12-21 | The Drive presence and GitHub branch order: verdict and plan lifecycles carried in the indexes, the folder order, 7 standing branch heads, the register pruning lifecycle; six execution acts V1 to V6 | Issued | Owner adoption recorded on the plan's face (2026-12-21 23:44 EST, as priced, D1 to D6); execution is this side's acts V1 to V6, and its two expectations on the other side (D3, the folder named trash; D6, candidate-folder retirement on promotion) stand issued with no uptake established | Home `webapp-loop/visibility-and-order-plan.md`; Docs `1JxApHjZC6HfQOGNY4KZVvDWPlYUiBhI0`; Reports `1zQZRl7kYadHpXVEQaACTBIaV1rjK2X4_`; repo: none |
+| IMPLEMENTATION-PLANS-2026-12-22.md, IP-1 | The served boundary as one contract, 2026-12-22 | Claims DV-026, DV-029, DV-015: adapter selection compile-time only under the boundary document, the prohibited store name legible to the instruments, the served face a standing checkpoint leg. Price 2 | Issued | Issued in the implementation plans act, 2026-12-22; no published Gemini document established as citing or carrying it | Home `webapp-loop/implementation-plans.md` section IP-1; Docs `1a_Ja5lA-BQdCY0Sj3-0_RRJqipAMWXph`; Reports `1OxZQ4NKP8d_pdp9vXRObJFhNiHBnIJmv`; repo: none |
+| IMPLEMENTATION-PLANS-2026-12-22.md, IP-2 | Identity and evidence derived at packaging, 2026-12-22 | Claims DV-031, DV-030, DV-028, DV-032: manifest tables, digests, counts, and the bundled evidence set generated from the artifacts as built, behind a packaging gate. Price 3 | Issued | Issued in the implementation plans act, 2026-12-22; no published Gemini document established as citing or carrying it | Home `webapp-loop/implementation-plans.md` section IP-2; Docs `1a_Ja5lA-BQdCY0Sj3-0_RRJqipAMWXph`; Reports `1OxZQ4NKP8d_pdp9vXRObJFhNiHBnIJmv`; repo: none |
+| IMPLEMENTATION-PLANS-2026-12-22.md, IP-3 | Representation honesty as a served-layer system, 2026-12-22 | Claims the gap register section 9 open RP rows by their six root classes (anchors RP-53, RP-127, RP-08, RP-229): one served label layer, one absence form, structural separation, declared truncation. Price 5 | Issued | Issued in the implementation plans act, 2026-12-22; no published Gemini document established as citing or carrying it | Home `webapp-loop/implementation-plans.md` section IP-3; Docs `1a_Ja5lA-BQdCY0Sj3-0_RRJqipAMWXph`; Reports `1OxZQ4NKP8d_pdp9vXRObJFhNiHBnIJmv`; repo: none |
+| IMPLEMENTATION-PLANS-2026-12-22.md, IP-4 | Control sizing as one system over its control classes, 2026-12-22 | Claims the sizing scope standing on ZP-02's row: sizing stated over control classes in one layer, container contracts, a packaging census gate at the four standing viewports. Price 2 | Issued | Issued in the implementation plans act, 2026-12-22; no published Gemini document established as citing or carrying it | Home `webapp-loop/implementation-plans.md` section IP-4; Docs `1a_Ja5lA-BQdCY0Sj3-0_RRJqipAMWXph`; Reports `1OxZQ4NKP8d_pdp9vXRObJFhNiHBnIJmv`; repo: none |
+| IMPLEMENTATION-PLANS-2026-12-22.md, IP-5 | Spatial completion: the design amendment and the build, 2026-12-22 | Claims SH-01 to SH-05, DG-1 to DG-4, ZP-01 to ZP-06: the design amendment first (the named entry, carriage, extent, population condition), then the destination, coverage, the inspect act, and the zoom legs whole. Price 9.25 on the register's own figures | Issued | Issued in the implementation plans act, 2026-12-22; no published Gemini document established as citing or carrying it | Home `webapp-loop/implementation-plans.md` section IP-5; Docs `1a_Ja5lA-BQdCY0Sj3-0_RRJqipAMWXph`; Reports `1OxZQ4NKP8d_pdp9vXRObJFhNiHBnIJmv`; repo: none |
+| IMPLEMENTATION-PLANS-2026-12-22.md, IP-6 | The standing asks: closures whose evidence has never stood, 2026-12-22 | Claims DV-013, DV-014, DV-017, DV-023, CB-SF11, CC-1: the recorded round trip, the 80-row register pack beside the showcase, the loaded density proof, the boot, the linkage field, the comment layer. Price 6 | Issued | Issued in the implementation plans act, 2026-12-22; no published Gemini document established as citing or carrying it | Home `webapp-loop/implementation-plans.md` section IP-6; Docs `1a_Ja5lA-BQdCY0Sj3-0_RRJqipAMWXph`; Reports `1OxZQ4NKP8d_pdp9vXRObJFhNiHBnIJmv`; repo: none |
+| IMPLEMENTATION-PLANS-2026-12-22.md, IP-7 | The act layer: satisfaction proven by performed acts, 2026-12-22 | Claims DV-001, DV-003 to DV-009 and their CB and SF mirrors: the decision, count, lifecycle, queue, custody, kit-split, and movement acts built as served acts, each shipping with its pack round-trip record. Price 7 | Issued | Issued in the implementation plans act, 2026-12-22; no published Gemini document established as citing or carrying it | Home `webapp-loop/implementation-plans.md` section IP-7; Docs `1a_Ja5lA-BQdCY0Sj3-0_RRJqipAMWXph`; Reports `1OxZQ4NKP8d_pdp9vXRObJFhNiHBnIJmv`; repo: none |
