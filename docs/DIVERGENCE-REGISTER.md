@@ -925,6 +925,46 @@ none (every closed row cited outside its own section in
 standing records, tested mechanically in this act); no
 row moves to the archive.
 
+Checkpoint-023 r3 candidate pass (gemini-critic-cp023-r3.md)
+over the checkpoint-023 r3 candidate folder, graded as a
+delta over the r2 candidate: the media-guard delta stands
+verified (landscape wireframe 136px fully above fold on
+both packs, mobile badge overlap eliminated, on the
+in-tree cap guard and the DA panel's 8/8 table); the
+persona record closes the seven named gaps in its own
+terms (RP-231 candidate note); the skeleton snapshots
+carry the version banner fields populated on all six
+entries where r2's stood empty (DV-044 candidate note;
+the six loaded captures are r2's byte for byte, the
+closure's table drawn against checkpoint-022 only);
+the MEDIA-NAV audit's verified instances stand as
+candidate notes on RP-44 and RP-126 in the gap register.
+DV-041's battery leg and DV-042 stand. No row closes on
+candidate evidence and no new row is filed. The register
+stands at 44 rows all-time: 33 standing whole (25 open,
+8 closed), 11 closed residues, 12 archived. Pruning (the
+V3 form): the eligibility test over the standing closed
+set returns none (every closed row cited outside its own
+section in standing records, tested mechanically in this
+act); no row moves to the archive.
+
+Checkpoint-023 r4 candidate pass (gemini-critic-cp023-r4.md)
+over the checkpoint-023 r4 candidate folder, graded as a
+delta over the r3 candidate: DV-042's cure stands at
+candidate grade (REL-007: api/index.ts opens at G-C4
+v3.15.0, its compiled dist carrying the cure); RP-233 is
+filed in the gap register (FAKE-001's cure partial: the
+SYN- identifier class standing in three further pack
+files and in the pack generator); the r3 panels' CLS-001
+and CLS-003 items stand cured in their named forms;
+DV-041's battery leg stands (the candidate's two new
+gate instruments stand nowhere in its published tree).
+No row closes on candidate evidence. The register stands
+at 44 rows all-time: 33 standing whole (25 open, 8
+closed), 11 closed residues, 12 archived. Pruning (the
+V3 form): the eligibility test returns none on the same
+citation limb; no row moves to the archive.
+
 ## DV-001. PERSIST-SIDESTORE: pack-level satisfaction of the side-store closure
 
 - Subject: checkpoint-009's closure of PERSIST-SIDESTORE
@@ -3030,6 +3070,19 @@ row moves to the archive.
   battery beyond the standing seven gates; the battery
   leg stands unmet and the row stands open on it alone.
 
+- Candidate note (gemini-critic-cp023-r3.md, finding 6):
+  the checkpoint-023 r3 candidate publishes no gate
+  battery beyond the standing seven gates; the battery
+  leg stands unmet and the row stands open on it alone.
+- Candidate note (gemini-critic-cp023-r4.md, finding 6):
+  the checkpoint-023 r4 candidate's unified battery
+  carries the same seven gates; its two new instruments
+  (eaf_blocking_gate_scanner.py, eaf_dom_geometry_gate.mjs)
+  stand nowhere in its published tree and their folder
+  reports reached this side as 0-byte downloads, so no
+  battery leg is verified from them; the row stands open
+  on the battery leg alone.
+
 ## DV-042. The API wrapper's version comment stands two releases back
 
 - Subject: the checkpoint-019 r2 candidate tree's
@@ -3105,6 +3158,18 @@ row moves to the archive.
   opens with the same "G-C4 v3.9.0" wrapper comment
   against the release's 3.15.0; the row stands open.
 
+- Candidate note (gemini-critic-cp023-r3.md, finding 6):
+  the checkpoint-023 r3 candidate tree's api/index.ts
+  opens with the same "G-C4 v3.9.0" wrapper comment
+  against the release's 3.15.0; the row stands open.
+- Candidate note (gemini-critic-cp023-r4.md, finding 2):
+  the checkpoint-023 r4 candidate cures this row's leg
+  at candidate grade (REL-007 in Gemini's r4 panel):
+  api/index.ts opens with "G-C4 v3.15.0", the release's
+  own version, and its compiled server/dist/api/index.js
+  differs from r3's carrying the cure. The row stands
+  open: it closes only on promoted evidence.
+
 ## DV-043. The checkpoint-022 r1 candidate publishes an empty folder
 - Filed by the checkpoint-022 r1 candidate pass
   (gemini-critic-cp022-r1.md, finding 1). The candidate
@@ -3163,3 +3228,20 @@ row moves to the archive.
   two mobile snapshots). The claim as stated stands, the
   mechanism disclosed on the closure's face. The row
   stands open: it closes only on promoted evidence.
+- Candidate note (gemini-critic-cp023-r3.md, finding 2):
+  the checkpoint-023 r3 candidate's six bundled captures
+  are r2's byte for byte (1617064f, ba1a628d, 4569f586,
+  c27bc2a4, b0191b20, dfc62b60); its skeleton delta over
+  r2 is exactly the banner fields (version_banner
+  populated and header_app_version added on all six
+  snapshots, where r2's stood empty and absent). The
+  closure's capture table is drawn against checkpoint-022
+  only and is true as drawn. The row stands open on
+  promoted evidence.
+- Candidate note (gemini-critic-cp023-r4.md, finding 7):
+  the checkpoint-023 r4 candidate's captures stand five
+  of six at r2's and r3's bytes; the motor-t tablet
+  capture differs (cd465f41 against dfc62b60), and its
+  skeleton delta over r3 is the explicit pack key on all
+  six snapshots (CLS-003). The row stands open on
+  promoted evidence.

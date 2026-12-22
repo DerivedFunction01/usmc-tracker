@@ -49,18 +49,21 @@ checkpoint-023 r1 candidate grading act,
 2026-12-22; the forty-eighth by the overhaul
 plan challenge act, 2026-12-22; the forty-ninth
 by the checkpoint-023 r2 candidate grading act,
-2026-12-22).
+2026-12-22; the fiftieth by the checkpoint-023
+r3 candidate grading act, 2026-12-22; the
+fifty-first by the checkpoint-023 r4 candidate
+grading act, 2026-12-22).
 The repo standings are the census's one gap, recorded
 under Discrepancies.
 
-## State counts (act V1, 2026-12-21; updated by the checkpoint-023 r2 candidate grading act, 2026-12-22)
+## State counts (act V1, 2026-12-21; updated by the checkpoint-023 r4 candidate grading act, 2026-12-22)
 
 | State | Count |
 |---|---|
 | Answered | 21 |
-| Superseded | 20 |
+| Superseded | 22 |
 | Unread | 8 |
-| All verdicts | 49 |
+| All verdicts | 51 |
 
 States stand under the visibility and order plan's
 lifecycle (adopted 2026-12-21, decisions D1 to D6 as
@@ -280,6 +283,33 @@ answered and superseded in this act, netting
 Superseded one higher and Unread unchanged as this
 pass enters Unread).
 
+Pruning, checkpoint-023 r3 candidate grading act
+(2026-12-22): the checkpoint-023 r2 candidate
+grading's entry was tested and held whole: its
+superseding verdict (the r3 pass) stands Unread and
+through no further promotion. Reconciling numbers
+after this act: entries standing whole 34, residue
+entries 16, all verdicts 50; the state counts above
+stand as restated in this run's acts (the r2 grading
+answered and superseded in the r3 act, netting
+Superseded one higher and Unread unchanged as the r3
+pass enters Unread).
+
+Pruning, checkpoint-023 r4 candidate grading act
+(2026-12-22): the checkpoint-023 r2 candidate
+grading's entry compresses to its residue form in
+this act: its superseding verdict (the r3 pass)
+stands Answered in this act before its own
+supersession. The checkpoint-023 r3 entry was tested
+and held whole: its superseding verdict (this pass)
+stands Unread and through no further promotion.
+Reconciling numbers after this act: entries standing
+whole 34, residue entries 17, all verdicts 51; the
+state counts above stand as restated in this act
+(the r3 grading answered and superseded in this act,
+Superseded one higher again and Unread unchanged as
+this pass enters Unread).
+
 ## 1. Checkpoint passes (the Gemini-critic leg)
 
 | Verdict | Subject | Headline | State | State evidence | Locations |
@@ -340,7 +370,9 @@ Unread).
 | GEMINI-CRITIC-13-2026-12-22.md | Pass 13: checkpoint-022 (v3.14.0), 2026-12-22 | DV-031 closed on promoted-tree evidence (all six bundled captures regenerated, every hash new, all six skeleton snapshots differing); DV-043 closed (the promoted form whole); RP-230 closed; DA-CP21F-01 cured on this side's own --check run; the UI-BAN-PIPE closure verified on this side's own scanner run; one row filed (RP-232); DV-041's battery leg and DV-042 standing | Answered | Answered by the checkpoint-023 r1 candidate (folder `18ABG3rGDdhXbocmgN0NfhhPmpb6mbXP3`, 2026-12-22), whose closure carries this verdict's filed rows (RP-232's --target cure standing, RP-231's settled persona record standing in its fields) and carries DV-041 and DV-042 open, and by META-ANALYSIS-EAF-2026-12-21-TO-22.md (Reports & Audits, ID `1rm8NPN5TAKAczmIFgtRI8KU0L9w-GdaL`), which grades the programme over this verdict's subject and carries its standing set as its active P2 notes; answered means taken up, not satisfied: DV-041 and DV-042 stand open, RP-231 stands on its benchmark leg, and DV-044 is filed against the candidate. Detected by the checkpoint-023 r1 candidate grading act's response-detection leg, 2026-12-22 | Home `webapp-loop/gemini-critic-13.md`; Docs `1B_vxO2ubkfcwnJ8FxA3PPn9aAsp-8KeN`; Reports `18PkKGHzFkqhpnFVwc-f2Eo9gN84_1EXd`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-13-2026-12-22.md` |
 | GEMINI-CRITIC-CP023-R1-2026-12-22.md | Checkpoint-023 r1 candidate, 2026-12-22 | The quick-leftovers candidate over checkpoint-022: manifest verified byte for byte, scanner re-run concurring 5/5 with the loaded gate re-run at 31/31; RP-232's --target cure and RP-231's settled persona record standing at candidate grade (RP-231 on its benchmark leg); DV-044 filed (the evidence-regeneration claim a header re-stamp, all six captures and snapshots byte-identical to checkpoint-022's); DV-041's battery leg and DV-042 standing; no row closes on candidate evidence | Superseded | Answered before its supersession (the checkpoint-023 r2 candidate grading act, 2026-12-22): answered by the checkpoint-023 r2 candidate (folder `1Y_bzeZkYxSqnfiutLLeMI1ofaZJBcRrV`), whose closure (CP023-R2-CLOSURE-AND-GATE-REPORT.md, ID `1ab1xkUmaTBOJ7DRhNsKlHFbpIyOOocuD`) and manifest carry DV-044, this verdict's filed row, with its byte leg standing at candidate grade, and RP-231 with its benchmark leg standing in its priced form; answered means taken up, not satisfied: DV-044, RP-231, DV-041, and DV-042 stand open. Superseded in the same act by GEMINI-CRITIC-CP023-R2-2026-12-22.md, the later grading over the checkpoint-023 candidate line | Home `webapp-loop/gemini-critic-cp023-r1.md`; Docs `1N7LicCI1YuHrZ3T275iDBTVZYRNq9gOM`; Reports `14v8OUGYSFymugWer4OJrUJ_KQiS7_8TV`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-CP023-R1-2026-12-22.md` |
 | OVERHAUL-PLAN-CHALLENGE-2026-12-22.md | The overhaul plan (OVERHAUL-PLAN-2026-12-22.md), Challenge mode, 2026-12-22 | The plan's claim set attacked in full: 14 standing, 22 fallen, 7 unattacked. Heaviest falls: the claims ledger names five closed rows through the RP-128 to RP-132 register ID collision and calls the standing-whole count (443) open rows; IP-8 carries two prices (6 in OH-01's build-up, 9.5 inside the 43.75 anchor), moving the total to 99.5 on one reading; the renderer set is priced incomplete (no accessibility need priced, no OCR line against a corpus with scanned sources, the interim PDF.js form priced nowhere, PDF.js's 2.5 unitemized); three step discounts unitemized, two landing exactly on round totals; the freeze point (checkpoint-021, main at 56d36d2) already superseded by checkpoint-022 on main and DV-044 unclaimed; OH-10's acceptance written in Challenge mode, which issues no build verdict; the undecided pieces' deciding evidence unobtainable before their owning steps close | Unread | No published Gemini document established as answering, citing, or acting on it at its publication act | Home `webapp-loop/overhaul-plan-challenge.md`; Docs `1uDcISCOq6MC1qQgwPsVwQF7-qcWg8IpN`; Reports `1fgpsxtSs3F4jvgJCMaL7Myylekcqvvko`; repo: branch `gap-register-2026-12-20`, `docs/OVERHAUL-PLAN-CHALLENGE-2026-12-22.md` |
-| GEMINI-CRITIC-CP023-R2-2026-12-22.md | Checkpoint-023 r2 candidate, 2026-12-22 | Graded as a delta over the r1 candidate: DV-044's byte leg stands at candidate grade on the disclosed header-badge mechanism (all six captures and snapshots differing in bytes from checkpoint-022 and r1, the snapshots differing only in body_text_chars +16 and mobile header_h_px +1); RP-231's benchmark leg stands at candidate grade in its priced form; manifest verified byte for byte, scanner re-run concurring 5/5 with the loaded gate re-run at 31/31; DV-041's battery leg and DV-042 standing; no row closes and no new row is filed on candidate evidence | Unread | No published Gemini document established as answering, citing, or acting on it at its publication act | Home `webapp-loop/gemini-critic-cp023-r2.md`; Docs `1oOKn7mWfs4Nd4LXHtpGbvpCusge7fHVX`; Reports `1VHv8NKMERURXUxLnPdDAJDJvkVpe8QEh`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-CP023-R2-2026-12-22.md` |
+| GEMINI-CRITIC-CP023-R2-2026-12-22.md | Checkpoint-023 r2 candidate, 2026-12-22 | (residue) | Superseded | Residue form (the V3 form, applied by the checkpoint-023 r4 candidate grading act, 2026-12-22): answered before its supersession (the checkpoint-023 r3 candidate grading act, 2026-12-22): answered by the checkpoint-023 r3 candidate (folder `1Xg7ByS6mH24wyWTNlnbz_8iNygT7dU_X`), whose closure (CP023-R3-CLOSURE-AND-GATE-REPORT.md, ID `1_rvRvt7vanwZZetsYt8wBE28F4f9mIvB`) and manifest carry DV-044, this verdict's standing row, with the skeleton banner fields the r2 snapshots left empty now populated, and RP-231 with its record extended over the seven named gaps; Gemini's r3 panels (DEVILS-ADVOCATE-CRITIC-CP023-R3-2026-12-22.md, ID `1-uSQ01BmXpV105znESjNZYe2CvOK-Sbp`, and CP023-R3-CONSOLIDATED-DA-CRITIC.md, ID `1TvUmQym7CYGtsILsvl78d6FSnDMLsDe7`) grade the same ground; answered means taken up, not satisfied: DV-044, RP-231, DV-041, and DV-042 stand open. Superseded in the same act by GEMINI-CRITIC-CP023-R3-2026-12-22.md, the later grading over the checkpoint-023 candidate line, itself answered before its own supersession in the checkpoint-023 r4 candidate grading act, as that entry records, before this entry compressed | Home `webapp-loop/gemini-critic-cp023-r2.md`; Docs `1oOKn7mWfs4Nd4LXHtpGbvpCusge7fHVX`; Reports `1VHv8NKMERURXUxLnPdDAJDJvkVpe8QEh`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-CP023-R2-2026-12-22.md` |
+| GEMINI-CRITIC-CP023-R3-2026-12-22.md | Checkpoint-023 r3 candidate, 2026-12-22 | Graded as a delta over the r2 candidate: the media-guard delta verified (landscape wireframe 136px fully above fold on both packs, mobile badge overlap eliminated); the persona record extended over the seven named gaps at candidate grade; the skeleton banner fields populated on all six snapshots where r2's stood empty, the six loaded captures standing at r2's bytes; manifest verified byte for byte, scanner re-run concurring 5/5 with the loaded gate re-run at 31/31; DV-041's battery leg and DV-042 standing; no row closes and no new row is filed on candidate evidence | Superseded | Answered before its supersession (the checkpoint-023 r4 candidate grading act, 2026-12-22): answered by the checkpoint-023 r4 candidate (folder `109dnzlRhvNDnmE2bq4_CyMHipN8B7Gjd`), whose closure (CP023-R4-CLOSURE-AND-GATE-REPORT.md, ID `1Cj4pW-qiMbtP-88NBqgFMp7qdJAtJHZK`) carries DV-042, this verdict's standing row, with its cure standing at candidate grade, and RP-231 with its record extended; the r4 consolidated panel (CP023-R4-CONSOLIDATED-DA-CRITIC.md, ID `1h-bzQKGrtLKCITVJFBRaxB_QolSpmZvR`) grades the same ground; answered means taken up, not satisfied: DV-042, RP-231, DV-041, and DV-044 stand open, and RP-233 is filed in the answering pass. Superseded in the same act by GEMINI-CRITIC-CP023-R4-2026-12-22.md, the later grading over the checkpoint-023 candidate line | Home `webapp-loop/gemini-critic-cp023-r3.md`; Docs `1FbWd8UHOq7H8DXEPsb1HSxKaT5glAXDy`; Reports `1CsO6PNe7et4AM26TBcva8lHIeFVt4hq_`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-CP023-R3-2026-12-22.md` |
+| GEMINI-CRITIC-CP023-R4-2026-12-22.md | Checkpoint-023 r4 candidate, 2026-12-22 | Graded as a delta over the r3 candidate: DV-042's cure stands at candidate grade (REL-007, api/index.ts at G-C4 v3.15.0); CLS-001 and CLS-003 cured in their named forms; FAKE-001's cure partial on this side's grep (the SYN- class standing in three further pack files and the pack generator), filed as RP-233; the candidate's two new gate instruments unpublished in its tree, DV-041's battery leg standing; manifest verified byte for byte, scanner re-run concurring 5/5 with the loaded gate re-run at 31/31; no row closes on candidate evidence | Unread | No published Gemini document established as answering, citing, or acting on it at its publication act | Home `webapp-loop/gemini-critic-cp023-r4.md`; Docs `1QPF0lyjq4YY3al-BZmlvbAN69uViRvIw`; Reports `1OFHHXHcpc53XXitJyInZkQTZfTTDhNlX`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-CP023-R4-2026-12-22.md` |
 
 ## 3. Critic-form accounts
 
