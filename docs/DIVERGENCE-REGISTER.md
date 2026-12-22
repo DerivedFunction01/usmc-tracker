@@ -965,6 +965,48 @@ closed), 11 closed residues, 12 archived. Pruning (the
 V3 form): the eligibility test returns none on the same
 citation limb; no row moves to the archive.
 
+Checkpoint-023 r5 candidate pass (gemini-critic-cp023-r5.md)
+over the checkpoint-023 r5 candidate folder, graded as a
+delta over the r4 candidate: RP-233's cure stands at
+candidate grade in the gap register (the SYN- class at 0
+across the pack files, their dist-hosted mirror, and the
+pack generator); REL-008's triage parity and SEP-MD-001's
+em-dash cure verify; the evidence set is carried from r4
+byte for byte (DV-044 candidate note); the r5 consolidated
+panel's PASS_WITH_MINOR_P2_NOTES is graded claim by claim
+(its REL-002 key leg panel-concurred, its contents
+unverifiable from this side's 0-byte download); DV-041's
+battery leg stands (the candidate's two instruments
+unpublished in its tree). No row closes on candidate
+evidence. The register stands at 44 rows all-time: 33
+standing whole (25 open, 8 closed), 11 closed residues, 12
+archived. Pruning (the V3 form): the eligibility test
+returns none on the citation limb; no row moves to the
+archive.
+
+Fourteenth pass (gemini-critic-14.md) over the promoted
+checkpoint-023: DV-042 closes closed-verified (the wrapper
+comment at the release's own v3.15.0 in the promoted tree,
+source and dist) and DV-044 closes closed-verified (the
+promoted checkpoint's bundled captures and skeleton
+snapshots differing in bytes from its base checkpoint-022's
+on every file); RP-233 closes in the gap register on the
+same promoted evidence. The promoted tree is the r5
+candidate's tree whole but for the finalized manifest
+stamp. DV-041's battery leg stands. The OH-01 substrate
+contract documents are graded in the pass (finding 6): its
+claim list carries DV-042 and DV-044 as claimed ground in
+the same hour this pass closes them, and its three JSON
+artifacts stand unverifiable from this side's read
+(0-byte Drive CLI downloads). The register stands at 44
+rows all-time: 33 standing whole (23 open, 10 closed), 11
+closed residues, 12 archived. Pruning (the V3 form): the
+eligibility test over the standing closed set returns none
+(the two rows closing in this pass are unconsumed by any
+later standing record, and every standing closed row is
+cited in standing records, tested mechanically in this
+act); no row moves to the archive.
+
 ## DV-001. PERSIST-SIDESTORE: pack-level satisfaction of the side-store closure
 
 - Subject: checkpoint-009's closure of PERSIST-SIDESTORE
@@ -2414,6 +2456,8 @@ citation limb; no row moves to the archive.
 
 - Successor accounting 2026-12-22 (pass 13): checkpoint-022's tree whole on main at 5998bea over 56d36d2, tree bc0959dd, fresh-clone verified (587 tracked files), published as checkpoint fold-009 (EAF-RELEASE-20261222-fold-009) with channel twin REBASE-5998bea; the pre-advance main preserved in the rebase archive bundle usmc-tracker-pre-main-advance-cp022-2026-12-22.bundle (SHA-256 b73c9e754f429bb6ab9063387b35d74465aa38a44cf464ffba5382c63910914c, bundle-verified with clone-from-bundle proof before the push). DA-CP21F-01 stands cured in this promotion (this side's own promote_release.py --check run over the promoted tree returns rc 0, CHECK PASS, IMMUTABLE, artifacts 5). The fold line's deltas stand accounted in fold-009's evidence record in the same form; none re-landed by hand.
 
+- Successor accounting 2026-12-22 (pass 14): checkpoint-023's tree whole on main at 969a7b1 over 5998bea, tree 8e0052f1, fresh-clone verified (590 tracked files), published as checkpoint fold-010 (EAF-RELEASE-20261222-1151-fold-010) with channel twin REBASE-969a7b1; the pre-advance main preserved in the rebase archive bundle usmc-tracker-pre-main-advance-cp023-2026-12-22.bundle (SHA-256 9fdaf74b160c0b3f19ad29935e3688589b64fac04dcfb9c15d093b396ccf4e19, bundle-verified with clone-from-bundle proof before the push). Each fold-line delta stands accounted in fold-010's evidence record: carried in the new base already (the fold-009 base whole, in 969a7b1's ancestry), superseded by the checkpoint line's own later form (fold-009's checkpoint form, superseded by fold-010 in the series index), or standing as a re-land item under the correction plan's claim protocol (none arising from this advance); none re-landed by hand.
+
 ## DV-034. The checkpoint-016 candidate's in-tree manifest identity
 
 - Subject: the checkpoint-016 r3 candidate's
@@ -3082,6 +3126,16 @@ citation limb; no row moves to the archive.
   reports reached this side as 0-byte downloads, so no
   battery leg is verified from them; the row stands open
   on the battery leg alone.
+- Candidate note (gemini-critic-cp023-r5.md, finding 4):
+  the r5 candidate's battery is the same seven gates;
+  its hardened blocking scanner v2 and its DOM geometry
+  gate stand nowhere in its published tree, on this
+  side's find; the battery leg stands unmet.
+- Promoted note (gemini-critic-14.md, finding 5): the
+  promoted checkpoint-023's tree legs stand whole and
+  its battery is the same seven gates, the two new
+  instruments standing nowhere in the promoted tree;
+  the row stands open on the battery leg alone.
 
 ## DV-042. The API wrapper's version comment stands two releases back
 
@@ -3169,6 +3223,17 @@ citation limb; no row moves to the archive.
   own version, and its compiled server/dist/api/index.js
   differs from r3's carrying the cure. The row stands
   open: it closes only on promoted evidence.
+- Candidate note (gemini-critic-cp023-r5.md, finding 7):
+  the cure stands re-verified in the r5 candidate tree
+  on the same figures. The row stands open on promoted
+  evidence.
+- State: closed-verified (closed by the fourteenth
+  pass, gemini-critic-14.md, finding 2: the promoted
+  checkpoint-023 tree's api/index.ts opens with
+  "G-C4 v3.15.0", the release's own version, and its
+  compiled server/dist/api/index.js carries the same;
+  the row's closing leg stands met on promoted
+  evidence).
 
 ## DV-043. The checkpoint-022 r1 candidate publishes an empty folder
 - Filed by the checkpoint-022 r1 candidate pass
@@ -3245,3 +3310,16 @@ citation limb; no row moves to the archive.
   skeleton delta over r3 is the explicit pack key on all
   six snapshots (CLS-003). The row stands open on
   promoted evidence.
+- Candidate note (gemini-critic-cp023-r5.md, finding 6):
+  the r5 candidate's six captures and six skeleton
+  snapshots are byte-identical to r4's, carried not
+  regenerated; its closure's table is drawn against
+  checkpoint-022 only and is true as drawn. The row
+  stands open on promoted evidence.
+- State: closed-verified (closed by the fourteenth
+  pass, gemini-critic-14.md, finding 4: the promoted
+  checkpoint-023's bundled captures and skeleton
+  snapshots differ in bytes from its base
+  checkpoint-022's on every file, verified by this
+  side's comparison; the row's closing leg stands met
+  on promoted evidence).
