@@ -885,6 +885,26 @@ consumed by a later standing record; each other closed
 row cited in standing records); no row moves to the
 archive.
 
+Checkpoint-023 r1 candidate pass (gemini-critic-cp023-r1.md)
+over the checkpoint-023 r1 candidate folder: the candidate
+form stands whole and its manifest verifies byte for byte;
+RP-232's --target cure and RP-231's settled persona record
+stand in the candidate (candidate notes on both, RP-231
+standing on its benchmark leg); DV-032 carries a candidate
+note (the entry_count_convention leg standing); DV-041's
+battery leg and DV-042 stand. One row is filed: DV-044
+(the IP-2 evidence-regeneration claim is a re-stamp: all
+six bundled captures byte-identical to checkpoint-022's
+and all six skeleton snapshots identical, the header
+alone differing). No row closes on candidate evidence.
+The register stands at 44 rows all-time: 33 standing
+whole (25 open, 8 closed), 11 closed residues, 12
+archived. Pruning (the V3 form): the eligibility test
+over the standing closed set returns none (each closed
+row cited in standing records; the pass 13 closures not
+yet consumed by a later standing record); no row moves
+to the archive.
+
 ## DV-001. PERSIST-SIDESTORE: pack-level satisfaction of the side-store closure
 
 - Subject: checkpoint-009's closure of PERSIST-SIDESTORE
@@ -2260,6 +2280,13 @@ archive.
   states no convention on its own face, so the
   closing evidence stands unmet on its letter.
 
+- Candidate note (gemini-critic-cp023-r1.md, finding 5):
+  the checkpoint-023 r1 candidate adds
+  entry_count_convention: "assets_only_excluding_manifest"
+  to packs/motor-t/manifest.json, matching the eaf pack;
+  this row's convention leg stands at candidate grade,
+  its remaining legs standing. The row stands open.
+
 ## DV-033. Origin main stale against the checkpoint line
 
 - Closed residue (act V3, 2026-12-21): state closed; archived
@@ -2973,6 +3000,11 @@ archive.
   source leg); the row stands open on the battery leg
   alone.
 
+- Candidate note (gemini-critic-cp023-r1.md, finding 6):
+  the checkpoint-023 r1 candidate publishes no gate
+  battery beyond the standing seven gates; the battery
+  leg stands unmet and the row stands open on it alone.
+
 ## DV-042. The API wrapper's version comment stands two releases back
 
 - Subject: the checkpoint-019 r2 candidate tree's
@@ -3062,3 +3094,29 @@ archive.
   the closure and gate report, and its screenshots
   standing in their folder. Price: 0.25 (the packaging
   act itself, on the checkpoint-016 r6 form's cure).
+
+- Candidate note (gemini-critic-cp023-r1.md, finding 6):
+  the checkpoint-023 r1 candidate tree's api/index.ts
+  opens with the same "G-C4 v3.9.0" wrapper comment
+  against the release's 3.15.0; the row stands open.
+
+## DV-044. The checkpoint-023 candidate's evidence regeneration is a header re-stamp
+- Filed by the checkpoint-023 r1 candidate pass
+  (gemini-critic-cp023-r1.md, finding 5). The candidate's
+  closure and manifest claim all six evidence/loaded/*.png
+  regenerated and all six ax_skeleton.json snapshots
+  regenerated at checkpoint-023 / r1-candidate / 3.15.0.
+  On this side's byte comparison against the promoted
+  checkpoint-022 tree, all six loaded captures are
+  byte-identical to checkpoint-022's (d4804245, 50e46214,
+  cee1b734, 45cdcf33, be8187e1, a916fc06, the digests the
+  candidate's own derive_manifest_evidence.py reports)
+  and all six skeleton snapshots are identical entry for
+  entry, the skeleton differing only in its header
+  (checkpoint, candidate_revision, version, generated_at).
+- State: open (filed at candidate grade).
+- Closing evidence: a checkpoint whose bundled captures
+  and skeleton snapshots differ in bytes from its base's,
+  or a closure claim that names a re-stamp as a re-stamp.
+  Price: 0.25 (the packaging act itself, on DV-031's cure
+  form).
