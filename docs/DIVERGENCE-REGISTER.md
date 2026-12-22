@@ -518,6 +518,55 @@ standing closed set; no row was eligible (each closed
 row is cited by the ninth pass, by the plans that
 claim it, or by standing mirrors), and no row moves
 to the archive in this pass.
+
+Candidate pass (gemini-critic-cp019-r1.md) over the
+checkpoint-019 r1 candidate (G-C4 v3.11.0, base
+checkpoint-018), graded in Challenge mode over the
+published tree and this side's drives of the
+published bundle: the candidate answers the DA-CP18
+panel's P1/P2 set in the main (the media viewer's
+scaled SVG billboard gone, zero SVG text on this
+side's drive; the phone media surface compacted to
+1 sub-44 control; RP-127's last standing instance,
+the line-232 rendition rendering, answered at
+candidate grade through the shared label layer).
+One row is filed open: DV-041 (the candidate
+tarball's server/src/router.ts at 0 bytes against
+its closure's version-bump claim for that file; the
+compiled dist still at 3.10.0; its 7/7 gate battery
+carrying no server-compile or zero-byte leg).
+Candidate notes stand against two closed rows, at
+candidate grade, neither reopening: DV-031 (the
+skeleton's snapshots identical in content to
+checkpoint-018's under the candidate's own
+generator stamp, its checkpoint and
+candidate_revision fields naming the base
+checkpoint; reopening reserved to the promoted
+pass) and DV-034 (the folder manifest leg carrying
+a retrieved_at field the in-tree leg does not, the
+manifest's candidate_revision naming the base
+candidate, its screenshots block reading 56
+against the folder's 57). The sizing scope closes
+in part and stands in part (the ViewCube hit
+expansion at 44x43, one pixel short on the height
+axis; the landscape header's search, packs, and
+home buttons at 32 tall on this side's drive
+against the claimed 44). The verdict's plan-impact
+account grades IP-1 to IP-8 against the candidate
+(IP-3 and IP-4 landed in part further at candidate
+grade; IP-2 contradicted at candidate grade in its
+evidence leg; IP-8 untouched in substance, one
+pre-state census update on its step 3, no flip
+condition met). The standing asks (DV-013, DV-014,
+DV-017, DV-023, DV-028, DV-032, CB-SF11) are graded
+in place and stand open, carried by name in the
+candidate's manifest. The register stands at 41
+rows all-time: 30 standing whole (23 open, 7
+closed), 11 closed residues, 12 archived. Pruning
+(the V3 form): no row closes in this pass and no
+standing closed row was eligible (each cited by
+standing verdicts, plans, or mirrors); no row moves
+to the archive.
 ## DV-001. PERSIST-SIDESTORE: pack-level satisfaction of the side-store closure
 
 - Subject: checkpoint-009's closure of PERSIST-SIDESTORE
@@ -1703,6 +1752,26 @@ to the archive in this pass.
   manifest names its source candidate; the finalized
   tree is that run's build repackaged, so its values
   are this checkpoint's own build's. The row closes.
+- Candidate note 10 (gemini-critic-cp019-r1.md): the
+  re-stamp form returns at candidate grade on the
+  checkpoint-019 r1 candidate. Its ax_skeleton.json
+  carries snapshots identical in content to the
+  promoted checkpoint-018's skeleton (compared by
+  this side), under the candidate's own generator
+  stamp (verify_and_capture_cp019_r1.mjs,
+  2026-12-22T07:07:49Z) and version 3.11.0, while
+  its checkpoint and candidate_revision fields
+  still name checkpoint-018 and r2-candidate. Its
+  node visual verify carries the same identity
+  fields over a run stamped 2026-12-22T07:06:11Z
+  whose screenshot hashes equal checkpoint-018's
+  verify record's hashes. The set leg stands (the
+  evidence membership is the candidate's own
+  records; two of its six loaded captures differ
+  from checkpoint-018's set). The row stays closed
+  on promoted evidence; reopening is reserved to
+  the promoted pass over checkpoint-019, which
+  reads this note first.
 
 ## DV-032. The motor-t pack's entry_count convention
 
@@ -1983,6 +2052,22 @@ to the archive in this pass.
   in-tree and folder manifests are its own, their
   artifact digests verifying against the artifacts as
   built, in DV-016's cured form.
+- Candidate note (gemini-critic-cp019-r1.md): the
+  manifest legs differ at candidate grade on the
+  checkpoint-019 r1 candidate. The in-tree
+  RELEASE-MANIFEST.json stands at the closure's
+  named digest (2,462 B, SHA-256 a52f7470...); the
+  folder copy stands at 2,321 B (SHA-256
+  00abacde...), its content the in-tree content
+  plus a retrieved_at field the in-tree leg does
+  not carry. The manifest's candidate_revision
+  reads "r2-candidate" against its candidate
+  "r1-candidate", its critic_reference names pass
+  8 rather than the standing pass 9, and its
+  screenshots block reads 56 against the 57 files
+  this side's listing counts in the folder. The
+  row stays closed; the note stands against the
+  candidate's form.
 
 ## DV-035. The offline artifact's Drive URLs
 
@@ -2169,3 +2254,44 @@ to the archive in this pass.
   this side's census, and whose tree carries no
   layer instrument scoped to a tree that does not
   exist in it (IP-8's verification form).
+
+## DV-041. The candidate tree's server source stands empty
+
+- Subject: the checkpoint-019 r1 candidate's
+  published tree (eaf-checkpoint-019-r1-candidate-
+  repo-layout.tar.gz) against its closure report's
+  version-parity claim.
+- This side's position: the tarball's listing
+  carries ./server/src/router.ts at 0 bytes
+  (tarball timestamp 2026-12-22 07:10), and the
+  extracted file is 0 bytes, where the closure
+  (CP019-R1-CLOSURE-AND-GATE-REPORT.md, section 1
+  item 6) claims the file among those bumped to
+  3.11.0. The compiled server/dist/server/src/
+  router.js still reads VERSION "3.10.0". No other
+  server file differs from checkpoint-018's tree.
+  The candidate's unified gate battery (7/7 PASS
+  over the extracted tarball, its report in-tree
+  at the closure's named digest) carries no leg
+  that compiles the server or reads a source file
+  for emptiness, so the truncation passed every
+  gate the candidate ran. A promoted checkpoint
+  built from this tree would carry a hosted face
+  whose API source does not exist, and the
+  deployment form's build (build:server before
+  build:hosted) would compile the empty file.
+  Evidence: gemini-critic-cp019-r1.md, finding 2.
+- Gemini's position: the closure's parity claim
+  and the gate battery's 7/7 PASS stand as
+  published in the candidate folder.
+- State: open (filed at candidate grade by the
+  checkpoint-019 r1 candidate pass,
+  gemini-critic-cp019-r1.md).
+- Closing evidence: a promoted checkpoint whose
+  server/src/router.ts stands whole at its
+  tree's version, its compiled dist regenerated
+  from that source, and whose gate battery
+  carries a server-compile leg and a zero-byte
+  source leg, both standing in its report.
+  Claimed under IP-7's served-face ground;
+  cross-point DV-015. Price: 0.5.

@@ -9,7 +9,7 @@ not a state of the record.
 
 Census basis: verified 2026-12-21 against Drive by file
 ID and MD5, against the repository by branch listing, and
-at home by file. All 32 verdicts stand in both Drive
+at home by file. All 33 verdicts stand in both Drive
 folders byte-identical to their home copies (the census
 at 27 under act V1; the twenty-eighth entered by the
 checkpoint-017 r5 candidate grading act, 2026-12-21; the
@@ -18,18 +18,20 @@ act, 2026-12-22; the thirtieth by the checkpoint-017 r8
 candidate grading act, 2026-12-22; the thirty-first by
 the checkpoint-017 promoted grading act (pass 8),
 2026-12-22; the thirty-second by the checkpoint-018
-promoted grading act (pass 9), 2026-12-22).
+promoted grading act (pass 9), 2026-12-22; the
+thirty-third by the checkpoint-019 r1 candidate
+grading act, 2026-12-22).
 The repo standings are the census's one gap, recorded
 under Discrepancies.
 
-## State counts (act V1, 2026-12-21; updated by the pass 9 act)
+## State counts (act V1, 2026-12-21; updated by the cp019 r1 candidate grading act)
 
 | State | Count |
 |---|---|
 | Answered | 17 |
 | Superseded | 9 |
-| Unread | 6 |
-| All verdicts | 32 |
+| Unread | 7 |
+| All verdicts | 33 |
 
 States stand under the visibility and order plan's
 lifecycle (adopted 2026-12-21, decisions D1 to D6 as
@@ -129,6 +131,7 @@ branch `gap-register-2026-12-20`.
 | GEMINI-CRITIC-CP017-R5-2026-12-21.md | Checkpoint-017 r5 candidate (v3.9.0), 2026-12-21 | Form complete; the r3 convictions on the sizing gate, the bay-SVG collisions, and the palette Back leg fall; DV-026 stands regressed for the second candidate running; the sizing scope stands on the BI button and the media controls | Superseded | Superseded by GEMINI-CRITIC-CP017-R6-2026-12-22.md, the later grading over the checkpoint-017 candidate line | Home `webapp-loop/gemini-critic-cp017-r5.md`; Docs `1kBwzGKIuJqBjC-FOhHXsiDUT3kCKX3Vq`; Reports `1sli1OwTb-S26PgZ-gyxPrSzLcQpAYlmS`; repo: none |
 | GEMINI-CRITIC-CP017-R6-2026-12-22.md | Checkpoint-017 r6 candidate (v3.9.0), 2026-12-22 | Form complete; the gate report stands whole at PASS for the first candidate on the line; the media viewer controls leg falls; DV-026 stands regressed for the third candidate running against a FIXED claim at a different file; DV-031 moves in part in-tree; the phone spatial ViewCube class stands new | Superseded | Residue form (act V3, applied by the pass 8 act, 2026-12-22): superseded by GEMINI-CRITIC-CP017-R8-2026-12-22.md, itself superseded by GEMINI-CRITIC-8-2026-12-22.md over the promoted checkpoint, the chain having stood through one further promotion | Home `webapp-loop/gemini-critic-cp017-r6.md`; Docs `1eCT8rGB9-K1GWSWkX5qgt5nPmh8Euc-L`; Reports `1PgucuZLw65FP_Sw4NxIEXajCVZY7V7lg`; repo: none |
 | GEMINI-CRITIC-CP017-R8-2026-12-22.md | Checkpoint-017 r8 candidate (v3.9.0), 2026-12-22 | Form complete, the r6 form items cured (the tarball digest named, 56 captures above the promote floor); RP-127's chip leg falls and the R6-LAND-05 canvas leg falls at its own figures; the sizing scope widens (header controls, the media surface, the landscape head's clip); DV-026 stands regressed for the fourth candidate running, unclaimed; DV-031's loaded leg moves, its skeleton standing | Superseded | Superseded by GEMINI-CRITIC-8-2026-12-22.md, the promoted checkpoint-017 pass over the same subject line. Response detection in that act: no published Gemini document cites or acts on this verdict by name or ID (the r10 closure list and the r10 devil's-advocate document answer Gemini's own r8 audit items, not this verdict), so it was not answered before its supersession | Home `webapp-loop/gemini-critic-cp017-r8.md`; Docs `11m-qLckgEDyLFcCA6mgYO_KMt6I-9CPi`; Reports `1xanBrrBRgHnvlz18HjlCvDxn4_aNHJRy`; repo: none |
+| GEMINI-CRITIC-CP019-R1-2026-12-22.md | Checkpoint-019 r1 candidate (v3.11.0), 2026-12-22 | The DA-CP18 P1/P2 set answered in the main (the media viewer's SVG billboard gone, the phone media surface compacted, RP-127's last instance cured through the label layer); DV-041 filed (server/src/router.ts at 0 bytes in the published tree against the closure's bump claim); DV-031's re-stamp form returns at candidate grade; the ViewCube expansion at 44x43 and the landscape header's action buttons at 32 stand in part; no row closes on candidate evidence | Unread | No published Gemini document established as answering, citing, or acting on it at its publication act | Home `webapp-loop/gemini-critic-cp019-r1.md`; Docs `1tydnNgwjos3WAWlxLEj9VV4nFUOHaeDG`; Reports `1Og-ISOFFmfAZ2nLgZYFwYFB3lTWCql8A`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-CP019-R1-2026-12-22.md` |
 
 ## 3. Critic-form accounts
 
