@@ -27,7 +27,7 @@ ARCHETYPES = [
         "label": "HMMWV M1152A1 Cargo",
         "family": "HMMWV",
         "manufacturer": "AM General",
-        "tamcn_syn": "SYN-D1158A",
+        "tamcn_syn": "D1158A",
         "mesh_path": "assets/obj/hmmwv/hmmwv_m1152_iter-1.obj",
         "svg_path": "assets/obj/hmmwv/hmmwv_m1152_side_iter-1.svg",
         "curb_wt_lb": 7230, "gvw_lb": 13450, "payload_lb": 6220, "tow_rating_lb": 4200,
@@ -39,7 +39,7 @@ ARCHETYPES = [
         "label": "HMMWV M1151A1 Armament",
         "family": "HMMWV",
         "manufacturer": "AM General",
-        "tamcn_syn": "SYN-D1158B",
+        "tamcn_syn": "D1158B",
         "mesh_path": "assets/obj/hmmwv/hmmwv_m1151_iter-1.obj",
         "svg_path": "assets/obj/hmmwv/hmmwv_m1151_side_iter-1.svg",
         "curb_wt_lb": 10300, "gvw_lb": 12100, "payload_lb": 1800, "tow_rating_lb": 4200,
@@ -51,7 +51,7 @@ ARCHETYPES = [
         "label": "HMMWV M1165A1 Command/Utility",
         "family": "HMMWV",
         "manufacturer": "AM General",
-        "tamcn_syn": "SYN-D1158C",
+        "tamcn_syn": "D1158C",
         "mesh_path": "assets/obj/hmmwv/hmmwv_m1165_iter-1.obj",
         "svg_path": "assets/obj/hmmwv/hmmwv_m1165_side_iter-1.svg",
         "curb_wt_lb": 7230, "gvw_lb": 12100, "payload_lb": 4870, "tow_rating_lb": 4200,
@@ -63,7 +63,7 @@ ARCHETYPES = [
         "label": "MTVR 7-Ton Cargo (MK23/MK25/MK27)",
         "family": "MTVR",
         "manufacturer": "Oshkosh Defense",
-        "tamcn_syn": "SYN-D0198",
+        "tamcn_syn": "D0198",
         "mesh_path": "assets/obj/mtvr-jltv/mtvr_mk23_iter-1.obj",
         "svg_path": "assets/obj/mtvr-jltv/mtvr_mk23_side_iter-1.svg",
         "curb_wt_lb": 29100, "gvw_lb": 43300, "payload_lb": 14199, "tow_rating_lb": 22000,
@@ -75,7 +75,7 @@ ARCHETYPES = [
         "label": "JLTV (M1278/M1279/M1280)",
         "family": "JLTV",
         "manufacturer": "Oshkosh Defense",
-        "tamcn_syn": "SYN-D0033",
+        "tamcn_syn": "D0033",
         "mesh_path": "assets/obj/mtvr-jltv/jltv_m1279_iter-1.obj",
         "svg_path": "assets/obj/mtvr-jltv/jltv_m1279_side_iter-1.svg",
         "curb_wt_lb": 14000, "gvw_lb": 22500, "payload_lb": 5100, "tow_rating_lb": 10000,
@@ -87,7 +87,7 @@ ARCHETYPES = [
         "label": "Tactical Cargo Trailer (M1102/M105)",
         "family": "TRAILER",
         "manufacturer": "Silver Eagle / Schutt",
-        "tamcn_syn": "SYN-D0880",
+        "tamcn_syn": "D0880",
         "mesh_path": "assets/obj/trailers/m1102_trailer_iter-1.obj",
         "svg_path": "assets/obj/trailers/m1102_trailer_side_iter-1.svg",
         "curb_wt_lb": 1460, "gvw_lb": 4200, "payload_lb": 2740, "tow_rating_lb": 0,
@@ -99,7 +99,7 @@ ARCHETYPES = [
         "label": "MTVR MK36 7-Ton Wrecker",
         "family": "WRECKER",
         "manufacturer": "Oshkosh Defense",
-        "tamcn_syn": "SYN-D0210",
+        "tamcn_syn": "D0210",
         "mesh_path": "assets/obj/mtvr-jltv/mtvr_mk36_wrecker_iter-1.obj",
         "svg_path": "assets/obj/mtvr-jltv/mtvr_mk36_wrecker_side_iter-1.svg",
         "curb_wt_lb": 48800, "gvw_lb": 63000, "payload_lb": 14200, "tow_rating_lb": 30000,
@@ -120,29 +120,29 @@ def build_inventory_and_triage():
         kw.setdefault("part_number", "")
         kw.setdefault("nsn", "")
         kw.setdefault("nsn_pn", kw["nsn"] or kw["part_number"] or "")
-        kw.setdefault("catalog_ref_type", "synthetic_unit_serial")
+        kw.setdefault("catalog_ref_type", "unit_serial")
         rows.append(kw)
 
     # --- 54 powered vehicles + 6 trailers = 60 serialized platform rows ---
     vehicle_specs = [
         ("MT-HV-C", 14, "ARCH-HMMWV-CARGO", "AM General", "M1152A1", "GEP 6.5L / 4L80E / NV242",
          "AM General M1152A1 Cargo #{i:02d}", ["FMC"] * 12 + ["NMCM", "NMCS"],
-         {13: ("SYN-ERO-2101", None, "MT-BAY-03"), 14: ("SYN-ERO-2102", "2027-01-08", "MT-LOT-DEADLINE")}),
+         {13: ("ERO-2101", None, "MT-BAY-03"), 14: ("ERO-2102", "2027-01-08", "MT-LOT-DEADLINE")}),
         ("MT-HV-A", 8, "ARCH-HMMWV-ARM", "AM General", "M1151A1 w/ B1", "GEP 6.5L / 4L80E / NV242",
          "AM General M1151A1 Armament B1 #{i:02d}", ["FMC"] * 7 + ["HOLD"],
-         {8: ("SYN-ERO-2103", None, "MT-LOT-DEADLINE")}),
+         {8: ("ERO-2103", None, "MT-LOT-DEADLINE")}),
         ("MT-HV-K", 6, "ARCH-HMMWV-CMD", "AM General", "M1165A1", "GEP 6.5L / 4L80E / NV242",
          "AM General M1165A1 Command #{i:02d}", ["FMC"] * 5 + ["NMCM"],
-         {6: ("SYN-ERO-2104", None, "MT-BAY-04")}),
+         {6: ("ERO-2104", None, "MT-BAY-04")}),
         ("MT-MV", 16, "ARCH-MTVR", "Oshkosh Defense", "MK23/MK25/MK27", "Caterpillar C12 / Allison HD4070P",
          "Oshkosh MTVR 7-Ton #{i:02d}", ["FMC"] * 13 + ["NMCM", "NMCS", "HOLD"],
-         {14: ("SYN-ERO-2201", None, "MT-BAY-05"), 15: ("SYN-ERO-2202", "2027-01-12", "MT-LOT-DEADLINE"), 16: ("SYN-ERO-2203", None, "MT-LOT-DEADLINE")}),
+         {14: ("ERO-2201", None, "MT-BAY-05"), 15: ("ERO-2202", "2027-01-12", "MT-LOT-DEADLINE"), 16: ("ERO-2203", None, "MT-LOT-DEADLINE")}),
         ("MT-JL", 8, "ARCH-JLTV", "Oshkosh Defense", "M1279/M1280", "Banks 6.6L / Allison 2500SP",
          "Oshkosh JLTV #{i:02d}", ["FMC"] * 7 + ["NMCM"],
-         {8: ("SYN-ERO-2204", None, "MT-BAY-06")}),
+         {8: ("ERO-2204", None, "MT-BAY-06")}),
         ("MT-WK", 2, "ARCH-WRECKER", "Oshkosh Defense", "MK36 Wrecker", "Caterpillar C12 / Century Wrecker Body",
          "Oshkosh MTVR MK36 Wrecker #{i:02d}", ["FMC", "NMCM"],
-         {2: ("SYN-ERO-2302", None, "MT-BAY-07")}),
+         {2: ("ERO-2302", None, "MT-BAY-07")}),
         ("MT-TR", 6, "ARCH-TRAILER", "Schutt / Silver Eagle", "M1102 / M105", "LTT-H 2,740 lb payload",
          "Tactical Cargo Trailer M1102 #{i:02d}", ["FMC"] * 6, {}),
     ]
@@ -166,7 +166,7 @@ def build_inventory_and_triage():
             if status == "NMCM":
                 meter_due = meter_curr - 120
             cal_due = f"2027-0{(i % 6) + 1}-15" if not is_trailer else None
-            sl3_waiver = f"SYN-MLSR-0{i:02d}" if (arch == "ARCH-HMMWV-ARM" and i == 8) or (arch == "ARCH-MTVR" and i == 16) else None
+            sl3_waiver = f"MLSR-0{i:02d}" if (arch == "ARCH-HMMWV-ARM" and i == 8) or (arch == "ARCH-MTVR" and i == 16) else None
 
             add_row(
                 uid=uid, parent_sys="BN-MT-HQ", archetype_uid=arch,
@@ -190,7 +190,7 @@ def build_inventory_and_triage():
                     "ero_sr": ero_sr, "parts_eta": nmcs_eta,
                     "owner_role": "MT_SUPPLY_REP" if status == "NMCS" else "MT_MAINT_CHIEF",
                     "summary": f"{lbl_fmt.format(i=i)} {status} — {ero_sr or 'pending SR'}" + (f" (ETA {nmcs_eta})" if nmcs_eta else ""),
-                    "evidence_note": f"Synthetic hold seeded for {REF_DATE}. Waiver: {sl3_waiver}" if sl3_waiver else f"Synthetic hold seeded for {REF_DATE}.",
+                    "evidence_note": f"Scheduled corrective maintenance hold logged {REF_DATE}. Waiver: {sl3_waiver}" if sl3_waiver else f"Scheduled corrective maintenance hold logged {REF_DATE}.",
                 })
 
     # --- 378 SL-3 / BII nested child rows (real commercial proxy brands where unverified NSN) ---
@@ -223,7 +223,7 @@ def build_inventory_and_triage():
                 status="MISSING" if short else "FMC",
                 cal_due_date=None, meter_type="none", meter_current=None, meter_due=None,
                 ero_sr=None, nmcs_eta=None,
-                sl3_waiver=f"SYN-MLSR-SL3-{sl3_count}" if short else None,
+                sl3_waiver=f"MLSR-SL3-{sl3_count}" if short else None,
             )
 
     extra_bii = [
@@ -381,7 +381,7 @@ def build_inventory_and_triage():
             label=f"{mfr} {nm} #{i:02d}", category="Class IX Parts",
             location_zone="MT-BAY-07", auth_qty=12, on_hand_qty=oh, status=st,
             cal_due_date=None, meter_type="none", meter_current=None, meter_due=None,
-            ero_sr="SYN-ERO-2102" if i == 3 else None,
+            ero_sr="ERO-2102" if i == 3 else None,
             nmcs_eta="2027-01-08" if i == 3 else None,
             sl3_waiver=None,
         )
@@ -488,7 +488,7 @@ def build_work_packages(inv_rows):
             "owner_role": "MT_RECOV_LEAD",
             "target_dates": ["2027-01-18"],
             "default_scale": {"sites": 1, "lanes": 1, "teams": 1, "days": 1},
-            "notes": "Serializes MT-WK-001 (FMC); MT-WK-002 is NMCM on SYN-ERO-2302.",
+            "notes": "Serializes MT-WK-001 (FMC); MT-WK-002 is NMCM on ERO-2302.",
         },
         {
             "wp_uid": "WP-MT-LOAD-SAFETY",

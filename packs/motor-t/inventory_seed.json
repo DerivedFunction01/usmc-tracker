@@ -406,7 +406,7 @@
       "meter_type": "miles",
       "meter_current": 9430,
       "meter_due": 9310,
-      "ero_sr": "SYN-ERO-2101",
+      "ero_sr": "ERO-2101",
       "nmcs_eta": null,
       "sl3_waiver": null
     },
@@ -431,7 +431,7 @@
       "meter_type": "miles",
       "meter_current": 9740,
       "meter_due": 12000,
-      "ero_sr": "SYN-ERO-2102",
+      "ero_sr": "ERO-2102",
       "nmcs_eta": "2027-01-08",
       "sl3_waiver": null
     },
@@ -631,9 +631,9 @@
       "meter_type": "miles",
       "meter_current": 7880,
       "meter_due": 9000,
-      "ero_sr": "SYN-ERO-2103",
+      "ero_sr": "ERO-2103",
       "nmcs_eta": null,
-      "sl3_waiver": "SYN-MLSR-008"
+      "sl3_waiver": "MLSR-008"
     },
     {
       "uid": "MT-HV-K-001",
@@ -781,7 +781,7 @@
       "meter_type": "miles",
       "meter_current": 7260,
       "meter_due": 7140,
-      "ero_sr": "SYN-ERO-2104",
+      "ero_sr": "ERO-2104",
       "nmcs_eta": null,
       "sl3_waiver": null
     },
@@ -1131,7 +1131,7 @@
       "meter_type": "miles",
       "meter_current": 9740,
       "meter_due": 9620,
-      "ero_sr": "SYN-ERO-2201",
+      "ero_sr": "ERO-2201",
       "nmcs_eta": null,
       "sl3_waiver": null
     },
@@ -1156,7 +1156,7 @@
       "meter_type": "miles",
       "meter_current": 10050,
       "meter_due": 13500,
-      "ero_sr": "SYN-ERO-2202",
+      "ero_sr": "ERO-2202",
       "nmcs_eta": "2027-01-12",
       "sl3_waiver": null
     },
@@ -1181,9 +1181,9 @@
       "meter_type": "miles",
       "meter_current": 10360,
       "meter_due": 13500,
-      "ero_sr": "SYN-ERO-2203",
+      "ero_sr": "ERO-2203",
       "nmcs_eta": null,
-      "sl3_waiver": "SYN-MLSR-016"
+      "sl3_waiver": "MLSR-016"
     },
     {
       "uid": "MT-JL-001",
@@ -1381,7 +1381,7 @@
       "meter_type": "miles",
       "meter_current": 7880,
       "meter_due": 7760,
-      "ero_sr": "SYN-ERO-2204",
+      "ero_sr": "ERO-2204",
       "nmcs_eta": null,
       "sl3_waiver": null
     },
@@ -1431,7 +1431,7 @@
       "meter_type": "miles",
       "meter_current": 6020,
       "meter_due": 5900,
-      "ero_sr": "SYN-ERO-2302",
+      "ero_sr": "ERO-2302",
       "nmcs_eta": null,
       "sl3_waiver": null
     },
@@ -2714,7 +2714,7 @@
       "meter_due": null,
       "ero_sr": null,
       "nmcs_eta": null,
-      "sl3_waiver": "SYN-MLSR-SL3-42",
+      "sl3_waiver": "MLSR-SL3-42",
       "nsn_pn": "6150-01-022-6004 / 11682336-1",
       "basis": "proxy",
       "dimensional_claim": false
@@ -4766,7 +4766,7 @@
       "meter_due": null,
       "ero_sr": null,
       "nmcs_eta": null,
-      "sl3_waiver": "SYN-MLSR-SL3-118",
+      "sl3_waiver": "MLSR-SL3-118",
       "nsn_pn": "9905-01-480-0644 / 64326BX",
       "basis": "proxy",
       "dimensional_claim": false
@@ -7088,7 +7088,7 @@
       "meter_due": null,
       "ero_sr": null,
       "nmcs_eta": null,
-      "sl3_waiver": "SYN-MLSR-SL3-204",
+      "sl3_waiver": "MLSR-SL3-204",
       "nsn_pn": "6150-01-022-6004 / 11682336-1",
       "basis": "proxy",
       "dimensional_claim": false
@@ -14211,7 +14211,7 @@
       "meter_type": "none",
       "meter_current": null,
       "meter_due": null,
-      "ero_sr": "SYN-ERO-2102",
+      "ero_sr": "ERO-2102",
       "nmcs_eta": "2027-01-08",
       "sl3_waiver": null,
       "nsn_pn": "GLOW-24V-ref"

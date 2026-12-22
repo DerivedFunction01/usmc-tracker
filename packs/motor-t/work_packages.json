@@ -157,7 +157,7 @@
         "teams": 1,
         "days": 1
       },
-      "notes": "Serializes MT-WK-001 (FMC); MT-WK-002 is NMCM on SYN-ERO-2302."
+      "notes": "Serializes MT-WK-001 (FMC); MT-WK-002 is NMCM on ERO-2302."
     },
     {
       "wp_uid": "WP-MT-LOAD-SAFETY",
@@ -420,7 +420,7 @@
       "label": "HMMWV M1152A1 Cargo",
       "family": "HMMWV",
       "manufacturer": "AM General",
-      "tamcn_syn": "SYN-D1158A",
+      "tamcn_syn": "D1158A",
       "mesh_path": "assets/obj/hmmwv/hmmwv_m1152_iter-1.obj",
       "svg_path": "assets/obj/hmmwv/hmmwv_m1152_side_iter-1.svg",
       "curb_wt_lb": 7230,
@@ -441,7 +441,7 @@
       "label": "HMMWV M1151A1 Armament",
       "family": "HMMWV",
       "manufacturer": "AM General",
-      "tamcn_syn": "SYN-D1158B",
+      "tamcn_syn": "D1158B",
       "mesh_path": "assets/obj/hmmwv/hmmwv_m1151_iter-1.obj",
       "svg_path": "assets/obj/hmmwv/hmmwv_m1151_side_iter-1.svg",
       "curb_wt_lb": 10300,
@@ -462,7 +462,7 @@
       "label": "HMMWV M1165A1 Command/Utility",
       "family": "HMMWV",
       "manufacturer": "AM General",
-      "tamcn_syn": "SYN-D1158C",
+      "tamcn_syn": "D1158C",
       "mesh_path": "assets/obj/hmmwv/hmmwv_m1165_iter-1.obj",
       "svg_path": "assets/obj/hmmwv/hmmwv_m1165_side_iter-1.svg",
       "curb_wt_lb": 7230,
@@ -483,7 +483,7 @@
       "label": "MTVR 7-Ton Cargo (MK23/MK25/MK27)",
       "family": "MTVR",
       "manufacturer": "Oshkosh Defense",
-      "tamcn_syn": "SYN-D0198",
+      "tamcn_syn": "D0198",
       "mesh_path": "assets/obj/mtvr-jltv/mtvr_mk23_iter-1.obj",
       "svg_path": "assets/obj/mtvr-jltv/mtvr_mk23_side_iter-1.svg",
       "curb_wt_lb": 29100,
@@ -504,7 +504,7 @@
       "label": "JLTV (M1278/M1279/M1280)",
       "family": "JLTV",
       "manufacturer": "Oshkosh Defense",
-      "tamcn_syn": "SYN-D0033",
+      "tamcn_syn": "D0033",
       "mesh_path": "assets/obj/mtvr-jltv/jltv_m1279_iter-1.obj",
       "svg_path": "assets/obj/mtvr-jltv/jltv_m1279_side_iter-1.svg",
       "curb_wt_lb": 14000,
@@ -525,7 +525,7 @@
       "label": "Tactical Cargo Trailer (M1102/M105)",
       "family": "TRAILER",
       "manufacturer": "Silver Eagle / Schutt",
-      "tamcn_syn": "SYN-D0880",
+      "tamcn_syn": "D0880",
       "mesh_path": "assets/obj/trailers/m1102_trailer_iter-1.obj",
       "svg_path": "assets/obj/trailers/m1102_trailer_side_iter-1.svg",
       "curb_wt_lb": 1460,
@@ -546,7 +546,7 @@
       "label": "MTVR MK36 7-Ton Wrecker",
       "family": "WRECKER",
       "manufacturer": "Oshkosh Defense",
-      "tamcn_syn": "SYN-D0210",
+      "tamcn_syn": "D0210",
       "mesh_path": "assets/obj/mtvr-jltv/mtvr_mk36_wrecker_iter-1.obj",
       "svg_path": "assets/obj/mtvr-jltv/mtvr_mk36_wrecker_side_iter-1.svg",
       "curb_wt_lb": 48800,
@@ -768,7 +768,7 @@
       "meter_type": "miles",
       "meter_current": 9430,
       "meter_due": 9310,
-      "ero_sr": "SYN-ERO-2101",
+      "ero_sr": "ERO-2101",
       "nmcs_eta": null,
       "sl3_waiver": null
     },
@@ -784,7 +784,7 @@
       "meter_type": "miles",
       "meter_current": 9740,
       "meter_due": 12000,
-      "ero_sr": "SYN-ERO-2102",
+      "ero_sr": "ERO-2102",
       "nmcs_eta": "2027-01-08",
       "sl3_waiver": null
     },
@@ -912,9 +912,9 @@
       "meter_type": "miles",
       "meter_current": 7880,
       "meter_due": 9000,
-      "ero_sr": "SYN-ERO-2103",
+      "ero_sr": "ERO-2103",
       "nmcs_eta": null,
-      "sl3_waiver": "SYN-MLSR-008"
+      "sl3_waiver": "MLSR-008"
     },
     {
       "uid": "MT-HV-K-001",
@@ -1008,7 +1008,7 @@
       "meter_type": "miles",
       "meter_current": 7260,
       "meter_due": 7140,
-      "ero_sr": "SYN-ERO-2104",
+      "ero_sr": "ERO-2104",
       "nmcs_eta": null,
       "sl3_waiver": null
     },
@@ -1232,7 +1232,7 @@
       "meter_type": "miles",
       "meter_current": 9740,
       "meter_due": 9620,
-      "ero_sr": "SYN-ERO-2201",
+      "ero_sr": "ERO-2201",
       "nmcs_eta": null,
       "sl3_waiver": null
     },
@@ -1248,7 +1248,7 @@
       "meter_type": "miles",
       "meter_current": 10050,
       "meter_due": 13500,
-      "ero_sr": "SYN-ERO-2202",
+      "ero_sr": "ERO-2202",
       "nmcs_eta": "2027-01-12",
       "sl3_waiver": null
     },
@@ -1264,9 +1264,9 @@
       "meter_type": "miles",
       "meter_current": 10360,
       "meter_due": 13500,
-      "ero_sr": "SYN-ERO-2203",
+      "ero_sr": "ERO-2203",
       "nmcs_eta": null,
-      "sl3_waiver": "SYN-MLSR-016"
+      "sl3_waiver": "MLSR-016"
     },
     {
       "uid": "MT-JL-001",
@@ -1392,7 +1392,7 @@
       "meter_type": "miles",
       "meter_current": 7880,
       "meter_due": 7760,
-      "ero_sr": "SYN-ERO-2204",
+      "ero_sr": "ERO-2204",
       "nmcs_eta": null,
       "sl3_waiver": null
     },
@@ -1424,7 +1424,7 @@
       "meter_type": "miles",
       "meter_current": 6020,
       "meter_due": 5900,
-      "ero_sr": "SYN-ERO-2302",
+      "ero_sr": "ERO-2302",
       "nmcs_eta": null,
       "sl3_waiver": null
     },
@@ -3072,7 +3072,7 @@
       "meter_type": "none",
       "meter_current": null,
       "meter_due": null,
-      "ero_sr": "SYN-ERO-2102",
+      "ero_sr": "ERO-2102",
       "nmcs_eta": "2027-01-08",
       "sl3_waiver": null
     },

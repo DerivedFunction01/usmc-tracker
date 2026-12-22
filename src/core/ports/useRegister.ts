@@ -79,7 +79,7 @@ export function useRegister(
       ? getItemCondition(db, selectedItemId)
       : { conditionCode: "", conditionNote: "" };
 
-    let items: Row[] = [];
+    let items: Row[];
     if (hasActiveFilter(options)) {
       const base = selectedSystem ? listItemsBySystem(db, selectedSystem.v) : listAllItems(db);
       const sfByItem = new Map<string, string>();

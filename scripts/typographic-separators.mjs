@@ -10,6 +10,7 @@ const BANNED = [
   { name: "em_dash", ch: "\u2014" },
   { name: "en_dash", ch: "\u2013" },
   { name: "middot", ch: "\u00b7" },
+  { name: "bullet", ch: "\u2022" },
   { name: "pipe", ch: "|" },
 ];
 
@@ -65,7 +66,7 @@ function scanJsonValue(val, rel, hits) {
 export function scanSrc(repoRoot) {
   const srcDir = join(repoRoot, "src");
   const hits = [];
-  const counts = { em_dash: 0, en_dash: 0, middot: 0, pipe: 0 };
+  const counts = { em_dash: 0, en_dash: 0, middot: 0, bullet: 0, pipe: 0 };
 
   for (const file of walk(srcDir)) {
     const rel = relative(repoRoot, file).replace(/\\/g, "/");
@@ -96,7 +97,7 @@ export function scanSrc(repoRoot) {
       }
       if (s.startsWith("//") || s.startsWith("*")) continue;
 
-      for (const b of BANNED.slice(0, 3)) {
+      for (const b of BANNED.slice(0, 4)) {
         if (line.includes(b.ch)) {
           hits.push({ file: rel, line: i + 1, type: b.name, text: s.slice(0, 140) });
         }
@@ -125,7 +126,9 @@ export function scanSrc(repoRoot) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const root = process.argv[2] || process.cwd();
+  const args = process.argv.slice(2);
+  const tIdx = args.indexOf("--target");
+  const root = (tIdx >= 0 && args[tIdx + 1]) ? args[tIdx + 1] : (args.find((a) => !a.startsWith("-")) || process.cwd());
   const res = scanSrc(root);
   console.log(JSON.stringify(res, null, 2));
   process.exit(res.verdict === "PASS" ? 0 : 1);

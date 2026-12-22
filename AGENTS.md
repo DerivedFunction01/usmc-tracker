@@ -1,4 +1,4 @@
-# AGENTS.md — Cold-Agent Onboarding Map (`checkpoint-007`, G-C4 v3.0.0)
+# AGENTS.md — Cold-Agent Onboarding Map (`checkpoint-023`, G-C4 v3.15.0)
 
 This repo is **100% self-contained**. Read [`SPEC.md`](SPEC.md) and [`specs/contract.json`](specs/contract.json) first—no external branch, repo, or prior chat context is required.
 

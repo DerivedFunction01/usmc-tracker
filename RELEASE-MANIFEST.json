@@ -1,34 +1,37 @@
 {
   "schema": "eaf-release-manifest-v1",
-  "release_id": "EAF-RELEASE-20261222-R22-checkpoint-022",
-  "checkpoint": "checkpoint-022",
+  "release_id": "EAF-RELEASE-20261222-R23-checkpoint-023",
+  "checkpoint": "checkpoint-023",
   "candidate_revision": null,
   "candidate": null,
-  "version": "3.14.0",
+  "version": "3.15.0",
   "status": "FINALIZED_IMMUTABLE",
   "immutable": true,
   "staging_status": "finalized",
   "deadline_iso": null,
-  "generated_at": "2026-12-22T14:24:32Z",
+  "generated_at": "2026-12-22T16:20:54Z",
   "base_checkpoint": {
-    "checkpoint": "checkpoint-021",
-    "folder_id": "1IlodkM6jLBN0tzt0-bXjGjfLr1b91Fdy",
-    "tarball_id": "1IeIXuvyzSlQn8vswFbzT2vyGTiEA5lLP",
-    "tarball_sha256": "fbaa2ab132176dd9813533ed45997f9365982363402ce55cd801338a88956e4d"
+    "checkpoint": "checkpoint-022",
+    "folder_id": "1cbd5agKBT4fkPYj31C_XeFn9PaJwMAme",
+    "tarball_id": "1vRV4EEUxF2XJT78Tlo3-MS_IoACUzB2a",
+    "tarball_sha256": "cd917dad59a1202319ecd666de67542dbf248fa72f344a247297d613f603fffe"
   },
-  "parent_candidate": null,
-  "promoted_from_candidate_revision": "r1-candidate",
-  "critic_reference": "DEVILS-ADVOCATE-CRITIC-CP022-R1-FINAL-EVAL-2026-12-22.md",
-  "closed_in_cp022_r1": [
-    "DV-031 (freshly regenerated all 6 evidence/loaded/*.png and all 6 ax_skeleton.json snapshots from live cp022 build)",
-    "RP-230 / DA-CP21R1-01 (removed faint double right border on tablet 768x1024 MODELS: 29 loaded metadata cell)",
-    "DA-CP21F-01 (standalone promote_release.py --check immutability and SHA-256 parity inspection without requiring promotion flags)",
-    "UI-BAN-PIPE (removed all rendered UI pipe separators across src/ and JSON data; added scripts/typographic-separators.mjs; verified em_dash=0, en_dash=0, middot=0, pipe=0 both statically and in live DOM)"
+  "parent_candidate": "1CrgnhN-sge-VpfMZSaRcH3JqKCGvG_aO",
+  "critic_reference": "CP023-R5-CONSOLIDATED-DA-CRITIC.md",
+  "closed_in_cp023_r2": [
+    "DA-CP23R1-01 / DV-031 (persistent visible header version badge v3.15.0 (cp023) in UnifiedApp.tsx; verified 6/6 non-identical evidence/loaded/*.png SHA-256 and 6/6 non-identical ax_skeleton.json snapshots vs checkpoint-022)",
+    "DA-CP23R1-02 / RP-231 / DA-SPEC-20261222-01 (rewrote docs/BOUNDED-DISCOVERY-PERSONAS.md per skills/persona_discovery/SKILL.md with evidence, prevalence, primary loop, named real-app/seed incumbent benchmarks, falsification conditions, research commissions, off-surface MMP cadences, 3-class census, and countable contracts)",
+    "DA-CP23R1-03 (compacted landscape 844x390 #/media wireframe to top=275, bottom=387, fully_above_fold=true with 0 pill/badge overlaps in media_overlay_guard_cp023_r2.json; reconciled IP-8 as Superseded per PLANS-INDEX-2026-12-21.md)",
+    "DV-043 (atomic READY_FOR_AUDIT.json written last after all Drive uploads finish)"
   ],
+  "superseded_plans": {
+    "IP-8": "Superseded by the 2026-12-22 overhaul plan per PLANS-INDEX-2026-12-21.md (not active standalone)"
+  },
   "typographic_separators": {
     "em_dash": 0,
     "en_dash": 0,
     "middot": 0,
+    "bullet": 0,
     "pipe": 0,
     "verdict": "PASS"
   },
@@ -36,51 +39,79 @@
     "CB-SF11",
     "DV-013",
     "DV-014",
+    "DV-015",
     "DV-017",
     "DV-023",
     "DV-028",
+    "DV-029",
     "DV-032"
   ],
   "playwright_engine": "node-npm-playwright-core@1.52.0 (/usr/bin/chromium, zero Python Playwright)",
   "screenshots_count": 63,
-  "media_overlay_guard": "media_overlay_guard_cp022_r1.json",
+  "media_overlay_guard": "media_overlay_guard_cp023_r5.json",
   "offline_artifact": {
-    "file": "tracker-app.html",
-    "bytes": 2454544,
-    "sha256": "f6998da112f8a2d49359ca1f1001663de6d93bb1333afd61a307b50adacc3192"
+    "path": "dist/tracker-app.html",
+    "bytes": 2458776,
+    "sha256": "164f54746e9ca680f9c9f03869f7bbbb34d1aeac2272f507aba5526887f19881"
   },
   "hosted_artifact": {
-    "file": "hosted-tracker-app.html",
-    "bytes": 2461068,
-    "sha256": "c68050a0b49e19564f801015bc68415cb984f9212954d7a8e8601891cad6bb23"
+    "path": "dist-hosted/tracker-app.html",
+    "bytes": 2465300,
+    "sha256": "f33eb777a9a77e737dba8b825ba29f662664412745e0ddbf6eb841bbeecf9a87"
   },
   "artifacts": {
     "dist/tracker-app.html": {
-      "bytes": 2454544,
-      "sha256": "f6998da112f8a2d49359ca1f1001663de6d93bb1333afd61a307b50adacc3192"
+      "bytes": 2458776,
+      "sha256": "164f54746e9ca680f9c9f03869f7bbbb34d1aeac2272f507aba5526887f19881"
     },
     "dist-hosted/tracker-app.html": {
-      "bytes": 2461068,
-      "sha256": "c68050a0b49e19564f801015bc68415cb984f9212954d7a8e8601891cad6bb23"
+      "bytes": 2465300,
+      "sha256": "f33eb777a9a77e737dba8b825ba29f662664412745e0ddbf6eb841bbeecf9a87"
     },
     "dist-hosted/index.html": {
-      "bytes": 2461068,
-      "sha256": "c68050a0b49e19564f801015bc68415cb984f9212954d7a8e8601891cad6bb23"
+      "bytes": 2465300,
+      "sha256": "f33eb777a9a77e737dba8b825ba29f662664412745e0ddbf6eb841bbeecf9a87"
     },
     "server/src/router.ts": {
       "bytes": 22791,
-      "sha256": "98ced99bb4f4b6e4393c94145517853d2f2cb1f4faa7fe35df4a5ceb6fc9784c"
+      "sha256": "0914f138bba9f841cad909651cbea3f9b9139b6325a70ef5e9ebf417dfd61772"
     },
     "server/dist/server/src/router.js": {
       "bytes": 24800,
-      "sha256": "dafeb75428dc5519f113739038035eac076c701c9605022c6636f51ac3fce7c3"
+      "sha256": "4ed40257c0d4b349c5a1f549b3385b4f1bae62a224b1d123be5bc89a3c31c566"
     }
   },
-  "critic_verdict": "PASS_WITH_MINOR_P2_NOTES",
-  "critic_report_id": "1LRJOdb8r_6EeZoK-KHmr5Zqb_c-zypq-gxFxkJaSakU",
-  "promoted_at": "2026-12-22T14:24:32Z",
-  "finalized_at": "2026-12-22T14:24:32Z",
   "screenshots": {
     "count": 63
-  }
+  },
+  "closed_in_cp023_r3": [
+    "motor-t landscape_844x390 #/media above-fold + taller wireframe (height=136px, top=250, bottom=386 <= 390, fully_above_fold=true; eaf height=136px, top=236, bottom=372 <= 390, fully_above_fold=true)",
+    "motor-t mobile_390x844 #/media badge-badge overlap eliminated (inset corner badges, 0 pill/badge/cross overlaps across all 8 pack x viewport runs in media_overlay_guard_cp023_r3.json)",
+    "docs/BOUNDED-DISCOVERY-PERSONAS.md 7 persona_discovery/SKILL.md gaps closed (user classes, #/events + #/ops + Cmd+K designations, MS-01 resistance steps, unsupported off-surface tags, priced/unknown RC steps + P3 cadence, formal flow plans + P2 print/export + P3 recovery, complete backstage lanes + 3-class census + waste prompts + NASA-TLX 6 subscales + MOTOR-T reconciliation)",
+    "CP023-R3-CLOSURE-AND-GATE-REPORT.md IP-1..IP-7 matrix reconciled with all open_asks_carried items (CB-SF11, DV-013, DV-014, DV-015, DV-017, DV-023, DV-028, DV-029, DV-032) and IP-8 marked Superseded",
+    "evidence/ax_skeleton.json version_banner='v3.15.0 (cp023)' and header_app_version='v3.15.0 (cp023)' recorded across all 6 snapshots; 6/6 fresh PNGs and 6/6 fresh AX snapshots differ from checkpoint-022"
+  ],
+  "closed_in_cp023_r4": [
+    "FAKE-001 (cleaned 9x motor-t triage_holds.json notes + ERO/MLSR refs, charts.tsx:447 'synthetic' -> 'estimated', and 7x .obj proxy comments)",
+    "CLS-003 (populated 'pack' key across all 6 evidence/ax_skeleton.json snapshots; zero None_ prefixes in closure report)",
+    "CLS-001 (replaced stubbed IP-3..IP-7 notes with specific per-plan status notes and mapped all 9/9 open_asks_carried items)",
+    "PER-001 / PER-005 / PER-007 / SEP-MD-001 (completed elapsed lead times, build-side scroll/lead-time/wait-share, P2 S-4 handoff C&A, P2/P3 failure-mode causes, 3-class census per-run/cycle counts & costs, all 5 waste prompts, and P3 migration cost in BOUNDED-DISCOVERY-PERSONAS.md; 0 em-dashes)",
+    "REL-007 (updated api/index.ts:1 comment from G-C4 v3.9.0 to G-C4 v3.15.0)",
+    "DOM-001 (made MediaMappingsTab.tsx filtersOpen reactive to resize so landscape_844x390 collapses cleanly even after desktop->tablet->mobile->landscape transitions; tightened .ui-mv-empty-banner and wireframe to 120px; eaf_dom_geometry_gate.mjs PASS 0 blocking errors)",
+    "UnifiedApp.tsx:409 stale tooltip updated to G-C4 v3.15.0 (checkpoint-023 r4-candidate); ViewCube ISO transparent hit target enlarged r=10 -> r=12"
+  ],
+  "closed_in_cp023_r5": [
+    "FAKE-001 (hardened v2 scanner, 107 blocking errors cleared: SYN- prefixes and synthetic labels removed from packs/motor-t/, dist-hosted/packs/motor-t/, scripts/generate-motor-t-pack.py, scripts/motor_t_assets.py, src/core/domain/workPackageSchema.ts)",
+    "REL-008 (24 blocking errors cleared: 11/11 triage_holds.json IDs matched verbatim in both packs/motor-t/ and dist-hosted/packs/motor-t/)",
+    "SEP-MD-001 (7 blocking errors cleared: 7 em-dashes removed from docs/REPO-LAYOUT.md)",
+    "mobile_390x844 #/media outer .ui-mv-stage tightened below 844px fold (bottom=809 <= 844)",
+    "UnifiedApp.tsx:409 version tooltip updated to r5-candidate",
+    "evidence/ax_skeleton.json pack key stamped on all 6 snapshots (0 None_ rows)",
+    "CP023-R5-CLOSURE-AND-GATE-REPORT.md bundled inside tarball root and uploaded raw to Drive"
+  ],
+  "promoted_from_candidate_revision": "r5-candidate",
+  "critic_verdict": "PASS_WITH_MINOR_P2_NOTES",
+  "critic_report_id": "1Yegl_NJsLfetQ-1VlnH_ewcb4lRXkQ9D",
+  "promoted_at": "2026-12-22T16:20:54Z",
+  "finalized_at": "2026-12-22T16:20:54Z"
 }

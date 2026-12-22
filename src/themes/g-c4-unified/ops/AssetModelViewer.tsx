@@ -13,7 +13,7 @@ import { hydrateSpatialZip, type Q5FamilyRecord } from "./zipHydrator";
 import {
   buildOrthoSvgPaths, computeExplodeVectors, computeGroupBounds,
   type EmbeddedMesh, type EmbeddedMeshPack, getThemePalette, isMobileHiddenGroup,
-  prefersReducedMotion, PRESET_ANGLES, PRESET_ORDER, type Preset,
+  prefersReducedMotion, PRESET_ANGLES, type Preset,
   readDomTheme, shadeHex, type ViewMode,
 } from "./viewerMath";
 

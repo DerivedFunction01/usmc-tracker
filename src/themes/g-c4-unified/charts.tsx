@@ -444,7 +444,7 @@ export function StackedVarianceChart({
     return (
       <div className="bi-empty compact">
         No items in the active slice carry both numeric on-hand quantity and required quantity
-        values. Honest absence: no synthetic OH/REQ ratio is plotted.
+        values. Honest absence: no estimated OH/REQ ratio is plotted.
       </div>
     );
   }

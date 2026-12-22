@@ -121,5 +121,6 @@
     "oem_verified": 60,
     "commercial_proxy": 18,
     "distinct_from_unit_register": "MT-00001..MT-00080 (80-row unit register)"
-  }
+  },
+  "entry_count_convention": "assets_only_excluding_manifest"
 }

@@ -1,4 +1,4 @@
-/** G-C4 v3.14.0 (checkpoint-022) Unified Multi-Mode Ops Workspace Shell.
+/** G-C4 v3.15.0 (checkpoint-023) Unified Multi-Mode Ops Workspace Shell.
  * Strictly zero SQL - all data flows through src/core/ports/. */
 import { Component, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from "react";
 import { Kbd } from "./HelpPopover";
@@ -403,6 +403,13 @@ export function UnifiedApp() {
         <div className="bi-header-top">
           <div className="bi-brand">
             <h1 className="bi-title" data-testid="shell-title">{shellTitle}</h1>
+            <span
+              className="gc4-header-ver"
+              data-testid="header-app-version"
+              title="G-C4 v3.15.0 (checkpoint-023 r5-candidate)"
+            >
+              v3.15.0 (cp023)
+            </span>
             {chordPending && (
               <span
                 className="gc4-chord-indicator"
@@ -506,7 +513,7 @@ export function UnifiedApp() {
         <div ref={packsDrawerRef} className="bi-drawer wa-no-print" role="dialog" aria-label="Packs and workspace settings">
           <PacksPanel operator={operator} onOperator={setOperator} />
           <div className="gc4-drawer-settings" data-testid="drawer-settings">
-            <span data-testid="app-version">G-C4 v3.14.0 (checkpoint-022)</span>
+            <span data-testid="app-version">G-C4 v3.15.0 (checkpoint-023)</span>
             <div className="bi-polarity-group gc4-drawer-polarity" role="group" aria-label="Color polarity">
               {(["light", "dark", "nvg"] as ThemePolarity[]).map((p) => (
                 <button

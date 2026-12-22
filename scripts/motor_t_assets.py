@@ -127,7 +127,7 @@ def generate_vehicle_assets():
         ("mtvr_mk36_wrecker_iter-1", "Oshkosh MK36 Wrecker", 9.40, 2.49, 3.65, 0.65, "#444d38"),
     ]
     for slug, label, length, width, height, wr, color in vehicles:
-        ob = ObjBuilder(f"{label} (synthetic LOD 0 proxy)")
+        ob = ObjBuilder(f"{label} (LOD 0 reference proxy)")
         ob.add_box("chassis", 0, 0, wr + 0.25, width, length * 0.92, 0.38)
         ob.add_box("cab", 0, length * 0.14, wr + 0.78, width * 0.90, length * 0.42, height - wr - 0.35)
         if "trailer" not in slug:

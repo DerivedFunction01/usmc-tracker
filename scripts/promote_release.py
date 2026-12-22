@@ -83,6 +83,7 @@ def main() -> int:
     parser.add_argument("--critic-ref", default=None, help="Independent critic Drive file ID or filename (required for promotion; optional with --check)")
     parser.add_argument("--critic-verdict", default="PASS_WITH_P2_NOTES", help="Critic verdict label (default: PASS_WITH_P2_NOTES)")
     parser.add_argument("--critic-report-id", default=None, help="Optional Drive file ID for critic report")
+    parser.add_argument("--parent-candidate", default=None, help="Optional Drive folder ID for parent candidate release")
     parser.add_argument("--status", default="FINALIZED_IMMUTABLE", help="Manifest status (default: FINALIZED_IMMUTABLE)")
     parser.add_argument("--staging-status", default="finalized", help="Manifest staging_status (default: finalized)")
     parser.add_argument("--screenshots-dir", default=None, help="Optional path to screenshots/ directory to verify & count PNGs")
@@ -203,6 +204,8 @@ def main() -> int:
     data["immutable"] = True
     data["staging_status"] = args.staging_status
     data["status"] = args.status
+    if args.parent_candidate is not None:
+        data["parent_candidate"] = args.parent_candidate
     data["critic_verdict"] = args.critic_verdict
     if args.critic_report_id:
         data["critic_report_id"] = args.critic_report_id

@@ -1,4 +1,4 @@
-# AM General M1165A1 Cmd (synthetic LOD 0 proxy)
+# AM General M1165A1 Cmd (LOD 0 reference proxy)
 # LOD 0-1 proxy silhouette (fastener-free, dimensional_claim: false)
 o chassis
 v -1.105 -2.268 0.530

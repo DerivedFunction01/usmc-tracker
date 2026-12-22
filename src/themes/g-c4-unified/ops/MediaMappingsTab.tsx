@@ -63,6 +63,17 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
     return idx >= 0 ? idx : 0;
   }, [filteredAssets, selectedAssetId]);
 
+  const [filtersOpen, setFiltersOpen] = useState<boolean>(() =>
+    typeof window === "undefined" ? true : window.innerWidth > 640 && window.innerHeight > 500
+  );
+  useEffect(() => {
+    const syncFiltersOpen = () => {
+      setFiltersOpen(window.innerWidth > 640 && window.innerHeight > 500);
+    };
+    window.addEventListener("resize", syncFiltersOpen);
+    return () => window.removeEventListener("resize", syncFiltersOpen);
+  }, []);
+
   const activeAsset = filteredAssets[activeAssetIndex] ?? null;
   const assetPager = usePagination(filteredAssets, { initialPageSize: 6, pageSizes: [6, 12, 25] });
 
@@ -159,7 +170,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
         </div>
       </div>
 
-      <details className="mm-filters-details" open={typeof window === "undefined" ? true : (window.innerWidth > 640 && window.innerHeight > 500)}>
+      <details className="mm-filters-details" open={filtersOpen} onToggle={(e) => setFiltersOpen(e.currentTarget.open)}>
         <summary className="mm-filters-summary">Filters &amp; Views ({port.assets.length})</summary>
         <div className="gc4-seg-group" role="tablist" aria-label="Media mappings views">
           {([

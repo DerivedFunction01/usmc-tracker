@@ -1,4 +1,4 @@
-/** Branch A - Crisp hairline SVG ViewCube + Lock Orbit toggle (G-C4 v3.14.0).
+/** Branch A - Crisp hairline SVG ViewCube + Lock Orbit toggle (G-C4 v3.15.0).
  * Zero CDN, zero glow/particles, >=10px effective SVG labels, touch-safe 44px controls. */
 import { Lock, Unlock } from "lucide-react";
 import type { Preset } from "./viewerMath";
@@ -90,7 +90,7 @@ export function ViewCube({
           onClick={() => onSnapPreset("iso")}
           onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSnapPreset("iso"); } }}
         >
-          <circle cx="50" cy="6" r="10" fill="transparent" stroke="none" />
+          <circle cx="50" cy="6" r="12" fill="transparent" stroke="none" />
           <circle
             cx="50"
             cy="6"
