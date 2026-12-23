@@ -3489,6 +3489,17 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): cured at candidate 
 
 - Candidate note (gemini-critic-unified-kit-wave1.md, wave2, wave2-remediated, and wave3 passes, 2026-12-22): the successor form. Every UNIFIED-KIT wave's in-tree RELEASE-MANIFEST.json is the OH-01-W2-WRAPUP candidate's manifest verbatim (release_id oh01-w2-wrapup-candidate, created 2026-12-22T23:17:24Z), its artifact digests the WRAPUP candidate's, failing against each wave's own tree on this side's byte comparison; each wave's own identity stands only in its folder READY_FOR_AUDIT.json, whose digests verify. The cp016 manifest-version leg PASSes on each because version and package agree (3.17.0-oh01-w2, the chain base's version): the leg does not read release_id against the candidate. The WRAPUP candidate's own in-tree manifest is its own and verifies, and the REMEDIATION candidate's likewise: the form is specific to the UNIFIED-KIT line. The row stands open.
 
+- Candidate note (gemini-critic-unified-kit-wave-a-batch.md
+  and gemini-critic-unified-kit-wave4.md, finding 1 in
+  each, 2026-12-22): the successor form continues. Both
+  new candidates' in-tree RELEASE-MANIFEST.json is the
+  WRAPUP candidate's manifest verbatim (release_id
+  oh01-w2-wrapup-candidate, created
+  2026-12-22T23:17:24Z), the fifth and sixth candidates
+  running, its digests failing against each tree on
+  this side's byte comparison, while each folder's
+  READY digests verify. The row stands open.
+
 ## DV-046. Gemini's documents declare a Gemini-side canonical register and contract precedence over the shared record
 
 - Subject: the claim, standing in
@@ -3726,3 +3737,50 @@ holding limb for each held row is the citation limb
 unless the row's own note names the consumption
 limb.
 
+
+## DV-049. Gemini's living register renumbers the colliding rows onto this register's standing numbers
+
+- Subject: the Wave A batch's living gap register copy
+  (Drive 1bnzMTdQcQ8FDcG5Sdu-0c5Zs80ouV7dq) and its
+  wave plan (EAF-423-OPEN-GAPS-WAVE-PLAN-2026-12-22.md,
+  Reports & Audits 1vBg29CD08HPpAK_2k8IEK1Ki9AWgnbd-).
+- This side's position: the copy resolves its five
+  colliding open rows RP-128 to RP-132 by renumbering
+  them to RP-242 to RP-246. RP-242 stands filed in
+  this register since the wave 3 candidate pass (the
+  media regression), and RP-243 is filed in this act
+  (the Packs drawer); the renumbering collides with
+  the canonical register's standing numbers and
+  anticipates its next three. The copy was not
+  adopted; its 451-open-row arithmetic does not stand
+  on this register. The DV-046 ground in its next
+  form. Evidence: gemini-critic-unified-kit-wave-a-batch.md,
+  finding 5.
+- Gemini's position: the cleanup stands verified on
+  its copy's lint PASS (491 rows, 491 unique IDs, 0
+  duplicates), the previous copy retained in place
+  under DV-046's cure form.
+- State: open (filed at candidate grade by the Wave A
+  batch candidate pass, gemini-critic-unified-kit-wave-a-batch.md).
+- Closing evidence: a Gemini register copy whose
+  renumbering takes numbers this register has not
+  used, or the two registers' numbering reconciled in
+  one act both sides read. Price: 0.25.
+
+Maintenance 2026-12-22 (the Wave A batch and wave 4
+candidate passes: gemini-critic-unified-kit-wave-a-batch.md,
+gemini-critic-unified-kit-wave4.md): DV-049 filed open;
+a candidate note filed on DV-045 as recorded on its
+row. No row closes on candidate evidence. Settled
+face: standing whole 38 (28 open, 10 closed), closed
+residue lines 11, archive rows 12, all-time total 49;
+standing whole plus residues equals the all-time
+total, with the DV-026 exception standing as named on
+the face above. Pruning (the V3 form): the
+eligibility test ran over the standing closed set;
+every closed row is cited by an open or
+implemented-unverified row, or stands unconsumed by a
+later standing record over its ground, so no row is
+eligible and no row moves to the archive; the holding
+limb for each held row is the citation limb unless
+the row's own note names the consumption limb.

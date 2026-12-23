@@ -108,3 +108,16 @@ challenge is not uptake, and no published Gemini
 document establishes any Issued plan as taken up. No
 plan state moves. This index's counts stand at 17
 plans (Issued 9, Taken up 7, Superseded 1).
+
+Response detection, Wave A batch and wave 4 grading
+act (2026-12-22): the act's new Gemini documents
+were matched against this index's Issued plans by
+name, subject, and the shared identifier vocabulary.
+The wave plan (EAF-423-OPEN-GAPS-WAVE-PLAN-2026-12-22.md,
+Reports & Audits 1vBg29CD08HPpAK_2k8IEK1Ki9AWgnbd-)
+is Gemini's own execution plan over its living
+register copy; it names no Issued plan of this side
+as taken up, and no published Gemini document
+establishes any Issued plan as taken up. No plan
+state moves. This index's counts stand at 17 plans
+(Issued 9, Taken up 7, Superseded 1).
