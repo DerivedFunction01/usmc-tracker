@@ -1,3 +1,3 @@
-// OH-01 S2 backward-compatible re-export shim -> src/models/adapterTypes.ts
-// New code must import directly from src/models.
-export * from "../models/adapterTypes";
+// OH-01 S2 backward-compatible re-export shim -> src/core/domain/adapterTypes.ts
+// New code must import directly from src/core/domain.
+export * from "../core/domain/adapterTypes";

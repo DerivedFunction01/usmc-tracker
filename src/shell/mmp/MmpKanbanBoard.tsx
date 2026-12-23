@@ -1,4 +1,4 @@
-import { humanLabel } from "../../core/domain/humanLabels";
+import { humanLabel } from "../../core/ports/facades/labels";
 /** Teams-Planner-Style Hairline 5-Column Kanban Board (G-C4 v2.3).
  * Anti-chip flat rectangles, 2px left-border accent, 6px status dot, keyboard (j/k, h/l, Enter, 1-5),
  * 390px tap column switcher bar, explicit sign-off prompt for Done/Verified, click-to-zoom spatial link. */
@@ -16,7 +16,7 @@ import {
   type MmpPriority,
   type MmpStatus,
   type MmpTask,
-} from "../../core/domain/mmpSchema";
+} from "../../core/ports/facades/mmp";
 
 export interface MmpKanbanBoardProps {
   tasks: MmpTask[];

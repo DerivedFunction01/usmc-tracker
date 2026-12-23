@@ -19,7 +19,7 @@ import {
 import { ExcelCountGrid } from "./ExcelCountGrid";
 import { Button, Checkbox, EmptyState, SectionTabs, Select, StatusBanner, Textarea, DataTable } from "../../ui";
 import { HelpPopover } from "../HelpPopover";
-import { triggerFieldCountXlsxDownload, triggerXlsxDownload } from "../../core/domain/xlsxWriter";
+import { triggerFieldCountXlsxDownload, triggerXlsxDownload } from "../../core/ports/facades/xlsx";
 import { PrintableCountSheet } from "./PrintableCountSheet";
 import { SmartPasteImporter } from "./SmartPasteImporter";
 import {
@@ -37,7 +37,7 @@ import {
   type BaselineSnapshot,
   type IoCommitSource,
   type IoCountEntry,
-} from "./ioTypes";
+} from "../../core/ports/facades/io";
 
 type IoSubTab = "paste" | "grid" | "print" | "export" | "audit";
 

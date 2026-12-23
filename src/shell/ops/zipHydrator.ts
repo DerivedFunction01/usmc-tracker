@@ -1,29 +1,9 @@
 /* Headless client-side .zip hydrator (G-C4 v2.7.0). */
 import { readAndHashZip } from "../../core/ports";
 import type { EmbeddedMesh } from "./viewerMath";
+import type { Q5FamilyRecord, Q5InstanceRow } from "../../core/domain/itemProjections";
 
-export interface Q5InstanceRow {
-  id: string;
-  n: string;
-  k: string;
-  e: string;
-  s: string;
-  st: string;
-  l: string;
-}
-
-export interface Q5FamilyRecord {
-  family_id: string;
-  code: string;
-  name: string;
-  short_name: string;
-  obj_archetype: string;
-  svg_archetype: string;
-  mesh_stats: { vertices: number; faces: number; triangles: number };
-  instance_count: number;
-  kit_breakdown: Record<string, number>;
-  instances: Q5InstanceRow[];
-}
+export type { Q5FamilyRecord, Q5InstanceRow } from "../../core/domain/itemProjections";
 
 export interface HydratedZipResult {
   fileName: string;

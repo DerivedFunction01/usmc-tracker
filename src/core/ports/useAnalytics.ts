@@ -11,33 +11,10 @@ import {
   naturalCompare,
 } from "../queries";
 import { useStoreVersion } from "./useStoreSubscription";
+import type { AnalyticsItemRow } from "../domain/itemProjections";
 
-export interface AnalyticsItemRow {
-  id: string;
-  label: string;
-  partNumber: string;
-  nsn: string;
-  fscGroup: string;
-  systemOrKit: string;
-  locationId: string | null;
-  locationName: string;
-  rootBayId: string;
-  rootBayName: string;
-  unlocated: boolean;
-  shortfallClass: string | null;
-  status: string | null;
-  conditionCode: string;
-  conditionNote: string;
-  qtyRequiredRaw: string;
-  qtyOnHandRaw: string;
-  qtyRequiredNum: number | null;
-  qtyOnHandNum: number | null;
-  qtyShortRaw: string;
-  plateId: string | null;
-  calloutNo: string | null;
-  verificationStatus: string;
-  sourceRef: string;
-}
+export type { AnalyticsItemRow } from "../domain/itemProjections";
+
 
 export interface AnalyticsShortfallRow {
   id: string;

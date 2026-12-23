@@ -13,7 +13,7 @@ import {
   type IoCatalogItem,
   type IoCommitSource,
   type StagedImportRow,
-} from "./ioTypes";
+} from "../../core/ports/facades/io";
 import { HelpPopover } from "../HelpPopover";
 
 export interface SmartPasteImporterProps {

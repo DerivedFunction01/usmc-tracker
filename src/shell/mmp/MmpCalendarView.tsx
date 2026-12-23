@@ -1,4 +1,4 @@
-import { humanLabel } from "../../core/domain/humanLabels";
+import { humanLabel } from "../../core/ports/facades/labels";
 /** Pure HTML/SVG Offline MMP Calendar, Drill-Weekend Agenda & .ics / CSV / TSV Round-Trip (G-C4 v2.3).
  * Zero external calendar libraries, zero network calls, @media print walkdown stylesheet ready. */
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -14,7 +14,7 @@ import {
   triggerBlobDownload,
   type MmpCategory,
   type MmpTask,
-} from "../../core/domain/mmpSchema";
+} from "../../core/ports/facades/mmp";
 
 export interface MmpCalendarViewProps {
   tasks: MmpTask[];

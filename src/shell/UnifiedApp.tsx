@@ -49,11 +49,11 @@ import { MediaMappingsTab } from "./ops/MediaMappingsTab";
 import { IoWorkspacePanel } from "./io/IoWorkspacePanel";
 import { MmpKanbanBoard } from "./mmp/MmpKanbanBoard";
 import { MmpCalendarView } from "./mmp/MmpCalendarView";
-import { buildNodeExceptionMap, type MmpStatus, type MmpTask } from "../core/domain/mmpSchema";
+import { buildNodeExceptionMap, type MmpStatus, type MmpTask } from "../core/ports/facades/mmp";
 import { WorkPackagesPanel } from "./wp/WorkPackagesPanel";
 import starterMmpByPack from "virtual:pack-mmp-tasks";
-import { normalizePackKey, packStorageKey, selectPackScopedData } from "../core/packIsolation";
-import type { ThemePolarity } from "./types";
+import { normalizePackKey, packStorageKey, selectPackScopedData } from "../core/ports/facades/packScope";
+import type { ThemePolarity } from "../core/ports/facades/theme";
 
 interface NavEntry {
   key: ViewKey;

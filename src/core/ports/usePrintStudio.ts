@@ -5,6 +5,9 @@ import { itemsInLocationSubtree, listLocations } from "../queries";
 import { generateQrSvg } from "../waveA/qrSvg";
 import type { PrintableLabelSpec } from "../waveA/types";
 import { useStoreVersion } from "./useStoreSubscription";
+import type { ShadowBoardItem } from "../domain/itemProjections";
+
+export type { ShadowBoardItem } from "../domain/itemProjections";
 
 export interface PrintLocationOption {
   id: string;
@@ -12,14 +15,6 @@ export interface PrintLocationOption {
   itemCount: number;
 }
 
-export interface ShadowBoardItem {
-  id: string;
-  nomenclature: string;
-  partNumber: string | null;
-  nsn: string | null;
-  qtyRequired: string | null;
-  qrSvg: string;
-}
 
 export interface PrintStudioPort {
   ready: boolean;

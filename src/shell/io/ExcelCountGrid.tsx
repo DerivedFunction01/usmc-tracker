@@ -3,7 +3,7 @@
  * +1 tally shortcut, and explicit SKIP vs 0 MISSING state. */
 import { useRef, useState } from "react";
 import { Check, Grid3x3, Plus } from "lucide-react";
-import type { IoCatalogItem, IoCommitSource, IoCountEntry } from "./ioTypes";
+import type { IoCatalogItem, IoCommitSource, IoCountEntry } from "../../core/ports/facades/io";
 import { HelpPopover, Kbd } from "../HelpPopover";
 import { Button, Input } from "../../ui";
 

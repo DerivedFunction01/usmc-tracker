@@ -4,10 +4,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { Calendar, CheckSquare, Copy, Download, Layers, Plus, Snowflake, Upload } from "lucide-react";
 import { HelpPopover } from "../HelpPopover";
-import { humanLabel } from "../../core/domain/humanLabels";
+import { humanLabel } from "../../core/ports/facades/labels";
 import { Button, Checkbox, Input, PaginationBar, Select, Textarea, usePagination } from "../../ui";
-import { triggerBlobDownload, type MmpTask } from "../../core/domain/mmpSchema";
-import { triggerFieldCountXlsxDownload, triggerXlsxDownload } from "../../core/domain/xlsxWriter";
+import { triggerBlobDownload, type MmpTask } from "../../core/ports/facades/mmp";
+import { triggerFieldCountXlsxDownload, triggerXlsxDownload } from "../../core/ports/facades/xlsx";
 import {
   buildWorkPackageIcs,
   diffDaysWpIso,
@@ -17,13 +17,13 @@ import {
   type WorkPackageRequirement,
   type WorkPackageRun,
   type WpCatalogItem,
-} from "../../core/domain/workPackageSchema";
+} from "../../core/ports/facades/workPackages";
 import {
   buildWpPullSheetXlsxOptions,
   detectRunContentions,
   evaluateWorkPackageRun,
   spawnWpRunToMmpTasks,
-} from "../../core/domain/workPackageRollup";
+} from "../../core/ports/facades/workPackages";
 
 export interface WorkPackageArchetype {
   archetype_uid: string;

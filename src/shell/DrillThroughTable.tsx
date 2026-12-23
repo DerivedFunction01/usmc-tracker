@@ -2,7 +2,7 @@
  * and mobile card-list stack at <= 640px (zero mid-word clipping on 390px). */
 import { ArrowUpRight } from "lucide-react";
 import { isDamagedCondition, type AnalyticsItemRow } from "../core/ports";
-import { humanLabel } from "../core/domain/humanLabels";
+import { humanLabel } from "../core/ports/facades/labels";
 import { Button, PaginationBar, usePagination, DataTable } from "../ui";
 
 interface Props {

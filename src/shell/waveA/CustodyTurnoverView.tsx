@@ -4,7 +4,7 @@
 import { useMemo, useState } from "react";
 import { AlertTriangle, CheckCircle2, ClipboardCheck, Printer, RotateCcw, Wrench } from "lucide-react";
 import { useCustodyAndTurnover, type LoanerUrgencyBand } from "../../core/ports";
-import type { JobRefKind } from "../../core/waveA/types";
+import type { JobRefKind } from "../../core/domain/waveATypes";
 import {
   Badge,
   Button,

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { AnalyticsItemRow, ViewKey } from "../core/ports";
 import groupedRawByPack from "virtual:pack-data/grouped-families-v2.1";
 import modelsRawByPack from "virtual:pack-data/spatial-models-v2.1";
-import { selectPackScopedData } from "../core/packIsolation";
+import { selectPackScopedData } from "../core/ports/facades/packScope";
 import { Button, Input } from "../ui";
 
 export type WorkspaceMode = "field" | "desk" | "ops";

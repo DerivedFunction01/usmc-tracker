@@ -1,5 +1,5 @@
-import { csvEscape, formulaGuardCell, splitDelimitedLine } from "../../core/utils/csv";
-import { downloadBlob } from "../../core/utils/download";
+import { csvEscape, formulaGuardCell, splitDelimitedLine } from "../../core/ports/facades/ioUtils";
+import { downloadBlob } from "../../core/ports/facades/ioUtils";
 
 /** Pure Offline Deterministic Matcher, Parser & Formula-Safe Export Helpers (G-C4 v2.1).
  * Zero ML, zero network, zero SheetJS 0.18.5. */
@@ -11,7 +11,7 @@ import type {
   IoWarningFlag,
   MatchCandidate,
   StagedImportRow,
-} from "./ioTypes";
+} from "../../core/ports/facades/io";
 
 function normalizeKey(s: string): string {
   return s.toUpperCase().replace(/[^A-Z0-9]/g, "");

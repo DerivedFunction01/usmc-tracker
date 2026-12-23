@@ -1,5 +1,5 @@
 import { useIdentify } from "../core/ports";
-import { cleanText, formatProvenance } from "../core/domain/humanLabels";
+import { cleanText, formatProvenance } from "../core/ports/facades/labels";
 import { Button, Input } from "../ui";
 
 /* The identify utility: one fragment entry, present on every */

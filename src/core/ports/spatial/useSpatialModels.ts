@@ -4,6 +4,19 @@
 import { useCallback, useMemo, useState } from "react";
 import modelsRawByPack from "virtual:pack-data/spatial-models-v2.1";
 import { selectPackScopedData } from "../../packIsolation";
+import type {
+  Q3AItem,
+  Q3BMeshItem,
+  Q3CAssetItem,
+  Q4FamilyItem,
+} from "../../domain/itemProjections";
+
+export type {
+  Q3AItem,
+  Q3BMeshItem,
+  Q3CAssetItem,
+  Q4FamilyItem,
+} from "../../domain/itemProjections";
 
 export interface DriveAnchor {
   title: string;
@@ -24,44 +37,6 @@ export interface LayoutAssertion {
   label: string;
   detail: string;
   status: string;
-}
-
-export interface Q3AItem {
-  entity_id: string;
-  label: string;
-  rows: number;
-  detail: string;
-  basis: string;
-}
-
-export interface Q3BMeshItem {
-  file: string;
-  system: string;
-  verts: number;
-  faces: number;
-  groups: number;
-  basis: string;
-  dimensional_claim: boolean;
-}
-
-export interface Q3CAssetItem {
-  entity_id: string;
-  rows: number;
-  verts: number;
-  faces: number;
-  groups: number;
-  basis: string;
-  dimensional_claim: boolean;
-}
-
-export interface Q4FamilyItem {
-  entity_id: string;
-  short_name: string;
-  name: string;
-  rows: number;
-  variants: number;
-  basis: string;
-  discrete_mesh_allowed: boolean;
 }
 
 export interface SpatialModelsPayload {

@@ -1,4 +1,4 @@
-import { humanLabel } from "../../core/domain/humanLabels";
+import { humanLabel } from "../../core/ports/facades/labels";
 /** Corpus media_mappings Explorer (bidirectional Entity <-> Artifact navigation + derived coverage-gaps queue).
  * Wired onto AssetCache (offline IndexedDbCache via store.assetUrl()) and optional hosted lazy PDF.js engine.
  * Preserves full text selection, copy, and in-page search on manual PDFs with zero runtime PDF.js WASM bloat offline. */

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ChevronDown, ChevronRight, MapPin, Package } from "lucide-react";
 import { useLocationTree, type LocationTreeNode } from "../core/ports";
-import { cleanText } from "../core/domain/humanLabels";
+import { cleanText } from "../core/ports/facades/labels";
 import { Badge, Button, EmptyStrip, PaginationBar, usePagination } from "../ui";
 
 interface Props {

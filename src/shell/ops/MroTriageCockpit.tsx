@@ -3,25 +3,19 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Eye, EyeOff, FileDiff, Route, ScanBarcode } from "lucide-react";
 import { Button, Input } from "../../ui";
 
-export type TriageItemStatus = "in_crib" | "issued" | "missing" | "cal_hold";
-export type CalibrationState = "ok" | "due" | "overdue";
-export type PickZoneId = "cptl" | "tool" | "yard06" | "m31_1";
+import type {
+  CalibrationState,
+  MroQueueItem,
+  PickZoneId,
+  TriageItemStatus,
+} from "../../core/domain/itemProjections";
 
-export interface MroQueueItem {
-  id: string;
-  etchedId: string;
-  name: string;
-  zone: PickZoneId;
-  zoneLabel: string;
-  pickOrder: number;
-  status: TriageItemStatus;
-  calibration: CalibrationState;
-  calNote: string;
-  p485Before: string;
-  p485After: string;
-  p485Disposition: string;
-  lastHolder: string;
-}
+export type {
+  CalibrationState,
+  MroQueueItem,
+  PickZoneId,
+  TriageItemStatus,
+} from "../../core/domain/itemProjections";
 
 const EMPTY_QUEUE: MroQueueItem[] = [];
 

@@ -1,0 +1,160 @@
+/** Record projections of the domain model (DV-038: the one model home).
+ * These shapes are the ports' and shell's projections of the inventory
+ * record; they are defined once here, in src/core/domain, and the ports
+ * and shell modules that formerly minted them re-export them from this
+ * home. No record shape is minted in a port, a theme, or a view. */
+
+export interface AnalyticsItemRow {
+  id: string;
+  label: string;
+  partNumber: string;
+  nsn: string;
+  fscGroup: string;
+  systemOrKit: string;
+  locationId: string | null;
+  locationName: string;
+  rootBayId: string;
+  rootBayName: string;
+  unlocated: boolean;
+  shortfallClass: string | null;
+  status: string | null;
+  conditionCode: string;
+  conditionNote: string;
+  qtyRequiredRaw: string;
+  qtyOnHandRaw: string;
+  qtyRequiredNum: number | null;
+  qtyOnHandNum: number | null;
+  qtyShortRaw: string;
+  plateId: string | null;
+  calloutNo: string | null;
+  verificationStatus: string;
+  sourceRef: string;
+}
+
+export interface ShadowBoardItem {
+  id: string;
+  nomenclature: string;
+  partNumber: string | null;
+  nsn: string | null;
+  qtyRequired: string | null;
+  qrSvg: string;
+}
+
+/** The media-mapping relation set (the mapping record's own union;
+ * mediaHotspot's MediaRelation is the wider substrate contract). */
+export type MediaMappingRelation = "depicts" | "documents" | "evidences";
+
+export type MediaEntityKind =
+  | "item"
+  | "location"
+  | "plate"
+  | "system"
+  | "archetype"
+  | "work_package_step"
+  | "nsn"
+  | string;
+
+export interface NormalizedRegion {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+export interface MediaMappingRecord {
+  mapping_id: string;
+  population: string;
+  asset_id: string;
+  entity_kind: MediaEntityKind;
+  entity_id: string;
+  relation: MediaMappingRelation;
+  region: NormalizedRegion | null;
+  page_num?: number | null;
+  figure_ref?: string | null;
+  photo_stand_in: boolean;
+  provisional_proxy: boolean;
+  rendition_grade: string;
+  confidence: string;
+  note: string;
+}
+
+export interface Q3AItem {
+  entity_id: string;
+  label: string;
+  rows: number;
+  detail: string;
+  basis: string;
+}
+
+export interface Q3BMeshItem {
+  file: string;
+  system: string;
+  verts: number;
+  faces: number;
+  groups: number;
+  basis: string;
+  dimensional_claim: boolean;
+}
+
+export interface Q3CAssetItem {
+  entity_id: string;
+  rows: number;
+  verts: number;
+  faces: number;
+  groups: number;
+  basis: string;
+  dimensional_claim: boolean;
+}
+
+export interface Q4FamilyItem {
+  entity_id: string;
+  short_name: string;
+  name: string;
+  rows: number;
+  variants: number;
+  basis: string;
+  discrete_mesh_allowed: boolean;
+}
+
+export type TriageItemStatus = "in_crib" | "issued" | "missing" | "cal_hold";
+export type CalibrationState = "ok" | "due" | "overdue";
+export type PickZoneId = "cptl" | "tool" | "yard06" | "m31_1";
+
+export interface MroQueueItem {
+  id: string;
+  etchedId: string;
+  name: string;
+  zone: PickZoneId;
+  zoneLabel: string;
+  pickOrder: number;
+  status: TriageItemStatus;
+  calibration: CalibrationState;
+  calNote: string;
+  p485Before: string;
+  p485After: string;
+  p485Disposition: string;
+  lastHolder: string;
+}
+
+export interface Q5InstanceRow {
+  id: string;
+  n: string;
+  k: string;
+  e: string;
+  s: string;
+  st: string;
+  l: string;
+}
+
+export interface Q5FamilyRecord {
+  family_id: string;
+  code: string;
+  name: string;
+  short_name: string;
+  obj_archetype: string;
+  svg_archetype: string;
+  mesh_stats: { vertices: number; faces: number; triangles: number };
+  instance_count: number;
+  kit_breakdown: Record<string, number>;
+  instances: Q5InstanceRow[];
+}

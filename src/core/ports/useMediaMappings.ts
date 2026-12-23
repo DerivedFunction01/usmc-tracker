@@ -7,8 +7,19 @@ import mediaRawByPack from "virtual:pack-data/media-mappings";
 import { getAllowedPackIds, normalizePackKey } from "../packIsolation";
 import { store } from "../instance";
 import { useStoreVersion } from "./useStoreSubscription";
+import type {
+  MediaEntityKind,
+  MediaMappingRecord,
+  MediaMappingRelation as MediaRelation,
+  NormalizedRegion,
+} from "../domain/itemProjections";
 
-export type MediaRelation = "depicts" | "documents" | "evidences";
+export type {
+  MediaEntityKind,
+  MediaMappingRecord,
+  MediaMappingRelation as MediaRelation,
+  NormalizedRegion,
+} from "../domain/itemProjections";
 
 export type MediaAssetKind =
   | "plate_raster"
@@ -16,23 +27,6 @@ export type MediaAssetKind =
   | "diagram"
   | "manual_page"
   | "pdf";
-
-export type MediaEntityKind =
-  | "item"
-  | "location"
-  | "plate"
-  | "system"
-  | "archetype"
-  | "work_package_step"
-  | "nsn"
-  | string;
-
-export interface NormalizedRegion {
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-}
 
 export interface PdfTextSpan {
   str: string;
@@ -96,23 +90,6 @@ export interface MediaAssetRecord extends MediaAssetExt {
   end_item_ref: string | null;
   verification_status: string | null;
   notes: string;
-}
-
-export interface MediaMappingRecord {
-  mapping_id: string;
-  population: string;
-  asset_id: string;
-  entity_kind: MediaEntityKind;
-  entity_id: string;
-  relation: MediaRelation;
-  region: NormalizedRegion | null;
-  page_num?: number | null;
-  figure_ref?: string | null;
-  photo_stand_in: boolean;
-  provisional_proxy: boolean;
-  rendition_grade: string;
-  confidence: string;
-  note: string;
 }
 
 export interface RawCoverageGap {

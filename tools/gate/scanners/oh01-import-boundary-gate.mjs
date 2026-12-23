@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// OH-01 S4 Whole-Tree Import-Boundary Allowlist Gate
-// Enforces unidirectional layer boundaries across src/models, src/core,
-// src/adapters, src/shell, and packs/. Supports --self-check with seeded violations.
+// OH-01 S4 Whole-Tree Import-Boundary Allowlist Gate: unidirectional layer
+// boundaries across src/core/domain, src/core, src/adapters, src/shell, packs/.
+// Supports --self-check with seeded violations.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -9,12 +9,21 @@ import path from "node:path";
 const RULES = [
   {
     zone: "models",
-    dir: "src/models",
-    forbidden: [
-      /from\s+["']\.\.\/(?:adapters|shell|features|server)\//,
-      /from\s+["']\.\.\/core\/(?!data\/grouped-families-v2\.1\.json)/,
+    files: [
+      "src/core/domain/adapterTypes.ts",
+      "src/core/domain/waveATypes.ts",
+      "src/core/domain/themeTypes.ts",
+      "src/core/domain/ioTypes.ts",
+      "src/core/domain/mediaHotspot.ts",
+      "src/core/domain/structureFamily.ts",
+      "src/core/domain/locateRoute.ts",
+      "src/core/domain/itemProjections.ts",
+      "src/core/domain/index.ts",
     ],
-    description: "src/models must stay a leaf package (zero imports from adapters, shell, features, server, or runtime core).",
+    forbidden: [
+      /from\s+["']\.\.\//,
+    ],
+    description: "The model home files in src/core/domain must stay a leaf set (zero relative imports leaving src/core/domain: no adapters, shell, features, server, or runtime core).",
   },
   {
     zone: "adapters",
@@ -34,7 +43,43 @@ const RULES = [
     forbidden: [/from\s+["'].*src\//, /require\(["'].*src\//],
     description: "packs/ data packages must carry zero imports from src/.",
   },
+  {
+    zone: "ui",
+    dirs: ["src/shell", "src/views", "src/ui"],
+    allowlist: true,
+    description: "src/shell, src/views, and src/ui reach src/core only through src/core/ports/**, plus src/adapters/types, plus type-only imports from the model home src/core/domain/** (DV-036 seam letter).",
+  },
 ];
+
+const IMPORT_RX = /^\s*(?:import|export)\s+(type\s+)?(?:[^"']*?\s+from\s+)?["']([^"']+)["']/;
+
+function uiImportAllowed(typeOnly, resolved) {
+  if (resolved.startsWith("src/core/")) {
+    if (resolved === "src/core/ports" || resolved.startsWith("src/core/ports/")) return true;
+    if (typeOnly && resolved.startsWith("src/core/domain/")) return true;
+    return false;
+  }
+  if (resolved.startsWith("src/adapters")) return resolved === "src/adapters/types";
+  return true;
+}
+
+function uiViolations(targetRoot, rule, files) {
+  const violations = [];
+  for (const file of files) {
+    const rel = path.relative(targetRoot, file).replace(/\\/g, "/");
+    const lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
+    for (let i = 0; i < lines.length; i += 1) {
+      const m = IMPORT_RX.exec(lines[i]);
+      if (!m) continue;
+      const spec = m[2];
+      if (!spec.startsWith(".")) continue;
+      const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(rel), spec));
+      if (uiImportAllowed(Boolean(m[1]), resolved)) continue;
+      violations.push({ zone: rule.zone, file: rel, line: i + 1, rule: rule.description, excerpt: lines[i].trim().slice(0, 140) });
+    }
+  }
+  return violations;
+}
 
 function walk(dir, exts) {
   const out = [];
@@ -56,8 +101,17 @@ function scanTree(targetRoot) {
   let filesScanned = 0;
   const exts = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"]);
   for (const rule of RULES) {
-    const absDir = path.join(targetRoot, rule.dir);
-    for (const file of walk(absDir, exts)) {
+    const ruleFiles = rule.files
+      ? rule.files.map((f) => path.join(targetRoot, f)).filter((f) => fs.existsSync(f))
+      : rule.dirs
+        ? rule.dirs.flatMap((d) => walk(path.join(targetRoot, d), exts))
+        : walk(path.join(targetRoot, rule.dir), exts);
+    if (rule.allowlist) {
+      filesScanned += ruleFiles.length;
+      violations.push(...uiViolations(targetRoot, rule, ruleFiles));
+      continue;
+    }
+    for (const file of ruleFiles) {
       filesScanned += 1;
       const text = fs.readFileSync(file, "utf8");
       const rel = path.relative(targetRoot, file).replace(/\\/g, "/");
@@ -93,17 +147,29 @@ function scanTree(targetRoot) {
 
 function selfCheck() {
   const cases = [
-    { zone: "models", sample: 'import { foo } from "../adapters/web";' },
+    { zone: "models", sample: 'import { foo } from "../../adapters/web";' },
     { zone: "adapters", sample: 'import { bar } from "../shell/ui";' },
     { zone: "core", sample: 'import { baz } from "../shell/types";' },
     { zone: "packs", sample: 'import { qux } from "../../src/models";' },
+    { zone: "ui", sample: 'import { quux } from "../core/domain/humanLabels";', fromFile: "src/shell/Panel.tsx" },
+    { zone: "ui", sample: 'import { quux } from "../core/packIsolation";', fromFile: "src/shell/Panel.tsx" },
+    { zone: "ui", sample: 'import { quux } from "../core/instance";', fromFile: "src/views/Panel.tsx" },
+    { zone: "ui", sample: 'import type { quux } from "../core/domain/itemProjections";', fromFile: "src/shell/Panel.tsx", expectAllowed: true },
+    { zone: "ui", sample: 'import { quux } from "../core/ports/facades/labels";', fromFile: "src/shell/Panel.tsx", expectAllowed: true },
   ];
   const results = cases.map((c) => {
     const rule = RULES.find((r) => r.zone === c.zone);
-    const caught = rule.forbidden.some((rx) => rx.test(c.sample));
-    return { zone: c.zone, caught };
+    let caught;
+    if (rule.allowlist) {
+      const m = IMPORT_RX.exec(c.sample);
+      const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(c.fromFile), m[2]));
+      caught = !uiImportAllowed(Boolean(m[1]), resolved);
+    } else {
+      caught = rule.forbidden.some((rx) => rx.test(c.sample));
+    }
+    return { zone: c.zone, caught, ok: c.expectAllowed ? !caught : caught };
   });
-  const ok = results.every((r) => r.caught);
+  const ok = results.every((r) => r.ok);
   console.log(JSON.stringify({ mode: "self-check", verdict: ok ? "PASS" : "FAIL", results }, null, 2));
   process.exit(ok ? 0 : 1);
 }

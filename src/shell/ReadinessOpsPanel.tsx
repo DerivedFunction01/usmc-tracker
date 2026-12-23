@@ -7,7 +7,7 @@ import { HorizonTimelineTab } from "./ops/HorizonTimelineTab";
 import { SpatialGraphTab } from "./ops/SpatialGraphTab";
 import { MediaMappingsTab } from "./ops/MediaMappingsTab";
 import type { OpsSubTab } from "./CommandPalette";
-import type { ThemePolarity } from "./types";
+import type { ThemePolarity } from "../core/ports/facades/theme";
 import { Button } from "../ui";
 
 export interface ReadinessOpsPanelProps {

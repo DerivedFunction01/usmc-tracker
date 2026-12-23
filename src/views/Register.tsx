@@ -8,7 +8,7 @@ import {
   formatProvenance,
   hasDisplayValue,
   humanLabel,
-} from "../core/domain/humanLabels";
+} from "../core/ports/facades/labels";
 
 function label(item: Row): string {
   return String(item.canonical_name || item.name_as_written || item.id);

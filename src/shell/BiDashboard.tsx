@@ -9,8 +9,8 @@ import {
   useAnalytics,
   type RegisterOptions,
 } from "../core/ports";
-import { humanLabel } from "../core/domain/humanLabels";
-import { packStorageKey } from "../core/packIsolation";
+import { humanLabel } from "../core/ports/facades/labels";
+import { packStorageKey } from "../core/ports/facades/packScope";
 import {
   DistributionBars,
   ParetoChart,
@@ -28,7 +28,7 @@ import {
   type BiBookmark,
   type BiSlicers,
   type ThemePolarity,
-} from "./types";
+} from "../core/ports/facades/theme";
 
 const BOOKMARKS_KEY = "gt25-bi-bookmarks-v1";
 

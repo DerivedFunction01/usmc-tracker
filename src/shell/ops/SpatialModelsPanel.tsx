@@ -9,7 +9,7 @@ import { RadialQuickMenu, type RadialActionId } from "./RadialQuickMenu";
 import { computeSafePaddedViewBox } from "./viewerMath";
 import type { Q5FamilyRecord } from "./zipHydrator";
 import groupedRawByPack from "virtual:pack-data/grouped-families-v2.1";
-import { selectPackScopedData } from "../../core/packIsolation";
+import { selectPackScopedData } from "../../core/ports/facades/packScope";
 import type { SpatialJumpDetail } from "../CommandPalette";
 import { useSpatialModels } from "../../core/ports";
 import { Badge, Button, StatusBanner, DataTable } from "../../ui";

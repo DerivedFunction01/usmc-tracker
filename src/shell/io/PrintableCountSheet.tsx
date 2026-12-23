@@ -3,7 +3,7 @@
  * separate [ ] 0 box vs blank write-in line, and 1-line AI-read header. */
 import { useMemo, useState } from "react";
 import { Eye, EyeOff, Printer } from "lucide-react";
-import { CANONICAL_TSV_COLUMNS, type IoCatalogItem } from "./ioTypes";
+import { CANONICAL_TSV_COLUMNS, type IoCatalogItem } from "../../core/ports/facades/io";
 import { HelpPopover } from "../HelpPopover";
 import { Button } from "../../ui";
 

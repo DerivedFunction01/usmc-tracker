@@ -8,7 +8,7 @@ import {
   hasAnySlicer,
   type BiBookmark,
   type BiSlicers,
-} from "./types";
+} from "../core/ports/facades/theme";
 
 interface Props {
   slicers: BiSlicers;
