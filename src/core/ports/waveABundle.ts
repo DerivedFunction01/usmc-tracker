@@ -1,8 +1,7 @@
 /** Wave A adapter-bundle port: the core's only route to an AdapterBundle.
  * The composition root registers the bundle factory at startup (the app
  * entry registers createAdapters from src/adapters); core modules consume
- * bundles through this port and never import the adapter layer. Bundles
- * are memoized per pack, as the state adapter's own cache held them. */
+ * bundles through this port, never import the adapter layer. Bundles are memoized per pack, as the state adapter's own cache held them. */
 import type { AdapterBundle } from "../domain/adapterTypes";
 
 export type WaveABundleFactory = (packSha256: string) => AdapterBundle;

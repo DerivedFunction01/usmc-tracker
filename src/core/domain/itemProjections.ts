@@ -1,8 +1,7 @@
-/** Record projections of the domain model (DV-038: the one model home).
- * These shapes are the ports' and shell's projections of the inventory
- * record; they are defined once here, in src/core/domain, and the ports
- * and shell modules that formerly minted them re-export them from this
- * home. No record shape is minted in a port, a theme, or a view. */
+/** Record projections of the domain model (DV-038: the one model home):
+ * the ports' and shell's projections of the inventory record, defined once
+ * here in src/core/domain, re-exported by the ports and shell modules that
+ * formerly minted them. No record shape is minted in a port, theme, or view. */
 
 export interface AnalyticsItemRow {
   id: string;
