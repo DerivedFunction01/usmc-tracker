@@ -1,7 +1,7 @@
 {
   "family_id": "STR-DESK-OPS",
   "group": "Admin & Ops",
-  "label": "Desk / Workstation / Dispatch Counter",
+  "label": "Desk / Ops Counter / Dispatch Counter",
   "status": "new_missing",
   "containment_class": "surface",
   "dimensions_m": {

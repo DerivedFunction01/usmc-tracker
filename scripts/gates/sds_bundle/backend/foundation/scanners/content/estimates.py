@@ -257,7 +257,7 @@ def _entries(lines: list[str], todo_file: bool) -> list[_Entry]:
 
 def _parse_estimate(entry_text: str) -> tuple[float, int, str] | None:
     """(minutes, justification words, justification), or None
-    when no bracket carries a leading duration — that bracket
+    when no bracket carries a leading duration - that bracket
     is no estimate.
     """
     match = ESTIMATE_RE.search(entry_text)

@@ -70,9 +70,9 @@ npm run verify
 
 ## Layout Overview
 
-- `src/adapters/` — 4 compile-time edge adapters (`Storage`, `Assets`, `SyncAuth`, `AiAssist`)
-- `src/core/` & `src/core/ports/` — Domain logic, SQLite/workstate engine, Wave A store, and headless React ports
-- `src/views/` & `src/themes/g-c4-unified/` — Strictly zero-SQL UI views, unified workspace shell, Work Packages DAG, MMP Kanban/Calendar, `.xlsx` I/O, spatial 3D/2D viewer
-- `server/` & `api/index.ts` — Shared-core Node/TypeScript API backend & Vercel entry
-- `packs/eaf/` — `62` `.obj` 3D meshes + `79` XML-valid `.svg` 2D diagrams + `manifest.json`
-- `fixtures/synthetic/` — Isolated synthetic test fixtures
+- `src/adapters/` - 4 compile-time edge adapters (`Storage`, `Assets`, `SyncAuth`, `AiAssist`)
+- `src/core/` & `src/core/ports/` - Domain logic, SQLite/workstate engine, Wave A store, and headless React ports
+- `src/views/` & `src/themes/g-c4-unified/` - Strictly zero-SQL UI views, unified workspace shell, Work Packages DAG, MMP Kanban/Calendar, `.xlsx` I/O, spatial 3D/2D viewer
+- `server/` & `api/index.ts` - Shared-core Node/TypeScript API backend & Vercel entry
+- `packs/eaf/` - `62` `.obj` 3D meshes + `79` XML-valid `.svg` 2D diagrams + `manifest.json`
+- `fixtures/synthetic/` - Isolated synthetic test fixtures

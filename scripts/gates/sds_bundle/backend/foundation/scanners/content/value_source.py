@@ -68,7 +68,7 @@ def scan(root: Path) -> list[Finding]:
                         line=lineno,
                         message=(
                             "document restates the length cap; the length "
-                            "scanner's constant is the only source — name "
+                            "scanner's constant is the only source - name "
                             "the rule, not the value"
                         ),
                     )
@@ -83,7 +83,7 @@ def scan(root: Path) -> list[Finding]:
                         message=(
                             "document restates a folder-density value; "
                             "the folder_density scanner's constants are "
-                            "the only source — name the rule, not the value"
+                            "the only source - name the rule, not the value"
                         ),
                     )
                 )

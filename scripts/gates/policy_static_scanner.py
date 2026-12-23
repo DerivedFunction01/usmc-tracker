@@ -70,7 +70,7 @@ def _load_pack_id_re() -> re.Pattern[str]:
 
 PACK_ID_RE = _load_pack_id_re()
 HARDCODE_SCOPE_PREFIXES = (
-    "src/themes/",
+    "src/shell/",
     "src/ui/",
     "src/core/",
     "src/adapters/",

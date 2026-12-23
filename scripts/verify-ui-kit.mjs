@@ -11,12 +11,12 @@ const assert = (name, ok, detail) => {
   console.log(`[${ok ? "PASS" : "FAIL"}] ${name}: ${detail}`);
 };
 
-const tokens = readFileSync(join(ROOT, "src/themes/g-c4-unified/tokens.css"), "utf8");
-const gc4 = readFileSync(join(ROOT, "src/themes/g-c4-unified/gc4.css"), "utf8");
+const tokens = readFileSync(join(ROOT, "src/shell/tokens.css"), "utf8");
+const gc4 = readFileSync(join(ROOT, "src/shell/gc4.css"), "utf8");
 const uiCss = readFileSync(join(ROOT, "src/ui/ui.css"), "utf8");
 const iconTsx = readFileSync(join(ROOT, "src/ui/primitives/Icon.tsx"), "utf8");
 const modalTsx = readFileSync(join(ROOT, "src/ui/overlays/Modal.tsx"), "utf8");
-const smpTsx = readFileSync(join(ROOT, "src/themes/g-c4-unified/ops/SpatialModelsPanel.tsx"), "utf8");
+const smpTsx = readFileSync(join(ROOT, "src/shell/ops/SpatialModelsPanel.tsx"), "utf8");
 
 // 1. Zero raw numeric z-index literals in gc4.css & ui.css
 const rawZ = [...(gc4 + "\n" + uiCss).matchAll(/^\s*z-index:\s*\d+\s*;/gm)];

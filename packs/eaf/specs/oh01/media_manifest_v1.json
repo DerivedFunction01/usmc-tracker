@@ -2,7 +2,7 @@
   "schema": "tracker-media-manifest-v1",
   "schema_ref": "tracker://schemas/media-hotspot/v1.json",
   "title": "MediaHotspot Normalized Manifest",
-  "source_spec": "MEDIA-MANIFEST-RECONCILIATION-2026-12-22.md (1O0NthXQn_xPjN7rTEjtzdq1yTlMiKSJ0)",
+  "source_spec": "MEDIA-MANIFEST-RECONCILIATION-2026-12-22.md",
   "baseline_checkpoint": "checkpoint-021",
   "summary": {
     "carried_rendition_jpegs": 10,

@@ -17,7 +17,7 @@ const { CompositeWorkingState, OpfsMember, MemoryMember } = ws;
 
 let failures = 0;
 const check = (name, ok, detail = "") => {
-  console.log(`${ok ? "PASS" : "FAIL"} ${name}${detail ? " — " + detail : ""}`);
+  console.log(`${ok ? "PASS" : "FAIL"} ${name}${detail ? " - " + detail : ""}`);
   if (!ok) failures += 1;
 };
 

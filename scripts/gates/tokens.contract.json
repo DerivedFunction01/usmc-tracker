@@ -6,7 +6,7 @@
     "Microsoft Fluent 2 (Office/Windows 11)",
     "Linear (Dark/Light Hairline Craft)",
     "Figma / CAD Property Inspectors",
-    "Google Material 3 / Chrome Desktop",
+    "Material 3 / Chromium Desktop",
     "Enterprise WMS / MRO High-Density Grids"
   ],
   "ceilings": {
@@ -38,7 +38,7 @@
     "mobile_390_horizontal_overflow_px_max": 0
   },
   "token_files": [
-    "src/themes/g-c4-unified/tokens.css"
+    "src/shell/tokens.css"
   ],
   "forbidden_static_badge_labels": [
     "Clean",
@@ -117,6 +117,6 @@
     "Does every colored status badge match the adjacent numeric KPI value (never green 'Clean' beside non-zero shortfalls)?",
     "Are all role codes, reason codes, and field labels human-readable prose (zero SCREAMING_CASE / snake_case leaks)?",
     "Is operational chrome utilitarian and compact (single-line status, zero multi-sentence explainer dumps)?",
-    "Would a Microsoft Fluent 2 / Google Chrome / Linear design reviewer ship this screen unchanged?"
+    "Would a Microsoft Fluent 2 / Chromium / Linear design reviewer ship this screen unchanged?"
   ]
 }

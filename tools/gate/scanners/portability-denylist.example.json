@@ -1,0 +1,27 @@
+{
+  "schema": "repo-portability-denylist-v1",
+  "description": "Example untracked local literals denylist. Copy to .local/portability-denylist.json (gitignored) or pass via PORTABILITY_DENYLIST_PATH / --denylist. Contains placeholder shapes only.",
+  "rules": [
+    {
+      "id": "local-drive-id-example",
+      "category": "drive_id_literal",
+      "pattern": "REPLACE_WITH_EXTERNAL_FILE_OR_FOLDER_ID",
+      "flags": "",
+      "message": "External cloud file or folder ID literal"
+    },
+    {
+      "id": "local-host-example",
+      "category": "hardware_label",
+      "pattern": "\\bREPLACE-HOST-LABEL\\b",
+      "flags": "i",
+      "message": "Local machine hostname literal"
+    },
+    {
+      "id": "local-path-example",
+      "category": "outside_repo_path",
+      "pattern": "REPLACE_WITH_LOCAL_ABSOLUTE_PREFIX",
+      "flags": "i",
+      "message": "Local outside-repo absolute path literal"
+    }
+  ]
+}

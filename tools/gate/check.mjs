@@ -121,7 +121,18 @@ function main() {
   // Phase 2: Run EVERY recursively discovered .mjs scanner (aggregate-then-verdict)
   for (const f of mjsScanners) {
     const rel = relative(target, f).replace(/\\/g, "/");
-    const args = rel.endsWith("typographic-separators.mjs") ? [f, target] : [f, "--target", target];
+    let args;
+    if (rel.endsWith("typographic-separators.mjs")) {
+      args = [f, target];
+    } else if (rel.endsWith("repo-portability-denylist.mjs")) {
+      args = [f, "--target", target, "--denylist", join(target, "tools", "gate", "scanners", "repo-portability-denylist.json")];
+      const localEnv = (process.env.PORTABILITY_DENYLIST_PATH || "").trim();
+      const localFile = join(target, ".local", "portability-denylist.json");
+      if (localEnv) args.push("--extra-denylist", resolve(localEnv));
+      else if (existsSync(localFile)) args.push("--extra-denylist", localFile);
+    } else {
+      args = [f, "--target", target];
+    }
     const r = runCmd(process.execPath, args, target);
     const summaryLine = (r.stdout.split("\n").find((l) => l.trim()) || r.stderr.split("\n")[0] || "").slice(0, 140);
     const sub = extractSubchecks(rel, r.stdout, r.rc);

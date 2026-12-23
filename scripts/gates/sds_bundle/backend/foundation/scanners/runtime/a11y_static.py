@@ -2,7 +2,7 @@
 
 The automatable floor: lang declared, images alted, controls
 and buttons named, no positive tabindex. A clean run is never
-an accessibility verdict — the manual pass is the other layer.
+an accessibility verdict - the manual pass is the other layer.
 """
 
 from __future__ import annotations

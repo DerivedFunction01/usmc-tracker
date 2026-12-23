@@ -213,7 +213,7 @@ def generate_bay_assets():
                      f'<text x="{x+pw/2:.0f}" y="196" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="#516170">{wm:.1f}x13.0 m</text>'
                      f'<line x1="{x+8:.0f}" y1="250" x2="{x+pw-8:.0f}" y2="250" stroke="#c87d1a" stroke-width="3"/></g>')
         x += pw
-    elems.append('  <text x="290" y="272" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#33414e">MOTOR T GARAGE BAY — 53.0 x 22.5 m (1,192.5 m²) · basis: proxy · dimensional_claim: false · Zero Real Addresses/GPS</text>')
+    elems.append('  <text x="290" y="272" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#33414e">MOTOR T GARAGE BAY - 53.0 x 22.5 m (1,192.5 m²) · basis: proxy · dimensional_claim: false · Zero Real Addresses/GPS</text>')
     write_svg(bay_dir / "mt_garage_floorplan_iter-1.svg", 580, 285, "\n".join(elems), "Motor T Garage Bay Floorplan", 'data-basis="proxy" data-dimensional-claim="false"')
     write_svg(bay_dir / "mt_garage_elevation_iter-1.svg", 580, 180,
               '  <rect x="25" y="40" width="530" height="90" fill="#eef2f5" stroke="#22303c" stroke-width="2"/>\n'
@@ -224,7 +224,7 @@ def generate_bay_assets():
               '  <rect x="285" y="55" width="54" height="75" fill="#cbd5df" stroke="#475569"/>\n'
               '  <rect x="355" y="55" width="54" height="75" fill="#cbd5df" stroke="#475569"/>\n'
               '  <rect x="425" y="50" width="64" height="80" fill="#cbd5df" stroke="#475569"/>\n'
-              '  <text x="290" y="156" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#33414e">SOUTH ELEVATION — 7 OH Doors + Weld/Tire Bay · Clear H=7.5 m Proxy</text>',
+              '  <text x="290" y="156" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#33414e">SOUTH ELEVATION - 7 OH Doors + Weld/Tire Bay · Clear H=7.5 m Proxy</text>',
               "Motor T Garage Elevation")
     for slug, title, w, d, h in bay_items:
         base = slug.replace("_iter-1", "")

@@ -130,7 +130,7 @@ def scan(root: Path) -> list[Finding]:
                         relpath,
                         f"{count} lines, grown from {head} at HEAD while "
                         f"in the creep band ({CREEP_LINES}-{MAX_LINES}); "
-                        "band files may not grow — decompose instead",
+                        "band files may not grow - decompose instead",
                         SEVERITY_ERROR,
                     )
                 )

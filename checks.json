@@ -1,96 +1,99 @@
 {
-  "release": "G-C4 v2.5",
-  "polarities": [
-    "light",
-    "dark",
-    "nvg"
-  ],
-  "passed": 16,
-  "failed": 0,
-  "total": 16,
-  "console_errors": [],
-  "page_errors": [],
-  "external_requests": [],
+  "schema": "tracker-checks-v2",
+  "candidate": "UNIFIED-KIT-CP030-SCANNER-ZERO-RC11-2026-12-23",
+  "recorded_at": "2026-12-23T13:30:34Z",
+  "canonical_command": "npm run check",
+  "entry_point": "node tools/gate/check.mjs --target .",
+  "variant_weight": "full",
+  "all_pass": true,
+  "zero_errors": true,
+  "waivers": 0,
+  "gemini_dependency": false,
+  "notes": "Unified fail-closed aggregate-then-verdict gate companion with live Chromium rendered evidence snapshots. See RELEASE-MANIFEST.json for built artifact digests.",
   "checks": [
     {
-      "name": "adapter_offline_file_wired",
-      "pass": true,
-      "detail": "{\"buildTarget\": \"offline-file\", \"storageKind\": \"offline-file\", \"assetsKind\": \"offline-file\", \"syncMode\": \"single-user-manual\", \"aiEnabledByDefault\": false, \"aiIsEnabled\": false}"
+      "id": "oh01_import_boundary_self_check",
+      "command": "node tools/gate/scanners/oh01-import-boundary-gate.mjs --self-check",
+      "status": "PASS",
+      "evidence": "models=true, adapters=true, core=true, packs=true (enforces ../shell/)"
     },
     {
-      "name": "packs_collapsed_default",
-      "pass": true,
-      "detail": "aria-expanded=false"
+      "id": "no_raw_native_ui",
+      "command": "node tools/gate/scanners/no-raw-native-ui.mjs --target .",
+      "status": "PASS",
+      "evidence": "files_scanned=38 (includes src/shell/), banned_counts=0"
     },
     {
-      "name": "overflow_1440_home",
-      "pass": true,
-      "detail": "delta=0px"
+      "id": "policy_static_scanner",
+      "command": "python3 scripts/gates/policy_static_scanner.py --target .",
+      "status": "PASS",
+      "evidence": "files=301, ver_suffix_files=0, ver_suffix_idents=0, hardcoded_pack_hits=0"
     },
     {
-      "name": "overflow_1440_wp",
-      "pass": true,
-      "detail": "delta=0px"
+      "id": "typecheck",
+      "command": "npm run typecheck",
+      "status": "PASS",
+      "evidence": "tsc --noEmit, rc=0"
     },
     {
-      "name": "p2_2_desktop_contention_toggle_expanded",
-      "pass": true,
-      "detail": "expanded=true"
+      "id": "build_offline",
+      "command": "npm run build",
+      "status": "PASS",
+      "evidence": "dist/tracker-app.html (3209454 bytes, 3 starter packs)"
     },
     {
-      "name": "p2_2_align_items_flex_start",
-      "pass": true,
-      "detail": "alignItems=flex-start"
+      "id": "build_hosted",
+      "command": "npm run build:hosted",
+      "status": "PASS",
+      "evidence": "dist-hosted/tracker-app.html (3216179 bytes, 3 starter packs)"
     },
     {
-      "name": "p2_4_scale2_serialized_clarity",
-      "pass": true,
-      "detail": "found=True"
+      "id": "build_server",
+      "command": "npm run build:server",
+      "status": "PASS",
+      "evidence": "tsc -p server/tsconfig.json, server/dist/server/src/index.js (906 bytes), rc=0"
     },
     {
-      "name": "polarity_dusk_nvg_rendered",
-      "pass": true,
-      "detail": "dark + nvg captured"
+      "id": "test_workstate",
+      "command": "npm run test:workstate",
+      "status": "PASS",
+      "evidence": "ALL PASS (9/9)"
     },
     {
-      "name": "overflow_1440_mmp",
-      "pass": true,
-      "detail": "delta=0px"
+      "id": "test_db",
+      "command": "npm run test:db",
+      "status": "PASS",
+      "evidence": "All test:db checks PASS (7/7)"
     },
     {
-      "name": "overflow_390_home",
-      "pass": true,
-      "detail": "delta=0px"
+      "id": "roundtrip",
+      "command": "node tools/roundtrip.mjs --population <pack-id>",
+      "status": "PASS",
+      "evidence": "ROUND TRIP CLOSED, HeadlessChrome/156.0.0.0"
     },
     {
-      "name": "overflow_390_wp",
-      "pass": true,
-      "detail": "delta=0px"
+      "id": "playwright_loaded_gate",
+      "command": "node scripts/gates/e2e/playwright_loaded_gate.mjs --html dist/tracker-app.html",
+      "status": "PASS",
+      "evidence": "legs=32/32 PASS, page_errors=0, console_errors=0"
     },
     {
-      "name": "p2_2_mobile_contention_collapsed_default",
-      "pass": true,
-      "detail": "expanded=false"
+      "id": "rendered_evidence_capture",
+      "command": "node scripts/gates/e2e/capture_rendered_evidence.mjs --html dist/tracker-app.html --out-dir evidence",
+      "status": "PASS",
+      "evidence": "7/7 live snapshots captured (axe, block-separation, dead-click, geometry, page-growth, parity, truncation), violations=0, pageErrors=0, consoleErrors=0"
     },
     {
-      "name": "overflow_390_wp_contention_open",
-      "pass": true,
-      "detail": "delta=0px"
+      "id": "rendered_scanners_fail_closed",
+      "command": "tools/gate/scanners/rendered/*.mjs --self-test",
+      "status": "PASS",
+      "evidence": "7/7 fail closed without snapshot (severity=error, rc=1); 12/12 PASS with live snapshots"
     },
     {
-      "name": "zero_console_errors",
-      "pass": true,
-      "detail": "count=0"
-    },
-    {
-      "name": "zero_page_errors",
-      "pass": true,
-      "detail": "count=0"
-    },
-    {
-      "name": "zero_external_network",
-      "pass": true,
-      "detail": "count=0"
+      "id": "repo_portability_denylist",
+      "command": "node tools/gate/scanners/repo-portability-denylist.mjs --target . --denylist tools/gate/scanners/repo-portability-denylist.json --extra-denylist <PORTABILITY_DENYLIST_PATH|.local/portability-denylist.json>",
+      "status": "PASS",
+      "evidence": "rules=82 (38 tracked + 44 untracked local Drive IDs), findings=0"
     }
   ]
 }

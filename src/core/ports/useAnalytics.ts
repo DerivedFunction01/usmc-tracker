@@ -1,6 +1,6 @@
 /** Headless port for G-T25 Power BI Readiness Analytics Dashboard.
  * Aggregates items, shortfalls, locations, FSC groups, and persistent
- * condition_code/condition_note records so src/themes/g-t25-bi-analytics/
+ * condition_code/condition_note records so src/shell/
  * stays 100% zero-SQL. */
 import { useMemo } from "react";
 import { store } from "../instance";

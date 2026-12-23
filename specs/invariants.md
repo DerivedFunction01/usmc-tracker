@@ -11,7 +11,7 @@ Every pull request, patch, or checkpoint must satisfy all invariants below witho
 
 ## 2. Offline, Security & Privacy Non-Negotiables
 
-- **Zero CDN**: Zero external `<script>`, `<link>`, font, image, or asset URLs (no Google Fonts, unpkg, jsDelivr, or external CDNs).
+- **Zero CDN**: Zero external `<script>`, `<link>`, font, image, or asset URLs (no external font CDNs, unpkg, jsDelivr, or external CDNs).
 - **Zero VBA**: Spreadsheets are pure zero-VBA locked OOXML `.xlsx` (no `.xlsm`, no `vbaProject.bin`).
 - **Bundle Size Cap**: Standalone `dist/tracker-app.html` must stay strictly under `10 MiB` (`10,485,760` bytes).
 - **CORS Hardening**: `server/src/router.ts` must never emit `Access-Control-Allow-Origin: *`. Echo `ALLOWED_ORIGIN` when explicitly configured; allow `localhost` / `127.0.0.1` only when `NODE_ENV !== 'production'`.

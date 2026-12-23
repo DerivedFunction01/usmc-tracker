@@ -277,7 +277,7 @@ try {
     const errs = parsed.reduce((s, f) => s + (f.errorCount || 0), 0);
     const warns = parsed.reduce((s, f) => s + (f.warningCount || 0), 0);
     const sample = parsed.flatMap((f) => f.messages.map((m) => `${f.filePath}:${m.line} ${m.ruleId} ${m.message}`)).slice(0, 5).join("; ");
-    detail = `${errs} errors, ${warns} warnings — ${sample}`;
+    detail = `${errs} errors, ${warns} warnings - ${sample}`;
   } catch { /* keep err.message */ }
   record("lint", false, detail);
 }
@@ -374,7 +374,7 @@ try {
 }
 
 
-// 10. In-repo CB-0 constraint scanner (strict exit code — NEVER swallowed)
+// 10. In-repo CB-0 constraint scanner (strict exit code - NEVER swallowed)
 try {
   const tmpScan = join(tmpdir(), `tracker-scan-${Date.now()}.json`);
   let cb0ExitCode = 0;

@@ -21,13 +21,13 @@
 
 ## 4. `checkpoint-010` Integration Hooks
 
-- `src/core/ports/waveAPort.ts` — add `useSeChecklists()` hook.
-- `src/core/domain/workPackageSchema.ts` & `src/core/domain/workPackageRollup.ts` — add `'se_checklist'` prerequisite kind (`WP_MAX_DAG_DEPTH = 6` unchanged).
-- `src/themes/g-c4-unified/wp/WorkPackagesPanel.tsx` — show SE pre-use status badges.
-- `src/themes/g-c4-unified/waveA/CustodyTurnoverView.tsx` — enforce qual/CAL/`NO-GO` checkout lockouts.
-- `src/themes/g-c4-unified/waveA/AuditPacketView.tsx` — include Appendix A sign-off & 8-section `RECORD.md` summary.
-- `src/themes/g-c4-unified/waveA/PrintStudioView.tsx` — duplex/simplex print parity & standalone Placard view.
-- `src/ui/media/MediaViewer.tsx` — link step `ref:`/`src:`/`fig:` IDs via `002_media_manual_pages.sql` (`media_mappings`).
+- `src/core/ports/waveAPort.ts` - add `useSeChecklists()` hook.
+- `src/core/domain/workPackageSchema.ts` & `src/core/domain/workPackageRollup.ts` - add `'se_checklist'` prerequisite kind (`WP_MAX_DAG_DEPTH = 6` unchanged).
+- `src/themes/g-c4-unified/wp/WorkPackagesPanel.tsx` - show SE pre-use status badges.
+- `src/themes/g-c4-unified/waveA/CustodyTurnoverView.tsx` - enforce qual/CAL/`NO-GO` checkout lockouts.
+- `src/themes/g-c4-unified/waveA/AuditPacketView.tsx` - include Appendix A sign-off & 8-section `RECORD.md` summary.
+- `src/themes/g-c4-unified/waveA/PrintStudioView.tsx` - duplex/simplex print parity & standalone Placard view.
+- `src/ui/media/MediaViewer.tsx` - link step `ref:`/`src:`/`fig:` IDs via `002_media_manual_pages.sql` (`media_mappings`).
 - `db/migrations/004_se_checklist.sql` (Phase 2, additive only): `se_checklists`, `se_checklist_runs`, `se_checklist_deficiencies`.
 - `server/src/router.ts` (Phase 2): `GET /api/se-checklists`, `GET /api/se-checklists/:id`, `POST /api/se-checklists/validate`, `GET /api/se-checklists/runs`, `PUT /api/se-checklists/runs/:runId` (`409 Conflict`), `GET /api/se-checklists/:id/export/:fmt`.
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // OH-01 S4 Whole-Tree Import-Boundary Allowlist Gate
 // Enforces unidirectional layer boundaries across src/models, src/core,
-// src/adapters, src/themes, and packs/. Supports --self-check with seeded violations.
+// src/adapters, src/shell, and packs/. Supports --self-check with seeded violations.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -11,22 +11,22 @@ const RULES = [
     zone: "models",
     dir: "src/models",
     forbidden: [
-      /from\s+["']\.\.\/(?:adapters|themes|features|server)\//,
+      /from\s+["']\.\.\/(?:adapters|shell|features|server)\//,
       /from\s+["']\.\.\/core\/(?!data\/grouped-families-v2\.1\.json)/,
     ],
-    description: "src/models must stay a leaf package (zero imports from adapters, themes, features, server, or runtime core).",
+    description: "src/models must stay a leaf package (zero imports from adapters, shell, features, server, or runtime core).",
   },
   {
     zone: "adapters",
     dir: "src/adapters",
-    forbidden: [/from\s+["']\.\.\/themes\//],
-    description: "src/adapters must never import from src/themes.",
+    forbidden: [/from\s+["']\.\.\/shell\//],
+    description: "src/adapters must never import from src/shell.",
   },
   {
     zone: "core",
     dir: "src/core",
-    forbidden: [/from\s+["']\.\.\/themes\//, /from\s+["']\.\.\/adapters\//],
-    description: "src/core must never import from src/themes or src/adapters.",
+    forbidden: [/from\s+["']\.\.\/shell\//, /from\s+["']\.\.\/adapters\//],
+    description: "src/core must never import from src/shell or src/adapters.",
   },
   {
     zone: "packs",
@@ -94,8 +94,8 @@ function scanTree(targetRoot) {
 function selfCheck() {
   const cases = [
     { zone: "models", sample: 'import { foo } from "../adapters/web";' },
-    { zone: "adapters", sample: 'import { bar } from "../themes/g-c4-unified/ui";' },
-    { zone: "core", sample: 'import { baz } from "../themes/g-c4-unified/types";' },
+    { zone: "adapters", sample: 'import { bar } from "../shell/ui";' },
+    { zone: "core", sample: 'import { baz } from "../shell/types";' },
     { zone: "packs", sample: 'import { qux } from "../../src/models";' },
   ];
   const results = cases.map((c) => {

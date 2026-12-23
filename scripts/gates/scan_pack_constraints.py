@@ -463,6 +463,7 @@ def run_scan(target: Path, label: str | None = None, frozen_dir: Path | None = N
     tmp_dir_obj: tempfile.TemporaryDirectory[str] | None = None
     zip_path: Path | None = None
     zip_meta: dict[str, Any] | None = None
+    target = target.resolve()
     scan_root = target
 
     try:
@@ -587,11 +588,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.self_check:
         report = run_self_check()
     elif args.target:
-        target = Path(args.target)
+        target = Path(args.target).resolve()
         if not target.exists():
             print(f"ERROR: target not found: {target}", file=sys.stderr)
             return 2
-        frozen_dir = Path(args.frozen_dir) if args.frozen_dir else None
+        frozen_dir = Path(args.frozen_dir).resolve() if args.frozen_dir else None
         report = run_scan(target, label=args.label, frozen_dir=frozen_dir)
     else:
         print("ERROR: provide --target or --self-check", file=sys.stderr)

@@ -1,4 +1,4 @@
-// OH-01 S2 Canonical Single Model Home (consolidated from src/themes/g-c4-unified/io/ioTypes.ts)
+// OH-01 S2 Canonical Single Model Home (consolidated from src/shell/io/ioTypes.ts)
 // Layer: models (leaf package, zero imports from adapters/themes/features)
 
 /** Round 2 I/O Round-Trip Types, Catalog Builder & Export Profiles (G-C4 v2.1).

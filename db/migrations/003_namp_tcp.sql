@@ -1,4 +1,4 @@
--- 003_namp_tcp.sql — P0 NAMP Tool Control Program (TCP) migration
+-- 003_namp_tcp.sql - P0 NAMP Tool Control Program (TCP) migration
 -- Layers cleanly after 001_init.sql and 002_media_manual_pages.sql (non-conflicting).
 -- Strictly additive; zero destructive changes to existing tables or frozen baselines.
 -- Authority: COMNAVAIRFORINST 4790.2D CH-1 §12.1.4.13 (TCP, MTR, Broken/Worn Tool Report),
@@ -60,7 +60,7 @@ CREATE INDEX IF NOT EXISTS idx_tce_job_ref
   WHERE job_ref IS NOT NULL;
 
 
--- 2. Missing Tool Reports (MTR) — NAMP §12.1.4.13.2.8 (1-year minimum retention)
+-- 2. Missing Tool Reports (MTR) - NAMP §12.1.4.13.2.8 (1-year minimum retention)
 CREATE TABLE IF NOT EXISTS missing_tool_reports (
   mtr_id                TEXT PRIMARY KEY,
   pack_id               TEXT NOT NULL REFERENCES packs(pack_id) ON DELETE CASCADE,
@@ -122,7 +122,7 @@ CREATE INDEX IF NOT EXISTS idx_stop_work_active
   WHERE cleared_at IS NULL;
 
 
--- 4. Broken / Worn Tool Reports — mandatory before replacement issue (§12.1.4.13.2.8)
+-- 4. Broken / Worn Tool Reports - mandatory before replacement issue (§12.1.4.13.2.8)
 CREATE TABLE IF NOT EXISTS broken_tool_reports (
   btr_id                 TEXT PRIMARY KEY,
   pack_id                TEXT NOT NULL REFERENCES packs(pack_id) ON DELETE CASCADE,

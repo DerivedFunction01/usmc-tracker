@@ -3,7 +3,7 @@
 Status: OH-01-R2-CANDIDATE-living baseline (S1 through S5 foundation + cp023 hygiene absorption)
 Baseline Reference: checkpoint-021 (G-C4 v3.13.0, SHA-256 fbaa2ab132176dd9813533ed45997f9365982363402ce55cd801338a88956e4d)
 Absorbed Hygiene Base: checkpoint-023 (G-C4 v3.15.0, domain-authentic fixture cleanup, REL-008, SEP-001..002, SEP-MD-001)
-Friction Grounding: FRICTION-RESEARCH-DOSSIER-living baseline.md (1AeIoKXaByMtUdSw6Kw0EismsjHvbUkjW)
+Friction Grounding: FRICTION-RESEARCH-DOSSIER-living baseline.md
 Frozen Line Untouched: checkpoint-001 through checkpoint-023, fold-010, and OH-01-R1 remain immutable.
 
 ## 1. Layer Packages (S1)
@@ -30,7 +30,7 @@ All 4 scattered type files are consolidated under `src/models/` with backward-co
 
 ## 5. Friction Research Alignment
 
-External operator-friction findings from `FRICTION-RESEARCH-DOSSIER-living baseline.md` (`1AeIoKXaByMtUdSw6Kw0EismsjHvbUkjW`) inform the `OH-01` substrate contracts: deep-link `#/locate/...` routing reduces repeated manual drill-down across yards/bays/plates, `MediaHotspot` normalizes callout geometry and navigation targets to eliminate dead numbered boxes, and `StructureFamily` standardizes sizing and finish tokens so downstream `OH-04` and `OH-06` surfaces avoid ad-hoc metadata duplication (addressing Friction Dossier items FR-12, FR-15, FR-53, CM-02, PL-05, and PL-06).
+External operator-friction findings from `FRICTION-RESEARCH-DOSSIER-living baseline.md` inform the `OH-01` substrate contracts: deep-link `#/locate/...` routing reduces repeated manual drill-down across yards/bays/plates, `MediaHotspot` normalizes callout geometry and navigation targets to eliminate dead numbered boxes, and `StructureFamily` standardizes sizing and finish tokens so downstream `OH-04` and `OH-06` surfaces avoid ad-hoc metadata duplication (addressing Friction Dossier items FR-12, FR-15, FR-53, CM-02, PL-05, and PL-06).
 
 ## 6. Absorbed Post-021 Invariants
 

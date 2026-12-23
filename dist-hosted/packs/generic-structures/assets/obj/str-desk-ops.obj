@@ -1,5 +1,5 @@
 # Wave C M-31 Parity Multi-Part Asset: STR-DESK-OPS
-# Label: Desk / Workstation / Dispatch Counter
+# Label: Desk / Ops Counter / Dispatch Counter
 # Basis: proxy | dimensional_claim: false | sync_mode: offline-only
 o STR-DESK-OPS
 v -0.76000 0.67810 -0.38000

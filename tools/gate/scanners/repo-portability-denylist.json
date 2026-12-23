@@ -1,0 +1,308 @@
+{
+  "schema": "repo-portability-denylist-v1",
+  "description": "Fail-closed portability and hygiene denylist modeled on workhorse-core rules.",
+  "max_file_bytes": 2097152,
+  "skip_dirs": [
+    ".git",
+    "node_modules",
+    "__pycache__"
+  ],
+  "skip_extensions": [
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".webp",
+    ".ico",
+    ".woff",
+    ".woff2",
+    ".ttf",
+    ".otf",
+    ".pdf",
+    ".zip",
+    ".tar",
+    ".gz",
+    ".tgz",
+    ".sqlite",
+    ".db",
+    ".pyc",
+    ".wasm"
+  ],
+  "scanner_rule_files": [
+    "scripts/gates/scanner/blocking_gate_checks.py",
+    "scripts/gates/scanner/blocking_gate_scanner.py",
+    "scripts/gates/scanner/release_integrity_checks.py",
+    "scripts/gates/scanner/scanner_extensions.py",
+    "scripts/gates/sds_bundle/backend/foundation/scanners/content/portability.py",
+    "scripts/gates/sds_bundle/backend/foundation/scanners/content/skill_form.py",
+    "scripts/gates/sds_bundle/backend/foundation/scanners/runtime/port_boundary.py"
+  ],
+  "rules": [
+    {
+      "id": "ai-ref-01",
+      "category": "ai_vendor_tool",
+      "pattern": "\\bgemini\\b",
+      "flags": "i",
+      "message": "AI assistant/vendor name reference"
+    },
+    {
+      "id": "ai-ref-02",
+      "category": "ai_vendor_tool",
+      "pattern": "\\bclaude\\b",
+      "flags": "i",
+      "message": "AI assistant/vendor name reference"
+    },
+    {
+      "id": "ai-ref-03",
+      "category": "ai_vendor_tool",
+      "pattern": "\\banthropic\\b",
+      "flags": "i",
+      "message": "AI vendor name reference"
+    },
+    {
+      "id": "ai-ref-04",
+      "category": "ai_vendor_tool",
+      "pattern": "\\bopenai\\b",
+      "flags": "i",
+      "message": "AI vendor name reference"
+    },
+    {
+      "id": "ai-ref-05",
+      "category": "ai_vendor_tool",
+      "pattern": "\\bchatgpt\\b",
+      "flags": "i",
+      "message": "AI assistant/product name reference"
+    },
+    {
+      "id": "ai-ref-06",
+      "category": "ai_vendor_tool",
+      "pattern": "\\bcodex\\b",
+      "flags": "i",
+      "message": "AI coding tool name reference"
+    },
+    {
+      "id": "ai-ref-07",
+      "category": "ai_vendor_tool",
+      "pattern": "\\bcopilot\\b",
+      "flags": "i",
+      "message": "AI coding tool name reference"
+    },
+    {
+      "id": "ai-ref-08",
+      "category": "ai_vendor_tool",
+      "pattern": "\\bCursor\\b|\\b[Cc]ursor\\s+(?:[Ii][Dd][Ee]|[Ee][Dd][Ii][Tt][Oo][Rr]|[Aa][Ii])\\b",
+      "flags": "",
+      "message": "AI editor name reference"
+    },
+    {
+      "id": "ai-ref-09",
+      "category": "ai_vendor_tool",
+      "pattern": "\\bgpt(?:-[0-9]+|\\b)",
+      "flags": "i",
+      "message": "AI model family name reference"
+    },
+    {
+      "id": "vendor-ref-01",
+      "category": "ai_vendor_tool",
+      "pattern": "\\bgoogle\\b",
+      "flags": "i",
+      "message": "Vendor name reference"
+    },
+    {
+      "id": "path-ref-01",
+      "category": "outside_repo_path",
+      "pattern": "\\.gemini(?:/|\\\\|\\b)",
+      "flags": "i",
+      "message": "Reference to outside-repo hidden config directory"
+    },
+    {
+      "id": "path-ref-02",
+      "category": "outside_repo_path",
+      "pattern": "/working_dir/",
+      "flags": "i",
+      "message": "Reference to container working_dir path"
+    },
+    {
+      "id": "path-ref-03",
+      "category": "outside_repo_path",
+      "pattern": "sandbox://",
+      "flags": "i",
+      "message": "Reference to sandbox URI scheme"
+    },
+    {
+      "id": "path-ref-04",
+      "category": "outside_repo_path",
+      "pattern": "/(?:h)ome/[A-Za-z0-9._-]+",
+      "flags": "",
+      "message": "Reference to Unix user home path"
+    },
+    {
+      "id": "path-ref-05",
+      "category": "outside_repo_path",
+      "pattern": "/(?:U)sers/[A-Za-z0-9._-]+",
+      "flags": "",
+      "message": "Reference to macOS user home path"
+    },
+    {
+      "id": "path-ref-06",
+      "category": "outside_repo_path",
+      "pattern": "[A-Za-z]:\\\\(?:U)sers\\\\[A-Za-z0-9._-]+",
+      "flags": "i",
+      "message": "Reference to Windows user home path"
+    },
+    {
+      "id": "path-ref-07",
+      "category": "outside_repo_path",
+      "pattern": "(?:^|[\\s'\"`=:(])/(?:t)mp/",
+      "flags": "",
+      "message": "Reference to temp directory outside repo root"
+    },
+    {
+      "id": "ext-ref-01",
+      "category": "drive_reference",
+      "pattern": "(?:drive|docs)\\.google\\.com",
+      "flags": "i",
+      "message": "Reference to external cloud drive/docs URL"
+    },
+    {
+      "id": "ext-ref-02",
+      "category": "drive_reference",
+      "pattern": "usp=drivesdk",
+      "flags": "i",
+      "message": "Reference to cloud drive sharing query string"
+    },
+    {
+      "id": "ext-ref-03",
+      "category": "drive_reference",
+      "pattern": "\\bMy Drive\\b",
+      "flags": "i",
+      "message": "Reference to external cloud drive root folder"
+    },
+    {
+      "id": "ext-ref-04",
+      "category": "drive_reference",
+      "pattern": "USMC/[A-Z0-9]+\\s*&\\s*[A-Z0-9]+/",
+      "flags": "i",
+      "message": "Reference to external cloud folder hierarchy"
+    },
+    {
+      "id": "hw-ref-01",
+      "category": "hardware_label",
+      "pattern": "\\bhp-envy\\b",
+      "flags": "i",
+      "message": "Banned local hardware label"
+    },
+    {
+      "id": "hw-ref-02",
+      "category": "hardware_label",
+      "pattern": "\\blocal-hp\\b",
+      "flags": "i",
+      "message": "Banned local hardware label"
+    },
+    {
+      "id": "hw-ref-03",
+      "category": "hardware_label",
+      "pattern": "\\blocal-main\\b",
+      "flags": "i",
+      "message": "Banned local hardware label"
+    },
+    {
+      "id": "hw-ref-04",
+      "category": "hardware_label",
+      "pattern": "\\bmsi\\b",
+      "flags": "i",
+      "message": "Banned local hardware label"
+    },
+    {
+      "id": "hw-ref-05",
+      "category": "hardware_label",
+      "pattern": "\\bdesktop-(?=[A-Za-z0-9]*[0-9])[A-Za-z0-9]{4,}\\b",
+      "flags": "i",
+      "message": "Banned local machine hostname prefix"
+    },
+    {
+      "id": "hw-ref-06",
+      "category": "hardware_label",
+      "pattern": "(?<![A-Za-z0-9-])laptop-[A-Za-z0-9]{4,}\\b",
+      "flags": "i",
+      "message": "Banned local machine hostname prefix"
+    },
+    {
+      "id": "hw-ref-07",
+      "category": "hardware_label",
+      "pattern": "\\bworkstation\\b",
+      "flags": "i",
+      "message": "Banned local machine label"
+    },
+    {
+      "id": "proj-ref-01",
+      "category": "external_project_hygiene",
+      "pattern": "\\bgrok-bot\\b",
+      "flags": "i",
+      "message": "External project hygiene hit"
+    },
+    {
+      "id": "proj-ref-02",
+      "category": "external_project_hygiene",
+      "pattern": "\\bfiesta_docs\\b",
+      "flags": "i",
+      "message": "External project hygiene hit"
+    },
+    {
+      "id": "proj-ref-03",
+      "category": "external_project_hygiene",
+      "pattern": "\\bhsurr:",
+      "flags": "i",
+      "message": "External project hygiene hit"
+    },
+    {
+      "id": "proj-ref-04",
+      "category": "external_project_hygiene",
+      "pattern": "\\bm-hm-fake\\b",
+      "flags": "i",
+      "message": "External project hygiene hit"
+    },
+    {
+      "id": "proj-ref-05",
+      "category": "external_project_hygiene",
+      "pattern": "tunnel\\.invalid",
+      "flags": "i",
+      "message": "External project hygiene hit"
+    },
+    {
+      "id": "lit-ref-01",
+      "category": "infra_literal",
+      "pattern": "AKIA[0-9A-Z]{16}",
+      "flags": "",
+      "message": "Cloud access identifier literal"
+    },
+    {
+      "id": "lit-ref-02",
+      "category": "infra_literal",
+      "pattern": "-----BEGIN [A-Z0-9 ]+-----",
+      "flags": "",
+      "message": "PEM block header literal"
+    },
+    {
+      "id": "lit-ref-03",
+      "category": "infra_literal",
+      "pattern": "gh[pousr]_[A-Za-z0-9_]{20,}",
+      "flags": "",
+      "message": "VCS token-shaped literal"
+    },
+    {
+      "id": "lit-ref-04",
+      "category": "infra_literal",
+      "pattern": "\\bsk-[A-Za-z0-9]{20,}\\b",
+      "flags": "",
+      "message": "Service key-shaped literal"
+    },
+    {
+      "id": "ext-ref-05",
+      "category": "drive_reference",
+      "pattern": "/(?:file/d|folders)/[A-Za-z0-9_-]{25,}",
+      "flags": "",
+      "message": "External cloud file or folder URL ID shape"
+    }
+  ]
+}

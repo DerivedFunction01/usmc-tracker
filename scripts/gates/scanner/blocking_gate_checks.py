@@ -187,7 +187,7 @@ def check_release_bundle_hygiene(
                     if m_res and "exclud" not in line.lower() and "omit" not in line.lower() and "restrict" not in line.lower():
                         findings.append(make_finding(
                             "REL-005", "WARNING",
-                            f"Possible reference to restricted item #{m_res.group(1)} — verify privacy exclusion",
+                            f"Possible reference to restricted item #{m_res.group(1)}: verify privacy exclusion",
                             rel, idx, line.strip(),
                         ))
 
@@ -615,6 +615,15 @@ def check_autodiscovered_scanners(root: Path) -> tuple[str, list[dict[str, Any]]
                 ))
                 continue
             cmd = [node_bin, str(s_path), "--target", str(root)]
+            if s_path.name == "repo-portability-denylist.mjs":
+                tracked_rules = root / "tools" / "gate" / "scanners" / "repo-portability-denylist.json"
+                cmd.extend(["--denylist", str(tracked_rules)])
+                env_extra = os.environ.get("PORTABILITY_DENYLIST_PATH", "").strip()
+                local_extra = root / ".local" / "portability-denylist.json"
+                if env_extra:
+                    cmd.extend(["--extra-denylist", env_extra])
+                elif local_extra.is_file():
+                    cmd.extend(["--extra-denylist", str(local_extra)])
         else:
             cmd = [sys.executable, str(s_path), "--target", str(root)]
 

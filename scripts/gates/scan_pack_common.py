@@ -147,6 +147,7 @@ def make_finding(
 
 
 def walk_repo_files(root: Path, suffixes: tuple[str, ...] | None = None) -> list[Path]:
+    root = root.resolve()
     found: list[Path] = []
     for path in sorted(root.rglob("*")):
         if not path.is_file():
@@ -198,7 +199,7 @@ class _LangHTMLParser(HTMLParser):
 def check_zero_sql_boundary(root: Path) -> tuple[str, list[dict[str, Any]], dict[str, Any]]:
     findings: list[dict[str, Any]] = []
     targets: list[Path] = []
-    for sub in ("src/views", "src/themes"):
+    for sub in ("src/views", "src/shell"):
         d = root / sub
         if d.is_dir():
             targets.extend(walk_repo_files(d, (".ts", ".tsx")))
@@ -235,7 +236,7 @@ def check_zero_sql_boundary(root: Path) -> tuple[str, list[dict[str, Any]], dict
                         "g1/store-db-access",
                         "error",
                         relp,
-                        "Direct store.db access forbidden under src/views and src/themes.",
+                        "Direct store.db access forbidden under src/views and src/shell.",
                         lineno,
                     )
                 )
@@ -246,7 +247,7 @@ def check_zero_sql_boundary(root: Path) -> tuple[str, list[dict[str, Any]], dict
                         "g1/direct-sql-query",
                         "error",
                         relp,
-                        "Direct .query() / .queryOne() call forbidden under src/views and src/themes.",
+                        "Direct .query() / .queryOne() call forbidden under src/views and src/shell.",
                         lineno,
                     )
                 )
@@ -372,6 +373,7 @@ def check_bundle_size_cap(zip_path: Path | None) -> tuple[str, list[dict[str, An
 
 
 def check_required_artifacts(root: Path) -> tuple[str, list[dict[str, Any]], dict[str, Any]]:
+    root = root.resolve()
     findings: list[dict[str, Any]] = []
     required_exact = ("dist/tracker-app.html", "eslint.config.mjs", "package.json", "tsconfig.json")
     found_map: dict[str, str | None] = {}

@@ -1,4 +1,4 @@
--- 002_media_manual_pages.sql — Additive media, native PDF & selectable text-layer schema (checkpoint-010)
+-- 002_media_manual_pages.sql - Additive media, native PDF & selectable text-layer schema (checkpoint-010)
 -- Requires: 001_init.sql (Postgres 15+ / Neon / Supabase)
 -- Strictly additive: does NOT mutate or drop existing tables, rows, or checkpoint-009 constraints.
 -- Run via `DATABASE_URL_UNPOOLED=... npm run migrate` (never inside serverless handlers).

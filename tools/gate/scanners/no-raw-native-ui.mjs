@@ -14,7 +14,7 @@ const SKIP_DIRS = new Set([
 ]);
 
 const CONSUMER_SUBDIRS = [
-  "src/themes",
+  "src/shell",
   "src/views",
   "src/features",
   "src/components",

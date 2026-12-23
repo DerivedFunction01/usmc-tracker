@@ -65,20 +65,16 @@
     },
     "drive_anchors": {
       "html": {
-        "title": "Primary Asset Hybrid 3D/2D Viewer",
-        "drive_id": "14H_E5Xp2bXWMAo6341yC6SXGco8DdT5N"
+        "title": "Primary Asset Hybrid 3D/2D Viewer"
       },
       "obj": {
-        "title": "Primary Asset Outer Shell Model",
-        "drive_id": "1pH8_D8eIHu1MSG_33EyDqIdZ4wTPqTRt"
+        "title": "Primary Asset Outer Shell Model"
       },
       "manifest": {
-        "title": "Primary Asset Reference Manifest",
-        "drive_id": "1KmOBNTDfuZJ4H3xZbvRPJzsh-l4kfvko"
+        "title": "Primary Asset Reference Manifest"
       },
       "critic_report": {
-        "title": "Model Reference Notes",
-        "drive_id": "1pBhkt1kgGD84s4sdT1WkVBkNz_3aHz6w5a1YJZ87IFE"
+        "title": "Model Reference Notes"
       }
     }
   },
@@ -155,20 +151,16 @@
     },
     "drive_anchors": {
       "html": {
-        "title": "Bay & Yard Context Viewer",
-        "drive_id": "1YeOl6J7m_pA6vjIDBiN2yE8sxUvhzaE1"
+        "title": "Bay & Yard Context Viewer"
       },
       "contract": {
-        "title": "Bay & Yard Scene Contract",
-        "drive_id": "1FKzlAdTNhj1iXeasnzU_tqUOJLWrVmRD"
+        "title": "Bay & Yard Scene Contract"
       },
       "manifest": {
-        "title": "Bay & Yard Reference Manifest",
-        "drive_id": "1FnXOb1HUV6QPr4sBYb0zfndOzGzsze-E"
+        "title": "Bay & Yard Reference Manifest"
       },
       "critic_report": {
-        "title": "Assembly Reference Notes",
-        "drive_id": "1zoUUHVPDg7wPUII4NcHY_wT2hZa2lHKS4l2oly69B3A"
+        "title": "Assembly Reference Notes"
       }
     }
   },
@@ -180,7 +172,6 @@
       "status": "GRADUATED",
       "basis": "proxy",
       "dimensional_claim": false,
-      "folder_id": "1-8xO4e77vy-zZA3Kl37hgdDrZLdHTJaM",
       "public_refs_count": 11,
       "entity_id_count": 20,
       "primary_mesh": "1408v / 924f",
@@ -216,20 +207,16 @@
       ],
       "drive_anchors": {
         "html": {
-          "title": "queue3a_hmmwv_iso_matting_iter-3.html",
-          "drive_id": "1mHiXFo6GOGeeWQYML6T21IOUgUHGApCd"
+          "title": "queue3a_hmmwv_iso_matting_iter-3.html"
         },
         "obj": {
-          "title": "hmmwv_m998_iter-3.obj",
-          "drive_id": "1fv-Cr1_XnKTiUILnSQDSJ4D_1LcFa0hA"
+          "title": "hmmwv_m998_iter-3.obj"
         },
         "manifest": {
-          "title": "reference_manifest_iter-3.json",
-          "drive_id": "1KJVt4woQOgAEYZVOX16TWUs0OCHxlVVW"
+          "title": "reference_manifest_iter-3.json"
         },
         "verification": {
-          "title": "queue3a_verification_iter-3.json",
-          "drive_id": "193xSNGEm01D4GXfGK7b2cu5L4xi1GenV"
+          "title": "queue3a_verification_iter-3.json"
         }
       }
     },
@@ -240,7 +227,6 @@
       "status": "GRADUATED",
       "basis": "proxy",
       "dimensional_claim": false,
-      "folder_id": "1OmQ40Z8Zc71-fPxtmX6Y7slIOymARwru",
       "dcp_roster_count": 51,
       "entity_id_count": 17,
       "items": [
@@ -265,20 +251,16 @@
       ],
       "drive_anchors": {
         "geoprobe_obj": {
-          "title": "geoprobe_outer_shell_iter-2.obj",
-          "drive_id": "1enE7PLDENSaUCx341ZsMX7Fy1PC4Xjn-"
+          "title": "geoprobe_outer_shell_iter-2.obj"
         },
         "dcp_obj": {
-          "title": "dcp_f83_iter-2.obj",
-          "drive_id": "1A_4GwWEBgu2qQInJG6oWkNfFdoFv5X82"
+          "title": "dcp_f83_iter-2.obj"
         },
         "manifest": {
-          "title": "reference_manifest_iter-2.json",
-          "drive_id": "1HUS6nTnrsVIgXgBdd9NqKbWov2kVVa_h"
+          "title": "reference_manifest_iter-2.json"
         },
         "verification": {
-          "title": "verification_report_iter-2.json",
-          "drive_id": "1tS0QsFx-OY1qyZYUbVkX9oYs4U-Pyy7g"
+          "title": "verification_report_iter-2.json"
         }
       }
     },
@@ -289,7 +271,6 @@
       "status": "GRADUATED",
       "basis": "proxy",
       "dimensional_claim": false,
-      "folder_id": "1I5K-690JS6l4zEhyaMyQk5G8P0S3nj7T",
       "obj_count": 10,
       "ortho_svg_count": 30,
       "total_proxied_rows": 127,
@@ -389,20 +370,16 @@
       ],
       "drive_anchors": {
         "bundle": {
-          "title": "queue3c_support_containers_iter-1_bundle.zip",
-          "drive_id": "19Alm6Dqn4q44morLG9VeNGeeGeiskegF"
+          "title": "queue3c_support_containers_iter-1_bundle.zip"
         },
         "manifest": {
-          "title": "queue3c_coverage_manifest_iter-1.json",
-          "drive_id": "1MioSOkk_5gBogbB5Zgi7Daq1mb4pZRse"
+          "title": "queue3c_coverage_manifest_iter-1.json"
         },
         "report": {
-          "title": "queue3c_iter-1_report.md",
-          "drive_id": "10eZMYi5viLnylaHI8lqwpNW1ghdjz2TSOjOLp-mcr_w"
+          "title": "queue3c_iter-1_report.md"
         },
         "contact_sheet": {
-          "title": "queue3c_contact_sheet_iter-1.png",
-          "drive_id": "1wrLjbja1CgYz8MFKEpO9QuvNMBFLxm5F"
+          "title": "queue3c_contact_sheet_iter-1.png"
         }
       }
     },
@@ -413,7 +390,6 @@
       "status": "PASS",
       "basis": "proxy",
       "dimensional_claim": false,
-      "folder_id": "1tRD9CjZ_kPpK1Y-60DqbNWvhCxR-dFlX",
       "family_count": 16,
       "svg_count": 49,
       "obj_count": 48,
@@ -569,20 +545,16 @@
       ],
       "drive_anchors": {
         "html": {
-          "title": "queue4_parametric_gallery_iter-3.html",
-          "drive_id": "1jL6rgNSivczuFd50FHtb9FM_IBbwfUtQ"
+          "title": "queue4_parametric_gallery_iter-3.html"
         },
         "assets_zip": {
-          "title": "queue4_parametric_assets_iter-3.zip",
-          "drive_id": "1LpfWdzygQfFSJh5s4Bigc7rCG_ZLJflq"
+          "title": "queue4_parametric_assets_iter-3.zip"
         },
         "manifest": {
-          "title": "queue4_manifest_iter-3.json",
-          "drive_id": "1cKgSPpoTm-UWZ17CPARWOQZdtBt-3eeb"
+          "title": "queue4_manifest_iter-3.json"
         },
         "verification": {
-          "title": "queue4_verification_iter-3.json",
-          "drive_id": "1GMp0QPOZ80sYOaMBOr8MSdp3HK_GIhwv"
+          "title": "queue4_verification_iter-3.json"
         }
       }
     }

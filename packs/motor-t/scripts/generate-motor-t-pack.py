@@ -189,7 +189,7 @@ def build_inventory_and_triage():
                     "status": "WAIVED" if sl3_waiver else "OPEN",
                     "ero_sr": ero_sr, "parts_eta": nmcs_eta,
                     "owner_role": "MT_SUPPLY_REP" if status == "NMCS" else "MT_MAINT_CHIEF",
-                    "summary": f"{lbl_fmt.format(i=i)} {status} — {ero_sr or 'pending SR'}" + (f" (ETA {nmcs_eta})" if nmcs_eta else ""),
+                    "summary": f"{lbl_fmt.format(i=i)} {status} - {ero_sr or 'pending SR'}" + (f" (ETA {nmcs_eta})" if nmcs_eta else ""),
                     "evidence_note": f"Scheduled corrective maintenance hold logged {REF_DATE}. Waiver: {sl3_waiver}" if sl3_waiver else f"Scheduled corrective maintenance hold logged {REF_DATE}.",
                 })
 

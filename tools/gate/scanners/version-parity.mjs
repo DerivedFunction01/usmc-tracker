@@ -42,8 +42,8 @@ function runCheck(root) {
   const routerJs = readReq(root, "server/dist/server/src/router.js", errors);
   const apiTs = readReq(root, "api/index.ts", errors);
   const apiJs = readReq(root, "server/dist/api/index.js", errors);
-  const unifiedTsx = readReq(root, "src/themes/g-c4-unified/UnifiedApp.tsx", errors);
-  const viewCubeTsx = readReq(root, "src/themes/g-c4-unified/ops/ViewCube.tsx", errors);
+  const unifiedTsx = readReq(root, "src/shell/UnifiedApp.tsx", errors);
+  const viewCubeTsx = readReq(root, "src/shell/ops/ViewCube.tsx", errors);
   const axText = readReq(root, "evidence/ax_skeleton.json", errors);
 
   let expected = null;

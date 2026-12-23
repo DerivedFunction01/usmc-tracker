@@ -1,0 +1,25 @@
+{
+  "schema": "tracker-rendered-evidence-v1",
+  "captured_at": "2026-12-23T12:09:46.725Z",
+  "browser": "HeadlessChrome/156.0.8078.114",
+  "artifact": "dist/tracker-app.html",
+  "scanner": "dead-click",
+  "visible_nav_controls": 20,
+  "labels": [
+    "DAY",
+    "DUSK",
+    "NVG",
+    "⌘K / SearchSearch",
+    "Packs",
+    "Home",
+    "Triage",
+    "Audit",
+    "Register",
+    "Place",
+    "Plates",
+    "Identify"
+  ],
+  "clicked_count": 4,
+  "page_errors": 0,
+  "violations": []
+}

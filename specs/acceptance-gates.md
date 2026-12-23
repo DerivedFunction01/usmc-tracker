@@ -33,7 +33,7 @@ Pass criterion: **`0` errors**.
 
 ## 2. Cold-Agent Change Workflow
 
-Every change — whether made by a human or a cold autonomous agent with zero prior context — follows this 5-step loop:
+Every change - whether made by a human or a cold autonomous agent with zero prior context - follows this 5-step loop:
 
 1. **Spec Update**: Update `SPEC.md`, `specs/contract.json`, `specs/invariants.md`, or `ADAPTER-BOUNDARY.md` if any contract, target, port, or invariant changes.
 2. **Implement**: Make minimal, modular changes inside the proper boundary (`src/core/` for domain logic, `src/core/ports/` for hooks, `src/views/` or `src/themes/` for zero-SQL UI, `src/adapters/` for edge I/O, `server/` or `api/` for hosted API, `packs/` for assets).

@@ -1,4 +1,4 @@
-# EAF / M31 Inventory Tracker — Spec-Driven Contract (`checkpoint-003`, G-C4 v2.6.0)
+# EAF / M31 Inventory Tracker - Spec-Driven Contract (`checkpoint-003`, G-C4 v2.6.0)
 
 This repository is **completely self-contained**. Assume no external branch, sibling repo, or prior conversation context exists. Every architectural decision, domain boundary, hard constraint, and verification gate lives inside this repo and is anchored here.
 

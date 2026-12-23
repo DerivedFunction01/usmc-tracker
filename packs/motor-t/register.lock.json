@@ -2,6 +2,5 @@
   "schema": "pack-register-lock-v1",
   "mos_id": "MOTOR-T-3521-3531",
   "orphan_branch_name": "register-snapshots/motor-t-3521-3531",
-  "status": "shipped_in_packs_motor_t_checkpoint_021_r1",
-  "external_proof_xlsx_drive_id": "1thyMoelf1HIB34as2yjYg0_JU1KVJncR"
+  "status": "shipped_in_packs_motor_t_checkpoint_021_r1"
 }

@@ -1,7 +1,7 @@
 """Privacy-pin scanner: staff-only fields never cross the seam.
 
-A services-layer dict key naming a staff-only field — an
-``internal_`` or ``staff_`` prefix, or a pinned name — means a
+A services-layer dict key naming a staff-only field - an
+``internal_`` or ``staff_`` prefix, or a pinned name - means a
 private field is about to be served publicly.
 """
 

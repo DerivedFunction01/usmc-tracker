@@ -43,7 +43,7 @@ PACK_ITER_DIR_RE = re.compile(r"^iter-\d+$", re.IGNORECASE)
 def check_zero_sql_boundary(root: Path) -> tuple[str, list[dict[str, Any]], dict[str, Any]]:
     findings: list[dict[str, Any]] = []
     targets: list[Path] = []
-    for sub in ("src/views", "src/themes"):
+    for sub in ("src/views", "src/shell"):
         d = root / sub
         if d.is_dir():
             targets.extend(walk_repo_files(d, (".ts", ".tsx")))
@@ -80,7 +80,7 @@ def check_zero_sql_boundary(root: Path) -> tuple[str, list[dict[str, Any]], dict
                         "g1/store-db-access",
                         "error",
                         relp,
-                        "Direct store.db access forbidden under src/views and src/themes.",
+                        "Direct store.db access forbidden under src/views and src/shell.",
                         lineno,
                     )
                 )
@@ -91,7 +91,7 @@ def check_zero_sql_boundary(root: Path) -> tuple[str, list[dict[str, Any]], dict
                         "g1/direct-sql-query",
                         "error",
                         relp,
-                        "Direct .query() / .queryOne() call forbidden under src/views and src/themes.",
+                        "Direct .query() / .queryOne() call forbidden under src/views and src/shell.",
                         lineno,
                     )
                 )

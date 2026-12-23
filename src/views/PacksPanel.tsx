@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { PackageOpen, Download, TriangleAlert } from "lucide-react";
 import { usePacks } from "../core/ports";
-import { HelpPopover } from "../themes/g-c4-unified/HelpPopover";
+import { HelpPopover } from "../shell/HelpPopover";
 import { Button, FileInput, Input, StatusBanner } from "../ui";
 
 interface Props {
@@ -29,7 +29,7 @@ export function PacksPanel({ operator, onOperator }: Props) {
   };
 
   const storageStatusLabel = packs.divergence
-    ? "Diverged (reconcile)"
+    ? "Divergence warning (reconcile)"
     : packs.sentinel?.dirty
       ? "Unsaved changes"
       : "Healthy (synced)";
@@ -77,7 +77,7 @@ export function PacksPanel({ operator, onOperator }: Props) {
           open={Boolean(packs.divergence)}
         >
           <summary className={storageStatusClass} data-testid="storage-status-line">
-            Storage: {storageStatusLabel}
+            Storage (metadata): {storageStatusLabel}
           </summary>
         <div role="list" className="compact">
           <div role="listitem">

@@ -16,7 +16,7 @@ export default tseslint.config(
   },
   {
     // G1 zero-SQL boundary: views and themes consume src/core/ports only.
-    files: ["src/views/**/*.{ts,tsx}", "src/themes/**/*.{ts,tsx}"],
+    files: ["src/views/**/*.{ts,tsx}", "src/shell/**/*.{ts,tsx}"],
     rules: {
       "no-restricted-imports": [
         "error",
@@ -45,11 +45,11 @@ export default tseslint.config(
         "error",
         {
           selector: "MemberExpression[object.name='store'][property.name='db']",
-          message: "G1 boundary: direct store.db access is forbidden under src/views/** and src/themes/**.",
+          message: "G1 boundary: direct store.db access is forbidden under src/views/** and src/shell/**.",
         },
         {
           selector: "MemberExpression[property.name=/^(query|queryOne)$/]",
-          message: "G1 boundary: direct db.query / db.queryOne calls are forbidden under src/views/** and src/themes/**.",
+          message: "G1 boundary: direct db.query / db.queryOne calls are forbidden under src/views/** and src/shell/**.",
         },
       ],
     },

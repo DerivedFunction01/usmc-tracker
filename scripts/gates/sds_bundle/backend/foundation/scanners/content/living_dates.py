@@ -1,6 +1,6 @@
 """Living-dates scanner: no dates in living docs or comments.
 
-Dates as data pass — string literals, fixtures, served values,
+Dates as data pass - string literals, fixtures, served values,
 and code inside a document; config-file comments are in the
 population, archives excluded by directory convention only.
 """

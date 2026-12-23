@@ -1,4 +1,4 @@
-// OH-01 S2 Canonical Single Model Home (consolidated from src/themes/g-c4-unified/types.ts)
+// OH-01 S2 Canonical Single Model Home (consolidated from src/shell/types.ts)
 // Layer: models (leaf package, zero imports from adapters/themes/features)
 
 /** Shared types for G-T25 Power BI Readiness Analytics Dashboard. */

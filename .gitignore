@@ -1,0 +1,4 @@
+
+# Untracked local portability literals denylist
+.local/
+.local/portability-denylist.json

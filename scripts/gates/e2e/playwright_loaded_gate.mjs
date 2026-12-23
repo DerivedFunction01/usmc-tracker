@@ -71,7 +71,7 @@ const PRIMARY_ROUTES = [
   ["print-studio", "#/print-studio"],
 ];
 
-const OPS_SUBTABS = ["Pivot Matrix", "Bay Heat-Map", "Horizon", "Spatial Graph", "Media Mappings"];
+const OPS_SUBTABS = ["Pivot Matrix", "Bay Heat-Map", "Horizon", "Spatial", "Media Mappings"];
 const KEY_COPY_ROUTES = new Set(["home", "register", "place", "mmp", "wp", "audit", "print-studio", "bi"]);
 
 function findChromium() {
@@ -79,8 +79,7 @@ function findChromium() {
     process.env.CHROMIUM_PATH,
     "/usr/bin/chromium",
     "/usr/bin/chromium-browser",
-    "/usr/bin/google-chrome",
-  ].filter(Boolean);
+      ].filter(Boolean);
   for (const c of candidates) {
     if (existsSync(c)) return c;
   }
@@ -306,6 +305,13 @@ async function runSuite(htmlPath, primaryZip, mtZip, outDir) {
           const calText = await getVisibleText(page);
           const calIssues = checkTextDefects(calText, false);
           record("SUBTAB-PRIMARY:mmp-calendar", calIssues.length === 0 ? "PASS" : "FAIL", `len=${calText.length}`, calIssues);
+        } else {
+          record(
+            "SUBTAB-PRIMARY:mmp-calendar",
+            "FAIL",
+            'missing [data-testid="mmp-tab-calendar"] in DOM',
+            [{ rule: "missing_subtab", detail: 'Expected [data-testid="mmp-tab-calendar"] was not found in DOM.' }]
+          );
         }
       }
 
@@ -320,6 +326,13 @@ async function runSuite(htmlPath, primaryZip, mtZip, outDir) {
             const tIssues = checkTextDefects(tText, false);
             if (tOv > 0) tIssues.push({ rule: "horizontal_overflow", detail: `overflowX=${tOv}px` });
             record(`SUBTAB-PRIMARY:home-${tabLabel.toLowerCase().replaceAll(" ", "-")}`, tIssues.length === 0 ? "PASS" : "FAIL", `len=${tText.length}, overflowX=${tOv}`, tIssues);
+          } else {
+            record(
+              `SUBTAB-PRIMARY:home-${tabLabel.toLowerCase().replaceAll(" ", "-")}`,
+              "FAIL",
+              `missing [role="tab"] "${tabLabel}" in DOM`,
+              [{ rule: "missing_subtab", detail: `Expected [role="tab"] matching "${tabLabel}" from OPS_SUBTABS was not found in DOM.` }]
+            );
           }
         }
       }
@@ -374,6 +387,17 @@ async function runSuite(htmlPath, primaryZip, mtZip, outDir) {
     const mobIssues = [];
     if (mobOv > 0) mobIssues.push({ rule: "mobile_horizontal_overflow", detail: `overflowX=${mobOv}px` });
     if (!railState.hidden) mobIssues.push({ rule: "mobile_nav_rail_sliver", detail: `rail visible: ${JSON.stringify(railState)}` });
+    // Close any open Packs drawer so mobile_390_home_collapsed.png captures the collapsed home screen
+    const drawerVisible = await page.locator(".bi-drawer").isVisible().catch(() => false);
+    if (drawerVisible) {
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(250);
+    }
+    const stillOpen = await page.locator(".bi-drawer").isVisible().catch(() => false);
+    if (stillOpen) {
+      await page.locator(".bi-drawer-scrim").click({ position: { x: 8, y: 100 }, force: true }).catch(() => {});
+      await page.waitForTimeout(250);
+    }
     const mobShot = resolve(outDir, "mobile_390_home_collapsed.png");
     await page.screenshot({ path: mobShot });
     record("L-23:mobile-390x844-invariants", mobIssues.length === 0 ? "PASS" : "FAIL", `overflowX=${mobOv}, rail=${JSON.stringify(railState)}`, mobIssues, "mobile_390_home_collapsed.png");

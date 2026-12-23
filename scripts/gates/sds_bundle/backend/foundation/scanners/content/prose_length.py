@@ -2,7 +2,7 @@
 
 Python docstrings cap at 4 (module) / 3 (def), comment blocks
 at 3; script (TS/JS) blocks cap at 4 (file head) / 3, comment
-runs at 3 — tests tighter throughout. EXEMPT: CLI docstrings.
+runs at 3 - tests tighter throughout. EXEMPT: CLI docstrings.
 """
 
 from __future__ import annotations

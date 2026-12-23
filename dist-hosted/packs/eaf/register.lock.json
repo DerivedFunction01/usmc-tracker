@@ -14,21 +14,18 @@
     "source_drive_references": [
       {
         "name": "register--resolution-work--lane1-m31-grey-hardware.csv",
-        "drive_id": "1ygyRbhBdUAD06Asv7P0rQP7xd3JOtUiz",
         "bytes": 34825,
         "sha256": "0708afbf7dfffd8246929196b5b654129c3b88f94f13f68a473b3947932caf57",
         "note": "Verified SHA-256 computed from Drive baseline CSV."
       },
       {
         "name": "register--resolution-work--pass2--seed-bak12.csv",
-        "drive_id": "1JvICcgrYZSAmEPiPTMqoVHKBFy2DR1dd",
         "bytes": 838138,
         "sha256": "2dcd0fd7ac589edc3571c4ba6a0d13fc17ea7606e8ebaa66313716f6aec444ea",
         "note": "Verified SHA-256 computed from Drive baseline CSV."
       },
       {
         "name": "register--resolution-work--resolutions-lane1.csv",
-        "drive_id": "1n_YX9JPrmqWM4gVZqZhSbWGCMa2kUTU6",
         "bytes": 54386,
         "sha256": "954f4cb20576643f8ca637ae3b3dc6f7160955694d2cb21b4220153b85244fca",
         "note": "Verified SHA-256 computed from Drive baseline CSV."
@@ -39,8 +36,7 @@
     {
       "mos_id": "MOTOR-T-3521-3531",
       "orphan_branch_name": "register-snapshots/motor-t-3521-3531",
-      "status": "shipped_in_packs_motor_t_checkpoint_021_r1",
-      "external_proof_xlsx_drive_id": "1thyMoelf1HIB34as2yjYg0_JU1KVJncR"
+      "status": "shipped_in_packs_motor_t_checkpoint_021_r1"
     }
   ]
 }

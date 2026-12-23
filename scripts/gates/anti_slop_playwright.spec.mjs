@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* anti_slop_playwright.spec.mjs — Computed-style DOM Anti-Slop Gate for Unified Tracker. */
+/* anti_slop_playwright.spec.mjs - Computed-style DOM Anti-Slop Gate for Unified Tracker. */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -358,7 +358,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const jsonIdx = args.indexOf("--json");
   const jsonOut = jsonIdx >= 0 ? args[jsonIdx + 1] : null;
   const chrIdx = args.indexOf("--chromium");
-  const executablePath = chrIdx >= 0 ? args[chrIdx + 1] : ["/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome"].find((p) => existsSync(p));
+  const executablePath = chrIdx >= 0 ? args[chrIdx + 1] : [process.env.CHROMIUM_PATH, process.env.CHROME_PATH, "/usr/bin/chromium", "/usr/bin/chromium-browser"].filter(Boolean).find((p) => existsSync(p));
 
   if (!target) {
     console.error("Usage: node anti_slop_playwright.spec.mjs <url-or-html-path> [--chromium /usr/bin/chromium] [--json out.json]");

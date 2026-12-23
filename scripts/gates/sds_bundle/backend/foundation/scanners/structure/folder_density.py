@@ -97,7 +97,7 @@ def _band(folder: str, count: int, head: dict[str, int] | None) -> Finding:
             folder,
             "folder_density/band-addition",
             f"band folder grew from {head[folder]} files at HEAD to "
-            f"{count}; additions are banned in the creep band — "
+            f"{count}; additions are banned in the creep band - "
             "group into subfolders by intent",
         )
     return _finding(

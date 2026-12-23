@@ -1,7 +1,7 @@
 {
   "name": "ops-tracker-static-app",
   "private": true,
-  "version": "3.25.0-cp032-rc1",
+  "version": "3.24.0-cp030-rc1",
   "type": "module",
   "scripts": {
     "build": "node build.mjs --target=offline-file",
@@ -14,7 +14,7 @@
     "test:workstate": "node tools/test-workstate.mjs",
     "test:db": "node tools/test-db-inline.mjs",
     "test:roundtrip": "node tools/roundtrip.mjs",
-    "verify": "node scripts/verify-dual-target.mjs",
+    "verify": "node tools/gate/check.mjs --target .",
     "migrate": "node scripts/migrate.mjs",
     "seed": "node scripts/seed.mjs",
     "scan:separators": "node tools/gate/scanners/typographic-separators.mjs --target .",
@@ -42,5 +42,8 @@
     "playwright": "1.52.0",
     "typescript": "^5.7.2",
     "typescript-eslint": "^8.76.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
   }
 }

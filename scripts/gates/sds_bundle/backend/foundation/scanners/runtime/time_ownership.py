@@ -18,7 +18,7 @@ EXCLUDED_PREFIX = "tests/scanners/runtime/test_scanner_time_ownership"
 
 # The family -> home map is scanner data: each family names
 # its one homed module and its exports. The starter's home
-# is designated, not yet built — the first helper lands there.
+# is designated, not yet built - the first helper lands there.
 FAMILIES: dict[str, dict[str, object]] = {
     "parse": {
         "home": "backend/foundation/dates.py",

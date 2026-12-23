@@ -1,6 +1,6 @@
 """Clean-exit scanner: no process exits in library code.
 
-Process-exit calls — ``sys.exit``, bare ``exit`` — are findings
+Process-exit calls - ``sys.exit``, bare ``exit`` - are findings
 in the foundation, domain, infra, and services tiers. ``apps``
 is out of scope; below a ``__main__`` guard is allowed.
 """

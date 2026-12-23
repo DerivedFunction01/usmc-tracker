@@ -2,7 +2,7 @@
   "schema": "asset-reference-manifest-v1",
   "wave": "Wave C (P1 - generic-structures)",
   "generated_at": "2026-12-23T05:37:16Z",
-  "anchored_checkpoint": "checkpoint-026 (UNIFIED-KIT-CP026-RC1-BUILT.tar.gz, 1fJFUjzXodl4a6Pb7LpC6Jc-uAPWcYyC8)",
+  "anchored_checkpoint": "checkpoint-026 (UNIFIED-KIT-CP026-RC1-BUILT.tar.gz)",
   "basis": "proxy",
   "dimensional_claim": false,
   "sync_mode": "offline-only",
@@ -253,7 +253,7 @@
     },
     {
       "family_id": "STR-DESK-OPS",
-      "label": "Desk / Workstation / Dispatch Counter",
+      "label": "Desk / Ops Counter / Dispatch Counter",
       "group": "Admin & Ops",
       "obj_path": "assets/obj/str-desk-ops.obj",
       "basis": "proxy",

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460.0 428.0" width="460" height="428" role="img" aria-label="STR-DESK-OPS Top-Down Footprint">
   <title>STR-DESK-OPS Top-Down Footprint</title>
-  <desc>Parametric top-down plan for Desk / Workstation / Dispatch Counter (1.52m W x 0.76m D) with clearance envelope.</desc>
+  <desc>Parametric top-down plan for Desk / Ops Counter / Dispatch Counter (1.52m W x 0.76m D) with clearance envelope.</desc>
   <rect x="0" y="0" width="460.0" height="428.0" fill="#F8FAFC" data-token="bg"/>
   <rect x="12" y="12" width="436.0" height="46" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1" data-token="surface" data-stroke-token="line"/>
   <text x="24" y="33" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">STR-DESK-OPS TOP-DOWN PLAN</text>
-  <text x="24" y="49" font-family="Arial, sans-serif" font-size="10.5" fill="#334155">Desk / Workstation / Dispatch Counter (1.52 x 0.76 m, containment: surface)</text>
+  <text x="24" y="49" font-family="Arial, sans-serif" font-size="10.5" fill="#334155">Desk / Ops Counter / Dispatch Counter (1.52 x 0.76 m, containment: surface)</text>
   <text x="436.0" y="33" text-anchor="end" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">FIN-CHARCOAL-SLATE</text>
   <text x="436.0" y="49" text-anchor="end" font-family="Arial, sans-serif" font-size="9.5" fill="#64748B">snap: wall_back</text>
   <g id="layer-clearance">

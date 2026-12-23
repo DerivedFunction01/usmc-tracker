@@ -16,7 +16,7 @@
     ],
     "zero_sql_boundary": {
       "allowed_layers": ["src/core/**", "src/core/ports/**"],
-      "forbidden_layers": ["src/views/**", "src/themes/**"],
+      "forbidden_layers": ["src/views/**", "src/shell/**"],
       "enforced_by": "eslint.config.mjs"
     }
   },
