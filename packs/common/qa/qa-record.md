@@ -68,7 +68,7 @@ CRIT-P2-1 closed, both halves. Side elevation: notch 18 px wide at every row fro
 - Gate report: packs/common/qa/mesh-gate-report.json.
 - Per-class generator verification: geometry_ref.mesh_verification inside each .param.json.
 
-## Gate re-run on the cured instrument (2026-12-23)
+## Gate re-run on the cured instrument
 
 The original gate numbers above were issued by the starter mesh gate carrying the off-by-one defect in its sibling-overlap block (group bounding boxes computed from shifted vertex indices). The gate was cured at the spec (starter 18b6134) and the cured script now stands in-tree in usmc-tracker (origin main 813a47e, skills/asset_modeling_qa/scripts/mesh_quality_gate.py, byte-identical to the starter's). This re-run is the gate leg only; the blind-critic visual verdicts above stand as they are.
 
