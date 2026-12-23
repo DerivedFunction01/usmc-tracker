@@ -4861,7 +4861,7 @@ verdict (docs/GEMINI-CRITIC-22-2026-12-23.md), the
 maintained divergence and gap registers and their
 archives, the verdict and plans indexes, and this
 record stand on branch gap-register-2026-12-20 at
-__TIP1__, over the branch's standing tip 92cc5ed
+54a26e0b96518bb98baa115e32923125ec134cd1, over the branch's standing tip 92cc5ed
 (the document-only response-detection act's commit
 of 2026-12-23 06:37 EST, fast-forwarded in this
 act, not overwritten); remote tip verified. This
@@ -4935,7 +4935,7 @@ pass 23 verdict (docs/GEMINI-CRITIC-23-2026-12-23.md),
 the maintained divergence and gap registers and
 their archives, the verdict and plans indexes, and
 this rebase record stand committed on branch
-gap-register-2026-12-20 at __TIP1__ (the pass 22
+gap-register-2026-12-20 at 54a26e0b96518bb98baa115e32923125ec134cd1 (the pass 22
 and 23 acts' records commit of this run,
 fast-forwarded over 92cc5ed, not overwritten);
 remote tip verified. This entry follows in the
