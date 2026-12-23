@@ -410,6 +410,7 @@ export function MediaViewer({
   if (!activePage) {
     return (
       <EmptyStrip
+        className="ui-mv-empty-banner ui-mv-empty-strip"
         message="No manual pages or media artifacts match the active filter."
         action={
           onRequestLoadPack ? (

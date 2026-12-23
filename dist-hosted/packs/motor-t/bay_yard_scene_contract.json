@@ -1,0 +1,45 @@
+{
+  "schema": "bay-yard-scene-contract-v1",
+  "pack_id": "motor-t",
+  "basis": "proxy",
+  "dimensional_claim": false,
+  "privacy_clean": true,
+  "garage_bay": {
+    "width_m": 53.0,
+    "depth_m": 22.5,
+    "area_m2": 1192.5,
+    "clear_height_m": 7.5,
+    "bays_width_sum_m": [
+      6,
+      6,
+      6,
+      6,
+      7,
+      7,
+      8,
+      7
+    ],
+    "depth_bands_m": {
+      "north_core": 6.5,
+      "corridor": 3.0,
+      "south_bays": 13.0
+    },
+    "reference": "USACE TEMF Standard Design Rev 6.0 (22 May 2026) & ORTC Army Standard (proxy mapping)"
+  },
+  "motor_pool_yard": {
+    "width_m": 95.0,
+    "depth_m": 55.0,
+    "zones": [
+      "MT-LOT-READY",
+      "MT-LOT-DEADLINE",
+      "MT-LOT-PMCS",
+      "MT-YD-WASH",
+      "MT-YD-FUEL",
+      "MT-YD-STAGE",
+      "MT-YD-TRAILER"
+    ],
+    "satellite_tiles": false,
+    "gps_coordinates": false,
+    "street_addresses": false
+  }
+}

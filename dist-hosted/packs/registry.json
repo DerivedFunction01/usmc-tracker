@@ -1,0 +1,47 @@
+{
+  "packs": [
+    {
+      "pack_id": "eaf",
+      "mos_id": "EAF-7011",
+      "display_name": "EAF Tracker",
+      "pack_namespace": "packs/eaf/",
+      "sync_mode": "offline-only",
+      "counts": {
+        "assets": 161,
+        "assemblies": 0,
+        "parts": 0,
+        "manuals": 0,
+        "figures": 89,
+        "callouts": 0
+      }
+    },
+    {
+      "pack_id": "generic-structures",
+      "mos_id": "SHARED-STRUCTURES",
+      "display_name": "Generic Facility Structures Batch 1",
+      "pack_namespace": "packs/generic-structures/",
+      "sync_mode": "offline-only",
+      "counts": {
+        "assets": 77,
+        "obj": 19,
+        "svg": 38,
+        "json": 20
+      }
+    },
+    {
+      "pack_id": "motor-t",
+      "mos_id": "MOTOR-T",
+      "display_name": "Motor Transport / HMMWV Fleet Showcase",
+      "pack_namespace": "packs/motor-t/",
+      "sync_mode": "offline-only",
+      "counts": {
+        "assets": 154,
+        "assemblies": 7,
+        "parts": 612,
+        "manuals": 0,
+        "figures": 83,
+        "callouts": 0
+      }
+    }
+  ]
+}

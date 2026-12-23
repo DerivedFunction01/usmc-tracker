@@ -1,0 +1,149 @@
+[
+  {
+    "archetype_uid": "ARCH-HMMWV-CARGO",
+    "label": "HMMWV M1152A1 Cargo",
+    "family": "HMMWV",
+    "manufacturer": "AM General",
+    "tamcn_syn": "D1158A",
+    "mesh_path": "assets/obj/hmmwv/hmmwv_m1152_iter-1.obj",
+    "svg_path": "assets/obj/hmmwv/hmmwv_m1152_side_iter-1.svg",
+    "curb_wt_lb": 7230,
+    "gvw_lb": 13450,
+    "payload_lb": 6220,
+    "tow_rating_lb": 4200,
+    "pm_interval_mi": 3000,
+    "pm_interval_hr": 180,
+    "dims_m": [
+      4.93,
+      2.31,
+      1.91
+    ],
+    "source": "AM General M1152A1 OEM spec PDF (TM 9-2320-387-10)"
+  },
+  {
+    "archetype_uid": "ARCH-HMMWV-ARM",
+    "label": "HMMWV M1151A1 Armament",
+    "family": "HMMWV",
+    "manufacturer": "AM General",
+    "tamcn_syn": "D1158B",
+    "mesh_path": "assets/obj/hmmwv/hmmwv_m1151_iter-1.obj",
+    "svg_path": "assets/obj/hmmwv/hmmwv_m1151_side_iter-1.svg",
+    "curb_wt_lb": 10300,
+    "gvw_lb": 12100,
+    "payload_lb": 1800,
+    "tow_rating_lb": 4200,
+    "pm_interval_mi": 3000,
+    "pm_interval_hr": 180,
+    "dims_m": [
+      4.93,
+      2.31,
+      1.99
+    ],
+    "source": "AM General M1151A1 w/ B1 armor OEM spec PDF (TM 9-2320-387-10)"
+  },
+  {
+    "archetype_uid": "ARCH-HMMWV-CMD",
+    "label": "HMMWV M1165A1 Command/Utility",
+    "family": "HMMWV",
+    "manufacturer": "AM General",
+    "tamcn_syn": "D1158C",
+    "mesh_path": "assets/obj/hmmwv/hmmwv_m1165_iter-1.obj",
+    "svg_path": "assets/obj/hmmwv/hmmwv_m1165_side_iter-1.svg",
+    "curb_wt_lb": 7230,
+    "gvw_lb": 12100,
+    "payload_lb": 4870,
+    "tow_rating_lb": 4200,
+    "pm_interval_mi": 3000,
+    "pm_interval_hr": 180,
+    "dims_m": [
+      4.93,
+      2.21,
+      1.91
+    ],
+    "source": "AM General M1165A1 OEM spec PDF (TM 9-2320-387-10)"
+  },
+  {
+    "archetype_uid": "ARCH-MTVR",
+    "label": "MTVR 7-Ton Cargo (MK23/MK25/MK27)",
+    "family": "MTVR",
+    "manufacturer": "Oshkosh Defense",
+    "tamcn_syn": "D0198",
+    "mesh_path": "assets/obj/mtvr-jltv/mtvr_mk23_iter-1.obj",
+    "svg_path": "assets/obj/mtvr-jltv/mtvr_mk23_side_iter-1.svg",
+    "curb_wt_lb": 29100,
+    "gvw_lb": 43300,
+    "payload_lb": 14199,
+    "tow_rating_lb": 22000,
+    "pm_interval_mi": 3000,
+    "pm_interval_hr": 200,
+    "dims_m": [
+      7.99,
+      2.49,
+      3.59
+    ],
+    "source": "Public Oshkosh Defense MTVR MK23 reference spec"
+  },
+  {
+    "archetype_uid": "ARCH-JLTV",
+    "label": "JLTV (M1278/M1279/M1280)",
+    "family": "JLTV",
+    "manufacturer": "Oshkosh Defense",
+    "tamcn_syn": "D0033",
+    "mesh_path": "assets/obj/mtvr-jltv/jltv_m1279_iter-1.obj",
+    "svg_path": "assets/obj/mtvr-jltv/jltv_m1279_side_iter-1.svg",
+    "curb_wt_lb": 14000,
+    "gvw_lb": 22500,
+    "payload_lb": 5100,
+    "tow_rating_lb": 10000,
+    "pm_interval_mi": 3000,
+    "pm_interval_hr": 180,
+    "dims_m": [
+      6.22,
+      2.49,
+      2.6
+    ],
+    "source": "Public Oshkosh Defense JLTV reference spec"
+  },
+  {
+    "archetype_uid": "ARCH-TRAILER",
+    "label": "Tactical Cargo Trailer (M1102/M105)",
+    "family": "TRAILER",
+    "manufacturer": "Silver Eagle / Schutt",
+    "tamcn_syn": "D0880",
+    "mesh_path": "assets/obj/trailers/m1102_trailer_iter-1.obj",
+    "svg_path": "assets/obj/trailers/m1102_trailer_side_iter-1.svg",
+    "curb_wt_lb": 1460,
+    "gvw_lb": 4200,
+    "payload_lb": 2740,
+    "tow_rating_lb": 0,
+    "pm_interval_mi": 6000,
+    "pm_interval_hr": 0,
+    "dims_m": [
+      3.35,
+      2.13,
+      1.32
+    ],
+    "source": "Public M1102 LTT trailer spec (<= 4,200 lb HMMWV tow limit)"
+  },
+  {
+    "archetype_uid": "ARCH-WRECKER",
+    "label": "MTVR MK36 7-Ton Wrecker",
+    "family": "WRECKER",
+    "manufacturer": "Oshkosh Defense",
+    "tamcn_syn": "D0210",
+    "mesh_path": "assets/obj/mtvr-jltv/mtvr_mk36_wrecker_iter-1.obj",
+    "svg_path": "assets/obj/mtvr-jltv/mtvr_mk36_wrecker_side_iter-1.svg",
+    "curb_wt_lb": 48800,
+    "gvw_lb": 63000,
+    "payload_lb": 14200,
+    "tow_rating_lb": 30000,
+    "pm_interval_mi": 2500,
+    "pm_interval_hr": 150,
+    "dims_m": [
+      9.4,
+      2.49,
+      3.65
+    ],
+    "source": "Public Oshkosh Defense MK36 wrecker reference spec"
+  }
+]

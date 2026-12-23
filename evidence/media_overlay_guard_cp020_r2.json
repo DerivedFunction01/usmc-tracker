@@ -1,0 +1,49 @@
+{
+  "check": "media-overlay-regression-guard-v2",
+  "target": "cp020-r2-candidate",
+  "pass": true,
+  "viewports": {
+    "desktop_1440x900": {
+      "label_count": 4,
+      "badge_count": 8,
+      "min_font_px": 11.5,
+      "max_border_px": 1,
+      "pill_overlap_count": 0,
+      "badge_overlap_count": 0,
+      "wireframe": {
+        "w": 780,
+        "top": 418,
+        "bottom": 778
+      },
+      "pass": true
+    },
+    "tablet_768x1024": {
+      "label_count": 4,
+      "badge_count": 8,
+      "min_font_px": 11.5,
+      "max_border_px": 1,
+      "pill_overlap_count": 0,
+      "badge_overlap_count": 0,
+      "wireframe": {
+        "w": 646,
+        "top": 540,
+        "bottom": 900
+      },
+      "pass": true
+    },
+    "mobile_390x844": {
+      "label_count": 4,
+      "badge_count": 8,
+      "min_font_px": 11.5,
+      "max_border_px": 1,
+      "pill_overlap_count": 0,
+      "badge_overlap_count": 0,
+      "wireframe": {
+        "w": 308,
+        "top": 633,
+        "bottom": 806
+      },
+      "pass": true
+    }
+  }
+}

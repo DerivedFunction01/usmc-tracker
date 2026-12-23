@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460.0 384.0" width="460" height="384" role="img" aria-label="STR-HAZMAT-LOCKER Front Elevation">
+  <title>STR-HAZMAT-LOCKER Front Elevation</title>
+  <desc>Parametric front elevation for HAZMAT Outdoor Storage Locker (3.05m W x 2.59m H) with overhead clearance.</desc>
+  <rect x="0" y="0" width="460.0" height="384.0" fill="#F8FAFC" data-token="bg"/>
+  <rect x="12" y="12" width="436.0" height="46" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1" data-token="surface" data-stroke-token="line"/>
+  <text x="24" y="33" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">STR-HAZMAT-LOCKER FRONT ELEVATION</text>
+  <text x="24" y="49" font-family="Arial, sans-serif" font-size="10.5" fill="#334155">HAZMAT Outdoor Storage Locker (3.05 m W x 2.59 m H, group: HAZMAT &amp; POL)</text>
+  <text x="436.0" y="33" text-anchor="end" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">FIN-GALV-STEEL</text>
+  <text x="436.0" y="49" text-anchor="end" font-family="Arial, sans-serif" font-size="9.5" fill="#64748B">overhead: 0.60 m</text>
+  <g id="layer-clearance">
+    <rect x="120.0" y="80.0" width="219.9" height="43.3" fill="#E2E8F0" fill-opacity="0.38" stroke="#64748B" stroke-width="1.2" stroke-dasharray="6,4" data-stroke-token="muted"/>
+    <text x="230.0" y="104.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#475569">OH +0.60 m</text>
+    <line x1="28" y1="310.0" x2="432.0" y2="310.0" stroke="#0F172A" stroke-width="2"/>
+  </g>
+  <g id="layer-hero">
+    <rect x="120.0" y="123.3" width="219.9" height="186.7" fill="#94A3B8" stroke="#334155" stroke-width="1.6" data-token="primary" data-stroke-token="stroke"/>
+    <line x1="230.0" y1="131.3" x2="230.0" y2="304.0" stroke="#334155" stroke-width="1.4" data-stroke-token="stroke"/>
+    <rect x="222.0" y="201.7" width="4" height="26.1" fill="#CBD5E1" data-token="accent"/>
+    <rect x="234.0" y="201.7" width="4" height="26.1" fill="#CBD5E1" data-token="accent"/>
+  </g>
+  <g id="layer-dims">
+    <line x1="106.0" y1="123.3" x2="106.0" y2="310.0" stroke="#0F172A" stroke-width="1"/>
+    <text x="102.0" y="219.6" text-anchor="end" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#0F172A">H=2.59m</text>
+    <line x1="120.0" y1="324.0" x2="340.0" y2="324.0" stroke="#0F172A" stroke-width="1"/>
+    <text x="230.0" y="337.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#0F172A">W = 3.05 m</text>
+    <text x="230.0" y="370.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#475569">Ground datum y = 0.00 m (single reusable parametric family)</text>
+  </g>
+</svg>

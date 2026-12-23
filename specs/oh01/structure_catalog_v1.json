@@ -2,7 +2,7 @@
   "schema": "ops-structure-catalog-v1",
   "schema_ref": "ops://schemas/structure-family/v1.json",
   "title": "StructureFamilyV1 Parametric Catalog (Rev 3)",
-  "source_spec": "GENERIC-STRUCTURES-CATALOG-2026-12-22.md (1PCjJzSQerOP_1FjwnUsFeqg5TLgKmyal)",
+  "source_spec": "Facility Structures Catalog (2026-12-22) (1PCjJzSQerOP_1FjwnUsFeqg5TLgKmyal)",
   "summary": {
     "families_total": 35,
     "tracked_oh06": 13,

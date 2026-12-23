@@ -1,0 +1,122 @@
+{
+  "family_id": "STR-DESK-OPS",
+  "group": "Admin & Ops",
+  "label": "Desk / Workstation / Dispatch Counter",
+  "status": "new_missing",
+  "containment_class": "surface",
+  "dimensions_m": {
+    "w": 1.52,
+    "d": 0.76,
+    "h": 0.76
+  },
+  "clearance_m": {
+    "front": 1.07,
+    "rear": 0.05,
+    "left": 0.1,
+    "right": 0.1,
+    "overhead": 0.6
+  },
+  "parameters": {
+    "W": {
+      "unit": "in",
+      "enum": [
+        48,
+        60,
+        72
+      ],
+      "default": 60
+    },
+    "D": {
+      "unit": "in",
+      "enum": [
+        24,
+        30
+      ],
+      "default": 30
+    },
+    "H": {
+      "unit": "in",
+      "enum": [
+        30,
+        36,
+        42
+      ],
+      "default": 30
+    },
+    "drawers": {
+      "unit": "count",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    }
+  },
+  "sizing_variants": [],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-CHARCOAL-SLATE",
+      "label": "Charcoal Slate",
+      "category": "functional_safety",
+      "material": "matte_powder_coat",
+      "standard_ref": "Heavy workshop frame",
+      "color_tokens": {
+        "primary": "#374151",
+        "secondary": "#1F2937",
+        "accent": "#9CA3AF",
+        "dusk_primary": "#64748B",
+        "stroke": "#111827"
+      }
+    },
+    {
+      "finish_id": "FIN-SHOP-BLUE",
+      "label": "Industrial Blue",
+      "category": "functional_safety",
+      "material": "matte_powder_coat",
+      "standard_ref": "Shop air/utility and picking",
+      "color_tokens": {
+        "primary": "#1D4ED8",
+        "secondary": "#1E3A8A",
+        "accent": "#93C5FD",
+        "dusk_primary": "#4B7EF2",
+        "stroke": "#0F172A"
+      }
+    }
+  ],
+  "personas": [
+    "P5",
+    "P6",
+    "P8"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "wall_back",
+  "overlay_default": "locatedness",
+  "geometry_ref": {
+    "obj_path": "obj/str-desk-ops.obj",
+    "obj_sha256": "f37ec58909ebfa51f2a28b55bac6cd4730e86c40fac5b2f83cd272850d99bc07",
+    "reusable_single_mesh": true,
+    "mesh_verification": {
+      "vertices": 32,
+      "faces": 48,
+      "edges": 72,
+      "degenerate_faces": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_winding_edges": 0,
+      "bbox_m": {
+        "w": 1.52,
+        "d": 0.76,
+        "h": 0.76,
+        "y_min": 0.0,
+        "y_max": 0.76
+      },
+      "bbox_delta_m": {
+        "dw": 0.0,
+        "dd": 0.0,
+        "dh": 0.0
+      }
+    }
+  },
+  "svg_refs": {
+    "top_down": "svg/str-desk-ops-top.svg",
+    "front_elevation": "svg/str-desk-ops-elev.svg"
+  }
+}

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160" role="img" aria-label="Pistol Grease Gun 390mm" data-entity-id="PAR-11" data-variant-id="PAR-11-v1" data-basis="proxy">
+  <defs>
+    <linearGradient id="metal-PAR-11-v1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e5eaf0"/>
+      <stop offset="48%" stop-color="#a8b4c2"/>
+      <stop offset="100%" stop-color="#5d6a79"/>
+    </linearGradient>
+    <linearGradient id="impact-PAR-11-v1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#565e68"/>
+      <stop offset="50%" stop-color="#2d343d"/>
+      <stop offset="100%" stop-color="#191e24"/>
+    </linearGradient>
+    <linearGradient id="grip-PAR-11-v1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d45547"/>
+      <stop offset="60%" stop-color="#a63125"/>
+      <stop offset="100%" stop-color="#6e1e16"/>
+    </linearGradient>
+    <linearGradient id="wood-PAR-11-v1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d7b180"/>
+      <stop offset="55%" stop-color="#a87b4a"/>
+      <stop offset="100%" stop-color="#754f28"/>
+    </linearGradient>
+  </defs>
+  <g id="layer-bg">
+    <rect class="svg-bg" x="0" y="0" width="320" height="160" rx="6" fill="#f4f6f8"/>
+    <path class="svg-grid" d="M 16 122 L 304 122" stroke="#cbd4de" stroke-width="1" stroke-dasharray="4 4"/>
+    <path class="svg-grid" d="M 16 80 L 304 80" stroke="#e1e6ec" stroke-width="0.75"/>
+  </g>
+  <g id="layer-hero">
+    <rect x="92" y="62" width="146" height="32" rx="4" fill="url(#impact-PAR-11-v1)" stroke="#1c2530" stroke-width="1.6"/><path d="M 92 78 L 46 66" stroke="url(#metal-PAR-11-v1)" stroke-width="6" stroke-linecap="round"/><path d="M 220 94 L 246 118 L 236 122 L 208 94 Z" fill="url(#grip-PAR-11-v1)" stroke="#1c2530" stroke-width="1.4"/>
+    
+  </g>
+  <g id="layer-callout" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#1e2a38">
+    <text class="svg-label" x="14" y="18" font-weight="700">PAR-11, PAR-11-v1</text>
+    <text class="svg-muted" x="306" y="18" text-anchor="end" fill="#46586b">PROXY</text>
+    <path class="svg-dim-line" d="M 32 134 L 288 134" stroke="#46586b" stroke-width="1"/>
+    <path class="svg-dim-line" d="M 32 129 L 32 139 M 288 129 L 288 139" stroke="#46586b" stroke-width="1"/>
+    <rect class="svg-mask" x="93.5" y="126" width="133.0" height="15" rx="3" fill="#f4f6f8" data-mask-width="133.0"/>
+    <text class="svg-label" x="160" y="137" text-anchor="middle" font-weight="600">390mm L, Ø/W 60mm</text>
+    <text class="svg-muted" x="160" y="152" text-anchor="middle" font-size="8.5" fill="#46586b">Pistol Grease Gun 390mm</text>
+  </g>
+</svg>

@@ -1,0 +1,129 @@
+{
+  "family_id": "STR-PALLET-DUNNAGE",
+  "group": "Racking & Storage",
+  "label": "Dunnage Pallet / Skid",
+  "status": "new_missing",
+  "containment_class": "surface",
+  "dimensions_m": {
+    "w": 1.22,
+    "d": 1.02,
+    "h": 0.15
+  },
+  "clearance_m": {
+    "front": 1.5,
+    "rear": 0.1,
+    "left": 0.1,
+    "right": 0.1,
+    "overhead": 1.5
+  },
+  "parameters": {
+    "W": {
+      "unit": "in",
+      "enum": [
+        40,
+        42,
+        48
+      ],
+      "default": 48
+    },
+    "D": {
+      "unit": "in",
+      "enum": [
+        36,
+        40,
+        48
+      ],
+      "default": 40
+    },
+    "H": {
+      "unit": "in",
+      "enum": [
+        5.5,
+        6
+      ],
+      "default": 6
+    },
+    "load_rating_lb": {
+      "unit": "lb",
+      "min": 1500,
+      "max": 4600,
+      "step": 100,
+      "default": 3000
+    },
+    "material": {
+      "unit": "option",
+      "enum": [
+        "wood_4way",
+        "hdpe_4way"
+      ],
+      "default": "wood_4way"
+    }
+  },
+  "sizing_variants": [],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-WOOD-DUNNAGE",
+      "label": "Unpainted Wood Dunnage / Pine Crate",
+      "category": "shop_finish",
+      "material": "unpainted_wood",
+      "color_tokens": {
+        "primary": "#B08968",
+        "secondary": "#7F5539",
+        "accent": "#DDB892",
+        "dusk_primary": "#C69F7E",
+        "stroke": "#4E3422"
+      }
+    },
+    {
+      "finish_id": "FIN-HDPE-BLACK",
+      "label": "Textured Black Polymer / HDPE",
+      "category": "shop_finish",
+      "material": "rotomolded_hdpe",
+      "color_tokens": {
+        "primary": "#2E3440",
+        "secondary": "#1C2128",
+        "accent": "#5E6776",
+        "dusk_primary": "#4C566A",
+        "stroke": "#111318"
+      }
+    }
+  ],
+  "personas": [
+    "P2",
+    "P4",
+    "P7",
+    "P8"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "floor_grid",
+  "overlay_default": "locatedness",
+  "geometry_ref": {
+    "obj_path": "obj/str-pallet-dunnage.obj",
+    "obj_sha256": "3ebe9a9369d057aa041c47d6049fef136fa656d8a68ff94fd11417b2cde66cb1",
+    "reusable_single_mesh": true,
+    "mesh_verification": {
+      "vertices": 152,
+      "faces": 228,
+      "edges": 342,
+      "degenerate_faces": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_winding_edges": 0,
+      "bbox_m": {
+        "w": 1.22,
+        "d": 1.02,
+        "h": 0.15,
+        "y_min": 0.0,
+        "y_max": 0.15
+      },
+      "bbox_delta_m": {
+        "dw": 0.0,
+        "dd": 0.0,
+        "dh": 0.0
+      }
+    }
+  },
+  "svg_refs": {
+    "top_down": "svg/str-pallet-dunnage-top.svg",
+    "front_elevation": "svg/str-pallet-dunnage-elev.svg"
+  }
+}

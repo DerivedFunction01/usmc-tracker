@@ -827,3 +827,45 @@ button.place-tree-label {
   text-align: left;
   cursor: pointer;
 }
+
+/* CP025-RC1 (RP-252): Prevent bi-chart-svg min-width: 560px from overflowing main.bi-main at 844x390 */
+.bi-chart-grid > .bi-card {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+.bi-chart-grid .bi-chart-wrap {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.bi-chart-grid svg.bi-chart-svg {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+}
+/* CP025-RC1: Prevent .bi-dist-count from spilling out of narrow two-column buttons */
+.bi-dist-list .bi-dist-btn {
+  grid-template-columns: minmax(0, 1.4fr) minmax(24px, 1fr) auto;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  gap: 6px;
+}
+.bi-dist-list .bi-dist-track {
+  min-width: 24px;
+}
+.bi-dist-list .bi-dist-count {
+  min-width: 20px;
+  flex-shrink: 0;
+}
+@media (max-width: 900px) {
+  .bi-dist-list .bi-dist-btn {
+    grid-template-columns: minmax(0, 1.3fr) minmax(20px, 1fr) auto;
+    gap: 5px;
+  }
+}

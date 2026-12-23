@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460.0 384.0" width="460" height="384" role="img" aria-label="STR-CAB-FLAM Front Elevation">
+  <title>STR-CAB-FLAM Front Elevation</title>
+  <desc>Parametric front elevation for Flammable Storage Cabinet (1.09m W x 1.65m H) with overhead clearance.</desc>
+  <rect x="0" y="0" width="460.0" height="384.0" fill="#F8FAFC" data-token="bg"/>
+  <rect x="12" y="12" width="436.0" height="46" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1" data-token="surface" data-stroke-token="line"/>
+  <text x="24" y="33" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">STR-CAB-FLAM FRONT ELEVATION</text>
+  <text x="24" y="49" font-family="Arial, sans-serif" font-size="10.5" fill="#334155">Flammable Storage Cabinet (1.09 m W x 1.65 m H, group: HAZMAT &amp; POL)</text>
+  <text x="436.0" y="33" text-anchor="end" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">FIN-SAFETY-YELLOW</text>
+  <text x="436.0" y="49" text-anchor="end" font-family="Arial, sans-serif" font-size="9.5" fill="#64748B">overhead: 0.15 m</text>
+  <g id="layer-clearance">
+    <rect x="160.4" y="80.0" width="139.3" height="19.2" fill="#E2E8F0" fill-opacity="0.38" stroke="#64748B" stroke-width="1.2" stroke-dasharray="6,4" data-stroke-token="muted"/>
+    <text x="230.0" y="92.6" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#475569">OH +0.15 m</text>
+    <line x1="28" y1="310.0" x2="432.0" y2="310.0" stroke="#0F172A" stroke-width="2"/>
+  </g>
+  <g id="layer-hero">
+    <rect x="160.4" y="99.2" width="139.3" height="210.8" fill="#D9A404" stroke="#4A3700" stroke-width="1.6" data-token="primary" data-stroke-token="stroke"/>
+    <line x1="230.0" y1="107.2" x2="230.0" y2="304.0" stroke="#4A3700" stroke-width="1.4" data-stroke-token="stroke"/>
+    <rect x="222.0" y="187.7" width="4" height="29.5" fill="#1F2937" data-token="accent"/>
+    <rect x="234.0" y="187.7" width="4" height="29.5" fill="#1F2937" data-token="accent"/>
+  </g>
+  <g id="layer-dims">
+    <line x1="146.4" y1="99.2" x2="146.4" y2="310.0" stroke="#0F172A" stroke-width="1"/>
+    <text x="142.4" y="207.6" text-anchor="end" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#0F172A">H=1.65m</text>
+    <line x1="160.4" y1="324.0" x2="299.6" y2="324.0" stroke="#0F172A" stroke-width="1"/>
+    <text x="230.0" y="337.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#0F172A">W = 1.09 m</text>
+    <text x="230.0" y="370.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#475569">Ground datum y = 0.00 m (single reusable parametric family)</text>
+  </g>
+</svg>

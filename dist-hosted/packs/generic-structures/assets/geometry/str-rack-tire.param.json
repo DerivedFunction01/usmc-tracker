@@ -1,0 +1,116 @@
+{
+  "family_id": "STR-RACK-TIRE",
+  "group": "Racking & Storage",
+  "label": "Heavy Vehicle Tire Rack",
+  "status": "new_missing",
+  "containment_class": "bulk",
+  "dimensions_m": {
+    "w": 2.44,
+    "d": 0.61,
+    "h": 2.13
+  },
+  "clearance_m": {
+    "front": 1.8,
+    "rear": 0.1,
+    "left": 0.1,
+    "right": 0.1,
+    "overhead": 0.5
+  },
+  "parameters": {
+    "W": {
+      "unit": "in",
+      "enum": [
+        60,
+        72,
+        96
+      ],
+      "default": 96
+    },
+    "D": {
+      "unit": "in",
+      "enum": [
+        18,
+        24,
+        30
+      ],
+      "default": 24
+    },
+    "H": {
+      "unit": "in",
+      "enum": [
+        72,
+        84,
+        96
+      ],
+      "default": 84
+    },
+    "tiers": {
+      "unit": "count",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2
+    },
+    "load_rating_lb": {
+      "unit": "lb",
+      "min": 1200,
+      "max": 4000,
+      "step": 200,
+      "default": 2400
+    }
+  },
+  "sizing_variants": [],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-GREY-MATTE",
+      "label": "Industrial Grey Matte Powder Coat",
+      "category": "functional_safety",
+      "material": "matte_powder_coat",
+      "standard_ref": "General storage default",
+      "color_tokens": {
+        "primary": "#6B7280",
+        "secondary": "#4B5563",
+        "accent": "#9CA3AF",
+        "dusk_primary": "#8B95A5",
+        "stroke": "#1F2937"
+      }
+    }
+  ],
+  "personas": [
+    "P1",
+    "P4",
+    "P10"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "floor_grid",
+  "overlay_default": "fullness",
+  "geometry_ref": {
+    "obj_path": "obj/str-rack-tire.obj",
+    "obj_sha256": "1ac4da41ef1834f7688fed4bc897e4d2c66eec43cf6bca2ef2a0fabe331d8ff9",
+    "reusable_single_mesh": true,
+    "mesh_verification": {
+      "vertices": 112,
+      "faces": 168,
+      "edges": 252,
+      "degenerate_faces": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_winding_edges": 0,
+      "bbox_m": {
+        "w": 2.44,
+        "d": 0.61,
+        "h": 2.13,
+        "y_min": 0.0,
+        "y_max": 2.13
+      },
+      "bbox_delta_m": {
+        "dw": 0.0,
+        "dd": 0.0,
+        "dh": 0.0
+      }
+    }
+  },
+  "svg_refs": {
+    "top_down": "svg/str-rack-tire-top.svg",
+    "front_elevation": "svg/str-rack-tire-elev.svg"
+  }
+}

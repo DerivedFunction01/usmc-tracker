@@ -1,0 +1,85 @@
+{
+  "schema": "eaf-mmp-tasks-v1",
+  "pack_id": "motor-t",
+  "mos_id": "MOTOR-T",
+  "tasks": [
+    {
+      "task_uid": "MT-MMP-001",
+      "title": "Semi-annual PMCS & 500-mi post-fording portal hub inspection",
+      "category": "PMCS",
+      "cadence": "SEMIANNUAL",
+      "status": "THIS_DRILL",
+      "priority": "P1_CRIT",
+      "owner_role": "MT_MAINT_CHIEF",
+      "due_date": "2027-01-12",
+      "asset_uid": "MT-HV-C-013",
+      "location_zone": "MT-BAY-03",
+      "dedupe_key": "mt-pmcs-semiannual-2027q1"
+    },
+    {
+      "task_uid": "MT-MMP-002",
+      "title": "MCO 4733.1 Snap-on ATECH3FR250B / Fluke 88V cal evacuation (<=15d past due)",
+      "category": "CAL",
+      "cadence": "MONTHLY",
+      "status": "THIS_DRILL",
+      "priority": "P1_CRIT",
+      "owner_role": "MT_TOOL_ROOM",
+      "due_date": "2026-12-22",
+      "asset_uid": "TOOL-TW-050",
+      "location_zone": "MT-BAY-08",
+      "dedupe_key": "mt-cal-evac-tw050"
+    },
+    {
+      "task_uid": "MT-MMP-003",
+      "title": "NMCS Class IX parts backorder reconciliation & ETA update",
+      "category": "INVENTORY",
+      "cadence": "WEEKLY",
+      "status": "HOLD_PARTS",
+      "priority": "P2_HIGH",
+      "owner_role": "MT_SUPPLY_REP",
+      "due_date": "2027-01-08",
+      "asset_uid": "MT-HV-C-014",
+      "location_zone": "MT-BAY-07",
+      "dedupe_key": "mt-nmcs-reconcile-202701"
+    },
+    {
+      "task_uid": "MT-MMP-004",
+      "title": "Full SL-3 / BII / fire-extinguisher layout & MLSR waiver review",
+      "category": "FSMAO",
+      "cadence": "QUARTERLY",
+      "status": "BACKLOG",
+      "priority": "P2_HIGH",
+      "owner_role": "MT_VEH_CDR",
+      "due_date": "2027-01-25",
+      "asset_uid": "MT-HV-A-008",
+      "location_zone": "MT-LOT-DEADLINE",
+      "dedupe_key": "mt-sl3-layout-2027q1"
+    },
+    {
+      "task_uid": "MT-MMP-005",
+      "title": "Oshkosh MK36 Wrecker annual boom load-test verification",
+      "category": "SAFETY",
+      "cadence": "ANNUAL",
+      "status": "DONE_VERIFIED",
+      "priority": "P1_CRIT",
+      "owner_role": "MT_RECOV_LEAD",
+      "due_date": "2026-12-10",
+      "asset_uid": "MT-WK-001",
+      "location_zone": "MT-BAY-07",
+      "dedupe_key": "mt-mk36-boomtest-2026"
+    },
+    {
+      "task_uid": "MT-MMP-006",
+      "title": "Administrative Deadline monthly visual / quarterly exercise log",
+      "category": "FACILITY",
+      "cadence": "MONTHLY",
+      "status": "BACKLOG",
+      "priority": "P3_NORM",
+      "owner_role": "MT_MMO_REP",
+      "due_date": "2027-01-31",
+      "asset_uid": "MT-MV-016",
+      "location_zone": "MT-LOT-DEADLINE",
+      "dedupe_key": "mt-admin-dl-202701"
+    }
+  ]
+}

@@ -1,0 +1,590 @@
+{
+  "schema": "eaf-spatial-models-v2.1",
+  "tracker_version": "G-C4 v2.1",
+  "sync_protocol": {
+    "name": "Spatial State Sync",
+    "version": "1.0",
+    "transport": "postMessage+CustomEvent",
+    "degraded_to_2d_supported": true
+  },
+  "hygiene": {
+    "offline_bundle_cap_bytes": 10485760,
+    "runtime_cdn_count": 0,
+    "privacy_hits": 0,
+    "excluded_photos": [
+      "Excluded photo 18 (held)",
+      "Excluded photo 33 (held)",
+      "Excluded photo 36 (held)"
+    ],
+    "lod_0_3_fastener_ban_respected": true,
+    "motion_off_query_supported": true,
+    "dimensional_claims_allowed": false,
+    "sqlite_mutated": false
+  },
+  "m31_hero": {
+    "model_id": "PRIMARY-ASSET",
+    "iteration": "current",
+    "verdict": "PASS",
+    "critic_summary": "0 P0, 0 P1, P2-1..P2-3 closed, P2-4 preserved as explicitly unverified",
+    "parity": {
+      "status": "PASS",
+      "groups_checked": 34,
+      "contract_mesh_nodes": 34,
+      "contract_scene_bindings": 34,
+      "contract_to_obj_ratio": "34:34",
+      "max_delta": 0.0,
+      "tolerance": 0.005
+    },
+    "pn_parity": {
+      "matched": 57,
+      "total": 57,
+      "label": "57/57 verbatim"
+    },
+    "geometry_rule": "nominal-only",
+    "dimensional_claim": false,
+    "held_photo_sources_count": 62,
+    "unverified_flags": [
+      {
+        "id": "P2-4",
+        "entity_id": "M31-MOBILITY-BOX_held",
+        "status": "unverified",
+        "note": "Mounting side (+Z vs -Z) explicitly flagged unverified pending a dedicated confirming photograph."
+      }
+    ],
+    "status_overlays": [
+      {
+        "entity_id": "M31-WHEELS",
+        "read_only": true,
+        "condition_code": "DAMAGED",
+        "condition_note": "Photo #35: tire sidewall chunked defect (read-only overlay; wheel mesh remains nominal)."
+      }
+    ],
+    "artifact_sha256": {
+      "m31_hybrid_3d_2d_iter-25.html": "e1f17d88658e0e6341d79454ff761f27fe2ce68d7f2b79fc52381743cb81aba9",
+      "m31_outer_shell_iter-25.obj": "62eaea07f93f77a901ea9e676eff4689e57ebfc6dd7888ae7099396799fa9c69"
+    },
+    "drive_anchors": {
+      "html": {
+        "title": "Primary Asset Hybrid 3D/2D Viewer",
+        "drive_id": "14H_E5Xp2bXWMAo6341yC6SXGco8DdT5N"
+      },
+      "obj": {
+        "title": "Primary Asset Outer Shell Model",
+        "drive_id": "1pH8_D8eIHu1MSG_33EyDqIdZ4wTPqTRt"
+      },
+      "manifest": {
+        "title": "Primary Asset Reference Manifest",
+        "drive_id": "1KmOBNTDfuZJ4H3xZbvRPJzsh-l4kfvko"
+      },
+      "critic_report": {
+        "title": "Model Reference Notes",
+        "drive_id": "1pBhkt1kgGD84s4sdT1WkVBkNz_3aHz6w5a1YJZ87IFE"
+      }
+    }
+  },
+  "queue2_bay_yard": {
+    "model_id": "Q2_BAY_SETUP",
+    "iteration": "current",
+    "verdict": "PASS",
+    "critic_summary": "0 P0, 0 P1, 0 P2 blockers",
+    "dimensional_claim": false,
+    "basis": "proxy",
+    "buildings": {
+      "primary_bay": {
+        "label": "EAF North Bay",
+        "dimensions_m": "20.4 x 21.4 m",
+        "dimensions_ft": "67 x 70 ft",
+        "in_primary_scope": true,
+        "calibration": "Aerial ISO consensus 0.1232 +/- 0.0067 m/px (n=7)"
+      },
+      "secondary_building": {
+        "label": "Motor T / Others (NON-EAF)",
+        "dimensions_m": "53.0 x 22.5 m",
+        "dimensions_ft": "174 x 74 ft",
+        "in_primary_scope": false,
+        "user_confirmation": "The big one is motor and others"
+      }
+    },
+    "arff_discrepancy": {
+      "before": "4.04x",
+      "after": "1.74x",
+      "comparison": "11.2 m CPTL+Tool vs 6.4328 m primary asset towbar-up"
+    },
+    "layout_assertions": [
+      {
+        "id": "BAY-18",
+        "label": "Open Entrance Corridor",
+        "detail": "No separate Locker room; BAY-18 is open Bay Entrance corridor only.",
+        "status": "PASS"
+      },
+      {
+        "id": "CPTL-TRIO",
+        "label": "Flush Zero-Gap CPTL North Trio",
+        "detail": "Shelf 0.91 m + Locker 1.52 m + Justrite 893000 30-gal yellow HAZ 1.09 m = 3.52 m inside 5.60 m room (2.08 m clear).",
+        "status": "PASS"
+      },
+      {
+        "id": "BAY-16",
+        "label": "BAY-16 Office Strip (0.0 px)",
+        "detail": "2 confirmed doors flush from north wall to Tool cage bottom (top_delta_px=0, bottom_delta_px=0) + dashed unconfirmed ~3rd slot (no D3).",
+        "status": "PASS"
+      },
+      {
+        "id": "GREY-SHELF",
+        "label": "Grey 6.75 m Shelf N-S",
+        "detail": "Oriented N-S inside 8.0 m Tool room depth (1.25 m clear).",
+        "status": "PASS"
+      },
+      {
+        "id": "YARD-06",
+        "label": "YARD-06 Matting",
+        "detail": "EAF Banded Matting Packs present in aerial yard_frame (0 privacy hits).",
+        "status": "PASS"
+      }
+    ],
+    "open_drill_visit_items": [
+      "Photographs of the Red 950 and the black cabinet (the candidates on the board stand as proxies until then).",
+      "The F95 matting panel's actual width (settles the door gap).",
+      "The XX-Large calibrated case length (settles Grey Shelf #3 sizing).",
+      "Grey Shelf's own multimeter model (settles only by reading the meter face; register item ITM-01200)."
+    ],
+    "contract_metrics": {
+      "mesh_nodes": 42,
+      "spatial_edges": 17,
+      "scene_bindings": 44
+    },
+    "drive_anchors": {
+      "html": {
+        "title": "Bay & Yard Context Viewer",
+        "drive_id": "1YeOl6J7m_pA6vjIDBiN2yE8sxUvhzaE1"
+      },
+      "contract": {
+        "title": "Bay & Yard Scene Contract",
+        "drive_id": "1FKzlAdTNhj1iXeasnzU_tqUOJLWrVmRD"
+      },
+      "manifest": {
+        "title": "Bay & Yard Reference Manifest",
+        "drive_id": "1FnXOb1HUV6QPr4sBYb0zfndOzGzsze-E"
+      },
+      "critic_report": {
+        "title": "Assembly Reference Notes",
+        "drive_id": "1zoUUHVPDg7wPUII4NcHY_wT2hZa2lHKS4l2oly69B3A"
+      }
+    }
+  },
+  "graduated_queues": {
+    "queue3a": {
+      "queue_id": "Q3A",
+      "title": "Queue 3A - HMMWV M998, 20 ft ISO & Matting",
+      "iteration": "iter-3",
+      "status": "GRADUATED",
+      "basis": "proxy",
+      "dimensional_claim": false,
+      "folder_id": "1-8xO4e77vy-zZA3Kl37hgdDrZLdHTJaM",
+      "public_refs_count": 11,
+      "entity_id_count": 20,
+      "primary_mesh": "1408v / 924f",
+      "items": [
+        {
+          "entity_id": "MT-M998 / MAJ-07",
+          "label": "HMMWV M998 + 6.2L/6.5L V8 Engine Bay",
+          "rows": 66,
+          "detail": "1,408v / 924f OBJ, peelable hood",
+          "basis": "proxy"
+        },
+        {
+          "entity_id": "LOC-013 / MAJ-03",
+          "label": "20 ft Dry Freight ISO Container",
+          "rows": 1,
+          "detail": "Corrugation ribs, ISO 1161 castings",
+          "basis": "proxy"
+        },
+        {
+          "entity_id": "PLT-AM2 / MAJ-04",
+          "label": "AM-2 Aluminum Aircraft Landing Mat",
+          "rows": 7,
+          "detail": "Staggered interlocking deck array",
+          "basis": "proxy"
+        },
+        {
+          "entity_id": "PLT-F95 / MAJ-05",
+          "label": "F-95 / PSA Flat Top Matting",
+          "rows": 35,
+          "detail": "Cross-section & banded stack proxy",
+          "basis": "proxy"
+        }
+      ],
+      "drive_anchors": {
+        "html": {
+          "title": "queue3a_hmmwv_iso_matting_iter-3.html",
+          "drive_id": "1mHiXFo6GOGeeWQYML6T21IOUgUHGApCd"
+        },
+        "obj": {
+          "title": "hmmwv_m998_iter-3.obj",
+          "drive_id": "1fv-Cr1_XnKTiUILnSQDSJ4D_1LcFa0hA"
+        },
+        "manifest": {
+          "title": "reference_manifest_iter-3.json",
+          "drive_id": "1KJVt4woQOgAEYZVOX16TWUs0OCHxlVVW"
+        },
+        "verification": {
+          "title": "queue3a_verification_iter-3.json",
+          "drive_id": "193xSNGEm01D4GXfGK7b2cu5L4xi1GenV"
+        }
+      }
+    },
+    "queue3b": {
+      "queue_id": "Q3B",
+      "title": "Queue 3B - DCP-F83 & Geoprobe Rig",
+      "iteration": "iter-2",
+      "status": "GRADUATED",
+      "basis": "proxy",
+      "dimensional_claim": false,
+      "folder_id": "1OmQ40Z8Zc71-fPxtmX6Y7slIOymARwru",
+      "dcp_roster_count": 51,
+      "entity_id_count": 17,
+      "items": [
+        {
+          "file": "geoprobe_outer_shell_iter-2.obj",
+          "system": "Geoprobe Compact Tracked Direct-Push Rig (MAJ-02)",
+          "verts": 1659,
+          "faces": 1143,
+          "groups": 10,
+          "basis": "proxy",
+          "dimensional_claim": false
+        },
+        {
+          "file": "dcp_f83_iter-2.obj",
+          "system": "DCP-F83 Dynamic Cone Penetrometer + Pelican 1720 Case (MAJ-01)",
+          "verts": 428,
+          "faces": 292,
+          "groups": 14,
+          "basis": "held_roster_proxy_geometry",
+          "dimensional_claim": false
+        }
+      ],
+      "drive_anchors": {
+        "geoprobe_obj": {
+          "title": "geoprobe_outer_shell_iter-2.obj",
+          "drive_id": "1enE7PLDENSaUCx341ZsMX7Fy1PC4Xjn-"
+        },
+        "dcp_obj": {
+          "title": "dcp_f83_iter-2.obj",
+          "drive_id": "1A_4GwWEBgu2qQInJG6oWkNfFdoFv5X82"
+        },
+        "manifest": {
+          "title": "reference_manifest_iter-2.json",
+          "drive_id": "1HUS6nTnrsVIgXgBdd9NqKbWov2kVVa_h"
+        },
+        "verification": {
+          "title": "verification_report_iter-2.json",
+          "drive_id": "1tS0QsFx-OY1qyZYUbVkX9oYs4U-Pyy7g"
+        }
+      }
+    },
+    "queue3c": {
+      "queue_id": "Q3C",
+      "title": "Queue 3C - Support Equipment, Containers & Vehicles",
+      "iteration": "iter-1",
+      "status": "GRADUATED",
+      "basis": "proxy",
+      "dimensional_claim": false,
+      "folder_id": "1I5K-690JS6l4zEhyaMyQk5G8P0S3nj7T",
+      "obj_count": 10,
+      "ortho_svg_count": 30,
+      "total_proxied_rows": 127,
+      "primary_rows": 113,
+      "secondary_rows": 14,
+      "assets": [
+        {
+          "entity_id": "MAJ-08-MTVR-MK23",
+          "rows": 14,
+          "verts": 780,
+          "faces": 870,
+          "groups": 9,
+          "basis": "proxy",
+          "dimensional_claim": false
+        },
+        {
+          "entity_id": "MAJ-06-VIPIR-L204",
+          "rows": 35,
+          "verts": 320,
+          "faces": 378,
+          "groups": 7,
+          "basis": "proxy",
+          "dimensional_claim": false
+        },
+        {
+          "entity_id": "CNT-01-QUADCON",
+          "rows": 1,
+          "verts": 472,
+          "faces": 438,
+          "groups": 5,
+          "basis": "proxy",
+          "dimensional_claim": false
+        },
+        {
+          "entity_id": "CNT-02-PALLET-BOX",
+          "rows": 6,
+          "verts": 112,
+          "faces": 84,
+          "groups": 4,
+          "basis": "proxy",
+          "dimensional_claim": false
+        },
+        {
+          "entity_id": "CNT-03-TOOLBOX-CRATE",
+          "rows": 40,
+          "verts": 192,
+          "faces": 198,
+          "groups": 6,
+          "basis": "proxy",
+          "dimensional_claim": false
+        },
+        {
+          "entity_id": "SUP-01-GENERATOR",
+          "rows": 6,
+          "verts": 288,
+          "faces": 330,
+          "groups": 5,
+          "basis": "proxy",
+          "dimensional_claim": false
+        },
+        {
+          "entity_id": "SUP-02-FLUID-HAZMAT",
+          "rows": 5,
+          "verts": 320,
+          "faces": 438,
+          "groups": 5,
+          "basis": "proxy",
+          "dimensional_claim": false
+        },
+        {
+          "entity_id": "SUP-03-BOTTLE-JACK",
+          "rows": 3,
+          "verts": 168,
+          "faces": 228,
+          "groups": 4,
+          "basis": "proxy",
+          "dimensional_claim": false
+        },
+        {
+          "entity_id": "SUP-04-ROTARY-HAMMER",
+          "rows": 12,
+          "verts": 124,
+          "faces": 156,
+          "groups": 4,
+          "basis": "proxy",
+          "dimensional_claim": false
+        },
+        {
+          "entity_id": "SUP-05-PULL-TEST-KIT",
+          "rows": 5,
+          "verts": 122,
+          "faces": 144,
+          "groups": 4,
+          "basis": "proxy",
+          "dimensional_claim": false
+        }
+      ],
+      "drive_anchors": {
+        "bundle": {
+          "title": "queue3c_support_containers_iter-1_bundle.zip",
+          "drive_id": "19Alm6Dqn4q44morLG9VeNGeeGeiskegF"
+        },
+        "manifest": {
+          "title": "queue3c_coverage_manifest_iter-1.json",
+          "drive_id": "1MioSOkk_5gBogbB5Zgi7Daq1mb4pZRse"
+        },
+        "report": {
+          "title": "queue3c_iter-1_report.md",
+          "drive_id": "10eZMYi5viLnylaHI8lqwpNW1ghdjz2TSOjOLp-mcr_w"
+        },
+        "contact_sheet": {
+          "title": "queue3c_contact_sheet_iter-1.png",
+          "drive_id": "1wrLjbja1CgYz8MFKEpO9QuvNMBFLxm5F"
+        }
+      }
+    },
+    "queue4": {
+      "queue_id": "Q4",
+      "title": "Queue 4 - Parametric Tool Families (PAR-01..16)",
+      "iteration": "iter-3",
+      "status": "PASS",
+      "basis": "proxy",
+      "dimensional_claim": false,
+      "folder_id": "1tRD9CjZ_kPpK1Y-60DqbNWvhCxR-dFlX",
+      "family_count": 16,
+      "svg_count": 49,
+      "obj_count": 48,
+      "total_rows": 1126,
+      "modeled_template_rows": 858,
+      "banned_fastener_rows": 268,
+      "par12_obj_count": 0,
+      "families": [
+        {
+          "entity_id": "PAR-01",
+          "short_name": "Sockets & Drives",
+          "name": "Sockets, Ratchets, Breaker Bars, Adapters & Extensions",
+          "rows": 380,
+          "variants": 5,
+          "basis": "held",
+          "discrete_mesh_allowed": true
+        },
+        {
+          "entity_id": "PAR-02",
+          "short_name": "Wrenches",
+          "name": "Wrenches (Combo, Open-End, Adjustable, Red Flat Spanner, Hex Key)",
+          "rows": 131,
+          "variants": 5,
+          "basis": "held",
+          "discrete_mesh_allowed": true
+        },
+        {
+          "entity_id": "PAR-03",
+          "short_name": "Torque & Breaker",
+          "name": "Torque Wrenches, Torque Adapters & Breaker Bars",
+          "rows": 2,
+          "variants": 3,
+          "basis": "held",
+          "discrete_mesh_allowed": true
+        },
+        {
+          "entity_id": "PAR-04",
+          "short_name": "Screwdrivers",
+          "name": "Screwdrivers, Nut Drivers & Drift Screwdrivers",
+          "rows": 44,
+          "variants": 4,
+          "basis": "held",
+          "discrete_mesh_allowed": true
+        },
+        {
+          "entity_id": "PAR-05",
+          "short_name": "Pliers & Cutters",
+          "name": "Pliers, Vise-Grips, Wire Cutters & Snips",
+          "rows": 29,
+          "variants": 3,
+          "basis": "held",
+          "discrete_mesh_allowed": true
+        },
+        {
+          "entity_id": "PAR-06",
+          "short_name": "Hammers & Striking",
+          "name": "Hammers, Mallets, Punches, Chisels & Drift Pins",
+          "rows": 48,
+          "variants": 4,
+          "basis": "held",
+          "discrete_mesh_allowed": true
+        },
+        {
+          "entity_id": "PAR-07",
+          "short_name": "Pry Bars",
+          "name": "Pry Bars, Crowbars & Lining Bars",
+          "rows": 5,
+          "variants": 3,
+          "basis": "unverified",
+          "discrete_mesh_allowed": true
+        },
+        {
+          "entity_id": "PAR-08",
+          "short_name": "Clamps & Banding",
+          "name": "Clamps, Vises, Banding Tools, Straps & Tensioners",
+          "rows": 50,
+          "variants": 3,
+          "basis": "unverified",
+          "discrete_mesh_allowed": true
+        },
+        {
+          "entity_id": "PAR-09",
+          "short_name": "Cutting & Abrading",
+          "name": "Cutting & Abrading Tools",
+          "rows": 35,
+          "variants": 3,
+          "basis": "unverified",
+          "discrete_mesh_allowed": true
+        },
+        {
+          "entity_id": "PAR-10",
+          "short_name": "Measuring & Layout",
+          "name": "Measuring & Layout Tools",
+          "rows": 13,
+          "variants": 3,
+          "basis": "held",
+          "discrete_mesh_allowed": true
+        },
+        {
+          "entity_id": "PAR-11",
+          "short_name": "Fluid Service",
+          "name": "Fluid Service Tools",
+          "rows": 9,
+          "variants": 3,
+          "basis": "proxy",
+          "discrete_mesh_allowed": true
+        },
+        {
+          "entity_id": "FASTENERS",
+          "short_name": "Fasteners (BANNED)",
+          "name": "Fasteners & Common Hardware (excluded from 3D)",
+          "rows": 268,
+          "variants": 1,
+          "basis": "held",
+          "discrete_mesh_allowed": false
+        },
+        {
+          "entity_id": "PAR-13",
+          "short_name": "Toolboxes & Pouches",
+          "name": "Toolboxes, Soft Tool Bags & Sealed Hardware Pouches (bay_container_case)",
+          "rows": 71,
+          "variants": 3,
+          "basis": "proxy",
+          "discrete_mesh_allowed": true
+        },
+        {
+          "entity_id": "PAR-14",
+          "short_name": "Aerosols & Chemicals",
+          "name": "Aerosol Lubricant/Cleaner Cans & Bay Chemicals (consumable_chemical)",
+          "rows": 20,
+          "variants": 2,
+          "basis": "proxy",
+          "discrete_mesh_allowed": true
+        },
+        {
+          "entity_id": "PAR-15",
+          "short_name": "Floor Jack & Lifting",
+          "name": "Hydraulic Floor Jack & Bay Lifting Gear (Marines TV 542199 Bay Kit)",
+          "rows": 0,
+          "variants": 2,
+          "basis": "proxy",
+          "discrete_mesh_allowed": true
+        },
+        {
+          "entity_id": "PAR-16",
+          "short_name": "PPE & Safety",
+          "name": "PPE & Safety Accessories (ppe_safety)",
+          "rows": 21,
+          "variants": 2,
+          "basis": "proxy",
+          "discrete_mesh_allowed": true
+        }
+      ],
+      "drive_anchors": {
+        "html": {
+          "title": "queue4_parametric_gallery_iter-3.html",
+          "drive_id": "1jL6rgNSivczuFd50FHtb9FM_IBbwfUtQ"
+        },
+        "assets_zip": {
+          "title": "queue4_parametric_assets_iter-3.zip",
+          "drive_id": "1LpfWdzygQfFSJh5s4Bigc7rCG_ZLJflq"
+        },
+        "manifest": {
+          "title": "queue4_manifest_iter-3.json",
+          "drive_id": "1cKgSPpoTm-UWZ17CPARWOQZdtBt-3eeb"
+        },
+        "verification": {
+          "title": "queue4_verification_iter-3.json",
+          "drive_id": "1GMp0QPOZ80sYOaMBOr8MSdp3HK_GIhwv"
+        }
+      }
+    }
+  }
+}

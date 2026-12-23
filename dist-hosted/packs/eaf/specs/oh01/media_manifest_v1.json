@@ -1,0 +1,460 @@
+{
+  "schema": "tracker-media-manifest-v1",
+  "schema_ref": "tracker://schemas/media-hotspot/v1.json",
+  "title": "MediaHotspotV1 Normalized Manifest",
+  "source_spec": "MEDIA-MANIFEST-RECONCILIATION-2026-12-22.md (1O0NthXQn_xPjN7rTEjtzdq1yTlMiKSJ0)",
+  "baseline_checkpoint": "checkpoint-021",
+  "summary": {
+    "carried_rendition_jpegs": 10,
+    "carried_rendition_bytes": 2376885,
+    "uncarried_originals": 10,
+    "uncarried_original_bytes": 16077772,
+    "live_plate_assets": 16,
+    "citation_only_assets": 1,
+    "existing_media_mappings": 60,
+    "existing_unique_rect_templates": 20,
+    "coverage_gaps": {
+      "eaf_location": 41,
+      "eaf_item": 12,
+      "mt_item": 5,
+      "mt_location": 2,
+      "total": 60
+    },
+    "geometry_policy": "All 20 reused rectangles carry geometry_grade=templated_placeholder until measured against real plates or photo callouts."
+  },
+  "carried_rendition_pairs": [
+    {
+      "rendition_asset_id": "AST-1428FA90CEC3",
+      "rendition_bytes": 215777,
+      "zip_path": "assets/14/1428fa90cec39e9a75ce7a68d782a590ac3ace37cfb83af496fcd30c26cdf638.jpg",
+      "original_asset_id": "AST-3196BEC8F5ED",
+      "original_format": "JPEG",
+      "original_bytes": 517526,
+      "source_origin": "General_Maintenance_Toolkit.docx (word/media/image3.jpeg)",
+      "target_plate_asset_id": "AST-EAF-PLT-TOOLROOM",
+      "target_plate_id": "PLT-TOOLROOM",
+      "caption_present": false,
+      "caption": null,
+      "rendition_state": "carried_photo_evidence"
+    },
+    {
+      "rendition_asset_id": "AST-16CFF0255EFB",
+      "rendition_bytes": 254299,
+      "zip_path": "assets/16/16cff0255efb56d745322edda0b5655585ae6628f91d1d974c2c5e140ff29026.jpg",
+      "original_asset_id": "AST-63ED32719DF0",
+      "original_format": "PNG",
+      "original_bytes": 4316056,
+      "source_origin": "DCP_Inventory_Sheet.docx (word/media/image3.png)",
+      "target_plate_asset_id": "AST-EAF-PLT-DCP",
+      "target_plate_id": "PLT-DCP",
+      "target_kit_id": "KIT-DCP-F83",
+      "caption_present": true,
+      "caption": "DCP kit in its open case from above: rods, scale, wrenches, oil bottle, and booklet in foam pockets",
+      "rendition_state": "carried_photo_evidence"
+    },
+    {
+      "rendition_asset_id": "AST-4EC942921C01",
+      "rendition_bytes": 182107,
+      "zip_path": "assets/4e/4ec942921c0104899a2fac10a62fde0a28224ca00960a2890b27fe3cce325d10.jpg",
+      "original_asset_id": "AST-4BC5C9C4DE40",
+      "original_format": "JPEG",
+      "original_bytes": 361844,
+      "source_origin": "General_Maintenance_Toolkit.docx (word/media/image1.jpeg)",
+      "target_plate_asset_id": "AST-EAF-PLT-TOOLROOM",
+      "target_plate_id": "PLT-TOOLROOM",
+      "caption_present": true,
+      "caption": "Toolkit drawer: screwdrivers, digital multimeter with test leads, safety glasses, and a ratchet in foam cutouts",
+      "rendition_state": "carried_photo_evidence"
+    },
+    {
+      "rendition_asset_id": "AST-500406B9AE8B",
+      "rendition_bytes": 287212,
+      "zip_path": "assets/50/500406b9ae8b4c4f85a7324a3a893ceefdee7edaeea9a5975295b457ffdc89df.jpg",
+      "original_asset_id": "AST-C5BCB3103DB6",
+      "original_format": "PNG",
+      "original_bytes": 3660004,
+      "source_origin": "DCP_Inventory_Sheet.docx (word/media/image1.png)",
+      "target_plate_asset_id": "AST-EAF-PLT-DCP",
+      "target_plate_id": "PLT-DCP",
+      "target_kit_id": "KIT-DCP-F83",
+      "caption_present": true,
+      "caption": "DCP kit in its open case, lengthwise: rods, drive assembly, graduated scale, and hand tools in foam channels",
+      "rendition_state": "carried_photo_evidence"
+    },
+    {
+      "rendition_asset_id": "AST-53986329EEA9",
+      "rendition_bytes": 234695,
+      "zip_path": "assets/53/53986329eea9eb227019664446bcd6a06cbca63384d215e7a882f1b8565b63c9.jpg",
+      "original_asset_id": "AST-FD507920A94D",
+      "original_format": "JPEG",
+      "original_bytes": 500517,
+      "source_origin": "General_Maintenance_Toolkit.docx (word/media/image15.jpeg)",
+      "target_plate_asset_id": "AST-EAF-PLT-TOOLROOM",
+      "target_plate_id": "PLT-TOOLROOM",
+      "caption_present": false,
+      "caption": null,
+      "rendition_state": "carried_photo_evidence"
+    },
+    {
+      "rendition_asset_id": "AST-6E48E2F73390",
+      "rendition_bytes": 264986,
+      "zip_path": "assets/6e/6e48e2f733909e9199c670080709993c79cc36a2d6cad563386fdfb37c71d62a.jpg",
+      "original_asset_id": "AST-454FBBDE8C96",
+      "original_format": "PNG",
+      "original_bytes": 4768239,
+      "source_origin": "General_Maintenance_Toolkit.docx (word/media/image11.png)",
+      "target_plate_asset_id": "AST-EAF-PLT-TOOLROOM",
+      "target_plate_id": "PLT-TOOLROOM",
+      "caption_present": true,
+      "caption": "Toolkit drawer of wrenches: combination and ignition wrenches, S-wrenches, and a hex-key set in foam cutouts",
+      "rendition_state": "carried_photo_evidence"
+    },
+    {
+      "rendition_asset_id": "AST-9FF842BC9261",
+      "rendition_bytes": 258865,
+      "zip_path": "assets/9f/9ff842bc9261889bb1d65c357367e83d89ce2bfceb555623acbdec4babf3d154.jpg",
+      "original_asset_id": "AST-26B638F46DC7",
+      "original_format": "JPEG",
+      "original_bytes": 543627,
+      "source_origin": "General_Maintenance_Toolkit.docx (word/media/image10.jpeg)",
+      "target_plate_asset_id": "AST-EAF-PLT-TOOLROOM",
+      "target_plate_id": "PLT-TOOLROOM",
+      "caption_present": false,
+      "caption": null,
+      "rendition_state": "carried_photo_evidence"
+    },
+    {
+      "rendition_asset_id": "AST-D32840690C5E",
+      "rendition_bytes": 262490,
+      "zip_path": "assets/d3/d32840690c5e17d5816349b5b9bc8b0ad2a8cb1fa130f37569c691415cdea451.jpg",
+      "original_asset_id": "AST-279FB81A488E",
+      "original_format": "JPEG",
+      "original_bytes": 529023,
+      "source_origin": "General_Maintenance_Toolkit.docx (word/media/image7.jpeg)",
+      "target_plate_asset_id": "AST-EAF-PLT-TOOLROOM",
+      "target_plate_id": "PLT-TOOLROOM",
+      "caption_present": false,
+      "caption": null,
+      "rendition_state": "carried_photo_evidence"
+    },
+    {
+      "rendition_asset_id": "AST-F779B3B593D8",
+      "rendition_bytes": 195191,
+      "zip_path": "assets/f7/f779b3b593d8254664481aa1cbe3716e4da96390353de2e0e9b3292e7d58efda.jpg",
+      "original_asset_id": "AST-F2EDCCC3CCE5",
+      "original_format": "JPEG",
+      "original_bytes": 435533,
+      "source_origin": "General_Maintenance_Toolkit.docx (word/media/image5.jpeg)",
+      "target_plate_asset_id": "AST-EAF-PLT-TOOLROOM",
+      "target_plate_id": "PLT-TOOLROOM",
+      "caption_present": false,
+      "caption": null,
+      "rendition_state": "carried_photo_evidence"
+    },
+    {
+      "rendition_asset_id": "AST-F8EB98689296",
+      "rendition_bytes": 221263,
+      "zip_path": "assets/f8/f8eb98689296ad60c40c1edce06daf5df2e5c2b88b00f782c5d6ea22b1487941.jpg",
+      "original_asset_id": "AST-2BEE87A46C09",
+      "original_format": "JPEG",
+      "original_bytes": 445406,
+      "source_origin": "General_Maintenance_Toolkit.docx (word/media/image13.jpeg)",
+      "target_plate_asset_id": "AST-EAF-PLT-TOOLROOM",
+      "target_plate_id": "PLT-TOOLROOM",
+      "caption_present": false,
+      "caption": null,
+      "rendition_state": "carried_photo_evidence"
+    }
+  ],
+  "plate_assets": [
+    {
+      "asset_id": "AST-EAF-PLT-AM2",
+      "population": "eaf",
+      "plate_id": "PLT-AM2",
+      "title": "AM-2 matting",
+      "source_grade": "none",
+      "rendition_grade": "none",
+      "rendition_state": "external_ref_only",
+      "carried_rendition_ids": [],
+      "verification_status": "provisional"
+    },
+    {
+      "asset_id": "AST-EAF-PLT-BAK12",
+      "population": "eaf",
+      "plate_id": "PLT-BAK12",
+      "title": "BAK-12 analogue",
+      "source_grade": "analogue_own",
+      "rendition_grade": "own",
+      "rendition_state": "external_ref_only",
+      "carried_rendition_ids": [],
+      "verification_status": "provisional"
+    },
+    {
+      "asset_id": "AST-EAF-PLT-DCP",
+      "population": "eaf",
+      "plate_id": "PLT-DCP",
+      "title": "DCP-F83 (photos carried)",
+      "source_grade": "photo_possible",
+      "rendition_grade": "own",
+      "rendition_state": "carried_photo_evidence",
+      "carried_rendition_ids": [
+        "AST-16CFF0255EFB",
+        "AST-500406B9AE8B"
+      ],
+      "verification_status": "provisional"
+    },
+    {
+      "asset_id": "AST-EAF-PLT-E28",
+      "population": "eaf",
+      "plate_id": "PLT-E28",
+      "title": "E-28 analogue",
+      "source_grade": "analogue_own",
+      "rendition_grade": "own",
+      "rendition_state": "external_ref_only",
+      "carried_rendition_ids": [],
+      "verification_status": "provisional"
+    },
+    {
+      "asset_id": "AST-EAF-PLT-F95",
+      "population": "eaf",
+      "plate_id": "PLT-F95",
+      "title": "F-95 / PSA Flat Top",
+      "source_grade": "none",
+      "rendition_grade": "none",
+      "rendition_state": "no_source_held",
+      "carried_rendition_ids": [],
+      "verification_status": "provisional"
+    },
+    {
+      "asset_id": "AST-EAF-PLT-GEOPROBE",
+      "population": "eaf",
+      "plate_id": "PLT-GEOPROBE",
+      "title": "Geoprobe",
+      "source_grade": "analogue_proxy",
+      "rendition_grade": "none",
+      "rendition_state": "commercial_lit_only",
+      "provisional_proxy": true,
+      "carried_rendition_ids": [],
+      "verification_status": "provisional"
+    },
+    {
+      "asset_id": "AST-EAF-PLT-LIGHTING",
+      "population": "eaf",
+      "plate_id": "PLT-LIGHTING",
+      "title": "Expeditionary lighting",
+      "source_grade": "own_partial",
+      "rendition_grade": "own",
+      "rendition_state": "external_ref_only",
+      "carried_rendition_ids": [],
+      "verification_status": "provisional"
+    },
+    {
+      "asset_id": "AST-EAF-PLT-M31-PROXY",
+      "population": "eaf",
+      "plate_id": "PLT-M31-PROXY",
+      "title": "M31 MCEAGS",
+      "source_grade": "analogue_proxy",
+      "rendition_grade": "none",
+      "rendition_state": "no_public_trace",
+      "provisional_proxy": true,
+      "carried_rendition_ids": [],
+      "verification_status": "provisional"
+    },
+    {
+      "asset_id": "AST-EAF-PLT-TOOLROOM",
+      "population": "eaf",
+      "plate_id": "PLT-TOOLROOM",
+      "title": "GM Toolkit / Toolbox / tool-room stock (photos carried)",
+      "source_grade": "photo_possible",
+      "rendition_grade": "own",
+      "rendition_state": "carried_photo_evidence",
+      "carried_rendition_ids": [
+        "AST-1428FA90CEC3",
+        "AST-4EC942921C01",
+        "AST-53986329EEA9",
+        "AST-6E48E2F73390",
+        "AST-9FF842BC9261",
+        "AST-D32840690C5E",
+        "AST-F779B3B593D8",
+        "AST-F8EB98689296"
+      ],
+      "verification_status": "provisional"
+    },
+    {
+      "asset_id": "AST-EAF-PLT-VIPIR",
+      "population": "eaf",
+      "plate_id": "PLT-VIPIR",
+      "title": "VIPIR-L204",
+      "source_grade": "none",
+      "rendition_grade": "none",
+      "rendition_state": "se_package_docs_only",
+      "carried_rendition_ids": [],
+      "verification_status": "provisional"
+    },
+    {
+      "asset_id": "AST-MT-PLT-MT-APPB",
+      "population": "motor-t",
+      "plate_id": "PLT-MT-APPB",
+      "title": "HMMWV M998 series TM 9-2320-280-10 Appendix B",
+      "source_grade": "own",
+      "rendition_grade": "unofficial",
+      "rendition_state": "external_ref_only",
+      "carried_rendition_ids": [],
+      "verification_status": "provisional"
+    },
+    {
+      "asset_id": "AST-MT-PLT-MT-F144",
+      "population": "motor-t",
+      "plate_id": "PLT-MT-F144",
+      "title": "HMMWV M998 series Fig. 144 (swapped description cured)",
+      "source_grade": "own",
+      "rendition_grade": "own",
+      "rendition_state": "external_ref_only",
+      "carried_rendition_ids": [],
+      "schema_fix_note": "Swapped misplaced description string out of rendition_grade enum per MEDIA-MANIFEST-RECONCILIATION-2026-12-22.md",
+      "verification_status": "provisional"
+    },
+    {
+      "asset_id": "AST-MT-PLT-MT-F169",
+      "population": "motor-t",
+      "plate_id": "PLT-MT-F169",
+      "title": "HMMWV M998 series TM 9-2320-280-24P Fig. 169",
+      "source_grade": "own",
+      "rendition_grade": "own",
+      "rendition_state": "external_ref_only",
+      "carried_rendition_ids": [],
+      "verification_status": "provisional"
+    },
+    {
+      "asset_id": "AST-MT-PLT-MT-F20",
+      "population": "motor-t",
+      "plate_id": "PLT-MT-F20",
+      "title": "HMMWV M998 series TM 9-2320-280-24P Fig. 20",
+      "source_grade": "own",
+      "rendition_grade": "unofficial",
+      "rendition_state": "external_ref_only",
+      "carried_rendition_ids": [],
+      "verification_status": "provisional"
+    },
+    {
+      "asset_id": "AST-MT-PLT-MT-F333",
+      "population": "motor-t",
+      "plate_id": "PLT-MT-F333",
+      "title": "HMMWV M998 series TM 9-2320-280-24P Fig. 333",
+      "source_grade": "own",
+      "rendition_grade": "own",
+      "rendition_state": "external_ref_only",
+      "carried_rendition_ids": [],
+      "verification_status": "provisional"
+    },
+    {
+      "asset_id": "AST-MT-PLT-MT-MTVR",
+      "population": "motor-t",
+      "plate_id": "PLT-MT-MTVR",
+      "title": "MTVR MK23/MK25 (TM 10629A series gated)",
+      "source_grade": "none",
+      "rendition_grade": "none",
+      "rendition_state": "negative_verdict_gated",
+      "carried_rendition_ids": [],
+      "verification_status": "provisional"
+    }
+  ],
+  "citation_assets": [
+    {
+      "asset_id": "AST-CIT-MT11240",
+      "population": "motor-t",
+      "title": "TM 11240-OD",
+      "asset_kind": "document_citation",
+      "carry_mode": "parsed_only",
+      "bytes": 0,
+      "linked_entity_ids": [
+        "MT-00002"
+      ],
+      "verification_status": "provisional"
+    }
+  ],
+  "hotspot_schema_required_fields": [
+    "hotspot_id",
+    "asset_id",
+    "bbox",
+    "target_entity_id",
+    "target_type",
+    "zoom_view",
+    "nav_route",
+    "geometry_grade",
+    "relation"
+  ],
+  "seed_hotspots": [
+    {
+      "hotspot_id": "HS-DCP-001",
+      "asset_id": "AST-16CFF0255EFB",
+      "bbox": {
+        "x": 0.04,
+        "y": 0.06,
+        "w": 0.92,
+        "h": 0.88
+      },
+      "target_entity_id": "KIT-DCP-F83",
+      "target_type": "kit",
+      "callout_class": "assembly_navigation",
+      "callout_label": "DCP Kit Overview",
+      "zoom_view": {
+        "fit": "bbox",
+        "padding_ratio": 0.08,
+        "min_scale": 1.0,
+        "max_scale": 6.0,
+        "focus_center": {
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      },
+      "nav_route": {
+        "route": "#/locate/kit/KIT-DCP-F83",
+        "params": {
+          "plate": "PLT-DCP",
+          "asset": "AST-16CFF0255EFB"
+        },
+        "coupling_mode": "open_subplate"
+      },
+      "geometry_grade": "observed_photo_region",
+      "relation": "depicts",
+      "source_ref": "DCP_Inventory_Sheet.docx word/media/image3.png",
+      "verification_status": "provisional"
+    },
+    {
+      "hotspot_id": "HS-TRM-001",
+      "asset_id": "AST-4EC942921C01",
+      "bbox": {
+        "x": 0.04,
+        "y": 0.06,
+        "w": 0.92,
+        "h": 0.88
+      },
+      "target_entity_id": "PLT-TOOLROOM",
+      "target_type": "plate",
+      "callout_class": "leaf_selection",
+      "callout_label": "Drawer Overview",
+      "zoom_view": {
+        "fit": "bbox",
+        "padding_ratio": 0.08,
+        "min_scale": 1.0,
+        "max_scale": 6.0,
+        "focus_center": {
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      },
+      "nav_route": {
+        "route": "#/locate/plate/PLT-TOOLROOM",
+        "params": {
+          "asset": "AST-4EC942921C01"
+        },
+        "coupling_mode": "highlight_and_scroll"
+      },
+      "geometry_grade": "observed_photo_region",
+      "relation": "evidences",
+      "source_ref": "General_Maintenance_Toolkit.docx word/media/image1.jpeg",
+      "verification_status": "provisional"
+    }
+  ]
+}

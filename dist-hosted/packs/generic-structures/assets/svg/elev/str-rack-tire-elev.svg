@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460.0 384.0" width="460" height="384" role="img" aria-label="STR-RACK-TIRE Front Elevation">
+  <title>STR-RACK-TIRE Front Elevation</title>
+  <desc>Parametric front elevation for Heavy Vehicle Tire Rack (2.44m W x 2.13m H) with overhead clearance.</desc>
+  <rect x="0" y="0" width="460.0" height="384.0" fill="#F8FAFC" data-token="bg"/>
+  <rect x="12" y="12" width="436.0" height="46" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1" data-token="surface" data-stroke-token="line"/>
+  <text x="24" y="33" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">STR-RACK-TIRE FRONT ELEVATION</text>
+  <text x="24" y="49" font-family="Arial, sans-serif" font-size="10.5" fill="#334155">Heavy Vehicle Tire Rack (2.44 m W x 2.13 m H, group: Racking &amp; Storage)</text>
+  <text x="436.0" y="33" text-anchor="end" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">FIN-GREY-MATTE</text>
+  <text x="436.0" y="49" text-anchor="end" font-family="Arial, sans-serif" font-size="9.5" fill="#64748B">overhead: 0.50 m</text>
+  <g id="layer-clearance">
+    <rect x="123.3" y="80.0" width="213.4" height="43.7" fill="#E2E8F0" fill-opacity="0.38" stroke="#64748B" stroke-width="1.2" stroke-dasharray="6,4" data-stroke-token="muted"/>
+    <text x="230.0" y="104.9" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" fill="#475569">OH +0.50 m</text>
+    <line x1="28" y1="310.0" x2="432.0" y2="310.0" stroke="#0F172A" stroke-width="2"/>
+  </g>
+  <g id="layer-hero">
+    <rect x="123.3" y="123.7" width="8.5" height="186.3" fill="#4B5563" stroke="#1F2937" stroke-width="1.2" data-token="secondary" data-stroke-token="stroke"/>
+    <rect x="328.2" y="123.7" width="8.5" height="186.3" fill="#4B5563" stroke="#1F2937" stroke-width="1.2" data-token="secondary" data-stroke-token="stroke"/>
+    <rect x="131.8" y="238.4" width="196.3" height="7.5" fill="#6B7280" stroke="#1F2937" stroke-width="1.2" data-token="primary" data-stroke-token="stroke"/>
+    <rect x="131.8" y="166.7" width="196.3" height="7.5" fill="#6B7280" stroke="#1F2937" stroke-width="1.2" data-token="primary" data-stroke-token="stroke"/>
+  </g>
+  <g id="layer-dims">
+    <line x1="109.3" y1="123.7" x2="109.3" y2="310.0" stroke="#0F172A" stroke-width="1"/>
+    <text x="105.3" y="219.9" text-anchor="end" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#0F172A">H=2.13m</text>
+    <line x1="123.3" y1="324.0" x2="336.7" y2="324.0" stroke="#0F172A" stroke-width="1"/>
+    <text x="230.0" y="337.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#0F172A">W = 2.44 m</text>
+    <text x="230.0" y="370.0" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#475569">Ground datum y = 0.00 m (single reusable parametric family)</text>
+  </g>
+</svg>

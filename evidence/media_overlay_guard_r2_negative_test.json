@@ -1,0 +1,65 @@
+{
+  "check": "media-overlay-regression-guard-v2",
+  "target": "r2-negative-test",
+  "pass": false,
+  "viewports": {
+    "desktop_1440x900": {
+      "label_count": 4,
+      "badge_count": 8,
+      "min_font_px": 11.5,
+      "max_border_px": 1,
+      "pill_overlap_count": 0,
+      "pill_overlaps": [],
+      "badge_overlap_count": 0,
+      "badge_overlaps": [],
+      "overlap_count": 0,
+      "wireframe": {
+        "w": 780,
+        "top": 344,
+        "bottom": 704
+      },
+      "pass": true
+    },
+    "tablet_768x1024": {
+      "label_count": 4,
+      "badge_count": 8,
+      "min_font_px": 11.5,
+      "max_border_px": 1,
+      "pill_overlap_count": 0,
+      "pill_overlaps": [],
+      "badge_overlap_count": 0,
+      "badge_overlaps": [],
+      "overlap_count": 0,
+      "wireframe": {
+        "w": 524,
+        "top": 498,
+        "bottom": 793
+      },
+      "pass": true
+    },
+    "mobile_390x844": {
+      "label_count": 4,
+      "badge_count": 8,
+      "min_font_px": 11.5,
+      "max_border_px": 1,
+      "pill_overlap_count": 0,
+      "pill_overlaps": [],
+      "badge_overlap_count": 1,
+      "badge_overlaps": [
+        {
+          "a": "badge-1",
+          "b": "badge-2",
+          "ow": 5.8,
+          "oh": 4.3
+        }
+      ],
+      "overlap_count": 1,
+      "wireframe": {
+        "w": 308,
+        "top": 707,
+        "bottom": 881
+      },
+      "pass": false
+    }
+  }
+}

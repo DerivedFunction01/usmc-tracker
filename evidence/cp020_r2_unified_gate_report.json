@@ -1,0 +1,95 @@
+{
+  "schema": "eaf-unified-gate-report-v1",
+  "generated_at": "2026-12-22T10:27:21Z",
+  "label": "cp020-r2-candidate",
+  "target": ".",
+  "verdict": "PASS",
+  "summary": {
+    "gates_total": 7,
+    "gates_passed": 7,
+    "gates_failed": 0,
+    "failed_gates": [],
+    "wall_clock_s": 22.273,
+    "sum_duration_s": 39.072,
+    "parallel_speedup": 1.75
+  },
+  "gates": [
+    {
+      "gate": "cb0_constraints",
+      "kind": "static",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 2.109,
+      "report_path": "evidence/cb0-report.json",
+      "summary": "19/19 checks PASS, errors=0",
+      "stdout_tail": "[PASS] verify_tarball_r2 | errors=0 notices=24\n",
+      "stderr_tail": ""
+    },
+    {
+      "gate": "cp016_static",
+      "kind": "static",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 1.648,
+      "report_path": "evidence/cp016-static-report.json",
+      "summary": "8/8 checks PASS, errors=0",
+      "stdout_tail": "[PASS] cp020-r2-candidate | checks=8/8 PASS | errors=0\n  - cross_pack_leakage: PASS (errors=0)\n  - schema_sql_contract: PASS (errors=0)\n  - ui_copy_raw_enum: PASS (errors=0)\n  - harness_exit_integrity: PASS (errors=0)\n  - backend_db_security: PASS (errors=0)\n  - security_postmessage: PASS (errors=0)\n  - offline_artifact_no_drive_urls: PASS (errors=0)\n  - manifest_version_matches_release: PASS (errors=0)\n",
+      "stderr_tail": ""
+    },
+    {
+      "gate": "anti_slop_static",
+      "kind": "static",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 2.279,
+      "report_path": "evidence/anti-slop-static-report.json",
+      "summary": "PASS, findings=9",
+      "stdout_tail": "=== Anti-Slop Static Scan: PASS (10/10 gates passed) ===\n  [PASS] hardcoded_hex_outside_tokens: actual=0 (ceiling=0)\n  [PASS] hardcoded_rgb_outside_tokens: actual=0 (ceiling=0)\n  [PASS] important_overrides_outside_tokens: actual=0 (ceiling=0)\n  [PASS] inline_style_attr_repo_total: actual=9 (ceiling=10)\n  [PASS] raw_ul_in_operational_views: actual=0 (ceiling=0)\n  [PASS] bi_nav_btn_action_reuse: actual=0 (ceiling=0)\n  [PASS] semantic_clean_badge_truth: actual=0 (ceiling=0)\n  [PASS] raw_enum_literals_tsx: actual=0 (ceiling=0)\n  [PASS] raw_snake_literals_tsx: actual=0 (ceiling=0)\n  [PASS] internal_jargon_in_ui: actual=0 (ceiling=0)\n\nTop inline style={{}} files:\n  - src/ui/media/MediaViewer.tsx: 4 hits\n\nSaved JSON report -> evidence/anti-slop-static-report.json\n",
+      "stderr_tail": ""
+    },
+    {
+      "gate": "file_line_cap",
+      "kind": "static",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 0.308,
+      "report_path": "evidence/line-cap-report.json",
+      "summary": "PASS, cap=800, violations=0",
+      "stdout_tail": "[PASS] line-cap scan (cp020-r2-candidate) | cap=800 (from scripts/scanner/common.py) | scanned=274 violations=0 creep=5 excluded_fixtures=6\n",
+      "stderr_tail": ""
+    },
+    {
+      "gate": "sds_scanners",
+      "kind": "static",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 4.946,
+      "report_path": "evidence/sds-scanners-report.json",
+      "summary": "PASS, 30/30 PASS, errors=0, notices=7",
+      "stdout_tail": "[PASS] sds_scanners (cp020-r2-candidate) | 30/30 PASS | errors=0 notices=7\n",
+      "stderr_tail": ""
+    },
+    {
+      "gate": "playwright_loaded_gate",
+      "kind": "playwright",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 22.265,
+      "report_path": "evidence/playwright/playwright-loaded-gate-report.json",
+      "summary": "PASS, legs=31/31 (fail=0), page_err=0, console_err=0",
+      "stdout_tail": "[PASS] legs=31/31 PASS | page_errors=0 console_errors=0\n",
+      "stderr_tail": ""
+    },
+    {
+      "gate": "anti_slop_dom",
+      "kind": "playwright",
+      "status": "PASS",
+      "exit_code": 0,
+      "duration_s": 5.517,
+      "report_path": "evidence/anti-slop-dom-report.json",
+      "summary": "PASS, desktop_1440x900=15/15, mobile_390x844=15/15",
+      "stdout_tail": "=== [desktop_1440x900] PASS (15/15) ===\n=== [mobile_390x844] PASS (15/15) ===\nSaved JSON -> evidence/anti-slop-dom-report.json\n",
+      "stderr_tail": ""
+    }
+  ]
+}

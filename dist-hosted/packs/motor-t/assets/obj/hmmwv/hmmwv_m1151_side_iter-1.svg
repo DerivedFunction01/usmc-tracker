@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140">
+  <title>AM General M1151A1 B1 Side Ortho</title>
+  <rect x="22" y="42" width="196" height="56" rx="4" fill="#4f5e42" stroke="#1f2920" stroke-width="2"/>
+  <rect x="122" y="26" width="64" height="32" rx="3" fill="#3a4533" stroke="#1f2920" stroke-width="1.5"/>
+  <circle cx="66" cy="98" r="18" fill="#22252a" stroke="#111" stroke-width="2"/>
+  <circle cx="176" cy="98" r="18" fill="#22252a" stroke="#111" stroke-width="2"/>
+  <text x="120" y="132" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">AM General M1151A1 B1 SIDE (H=1.99m)</text>
+</svg>

@@ -1,0 +1,212 @@
+{
+  "family_id": "STR-BIN-RACK",
+  "group": "Racking & Storage",
+  "label": "Small-Parts Bin Rack / Louver Panel",
+  "status": "new_missing",
+  "containment_class": "slot",
+  "dimensions_m": {
+    "w": 0.91,
+    "d": 0.3,
+    "h": 1.83
+  },
+  "clearance_m": {
+    "front": 0.91,
+    "rear": 0.05,
+    "left": 0.05,
+    "right": 0.05,
+    "overhead": 0.15
+  },
+  "parameters": {
+    "W": {
+      "unit": "in",
+      "enum": [
+        36,
+        48
+      ],
+      "default": 36
+    },
+    "D": {
+      "unit": "in",
+      "enum": [
+        12,
+        18
+      ],
+      "default": 12
+    },
+    "H": {
+      "unit": "in",
+      "enum": [
+        60,
+        72,
+        84
+      ],
+      "default": 72
+    },
+    "tiers": {
+      "unit": "count",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    "bays": {
+      "unit": "count",
+      "min": 3,
+      "max": 8,
+      "step": 1,
+      "default": 8
+    },
+    "load_rating_lb": {
+      "unit": "lb",
+      "min": 400,
+      "max": 2000,
+      "step": 100,
+      "default": 1000
+    }
+  },
+  "sizing_variants": [
+    {
+      "variant_id": "VAR-BIN-361260-48B",
+      "label": "36x12x60 in, 48-bin louver panel",
+      "dims_in": {
+        "w": 36,
+        "d": 12,
+        "h": 60
+      },
+      "dims_m": {
+        "w": 0.91,
+        "d": 0.3,
+        "h": 1.52
+      },
+      "clearance_m": {
+        "front": 0.91,
+        "rear": 0.05,
+        "left": 0.05,
+        "right": 0.05,
+        "overhead": 0.15
+      },
+      "load_rating_lb": 400,
+      "config": {
+        "bins": 48
+      }
+    },
+    {
+      "variant_id": "VAR-BIN-361272-64B",
+      "label": "36x12x72 in, 64-bin freestanding rack",
+      "dims_in": {
+        "w": 36,
+        "d": 12,
+        "h": 72
+      },
+      "dims_m": {
+        "w": 0.91,
+        "d": 0.3,
+        "h": 1.83
+      },
+      "clearance_m": {
+        "front": 0.91,
+        "rear": 0.05,
+        "left": 0.05,
+        "right": 0.05,
+        "overhead": 0.15
+      },
+      "load_rating_lb": 1000,
+      "config": {
+        "bins": 64
+      }
+    },
+    {
+      "variant_id": "VAR-BIN-481284-96B",
+      "label": "48x12x84 in, 96-bin high-density matrix",
+      "dims_in": {
+        "w": 48,
+        "d": 12,
+        "h": 84
+      },
+      "dims_m": {
+        "w": 1.22,
+        "d": 0.3,
+        "h": 2.13
+      },
+      "clearance_m": {
+        "front": 1.07,
+        "rear": 0.05,
+        "left": 0.05,
+        "right": 0.05,
+        "overhead": 0.15
+      },
+      "load_rating_lb": 2000,
+      "config": {
+        "bins": 96
+      }
+    }
+  ],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-SHOP-BLUE",
+      "label": "Industrial Blue",
+      "category": "functional_safety",
+      "material": "matte_powder_coat",
+      "standard_ref": "Shop air/utility and picking",
+      "color_tokens": {
+        "primary": "#1D4ED8",
+        "secondary": "#1E3A8A",
+        "accent": "#93C5FD",
+        "dusk_primary": "#4B7EF2",
+        "stroke": "#0F172A"
+      }
+    },
+    {
+      "finish_id": "FIN-GREY-MATTE",
+      "label": "Industrial Grey Matte Powder Coat",
+      "category": "functional_safety",
+      "material": "matte_powder_coat",
+      "standard_ref": "General storage default",
+      "color_tokens": {
+        "primary": "#6B7280",
+        "secondary": "#4B5563",
+        "accent": "#9CA3AF",
+        "dusk_primary": "#8B95A5",
+        "stroke": "#1F2937"
+      }
+    }
+  ],
+  "personas": [
+    "P1",
+    "P2",
+    "P3",
+    "P7"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "wall_back",
+  "overlay_default": "shortfall",
+  "geometry_ref": {
+    "obj_path": "obj/str-bin-rack.obj",
+    "obj_sha256": "b1454fabdfe7b81e7011742b4830aae77bad2324fe062953ba654d8f690c170d",
+    "reusable_single_mesh": true,
+    "mesh_verification": {
+      "vertices": 232,
+      "faces": 348,
+      "edges": 522,
+      "degenerate_faces": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_winding_edges": 0,
+      "bbox_m": {
+        "w": 0.91,
+        "d": 0.3,
+        "h": 1.83,
+        "y_min": 0.0,
+        "y_max": 1.83
+      },
+      "bbox_delta_m": {
+        "dw": 0.0,
+        "dd": 0.0,
+        "dh": 0.0
+      }
+    }
+  },
+  "svg_refs": {
+    "top_down": "svg/str-bin-rack-top.svg",
+    "front_elevation": "svg/str-bin-rack-elev.svg"
+  }
+}

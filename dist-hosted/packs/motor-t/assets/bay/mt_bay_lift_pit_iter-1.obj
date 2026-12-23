@@ -1,0 +1,17 @@
+# Stertil-Koni ST 1075 Lift & Pit (proxy, fastener-free)
+# LOD 0-1 proxy silhouette (fastener-free, dimensional_claim: false)
+o mt_bay_lift_pit_iter-1
+v -2.762 -5.185 0.525
+v 2.762 -5.185 0.525
+v 2.762 5.185 0.525
+v -2.762 5.185 0.525
+v -2.762 -5.185 3.675
+v 2.762 -5.185 3.675
+v 2.762 5.185 3.675
+v -2.762 5.185 3.675
+f 1 2 3 4
+f 5 8 7 6
+f 1 5 6 2
+f 3 7 8 4
+f 2 6 7 3
+f 1 4 8 5

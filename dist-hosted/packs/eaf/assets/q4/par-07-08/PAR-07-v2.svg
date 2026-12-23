@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160" role="img" aria-label="Gooseneck Wrecking Bar 600mm" data-entity-id="PAR-07" data-variant-id="PAR-07-v2" data-basis="unverified">
+  <defs>
+    <linearGradient id="metal-PAR-07-v2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e5eaf0"/>
+      <stop offset="48%" stop-color="#a8b4c2"/>
+      <stop offset="100%" stop-color="#5d6a79"/>
+    </linearGradient>
+    <linearGradient id="impact-PAR-07-v2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#565e68"/>
+      <stop offset="50%" stop-color="#2d343d"/>
+      <stop offset="100%" stop-color="#191e24"/>
+    </linearGradient>
+    <linearGradient id="grip-PAR-07-v2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d45547"/>
+      <stop offset="60%" stop-color="#a63125"/>
+      <stop offset="100%" stop-color="#6e1e16"/>
+    </linearGradient>
+    <linearGradient id="wood-PAR-07-v2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d7b180"/>
+      <stop offset="55%" stop-color="#a87b4a"/>
+      <stop offset="100%" stop-color="#754f28"/>
+    </linearGradient>
+  </defs>
+  <g id="layer-bg">
+    <rect class="svg-bg" x="0" y="0" width="320" height="160" rx="6" fill="#f4f6f8"/>
+    <path class="svg-grid" d="M 16 122 L 304 122" stroke="#cbd4de" stroke-width="1" stroke-dasharray="4 4"/>
+    <path class="svg-grid" d="M 16 80 L 304 80" stroke="#e1e6ec" stroke-width="0.75"/>
+  </g>
+  <g id="layer-hero">
+    <path d="M 278 88 L 96 88 Q 56 88 54 62 Q 52 44 74 44 L 84 44 L 84 54 L 74 54 Q 64 54 66 64 Q 68 76 96 76 L 278 76 Z" fill="url(#impact-PAR-07-v2)" stroke="#1c2530" stroke-width="1.6"/><rect x="262" y="75" width="22" height="10" rx="1" fill="#707e8e" stroke="#1c2530" stroke-width="1.2"/>
+    
+  </g>
+  <g id="layer-callout" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#1e2a38">
+    <text class="svg-label" x="14" y="18" font-weight="700">PAR-07, PAR-07-v2</text>
+    <text class="svg-muted" x="306" y="18" text-anchor="end" fill="#46586b">UNVERIFIED</text>
+    <path class="svg-dim-line" d="M 32 134 L 288 134" stroke="#46586b" stroke-width="1"/>
+    <path class="svg-dim-line" d="M 32 129 L 32 139 M 288 129 L 288 139" stroke="#46586b" stroke-width="1"/>
+    <rect class="svg-mask" x="93.5" y="126" width="133.0" height="15" rx="3" fill="#f4f6f8" data-mask-width="133.0"/>
+    <text class="svg-label" x="160" y="137" text-anchor="middle" font-weight="600">600mm L, 22mm bar</text>
+    <text class="svg-muted" x="160" y="152" text-anchor="middle" font-size="8.5" fill="#46586b">Gooseneck Wrecking Bar 600mm</text>
+  </g>
+</svg>

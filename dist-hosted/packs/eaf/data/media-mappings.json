@@ -1,0 +1,1938 @@
+{
+  "schema": "eaf-media-mappings-v1",
+  "d2_safe": true,
+  "sqlite_mutated": false,
+  "blobs_embedded": false,
+  "coordinate_system": "normalized_0_1",
+  "relations_allowed": [
+    "depicts",
+    "documents",
+    "evidences"
+  ],
+  "populations": {
+    "eaf": {
+      "items": 1727,
+      "locations": 49,
+      "plates": 10
+    },
+    "mt": {
+      "items": 80,
+      "locations": 10,
+      "plates": 6
+    }
+  },
+  "assets": [
+    {
+      "asset_id": "AST-EAF-PLT-AM2",
+      "population": "eaf",
+      "title": "No public plate source. The Lakehurst Technical Data Package is verdict B/C",
+      "asset_kind": "plate_raster",
+      "source_grade": "none",
+      "rendition_grade": "none",
+      "rendition_state": "complete",
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "sha256": "50adf7c59d4ff51e21bf763683e2faa478ed5ddc518bd800a912a94f5a3b89e0",
+      "source_pack": "records-pack-eaf",
+      "plate_id": "PLT-AM2",
+      "system": "AM-2 matting",
+      "end_item_ref": null,
+      "verification_status": "provisional",
+      "notes": "External image reference (not embedded)."
+    },
+    {
+      "asset_id": "AST-EAF-PLT-BAK12",
+      "population": "eaf",
+      "title": "TO 35E8-2-5-4 IPB and TO 35E8-2-5-3 overhaul + IPB, public PDFs, verdict A",
+      "asset_kind": "plate_raster",
+      "source_grade": "analogue_own",
+      "rendition_grade": "own",
+      "rendition_state": "complete",
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "sha256": "bcbfe982f5f4a1b48f9185e47c2aed077673b0a3c56428df44a0fb73f57beb7e",
+      "source_pack": "records-pack-eaf",
+      "plate_id": "PLT-BAK12",
+      "system": "BAK-12 (analogue)",
+      "end_item_ref": null,
+      "verification_status": "provisional",
+      "notes": "Analogue system; fenced, never read as unit holdings"
+    },
+    {
+      "asset_id": "AST-EAF-PLT-DCP",
+      "population": "eaf",
+      "title": "No IPB. SE package documents describe the kit; the batch-2 DCP source file is photo-embedded and was read as text only",
+      "asset_kind": "plate_raster",
+      "source_grade": "photo_possible",
+      "rendition_grade": "own",
+      "rendition_state": "complete",
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "sha256": "1d0c26ff0292f6312123cc70557aa14b84904ab673e74eb12c874db96650da6b",
+      "source_pack": "records-pack-eaf",
+      "plate_id": "PLT-DCP",
+      "system": "DCP-F83",
+      "end_item_ref": null,
+      "verification_status": "provisional",
+      "notes": "External image reference (not embedded)."
+    },
+    {
+      "asset_id": "AST-EAF-PLT-E28",
+      "population": "eaf",
+      "title": "NAVAIR 51-5-31, public via the NAVAIR safety page, verdict A",
+      "asset_kind": "plate_raster",
+      "source_grade": "analogue_own",
+      "rendition_grade": "own",
+      "rendition_state": "complete",
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "sha256": "082d8008b251454291a666c33207940193fbfeeb6da27622b831d2ce25392aa6",
+      "source_pack": "records-pack-eaf",
+      "plate_id": "PLT-E28",
+      "system": "E-28 (analogue)",
+      "end_item_ref": null,
+      "verification_status": "provisional",
+      "notes": "Analogue system; fenced, never read as unit holdings"
+    },
+    {
+      "asset_id": "AST-EAF-PLT-F95",
+      "population": "eaf",
+      "title": "No plate source of any grade this side",
+      "asset_kind": "plate_raster",
+      "source_grade": "none",
+      "rendition_grade": "none",
+      "rendition_state": "complete",
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "sha256": "5512af463d1dc711319ac22df40e8b59323c3d185f79918fb2d568846bd5b131",
+      "source_pack": "records-pack-eaf",
+      "plate_id": "PLT-F95",
+      "system": "F-95 / PSA Flat Top",
+      "end_item_ref": null,
+      "verification_status": "provisional",
+      "notes": "External image reference (not embedded)."
+    },
+    {
+      "asset_id": "AST-EAF-PLT-GEOPROBE",
+      "population": "eaf",
+      "title": "Commercial product literature only, family level",
+      "asset_kind": "plate_raster",
+      "source_grade": "analogue_proxy",
+      "rendition_grade": "own",
+      "rendition_state": "complete",
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "sha256": "a6a247f1c1581f597e567d6ec12f414e545b462ebf5d642e5029575e8c4de9d9",
+      "source_pack": "records-pack-eaf",
+      "plate_id": "PLT-GEOPROBE",
+      "system": "Geoprobe",
+      "end_item_ref": null,
+      "verification_status": "provisional",
+      "notes": "External image reference (not embedded)."
+    },
+    {
+      "asset_id": "AST-EAF-PLT-LIGHTING",
+      "population": "eaf",
+      "title": "NAVAIR 51-50AAA-2 public (Tier A) for the lighting family; suffixed unit documents Tier C/D",
+      "asset_kind": "plate_raster",
+      "source_grade": "own_partial",
+      "rendition_grade": "own",
+      "rendition_state": "complete",
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "sha256": "3ee9604b47db5f4a5e2d31319681b6b30d21ff123603a64bddeb92bfa0fdf1e8",
+      "source_pack": "records-pack-eaf",
+      "plate_id": "PLT-LIGHTING",
+      "system": "Expeditionary lighting",
+      "end_item_ref": null,
+      "verification_status": "provisional",
+      "notes": "External image reference (not embedded)."
+    },
+    {
+      "asset_id": "AST-EAF-PLT-M31-PROXY",
+      "population": "eaf",
+      "title": "BAK-12 IPB (TO 35E8-2-5-4 / 35E8-2-5-3) and E-28 manual (NAVAIR 51-5-31) stand in as proxy plate sources for arresting gear; the M31's own IPBs (51-5FAA-1/-2/-3) are Tier D, no public trace",
+      "asset_kind": "plate_raster",
+      "source_grade": "analogue_proxy",
+      "rendition_grade": "own",
+      "rendition_state": "complete",
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "sha256": "39c74ffe620ad652efcd487744e2f9328f5ffd03680cacd430a4983f61a2a4e8",
+      "source_pack": "records-pack-eaf",
+      "plate_id": "PLT-M31-PROXY",
+      "system": "M31 MCEAGS",
+      "end_item_ref": null,
+      "verification_status": "provisional",
+      "notes": "No item row claims a callout: no held source states one"
+    },
+    {
+      "asset_id": "AST-EAF-PLT-TOOLROOM",
+      "population": "eaf",
+      "title": "No plates. The Toolkit source file is photo-embedded and was read as text only",
+      "asset_kind": "plate_raster",
+      "source_grade": "photo_possible",
+      "rendition_grade": "own",
+      "rendition_state": "complete",
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "sha256": "d525b1a3a8a210f556a22cce1a49f9a464b7e33861f5d21bc9e0e644d31b0a9b",
+      "source_pack": "records-pack-eaf",
+      "plate_id": "PLT-TOOLROOM",
+      "system": "GM Toolkit, Toolbox, tool-room stock",
+      "end_item_ref": null,
+      "verification_status": "provisional",
+      "notes": "External image reference (not embedded)."
+    },
+    {
+      "asset_id": "AST-EAF-PLT-VIPIR",
+      "population": "eaf",
+      "title": "No public blueprint. SE package documents only",
+      "asset_kind": "plate_raster",
+      "source_grade": "none",
+      "rendition_grade": "none",
+      "rendition_state": "complete",
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "sha256": "c52b79ceef7f39ab29cebebf6926c65e7334b4f52fc9ecd901145fb70b338c87",
+      "source_pack": "records-pack-eaf",
+      "plate_id": "PLT-VIPIR",
+      "system": "VIPIR-L204",
+      "end_item_ref": null,
+      "verification_status": "provisional",
+      "notes": "External image reference (not embedded)."
+    },
+    {
+      "asset_id": "AST-MT-PLT-MT-APPB",
+      "population": "mt",
+      "title": "TM 9-2320-280-10 Appendix B illustrations (25 figures): illustration number = callout",
+      "asset_kind": "plate_raster",
+      "source_grade": "own",
+      "rendition_grade": "unofficial",
+      "rendition_state": "complete",
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "sha256": "634a85a90bcec12d17307eefd9ee3f7b50cf5e821b594ec0f843f69187959853",
+      "source_pack": "records-pack-mt",
+      "plate_id": "PLT-MT-APPB",
+      "system": "HMMWV M998 series",
+      "end_item_ref": null,
+      "verification_status": "provisional",
+      "notes": "External image reference (not embedded)."
+    },
+    {
+      "asset_id": "AST-MT-PLT-MT-F144",
+      "population": "mt",
+      "title": "documented",
+      "asset_kind": "plate_raster",
+      "source_grade": "own",
+      "rendition_grade": "TM 9-2320-280-24P Fig. 144 (Front Control Arms, Ball Joints, and Mounting Hardware): the system's own public RPSTL figure; figure = plate, item number = callout",
+      "rendition_state": "complete",
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "sha256": "2837643694e4f4ba52832f818f37d4d2f32773d408eef1fd704289a165846af7",
+      "source_pack": "records-pack-mt",
+      "plate_id": "PLT-MT-F144",
+      "system": "HMMWV M998 series",
+      "end_item_ref": null,
+      "verification_status": "provisional",
+      "notes": "External image reference (not embedded)."
+    },
+    {
+      "asset_id": "AST-MT-PLT-MT-F169",
+      "population": "mt",
+      "title": "TM 9-2320-280-24P Fig. 169 (Steering Column, Wheel, and Intermediate Shaft)",
+      "asset_kind": "plate_raster",
+      "source_grade": "own",
+      "rendition_grade": "own",
+      "rendition_state": "complete",
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "sha256": "57cac1f8838b83a5f015a0982deac36679a6870a1a33ea08493feed0dd6777e1",
+      "source_pack": "records-pack-mt",
+      "plate_id": "PLT-MT-F169",
+      "system": "HMMWV M998 series",
+      "end_item_ref": null,
+      "verification_status": "provisional",
+      "notes": "External image reference (not embedded)."
+    },
+    {
+      "asset_id": "AST-MT-PLT-MT-F20",
+      "population": "mt",
+      "title": "TM 9-2320-280-24P Fig. 20 (Glow Plug), as cited by the federal catalog republisher",
+      "asset_kind": "plate_raster",
+      "source_grade": "own",
+      "rendition_grade": "unofficial",
+      "rendition_state": "complete",
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "sha256": "96bd3d0962d2ad7b9b0aa2f73ad159b6ccb703aa28f2ebbfc8ed23e69e8fcb94",
+      "source_pack": "records-pack-mt",
+      "plate_id": "PLT-MT-F20",
+      "system": "HMMWV M998 series",
+      "end_item_ref": null,
+      "verification_status": "provisional",
+      "notes": "External image reference (not embedded)."
+    },
+    {
+      "asset_id": "AST-MT-PLT-MT-F333",
+      "population": "mt",
+      "title": "TM 9-2320-280-24P Fig. 333 (Heater Assembly, Water Valve, and Controls)",
+      "asset_kind": "plate_raster",
+      "source_grade": "own",
+      "rendition_grade": "own",
+      "rendition_state": "complete",
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "sha256": "ace1f66dcf3cbd4207306c8e3a0a3c90dcbfa076f722af2393b80992b0cc305a",
+      "source_pack": "records-pack-mt",
+      "plate_id": "PLT-MT-F333",
+      "system": "HMMWV M998 series",
+      "end_item_ref": null,
+      "verification_status": "provisional",
+      "notes": "External image reference (not embedded)."
+    },
+    {
+      "asset_id": "AST-MT-PLT-MT-MTVR",
+      "population": "mt",
+      "title": "No public plate source: the MTVR RPSTL (TM 10629A series, 1,112 repair-parts figures per the SEME catalogue) is subscription-gated, not public in full text",
+      "asset_kind": "plate_raster",
+      "source_grade": "none",
+      "rendition_grade": "none",
+      "rendition_state": "complete",
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "sha256": "192a7092f6b3dbacf16e8c15439578d841ab8bbab6065927300a3a9389f5e2d3",
+      "source_pack": "records-pack-mt",
+      "plate_id": "PLT-MT-MTVR",
+      "system": "MTVR MK23/MK25",
+      "end_item_ref": null,
+      "verification_status": "provisional",
+      "notes": "Negative verdict recorded: figures exist, contents not public."
+    }
+  ],
+  "media_mappings": [
+    {
+      "mapping_id": "MAP-EAF-PL-01",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-AM2",
+      "entity_kind": "plate",
+      "entity_id": "PLT-AM2",
+      "relation": "depicts",
+      "region": {
+        "x": 0.04,
+        "y": 0.06,
+        "w": 0.92,
+        "h": 0.88
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "rendition_grade": "none",
+      "confidence": "verified",
+      "note": "Plate depicts full technical frame (none).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-EAF-PL-02",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-BAK12",
+      "entity_kind": "plate",
+      "entity_id": "PLT-BAK12",
+      "relation": "depicts",
+      "region": {
+        "x": 0.04,
+        "y": 0.06,
+        "w": 0.92,
+        "h": 0.88
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "rendition_grade": "own",
+      "confidence": "verified",
+      "note": "Plate depicts full technical frame (analogue_own).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-EAF-PL-03",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-DCP",
+      "entity_kind": "plate",
+      "entity_id": "PLT-DCP",
+      "relation": "depicts",
+      "region": {
+        "x": 0.04,
+        "y": 0.06,
+        "w": 0.92,
+        "h": 0.88
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "rendition_grade": "own",
+      "confidence": "verified",
+      "note": "Plate depicts full technical frame (photo_possible).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-EAF-PL-04",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-E28",
+      "entity_kind": "plate",
+      "entity_id": "PLT-E28",
+      "relation": "depicts",
+      "region": {
+        "x": 0.04,
+        "y": 0.06,
+        "w": 0.92,
+        "h": 0.88
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "rendition_grade": "own",
+      "confidence": "verified",
+      "note": "Plate depicts full technical frame (analogue_own).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-EAF-PL-05",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-F95",
+      "entity_kind": "plate",
+      "entity_id": "PLT-F95",
+      "relation": "depicts",
+      "region": {
+        "x": 0.04,
+        "y": 0.06,
+        "w": 0.92,
+        "h": 0.88
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "rendition_grade": "none",
+      "confidence": "verified",
+      "note": "Plate depicts full technical frame (none).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-EAF-PL-06",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-GEOPROBE",
+      "entity_kind": "plate",
+      "entity_id": "PLT-GEOPROBE",
+      "relation": "depicts",
+      "region": {
+        "x": 0.04,
+        "y": 0.06,
+        "w": 0.92,
+        "h": 0.88
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "own",
+      "confidence": "provisional",
+      "note": "Plate depicts full technical frame (analogue_proxy).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-EAF-PL-07",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-LIGHTING",
+      "entity_kind": "plate",
+      "entity_id": "PLT-LIGHTING",
+      "relation": "depicts",
+      "region": {
+        "x": 0.04,
+        "y": 0.06,
+        "w": 0.92,
+        "h": 0.88
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "rendition_grade": "own",
+      "confidence": "verified",
+      "note": "Plate depicts full technical frame (own_partial).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-EAF-PL-08",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-M31-PROXY",
+      "entity_kind": "plate",
+      "entity_id": "PLT-M31-PROXY",
+      "relation": "depicts",
+      "region": {
+        "x": 0.04,
+        "y": 0.06,
+        "w": 0.92,
+        "h": 0.88
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "own",
+      "confidence": "provisional",
+      "note": "Plate depicts full technical frame (analogue_proxy).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-EAF-PL-09",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-TOOLROOM",
+      "entity_kind": "plate",
+      "entity_id": "PLT-TOOLROOM",
+      "relation": "depicts",
+      "region": {
+        "x": 0.04,
+        "y": 0.06,
+        "w": 0.92,
+        "h": 0.88
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "rendition_grade": "own",
+      "confidence": "verified",
+      "note": "Plate depicts full technical frame (photo_possible).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-EAF-PL-10",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-VIPIR",
+      "entity_kind": "plate",
+      "entity_id": "PLT-VIPIR",
+      "relation": "depicts",
+      "region": {
+        "x": 0.04,
+        "y": 0.06,
+        "w": 0.92,
+        "h": 0.88
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "rendition_grade": "none",
+      "confidence": "verified",
+      "note": "Plate depicts full technical frame (none).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-EAF-LOC-01",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-AM2",
+      "entity_kind": "location",
+      "entity_id": "LOC-001",
+      "relation": "documents",
+      "region": {
+        "x": 0.08,
+        "y": 0.14,
+        "w": 0.24,
+        "h": 0.28
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "none",
+      "confidence": "provisional",
+      "note": "Container documents pointer for EAF work centre (site) (normalized [0,1], provisional proxy region).",
+      "kind": "documents"
+    },
+    {
+      "mapping_id": "MAP-EAF-LOC-02",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-BAK12",
+      "entity_kind": "location",
+      "entity_id": "LOC-002",
+      "relation": "evidences",
+      "region": {
+        "x": 0.36,
+        "y": 0.14,
+        "w": 0.24,
+        "h": 0.28
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "own",
+      "confidence": "provisional",
+      "note": "Container evidences pointer for Garage bay (indoor) (normalized [0,1], provisional proxy region).",
+      "kind": "evidences"
+    },
+    {
+      "mapping_id": "MAP-EAF-LOC-03",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-DCP",
+      "entity_kind": "location",
+      "entity_id": "LOC-003",
+      "relation": "documents",
+      "region": {
+        "x": 0.64,
+        "y": 0.14,
+        "w": 0.24,
+        "h": 0.28
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "own",
+      "confidence": "provisional",
+      "note": "Container documents pointer for Container yard - outdoor shipping containers (normalized [0,1], provisional proxy region).",
+      "kind": "documents"
+    },
+    {
+      "mapping_id": "MAP-EAF-LOC-04",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-E28",
+      "entity_kind": "location",
+      "entity_id": "LOC-004",
+      "relation": "evidences",
+      "region": {
+        "x": 0.08,
+        "y": 0.14,
+        "w": 0.24,
+        "h": 0.28
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "own",
+      "confidence": "provisional",
+      "note": "Container evidences pointer for Tool room (normalized [0,1], provisional proxy region).",
+      "kind": "evidences"
+    },
+    {
+      "mapping_id": "MAP-EAF-LOC-05",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-F95",
+      "entity_kind": "location",
+      "entity_id": "LOC-005",
+      "relation": "documents",
+      "region": {
+        "x": 0.36,
+        "y": 0.14,
+        "w": 0.24,
+        "h": 0.28
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "none",
+      "confidence": "provisional",
+      "note": "Container documents pointer for Grey Shelf (normalized [0,1], provisional proxy region).",
+      "kind": "documents"
+    },
+    {
+      "mapping_id": "MAP-EAF-LOC-06",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-GEOPROBE",
+      "entity_kind": "location",
+      "entity_id": "LOC-006",
+      "relation": "evidences",
+      "region": {
+        "x": 0.64,
+        "y": 0.14,
+        "w": 0.24,
+        "h": 0.28
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "own",
+      "confidence": "provisional",
+      "note": "Container evidences pointer for Grey Banding Tools Container (normalized [0,1], provisional proxy region).",
+      "kind": "evidences"
+    },
+    {
+      "mapping_id": "MAP-EAF-LOC-07",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-LIGHTING",
+      "entity_kind": "location",
+      "entity_id": "LOC-007",
+      "relation": "documents",
+      "region": {
+        "x": 0.08,
+        "y": 0.14,
+        "w": 0.24,
+        "h": 0.28
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "own",
+      "confidence": "provisional",
+      "note": "Container documents pointer for Red 950 toolbox (normalized [0,1], provisional proxy region).",
+      "kind": "documents"
+    },
+    {
+      "mapping_id": "MAP-EAF-LOC-08",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-M31-PROXY",
+      "entity_kind": "location",
+      "entity_id": "LOC-008",
+      "relation": "evidences",
+      "region": {
+        "x": 0.36,
+        "y": 0.14,
+        "w": 0.24,
+        "h": 0.28
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "own",
+      "confidence": "provisional",
+      "note": "Container evidences pointer for Black Toolbox 1 (TB1) (normalized [0,1], provisional proxy region).",
+      "kind": "evidences"
+    },
+    {
+      "mapping_id": "MAP-EAF-ITM-01",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-AM2",
+      "entity_kind": "item",
+      "entity_id": "ITM-00001",
+      "relation": "documents",
+      "region": {
+        "x": 0.17,
+        "y": 0.23,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "none",
+      "confidence": "estimated",
+      "note": "Pointer-only documents link for BOLT, ROLLER (no BLOB, normalized [0,1]).",
+      "kind": "documents"
+    },
+    {
+      "mapping_id": "MAP-EAF-ITM-02",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-BAK12",
+      "entity_kind": "item",
+      "entity_id": "ITM-00002",
+      "relation": "evidences",
+      "region": {
+        "x": 0.28,
+        "y": 0.36,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "own",
+      "confidence": "estimated",
+      "note": "Pointer-only evidences link for ROLLER ASSY, ENERGY ABS (no BLOB, normalized [0,1]).",
+      "kind": "evidences"
+    },
+    {
+      "mapping_id": "MAP-EAF-ITM-03",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-DCP",
+      "entity_kind": "item",
+      "entity_id": "ITM-00003",
+      "relation": "depicts",
+      "region": {
+        "x": 0.39,
+        "y": 0.49,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "rendition_grade": "own",
+      "confidence": "estimated",
+      "note": "Pointer-only depicts link for ROLLER, ALUM, ENERGY ABSORBER (no BLOB, normalized [0,1]).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-EAF-ITM-04",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-E28",
+      "entity_kind": "item",
+      "entity_id": "ITM-00004",
+      "relation": "documents",
+      "region": {
+        "x": 0.5,
+        "y": 0.62,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "own",
+      "confidence": "estimated",
+      "note": "Pointer-only documents link for ROLLER ASSY, ALUM, STABZR (no BLOB, normalized [0,1]).",
+      "kind": "documents"
+    },
+    {
+      "mapping_id": "MAP-EAF-ITM-05",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-F95",
+      "entity_kind": "item",
+      "entity_id": "ITM-00005",
+      "relation": "evidences",
+      "region": {
+        "x": 0.61,
+        "y": 0.17,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "none",
+      "confidence": "estimated",
+      "note": "Pointer-only evidences link for CLIP, TOP ROLLER (no BLOB, normalized [0,1]).",
+      "kind": "evidences"
+    },
+    {
+      "mapping_id": "MAP-EAF-ITM-06",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-GEOPROBE",
+      "entity_kind": "item",
+      "entity_id": "ITM-00006",
+      "relation": "depicts",
+      "region": {
+        "x": 0.1,
+        "y": 0.3,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "own",
+      "confidence": "provisional",
+      "note": "Pointer-only depicts link for RING, STABILIZER (no BLOB, normalized [0,1]).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-EAF-ITM-07",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-LIGHTING",
+      "entity_kind": "item",
+      "entity_id": "ITM-00007",
+      "relation": "documents",
+      "region": {
+        "x": 0.21,
+        "y": 0.43,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "own",
+      "confidence": "estimated",
+      "note": "Pointer-only documents link for LANYARD ASSY, LOCKOUT (no BLOB, normalized [0,1]).",
+      "kind": "documents"
+    },
+    {
+      "mapping_id": "MAP-EAF-ITM-08",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-M31-PROXY",
+      "entity_kind": "item",
+      "entity_id": "ITM-00008",
+      "relation": "evidences",
+      "region": {
+        "x": 0.32,
+        "y": 0.56,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "own",
+      "confidence": "provisional",
+      "note": "Pointer-only evidences link for LANYARD ASSY, STORAGE (no BLOB, normalized [0,1]).",
+      "kind": "evidences"
+    },
+    {
+      "mapping_id": "MAP-EAF-ITM-09",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-TOOLROOM",
+      "entity_kind": "item",
+      "entity_id": "ITM-00009",
+      "relation": "depicts",
+      "region": {
+        "x": 0.43,
+        "y": 0.11,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "rendition_grade": "own",
+      "confidence": "estimated",
+      "note": "Pointer-only depicts link for ROLLER ASSY, ENERGY ABSBR (no BLOB, normalized [0,1]).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-EAF-ITM-10",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-VIPIR",
+      "entity_kind": "item",
+      "entity_id": "ITM-00010",
+      "relation": "documents",
+      "region": {
+        "x": 0.54,
+        "y": 0.24,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "none",
+      "confidence": "estimated",
+      "note": "Pointer-only documents link for PENDANT REEL (no BLOB, normalized [0,1]).",
+      "kind": "documents"
+    },
+    {
+      "mapping_id": "MAP-EAF-ITM-11",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-AM2",
+      "entity_kind": "item",
+      "entity_id": "ITM-00011",
+      "relation": "evidences",
+      "region": {
+        "x": 0.65,
+        "y": 0.37,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "none",
+      "confidence": "estimated",
+      "note": "Pointer-only evidences link for BOX, STORAGE, FRONT (no BLOB, normalized [0,1]).",
+      "kind": "evidences"
+    },
+    {
+      "mapping_id": "MAP-EAF-ITM-12",
+      "population": "eaf",
+      "asset_id": "AST-EAF-PLT-BAK12",
+      "entity_kind": "item",
+      "entity_id": "ITM-00012",
+      "relation": "depicts",
+      "region": {
+        "x": 0.14,
+        "y": 0.5,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "rendition_grade": "own",
+      "confidence": "estimated",
+      "note": "Pointer-only depicts link for CLAMP, TOP (no BLOB, normalized [0,1]).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-MT-PL-01",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-APPB",
+      "entity_kind": "plate",
+      "entity_id": "PLT-MT-APPB",
+      "relation": "depicts",
+      "region": {
+        "x": 0.04,
+        "y": 0.06,
+        "w": 0.92,
+        "h": 0.88
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "rendition_grade": "unofficial",
+      "confidence": "verified",
+      "note": "Plate depicts full technical frame (own).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-MT-PL-02",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-F144",
+      "entity_kind": "plate",
+      "entity_id": "PLT-MT-F144",
+      "relation": "depicts",
+      "region": {
+        "x": 0.04,
+        "y": 0.06,
+        "w": 0.92,
+        "h": 0.88
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "rendition_grade": "TM 9-2320-280-24P Fig. 144 (Front Control Arms, Ball Joints, and Mounting Hardware): the system's own public RPSTL figure; figure = plate, item number = callout",
+      "confidence": "verified",
+      "note": "Plate depicts full technical frame (own).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-MT-PL-03",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-F169",
+      "entity_kind": "plate",
+      "entity_id": "PLT-MT-F169",
+      "relation": "depicts",
+      "region": {
+        "x": 0.04,
+        "y": 0.06,
+        "w": 0.92,
+        "h": 0.88
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "rendition_grade": "own",
+      "confidence": "verified",
+      "note": "Plate depicts full technical frame (own).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-MT-PL-04",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-F20",
+      "entity_kind": "plate",
+      "entity_id": "PLT-MT-F20",
+      "relation": "depicts",
+      "region": {
+        "x": 0.04,
+        "y": 0.06,
+        "w": 0.92,
+        "h": 0.88
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "rendition_grade": "unofficial",
+      "confidence": "verified",
+      "note": "Plate depicts full technical frame (own).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-MT-PL-05",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-F333",
+      "entity_kind": "plate",
+      "entity_id": "PLT-MT-F333",
+      "relation": "depicts",
+      "region": {
+        "x": 0.04,
+        "y": 0.06,
+        "w": 0.92,
+        "h": 0.88
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "rendition_grade": "own",
+      "confidence": "verified",
+      "note": "Plate depicts full technical frame (own).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-MT-PL-06",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-MTVR",
+      "entity_kind": "plate",
+      "entity_id": "PLT-MT-MTVR",
+      "relation": "depicts",
+      "region": {
+        "x": 0.04,
+        "y": 0.06,
+        "w": 0.92,
+        "h": 0.88
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "rendition_grade": "none",
+      "confidence": "verified",
+      "note": "Plate depicts full technical frame (none).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-MT-LOC-01",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-APPB",
+      "entity_kind": "location",
+      "entity_id": "LOC-MT-001",
+      "relation": "documents",
+      "region": {
+        "x": 0.08,
+        "y": 0.14,
+        "w": 0.24,
+        "h": 0.28
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "unofficial",
+      "confidence": "provisional",
+      "note": "Container documents pointer for Motor transport motor pool (site) (normalized [0,1], provisional proxy region).",
+      "kind": "documents"
+    },
+    {
+      "mapping_id": "MAP-MT-LOC-02",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-F144",
+      "entity_kind": "location",
+      "entity_id": "LOC-MT-002",
+      "relation": "evidences",
+      "region": {
+        "x": 0.36,
+        "y": 0.14,
+        "w": 0.24,
+        "h": 0.28
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "TM 9-2320-280-24P Fig. 144 (Front Control Arms, Ball Joints, and Mounting Hardware): the system's own public RPSTL figure; figure = plate, item number = callout",
+      "confidence": "provisional",
+      "note": "Container evidences pointer for Maintenance bay 1 (normalized [0,1], provisional proxy region).",
+      "kind": "evidences"
+    },
+    {
+      "mapping_id": "MAP-MT-LOC-03",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-F169",
+      "entity_kind": "location",
+      "entity_id": "LOC-MT-003",
+      "relation": "documents",
+      "region": {
+        "x": 0.64,
+        "y": 0.14,
+        "w": 0.24,
+        "h": 0.28
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "own",
+      "confidence": "provisional",
+      "note": "Container documents pointer for Maintenance bay 2 (normalized [0,1], provisional proxy region).",
+      "kind": "documents"
+    },
+    {
+      "mapping_id": "MAP-MT-LOC-04",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-F20",
+      "entity_kind": "location",
+      "entity_id": "LOC-MT-004",
+      "relation": "evidences",
+      "region": {
+        "x": 0.08,
+        "y": 0.14,
+        "w": 0.24,
+        "h": 0.28
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "unofficial",
+      "confidence": "provisional",
+      "note": "Container evidences pointer for Tool room (normalized [0,1], provisional proxy region).",
+      "kind": "evidences"
+    },
+    {
+      "mapping_id": "MAP-MT-LOC-05",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-F333",
+      "entity_kind": "location",
+      "entity_id": "LOC-MT-005",
+      "relation": "documents",
+      "region": {
+        "x": 0.36,
+        "y": 0.14,
+        "w": 0.24,
+        "h": 0.28
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "own",
+      "confidence": "provisional",
+      "note": "Container documents pointer for Tool room - tool cabinet (normalized [0,1], provisional proxy region).",
+      "kind": "documents"
+    },
+    {
+      "mapping_id": "MAP-MT-LOC-06",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-MTVR",
+      "entity_kind": "location",
+      "entity_id": "LOC-MT-006",
+      "relation": "evidences",
+      "region": {
+        "x": 0.64,
+        "y": 0.14,
+        "w": 0.24,
+        "h": 0.28
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "none",
+      "confidence": "provisional",
+      "note": "Container evidences pointer for Parts cage (normalized [0,1], provisional proxy region).",
+      "kind": "evidences"
+    },
+    {
+      "mapping_id": "MAP-MT-LOC-07",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-APPB",
+      "entity_kind": "location",
+      "entity_id": "LOC-MT-007",
+      "relation": "documents",
+      "region": {
+        "x": 0.08,
+        "y": 0.14,
+        "w": 0.24,
+        "h": 0.28
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "unofficial",
+      "confidence": "provisional",
+      "note": "Container documents pointer for Parts cage - Shelf A (normalized [0,1], provisional proxy region).",
+      "kind": "documents"
+    },
+    {
+      "mapping_id": "MAP-MT-LOC-08",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-F144",
+      "entity_kind": "location",
+      "entity_id": "LOC-MT-008",
+      "relation": "evidences",
+      "region": {
+        "x": 0.36,
+        "y": 0.14,
+        "w": 0.24,
+        "h": 0.28
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "TM 9-2320-280-24P Fig. 144 (Front Control Arms, Ball Joints, and Mounting Hardware): the system's own public RPSTL figure; figure = plate, item number = callout",
+      "confidence": "provisional",
+      "note": "Container evidences pointer for Parts cage - Shelf B (normalized [0,1], provisional proxy region).",
+      "kind": "evidences"
+    },
+    {
+      "mapping_id": "MAP-MT-ITM-01",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-APPB",
+      "entity_kind": "item",
+      "entity_id": "MT-00003",
+      "relation": "documents",
+      "region": {
+        "x": 0.17,
+        "y": 0.23,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "unofficial",
+      "confidence": "estimated",
+      "note": "Pointer-only documents link for SCREW,CAP,HEXAGON HEAD (no BLOB, normalized [0,1]).",
+      "kind": "documents"
+    },
+    {
+      "mapping_id": "MAP-MT-ITM-02",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-F144",
+      "entity_kind": "item",
+      "entity_id": "MT-00004",
+      "relation": "evidences",
+      "region": {
+        "x": 0.28,
+        "y": 0.36,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "TM 9-2320-280-24P Fig. 144 (Front Control Arms, Ball Joints, and Mounting Hardware): the system's own public RPSTL figure; figure = plate, item number = callout",
+      "confidence": "estimated",
+      "note": "Pointer-only evidences link for WASHER,FLAT (no BLOB, normalized [0,1]).",
+      "kind": "evidences"
+    },
+    {
+      "mapping_id": "MAP-MT-ITM-03",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-F169",
+      "entity_kind": "item",
+      "entity_id": "MT-00005",
+      "relation": "depicts",
+      "region": {
+        "x": 0.39,
+        "y": 0.49,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "rendition_grade": "own",
+      "confidence": "estimated",
+      "note": "Pointer-only depicts link for NUT,SELF-LOCKING,HEXAGON (no BLOB, normalized [0,1]).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-MT-ITM-04",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-F20",
+      "entity_kind": "item",
+      "entity_id": "MT-00006",
+      "relation": "documents",
+      "region": {
+        "x": 0.5,
+        "y": 0.62,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "unofficial",
+      "confidence": "estimated",
+      "note": "Pointer-only documents link for NUT,SELF-LOCKING,HEXAGON (no BLOB, normalized [0,1]).",
+      "kind": "documents"
+    },
+    {
+      "mapping_id": "MAP-MT-ITM-05",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-F333",
+      "entity_kind": "item",
+      "entity_id": "MT-00007",
+      "relation": "evidences",
+      "region": {
+        "x": 0.61,
+        "y": 0.17,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "own",
+      "confidence": "estimated",
+      "note": "Pointer-only evidences link for NUT,SELF-LOCKING,HEXAGON (no BLOB, normalized [0,1]).",
+      "kind": "evidences"
+    },
+    {
+      "mapping_id": "MAP-MT-ITM-06",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-MTVR",
+      "entity_kind": "item",
+      "entity_id": "MT-00008",
+      "relation": "depicts",
+      "region": {
+        "x": 0.1,
+        "y": 0.3,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "rendition_grade": "none",
+      "confidence": "estimated",
+      "note": "Pointer-only depicts link for WASHER,FLAT (no BLOB, normalized [0,1]).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-MT-ITM-07",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-APPB",
+      "entity_kind": "item",
+      "entity_id": "MT-00009",
+      "relation": "documents",
+      "region": {
+        "x": 0.21,
+        "y": 0.43,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "unofficial",
+      "confidence": "estimated",
+      "note": "Pointer-only documents link for WASHER,FLAT (no BLOB, normalized [0,1]).",
+      "kind": "documents"
+    },
+    {
+      "mapping_id": "MAP-MT-ITM-08",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-F144",
+      "entity_kind": "item",
+      "entity_id": "MT-00010",
+      "relation": "evidences",
+      "region": {
+        "x": 0.32,
+        "y": 0.56,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "TM 9-2320-280-24P Fig. 144 (Front Control Arms, Ball Joints, and Mounting Hardware): the system's own public RPSTL figure; figure = plate, item number = callout",
+      "confidence": "estimated",
+      "note": "Pointer-only evidences link for ARM,CONTROL,VEHICULAR (no BLOB, normalized [0,1]).",
+      "kind": "evidences"
+    },
+    {
+      "mapping_id": "MAP-MT-ITM-09",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-F169",
+      "entity_kind": "item",
+      "entity_id": "MT-00011",
+      "relation": "depicts",
+      "region": {
+        "x": 0.43,
+        "y": 0.11,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "rendition_grade": "own",
+      "confidence": "estimated",
+      "note": "Pointer-only depicts link for ARM,CONTROL,VEHICULAR (no BLOB, normalized [0,1]).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-MT-ITM-10",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-F20",
+      "entity_kind": "item",
+      "entity_id": "MT-00012",
+      "relation": "documents",
+      "region": {
+        "x": 0.54,
+        "y": 0.24,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "unofficial",
+      "confidence": "estimated",
+      "note": "Pointer-only documents link for BUSHING,SLEEVE (no BLOB, normalized [0,1]).",
+      "kind": "documents"
+    },
+    {
+      "mapping_id": "MAP-MT-ITM-11",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-F333",
+      "entity_kind": "item",
+      "entity_id": "MT-00013",
+      "relation": "evidences",
+      "region": {
+        "x": 0.65,
+        "y": 0.37,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "own",
+      "confidence": "estimated",
+      "note": "Pointer-only evidences link for PARTS KIT,BALL JOINT (no BLOB, normalized [0,1]).",
+      "kind": "evidences"
+    },
+    {
+      "mapping_id": "MAP-MT-ITM-12",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-MTVR",
+      "entity_kind": "item",
+      "entity_id": "MT-00014",
+      "relation": "depicts",
+      "region": {
+        "x": 0.14,
+        "y": 0.5,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "rendition_grade": "none",
+      "confidence": "estimated",
+      "note": "Pointer-only depicts link for FITTING,LUBRICATION (no BLOB, normalized [0,1]).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-MT-ITM-13",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-APPB",
+      "entity_kind": "item",
+      "entity_id": "MT-00015",
+      "relation": "documents",
+      "region": {
+        "x": 0.25,
+        "y": 0.63,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "unofficial",
+      "confidence": "estimated",
+      "note": "Pointer-only documents link for NUT,PLAIN,SLOTTED,HEXAGON (no BLOB, normalized [0,1]).",
+      "kind": "documents"
+    },
+    {
+      "mapping_id": "MAP-MT-ITM-14",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-F144",
+      "entity_kind": "item",
+      "entity_id": "MT-00016",
+      "relation": "evidences",
+      "region": {
+        "x": 0.36,
+        "y": 0.18,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "TM 9-2320-280-24P Fig. 144 (Front Control Arms, Ball Joints, and Mounting Hardware): the system's own public RPSTL figure; figure = plate, item number = callout",
+      "confidence": "estimated",
+      "note": "Pointer-only evidences link for RETAINER,BALL JOINT (no BLOB, normalized [0,1]).",
+      "kind": "evidences"
+    },
+    {
+      "mapping_id": "MAP-MT-ITM-15",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-F169",
+      "entity_kind": "item",
+      "entity_id": "MT-00017",
+      "relation": "depicts",
+      "region": {
+        "x": 0.47,
+        "y": 0.31,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": false,
+      "rendition_grade": "own",
+      "confidence": "estimated",
+      "note": "Pointer-only depicts link for NUT,SELF-LOCKING,HEXAGON (no BLOB, normalized [0,1]).",
+      "kind": "depicts"
+    },
+    {
+      "mapping_id": "MAP-MT-ITM-16",
+      "population": "mt",
+      "asset_id": "AST-MT-PLT-MT-F20",
+      "entity_kind": "item",
+      "entity_id": "MT-00018",
+      "relation": "documents",
+      "region": {
+        "x": 0.58,
+        "y": 0.44,
+        "w": 0.18,
+        "h": 0.16
+      },
+      "photo_stand_in": false,
+      "provisional_proxy": true,
+      "rendition_grade": "unofficial",
+      "confidence": "estimated",
+      "note": "Pointer-only documents link for WASHER,LOCK (no BLOB, normalized [0,1]).",
+      "kind": "documents"
+    }
+  ],
+  "coverage_gaps": [
+    {
+      "population": "eaf",
+      "entity_kind": "item",
+      "entity_id": "ITM-00331",
+      "label": "BOLT, MACH, AIRCRAFT",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "item",
+      "entity_id": "ITM-00552",
+      "label": "TOOLBOX",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "item",
+      "entity_id": "ITM-00715",
+      "label": "20ft ISO Container",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "item",
+      "entity_id": "ITM-00766",
+      "label": "Pelican 1720 Case with Custom Foam",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "item",
+      "entity_id": "ITM-00767",
+      "label": "ILBE Pack",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "item",
+      "entity_id": "ITM-01223",
+      "label": "L300 Package Assembly Toolbox",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "item",
+      "entity_id": "ITM-01242",
+      "label": "Crescent H.K. Porter 2690GP Heavy-Duty Steel Strap Cutter, 24 in, 2 in capacity",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "item",
+      "entity_id": "ITM-01282",
+      "label": "Leatherman Case with Multi-tool",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "item",
+      "entity_id": "ITM-01473",
+      "label": "Leatherman Case with Multi-tool",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "item",
+      "entity_id": "ITM-01668",
+      "label": "M31 MCEAGS (Marine Corps Expeditionary Arresting Gear System)",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "item",
+      "entity_id": "ITM-01672",
+      "label": "Twin Disc RFD power take-off",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "item",
+      "entity_id": "ITM-01673",
+      "label": "Energy absorber, ESCO Water Twister (Model 34/44 family)",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-009",
+      "label": "Black Toolbox 2 (TB2)",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-010",
+      "label": "Black Toolbox 3 (TB3)",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-011",
+      "label": "GM-1 kit (General Maintenance Toolkit, 'Missing/Cannibalized')",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-012",
+      "label": "GM-2 kit (General Maintenance Toolkit, 'Full Integrity')",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-013",
+      "label": "20 ft ISO container (F-95 matting)",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-014",
+      "label": "DCP kit case 5301",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-015",
+      "label": "DCP kit case 5103",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-016",
+      "label": "DCP-F83 kit (Pelican 1720 case)",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-017",
+      "label": "VIPIR-L204 kit (ILBE pack + pouches)",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-018",
+      "label": "Grey Shelf position #1",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-019",
+      "label": "Grey Shelf position #2",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-020",
+      "label": "Grey Shelf position #3",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-021",
+      "label": "Grey Shelf position #4",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-022",
+      "label": "Grey Shelf position #5",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-023",
+      "label": "Grey Shelf position #6",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-024",
+      "label": "Grey Shelf position #7",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-025",
+      "label": "Grey Shelf position #8",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-026",
+      "label": "Grey Shelf position #9",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-027",
+      "label": "Grey Shelf position #10",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-028",
+      "label": "Grey Shelf position #11",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-029",
+      "label": "Grey Shelf position #12",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-030",
+      "label": "Grey Shelf position #13",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-031",
+      "label": "Grey Shelf position #14",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-032",
+      "label": "Grey Shelf position #15",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-033",
+      "label": "Grey Shelf - Gray Box",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-034",
+      "label": "Grey Shelf - Miscellaneous",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-035",
+      "label": "Grey Shelf - PPE Crates",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-036",
+      "label": "Grey Shelf - wall-mounted",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-037",
+      "label": "F70 container (sheet 1, unnamed)",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-038",
+      "label": "F70 container (sheet 2, unnamed)",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-039",
+      "label": "F70 container (sheet 3, unnamed)",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-040",
+      "label": "F70 container (sheet 4, unnamed)",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-041",
+      "label": "F70 container (sheet 5, unnamed)",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-042",
+      "label": "F70 container (sheet 6, unnamed)",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-043",
+      "label": "F70 container (sheet 7, unnamed)",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-044",
+      "label": "F70 container (sheet 8, unnamed)",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-045",
+      "label": "F70 container (sheet 9, unnamed)",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-046",
+      "label": "F70 container (sheet 10, unnamed)",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-047",
+      "label": "F70 container (sheet 11, unnamed)",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-048",
+      "label": "F70 container (sheet 12, unnamed)",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "eaf",
+      "entity_kind": "location",
+      "entity_id": "LOC-049",
+      "label": "F70 container (sheet 13, unnamed)",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "mt",
+      "entity_kind": "item",
+      "entity_id": "MT-00001",
+      "label": "TRUCK, UTILITY: CARGO/TROOP CARRIER, 1-1/4 TON, 4X4, M998",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "mt",
+      "entity_kind": "item",
+      "entity_id": "MT-00002",
+      "label": "TRUCK, CARGO, 7-TON, MK23 (MTVR)",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "mt",
+      "entity_kind": "item",
+      "entity_id": "MT-00050",
+      "label": "BAG,ASSEMBLY,PAMPHLET",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "mt",
+      "entity_kind": "item",
+      "entity_id": "MT-00051",
+      "label": "BAG,TOOL,ENVELOPE TYPE",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "mt",
+      "entity_kind": "item",
+      "entity_id": "MT-00053",
+      "label": "EXTINGUISHER,FIRE",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "mt",
+      "entity_kind": "location",
+      "entity_id": "LOC-MT-009",
+      "label": "QUADCON container 1",
+      "gap_reason": "no_media_mapping"
+    },
+    {
+      "population": "mt",
+      "entity_kind": "location",
+      "entity_id": "LOC-MT-010",
+      "label": "Vehicle stowage - HMMWV BII",
+      "gap_reason": "no_media_mapping"
+    }
+  ]
+}

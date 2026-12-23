@@ -1,4 +1,4 @@
-/** G-C4 v3.18.0 (cp024-rc1) Unified Multi-Mode Ops Workspace Shell.
+/** G-C4 v3.19.0 (cp025-rc2) Unified Multi-Mode Ops Workspace Shell.
  * Strictly zero SQL - all data flows through src/core/ports/. */
 import { Component, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from "react";
 import { Kbd } from "./HelpPopover";
@@ -415,7 +415,7 @@ export function UnifiedApp() {
               data-testid="header-app-version"
               title="G-C4 Workspace"
             >
-              v3.18.0 (cp024-rc1)
+              v3.19.0 (cp025-rc2)
             </span>
             {chordPending && (
               <span
@@ -516,7 +516,7 @@ export function UnifiedApp() {
         <div ref={packsDrawerRef} className="bi-drawer wa-no-print" role="dialog" aria-label="Packs and workspace settings">
           <PacksPanel operator={operator} onOperator={setOperator} />
           <div className="gc4-drawer-settings" data-testid="drawer-settings">
-            <span data-testid="app-version">G-C4 v3.18.0 (cp024-rc1)</span>
+            <span data-testid="app-version">G-C4 v3.19.0 (cp025-rc2)</span>
             <SegmentedControl<ThemePolarity>
               ariaLabel="Color polarity"
               className="bi-polarity-group gc4-drawer-polarity"
