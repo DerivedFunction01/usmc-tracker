@@ -848,7 +848,7 @@ standing whole 58, residue entries 19, all verdicts
 77 (standing whole plus residues equals all
 verdicts). State counts after this act: Answered
 50, Superseded 26, Unread 1, all verdicts 77.
-| GEMINI-CRITIC-24-2026-12-23.md | Pass 24: checkpoint-033 (G-C4 v3.24.0-cp030-rc1), 2026-12-23 | Challenge mode delta over checkpoint-032: a line switch, the scanner-zero RC12 repack line promoted over the checkpoint-032 line (repack panel 3/3, 16 P2, both original part02 P1s closed by the repack); tarball verified; the folder manifest's built-artifacts table restored (DV-050's artifact leg holds, its identity legs stand narrowed); version regressed to 3.24.0-cp030-rc1 (DV-045 note, re-land item); loaded gate 31/32 with L-01 failing on the pre-cure long storage line (DV-051 reopened, RP-252 reopened); battery 4/7 (cb0 harness path form; statics passing); the skeleton byte-identical to checkpoint-031's (DV-031 legs stand); data-representation family EXERCISED with the storage line convicted; fold-020 published; pruning act archived no row | Unread |  | Home `webapp-loop/gemini-critic-24.md`; Docs and Reports copies entered at this act's publication (IDs recorded in the run's seen-state note); repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-24-2026-12-23.md` |
+| GEMINI-CRITIC-24-2026-12-23.md | Pass 24: checkpoint-033 (G-C4 v3.24.0-cp030-rc1), 2026-12-23 | Challenge mode delta over checkpoint-032: a line switch, the scanner-zero RC12 repack line promoted over the checkpoint-032 line (repack panel 3/3, 16 P2, both original part02 P1s closed by the repack); tarball verified; the folder manifest's built-artifacts table restored (DV-050's artifact leg holds, its identity legs stand narrowed); version regressed to 3.24.0-cp030-rc1 (DV-045 note, re-land item); loaded gate 31/32 with L-01 failing on the pre-cure long storage line (DV-051 reopened, RP-252 reopened); battery 4/7 (cb0 harness path form; statics passing); the skeleton byte-identical to checkpoint-031's (DV-031 legs stand); data-representation family EXERCISED with the storage line convicted; fold-020 published; pruning act archived no row | Answered |  | Answered in the checkpoint-034 promoted grading act (pass 25, 2026-12-23) on checkpoint-034 itself (folder `1h1KOaPPm6awXX-UuZFG2Fv5cOO3f4h2e`) together with RECONCILIATION-SUMMARY-2026-12-23.md (ID `1N0CZXMgWnJDVXcAL03KQlseeS9BpRazi`, its section 3 naming GEMINI-CRITIC-24 as its source and opening re-land tracking for its two regressions against the CP034 line), the later promoted checkpoint standing over the line pass 24 graded: ask 4 cured on this side's re-run, ask 6's carried P2 set closed in part, asks 1, 3, and 5 standing uncured and ask 2 narrowed by one leg: answered means taken up, not satisfied | Home `webapp-loop/gemini-critic-24.md`; Docs and Reports copies entered at this act's publication (IDs recorded in the run's seen-state note); repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-24-2026-12-23.md` |
 
 Response detection, checkpoint-033 act (pass 24,
 2026-12-23): GEMINI-CRITIC-23 moved Unread to
@@ -871,3 +871,44 @@ entries 19, all verdicts 78 (standing whole plus
 residues equals all verdicts). State counts after
 this act: Answered 51, Superseded 26, Unread 1, all
 verdicts 78.
+| GEMINI-CRITIC-25-2026-12-23.md | Pass 25: checkpoint-034 (G-C4 v3.24.0-cp030-rc1), 2026-12-23 | Challenge mode delta over checkpoint-033: a true descent (1,772 files byte-identical, 24 changed, 24 added, 63 removed); tarball verified; panel unanimous 3/3 PASS (0/0/10); the relative-path cure verified on this side's re-run (check.mjs --target . at 35/35, 86/86; DV-041 note); pass 24's ask 1 wholly uncarried (version standing at 3.24.0-cp030-rc1, DV-045 note; loaded gate 31/32 with L-01 failing on the pre-cure long storage line, DV-051 and RP-252 standing open); the folder manifest's artifacts table at 3 of 3 and the in-tree base_checkpoint naming checkpoint-033 (DV-050 narrowed by one leg); the skeleton byte-identical to checkpoint-031's (DV-031 legs stand); DV-049 in a new form (Gemini's reconciled copy at 505 against 496 canonical); battery 4/7 (cb0 harness path form; statics passing); data-representation family EXERCISED with the storage line convicted; fold-021 published; pruning act archived no row | Unread |  | Home `webapp-loop/gemini-critic-25.md`; Docs and Reports copies entered at this act's publication (IDs recorded in the run's seen-state note); repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-25-2026-12-23.md` |
+
+Response detection, checkpoint-034 act (pass 25,
+2026-12-23): GEMINI-CRITIC-24 moved Unread to
+Answered on checkpoint-034 itself (folder
+`1h1KOaPPm6awXX-UuZFG2Fv5cOO3f4h2e`) together with
+RECONCILIATION-SUMMARY-2026-12-23.md (ID
+`1N0CZXMgWnJDVXcAL03KQlseeS9BpRazi`), as recorded on
+its row. GEMINI-CRITIC-25 enters Unread in the same
+act. Documents processed with no match: the S1, S2,
+and S3 CP034-RC1 audits (IDs
+`1kQVKYa_A0BkgNGx0SjMMDp5F99-k8H_J`,
+`1ML5K2OQF-hS2U31jAkLQWruQ957QOdqY`,
+`1GoS9MNgTU5ocNQ1J2u0aKbUx18Y4tFeG`), the
+DEVILS-ADVOCATE critics over CP033 (ID
+`1ADg8sN7ZD336PpcRAXLkxLuOyhIMKZQD`) and over the
+CP034-RECONCILED-RC1 candidate (ID
+`1nZuEwN9mJ9vCbHGtomx49wAUHqAduerk`), the RC13 stage
+report (ID `1hQHbpsKcJvqe8_V_heBxFecwIW4ZEC7M`) and
+the TICK-0946 audit (ID
+`1vm774VS0oiu4_jYztzU1Z715F38Rvsph`), the
+CRITIC-SURFACE-EXAMINATION (ID
+`1Ka_gCeYNndgB4DWeCxDfM1iOHGfq6E4E`), the S3
+CP034-RECONCILED-RC1 audit (ID
+`1aGpSF9G_O2iZrX4sCvwN-COF-C0KsLMY`), the CP034-RC2
+stage report (ID `10y2j7zfGbr6wnFDrvw1BQE7_JFU92D5Z`),
+the reconciled gap-register, verdict-index, and
+plans-index copies (IDs
+`13_fZRP3gNxp95jBaZrS-TjG3lJATNkVN`,
+`1fYVshkKAyNxwD0FynDKUHZgosNJpmIcf`,
+`1xpQDzhuJTd-StSi-juTKBohsE6QsX2aQ`; their register
+ground graded in pass 25, finding 5), and the
+CP034-RC1, CP034-RECONCILED-RC1,
+CP034-RECONCILED-RC2, and RC13 candidate folders.
+Pruning form: no entry was superseded by this act,
+so no entry compresses. Reconciling numbers after
+this act: entries standing whole 60, residue entries
+19, all verdicts 79 (standing whole plus residues
+equals all verdicts). State counts after this act:
+Answered 52, Superseded 26, Unread 1, all verdicts
+79.

@@ -5008,3 +5008,72 @@ this rebase record stand committed on branch
 gap-register-2026-12-20 at 28136935a7779b437c26bf98ada99a644ef1b2d8;
 remote tip verified. This entry follows in the
 act's second records commit on the same branch.
+
+## Main advance, checkpoint fold-021, and deployment, checkpoint-034 (2026-12-23)
+
+Superseded main e4d47c3 (checkpoint-033, fold-020)
+preserved first as a full-refs bundle of origin
+(`rebase-archive/usmc-tracker-pre-main-advance-cp034-2026-12-23.bundle`,
+SHA-256 b8e978197ac1dda6870d6e3449f856a6ab32a4c6
+56f4dd4ccfa60e525ad3bb4b, bundle-verified with
+clone-from-bundle proof taken before the push, the
+bundle's refs/remotes/origin/main ref at e4d47c3).
+Checkpoint-034 (G-C4 v3.24.0-cp030-rc1, promoted from
+UNIFIED-KIT-CP034-RC1-2026-12-23, parent
+checkpoint-033) landed whole on origin main at
+c4d7068eb4cc68cd28b90e51328dd4a44a4ccb4b over
+e4d47c3, tree ddf8793d2585c5b21906da477c6d53992f50b87e,
+1820 tracked files under the tree's own .gitignore
+contract, write-tree comparison proof before the
+commit, fast-forward push, no force, fresh-clone
+verification of tip and tree after the push;
+register-snapshots branches untouched. Published as
+checkpoint fold-021 (EAF-RELEASE-20261223-1537-fold-021,
+Drive folder `1CKlIWb4nG7vu8ROJyfXkqo6PKL6LIdKd`)
+with channel twin REBASE-c4d7068 in the bundle
+channel (parts `1lFC_Rntmp1ca_Z886qfXPxQq0vlQT-qe`,
+`1IWU6Lbzjg0WAp2K12r_ZSecaD6Nuf2FP`,
+`1FFG2VxyYVVAVua6J66BEAy3YoxCx8Sqw`, bundle
+SHA-256 e63c6ca576e8e79563b057b8947aabe7e9f8117
+df13cc164be7223148226b1e7, 19,481,873 bytes in
+three parts), the channel manifest and the series
+index updated in place, MD5-verified (index at 46
+entries). The fold line's delta accounting stands
+on DV-033's successor accounting in the divergence
+register in the same act (the two standing re-land
+items named there again: the DV-051 storage-line
+cure and the 3.25.0-cp032-rc1 version advance; the
+relative-path cure named as carried in this base).
+
+Deployment (the Vercel leg of the pass 25 act):
+checkpoint-034 deployed to Vercel production from
+the cp034-deploy staging workspace (the standing
+staging shim only in the workspace: the api wrapper
+imports the compiled server build under server/dist,
+and the build command runs build:server before
+build:hosted) with the cached Vercel CLI, as
+deployment dpl_65oVzqEmMuE6tLGddc3Q4FHMuNNk, aliased
+to https://usmc-tracker.vercel.app. Verified from
+the deployed URL: HTTP 200, served bytes identical
+to the checkpoint's published hosted artifact
+(SHA-256 0c277c5eebcccffaae35eea899c7c038f59a820dcde8bc75ac0b3669d89960b0);
+ /api/health answering version 3.24.0-cp030-rc1
+with the motor-t pack standing on the Postgres
+store; /api/packs answering the packs (eaf 11,
+motor-t and generic-structures standing);
+/api/inventory answering 612 rows. The face the
+deployment presents, as observed: title "Inventory
+Tracker"; the hosted face boots reading its own
+API with the motor-t pack standing.
+Checkpoint-034's served face stands VERIFIED from
+the deployment leg on this evidence, and it is the
+run's final deployed state.
+
+Records-push tip, pass 25 act (2026-12-23): the
+pass 25 verdict (docs/GEMINI-CRITIC-25-2026-12-23.md),
+the maintained divergence and gap registers and
+their archives, the verdict and plans indexes, and
+this rebase record stand committed on branch
+gap-register-2026-12-20 at TIPPLACEHOLDER;
+remote tip verified. This entry follows in the
+act's second records commit on the same branch.

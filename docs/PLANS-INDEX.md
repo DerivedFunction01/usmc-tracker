@@ -318,3 +318,29 @@ checkpoint-layout redesign as taken up. No published
 Gemini document establishes any Issued plan as taken
 up. No plan state moves. This index's counts stand
 at 18 plans (Issued 4, Taken up 13, Superseded 1).
+
+Response detection, checkpoint-034 promoted grading
+act (pass 25, 2026-12-23): the act's new Gemini
+documents and candidates (checkpoint-034 itself, the
+S1, S2, and S3 CP034-RC1 audits, the DEVILS-ADVOCATE
+critics over CP033 and over the CP034-RECONCILED-RC1
+candidate, the RC13 stage report, the TICK-0946
+audit, the CRITIC-SURFACE-EXAMINATION, the reconciled
+gap-register, verdict-index, and plans-index copies
+with their reconciliation summary, the S3
+CP034-RECONCILED-RC1 audit, the CP034-RC2 stage
+report, and the CP034-RC1, CP034-RECONCILED-RC1,
+CP034-RECONCILED-RC2, and RC13 candidate folders; IDs
+recorded in the verdict index's act of the same date)
+were matched against this index's Issued plans by
+name, subject, and the shared identifier vocabulary.
+The reconciled plans copy reclassifies two of this
+index's Issued plans (the layout proposal and the
+checkpoint-layout redesign) as Superseded on Gemini's
+side, naming successor documents; a reclassification
+is not uptake, and no document names or carries the
+correction plan or the Motor T full-detail plan as
+taken up. No published Gemini document establishes
+any Issued plan as taken up. No plan state moves.
+This index's counts stand at 18 plans (Issued 4,
+Taken up 13, Superseded 1).

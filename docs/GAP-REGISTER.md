@@ -2963,3 +2963,65 @@ fold-020; the fold line's delta accounting stands on
 DV-033's successor accounting in the divergence
 register in the same act, with RP-252's cure and the
 version advance named there as re-land items.
+
+Maintenance 2026-12-23 (the checkpoint-034 promoted
+pass, gemini-critic-25.md): no row opened, closed, or
+filed; notes appended on RP-252 (finding 7: the row
+stands open on the promoted line, its closing leg
+failing for the second checkpoint running on this
+side's re-run of the promoted checkpoint-034 tree's
+own loaded gate, 31 of 32, the storage line reading
+"Storage (metadata): Divergence warning (reconcile)"
+at 38.38px against the 36px bound, PacksPanel.tsx
+byte-identical to the checkpoint-033 tree; the
+checkpoint-032 cure stands as a re-land item on the
+row under the correction plan's claim protocol) and
+on the DV-049 ground (finding 5: Gemini's reconciled
+copy of this register at 505 rows and 505 unique,
+its RP-128 to RP-132 duplicates re-IDd to RP-264 to
+RP-268 on that copy and two re-land tracking rows
+added, stands unadopted on the canonical face; the
+canonical register stands at 496 all-time entries).
+Pruning (the V3 form): the eligibility test ran over
+the standing closed set; no row returns, every
+remaining closed row held, the citation limb holding
+DV-024 (CP-38), DV-026 (DV-037), DV-033 (SN-01),
+DV-034 (DV-045, open in this register), SF1 (CP-23),
+RP-53 (RP-09, RP-54, RP-61, MT-05), and RP-128 to
+RP-132 (each closed ID borne by its standing open
+duplicate row), and the consumption limb holding
+SF3, SF4, and RP-230. Settled face: standing whole
+476 unique IDs (481 row entries: open 459,
+implemented-unverified 6, closed-verified 12,
+closed-other 3), closed residue lines 20, archive
+rows 20, all-time total 496; standing whole plus
+archived equals the all-time total and the residue
+count equals the archive count.
+
+Fold-021 successor accounting (the checkpoint-034
+promoted pass, gemini-critic-25.md): origin main
+advanced from e4d47c3 to c4d7068 in this act, the
+checkpoint-034 tree whole on main (tree
+ddf8793d2585c5b21906da477c6d53992f50b87e, 1820 tracked
+files, write-tree proof before the commit,
+fast-forward push, no force, fresh-clone verification
+of tip and tree after the push), the superseded main
+preserved first in the full-refs bundle
+usmc-tracker-pre-main-advance-cp034-2026-12-23.bundle
+(SHA-256 b8e978197ac1dda6870d6e3449f856a6ab32a4c6
+56f4dd4ccfa60e525ad3bb4b), and the new main published
+as checkpoint fold-021
+(EAF-RELEASE-20261223-1537-fold-021, Drive folder
+1CKlIWb4nG7vu8ROJyfXkqo6PKL6LIdKd) with channel twin
+REBASE-c4d7068 and the series index updated in
+place, MD5-verified (index at 46 entries). Each
+fold-line delta stands as carried in the new base
+already, superseded by the checkpoint line's own
+later form, or standing as a re-land item under the
+correction plan's claim protocol (its register home
+named on DV-033's successor accounting in the
+divergence register in the same act; the two
+standing re-land items, the DV-051 / RP-252
+storage-line cure and the 3.25.0-cp032-rc1 version
+advance, named there); none re-landed by hand and
+none silently dropped.

@@ -4427,3 +4427,119 @@ this act, and on RP-252 in the gap register; and the
 3.25.0-cp032-rc1 version advance, standing as a
 re-land item on DV-045); none re-landed by hand and
 none silently dropped.
+
+Maintenance 2026-12-23 (the checkpoint-034 promoted
+pass, gemini-critic-25.md): no row opened, closed, or
+filed; notes appended on DV-050 (finding 2: the folder
+promotion manifest's built-artifacts table stands at
+3 entries matching the tree 3 of 3, the server build
+entry of the checkpoint-033 folder table not standing
+in this table, and the in-tree artifact table matching
+its own tree 3 of 3; the identity legs stand narrowed
+by one leg, the in-tree base_checkpoint naming
+checkpoint-033, the checkpoint this candidate descends
+from; status READY_FOR_AUDIT and promoted false stand,
+base_candidate naming the RC12 candidate against the
+checkpoint's own CP034-RC1 promoted-from candidate,
+open_asks_carried 456 against the register's 458),
+DV-045 (finding 3: parity holds inside the tree at
+3.24.0-cp030-rc1 on both routers and package.json, and
+the version advance to 3.25.0-cp032-rc1 standing on
+checkpoint-032 remains uncarried for the second
+checkpoint running; the advance stands as a re-land
+item on the row; the row stands closed-verified on
+its parity leg), DV-031 (finding 4: a post-closure
+note: the skeleton stands byte-identical to
+checkpoint-031's file for the fourth checkpoint
+running, its checkpoint field naming the CP030-RC1
+candidate, generated 2026-12-23T10:41:37Z, not
+regenerated for the CP034-RC1 candidate; the snapshot
+set stands at 3 and no header_overlaps field stands;
+the folder manifest's dv031_distinct_from_cp033 claim
+speaks to the tarball only), DV-049 (finding 5:
+Gemini's reconciled gap-register copy of this act at
+505 rows, 505 unique, its RP-128 to RP-132 duplicates
+re-IDd to RP-264 to RP-268 and two re-land tracking
+rows added on that copy, against the canonical 496
+all-time face, the checkpoint tree's bundled copy at
+498 a third base; no shared act reconciles them; the
+row stands open), DV-013 (finding 6: the pack parity
+leg standing on the S3 audit's 658 of 658 reading;
+the recorded-run leg unverified in the standing form,
+the harness failing at fflate module resolution),
+DV-041 (finding 7: the relative-path cure stands
+cured on this side's re-run, node tools/gate
+/check.mjs --target . exiting 0 at preflight 87/87,
+runners 35/35, checks 86/86 over the promoted tree;
+the battery stands at 4 of 7 in pass 24's form, the
+cb0 leg failing on the battery harness's own path
+form; the row's remaining closing legs, a
+server-compile leg and a zero-byte source leg in the
+checkpoint's gate report, stand unexercised),
+DV-051 (finding 7: the row stands open on the
+promoted line, its priced closing leg failing for
+the second checkpoint running, the loaded gate's
+L-01 leg at 31 of 32 on the pre-cure long storage
+line at 38.38px, PacksPanel.tsx byte-identical to
+the checkpoint-033 tree; the checkpoint-032 cure
+stands as a re-land item on the row under the
+correction plan's claim protocol), and DV-033
+(finding 9, the fold-021 successor accounting below).
+Pruning (the V3 form): the eligibility test ran over
+the standing closed set, tested mechanically over
+the register's text; no row returns, every remaining
+closed row held on the citation limb (DV-016 cited
+by DV-050 and DV-051, DV-021 by DV-032, DV-024 by
+DV-028, DV-026 by DV-037, DV-047, DV-048, DV-049,
+DV-050, DV-051, DV-031 by DV-047, DV-049, DV-050,
+DV-051, DV-034 by DV-050, DV-044 by DV-047, DV-049,
+and DV-045 by DV-047, DV-048, DV-049, DV-050,
+DV-051). Settled face: standing whole 37 (29 open,
+8 closed), closed residue lines 14, archive rows
+15, all-time total 51; standing whole plus residues
+equals the all-time total, with the DV-026 exception
+standing as named on the face above (residues 14
+against archive rows 15, the one-row difference the
+exception carries).
+
+Fold-021 successor accounting (DV-033, the
+checkpoint-034 promoted pass, gemini-critic-25.md):
+origin main advanced from e4d47c3 to c4d7068 in this
+act, the checkpoint-034 tree whole on main (tree
+ddf8793d2585c5b21906da477c6d53992f50b87e, 1820 tracked
+files, write-tree proof before the commit,
+fast-forward push, no force, fresh-clone verification
+of tip and tree after the push), the superseded main
+preserved first in the full-refs bundle
+usmc-tracker-pre-main-advance-cp034-2026-12-23.bundle
+(SHA-256 b8e978197ac1dda6870d6e3449f856a6ab32a4c6
+56f4dd4ccfa60e525ad3bb4b, clone-from-bundle proof
+with the bundle's refs/remotes/origin/main ref at
+e4d47c3, taken before the push), and the new main
+published as checkpoint fold-021
+(EAF-RELEASE-20261223-1537-fold-021, Drive folder
+1CKlIWb4nG7vu8ROJyfXkqo6PKL6LIdKd) with channel twin
+REBASE-c4d7068 (parts 1lFC_Rntmp1ca_Z886qfXPxQq0vlQT-qe,
+1IWU6Lbzjg0WAp2K12r_ZSecaD6Nuf2FP and
+1FFG2VxyYVVAVua6J66BEAy3YoxCx8Sqw, bundle SHA-256
+e63c6ca576e8e79563b057b8947aabe7e9f8117df13cc164be
+7223148226b1e7, 19,481,873 bytes in three parts) and
+the series index updated in place, MD5-verified
+(index at 46 entries). Each fold-line delta: carried
+in the new base already (the fold-020 base whole, in
+c4d7068's ancestry, with the tree evidence above),
+superseded by the checkpoint line's own later form
+(fold-020's checkpoint form, superseded by fold-021
+in the series index), or standing as a re-land item
+under the correction plan's claim protocol (the two
+standing items carried forward from the fold-020
+accounting, named here again: the checkpoint-032
+line's DV-051 storage-line cure, standing as a
+re-land item on DV-051, standing open in this act,
+and on RP-252 in the gap register; and the
+3.25.0-cp032-rc1 version advance, standing as a
+re-land item on DV-045); one delta cured in this
+base is named here: the relative-path cure
+(check.mjs --target . at 35/35 and 86/86 on this
+side's re-run, recorded on DV-041); none re-landed
+by hand and none silently dropped.
