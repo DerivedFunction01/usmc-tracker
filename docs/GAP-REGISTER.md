@@ -3025,3 +3025,44 @@ standing re-land items, the DV-051 / RP-252
 storage-line cure and the 3.25.0-cp032-rc1 version
 advance, named there); none re-landed by hand and
 none silently dropped.
+
+Maintenance 2026-12-23 (the single-register act,
+owner direction 2026-12-23 11:32 EST: "There are
+two gap registers. Drop one of them, and report
+exact which files are affected and repointed"):
+Gemini's living gap-register copy is dropped as a
+register. Its three standing copies in the
+programme's Drive folders were trashed in this
+act, verified trashed on read-back: the Docs &
+Specs copy (GAP-REGISTER-2026-12-20.md,
+1cVS5mvuk2IYYVfnfxLZPTUH4dNWmF9fz, 428,234 bytes,
+the reconciled copy that displaced the canonical
+Docs copy under a new ID), and the two Reports &
+Audits copies (GAP-REGISTER-2026-12-20-RECONCILED-
+RC3.md, 1pCnjdi9Mpp3JU1SA8OJaHTr-TW-1HiYA, 449,456
+bytes; GAP-REGISTER-2026-12-20-RECONCILED-
+2026-12-23.md, 13_fZRP3gNxp95jBaZrS-TjG3lJATNkVN,
+444,989 bytes, the 505-row reconciled copy of
+pass 25 finding 5). From this act on, this
+register is the single gap register of the
+programme. It stands at home
+(webapp-loop/gap-register.md), on the records
+branch (docs/GAP-REGISTER.md on branch
+gap-register-2026-12-20), in Drive Docs & Specs
+and Reports & Audits at its standing IDs
+(1oKmcglWaDM88niX1zTQoQKVHM711s_KX and
+1RpmhBuQZCJPqsAJVzTh51hGp7VmXCptn, updated in
+place in this act and read back MD5-equal), and
+in the Corpus folder (gap-register.md,
+1bnzMTdQcQ8FDcG5Sdu-0c5Zs80ouV7dq, registered in
+tools/drive_sync.py CORPUS_SET). No row is filed,
+closed, or renumbered in this act; the register's
+counts stand as restated in the checkpoint-034
+maintenance entry above. The drop is recorded on
+DV-049 in the divergence register in the same
+act, where that row closes on this evidence.
+Gemini-side snapshots of the dropped register
+standing outside the two Drive folders (the
+superseded and stub copies in the other side's
+own folders) are not standing registers and are
+untouched; they stand as history.

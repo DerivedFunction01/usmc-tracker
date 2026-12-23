@@ -3615,12 +3615,38 @@ limb.
   its copy's lint PASS (491 rows, 491 unique IDs, 0
   duplicates), the previous copy retained in place
   under DV-046's cure form.
-- State: open (filed at candidate grade by the Wave A
-  batch candidate pass, gemini-critic-unified-kit-wave-a-batch.md).
+- State: closed (2026-12-23, the single-register
+  act). Filed at candidate grade by the Wave A
+  batch candidate pass, gemini-critic-unified-kit-wave-a-batch.md.
 - Closing evidence: a Gemini register copy whose
   renumbering takes numbers this register has not
   used, or the two registers' numbering reconciled in
   one act both sides read. Price: 0.25.
+- Closure (2026-12-23): the owner directed the
+  two-register state ended (2026-12-23 11:32 EST:
+  "There are two gap registers. Drop one of them,
+  and report exact which files are affected and
+  repointed"). Gemini's living register copy was
+  dropped in that act: its three standing copies in
+  the programme's Drive folders were trashed and
+  verified trashed (the Docs & Specs copy
+  1cVS5mvuk2IYYVfnfxLZPTUH4dNWmF9fz and the Reports
+  & Audits copies 1pCnjdi9Mpp3JU1SA8OJaHTr-TW-1HiYA
+  and 13_fZRP3gNxp95jBaZrS-TjG3lJATNkVN, named in
+  full in the gap register's maintenance entry of
+  the same date), and the canonical gap register
+  stands as the single gap register in every
+  location it stands. The closing evidence's second
+  limb is satisfied in its drop form: the two
+  registers' numbering is reconciled by the dropped
+  register ceasing to stand anywhere as a register,
+  the canonical numbering (RP-128 to RP-132 standing
+  as two rows each; RP-242 and RP-243 as filed on
+  this side) the only numbering in force. The
+  renumbering itself was never adopted. DV-046
+  stands open: its precedence and canonicality
+  claims in the other side's documents are not
+  withdrawn by this act.
 
 Maintenance 2026-12-22 (the Wave A batch and wave 4
 candidate passes: gemini-critic-unified-kit-wave-a-batch.md,
@@ -4543,3 +4569,18 @@ base is named here: the relative-path cure
 (check.mjs --target . at 35/35 and 86/86 on this
 side's re-run, recorded on DV-041); none re-landed
 by hand and none silently dropped.
+
+Maintenance 2026-12-23 (the single-register act,
+owner direction 2026-12-23 11:32 EST): DV-049
+closed on the drop of Gemini's living gap-register
+copy, as recorded on its row and in the gap
+register's maintenance entry of the same date; no
+other row moves in this act. Settled face after
+this act: standing whole 37 (28 open, 9 closed),
+closed residue lines 14, archive rows 15, all-time
+total 51; standing whole plus residues equals the
+all-time total, with the DV-026 exception standing
+as named on the face above. Pruning (the V3 form)
+is not run in this act, which is not a pass act;
+DV-049 stands whole in the closed set for the next
+pass's test, and no row moves to the archive.
