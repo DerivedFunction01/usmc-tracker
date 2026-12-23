@@ -2,7 +2,7 @@
   "schema": "tracker-release-manifest-v1",
   "release_id": "UNIFIED-KIT-CP037-RC1-2026-12-23",
   "version": "3.28.0-cp037-rc1",
-  "generated_at": "2026-12-23T18:12:15Z",
+  "generated_at": "2026-12-23T21:00:21Z",
   "status": "READY_FOR_AUDIT",
   "promoted": false,
   "self_certified": false,
@@ -12,18 +12,18 @@
   "artifacts": {
     "offline_html": {
       "path": "dist/tracker-app.html",
-      "bytes": 3231700,
-      "sha256": "e0187d865527a5cdddc4409a18509661a6fb527c509b0595cee94d8d31ee48b8"
+      "bytes": 3231911,
+      "sha256": "232dd80fcee67a28b67fc075a68a2f523e5518a88beb334321a2d50fa7108d70"
     },
     "hosted_html": {
       "path": "dist-hosted/tracker-app.html",
-      "bytes": 3238425,
-      "sha256": "56419820501effdfd707e212b678abc0027a67894070079766d8233468047cf9"
+      "bytes": 3238636,
+      "sha256": "f2b8e59b41dd5385376fcae7fb6a1a2d929c078c67ffe3e99cde48d3c6372027"
     },
     "hosted_index": {
       "path": "dist-hosted/index.html",
-      "bytes": 3238425,
-      "sha256": "56419820501effdfd707e212b678abc0027a67894070079766d8233468047cf9"
+      "bytes": 3238636,
+      "sha256": "f2b8e59b41dd5385376fcae7fb6a1a2d929c078c67ffe3e99cde48d3c6372027"
     }
   },
   "remediations_applied": [
@@ -547,7 +547,7 @@
     "S3-RC12-P2-5: Drive screenshots/ copied byte-identically from built tarball evidence/loaded/ (25/25 PNGs)"
   ],
   "candidate_revision": "cp037-rc1",
-  "built_at": "2026-12-23T17:44:46Z",
+  "built_at": "2026-12-23T21:00:21Z",
   "cp036_rc1_closures": [
     "P2-1: Expanded #/media screenshot coverage to 36 unique PNGs across desktop (1440x900) and landscape (844x390) x DAY/DUSK/NVG for both primary pack and secondary pack, organized in evidence/loaded/ subfolders under folder_density cap",
     "P2-2: Compacted landscape 844x390 #/media header and metadata chip spacing so Find text on page... sits above the 390px bottom fold (secondary pack bottom=333px, primary pack bottom=312px)",
