@@ -25,7 +25,7 @@ from scanner_extensions import (
     scan_xlsx_for_cross_pack_leaks,
 )
 
-SCHEMA_VERSION = "eaf-cp016-static-gate-v1.1"
+SCHEMA_VERSION = "tracker-cp016-static-gate-v1.1"
 
 
 def run_scan(target: Path, label: str | None = None) -> dict[str, Any]:
@@ -93,16 +93,16 @@ def run_self_check() -> dict[str, Any]:
             encoding="utf-8",
         )
         (root / "src" / "themes" / "demo" / "Bad.tsx").write_text(
-            'import x from "../../../packs/eaf/assets/x.json";\n'
+            'import x from "../../../packs/alpha/assets/x.json";\n'
             'const q = "SELECT COALESCE(class, \'x\') FROM shortfalls";\n'
             'const q2 = "SELECT i.qty_required_raw FROM items i";\n'
             'window.postMessage({ ok: true }, "*");\n'
-            'export const Bad = ({t}: any) => <div><span>{t.owner_role}</span><span>MECH_LEAD</span><span>Not set</span><span>M-31</span></div>;\n',
+            'export const Bad = ({t}: any) => <div><span>{t.owner_role}</span><span>MECH_LEAD</span><span>Not set</span><span>DEMO-EQ-1</span></div>;\n',
             encoding="utf-8",
         )
         (root / "scripts" / "verify-dual-target.mjs").write_text(
             'const lintArgs = ["eslint.js", "src", "tools", "-f", "json"];\n'
-            'try { execFileSync("python3", ["scripts/scan_eaf_constraints.py"]); } catch { }\n',
+            'try { execFileSync("python3", ["scripts/scan_pack_constraints.py"]); } catch { }\n',
             encoding="utf-8",
         )
         (root / "api" / "index.ts").write_text(
@@ -128,7 +128,7 @@ def run_self_check() -> dict[str, Any]:
             encoding="utf-8",
         )
         (root / "server" / "src" / "packRegistry.ts").write_text(
-            'export function resolvePackId() { return process.env.DEFAULT_PACK_ID ?? "motor-t"; }\n',
+            'export function resolvePackId() { return process.env.DEFAULT_PACK_ID ?? "beta"; }\n',
             encoding="utf-8",
         )
         res = run_scan(root, label="self-check-negative")
@@ -162,7 +162,7 @@ def run_self_check() -> dict[str, Any]:
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Strict CP016+ static gate scanner (zero suppressions).")
     p.add_argument("--target", default=None, help="Path to unpacked repository root.")
-    p.add_argument("--scan-xlsx", default=None, help="Path to an exported .xlsx file to inspect XML for EAF cross-pack leaks.")
+    p.add_argument("--scan-xlsx", default=None, help="Path to an exported .xlsx file to inspect XML for cross-pack leaks.")
     p.add_argument("--label", default=None, help="Human-readable label for scanned target.")
     p.add_argument("--out-json", default=None, help="Optional JSON report output path.")
     p.add_argument("--self-check", action="store_true", help="Run negative self-test verifying all 6 static gates + .xlsx check fail red on known bad fixtures.")

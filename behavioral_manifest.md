@@ -18,5 +18,5 @@
 - Spatial Graph `same_as` / containment edge jumps trigger NVG-safe 1-hop locator ring pulse (`sg-focus-pulse`, `sg-locator-ring`).
 - `A1` Triage Inbox animates burndown progress width and slide/fade item advance (`wa-triage-enter`).
 - `A4` Tool Checkout FOD Timer renders smooth radial SVG progression rings (`wa-fod-ring`) paired with shape+color+text urgency indicators.
-- Mode/route/sub-tab switching uses fast subtle `180–190ms` enter transitions (`gc4-panel-enter`).
+- Mode/route/sub-tab switching uses fast subtle `180 to 190ms` enter transitions (`gc4-panel-enter`).
 - In-app **Motion: On/Off** toggle auto-respects `prefers-reduced-motion: reduce` and URL `?motion=off`.

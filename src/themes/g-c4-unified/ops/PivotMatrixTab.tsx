@@ -1,8 +1,9 @@
 /** 5-Column Multi-Axis Pivot Matrix for G-C4 Readiness Ops.
- * Cross-foots items + unmapped shortfalls cleanly (1,734 grand total on EAF, 80 on MT).
+ * Cross-foots items + unmapped shortfalls cleanly (dynamic pack totals).
  * Strictly zero SQL - operates solely on AnalyticsPort rows. */
 import { useMemo, useState } from "react";
 import type { AnalyticsPort } from "../../../core/ports";
+import { Button } from "../../../ui";
 
 const PIVOT_COLS = ["nominal", "missing_status", "awaiting_order", "count_vs_design", "shipped_zero"] as const;
 type PivotCol = (typeof PIVOT_COLS)[number];
@@ -101,7 +102,7 @@ export function PivotMatrixTab({ analytics, onDrillClass }: PivotMatrixTabProps)
         </div>
         <div className="gc4-seg-group" role="group" aria-label="Pivot row axis">
           {(["system", "bay", "fsc"] as const).map((axis) => (
-            <button
+            <Button
               key={axis}
               type="button"
               className={`bi-nav-btn${rowAxis === axis ? " active" : ""}`}
@@ -109,7 +110,7 @@ export function PivotMatrixTab({ analytics, onDrillClass }: PivotMatrixTabProps)
               onClick={() => setRowAxis(axis)}
             >
               {axis === "system" ? "System / Kit" : axis === "bay" ? "Location Bay" : "FSC Group"}
-            </button>
+            </Button>
           ))}
         </div>
       </div>
@@ -125,9 +126,9 @@ export function PivotMatrixTab({ analytics, onDrillClass }: PivotMatrixTabProps)
                   {c === "nominal" ? (
                     COL_LABELS[c]
                   ) : (
-                    <button type="button" className="gc4-link-th" onClick={() => onDrillClass(c)}>
+                    <Button className="gc4-link-th" onClick={() => onDrillClass(c)}>
                       {COL_LABELS[c]}
-                    </button>
+                    </Button>
                   )}
                 </th>
               ))}
@@ -144,9 +145,9 @@ export function PivotMatrixTab({ analytics, onDrillClass }: PivotMatrixTabProps)
                       c === "nominal" ? (
                         row.counts[c].toLocaleString()
                       ) : (
-                        <button type="button" className="bi-link-btn" onClick={() => onDrillClass(c)}>
+                        <Button className="bi-link-btn" onClick={() => onDrillClass(c)}>
                           {row.counts[c].toLocaleString()}
-                        </button>
+                        </Button>
                       )
                     ) : (
                       <span className="gc4-zero-cell">0</span>
@@ -180,9 +181,9 @@ export function PivotMatrixTab({ analytics, onDrillClass }: PivotMatrixTabProps)
           <span className="gc4-muted-text">
             Showing {visibleEntries.length} of {matrix.entries.length} rows
           </span>
-          <button type="button" className="bi-link-btn" onClick={() => setShowAll((v) => !v)}>
+          <Button className="bi-link-btn" onClick={() => setShowAll((v) => !v)}>
             {showAll ? "Show top 28" : `Show all ${matrix.entries.length} rows`}
-          </button>
+          </Button>
         </div>
       )}
     </section>

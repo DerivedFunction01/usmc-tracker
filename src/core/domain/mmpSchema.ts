@@ -3,9 +3,9 @@ import { addDaysIso, formatIcsDtStamp, icsEscape, isValidIsoDate } from "../util
 import { downloadBlob } from "../utils/download";
 
 /** Canonical MMP Tasks Schema, Parser, Recurrence, RFC 5545 .ics Builder & Roll-Up (G-C4 v2.3).
- * Strict 11-column eaf-mmp-tasks-v1 contract; fail-fast SCHEMA_MISMATCH; zero PII/GPS/addresses. */
+ * Strict 11-column ops-mmp-tasks-v1 contract; fail-fast SCHEMA_MISMATCH; zero PII/GPS/addresses. */
 
-export const MMP_SCHEMA_VERSION = "eaf-mmp-tasks-v1";
+export const MMP_SCHEMA_VERSION = "ops-mmp-tasks-v1";
 
 export const MMP_COLUMNS = [
   "task_uid",
@@ -42,7 +42,7 @@ export interface MmpTask {
   meter_type?: "miles" | "hours" | "fuel" | "none";
   meter_current?: number;
   meter_due?: number;
-  /** Optional Motor T pack extension fields (GAP-4). */
+  /** Optional pack extension fields (GAP-4). */
   ero_sr?: string;
   nmcs_eta?: string;
   sl3_waiver?: string;
@@ -88,7 +88,7 @@ export interface MmpParseResult {
   tasks: MmpTask[];
 }
 
-/** Strict fail-fast parser for canonical 11-column .csv / .tsv (eaf-mmp-tasks-v1). */
+/** Strict fail-fast parser for canonical 11-column .csv / .tsv (ops-mmp-tasks-v1). */
 export function parseMmpDelimited(rawText: string): MmpParseResult {
   const cleaned = rawText.replace(/^\uFEFF/, "").trim();
   if (!cleaned) {
@@ -198,7 +198,7 @@ export function buildMmpIcs(tasks: MmpTask[], stampIso = "2026-12-20T15:00:00Z")
   const lines: string[] = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//EAF Tracker//MMP Offline Calendar v2.3//EN",
+    "PRODID:-//Ops Tracker//MMP Offline Calendar v2.3//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
   ];

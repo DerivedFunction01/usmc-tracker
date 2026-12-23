@@ -2,6 +2,8 @@
  * Enforces standing anti-scroll rule: Prev / Page X of Y / Next + compact page-size selector. */
 import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "../primitives/Button";
+import { Select } from "../primitives/Select";
 
 export interface UsePaginationOptions {
   initialPageSize?: number;
@@ -65,8 +67,8 @@ export function PaginationBar({
   if (totalItems === 0) return null;
   return (
     <nav className="gc4-pagination" aria-label={label}>
-      <button
-        type="button"
+      <Button
+        size="compact"
         className="gc4-pg-btn"
         disabled={page <= 1}
         onClick={() => onPageChange(Math.max(1, page - 1))}
@@ -74,12 +76,12 @@ export function PaginationBar({
       >
         <ChevronLeft size={14} aria-hidden="true" />
         <span>Prev</span>
-      </button>
+      </Button>
       <span className="gc4-pg-status">
         Page {page} of {totalPages}
       </span>
-      <button
-        type="button"
+      <Button
+        size="compact"
         className="gc4-pg-btn"
         disabled={page >= totalPages}
         onClick={() => onPageChange(Math.min(totalPages, page + 1))}
@@ -87,19 +89,15 @@ export function PaginationBar({
       >
         <span>Next</span>
         <ChevronRight size={14} aria-hidden="true" />
-      </button>
-      <select
+      </Button>
+      <Select
+        compact
         className="gc4-pg-size"
         aria-label="Rows per page"
-        value={pageSize}
-        onChange={(e) => onPageSizeChange(Number(e.target.value))}
-      >
-        {pageSizes.map((sz) => (
-          <option key={sz} value={sz}>
-            {sz}/pg
-          </option>
-        ))}
-      </select>
+        value={String(pageSize)}
+        onChange={(val) => onPageSizeChange(Number(val))}
+        options={pageSizes.map((sz) => ({ value: String(sz), label: `${sz}/pg` }))}
+      />
     </nav>
   );
 }

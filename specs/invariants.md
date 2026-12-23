@@ -25,7 +25,7 @@ Every pull request, patch, or checkpoint must satisfy all invariants below witho
 - **Root Polarity Attributes (`GC4-V2.5.1-P2-3`)**: `UnifiedApp.tsx` sets `data-theme="light|dark|nvg"`, `data-polarity="day|dusk|nvg"`, and `color-scheme` (`light`/`dark`) directly on `<html>` (`document.documentElement`) so outer top-nav chrome, scrollbars, and toggle buttons theme cohesively.
 - **WCAG AA & NVG Contrast**: All foreground/background pairs target `>= 4.5:1` contrast (softened crimson NVG active pills target `>= 6.0:1`).
 - **Mobile 390px Overflow**: Zero horizontal overflow (`scrollWidth <= innerWidth`) at `390px`, `768px`, and `1440px`.
-- **LOD 0–3 Fastener Ban**: Spatial `.obj` meshes under `packs/eaf/assets/obj/` omit tiny fasteners/bolts at LOD 0–3 to stay lean and readable.
+- **LOD 0 to 3 Fastener Ban**: Spatial `.obj` meshes under `packs/eaf/assets/obj/` omit tiny fasteners/bolts at LOD 0 to 3 to stay lean and readable.
 - **SVG Strict XML**: Every `.svg` under `packs/eaf/` must parse cleanly under strict XML (`xml.etree.ElementTree`, e.g., escaping `&` as `&amp;` in attributes).
 
 ## 4. Layering Boundary (G1 Zero-SQL)

@@ -51,7 +51,7 @@ export class HostedHttpSyncAuthAdapter implements SyncAuthAdapter {
     proposedHash: string,
   ): StagingDiffEnvelope {
     return {
-      schema: "eaf-staging-diff-v1",
+      schema: "tracker-staging-diff-v1",
       mosId: this.mosId,
       baseHash,
       proposedHash,

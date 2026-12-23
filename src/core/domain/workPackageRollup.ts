@@ -248,7 +248,7 @@ export function evaluateWorkPackageRun(
     items_snapshot: items,
     contention_flags: [],
     spawned_task_uids: [],
-    base_hash_ref: opts.baseHashRef ?? "sha256:eaf-gc4-v24-local",
+    base_hash_ref: opts.baseHashRef ?? "sha256:gc4-local",
   };
 }
 

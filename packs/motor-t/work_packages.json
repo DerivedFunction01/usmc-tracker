@@ -3143,7 +3143,7 @@
     {
       "uid": "CL9-SPARE-08",
       "kind": "part",
-      "label": "Hutchinson Hutchinson Run-Flat Insert #08",
+      "label": "Hutchinson Run-Flat Insert #08",
       "status": "FMC",
       "on_hand": 10,
       "location": "MT-BAY-07",
@@ -3335,7 +3335,7 @@
     {
       "uid": "CL9-SPARE-20",
       "kind": "part",
-      "label": "Hutchinson Hutchinson Run-Flat Insert #20",
+      "label": "Hutchinson Run-Flat Insert #20",
       "status": "FMC",
       "on_hand": 10,
       "location": "MT-BAY-07",
@@ -3527,7 +3527,7 @@
     {
       "uid": "CL9-SPARE-32",
       "kind": "part",
-      "label": "Hutchinson Hutchinson Run-Flat Insert #32",
+      "label": "Hutchinson Run-Flat Insert #32",
       "status": "FMC",
       "on_hand": 10,
       "location": "MT-BAY-07",
@@ -3719,7 +3719,7 @@
     {
       "uid": "CL9-SPARE-44",
       "kind": "part",
-      "label": "Hutchinson Hutchinson Run-Flat Insert #44",
+      "label": "Hutchinson Run-Flat Insert #44",
       "status": "FMC",
       "on_hand": 10,
       "location": "MT-BAY-07",

@@ -1,3 +1,4 @@
+@layer reset, tokens, base, layout, components, utilities, responsive;
 /* G-C4 Unified design tokens (checkpoint-016 CSS cleanup) */
 @layer tokens {
   :root[data-polarity="day"] {
@@ -221,5 +222,29 @@
     --radius-lg: 10px;
     --radius-xl: 12px;
     --radius-pill: 999px;
+    /* Semantic layout, touch, focus, and stacking tokens (Wave 1) */
+    --header-h: 56px;
+    --row-h-compact: 28px;
+    --row-h-default: 36px;
+    --row-h-touch: 44px;
+    --ui-focus-ring: 2px solid var(--bi-accent);
+    --z-base: 0;
+    --z-panel: 1;
+    --z-raised: 2;
+    --z-elevated: 3;
+    --z-badge-top: 4;
+    --z-dock: 6;
+    --z-controls: 40;
+    --z-sticky: 200;
+    --z-overlay: 300;
+    --z-overlay-above: 301;
+    --z-overlay-top: 302;
+    --z-modal: 400;
+    --z-popover: 500;
+    --z-toast: 600;
+    --z-tooltip: 700;
+    --z-scrim: 890;
+    --z-drawer: 900;
+    --z-top: 9999;
   }
 }

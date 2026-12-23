@@ -4,6 +4,7 @@ import { humanLabel } from "../../../core/domain/humanLabels";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Calendar, ChevronLeft, ChevronRight, Download, ListChecks, Printer, Upload } from "lucide-react";
 import { HelpPopover } from "../HelpPopover";
+import { Button, Checkbox, FileTrigger, DataTable } from "../../../ui";
 import {
   buildMmpIcs,
   isTaskOverdue,
@@ -116,7 +117,7 @@ export function MmpCalendarView({
 
   const handleExportIcs = () => {
     const ics = buildMmpIcs(filteredTasks, `${refDate}T15:00:00Z`);
-    const fname = `eaf-mmp-calendar-${refDate}.ics`;
+    const fname = `ops-mmp-calendar-${refDate}.ics`;
     triggerBlobDownload(fname, ics, "text/calendar;charset=utf-8");
     setErrorMsg("");
     setStatusMsg(`Exported ${fname} (${filteredTasks.length} events).`);
@@ -124,7 +125,7 @@ export function MmpCalendarView({
 
   const handleExportDelimited = (fmt: "csv" | "tsv") => {
     const data = serializeMmpDelimited(tasks, fmt);
-    const fname = `eaf-mmp-tasks-v1-${refDate}.${fmt}`;
+    const fname = `ops-mmp-tasks-v1-${refDate}.${fmt}`;
     triggerBlobDownload(fname, data, fmt === "csv" ? "text/csv;charset=utf-8" : "text/tab-separated-values;charset=utf-8");
     setErrorMsg("");
     setStatusMsg(`Exported ${fname} (${tasks.length} tasks).`);
@@ -150,54 +151,60 @@ export function MmpCalendarView({
     <div className="mmp-cal-wrap" data-testid="mmp-calendar-view">
       <div className="mmp-cal-toolbar wa-no-print">
         <div className="mmp-cal-nav">
-          <button type="button" className="amv-mini-btn" onClick={() => stepMonth(-1)} aria-label="Previous month">
+          <Button size="compact" className="amv-mini-btn" onClick={() => stepMonth(-1)} aria-label="Previous month">
             <ChevronLeft size={13} aria-hidden="true" />
-          </button>
+          </Button>
           <span className="mmp-cal-title" data-testid="mmp-month-label">{MONTH_NAMES[month]} {year}</span>
-          <button type="button" className="amv-mini-btn" onClick={() => stepMonth(1)} aria-label="Next month">
+          <Button size="compact" className="amv-mini-btn" onClick={() => stepMonth(1)} aria-label="Next month">
             <ChevronRight size={13} aria-hidden="true" />
-          </button>
+          </Button>
           <HelpPopover label="Calendar help" testId="help-mmp-calendar">
             Pure HTML/SVG offline calendar with R3-04 FEFO dots, Drill-Weekend Agenda print sheet, RFC 5545 .ics export, and strict 11-column CSV/TSV import.
           </HelpPopover>
         </div>
 
         <div className="mmp-cal-modes">
-          <button
-            type="button"
+          <Button
+            size="compact"
+            variant={subMode === "month" ? "primary" : "default"}
             className={`bi-nav-btn${subMode === "month" ? " active" : ""}`}
             data-testid="mmp-cal-mode-month"
             onClick={() => setSubMode("month")}
           >
             <Calendar size={12} aria-hidden="true" /> Month
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
+            size="compact"
+            variant={subMode === "agenda" ? "primary" : "default"}
             className={`bi-nav-btn${subMode === "agenda" ? " active" : ""}`}
             data-testid="mmp-cal-mode-agenda"
             onClick={() => setSubMode("agenda")}
           >
             <ListChecks size={12} aria-hidden="true" /> Drill Agenda
-          </button>
+          </Button>
         </div>
 
         <div className="mmp-cal-actions">
-          <button type="button" className="ui-btn ui-btn-primary" data-testid="mmp-export-ics-btn" onClick={handleExportIcs}>
+          <Button variant="primary" data-testid="mmp-export-ics-btn" onClick={handleExportIcs}>
             <Download size={12} aria-hidden="true" /> .ics
-          </button>
-          <button type="button" className="amv-mini-btn" data-testid="mmp-export-csv-btn" onClick={() => handleExportDelimited("csv")}>
+          </Button>
+          <Button size="compact" className="amv-mini-btn" data-testid="mmp-export-csv-btn" onClick={() => handleExportDelimited("csv")}>
             .csv
-          </button>
-          <button type="button" className="amv-mini-btn" data-testid="mmp-export-tsv-btn" onClick={() => handleExportDelimited("tsv")}>
+          </Button>
+          <Button size="compact" className="amv-mini-btn" data-testid="mmp-export-tsv-btn" onClick={() => handleExportDelimited("tsv")}>
             .tsv
-          </button>
-          <label className="amv-mini-btn mmp-file-label">
+          </Button>
+          <FileTrigger
+            size="compact"
+            buttonClassName="amv-mini-btn mmp-file-label"
+            accept=".csv,.tsv,text/csv,text/tab-separated-values"
+            onChange={(e) => void handleImportFile(e)}
+          >
             <Upload size={12} aria-hidden="true" /> Import
-            <input type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" onChange={(e) => void handleImportFile(e)} hidden />
-          </label>
-          <button type="button" className="amv-mini-btn" onClick={() => window.print()}>
+          </FileTrigger>
+          <Button size="compact" className="amv-mini-btn" onClick={() => window.print()}>
             <Printer size={12} aria-hidden="true" /> Print
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -208,14 +215,13 @@ export function MmpCalendarView({
           ["INVENTORY", "Inv / FSMAO / Safe"],
           ["TURN-IN", "Turn-In"],
         ] as const).map(([key, label]) => (
-          <label key={key} className="mmp-layer-chk">
-            <input
-              type="checkbox"
-              checked={layers[key]}
-              onChange={(e) => setLayers((prev) => ({ ...prev, [key]: e.target.checked }))}
-            />
-            {label}
-          </label>
+          <Checkbox
+            key={key}
+            className="mmp-layer-chk"
+            label={label}
+            checked={layers[key]}
+            onChange={(checked) => setLayers((prev) => ({ ...prev, [key]: checked }))}
+          />
         ))}
       </div>
 
@@ -244,9 +250,10 @@ export function MmpCalendarView({
                       {visible.map((t) => {
                         const tone = mmpDotTone(t, refDate);
                         return (
-                          <button
+                          <Button
                             key={t.task_uid}
-                            type="button"
+                            variant="ghost"
+                            size="compact"
                             className={`mmp-cal-event mmp-accent-${tone}`}
                             title={`${t.task_uid}: ${t.title} (${t.due_date})`}
                             aria-label={`${t.task_uid}: ${t.title}`}
@@ -254,7 +261,7 @@ export function MmpCalendarView({
                           >
                             <span className={`cad-dot mmp-dot-${tone}`} aria-hidden="true" />
                             <span className="mmp-cal-ev-text">{t.category}: {t.title}</span>
-                          </button>
+                          </Button>
                         );
                       })}
                       {overflow > 0 && <span className="mmp-cal-more">+{overflow}</span>}
@@ -270,7 +277,7 @@ export function MmpCalendarView({
           {agendaGroups.map(([date, list]) => (
             <div key={date} className="mmp-agenda-day">
               <div className="mmp-agenda-date">{date}{date === refDate ? " (TODAY)" : ""}</div>
-              <table className="sm-q-table mmp-agenda-table">
+              <DataTable className="sm-q-table mmp-agenda-table" scroll={false}>
                 <thead>
                   <tr>
                     <th>UID</th>
@@ -296,7 +303,7 @@ export function MmpCalendarView({
                     );
                   })}
                 </tbody>
-              </table>
+              </DataTable>
             </div>
           ))}
         </div>

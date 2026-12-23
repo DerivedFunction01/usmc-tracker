@@ -1,19 +1,26 @@
-import type { InputHTMLAttributes } from "react";
+import { forwardRef, type InputHTMLAttributes } from "react";
 
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
-  type?: "text" | "search" | "number" | "date";
+  type?: "text" | "search" | "number" | "date" | "range";
   mono?: boolean;
   invalid?: boolean;
+  compact?: boolean;
 }
 
-export function Input({ type = "text", mono = false, invalid = false, className = "", ...rest }: InputProps) {
+export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
+  { type = "text", mono = false, invalid = false, compact = false, className = "", ...rest },
+  ref,
+) {
   const isMono = mono || type === "number";
+  const baseCls = type === "range" ? "ui-range" : "ui-input";
+  const cls = `${baseCls}${compact && type !== "range" ? " ui-input-compact" : ""}${isMono ? " ui-mono" : ""} ${className}`.trim();
   return (
     <input
+      ref={ref}
       type={type}
       aria-invalid={invalid || undefined}
-      className={`ui-input${isMono ? " ui-mono" : ""} ${className}`.trim()}
+      className={cls}
       {...rest}
     />
   );
-}
+});

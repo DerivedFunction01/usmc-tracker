@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* anti_slop_playwright.spec.mjs — Computed-style DOM Anti-Slop Gate for EAF Tracker (checkpoint-016+). */
+/* anti_slop_playwright.spec.mjs — Computed-style DOM Anti-Slop Gate for Unified Tracker. */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";

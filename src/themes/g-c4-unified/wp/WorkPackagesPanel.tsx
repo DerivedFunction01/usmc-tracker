@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Calendar, CheckSquare, Copy, Download, Layers, Plus, Snowflake, Upload } from "lucide-react";
 import { HelpPopover } from "../HelpPopover";
 import { humanLabel } from "../../../core/domain/humanLabels";
-import { PaginationBar, usePagination } from "../../../ui";
+import { Button, Checkbox, Input, PaginationBar, Select, Textarea, usePagination } from "../../../ui";
 import { triggerBlobDownload, type MmpTask } from "../../../core/domain/mmpSchema";
 import { triggerFieldCountXlsxDownload, triggerXlsxDownload } from "../../../core/domain/xlsxWriter";
 import {
@@ -279,22 +279,22 @@ export function WorkPackagesPanel({
         <div className="wp-actions">
           <div className="wp-scale-stepper" role="group" aria-label="Scale sites">
             <span className="wp-scale-label">Sites:</span>
-            <button type="button" className="amv-mini-btn wp-step-btn" data-testid="wp-scale-dec" onClick={() => setScaleSites((s) => Math.max(1, s - 1))} aria-label="Decrease sites">-</button>
+            <Button size="compact" className="amv-mini-btn wp-step-btn" data-testid="wp-scale-dec" onClick={() => setScaleSites((s) => Math.max(1, s - 1))} aria-label="Decrease sites">-</Button>
             <span className="wp-scale-val" data-testid="wp-scale-val">{scaleSites}</span>
-            <button type="button" className="amv-mini-btn wp-step-btn" data-testid="wp-scale-inc" onClick={() => setScaleSites((s) => Math.min(6, s + 1))} aria-label="Increase sites">+</button>
+            <Button size="compact" className="amv-mini-btn wp-step-btn" data-testid="wp-scale-inc" onClick={() => setScaleSites((s) => Math.min(6, s + 1))} aria-label="Increase sites">+</Button>
           </div>
-          <button type="button" className={`amv-mini-btn${authorMode === "new" ? " active" : ""}`} data-testid="wp-btn-new" onClick={() => setAuthorMode((m) => (m === "new" ? "none" : "new"))}>
+          <Button size="compact" variant={authorMode === "new" ? "primary" : "default"} className={`amv-mini-btn${authorMode === "new" ? " active" : ""}`} data-testid="wp-btn-new" onClick={() => setAuthorMode((m) => (m === "new" ? "none" : "new"))}>
             <Plus size={12} aria-hidden="true" /> New
-          </button>
-          <button type="button" className={`amv-mini-btn${authorMode === "save_sel" ? " active" : ""}`} data-testid="wp-btn-save-sel" onClick={() => setAuthorMode((m) => (m === "save_sel" ? "none" : "save_sel"))}>
+          </Button>
+          <Button size="compact" variant={authorMode === "save_sel" ? "primary" : "default"} className={`amv-mini-btn${authorMode === "save_sel" ? " active" : ""}`} data-testid="wp-btn-save-sel" onClick={() => setAuthorMode((m) => (m === "save_sel" ? "none" : "save_sel"))}>
             <CheckSquare size={12} aria-hidden="true" /> Save Sel
-          </button>
-          <button type="button" className="amv-mini-btn" data-testid="wp-btn-clone" onClick={() => activeWp && handleCloneVariant(activeWp)}>
+          </Button>
+          <Button size="compact" className="amv-mini-btn" data-testid="wp-btn-clone" onClick={() => activeWp && handleCloneVariant(activeWp)}>
             <Copy size={12} aria-hidden="true" /> Clone Variant
-          </button>
-          <button type="button" className={`amv-mini-btn${authorMode === "intake" ? " active" : ""}`} data-testid="wp-btn-intake" onClick={() => setAuthorMode((m) => (m === "intake" ? "none" : "intake"))}>
+          </Button>
+          <Button size="compact" variant={authorMode === "intake" ? "primary" : "default"} className={`amv-mini-btn${authorMode === "intake" ? " active" : ""}`} data-testid="wp-btn-intake" onClick={() => setAuthorMode((m) => (m === "intake" ? "none" : "intake"))}>
             <Upload size={12} aria-hidden="true" /> Intake
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -303,30 +303,25 @@ export function WorkPackagesPanel({
 
       {authorMode === "new" && (
         <div className="wp-author-bar wa-no-print" data-testid="wp-compose-form">
-          <input className="mmp-input" placeholder="Package name" value={newName} onChange={(e) => setNewName(e.target.value)} />
-          <select className="mmp-input" value={newChildUid} onChange={(e) => setNewChildUid(e.target.value)} aria-label="Child sub-package">
-            {wps.map((w) => <option key={w.wp_uid} value={w.wp_uid}>{w.wp_uid}</option>)}
-          </select>
-          <button type="button" className="bi-nav-btn active" onClick={handleCreateCompose}>Create</button>
+          <Input className="mmp-input" placeholder="Package name" value={newName} onChange={(e) => setNewName(e.target.value)} />
+          <Select className="mmp-input" compact value={newChildUid} onChange={(val) => setNewChildUid(val)} label="Child sub-package" options={wps.map((w) => ({ value: w.wp_uid, label: w.wp_uid }))} />
+          <Button size="compact" variant="primary" className="bi-nav-btn active" onClick={handleCreateCompose}>Create</Button>
         </div>
       )}
 
       {authorMode === "save_sel" && (
         <div className="wp-author-bar wa-no-print" data-testid="wp-save-sel-form">
           {initialCatalog.slice(0, 6).map((c) => (
-            <label key={c.uid} className="mmp-layer-chk">
-              <input type="checkbox" checked={Boolean(selectedCatalog[c.uid])} onChange={(e) => setSelectedCatalog((p) => ({ ...p, [c.uid]: e.target.checked }))} />
-              <span className="mmp-mono">{c.uid}</span>
-            </label>
+            <Checkbox key={c.uid} className="mmp-layer-chk" label={c.uid} checked={Boolean(selectedCatalog[c.uid])} onChange={(checked) => setSelectedCatalog((p) => ({ ...p, [c.uid]: checked }))} />
           ))}
-          <button type="button" className="bi-nav-btn active" onClick={handleSaveSelection}>Save Package</button>
+          <Button size="compact" variant="primary" className="bi-nav-btn active" onClick={handleSaveSelection}>Save Package</Button>
         </div>
       )}
 
       {authorMode === "intake" && (
         <div className="wp-intake-box wa-no-print" data-testid="wp-intake-form">
-          <textarea className="mmp-input wp-intake-ta" rows={3} value={intakeText} onChange={(e) => setIntakeText(e.target.value)} aria-label="Paste TSV or CSV requirements" />
-          <button type="button" className="ui-btn ui-btn-primary" onClick={handleIntakePaste}>Validate &amp; Stage</button>
+          <Textarea className="mmp-input wp-intake-ta" rows={3} value={intakeText} onChange={(e) => setIntakeText(e.target.value)} aria-label="Paste TSV or CSV requirements" />
+          <Button variant="primary" onClick={handleIntakePaste}>Validate &amp; Stage</Button>
         </div>
       )}
 
@@ -343,8 +338,8 @@ export function WorkPackagesPanel({
 
           return (
             <div key={wp.wp_uid} className={`wp-item mmp-accent-${tone}${isOpen ? " open" : ""}`} role="listitem" data-testid={`wp-row-${wp.wp_uid}`}>
-              <button
-                type="button"
+              <Button
+                variant="ghost"
                 className="wp-row-btn"
                 aria-expanded={isOpen}
                 onClick={() => setExpandedWpUid((cur) => (cur === wp.wp_uid ? "" : wp.wp_uid))}
@@ -364,22 +359,20 @@ export function WorkPackagesPanel({
                     <span className="mmp-mono wp-ovlp" data-testid={`wp-ovlp-${wp.wp_uid}`}>!{run.contention_flags.length}</span>
                   )}
                 </span>
-              </button>
+              </Button>
 
               {isOpen && (
                 <div className="wp-drawer" data-testid={`wp-drawer-${wp.wp_uid}`}>
                   <div className="wp-drawer-head">
                     <span className="mmp-mono">Prep: {run.lead_start_date}, Owner: {humanLabel(wp.owner_role)}, State: {humanLabel(run.state)}</span>
-                    <label className="mmp-layer-chk">
-                      <input type="checkbox" checked={showAllRows} onChange={(e) => setShowAllRows(e.target.checked)} />
-                      Show all ({run.items_snapshot.length})
-                    </label>
+                    <Checkbox className="mmp-layer-chk" label={`Show all (${run.items_snapshot.length})`} checked={showAllRows} onChange={(checked) => setShowAllRows(checked)} />
                   </div>
 
                   {run.contention_flags.length > 0 && (
                     <div className="wp-contention-banner" data-testid={`wp-contention-${wp.wp_uid}`}>
-                      <button
-                        type="button"
+                      <Button
+                        variant="ghost"
+                        size="compact"
                         className="wp-cf-toggle"
                         aria-expanded={contentionOpen}
                         data-testid={`wp-contention-toggle-${wp.wp_uid}`}
@@ -387,7 +380,7 @@ export function WorkPackagesPanel({
                       >
                         <span>CONTENTION ({run.contention_flags.length})</span>
                         <span>{contentionOpen ? "Hide" : "Show"}</span>
-                      </button>
+                      </Button>
                       {contentionOpen && (
                         <div className="wp-cf-list">
                           {run.contention_flags.map((cf, idx) => (
@@ -426,7 +419,7 @@ export function WorkPackagesPanel({
                               {it.cal_due_date ? `CAL ${it.cal_due_date} ` : ""}
                               {it.location}
                             </span>
-                            <button type="button" className="amv-mini-btn wp-zoom-btn" onClick={() => onZoomToNode(it.location.split(" › ")[0] || "Tool Room", it.ref_uid)}>Zoom</button>
+                            <Button size="compact" className="amv-mini-btn wp-zoom-btn" onClick={() => onZoomToNode(it.location.split(" › ")[0] || "Tool Room", it.ref_uid)}>Zoom</Button>
                           </div>
                         );
                       })}
@@ -443,21 +436,21 @@ export function WorkPackagesPanel({
                   </div>
 
                   <div className="wp-drawer-actions">
-                    <button type="button" className="bi-nav-btn active wp-act-btn" data-testid="wp-spawn-mmp-btn" onClick={() => handleSpawn(wp, run)}>
+                    <Button size="compact" variant="primary" className="bi-nav-btn active wp-act-btn" data-testid="wp-spawn-mmp-btn" onClick={() => handleSpawn(wp, run)}>
                       Spawn to MMP
-                    </button>
-                    <button type="button" className="amv-mini-btn wp-act-btn" data-testid="wp-pullsheet-ca-btn" onClick={() => handleExportPullSheet(wp, run, "ca")}>
+                    </Button>
+                    <Button size="compact" className="amv-mini-btn wp-act-btn" data-testid="wp-pullsheet-ca-btn" onClick={() => handleExportPullSheet(wp, run, "ca")}>
                       <Download size={12} aria-hidden="true" /> Pull .xlsx (C+A)
-                    </button>
-                    <button type="button" className="amv-mini-btn wp-act-btn" data-testid="wp-pullsheet-b-btn" onClick={() => handleExportPullSheet(wp, run, "b")}>
+                    </Button>
+                    <Button size="compact" className="amv-mini-btn wp-act-btn" data-testid="wp-pullsheet-b-btn" onClick={() => handleExportPullSheet(wp, run, "b")}>
                       <Download size={12} aria-hidden="true" /> Pull .xlsx (B)
-                    </button>
-                    <button type="button" className="amv-mini-btn wp-act-btn" data-testid="wp-export-ics-btn" onClick={() => handleExportIcs(wp, run)}>
+                    </Button>
+                    <Button size="compact" className="amv-mini-btn wp-act-btn" data-testid="wp-export-ics-btn" onClick={() => handleExportIcs(wp, run)}>
                       <Calendar size={12} aria-hidden="true" /> .ics
-                    </button>
-                    <button type="button" className="amv-mini-btn wp-act-btn" data-testid="wp-freeze-btn" onClick={() => handleFreeze(wp, run)}>
+                    </Button>
+                    <Button size="compact" className="amv-mini-btn wp-act-btn" data-testid="wp-freeze-btn" onClick={() => handleFreeze(wp, run)}>
                       <Snowflake size={12} aria-hidden="true" /> Freeze Run
-                    </button>
+                    </Button>
                   </div>
                 </div>
               )}

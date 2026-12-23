@@ -7,7 +7,7 @@ This repository is **completely self-contained**. Assume no external branch, sib
 | File | Purpose |
 | --- | --- |
 | [`specs/contract.json`](specs/contract.json) | Machine-checkable contract: version, build targets, 4 edge ports, non-negotiables, privacy exclusions, asset counts, and executable gate commands. |
-| [`specs/invariants.md`](specs/invariants.md) | Hard invariants (compile-time `__BUILD_TARGET__` isolation, zero CDN, zero VBA, `<10 MiB` offline HTML, WCAG AA / NVG polarity contrast, 390px 0px overflow, LOD 0–3 fastener ban, privacy exclusions, zero PAR-12 OBJs). |
+| [`specs/invariants.md`](specs/invariants.md) | Hard invariants (compile-time `__BUILD_TARGET__` isolation, zero CDN, zero VBA, `<10 MiB` offline HTML, WCAG AA / NVG polarity contrast, 390px 0px overflow, LOD 0 to 3 fastener ban, privacy exclusions, zero PAR-12 OBJs). |
 | [`specs/acceptance-gates.md`](specs/acceptance-gates.md) | Exact verification gates (`npm run verify`) and the mandatory cold-agent change workflow (`spec update -> implement -> verify -> blind critic -> checkpoint`). |
 | [`ADAPTER-BOUNDARY.md`](ADAPTER-BOUNDARY.md) | Ports & Adapters contract (`src/adapters/`), dead-code elimination rules, and Node/Vercel backend boundary (`server/`, `api/index.ts`, `vercel.json`). |
 | [`AGENTS.md`](AGENTS.md) | Concise onboarding map for autonomous/cold agents entering this repo with zero prior context. |

@@ -8,9 +8,10 @@ import { MroTriageCockpit, type PickZoneId } from "./MroTriageCockpit";
 import { RadialQuickMenu, type RadialActionId } from "./RadialQuickMenu";
 import { computeSafePaddedViewBox } from "./viewerMath";
 import type { Q5FamilyRecord } from "./zipHydrator";
-import groupedRaw from "../../../core/data/grouped-families-v2.1.json";
+import groupedRaw from "virtual:pack-data/grouped-families-v2.1";
 import type { SpatialJumpDetail } from "../CommandPalette";
 import { useSpatialModels } from "../../../core/ports";
+import { Badge, Button, StatusBanner, DataTable } from "../../../ui";
 
 
 function DriveAnchorRef({ driveId }: { driveId: string }) {
@@ -43,8 +44,8 @@ const BAY_FOCUS_ZONES: Record<BayFocusId, { label: string; parent: BayFocusId | 
   office: { label: "BAY-16 Office", parent: "bay", vb: [14, 30, 88, 108] },
   cptl: { label: "CPTL", parent: "bay", vb: [100, 30, 96, 108] },
   tool: { label: "Tool Room", parent: "bay", vb: [194, 30, 96, 108] },
-  fuels: { label: "Fuels (NON-EAF)", parent: "bay", vb: [288, 30, 88, 108] },
-  arff: { label: "ARFF (NOT EAF)", parent: "bay", vb: [24, 162, 92, 98] },
+  fuels: { label: "Fuels (Out of Scope)", parent: "bay", vb: [288, 30, 88, 108] },
+  arff: { label: "ARFF (Out of Scope)", parent: "bay", vb: [24, 162, 92, 98] },
   m31_1: { label: "Slot #1", parent: "bay", vb: [130, 162, 96, 98] },
   m31_2: { label: "Slot #2", parent: "bay", vb: [240, 162, 96, 98] },
   yard06: { label: "YARD-06 Matting", parent: "yard", vb: [396, 186, 200, 92] },
@@ -155,8 +156,8 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
         familyRef.current?.scrollIntoView({ behavior: prefersReducedMotionBay() ? "auto" : "smooth", block: "nearest" });
       }
     };
-    window.addEventListener("eaf.spatial.jump", onJump);
-    return () => window.removeEventListener("eaf.spatial.jump", onJump);
+    window.addEventListener("tracker.spatial.jump", onJump);
+    return () => window.removeEventListener("tracker.spatial.jump", onJump);
   }, [focusBayZone, emitSync]);
 
   const breadcrumbChain: BayFocusId[] = [];
@@ -185,16 +186,16 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
       { id: "ARCH-WRECKER", label: "MTVR MK36 Wrecker", family: "MTVR", dims: "8.84 x 2.49 x 3.59 m" },
     ];
     return (
-      <section className="panel sm-wrap" data-testid="spatial-models-mt-panel" aria-label="Motor Transport Spatial Models">
+      <section className="panel sm-wrap" data-testid="spatial-models-mt-panel" aria-label="Vehicle Fleet Spatial Models">
         <div className="sm-head">
           <div>
             <h2 className="sm-title">Spatial Models &amp; Fleet Archetypes</h2>
-            <div className="bi-subtitle">Active pack: {population || "Motor Transport"}. 7 embedded vehicle archetypes, nominal only.</div>
+            <div className="bi-subtitle">Active pack: {population || "Vehicle Fleet"}. 7 embedded vehicle archetypes, nominal only.</div>
           </div>
         </div>
         <div ref={viewerRef}>
           <AssetModelViewer
-            population="motor-t"
+            population={population}
             selectedModelId={activeModelId.startsWith("ARCH-") ? activeModelId : "ARCH-HMMWV-CARGO"}
             onSelectModel={(id) => {
               setActiveModelId(id);
@@ -202,17 +203,17 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
             }}
           />
         </div>
-        <div className="amv-mt-arch-grid" aria-label="Motor Transport archetypes">
+        <div className="amv-mt-arch-grid" aria-label="Vehicle fleet archetypes">
           {mtArchetypes.map((a) => (
-            <button
+            <Button
               key={a.id}
-              type="button"
+              variant="ghost"
               className={`amv-mt-arch-card${activeModelId === a.id ? " active" : ""}`}
               onClick={() => setActiveModelId(a.id)}
             >
               <span className="amv-mt-arch-title">{a.label}</span>
               <span className="amv-mt-arch-meta">{a.family}, {a.dims}</span>
-            </button>
+            </Button>
           ))}
         </div>
       </section>
@@ -232,23 +233,22 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
             Spatial Models &amp; Bay <HelpPopover label="Spatial Models info" testId="help-spatial-models">Nominal reference models for offline inspection (not dimensional drawings).</HelpPopover>
           </h2>
           <div className="bi-subtitle">
-            EAF Active Scope: nominal reference models (offline)
+            Active Pack Scope: nominal reference models (offline)
           </div>
         </div>
-        <button
-          type="button"
+        <Button
           className="bi-nav-btn sm-sync-btn"
           data-testid="emit-sync-btn"
           onClick={() => emitSync("M31-MOBILITY-BOX_held", m31.model_id)}
         >
           <Radio size={14} aria-hidden="true" /> Sync Selection
-        </button>
+        </Button>
       </div>
 
-      {/* Elevated Interactive 3D / 2D Asset Viewer (29 real EAF OBJs embedded, above fold) */}
+      {/* Elevated Interactive 3D / 2D Asset Viewer (29 embedded OBJs, above fold) */}
       <div ref={viewerRef}>
         <AssetModelViewer
-          population="eaf"
+          population={population}
           selectedModelId={activeModelId === "PRIMARY-ASSET" ? m31.model_id : activeModelId}
           onSelectModel={(id) => {
             setActiveModelId(id);
@@ -264,9 +264,9 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
       </div>
 
       {lastSync && (
-        <div className="sm-sync-banner" role="status" data-testid="sync-status-banner">
+        <StatusBanner tone="ok" compact className="sm-sync-banner" testId="sync-status-banner">
           Synced <strong>{lastSync.payload.selectedEntityId}</strong> ({lastSync.payload.activeModel}, {lastSync.payload.degraded_to_2d ? "2D fallback" : "3D active"})
-        </div>
+        </StatusBanner>
       )}
 
       <div className="sm-grid">
@@ -276,7 +276,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
             <h3>
               <Compass size={15} aria-hidden="true" /> {m31.model_id === "PRIMARY-ASSET" ? "Primary Asset Hero Overview" : `${m31.model_id} Hero Overview`}
             </h3>
-            <span className="bi-badge ok">{m31.parity.contract_to_obj_ratio} parity</span>
+            <Badge tone="ok" className="bi-badge ok">{m31.parity.contract_to_obj_ratio} parity</Badge>
           </div>
           <div className="sm-stat-row">
             <div className="sm-stat">
@@ -345,27 +345,28 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
             {breadcrumbChain.map((zid, idx) => (
               <span key={zid} className="sm-crumb-item">
                 {idx > 0 && <span className="sm-crumb-sep" aria-hidden="true">&rsaquo;</span>}
-                <button
-                  type="button"
+                <Button
+                  size="compact"
+                  variant={zid === bayFocus ? "primary" : "ghost"}
                   className={`sm-crumb-btn${zid === bayFocus ? " current" : ""}`}
                   onClick={() => focusBayZone(zid)}
                 >
                   {BAY_FOCUS_ZONES[zid].label}
-                </button>
+                </Button>
               </span>
             ))}
-            <button
-              type="button"
+            <Button
+              size="compact"
               className="amv-mini-btn sm-crumb-back"
               data-testid="strategic-zoom-btn"
               title="Strategic zoom toggle (Z): Yard → Bay → Tool Room"
               onClick={() => focusBayZone(bayFocus === "yard" ? "bay" : bayFocus === "bay" ? "tool" : "yard")}
             >
               Zoom (Z): {bayFocus === "yard" ? "Bay" : bayFocus === "bay" ? "Tool" : "Yard"}
-            </button>
+            </Button>
             {BAY_FOCUS_ZONES[bayFocus].parent && (
-              <button
-                type="button"
+              <Button
+                size="compact"
                 className="amv-mini-btn sm-crumb-back"
                 data-testid="bay-zoom-back-btn"
                 onClick={() => {
@@ -374,12 +375,12 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
                 }}
               >
                 Back (Esc)
-              </button>
+              </Button>
             )}
           </div>
           <div className="sm-svg-scroll-cue" aria-hidden="true">Swipe horizontally to inspect full floorplan &rarr;</div>
           <div className="sm-svg-scroll-shell">
-          <div className="sm-svg-wrap" aria-label="Real-scale EAF North Bay versus Motor T Main Building schematic">
+          <div className="sm-svg-wrap" aria-label="Real-scale Primary Bay versus Adjacent Building schematic">
             <svg
               viewBox={bayVb.map((n) => n.toFixed(1)).join(" ")}
               className="sm-bay-svg"
@@ -387,13 +388,13 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
               data-focus-zone={bayFocus}
               data-semantic-lod={bayFocus === "yard" ? "strategic" : "detail"}
               role="img"
-              aria-label="EAF North Bay 20.4 by 21.4 meters versus Motor T Others 53.0 by 22.5 meters non-EAF"
+              aria-label="Primary Bay 20.4 by 21.4 meters versus Adjacent Building 53.0 by 22.5 meters out of scope"
             >
               {/* Background yard_frame */}
               <rect x="4" y="4" width="732" height="332" rx="6" fill="var(--bi-surface-alt)" stroke="var(--bi-border-strong)" strokeWidth="1" />
-              {/* Left: EAF North Bay 20.4 x 21.4 m */}
+              {/* Left: Primary North Bay 20.4 x 21.4 m */}
               <rect x="18" y="34" width="356" height="270" rx="4" fill="var(--bi-surface)" stroke="var(--bi-accent)" strokeWidth="2" />
-              <text x="196" y="23" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--bi-ink)">EAF North Bay: 20.4 &times; 21.4 m (67 &times; 70 ft)</text>
+              <text x="196" y="23" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--bi-ink)">Primary Bay: 20.4 &times; 21.4 m (67 &times; 70 ft)</text>
               {/* West Office Strip BAY-16 (0.0 px flush) */}
               <rect className="sm-bay-clickable" data-testid="bay-zone-office" x="24" y="44" width="80" height="90" fill="var(--bi-accent-soft)" stroke="var(--bi-accent)" strokeWidth="1.2" onClick={() => focusBayZone("office")} />
               <text x="64" y="79" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-ink)">BAY-16</text>
@@ -415,16 +416,16 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
               <text x="236" y="83" textAnchor="middle" fontSize="10.5" fill="var(--bi-ink-muted)">Grey N-S</text>
               <text x="236" y="100" textAnchor="middle" fontSize="10.5" fill="var(--bi-ink-muted)" data-testid="tool-dim-label">6.75/8m</text>
               <line x1="258" y1="80" x2="271" y2="80" stroke="var(--bi-ink-muted)" strokeWidth="0.6" strokeDasharray="2 1" />
-              {/* Fuels (NOT EAF) */}
+              {/* Fuels (adjacent scope) */}
               <rect className="sm-bay-clickable" data-testid="bay-zone-fuels" x="288" y="44" width="80" height="90" fill="var(--bi-warn-soft)" stroke="var(--bi-warn)" strokeWidth="1" onClick={() => focusBayZone("fuels")} />
               <text x="328" y="80" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-warn)">Fuels</text>
-              <text x="328" y="102" textAnchor="middle" fontSize="10.5" fill="var(--bi-warn)">NON-EAF</text>
+              <text x="328" y="102" textAnchor="middle" fontSize="10.5" fill="var(--bi-warn)">OUT OF SCOPE</text>
               {/* Open BAY-18 corridor */}
               <text x="196" y="158" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-ok)">BAY-18 open corridor</text>
               {/* SW ARFF + twin primary asset slots */}
               <rect className="sm-bay-clickable" data-testid="bay-zone-arff" x="28" y="176" width="84" height="78" rx="2" fill="var(--bi-warn-soft)" stroke="var(--bi-warn)" strokeWidth="1" strokeDasharray="3 2" onClick={() => focusBayZone("arff")} />
               <text x="70" y="207" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-warn)">ARFF</text>
-              <text x="70" y="229" textAnchor="middle" fontSize="10.5" fill="var(--bi-warn)">NOT EAF</text>
+              <text x="70" y="229" textAnchor="middle" fontSize="10.5" fill="var(--bi-warn)">OUT OF SCOPE</text>
               <g className="sm-bay-clickable" role="button" tabIndex={0} aria-label="Open primary asset slot 1 in interactive 3D/2D viewer" data-testid="bay-click-m31-1" onClick={() => { focusBayZone("m31_1"); openModel(m31.model_id, "UNIT-1"); }} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModel(m31.model_id, "UNIT-1"); } }}>
                 <rect x="136" y="176" width="88" height="78" rx="2" fill="var(--bi-ok-soft)" stroke="var(--bi-ok)" strokeWidth="1.4" />
                 <text x="180" y="207" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-ok)">Slot #1</text>
@@ -440,10 +441,10 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
               <line x1="242" y1="304" x2="314" y2="304" stroke="var(--bi-ink)" strokeWidth="3.5" />
               <text x="196" y="324" textAnchor="middle" fontSize="10.5" fill="var(--bi-ink-muted)">South Doors 12.2 m (60%), 4.1 m clear/side</text>
 
-              {/* Right: Motor T / Others (NON-EAF) + YARD-06 */}
+              {/* Right: Secondary / Others + YARD-06 */}
               <rect x="404" y="34" width="318" height="136" rx="4" fill="var(--bi-surface)" stroke="var(--bi-border-strong)" strokeWidth="1.5" strokeDasharray="5 3" />
-              <text x="563" y="79" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--bi-ink)">Motor T / Others</text>
-              <text x="563" y="106" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-warn)">NON-EAF: 53.0 &times; 22.5 m (174 &times; 74 ft)</text>
+              <text x="563" y="79" textAnchor="middle" fontSize="12" fontWeight="700" fill="var(--bi-ink)">Adjacent Building</text>
+              <text x="563" y="106" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-warn)">ADJACENT: 53.0 &times; 22.5 m (174 &times; 74 ft)</text>
               <text x="563" y="131" textAnchor="middle" fontSize="10.5" fill="var(--bi-ink-muted)">Aerial ISO proxy, 0.1232 m/px (n=7)</text>
 
               {/* YARD-06 Matting */}
@@ -463,7 +464,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
               {bayFocus === "yard" && (
                 <g data-testid="semantic-yard-glyph" aria-hidden="true">
                   <rect x="28" y="48" width="32" height="16" rx="2" fill="var(--bi-accent)" />
-                  <text x="44" y="60" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-active-ink)">EAF</text>
+                  <text x="44" y="60" textAnchor="middle" fontSize="10.5" fontWeight="700" fill="var(--bi-active-ink)">BAY</text>
                 </g>
               )}
               {/* Branch C directed pick-path polyline overlay (1->2->3->4) */}
@@ -527,7 +528,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
             <div className="sm-anchors-label">Drill-Visit Items (4)</div>
             <ol className="sm-drill-list">
               {q2.open_drill_visit_items.map((item, idx) => (
-                <div role="listitem" key={idx} className={activeDrillIdx === idx ? "sm-drill-active" : undefined} data-testid={`drill-item-${idx}`}><button type="button" className="sm-drill-btn" onClick={() => { setActiveDrillIdx(idx); focusBayZone((["cptl", "yard06", "tool", "tool"] as BayFocusId[])[idx] || "bay"); }}>{item}</button></div>
+                <div role="listitem" key={idx} className={activeDrillIdx === idx ? "sm-drill-active" : undefined} data-testid={`drill-item-${idx}`}><Button variant="ghost" className="sm-drill-btn" onClick={() => { setActiveDrillIdx(idx); focusBayZone((["cptl", "yard06", "tool", "tool"] as BayFocusId[])[idx] || "bay"); }}>{item}</Button></div>
               ))}
             </ol>
           </div>
@@ -578,7 +579,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
             <div className="sm-q-meta">
               <span>basis: <code>{fmtMeta(gq.queue3a.basis)}</code> </span>
               <span>dimensional claim: <code>{String(gq.queue3a.dimensional_claim)}</code> </span>
-              <button type="button" className="amv-inline-btn" data-testid="open-q3a-hmmwv" onClick={() => openModel("MT-M998", "MT-M998")}>View 3D/2D</button>
+              <Button size="compact" className="amv-inline-btn" data-testid="open-q3a-hmmwv" onClick={() => openModel("MT-M998", "MT-M998")}>View 3D/2D</Button>
             </div>
             <div role="list" className="sm-q-list">
               {gq.queue3a.items.map((it) => (
@@ -614,7 +615,7 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
             <div role="list" className="sm-q-list">
               {gq.queue3b.items.map((m) => (
                 <div role="listitem" key={m.file}>
-                  <strong>{fmtMeta(m.system)}</strong> - {m.verts.toLocaleString()}v / {m.faces.toLocaleString()}f / {m.groups}g (<code>{fmtMeta(m.basis)}</code>) <button type="button" className="amv-inline-btn" onClick={() => openModel(m.file.includes("geoprobe") ? "MAJ-02-GEOPROBE" : "MAJ-01-DCP-F83", m.file.includes("geoprobe") ? "MAJ-02-GEOPROBE" : "MAJ-01-DCP-F83")}>3D/2D</button>
+                  <strong>{fmtMeta(m.system)}</strong> - {m.verts.toLocaleString()}v / {m.faces.toLocaleString()}f / {m.groups}g (<code>{fmtMeta(m.basis)}</code>) <Button size="compact" className="amv-inline-btn" onClick={() => openModel(m.file.includes("geoprobe") ? "MAJ-02-GEOPROBE" : "MAJ-01-DCP-F83", m.file.includes("geoprobe") ? "MAJ-02-GEOPROBE" : "MAJ-01-DCP-F83")}>3D/2D</Button>
                 </div>
               ))}
             </div>
@@ -640,10 +641,10 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
             <div className="sm-q-meta">
               <span>basis: <code>{fmtMeta(gq.queue3c.basis)}</code> </span>
               <span>dimensional claim: <code>{String(gq.queue3c.dimensional_claim)}</code> </span>
-              <span>{gq.queue3c.obj_count} models, {gq.queue3c.ortho_svg_count} plans ({gq.queue3c.eaf_rows} EAF / {gq.queue3c.mt_rows} MT)</span>
+              <span>{gq.queue3c.obj_count} models, {gq.queue3c.ortho_svg_count} plans ({gq.queue3c.primary_rows} Primary / {gq.queue3c.secondary_rows} Secondary)</span>
             </div>
             <div className="sm-q-table-wrap">
-              <table className="sm-q-table" aria-label="Queue 3C proxy asset models">
+              <DataTable className="sm-q-table" scroll={false} ariaLabel="Queue 3C proxy asset models">
                 <thead>
                   <tr>
                     <th>Asset ID</th>
@@ -654,13 +655,13 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
                 <tbody>
                   {gq.queue3c.assets.map((a) => (
                     <tr key={a.entity_id}>
-                      <td><button type="button" className="amv-link-btn" onClick={() => openModel(a.entity_id, a.entity_id)}><code>{a.entity_id}</code></button></td>
+                      <td><Button size="compact" variant="ghost" className="amv-link-btn" onClick={() => openModel(a.entity_id, a.entity_id)}><code>{a.entity_id}</code></Button></td>
                       <td>{a.rows}</td>
                       <td>{a.verts}v/{a.faces}f/{a.groups}g</td>
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </DataTable>
             </div>
             <div className="sm-anchors">
               <div className="sm-anchors-label">Read-only Drive anchors ({gq.queue3c.folder_id})</div>

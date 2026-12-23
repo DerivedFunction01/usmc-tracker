@@ -149,6 +149,25 @@ export function MediaViewer({
   const [pdfRenderedSize, setPdfRenderedSize] = useState<{ w: number; h: number } | null>(null);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const metaBadgesRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const el = metaBadgesRef.current;
+    if (!el) return;
+    const syncOverflow = () => {
+      const overflows = el.scrollWidth > el.clientWidth + 1 && el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
+      el.dataset.overflowsRight = overflows ? "true" : "false";
+    };
+    syncOverflow();
+    el.addEventListener("scroll", syncOverflow, { passive: true });
+    window.addEventListener("resize", syncOverflow);
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(syncOverflow) : null;
+    ro?.observe(el);
+    return () => {
+      el.removeEventListener("scroll", syncOverflow);
+      window.removeEventListener("resize", syncOverflow);
+      ro?.disconnect();
+    };
+  });
   const dragRef = useRef<{ startX: number; startY: number; origX: number; origY: number } | null>(null);
   const swipeRef = useRef<{ startX: number; startY: number } | null>(null);
   const pinchDistRef = useRef<number | null>(null);
@@ -374,10 +393,17 @@ export function MediaViewer({
 
   const figureOptions = useMemo(
     () =>
-      pages.map((p, i) => ({
-        value: String(i),
-        label: `p.${p.pageNum} - ${p.figureRef ? `${p.figureRef}: ` : ""}${p.title.slice(0, 36)}`,
-      })),
+      pages.map((p, i) => {
+        const rawTitle = p.title.trim();
+        const shortTitle =
+          rawTitle.length > 36
+            ? `${rawTitle.slice(0, 36).replace(/\s+\S*$/, "").trimEnd()}...`
+            : rawTitle;
+        return {
+          value: String(i),
+          label: `p.${p.pageNum} - ${p.figureRef ? `${p.figureRef}: ` : ""}${shortTitle}`,
+        };
+      }),
     [pages]
   );
 
@@ -544,7 +570,7 @@ export function MediaViewer({
     >
       {/* Header metadata & grade honesty strip */}
       <div className="ui-mv-header">
-        <div className="ui-mv-meta-badges">
+        <div className="ui-mv-meta-badges" ref={metaBadgesRef}>
           {(() => {
             const label = activePage.photoStandIn
               ? "Stand-In"
@@ -563,7 +589,7 @@ export function MediaViewer({
           {activePage.sectionRef && <Badge mono>{activePage.sectionRef}</Badge>}
           {isNvgActive && (
             <span className="ui-mv-nvg-note">
-              NVG filter active - color cues suppressed
+              NVG: color cues suppressed
             </span>
           )}
           {loadedTextSpans.length > 0 && (
@@ -669,9 +695,9 @@ export function MediaViewer({
         {railOpen && pages.length > 1 && (
           <nav className="ui-mv-rail" aria-label="Page thumbnail rail">
             {pages.map((p, idx) => (
-              <button
+              <Button
                 key={p.id}
-                type="button"
+                variant="ghost"
                 className={`ui-mv-thumb${idx === safeIndex ? " active" : ""}`}
                 onClick={() => onPageChange(idx)}
                 aria-current={idx === safeIndex ? "page" : undefined}
@@ -687,7 +713,7 @@ export function MediaViewer({
                   <span className="ui-mv-thumb-fallback ui-tnum">p.{p.pageNum}</span>
                 )}
                 <span className="ui-mv-thumb-caption">{p.figureRef ? ` ${p.figureRef}` : ` p.${p.pageNum}`}</span>
-              </button>
+              </Button>
             ))}
           </nav>
         )}
@@ -699,9 +725,9 @@ export function MediaViewer({
               {(activePage.regions ?? []).map((reg, idx) => {
                 const isActive = activeRegionId === reg.id;
                 return (
-                  <button
+                  <Button
                     key={reg.id}
-                    type="button"
+                    variant="ghost"
                     role="listitem"
                     className={`ui-mv-hotspot-label${isActive ? " is-active" : ""}`}
                     onMouseEnter={() => setActiveRegionId(reg.id)}
@@ -712,7 +738,7 @@ export function MediaViewer({
                   >
                     <span className="ui-mv-legend-num ui-tnum">{idx + 1}</span>
                     <span>{reg.label}</span>
-                  </button>
+                  </Button>
                 );
               })}
             </div>

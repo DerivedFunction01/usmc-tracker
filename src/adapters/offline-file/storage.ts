@@ -1,6 +1,6 @@
 import type { StateSnapshotEnvelope, StorageAdapter, StorageSaveResult } from "../types";
 
-const DB_NAME = "eaf-adapter-storage-v1";
+const DB_NAME = "tracker-adapter-storage-v1";
 const STORE_NAME = "snapshots";
 
 function openDb(): Promise<IDBDatabase | null> {
@@ -41,7 +41,7 @@ export class OfflineFileStorageAdapter implements StorageAdapter {
   readonly backendLabel = "IndexedDB + session-memory fallback (file://)";
   private readonly mem = new Map<string, Uint8Array>();
 
-  constructor(mosId = "EAF") {
+  constructor(mosId = "") {
     this.mosId = mosId;
   }
 

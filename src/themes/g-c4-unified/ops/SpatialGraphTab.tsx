@@ -1,3 +1,4 @@
+import { Button, Input } from "../../../ui";
 /** Spatial Graph Explorer tab for G-C4 v1.2 (R16).
  * Reads D2-safe open-ended spatial-overlay.json via useSpatialOverlay port.
  * Strictly zero SQL - zero closed enums, zero fabricated metric dimensions. */
@@ -15,10 +16,7 @@ export interface SpatialGraphTabProps {
   population: string;
 }
 
-const DEFAULT_FOCUS: Record<string, { kind: string; id: string }> = {
-  eaf: { kind: "item", id: "ITM-01668" },
-  mt: { kind: "item", id: "MT-00001" },
-};
+const DEFAULT_FOCUS: Record<string, { kind: string; id: string }> = {};
 
 const CONTAINMENT_RELS = new Set(["contained_in", "stowed_in", "mounted_on", "part_of", "deployed_at"]);
 const TOPOLOGY_RELS = new Set(["adjacent_to", "facing", "across_from", "behind", "above", "below"]);
@@ -38,7 +36,7 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
     return { kind: "item", id: "" };
   });
 
-  // Reset focus and filter cleanly on pack switch (zero EAF -> MT leakage)
+  // Reset focus and filter cleanly on pack switch (zero cross-pack leakage)
   useEffect(() => {
     const def = DEFAULT_FOCUS[overlay.populationKey];
     if (def && overlay.entityMap.has(entityKey(def.kind, def.id))) {
@@ -99,7 +97,7 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
     const target = overlay.entityMap.get(entityKey(targetKind, targetId));
     const isPlaceholder = ed.grade === "unverified-placeholder";
     return (
-      <button
+      <Button
         key={`${direction}-${ed.edge_id}`}
         type="button"
         className="sg-edge-btn"
@@ -122,7 +120,7 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
           )}
           <span className="sg-edge-kind">{targetKind}</span>
         </span>
-      </button>
+      </Button>
     );
   };
 
@@ -154,31 +152,30 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
       </details>
 
       <div className="panel sg-filter-bar">
-        <input
+        <Input
           type="search"
           aria-label="Search spatial graph entities"
-          placeholder="Search ID, name, or open role tag (e.g. ISO container, hmmwv, pelican)..."
+          placeholder="Search ID, name, or open role tag (e.g. ISO container, vehicle, case)..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="sg-search"
         />
         <div className="sg-rel-pills" role="group" aria-label="Filter by open relation predicate">
-          <button
-            type="button"
+          <Button
             className={`bi-bookmark-btn${relationFilter === "all" ? " active" : ""}`}
             onClick={() => setRelationFilter("all")}
           >
             All relations
-          </button>
+          </Button>
           {overlay.relations.map((rel) => (
-            <button
+            <Button
               key={rel}
               type="button"
               className={`bi-bookmark-btn${relationFilter === rel ? " active" : ""}`}
               onClick={() => setRelationFilter(rel)}
             >
               {fmtLabel(rel)}
-            </button>
+            </Button>
           ))}
         </div>
       </div>
@@ -199,7 +196,7 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
                 overlay.edgesFrom(ent.entity_kind, ent.entity_id).length +
                 overlay.edgesTo(ent.entity_kind, ent.entity_id).length;
               return (
-                <button
+                <Button
                   key={entityKey(ent.entity_kind, ent.entity_id)}
                   type="button"
                   className={`sg-entity-row${isSelected ? " active" : ""}`}
@@ -214,7 +211,7 @@ export function SpatialGraphTab({ population }: SpatialGraphTabProps) {
                     <span>{entRoles.slice(0, 2).map((r) => fmtLabel(r.role_tag)).join(", ") || "untagged"} </span>
                     <span>{edgeCount} edge{edgeCount === 1 ? "" : "s"}</span>
                   </div>
-                </button>
+                </Button>
               );
             })}
             {filteredEntities.length === 0 && (

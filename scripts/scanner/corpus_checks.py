@@ -11,10 +11,10 @@ from .common import make_finding, read_text_safe, walk_repo_files
 
 
 ALLOWED_VARIANT_WEIGHTS = ("lightweight", "full")
-M31_ITER_ROOT = "M31 Modeling Iterations"
-M31_ITER_SUBFOLDERS = ("Modeling", "Assemblies", "Views", "Verification")
-M31_ITER_RE = re.compile(r"(?:^|[_\-/])iter-\d+(?:[_\-./]|$)", re.IGNORECASE)
-M31_ITER_DIR_RE = re.compile(r"^iter-\d+$", re.IGNORECASE)
+PACK_ITER_ROOT = "Modeling Iterations"
+PACK_ITER_SUBFOLDERS = ("Modeling", "Assemblies", "Views", "Verification")
+PACK_ITER_RE = re.compile(r"(?:^|[_\-/])iter-\d+(?:[_\-./]|$)", re.IGNORECASE)
+PACK_ITER_DIR_RE = re.compile(r"^iter-\d+$", re.IGNORECASE)
 ALLOWED_MEDIA_KINDS = ("depicts", "documents", "evidences")
 STAND_IN_GRADES = ("photo_stand_in", "stand_in")
 
@@ -51,32 +51,32 @@ def check_corpus_variant_weight(root: Path) -> tuple[str, list[dict[str, Any]], 
     return status, findings, {"checked_files": len(targets), "declared": found_weights}
 
 
-def check_corpus_m31_iter_naming(root: Path) -> tuple[str, list[dict[str, Any]], dict[str, Any]]:
+def check_corpus_iter_naming(root: Path) -> tuple[str, list[dict[str, Any]], dict[str, Any]]:
     findings: list[dict[str, Any]] = []
-    m31_files = 0
-    is_direct_m31_root = root.resolve().name == M31_ITER_ROOT
+    iter_files = 0
+    is_direct_iter_root = root.resolve().name == PACK_ITER_ROOT
     views_iter_dirs: set[str] = set()
     for p in walk_repo_files(root):
         relp = p.relative_to(root).as_posix()
-        if is_direct_m31_root:
+        if is_direct_iter_root:
             after = relp
-        elif M31_ITER_ROOT in relp:
-            after = relp.split(M31_ITER_ROOT + "/", 1)[-1]
+        elif PACK_ITER_ROOT in relp:
+            after = relp.split(PACK_ITER_ROOT + "/", 1)[-1]
         else:
             continue
-        m31_files += 1
+        iter_files += 1
         parts = after.split("/")
-        if len(parts) < 2 or parts[0] not in M31_ITER_SUBFOLDERS:
-            findings.append(make_finding("corpus_m31_iter_naming", "corpus/m31-loose-iteration-file", "notice", relp, "File inside M31 Modeling Iterations/ should live under Modeling, Assemblies, Views, or Verification."))
-        in_views_iter_sub = len(parts) >= 3 and parts[0] == "Views" and bool(M31_ITER_DIR_RE.match(parts[1]))
+        if len(parts) < 2 or parts[0] not in PACK_ITER_SUBFOLDERS:
+            findings.append(make_finding("corpus_iter_naming", "corpus/iter-loose-iteration-file", "notice", relp, "File inside Modeling Iterations/ should live under Modeling, Assemblies, Views, or Verification."))
+        in_views_iter_sub = len(parts) >= 3 and parts[0] == "Views" and bool(PACK_ITER_DIR_RE.match(parts[1]))
         if in_views_iter_sub:
             views_iter_dirs.add(f"{parts[0]}/{parts[1]}")
-        if not M31_ITER_RE.search(p.name) and not in_views_iter_sub:
-            findings.append(make_finding("corpus_m31_iter_naming", "corpus/m31-missing-iter-tag", "error", relp, "Artifact inside M31 Modeling Iterations/ missing 'iter-<n>' in filename."))
+        if not PACK_ITER_RE.search(p.name) and not in_views_iter_sub:
+            findings.append(make_finding("corpus_iter_naming", "corpus/iter-missing-iter-tag", "error", relp, "Artifact inside Modeling Iterations/ missing 'iter-<n>' in filename."))
     status = "FAIL" if any(f["severity"] == "error" for f in findings) else "PASS"
     return status, findings, {
-        "m31_files_checked": m31_files,
-        "direct_root_mode": is_direct_m31_root,
+        "iter_files_checked": iter_files,
+        "direct_root_mode": is_direct_iter_root,
         "views_iter_subfolders": sorted(views_iter_dirs),
     }
 
@@ -148,7 +148,7 @@ def check_corpus_media_mappings(root: Path) -> tuple[str, list[dict[str, Any]], 
 
 
 
-# ---- Promoted v1.3 Checks (EAFG-004, EAFG-009, EAFG-002, EAFG-B11) ----
+# ---- Promoted v1.3 Corpus Checks ----
 def check_svg_xml_validity(root: Path) -> tuple[str, list[dict[str, Any]], dict[str, Any]]:
     findings: list[dict[str, Any]] = []
     svgs = [p for p in walk_repo_files(root) if p.suffix.lower() == ".svg"]

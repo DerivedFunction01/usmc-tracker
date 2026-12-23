@@ -97,7 +97,7 @@ export function buildCorePropsXml(meta: XlsxMeta, title: string): string {
     `xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">` +
     `<dc:title>${safeXmlText(title, false)}</dc:title>` +
     `<dc:subject>${safeXmlText(meta.schema_ver, false)}</dc:subject>` +
-    `<dc:creator>EAF Tracker G-C4 v2.4 (zero-dep OOXML)</dc:creator>` +
+    `<dc:creator>G-C4 Workspace (zero-dep OOXML)</dc:creator>` +
     `<dcterms:created xsi:type="dcterms:W3CDTF">${ts}</dcterms:created>` +
     `<dcterms:modified xsi:type="dcterms:W3CDTF">${ts}</dcterms:modified>` +
     `</cp:coreProperties>`

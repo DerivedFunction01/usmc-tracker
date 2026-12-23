@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useCountSession, type CloseSummary } from "../core/ports";
+import { Button, Input, Select } from "../ui";
 
 interface Props {
   operator: string;
@@ -41,23 +42,37 @@ export function Sessions({ operator, selectedSessionId, onSelectSession }: Props
       <section className="panel">
         <h3>Open a count session</h3>
         <div className="row">
-          <select value={scopeKind} onChange={(e) => setScopeKind(e.target.value as "location" | "kit")}>
-            <option value="location">Location scope</option>
-            <option value="kit">Kit scope</option>
-          </select>
-          <select value={scopeId} onChange={(e) => setScopeId(e.target.value)}>
-            <option value="">Choose scope</option>
-            {(scopeKind === "location" ? cs.locations : cs.kits).map((r) => (
-              <option key={String(r.id)} value={String(r.id)}>
-                {scopeKind === "location" ? `${String(r.name)} (${String(r.id)})` : String(r.id)}
-              </option>
-            ))}
-          </select>
-          <select value={mode} onChange={(e) => setMode(e.target.value)}>
-            <option value="sighted">Sighted</option>
-            <option value="blind">Blind (expected quantities hidden)</option>
-          </select>
-          <button onClick={open}>Open session</button>
+          <Select
+            label="Session scope kind"
+            value={scopeKind}
+            onChange={(val) => setScopeKind(val as "location" | "kit")}
+            options={[
+              { value: "location", label: "Location scope" },
+              { value: "kit", label: "Kit scope" },
+            ]}
+          />
+          <Select
+            label="Session scope target"
+            value={scopeId}
+            onChange={(val) => setScopeId(val)}
+            options={[
+              { value: "", label: "Choose scope" },
+              ...(scopeKind === "location" ? cs.locations : cs.kits).map((r) => ({
+                value: String(r.id),
+                label: scopeKind === "location" ? `${String(r.name)} (${String(r.id)})` : String(r.id),
+              })),
+            ]}
+          />
+          <Select
+            label="Session count mode"
+            value={mode}
+            onChange={(val) => setMode(val)}
+            options={[
+              { value: "sighted", label: "Sighted" },
+              { value: "blind", label: "Blind (expected quantities hidden)" },
+            ]}
+          />
+          <Button onClick={open}>Open session</Button>
           {note && <span>{note}</span>}
         </div>
       </section>
@@ -66,15 +81,18 @@ export function Sessions({ operator, selectedSessionId, onSelectSession }: Props
         <h3>Record a receipt</h3>
         {cs.requisitions.length ? (
           <div className="row">
-            <select value={receiptReq} onChange={(e) => setReceiptReq(e.target.value)}>
-              <option value="">Choose requisition</option>
-              {cs.requisitions.map((r) => (
-                <option key={String(r.id)} value={String(r.id)}>{String(r.id)}</option>
-              ))}
-            </select>
-            <input placeholder="quantity received" value={receiptQty}
+            <Select
+              label="Choose requisition"
+              value={receiptReq}
+              onChange={(val) => setReceiptReq(val)}
+              options={[
+                { value: "", label: "Choose requisition" },
+                ...cs.requisitions.map((r) => ({ value: String(r.id), label: String(r.id) })),
+              ]}
+            />
+            <Input placeholder="quantity received" value={receiptQty}
               onChange={(e) => setReceiptQty(e.target.value)} />
-            <button
+            <Button
               onClick={() => {
                 if (!receiptReq || !(Number(receiptQty) > 0)) {
                   setNote("a receipt names its requisition and a quantity");
@@ -85,7 +103,7 @@ export function Sessions({ operator, selectedSessionId, onSelectSession }: Props
               }}
             >
               Record receipt
-            </button>
+            </Button>
           </div>
         ) : (
           <p>No requisitions stand in this population; there is nothing to receive against.</p>
@@ -97,9 +115,9 @@ export function Sessions({ operator, selectedSessionId, onSelectSession }: Props
         <div role="list" className="compact">
           {cs.sessions.map((s) => (
             <div role="listitem" key={String(s.id)}>
-              <button className="linklike" onClick={() => { onSelectSession(String(s.id)); setSummary(null); }}>
+              <Button variant="ghost" size="compact" className="linklike" onClick={() => { onSelectSession(String(s.id)); setSummary(null); }}>
                 {String(s.id)}
-              </button>{" "}
+              </Button>{" "}
               {String(s.state)}, scope {String(s.scope_ref ?? "")}, opened{" "}
               {String(s.opened_on ?? "")}
               {s.closed_on ? `, closed ${String(s.closed_on)}` : ""}
@@ -132,7 +150,7 @@ export function Sessions({ operator, selectedSessionId, onSelectSession }: Props
                   )}
                   <td>
                     {cs.sessionOpen ? (
-                      <input
+                      <Input
                         defaultValue={line.counted_qty === null ? "" : String(line.counted_qty)}
                         size={6}
                         onBlur={(e) => {
@@ -156,15 +174,15 @@ export function Sessions({ operator, selectedSessionId, onSelectSession }: Props
           </table>
           {cs.sessionOpen && (
             <div className="row">
-              <input
+              <Input
                 placeholder="item ID found but not listed"
                 value={unexpectedItem}
                 onChange={(e) => setUnexpectedItem(e.target.value)}
               />
-              <input placeholder="quantity" size={6}
+              <Input placeholder="quantity" size={6}
                 value={unexpectedQty}
                 onChange={(e) => setUnexpectedQty(e.target.value)} />
-              <button
+              <Button
                 onClick={() => {
                   if (!unexpectedItem.trim() || !(Number(unexpectedQty) > 0)) {
                     setNote("an unexpected line names the item and its quantity");
@@ -185,17 +203,17 @@ export function Sessions({ operator, selectedSessionId, onSelectSession }: Props
                 }}
               >
                 Add unexpected line
-              </button>
+              </Button>
             </div>
           )}
           {cs.sessionOpen && (
             <div className="row">
-              <input
+              <Input
                 placeholder="reason recorded for every variance"
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
               />
-              <button
+              <Button
                 onClick={() => {
                   const result = cs.closeSession(
                     String(cs.session!.id),
@@ -207,7 +225,7 @@ export function Sessions({ operator, selectedSessionId, onSelectSession }: Props
                 }}
               >
                 Close session
-              </button>
+              </Button>
             </div>
           )}
           {summary && (

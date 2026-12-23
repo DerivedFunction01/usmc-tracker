@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tracker://schemas/media-hotspot/v1.json",
+  "title": "MediaHotspotV1",
+  "type": "object",
+  "required": [
+    "hotspot_id",
+    "asset_id",
+    "bbox",
+    "target_entity_id",
+    "target_type",
+    "zoom_view",
+    "nav_route",
+    "geometry_grade",
+    "relation"
+  ],
+  "properties": {
+    "hotspot_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bbox": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    },
+    "target_entity_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_type": {
+      "type": "string"
+    },
+    "zoom_view": {
+      "type": "string"
+    },
+    "nav_route": {
+      "type": "string",
+      "pattern": "^#/"
+    },
+    "geometry_grade": {
+      "enum": [
+        "measured",
+        "plate_verified",
+        "templated_placeholder",
+        "citation_only"
+      ]
+    },
+    "relation": {
+      "enum": [
+        "depicts",
+        "documents",
+        "evidences",
+        "calls_out",
+        "references"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

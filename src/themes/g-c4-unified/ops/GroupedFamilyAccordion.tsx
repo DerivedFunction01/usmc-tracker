@@ -4,6 +4,7 @@
 import { useMemo, useState } from "react";
 import { ChevronDown, ChevronRight, Box, RotateCcw } from "lucide-react";
 import type { Q5FamilyRecord } from "./zipHydrator";
+import { Button, Input, DataTable } from "../../../ui";
 
 export interface GroupedFamilyAccordionProps {
   families: Q5FamilyRecord[];
@@ -83,7 +84,7 @@ export function GroupedFamilyAccordion({
           )}
         </div>
         <div className="gfa-controls">
-          <input
+          <Input
             type="search"
             className="gfa-search"
             value={familyFilter}
@@ -92,15 +93,14 @@ export function GroupedFamilyAccordion({
             aria-label="Filter grouped tool families"
             data-testid="gfa-filter-input"
           />
-          <button
-            type="button"
+          <Button
             className={`amv-mini-btn${unreturnedOnly ? " active" : ""}`}
             data-testid="gfa-unreturned-toggle"
             aria-pressed={unreturnedOnly}
             onClick={onToggleUnreturnedOnly}
           >
             Unreturned Only ({totals.totalUnreturned})
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -139,8 +139,7 @@ export function GroupedFamilyAccordion({
                 className={`gfa-family${isOpen ? " open" : ""}`}
                 data-testid={`gfa-row-${fam.family_id}`}
               >
-                <button
-                  type="button"
+                <Button
                   className="gfa-row-btn"
                   aria-expanded={isOpen}
                   data-testid={`gfa-toggle-${fam.family_id}`}
@@ -156,7 +155,7 @@ export function GroupedFamilyAccordion({
                     {fam.instance_count} items
                     {unretCount > 0 ? `, ${unretCount} delta` : ""}
                   </span>
-                </button>
+                </Button>
 
                 {isOpen && (
                   <div className="gfa-panel" data-testid={`gfa-panel-${fam.family_id}`}>
@@ -164,14 +163,13 @@ export function GroupedFamilyAccordion({
                       <span>
                         {fam.name} ({fam.mesh_stats.vertices}v / {fam.mesh_stats.faces}f)
                       </span>
-                      <button
-                        type="button"
+                      <Button
                         className="amv-mini-btn"
                         data-testid={`gfa-view3d-${fam.family_id}`}
                         onClick={() => onSelectArchetypeModel(fam.family_id)}
                       >
                         <Box size={11} aria-hidden="true" /> Inspect Archetype
-                      </button>
+                      </Button>
                     </div>
 
                     {/* Branch B: Shadow-board dashed blueprint ghost silhouette strip */}
@@ -211,7 +209,7 @@ export function GroupedFamilyAccordion({
                     </div>
 
                     <div className="gfa-matrix-wrap">
-                      <table className="sm-q-table gfa-matrix" aria-label={`${fam.short_name} size and ID matrix`}>
+                      <DataTable className="sm-q-table gfa-matrix" scroll={false} ariaLabel={`${fam.short_name} size and ID matrix`}>
                         <thead>
                           <tr>
                             <th>ID</th>
@@ -239,8 +237,7 @@ export function GroupedFamilyAccordion({
                                   </span>
                                 </td>
                                 <td>
-                                  <button
-                                    type="button"
+                                  <Button
                                     className="cad-eye-btn"
                                     data-testid={`gfa-check-${row.id}`}
                                     onClick={() => toggleCheckOff(row.id)}
@@ -248,13 +245,13 @@ export function GroupedFamilyAccordion({
                                     {isChecked ? "undo" : (
                                       <><RotateCcw size={9} aria-hidden="true" /> {unret ? "return" : "verify"}</>
                                     )}
-                                  </button>
+                                  </Button>
                                 </td>
                               </tr>
                             );
                           })}
                         </tbody>
-                      </table>
+                      </DataTable>
                       {filteredRows.length > MAX_INLINE_ROWS && (
                         <div className="gfa-more-note">
                           Showing {MAX_INLINE_ROWS} of {filteredRows.length} rows - use Omni-Finder (<code>/</code> or <code>⌘K</code>) or filter box to jump straight to any ID.

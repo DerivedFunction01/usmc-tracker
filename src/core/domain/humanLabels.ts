@@ -73,7 +73,6 @@ const ENUM_LABELS: Record<string, string> = {
 const ACRONYMS = new Set([
   "NSN",
   "FSC",
-  "EAF",
   "FMC",
   "PMC",
   "NMC",

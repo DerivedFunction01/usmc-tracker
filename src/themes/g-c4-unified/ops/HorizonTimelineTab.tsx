@@ -1,5 +1,5 @@
 /** Pack-Scoped Readiness Horizon Timeline consuming unified zero-SQL useCustodyAndTurnover port (StorageAdapter).
- * Strictly scoped to active packId - zero EAF -> MT leakage.
+ * Strictly scoped to active packId - zero cross-pack leakage.
  * T10 density cure: Unified UI Kit primitives + PaginationBar (no hard-capped slice). */
 import { useMemo, useState } from "react";
 import { useCustodyAndTurnover, type AnalyticsPort } from "../../../core/ports";

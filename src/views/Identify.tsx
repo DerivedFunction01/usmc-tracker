@@ -1,5 +1,6 @@
 import { useIdentify } from "../core/ports";
 import { cleanText, formatProvenance } from "../core/domain/humanLabels";
+import { Button, Input } from "../ui";
 
 /* The identify utility: one fragment entry, present on every */
 export function Identify() {
@@ -10,13 +11,13 @@ export function Identify() {
     <div>
       <h2>Identify: name this thing</h2>
       <div className="row">
-        <input
+        <Input
           value={id.fragment}
           onChange={(e) => id.setFragment(e.target.value)}
           placeholder="a worn number, an etched mark, a name fragment"
           onKeyDown={(e) => { if (e.key === "Enter") id.search(); }}
         />
-        <button onClick={id.search}>Search the register</button>
+        <Button onClick={id.search}>Search the register</Button>
       </div>
       {id.candidates !== null && (
         <div>
@@ -33,9 +34,9 @@ export function Identify() {
               ].filter(Boolean).join(", ");
               return (
                 <div role="listitem" key={String(c.id)}>
-                  <button className="linklike" onClick={() => id.selectCandidate(c)}>
+                  <Button className="linklike" onClick={() => id.selectCandidate(c)}>
                     {String(c.canonical_name || c.name_as_written)}
-                  </button>
+                  </Button>
                   {details ? ` - ${details}` : ""}
                 </div>
               );

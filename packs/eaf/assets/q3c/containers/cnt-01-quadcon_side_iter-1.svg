@@ -460,6 +460,6 @@
     <polygon points="259.9,190.0 272.8,190.0 272.8,177.9 259.9,177.9" fill="#2f332c" fill-opacity="0.94"/>
     <polygon points="259.9,44.1 272.8,44.1 272.8,32.0 259.9,32.0" fill="#2f332c" fill-opacity="0.94"/>
   </g>
-  <text x="12" y="14" font-family="monospace" font-size="10" fill="#d9e4d8">CNT-01-QUADCON | SIDE</text>
+  <text x="12" y="14" font-family="monospace" font-size="10" fill="#d9e4d8">CNT-01-QUADCON, SIDE</text>
   <text x="12" y="232" font-family="monospace" font-size="9" fill="#95a899">~2.53 m x ~2.08 m (proxy, dim_claim: false)</text>
 </svg>

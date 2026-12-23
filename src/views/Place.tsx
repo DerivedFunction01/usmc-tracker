@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ChevronDown, ChevronRight, MapPin, Package } from "lucide-react";
 import { useLocationTree, type LocationTreeNode } from "../core/ports";
 import { cleanText } from "../core/domain/humanLabels";
-import { Badge, EmptyStrip, PaginationBar, usePagination } from "../ui";
+import { Badge, Button, EmptyStrip, PaginationBar, usePagination } from "../ui";
 
 interface Props {
   selectedNodeId: string | null;
@@ -41,27 +41,25 @@ export function Place({ selectedNodeId, onSelectNode }: Props) {
           style={{ paddingLeft: `${Math.min(depth, 5) * 16 + 8}px` }}
         >
           {hasChildren ? (
-            <button
-              type="button"
+            <Button
               className="place-tree-chevron"
               aria-label={isCollapsed ? `Expand ${node.name}` : `Collapse ${node.name}`}
               aria-expanded={!isCollapsed}
               onClick={() => toggleCollapse(node.id)}
             >
               {isCollapsed ? <ChevronRight size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
-            </button>
+            </Button>
           ) : (
             <span className="place-tree-spacer" aria-hidden="true" />
           )}
-          <button
-            type="button"
+          <Button
             className="place-tree-label"
             onClick={() => onSelectNode(node.id)}
             aria-current={isSelected ? "true" : undefined}
           >
             <MapPin size={13} aria-hidden="true" className="place-tree-icon" />
             <span className="place-tree-name">{node.name}</span>
-          </button>
+          </Button>
           {node.rollupCount !== null && (
             <Badge tone={node.rollupCount > 0 ? "accent" : "neutral"}>
               {node.rollupCount.toLocaleString()}
@@ -83,13 +81,12 @@ export function Place({ selectedNodeId, onSelectNode }: Props) {
         <h2>Place</h2>
         <span className="place-head-meta">
           {tree.roots.length} top-level locations, {tree.trayTotal.toLocaleString()} unlocated{" "}
-          <button
-            type="button"
+          <Button
             className="amv-mini-btn"
             onClick={() => { window.location.hash = "#/home?opsTab=spatial"; }}
           >
             Open Spatial Map ↗
-          </button>
+          </Button>
         </span>
       </div>
       <div className="place-grid">

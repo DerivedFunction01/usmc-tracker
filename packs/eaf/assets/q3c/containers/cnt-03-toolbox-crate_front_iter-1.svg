@@ -220,6 +220,6 @@
     <polygon points="138.5,188.9 138.5,188.9 207.3,188.9 207.3,188.9" fill="#c49b4e" fill-opacity="0.94"/>
     <polygon points="207.3,188.9 138.5,188.9 138.5,120.2 207.3,120.2" fill="#c49b4e" fill-opacity="0.94"/>
   </g>
-  <text x="12" y="14" font-family="monospace" font-size="10" fill="#d9e4d8">CNT-03-TOOLBOX-CRATE | FRONT</text>
+  <text x="12" y="14" font-family="monospace" font-size="10" fill="#d9e4d8">CNT-03-TOOLBOX-CRATE, FRONT</text>
   <text x="12" y="232" font-family="monospace" font-size="9" fill="#95a899">~0.56 m x ~1.06 m (proxy, dim_claim: false)</text>
 </svg>

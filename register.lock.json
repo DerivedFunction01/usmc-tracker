@@ -1,46 +1,8 @@
 {
-  "schema": "eaf-register-lock-v1",
-  "mos_id": "EAF-7011",
-  "schema_version": "eaf-register-v1",
+  "schema": "pack-register-lock-v1",
   "branch_strategy": "replaceable_single_commit_orphan_branch",
-  "orphan_branch_name": "register-snapshots/eaf-7011",
   "rotation_policy": "Create a fresh orphan commit with the new compressed snapshot and delete the old ref so Git history never accumulates binary/register bloat.",
   "snapshot_format": "csv.gz / zip",
-  "current_snapshot": {
-    "register_ver": "reg-2026.12.20",
-    "labeling_ver": "lbl-v2.4",
-    "assets_ver": "assets-143-clean",
-    "status": "pinned_verified_sha256_checkpoint_021_r1",
-    "source_drive_references": [
-      {
-        "name": "register--resolution-work--lane1-m31-grey-hardware.csv",
-        "drive_id": "1ygyRbhBdUAD06Asv7P0rQP7xd3JOtUiz",
-        "bytes": 34825,
-        "sha256": "0708afbf7dfffd8246929196b5b654129c3b88f94f13f68a473b3947932caf57",
-        "note": "Verified SHA-256 computed from Drive baseline CSV."
-      },
-      {
-        "name": "register--resolution-work--pass2--seed-bak12.csv",
-        "drive_id": "1JvICcgrYZSAmEPiPTMqoVHKBFy2DR1dd",
-        "bytes": 838138,
-        "sha256": "2dcd0fd7ac589edc3571c4ba6a0d13fc17ea7606e8ebaa66313716f6aec444ea",
-        "note": "Verified SHA-256 computed from Drive baseline CSV."
-      },
-      {
-        "name": "register--resolution-work--resolutions-lane1.csv",
-        "drive_id": "1n_YX9JPrmqWM4gVZqZhSbWGCMa2kUTU6",
-        "bytes": 54386,
-        "sha256": "954f4cb20576643f8ca637ae3b3dc6f7160955694d2cb21b4220153b85244fca",
-        "note": "Verified SHA-256 computed from Drive baseline CSV."
-      }
-    ]
-  },
-  "other_mos_namespaces": [
-    {
-      "mos_id": "MOTOR-T-3521-3531",
-      "orphan_branch_name": "register-snapshots/motor-t-3521-3531",
-      "status": "shipped_in_packs_motor_t_checkpoint_021_r1",
-      "external_proof_xlsx_drive_id": "1thyMoelf1HIB34as2yjYg0_JU1KVJncR"
-    }
-  ]
+  "discovery": "packs/*/register.lock.json",
+  "packs_dir": "packs"
 }

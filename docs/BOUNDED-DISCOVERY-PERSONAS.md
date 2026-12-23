@@ -1,7 +1,7 @@
 # Bounded Discovery Settled Persona Set (DA-SPEC-20261222-01, RP-231)
 
 - **Schema:** `persona-discovery-v1` (authored per `skills/persona_discovery/SKILL.md`)
-- **Build Target:** EAF / M31 G-C4 v3.15.0 (`checkpoint-023-r4-candidate`)
+- **Build Target:** EAF / M31 G-C4 v3.15.0 (`checkpoint-023`)
 - **Scope Declaration:**
   - *In-Scope User Classes:* `P1` Expeditionary Airfield Technician (MOS 7011), `P2` Supply / Readiness Clerk (`CB-SF11`), `P3` Motor Transport Fleet Maintainer (MOS 3521/3531; pack `mos_id: "MOTOR-T"`).
   - *In-Scope Surfaces:* `#/home`, `#/register`, `#/place`, `#/media`, `#/home?opsTab=spatial`, `#/events`, `#/ops`, `Cmd+K` command palette, and `Packs` drawer across desktop (`1440x900`), tablet (`768x1024`), portrait mobile (`390x844`), and landscape mobile (`844x390`).
@@ -62,7 +62,7 @@
   - *Microsoft Excel + Adobe Acrobat PDF Binders (incumbent, timings `unsupported` until `RC-02`):* ~14 clicks/taps, 4 to 6 scrolls, 1 manual NSN re-entry, **elapsed lead time:** `unsupported` (unmeasured estimate 5 to 15 min/item incl. binder lookup + re-entry, `RC-02`), **wait share:** `unsupported` (~60% estimate unmeasured), error kind: **slip/lapse** (copy typo) and **rule-based mistake** (stale rev).
   - *UpKeep CMMS (SaaS comparator):* ~6 taps, 1 to 2 scrolls, 0 re-entries, elapsed lead time `unsupported` (online only); **fails** offline on air-gapped `file://`.
   - *Onshape Mobile (CAD/seed comparator):* Persistent top-bar revision badge (`1` glance) and compact landscape chrome.
-  - *Build-Side Measured (`cp023 r4-candidate`):* `1` glance for header revision (`v3.15.0 (cp023)`), `<=6` clicks/taps to load/search/inspect, `0` to `1` scrolls (`landscape_844x390` `#/media` wireframe `fully_above_fold: true` on both `eaf` and `motor-t`), `0` manual NSN re-entries, **elapsed lead time:** `unmeasured` (client interaction only; human end-to-end timing pending `RC-02`), **wait share:** `0%` app network wait (`file://` local load), `0` console/page errors.
+  - *Build-Side Measured (`cp023`):* `1` glance for header revision (`v3.15.0 (cp023)`), `<=6` clicks/taps to load/search/inspect, `0` to `1` scrolls (`landscape_844x390` `#/media` wireframe `fully_above_fold: true` on both `eaf` and `motor-t`), `0` manual NSN re-entries, **elapsed lead time:** `unmeasured` (client interaction only; human end-to-end timing pending `RC-02`), **wait share:** `0%` app network wait (`file://` local load), `0` console/page errors.
 - **NASA-TLX (6 Subscales, `RC-02`):** Mental Demand: `unmeasured`; Physical Demand: `unmeasured`; Temporal Demand: `unmeasured`; Performance: `unmeasured`; Effort: `unmeasured`; Frustration: `unmeasured`.
 - **Falsification Conditions:** (1) Flightline has continuous SIPR/cloud Wi-Fi. (2) `>50%` of lookups require CAD-exact tolerances.
 - **Research Commissions:** `RC-01` (unit prevalence), `RC-02` (bay interruption timing, off-surface step cost, handoff C&A, incumbent elapsed lead time, peak load, NASA-TLX).
@@ -104,7 +104,7 @@
   - *Microsoft Excel Pivot Tables + Email (incumbent, timings `unsupported / RC-03`):* ~10 to 18 clicks, 3 to 5 scrolls, 2 manual filter rebuilds, **elapsed lead time:** `unsupported` (unmeasured estimate 15 to 45 min/reconciliation incl. email wait, `RC-03`), **wait share:** `unsupported` (~70% estimate unmeasured), error kind: **knowledge-based mistake** (wrong tab/version).
   - *Linear (SaaS comparator):* ~3 keystrokes via `Cmd+K`, 0 filter rebuilds, elapsed lead time `unsupported` (online only).
   - *SAP S/4HANA / IBM Maximo (ERP comparator):* ~12 to 20 clicks, requires live server, elapsed lead time `unsupported`.
-  - *Build-Side Measured (`cp023 r4-candidate`):* `1` glance for `v3.15.0 (cp023)` badge, `<=5` clicks from KPI to detail, `0` to `1` scrolls on desktop/tablet/mobile (`0px` horizontal overflow across all 4 viewports), `0` raw internal tokens, **elapsed lead time:** `unmeasured` (human end-to-end timing pending `RC-03`), **wait share:** `0%` app network wait (`file://` local load).
+  - *Build-Side Measured (`cp023`):* `1` glance for `v3.15.0 (cp023)` badge, `<=5` clicks from KPI to detail, `0` to `1` scrolls on desktop/tablet/mobile (`0px` horizontal overflow across all 4 viewports), `0` raw internal tokens, **elapsed lead time:** `unmeasured` (human end-to-end timing pending `RC-03`), **wait share:** `0%` app network wait (`file://` local load).
 - **NASA-TLX (6 Subscales, `RC-02` / `RC-03`):** Mental Demand: `unmeasured`; Physical Demand: `unmeasured`; Temporal Demand: `unmeasured`; Performance: `unmeasured`; Effort: `unmeasured`; Frustration: `unmeasured`.
 - **Falsification Conditions:** (1) Clerks work exclusively in a live ERP terminal with zero `.zip` reconciliation. (2) `CB-SF11` is removed from S-4 reporting.
 - **Research Commissions:** `RC-01`, `RC-03` (weekly duration, exception share, S-4 handoff C&A, incumbent elapsed lead time, NASA-TLX).
@@ -141,7 +141,7 @@
 - **Named Incumbent Benchmarks vs Build-Side Measured Counts:**
   - *Custom Single-MOS Excel Workbooks (incumbent, timings `unsupported / RC-04`):* ~8 clicks, 2 to 4 scrolls, **elapsed lead time:** `unsupported` (unmeasured estimate 2 to 10 min/switch, `RC-04`), **wait share:** `unsupported` (~50% estimate unmeasured), error kind: **rule-based mistake** (formula drift).
   - *UpKeep CMMS (SaaS comparator):* ~4 taps online, elapsed lead time `unsupported`; fails on air-gapped `file://`.
-  - *Build-Side Measured (`cp023 r4-candidate`):* `<=4` clicks to swap packs, `0` to `1` scrolls (`landscape_844x390` `#/media` wireframe `fully_above_fold: true` on `motor-t`), `0` rebuilds required, `0` EAF leakage, `0` badge overlaps on `motor-t` `#/media` `390x844`, **elapsed lead time:** `unmeasured` (human end-to-end timing pending `RC-04`), **wait share:** `0%` app network wait (`file://` local load).
+  - *Build-Side Measured (`cp023`):* `<=4` clicks to swap packs, `0` to `1` scrolls (`landscape_844x390` `#/media` wireframe `fully_above_fold: true` on `motor-t`), `0` rebuilds required, `0` EAF leakage, `0` badge overlaps on `motor-t` `#/media` `390x844`, **elapsed lead time:** `unmeasured` (human end-to-end timing pending `RC-04`), **wait share:** `0%` app network wait (`file://` local load).
 - **NASA-TLX (6 Subscales, `RC-02` / `RC-04`):** Mental Demand: `unmeasured`; Physical Demand: `unmeasured`; Temporal Demand: `unmeasured`; Performance: `unmeasured`; Effort: `unmeasured`; Frustration: `unmeasured`.
 - **Falsification Conditions:** (1) Motor Transport rejects generic MOS-agnostic packs due to mandatory custom screens absent from core schema.
 - **Research Commissions:** `RC-01`, `RC-04` (live PMCS swap frequency, dispatch interruption timing, migration effort, exception share, NASA-TLX).

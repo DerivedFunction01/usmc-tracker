@@ -1,332 +1,487 @@
-/** UI-BAN-EMDASH-MIDDOT hard-fail scanner (Wave 11). */
-import fs from "node:fs";
-import os from "node:os";
-import path from "node:path";
+#!/usr/bin/env node
+/**
+ * Fail-closed blocking scanner enforcing 0 em-dash, en-dash, middot, bullet,
+ * and pipe separators (plus HTML/JS/CSS glyph escape hacks) across all UI,
+ * HTML, TS, JS, CSS, SVG, JSON, and dist-hosted/ files.
+ *
+ * Strictly fail-closed: exits non-zero (1) if files_scanned === 0 or target
+ * directory does not exist.
+ */
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { extname, join, relative, resolve } from "node:path";
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 
-const EM_DASH = "\u2014";
-const MIDDOT = "\u00B7";
-
-const IGNORE_DIRS = new Set([
-  ".git",
+const SKIP_DIRS = new Set([
   "node_modules",
-  "dist",
-  "dist-hosted",
-  "downloads",
+  ".git",
   "__pycache__",
-  "server",
+  ".venv",
+  "dist-ssr",
 ]);
 
-const CODE_EXTS = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".css", ".html"]);
-const PACK_EXTS = new Set([".json", ".svg"]);
+const SCAN_ROOT_SUBDIRS = [
+  "src",
+  "packs",
+  "public",
+  "dist-hosted",
+  "server",
+  "shared",
+  "router",
+  "ui",
+  "components",
+];
 
-function classifyChar(ch) {
-  if (ch === EM_DASH) return "em_dash";
-  if (ch === MIDDOT) return "middot";
-  return null;
+const SCAN_EXTENSIONS = new Set([
+  ".ts",
+  ".tsx",
+  ".js",
+  ".jsx",
+  ".mjs",
+  ".cjs",
+  ".css",
+  ".html",
+  ".svg",
+  ".json",
+]);
+
+const BANNED_CHARS = [
+  { name: "em_dash", ch: "\u2014" },
+  { name: "en_dash", ch: "\u2013" },
+  { name: "middot", ch: "\u00b7" },
+  { name: "bullet", ch: "\u2022" },
+];
+
+// Build escape-detection regexes dynamically so this scanner never triggers itself.
+const GLYPH_HACK_PATTERNS = [
+  { name: "html_named_entity", rx: new RegExp("&(mdash|ndash|middot|bull);", "i") },
+  { name: "html_decimal_entity", rx: new RegExp("&#(8212|8211|183|8226);", "i") },
+  { name: "html_hex_entity", rx: new RegExp("&#x(2014|2013|00?b7|2022);", "i") },
+  { name: "js_unicode_escape", rx: new RegExp("\\\\u(2014|2013|00b7|2022)\\b", "i") },
+  { name: "js_unicode_brace_escape", rx: new RegExp("\\\\u\\{(2014|2013|00?b7|2022)\\}", "i") },
+  { name: "js_hex_escape_middot", rx: new RegExp("\\\\x[bB]7\\b") },
+  { name: "css_escape", rx: new RegExp("content\\s*:\\s*['\"][^'\"]*\\\\(2014|2013|00?b7|2022)", "i") },
+  { name: "from_char_code", rx: new RegExp("fromCharCode\\([^)]*(8212|8211|183|8226|0x2014|0x2013|0x0?0b7|0x2022)", "i") },
+];
+
+const IGNORE_PIPE_FILES = new Set([
+  "src/themes/g-c4-unified/io/ioMatcher.ts", // parses user-pasted pipe-delimited TSV
+]);
+
+const IGNORE_PIPE_PATTERNS = [
+  /\.join\(\s*["']\|["']\s*\)/,      // regex alternation join("|")
+  /\|\|/,                             // logical OR
+  /\|=/,                              // bitwise OR assign
+  /new RegExp\(/,                     // regex literal builder
+  /\.replace\(/,                      // regex replace
+  /\.match\(/,                        // regex match
+  /\.test\(/,                         // regex test
+  /^\|\s*["'\w][\w\s-]*["']?;?$/,     // multiline TS union arm (e.g. | "home")
+  /\b(?:Extract|Exclude|Promise|Array|Record|Set|Map|Partial|Pick|Omit|useState|useMemo|useRef)<[^>]*\|/,
+  /\bas\s+[^)>]*\|/,                  // TS type assertion (as "a" | "b")
+  /:\s*(?:readonly\s+)?["'\\.\w<>[\]]+\s*\|\s*["'\\.\w<>[\]]+/,
+  /\bconst\s+\w+\s*:\s*["'\\.\w<>[\]]+\s*\|\s*["'\\.\w<>[\]]+/,
+  /\s\|\s*(?:undefined|null)\s*;?$/,
+  /^\s*(?:readonly\s+)?\w+\??:\s*["'\./\w<>\[\]-]+\s*\|\s*["'\./\w<>\[\]-]+/,
+];
+
+function walk(dir, out = []) {
+  if (!existsSync(dir)) return out;
+  for (const name of readdirSync(dir).sort()) {
+    const full = join(dir, name);
+    let st;
+    try {
+      st = statSync(full);
+    } catch {
+      continue;
+    }
+    if (st.isDirectory()) {
+      if (SKIP_DIRS.has(name)) continue;
+      walk(full, out);
+    } else if (st.isFile()) {
+      out.push(full);
+    }
+  }
+  return out;
 }
 
-/**
- * Strip/mask comments character-by-character while preserving line breaks and
- * string literals, returning a parallel boolean mask `isComment[i]`.
- */
-function buildCommentMask(text, ext) {
-  const n = text.length;
-  const mask = new Uint8Array(n); // 1 = comment, 0 = code/rendered
+function collectFiles(repoRoot) {
+  const seen = new Set();
+  const files = [];
 
-  if (ext === ".json") {
-    return mask; // JSON has no comments
+  const addFile = (f) => {
+    const norm = resolve(f);
+    if (seen.has(norm)) return;
+    if (!SCAN_EXTENSIONS.has(extname(norm).toLowerCase())) return;
+    seen.add(norm);
+    files.push(norm);
+  };
+
+  let foundSubdir = false;
+  for (const sub of SCAN_ROOT_SUBDIRS) {
+    const subDir = join(repoRoot, sub);
+    if (existsSync(subDir) && statSync(subDir).isDirectory()) {
+      foundSubdir = true;
+      for (const f of walk(subDir)) addFile(f);
+    }
   }
 
-  if (ext === ".html" || ext === ".svg") {
-    let i = 0;
-    while (i < n) {
-      if (text.startsWith("<!--", i)) {
-        const end = text.indexOf("-->", i + 4);
-        const stop = end === -1 ? n : end + 3;
-        for (let k = i; k < stop; k += 1) mask[k] = 1;
-        i = stop;
-      } else {
-        i += 1;
+  // Always include top-level UI/code/HTML/CSS/SVG files in repoRoot.
+  if (existsSync(repoRoot) && statSync(repoRoot).isDirectory()) {
+    for (const name of readdirSync(repoRoot).sort()) {
+      const full = join(repoRoot, name);
+      try {
+        if (statSync(full).isFile()) addFile(full);
+      } catch {
+        // skip unreadable entry
       }
     }
-    return mask;
+    // If no standard subdirs exist, scan the whole target directory directly.
+    if (!foundSubdir) {
+      for (const f of walk(repoRoot)) addFile(f);
+    }
   }
 
-  // JS/TS/JSX/TSX/CSS comment & string state machine
-  let i = 0;
-  let inBlock = false;
-  let inLine = false;
-  let inStr = null; // "'", '"', "`"
-  while (i < n) {
-    const ch = text[i];
-    const next = text[i + 1];
-
-    if (inBlock) {
-      mask[i] = 1;
-      if (ch === "*" && next === "/") {
-        mask[i + 1] = 1;
-        inBlock = false;
-        i += 2;
-        continue;
-      }
-      i += 1;
-      continue;
-    }
-
-    if (inLine) {
-      if (ch === "\n") {
-        inLine = false;
-      } else {
-        mask[i] = 1;
-      }
-      i += 1;
-      continue;
-    }
-
-    if (inStr) {
-      if (ch === "\\") {
-        i += 2;
-        continue;
-      }
-      if (ch === inStr) {
-        inStr = null;
-      }
-      i += 1;
-      continue;
-    }
-
-    // CSS only supports /* ... */ comments
-    if (ext === ".css") {
-      if (ch === "/" && next === "*") {
-        mask[i] = 1;
-        mask[i + 1] = 1;
-        inBlock = true;
-        i += 2;
-        continue;
-      }
-      if (ch === "'" || ch === '"') {
-        inStr = ch;
-      }
-      i += 1;
-      continue;
-    }
-
-    // JS/TS/JSX/TSX
-    if (ch === "/" && next === "*") {
-      mask[i] = 1;
-      mask[i + 1] = 1;
-      inBlock = true;
-      i += 2;
-      continue;
-    }
-    if (ch === "/" && next === "/") {
-      // Avoid treating URL schemes like https:// as line comments
-      const prev = i > 0 ? text[i - 1] : "";
-      if (prev !== ":") {
-        mask[i] = 1;
-        mask[i + 1] = 1;
-        inLine = true;
-        i += 2;
-        continue;
-      }
-    }
-    if (ch === "'" || ch === '"' || ch === "`") {
-      inStr = ch;
-    }
-    i += 1;
-  }
-
-  return mask;
+  return files;
 }
 
-function collectFiles(root) {
-  const out = [];
-  const scanRoots = [
-    { dir: path.join(root, "src"), exts: CODE_EXTS },
-    { dir: path.join(root, "packs"), exts: PACK_EXTS },
-  ];
+// Exact minified react-dom XML attribute-name regex fragment containing U+00B7 escape.
+const REACT_DOM_XML_ATTR_REGEX_SNIPPET = "\\-.0-9\\u00B7\\u0300-\\u036F\\u203F-\\u2040";
 
-  function walk(dir, exts) {
-    if (!fs.existsSync(dir)) return;
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (entry.isDirectory()) {
-        if (IGNORE_DIRS.has(entry.name)) continue;
-        walk(path.join(dir, entry.name), exts);
-      } else if (entry.isFile()) {
-        const ext = path.extname(entry.name).toLowerCase();
-        if (exts.has(ext)) {
-          out.push(path.join(dir, entry.name));
-        }
-      }
-    }
-  }
-
-  for (const { dir, exts } of scanRoots) {
-    walk(dir, exts);
-  }
-  return out.sort();
+function isDistHostedHtml(rel) {
+  const norm = rel.replace(/\\/g, "/").toLowerCase();
+  return norm.startsWith("dist-hosted/") && norm.endsWith(".html");
 }
 
-export function scan(targetDir, { maxSamples = 40 } = {}) {
-  const files = collectFiles(targetDir);
-  const renderedHits = [];
-  const commentHits = [];
-  const fileStats = new Map();
+function checkGlyphHacks(line, rel, lineNo, hits) {
+  const sanitized = isDistHostedHtml(rel) && line.includes(REACT_DOM_XML_ATTR_REGEX_SNIPPET)
+    ? line.split(REACT_DOM_XML_ATTR_REGEX_SNIPPET).join("REACT_DOM_XML_ATTR")
+    : line;
+  for (const { name, rx } of GLYPH_HACK_PATTERNS) {
+    if (rx.test(sanitized)) {
+      hits.push({
+        file: rel,
+        line: lineNo,
+        type: name,
+        rule_id: "SEP-002",
+        text: line.trim().slice(0, 140),
+      });
+    }
+  }
+}
 
-  let renderedEmDash = 0;
-  let renderedMiddot = 0;
-  let commentEmDash = 0;
-  let commentMiddot = 0;
-
-  for (const filePath of files) {
-    const rel = path.relative(targetDir, filePath).replace(/\\/g, "/");
-    const ext = path.extname(filePath).toLowerCase();
-    const text = fs.readFileSync(filePath, "utf8");
-    const hasBanned = text.includes(EM_DASH) || text.includes(MIDDOT);
-    if (!hasBanned) continue;
-
-    const mask = buildCommentMask(text, ext);
-    const lines = text.split(/\r?\n/);
-    let offset = 0;
-
-    for (let li = 0; li < lines.length; li += 1) {
-      const line = lines[li];
-      for (let ci = 0; ci < line.length; ci += 1) {
-        const ch = line[ci];
-        const kind = classifyChar(ch);
-        if (!kind) continue;
-
-        const isComment = mask[offset + ci] === 1;
-        const snippet = line.trim().slice(0, 140);
-        const rec = {
+function scanJsonValue(val, rel, hits) {
+  if (typeof val === "string") {
+    for (const b of BANNED_CHARS) {
+      if (val.includes(b.ch)) {
+        hits.push({
           file: rel,
-          line: li + 1,
-          col: ci + 1,
-          char: kind === "em_dash" ? "U+2014" : "U+00B7",
-          kind,
-          scope: isComment ? "comment" : "rendered",
-          snippet,
-        };
-
-        if (isComment) {
-          commentHits.push(rec);
-          if (kind === "em_dash") commentEmDash += 1;
-          else commentMiddot += 1;
-        } else {
-          renderedHits.push(rec);
-          if (kind === "em_dash") renderedEmDash += 1;
-          else renderedMiddot += 1;
-        }
-
-        const st = fileStats.get(rel) || { file: rel, rendered: 0, comments: 0, em_dash: 0, middot: 0 };
-        if (isComment) st.comments += 1;
-        else st.rendered += 1;
-        if (kind === "em_dash") st.em_dash += 1;
-        else st.middot += 1;
-        fileStats.set(rel, st);
+          line: 1,
+          type: b.name,
+          rule_id: "SEP-001",
+          text: val.slice(0, 120),
+        });
       }
-      offset += line.length + (text[offset + line.length] === "\r" ? 2 : 1);
+    }
+    if (val.includes(" | ")) {
+      hits.push({
+        file: rel,
+        line: 1,
+        type: "pipe",
+        rule_id: "SEP-001",
+        text: val.slice(0, 120),
+      });
+    }
+    checkGlyphHacks(val, rel, 1, hits);
+  } else if (Array.isArray(val)) {
+    for (const v of val) scanJsonValue(v, rel, hits);
+  } else if (val && typeof val === "object") {
+    for (const v of Object.values(val)) scanJsonValue(v, rel, hits);
+  }
+}
+
+function isPipeViolation(line, s, ext, rel) {
+  if (IGNORE_PIPE_FILES.has(rel)) return false;
+
+  if (ext === ".svg" || ext === ".html") {
+    return line.includes(" | ") || />\s*\|\s*</.test(line);
+  }
+  if (ext === ".css") {
+    return /content\s*:\s*['"][^'"]*\|/.test(line);
+  }
+
+  // TS/JS/JSX/TSX/MJS/CJS
+  if (
+    !line.includes(" | ") &&
+    !/\s\|\{/.test(line) &&
+    !/\{"\s*\|/.test(line) &&
+    !/>\s*\|\s*</.test(line) &&
+    !/["'`]\|\s*/.test(line) &&
+    !/\s*\|["'`]/.test(line)
+  ) {
+    return false;
+  }
+  if (s.startsWith("export type ") || s.startsWith("type ") || s.startsWith("interface ")) return false;
+  if (s.startsWith("declare ")) return false;
+  if (/\|\|/.test(s)) {
+    const cleaned = s.replace(/\|\|/g, "");
+    if (!cleaned.includes(" | ") && !/>\s*\|\s*</.test(cleaned)) return false;
+  }
+  if (IGNORE_PIPE_PATTERNS.some((rx) => rx.test(s))) return false;
+  if (/=\s*[^"'`>]*\s\|\s[^"'`<]*;/.test(s) && !/["'`]/.test(s)) return false;
+  if (/^\s*(?:const|let)\s+\w+\s*:\s*/.test(line) && !/["'`][^"'`]*\|[^"'`]*["'`]/.test(line)) return false;
+  if (/^\s*export\s+function\s+/.test(line) || /^\s*function\s+/.test(line)) return false;
+  if (/^\s*\w+\??:\s*/.test(line) && !/["'`][^"'`]*\s\|\s[^"'`]*["'`]/.test(line)) return false;
+  return true;
+}
+
+export function scanSrc(repoRoot) {
+  const root = resolve(repoRoot);
+  const hits = [];
+  const counts = {
+    em_dash: 0,
+    en_dash: 0,
+    middot: 0,
+    bullet: 0,
+    pipe: 0,
+  };
+
+  if (!existsSync(root) || !statSync(root).isDirectory()) {
+    return {
+      verdict: "FAIL",
+      error: "FAIL_CLOSED_TARGET_NOT_FOUND",
+      files_scanned: 0,
+      counts,
+      hits: [
+        {
+          file: root,
+          line: 0,
+          type: "fail_closed",
+          rule_id: "SEP-000",
+          text: `Target directory does not exist: ${root}`,
+        },
+      ],
+    };
+  }
+
+  const files = collectFiles(root);
+  if (files.length === 0) {
+    return {
+      verdict: "FAIL",
+      error: "FAIL_CLOSED_ZERO_FILES_SCANNED",
+      files_scanned: 0,
+      counts,
+      hits: [
+        {
+          file: root,
+          line: 0,
+          type: "fail_closed",
+          rule_id: "SEP-000",
+          text: "Fail-closed: 0 files scanned for typographic separators.",
+        },
+      ],
+    };
+  }
+
+  for (const file of files) {
+    const rel = relative(root, file).replace(/\\/g, "/");
+    const ext = extname(file).toLowerCase();
+
+    if (ext === ".json") {
+      try {
+        scanJsonValue(JSON.parse(readFileSync(file, "utf8")), rel, hits);
+      } catch {
+        // Fallback line scan for unparseable JSON
+        const rawLines = readFileSync(file, "utf8").split(/\r?\n/);
+        for (let i = 0; i < rawLines.length; i++) {
+          for (const b of BANNED_CHARS) {
+            if (rawLines[i].includes(b.ch)) {
+              hits.push({ file: rel, line: i + 1, type: b.name, rule_id: "SEP-001", text: rawLines[i].trim().slice(0, 140) });
+            }
+          }
+          if (rawLines[i].includes(" | ")) {
+            hits.push({ file: rel, line: i + 1, type: "pipe", rule_id: "SEP-001", text: rawLines[i].trim().slice(0, 140) });
+          }
+          checkGlyphHacks(rawLines[i], rel, i + 1, hits);
+        }
+      }
+      continue;
+    }
+
+    const lines = readFileSync(file, "utf8").split(/\r?\n/);
+    let inBlockComment = false;
+    let inHtmlComment = false;
+
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      const s = line.trim();
+
+      if (ext === ".html" || ext === ".svg") {
+        if (inHtmlComment) {
+          if (s.includes("-->")) inHtmlComment = false;
+          continue;
+        }
+        if (s.startsWith("<!--")) {
+          if (!s.includes("-->")) inHtmlComment = true;
+          continue;
+        }
+      } else {
+        if (inBlockComment) {
+          if (s.includes("*/")) inBlockComment = false;
+          continue;
+        }
+        if (s.startsWith("/*")) {
+          if (!s.includes("*/")) inBlockComment = true;
+          continue;
+        }
+        if (s.startsWith("//") || s.startsWith("*")) continue;
+      }
+
+      for (const b of BANNED_CHARS) {
+        if (line.includes(b.ch)) {
+          hits.push({ file: rel, line: i + 1, type: b.name, rule_id: "SEP-001", text: s.slice(0, 140) });
+        }
+      }
+
+      checkGlyphHacks(line, rel, i + 1, hits);
+
+      if (isPipeViolation(line, s, ext, rel)) {
+        hits.push({ file: rel, line: i + 1, type: "pipe", rule_id: "SEP-001", text: s.slice(0, 140) });
+      }
     }
   }
 
-  const topFiles = [...fileStats.values()]
-    .sort((a, b) => b.rendered - a.rendered || b.comments - a.comments || a.file.localeCompare(b.file))
-    .slice(0, 20);
+  for (const h of hits) {
+    counts[h.type] = (counts[h.type] || 0) + 1;
+  }
 
   return {
-    scanner: "typographic-separators",
-    rule: "UI-BAN-EMDASH-MIDDOT",
-    banned: ["U+2014 (—)", "U+00B7 (·)"],
-    verdict: renderedHits.length === 0 ? "PASS" : "FAIL",
+    verdict: hits.length === 0 ? "PASS" : "FAIL",
     files_scanned: files.length,
-    errors: renderedHits.length,
-    rendered_em_dash: renderedEmDash,
-    rendered_middot: renderedMiddot,
-    comment_hits: commentHits.length,
-    comment_em_dash: commentEmDash,
-    comment_middot: commentMiddot,
-    files_with_hits: fileStats.size,
-    top_files: topFiles,
-    sample_rendered_hits: renderedHits.slice(0, maxSamples),
-    sample_comment_hits: commentHits.slice(0, 15),
+    counts,
+    hits,
   };
 }
 
-function assert(cond, msg) {
-  if (!cond) throw new Error(msg);
-}
-
-function selfCheck() {
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "typographic-sep-"));
+export function runSelfCheck() {
+  const td = mkdtempSync(join(tmpdir(), "sep-scan-check-"));
+  const checks = {};
   try {
-    // 1. Positive (green) fixture: clean ASCII separators only
-    const cleanDir = path.join(tmp, "clean");
-    fs.mkdirSync(path.join(cleanDir, "src", "ui"), { recursive: true });
-    fs.mkdirSync(path.join(cleanDir, "packs", "demo"), { recursive: true });
-    fs.writeFileSync(
-      path.join(cleanDir, "src", "ui", "App.tsx"),
-      `export const App = () => <div>Status: Ready | 12 items - OK</div>;\n`
-    );
-    fs.writeFileSync(
-      path.join(cleanDir, "src", "ui", "app.css"),
-      `.badge::after { content: " | "; }\n`
-    );
-    fs.writeFileSync(
-      path.join(cleanDir, "packs", "demo", "manifest.json"),
-      JSON.stringify({ label: "Demo - Clean Pack | v1" }, null, 2) + "\n"
-    );
-    const rClean = scan(cleanDir);
-    assert(rClean.verdict === "PASS" && rClean.errors === 0 && rClean.comment_hits === 0, `clean failed: ${JSON.stringify(rClean)}`);
+    // 1. Fail-closed on 0 files.
+    const emptyDir = join(td, "empty");
+    mkdirSync(emptyDir);
+    const emptyRes = scanSrc(emptyDir);
+    checks.fail_closed_zero_files = emptyRes.verdict === "FAIL" && emptyRes.files_scanned === 0 && emptyRes.error === "FAIL_CLOSED_ZERO_FILES_SCANNED";
 
-    // 2. Negative (red) fixture: em-dash & middot across TSX, TS, CSS, HTML, JSON, SVG
-    const dirtyDir = path.join(tmp, "dirty");
-    fs.mkdirSync(path.join(dirtyDir, "src", "ui"), { recursive: true });
-    fs.mkdirSync(path.join(dirtyDir, "packs", "demo"), { recursive: true });
-    fs.writeFileSync(
-      path.join(dirtyDir, "src", "ui", "Card.tsx"),
-      `// comment with em-dash ${EM_DASH} and middot ${MIDDOT}\n` +
-        `{/* jsx comment ${EM_DASH} ok */}\n` +
-        `export const Card = () => <p>Ready ${MIDDOT} Live ${EM_DASH} Now</p>;\n`
-    );
-    fs.writeFileSync(
-      path.join(dirtyDir, "src", "ui", "labels.ts"),
-      `export const TITLE = "Item ${MIDDOT} Detail";\n`
-    );
-    fs.writeFileSync(
-      path.join(dirtyDir, "src", "ui", "card.css"),
-      `/* css comment ${EM_DASH} */\n.sep::before { content: "${MIDDOT}"; }\n`
-    );
-    fs.writeFileSync(
-      path.join(dirtyDir, "src", "ui", "index.html"),
-      `<!-- html comment ${MIDDOT} -->\n<title>EAF ${EM_DASH} Tracker</title>\n`
-    );
-    fs.writeFileSync(
-      path.join(dirtyDir, "packs", "demo", "copy.json"),
-      JSON.stringify({ note: `Proxy ${EM_DASH} 10 items ${MIDDOT} ready` }) + "\n"
-    );
-    const rDirty = scan(dirtyDir);
-    assert(rDirty.verdict === "FAIL", `dirty expected FAIL, got ${rDirty.verdict}`);
-    assert(rDirty.errors === 7, `dirty expected 7 rendered errors, got ${rDirty.errors}`);
-    assert(rDirty.rendered_em_dash === 3, `dirty expected 3 rendered em-dashes, got ${rDirty.rendered_em_dash}`);
-    assert(rDirty.rendered_middot === 4, `dirty expected 4 rendered middots, got ${rDirty.rendered_middot}`);
-    assert(rDirty.comment_hits === 5, `dirty expected 5 comment hits, got ${rDirty.comment_hits}`);
+    // 2. Fail-closed on missing target.
+    const missingRes = scanSrc(join(td, "does-not-exist"));
+    checks.fail_closed_missing_dir = missingRes.verdict === "FAIL" && missingRes.files_scanned === 0;
 
-    console.log(
-      "[PASS] typographic-separators --self-check (clean=PASS/0, dirty=FAIL/7 rendered [3 em-dash, 4 middot] + 5 comment)"
+    // 3. Clean ASCII fixture passes.
+    const cleanDir = join(td, "clean");
+    mkdirSync(join(cleanDir, "src"), { recursive: true });
+    writeFileSync(join(cleanDir, "src", "App.tsx"), "export function App() { return <div>Alpha - Beta: Gamma</div>; }\n");
+    writeFileSync(join(cleanDir, "src", "types.ts"), "export type Mode = \"a\" | \"b\";\n");
+    const cleanRes = scanSrc(cleanDir);
+    checks.clean_fixture_passes = cleanRes.verdict === "PASS" && cleanRes.files_scanned === 2 && cleanRes.hits.length === 0;
+
+    // 4. Negative probe across UI, HTML, TS, JS, CSS, SVG, JSON, dist-hosted/.
+    const dirtyDir = join(td, "dirty");
+    mkdirSync(join(dirtyDir, "src"), { recursive: true });
+    mkdirSync(join(dirtyDir, "dist-hosted"), { recursive: true });
+    writeFileSync(join(dirtyDir, "src", "en.tsx"), `export const a = "2020\u20132025";\n`);
+    writeFileSync(join(dirtyDir, "src", "em.ts"), `export const b = "A \u2014 B";\n`);
+    writeFileSync(join(dirtyDir, "src", "mid.js"), `export const c = "A \u00b7 B";\n`);
+    writeFileSync(join(dirtyDir, "src", "pipe.tsx"), `export const d = () => <span>One | Two</span>;\n`);
+    writeFileSync(join(dirtyDir, "src", "ent.html"), `<p>X &ndash; Y &#8211; Z &#x2013; W</p>\n`);
+    writeFileSync(join(dirtyDir, "src", "esc.css"), `.x::before { content: "\\2013"; }\n`);
+    writeFileSync(join(dirtyDir, "src", "icon.svg"), `<svg><text>A | B \u2013 C</text></svg>\n`);
+    writeFileSync(join(dirtyDir, "src", "jsesc.mjs"), `export const e = "\\u2013";\n`);
+    writeFileSync(join(dirtyDir, "dist-hosted", "bundle.html"), `<title>Hosted \u2013 App</title>\n`);
+
+    const dirtyRes = scanSrc(dirtyDir);
+    checks.dirty_fixture_fails = dirtyRes.verdict === "FAIL" && dirtyRes.files_scanned === 9;
+    checks.catches_en_dash = (dirtyRes.counts.en_dash || 0) >= 3;
+    checks.catches_em_dash = (dirtyRes.counts.em_dash || 0) >= 1;
+    checks.catches_middot = (dirtyRes.counts.middot || 0) >= 1;
+    checks.catches_pipe = (dirtyRes.counts.pipe || 0) >= 2;
+    checks.catches_html_named_entity = (dirtyRes.counts.html_named_entity || 0) >= 1;
+    checks.catches_html_decimal_entity = (dirtyRes.counts.html_decimal_entity || 0) >= 1;
+    checks.catches_html_hex_entity = (dirtyRes.counts.html_hex_entity || 0) >= 1;
+    checks.catches_js_unicode_escape = (dirtyRes.counts.js_unicode_escape || 0) >= 1;
+    checks.catches_css_escape = (dirtyRes.counts.css_escape || 0) >= 1;
+    checks.scans_dist_hosted = dirtyRes.hits.some((h) => h.file.startsWith("dist-hosted/"));
+    checks.scans_svg = dirtyRes.hits.some((h) => h.file.endsWith(".svg"));
+
+    // 5. React XML attribute regex exemption cannot mask real app middot escapes.
+    const reactOnlyDir = join(td, "react-only");
+    mkdirSync(join(reactOnlyDir, "dist-hosted"), { recursive: true });
+    writeFileSync(
+      join(reactOnlyDir, "dist-hosted", "bundle.html"),
+      `<script>const xmlAttr = /${REACT_DOM_XML_ATTR_REGEX_SNIPPET}/;</script>\n`
     );
-    return 0;
+    const reactOnlyRes = scanSrc(reactOnlyDir);
+    checks.react_xml_exemption_allows_only_snippet =
+      reactOnlyRes.verdict === "PASS" && reactOnlyRes.hits.length === 0;
+
+    // 5b. Co-located real middot escape in dist-hosted/*.html is STILL caught.
+    const reactColocDir = join(td, "react-coloc");
+    mkdirSync(join(reactColocDir, "dist-hosted"), { recursive: true });
+    writeFileSync(
+      join(reactColocDir, "dist-hosted", "bundle.html"),
+      `<script>const xmlAttr = /${REACT_DOM_XML_ATTR_REGEX_SNIPPET}/; const label = "A \\u00B7 B";</script>\n`
+    );
+    const reactColocRes = scanSrc(reactColocDir);
+    checks.react_xml_exemption_blocks_colocated_middot_escape =
+      reactColocRes.verdict === "FAIL" &&
+      reactColocRes.hits.some((h) => h.rule_id === "SEP-002" && h.type === "js_unicode_escape");
+
+    // 5c. Pasting the React XML snippet into src/ does NOT exempt app code.
+    const reactAppDir = join(td, "react-app");
+    mkdirSync(join(reactAppDir, "src"), { recursive: true });
+    writeFileSync(
+      join(reactAppDir, "src", "app.ts"),
+      `export const rx = "${REACT_DOM_XML_ATTR_REGEX_SNIPPET}"; export const sep = "\\u00B7";\n`
+    );
+    const reactAppRes = scanSrc(reactAppDir);
+    checks.react_xml_exemption_blocks_src_app_middot =
+      reactAppRes.verdict === "FAIL" &&
+      reactAppRes.hits.some((h) => h.file === "src/app.ts" && h.rule_id === "SEP-002" && h.type === "js_unicode_escape");
+
+    // 5d. Mutated/partial React XML regex snippet in dist-hosted/*.html is NOT exempt.
+    const reactMutDir = join(td, "react-mut");
+    mkdirSync(join(reactMutDir, "dist-hosted"), { recursive: true });
+    writeFileSync(
+      join(reactMutDir, "dist-hosted", "bundle.html"),
+      `<script>const bad = /\\-.0-9\\u00B7\\u0300-\\u036F/;</script>\n`
+    );
+    const reactMutRes = scanSrc(reactMutDir);
+    checks.react_xml_exemption_blocks_partial_snippet =
+      reactMutRes.verdict === "FAIL" &&
+      reactMutRes.hits.some((h) => h.rule_id === "SEP-002" && h.type === "js_unicode_escape");
+
+    const allOk = Object.values(checks).every(Boolean);
+    return {
+      verdict: allOk ? "PASS" : "FAIL",
+      checks,
+      dirty_counts: dirtyRes.counts,
+      dirty_files_scanned: dirtyRes.files_scanned,
+    };
   } finally {
-    fs.rmSync(tmp, { recursive: true, force: true });
+    rmSync(td, { recursive: true, force: true });
   }
 }
 
-const args = process.argv.slice(2);
-if (args.includes("--self-check") || args.includes("--self-test")) {
-  process.exit(selfCheck());
-} else {
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const args = process.argv.slice(2);
+  if (args.includes("--self-check") || args.includes("--self-test")) {
+    const res = runSelfCheck();
+    console.log(JSON.stringify(res, null, 2));
+    process.exit(res.verdict === "PASS" ? 0 : 1);
+  }
   const tIdx = args.indexOf("--target");
-  const target = tIdx >= 0 && args[tIdx + 1] ? path.resolve(args[tIdx + 1]) : process.cwd();
-  const res = scan(target);
+  const root = (tIdx >= 0 && args[tIdx + 1]) ? args[tIdx + 1] : (args.find((a) => !a.startsWith("-")) || process.cwd());
+  const res = scanSrc(root);
   console.log(JSON.stringify(res, null, 2));
-  process.exit(res.errors === 0 ? 0 : 1);
+  process.exit(res.verdict === "PASS" ? 0 : 1);
 }

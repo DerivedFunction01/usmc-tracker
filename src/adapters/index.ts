@@ -21,7 +21,7 @@ export type {
 export const ACTIVE_BUILD_TARGET: BuildTarget =
   __BUILD_TARGET__ === "hosted-web" ? "hosted-web" : "offline-file";
 
-export function createAdapters(mosId = "EAF"): AdapterBundle {
+export function createAdapters(mosId = ""): AdapterBundle {
   if (__BUILD_TARGET__ === "hosted-web") {
     return createHostedWebAdapters({ mosId });
   }

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Build synthetic EAF and Motor T 612-row SQLite records packs for Playwright loaded-state gating.
+"""Build domain-authentic SQLite records packs dynamically from packs/<id>/ seeds.
 
-Schema matches tools/roundtrip-fixture.mjs (shortfalls.shortfall_class, no optional qty_required_raw).
-Zero external dependencies (Python stdlib sqlite3 + zipfile).
+Discovers every pack directory under <repo>/packs/ that provides either
+fixture_seed.json or inventory_seed.json and emits <pack_id>-records.zip.
+Schema matches tools/roundtrip-fixture.mjs. Python stdlib only.
 """
 
 from __future__ import annotations
@@ -126,7 +127,14 @@ def _init_schema(conn: sqlite3.Connection) -> None:
     )
 
 
-def _write_pack_zip(db_path: Path, population: str, counts: dict[str, int], out_zip: Path) -> None:
+def _write_pack_zip(
+    db_path: Path,
+    population: str,
+    counts: dict[str, int],
+    out_zip: Path,
+    exporter: str = "wave8-gate-fixture",
+    served_as_of: str = "2026-12-22",
+) -> None:
     db_bytes = db_path.read_bytes()
     pack_id = sha256_hex(db_bytes)
     exported_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -135,14 +143,14 @@ def _write_pack_zip(db_path: Path, population: str, counts: dict[str, int], out_
         "pack_id": pack_id,
         "parent_pack_id": None,
         "lineage": [pack_id],
-        "exporter": "cp016-gate-fixture",
+        "exporter": exporter,
         "exported_at": exported_at,
         "population": population,
         "db_file": "tracker.db",
         "db_sha256": pack_id,
         "db_bytes": len(db_bytes),
         "counts": counts,
-        "served_as_of": "2026-12-21",
+        "served_as_of": served_as_of,
         "served_derivations": ["counts", "shortfalls"],
     }
     out_zip.parent.mkdir(parents=True, exist_ok=True)
@@ -151,122 +159,111 @@ def _write_pack_zip(db_path: Path, population: str, counts: dict[str, int], out_
         zf.writestr("records-manifest.json", json.dumps(manifest, indent=2))
 
 
-def build_eaf_fixture(out_zip: Path) -> dict[str, int]:
+def build_from_fixture_seed(pack_id: str, seed_path: Path, out_zip: Path) -> dict[str, int]:
+    seed = json.loads(seed_path.read_text(encoding="utf-8"))
+    items = [tuple(row) for row in seed.get("items", [])]
+    locs = [tuple(row) for row in seed.get("locations", [])]
+    plates = [tuple(row) for row in seed.get("plates", [])]
+    shortfall_rows = [tuple(row) for row in seed.get("shortfalls", [])]
+    as_of = str(seed.get("served_as_of") or "2026-12-22")
+    exporter = str(seed.get("exporter") or "wave8-gate-fixture")
+
     with tempfile.TemporaryDirectory() as td:
         db_path = Path(td) / "tracker.db"
         conn = sqlite3.connect(db_path)
         _init_schema(conn)
 
-        locs = [
-            ("LOC-SYN-ROOT", None, "Synthetic Root Facility"),
-            ("LOC-SYN-BAY-1", "LOC-SYN-ROOT", "Synthetic Bay 1"),
-            ("LOC-SYN-BAY-2", "LOC-SYN-ROOT", "Synthetic Bay 2"),
-            ("LOC-SYN-RACK-A", "LOC-SYN-BAY-1", "Rack A"),
-            ("LOC-SYN-RACK-B", "LOC-SYN-BAY-1", "Rack B"),
-            ("LOC-SYN-BENCH", "LOC-SYN-BAY-2", "Calibration Bench"),
-            ("LOC-SYN-OVERFLOW", "LOC-SYN-ROOT", "Overflow Cage"),
-            ("LOC-SYN-QUAR", "LOC-SYN-ROOT", "Quarantine Bin"),
-        ]
-        conn.executemany("INSERT INTO locations VALUES (?,?,?)", locs)
-        conn.executemany(
-            "INSERT INTO plates VALUES (?,?,?)",
-            [
-                ("PLT-SYN-01", "Synthetic Fixture Plate 1", "1"),
-                ("PLT-SYN-02", "Synthetic Fixture Plate 2", "2"),
-            ],
-        )
+        if locs:
+            conn.executemany("INSERT INTO locations VALUES (?,?,?)", locs)
+        if plates:
+            conn.executemany("INSERT INTO plates VALUES (?,?,?)", plates)
+        if items:
+            conn.executemany("INSERT INTO items VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", items)
 
-        items = []
-        for idx in range(1, 66):
-            loc_id = None if idx <= 5 else locs[(idx % len(locs))][0]
-            plate_id = "PLT-SYN-01" if idx <= 20 else ("PLT-SYN-02" if idx <= 35 else None)
-            callout = str(idx) if plate_id else None
-            nsn = f"5305-00-100-{idx:04d}" if idx % 2 == 0 else None
-            items.append(
+        callout_plate = seed.get("callout_plate_id")
+        callout_max = int(seed.get("callout_max", 10))
+        if callout_plate:
+            callouts = [
+                (row[2], row[3], row[0])
+                for row in items
+                if row[2] == callout_plate and row[3] is not None and int(row[3]) <= callout_max
+            ]
+            if callouts:
+                conn.executemany("INSERT INTO plate_callouts VALUES (?,?,?)", callouts)
+
+        if shortfall_rows:
+            conn.executemany("INSERT INTO shortfalls VALUES (?,?,?,?,?)", shortfall_rows)
+
+        for cs in seed.get("count_sessions", []):
+            conn.execute("INSERT INTO count_sessions VALUES (?,?,?,?,?,?,?,?,?,?,?)", tuple(cs))
+        if seed.get("count_lines"):
+            conn.executemany("INSERT INTO count_lines VALUES (?,?,?,?,?,?)", [tuple(r) for r in seed["count_lines"]])
+
+        asset_count = 0
+        sample_asset = seed.get("sample_asset")
+        if isinstance(sample_asset, dict):
+            img_hash = sha256_hex(TINY_PNG)
+            img_key = f"{img_hash[:2]}/{img_hash}.png"
+            img_id = f"AST-{img_hash[:12].upper()}"
+            conn.execute(
+                "INSERT INTO assets VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (
-                    f"ITM-SYN-{idx:03d}",
-                    loc_id,
-                    plate_id,
-                    callout,
-                    float((idx % 7) + 1),
-                    f"Synthetic Component {idx:03d}",
-                    f"COMPONENT, SYN-{idx:03d}",
-                    f"SYN-PN-{idx:04d}",
-                    nsn,
-                    "SYN-KIT-A" if idx % 3 == 0 else "SYN-KIT-B",
-                    "A",
-                    "synthetic fixture",
-                )
+                    img_id,
+                    sample_asset.get("kind", "plate"),
+                    sample_asset.get("scheme", "local"),
+                    img_key,
+                    img_hash,
+                    len(TINY_PNG),
+                    sample_asset.get("media_type", "image/png"),
+                    sample_asset.get("source_artifact", f"{pack_id}-plate-01.png"),
+                    sample_asset.get("basis_class", "reference"),
+                    sample_asset.get("grade", "asset-visual"),
+                    None,
+                    None,
+                    None,
+                    sample_asset.get("status", "stored"),
+                    sample_asset.get("intake_status", "registered"),
+                    sample_asset.get("original_filename", f"{pack_id}-plate-01.png"),
+                    sample_asset.get("caption", f"{pack_id} plate"),
+                ),
             )
-        conn.executemany("INSERT INTO items VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", items)
-        conn.executemany(
-            "INSERT INTO plate_callouts VALUES (?,?,?)",
-            [("PLT-SYN-01", str(i), f"ITM-SYN-{i:03d}") for i in range(1, 11)],
-        )
-        shortfalls = [
-            (f"SF-SYN-{i:02d}", f"ITM-SYN-{i:03d}", "awaiting_order" if i % 2 == 0 else "missing_status", float(i), "synthetic shortfall")
-            for i in range(1, 11)
-        ]
-        conn.executemany("INSERT INTO shortfalls VALUES (?,?,?,?,?)", shortfalls)
+            conn.execute(
+                "INSERT INTO media_mappings VALUES (?,?,?,?,?,?)",
+                (
+                    img_id,
+                    sample_asset.get("entity_kind", "plate"),
+                    sample_asset.get("entity_id", ""),
+                    sample_asset.get("coverage_kind", "depicts"),
+                    sample_asset.get("region_kind", "subject"),
+                    sample_asset.get("region_value", ""),
+                ),
+            )
+            asset_count = 1
 
+        counts = {"items": len(items), "locations": len(locs), "plates": len(plates), "assets": asset_count}
+        per_class = seed.get("shortfall_per_class") or {}
+        if not per_class:
+            for r in shortfall_rows:
+                per_class[str(r[2])] = per_class.get(str(r[2]), 0) + 1
         conn.execute(
-            "INSERT INTO count_sessions VALUES ('CS-SYN-001','LOC-SYN-BAY-1',NULL,'LOC-SYN-BAY-1','full','open','2026-12-20',NULL,'Synthetic Counter','physical','unverified')"
-        )
-        conn.executemany(
-            "INSERT INTO count_lines VALUES (?,?,?,?,?,?)",
-            [("CS-SYN-001", f"ITM-SYN-{i:03d}", i, 2.0, 2.0, "counted") for i in range(1, 6)],
-        )
-
-        img_hash = sha256_hex(TINY_PNG)
-        img_key = f"{img_hash[:2]}/{img_hash}.png"
-        img_id = f"AST-{img_hash[:12].upper()}"
-        conn.execute(
-            "INSERT INTO assets VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-            (
-                img_id,
-                "plate",
-                "local",
-                img_key,
-                img_hash,
-                len(TINY_PNG),
-                "image/png",
-                "synthetic-plate.png",
-                "synthetic",
-                "asset-visual",
-                None,
-                None,
-                None,
-                "stored",
-                "registered",
-                "synthetic-plate.png",
-                "Synthetic fixture plate",
-            ),
+            "INSERT INTO served_derivations VALUES ('shortfalls',?,?)",
+            (as_of, json.dumps({"computed_total": len(shortfall_rows), "per_class": per_class, "rows": []})),
         )
         conn.execute(
-            "INSERT INTO media_mappings VALUES (?,'plate','PLT-SYN-01','depicts','subject','PLT-SYN-01')",
-            (img_id,),
-        )
-
-        counts = {"items": len(items), "locations": len(locs), "plates": 2, "assets": 1}
-        conn.execute(
-            "INSERT INTO served_derivations VALUES ('shortfalls','2026-12-21',?)",
-            (json.dumps({"computed_total": len(shortfalls), "per_class": {"awaiting_order": 5, "missing_status": 5}, "rows": []}),),
+            "INSERT INTO served_derivations VALUES ('counts',?,?)",
+            (as_of, json.dumps(counts)),
         )
         conn.execute(
-            "INSERT INTO served_derivations VALUES ('counts','2026-12-21',?)",
-            (json.dumps(counts),),
-        )
-        conn.execute(
-            "INSERT INTO pack_lineage (parent_pack_id, exporter, exported_at, note) VALUES (NULL,'cp016-gate-fixture','2026-12-21T00:00:00Z','synthetic EAF fixture')"
+            "INSERT INTO pack_lineage (parent_pack_id, exporter, exported_at, note) VALUES (NULL,?,?,?)",
+            (exporter, f"{as_of}T00:00:00Z", str(seed.get("lineage_note") or f"{pack_id} baseline records pack")),
         )
         conn.commit()
         conn.close()
-        _write_pack_zip(db_path, "eaf", counts, out_zip)
+        _write_pack_zip(db_path, pack_id, counts, out_zip, exporter=exporter, served_as_of=as_of)
         return counts
 
 
-def build_motor_t_fixture(repo_root: Path, out_zip: Path) -> dict[str, int]:
-    seed_path = repo_root / "packs" / "motor-t" / "inventory_seed.json"
+def build_from_inventory_seed(pack_id: str, seed_path: Path, out_zip: Path) -> dict[str, int]:
     seed = json.loads(seed_path.read_text(encoding="utf-8"))
     rows = seed.get("rows") or seed.get("items") or []
 
@@ -275,44 +272,61 @@ def build_motor_t_fixture(repo_root: Path, out_zip: Path) -> dict[str, int]:
         conn = sqlite3.connect(db_path)
         _init_schema(conn)
 
-        zones = sorted({str(r.get("zone") or r.get("location") or "Motor Pool Bay") for r in rows})
-        locs = [(f"LOC-MT-{i+1:02d}", None, z) for i, z in enumerate(zones)]
-        zone_to_id = {z: f"LOC-MT-{i+1:02d}" for i, z in enumerate(zones)}
+        zones = sorted({str(r.get("location_zone") or "").strip() for r in rows if str(r.get("location_zone") or "").strip()})
+        if not zones:
+            raise ValueError(f"{seed_path} has no location_zone values")
+        locs = [(z, None, z) for z in zones]
+        zone_to_id = {z: z for z in zones}
         conn.executemany("INSERT INTO locations VALUES (?,?,?)", locs)
 
         items = []
         shortfalls = []
-        for idx, r in enumerate(rows, start=1):
-            iid = str(r.get("item_uid") or r.get("id") or f"MT-{idx:05d}")
-            z = str(r.get("zone") or r.get("location") or zones[0])
-            loc_id = zone_to_id.get(z, locs[0][0])
-            name = str(r.get("nomenclature") or r.get("name") or iid)
-            pn = r.get("part_number") or r.get("pn") or None
-            nsn = r.get("nsn") or None
-            fam = r.get("system_or_kit") or r.get("vehicle_platform") or r.get("archetype_uid") or None
-            qty = float(r.get("on_hand") or r.get("qty_on_hand") or 1)
-            items.append((iid, loc_id, None, None, qty, name, name, pn, nsn, fam, "A", "motor-t seed"))
-            if idx <= 79:
-                shortfalls.append((f"SF-MT-{idx:03d}", iid, "awaiting_order" if idx % 2 == 0 else "missing_status", 1.0, "motor-t seed shortfall"))
+        sf_classes: dict[str, int] = {}
+        for r in rows:
+            iid = str(r.get("uid") or "").strip()
+            if not iid:
+                raise ValueError(f"{pack_id} row missing uid: {r}")
+            z = str(r.get("location_zone") or "").strip()
+            loc_id = zone_to_id.get(z) if z else None
+            name = str(r.get("label") or iid).strip()
+            pn = (str(r.get("part_number")).strip() if r.get("part_number") else None) or None
+            nsn = (str(r.get("nsn")).strip() if r.get("nsn") else None) or None
+            fam = r.get("parent_sys") or r.get("archetype_uid") or r.get("category") or None
+            raw_qty = r.get("on_hand_qty")
+            qty = float(raw_qty) if raw_qty is not None else 0.0
+            auth_raw = r.get("auth_qty")
+            auth_qty = float(auth_raw) if auth_raw is not None else qty
+            status = str(r.get("status") or "").strip().upper()
+            cond = "A" if status in ("FMC", "IN_STOCK", "CALIBRATED") else ("F" if status in ("NMCM", "NMCS") else "B")
+            note_parts = [p for p in [status or None, r.get("ero_sr") or None, r.get("catalog_ref_type") or None] if p]
+            notes = "; ".join(note_parts) if note_parts else None
+            items.append((iid, loc_id, None, None, qty, name, name, pn, nsn, fam, cond, notes))
+            if qty < auth_qty:
+                deficit = round(auth_qty - qty, 2)
+                sf_class = "awaiting_order" if (r.get("ero_sr") or r.get("nmcs_eta") or status in ("NMCS", "HOLD")) else "missing_status"
+                sf_classes[sf_class] = sf_classes.get(sf_class, 0) + 1
+                sf_note = f"{status or 'SHORT'} on_hand={int(qty) if qty.is_integer() else qty} auth={int(auth_qty) if auth_qty.is_integer() else auth_qty}"
+                shortfalls.append((f"SF-{iid}", iid, sf_class, deficit, sf_note))
 
         conn.executemany("INSERT INTO items VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", items)
         conn.executemany("INSERT INTO shortfalls VALUES (?,?,?,?,?)", shortfalls)
 
         counts = {"items": len(items), "locations": len(locs), "plates": 0, "assets": 0}
         conn.execute(
-            "INSERT INTO served_derivations VALUES ('shortfalls','2026-12-21',?)",
-            (json.dumps({"computed_total": len(shortfalls), "per_class": {"awaiting_order": 39, "missing_status": 40}, "rows": []}),),
+            "INSERT INTO served_derivations VALUES ('shortfalls','2026-12-22',?)",
+            (json.dumps({"computed_total": len(shortfalls), "per_class": sf_classes, "rows": []}),),
         )
         conn.execute(
-            "INSERT INTO served_derivations VALUES ('counts','2026-12-21',?)",
+            "INSERT INTO served_derivations VALUES ('counts','2026-12-22',?)",
             (json.dumps(counts),),
         )
         conn.execute(
-            "INSERT INTO pack_lineage (parent_pack_id, exporter, exported_at, note) VALUES (NULL,'cp016-gate-fixture','2026-12-21T00:00:00Z','motor-t 612-row seed')"
+            "INSERT INTO pack_lineage (parent_pack_id, exporter, exported_at, note) VALUES (NULL,'wave8-gate-fixture','2026-12-22T00:00:00Z',?)",
+            (f"{pack_id} {len(items)}-row seed",),
         )
         conn.commit()
         conn.close()
-        _write_pack_zip(db_path, "motor-t", counts, out_zip)
+        _write_pack_zip(db_path, pack_id, counts, out_zip)
         return counts
 
 
@@ -321,11 +335,28 @@ def main() -> int:
     p.add_argument("--repo", required=True)
     p.add_argument("--out-dir", required=True)
     args = p.parse_args()
+    repo_root = Path(args.repo)
+    packs_root = repo_root / "packs"
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    eaf_counts = build_eaf_fixture(out_dir / "eaf-records.zip")
-    mt_counts = build_motor_t_fixture(Path(args.repo), out_dir / "motor-t-records.zip")
-    print(json.dumps({"eaf": eaf_counts, "motor-t": mt_counts}, indent=2))
+
+    summary: dict[str, dict[str, int]] = {}
+    if packs_root.is_dir():
+        for pack_dir in sorted(packs_root.iterdir()):
+            if not pack_dir.is_dir():
+                continue
+            pid = pack_dir.name
+            fs_path = pack_dir / "fixture_seed.json"
+            inv_path = pack_dir / "inventory_seed.json"
+            out_zip = out_dir / f"{pid}-records.zip"
+            if fs_path.is_file():
+                summary[pid] = build_from_fixture_seed(pid, fs_path, out_zip)
+            elif inv_path.is_file():
+                summary[pid] = build_from_inventory_seed(pid, inv_path, out_zip)
+
+    if not summary:
+        raise SystemExit("No pack fixture seeds found under packs/")
+    print(json.dumps(summary, indent=2))
     return 0
 
 

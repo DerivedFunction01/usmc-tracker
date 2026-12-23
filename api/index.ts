@@ -1,4 +1,4 @@
-/** Vercel Serverless Function wrapper over server/src/router.ts (G-C4 v3.15.0). */
+/** Vercel Serverless Function wrapper over server/src/router.ts (G-C4 v3.18.0-cp024-rc1). */
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { IncomingMessage, ServerResponse } from "node:http";
@@ -22,7 +22,7 @@ export function getStore(): StateStore {
     );
   }
   // Local dev/test fallback only (guaranteed non-production)
-  cachedStore = new FileStateStore(join(tmpdir(), "eaf-state-store.json"));
+  cachedStore = new FileStateStore(join(tmpdir(), "gc4-state-store.json"));
   return cachedStore;
 }
 

@@ -3,8 +3,9 @@
  * into a BEFORE / AFTER / VARIANCE / CONFIDENCE staging table with amber flags,
  * partial commit + rejected-rows.csv download, and 1-click copyable AI prompt. */
 import { useMemo, useState } from "react";
-import { AlertTriangle, Check, Copy, Download, FileInput, Sparkles } from "lucide-react";
+import { AlertTriangle, Check, Copy, Download, FileInput as FileInputIcon, Sparkles } from "lucide-react";
 import { buildRejectedRowsCsv, parseSmartPaste, triggerTextDownload } from "./ioMatcher";
+import { Button, Select, Textarea } from "../../../ui";
 import {
   AI_PROMPT_TEMPLATE,
   SAMPLE_AI_TSV_INPUT,
@@ -77,28 +78,39 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
     );
   };
 
-  const validRows = staged.filter((r) => r.included && r.selectedItemId && (r.afterState === "qty" || r.afterState === "zero"));
-  const rejectedRows = staged.filter((r) => !validRows.includes(r));
+  const validRows = useMemo(
+    () => staged.filter((r) => r.included && r.selectedItemId && (r.afterState === "qty" || r.afterState === "zero")),
+    [staged],
+  );
+  const rejectedRows = useMemo(() => staged.filter((r) => !validRows.includes(r)), [staged, validRows]);
 
-  const handleCommitValid = () => {
+  const { dedupedUpdates, mergedDuplicateCount } = useMemo(() => {
     const seen = new Map<string, { itemId: string; state: "zero" | "qty"; qty: number; note: string }>();
+    let merged = 0;
     for (const r of validRows) {
       if (!r.selectedItemId) continue;
       const qtyVal = r.afterState === "zero" ? 0 : r.afterQty ?? 0;
       const existing = seen.get(r.selectedItemId);
-      if (existing && r.duplicateResolution === "keep_first") continue;
-      if (existing && r.duplicateResolution === "sum") {
-        const sum = existing.qty + qtyVal;
-        seen.set(r.selectedItemId, { itemId: r.selectedItemId, state: sum === 0 ? "zero" : "qty", qty: sum, note: `${existing.note}; ${r.rawNote}`.trim() });
-      } else {
-        seen.set(r.selectedItemId, { itemId: r.selectedItemId, state: qtyVal === 0 ? "zero" : "qty", qty: qtyVal, note: r.rawNote || "Smart Paste" });
+      if (existing) {
+        merged += 1;
+        if (r.duplicateResolution === "keep_first") continue;
+        if (r.duplicateResolution === "sum") {
+          const sum = existing.qty + qtyVal;
+          seen.set(r.selectedItemId, { itemId: r.selectedItemId, state: sum === 0 ? "zero" : "qty", qty: sum, note: `${existing.note}; ${r.rawNote}`.trim() });
+          continue;
+        }
       }
+      seen.set(r.selectedItemId, { itemId: r.selectedItemId, state: qtyVal === 0 ? "zero" : "qty", qty: qtyVal, note: r.rawNote || "Smart Paste" });
     }
-    const updates = Array.from(seen.values());
-    if (updates.length === 0) return;
+    return { dedupedUpdates: Array.from(seen.values()), mergedDuplicateCount: merged };
+  }, [validRows]);
+
+  const handleCommitValid = () => {
+    if (dedupedUpdates.length === 0) return;
     const isTsv = rawText.includes("\t");
-    onCommitRows(updates, isTsv ? "paper_ai" : "notes", `Partial commit: ${updates.length} applied, ${rejectedRows.length} rejected`);
-    setCommitMsg(`${updates.length} committed, ${rejectedRows.length} rejected`);
+    const dupNote = mergedDuplicateCount > 0 ? `, ${mergedDuplicateCount} duplicate(s) merged` : "";
+    onCommitRows(dedupedUpdates, isTsv ? "paper_ai" : "notes", `Partial commit: ${dedupedUpdates.length} applied${dupNote}, ${rejectedRows.length} rejected`);
+    setCommitMsg(`${dedupedUpdates.length} committed${dupNote}, ${rejectedRows.length} rejected`);
   };
 
   const handleDownloadRejected = () => {
@@ -110,32 +122,33 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
     <div className="io-card" data-testid="io-smart-paste-panel">
       <div className="io-head">
         <div>
-          <h3><FileInput size={15} aria-hidden="true" /> Smart Paste <HelpPopover label="Smart Paste help" testId="help-smart-paste">Offline TSV, CSV, JSON, or notes matcher with exact/normalized/fuzzy scoring, partial commit, and rejected-rows.csv download. Zero built-in AI calls.</HelpPopover></h3>
+          <h3><FileInputIcon size={15} aria-hidden="true" /> Smart Paste <HelpPopover label="Smart Paste help" testId="help-smart-paste">Offline TSV, CSV, JSON, or notes matcher with exact/normalized/fuzzy scoring, partial commit, and rejected-rows.csv download. Zero built-in AI calls.</HelpPopover></h3>
           <div className="io-sub">
             Offline (TSV, CSV, JSON)
           </div>
         </div>
         <div className="io-actions">
-          <button
-            type="button"
+          <Button
+            size="compact"
+            variant={promptCopied ? "primary" : "default"}
             className={`amv-mini-btn${promptCopied ? " active" : ""}`}
             data-testid="io-copy-ai-prompt-btn"
             onClick={() => void handleCopyPrompt()}
           >
             {promptCopied ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
             {promptCopied ? " Prompt Copied" : " Copy AI Prompt"}
-          </button>
-          <button type="button" className="amv-mini-btn" data-testid="io-load-notes-sample" onClick={() => runStage(SAMPLE_NOTES_INPUT)}>
+          </Button>
+          <Button size="compact" className="amv-mini-btn" data-testid="io-load-notes-sample" onClick={() => runStage(SAMPLE_NOTES_INPUT)}>
             <Sparkles size={12} aria-hidden="true" /> Sample Notes
-          </button>
-          <button type="button" className="amv-mini-btn" data-testid="io-load-tsv-sample" onClick={() => runStage(SAMPLE_AI_TSV_INPUT)}>
+          </Button>
+          <Button size="compact" className="amv-mini-btn" data-testid="io-load-tsv-sample" onClick={() => runStage(SAMPLE_AI_TSV_INPUT)}>
             Sample AI TSV
-          </button>
+          </Button>
         </div>
       </div>
 
       <div className="io-paste-grid">
-        <textarea
+        <Textarea
           className="io-textarea"
           data-testid="io-smart-paste-input"
           value={rawText}
@@ -145,27 +158,29 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
           aria-label="Smart Paste input text"
         />
         <div className="io-paste-side">
-          <button type="button" className="ui-btn ui-btn-primary" data-testid="io-stage-btn" onClick={() => runStage(rawText)}>
+          <Button variant="primary" data-testid="io-stage-btn" onClick={() => runStage(rawText)}>
             Stage &amp; Validate Diff
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
+            size="compact"
             className="amv-mini-btn"
             data-testid="io-commit-valid-btn"
-            disabled={validRows.length === 0}
+            disabled={dedupedUpdates.length === 0}
             onClick={handleCommitValid}
           >
-            Commit Valid ({validRows.length})
-          </button>
-          <button
-            type="button"
+            {mergedDuplicateCount > 0
+              ? `Commit Valid (${dedupedUpdates.length}, ${mergedDuplicateCount} merged)`
+              : `Commit Valid (${dedupedUpdates.length})`}
+          </Button>
+          <Button
+            size="compact"
             className="amv-mini-btn"
             data-testid="io-download-rejected-btn"
             disabled={rejectedRows.length === 0}
             onClick={handleDownloadRejected}
           >
             <Download size={12} aria-hidden="true" /> rejected-rows.csv ({rejectedRows.length})
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -205,19 +220,20 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
                       {matched && !r.flags.includes("AMBIGUOUS") ? (
                         <span className="io-name-ellipsis" title={matched.name}><code>{matched.id}</code>: {matched.name}</span>
                       ) : (
-                        <select
+                        <Select
                           className="amv-select io-inline-select"
-                          aria-label={`Select item for row ${r.rowNum}`}
+                          compact
+                          label={`Select item for row ${r.rowNum}`}
                           value={r.selectedItemId || ""}
-                          onChange={(e) => updateRow(r.rowNum, { selectedItemId: e.target.value || null })}
-                        >
-                          <option value="">Pick match ({r.candidates.length})...</option>
-                          {r.candidates.map((c) => (
-                            <option key={c.item.id} value={c.item.id}>
-                              [{c.confidence}%] {c.item.id} {c.item.name.slice(0, 26)}
-                            </option>
-                          ))}
-                        </select>
+                          onChange={(val) => updateRow(r.rowNum, { selectedItemId: val || null })}
+                          options={[
+                            { value: "", label: `Pick match (${r.candidates.length})...` },
+                            ...r.candidates.map((c) => ({
+                              value: c.item.id,
+                              label: `[${c.confidence}%] ${c.item.id} ${c.item.name.slice(0, 26)}`,
+                            })),
+                          ]}
+                        />
                       )}
                     </td>
                     <td><span className="io-mono">{r.confidence}%</span></td>
@@ -225,20 +241,20 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
                     <td>
                       {r.flags.includes("BLANK_VS_ZERO") ? (
                         <div className="io-mini-group">
-                          <button
-                            type="button"
+                          <Button
+                            size="compact"
                             className="cad-eye-btn"
                             onClick={() => updateRow(r.rowNum, { afterState: "zero", afterQty: 0, flags: r.flags.filter((f) => f !== "BLANK_VS_ZERO") })}
                           >
                             0 Missing
-                          </button>
-                          <button
-                            type="button"
+                          </Button>
+                          <Button
+                            size="compact"
                             className="cad-eye-btn"
                             onClick={() => updateRow(r.rowNum, { afterState: "skip", afterQty: null, included: false })}
                           >
                             Skip
-                          </button>
+                          </Button>
                         </div>
                       ) : (
                         <span className="io-mono">{afterText}</span>
@@ -254,16 +270,18 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
                         ))}
                         {r.flags.length === 0 && <span className="io-ok-txt">VALID</span>}
                         {r.flags.includes("DUPLICATE") && (
-                          <select
+                          <Select
                             className="amv-select io-inline-select"
-                            aria-label={`Duplicate strategy for row ${r.rowNum}`}
+                            compact
+                            label={`Duplicate strategy for row ${r.rowNum}`}
                             value={r.duplicateResolution || "keep_last"}
-                            onChange={(e) => updateRow(r.rowNum, { duplicateResolution: e.target.value as StagedImportRow["duplicateResolution"] })}
-                          >
-                            <option value="keep_last">Keep Last</option>
-                            <option value="keep_first">Keep First</option>
-                            <option value="sum">Sum Qty</option>
-                          </select>
+                            onChange={(val) => updateRow(r.rowNum, { duplicateResolution: val as StagedImportRow["duplicateResolution"] })}
+                            options={[
+                              { value: "keep_last", label: "Keep Last" },
+                              { value: "keep_first", label: "Keep First" },
+                              { value: "sum", label: "Sum Qty" },
+                            ]}
+                          />
                         )}
                       </div>
                     </td>

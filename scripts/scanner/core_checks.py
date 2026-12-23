@@ -37,7 +37,7 @@ from .common import (
     walk_repo_files,
 )
 
-M31_ITER_DIR_RE = re.compile(r"^iter-\d+$", re.IGNORECASE)
+PACK_ITER_DIR_RE = re.compile(r"^iter-\d+$", re.IGNORECASE)
 
 
 def check_zero_sql_boundary(root: Path) -> tuple[str, list[dict[str, Any]], dict[str, Any]]:
@@ -539,7 +539,7 @@ def check_structure_hygiene(root: Path) -> tuple[str, list[dict[str, Any]], dict
     views_iter_subfolders: list[str] = []
     for folder, count in sorted(folder_counts.items()):
         fparts = folder.split("/")
-        if len(fparts) >= 2 and fparts[-2] == "Views" and M31_ITER_DIR_RE.match(fparts[-1]):
+        if len(fparts) >= 2 and fparts[-2] == "Views" and PACK_ITER_DIR_RE.match(fparts[-1]):
             views_iter_subfolders.append(folder)
         hint = " (archive by Views/iter-<n>/ subfolders)" if fparts[-1] == "Views" else ""
         if count > FOLDER_MAX_FILES:

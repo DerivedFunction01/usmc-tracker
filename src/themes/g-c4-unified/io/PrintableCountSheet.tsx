@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { Eye, EyeOff, Printer } from "lucide-react";
 import { CANONICAL_TSV_COLUMNS, type IoCatalogItem } from "./ioTypes";
 import { HelpPopover } from "../HelpPopover";
+import { Button } from "../../../ui";
 
 export interface PrintableCountSheetProps {
   catalog: IoCatalogItem[];
@@ -57,19 +58,21 @@ export function PrintableCountSheet({
               ["room", "Room / Bay"],
               ["family", "Q5-FAM-*"],
             ] as const).map(([k, lbl]) => (
-              <button
+              <Button
                 key={k}
-                type="button"
+                size="compact"
+                variant={groupBy === k ? "primary" : "default"}
                 className={`amv-mini-btn${groupBy === k ? " active" : ""}`}
                 data-testid={`io-print-group-${k}`}
                 onClick={() => setGroupBy(k)}
               >
                 {lbl}
-              </button>
+              </Button>
             ))}
           </div>
-          <button
-            type="button"
+          <Button
+            size="compact"
+            variant={blindMode ? "primary" : "default"}
             className={`amv-mini-btn${blindMode ? " active" : ""}`}
             data-testid="io-print-blind-toggle"
             aria-pressed={blindMode}
@@ -77,10 +80,10 @@ export function PrintableCountSheet({
           >
             {blindMode ? <EyeOff size={12} aria-hidden="true" /> : <Eye size={12} aria-hidden="true" />}
             {blindMode ? " Blind Mode" : " Book Mode"}
-          </button>
-          <button type="button" className="ui-btn ui-btn-primary" data-testid="io-print-now-btn" onClick={() => window.print()}>
+          </Button>
+          <Button variant="primary" data-testid="io-print-now-btn" onClick={() => window.print()}>
             <Printer size={12} aria-hidden="true" /> Print Sheet
-          </button>
+          </Button>
         </div>
       </div>
 

@@ -1,26 +1,47 @@
+import { forwardRef, type SelectHTMLAttributes } from "react";
+
 export interface SelectOption {
   value: string;
   label: string;
 }
 
-export interface SelectProps {
+export interface SelectProps
+  extends Omit<Omit<SelectHTMLAttributes<HTMLSelectElement>, "value">, "onChange"> {
   value: string;
   options: readonly SelectOption[];
-  label: string;
+  label?: string;
   onChange: (value: string) => void;
+  testId?: string;
   compact?: boolean;
-  disabled?: boolean;
-  className?: string;
 }
 
-export function Select({ value, options, label, onChange, compact = false, disabled, className = "" }: SelectProps) {
+export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
+  {
+    value,
+    options,
+    label,
+    onChange,
+    id,
+    testId,
+    compact = false,
+    disabled,
+    className = "",
+    "aria-label": ariaLabel,
+    ...rest
+  },
+  ref,
+) {
   return (
     <select
-      aria-label={label}
+      ref={ref}
+      id={id}
+      data-testid={testId}
+      aria-label={ariaLabel ?? label}
       value={value}
       disabled={disabled}
       onChange={(e) => onChange(e.target.value)}
       className={`ui-select${compact ? " ui-select-compact" : ""} ${className}`.trim()}
+      {...rest}
     >
       {options.map((opt) => (
         <option key={opt.value} value={opt.value}>
@@ -29,4 +50,4 @@ export function Select({ value, options, label, onChange, compact = false, disab
       ))}
     </select>
   );
-}
+});

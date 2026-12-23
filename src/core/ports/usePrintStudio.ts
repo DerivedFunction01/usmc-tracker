@@ -32,8 +32,8 @@ export interface PrintStudioPort {
 export function usePrintStudio(): PrintStudioPort {
   const version = useStoreVersion();
   const db = store.db;
-  const population = store.population || "eaf";
-  const prefix = population.toLowerCase().includes("motor") ? "MT" : "EAF";
+  const population = store.population || "";
+  const prefix = population ? population.toUpperCase().replace(/[^A-Z0-9]+/g, "").slice(0, 4) || "INV" : "INV";
 
   const { locations, labels } = useMemo(() => {
     if (!db) {

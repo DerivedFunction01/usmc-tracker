@@ -44,7 +44,7 @@ function scoreCandidates(query: string, catalog: IoCatalogItem[]): MatchCandidat
   }
 
   // Extract inline ITM-xxxxx or A01 token if present inside messy text
-  const idMatch = raw.match(/\b(ITM-\d{4,6}|EAF-\d{4,6}|A\d{2,3})\b/i);
+  const idMatch = raw.match(/\b(ITM-\d{4,6}|[A-Z]{2,6}-\d{4,6}|A\d{2,3})\b/i);
   if (idMatch) {
     const tok = idMatch[1].toUpperCase();
     for (const item of catalog) {
@@ -417,7 +417,7 @@ export function buildDeltaJsonPack(
     .filter(Boolean);
   return JSON.stringify(
     {
-      schema: "eaf-delta-v1",
+      schema: "tracker-delta-v1",
       baseSnapshotId: snapshotId,
       batchId,
       deviceLabel: "offline-browser-file",

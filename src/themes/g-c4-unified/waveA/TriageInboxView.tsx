@@ -1,8 +1,9 @@
 /** A1: Guided Unlocated Triage Inbox (#/triage).
- * Keyboard-enabled (j/k/b/u/d/x/s/z) queue over 1,394 EAF / 60 MT unlocated items.
+ * Keyboard-enabled (j/k/b/u/d/x/s/z) queue over unlocated pack items.
  * Unified StorageAdapter scoped strictly by pack_id; zero SQLite mutation. */
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, CheckCircle2, Undo2 } from "lucide-react";
+import { Button, Input } from "../../../ui";
 import {
   useTriageInbox,
   type TriageQueueItem,
@@ -114,10 +115,10 @@ export function TriageInboxView({ onNavigate }: Props) {
   return (
     <div className="wa-stack">
       <div className="wa-header-bar">
-        <button type="button" className="gc2-btn wa-touch" onClick={() => onNavigate("place")}>
+        <Button size="touch" className="gc2-btn wa-touch" onClick={() => onNavigate("place")}>
           <ArrowLeft size={16} aria-hidden="true" />
           <span>Place</span>
-        </button>
+        </Button>
         <div>
           <h1 className="wa-title">Unlocated Triage Inbox</h1>
           <div className="wa-sub">
@@ -127,15 +128,15 @@ export function TriageInboxView({ onNavigate }: Props) {
             <span className="gc2-mono">StorageAdapter</span> (zero SQLite mutation)
           </div>
         </div>
-        <button
-          type="button"
+        <Button
+          size="touch"
           className="gc2-btn wa-touch"
           onClick={() => void inbox.undoLast().then((id) => id && setLastAction(`Undid ${id.split(":")[1] ?? id}`))}
           aria-label="Undo last triage decision"
         >
           <Undo2 size={16} aria-hidden="true" />
           <span>Undo (z)</span>
-        </button>
+        </Button>
       </div>
 
       <section className="gc2-card wa-burndown">
@@ -145,9 +146,10 @@ export function TriageInboxView({ onNavigate }: Props) {
           </span>
           <div className="wa-chip-row" role="group" aria-label="Queue filter">
             {(["all", "pending", "triaged"] as const).map((m) => (
-              <button
+              <Button
                 key={m}
-                type="button"
+                size="compact"
+                variant={filterMode === m ? "primary" : "default"}
                 className={`gc2-btn ${filterMode === m ? "wa-btn-active" : ""}`}
                 onClick={() => {
                   setFilterMode(m);
@@ -155,7 +157,7 @@ export function TriageInboxView({ onNavigate }: Props) {
                 }}
               >
                 {m === "all" ? "All" : m === "pending" ? "Pending" : "Triaged"}
-              </button>
+              </Button>
             ))}
           </div>
         </div>
@@ -187,8 +189,8 @@ export function TriageInboxView({ onNavigate }: Props) {
               const realIdx = visible.indexOf(item);
               return (
                 <div role="listitem" key={item.itemId}>
-                  <button
-                    type="button"
+                  <Button
+                    variant="ghost"
                     className={`wa-queue-row ${isActive ? "active" : ""}`}
                     onClick={() => setCursor(realIdx)}
                   >
@@ -199,7 +201,7 @@ export function TriageInboxView({ onNavigate }: Props) {
                     <span className="gc2-chip">
                       {item.decision ? STATUS_LABEL[item.decision.status] : "Pending"}
                     </span>
-                  </button>
+                  </Button>
                 </div>
               );
             })}
@@ -227,14 +229,14 @@ export function TriageInboxView({ onNavigate }: Props) {
                 <div className="wa-chip-row">
                   {current.suggestedLocationIds.length > 0 ? (
                     current.suggestedLocationIds.map((locId) => (
-                      <button
+                      <Button
                         key={locId}
-                        type="button"
+                        size="touch"
                         className="gc2-btn wa-touch"
                         onClick={() => void act("assigned", locId)}
                       >
                         Assign {locId}: {inbox.locationNames[locId] ?? locId}
-                      </button>
+                      </Button>
                     ))
                   ) : (
                     <span className="wa-sub">No sibling bays recorded.</span>
@@ -244,7 +246,7 @@ export function TriageInboxView({ onNavigate }: Props) {
 
               <label className="wa-note-field">
                 <span className="wa-sub-label">Triage Note</span>
-                <input
+                <Input
                   type="text"
                   className="gc2-input"
                   placeholder="Optional inspection or location observation..."
@@ -254,25 +256,26 @@ export function TriageInboxView({ onNavigate }: Props) {
               </label>
 
               <div className="wa-action-grid">
-                <button
-                  type="button"
+                <Button
+                  size="touch"
+                  variant="primary"
                   className="gc2-btn wa-touch wa-btn-active"
                   onClick={() => void act("assigned", current.suggestedLocationIds[0] ?? null)}
                 >
                   Assign Bay (b)
-                </button>
-                <button type="button" className="gc2-btn wa-touch" onClick={() => void act("unverified", null)}>
+                </Button>
+                <Button size="touch" className="gc2-btn wa-touch" onClick={() => void act("unverified", null)}>
                   Unverified (u)
-                </button>
-                <button type="button" className="gc2-btn wa-touch wa-btn-warn" onClick={() => void act("damaged", null)}>
+                </Button>
+                <Button size="touch" variant="danger" className="gc2-btn wa-touch wa-btn-warn" onClick={() => void act("damaged", null)}>
                   Damaged (d)
-                </button>
-                <button type="button" className="gc2-btn wa-touch" onClick={() => void act("duplicate", null)}>
+                </Button>
+                <Button size="touch" className="gc2-btn wa-touch" onClick={() => void act("duplicate", null)}>
                   Duplicate (x)
-                </button>
-                <button type="button" className="gc2-btn wa-touch" onClick={() => void act("deferred", null)}>
+                </Button>
+                <Button size="touch" className="gc2-btn wa-touch" onClick={() => void act("deferred", null)}>
                   Skip / Defer (s)
-                </button>
+                </Button>
               </div>
             </div>
           ) : (

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* One-shot CLI Postgres migration runner for EAF Tracker v3.8.0. */
+/* One-shot CLI Postgres migration runner for Ops Tracker v3.8.0. */
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";

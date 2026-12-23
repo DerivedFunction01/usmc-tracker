@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ops://schemas/structure-family/v1.json",
+  "title": "StructureFamilyV1",
+  "type": "object",
+  "required": [
+    "family_id",
+    "group",
+    "label",
+    "status",
+    "containment_class",
+    "dimensions_m",
+    "clearance_m",
+    "parameters",
+    "sizing_variants",
+    "finish_variants",
+    "personas",
+    "basis_tag",
+    "snap_class",
+    "overlay_default"
+  ],
+  "properties": {
+    "family_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "group": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "tracked_oh06",
+        "context_only",
+        "new_missing"
+      ]
+    },
+    "sizing_variants": {
+      "type": "array"
+    },
+    "finish_variants": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

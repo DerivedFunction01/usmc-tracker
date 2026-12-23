@@ -139,7 +139,7 @@ function extractInventoryRows(opts: XlsxExportOptions): XlsxInventoryRow[] {
     const statusRaw = String((iStatus >= 0 ? row[iStatus] : "") ?? (hasAfter ? "FMC" : "SKIP"));
     return {
       assetId,
-      parentSys: "EAF-SYS-01",
+      parentSys: "SYS-01",
       nsnPn: iEtched >= 0 ? String(row[iEtched] ?? "") : "",
       nomenclature,
       category: inferCategory(nomenclature),
@@ -581,7 +581,7 @@ export function buildXlsxBytes(opts: XlsxExportOptions): Uint8Array {
     `</definedNames>`;
   return packageWorkbook(
     meta,
-    opts.sheetName ?? "EAF Tracker Seed C+A",
+    opts.sheetName ?? "Tracker Inventory",
     [
       { name: "Summary", xml: buildSummarySheetXml(meta, categories, formulaGuard) },
       { name: "Inventory", xml: buildInventorySheetXml(meta, items, formulaGuard) },

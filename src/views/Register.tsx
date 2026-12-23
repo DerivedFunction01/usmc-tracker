@@ -1,4 +1,4 @@
-import { EmptyStrip, PaginationBar, usePagination } from "../ui";
+import { Button, EmptyStrip, FileTrigger, Input, PaginationBar, ScrollStrip, Select, usePagination, KeyValueTable, DataTable } from "../ui";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRegister, type RegisterOptions, type Row } from "../core/ports";
 import {
@@ -185,7 +185,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
     if (!item) return (
       <EmptyStrip
         message="Item not held in active register."
-        action={<button type="button" className="linklike" onClick={() => setItemId(null)}>Back to register</button>}
+        action={<Button className="linklike" onClick={() => setItemId(null)}>Back to register</Button>}
       />
     );
     const identityLine = buildIdentityLine(item);
@@ -198,44 +198,44 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
 
     return (
       <div>
-        <button className="linklike" onClick={() => setItemId(null)}>
+        <Button variant="ghost" size="compact" className="linklike" onClick={() => setItemId(null)}>
           Back to register
-        </button>
+        </Button>
         <h2>{label(item)}</h2>
-        <table className="kv">
-          <tbody>
-            <tr><th>Register ID</th><td>{String(item.id)}</td></tr>
-            {identityLine && <tr><th>Identity</th><td>{identityLine}</td></tr>}
-            {systemKit && <tr><th>System or kit</th><td>{systemKit}</td></tr>}
-            {qtyRequired && <tr><th>Quantity required</th><td>{qtyRequired}</td></tr>}
-            {qtyOnHand && <tr><th>Quantity on hand</th><td>{qtyOnHand}</td></tr>}
-            {conditionText && <tr><th>Condition code</th><td>{conditionText}</td></tr>}
-            {provenanceText && <tr><th>Provenance</th><td>{provenanceText}</td></tr>}
-            {sourceText && <tr><th>Source</th><td>{sourceText}</td></tr>}
-          </tbody>
-        </table>
+        <KeyValueTable className="kv">
+            <tr><th scope="row">Register ID</th><td>{String(item.id)}</td></tr>
+            {identityLine && <tr><th scope="row">Identity</th><td>{identityLine}</td></tr>}
+            {systemKit && <tr><th scope="row">System or kit</th><td>{systemKit}</td></tr>}
+            {qtyRequired && <tr><th scope="row">Quantity required</th><td>{qtyRequired}</td></tr>}
+            {qtyOnHand && <tr><th scope="row">Quantity on hand</th><td>{qtyOnHand}</td></tr>}
+            {conditionText && <tr><th scope="row">Condition code</th><td>{conditionText}</td></tr>}
+            {provenanceText && <tr><th scope="row">Provenance</th><td>{provenanceText}</td></tr>}
+            {sourceText && <tr><th scope="row">Source</th><td>{sourceText}</td></tr>}
+          </KeyValueTable>
         <section className="panel">
           <h3>Condition record</h3>
           <div className="reg-cond-row">
             <label className="reg-cond-field">
               <span>Code</span>
-              <select value={condCode} onChange={(e) => setCondCode(e.target.value)}>
-                {CONDITION_CODE_OPTIONS.map((c) => (
-                  <option key={c.value} value={c.value}>{c.label}</option>
-                ))}
-              </select>
+              <Select
+                label="Condition code"
+                compact
+                value={condCode}
+                onChange={(val) => setCondCode(val)}
+                options={CONDITION_CODE_OPTIONS}
+              />
             </label>
             <label className="reg-cond-field reg-cond-note">
               <span>Note</span>
-              <input
+              <Input
                 value={condNote}
                 onChange={(e) => setCondNote(e.target.value)}
                 placeholder="Inspection observation or deficiency note"
                 className="reg-cond-input"
               />
             </label>
-            <button
-              type="button"
+            <Button
+              size="compact"
               onClick={() => {
                 try {
                   reg.updateCondition(itemId, condCode, condNote);
@@ -246,7 +246,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
               }}
             >
               Save condition
-            </button>
+            </Button>
           </div>
           {condMsg && <p className="bi-meta">{condMsg}</p>}
         </section>
@@ -257,9 +257,10 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
           ))}
         </div>
         <div className="row">
-          <button onClick={() => fileRef.current?.click()}>Attach a photograph</button>
-          <input
-            ref={fileRef} type="file" accept="image/*" hidden
+          <FileTrigger
+            ref={fileRef}
+            accept="image/*"
+            size="compact"
             onChange={async (e) => {
               const file = e.target.files?.[0];
               e.target.value = "";
@@ -271,7 +272,9 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
                 setNote(`attach refused: ${err instanceof Error ? err.message : String(err)}`);
               }
             }}
-          />
+          >
+            Attach a photograph
+          </FileTrigger>
           {note && <span>{note}</span>}
         </div>
       </div>
@@ -307,41 +310,45 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
             ({reg.items.length} matching rows)
           </span>
           {onClearExternalFilter && (
-            <button type="button" className="linklike" onClick={onClearExternalFilter}>Clear drill-through filter</button>
+            <Button variant="ghost" size="compact" className="linklike" onClick={onClearExternalFilter}>Clear drill-through filter</Button>
           )}
         </div>
       )}
 
-      <div className="reg-sys-strip" role="tablist" aria-label="Filter register by system">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={system === null}
-          className={`reg-sys-tab${system === null ? " active" : ""}`}
-          onClick={() => setSystem(null)}
-        >
-          All ({totalSystemItems.toLocaleString()})
-        </button>
-        {reg.systems.map((s, i) => {
-          const val = (s.system as string | null) ?? null;
-          const active = system !== null && system.v === val;
-          return (
-            <button
-              key={val ?? `unassigned-${i}`}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              className={`reg-sys-tab${active ? " active" : ""}`}
-              onClick={() => setSystem({ v: val })}
-            >
-              {String(s.system || "Unassigned")} ({String(s.n)})
-            </button>
-          );
-        })}
-      </div>
+      <ScrollStrip ariaLabel="Filter register by system">
+        <div className="reg-sys-strip" role="tablist" aria-label="Filter register by system">
+          <Button
+            role="tab"
+            size="compact"
+            variant={system === null ? "primary" : "ghost"}
+            aria-selected={system === null}
+            className={`reg-sys-tab${system === null ? " active" : ""}`}
+            onClick={() => setSystem(null)}
+          >
+            All ({totalSystemItems.toLocaleString()})
+          </Button>
+          {reg.systems.map((s, i) => {
+            const val = (s.system as string | null) ?? null;
+            const active = system !== null && system.v === val;
+            return (
+              <Button
+                key={val ?? `unassigned-${i}`}
+                role="tab"
+                size="compact"
+                variant={active ? "primary" : "ghost"}
+                aria-selected={active}
+                className={`reg-sys-tab${active ? " active" : ""}`}
+                onClick={() => setSystem({ v: val })}
+              >
+                {String(s.system || "Unassigned")} ({String(s.n)})
+              </Button>
+            );
+          })}
+        </div>
+      </ScrollStrip>
 
       <div className="reg-toolbar">
-        <input
+        <Input
           type="search"
           className="reg-search"
           value={localSearch}
@@ -349,20 +356,21 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
           placeholder="Search name, ID, P/N, or NSN…"
           aria-label="Search register"
         />
-        <select
+        <Select
           className="reg-select"
+          compact
           value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-          aria-label="Filter by status"
-        >
-          <option value="">All statuses</option>
-          {statusOptions.map((o) => (
-            <option key={o.value} value={o.value}>{o.label} ({o.count})</option>
-          ))}
-        </select>
+          onChange={(val) => setStatusFilter(val)}
+          label="Filter by status"
+          options={[
+            { value: "", label: "All statuses" },
+            ...statusOptions.map((o) => ({ value: o.value, label: `${o.label} (${o.count})` })),
+          ]}
+        />
         {hasLocalFilter && (
-          <button
-            type="button"
+          <Button
+            variant="ghost"
+            size="compact"
             className="linklike"
             onClick={() => {
               setLocalSearch("");
@@ -371,7 +379,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
             }}
           >
             Reset
-          </button>
+          </Button>
         )}
       </div>
 
@@ -384,7 +392,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
             {hasAnyQty && <div className="reg-scroll-cue" aria-hidden="true">Scroll right for Qty (OH / REQ) -&gt;</div>}
             <div className="reg-scroll-wrap">
             <div className="table-scroll">
-              <table className="reg-table">
+              <DataTable className="reg-table" scroll={false}>
                 <thead>
                   <tr>
                     <th>ID</th>
@@ -408,8 +416,9 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
                       <tr key={rowId} className={isSelected ? "gc4-row-selected" : undefined}>
                         <td><code>{rowId}</code></td>
                         <td>
-                          <button
-                            type="button"
+                          <Button
+                            variant="ghost"
+                            size="compact"
                             className="linklike"
                             onClick={() => {
                               if (autoSelectFirst && isDesktop) {
@@ -426,7 +435,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
                                 : sysName !== "Unassigned"
                                   ? `${sysName} item`
                                   : "Open item details"}
-                          </button>
+                          </Button>
                         </td>
                         <td>
                           <div className="reg-num">{ids.primary}</div>
@@ -454,7 +463,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
                     </tr>
                   )}
                 </tbody>
-              </table>
+              </DataTable>
             </div>
             </div>
           </div>
@@ -478,13 +487,13 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
                     </span>
                   </div>
                   <div className="bi-mobile-card-title">
-                    <button type="button" className="linklike" onClick={() => setItemId(rowId)}>
+                    <Button variant="ghost" size="compact" className="linklike" onClick={() => setItemId(rowId)}>
                       {label(item).trim() !== rowId.trim()
                         ? label(item)
                         : sysName !== "Unassigned"
                           ? `${sysName} record`
                           : "Open item details"}
-                    </button>
+                    </Button>
                   </div>
                   <div className="bi-mobile-card-meta">
                     <span>{sysName}</span>
@@ -526,24 +535,23 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
                 <code>{String(selectedRow.id)}</code>
               </div>
               <p className="gc4-inspector-title">{label(selectedRow).trim() !== String(selectedRow.id).trim() ? label(selectedRow) : (selSystem || "Record details")}</p>
-              <table className="kv">
-                <tbody>
-                  {selFsc && <tr><th>FSC</th><td>{selFsc}</td></tr>}
-                  {selSystem && <tr><th>System</th><td>{selSystem}</td></tr>}
-                  {selPart && <tr><th>Part No.</th><td>{selPart}</td></tr>}
-                  {selNsn && <tr><th>NSN</th><td>{selNsn}</td></tr>}
-                  {selReq && <tr><th>Required</th><td>{selReq}</td></tr>}
-                  {selOh && <tr><th>On hand</th><td>{selOh}</td></tr>}
-                  <tr><th>Status</th><td>{selState}</td></tr>
-                </tbody>
-              </table>
-              <button
-                type="button"
+              <KeyValueTable className="kv">
+                  {selFsc && <tr><th scope="row">FSC</th><td>{selFsc}</td></tr>}
+                  {selSystem && <tr><th scope="row">System</th><td>{selSystem}</td></tr>}
+                  {selPart && <tr><th scope="row">Part No.</th><td>{selPart}</td></tr>}
+                  {selNsn && <tr><th scope="row">NSN</th><td>{selNsn}</td></tr>}
+                  {selReq && <tr><th scope="row">Required</th><td>{selReq}</td></tr>}
+                  {selOh && <tr><th scope="row">On hand</th><td>{selOh}</td></tr>}
+                  <tr><th scope="row">Status</th><td>{selState}</td></tr>
+                </KeyValueTable>
+              <Button
+                variant="primary"
+                size="compact"
                 className="bi-nav-btn active"
                 onClick={() => setItemId(String(selectedRow.id))}
               >
                 Open full record
-              </button>
+              </Button>
             </aside>
           );
         })()}

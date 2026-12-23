@@ -134,7 +134,7 @@ def _extract_page_text_layer(page: Any, doc_id: str, page_num: int) -> dict[str,
         pass
 
     return {
-        "schema": "eaf-pdf-text-layer-v1",
+        "schema": "ops-pdf-text-layer-v1",
         "doc_id": doc_id,
         "page_num": page_num,
         "width_pt": round(pw, 2),
@@ -165,7 +165,7 @@ def _render_pdf_with_text(pdf_path: Path, doc_id: str, dpi: int) -> list[tuple[A
         import tempfile
         from PIL import Image
 
-        with tempfile.TemporaryDirectory(prefix="eaf_pdf_render_") as td:
+        with tempfile.TemporaryDirectory(prefix="ops_pdf_render_") as td:
             prefix = Path(td) / "page"
             subprocess.run(
                 ["pdftoppm", "-r", str(dpi), "-png", str(pdf_path), str(prefix)],
@@ -179,7 +179,7 @@ def _render_pdf_with_text(pdf_path: Path, doc_id: str, dpi: int) -> list[tuple[A
                         (
                             im.copy(),
                             {
-                                "schema": "eaf-pdf-text-layer-v1",
+                                "schema": "ops-pdf-text-layer-v1",
                                 "doc_id": doc_id,
                                 "page_num": p_idx,
                                 "width_pt": 0,
@@ -386,7 +386,7 @@ def prerender_pdfs(
             )
 
     manifest: dict[str, Any] = {
-        "schema": "eaf-manual-asset-pack-v1",
+        "schema": "ops-manual-asset-pack-v1",
         "pack_kind": "assets",
         "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         "zip_compression": "STORE",

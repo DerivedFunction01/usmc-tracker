@@ -33,7 +33,7 @@ export class OfflineManualSyncAdapter implements SyncAuthAdapter {
   readonly mosId: string;
   readonly mode = "single-user-manual" as const;
 
-  constructor(mosId = "EAF") {
+  constructor(mosId = "") {
     this.mosId = mosId;
   }
 
@@ -48,7 +48,7 @@ export class OfflineManualSyncAdapter implements SyncAuthAdapter {
     proposedHash: string,
   ): StagingDiffEnvelope {
     return {
-      schema: "eaf-staging-diff-v1",
+      schema: "tracker-staging-diff-v1",
       mosId: this.mosId,
       baseHash,
       proposedHash,

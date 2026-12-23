@@ -1,6 +1,6 @@
 /** Round 2 I/O Workspace Panel (G-C4 v2.1).
  * Unifies IO-S01 (Smart Paste & Diff), IO-S02 (AI-Friendly Printable Count Sheet),
- * IO-S03 (Excel-Grid Entry), IO-S04 core (TSV / UTF-8 BOM CSV / eaf-delta-v1 JSON exports),
+ * IO-S03 (Excel-Grid Entry), IO-S04 core (TSV / UTF-8 BOM CSV / tracker-delta-v1 JSON exports),
  * IO-S05 (Baseline Snapshot Freeze + Blind-vs-Book toggle), and IO-S06 (Append-only Audit Log + 1-click Undo). */
 import { useMemo, useState } from "react";
 import {
@@ -10,13 +10,14 @@ import {
   Download,
   Eye,
   EyeOff,
-  FileInput,
+  FileInput as FileInputIcon,
   Grid3x3,
   History,
   Printer,
   RotateCcw,
 } from "lucide-react";
 import { ExcelCountGrid } from "./ExcelCountGrid";
+import { Button, Checkbox, EmptyState, SectionTabs, Select, StatusBanner, Textarea, DataTable } from "../../../ui";
 import { HelpPopover } from "../HelpPopover";
 import { triggerFieldCountXlsxDownload, triggerXlsxDownload } from "../../../core/domain/xlsxWriter";
 import { PrintableCountSheet } from "./PrintableCountSheet";
@@ -176,14 +177,14 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
 
   const handleDownloadCsv = () => {
     const csv = buildDeltaCsvBom(catalog, counts, activeBatchId, guardLeadingZeros);
-    triggerTextDownload(`eaf-delta-${activeBatchId}.csv`, csv, "text/csv;charset=utf-8");
-    setExportMsg(`Downloaded UTF-8 BOM delta CSV (eaf-delta-${activeBatchId}.csv).`);
+    triggerTextDownload(`tracker-delta-${activeBatchId}.csv`, csv, "text/csv;charset=utf-8");
+    setExportMsg(`Downloaded UTF-8 BOM delta CSV (tracker-delta-${activeBatchId}.csv).`);
   };
 
   const handleDownloadJson = () => {
     const json = buildDeltaJsonPack(snapshot?.snapshotId || "UNFROZEN", activeBatchId, operator, catalog, counts, auditLog);
-    triggerTextDownload(`eaf-delta-v1-${activeBatchId}.json`, json, "application/json;charset=utf-8");
-    setExportMsg(`Downloaded eaf-delta-v1 backup (eaf-delta-v1-${activeBatchId}.json).`);
+    triggerTextDownload(`tracker-delta-v1-${activeBatchId}.json`, json, "application/json;charset=utf-8");
+    setExportMsg(`Downloaded tracker-delta-v1 backup (tracker-delta-v1-${activeBatchId}.json).`);
   };
 
   const handleDownloadXlsx = () => {
@@ -227,7 +228,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
       };
       rows.push(activeProfile.columns.map((c) => rowMap[c] ?? ""));
     }
-    const fname = `eaf-${activeProfile.id}-${activeBatchId}.xlsx`;
+    const fname = `tracker-${activeProfile.id}-${activeBatchId}.xlsx`;
     triggerXlsxDownload(fname, {
       sheetName: activeProfile.label,
       headers: [...activeProfile.columns],
@@ -249,7 +250,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
       counts[item.id]?.state === "zero" ? 0 : counts[item.id]?.state === "qty" ? counts[item.id].qty : "",
       item.status,
     ]);
-    const fname = `eaf-field-count-bw-${activeBatchId}.xlsx`;
+    const fname = `tracker-field-count-bw-${activeBatchId}.xlsx`;
     triggerFieldCountXlsxDownload(fname, {
       sheetName: "Field_Count",
       headers: ["itemId", "etchedId", "name", "room", "beforeQty", "afterQty", "status"],
@@ -268,20 +269,20 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
             <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" />{blindMode ? "Blind Mode (Book Masked)" : "Book Mode"}</span>
             <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" />{auditLog.length} Batch(es)</span>
           </div>
-          <h2 className="sm-title">I/O Sync <HelpPopover label="I/O Sync help" testId="help-io-sync">Offline round-trip count reconciliation: paste, keyboard grid, printable sheet, safe exports, snapshot freeze, and append-only audit log.</HelpPopover></h2>
+          <h2 className="sm-title">I/O Staging and Export (Offline) <HelpPopover label="I/O Staging help" testId="help-io-sync">Offline round-trip count reconciliation: paste, keyboard grid, printable sheet, safe exports, snapshot freeze, and append-only audit log.</HelpPopover></h2>
         </div>
 
         <div className="io-actions">
-          <button
-            type="button"
+          <Button
+            size="compact"
             className={`amv-mini-btn${snapshot ? " active" : ""}`}
             data-testid="io-freeze-snapshot-btn"
             onClick={handleFreezeSnapshot}
           >
             <Camera size={12} aria-hidden="true" /> {snapshot ? "Re-Freeze" : "Freeze"}
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
+            size="compact"
             className={`amv-mini-btn${blindMode ? " active" : ""}`}
             data-testid="io-global-blind-toggle"
             aria-pressed={blindMode}
@@ -289,31 +290,25 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
           >
             {blindMode ? <EyeOff size={12} aria-hidden="true" /> : <Eye size={12} aria-hidden="true" />}
             {blindMode ? " Reveal Diff" : " Blind"}
-          </button>
+          </Button>
         </div>
       </div>
 
-      <div className="io-tabs wa-no-print" role="tablist" aria-label="I/O tools">
-        {([
-          ["paste", "Paste", FileInput],
-          ["grid", "Grid", Grid3x3],
-          ["print", "Print", Printer],
-          ["export", "Export", Download],
-          ["audit", `Audit Log (${auditLog.length})`, History],
-        ] as const).map(([key, label, Icon]) => (
-          <button
-            key={key}
-            type="button"
-            role="tab"
-            aria-selected={activeTab === key}
-            className={`bi-nav-btn${activeTab === key ? " active" : ""}`}
-            data-testid={`io-tab-${key}`}
-            onClick={() => setActiveTab(key)}
-          >
-            <Icon size={14} aria-hidden="true" /> {label}
-          </button>
-        ))}
-      </div>
+      <SectionTabs
+        className="io-tabs wa-no-print"
+        ariaLabel="I/O tools"
+        itemClassName="bi-nav-btn"
+        activeItemClassName="active"
+        activeId={activeTab}
+        onSelect={(id) => setActiveTab(id as IoSubTab)}
+        tabs={[
+          { id: "paste", label: "Paste", icon: <FileInputIcon size={14} aria-hidden="true" />, testId: "io-tab-paste" },
+          { id: "grid", label: "Grid", icon: <Grid3x3 size={14} aria-hidden="true" />, testId: "io-tab-grid" },
+          { id: "print", label: "Print", icon: <Printer size={14} aria-hidden="true" />, testId: "io-tab-print" },
+          { id: "export", label: "Export", icon: <Download size={14} aria-hidden="true" />, testId: "io-tab-export" },
+          { id: "audit", label: `Audit Log (${auditLog.length})`, icon: <History size={14} aria-hidden="true" />, testId: "io-tab-audit" },
+        ]}
+      />
 
       {activeTab === "paste" && (
         <SmartPasteImporter
@@ -348,62 +343,57 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
         <div className="io-card" data-testid="io-export-panel">
           <div className="io-head">
             <div>
-              <h3><Download size={15} aria-hidden="true" /> Exports <HelpPopover label="Exports help" testId="help-io-exports">Formula-guarded .tsv, UTF-8 BOM .csv, eaf-delta-v1 .json, and locked offline OOXML .xlsx (standard TS + bundled fflate; zero SheetJS/CVEs).</HelpPopover></h3>
+              <h3><Download size={15} aria-hidden="true" /> Exports <HelpPopover label="Exports help" testId="help-io-exports">Formula-guarded .tsv, UTF-8 BOM .csv, tracker-delta-v1 .json, and locked offline OOXML .xlsx (standard TS + bundled fflate; zero SheetJS/CVEs).</HelpPopover></h3>
               <div className="io-sub">
                 TSV, CSV, JSON, XLSX
               </div>
             </div>
-            <label className="io-check-label">
-              <input
-                type="checkbox"
-                checked={guardLeadingZeros}
-                onChange={(e) => setGuardLeadingZeros(e.target.checked)}
-              />
-              Guard leading zeros (<code>=&quot;0042&quot;</code>)
-            </label>
+            <Checkbox
+              checked={guardLeadingZeros}
+              onChange={(checked) => setGuardLeadingZeros(checked)}
+              label="Guard leading zeros (=&quot;0042&quot;)"
+            />
           </div>
 
           <div className="io-actions">
-            <select
+            <Select
               className="amv-select"
-              data-testid="io-export-profile-select"
-              aria-label="Target canonical Excel tab profile"
+              testId="io-export-profile-select"
+              label="Target canonical Excel tab profile"
               value={exportProfileId}
-              onChange={(e) => setExportProfileId(e.target.value)}
-            >
-              {EXPORT_PROFILES.map((p) => (
-                <option key={p.id} value={p.id}>{p.label}</option>
-              ))}
-            </select>
-            <button type="button" className="bi-nav-btn active" data-testid="io-copy-tsv-btn" onClick={() => void handleCopyTsv()}>
+              onChange={setExportProfileId}
+              options={EXPORT_PROFILES.map((prof) => ({ value: prof.id, label: prof.label }))}
+            />
+            <Button variant="primary" className="bi-nav-btn active" data-testid="io-copy-tsv-btn" onClick={() => void handleCopyTsv()}>
               <Copy size={13} aria-hidden="true" /> Copy .tsv Patch
-            </button>
-            <button type="button" className="amv-mini-btn" data-testid="io-download-csv-btn" onClick={handleDownloadCsv}>
+            </Button>
+            <Button size="compact" className="amv-mini-btn" data-testid="io-download-csv-btn" onClick={handleDownloadCsv}>
               <Download size={12} aria-hidden="true" /> Delta .csv (UTF-8 BOM)
-            </button>
-            <button type="button" className="amv-mini-btn" data-testid="io-download-json-btn" onClick={handleDownloadJson}>
-              <Download size={12} aria-hidden="true" /> Backup eaf-delta-v1 .json
-            </button>
-            <button type="button" className="ui-btn ui-btn-primary" data-testid="io-download-xlsx-btn" onClick={handleDownloadXlsx} title="Export Seed C+A multi-tab OOXML .xlsx (Summary, Inventory, Staging_Diff, Lists, veryHidden _META)">
+            </Button>
+            <Button size="compact" className="amv-mini-btn" data-testid="io-download-json-btn" onClick={handleDownloadJson}>
+              <Download size={12} aria-hidden="true" /> Backup tracker-delta-v1 .json
+            </Button>
+            <Button variant="primary" data-testid="io-download-xlsx-btn" onClick={handleDownloadXlsx} title="Export Seed C+A multi-tab OOXML .xlsx (Summary, Inventory, Staging_Diff, Lists, veryHidden _META)">
               <Download size={12} aria-hidden="true" /> Export .xlsx
-            </button>
-            <button type="button" className="amv-mini-btn" data-testid="io-download-xlsx-field-btn" onClick={handleDownloadFieldCountXlsx} title="Export Seed B Print-First B&W Field Count Sheet .xlsx ([ ] 0 box, repeating headers)">
+            </Button>
+            <Button size="compact" className="amv-mini-btn" data-testid="io-download-xlsx-field-btn" onClick={handleDownloadFieldCountXlsx} title="Export Seed B Print-First B&W Field Count Sheet .xlsx ([ ] 0 box, repeating headers)">
               <Printer size={12} aria-hidden="true" /> Field Count .xlsx
-            </button>
+            </Button>
           </div>
 
-          <div className="io-status-bar ok" data-testid="io-xlsx-ready-note">
-            <Check size={13} aria-hidden="true" /> Seed C+A+B OOXML .xlsx ready (Summary, Inventory, Staging_Diff, Lists, _META; zero SheetJS, zero VBA)
-          </div>
+          <StatusBanner tone="ok" compact icon={<Check size={13} aria-hidden="true" />} className="io-status-bar ok" testId="io-xlsx-ready-note">
+            Seed C+A+B OOXML .xlsx ready (Summary, Inventory, Staging_Diff, Lists, _META; zero SheetJS, zero VBA)
+          </StatusBanner>
 
           {exportMsg && (
-            <div className="io-status-bar ok" role="status" data-testid="io-export-msg">
-              <Check size={13} aria-hidden="true" /> {exportMsg}
-            </div>
+            <StatusBanner tone="ok" compact icon={<Check size={13} aria-hidden="true" />} className="io-status-bar ok" testId="io-export-msg">
+              {exportMsg}
+            </StatusBanner>
           )}
 
-          <textarea
+          <Textarea
             readOnly
+            mono
             className="io-textarea io-tsv-preview"
             data-testid="io-tsv-preview"
             rows={8}
@@ -425,10 +415,10 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
           </div>
 
           {auditLog.length === 0 ? (
-            <div className="gfa-empty">No batches yet. <button type="button" className="amv-link-btn" onClick={() => setActiveTab("paste")}>Go to Paste →</button></div>
+            <EmptyState message="No batches yet." action={<Button size="compact" variant="ghost" className="amv-link-btn" onClick={() => setActiveTab("paste")}>Go to Paste →</Button>} />
           ) : (
             <div className="io-table-wrap">
-              <table className="sm-q-table" aria-label="Immutable batch audit log">
+              <DataTable className="sm-q-table" scroll={false} ariaLabel="Immutable batch audit log">
                 <thead>
                   <tr>
                     <th>Batch ID</th>
@@ -456,14 +446,14 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
                     </td>
                       <td>
                         {b.sourceMode !== "undo" && !b.undoneByBatchId ? (
-                          <button
-                            type="button"
+                          <Button
+                            size="compact"
                             className="cad-eye-btn"
                             data-testid={`io-undo-btn-${b.batchId}`}
                             onClick={() => handleUndoBatch(b)}
                           >
                             <RotateCcw size={10} aria-hidden="true" /> Undo Batch
-                          </button>
+                          </Button>
                         ) : (
                           <span className="io-mono">-</span>
                         )}
@@ -471,7 +461,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </DataTable>
             </div>
           )}
         </div>

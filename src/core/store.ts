@@ -221,7 +221,7 @@ export class TrackerStore {
   async loadRecordsPack(bytes: Uint8Array): Promise<ImportReport> {
     await this.init();
     const files = readPack(bytes);
-    const manifest = readManifest<RecordsManifest>(files, "records-manifest.json");
+    const manifest = readManifest<RecordsManifest>(files, "pack-manifest.json", "records-manifest.json");
     const dbBytes = files[manifest.db_file];
     if (!dbBytes) throw new Error(`records pack carries no ${manifest.db_file}`);
     const digest = await sha256Hex(dbBytes);
@@ -267,7 +267,7 @@ export class TrackerStore {
   async loadAssetPack(bytes: Uint8Array): Promise<ImportReport> {
     await this.init();
     const files = readPack(bytes);
-    const manifest = readManifest<AssetManifest>(files, "assets-manifest.json");
+    const manifest = readManifest<AssetManifest>(files, "pack-manifest.json", "assets-manifest.json");
     let added = 0;
     let skipped = 0;
     for (const entry of manifest.carried) {

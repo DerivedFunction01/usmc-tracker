@@ -1,6 +1,11 @@
+import type { ReactNode } from "react";
+import { Button } from "../primitives/Button";
+
 export interface TabItem {
   id: string;
   label: string;
+  icon?: ReactNode;
+  testId?: string;
 }
 
 export interface SectionTabsProps {
@@ -8,24 +13,37 @@ export interface SectionTabsProps {
   activeId: string;
   onSelect: (id: string) => void;
   ariaLabel?: string;
+  className?: string;
+  itemClassName?: string;
+  activeItemClassName?: string;
 }
 
-export function SectionTabs({ tabs, activeId, onSelect, ariaLabel = "Section navigation" }: SectionTabsProps) {
+export function SectionTabs({
+  tabs,
+  activeId,
+  onSelect,
+  ariaLabel = "Section navigation",
+  className = "",
+  itemClassName = "",
+  activeItemClassName = "ui-btn-primary active",
+}: SectionTabsProps) {
   return (
-    <div className="ui-tabs" role="tablist" aria-label={ariaLabel}>
+    <div className={`ui-tabs ${className}`.trim()} role="tablist" aria-label={ariaLabel}>
       {tabs.map((t) => {
         const active = t.id === activeId;
         return (
-          <button
+          <Button
             key={t.id}
-            type="button"
             role="tab"
+            size="compact"
             aria-selected={active}
-            className={`ui-btn ui-btn-compact${active ? " ui-btn-primary" : ""}`}
+            data-testid={t.testId}
+            className={`${itemClassName}${active ? ` ${activeItemClassName}` : ""}`.trim()}
             onClick={() => onSelect(t.id)}
           >
-            {t.label}
-          </button>
+            {t.icon}
+            <span>{t.label}</span>
+          </Button>
         );
       })}
     </div>

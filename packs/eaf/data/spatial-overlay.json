@@ -2250,56 +2250,6 @@
       "source_ref": "M31 MCEAGS shipping doc 1016"
     },
     {
-      "edge_id": "EDGE-0055",
-      "population": "eaf",
-      "from_kind": "location",
-      "from_id": "LOC-013",
-      "relation": "adjacent_to",
-      "to_kind": "location",
-      "to_id": "LOC-037",
-      "grade": "unverified-placeholder",
-      "source_ref": "Schema demonstration - no site survey held",
-      "direction_hint": "yard row (unverified)",
-      "notes": "Example qualitative adjacency edge; replace with field observation."
-    },
-    {
-      "edge_id": "EDGE-0056",
-      "population": "eaf",
-      "from_kind": "location",
-      "from_id": "LOC-002",
-      "relation": "facing",
-      "to_kind": "location",
-      "to_id": "LOC-003",
-      "grade": "unverified-placeholder",
-      "source_ref": "Schema demonstration - no site survey held",
-      "direction_hint": "bay apron side (unverified)",
-      "notes": "Indoor garage bay facing outdoor container yard."
-    },
-    {
-      "edge_id": "EDGE-0057",
-      "population": "eaf",
-      "from_kind": "item",
-      "from_id": "ITM-01668",
-      "relation": "deployed_at",
-      "to_kind": "location",
-      "to_id": "LOC-002",
-      "grade": "unverified-placeholder",
-      "source_ref": "Schema demonstration - M31 location_id is NULL in SQLite",
-      "notes": "Illustrates whole-system multi-site placement separate from loose spare parts."
-    },
-    {
-      "edge_id": "EDGE-0058",
-      "population": "eaf",
-      "from_kind": "item",
-      "from_id": "ITM-01668",
-      "relation": "deployed_at",
-      "to_kind": "location",
-      "to_id": "LOC-003",
-      "grade": "unverified-placeholder",
-      "source_ref": "Schema demonstration - M31 location_id is NULL in SQLite",
-      "notes": "Illustrates whole-system outdoor yard spread."
-    },
-    {
       "edge_id": "EDGE-0059",
       "population": "mt",
       "from_kind": "location",
@@ -2464,43 +2414,6 @@
       "to_id": "MT-00001",
       "grade": "documented",
       "source_ref": "TM 9-2320-280-24P Fig. 144 callout 2"
-    },
-    {
-      "edge_id": "EDGE-0074",
-      "population": "mt",
-      "from_kind": "item",
-      "from_id": "MT-00002",
-      "relation": "deployed_at",
-      "to_kind": "location",
-      "to_id": "LOC-MT-001",
-      "grade": "unverified-placeholder",
-      "source_ref": "Schema demonstration - MT-00002 location_id is NULL in SQLite"
-    },
-    {
-      "edge_id": "EDGE-0075",
-      "population": "mt",
-      "from_kind": "location",
-      "from_id": "LOC-MT-002",
-      "relation": "adjacent_to",
-      "to_kind": "location",
-      "to_id": "LOC-MT-003",
-      "grade": "unverified-placeholder",
-      "source_ref": "Schema demonstration - no site survey held",
-      "direction_hint": "side-by-side maintenance bays",
-      "notes": "Example qualitative bay adjacency; zero fabricated measurements."
-    },
-    {
-      "edge_id": "EDGE-0076",
-      "population": "mt",
-      "from_kind": "location",
-      "from_id": "LOC-MT-009",
-      "relation": "facing",
-      "to_kind": "location",
-      "to_id": "LOC-MT-002",
-      "grade": "unverified-placeholder",
-      "source_ref": "Schema demonstration - no site survey held",
-      "direction_hint": "outside bay roll-up door",
-      "notes": "QUADCON container relative to Maintenance Bay 1."
     }
   ],
   "spatial_frames": [

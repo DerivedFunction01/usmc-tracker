@@ -3,6 +3,7 @@
  * Strictly zero SQL. */
 import { useMemo } from "react";
 import type { AnalyticsPort } from "../../../core/ports";
+import { Button } from "../../../ui";
 
 export interface BayHeatmapTabProps {
   analytics: AnalyticsPort;
@@ -83,9 +84,9 @@ export function BayHeatmapTab({ analytics, onOpenPlace }: BayHeatmapTabProps) {
             {locatedBays.length === 1 ? "" : "s"}).
           </p>
         </div>
-        <button type="button" className="bi-nav-btn" onClick={onOpenPlace}>
+        <Button className="bi-nav-btn" onClick={onOpenPlace}>
           Open Place &rarr;
-        </button>
+        </Button>
       </div>
 
       {unlocatedTray && (
@@ -94,13 +95,13 @@ export function BayHeatmapTab({ analytics, onOpenPlace }: BayHeatmapTabProps) {
             <strong>Overflow Stash Tray (Strictly Separated):</strong> {unlocatedTray.count.toLocaleString()} unlocated items
             {unlocatedTray.shortfalls > 0 ? ` (${unlocatedTray.shortfalls} shortfall items)` : ""}
           </div>
-          <button type="button" className="bi-link-btn" onClick={onOpenPlace}>Inspect tray &rarr;</button>
+          <Button className="bi-link-btn" onClick={onOpenPlace}>Inspect tray &rarr;</Button>
         </div>
       )}
 
       <div className="gc4-heatmap-grid">
         {locatedBays.map((cell) => (
-          <button
+          <Button
             key={cell.id}
             type="button"
             className={`gc4-heat-tile ${cell.tier}`}
@@ -112,7 +113,7 @@ export function BayHeatmapTab({ analytics, onOpenPlace }: BayHeatmapTabProps) {
             <div className="gc4-heat-meta">
               {cell.shortfalls > 0 ? `${cell.shortfalls} shortfall${cell.shortfalls === 1 ? "" : "s"}` : "nominal"}
             </div>
-          </button>
+          </Button>
         ))}
         {locatedBays.length === 0 && (
           <div className="bi-empty compact">No located bays in this pack.</div>

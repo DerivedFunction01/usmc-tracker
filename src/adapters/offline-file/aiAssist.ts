@@ -6,7 +6,7 @@ export class OfflinePromptAiAssistAdapter implements AiAssistAdapter {
   readonly enabledByDefault = false as const;
   private enabled = false;
 
-  constructor(mosId = "EAF") {
+  constructor(mosId = "") {
     this.mosId = mosId;
   }
 
@@ -20,7 +20,7 @@ export class OfflinePromptAiAssistAdapter implements AiAssistAdapter {
 
   buildPrompt(contextSummary: string, userQuestion: string): string {
     return [
-      `[EAF Tracker External Review Prompt - MOS: ${this.mosId}]`,
+      `[Inventory Tracker External Review Prompt - MOS: ${this.mosId || "UNSET"}]`,
       "Use only the attached exported snapshot/refpack data. Do not invent asset IDs or dates.",
       "",
       "Context:",

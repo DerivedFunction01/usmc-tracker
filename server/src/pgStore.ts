@@ -10,12 +10,13 @@ import {
   type StoredStateRecord,
   type TriageHoldRecord,
 } from "./store";
+import { getPackSummaryIfExists } from "./packRegistry";
 
-const globalForPg = globalThis as unknown as { __eafPgPool?: Pool };
+const globalForPg = globalThis as unknown as { __trackerPgPool?: Pool };
 
 function getSharedPool(connectionString: string): Pool {
-  if (!globalForPg.__eafPgPool) {
-    globalForPg.__eafPgPool = new Pool({
+  if (!globalForPg.__trackerPgPool) {
+    globalForPg.__trackerPgPool = new Pool({
       connectionString,
       max: 1,
       idleTimeoutMillis: 10_000,
@@ -28,7 +29,7 @@ function getSharedPool(connectionString: string): Pool {
           : undefined,
     });
   }
-  return globalForPg.__eafPgPool;
+  return globalForPg.__trackerPgPool;
 }
 
 function mapStateRow(row: Record<string, unknown>, mosIdFallback: string): StoredStateRecord {
@@ -72,16 +73,18 @@ export class PostgresStateStore implements StateStore {
         WHERE pack_id = $1 AND state_key = $2`,
       [packId, key],
     );
-    const mosId = packId === "motor-t" ? "MOTOR-T" : "EAF";
+    const mosId = packId ? packId.toUpperCase() : "UNSET";
     if (existing.rowCount && existing.rowCount > 0) {
       return mapStateRow(existing.rows[0] as Record<string, unknown>, mosId);
     }
 
+    const summary = getPackSummaryIfExists(packId);
+    const resolvedMosId = summary?.mos_id ?? mosId;
     const initialState: Record<string, unknown> = {
       pack_id: packId,
-      mos_id: mosId,
-      register_ver: packId === "motor-t" ? "mt-reg-2026.12.20-cots" : "reg-2026.12.20",
-      assets_ver: packId === "motor-t" ? "mt-assets-154-v3.1.0" : "assets-162-v3.3.0",
+      mos_id: resolvedMosId,
+      register_ver: summary?.register_ver ?? "reg-unversioned",
+      assets_ver: summary?.assets_ver ?? "assets-unversioned",
       items: [],
     };
     const baseHash = computeStateHash(initialState);
@@ -89,15 +92,16 @@ export class PostgresStateStore implements StateStore {
 
     await client.query(
       `INSERT INTO packs (pack_id, mos_id, display_name, register_ver, labeling_ver, assets_ver, asset_base_url)
-       VALUES ($1, $2, $3, $4, 'lbl-v3.1', $5, $6)
+       VALUES ($1, $2, $3, $4, $5, $6, $7)
        ON CONFLICT (pack_id) DO NOTHING`,
       [
         packId,
-        mosId,
-        packId === "motor-t" ? "Motor Transport / HMMWV Fleet Showcase" : "USMC EAF 7011 Baseline",
+        resolvedMosId,
+        summary?.display_name ?? `${resolvedMosId} Pack`,
         String(initialState.register_ver),
+        summary?.labeling_ver ?? "lbl-unversioned",
         String(initialState.assets_ver),
-        `/packs/${packId}`,
+        summary?.asset_base_url ?? `/packs/${packId}`,
       ],
     );
 
@@ -153,7 +157,7 @@ export class PostgresStateStore implements StateStore {
     }
 
     const client = await this.pool.connect();
-    const mosId = packId === "motor-t" ? "MOTOR-T" : "EAF";
+    const mosId = packId ? packId.toUpperCase() : "UNSET";
     try {
       await client.query("BEGIN");
       const current = await this.ensurePackState(client, packId, key);
@@ -333,7 +337,7 @@ export class PostgresStateStore implements StateStore {
     actor = "demo-reset",
   ): Promise<StoredStateRecord> {
     const client = await this.pool.connect();
-    const mosId = packId === "motor-t" ? "MOTOR-T" : "EAF";
+    const mosId = packId ? packId.toUpperCase() : "UNSET";
     try {
       await client.query("BEGIN");
       const current = await this.ensurePackState(client, packId, "default");

@@ -274,7 +274,7 @@ def _parse_estimate(entry_text: str) -> tuple[float, int, str] | None:
         consumed = token.end()
     if consumed == 0:
         return None
-    remainder = body[consumed:].strip(" \t—–-:")
+    remainder = body[consumed:].strip(" \t— to -:")
     return minutes, len(WORD_RE.findall(remainder)), remainder
 
 

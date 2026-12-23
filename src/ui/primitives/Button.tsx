@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 
 export type ButtonVariant = "default" | "primary" | "danger" | "ghost";
 export type ButtonSize = "compact" | "default" | "touch";
@@ -10,25 +10,30 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
 }
 
-export function Button({
-  variant = "default",
-  size = "default",
-  armed = false,
-  className = "",
-  type = "button",
-  children,
-  ...rest
-}: ButtonProps) {
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
+  {
+    variant = "default",
+    size = "default",
+    armed = false,
+    className = "",
+    type = "button",
+    children,
+    ...rest
+  },
+  ref,
+) {
   const cls = [
     "ui-btn",
     variant !== "default" ? `ui-btn-${variant}` : "",
     size !== "default" ? `ui-btn-${size}` : "",
     armed ? "ui-btn-danger" : "",
     className,
-  ].filter(Boolean).join(" ");
+  ]
+    .filter(Boolean)
+    .join(" ");
   return (
-    <button type={type} className={cls} {...rest}>
+    <button ref={ref} type={type} className={cls} {...rest}>
       {children}
     </button>
   );
-}
+});

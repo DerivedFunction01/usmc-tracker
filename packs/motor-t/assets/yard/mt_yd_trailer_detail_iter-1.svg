@@ -3,5 +3,5 @@
   <title>Trailer Row Back-In Detail</title>
   <rect x="16" y="16" width="208" height="76" rx="4" fill="#e9e4ef" stroke="#33414e" stroke-width="1.5"/>
   <text x="120" y="58" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="600" fill="#1e2a34">Trailer Row Back-In Detail</text>
-  <text x="120" y="108" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#516170">basis: proxy | privacy-clean</text>
+  <text x="120" y="108" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#516170">basis: proxy, privacy-clean</text>
 </svg>

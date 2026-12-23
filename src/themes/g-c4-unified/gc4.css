@@ -1,6 +1,4 @@
 /* G-C4 Unified modular stylesheet entrypoint (checkpoint-016 CSS cleanup) */
-@layer reset, tokens, base, layout, components, utilities, responsive;
-
 @import "./styles/tokens-layout-01.css" layer(layout);
 @import "./styles/tokens-layout-02.css" layer(layout);
 @import "./styles/gc4-01-base-shell.css" layer(base);
@@ -14,10 +12,3 @@
 @import "./styles/gc4-09-media-mappings.css" layer(components);
 @import "./styles/gc4-10-mmp-kanban.css" layer(components);
 @import "./styles/gc4-11-work-packages.css" layer(components);
-@import "./styles/gc4-12-r7-stabilization.css" layer(responsive);
-@import "./styles/gc4-13-cp017-polish.css" layer(responsive);
-@import "./styles/gc4-14-r6-polish.css" layer(responsive);
-@import "./styles/gc4-15-r7-polish.css" layer(responsive);
-@import "./styles/gc4-16-r8-polish.css" layer(responsive);
-@import "./styles/gc4-17-cp019-media.css" layer(responsive);
-@import "./styles/gc4-18-cp020-polish.css" layer(responsive);

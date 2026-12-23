@@ -31,7 +31,7 @@ def derive(repo: Path) -> dict:
         if p.is_file():
             artifacts[rel] = {"bytes": p.stat().st_size, "sha256": sha256_file(p)}
     packs = {}
-    for pack_id in ("eaf", "motor-t"):
+    for pack_id in sorted(p.parent.name for p in (repo_root / "packs").glob("*/pack-manifest.json")):
         mp = repo / "packs" / pack_id / "manifest.json"
         if mp.is_file():
             data = json.loads(mp.read_text(encoding="utf-8"))
@@ -51,7 +51,7 @@ def derive(repo: Path) -> dict:
         for fp in sorted(loaded_dir.glob("*.png")):
             loaded_pngs[fp.name] = {"bytes": fp.stat().st_size, "sha256": sha256_file(fp)}
     return {
-        "schema": "eaf-manifest-evidence-derivation-v1",
+        "schema": "ops-manifest-evidence-derivation-v1",
         "artifacts": artifacts,
         "packs": packs,
         "ax_skeleton_header": ax_header,

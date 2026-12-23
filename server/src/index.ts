@@ -15,7 +15,7 @@ const server = createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`EAF Tracker v${VERSION} backend (${store.backendName}) listening at http://${HOST}:${PORT}`);
+  console.log(`G-C4 Workspace v${VERSION} backend (${store.backendName}) listening at http://${HOST}:${PORT}`);
 });
 
 for (const sig of ["SIGINT", "SIGTERM"]) {

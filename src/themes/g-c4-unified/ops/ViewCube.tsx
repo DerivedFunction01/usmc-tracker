@@ -1,7 +1,8 @@
-/** Branch A - Crisp hairline SVG ViewCube + Lock Orbit toggle (G-C4 v3.15.0).
+/** Branch A - Crisp hairline SVG ViewCube + Lock Orbit toggle (G-C4 v3.18.0).
  * Zero CDN, zero glow/particles, >=10px effective SVG labels, touch-safe 44px controls. */
 import { Lock, Unlock } from "lucide-react";
 import type { Preset } from "./viewerMath";
+import { Button } from "../../../ui";
 
 export interface ViewCubeProps {
   activePreset: Preset;
@@ -20,8 +21,7 @@ export function ViewCube({
 }: ViewCubeProps) {
   return (
     <div className="vc-wrap" data-testid="viewcube-widget" aria-label="3D ViewCube orientation control">
-      <button
-        type="button"
+      <Button
         className={`vc-lock-btn${lockOrbit ? " active" : ""}`}
         data-testid="viewer-lock-orbit-btn"
         aria-pressed={lockOrbit}
@@ -30,7 +30,7 @@ export function ViewCube({
       >
         {lockOrbit ? <Lock size={13} aria-hidden="true" /> : <Unlock size={13} aria-hidden="true" />}
         <span>{lockOrbit ? "Locked" : "Orbit"}</span>
-      </button>
+      </Button>
 
       <svg
         width="92"
@@ -102,24 +102,22 @@ export function ViewCube({
       </svg>
 
       <div className="vc-action-row" role="group" aria-label="Quick camera presets">
-        <button
-          type="button"
+        <Button
           className={`vc-action-btn${activePreset === "rear" ? " active" : ""}`}
           data-testid="viewcube-face-rear"
           aria-label="Snap to Rear view"
           onClick={() => onSnapPreset("rear")}
         >
           REAR
-        </button>
-        <button
-          type="button"
+        </Button>
+        <Button
           className="vc-action-btn"
           data-testid="viewcube-fit-btn"
           aria-label="Fit model to viewport"
           onClick={onFit}
         >
           FIT
-        </button>
+        </Button>
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { getPackSummaryIfExists } from "./packRegistry";
 
 export type AuditSource = "hosted-web" | "demo-reset" | "seed" | "api-import";
 
@@ -57,9 +58,7 @@ export interface CasPutOptions {
   diffJson?: unknown[];
 }
 
-export type CasPutResult =
-  | { ok: true; record: StoredStateRecord }
-  | { ok: false; current: StoredStateRecord };
+export type CasPutResult = { ok: true; record: StoredStateRecord } | { ok: false; current: StoredStateRecord };
 
 export class MissingPreconditionError extends Error {
   readonly statusCode: 428 = 428;
@@ -123,10 +122,8 @@ export function makeEtag(baseHash: string): string {
 }
 
 function normalizePackKey(id: string): string {
-  const lower = (id || "eaf").trim().toLowerCase();
-  if (lower === "motor-t" || lower === "mt" || lower === "hmmwv") return "motor-t";
-  if (lower === "eaf" || lower === "eaf-7011" || lower === "7011") return "eaf";
-  return lower.replace(/[^a-z0-9_-]/g, "") || "eaf";
+  const lower = (id || "").trim().toLowerCase();
+  return lower.replace(/[^a-z0-9_-]/g, "") || "default";
 }
 
 interface FileStorePayload {
@@ -201,17 +198,19 @@ export class FileStateStore implements StateStore {
     const ck = this.compositeKey(pid, key);
     const existing = this.data.states[ck];
     if (existing) return existing;
+    const summary = getPackSummaryIfExists(pid);
+    const mosId = summary?.mos_id ?? (pid ? pid.toUpperCase() : "UNSET");
     const initialState: Record<string, unknown> = {
       pack_id: pid,
-      mos_id: pid === "motor-t" ? "MOTOR-T" : "EAF",
-      register_ver: pid === "motor-t" ? "mt-reg-2026.12.20-cots" : "reg-2026.12.20",
-      assets_ver: pid === "motor-t" ? "mt-assets-154-v3.1.0" : "assets-162-v3.3.0",
+      mos_id: mosId,
+      register_ver: summary?.register_ver ?? "reg-unversioned",
+      assets_ver: summary?.assets_ver ?? "assets-unversioned",
       items: [],
     };
     const baseHash = computeStateHash(initialState);
     const record: StoredStateRecord = {
       pack_id: pid,
-      mos_id: pid === "motor-t" ? "MOTOR-T" : "EAF",
+      mos_id: mosId,
       key,
       version: 1,
       base_hash: baseHash,
@@ -344,7 +343,7 @@ export class FileStateStore implements StateStore {
     const now = new Date().toISOString();
     const record: StoredStateRecord = {
       pack_id: pid,
-      mos_id: pid === "motor-t" ? "MOTOR-T" : "EAF",
+      mos_id: getPackSummaryIfExists(pid)?.mos_id ?? (pid ? pid.toUpperCase() : "UNSET"),
       key: "default",
       version: 1,
       base_hash: newHash,

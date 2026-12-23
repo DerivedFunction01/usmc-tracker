@@ -1,8 +1,9 @@
 /* Global Scoped Spatial Omni-Finder (`/` and `⌘K`) for G-C4 v2.1 (Branch C spine). */
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { AnalyticsItemRow, ViewKey } from "../../core/ports";
-import groupedRaw from "../../core/data/grouped-families-v2.1.json";
-import modelsRaw from "../../core/data/spatial-models-v2.1.json";
+import groupedRaw from "virtual:pack-data/grouped-families-v2.1";
+import modelsRaw from "virtual:pack-data/spatial-models-v2.1";
+import { Button, Input } from "../../ui";
 
 export type WorkspaceMode = "field" | "desk" | "ops";
 export type OpsSubTab = "bi" | "pivot" | "heatmap" | "horizon" | "spatial" | "media";
@@ -51,7 +52,7 @@ const SCOPE_META: Record<string, { label: string; placeholder: string }> = {
 
 function emitSpatialJump(detail: SpatialJumpDetail) {
   if (typeof window !== "undefined") {
-    window.dispatchEvent(new CustomEvent("eaf.spatial.jump", { detail }));
+    window.dispatchEvent(new CustomEvent("tracker.spatial.jump", { detail }));
   }
 }
 
@@ -164,7 +165,7 @@ export function CommandPalette({
       setTimeout(() => emitSpatialJump(detail), 30);
     };
 
-    const isEafPack = (packId ?? "").toLowerCase().startsWith("eaf");
+    const isPrimaryPack = Boolean((packId ?? "").trim()) && !(packId ?? "").toLowerCase().includes("empty");
     const seenLocs = new Set<string>();
     const roomActions: PaletteAction[] = [];
     for (const loc of locations) {
@@ -220,7 +221,7 @@ export function CommandPalette({
       },
     }));
 
-    const q5Families = isEafPack
+    const q5Families = isPrimaryPack
       ? ((groupedRaw as { families: Array<{ family_id: string; short_name: string; code: string; instance_count: number }> }).families || [])
       : [];
     const familyActions: PaletteAction[] = q5Families.map((f) => ({
@@ -233,7 +234,7 @@ export function CommandPalette({
       run: () => jumpToSpatial({ kind: "family", targetId: f.family_id }),
     }));
 
-    const drillItems = isEafPack
+    const drillItems = isPrimaryPack
       ? ((modelsRaw as { queue2_bay_yard?: { open_drill_visit_items?: string[] } }).queue2_bay_yard?.open_drill_visit_items || [])
       : [];
     const drillActions: PaletteAction[] = drillItems.map((txt, idx) => ({
@@ -312,7 +313,7 @@ export function CommandPalette({
       <div className="gc4-palette" onClick={(e) => e.stopPropagation()}>
         <div className="gc4-palette-head">
           <span className="gc4-scope-badge" data-testid="omni-active-scope">{meta.label}</span>
-          <input
+          <Input
             ref={inputRef}
             className="gc4-palette-input"
             data-testid="omni-finder-input"
@@ -327,7 +328,7 @@ export function CommandPalette({
               }
             }}
           />
-          <button type="button" className="amv-mini-btn" onClick={onClose}>Esc</button>
+          <Button size="compact" className="amv-mini-btn" onClick={onClose}>Esc</Button>
         </div>
         <div className="gc4-palette-scopes" role="group" aria-label="Omni-Finder scope prefixes">
           {([
@@ -339,9 +340,10 @@ export function CommandPalette({
           ] as const).map(([prefix, label]) => {
             const isCurrent = (activeScope ?? "") === prefix;
             return (
-              <button
+              <Button
                 key={prefix || "all"}
-                type="button"
+                size="compact"
+                variant={isCurrent ? "primary" : "ghost"}
                 className={`gc4-scope-btn${isCurrent ? " active" : ""}`}
                 data-testid={`omni-scope-${prefix ? prefix.charCodeAt(0) : "all"}`}
                 onClick={() => {
@@ -350,7 +352,7 @@ export function CommandPalette({
                 }}
               >
                 {label}
-              </button>
+              </Button>
             );
           })}
         </div>
@@ -360,8 +362,8 @@ export function CommandPalette({
             return (
               <div key={a.id}>
                 {showHdr && <div className="gc4-palette-section-hdr" aria-hidden="true">{a.group}</div>}
-                <button
-                  type="button"
+                <Button
+                  variant="ghost"
                   className="gc4-palette-item"
                   data-testid={`omni-item-${a.id}`}
                   onClick={() => {
@@ -374,7 +376,7 @@ export function CommandPalette({
                     <span className="gc4-palette-hint">{a.hint}</span>
                     {a.shortcut && <kbd className="gc4-kbd">{a.shortcut}</kbd>}
                   </span>
-                </button>
+                </Button>
               </div>
             );
           })}

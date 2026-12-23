@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unified parallel gate runner for EAF Tracker (checkpoint-016+ / G-C4 v3.8.0)."""
+"""Unified parallel gate runner for Unified Tracker."""
 
 from __future__ import annotations
 
@@ -127,9 +127,9 @@ def _summarize_anti_slop_dom(report: dict[str, Any] | None) -> str:
 
 def run_cb0(target: Path, label: str, out_dir: Path) -> dict[str, Any]:
     report_path = out_dir / "cb0-report.json"
-    scanner = target / "scripts" / "scan_eaf_constraints.py"
+    scanner = target / "scripts" / "scan_pack_constraints.py"
     if not scanner.is_file():
-        scanner = REPO_SCRIPTS_DIR / "scan_eaf_constraints.py"
+        scanner = REPO_SCRIPTS_DIR / "scan_pack_constraints.py"
     cmd = [
         sys.executable,
         str(scanner),
@@ -252,8 +252,9 @@ def run_playwright_loaded(target: Path, _label: str, out_dir: Path) -> dict[str,
             "stderr_tail": fx_err[-800:],
         }
 
-    eaf_zip = fixtures_dir / "eaf-records.zip"
-    mt_zip = fixtures_dir / "motor-t-records.zip"
+    all_zips = sorted(fixtures_dir.glob("*-records.zip"))
+    primary_zip = all_zips[0] if len(all_zips) > 0 else fixtures_dir / "primary-records.zip"
+    secondary_zip = all_zips[1] if len(all_zips) > 1 else fixtures_dir / "secondary-records.zip"
     pw_script = SCRIPT_DIR / "e2e" / "playwright_loaded_gate.mjs"
     pw_rc, pw_out, pw_err, _ = _run_subprocess(
         [
@@ -261,10 +262,10 @@ def run_playwright_loaded(target: Path, _label: str, out_dir: Path) -> dict[str,
             str(pw_script),
             "--html",
             str(html_path),
-            "--eaf-zip",
-            str(eaf_zip),
-            "--mt-zip",
-            str(mt_zip),
+            "--primary-zip",
+            str(primary_zip),
+            "--secondary-zip",
+            str(secondary_zip),
             "--out-dir",
             str(pw_out_dir),
         ],
@@ -416,7 +417,7 @@ def print_summary_table(results: list[dict[str, Any]], wall_s: float) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Unified parallel gate runner for EAF Tracker CP016+")
+    parser = argparse.ArgumentParser(description="Unified parallel gate runner for Unified Tracker")
     parser.add_argument("--target", required=True, help="Path to target repo root")
     parser.add_argument("--label", default="checkpoint-017", help="Label for reports")
     parser.add_argument("--out-dir", default="", help="Output directory for unified-gate-report.json and sub-reports")
@@ -475,7 +476,7 @@ def main() -> int:
     sum_s = sum(r["duration_s"] for r in ordered_results)
 
     unified = {
-        "schema": "eaf-unified-gate-report-v1",
+        "schema": "tracker-unified-gate-report-v1",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "label": args.label,
         "target": str(target),

@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { PackageOpen, Download, TriangleAlert } from "lucide-react";
 import { usePacks } from "../core/ports";
 import { HelpPopover } from "../themes/g-c4-unified/HelpPopover";
+import { Button, FileInput, Input, StatusBanner } from "../ui";
 
 interface Props {
   operator: string;
@@ -46,19 +47,19 @@ export function PacksPanel({ operator, onOperator }: Props) {
       </h2>
       <label>
         Operator name{" "}
-        <input
+        <Input
           value={operator}
           onChange={(e) => onOperator(e.target.value)}
-          placeholder="Operator / EDIPI"
+          placeholder="Operator initials or role"
           className="pp-operator-input"
         />
       </label>
       <div className="row">
-        <button onClick={() => recordsRef.current?.click()}>Import records pack</button>
-        <button onClick={() => assetsRef.current?.click()}>Import asset pack</button>
-        <input ref={recordsRef} type="file" accept=".zip" hidden
+        <Button onClick={() => recordsRef.current?.click()}>Import records pack</Button>
+        <Button onClick={() => assetsRef.current?.click()}>Import asset pack</Button>
+        <FileInput ref={recordsRef} accept=".zip" hidden
           onChange={(e) => void pick(e, "records")} />
-        <input ref={assetsRef} type="file" accept=".zip" hidden
+        <FileInput ref={assetsRef} accept=".zip" hidden
           onChange={(e) => void pick(e, "assets")} />
       </div>
       <div className="pp-meta-bar" data-testid="pack-summary-line">
@@ -126,9 +127,9 @@ export function PacksPanel({ operator, onOperator }: Props) {
       </details>
       </div>
       {packs.divergence && (
-        <p className="warn">
-          <TriangleAlert size={14} /> {packs.divergence}. Reconcile before building on either line.
-        </p>
+        <StatusBanner tone="warn" compact icon={<TriangleAlert size={14} />}>
+          {packs.divergence}. Reconcile before building on either line.
+        </StatusBanner>
       )}
       {packs.missing.length > 0 && (
         <details className="pp-tech-details">
@@ -144,12 +145,12 @@ export function PacksPanel({ operator, onOperator }: Props) {
         </details>
       )}
       <div className="row">
-        <button onClick={() => void packs.exportRecordsPack(operator)} disabled={!packs.ready}>
+        <Button onClick={() => void packs.exportRecordsPack(operator)} disabled={!packs.ready}>
           <Download size={14} /> Export records pack
-        </button>
-        <button onClick={() => void packs.exportAssetDelta(operator)} disabled={!packs.ready}>
+        </Button>
+        <Button onClick={() => void packs.exportAssetDelta(operator)} disabled={!packs.ready}>
           <Download size={14} /> Export asset-delta pack
-        </button>
+        </Button>
       </div>
       {packs.messages.length > 0 && (
         <div role="list" className="compact">

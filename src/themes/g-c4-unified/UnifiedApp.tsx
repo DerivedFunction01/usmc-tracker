@@ -1,7 +1,8 @@
-/** G-C4 v3.15.0 (checkpoint-023) Unified Multi-Mode Ops Workspace Shell.
+/** G-C4 v3.18.0 (cp024-rc1) Unified Multi-Mode Ops Workspace Shell.
  * Strictly zero SQL - all data flows through src/core/ports/. */
 import { Component, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from "react";
 import { Kbd } from "./HelpPopover";
+import { AppHeader, Button, SegmentedControl, Badge, SectionTabs } from "../../ui";
 import {
   ArrowLeftRight,
   ArrowUpDown,
@@ -107,11 +108,12 @@ const NAV_GROUPS: NavGroup[] = [
 
 const NAV_ITEMS: NavEntry[] = NAV_GROUPS.flatMap((g) => g.items);
 
-const PACK_DISPLAY_NAMES: Record<string, string> = {
-  eaf: "EAF Tracker",
-  "motor-t": "Motor Transport",
-  motor_t: "Motor Transport",
-};
+function lookupRegisteredDisplayName(key: string): string | undefined {
+  const reg = typeof __PACK_REGISTRY__ !== "undefined" && Array.isArray(__PACK_REGISTRY__) ? __PACK_REGISTRY__ : [];
+  const norm = key.trim().toLowerCase().replace(/_/g, "-");
+  const hit = reg.find((p) => p.pack_id.toLowerCase() === norm || p.mos_id.toLowerCase() === norm);
+  return hit?.display_name;
+}
 
 function formatShellTitle(ready: boolean, population: string, displayName?: string): string {
   if (!ready) return "Inventory Tracker";
@@ -119,7 +121,7 @@ function formatShellTitle(ready: boolean, population: string, displayName?: stri
   if (explicit) return explicit;
   const key = population.trim().toLowerCase();
   if (!key) return "Inventory Tracker";
-  return PACK_DISPLAY_NAMES[key] ?? `${population.trim()} Tracker`;
+  return lookupRegisteredDisplayName(key) ?? `${population.trim()} Tracker`;
 }
 
 class RouteErrorBoundary extends Component<
@@ -149,16 +151,15 @@ class RouteErrorBoundary extends Component<
         <section className="gc2-card gc4-error-boundary" role="alert" data-testid="route-error-boundary">
           <h2 className="wa-title">View could not render</h2>
           <p className="wa-sub">{this.state.error.message}</p>
-          <button
-            type="button"
-            className="ui-btn ui-btn-primary"
+          <Button
+            variant="primary"
             onClick={() => {
               this.setState({ error: null });
               this.props.onRecover();
             }}
           >
             Return to Home
-          </button>
+          </Button>
         </section>
       );
     }
@@ -328,10 +329,10 @@ export function UnifiedApp() {
         setPacksOpen(false);
       }
     };
-    window.addEventListener("keydown", onKey);
+    window.addEventListener("keydown", onKey, true);
     window.addEventListener("mousedown", onDown);
     return () => {
-      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keydown", onKey, true);
       window.removeEventListener("mousedown", onDown);
     };
   }, [packsOpen]);
@@ -398,17 +399,23 @@ export function UnifiedApp() {
   };
 
   return (
-    <div className="bi-app" data-theme={polarity} data-motion={motionEnabled ? "on" : "off"}>
-      <header className="bi-header wa-no-print">
-        <div className="bi-header-top">
-          <div className="bi-brand">
+    <div
+      className="bi-app"
+      data-theme={polarity}
+      data-motion={motionEnabled ? "on" : "off"}
+      data-active-pack={packs.ready ? packs.population : (typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("pack") || "none" : "none")}
+    >
+      <AppHeader
+        className="wa-no-print"
+        brand={
+          <>
             <h1 className="bi-title" data-testid="shell-title">{shellTitle}</h1>
             <span
               className="gc4-header-ver"
               data-testid="header-app-version"
-              title="G-C4 v3.15.0 (checkpoint-023 r5-candidate)"
+              title="G-C4 Workspace"
             >
-              v3.15.0 (cp023)
+              v3.18.0 (cp024-rc1)
             </span>
             {chordPending && (
               <span
@@ -419,56 +426,51 @@ export function UnifiedApp() {
                 G &rarr; <Kbd>I</Kbd><Kbd>V</Kbd><Kbd>C</Kbd><Kbd>T</Kbd><Kbd>A</Kbd><Kbd>O</Kbd>
               </span>
             )}
-          </div>
-
-          <div className="bi-controls">
+          </>
+        }
+        controls={
+          <>
             <span className="cad-strip-item cad-pop-flat" data-testid="pack-status-pill">
               {packs.ready
                 ? `${packs.population} (${packs.itemCount.toLocaleString()} items)`
                 : "Embedded assets active. No inventory pack."}
             </span>
-            <div className="bi-polarity-group gc4-header-polarity" role="group" aria-label="Theme polarity">
-              {(["light", "dark", "nvg"] as ThemePolarity[]).map((p) => (
-                <button
-                  key={p}
-                  type="button"
-                  data-header-polarity={p}
-                  className={polarity === p ? "bi-polarity-btn active" : "bi-polarity-btn"}
-                  onClick={() => setPolarity(p)}
-                  aria-pressed={polarity === p}
-                >
-                  {p === "light" ? "DAY" : p === "dark" ? "DUSK" : "NVG"}
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
+            <SegmentedControl<ThemePolarity>
+              ariaLabel="Theme polarity"
+              className="bi-polarity-group gc4-header-polarity"
+              itemClassName="bi-polarity-btn"
+              value={polarity}
+              onChange={setPolarity}
+              options={[
+                { value: "light", label: "DAY", dataAttrs: { "data-header-polarity": "light" } },
+                { value: "dark", label: "DUSK", dataAttrs: { "data-header-polarity": "dark" } },
+                { value: "nvg", label: "NVG", dataAttrs: { "data-header-polarity": "nvg" } },
+              ]}
+            />
+            <Button
               className="gc4-util-btn"
               onClick={() => setPaletteOpen(true)}
               aria-label="Open command palette"
             >
-              <span className="gc4-search-lbl-full">⌘K / Search</span><span className="gc4-search-lbl-compact">Search</span>
-            </button>
-            <button
+              <Search size={13} aria-hidden="true" /><span className="gc4-search-lbl-full">⌘K / Search</span><span className="gc4-search-lbl-compact">Search</span>
+            </Button>
+            <Button
               ref={packsBtnRef}
-              type="button"
               onClick={() => setPacksOpen((v) => !v)}
               aria-expanded={showPacks}
               className={showPacks ? "gc4-util-btn active" : "gc4-util-btn"}
             >
               <PackageOpen size={14} aria-hidden="true" /> Packs
               {!packs.ready && (
-                <span
+                <Badge
+                  tone="warn"
                   className="gc4-packs-offline-cue"
-                  data-testid="packs-offline-cue"
-                  aria-label="Offline, no inventory pack loaded"
                 >
-                  <span className="gc4-packs-offline-dot" aria-hidden="true" />Offline
-                </span>
+                  <span className="gc4-packs-offline-dot" data-testid="packs-offline-cue" aria-label="Offline, no inventory pack loaded" />Offline
+                </Badge>
               )}
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button
               className="gc4-mobile-nav-toggle"
               data-testid="mobile-nav-toggle"
               aria-expanded={mobileNavOpen}
@@ -477,9 +479,10 @@ export function UnifiedApp() {
             >
               {mobileNavOpen ? <X size={15} aria-hidden="true" /> : <Menu size={15} aria-hidden="true" />}
               <span>{activeNav.label}</span>
-            </button>
-          </div>
-        </div>
+            </Button>
+          </>
+        }
+        nav={
 
         <nav
           id="gc4-grouped-nav"
@@ -491,46 +494,42 @@ export function UnifiedApp() {
               <span className="gc4-nav-group-label" aria-hidden="true">{group.label}</span>
               <div className="gc4-nav-group-items">
                 {group.items.map((entry) => (
-                  <button
+                  <Button
                     key={entry.key}
-                    type="button"
                     className={view === entry.key ? "gc4-nav-item active" : "gc4-nav-item"}
                     onClick={() => handleSelectRoute(entry.key)}
                     aria-current={view === entry.key ? "page" : undefined}
                   >
                     {entry.icon} <span>{entry.label}</span>
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>
           ))}
         </nav>
-      </header>
+        }
+      />
 
       {showPacks && (
         <>
-        <div className="bi-drawer-scrim wa-no-print" aria-hidden="true" onClick={() => setPacksOpen(false)} />
+        <div className="bi-drawer-scrim wa-no-print" aria-hidden="true" onMouseDown={() => setPacksOpen(false)} onClick={() => setPacksOpen(false)} />
         <div ref={packsDrawerRef} className="bi-drawer wa-no-print" role="dialog" aria-label="Packs and workspace settings">
           <PacksPanel operator={operator} onOperator={setOperator} />
           <div className="gc4-drawer-settings" data-testid="drawer-settings">
-            <span data-testid="app-version">G-C4 v3.15.0 (checkpoint-023)</span>
-            <div className="bi-polarity-group gc4-drawer-polarity" role="group" aria-label="Color polarity">
-              {(["light", "dark", "nvg"] as ThemePolarity[]).map((p) => (
-                <button
-                  key={p}
-                  type="button"
-                  data-polarity={p}
-                  data-polarity-label={p === "light" ? "DAY" : p === "dark" ? "DUSK" : "NVG"}
-                  className={polarity === p ? "bi-polarity-btn active" : "bi-polarity-btn"}
-                  onClick={() => setPolarity(p)}
-                  aria-pressed={polarity === p}
-                >
-                  {p === "light" ? "DAY" : p === "dark" ? "DUSK" : "NVG"}
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
+            <span data-testid="app-version">G-C4 v3.18.0 (cp024-rc1)</span>
+            <SegmentedControl<ThemePolarity>
+              ariaLabel="Color polarity"
+              className="bi-polarity-group gc4-drawer-polarity"
+              itemClassName="bi-polarity-btn"
+              value={polarity}
+              onChange={setPolarity}
+              options={[
+                { value: "light", label: "DAY", dataAttrs: { "data-polarity": "light", "data-polarity-label": "DAY" } },
+                { value: "dark", label: "DUSK", dataAttrs: { "data-polarity": "dark", "data-polarity-label": "DUSK" } },
+                { value: "nvg", label: "NVG", dataAttrs: { "data-polarity": "nvg", "data-polarity-label": "NVG" } },
+              ]}
+            />
+            <Button
               data-motion-toggle
               aria-pressed={motionEnabled}
               onClick={() => setMotionEnabled((v) => !v)}
@@ -538,7 +537,7 @@ export function UnifiedApp() {
               title="Toggle motion"
             >
               Motion: {motionEnabled ? "On" : "Off"}
-            </button>
+            </Button>
           </div>
         </div>
         </>
@@ -604,14 +603,18 @@ export function UnifiedApp() {
                 <span className="cad-strip-item"><span className="cad-dot mmp-dot-crit" aria-hidden="true" />{Array.from(mmpExceptions.values()).reduce((a, b) => a + b.overdue, 0)} OVD Links</span>
                 <span className="cad-strip-item"><span className="cad-dot mmp-dot-warn" aria-hidden="true" />{Array.from(mmpExceptions.values()).reduce((a, b) => a + b.hold, 0)} HOLD Links</span>
               </div>
-              <div className="mmp-sub-tabs" role="tablist" aria-label="MMP views">
-                <button type="button" role="tab" aria-selected={mmpSubView === "kanban"} className={`bi-nav-btn${mmpSubView === "kanban" ? " active" : ""}`} data-testid="mmp-tab-kanban" onClick={() => setMmpSubView("kanban")}>
-                  <KanbanSquare size={13} aria-hidden="true" /> Kanban
-                </button>
-                <button type="button" role="tab" aria-selected={mmpSubView === "calendar"} className={`bi-nav-btn${mmpSubView === "calendar" ? " active" : ""}`} data-testid="mmp-tab-calendar" onClick={() => setMmpSubView("calendar")}>
-                  <Calendar size={13} aria-hidden="true" /> Calendar
-                </button>
-              </div>
+              <SectionTabs
+                ariaLabel="MMP views"
+                className="mmp-sub-tabs"
+                itemClassName="bi-nav-btn"
+                activeItemClassName="active"
+                activeId={mmpSubView}
+                onSelect={(id) => setMmpSubView(id as "kanban" | "calendar")}
+                tabs={[
+                  { id: "kanban", label: "Kanban", icon: <KanbanSquare size={13} aria-hidden="true" />, testId: "mmp-tab-kanban" },
+                  { id: "calendar", label: "Calendar", icon: <Calendar size={13} aria-hidden="true" />, testId: "mmp-tab-calendar" },
+                ]}
+              />
             </div>
             {mmpSubView === "kanban" ? (
               <MmpKanbanBoard

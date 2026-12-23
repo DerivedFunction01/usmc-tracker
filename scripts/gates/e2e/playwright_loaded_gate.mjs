@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Strict CI-ready Node/npm Playwright loaded-state E2E gate suite for EAF Tracker (checkpoint-017+).
+ * Strict CI-ready Node/npm Playwright loaded-state E2E gate suite for Unified Tracker.
  * Ports and replaces scripts/gates/e2e/playwright_loaded_gate.py (zero Python Playwright dependency).
  */
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
 const _req = createRequire(import.meta.url);
 let chromium;
@@ -15,15 +15,44 @@ try { ({ chromium } = await import("playwright")); } catch {
   }
 }
 
-const SCREAMING_ENUM_RE =
-  /\b(?:MECH_LEAD|SUPPLY_CLK|TOOL_CUST|PLTSGT|TURN_IN|HOLD_PARTS|THIS_DRILL|IN_PROGRESS|DONE_VERIFIED|EAF_OPS_LEAD|PART_SHORT|CAL_EXPIRED|CAL_EXPIRING|IN_STOCK)\b/g;
+function loadPackGateRules() {
+  const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
+  const packsDir = join(repoRoot, "packs");
+  const extraEnums = [];
+  const leakSources = [];
+  let primaryId = "";
+  if (existsSync(packsDir)) {
+    for (const d of readdirSync(packsDir).sort()) {
+      const rp = join(packsDir, d, "gate-rules.json");
+      if (!existsSync(rp)) continue;
+      try {
+        const data = JSON.parse(readFileSync(rp, "utf8"));
+        if (data.is_primary && !primaryId) primaryId = String(data.pack_id || d);
+        for (const e of data.raw_enum_tokens || []) extraEnums.push(String(e));
+        if (data.loaded_gate_leak_regex) leakSources.push(String(data.loaded_gate_leak_regex));
+      } catch {
+        // ignore invalid json
+      }
+    }
+  }
+  return { extraEnums, leakSources, primaryId };
+}
+
+const _GATE_RULES = loadPackGateRules();
+const _ENUM_TOKENS = [
+  "MECH_LEAD", "SUPPLY_CLK", "TOOL_CUST", "PLTSGT", "TURN_IN", "HOLD_PARTS",
+  "THIS_DRILL", "IN_PROGRESS", "DONE_VERIFIED", "PART_SHORT", "CAL_EXPIRED",
+  "CAL_EXPIRING", "IN_STOCK", ..._GATE_RULES.extraEnums,
+];
+const SCREAMING_ENUM_RE = new RegExp(`\\b(?:${_ENUM_TOKENS.join("|")})\\b`, "g");
 const SNAKE_CASE_RE = /\b[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b/g;
 const SNAKE_ALLOWLIST = new Set(["meta_id"]);
 const NOT_SET_RE = /\bNot set\b/i;
 const BLANK_SOURCE_RE = /Source:\s*(?:\n|$)/;
 const TRUNCATED_SETTLED_RE = /settled by(?:\s*[\n.,;)]|\s*$)/i;
-const MOTOR_T_LEAK_RE =
-  /\b(?:M-31|WP-FARP-BASE|WP-L204-MOD|SE-PRES-L204|KIT-DCP-F83|EAF INTERNAL|EAF-01200|ITM-01200|EAF-01058|EAF_OPS_LEAD)\b/g;
+const CROSS_PACK_LEAK_RE = _GATE_RULES.leakSources.length
+  ? new RegExp(_GATE_RULES.leakSources.join("|"), "g")
+  : /(?!)/g;
 
 const PRIMARY_ROUTES = [
   ["home", "#/home"],
@@ -99,8 +128,8 @@ function checkTextDefects(text, checkMtLeak = false) {
   if (BLANK_SOURCE_RE.test(text)) issues.push({ rule: "blank_source_field", detail: "Visible blank 'Source:' row" });
   if (TRUNCATED_SETTLED_RE.test(text)) issues.push({ rule: "truncated_settled_by", detail: "Visible truncated 'settled by ' prefix" });
   if (checkMtLeak) {
-    const leaks = [...new Set(text.match(MOTOR_T_LEAK_RE) || [])].sort();
-    if (leaks.length) issues.push({ rule: "motor_t_cross_pack_leak", detail: leaks.slice(0, 12).join(", ") });
+    const leaks = [...new Set(text.match(CROSS_PACK_LEAK_RE) || [])].sort();
+    if (leaks.length) issues.push({ rule: "secondary_cross_pack_leak", detail: leaks.slice(0, 12).join(", ") });
   }
   return issues;
 }
@@ -121,7 +150,7 @@ async function recoverAfterBlank(page, htmlUrl, zipPath) {
   await page.waitForTimeout(500);
 }
 
-async function runSuite(htmlPath, eafZip, mtZip, outDir) {
+async function runSuite(htmlPath, primaryZip, mtZip, outDir) {
   mkdirSync(outDir, { recursive: true });
   const htmlUrl = pathToFileURL(resolve(htmlPath)).href;
   const results = [];
@@ -158,8 +187,8 @@ async function runSuite(htmlPath, eafZip, mtZip, outDir) {
       `pill='${pillText.trim()}', overflowX=${ov0}`,
     );
 
-    // L-01: Packs Drawer & Load EAF + Storage: Healthy height
-    await loadPack(page, eafZip);
+    // L-01: Packs Drawer & Load primary pack + Storage: Healthy height
+    await loadPack(page, primaryZip);
     const pillAfter = (await page.locator('[data-testid="pack-status-pill"]').innerText()).trim();
     let storageH = null;
     let storageTxt = "";
@@ -170,9 +199,9 @@ async function runSuite(htmlPath, eafZip, mtZip, outDir) {
       storageTxt = (await stLoc.first().innerText()).trim();
     }
     const l01Issues = [];
-    if (!pillAfter.toLowerCase().includes("eaf")) l01Issues.push({ rule: "pack_load_failed", detail: `pill='${pillAfter}'` });
+    if (pillAfter.toLowerCase().includes("no inventory pack") || (_GATE_RULES.primaryId && !pillAfter.toLowerCase().includes(_GATE_RULES.primaryId.toLowerCase()))) l01Issues.push({ rule: "pack_load_failed", detail: `pill='${pillAfter}'` });
     if (storageH !== null && storageH > 36) l01Issues.push({ rule: "storage_line_wrapped", detail: `height=${storageH}px > 36px` });
-    record("L-01:load-eaf-and-storage-line", l01Issues.length === 0 ? "PASS" : "FAIL", `pill='${pillAfter}', storage='${storageTxt}' (${storageH}px)`, l01Issues);
+    record("L-01:load-primary-and-storage-line", l01Issues.length === 0 ? "PASS" : "FAIL", `pill='${pillAfter}', storage='${storageTxt}' (${storageH}px)`, l01Issues);
 
     // RC-01: Packs drawer Escape & outside-click
     let drawerEscOk = false;
@@ -241,7 +270,7 @@ async function runSuite(htmlPath, eafZip, mtZip, outDir) {
     }
     record("RC-03:command-palette-focus-return", palFocusOk ? "PASS" : "FAIL", `activeElement_after_escape=${palActive}`, palFocusOk ? [] : [{ rule: "palette_focus_dropped_to_body", detail: `Focus returned to ${palActive}` }]);
 
-    // All 14 primary EAF routes
+    // All 14 primary pack routes
     for (const [name, h] of PRIMARY_ROUTES) {
       const errsBefore = pageErrors.length;
       await page.evaluate((hash) => { window.location.hash = hash; }, h);
@@ -253,15 +282,15 @@ async function runSuite(htmlPath, eafZip, mtZip, outDir) {
       let shotPath = null;
       if (text.length === 0) {
         issues.push({ rule: "blank_screen_crash", detail: `Empty body on ${h}` });
-        const shotFile = resolve(outDir, `fail_eaf_${name}.png`);
+        const shotFile = resolve(outDir, `fail_primary_${name}.png`);
         await page.screenshot({ path: shotFile });
-        shotPath = `fail_eaf_${name}.png`;
+        shotPath = `fail_primary_${name}.png`;
       }
       if (newPe.length) issues.push({ rule: "pageerror", detail: newPe.slice(0, 2).join(" | ") });
       if (ov > 0) issues.push({ rule: "horizontal_overflow", detail: `overflowX=${ov}px` });
       if (text && KEY_COPY_ROUTES.has(name)) issues.push(...checkTextDefects(text, false));
-      record(`ROUTE-EAF:${name}`, issues.length === 0 ? "PASS" : "FAIL", `len=${text.length}, overflowX=${ov}, new_pageerrors=${newPe.length}`, issues, shotPath);
-      if (text.length === 0) await recoverAfterBlank(page, htmlUrl, eafZip);
+      record(`ROUTE-PRIMARY:${name}`, issues.length === 0 ? "PASS" : "FAIL", `len=${text.length}, overflowX=${ov}, new_pageerrors=${newPe.length}`, issues, shotPath);
+      if (text.length === 0) await recoverAfterBlank(page, htmlUrl, primaryZip);
 
       if (name === "mmp" && text.length > 0) {
         const calBtn = page.locator('[data-testid="mmp-tab-calendar"]');
@@ -270,7 +299,7 @@ async function runSuite(htmlPath, eafZip, mtZip, outDir) {
           await page.waitForTimeout(300);
           const calText = await getVisibleText(page);
           const calIssues = checkTextDefects(calText, false);
-          record("SUBTAB-EAF:mmp-calendar", calIssues.length === 0 ? "PASS" : "FAIL", `len=${calText.length}`, calIssues);
+          record("SUBTAB-PRIMARY:mmp-calendar", calIssues.length === 0 ? "PASS" : "FAIL", `len=${calText.length}`, calIssues);
         }
       }
 
@@ -284,7 +313,7 @@ async function runSuite(htmlPath, eafZip, mtZip, outDir) {
             const tOv = await getOverflowX(page);
             const tIssues = checkTextDefects(tText, false);
             if (tOv > 0) tIssues.push({ rule: "horizontal_overflow", detail: `overflowX=${tOv}px` });
-            record(`SUBTAB-EAF:home-${tabLabel.toLowerCase().replaceAll(" ", "-")}`, tIssues.length === 0 ? "PASS" : "FAIL", `len=${tText.length}, overflowX=${tOv}`, tIssues);
+            record(`SUBTAB-PRIMARY:home-${tabLabel.toLowerCase().replaceAll(" ", "-")}`, tIssues.length === 0 ? "PASS" : "FAIL", `len=${tText.length}, overflowX=${tOv}`, tIssues);
           }
         }
       }
@@ -312,14 +341,14 @@ async function runSuite(htmlPath, eafZip, mtZip, outDir) {
     }
     record("RC-04:rapid-route-clicks", rapidOk ? "PASS" : "FAIL", rapidDetail, rapidOk ? [] : [{ rule: "rapid_click_failure", detail: rapidDetail }]);
 
-    // Motor T pack & zero EAF leakage
+    // Secondary pack & zero primary leakage
     await recoverAfterBlank(page, htmlUrl, mtZip);
     for (const mtRoute of ["home", "register", "place", "wp", "mmp"]) {
       await page.evaluate((r) => { window.location.hash = `#/${r}`; }, mtRoute);
       await page.waitForTimeout(450);
       const mtText = await getVisibleText(page);
       const mtIssues = checkTextDefects(mtText, true);
-      if (mtText.length === 0) mtIssues.push({ rule: "blank_screen_crash", detail: `Empty body on motor-t #/${mtRoute}` });
+      if (mtText.length === 0) mtIssues.push({ rule: "blank_screen_crash", detail: `Empty body on secondary #/${mtRoute}` });
       record(`ROUTE-MT:${mtRoute}`, mtIssues.length === 0 ? "PASS" : "FAIL", `len=${mtText.length}`, mtIssues);
     }
 
@@ -349,7 +378,7 @@ async function runSuite(htmlPath, eafZip, mtZip, outDir) {
   const failed = results.filter((r) => r.status === "FAIL");
   const overall = failed.length === 0 && pageErrors.length === 0 && consoleErrors.length === 0 ? "PASS" : "FAIL";
   return {
-    schema: "eaf-cp017-node-playwright-gate-v1.0",
+    schema: "node-playwright-loaded-gate-v1.0",
     engine: "node-playwright",
     captured_at: new Date().toISOString(),
     html_target: htmlPath,
@@ -368,12 +397,14 @@ async function runSuite(htmlPath, eafZip, mtZip, outDir) {
 }
 
 const args = parseArgs(process.argv.slice(2));
-if (!args.html || !args["eaf-zip"] || !args["mt-zip"] || !args["out-dir"]) {
-  console.error("Usage: node playwright_loaded_gate.mjs --html <tracker-app.html> --eaf-zip <eaf.zip> --mt-zip <mt.zip> --out-dir <dir>");
+const primaryArg = args["primary-zip"];
+const secondaryArg = args["secondary-zip"];
+if (!args.html || !primaryArg || !secondaryArg || !args["out-dir"]) {
+  console.error("Usage: node playwright_loaded_gate.mjs --html <tracker-app.html> --primary-zip <primary.zip> --secondary-zip <secondary.zip> --out-dir <dir>");
   process.exit(2);
 }
 
-const report = await runSuite(args.html, args["eaf-zip"], args["mt-zip"], args["out-dir"]);
+const report = await runSuite(args.html, primaryArg, secondaryArg, args["out-dir"]);
 const outJson = resolve(args["out-dir"], "playwright-loaded-gate-report.json");
 writeFileSync(outJson, JSON.stringify(report, null, 2) + "\n", "utf-8");
 

@@ -163,7 +163,12 @@ export async function hydrateSpatialZip(file: File): Promise<HydratedZipResult> 
       svgNames.push(name);
     } else if (low.endsWith(".json")) {
       jsonCount++;
-      if (low === "manifest.json" || low.endsWith("/manifest.json")) {
+      if (
+        low === "pack-manifest.json" ||
+        low.endsWith("/pack-manifest.json") ||
+        low === "manifest.json" ||
+        low.endsWith("/manifest.json")
+      ) {
         try {
           const parsed = JSON.parse(decoder.decode(files[name])) as Record<string, unknown>;
           if (parsed.queue === "Q5_GROUPED_TOOL_FAMILIES" && Array.isArray(parsed.families)) {

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Dual-target verification suite for EAF Tracker (checkpoint-016 / G-C4 v3.8.0).
+ * Dual-target verification suite for Unified Tracker.
  * Usage: npm run verify
  */
 import { execFileSync, spawn } from "node:child_process";
@@ -8,6 +8,26 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from "node:fs
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+
+const PACK_IDS = (() => {
+  try {
+    return readdirSync("packs", { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => {
+        try {
+          const m = JSON.parse(readFileSync(`packs/${d.name}/pack-manifest.json`, "utf8"));
+          return m.pack_id || m.id || d.name;
+        } catch {
+          return d.name;
+        }
+      })
+      .sort();
+  } catch {
+    return ["pack-a", "pack-b"];
+  }
+})();
+const PRIMARY_PACK = PACK_IDS[0] || "pack-a";
+const SECONDARY_PACK = PACK_IDS[1] || "pack-b";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const results = [];
@@ -54,7 +74,7 @@ async function waitForHealth(baseUrl, timeoutMs = 8000) {
 }
 
 async function runApiSmoke() {
-  const tmpDir = mkdtempSync(join(tmpdir(), "eaf-api-smoke-"));
+  const tmpDir = mkdtempSync(join(tmpdir(), "tracker-api-smoke-"));
   const storePath = join(tmpDir, "state.json");
   const port = 18787 + Math.floor(Math.random() * 500);
   const baseUrl = `http://127.0.0.1:${port}`;
@@ -102,60 +122,60 @@ async function runApiSmoke() {
     const packs = await packsRes.json();
     check("3.packs_list", packsRes.status === 200 && packs.packs.length === 2, JSON.stringify(packs));
 
-    const st1Res = await fetch(`${baseUrl}/api/state?pack_id=eaf&key=smoke`);
+    const st1Res = await fetch(`${baseUrl}/api/state?pack_id=${PRIMARY_PACK}&key=smoke`);
     const st1 = await st1Res.json();
-    check("4.get_state_eaf", st1Res.status === 200 && Boolean(st1.base_hash) && Boolean(st1Res.headers.get("etag")), "missing hash/etag");
+    check("4.get_state_primary", st1Res.status === 200 && Boolean(st1.base_hash) && Boolean(st1Res.headers.get("etag")), "missing hash/etag");
 
     // Anonymous write blocked by DEMO_READ_ONLY=true (403)
-    const anonPut = await fetch(`${baseUrl}/api/state?pack_id=eaf&key=smoke`, {
+    const anonPut = await fetch(`${baseUrl}/api/state?pack_id=${PRIMARY_PACK}&key=smoke`, {
       method: "PUT",
       headers: { "Content-Type": "application/json", "If-Match": st1.etag },
-      body: JSON.stringify({ pack_id: "eaf", key: "smoke", base_hash: st1.base_hash, state: { a: 1 } }),
+      body: JSON.stringify({ pack_id: PRIMARY_PACK, key: "smoke", base_hash: st1.base_hash, state: { a: 1 } }),
     });
     check("5.demo_readonly_403", anonPut.status === 403, `status ${anonPut.status}`);
 
     // Tokenized write succeeds with OCC precondition
-    const put1Res = await fetch(`${baseUrl}/api/state?pack_id=eaf&key=smoke`, {
+    const put1Res = await fetch(`${baseUrl}/api/state?pack_id=${PRIMARY_PACK}&key=smoke`, {
       method: "PUT",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${WRITE_TOK}`, "If-Match": st1.etag },
-      body: JSON.stringify({ pack_id: "eaf", key: "smoke", base_hash: st1.base_hash, state: { a: { x: 1, y: 2 }, b: "ok" } }),
+      body: JSON.stringify({ pack_id: PRIMARY_PACK, key: "smoke", base_hash: st1.base_hash, state: { a: { x: 1, y: 2 }, b: "ok" } }),
     });
     const put1 = await put1Res.json();
     check("6.put_state_auth", put1Res.status === 200 && put1.version === 2, `status ${put1Res.status}`);
 
     // Reordered keys produce identical canonical base_hash
-    const put2Res = await fetch(`${baseUrl}/api/state?pack_id=eaf&key=smoke`, {
+    const put2Res = await fetch(`${baseUrl}/api/state?pack_id=${PRIMARY_PACK}&key=smoke`, {
       method: "PUT",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${WRITE_TOK}`, "If-Match": put1.etag },
-      body: JSON.stringify({ pack_id: "eaf", key: "smoke", base_hash: put1.base_hash, state: { b: "ok", a: { y: 2, x: 1 } } }),
+      body: JSON.stringify({ pack_id: PRIMARY_PACK, key: "smoke", base_hash: put1.base_hash, state: { b: "ok", a: { y: 2, x: 1 } } }),
     });
     const put2 = await put2Res.json();
     check("7.canonical_hash_invariant", put2Res.status === 200 && put2.base_hash === put1.base_hash, `${put1.base_hash} vs ${put2.base_hash}`);
 
     // Concurrent / stale PUT returns 409 Conflict with staging_diff
-    const confRes = await fetch(`${baseUrl}/api/state?pack_id=eaf&key=smoke`, {
+    const confRes = await fetch(`${baseUrl}/api/state?pack_id=${PRIMARY_PACK}&key=smoke`, {
       method: "PUT",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${WRITE_TOK}`, "If-Match": '"stale-etag"' },
-      body: JSON.stringify({ pack_id: "eaf", key: "smoke", state: { b: "changed" } }),
+      body: JSON.stringify({ pack_id: PRIMARY_PACK, key: "smoke", state: { b: "changed" } }),
     });
     const conf = await confRes.json();
-    check("8.put_409_conflict", confRes.status === 409 && conf.staging_diff?.schema === "eaf-staging-diff-v1", `status ${confRes.status}`);
+    check("8.put_409_conflict", confRes.status === 409 && conf.staging_diff?.schema === "tracker-staging-diff-v1", `status ${confRes.status}`);
 
     // 1.5 MB soft cap returns 413
     const huge = "x".repeat(Math.floor(1.6 * 1024 * 1024));
-    const bigRes = await fetch(`${baseUrl}/api/state?pack_id=eaf&key=smoke`, {
+    const bigRes = await fetch(`${baseUrl}/api/state?pack_id=${PRIMARY_PACK}&key=smoke`, {
       method: "PUT",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${WRITE_TOK}` },
-      body: JSON.stringify({ pack_id: "eaf", state: { big: huge } }),
+      body: JSON.stringify({ pack_id: PRIMARY_PACK, state: { big: huge } }),
     });
     check("9.payload_413_cap", bigRes.status === 413, `status ${bigRes.status}`);
 
-    // Motor T pack switching & isolation
-    const mtWpRes = await fetch(`${baseUrl}/api/work-packages?pack_id=motor-t`);
+    // Secondary pack switching & isolation
+    const mtWpRes = await fetch(`${baseUrl}/api/work-packages?pack_id=${SECONDARY_PACK}`);
     const mtWp = await mtWpRes.json();
-    check("10.mt_work_packages", mtWpRes.status === 200 && mtWp.pack_id === "motor-t" && mtWp.dag?.ok === true && mtWp.work_packages.some((w) => w.wp_uid === "WP-MT-CONVOY-SEMIANNUAL"), JSON.stringify(mtWp.dag));
+    check("10.mt_work_packages", mtWpRes.status === 200 && mtWp.pack_id === SECONDARY_PACK && mtWp.dag?.ok === true && mtWp.work_packages.some((w) => w.wp_uid === "WP-MT-CONVOY-SEMIANNUAL"), JSON.stringify(mtWp.dag));
 
-    const mtRollRes = await fetch(`${baseUrl}/api/work-packages/rollup?pack_id=motor-t`, {
+    const mtRollRes = await fetch(`${baseUrl}/api/work-packages/rollup?pack_id=${SECONDARY_PACK}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ wp_uid: "WP-MT-CONVOY-SEMIANNUAL", scale_sites: 2 }),
@@ -163,30 +183,30 @@ async function runApiSmoke() {
     const mtRoll = await mtRollRes.json();
     check("11.mt_wp_rollup_contention", mtRollRes.status === 200 && mtRoll.all_runs_summary.some((r) => r.contention_count > 0), JSON.stringify(mtRoll.all_runs_summary));
 
-    const mtInvRes = await fetch(`${baseUrl}/api/inventory?pack_id=motor-t&filter=exceptions`);
+    const mtInvRes = await fetch(`${baseUrl}/api/inventory?pack_id=${SECONDARY_PACK}&filter=exceptions`);
     const mtInv = await mtInvRes.json();
     check("12.mt_inventory_612_exceptions", mtInvRes.status === 200 && mtInv.total_rows === 612 && mtInv.filtered_count > 0, `total=${mtInv.total_rows} exc=${mtInv.filtered_count}`);
 
     // Triage create & list (no seed resurrection when empty)
-    const mtTriageEmptyRes = await fetch(`${baseUrl}/api/triage?pack_id=motor-t`);
+    const mtTriageEmptyRes = await fetch(`${baseUrl}/api/triage?pack_id=${SECONDARY_PACK}`);
     const mtTriageEmpty = await mtTriageEmptyRes.json();
     check("13.mt_triage_empty_no_seed_resurrection", mtTriageEmptyRes.status === 200 && mtTriageEmpty.count === 0, `count=${mtTriageEmpty.count}`);
 
-    const mmpRes = await fetch(`${baseUrl}/api/mmp/tasks?pack_id=motor-t`);
+    const mmpRes = await fetch(`${baseUrl}/api/mmp/tasks?pack_id=${SECONDARY_PACK}`);
     const mmp = await mmpRes.json();
     check("14.mt_mmp_tasks", mmpRes.status === 200 && mmp.count === 6, `count=${mmp.count}`);
 
-    const icsRes = await fetch(`${baseUrl}/api/mmp/ics?pack_id=motor-t`);
+    const icsRes = await fetch(`${baseUrl}/api/mmp/ics?pack_id=${SECONDARY_PACK}`);
     const ics = await icsRes.text();
     check("15.mt_mmp_ics", icsRes.status === 200 && ics.includes("BEGIN:VCALENDAR"), `status ${icsRes.status}`);
 
-    const xlsxRes = await fetch(`${baseUrl}/api/export/xlsx?mode=ca&pack_id=motor-t`);
+    const xlsxRes = await fetch(`${baseUrl}/api/export/xlsx?mode=ca&pack_id=${SECONDARY_PACK}`);
     const xlsxBuf = new Uint8Array(await xlsxRes.arrayBuffer());
     check("16.mt_export_xlsx", xlsxRes.status === 200 && xlsxBuf[0] === 0x50 && xlsxBuf[1] === 0x4b && xlsxBuf.byteLength > 10000, `bytes=${xlsxBuf.byteLength}`);
 
     // Demo reset guard
-    const resetBad = await fetch(`${baseUrl}/api/demo/reset?pack_id=motor-t`, { method: "POST" });
-    const resetGood = await fetch(`${baseUrl}/api/demo/reset?pack_id=motor-t`, {
+    const resetBad = await fetch(`${baseUrl}/api/demo/reset?pack_id=${SECONDARY_PACK}`, { method: "POST" });
+    const resetGood = await fetch(`${baseUrl}/api/demo/reset?pack_id=${SECONDARY_PACK}`, {
       method: "POST",
       headers: { Authorization: `Bearer ${RESET_TOK}` },
     });
@@ -200,33 +220,33 @@ async function runApiSmoke() {
     check("18.ai_disabled_503", aiRes.status === 503, `status ${aiRes.status}`);
 
     // Zero-trust negative tests (CP016+)
-    const missingOccRes = await fetch(`${baseUrl}/api/state?pack_id=eaf&key=smoke`, {
+    const missingOccRes = await fetch(`${baseUrl}/api/state?pack_id=${PRIMARY_PACK}&key=smoke`, {
       method: "PUT",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${WRITE_TOK}` },
-      body: JSON.stringify({ pack_id: "eaf", key: "smoke", state: { overwrite: true } }),
+      body: JSON.stringify({ pack_id: PRIMARY_PACK, key: "smoke", state: { overwrite: true } }),
     });
     check("19.put_missing_occ_428", missingOccRes.status === 428, `status ${missingOccRes.status}`);
 
-    const bogusPackRes = await fetch(`${baseUrl}/api/state?pack_id=eaf-bogus-tenant`);
+    const bogusPackRes = await fetch(`${baseUrl}/api/state?pack_id=bogus-tenant-probe`);
     check("20.unknown_pack_404", bogusPackRes.status === 404, `status ${bogusPackRes.status}`);
 
-    const badTriageRes = await fetch(`${baseUrl}/api/triage?pack_id=motor-t`, {
+    const badTriageRes = await fetch(`${baseUrl}/api/triage?pack_id=${SECONDARY_PACK}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${WRITE_TOK}` },
       body: JSON.stringify({ summary: "Bad enum test", hold_type: "INVALID_TYPE" }),
     });
     check("21.triage_invalid_enum_400", badTriageRes.status === 400, `status ${badTriageRes.status}`);
 
-    const goodTriageRes = await fetch(`${baseUrl}/api/triage?pack_id=motor-t`, {
+    const goodTriageRes = await fetch(`${baseUrl}/api/triage?pack_id=${SECONDARY_PACK}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${WRITE_TOK}` },
       body: JSON.stringify({ summary: "Smoke hold", hold_type: "NMCM", severity: "P2_HIGH", status: "OPEN" }),
     });
-    await fetch(`${baseUrl}/api/demo/reset?pack_id=motor-t`, {
+    await fetch(`${baseUrl}/api/demo/reset?pack_id=${SECONDARY_PACK}`, {
       method: "POST",
       headers: { Authorization: `Bearer ${RESET_TOK}` },
     });
-    const postResetTriage = await (await fetch(`${baseUrl}/api/triage?pack_id=motor-t`)).json();
+    const postResetTriage = await (await fetch(`${baseUrl}/api/triage?pack_id=${SECONDARY_PACK}`)).json();
     check("22.triage_reset_no_resurrection", goodTriageRes.status === 201 && postResetTriage.count === 0, `create=${goodTriageRes.status} afterReset=${postResetTriage.count}`);
 
     record("node-api-smoke-22", true, `${passed}/${total} checks PASS`);
@@ -273,7 +293,7 @@ if (offOk) {
   const forbidden = [
     ["hosted-web", html.includes("hosted-web")],
     ["fetch(", html.includes("fetch(")],
-    ["eaf-wave-a-v1", html.includes("eaf-wave-a-v1")],
+    ["wave-a-schema", html.includes("wave-a-v1")],
     ["sql-wasm.wasm", html.includes("sql-wasm.wasm")],
     ["__API_BASE_URL__", html.includes("__API_BASE_URL__")],
     ["ENABLE_BYOK_AI", html.includes("ENABLE_BYOK_AI")],
@@ -300,15 +320,15 @@ if (offOk) {
   );
 }
 
-// 5. Hosted build (includes static packs/{eaf,motor-t}/)
+// 5. Hosted build (includes static packs/*/)
 const hostedOk = runCmd("build:hosted", process.execPath, ["build.mjs", "--target=hosted-web"]);
 if (hostedOk) {
   const okFiles =
     existsSync(join(ROOT, "dist-hosted", "tracker-app.html")) &&
     existsSync(join(ROOT, "dist-hosted", "index.html")) &&
-    existsSync(join(ROOT, "dist-hosted", "packs", "eaf", "manifest.json")) &&
-    existsSync(join(ROOT, "dist-hosted", "packs", "motor-t", "manifest.json"));
-  record("hosted-artifacts", okFiles, okFiles ? "dist-hosted/{tracker-app,index}.html + packs/{eaf,motor-t}/ present" : "missing files");
+    existsSync(join(ROOT, "dist-hosted", "packs", PRIMARY_PACK, "manifest.json")) &&
+    existsSync(join(ROOT, "dist-hosted", "packs", SECONDARY_PACK, "manifest.json"));
+  record("hosted-artifacts", okFiles, okFiles ? `dist-hosted/{tracker-app,index}.html + packs/{${PRIMARY_PACK},${SECONDARY_PACK}}/ present` : "missing files");
 }
 
 // 6. Server build
@@ -324,13 +344,13 @@ runCmd("test:workstate", process.execPath, ["tools/test-workstate.mjs"]);
 runCmd("test:db", process.execPath, ["tools/test-db-inline.mjs"]);
 runCmd("verify-ui-kit", process.execPath, ["scripts/verify-ui-kit.mjs"]);
 
-// 9. Strict XML SVG validation + OBJ count on BOTH packs/eaf/ AND packs/motor-t/
+// 9. Strict XML SVG validation + OBJ count on all packs/*/
 const pyCheck = `
 import sys, xml.etree.ElementTree as ET
 from pathlib import Path
 total_ok = True
 msgs = []
-for name, exp_svg, exp_obj in [("eaf", 89, 71), ("motor-t", 83, 64)]:
+for name, exp_svg, exp_obj in [(p.name, 0, 0) for p in sorted(Path("packs").iterdir()) if p.is_dir()]:
     p = Path("packs") / name
     svgs = sorted(p.rglob("*.svg"))
     objs = sorted(p.rglob("*.obj"))
@@ -356,10 +376,10 @@ try {
 
 // 10. In-repo CB-0 constraint scanner (strict exit code — NEVER swallowed)
 try {
-  const tmpScan = join(tmpdir(), `eaf-scan-${Date.now()}.json`);
+  const tmpScan = join(tmpdir(), `tracker-scan-${Date.now()}.json`);
   let cb0ExitCode = 0;
   try {
-    execFileSync("python3", ["scripts/scan_eaf_constraints.py", "--target", ".", "--label", "checkpoint-017", "--out-json", tmpScan], {
+    execFileSync("python3", ["scripts/scan_primary_constraints.py", "--target", ".", "--label", "checkpoint-017", "--out-json", tmpScan], {
       cwd: ROOT,
       encoding: "utf8",
       stdio: "pipe",

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Printer } from "lucide-react";
 import { usePrintStudio, type ViewKey } from "../../../core/ports";
+import { Button, Select, SectionHeader } from "../../../ui";
 
 interface Props {
   onNavigate: (view: ViewKey, param?: string | null) => void;
@@ -46,65 +47,61 @@ export function PrintStudioView({ onNavigate }: Props) {
   return (
     <div className="wa-stack wa-print-surface">
       <div className="wa-header-bar wa-no-print">
-        <button type="button" className="gc2-btn wa-touch" onClick={() => onNavigate("place")}>
+        <Button className="gc2-btn wa-touch" onClick={() => onNavigate("place")}>
           <ArrowLeft size={16} aria-hidden="true" />
           <span>Place</span>
-        </button>
+        </Button>
         <div>
           <h1 className="wa-title">Print Studio - QR &amp; Shadow Board</h1>
           <div className="wa-sub">
             Offline SVG QR
           </div>
         </div>
-        <button type="button" className="gc2-btn wa-touch wa-btn-active" onClick={() => window.print()}>
+        <Button className="gc2-btn wa-touch wa-btn-active" onClick={() => window.print()}>
           <Printer size={16} aria-hidden="true" />
           <span>Print Sheet</span>
-        </button>
+        </Button>
       </div>
 
       <section className="gc2-card wa-no-print wa-toolbar">
         <div className="wa-chip-row" role="tablist" aria-label="Print layout">
-          <button
-            type="button"
+          <Button
             role="tab"
             aria-selected={layout === "shadow"}
             className={`gc2-btn wa-touch ${layout === "shadow" ? "wa-btn-active" : ""}`}
             onClick={() => setLayout("shadow")}
           >
             Shadow Board Checklist
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
             role="tab"
             aria-selected={layout === "qr-grid"}
             className={`gc2-btn wa-touch ${layout === "qr-grid" ? "wa-btn-active" : ""}`}
             onClick={() => setLayout("qr-grid")}
           >
             Crate / Bin QR Label Grid
-          </button>
+          </Button>
         </div>
         {layout === "shadow" ? (
           <label className="wa-loc-picker">
             <span className="wa-sub-label">Container / Bay</span>
-            <select
+            <Select
               className="gc2-input"
               aria-label="Select container for shadow board"
               value={selectedLoc}
-              onChange={(e) => setSelectedLoc(e.target.value)}
-            >
-              {studio.locations.map((loc) => (
-                <option key={loc.id} value={loc.id}>
-                  {loc.id} - {loc.name} ({loc.itemCount} items)
-                </option>
-              ))}
-            </select>
+              onChange={(val) => setSelectedLoc(val)}
+              options={studio.locations.map((loc) => ({
+                value: loc.id,
+                label: `${loc.id} - ${loc.name} (${loc.itemCount} items)`,
+              }))}
+            />
           </label>
         ) : null}
       </section>
 
       {layout === "shadow" ? (
         <section className="gc2-card wa-print-card" aria-label="Shadow board checklist">
-          <header className="wa-audit-head">
+          <SectionHeader className="wa-audit-head">
             <div>
               <h2 className="wa-audit-h2">
                 Shadow Board Checklist - {activeLocMeta?.name ?? selectedLoc} ({selectedLoc})
@@ -114,7 +111,7 @@ export function PrintStudioView({ onNavigate }: Props) {
               </p>
             </div>
             <span className="gc2-chip gc2-mono">{studio.populationPrefix}:{selectedLoc}</span>
-          </header>
+          </SectionHeader>
           <table className="wa-table wa-shadow-table">
             <thead>
               <tr>

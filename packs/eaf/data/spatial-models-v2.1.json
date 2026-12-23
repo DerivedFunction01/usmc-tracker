@@ -90,18 +90,18 @@
     "dimensional_claim": false,
     "basis": "proxy",
     "buildings": {
-      "eaf_north_bay": {
+      "primary_bay": {
         "label": "EAF North Bay",
         "dimensions_m": "20.4 x 21.4 m",
         "dimensions_ft": "67 x 70 ft",
-        "is_eaf": true,
+        "in_primary_scope": true,
         "calibration": "Aerial ISO consensus 0.1232 +/- 0.0067 m/px (n=7)"
       },
-      "motor_t_main": {
+      "secondary_building": {
         "label": "Motor T / Others (NON-EAF)",
         "dimensions_m": "53.0 x 22.5 m",
         "dimensions_ft": "174 x 74 ft",
-        "is_eaf": false,
+        "in_primary_scope": false,
         "user_confirmation": "The big one is motor and others"
       }
     },
@@ -293,8 +293,8 @@
       "obj_count": 10,
       "ortho_svg_count": 30,
       "total_proxied_rows": 127,
-      "eaf_rows": 113,
-      "mt_rows": 14,
+      "primary_rows": 113,
+      "secondary_rows": 14,
       "assets": [
         {
           "entity_id": "MAJ-08-MTVR-MK23",

@@ -3,7 +3,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { isDamagedCondition, type AnalyticsItemRow } from "../../core/ports";
 import { humanLabel } from "../../core/domain/humanLabels";
-import { PaginationBar, usePagination } from "../../ui";
+import { Button, PaginationBar, usePagination, DataTable } from "../../ui";
 
 interface Props {
   totalFilteredItems: number;
@@ -37,16 +37,16 @@ export function DrillThroughTable({
         <h2 className="bi-card-title">
           Drill-Through Queue ({totalFilteredItems.toLocaleString()} items, {totalFilteredShortfalls} shortfalls)
         </h2>
-        <button type="button" className="linklike" onClick={onOpenFilteredRegister}>
+        <Button variant="ghost" size="compact" className="linklike" onClick={onOpenFilteredRegister}>
           Open filtered Register <ArrowUpRight size={13} className="gc4-icon-va" />
-        </button>
+        </Button>
       </div>
 
       {/* Desktop / Tablet horizontal-scroll table with explicit scroll cue */}
       <div className="bi-desktop-table">
         <div className="bi-scroll-cue" aria-hidden="true">Swipe horizontally for all columns →</div>
         <div className="bi-table-wrap">
-          <table>
+          <DataTable scroll={false}>
             <thead>
               <tr>
                 <th>Item ID</th>
@@ -95,21 +95,23 @@ export function DrillThroughTable({
                   </td>
                   <td>
                     <span className="row gc4-row-tight">
-                      <button
-                        type="button"
+                      <Button
+                        variant="ghost"
+                        size="compact"
                         className="linklike"
                         onClick={() => onInspectItem(it.id)}
                       >
                         Register
-                      </button>
+                      </Button>
                       {it.plateId && (
-                        <button
-                          type="button"
+                        <Button
+                          variant="ghost"
+                          size="compact"
                           className="linklike"
                           onClick={() => onInspectPlate(it.plateId!)}
                         >
                           {it.plateId}
-                        </button>
+                        </Button>
                       )}
                     </span>
                   </td>
@@ -123,7 +125,7 @@ export function DrillThroughTable({
                 </tr>
               )}
             </tbody>
-          </table>
+          </DataTable>
         </div>
       </div>
 
@@ -151,21 +153,23 @@ export function DrillThroughTable({
               <span>{it.rootBayName}</span>
             </div>
             <div className="bi-mobile-card-actions">
-              <button
-                type="button"
+              <Button
+                variant="ghost"
+                size="compact"
                 className="linklike"
                 onClick={() => onInspectItem(it.id)}
               >
                 Inspect in Register →
-              </button>
+              </Button>
               {it.plateId && (
-                <button
-                  type="button"
+                <Button
+                  variant="ghost"
+                  size="compact"
                   className="linklike"
                   onClick={() => onInspectPlate(it.plateId!)}
                 >
                   {it.plateId}
-                </button>
+                </Button>
               )}
             </div>
           </article>

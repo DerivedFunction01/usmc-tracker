@@ -1,6 +1,7 @@
 /** Pure offline SVG charts for G-T25 v1.1 Power BI Readiness Analytics Dashboard.
  * Zero external charting libraries, zero CDN calls, crisp vector scaling. */
 import React from "react";
+import { Button } from "../../ui";
 
 export function Sparkline({
   values,
@@ -233,11 +234,11 @@ export function ParetoChart({
   const maxVal = yMax;
 
   const W = 560;
-  const H = 248;
-  const padL = 40;
-  const padR = 40;
+  const H = 268;
+  const padL = 74;
+  const padR = 44;
   const padT = 28;
-  const padB = 66;
+  const padB = 82;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
   const slotW = plotW / top.length;
@@ -335,6 +336,13 @@ export function ParetoChart({
             className="gc4-pointer"
           >
             <rect
+              x={bx + barW / 2 - Math.max(barW, 56) / 2}
+              y={padT}
+              width={Math.max(barW, 56)}
+              height={plotH}
+              fill="transparent"
+            />
+            <rect
               x={bx}
               y={by}
               width={barW}
@@ -345,16 +353,34 @@ export function ParetoChart({
               stroke={selected ? "var(--bi-ink)" : "none"}
               strokeWidth={selected ? 1.8 : 0}
             />
-            <text
-              x={bx + barW / 2}
-              y={by - 5}
-              textAnchor="middle"
-              fontSize="11"
-              fontWeight="700"
-              fill="var(--bi-ink)"
-            >
-              {d.count}
-            </text>
+            {(() => {
+              let labelY =
+                top.length === 1
+                  ? Math.min(padT + plotH - 8, by + 18)
+                  : cumPoints[i] && Math.abs((by - 9) - cumPoints[i].cy) < 15
+                    ? (cumPoints[i].cy <= by - 9 ? Math.min(padT + plotH - 6, by + 13) : Math.max(padT + 10, cumPoints[i].cy - 12))
+                    : by - 6;
+              if (Math.abs(labelY - y80) < 11) {
+                labelY = Math.max(padT + 10, y80 - 6);
+              }
+              const insideBar = labelY > by + 2 && labelY < padT + plotH - 2 && bh >= 20;
+              return (
+                <text
+                  x={bx + barW / 2}
+                  y={labelY}
+                  textAnchor="middle"
+                  fontSize="11"
+                  fontWeight="700"
+                  fill={insideBar ? "var(--bi-surface)" : "var(--bi-ink)"}
+                  stroke={insideBar ? "none" : "var(--bi-surface)"}
+                  strokeWidth={insideBar ? 0 : 3}
+                  strokeLinejoin="round"
+                  paintOrder="stroke"
+                >
+                  {d.count}
+                </text>
+              );
+            })()}
             <text
               x={lx}
               y={ly}
@@ -578,9 +604,10 @@ export function DistributionBars({
         const pct = Math.max(2, (d.count / maxVal) * 100);
         const active = activeKey === d.key;
         return (
-          <button
+          <Button
             key={d.key}
-            type="button"
+            variant="ghost"
+            size="compact"
             className={active ? "bi-dist-btn active" : "bi-dist-btn"}
             onClick={() => onSelect(d.key)}
             title={`${d.label}: ${d.count} - click to cross-filter`}
@@ -593,7 +620,7 @@ export function DistributionBars({
               />
             </span>
             <span className="bi-dist-count">{d.count}</span>
-          </button>
+          </Button>
         );
       })}
     </div>

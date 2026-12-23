@@ -39,22 +39,7 @@
 }
 .place-tree-chevron:hover { background: var(--bi-surface); color: var(--bi-ink); }
 .place-tree-spacer { width: 22px; flex-shrink: 0; }
-.place-tree-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex: 1;
-  min-width: 0;
-  padding: 0;
-  border: none;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-size: 0.84rem;
-  font-weight: 500;
-  text-align: left;
-  cursor: pointer;
-}
+/* .place-tree-label moved to @layer components (gc4-04-charts-badges.css) per S2-W4-P1-01 */
 .place-tree-icon { flex-shrink: 0; color: var(--bi-ink-muted); }
 .place-tree-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .place-item-list { display: flex; flex-direction: column; gap: 4px; }
@@ -315,6 +300,9 @@ table.kv { margin-bottom: 12px; }
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+    padding-right: 28px;
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
   }
   .gc4-subtab-bar::-webkit-scrollbar, [role="tablist"]::-webkit-scrollbar { display: none; }
   .bi-bookmark-row {
@@ -329,7 +317,7 @@ table.kv { margin-bottom: 12px; }
   }
   .bi-bookmark-row::-webkit-scrollbar { display: none; }
   .bi-bookmark-btn { flex: 0 0 auto; white-space: nowrap; }
-  .bi-slicer-toggle { display: inline-flex; }
+  .bi-slicer-toggle { display: inline-flex; min-height: var(--row-h-touch, 44px); padding: 8px 6px; }
   .bi-slicer-grid.is-mobile-collapsed { display: none; }
   .reg-search { max-width: 100%; }
   .reg-select { flex: 1 1 120px; max-width: 100%; }
@@ -398,4 +386,732 @@ table.kv { margin-bottom: 12px; }
   background: var(--bi-surface);
   border-bottom: 1px solid var(--bi-border);
   padding: 0 12px 8px;
+}
+
+/* === Folded from gc4-18-cp020-polish.css (Wave 3 patch deletion) === */
+/* === checkpoint-020 r2-candidate: DA-CP20R1-01, DA-CP20R1-02, DA-CP20R1-03 === */
+
+/* Non-overlapping ViewCube dock rail beside 3D stage across all viewports */
+.amv-stage-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+.amv-stage-layout > .amv-stage {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.amv-vc-rail {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.amv-vc-rail .vc-wrap,
+.vc-wrap {
+  position: static;
+  top: auto;
+  right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transform: none;
+  padding: 6px;
+  width: 112px;
+  box-sizing: border-box;
+  background: var(--bi-surface);
+  border: 1px solid var(--bi-border-strong);
+  border-radius: var(--radius-xs);
+}
+.vc-wrap .vc-svg {
+  width: 96px;
+  height: 74px;
+  display: block;
+}
+.vc-wrap .vc-label {
+  font-size: 11px;
+  font-weight: 700;
+}
+.vc-wrap .vc-lock-btn {
+  width: 100%;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 6px;
+  box-sizing: border-box;
+}
+.vc-action-row {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  width: 100%;
+}
+.vc-action-btn {
+  flex: 1 1 0;
+  min-height: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 4px;
+  font: 700 10.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--bi-ink);
+  background: var(--bi-surface-alt);
+  border: 1px solid var(--bi-border-strong);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.vc-action-btn.active {
+  color: var(--bi-surface);
+  background: var(--bi-accent);
+  border-color: var(--bi-accent);
+}
+
+/* DA-CP20R1-01: Prevent verbose pack status pill from overlapping header title on tablet/compact widths */
+@media (max-width: 1024px) {
+  .bi-header-top .cad-pop-flat {
+    display: none;
+  }
+  .bi-header-top {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px 8px;
+    max-width: 100%;
+  }
+  .bi-header-top .bi-brand {
+    display: flex;
+    align-items: center;
+    flex: 1 1 220px;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .bi-header-top .bi-title {
+    flex: 0 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bi-header-top .bi-controls {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+}
+
+/* Mobile portrait: stack compact horizontal ViewCube dock cleanly below canvas (zero overlap, >=44px targets) */
+@media (max-width: 640px) {
+  .amv-stage-layout {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .amv-vc-rail {
+    width: 100%;
+  }
+  .amv-vc-rail .vc-wrap,
+  .vc-wrap {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    width: 100%;
+    padding: 4px 6px;
+    gap: 6px;
+  }
+  .vc-wrap .vc-lock-btn {
+    width: auto;
+    min-width: 68px;
+    flex: 0 0 auto;
+  }
+  .vc-wrap .vc-svg {
+    width: 82px;
+    height: 62px;
+    flex: 0 0 auto;
+  }
+  .vc-wrap .vc-label {
+    font-size: 12.2px;
+  }
+  .vc-action-row {
+    width: auto;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+  }
+  /* DA-CP19R6-03: Tighten mobile header vertical chrome under 120px ceiling while preserving >=44px touch targets */
+  header.bi-header {
+    padding-top: 2px;
+    padding-bottom: 2px;
+    gap: 0;
+    row-gap: 0;
+  }
+  .bi-header-top {
+    flex-wrap: wrap;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    gap: 2px;
+    row-gap: 2px;
+  }
+  .bi-header .gc4-row-2,
+  .bi-header .bi-controls {
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+    gap: 2px;
+  }
+}
+
+/* Tablet 768x1024: Bay card responsive full-width so 20 ft ISO fits without horizontal scroll */
+@media (min-width: 700px) {
+  .sm-bay-card-full {
+    grid-column: 1 / -1;
+  }
+  .sm-bay-svg {
+    width: 100%;
+    max-width: 960px;
+    min-width: 0;
+    height: auto;
+    margin: 0 auto;
+    display: block;
+  }
+  .sm-svg-scroll-cue {
+    display: none;
+  }
+  .sm-bay-svg text {
+    font-size: 11px;
+  }
+}
+
+/* Landscape <= 500px height: Keep ViewCube rail beside 246px canvas with zero overlap */
+@media (max-height: 500px) {
+  .amv-stage-layout {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .amv-vc-rail .vc-wrap,
+  .vc-wrap {
+    width: 112px;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 4px;
+    gap: 4px;
+  }
+  .vc-wrap .vc-svg {
+    width: 92px;
+    height: 70px;
+  }
+  .vc-wrap .vc-label {
+    font-size: 11px;
+  }
+}
+
+/* === checkpoint-021 r1-candidate: DA-CP20R2-01, DA-CP20F-01..04 === */
+
+/* DA-CP20R2-01: Compact Offline cue inside Packs on <=1024px zero-pack views */
+.gc4-packs-offline-cue {
+  display: none;
+  align-items: center;
+  gap: 3px;
+  margin-left: 4px;
+  padding: 1px 5px;
+  font: 700 10px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--bi-ink-muted);
+  background: var(--bi-surface-alt);
+  border: 1px solid var(--bi-border-strong);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.gc4-packs-offline-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bi-warn);
+  display: inline-block;
+  flex-shrink: 0;
+}
+@media (max-width: 1024px) {
+  .gc4-packs-offline-cue {
+    display: inline-flex;
+  }
+}
+
+/* DA-CP20F-02: Tablet 768x1024 TOPOLOGY metadata cell unclipped */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .cad-inspector {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+  .cad-inspector > div:nth-child(1) { order: 1; }
+  .cad-inspector > div:nth-child(2) { order: 2; }
+  .cad-inspector > div:nth-child(4) { order: 3; border-right: none; }
+  .cad-inspector > div:nth-child(3) { order: 4; grid-column: span 2; }
+  .cad-inspector > div:nth-child(5) { order: 5; border-right: none; }
+  .cad-inspector > div:nth-child(1),
+  .cad-inspector > div:nth-child(2),
+  .cad-inspector > div:nth-child(4) { border-bottom: 1px solid var(--bi-border-strong); }
+  .cad-inspector dd {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+}
+
+/* DA-CP20F-01 & DA-CP20F-03: Mobile portrait 390x844 */
+@media (max-width: 640px) {
+  /* Restore compact DAY/DUSK/NVG polarity toggle inside mobile header row 1 */
+  .bi-header-top .bi-brand {
+    display: flex;
+    align-items: center;
+    flex: 1 1 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .bi-header-top .bi-title {
+    flex: 0 1 auto;
+    min-width: 0;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bi-header-top .bi-controls {
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    min-width: 0;
+  }
+  .gc4-header-polarity {
+    display: inline-flex;
+    flex: 0 0 auto;
+    order: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .gc4-header-polarity .bi-polarity-btn {
+    min-width: 44px;
+    min-height: 44px;
+    height: 44px;
+    padding: 0 4px;
+    font-size: 10px;
+    line-height: 1;
+  }
+  .bi-header .gc4-util-btn,
+  .bi-header .gc4-mobile-nav-toggle {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+  .bi-header .gc4-util-btn,
+  .bi-header .gc4-mobile-nav-toggle {
+    min-height: 44px;
+    height: 44px;
+    padding: 0 5px;
+    font-size: 10.5px;
+    gap: 3px;
+    white-space: nowrap;
+  }
+  .gc4-packs-offline-cue {
+    display: inline-flex;
+    margin-left: 2px;
+    padding: 1px 3px;
+    font-size: 10px;
+  }
+  /* Tighten mobile 3D stage height so stacked ViewCube rail sits above 844px fold */
+  .amv-stage {
+    min-height: 196px;
+    height: 196px;
+  }
+  .amv-canvas {
+    height: 196px;
+    min-height: 196px;
+    max-height: 204px;
+  }
+  .amv-toolbar-compact {
+    padding: 3px 6px;
+    gap: 4px;
+  }
+  .amv-head {
+    padding: 4px 6px;
+    gap: 2px;
+  }
+}
+
+/* Landscape <= 500px height: keep compact Offline cue neat & >=44px controls untouched */
+@media (max-height: 500px) {
+  .gc4-packs-offline-cue {
+    display: inline-flex;
+    padding: 1px 4px;
+    font-size: 10px;
+  }
+  .amv-stage {
+    height: 244px;
+    min-height: 244px;
+  }
+  .amv-canvas {
+    height: 244px;
+    min-height: 244px;
+    max-height: 256px;
+  }
+}
+
+/* === checkpoint-023 r3-candidate: header version badge, inset #/media badges, landscape #/media fold & height === */
+.gc4-header-ver {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--bi-ink-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 2px 6px;
+  border: 1px solid var(--bi-border);
+  border-radius: 4px;
+  margin-left: 6px;
+}
+/* Inset corner badges inside region boxes so adjacent multi-pack regions never collide */
+.ui-mv-region-idx.is-corner-tl { top: 2px; left: 2px; right: auto; bottom: auto; }
+.ui-mv-region-idx.is-corner-tr { top: 2px; right: 2px; left: auto; bottom: auto; }
+.ui-mv-region-idx.is-corner-br { bottom: 2px; right: 2px; top: auto; left: auto; }
+.ui-mv-region-idx.is-corner-bl { bottom: 2px; left: 2px; top: auto; right: auto; }
+
+@media (max-width: 1024px) {
+  .gc4-header-ver {
+    font-size: 10px;
+    padding: 1px 4px;
+    margin-left: 4px;
+  }
+}
+@media (max-width: 640px) {
+  .ui-mv-region-idx {
+    min-width: 14px;
+    height: 14px;
+    line-height: 14px;
+    font-size: 11px;
+    padding: 0 2px;
+  }
+}
+@media (max-height: 500px) {
+  .gc4-header-ver {
+    font-size: 10px;
+    padding: 1px 4px;
+    margin-left: 4px;
+  }
+  .bi-card:has(.ui-mv-wireframe-surface) {
+    padding: 2px 6px;
+    gap: 2px;
+  }
+  .mm-compact-head {
+    padding: 0;
+    margin: 0;
+  }
+  .mm-compact-head .bi-card-title {
+    font-size: 12px;
+    line-height: 1.15;
+  }
+  .mm-filters-details {
+    margin: 0;
+  }
+  .mm-filters-summary {
+    min-height: 44px;
+    padding: 0 6px;
+    font-size: 11px;
+  }
+  .ui-split {
+    gap: 2px;
+    margin-top: 0;
+  }
+  .mm-detail {
+    gap: 2px;
+    padding: 0;
+  }
+  .ui-mv-root {
+    gap: 2px;
+  }
+  .ui-mv-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    padding: 2px 6px;
+    min-height: 44px;
+    overflow: visible;
+  }
+  .ui-mv-controls {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 44px;
+    gap: 4px;
+    padding: 0;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    overflow: visible;
+  }
+  .ui-mv-nav-row {
+    min-height: 44px;
+    gap: 4px;
+    padding: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .ui-mv-body {
+    padding: 2px;
+    gap: 2px;
+  }
+  .ui-mv-stage {
+    padding: 2px 6px;
+  }
+  .ui-mv-wireframe {
+    gap: 2px;
+    max-width: 720px;
+  }
+  .ui-mv-wireframe-note {
+    padding: 2px 6px;
+    font-size: 11px;
+    line-height: 1.15;
+  }
+  .ui-mv-wireframe-note strong,
+  .ui-mv-wireframe-note span {
+    font-size: 11px;
+    line-height: 1.15;
+  }
+  .ui-mv-region-idx {
+    min-width: 12px;
+    height: 12px;
+    line-height: 12px;
+    font-size: 11px;
+    padding: 0 1px;
+  }
+  .ui-mv-region-idx.is-corner-tl { top: 0; left: 0; }
+  .ui-mv-region-idx.is-corner-tr { top: 0; right: 0; }
+  .ui-mv-region-idx.is-corner-br { bottom: 0; right: 0; }
+  .ui-mv-region-idx.is-corner-bl { bottom: 0; left: 0; }
+  .ui-mv-empty-banner {
+    padding: 2px 6px;
+    font-size: 11px;
+    line-height: 1.15;
+    min-height: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ui-mv-meta-badges {
+    flex: 1 1 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 4px 6px;
+    padding: 0;
+    margin-right: 0;
+    border-right: 0;
+    max-height: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .ui-mv-meta-badges > * {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .ui-mv-wireframe-surface {
+    aspect-ratio: auto;
+    min-height: 108px;
+    max-height: 118px;
+    height: 112px;
+  }
+}
+
+/* CP023-R5: Tighten mobile 390x844 #/media outer .ui-mv-stage by >=18px so bottom <= 844px */
+@media (max-width: 640px) {
+  .ui-mv-stage {
+    padding: 2px 4px;
+  }
+  .ui-mv-wireframe {
+    gap: 2px;
+  }
+  .ui-mv-empty-banner {
+    padding: 3px 6px;
+    font-size: 11px;
+    line-height: 1.2;
+    min-height: 0;
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: break-word;
+  }
+  .ui-mv-wireframe-surface {
+    min-height: 156px;
+    max-height: 162px;
+    height: 160px;
+  }
+}
+
+/* OH-01-R4: Guarantee right-edge containment for header controls, register meta, and tables */
+.bi-header,
+.bi-header-top,
+.bi-controls,
+.reg-header,
+.reg-surface {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.bi-controls {
+  flex-shrink: 1;
+  min-width: 0;
+}
+.reg-meta {
+  white-space: normal;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+.reg-table {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Conditional right fade mask: only apply when .ui-mv-meta-badges actually overflows horizontally */
+@media (max-width: 900px) and (max-height: 500px) and (orientation: landscape) {
+  .ui-mv-meta-badges {
+    padding-right: 10px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .ui-mv-nvg-note {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 2px 8px;
+  }
+}
+/* Mobile 44x44 touch target floor for polarity toggles (Wave 2 merge) */
+@media (max-width: 600px) {
+  .gc4-polarity button,
+  [data-testid^="polarity-"] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* S2 P2: Allow EmptyStrip message to wrap cleanly on mobile instead of ellipsis truncating */
+@media (max-width: 640px) {
+  .ui-emptystrip,
+  .ui-emptystrip-msg,
+  .bi-empty-strip,
+  .bi-empty-strip-msg {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: break-word;
+  }
+  .ui-mv-controls select,
+  .ui-select select {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* S2 P1 (DA Critic): Prevent vertical top-edge clipping of DAY/DUSK/NVG, Packs, Media in 844x390 landscape while keeping #/media wireframe <= 390px */
+@media (max-width: 900px) and (max-height: 500px) and (orientation: landscape), (max-height: 500px) {
+  header.bi-header,
+  .bi-header {
+    height: auto;
+    min-height: 36px;
+    padding: 1px 8px;
+    gap: 1px;
+    overflow: visible;
+  }
+  .bi-header-top {
+    height: auto;
+    min-height: 28px;
+    padding: 0;
+    margin: 0;
+    align-items: center;
+  }
+  .gc4-nav-rail {
+    height: auto;
+    min-height: 22px;
+    padding: 0;
+    margin: 0;
+  }
+  header.bi-header button,
+  .bi-header .gc4-util-btn,
+  .bi-header .gc4-mobile-nav-toggle,
+  .bi-header .bi-polarity-btn,
+  .bi-header-top button,
+  .bi-controls button {
+    min-height: var(--row-h-touch, 44px);
+    height: auto;
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: 1.05;
+  }
+  .ui-mv-head,
+  .ui-mv-controls {
+    padding-top: 0;
+    padding-bottom: 0;
+    margin: 0;
+    gap: 2px;
+  }
+  .ui-mv-root,
+  .ui-mv-stage {
+    padding-top: 0;
+    padding-bottom: 0;
+    gap: 1px;
+  }
+  .ui-mv-meta-badges {
+    margin: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .bi-card:has(.ui-mv-wireframe-surface) {
+    padding-top: 4px;
+    padding-bottom: 4px;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+  .bi-main,
+  .bi-content {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  .ui-mv-wireframe-surface {
+    aspect-ratio: auto;
+    box-sizing: border-box;
+    min-height: 64px;
+    max-height: 74px;
+    height: 74px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .bi-main,
+  .bi-content {
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+  .bi-card:has(.ui-mv-wireframe-surface) {
+    padding-top: 2px;
+    padding-bottom: 2px;
+    gap: 2px;
+  }
+  .ui-mv-wireframe {
+    gap: 4px;
+    padding: 0;
+  }
+  .ui-mv-empty-banner {
+    padding: 2px 8px;
+  }
+  .ui-mv-region-legend {
+    padding: 2px 8px;
+    gap: 4px;
+  }
 }

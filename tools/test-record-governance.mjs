@@ -1,0 +1,450 @@
+/* Unit tests for src/core/domain/recordGovernance.ts (CAND-FR-04, CAND-FR-05)
+ * and src/core/domain/workflowContracts.ts (CP-18/IO-14/IO-15, CP-19/IO-18, CP-24, CP-32) */
+import { build } from "esbuild";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const tmpDir = mkdtempSync(join(tmpdir(), "record-gov-test-"));
+const outGov = join(tmpDir, "recordGovernance.mjs");
+const outWf = join(tmpDir, "workflowContracts.mjs");
+
+try {
+  await build({
+    entryPoints: [join(HERE, "..", "src", "core", "domain", "recordGovernance.ts")],
+    bundle: true,
+    format: "esm",
+    platform: "neutral",
+    outfile: outGov,
+    logLevel: "silent",
+  });
+  await build({
+    entryPoints: [join(HERE, "..", "src", "core", "domain", "workflowContracts.ts")],
+    bundle: true,
+    format: "esm",
+    platform: "neutral",
+    outfile: outWf,
+    logLevel: "silent",
+  });
+  writeFileSync(outGov + ".marker", "");
+
+  const gov = await import(pathToFileURL(outGov).href);
+  const wf = await import(pathToFileURL(outWf).href);
+  const {
+    GENESIS_HASH,
+    deepFreeze,
+    createCustodyEvent,
+    applyCustodyOverride,
+    verifyCustodyChain,
+    reopenClosedRecord,
+    appendAmendment,
+    verifyAmendmentChain,
+  } = gov;
+  const {
+    resolveAuthorshipIdentity,
+    buildCustodyEventRecord,
+    buildLifecycleActRecord,
+    buildBrokenToolReport,
+    buildLocationMovementRecord,
+  } = wf;
+
+  let failures = 0;
+  const check = (name, ok, detail = "") => {
+    console.log(`${ok ? "PASS" : "FAIL"} ${name}${detail ? ": " + detail : ""}`);
+    if (!ok) failures += 1;
+  };
+  const throwsWith = (name, fn, substr) => {
+    try {
+      fn();
+      check(name, false, "expected error was not thrown");
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      check(name, msg.includes(substr), msg);
+    }
+  };
+  const isMutationBlocked = (fn) => {
+    try {
+      fn();
+      return false;
+    } catch (err) {
+      return err instanceof TypeError;
+    }
+  };
+
+  // 1. deepFreeze tests
+  const nested = { a: 1, b: { c: [1, 2, { d: "x" }] } };
+  deepFreeze(nested);
+  check(
+    "deepFreeze blocks nested object mutation",
+    isMutationBlocked(() => {
+      nested.b.c[2].d = "mutated";
+    })
+  );
+  check(
+    "deepFreeze blocks nested array push",
+    isMutationBlocked(() => {
+      nested.b.c.push(99);
+    })
+  );
+  const cyclic = { name: "root" };
+  cyclic.self = cyclic;
+  deepFreeze(cyclic);
+  check(
+    "deepFreeze handles cyclic references",
+    Object.isFrozen(cyclic) && Object.isFrozen(cyclic.self)
+  );
+
+  // 2. CAND-FR-04 custody override + audit fields + hash-chain integrity
+  const ev1 = createCustodyEvent({
+    eventId: "ev-1",
+    recordId: "REC-1042",
+    action: "check_out",
+    actor: "Operator B",
+    actorRole: "technician",
+    holder: "Section Lead A",
+    timestamp: "2026-12-20T12:00:00Z",
+    prevHash: GENESIS_HASH,
+  });
+  const checkedOut = {
+    recordId: "REC-1042",
+    status: "checked_out",
+    currentHolder: "Section Lead A",
+    events: [ev1],
+  };
+
+  throwsWith(
+    "override requires reasonNote",
+    () =>
+      applyCustodyOverride(checkedOut, {
+        actor: "Sup C",
+        actorRole: "supervisor",
+        reasonCode: "SHIFT_TURNOVER",
+        reasonNote: "   ",
+      }),
+    "reasonNote"
+  );
+  throwsWith(
+    "override requires actor",
+    () =>
+      applyCustodyOverride(checkedOut, {
+        actor: "",
+        actorRole: "supervisor",
+        reasonCode: "SHIFT_TURNOVER",
+        reasonNote: "Handover verified",
+      }),
+    "actor"
+  );
+  throwsWith(
+    "override requires actorRole",
+    () =>
+      applyCustodyOverride(checkedOut, {
+        actor: "Sup C",
+        actorRole: "  ",
+        reasonCode: "SHIFT_TURNOVER",
+        reasonNote: "Handover verified",
+      }),
+    "actorRole"
+  );
+
+  const overridden = applyCustodyOverride(checkedOut, {
+    actor: "Sup C",
+    actorRole: "supervisor",
+    reasonCode: "SHIFT_TURNOVER",
+    reasonNote: "Confirmed item physically in crib during turnover",
+    timestamp: "2026-12-22T18:00:00Z",
+    eventId: "ev-2",
+  });
+  check(
+    "override sets status available",
+    overridden.status === "available" && overridden.currentHolder === null
+  );
+  check(
+    "override preserves prior custody history",
+    overridden.events.length === 2 && overridden.events[0].eventId === "ev-1"
+  );
+  check(
+    "override populates full audit fields",
+    overridden.events[1].action === "override_check_in" &&
+      overridden.events[1].previousHolder === "Section Lead A" &&
+      overridden.events[1].actorRole === "supervisor" &&
+      overridden.events[1].eventId === "ev-2" &&
+      overridden.events[1].timestamp === "2026-12-22T18:00:00Z" &&
+      overridden.events[1].prevHash === ev1.entryHash &&
+      overridden.events[1].entryHash.length === 64
+  );
+  check(
+    "override result is deeply frozen",
+    isMutationBlocked(() => {
+      overridden.events.push(ev1);
+    }) &&
+      isMutationBlocked(() => {
+        overridden.events[1].reasonNote = "tampered";
+      })
+  );
+  const custodyCheck = verifyCustodyChain(overridden.events);
+  check("verifyCustodyChain passes on valid chain", custodyCheck.ok && custodyCheck.checkedCount === 2);
+
+  // Tamper detection for custody chain
+  const tamperedCustody = overridden.events.map((e, i) =>
+    i === 1 ? { ...e, reasonNote: "Silent edit" } : e
+  );
+  const tamperedCustodyCheck = verifyCustodyChain(tamperedCustody);
+  check(
+    "verifyCustodyChain detects content tamper",
+    !tamperedCustodyCheck.ok && tamperedCustodyCheck.brokenAtIndex === 1
+  );
+  const brokenLinkCustody = overridden.events.map((e, i) =>
+    i === 1 ? { ...e, prevHash: "f".repeat(64) } : e
+  );
+  const brokenLinkCheck = verifyCustodyChain(brokenLinkCustody);
+  check(
+    "verifyCustodyChain detects broken prevHash link",
+    !brokenLinkCheck.ok && brokenLinkCheck.brokenAtIndex === 1
+  );
+  throwsWith(
+    "cannot override already available record",
+    () =>
+      applyCustodyOverride(overridden, {
+        actor: "Sup C",
+        actorRole: "supervisor",
+        reasonCode: "SHIFT_TURNOVER",
+        reasonNote: "Duplicate",
+      }),
+    "not currently checked out"
+  );
+
+  // 3. CAND-FR-05 reopen & amend + deep immutability + hash-chain integrity
+  const closedRec = {
+    recordId: "WP-308",
+    status: "closed",
+    current: {
+      title: "Brake line inspection",
+      qty: 4,
+      notes: "Closed on initial pass",
+      meta: { tags: ["brake", "hydraulic"], checks: { torque: 42 } },
+    },
+    originalClosedSnapshot: null,
+    closedAt: "2026-12-21T15:00:00Z",
+    amendments: [],
+  };
+  throwsWith(
+    "reopen requires reason",
+    () => reopenClosedRecord(closedRec, { actor: "QA D", actorRole: "qa_inspector", reason: "" }),
+    "reason"
+  );
+  throwsWith(
+    "reopen requires actorRole",
+    () => reopenClosedRecord(closedRec, { actor: "QA D", actorRole: "", reason: "Recount" }),
+    "actorRole"
+  );
+  const reopened = reopenClosedRecord(closedRec, {
+    actor: "QA D",
+    actorRole: "qa_inspector",
+    reason: "Quantity recount identified one additional clamp",
+    timestamp: "2026-12-22T18:10:00Z",
+    eventId: "reopen-1",
+  });
+  check(
+    "reopen sets status reopened and freezes nested snapshot",
+    reopened.status === "reopened" &&
+      reopened.originalClosedSnapshot.qty === 4 &&
+      isMutationBlocked(() => {
+        reopened.originalClosedSnapshot.meta.tags.push("mutated");
+      }) &&
+      isMutationBlocked(() => {
+        reopened.originalClosedSnapshot.meta.checks.torque = 999;
+      })
+  );
+  check(
+    "reopen entry carries full audit fields and GENESIS prevHash",
+    reopened.amendments[0].action === "reopen" &&
+      reopened.amendments[0].actorRole === "qa_inspector" &&
+      reopened.amendments[0].eventId === "reopen-1" &&
+      reopened.amendments[0].prevHash === GENESIS_HASH
+  );
+
+  // Caller mutation after reopen must not affect frozen snapshot
+  closedRec.current.meta.tags.push("caller-mutated");
+  check(
+    "caller mutation does not leak into originalClosedSnapshot",
+    reopened.originalClosedSnapshot.meta.tags.length === 2
+  );
+
+  throwsWith(
+    "amend requires non-empty changes",
+    () =>
+      appendAmendment(reopened, {
+        actor: "QA D",
+        actorRole: "qa_inspector",
+        reason: "No-op",
+        changes: {},
+      }),
+    "changes"
+  );
+  const amendChanges = {
+    qty: 5,
+    notes: "Amended after blind recount",
+    meta: { tags: ["brake", "recounted"], checks: { torque: 45 } },
+  };
+  const amended = appendAmendment(reopened, {
+    actor: "QA D",
+    actorRole: "qa_inspector",
+    reason: "Corrected verified clamp count",
+    changes: amendChanges,
+    timestamp: "2026-12-22T18:12:00Z",
+    eventId: "amend-1",
+  });
+  amendChanges.meta.tags.push("late-caller-edit");
+  check(
+    "amend updates current record without leaking caller mutation",
+    amended.current.qty === 5 && amended.current.meta.tags.length === 2
+  );
+  check(
+    "amend leaves originalClosedSnapshot intact",
+    amended.originalClosedSnapshot.qty === 4 && amended.originalClosedSnapshot.meta.checks.torque === 42
+  );
+  check(
+    "amend entry is deeply frozen",
+    isMutationBlocked(() => {
+      amended.amendments[1].changes.meta.checks.torque = 0;
+    })
+  );
+  check(
+    "amend appends linked hash-chain entry",
+    amended.amendments.length === 2 &&
+      amended.amendments[1].action === "amend" &&
+      amended.amendments[1].prevHash === reopened.amendments[0].entryHash
+  );
+  const amendChainCheck = verifyAmendmentChain(amended.amendments);
+  check(
+    "verifyAmendmentChain passes on valid chain",
+    amendChainCheck.ok && amendChainCheck.checkedCount === 2
+  );
+  const tamperedAmend = amended.amendments.map((entry, idx) =>
+    idx === 0 ? { ...entry, actorRole: "forged_admin" } : entry
+  );
+  const tamperedAmendCheck = verifyAmendmentChain(tamperedAmend);
+  check(
+    "verifyAmendmentChain detects tamper at index 0",
+    !tamperedAmendCheck.ok && tamperedAmendCheck.brokenAtIndex === 0
+  );
+
+  // 4. WS-2/WS-4 workflowContracts tests (CP-18, CP-19, CP-24, CP-32)
+  const id = resolveAuthorshipIdentity("  Sgt. Miller ", " tool_room_lead ");
+  check("CP-32 resolveAuthorshipIdentity trims values", id.actor === "Sgt. Miller" && id.actorRole === "tool_room_lead");
+  throwsWith(
+    "CP-32 resolveAuthorshipIdentity rejects blank role",
+    () => resolveAuthorshipIdentity("Sgt. Miller", "  "),
+    "actorRole"
+  );
+  throwsWith(
+    "CP-19 loan requires directingAuthority",
+    () =>
+      buildCustodyEventRecord({
+        eventId: "c-1",
+        packSha256: "abc123",
+        itemId: "ITM-1",
+        kind: "loan",
+        toPerson: "Section B",
+      }),
+    "directingAuthority"
+  );
+  const loanRec = buildCustodyEventRecord({
+    eventId: "c-2",
+    packSha256: "abc123",
+    itemId: "ITM-1",
+    kind: "loan",
+    toPerson: "Section B",
+    directingAuthority: "OPS-DIR-04",
+    recordsTravel: true,
+    recordedAtIso: "2026-12-22T10:00:00Z",
+    dueBackAtIso: "2026-12-23T10:00:00Z",
+  });
+  check(
+    "CP-19 loan records authority, travel, and dueBackAtIso",
+    loanRec.directingAuthority === "OPS-DIR-04" && loanRec.recordsTravel === true && Object.isFrozen(loanRec)
+  );
+  throwsWith(
+    "CP-19 rejects dueBackAtIso before recordedAtIso",
+    () =>
+      buildCustodyEventRecord({
+        eventId: "c-3",
+        packSha256: "abc123",
+        itemId: "ITM-1",
+        kind: "loan",
+        directingAuthority: "OPS-DIR-04",
+        recordedAtIso: "2026-12-22T10:00:00Z",
+        dueBackAtIso: "2026-12-21T10:00:00Z",
+      }),
+    "dueBackAtIso"
+  );
+  throwsWith(
+    "CP-18 cannibalization requires targetItemId",
+    () =>
+      buildLifecycleActRecord({
+        actId: "la-1",
+        packSha256: "abc123",
+        itemId: "ITM-1",
+        kind: "cannibalization",
+        author: "Sgt. Miller",
+        note: "Removed valve",
+      }),
+    "targetItemId"
+  );
+  const calClose = buildLifecycleActRecord({
+    actId: "la-2",
+    packSha256: "abc123",
+    itemId: "ITM-2",
+    kind: "calibration_close",
+    author: "Cal Lab",
+    note: "Verified against standard",
+    calibrationDueIso: "2027-06-30T00:00:00Z",
+    fodCount: 0,
+  });
+  check("CP-18 calibration_close builds frozen record", calClose.kind === "calibration_close" && Object.isFrozen(calClose));
+  throwsWith(
+    "CP-18 broken tool report requires linkedMtrId when missingPieces true",
+    () =>
+      buildBrokenToolReport({
+        btrId: "btr-1",
+        packSha256: "abc123",
+        itemId: "ITM-3",
+        reportedBy: "Tech A",
+        conditionSummary: "Cracked jaw, tip missing",
+        missingPieces: true,
+        retentionUntil: "2029-12-22T00:00:00Z",
+      }),
+    "linkedMtrId"
+  );
+  throwsWith(
+    "CP-24 location movement rejects no-op same location",
+    () =>
+      buildLocationMovementRecord({
+        movementId: "mv-1",
+        packSha256: "abc123",
+        itemId: "ITM-4",
+        fromLocationId: "LOC-A",
+        toLocationId: "LOC-A",
+        author: "Tech A",
+        reason: "No-op",
+      }),
+    "matches fromLocationId"
+  );
+  const mv = buildLocationMovementRecord({
+    movementId: "mv-2",
+    packSha256: "abc123",
+    itemId: "ITM-4",
+    fromLocationId: "LOC-A",
+    toLocationId: "LOC-B",
+    author: "Tech A",
+    reason: "Shelf consolidation",
+  });
+  check("CP-24 location movement creates frozen record", mv.toLocationId === "LOC-B" && Object.isFrozen(mv));
+
+  if (failures > 0) process.exit(1);
+  console.log("ALL recordGovernance and workflowContracts tests PASSED");
+} finally {
+  rmSync(tmpDir, { recursive: true, force: true });
+}

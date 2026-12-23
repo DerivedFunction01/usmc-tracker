@@ -6,7 +6,7 @@ import os
 import sys
 from pathlib import Path
 
-REPO = Path(os.environ.get("EAF_REPO_ROOT", ".")).resolve()
+REPO = Path(os.environ.get("TRACKER_REPO_ROOT", ".")).resolve()
 sys.path.insert(0, str(REPO))
 
 from tracker import importer, store  # noqa: E402

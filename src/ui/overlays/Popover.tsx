@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 export interface HelpPopoverProps {
   /** Short accessible label, e.g. "Smart Paste help". */
   label: string;
-  /** Brief popover body (15–40 words). */
+  /** Brief popover body (15 to 40 words). */
   children: ReactNode;
   /** Preferred horizontal alignment relative to trigger button. */
   align?: "left" | "right";

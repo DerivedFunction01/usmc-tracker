@@ -4,7 +4,7 @@ import { OfflineZipAssetsAdapter } from "./assets";
 import { OfflineFileStorageAdapter } from "./storage";
 import { OfflineManualSyncAdapter } from "./syncAuth";
 
-export function createOfflineFileAdapters(mosId = "EAF"): AdapterBundle {
+export function createOfflineFileAdapters(mosId = ""): AdapterBundle {
   return {
     buildTarget: "offline-file",
     mosId,

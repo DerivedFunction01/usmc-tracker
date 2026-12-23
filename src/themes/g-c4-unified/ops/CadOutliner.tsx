@@ -1,3 +1,4 @@
+import { Button } from "../../../ui";
 /** Collapsible CAD Scene Tree / Outliner component (G-C4 v2.1).
  * Supports bidirectional hover-to-highlight BOM row <-> 3D geometry sync. */
 export interface CadOutlinerProps {
@@ -38,9 +39,9 @@ export function CadOutliner({
           OUTLINER: {modelId}
           {isolated ? " (ISOLATED)" : ""}
         </span>
-        <button type="button" className="cad-outliner-reset" onClick={onShowAll}>
+        <Button className="cad-outliner-reset" onClick={onShowAll}>
           Show All
-        </button>
+        </Button>
       </div>
       <div className="cad-outliner-list">
         <div
@@ -48,13 +49,12 @@ export function CadOutliner({
           role="treeitem"
           aria-selected={activeGroupIdx === null}
         >
-          <button
-            type="button"
+          <Button
             className="cad-tree-label"
             onClick={() => onSelectGroup(null)}
           >
             {modelId} ({groups.length})
-          </button>
+          </Button>
         </div>
         {groups.map((g, idx) => {
           const isHidden = Boolean(hiddenGroups[idx]);
@@ -69,23 +69,21 @@ export function CadOutliner({
               onMouseEnter={() => onHoverGroup?.(idx)}
               onMouseLeave={() => onHoverGroup?.(null)}
             >
-              <button
-                type="button"
+              <Button
                 className="cad-tree-label"
                 data-testid={`viewer-part-chip-${idx}`}
                 onClick={() => onSelectGroup(isSelected ? null : idx)}
               >
                 {g}
-              </button>
-              <button
-                type="button"
+              </Button>
+              <Button
                 className="cad-eye-btn"
                 title={isHidden ? "Show part" : "Hide part"}
                 aria-label={isHidden ? `Show ${g}` : `Hide ${g}`}
                 onClick={() => onToggleHidden(idx)}
               >
                 {isHidden ? "off" : "vis"}
-              </button>
+              </Button>
             </div>
           );
         })}

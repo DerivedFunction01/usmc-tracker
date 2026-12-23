@@ -23,7 +23,7 @@ const check = (name, ok, detail = "") => {
 
 const sentinel = {
   packId: "pack-A", parentPackId: null, lineage: ["pack-A"], exporter: "test",
-  exportedAt: "2026-01-01T00:00:00Z", population: "eaf",
+  exportedAt: "2026-01-01T00:00:00Z", population: "sample-pack",
   lastExportPackId: null, lastExportAt: null, dirty: false,
 };
 const state = { dbBytes: new Uint8Array([1, 2, 3, 4]), sentinel };

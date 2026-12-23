@@ -8,6 +8,7 @@ import { SpatialGraphTab } from "./ops/SpatialGraphTab";
 import { MediaMappingsTab } from "./ops/MediaMappingsTab";
 import type { OpsSubTab } from "./CommandPalette";
 import type { ThemePolarity } from "./types";
+import { Button } from "../../ui";
 
 export interface ReadinessOpsPanelProps {
   analytics: AnalyticsPort;
@@ -41,16 +42,17 @@ export function ReadinessOpsPanel({
           ["spatial", "Spatial"],
           ["media", "Media Mappings"],
         ] as const).map(([key, label]) => (
-          <button
+          <Button
             key={key}
-            type="button"
+            variant={activeTab === key ? "primary" : "ghost"}
+            size="compact"
             role="tab"
             aria-selected={activeTab === key}
             className={`bi-nav-btn${activeTab === key ? " active" : ""}`}
             onClick={() => onTabChange(key)}
           >
             {label}
-          </button>
+          </Button>
         ))}
       </div>
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""anti_slop_static_scan.py — Strict static UI-slop enforcement scanner for EAF Tracker (checkpoint-016+)."""
+"""anti_slop_static_scan.py - Strict static UI-slop enforcement scanner for Unified Tracker."""
 from __future__ import annotations
 
 import argparse
@@ -241,9 +241,9 @@ def scan_repo(repo_root: Path, contract: dict) -> dict:
     data_dir = repo_root / "src" / "core" / "data"
     if data_dir.is_dir():
         json_targets.extend(sorted(data_dir.glob("*.json")))
-    emb_eaf = repo_root / "packs" / "eaf" / "assets" / "packs" / "embedded-meshes-v2.1.json"
-    if emb_eaf.is_file():
-        json_targets.append(emb_eaf)
+    for emb_file in sorted((repo_root / "packs").glob("*/assets/packs/embedded-meshes-v2.1.json")):
+        if emb_file.is_file():
+            json_targets.append(emb_file)
 
     def _walk_json_strings(obj, rel_path: str, path_key: str = ""):
         if isinstance(obj, str):
@@ -364,7 +364,7 @@ def scan_repo(repo_root: Path, contract: dict) -> dict:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="EAF Anti-Slop Static Scanner")
+    parser = argparse.ArgumentParser(description="Tracker Anti-Slop Static Scanner")
     parser.add_argument("repo_root", help="Path to repository root containing src/")
     parser.add_argument(
         "--contract",

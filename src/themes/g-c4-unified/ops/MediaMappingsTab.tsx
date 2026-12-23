@@ -3,17 +3,7 @@ import { humanLabel } from "../../../core/domain/humanLabels";
  * Wired onto AssetCache (offline IndexedDbCache via store.assetUrl()) and optional hosted lazy PDF.js engine.
  * Preserves full text selection, copy, and in-page search on manual PDFs with zero runtime PDF.js WASM bloat offline. */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import {
-  Badge,
-  Button,
-  Drawer,
-  MediaViewer,
-  PaginationBar,
-  SplitPane,
-  createHostedPdfEngine,
-  usePagination,
-  type MediaViewerPage,
-} from "../../../ui";
+import { Badge, Button, Checkbox, Drawer, FileInput, MediaViewer, PaginationBar, SplitPane, createHostedPdfEngine, type MediaViewerPage, usePagination, DataTable } from "../../../ui";
 import { AlertCircle, ArrowLeftRight, FileImage, Link2, Upload } from "lucide-react";
 import {
   useMediaMappings,
@@ -40,7 +30,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
   // Lazy hosted-only PDF.js engine (returns null in offline-file builds; zero WASM bloat)
   const pdfEngine = useMemo(() => createHostedPdfEngine(), []);
 
-  // Reset selection cleanly when switching EAF <-> MT (zero cross-pack leakage)
+  // Reset selection cleanly when switching packs (zero cross-pack leakage)
   useEffect(() => {
     setSelectedAssetId(port.assets[0]?.asset_id ?? "");
     setSelectedEntityId(port.uniqueEntities[0]?.entity_id ?? "");
@@ -147,9 +137,8 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
 
   return (
     <section className="bi-card" aria-label="Corpus media mappings explorer">
-      <input
+      <FileInput
         ref={fileInputRef}
-        type="file"
         accept=".zip,application/zip"
         hidden
         onChange={handleLoadPackFile}
@@ -164,8 +153,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
           <p className="bi-card-sub mm-sub-desktop">
             {port.assets.length} pointer-only assets (external links), {port.mappings.length} many-to-many links
             ({humanLabel("depicts")} {port.relationCounts.depicts}, {humanLabel("documents")} {port.relationCounts.documents},{" "}
-            {humanLabel("evidences")} {port.relationCounts.evidences}), {port.standInCount} photo stand-in{" "}
-            , {port.coverageGaps.length} coverage gaps.
+            {humanLabel("evidences")} {port.relationCounts.evidences}), {port.standInCount} photo stand-in, {port.coverageGaps.length} coverage gaps.
           </p>
         </div>
       </div>
@@ -211,14 +199,12 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
             {r === "all" ? "All relations" : humanLabel(r)}
           </Button>
         ))}
-        <label className="wa-inline-check">
-          <input
-            type="checkbox"
-            checked={standInOnly}
-            onChange={(e) => setStandInOnly(e.target.checked)}
-          />
-          photo stand-in / provisional only
-        </label>
+        <Checkbox
+          className="wa-inline-check"
+          checked={standInOnly}
+          onChange={setStandInOnly}
+          label="photo stand-in / provisional only"
+        />
       </div>
       </details>
 
@@ -277,7 +263,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
           secondary={
             <div className="mm-list">
               {assetPager.pageItems.map((a) => (
-                <button
+                <Button
                   key={a.asset_id}
                   type="button"
                   className={`mm-row${activeAsset?.asset_id === a.asset_id ? " active" : ""}`}
@@ -293,7 +279,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
                   <div className="mm-meta">
                     Grade: <code>{humanLabel(a.rendition_grade)}</code>, SHA-256: <code>{a.sha256.slice(0, 12)}…</code>
                   </div>
-                </button>
+                </Button>
               ))}
               <PaginationBar
                 page={assetPager.page}
@@ -315,7 +301,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
           primary={
             <div className="mm-list">
               {port.uniqueEntities.map((ent) => (
-                <button
+                <Button
                   key={`${ent.entity_kind}:${ent.entity_id}`}
                   type="button"
                   className={`mm-row${selectedEntityId === ent.entity_id ? " active" : ""}`}
@@ -326,7 +312,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
                     <Badge tone="ok">{ent.count} link{ent.count === 1 ? "" : "s"}</Badge>
                   </div>
                   <div className="bi-card-sub">{ent.relations.map(humanLabel).join(", ")}</div>
-                </button>
+                </Button>
               ))}
             </div>
           }
@@ -369,7 +355,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
           <p className="bi-card-sub">
             <AlertCircle size={14} /> Derived live from active pack records without authoritative media mappings:
           </p>
-          <table className="bi-table">
+          <DataTable className="bi-table" scroll={false}>
             <thead>
               <tr>
                 <th>Kind</th>
@@ -390,7 +376,7 @@ export function MediaMappingsTab({ population }: MediaMappingsTabProps) {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </DataTable>
         </div>
       )}
 

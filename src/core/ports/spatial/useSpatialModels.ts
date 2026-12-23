@@ -2,7 +2,7 @@
  * Exposes read-only M-31 iter-25, Queue 2 iter-9, Queue 3A/3B/3C, and Queue 4 manifests
  * + m31.state.sync v1.0 envelope emitter. Zero SQLite mutation, zero runtime CDN. */
 import { useCallback, useMemo, useState } from "react";
-import modelsRaw from "../../data/spatial-models-v2.1.json";
+import modelsRaw from "virtual:pack-data/spatial-models-v2.1";
 
 export interface DriveAnchor {
   title: string;
@@ -122,18 +122,18 @@ export interface SpatialModelsPayload {
     dimensional_claim: boolean;
     basis: string;
     buildings: {
-      eaf_north_bay: {
+      primary_bay: {
         label: string;
         dimensions_m: string;
         dimensions_ft: string;
-        is_eaf: boolean;
+        in_primary_scope: boolean;
         calibration: string;
       };
-      motor_t_main: {
+      secondary_building: {
         label: string;
         dimensions_m: string;
         dimensions_ft: string;
-        is_eaf: boolean;
+        in_primary_scope: boolean;
         user_confirmation: string;
       };
     };
@@ -190,8 +190,8 @@ export interface SpatialModelsPayload {
       obj_count: number;
       ortho_svg_count: number;
       total_proxied_rows: number;
-      eaf_rows: number;
-      mt_rows: number;
+      primary_rows: number;
+      secondary_rows: number;
       assets: Q3CAssetItem[];
       drive_anchors: Record<string, DriveAnchor>;
     };

@@ -1,6 +1,6 @@
-/* Build-time Ports & Adapters static app build (G-C4 v3.2.0). */
+/* Build-time Ports & Adapters static app build. */
 import { build } from "esbuild";
-import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -16,6 +16,29 @@ const API_BASE_URL = TARGET === "hosted-web" ? (process.env.API_BASE_URL || "/ap
 const OUT_DIR = join(HERE, TARGET === "hosted-web" ? "dist-hosted" : "dist");
 const OUT = join(OUT_DIR, "tracker-app.html");
 
+function discoverStarterPacks() {
+  const packsRoot = join(HERE, "packs");
+  if (!existsSync(packsRoot)) return [];
+  const entries = [];
+  for (const name of readdirSync(packsRoot).sort()) {
+    const dir = join(packsRoot, name);
+    if (!statSync(dir).isDirectory()) continue;
+    const pmPath = join(dir, "pack-manifest.json");
+    if (!existsSync(pmPath)) continue;
+    const pm = JSON.parse(readFileSync(pmPath, "utf8"));
+    entries.push({
+      pack_id: String(pm.pack_id || name),
+      mos_id: String(pm.mos_id || name.toUpperCase()),
+      display_name: String(pm.display_name || name),
+      pack_namespace: String(pm.pack_namespace || `packs/${name}/`),
+      sync_mode: String(pm.sync_mode || "offline-only"),
+      counts: pm.counts || {},
+    });
+  }
+  return entries;
+}
+
+const PACK_REGISTRY = discoverStarterPacks();
 
 function inlineCssFile(filePath, seen = new Set()) {
   if (seen.has(filePath)) return "";
@@ -44,10 +67,59 @@ const virtualEmbeddedMeshesPlugin = {
       namespace: "embedded-meshes",
     }));
     buildApi.onLoad({ filter: /.*/, namespace: "embedded-meshes" }, (args) => {
-      const rel = args.path === "virtual:embedded-meshes-mt"
-        ? join(HERE, "packs", "motor-t", "embedded-meshes-mt.json")
-        : join(HERE, "packs", "eaf", "assets", "packs", "embedded-meshes-v2.1.json");
-      return { contents: readFileSync(rel, "utf8"), loader: "json" };
+      const packsRoot = join(HERE, "packs");
+      const packDirs = existsSync(packsRoot)
+        ? readdirSync(packsRoot).filter((d) => statSync(join(packsRoot, d)).isDirectory()).sort()
+        : [];
+      const isSecondary = args.path.endsWith("-mt");
+      const candidates = [];
+      if (isSecondary) {
+        for (const d of packDirs) {
+          candidates.push(join(packsRoot, d, "embedded-meshes-mt.json"));
+        }
+      } else {
+        for (const d of packDirs) {
+          candidates.push(join(packsRoot, d, "assets", "packs", "embedded-meshes-v2.1.json"));
+          candidates.push(join(packsRoot, d, "embedded-meshes.json"));
+        }
+      }
+      const rel = candidates.find((c) => existsSync(c));
+      const rawJson = rel ? readFileSync(rel, "utf8") : JSON.stringify({ models: {} });
+      const b64 = Buffer.from(rawJson, "utf8").toString("base64");
+      return {
+        contents: `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`,
+        loader: "js",
+      };
+    });
+  },
+};
+
+
+const virtualPackDataPlugin = {
+  name: "virtual-pack-data",
+  setup(buildApi) {
+    buildApi.onResolve({ filter: /^virtual:pack-data\// }, (args) => ({
+      path: args.path,
+      namespace: "pack-data",
+    }));
+    buildApi.onLoad({ filter: /.*/, namespace: "pack-data" }, (args) => {
+      const name = args.path.slice("virtual:pack-data/".length);
+      const fileName = name.endsWith(".json") ? name : `${name}.json`;
+      const packsRoot = join(HERE, "packs");
+      const packDirs = existsSync(packsRoot)
+        ? readdirSync(packsRoot).filter((d) => statSync(join(packsRoot, d)).isDirectory()).sort()
+        : [];
+      for (const d of packDirs) {
+        const candidate = join(packsRoot, d, "data", fileName);
+        if (existsSync(candidate)) {
+          const b64 = Buffer.from(readFileSync(candidate, "utf8"), "utf8").toString("base64");
+          return {
+            contents: `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`,
+            loader: "js",
+          };
+        }
+      }
+      return { contents: "export default {};", loader: "js" };
     });
   },
 };
@@ -76,7 +148,10 @@ const result = await build({
     __BUILD_TARGET__: JSON.stringify(TARGET),
     __API_BASE_URL__: JSON.stringify(API_BASE_URL),
   },
-  plugins: [inlineCssImportsPlugin, virtualEmbeddedMeshesPlugin],
+  banner: {
+    js: `var __PACK_REGISTRY__=(()=>{const _b=atob(${JSON.stringify(Buffer.from(JSON.stringify(PACK_REGISTRY), "utf8").toString("base64"))});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);return JSON.parse(new TextDecoder().decode(_u));})();`,
+  },
+  plugins: [inlineCssImportsPlugin, virtualEmbeddedMeshesPlugin, virtualPackDataPlugin],
   loader: { ".css": "text" },
   write: false,
   logLevel: "info",
@@ -90,7 +165,7 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EAF Inventory Tracker</title>
+<title>Inventory Tracker</title>
 </head>
 <body>
 <div id="root"></div>
@@ -105,13 +180,12 @@ writeFileSync(OUT, html);
 
 if (TARGET === "hosted-web") {
   writeFileSync(join(OUT_DIR, "index.html"), html);
-  // Copy static domain packs (eaf & motor-t) into dist-hosted/packs/ for Vercel Edge CDN serving.
-  // offline-file target NEVER includes these meshes/JSONs.
-  for (const packName of ["eaf", "motor-t"]) {
-    const srcPack = join(HERE, "packs", packName);
+  for (const entry of PACK_REGISTRY) {
+    const srcPack = join(HERE, "packs", entry.pack_id);
     if (existsSync(srcPack)) {
-      cpSync(srcPack, join(OUT_DIR, "packs", packName), { recursive: true, force: true });
+      cpSync(srcPack, join(OUT_DIR, "packs", entry.pack_id), { recursive: true, force: true });
     }
   }
+  writeFileSync(join(OUT_DIR, "packs", "registry.json"), JSON.stringify({ packs: PACK_REGISTRY }, null, 2) + "\n");
 }
-console.log(`artifact [${TARGET}]: ${OUT} (${html.length} bytes)`);
+console.log(`artifact [${TARGET}]: ${OUT} (${html.length} bytes, ${PACK_REGISTRY.length} starter packs registered)`);

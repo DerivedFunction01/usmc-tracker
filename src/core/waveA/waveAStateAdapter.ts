@@ -17,7 +17,7 @@ const SNAPSHOT_KEY = "wave-a";
 const adaptersByPack = new Map<string, AdapterBundle>();
 
 function getBundle(packSha256: string): AdapterBundle {
-  const key = packSha256 || "EAF";
+  const key = packSha256 || "default";
   let bundle = adaptersByPack.get(key);
   if (!bundle) {
     bundle = createAdapters(key);
@@ -28,7 +28,7 @@ function getBundle(packSha256: string): AdapterBundle {
 
 function emptyState(packSha256: string): WaveAState {
   return {
-    schema: "eaf-wave-a-state-v2",
+    schema: "tracker-wave-a-state-v2",
     packSha256,
     triageDecisions: [],
     custodyEvents: [],
@@ -43,7 +43,7 @@ function normalizeState(packSha256: string, raw: Partial<WaveAState> | null | un
   const base = emptyState(packSha256);
   if (!raw) return base;
   return {
-    schema: "eaf-wave-a-state-v2",
+    schema: "tracker-wave-a-state-v2",
     packSha256,
     triageDecisions: Array.isArray(raw.triageDecisions) ? raw.triageDecisions : [],
     custodyEvents: Array.isArray(raw.custodyEvents) ? raw.custodyEvents : [],
@@ -59,7 +59,7 @@ export function getActiveOperatorId(packSha256: string): string {
   return label || "local-operator";
 }
 
-export async function probeWaveABackend(packSha256 = "EAF"): Promise<string> {
+export async function probeWaveABackend(packSha256 = "default"): Promise<string> {
   return getBundle(packSha256).storage.backendLabel;
 }
 

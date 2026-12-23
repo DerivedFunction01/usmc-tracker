@@ -1,7 +1,7 @@
 /** Headless port for the D2-safe open-ended spatial-overlay.json companion layer.
  * Zero SQLite mutation and zero SQL in views/themes. */
 import { useMemo } from "react";
-import overlayRaw from "../data/spatial-overlay.json";
+import overlayRaw from "virtual:pack-data/spatial-overlay";
 
 export interface SpatialEntity {
   population: string;
@@ -67,9 +67,9 @@ interface OverlayPayload {
 const OVERLAY = overlayRaw as unknown as OverlayPayload;
 
 function normalizePopulation(pop: string): string {
-  const p = pop.toLowerCase();
-  if (p.includes("motor") || p === "mt") return "mt";
-  return "eaf";
+  const p = pop.trim().toLowerCase();
+  if (!p) return "unloaded";
+  return p.split("-")[0] || p;
 }
 
 export function entityKey(kind: string, id: string): string {

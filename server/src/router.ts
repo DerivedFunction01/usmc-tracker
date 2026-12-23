@@ -21,7 +21,7 @@ import {
   type TriageHoldRecord,
 } from "./store";
 
-export const VERSION = "3.15.0";
+export const VERSION = "3.17.0-oh01-w2";
 const DEFAULT_REF_DATE = "2026-12-20";
 const JSON_SOFT_CAP_BYTES = Math.floor(1.5 * 1024 * 1024); // 1.5 MB soft cap (413)
 
@@ -189,7 +189,7 @@ function applyCors(req: IncomingMessage, res: ServerResponse): void {
   if (reqOrigin && allowList.includes(reqOrigin)) {
     res.setHeader("Access-Control-Allow-Origin", reqOrigin);
     res.setHeader("Vary", "Origin");
-  } else if (reqOrigin && previewAllowed && /^https:\/\/eaf-tracker-[a-z0-9-]+\.vercel\.app$/i.test(reqOrigin)) {
+  } else if (reqOrigin && previewAllowed && /^https:\/\/ops-tracker-[a-z0-9-]+\.vercel\.app$/i.test(reqOrigin)) {
     res.setHeader("Access-Control-Allow-Origin", reqOrigin);
     res.setHeader("Vary", "Origin");
   } else if (!isProd && reqOrigin && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(reqOrigin)) {
@@ -267,7 +267,7 @@ export async function handleApiRequest(
 
     if (method === "GET" && pathname === "/api/packs") {
       sendJson(res, 200, {
-        schema: "eaf-packs-list-v1",
+        schema: "ops-packs-list-v1",
         default_pack_id: getDefaultPackId(),
         packs: listPackSummaries(),
       });
@@ -348,7 +348,7 @@ export async function handleApiRequest(
             etag: cas.current.etag,
             version: cas.current.version,
             staging_diff: {
-              schema: "eaf-staging-diff-v1",
+              schema: "tracker-staging-diff-v1",
               mosId: cas.current.mos_id,
               packId: targetPack,
               baseHash: cas.current.base_hash,
@@ -453,7 +453,7 @@ export async function handleApiRequest(
         partsEta = body.parts_eta;
       }
 
-      const defaultOwnerRole = packId === "motor-t" ? "MT_MAINT_CHIEF" : "MAINT_CHIEF";
+      const defaultOwnerRole = "MAINT_CHIEF";
       const hold = await store.createTriageHold(packId, {
         asset_uid: typeof body.asset_uid === "string" ? body.asset_uid : null,
         hold_type: holdType,
@@ -476,7 +476,7 @@ export async function handleApiRequest(
     if (method === "GET" && pathname === "/api/work-packages") {
       const dag = validateWorkPackageDag(pack.work_packages, pack.requirements);
       sendJson(res, 200, {
-        schema: "eaf-wp-v1.0",
+        schema: "ops-wp-v1.0",
         pack_id: packId,
         mos_id: pack.summary.mos_id,
         work_packages: pack.work_packages,
@@ -526,7 +526,7 @@ export async function handleApiRequest(
     // 8. MMP Tasks & RFC 5545 .ics export
     if (method === "GET" && pathname === "/api/mmp/tasks") {
       sendJson(res, 200, {
-        schema: "eaf-mmp-tasks-v1",
+        schema: "ops-mmp-tasks-v1",
         pack_id: packId,
         mos_id: pack.summary.mos_id,
         count: pack.mmp_tasks.length,
@@ -547,7 +547,7 @@ export async function handleApiRequest(
       return;
     }
 
-    // 9. Locked zero-VBA OOXML .xlsx export (5:2000 bounds, zero EAF leaks in Motor T!)
+    // 9. Locked zero-VBA OOXML .xlsx export (5:2000 bounds, zero cross-pack leaks)
     if (method === "GET" && pathname === "/api/export/xlsx") {
       const mode = parsed.searchParams.get("mode") || "ca";
       const current = await store.getState(packId, stateKey);
@@ -574,7 +574,7 @@ export async function handleApiRequest(
           mos_id: pack.summary.mos_id,
           unit_label: `${pack.summary.display_name.toUpperCase()}`,
           export_ts: new Date().toISOString(),
-          schema_ver: "eaf-xlsx-v1.0",
+          schema_ver: "ops-xlsx-v1.0",
           ref_date: DEFAULT_REF_DATE,
           cal_warn_days: 30,
           readiness_target_pct: 90,

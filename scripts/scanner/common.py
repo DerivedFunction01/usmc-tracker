@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone deterministic constraint scanner for USMC EAF Inventory Tracker bundles."""
+"""Standalone deterministic constraint scanner for Unified Inventory Tracker bundles."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ import tempfile
 from typing import Any
 import zipfile
 
-SCHEMA_VERSION = "eaf-constraint-scan-v1.2"
+SCHEMA_VERSION = "tracker-constraint-scan-v1.2"
 BUNDLE_MAX_BYTES = 10 * 1024 * 1024  # 10 MiB hard cap
 DIST_HTML_MAX_BYTES = 5 * 1024 * 1024  # 5 MiB advisory/hard cap
 FILE_MAX_LINES = 800
@@ -26,18 +26,23 @@ FOLDER_MAX_FILES = 20
 FOLDER_CREEP_FILES = 16
 MIN_BUNDLED_PNGS = 10
 
-FROZEN_BASELINES: dict[str, dict[str, Any]] = {
-    "eaf-inventory-tracker-handoff.zip": {
-        "label": "c326688",
-        "size_bytes": 6406599,
-        "md5": "472b7bddf43bc706ff61c477aabc765e",
-    },
-    "eaf-inventory-tracker-handoff-phase0-g1.zip": {
-        "label": "phase0-g1",
-        "size_bytes": 6422166,
-        "md5": "143e23352198b7e1a8ba094f46dd8d64",
-    },
-}
+def _load_frozen_baselines() -> dict[str, dict[str, Any]]:
+    import json as _json
+    out: dict[str, dict[str, Any]] = {}
+    packs_dir = Path(__file__).resolve().parents[2] / "packs"
+    if packs_dir.is_dir():
+        for d in sorted(packs_dir.iterdir()):
+            rp = d / "gate-rules.json"
+            if rp.is_file():
+                try:
+                    data = _json.loads(rp.read_text(encoding="utf-8"))
+                    out.update(data.get("frozen_baselines") or {})
+                except (OSError, ValueError):
+                    continue
+    return out
+
+
+FROZEN_BASELINES: dict[str, dict[str, Any]] = _load_frozen_baselines()
 
 BANNED_CORE_IMPORTS = (
     "core/store",

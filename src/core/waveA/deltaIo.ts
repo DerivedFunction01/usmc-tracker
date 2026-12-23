@@ -14,7 +14,7 @@ import {
 export async function exportWaveADeltasJson(packSha256: string): Promise<string> {
   const state = await loadWaveAState(packSha256);
   const bundle: WaveADeltaBundle = {
-    schema: "eaf-wave-a-deltas-v1",
+    schema: "ops-wave-a-deltas-v1",
     exportedAtIso: new Date().toISOString(),
     packSha256,
     triageDecisions: state.triageDecisions,

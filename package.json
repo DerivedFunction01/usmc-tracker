@@ -1,7 +1,7 @@
 {
-  "name": "eaf-tracker-static-app",
+  "name": "ops-tracker-static-app",
   "private": true,
-  "version": "3.15.0",
+  "version": "3.18.0-cp024-rc1",
   "type": "module",
   "scripts": {
     "build": "node build.mjs --target=offline-file",
@@ -18,7 +18,9 @@
     "migrate": "node scripts/migrate.mjs",
     "seed": "node scripts/seed.mjs",
     "scan:separators": "node tools/gate/scanners/typographic-separators.mjs --target .",
-    "test:separators": "node tools/gate/scanners/typographic-separators.mjs --self-check"
+    "test:separators": "node tools/gate/scanners/typographic-separators.mjs --self-check",
+    "scan:boundaries": "node tools/gate/scanners/oh01-import-boundary-gate.mjs --target .",
+    "test:boundaries": "node tools/gate/scanners/oh01-import-boundary-gate.mjs --self-check"
   },
   "dependencies": {
     "fflate": "^0.8.2",

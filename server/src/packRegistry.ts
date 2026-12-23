@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { INITIAL_MMP_TASKS, type MmpTask } from "../../src/core/domain/mmpSchema";
 import {
@@ -11,7 +11,7 @@ import {
   type WpCatalogItem,
 } from "../../src/core/domain/workPackageSchema";
 
-export type SupportedPackId = "eaf" | "motor-t";
+export type SupportedPackId = string;
 
 export class UnknownPackError extends Error {
   readonly statusCode: 404 = 404;
@@ -86,6 +86,29 @@ export interface PackBundle {
   }>;
 }
 
+interface RawPackManifest {
+  pack_id?: string;
+  mos_id?: string;
+  display_name?: string;
+  short_label?: string;
+  register_ver?: string;
+  labeling_ver?: string;
+  assets_ver?: string;
+  dimensional_claim?: boolean;
+  aliases?: string[];
+  system_prefix?: string;
+  default_parent_sys?: string;
+  default_support_sys?: string;
+}
+
+interface DiscoveredPackEntry {
+  packId: SupportedPackId;
+  dirName: string;
+  dirPath: string;
+  manifest: RawPackManifest;
+  aliases: Set<string>;
+}
+
 function findPacksDir(): string {
   const candidates = [
     join(process.cwd(), "packs"),
@@ -107,14 +130,82 @@ function readJsonFile<T>(filePath: string): T | null {
   }
 }
 
+let cachedEntries: Map<SupportedPackId, DiscoveredPackEntry> | null = null;
+const cachedBundles = new Map<SupportedPackId, PackBundle>();
+
+function discoverPacks(): Map<SupportedPackId, DiscoveredPackEntry> {
+  if (cachedEntries) return cachedEntries;
+  const map = new Map<SupportedPackId, DiscoveredPackEntry>();
+  const packsDir = findPacksDir();
+  if (!existsSync(packsDir)) {
+    cachedEntries = map;
+    return map;
+  }
+
+  const dirs = readdirSync(packsDir, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
+    .sort();
+
+  for (const dirName of dirs) {
+    const dirPath = join(packsDir, dirName);
+    const manifestPath = join(dirPath, "pack-manifest.json");
+    const legacyManifestPath = join(dirPath, "manifest.json");
+    const raw =
+      readJsonFile<RawPackManifest>(manifestPath) ??
+      readJsonFile<RawPackManifest>(legacyManifestPath);
+    if (!raw) continue;
+
+    const packId = (raw.pack_id || dirName).trim().toLowerCase();
+    const aliases = new Set<string>([packId, dirName.toLowerCase()]);
+    if (raw.mos_id) {
+      const m = raw.mos_id.trim().toLowerCase();
+      aliases.add(m);
+      const numericSuffix = m.match(/(\d{3,5})$/);
+      if (numericSuffix) aliases.add(numericSuffix[1]);
+    }
+    if (raw.short_label) {
+      aliases.add(raw.short_label.trim().toLowerCase());
+    }
+    if (Array.isArray(raw.aliases)) {
+      for (const a of raw.aliases) {
+        if (typeof a === "string" && a.trim()) aliases.add(a.trim().toLowerCase());
+      }
+    }
+
+    map.set(packId, { packId, dirName, dirPath, manifest: raw, aliases });
+  }
+
+  cachedEntries = map;
+  return map;
+}
+
 function matchSupportedPack(value: string): SupportedPackId | null {
-  if (value === "eaf" || value === "eaf-7011" || value === "7011") return "eaf";
-  if (value === "motor-t" || value === "mt" || value === "hmmwv") return "motor-t";
+  const norm = value.trim().toLowerCase();
+  if (!norm) return null;
+  for (const [packId, entry] of discoverPacks().entries()) {
+    if (entry.aliases.has(norm)) return packId;
+  }
   return null;
 }
 
 export function getDefaultPackId(): SupportedPackId {
-  return "motor-t";
+  const envDefault = (process.env.DEFAULT_PACK_ID ?? "").trim().toLowerCase();
+  if (envDefault) {
+    const matched = matchSupportedPack(envDefault);
+    if (matched) return matched;
+  }
+  const entries = discoverPacks();
+  const sorted = [...entries.keys()].sort();
+  if (sorted.length === 0) {
+    return "default";
+  }
+  // Prefer a pack with inventory_seed.json when multiple starter packs exist.
+  for (const id of sorted) {
+    const entry = entries.get(id)!;
+    if (existsSync(join(entry.dirPath, "inventory_seed.json"))) return id;
+  }
+  return sorted[0];
 }
 
 export function resolvePackId(rawPackId?: string | null, rawMosId?: string | null): SupportedPackId {
@@ -139,91 +230,70 @@ export function resolvePackId(rawPackId?: string | null, rawMosId?: string | nul
   return getDefaultPackId();
 }
 
-function loadEafBundle(): PackBundle {
-  const inventoryRows: InventorySeedRow[] = INITIAL_WP_CATALOG.map((c) => ({
-    uid: c.uid,
-    parent_sys: c.kind === "equipment" ? "EAF-SYS-01" : "EAF-SUP-01",
-    archetype_uid: c.archetype_uid ?? null,
-    item_kind: c.kind,
-    nsn_pn: c.uid,
-    label: c.label,
-    category: c.kind === "consumable" ? "Hardware" : c.kind === "tool_family" ? "Tools" : "Gauges",
-    location_zone: c.location,
-    auth_qty: Math.max(1, c.on_hand),
-    on_hand_qty: c.on_hand,
-    status: c.status === "FMC" || c.status === "OK" ? "FMC" : "NMCM",
-    cal_due_date: c.cal_due_date ?? null,
-    meter_type: c.meter_type ?? "none",
-    meter_current: c.meter_current ?? null,
-    meter_due: c.meter_due ?? null,
-    ero_sr: c.ero_sr ?? null,
-    nmcs_eta: c.nmcs_eta ?? null,
-    sl3_waiver: c.sl3_waiver ?? null,
-  }));
-  return {
-    summary: {
-      pack_id: "eaf",
-      mos_id: "EAF",
-      display_name: "USMC EAF 7011 Baseline",
-      register_ver: "reg-2026.12.20",
-      labeling_ver: "lbl-v2.5",
-      assets_ver: "assets-162-v3.3.0",
-      asset_base_url: "/packs/eaf",
-      inventory_count: inventoryRows.length,
-      work_package_count: INITIAL_WORK_PACKAGES.length,
-      mmp_task_count: INITIAL_MMP_TASKS.length,
-      dimensional_claim: false,
-    },
-    work_packages: INITIAL_WORK_PACKAGES,
-    requirements: INITIAL_WP_REQUIREMENTS,
-    catalog: INITIAL_WP_CATALOG,
-    archetypes: [],
-    mmp_tasks: INITIAL_MMP_TASKS,
-    inventory_rows: inventoryRows,
-    seed_triage_holds: [],
-  };
+export function getPackSummaryIfExists(packId: string): PackSummary | null {
+  const matched = matchSupportedPack(packId);
+  if (!matched) return null;
+  return getPackBundle(matched).summary;
 }
 
-let cachedMotorT: PackBundle | null = null;
-
-function loadMotorTBundle(): PackBundle {
-  if (cachedMotorT) return cachedMotorT;
-  const mtDir = join(findPacksDir(), "motor-t");
-  const manifest = readJsonFile<{
-    display_name?: string;
-    register_ver?: string;
-    labeling_ver?: string;
-    assets_ver?: string;
-  }>(join(mtDir, "manifest.json"));
+function loadPackFromManifest(entry: DiscoveredPackEntry): PackBundle {
+  const { packId, dirName, dirPath, manifest } = entry;
+  const legacy = readJsonFile<RawPackManifest>(join(dirPath, "manifest.json"));
   const wpFile = readJsonFile<{
     work_packages: WorkPackage[];
     requirements: WorkPackageRequirement[];
     catalog: WpCatalogItem[];
     archetypes?: ArchetypeMeta[];
-  }>(join(mtDir, "work_packages.json"));
-  const invFile = readJsonFile<{ rows: InventorySeedRow[] }>(join(mtDir, "inventory_seed.json"));
-  const mmpFile = readJsonFile<{ tasks: MmpTask[] }>(join(mtDir, "mmp_tasks.json"));
-  const triageFile = readJsonFile<{ holds: PackBundle["seed_triage_holds"] }>(join(mtDir, "triage_holds.json"));
+  }>(join(dirPath, "work_packages.json"));
+  const invFile = readJsonFile<{ rows: InventorySeedRow[] }>(join(dirPath, "inventory_seed.json"));
+  const mmpFile = readJsonFile<{ tasks: MmpTask[] }>(join(dirPath, "mmp_tasks.json"));
+  const triageFile = readJsonFile<{ holds: PackBundle["seed_triage_holds"] }>(join(dirPath, "triage_holds.json"));
 
-  const wps = wpFile?.work_packages ?? [];
-  const reqs = wpFile?.requirements ?? [];
-  const catalog = wpFile?.catalog ?? [];
-  const invRows = invFile?.rows ?? [];
-  const tasks = mmpFile?.tasks ?? [];
+  const mosId = (manifest.mos_id || legacy?.mos_id || packId.toUpperCase()).trim();
+  const shortPrefix = (manifest.short_label || mosId).trim().toUpperCase().replace(/[^A-Z0-9]+/g, "-");
+  const defaultEquipParent = manifest.default_parent_sys || `${shortPrefix}-SYS-01`;
+  const defaultSupParent = manifest.default_support_sys || `${shortPrefix}-SUP-01`;
 
-  cachedMotorT = {
+  const wps = wpFile?.work_packages ?? INITIAL_WORK_PACKAGES;
+  const reqs = wpFile?.requirements ?? INITIAL_WP_REQUIREMENTS;
+  const catalog = wpFile?.catalog ?? INITIAL_WP_CATALOG;
+  const tasks = mmpFile?.tasks ?? INITIAL_MMP_TASKS;
+  const invRows: InventorySeedRow[] =
+    invFile?.rows ??
+    catalog.map((c) => ({
+      uid: c.uid,
+      parent_sys: c.kind === "equipment" ? defaultEquipParent : defaultSupParent,
+      archetype_uid: c.archetype_uid ?? null,
+      item_kind: c.kind,
+      nsn_pn: c.uid,
+      label: c.label,
+      category: c.kind === "consumable" ? "Hardware" : c.kind === "tool_family" ? "Tools" : "Gauges",
+      location_zone: c.location,
+      auth_qty: Math.max(1, c.on_hand),
+      on_hand_qty: c.on_hand,
+      status: c.status === "FMC" || c.status === "OK" ? "FMC" : "NMCM",
+      cal_due_date: c.cal_due_date ?? null,
+      meter_type: c.meter_type ?? "none",
+      meter_current: c.meter_current ?? null,
+      meter_due: c.meter_due ?? null,
+      ero_sr: c.ero_sr ?? null,
+      nmcs_eta: c.nmcs_eta ?? null,
+      sl3_waiver: c.sl3_waiver ?? null,
+    }));
+
+  return {
     summary: {
-      pack_id: "motor-t",
-      mos_id: "MOTOR-T",
-      display_name: manifest?.display_name ?? "Motor Transport / HMMWV Fleet Showcase",
-      register_ver: manifest?.register_ver ?? "mt-reg-2026.12.20-cots",
-      labeling_ver: manifest?.labeling_ver ?? "mt-lbl-v3.1",
-      assets_ver: manifest?.assets_ver ?? "mt-assets-154-v3.1.0",
-      asset_base_url: "/packs/motor-t",
+      pack_id: packId,
+      mos_id: mosId,
+      display_name: manifest.display_name || legacy?.display_name || `${mosId} Pack`,
+      register_ver: manifest.register_ver || legacy?.register_ver || "reg-unversioned",
+      labeling_ver: manifest.labeling_ver || legacy?.labeling_ver || "lbl-unversioned",
+      assets_ver: manifest.assets_ver || legacy?.assets_ver || "assets-unversioned",
+      asset_base_url: `/packs/${dirName}`,
       inventory_count: invRows.length,
       work_package_count: wps.length,
       mmp_task_count: tasks.length,
-      dimensional_claim: false,
+      dimensional_claim: Boolean(manifest.dimensional_claim),
     },
     work_packages: wps,
     requirements: reqs,
@@ -233,13 +303,26 @@ function loadMotorTBundle(): PackBundle {
     inventory_rows: invRows,
     seed_triage_holds: triageFile?.holds ?? [],
   };
-  return cachedMotorT;
 }
 
 export function getPackBundle(packId: SupportedPackId): PackBundle {
-  return packId === "motor-t" ? loadMotorTBundle() : loadEafBundle();
+  const matched = matchSupportedPack(packId);
+  if (!matched) {
+    throw new UnknownPackError(packId);
+  }
+  const existing = cachedBundles.get(matched);
+  if (existing) return existing;
+  const entry = discoverPacks().get(matched)!;
+  const bundle = loadPackFromManifest(entry);
+  cachedBundles.set(matched, bundle);
+  return bundle;
 }
 
 export function listPackSummaries(): PackSummary[] {
-  return [loadMotorTBundle().summary, loadEafBundle().summary];
+  const summaries: PackSummary[] = [];
+  const sorted = [...discoverPacks().keys()].sort();
+  for (const id of sorted) {
+    summaries.push(getPackBundle(id).summary);
+  }
+  return summaries;
 }

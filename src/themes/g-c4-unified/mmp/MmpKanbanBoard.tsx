@@ -5,6 +5,7 @@ import { humanLabel } from "../../../core/domain/humanLabels";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, MapPin, Plus } from "lucide-react";
 import { HelpPopover, Kbd } from "../HelpPopover";
+import { Button, Input, Select, SectionHeader } from "../../../ui";
 import {
   ALLOWED_CATEGORIES,
   ALLOWED_PRIORITIES,
@@ -154,14 +155,14 @@ export function MmpKanbanBoard({
             Flat 5-column MMP board. Click any card to zoom to its linked asset/room. Moving to Done (5) requires custodian initials.
           </HelpPopover>
         </div>
-        <button
-          type="button"
+        <Button
+          size="compact"
           className="amv-mini-btn"
           data-testid="mmp-add-task-btn"
           onClick={() => setAdding((v) => !v)}
         >
           <Plus size={12} aria-hidden="true" /> New Task
-        </button>
+        </Button>
       </div>
 
       {/* Mobile 390px horizontal tap column switcher (44px tap targets) */}
@@ -169,24 +170,25 @@ export function MmpKanbanBoard({
         {MMP_KANBAN_COLUMNS.map((col) => {
           const count = (byCol.get(col.key) ?? []).length;
           return (
-            <button
+            <Button
               key={col.key}
-              type="button"
               role="tab"
+              size="compact"
+              variant={activeCol === col.key ? "primary" : "ghost"}
               aria-selected={activeCol === col.key}
               className={`mmp-switcher-btn${activeCol === col.key ? " active" : ""}`}
               data-testid={`mmp-switch-${col.key}`}
               onClick={() => setActiveCol(col.key)}
             >
               {col.shortLabel} ({count})
-            </button>
+            </Button>
           );
         })}
       </div>
 
       {adding && (
         <form className="mmp-quick-add" onSubmit={handleCreateTask} data-testid="mmp-quick-add-form">
-          <input
+          <Input
             type="text"
             className="mmp-input"
             placeholder="Task title…"
@@ -194,17 +196,13 @@ export function MmpKanbanBoard({
             onChange={(e) => setDraftTitle(e.target.value)}
             required
           />
-          <select className="amv-select" value={draftCat} onChange={(e) => setDraftCat(e.target.value as MmpCategory)} aria-label="Category">
-            {ALLOWED_CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
-          </select>
-          <select className="amv-select" value={draftPri} onChange={(e) => setDraftPri(e.target.value as MmpPriority)} aria-label="Priority">
-            {ALLOWED_PRIORITIES.map((p) => <option key={p} value={p}>{p}</option>)}
-          </select>
-          <input type="date" className="mmp-input" value={draftDue} onChange={(e) => setDraftDue(e.target.value)} aria-label="Due date" />
-          <input type="text" className="mmp-input" placeholder="Role" value={draftRole} onChange={(e) => setDraftRole(e.target.value)} aria-label="Owner role" />
-          <input type="text" className="mmp-input" placeholder="Room / Asset" value={draftNode} onChange={(e) => setDraftNode(e.target.value)} aria-label="Linked asset or location" />
-          <button type="submit" className="ui-btn ui-btn-primary">Add</button>
-          <button type="button" className="amv-mini-btn" onClick={() => setAdding(false)}>Cancel</button>
+          <Select className="amv-select" compact value={draftCat} onChange={(val) => setDraftCat(val as MmpCategory)} label="Category" options={ALLOWED_CATEGORIES.map((c) => ({ value: c, label: c }))} />
+          <Select className="amv-select" compact value={draftPri} onChange={(val) => setDraftPri(val as MmpPriority)} label="Priority" options={ALLOWED_PRIORITIES.map((p) => ({ value: p, label: p }))} />
+          <Input type="date" className="mmp-input" value={draftDue} onChange={(e) => setDraftDue(e.target.value)} aria-label="Due date" />
+          <Input type="text" className="mmp-input" placeholder="Role" value={draftRole} onChange={(e) => setDraftRole(e.target.value)} aria-label="Owner role" />
+          <Input type="text" className="mmp-input" placeholder="Room / Asset" value={draftNode} onChange={(e) => setDraftNode(e.target.value)} aria-label="Linked asset or location" />
+          <Button type="submit" variant="primary">Add</Button>
+          <Button size="compact" className="amv-mini-btn" onClick={() => setAdding(false)}>Cancel</Button>
         </form>
       )}
 
@@ -212,7 +210,7 @@ export function MmpKanbanBoard({
         <div className="mmp-signoff-bar" role="dialog" aria-label="Verify task completion" data-testid="mmp-signoff-dialog">
           <span className="mmp-mono">{signOffTarget.task_uid}</span>
           <span>Sign off Done / Verified:</span>
-          <input
+          <Input
             type="text"
             className="mmp-input"
             placeholder="Initials (e.g. J.D.)"
@@ -221,10 +219,10 @@ export function MmpKanbanBoard({
             onChange={(e) => setSignOffInitials(e.target.value)}
             data-testid="mmp-signoff-input"
           />
-          <button type="button" className="bi-nav-btn active" onClick={handleConfirmSignOff} data-testid="mmp-signoff-confirm">
+          <Button size="compact" variant="primary" className="bi-nav-btn active" onClick={handleConfirmSignOff} data-testid="mmp-signoff-confirm">
             <Check size={12} aria-hidden="true" /> Verify
-          </button>
-          <button type="button" className="amv-mini-btn" onClick={() => setSignOffTarget(null)}>Cancel</button>
+          </Button>
+          <Button size="compact" className="amv-mini-btn" onClick={() => setSignOffTarget(null)}>Cancel</Button>
         </div>
       )}
 
@@ -239,10 +237,10 @@ export function MmpKanbanBoard({
               data-testid={`mmp-col-${col.key}`}
               aria-label={col.label}
             >
-              <header className="mmp-col-head">
+              <SectionHeader className="mmp-col-head">
                 <span className="mmp-col-title">{col.label}</span>
                 <span className="mmp-col-count">{list.length}</span>
-              </header>
+              </SectionHeader>
               <div className="mmp-col-body">
                 {list.length === 0 ? (
                   <div className="mmp-col-empty">-</div>
@@ -288,17 +286,15 @@ export function MmpKanbanBoard({
                           ) : (
                             <span className="mmp-crumb muted">Unlinked</span>
                           )}
-                          <select
+                          <Select
                             className="mmp-move-select"
-                            aria-label={`Move ${t.task_uid}`}
+                            compact
+                            label={`Move ${t.task_uid}`}
                             value={t.status}
                             onClick={(e) => e.stopPropagation()}
-                            onChange={(e) => requestMove(t, e.target.value as MmpStatus)}
-                          >
-                            {MMP_KANBAN_COLUMNS.map((opt) => (
-                              <option key={opt.key} value={opt.key}>{opt.num}. {opt.shortLabel}</option>
-                            ))}
-                          </select>
+                            onChange={(val) => requestMove(t, val as MmpStatus)}
+                            options={MMP_KANBAN_COLUMNS.map((opt) => ({ value: opt.key, label: `${opt.num}. ${opt.shortLabel}` }))}
+                          />
                         </div>
                       </article>
                     );

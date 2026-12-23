@@ -7,7 +7,7 @@ export class OfflineZipAssetsAdapter implements AssetsAdapter {
   private ver = "assets-pack-clean";
   private readonly entries = new Map<string, Uint8Array>();
 
-  constructor(mosId = "EAF") {
+  constructor(mosId = "") {
     this.mosId = mosId;
   }
 
@@ -30,7 +30,7 @@ export class OfflineZipAssetsAdapter implements AssetsAdapter {
       paths.push(norm);
     }
     paths.sort();
-    const manifestBytes = this.entries.get("manifest.json");
+    const manifestBytes = this.entries.get("pack-manifest.json") ?? this.entries.get("manifest.json");
     if (manifestBytes) {
       try {
         const parsed = JSON.parse(new TextDecoder().decode(manifestBytes)) as { assets_ver?: string };

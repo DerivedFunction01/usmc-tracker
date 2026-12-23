@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
-const outDir = mkdtempSync(join(tmpdir(), "eaf-db-inline-test-"));
+const outDir = mkdtempSync(join(tmpdir(), "tracker-db-inline-test-"));
 
 let failures = 0;
 const check = (name, ok, detail = "") => {
@@ -98,11 +98,11 @@ check(
 
 // 5. CB-SF11: linked when programme_id column exists
 reopened.run("ALTER TABLE items ADD COLUMN programme_id TEXT");
-reopened.run("UPDATE items SET programme_id = 'PRG-FARP' WHERE id = 'ITM-SOLO'");
+reopened.run("UPDATE items SET programme_id = 'PRG-ALPHA' WHERE id = 'ITM-SOLO'");
 const progLinked = getProgrammeExposureSummary(reopened);
 check(
   "cb_sf11_linked_partition",
-  progLinked.linkageStatus === "linked" && progLinked.programmes[0]?.programmeId === "PRG-FARP" && progLinked.unlinkedCount === 3,
+  progLinked.linkageStatus === "linked" && progLinked.programmes[0]?.programmeId === "PRG-ALPHA" && progLinked.unlinkedCount === 3,
   JSON.stringify(progLinked)
 );
 

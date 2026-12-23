@@ -1,1 +1,1 @@
-"""Modularized deterministic EAF constraint scanner package."""
+"""Modularized deterministic tracker constraint scanner package."""

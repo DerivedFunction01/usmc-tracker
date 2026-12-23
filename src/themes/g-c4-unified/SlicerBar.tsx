@@ -1,6 +1,7 @@
 /** Extracted SlicerBar component (P2 refactor to keep BiDashboard < 700 lines). */
 import { useState } from "react";
 import { Bookmark, Filter, RotateCcw } from "lucide-react";
+import { Button, Field, Input, Select } from "../../ui";
 import type { AnalyticsFacetOption } from "../../core/ports";
 import {
   EMPTY_SLICERS,
@@ -61,34 +62,35 @@ export function SlicerBar({
           <Bookmark size={12} className="gc4-icon-va" /> Bookmarks
         </span>
         {bookmarks.map((bm) => (
-          <button
+          <Button
             key={bm.id}
-            type="button"
+            size="compact"
             className={activeBookmarkId === bm.id ? "bi-bookmark-btn active" : "bi-bookmark-btn"}
             onClick={() => onApplyBookmark(bm)}
             title={bm.description}
           >
             {bm.label}
-          </button>
+          </Button>
         ))}
-        <button
-          type="button"
+        <Button
+          size="compact"
           className="bi-bookmark-btn"
           onClick={() => setShowSave((v) => !v)}
         >
           + Save view
-        </button>
+        </Button>
         {showSave && (
           <span className="row gc4-m0">
-            <input
+            <Input
               value={bmName}
               onChange={(e) => setBmName(e.target.value)}
               placeholder="Bookmark name"
               aria-label="Bookmark name"
               className="gc4-w-150"
             />
-            <button
-              type="button"
+            <Button
+              size="compact"
+              variant="primary"
               onClick={() => {
                 if (!bmName.trim()) return;
                 onSaveBookmark(bmName.trim());
@@ -97,82 +99,78 @@ export function SlicerBar({
               }}
             >
               Save
-            </button>
+            </Button>
           </span>
         )}
       </div>
 
-      <button
-        type="button"
+      <Button
+        variant="ghost"
         className="bi-slicer-toggle"
         aria-expanded={mobileFiltersOpen}
         onClick={() => setMobileFiltersOpen((v) => !v)}
       >
         <span><Filter size={12} className="gc4-icon-va" /> Filters{chips.length ? ` (${chips.length} active)` : ""}</span>
         <span>{mobileFiltersOpen ? "Hide" : "Show"}</span>
-      </button>
+      </Button>
       <div className={`bi-slicer-grid${mobileFiltersOpen ? "" : " is-mobile-collapsed"}`}>
-        <div className="bi-slicer-field">
-          <label htmlFor="bi-slicer-class">Shortfall class</label>
-          <select
+        <Field label="Shortfall class" htmlFor="bi-slicer-class" className="bi-slicer-field">
+          <Select
             id="bi-slicer-class"
+            label="Shortfall class"
             value={slicers.shortfallClass ?? ""}
-            onChange={(e) => onUpdateSlicer("shortfallClass", e.target.value || null)}
-          >
-            <option value="">All classes ({baselineShortfalls})</option>
-            {shortfallClasses.map((o) => (
-              <option key={o.value} value={o.value}>{o.label} ({o.count})</option>
-            ))}
-          </select>
-        </div>
-        <div className="bi-slicer-field">
-          <label htmlFor="bi-slicer-fsc">FSC group (NSN)</label>
-          <select
+            onChange={(v) => onUpdateSlicer("shortfallClass", v || null)}
+            options={[
+              { value: "", label: `All classes (${baselineShortfalls})` },
+              ...shortfallClasses.map((o) => ({ value: o.value, label: `${o.label} (${o.count})` })),
+            ]}
+          />
+        </Field>
+        <Field label="FSC group (NSN)" htmlFor="bi-slicer-fsc" className="bi-slicer-field">
+          <Select
             id="bi-slicer-fsc"
+            label="FSC group (NSN)"
             value={slicers.fscGroup ?? ""}
-            onChange={(e) => onUpdateSlicer("fscGroup", e.target.value || null)}
-          >
-            <option value="">All FSC groups</option>
-            {fscGroups.map((o) => (
-              <option key={o.value} value={o.value}>{o.label} ({o.count})</option>
-            ))}
-          </select>
-        </div>
-        <div className="bi-slicer-field">
-          <label htmlFor="bi-slicer-bay">Location bay</label>
-          <select
+            onChange={(v) => onUpdateSlicer("fscGroup", v || null)}
+            options={[
+              { value: "", label: "All FSC groups" },
+              ...fscGroups.map((o) => ({ value: o.value, label: `${o.label} (${o.count})` })),
+            ]}
+          />
+        </Field>
+        <Field label="Location bay" htmlFor="bi-slicer-bay" className="bi-slicer-field">
+          <Select
             id="bi-slicer-bay"
+            label="Location bay"
             value={slicers.locationBay ?? ""}
-            onChange={(e) => onUpdateSlicer("locationBay", e.target.value || null)}
-          >
-            <option value="">All locations</option>
-            {locationBays.map((o) => (
-              <option key={o.value} value={o.value}>{o.label} ({o.count})</option>
-            ))}
-          </select>
-        </div>
-        <div className="bi-slicer-field">
-          <label htmlFor="bi-slicer-cond">Condition status</label>
-          <select
+            onChange={(v) => onUpdateSlicer("locationBay", v || null)}
+            options={[
+              { value: "", label: "All locations" },
+              ...locationBays.map((o) => ({ value: o.value, label: `${o.label} (${o.count})` })),
+            ]}
+          />
+        </Field>
+        <Field label="Condition status" htmlFor="bi-slicer-cond" className="bi-slicer-field">
+          <Select
             id="bi-slicer-cond"
+            label="Condition status"
             value={slicers.conditionStatus ?? ""}
-            onChange={(e) => onUpdateSlicer("conditionStatus", e.target.value || null)}
-          >
-            <option value="">All conditions</option>
-            {conditionStatuses.map((o) => (
-              <option key={o.value} value={o.value}>{o.label} ({o.count})</option>
-            ))}
-          </select>
-        </div>
-        <div className="bi-slicer-field">
-          <label htmlFor="bi-slicer-q">Quick search</label>
-          <input
+            onChange={(v) => onUpdateSlicer("conditionStatus", v || null)}
+            options={[
+              { value: "", label: "All conditions" },
+              ...conditionStatuses.map((o) => ({ value: o.value, label: `${o.label} (${o.count})` })),
+            ]}
+          />
+        </Field>
+        <Field label="Quick search" htmlFor="bi-slicer-q" className="bi-slicer-field">
+          <Input
             id="bi-slicer-q"
+            type="search"
             value={slicers.search}
             onChange={(e) => onUpdateSlicer("search", e.target.value)}
             placeholder="ID, name, P/N, NSN…"
           />
-        </div>
+        </Field>
       </div>
 
       {hasAnySlicer(slicers) && (
@@ -181,9 +179,9 @@ export function SlicerBar({
             <Filter size={11} className="gc4-icon-va" /> Active
           </span>
           {chips.map((chip) => (
-            <button
+            <Button
               key={chip.key}
-              type="button"
+              size="compact"
               className="bi-chip"
               onClick={() =>
                 onUpdateSlicer(
@@ -194,10 +192,11 @@ export function SlicerBar({
               title="Remove filter"
             >
               {chip.label} ×
-            </button>
+            </Button>
           ))}
-          <button
-            type="button"
+          <Button
+            size="compact"
+            variant="ghost"
             className="linklike"
             onClick={() => {
               void EMPTY_SLICERS;
@@ -205,7 +204,7 @@ export function SlicerBar({
             }}
           >
             <RotateCcw size={12} className="gc4-icon-va" /> Reset all
-          </button>
+          </Button>
         </div>
       )}
     </section>

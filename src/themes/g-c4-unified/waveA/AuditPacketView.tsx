@@ -3,7 +3,7 @@
  * T10 density cure: Unified UI Kit primitives + compact tables + PaginationBar on broken log. */
 import { ArrowLeft, Printer } from "lucide-react";
 import { useFsmaoPacket, type ViewKey } from "../../../core/ports";
-import { Badge, Button, EmptyStrip, Icon, PaginationBar, usePagination } from "../../../ui";
+import { Badge, Button, EmptyStrip, Icon, PaginationBar, usePagination, SectionHeader, KeyValueTable, DataTable } from "../../../ui";
 
 interface Props {
   onNavigate: (view: ViewKey, param?: string | null) => void;
@@ -50,7 +50,7 @@ export function AuditPacketView({ onNavigate }: Props) {
       </div>
 
       <article className="gc2-card wa-audit-sheet wa-compact-card">
-        <header className="wa-audit-head">
+        <SectionHeader className="wa-audit-head">
           <div>
             <h2 className="wa-audit-h2">{data.populationLabel} - Inspection Brief</h2>
             <p className="wa-sub">Generated: {data.generatedAtIso}. Storage: Local browser (offline).</p>
@@ -58,21 +58,19 @@ export function AuditPacketView({ onNavigate }: Props) {
           <Badge tone={data.shortfallCount === 0 ? "ok" : "warn"} mono>
             {data.shortfallCount === 0 ? "NOMINAL (0 SHORTFALLS)" : `${data.shortfallCount} OPEN SHORTFALLS`}
           </Badge>
-        </header>
+        </SectionHeader>
 
         <section className="wa-audit-block">
           <h3>1. Pack Integrity &amp; SHA-256 Lineage</h3>
-          <table className="wa-table wa-table-compact">
-            <tbody>
-              <tr><th>Population</th><td>{data.populationLabel}</td></tr>
-              <tr><th>Active Pack SHA-256</th><td className="gc2-mono wa-break">{data.packSha256}</td></tr>
-              <tr><th>NAVSUP P-485 Closed Sessions</th><td className="gc2-mono">{data.closedSessionsCount}</td></tr>
-              <tr><th>Lineage Validated</th><td>{data.latestP485LineageOk ? "Yes (manifest lineage chain intact)" : "No"}</td></tr>
-              <tr><th>Total Tracked Items</th><td className="gc2-mono">{data.totalItems.toLocaleString()}</td></tr>
-              <tr><th>Unlocated Overflow Tray</th><td className="gc2-mono">{data.unlocatedTotal.toLocaleString()} ({data.triagedCount} triaged in inbox)</td></tr>
-              <tr><th>Active Tool Loaners</th><td className="gc2-mono">{data.activeLoanersCount}</td></tr>
-            </tbody>
-          </table>
+          <KeyValueTable className="wa-table wa-table-compact" compact>
+              <tr><th scope="row">Population</th><td>{data.populationLabel}</td></tr>
+              <tr><th scope="row">Active Pack SHA-256</th><td className="gc2-mono wa-break">{data.packSha256}</td></tr>
+              <tr><th scope="row">NAVSUP P-485 Closed Sessions</th><td className="gc2-mono">{data.closedSessionsCount}</td></tr>
+              <tr><th scope="row">Lineage Validated</th><td>{data.latestP485LineageOk ? "Yes (manifest lineage chain intact)" : "No"}</td></tr>
+              <tr><th scope="row">Total Tracked Items</th><td className="gc2-mono">{data.totalItems.toLocaleString()}</td></tr>
+              <tr><th scope="row">Unlocated Overflow Tray</th><td className="gc2-mono">{data.unlocatedTotal.toLocaleString()} ({data.triagedCount} triaged in inbox)</td></tr>
+              <tr><th scope="row">Active Tool Loaners</th><td className="gc2-mono">{data.activeLoanersCount}</td></tr>
+            </KeyValueTable>
         </section>
 
         <section className="wa-audit-block">
@@ -80,7 +78,7 @@ export function AuditPacketView({ onNavigate }: Props) {
           {data.shortfallsByClass.length === 0 ? (
             <EmptyStrip message={`Zero open shortfalls recorded in ${data.populationLabel}.`} />
           ) : (
-            <table className="wa-table wa-table-compact">
+            <DataTable className="wa-table wa-table-compact" scroll={false} compact>
               <thead>
                 <tr><th>Shortfall Class</th><th>Computed</th><th>Imported</th></tr>
               </thead>
@@ -93,19 +91,17 @@ export function AuditPacketView({ onNavigate }: Props) {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </DataTable>
           )}
         </section>
 
         <section className="wa-audit-block">
           <h3>3. KSD Gaps</h3>
-          <table className="wa-table wa-table-compact">
-            <tbody>
-              <tr><th>Items missing NSN</th><td className="gc2-mono">{data.ksdGaps.missingNsnCount.toLocaleString()}</td></tr>
-              <tr><th>Items missing Part Number</th><td className="gc2-mono">{data.ksdGaps.missingPartNumberCount.toLocaleString()}</td></tr>
-              <tr><th>Unanchored Raster Plates (0 callouts)</th><td className="gc2-mono">{data.ksdGaps.unanchoredPlatesCount}</td></tr>
-            </tbody>
-          </table>
+          <KeyValueTable className="wa-table wa-table-compact" compact>
+              <tr><th scope="row">Items missing NSN</th><td className="gc2-mono">{data.ksdGaps.missingNsnCount.toLocaleString()}</td></tr>
+              <tr><th scope="row">Items missing Part Number</th><td className="gc2-mono">{data.ksdGaps.missingPartNumberCount.toLocaleString()}</td></tr>
+              <tr><th scope="row">Unanchored Raster Plates (0 callouts)</th><td className="gc2-mono">{data.ksdGaps.unanchoredPlatesCount}</td></tr>
+            </KeyValueTable>
         </section>
 
         <section className="wa-audit-block">
@@ -115,7 +111,7 @@ export function AuditPacketView({ onNavigate }: Props) {
           ) : (
             <>
               <div className="table-scroll">
-                <table className="wa-table wa-table-compact">
+                <DataTable className="wa-table wa-table-compact" scroll={false} compact>
                   <thead>
                     <tr><th>Item ID</th><th>Nomenclature</th><th>Inspection Note</th></tr>
                   </thead>
@@ -128,7 +124,7 @@ export function AuditPacketView({ onNavigate }: Props) {
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                </DataTable>
               </div>
               <PaginationBar
                 page={damagedPager.page}

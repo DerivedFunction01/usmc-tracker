@@ -1,14 +1,15 @@
 /** Zero-CDN Interactive 3D/2D Mesh & Orthographic SVG Viewer (G-C4 v3.9.0 / checkpoint-017).
- * Embedded pack meshes (29 EAF / 7 Motor T) render on first load with wheel zoom, drag orbit,
+ * Embedded pack meshes render on first load with wheel zoom, drag orbit,
  * Shift-drag / 2-finger pan, pinch zoom, simplified chrome, and landscape-first fullscreen mode. */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Box, Eye, Focus, Layers, Maximize2, Minimize2, Minus, Plus, RotateCcw, Compass, ScanEye, Scissors, SlidersHorizontal } from "lucide-react";
-import eafMeshesRaw from "virtual:embedded-meshes-eaf";
+import primaryMeshesRaw from "virtual:embedded-meshes-primary";
 import mtMeshesRaw from "virtual:embedded-meshes-mt";
 import { CadOutliner } from "./CadOutliner";
 import { ViewCube } from "./ViewCube";
 import { HelpPopover, Kbd } from "../HelpPopover";
+import { Button, FileTrigger, Input, Select } from "../../../ui";
 import { hydrateSpatialZip, type Q5FamilyRecord } from "./zipHydrator";
 import {
   buildOrthoSvgPaths, computeExplodeVectors, computeGroupBounds,
@@ -19,12 +20,12 @@ import {
 
 export type { EmbeddedMesh };
 
-const EAF_MESH_PACK = eafMeshesRaw as unknown as EmbeddedMeshPack;
-const MT_MESH_PACK = mtMeshesRaw as unknown as EmbeddedMeshPack;
+const PRIMARY_MESH_PACK = primaryMeshesRaw as unknown as EmbeddedMeshPack;
+const SECONDARY_MESH_PACK = mtMeshesRaw as unknown as EmbeddedMeshPack;
 
-export const EMBEDDED_MODEL_LIST: EmbeddedMesh[] = Object.values(EAF_MESH_PACK.models);
-export const EMBEDDED_MODEL_COUNT: number = EAF_MESH_PACK.model_count;
-export const MT_EMBEDDED_MODEL_COUNT: number = MT_MESH_PACK.model_count;
+export const EMBEDDED_MODEL_LIST: EmbeddedMesh[] = Object.values(PRIMARY_MESH_PACK.models);
+export const EMBEDDED_MODEL_COUNT: number = PRIMARY_MESH_PACK.model_count;
+export const MT_EMBEDDED_MODEL_COUNT: number = SECONDARY_MESH_PACK.model_count;
 
 export interface AssetModelViewerProps {
   selectedModelId: string;
@@ -67,19 +68,19 @@ function normalizeZUpToYUp(m: EmbeddedMesh): EmbeddedMesh {
 }
 
 export function AssetModelViewer({
-  selectedModelId, onSelectModel, requestedPartName, onClearRequestedPart, onQ5FamiliesLoaded, polarity, population = "eaf",
+  selectedModelId, onSelectModel, requestedPartName, onClearRequestedPart, onQ5FamiliesLoaded, polarity, population = "",
 }: AssetModelViewerProps) {
-  const isMtPack = population.toLowerCase().includes("motor") || population.toLowerCase() === "mt";
-  const activeMeshPack: EmbeddedMeshPack = isMtPack ? MT_MESH_PACK : EAF_MESH_PACK;
+  const isSecondaryPack = population.toLowerCase().includes("motor") || population.toLowerCase() === "mt";
+  const activeMeshPack: EmbeddedMeshPack = isSecondaryPack ? SECONDARY_MESH_PACK : PRIMARY_MESH_PACK;
 
   const [hydratedModels, setHydratedModels] = useState<Record<string, EmbeddedMesh>>({});
   const allModelsMap = useMemo(() => {
     const base: Record<string, EmbeddedMesh> = {};
     for (const [k, v] of Object.entries(activeMeshPack.models)) {
-      base[k] = isMtPack ? normalizeZUpToYUp(v) : v;
+      base[k] = isSecondaryPack ? normalizeZUpToYUp(v) : v;
     }
     return { ...base, ...hydratedModels };
-  }, [activeMeshPack, hydratedModels, isMtPack]);
+  }, [activeMeshPack, hydratedModels, isSecondaryPack]);
   const allModelList = useMemo(() => Object.values(allModelsMap), [allModelsMap]);
   const mesh: EmbeddedMesh = allModelsMap[selectedModelId] || allModelList[0] || {
     id: "PRIMARY", label: "No Model Loaded", queue: "", basis: "nominal",
@@ -121,16 +122,16 @@ export function AssetModelViewer({
   const [domTheme, setDomTheme] = useState<string>(() => readDomTheme(polarity));
   const [canvasSize, setCanvasSize] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
   const [packStatus, setPackStatus] = useState<string>(
-    `${activeMeshPack.model_count} embedded (${isMtPack ? "Motor T" : "EAF"})`,
+    `${activeMeshPack.model_count} embedded (${population ? population.toUpperCase() : "PACK"})`,
   );
   const packInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     setHydratedModels({});
-    setPackStatus(`${activeMeshPack.model_count} embedded (${isMtPack ? "Motor T" : "EAF"})`);
+    setPackStatus(`${activeMeshPack.model_count} embedded (${population ? population.toUpperCase() : "PACK"})`);
     setPan({ x: 0, y: 0 });
     setZoom(1.0);
-  }, [isMtPack, activeMeshPack.model_count]);
+  }, [isSecondaryPack, activeMeshPack.model_count]);
 
   const handleLoadSpatialZip = async (file: File | null) => {
     if (!file) return;
@@ -339,7 +340,7 @@ export function AssetModelViewer({
     const cy = Math.cos(yaw), sy = Math.sin(yaw);
     const cp = Math.cos(pitch), sp = Math.sin(pitch);
     const portraitPad = W <= 440 ? 0.84 : 1.0;
-    const scale = ((Math.min(W, H) * (isMtPack ? 0.84 : 0.70) * portraitPad) / Math.max(0.1, camFocus.span)) * zoom;
+    const scale = ((Math.min(W, H) * (isSecondaryPack ? 0.84 : 0.70) * portraitPad) / Math.max(0.1, camFocus.span)) * zoom;
     const cxScreen = W * (W <= 440 ? 0.46 : 0.5) + pan.x, cyScreen = H * (W <= 440 ? 0.55 : 0.50) + pan.y;
     const { v, f, groups, bbox } = mesh;
     const explodeScale = (explodePct / 100) * mesh.span * 0.55;
@@ -390,7 +391,7 @@ export function AssetModelViewer({
       }
       if (wpts.length < 3) continue;
       const clipped = sliceOn && (coordSum / wpts.length) > sliceThresh;
-      if (isMtPack && wpts.length === 4) {
+      if (isSecondaryPack && wpts.length === 4) {
         const d01 = Math.hypot(wpts[1][0] - wpts[0][0], wpts[1][1] - wpts[0][1], wpts[1][2] - wpts[0][2]);
         const d12 = Math.hypot(wpts[2][0] - wpts[1][0], wpts[2][1] - wpts[1][1], wpts[2][2] - wpts[1][2]);
         if (d01 > subdivThresh || d12 > subdivThresh) {
@@ -507,23 +508,27 @@ export function AssetModelViewer({
         <div className="amv-controls-top">
           <label className="amv-select-label">
             <span className="amv-select-text">Model</span>
-            <select className="amv-select" data-testid="viewer-model-select" value={mesh.id} onChange={(e) => onSelectModel(e.target.value)}>
-              {allModelList.map((m) => (
-                <option key={m.id} value={m.id}>[{m.queue}] {m.label}</option>
-              ))}
-            </select>
+            <Select
+              className="amv-select"
+              testId="viewer-model-select"
+              label="Model"
+              compact
+              value={mesh.id}
+              onChange={(val) => onSelectModel(val)}
+              options={allModelList.map((m) => ({ value: m.id, label: `[${m.queue}] ${m.label}` }))}
+            />
           </label>
           <div className="amv-seg" role="group" aria-label="Viewer mode">
-            <button type="button" className={`bi-nav-btn${viewMode === "3d" ? " active" : ""}`} data-testid="viewer-mode-3d" onClick={() => setViewMode("3d")}>
+            <Button size="compact" variant={viewMode === "3d" ? "primary" : "default"} className={`bi-nav-btn${viewMode === "3d" ? " active" : ""}`} data-testid="viewer-mode-3d" onClick={() => setViewMode("3d")}>
               <Compass size={13} aria-hidden="true" /> 3D
-            </button>
-            <button type="button" className={`bi-nav-btn${viewMode === "2d" ? " active" : ""}`} data-testid="viewer-mode-2d" onClick={() => setViewMode("2d")}>
+            </Button>
+            <Button size="compact" variant={viewMode === "2d" ? "primary" : "default"} className={`bi-nav-btn${viewMode === "2d" ? " active" : ""}`} data-testid="viewer-mode-2d" onClick={() => setViewMode("2d")}>
               <Layers size={13} aria-hidden="true" /> 2D
-            </button>
+            </Button>
           </div>
-          <button
+          <Button
             ref={expandBtnRef}
-            type="button"
+            size="compact"
             className="amv-mini-btn"
             data-testid="viewer-fullscreen-btn"
             aria-label={fullscreen ? "Exit fullscreen viewer" : "Expand fullscreen landscape viewer"}
@@ -531,58 +536,66 @@ export function AssetModelViewer({
           >
             {fullscreen ? <Minimize2 size={13} aria-hidden="true" /> : <Maximize2 size={13} aria-hidden="true" />}
             {fullscreen ? " Close" : " Expand"}
-          </button>
+          </Button>
         </div>
       </div>
 
       {fullscreen && !hintDismissed && (
         <div className="amv-portrait-hint" role="status">
           <span>Rotate to landscape for a wider view.</span>
-          <button type="button" className="amv-mini-btn" onClick={() => setHintDismissed(true)}>Dismiss</button>
+          <Button size="compact" className="amv-mini-btn" onClick={() => setHintDismissed(true)}>Dismiss</Button>
         </div>
       )}
 
       <div className="amv-toolbar-compact">
         {/* Camera presets unified into Onshape-style ViewCube */}
-        <button type="button" className={`amv-mini-btn${showParts ? " active" : ""}`} data-testid="viewer-parts-toggle" onClick={() => setShowParts((p) => !p)}>
+        <Button size="compact" variant={showParts ? "primary" : "default"} className={`amv-mini-btn${showParts ? " active" : ""}`} data-testid="viewer-parts-toggle" onClick={() => setShowParts((p) => !p)}>
           Parts ({mesh.group_count})
-        </button>
-        <button type="button" className={`amv-mini-btn${showTools ? " active" : ""}`} data-testid="viewer-tools-toggle" aria-expanded={showTools} onClick={() => setShowTools((p) => !p)}>
+        </Button>
+        <Button size="compact" variant={showTools ? "primary" : "default"} className={`amv-mini-btn${showTools ? " active" : ""}`} data-testid="viewer-tools-toggle" aria-expanded={showTools} onClick={() => setShowTools((p) => !p)}>
           <SlidersHorizontal size={12} aria-hidden="true" /> Tools
-        </button>
-        <button type="button" className="amv-mini-btn" title="Reset view (hotkey F frames selected)" onClick={resetAll}>
+        </Button>
+        <Button size="compact" className="amv-mini-btn" title="Reset view (hotkey F frames selected)" onClick={resetAll}>
           <RotateCcw size={12} aria-hidden="true" /> Reset
-        </button>
-        <input ref={packInputRef} type="file" accept=".zip" hidden data-testid="spatial-zip-input" onChange={(e) => { void handleLoadSpatialZip(e.target.files?.[0] || null); e.currentTarget.value = ""; }} />
-        <button type="button" className="amv-mini-btn" data-testid="load-spatial-zip-btn" title="Load local asset .zip" onClick={() => packInputRef.current?.click()}>
+        </Button>
+        <FileTrigger
+          ref={packInputRef}
+          accept=".zip"
+          size="compact"
+          buttonClassName="amv-mini-btn"
+          buttonTestId="load-spatial-zip-btn"
+          data-testid="spatial-zip-input"
+          title="Load local asset .zip"
+          onChange={(e) => { void handleLoadSpatialZip(e.target.files?.[0] || null); e.currentTarget.value = ""; }}
+        >
           Load .zip
-        </button>
+        </FileTrigger>
       </div>
 
       {showTools && viewMode === "3d" && (
         <div className="amv-tools-drawer" data-testid="viewer-tools-drawer">
-          <button type="button" className={`amv-mini-btn${wireframe ? " active" : ""}`} data-testid="viewer-wireframe-btn" onClick={() => setWireframe((w) => !w)}>
+          <Button size="compact" variant={wireframe ? "primary" : "default"} className={`amv-mini-btn${wireframe ? " active" : ""}`} data-testid="viewer-wireframe-btn" onClick={() => setWireframe((w) => !w)}>
             <Eye size={12} aria-hidden="true" /> {wireframe ? "Wireframe" : "Shaded"}
-          </button>
-          <button type="button" className={`amv-mini-btn${xray ? " active" : ""}`} data-testid="viewer-xray-btn" onClick={() => setXray((p) => !p)}>
+          </Button>
+          <Button size="compact" variant={xray ? "primary" : "default"} className={`amv-mini-btn${xray ? " active" : ""}`} data-testid="viewer-xray-btn" onClick={() => setXray((p) => !p)}>
             <ScanEye size={12} aria-hidden="true" /> X-Ray
-          </button>
-          <button type="button" className={`amv-mini-btn${isolated ? " active" : ""}`} data-testid="viewer-isolate-btn" onClick={toggleIsolate}>
+          </Button>
+          <Button size="compact" variant={isolated ? "primary" : "default"} className={`amv-mini-btn${isolated ? " active" : ""}`} data-testid="viewer-isolate-btn" onClick={toggleIsolate}>
             <Focus size={12} aria-hidden="true" /> Isolate
-          </button>
-          <button type="button" className={`amv-mini-btn${sliceOn ? " active" : ""}`} data-testid="viewer-slice-btn" onClick={() => setSliceOn((p) => !p)}>
+          </Button>
+          <Button size="compact" variant={sliceOn ? "primary" : "default"} className={`amv-mini-btn${sliceOn ? " active" : ""}`} data-testid="viewer-slice-btn" onClick={() => setSliceOn((p) => !p)}>
             <Scissors size={12} aria-hidden="true" /> Slice
-          </button>
-          <button type="button" className={`amv-mini-btn${showHud ? " active" : ""}`} data-testid="viewer-hud-btn" onClick={() => setShowHud((p) => !p)}>
+          </Button>
+          <Button size="compact" variant={showHud ? "primary" : "default"} className={`amv-mini-btn${showHud ? " active" : ""}`} data-testid="viewer-hud-btn" onClick={() => setShowHud((p) => !p)}>
             HUD
-          </button>
+          </Button>
           <label className="amv-zoom-label">
-            Explode {explodePct}% <input type="range" min={0} max={100} step={5} value={explodePct} data-testid="viewer-explode-slider" onChange={(e) => setExplodePct(parseInt(e.target.value, 10))} aria-label="Exploded assembly separation" />
+            Explode {explodePct}% <Input type="range" min={0} max={100} step={5} value={explodePct} data-testid="viewer-explode-slider" onChange={(e) => setExplodePct(parseInt(e.target.value, 10))} aria-label="Exploded assembly separation" />
           </label>
-          {!isMtPack && mesh.id !== "PRIMARY" && (
+          {!isSecondaryPack && mesh.id !== "PRIMARY" && (
             <div className="amv-seg" role="group" aria-label="Asset configuration">
-              <button type="button" className={`amv-mini-btn${m31Config === "MOBILE" ? " active" : ""}`} data-testid="viewer-m31-mobile" onClick={() => setM31Config("MOBILE")}>MOBILE</button>
-              <button type="button" className={`amv-mini-btn${m31Config === "STATIONARY" ? " active" : ""}`} data-testid="viewer-m31-stationary" onClick={() => setM31Config("STATIONARY")}>STATIONARY</button>
+              <Button size="compact" variant={m31Config === "MOBILE" ? "primary" : "default"} className={`amv-mini-btn${m31Config === "MOBILE" ? " active" : ""}`} data-testid="viewer-m31-mobile" onClick={() => setM31Config("MOBILE")}>MOBILE</Button>
+              <Button size="compact" variant={m31Config === "STATIONARY" ? "primary" : "default"} className={`amv-mini-btn${m31Config === "STATIONARY" ? " active" : ""}`} data-testid="viewer-m31-stationary" onClick={() => setM31Config("STATIONARY")}>STATIONARY</Button>
             </div>
           )}
         </div>
@@ -591,11 +604,11 @@ export function AssetModelViewer({
       {viewMode === "3d" && sliceOn && (
         <div className="amv-slice-bar" data-testid="viewer-slice-bar" aria-label="Non-destructive section slice controls">
           <span className="amv-slice-tag">SECTION SLICE ({sliceAxis.toUpperCase()})</span>
-          <button type="button" className={`amv-mini-btn${sliceAxis === "y" ? " active" : ""}`} onClick={() => setSliceAxis("y")}>Y-Axis</button>
-          <button type="button" className={`amv-mini-btn${sliceAxis === "z" ? " active" : ""}`} onClick={() => setSliceAxis("z")}>Z-Axis</button>
-          <input type="range" min={10} max={98} step={2} value={slicePct} data-testid="viewer-slice-slider" onChange={(e) => setSlicePct(parseInt(e.target.value, 10))} aria-label="Section slice plane position" />
+          <Button size="compact" variant={sliceAxis === "y" ? "primary" : "default"} className={`amv-mini-btn${sliceAxis === "y" ? " active" : ""}`} onClick={() => setSliceAxis("y")}>Y-Axis</Button>
+          <Button size="compact" variant={sliceAxis === "z" ? "primary" : "default"} className={`amv-mini-btn${sliceAxis === "z" ? " active" : ""}`} onClick={() => setSliceAxis("z")}>Z-Axis</Button>
+          <Input type="range" min={10} max={98} step={2} value={slicePct} data-testid="viewer-slice-slider" onChange={(e) => setSlicePct(parseInt(e.target.value, 10))} aria-label="Section slice plane position" />
           <span className="amv-slice-val">{slicePct}%</span>
-          <button type="button" className="amv-mini-btn" onClick={() => setSliceOn(false)}>Off</button>
+          <Button size="compact" className="amv-mini-btn" onClick={() => setSliceOn(false)}>Off</Button>
         </div>
       )}
 
@@ -682,8 +695,8 @@ export function AssetModelViewer({
             </>
           )}
           <div className="amv-stage-zoom" role="group" aria-label="Zoom controls">
-            <button type="button" className="amv-mini-btn" data-testid="viewer-zoom-out" aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(0.4, Number((z * 0.85).toFixed(2))))}><Minus size={13} aria-hidden="true" /></button>
-            <button type="button" className="amv-mini-btn" data-testid="viewer-zoom-in" aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(4.0, Number((z * 1.18).toFixed(2))))}><Plus size={13} aria-hidden="true" /></button>
+            <Button size="compact" className="amv-mini-btn" data-testid="viewer-zoom-out" aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(0.4, Number((z * 0.85).toFixed(2))))}><Minus size={13} aria-hidden="true" /></Button>
+            <Button size="compact" className="amv-mini-btn" data-testid="viewer-zoom-in" aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(4.0, Number((z * 1.18).toFixed(2))))}><Plus size={13} aria-hidden="true" /></Button>
           </div>
         </div>
         <aside className="amv-vc-rail" aria-label="View orientation controls">

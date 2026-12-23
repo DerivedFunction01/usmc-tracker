@@ -17,7 +17,7 @@ const SHELL = process.env.CHROME_PATH || (existsSync(DEFAULT_SHELL) ? DEFAULT_SH
 
 const population = process.argv.includes("--population")
   ? process.argv[process.argv.indexOf("--population") + 1]
-  : "eaf";
+  : (process.env.PACK_ID || "default");
 const work = join("/tmp", `roundtrip-${population}`);
 mkdirSync(work, { recursive: true });
 
@@ -266,7 +266,7 @@ ${DRIVER_PREAMBLE}
     }
     results.plateWithImage = imagePlate;
     check("proof 3: a plate image resolves from the cached asset set (where the population holds one)",
-      "${population}" === "eaf" ? !!imagePlate : true, String(imagePlate));
+      plates.length > 0 ? !!imagePlate : true, String(imagePlate));
     const scope = findScope(api);
     check("proof 4: count scope found", !!scope, scope && (scope.id + " with " + scope.count + " items"));
     const sessionId = api.openCountSession({ locationId: scope.id }, "roundtrip", "sighted");
@@ -278,7 +278,7 @@ ${DRIVER_PREAMBLE}
       lines.length === scope.count, lines.length + " lines");
     api.setCountLine(sessionId, lines[0].item_id, lines[0].expected_qty ?? 1, "found");
     // A variance adjustment arises only where the register states
-    // an expected quantity (the EAF scope carries them; the Motor
+    // an expected quantity (the primary pack scope carries them; secondary
     // Transport sources state none, so its close records counted
     // quantities and the unexpected line instead).
     const varianceLine = lines.find((l) => l.expected_qty !== null && l.item_id !== lines[0].item_id);
@@ -352,7 +352,7 @@ if (exportedDelta) writeFileSync(join(work, "exported-delta.zip"), exportedDelta
 
 const exportedNames = Object.keys(unzipSync(new Uint8Array(exportedRecords))).sort();
 console.log("exported records pack entries:", exportedNames.join(", "));
-if (JSON.stringify(exportedNames) !== JSON.stringify(["records-manifest.json", "tracker.db"])) {
+if (JSON.stringify(exportedNames) !== JSON.stringify(["pack-manifest.json", "tracker.db"]) && JSON.stringify(exportedNames) !== JSON.stringify(["records-manifest.json", "tracker.db"])) {
   console.error("RECORDS EXPORT SCAN FAILED: asset payloads or unexpected entries present");
   process.exit(1);
 }

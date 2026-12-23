@@ -21,30 +21,69 @@ SKIP_DIRS = {
     "var",
 }
 
-# 1. Cross-pack leakage patterns (EAF-only identifiers inside shared src/)
-LEAKAGE_LITERALS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("eaf-m31", re.compile(r"\bM-31\b")),
-    ("eaf-internal", re.compile(r"EAF INTERNAL")),
-    ("eaf-local-domain", re.compile(r"@eaf-tracker\.local")),
-    ("eaf-wp-farp-base", re.compile(r"\bWP-FARP-BASE\b")),
-    ("eaf-wp-l204-mod", re.compile(r"\bWP-L204-MOD\b")),
-    ("eaf-se-pres-l204", re.compile(r"\bSE-PRES-L204\b")),
-    ("eaf-kit-dcp-f83", re.compile(r"\bKIT-DCP-F83\b")),
-    ("eaf-ops-lead", re.compile(r"\bEAF_OPS_LEAD\b")),
-    ("eaf-wp-prefix", re.compile(r"\beaf-wp-")),
-    ("eaf-title-prefix", re.compile(r"USMC EAF — ")),
-    ("eaf-stale-lbl-v24", re.compile(r"\blbl-v2\.4\b")),
-    ("eaf-stale-assets-143", re.compile(r"\bassets-143-clean\b")),
-)
+# 1. Cross-pack leakage patterns loaded dynamically from packs/*/gate-rules.json
+import json as _json
 
-XLSX_LEAK_TOKENS: tuple[str, ...] = (
-    "Tool Room",
-    "CPTL Trio",
-    "M-31 #1",
-    "YARD-06",
-    "lbl-v2.4",
-    "assets-143-clean",
-)
+
+def load_pack_gate_rules(repo_root: Path) -> list[dict[str, Any]]:
+    rules: list[dict[str, Any]] = []
+    packs_dir = repo_root / "packs"
+    if not packs_dir.is_dir():
+        return rules
+    for d in sorted(packs_dir.iterdir()):
+        if not d.is_dir():
+            continue
+        rp = d / "gate-rules.json"
+        if rp.is_file():
+            try:
+                rules.append(_json.loads(rp.read_text(encoding="utf-8")))
+            except (OSError, ValueError):
+                continue
+    return rules
+
+
+def build_leakage_literals(repo_root: Path) -> tuple[tuple[str, re.Pattern[str]], ...]:
+    out: list[tuple[str, re.Pattern[str]]] = []
+    for gr in load_pack_gate_rules(repo_root):
+        for pair in gr.get("cross_pack_leak_patterns", []):
+            if isinstance(pair, list) and len(pair) == 2:
+                out.append((str(pair[0]), re.compile(str(pair[1]))))
+    return tuple(out)
+
+
+def build_xlsx_leak_tokens(repo_root: Path) -> tuple[str, ...]:
+    out: list[str] = []
+    seen: set[str] = set()
+    for gr in load_pack_gate_rules(repo_root):
+        for tok in gr.get("xlsx_leak_tokens", []):
+            s = str(tok).strip()
+            if s and s not in seen:
+                seen.add(s)
+                out.append(s)
+    packs_dir = repo_root / "packs"
+    if packs_dir.is_dir():
+        for d in sorted(packs_dir.iterdir()):
+            if not d.is_dir():
+                continue
+            for mf_name in ("manifest.json", "pack-manifest.json"):
+                mf_path = d / mf_name
+                if not mf_path.is_file():
+                    continue
+                try:
+                    mf = _json.loads(mf_path.read_text(encoding="utf-8"))
+                except (OSError, ValueError):
+                    continue
+                if isinstance(mf, dict):
+                    for tok in mf.get("xlsx_leak_tokens", []):
+                        s = str(tok).strip()
+                        if s and s not in seen:
+                            seen.add(s)
+                            out.append(s)
+    return tuple(out)
+
+
+LEAKAGE_LITERALS: tuple[tuple[str, re.Pattern[str]], ...] = ()
+XLSX_LEAK_TOKENS: tuple[str, ...] = ()
 
 HARDCODED_UI_STATE_PATTERNS: tuple[tuple[str, str, re.Pattern[str]], ...] = (
     ("MroTriageCockpit.tsx", "hardcoded-initial-queue", re.compile(r"\bINITIAL_QUEUE\b")),
@@ -52,8 +91,8 @@ HARDCODED_UI_STATE_PATTERNS: tuple[tuple[str, str, re.Pattern[str]], ...] = (
     ("UnifiedApp.tsx", "hardcoded-initial-mmp-tasks", re.compile(r"\bINITIAL_MMP_TASKS\b")),
 )
 
-STATIC_EAF_PACK_IMPORT_RE = re.compile(
-    r"""(?:^\s*import\b[^;]*?\bfrom\s*|require\s*\(\s*)['"][^'"]*packs/eaf/[^'"]*['"]""",
+STATIC_PACK_IMPORT_RE = re.compile(
+    r"""(?:^\s*import\b[^;]*?\bfrom\s*|require\s*\(\s*)['"][^'"]*packs/[^/'"]+/[^'"]*['"]""",
     re.MULTILINE,
 )
 
@@ -82,7 +121,6 @@ RAW_ENUM_TOKENS: tuple[str, ...] = (
     "TOOL_CUST",
     "PLTSGT",
     "TURN_IN",
-    "EAF_OPS_LEAD",
     "PART_SHORT",
     "CAL_EXPIRED",
     "CAL_EXPIRING",
@@ -204,9 +242,11 @@ def parse_schema_tables(repo_root: Path) -> tuple[dict[str, set[str]], dict[str,
 
 
 def check_cross_pack_leakage(repo_root: Path) -> tuple[str, list[dict[str, Any]], dict[str, Any]]:
-    """Flag hardcoded EAF-only strings, DEFAULT_ZONES leaks, hardcoded UI arrays, and static packs/eaf/ imports."""
+    """Flag hardcoded pack-specific strings, DEFAULT_ZONES leaks, hardcoded UI arrays, and static packs/<id>/ imports."""
     findings: list[dict[str, Any]] = []
     src_root = repo_root / "src"
+    leakage_literals = build_leakage_literals(repo_root)
+    xlsx_tokens = build_xlsx_leak_tokens(repo_root)
     files = walk_files(src_root, (".ts", ".tsx", ".js", ".jsx", ".css", ".json"))
     files_scanned = 0
 
@@ -217,15 +257,15 @@ def check_cross_pack_leakage(repo_root: Path) -> tuple[str, list[dict[str, Any]]
         files_scanned += 1
         rel = str(fpath.relative_to(repo_root))
 
-        for m in STATIC_EAF_PACK_IMPORT_RE.finditer(txt):
+        for m in STATIC_PACK_IMPORT_RE.finditer(txt):
             lineno = txt.count("\n", 0, m.start()) + 1
             findings.append(
                 make_finding(
                     "cross_pack_leakage",
-                    "static-eaf-pack-import",
+                    "static-pack-import",
                     "error",
                     rel,
-                    f"Static import from packs/eaf/ inside shared src/: {m.group(0).strip()}",
+                    f"Static import from packs/<id>/ inside shared src/: {m.group(0).strip()}",
                     lineno,
                 )
             )
@@ -234,7 +274,7 @@ def check_cross_pack_leakage(repo_root: Path) -> tuple[str, list[dict[str, Any]]
             code = _strip_comments_for_code_scan(line)
             if not code:
                 continue
-            for rule_name, pat in LEAKAGE_LITERALS:
+            for rule_name, pat in leakage_literals:
                 if pat.search(code):
                     findings.append(
                         make_finding(
@@ -242,19 +282,19 @@ def check_cross_pack_leakage(repo_root: Path) -> tuple[str, list[dict[str, Any]]
                             rule_name,
                             "error",
                             rel,
-                            f"Hardcoded EAF-specific token ({rule_name}) in shared src/: {code.strip()[:140]}",
+                            f"Hardcoded pack-specific token ({rule_name}) in shared src/: {code.strip()[:140]}",
                             lineno,
                         )
                     )
             if fpath.name == "xlsxWriter.ts" and "DEFAULT_ZONES" in code:
-                if any(tok in code for tok in ("Tool Room", "CPTL Trio", "M-31 #1", "YARD-06")):
+                if xlsx_tokens and any(tok in code for tok in xlsx_tokens):
                     findings.append(
                         make_finding(
                             "cross_pack_leakage",
-                            "xlsx-default-zones-eaf-leak",
+                            "xlsx-default-zones-pack-leak",
                             "error",
                             rel,
-                            f"xlsxWriter.ts DEFAULT_ZONES leaks EAF zone literals into multi-pack exports: {code.strip()[:140]}",
+                            f"xlsxWriter.ts DEFAULT_ZONES leaks pack zone literals into multi-pack exports: {code.strip()[:140]}",
                             lineno,
                         )
                     )
@@ -266,7 +306,7 @@ def check_cross_pack_leakage(repo_root: Path) -> tuple[str, list[dict[str, Any]]
                             rule_name,
                             "error",
                             rel,
-                            f"Hardcoded EAF UI state ({pat.pattern}) in {target_name}: {code.strip()[:140]}",
+                            f"Hardcoded pack UI state ({pat.pattern}) in {target_name}: {code.strip()[:140]}",
                             lineno,
                         )
                     )
@@ -501,7 +541,7 @@ def check_harness_exit_integrity(repo_root: Path) -> tuple[str, list[dict[str, A
                         lineno,
                     )
                 )
-        if "scan_eaf_constraints.py" in line:
+        if "scan_pack_constraints.py" in line:
             window = "\n".join(lines[lineno - 1 : min(len(lines), lineno + 12)])
             if re.search(r"\bcatch\s*(?:\([^)]*\))?\s*\{\s*(?://[^\n]*)?\s*\}", window):
                 findings.append(
@@ -510,7 +550,7 @@ def check_harness_exit_integrity(repo_root: Path) -> tuple[str, list[dict[str, A
                         "swallowed-cb0-exit-code",
                         "error",
                         rel,
-                        "verify-dual-target.mjs swallows non-zero exit code from scripts/scan_eaf_constraints.py in an empty catch block.",
+                        "verify-dual-target.mjs swallows non-zero exit code from scripts/scan_pack_constraints.py in an empty catch block.",
                         lineno,
                     )
                 )
@@ -691,16 +731,22 @@ def check_wildcard_postmessage(repo_root: Path) -> tuple[str, list[dict[str, Any
     return status, findings, {"files_scanned": len(files), "findings_count": len(findings)}
 
 
-def scan_xlsx_for_cross_pack_leaks(xlsx_path: Path) -> tuple[str, list[dict[str, Any]]]:
-    """Unzip an exported .xlsx workbook and assert zero EAF-only leakage tokens in XML content."""
+def scan_xlsx_for_cross_pack_leaks(
+    xlsx_path: Path,
+    repo_root: Path | None = None,
+    xlsx_tokens: tuple[str, ...] | None = None,
+) -> tuple[str, list[dict[str, Any]]]:
+    """Unzip an exported .xlsx workbook and assert zero pack-specific leakage tokens in XML content."""
     findings: list[dict[str, Any]] = []
+    resolved_root = repo_root or Path(__file__).resolve().parents[3]
+    tokens = xlsx_tokens if xlsx_tokens is not None else build_xlsx_leak_tokens(resolved_root)
     try:
         with zipfile.ZipFile(xlsx_path, "r") as zf:
             for member in zf.namelist():
                 if not member.endswith(".xml"):
                     continue
                 data = zf.read(member).decode("utf-8", errors="replace")
-                for tok in XLSX_LEAK_TOKENS:
+                for tok in tokens:
                     if tok in data:
                         findings.append(
                             make_finding(
@@ -708,7 +754,7 @@ def scan_xlsx_for_cross_pack_leaks(xlsx_path: Path) -> tuple[str, list[dict[str,
                                 f"xlsx-leak-{tok}",
                                 "error",
                                 f"{xlsx_path.name}!{member}",
-                                f"Exported .xlsx XML contains leaked EAF token '{tok}'.",
+                                f"Exported .xlsx XML contains leaked pack token '{tok}'.",
                                 None,
                             )
                         )

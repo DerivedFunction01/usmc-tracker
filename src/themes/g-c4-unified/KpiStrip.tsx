@@ -1,6 +1,7 @@
 /** Extracted KpiStrip component with truthful neutral filter slice copy (no misleading green Δ). */
 // CP016 R5: labeled Register ↗ action link on Items in Slice card
 import { MiniClassBar, ReadinessRing } from "./charts";
+import { Badge, Button } from "../../ui";
 
 export interface KpiCounts {
   items: number;
@@ -76,8 +77,8 @@ export function KpiStrip({
 
   return (
     <section className="bi-kpi-strip" aria-label="Readiness KPI summary">
-      <button
-        type="button"
+      <Button
+        variant="ghost"
         className="bi-kpi-card"
         onClick={onDrillRegister}
         title="Open matching items in Register"
@@ -98,10 +99,10 @@ export function KpiStrip({
           <span className="bi-meta">Located: {live.located.toLocaleString()}</span>
           <span className="bi-inline-link">Register ↗</span>
         </div>
-      </button>
+      </Button>
 
-      <button
-        type="button"
+      <Button
+        variant="ghost"
         className={unlocatedOnly ? "bi-kpi-card is-active" : "bi-kpi-card"}
         onClick={onToggleUnlocated}
         title="Toggle unlocated-only slicer"
@@ -139,10 +140,10 @@ export function KpiStrip({
             Place ↗
           </span>
         </div>
-      </button>
+      </Button>
 
-      <button
-        type="button"
+      <Button
+        variant="ghost"
         className="bi-kpi-card"
         onClick={onDrillRegister}
         title="Drill through to Register"
@@ -161,11 +162,11 @@ export function KpiStrip({
           <span className={`bi-delta ${sfBadge.tone}`}>{sfBadge.text}</span>
           <span className="bi-meta">{classCount} {classCount === 1 ? "class" : "classes"}</span>
         </div>
-      </button>
+      </Button>
 
       {live.awaitingOrder > 0 && (
-        <button
-          type="button"
+        <Button
+          variant="ghost"
           className={activeShortfallClass === "awaiting-order" ? "bi-kpi-card is-active" : "bi-kpi-card"}
           onClick={onToggleAwaitingOrder}
           title="Filter awaiting order shortfalls"
@@ -180,11 +181,11 @@ export function KpiStrip({
           <div className="bi-kpi-foot">
             <span className={`bi-delta ${awBadge.tone}`}>{awBadge.text}</span>
           </div>
-        </button>
+        </Button>
       )}
       {live.damaged > 0 && (
-        <button
-          type="button"
+        <Button
+          variant="ghost"
           className={activeCondition === "D" ? "bi-kpi-card is-active" : "bi-kpi-card"}
           onClick={onToggleDamaged}
           title="Filter damaged condition items"
@@ -194,12 +195,12 @@ export function KpiStrip({
               <div className="bi-kpi-label">Damaged / Bad</div>
               <div className="bi-kpi-value">{live.damaged.toLocaleString()}</div>
             </div>
-            <span className="bi-badge bad">{live.damaged} flagged</span>
+            <Badge tone="bad" className="bi-badge bad">{live.damaged} flagged</Badge>
           </div>
           <div className="bi-kpi-foot">
             <span className={`bi-delta ${dmgBadge.tone}`}>{dmgBadge.text}</span>
           </div>
-        </button>
+        </Button>
       )}
       {live.pairedQty > 0 && (
         <div className="bi-kpi-card is-static">

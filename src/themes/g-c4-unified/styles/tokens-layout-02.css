@@ -33,39 +33,6 @@
   background: var(--bi-surface-alt);
 }
 .bi-empty.compact { padding: 10px 12px; font-size: 12px; }
-.bi-dist-list { display: flex; flex-direction: column; gap: 7px; }
-.bi-dist-btn {
-  display: grid;
-  grid-template-columns: minmax(110px, 160px) minmax(0, 1fr) 44px;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  border: 0;
-  border-bottom: 1px solid var(--bi-grid);
-  background: transparent;
-  padding: 5px 6px;
-  border-radius: 0;
-  color: var(--bi-ink);
-  font-size: 12px;
-  text-align: left;
-}
-.bi-dist-btn:hover { background: var(--bi-surface-alt); }
-.bi-dist-btn.active { background: var(--bi-accent-soft); border-bottom-color: var(--bi-accent); font-weight: 600; }
-.bi-dist-track {
-  height: 10px;
-  border-radius: var(--radius-pill);
-  background: var(--bi-surface-alt);
-  border: 1px solid var(--bi-border);
-  overflow: hidden;
-}
-.bi-dist-fill { height: 100%; border-radius: var(--radius-pill); }
-.bi-dist-label {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-weight: 600;
-}
-.bi-dist-count { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
 .bi-drill-banner {
   display: flex;
   flex-wrap: wrap;
@@ -165,6 +132,8 @@ html[data-polarity="dusk"], html[data-polarity="nvg"] { color-scheme: dark; }
   --z-dropdown: 100;
   --z-sticky: 200;
   --z-overlay: 300;
+  --z-overlay-above: 301;
+  --z-overlay-top: 302;
   --z-modal: 400;
   --z-popover: 500;
   --z-toast: 600;
@@ -194,7 +163,7 @@ button:active:not(:disabled) { transform: translateY(1px); transition: transform
   color: var(--bi-ink-muted);
   font-size: 12px;
 }
-.bi-empty-strip-msg { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bi-empty-strip-msg { min-width: 0; flex: 1 1 160px; white-space: normal; overflow-wrap: anywhere; }
 @media (max-width: 1180px) {
   .bi-kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bi-slicer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -217,9 +186,6 @@ button:active:not(:disabled) { transform: translateY(1px); transition: transform
   .bi-pop-pill { font-size: 11px; padding: 3px 8px; }
   .bi-nav-btn { padding: 4px 8px; font-size: 12px; }
   .bi-slicer-grid, .bi-kpi-strip { grid-template-columns: minmax(0, 1fr); }
-  .bi-dist-btn {
-    grid-template-columns: minmax(90px, 120px) minmax(0, 1fr) 36px;
-  }
   table.kv th { width: 115px; }
   .bi-kpi-value { font-size: 21px; }
 }

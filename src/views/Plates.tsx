@@ -1,4 +1,5 @@
 import { usePlateDetail } from "../core/ports";
+import { Button, DataTable } from "../ui";
 
 interface Props {
   selectedPlateId: string | null;
@@ -14,7 +15,7 @@ export function Plates({ selectedPlateId, onSelectPlate }: Props) {
     return (
       <div>
         <h2>Plate index</h2>
-        <table>
+        <DataTable scroll={false}>
           <thead>
             <tr><th>Plate</th><th>System</th><th>Source grade</th><th>Rendition</th><th>Callouts anchored</th></tr>
           </thead>
@@ -22,9 +23,9 @@ export function Plates({ selectedPlateId, onSelectPlate }: Props) {
             {detail.plates.map((p) => (
               <tr key={String(p.id)}>
                 <td>
-                  <button className="linklike" onClick={() => onSelectPlate(String(p.id))}>
+                  <Button className="linklike" onClick={() => onSelectPlate(String(p.id))}>
                     {String(p.id)}
-                  </button>
+                  </Button>
                 </td>
                 <td>{String(p.system ?? "")}</td>
                 <td>{String(p.source_grade ?? "")}</td>
@@ -33,7 +34,7 @@ export function Plates({ selectedPlateId, onSelectPlate }: Props) {
               </tr>
             ))}
           </tbody>
-        </table>
+        </DataTable>
         {!detail.plates.length && <p>No plates stand in this population.</p>}
       </div>
     );
@@ -41,9 +42,9 @@ export function Plates({ selectedPlateId, onSelectPlate }: Props) {
 
   return (
     <div>
-      <button className="linklike" onClick={() => onSelectPlate(null)}>
+      <Button className="linklike" onClick={() => onSelectPlate(null)}>
         Back to the plate index
-      </button>
+      </Button>
       <h2>{String(detail.plate?.id ?? selectedPlateId)}: {String(detail.plate?.system ?? "")}</h2>
       <p>
         Source grade {String(detail.plate?.source_grade ?? "")}, rendition{" "}
@@ -55,7 +56,7 @@ export function Plates({ selectedPlateId, onSelectPlate }: Props) {
         <p>No image payload for this plate is held in the asset cache.</p>
       )}
       <h3>Parts on this plate: {detail.parts.length}</h3>
-      <table>
+      <DataTable scroll={false}>
         <thead>
           <tr><th>Callout</th><th>Item</th><th>Part number</th></tr>
         </thead>
@@ -68,7 +69,7 @@ export function Plates({ selectedPlateId, onSelectPlate }: Props) {
             </tr>
           ))}
         </tbody>
-      </table>
+      </DataTable>
       {detail.callouts.length > 0 && (
         <p>Anchored callouts served for this plate: {detail.callouts.length}. Where no callout is
         anchored, no highlight is simulated.</p>

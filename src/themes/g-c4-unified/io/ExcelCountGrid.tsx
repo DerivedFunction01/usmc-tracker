@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { Check, Grid3x3, Plus } from "lucide-react";
 import type { IoCatalogItem, IoCommitSource, IoCountEntry } from "./ioTypes";
 import { HelpPopover, Kbd } from "../HelpPopover";
+import { Button, Input } from "../../../ui";
 
 export interface ExcelCountGridProps {
   catalog: IoCatalogItem[];
@@ -77,15 +78,16 @@ export function ExcelCountGrid({
             <span className={`cad-dot${countedTotal > 0 ? " ok" : " warn"}`} aria-hidden="true" />
             {countedTotal}/{catalog.length} entered
           </span>
-          <button
-            type="button"
+          <Button
+            variant="primary"
+            size="compact"
             className="bi-nav-btn active"
             data-testid="io-grid-commit-btn"
             disabled={countedTotal === 0}
             onClick={() => onCommitAllDrafts("grid", `Grid batch commit (${countedTotal} rows)`)}
           >
             <Check size={12} aria-hidden="true" /> Commit Batch ({countedTotal})
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -124,7 +126,8 @@ export function ExcelCountGrid({
                   <td className="io-mono">{blindMode ? "MASK" : item.bookQty}</td>
                   <td>
                     <div className="io-cell-ctrl">
-                      <input
+                      <Input
+                        compact
                         ref={(el) => { inputRefs.current[idx] = el; }}
                         type="text"
                         inputMode="numeric"
@@ -174,8 +177,9 @@ export function ExcelCountGrid({
                           }
                         }}
                       />
-                      <button
-                        type="button"
+                      <Button
+                        size="compact"
+                        variant="ghost"
                         className="cad-eye-btn io-tally-btn"
                         title="Tally +1"
                         aria-label={`Increment ${item.id} by 1`}
@@ -185,7 +189,7 @@ export function ExcelCountGrid({
                         }}
                       >
                         <Plus size={10} aria-hidden="true" />1
-                      </button>
+                      </Button>
                     </div>
                   </td>
                   <td>
@@ -195,7 +199,8 @@ export function ExcelCountGrid({
                   </td>
                   <td className="io-mono">{blindMode || varVal === null ? "-" : varVal > 0 ? `+${varVal}` : varVal}</td>
                   <td>
-                    <input
+                    <Input
+                      compact
                       ref={(el) => { noteRefs.current[idx] = el; }}
                       type="text"
                       className="io-note-input"

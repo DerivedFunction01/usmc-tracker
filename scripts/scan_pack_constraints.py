@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone deterministic constraint scanner for USMC EAF Inventory Tracker bundles.
+"""Standalone deterministic constraint scanner for Unified Inventory Tracker bundles.
 
 Modularized entrypoint delegating to scripts/scanner/ with zero rule changes.
 """
@@ -38,7 +38,7 @@ from scanner.core_checks import (
 )
 from scanner.corpus_checks import (
     check_corpus_media_mappings,
-    check_corpus_m31_iter_naming,
+    check_corpus_iter_naming,
     check_corpus_photo_stand_in,
     check_corpus_variant_weight,
     check_svg_xml_validity,
@@ -57,7 +57,7 @@ def run_scan(target: Path, label: str | None = None, frozen_dir: Path | None = N
         if target.is_file() and target.suffix.lower() == ".zip":
             zip_path = target
             zip_meta = file_hashes(target)
-            tmp_dir_obj = tempfile.TemporaryDirectory(prefix="eaf_scan_")
+            tmp_dir_obj = tempfile.TemporaryDirectory(prefix="tracker_scan_")
             scan_root = Path(tmp_dir_obj.name)
             with zipfile.ZipFile(target, "r") as zf:
                 bad_member = zf.testzip()
@@ -85,7 +85,7 @@ def run_scan(target: Path, label: str | None = None, frozen_dir: Path | None = N
             ("zero_ai_no_endpoint", lambda: check_zero_ai_no_endpoint(scan_root)),
             ("three_layer_bleed", lambda: check_three_layer_bleed(scan_root)),
             ("corpus_variant_weight", lambda: check_corpus_variant_weight(scan_root)),
-            ("corpus_m31_iter_naming", lambda: check_corpus_m31_iter_naming(scan_root)),
+            ("corpus_m31_iter_naming", lambda: check_corpus_iter_naming(scan_root)),
             ("corpus_photo_stand_in", lambda: check_corpus_photo_stand_in(scan_root)),
             ("corpus_media_mappings", lambda: check_corpus_media_mappings(scan_root)),
         )
@@ -161,12 +161,12 @@ def run_self_check() -> dict[str, Any]:
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Deterministic EAF Inventory Tracker constraint scanner.")
+    p = argparse.ArgumentParser(description="Deterministic Inventory Tracker constraint scanner.")
     p.add_argument("--target", default=None, help="Path to unpacked lane directory or .zip bundle.")
     p.add_argument("--label", default=None, help="Human-readable label for the scanned bundle.")
     p.add_argument("--frozen-dir", default=None, help="Optional directory containing frozen baseline zips to verify checksums.")
     p.add_argument("--out-json", default=None, help="Optional output path for structured JSON report.")
-    p.add_argument("--self-check", action="store_true", help="Verify scan_eaf_constraints.py itself against hygiene rules.")
+    p.add_argument("--self-check", action="store_true", help="Verify scan_pack_constraints.py itself against hygiene rules.")
     return p.parse_args(argv)
 
 

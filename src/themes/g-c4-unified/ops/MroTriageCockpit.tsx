@@ -1,6 +1,7 @@
 /* Branch C - Pinned Split-Pane MRO Triage & Pick-Path Speedrunner (G-C4 v2.1). */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Eye, EyeOff, FileDiff, Route, ScanBarcode } from "lucide-react";
+import { Button, Input } from "../../../ui";
 
 export type TriageItemStatus = "in_crib" | "issued" | "missing" | "cal_hold";
 export type CalibrationState = "ok" | "due" | "overdue";
@@ -176,7 +177,7 @@ export function MroTriageCockpit({
         <div className="mro-controls">
           <div className="mro-scan-box">
             <ScanBarcode size={13} aria-hidden="true" />
-            <input
+            <Input
               type="text"
               className="mro-scan-input"
               data-testid="mro-scan-input"
@@ -189,31 +190,34 @@ export function MroTriageCockpit({
               }}
             />
           </div>
-          <button
-            type="button"
+          <Button
+            size="compact"
+            variant={showPickPathOverlay ? "primary" : "default"}
             className={`amv-mini-btn${showPickPathOverlay ? " active" : ""}`}
             data-testid="mro-pick-path-toggle"
             aria-pressed={showPickPathOverlay}
             onClick={onTogglePickPathOverlay}
           >
             <Route size={12} aria-hidden="true" /> Pick-Path 1&rarr;2&rarr;3&rarr;4
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
+            size="compact"
+            variant={statusFilter === "action" ? "primary" : "default"}
             className={`amv-mini-btn${statusFilter === "action" ? " active" : ""}`}
             onClick={() => setStatusFilter((v) => (v === "all" ? "action" : "all"))}
           >
             {statusFilter === "action" ? "Action Only" : "All Rows"}
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
+            size="compact"
+            variant={p485Open ? "primary" : "default"}
             className={`amv-mini-btn${p485Open ? " active" : ""}`}
             data-testid="mro-p485-toggle"
             aria-expanded={p485Open}
             onClick={() => setP485Open((v) => !v)}
           >
             <FileDiff size={12} aria-hidden="true" /> P-485 Diff
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -228,8 +232,8 @@ export function MroTriageCockpit({
         ]).map((stop, idx) => (
           <span key={stop.step} className="mro-pick-stop-wrap">
             {idx > 0 && <ArrowRight size={11} className="mro-pick-arrow" aria-hidden="true" />}
-            <button
-              type="button"
+            <Button
+              size="compact"
               className="mro-pick-step-btn"
               data-testid={`pick-step-${stop.step}`}
               onClick={() => {
@@ -240,7 +244,7 @@ export function MroTriageCockpit({
             >
               <span className="mro-step-num">{stop.step}</span>
               <span>{stop.text}</span>
-            </button>
+            </Button>
           </span>
         ))}
         <span className="mro-status-msg" data-testid="mro-status-msg">{lastMsg}</span>
@@ -280,8 +284,8 @@ export function MroTriageCockpit({
                   </div>
                 </div>
                 <div className="mro-row-actions">
-                  <button
-                    type="button"
+                  <Button
+                    size="compact"
                     className="cad-eye-btn"
                     data-testid={`mro-issue-${idx}`}
                     onClick={(e) => {
@@ -290,9 +294,9 @@ export function MroTriageCockpit({
                     }}
                   >
                     {item.status === "issued" ? "turn-in" : "issue"}
-                  </button>
-                  <button
-                    type="button"
+                  </Button>
+                  <Button
+                    size="compact"
                     className="cad-eye-btn"
                     onClick={(e) => {
                       e.stopPropagation();
@@ -300,7 +304,7 @@ export function MroTriageCockpit({
                     }}
                   >
                     flag
-                  </button>
+                  </Button>
                 </div>
               </div>
             );
@@ -316,14 +320,14 @@ export function MroTriageCockpit({
                 </div>
                 <h4 className="mro-detail-title">{activeItem.name}</h4>
               </div>
-              <button
-                type="button"
+              <Button
+                size="compact"
                 className="amv-mini-btn"
                 onClick={() => setPeekOpen(false)}
                 title="Collapse peek pane (Space)"
               >
                 Hide
-              </button>
+              </Button>
             </div>
             <dl className="mro-kv">
               <div><dt>Item / Etched</dt><dd><code>{activeItem.id}</code> / <code>{activeItem.etchedId}</code></dd></div>
@@ -339,22 +343,22 @@ export function MroTriageCockpit({
               <div><dt>Status</dt><dd>{STATUS_LABEL[activeItem.status]} ({activeItem.lastHolder})</dd></div>
             </dl>
             <div className="mro-detail-btns">
-              <button type="button" className="amv-mini-btn active" onClick={() => updateStatus(activeItem.id, "in_crib")}>
+              <Button size="compact" variant="primary" className="amv-mini-btn active" onClick={() => updateStatus(activeItem.id, "in_crib")}>
                 Turn-In
-              </button>
-              <button type="button" className="amv-mini-btn" onClick={() => updateStatus(activeItem.id, "issued")}>
+              </Button>
+              <Button size="compact" className="amv-mini-btn" onClick={() => updateStatus(activeItem.id, "issued")}>
                 Issue Out
-              </button>
-              <button type="button" className="amv-mini-btn" onClick={() => updateStatus(activeItem.id, "missing")}>
+              </Button>
+              <Button size="compact" className="amv-mini-btn" onClick={() => updateStatus(activeItem.id, "missing")}>
                 Flag Missing
-              </button>
-              <button type="button" className="amv-mini-btn" onClick={() => onFocusPickZone(activeItem.zone)}>
+              </Button>
+              <Button size="compact" className="amv-mini-btn" onClick={() => onFocusPickZone(activeItem.zone)}>
                 Frame Zone
-              </button>
+              </Button>
               {onInspectM31 && activeItem.zone === "m31_1" && (
-                <button type="button" className="amv-mini-btn" onClick={onInspectM31}>
+                <Button size="compact" className="amv-mini-btn" onClick={onInspectM31}>
                   Inspect 3D
-                </button>
+                </Button>
               )}
             </div>
           </aside>
@@ -362,9 +366,9 @@ export function MroTriageCockpit({
       </div>
 
       {!peekOpen && (
-        <button type="button" className="amv-mini-btn mro-reopen-peek" onClick={() => setPeekOpen(true)}>
+        <Button size="compact" className="amv-mini-btn mro-reopen-peek" onClick={() => setPeekOpen(true)}>
           Show Instant Peek (Space)
-        </button>
+        </Button>
       )}
 
       {/* Inline NAVSUP P-485 BEFORE / AFTER / DISPOSITION diff drawer (zero modal chains) */}
@@ -372,15 +376,16 @@ export function MroTriageCockpit({
         <div className="mro-p485-drawer" data-testid="mro-p485-drawer" role="region" aria-label="NAVSUP P-485 inline diff drawer">
           <div className="mro-p485-head">
             <span>NAVSUP P-485: <strong>{activeItem.id}</strong> ({activeItem.etchedId})</span>
-            <button
-              type="button"
+            <Button
+              size="compact"
+              variant={blindMode ? "primary" : "default"}
               className={`amv-mini-btn${blindMode ? " active" : ""}`}
               data-testid="mro-p485-blind-btn"
               onClick={() => setBlindMode((v) => !v)}
             >
               {blindMode ? <EyeOff size={11} aria-hidden="true" /> : <Eye size={11} aria-hidden="true" />}
               {blindMode ? "Blind Masked" : "Blind Mode"}
-            </button>
+            </Button>
           </div>
           <div className="mro-p485-grid">
             <div className="mro-p485-col">

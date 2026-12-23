@@ -68,7 +68,7 @@ def run_all(target: Path, label: str = "") -> dict[str, Any]:
     failed_scanners = [k for k, v in scanners_out.items() if v["status"] != "PASS"]
 
     return {
-        "schema": "eaf-sds-scanners-v1",
+        "schema": "tracker-sds-scanners-v1",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "label": label or target.name,
         "target": str(target),

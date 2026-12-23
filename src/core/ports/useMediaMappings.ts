@@ -3,7 +3,7 @@
  * and additive manual-page / native PDF selectable text-layer pointers.
  * Strictly zero BLOBs - SHA-256 pointers only, normalized [0,1] regions and text spans. */
 import { useMemo } from "react";
-import mediaRaw from "../data/media-mappings.json";
+import mediaRaw from "virtual:pack-data/media-mappings";
 import { store } from "../instance";
 import { useStoreVersion } from "./useStoreSubscription";
 
@@ -144,9 +144,9 @@ interface MediaPayload {
 const PAYLOAD = mediaRaw as unknown as MediaPayload;
 
 function normalizePopulation(pop: string): string {
-  const p = pop.toLowerCase();
-  if (p.includes("motor") || p === "mt") return "mt";
-  return "eaf";
+  const p = pop.trim().toLowerCase();
+  if (!p) return "unloaded";
+  return p.split("-")[0] || p;
 }
 
 export interface MediaMappingsPort {

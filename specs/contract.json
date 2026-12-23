@@ -1,7 +1,7 @@
 {
-  "schema": "eaf.spec-contract/v1",
+  "schema": "ops.spec-contract/v1",
   "checkpoint": "checkpoint-003",
-  "release_id": "EAF-RELEASE-20261220-R3-checkpoint-003",
+  "release_id": "OPS-RELEASE-20261220-R3-checkpoint-003",
   "package_version": "2.6.0",
   "base_checkpoint": "checkpoint-002",
   "domain": {
@@ -76,7 +76,7 @@
       },
       {
         "name": "AiAssistAdapter",
-        "offline": "Copyable external-chat prompt (eaf-refpack-*.zip)",
+        "offline": "Copyable external-chat prompt (ops-refpack-*.zip)",
         "hosted": "Optional BYOK proxy endpoint (503 disabled unless ENABLE_BYOK_AI is set)",
         "invariant": "enabledByDefault: false in both targets"
       }
@@ -95,7 +95,7 @@
     "excluded_held_photo_labels": ["#18", "#33", "#36"],
     "zero_addresses_or_gps": true,
     "zero_par12_obj_files": true,
-    "expected_eaf_pack_assets": {
+    "expected_primary_pack_assets": {
       "obj_count": 62,
       "svg_count": 79,
       "svg_strict_xml_valid": true

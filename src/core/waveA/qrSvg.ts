@@ -1,5 +1,5 @@
 /** Pure offline TypeScript QR code SVG generator (Zero CDN, Zero external APIs).
- * Implements Byte-mode QR Code Version 1–4, ECC Level L with GF(256) Reed-Solomon
+ * Implements Byte-mode QR Code Version 1 to 4, ECC Level L with GF(256) Reed-Solomon
  * error correction, finder/alignment/timing patterns, format info, and mask 0. */
 
 // GF(256) tables with primitive polynomial 0x11d
@@ -205,7 +205,7 @@ function buildMatrix(spec: VersionSpec, codewords: number[]): boolean[][] {
 
 export function generateQrSvg(payload: string, opts?: { sizePx?: number }): string {
   const sizePx = opts?.sizePx ?? 96;
-  const { spec, codewords } = encodeBytes(payload || "EAF:EMPTY");
+  const { spec, codewords } = encodeBytes(payload || "PACK:EMPTY");
   const mod = buildMatrix(spec, codewords);
   const quiet = 2;
   const vb = spec.size + quiet * 2;

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Strict, zero-exception file line-cap scanner for EAF Tracker (checkpoint-016+)."""
+"""Strict, zero-exception file line-cap scanner for Unified Tracker."""
 
 from __future__ import annotations
 
@@ -37,11 +37,10 @@ SKIP_DIRS: frozenset[str] = frozenset({
 # NO exceptions for CSS, TS/TSX, JS/MJS, Python, SQL, Markdown, or TXT.
 EXPLICIT_IMMUTABLE_DATA_EXCLUSIONS: frozenset[str] = frozenset({
     "package-lock.json",
-    "packs/motor-t/inventory_seed.json",
-    "packs/motor-t/work_packages.json",
-    "src/core/data/spatial-overlay.json",
-    "src/core/data/media-mappings.json",
-    "fixtures/synthetic/motor_t_work_packages.json",
+    "packs/*/inventory_seed.json",
+    "packs/*/work_packages.json",
+    "packs/*/data/spatial-overlay.json",
+    "packs/*/data/media-mappings.json",
 })
 
 
@@ -129,7 +128,7 @@ def scan_line_caps(repo_root: Path, label: str = "") -> dict[str, Any]:
     creep_notices.sort(key=lambda item: (-item["lines"], item["path"]))
 
     return {
-        "schema": "eaf-strict-line-cap-v1",
+        "schema": "tracker-strict-line-cap-v1",
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "label": label or repo_root.name,
         "target": str(repo_root),
