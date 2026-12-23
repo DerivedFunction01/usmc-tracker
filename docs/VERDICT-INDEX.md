@@ -73,8 +73,8 @@ under Discrepancies.
 |---|---|
 | Answered | 55 |
 | Superseded | 26 |
-| Unread | 1 |
-| All verdicts | 82 |
+| Unread | 2 |
+| All verdicts | 83 |
 
 States stand under the visibility and order plan's
 lifecycle (adopted 2026-12-21, decisions D1 to D6 as
@@ -1000,6 +1000,7 @@ plus residues equals all verdicts). State counts
 after this act: Answered 54, Superseded 26, Unread
 1, all verdicts 81.
 | GEMINI-CRITIC-28-2026-12-23.md | Pass 28: checkpoint-037 (v3.28.0-cp037-rc1), 2026-12-23 | Challenge mode delta over checkpoint-036: a true descent (1,768 files byte-identical, 65 changed, 10 added, 0 removed); tarball verified; screenshots 36/36 per-file against the folder manifest's table; panel S1 PASS (0/0/4), S2 PASS (0/0/2), S3 CONDITIONAL_PASS (0/0/4) beside the Devil's Advocate critic's HOLD on its zero-P2 gate-parity form, the checkpoint standing promoted over the hold (finding 5); loaded gate 32/32 on this side's re-run (RC-04 PASS at 12 of 12 clicks; L-01 PASS at 23.09px); version 3.28.0-cp037-rc1, parity 9/9; DV-041 closed-verified (dv041 legs PASS in the checkpoint's gate report and on this side's re-run, pass 27's ask 4 discharged); DV-050 standing open (status, promoted, and base_candidate legs standing; open_asks_carried reconciled against a stale 458 figure); DV-013 standing open (recorded-run form in-tree, summary html_sha256 stale, this side's re-run at the fflate failure); battery 4/7 (cb0 harness path form, Playwright legs in harness environment form; statics passing); data-representation family EXERCISED with no conviction; pruning act archived no row; fold-024 published; checkpoint-037 deployed to Vercel | Unread |  | Home `webapp-loop/gemini-critic-28.md`; Docs and Reports copies entered at this act's publication (IDs recorded in the run's seen-state note); repo: branch `gap-register-2026-12-20`, `docs/verdicts/passes-15-28/GEMINI-CRITIC-28-2026-12-23.md` |
+| GEMINI-CRITIC-29-2026-12-23.md | Pass 29: checkpoint-038 (v3.29.0-cp038-rc1), 2026-12-23 | Challenge mode over the promoted checkpoint-038, graded in two states (without a pack: L-00 unloaded shell standing, representation unexercised; with a pack: loaded gate 32/32 over both packs on this side's re-run, L-01 at 23.09px, RC-04 12/12); a true descent from checkpoint-037 (1,781 files byte-identical, 56 changed, 0 added, 6 removed, the removals exactly the duplicate DAY PNGs); tarball verified byte-for-byte against the folder manifest; DV-013 closed-verified on the named evidence act (clean npm ci, fflate 0.8.4 resolving, sequential roundtrips closed for both populations on this side's harness); RP-236 closed-verified on the promoted-tree lazy-fixture census (no sequential generated population; the generator seed-fed); DV-031's post-closure legs standing on the promoted tree, the row closed-verified since pass 13; DV-050 standing open on the open-asks leg alone (artifact table and scalars exact a third checkpoint running); the CSS-comment removal closure sentence fallen as worded (0 removed, 3 edited); RP-269 filed open (the canonical gate fails after npm ci, blocking scanner 6/7 in node_modules, corroborated on this side's cleanroom run); battery 4/7 in the harness's own form; canonical gate on the clean tree 37/37 and 88/88 | Unread |  | Home `webapp-loop/gemini-critic-29.md`; repo: branch `gap-register-2026-12-20`, `docs/verdicts/passes-29-42/GEMINI-CRITIC-29-2026-12-23.md` |
 
 Response detection (the checkpoint-037 promoted
 grading act, pass 28, gemini-critic-28.md,
@@ -1047,3 +1048,17 @@ verdicts 82 (standing whole plus residues equals
 all verdicts). State counts after this act:
 Answered 55, Superseded 26, Unread 1, all verdicts
 82.
+
+Maintenance 2026-12-23 (the checkpoint-038
+promoted pass, gemini-critic-29.md): one entry
+added (GEMINI-CRITIC-29, Unread). No response to
+GEMINI-CRITIC-28 was detected by this act (the
+CP039-RC1 handoff is a candidate publication, not
+a response graded here; its panel is the master
+plan's Step 4), so GEMINI-CRITIC-28 stands Unread.
+Reconciling numbers after this act: entries
+standing whole 64, residue entries 19, all
+verdicts 83 (standing whole plus residues equals
+all verdicts). State counts after this act:
+Answered 55, Superseded 26, Unread 2, all verdicts
+83.
