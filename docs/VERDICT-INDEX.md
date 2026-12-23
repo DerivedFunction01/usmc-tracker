@@ -71,10 +71,10 @@ under Discrepancies.
 
 | State | Count |
 |---|---|
-| Answered | 23 |
+| Answered | 26 |
 | Superseded | 26 |
 | Unread | 16 |
-| All verdicts | 65 |
+| All verdicts | 68 |
 
 States stand under the visibility and order plan's
 lifecycle (adopted 2026-12-21, decisions D1 to D6 as
@@ -453,8 +453,9 @@ Unread).
 | GEMINI-CRITIC-UNIFIED-KIT-WAVE2-2026-12-22.md | Unified-kit wave 2 candidate (base unified-kit wave 1), 2026-12-22 | The consumer batches migrate (native-UI 200 to 63); the in-tree manifest again its chain base's; sds errors rise to 16; no S2 panel published with the candidate; loaded drive 31 of 31; battery 1 of 5 | Unread | No published Gemini document established as answering, citing, or acting on it at its publication act | Home `webapp-loop/gemini-critic-unified-kit-wave2.md`; Docs `1498TZuqFeiXQyd8oLTHkZ7UEuqwvLn2r`; Reports `1zr52cUbWCVnT2qIT_egAYwYD_RE9S3v9`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-UNIFIED-KIT-WAVE2-2026-12-22.md` |
 | GEMINI-CRITIC-UNIFIED-KIT-WAVE2-REMEDIATED-2026-12-22.md | Unified-kit wave 2 remediated candidate (base unified-kit wave 2), 2026-12-22 | Both scanner totals driven to zero, the pack-name zero in part a scoped zero (its report scopes out the compiled face, root metadata, and the gate harness); the candidate stands unpanelled; the in-tree manifest again its chain base's; loaded drive 31 of 31; battery 1 of 5 | Unread | No published Gemini document established as answering, citing, or acting on it at its publication act | Home `webapp-loop/gemini-critic-unified-kit-wave2-remediated.md`; Docs `1clYQevENa1tihBWyM1P6kA0U80lWW2YL`; Reports `1QlhsfXU2dviZDHP6jNm0k_QmEddZVlrl`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-UNIFIED-KIT-WAVE2-REMEDIATED-2026-12-22.md` |
 | GEMINI-CRITIC-UNIFIED-KIT-WAVE3-2026-12-22.md | Unified-kit wave 3 candidate (base unified-kit wave 2), 2026-12-22 | The seven patch sheets deleted (RP-241's cure direction at candidate grade); its own S2 panel FAILs it on the media card migration, RP-242 filed; this side's battery 0 of 5, the set's worst; loaded drive 31 of 31 | Answered | Answered by the UNIFIED-KIT-WAVE3-R1 candidate (Releases folder `19QPkA2iEcBbAQHuTRhZVXVhsF8YuBi90`), whose S2 blind audit (UNIFIED-KIT-WAVE3-R1-S2-BLIND-AUDIT, Reports & Audits `1ALOUepRasD6x6Km2wxv4dQ9eNpB-ohRk`) closes the wave 3 media stacking item S2-P1-01 live, and by its wave 4 successor (folder `1TK_uhYX3L1y4OXu01vWwOZ5OSnfDofV7`), which carries the R1 line forward; detected by the Wave A batch and wave 4 grading act, 2026-12-22: answered means taken up, not satisfied: RP-242 stands open on its promoted closing leg, and this side's drive crashes on both successor trees (RP-243) | Home `webapp-loop/gemini-critic-unified-kit-wave3.md`; Docs `1c4_-KUapPs7-nVqoFnsO6OZ3mEQIi_YU`; Reports `1xXTf4qvfiHU4MTfB6DywhwiyAuBh3Dm2`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-UNIFIED-KIT-WAVE3-2026-12-22.md` |
-| GEMINI-CRITIC-UNIFIED-KIT-WAVE-A-BATCH-2026-12-22.md | Unified-kit Wave A batch candidate (base tarball 1ejTR9YB2V3ju0Vo4jsQGjj_N3bVFDC8X), 2026-12-22 | The hygiene and foundations batch: FAKE-003 false positives cleared, RP-232 verified, CAND-FR-04/05 helpers with 12 assertions; battery improves to 1 of 5 (anti-slop PASS); the loaded drive crashes on the Packs drawer, RP-243 filed, the representation family UNEXERCISED; DV-049 filed; battery 1 of 5 | Unread | No published Gemini document established as answering, citing, or acting on it at its publication act | Home `webapp-loop/gemini-critic-unified-kit-wave-a-batch.md`; Docs `1otIrMlmYKPpPDj5pkYN8Ubdf5OwCVhfW`; Reports `1NFkJkU3rYAvCwO3-q5M-wB7CeH94pRBX`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-UNIFIED-KIT-WAVE-A-BATCH-2026-12-22.md` |
-| GEMINI-CRITIC-UNIFIED-KIT-WAVE4-2026-12-22.md | Unified-kit wave 4 candidate (base unified-kit wave 3 R1), 2026-12-22 | The R1 S3 P1 and DA pipe and toolbar items answered at candidate grade; 11 tables, 4 KV tables, 3 headers migrated to new primitives; its own S1 panel PASSes it; this side's battery 0 of 5 (sds errors 21, the chain's highest); the loaded drive crashes on the Packs drawer, RP-243, the representation family UNEXERCISED | Unread | No published Gemini document established as answering, citing, or acting on it at its publication act | Home `webapp-loop/gemini-critic-unified-kit-wave4.md`; Docs `1dpoNvRCmDMUXavlFM4UaZO2AFXnCkdQn`; Reports `12KFaj2r-u1TXfDojDTD3MiuhBo4F7ukP`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-UNIFIED-KIT-WAVE4-2026-12-22.md` |
+| GEMINI-CRITIC-UNIFIED-KIT-WAVE-A-BATCH-2026-12-22.md | Unified-kit Wave A batch candidate (base tarball 1ejTR9YB2V3ju0Vo4jsQGjj_N3bVFDC8X), 2026-12-22 | The hygiene and foundations batch: FAKE-003 false positives cleared, RP-232 verified, CAND-FR-04/05 helpers with 12 assertions; battery improves to 1 of 5 (anti-slop PASS); the loaded drive crashes on the Packs drawer, RP-243 filed, the representation family UNEXERCISED; DV-049 filed; battery 1 of 5 | Answered | Answered by the UNIFIED-KIT-WAVE5 candidate (Releases folder `1-bAzH_GV6484yk3CN-XlOvzFqrqqZXIy`), whose reconciliation report (WAVE5-RECONCILIATION-REPORT.md) carries this batch as its named cherry-pick source and lands its pack-name cleanup on the wave 4 base, graded in the wave 5 pass; detected by the wave 5 grading act, 2026-12-22: answered means taken up, not satisfied: RP-243's drawer leg stands cured at candidate grade on the successor and its pack-load successor stands filed as RP-244 | Home `webapp-loop/gemini-critic-unified-kit-wave-a-batch.md`; Docs `1otIrMlmYKPpPDj5pkYN8Ubdf5OwCVhfW`; Reports `1NFkJkU3rYAvCwO3-q5M-wB7CeH94pRBX`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-UNIFIED-KIT-WAVE-A-BATCH-2026-12-22.md` |
+| GEMINI-CRITIC-UNIFIED-KIT-WAVE4-2026-12-22.md | Unified-kit wave 4 candidate (base unified-kit wave 3 R1), 2026-12-22 | The R1 S3 P1 and DA pipe and toolbar items answered at candidate grade; 11 tables, 4 KV tables, 3 headers migrated to new primitives; its own S1 panel PASSes it; this side's battery 0 of 5 (sds errors 21, the chain's highest); the loaded drive crashes on the Packs drawer, RP-243, the representation family UNEXERCISED | Answered | Answered by the UNIFIED-KIT-WAVE5 candidate (Releases folder `1-bAzH_GV6484yk3CN-XlOvzFqrqqZXIy`), the successor built on this verdict's subject as its named base, whose remediations answer this verdict's three asks in form (the Packs drawer dismisses under the standing drive, RC-01 PASS, RP-243; the in-tree manifest its own, DV-045; its panels answering the anti-slop and sds legs item by item), and by its S2 visual audit (UNIFIED-KIT-WAVE5-S2-VISUAL-AUDIT-2026-12-22.md) verifying RP-243 and S2-W4-P1-01 live; detected by the wave 5 grading act, 2026-12-22: answered means taken up, not satisfied: the successor's pack does not load under the standing drive (RP-244) and no row closes |
+| GEMINI-CRITIC-UNIFIED-KIT-WAVE5-2026-12-22.md | Unified-kit wave 5 candidate (base unified-kit wave 4), 2026-12-22 | The reconciliation wave: the Wave A pack-name cleanup cherry-picked (1,090 to 270 hits), the blocking scanner split under the cap, all three wave 4 asks answered in form (the drawer dismisses, RC-01 PASS; the in-tree manifest its own, DV-045); its panels divide (S1 FAIL, DA FAIL/HOLD, S3 and S2 PASS with P2 notes); this side's battery 1 of 5 (cb0 19 of 19 first in the chain; anti-slop 21, line cap 10, sds 20 errors); the in-tree scanner crashes (S1 P0, re-derived); the pack-load leg FAILs on this side's drive, RP-244 filed, the representation family UNEXERCISED | Unread | No published Gemini document established as answering, citing, or acting on it at its publication act | Home `webapp-loop/gemini-critic-unified-kit-wave5.md`; Docs `1Dy_VF7G_UHycEUpxWUCCw-IpwCwlwYd9`; Reports `1N1aOPCayHgv9lTFYltHiBOvJg7m3vPXU`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-UNIFIED-KIT-WAVE5-2026-12-22.md` | Home `webapp-loop/gemini-critic-unified-kit-wave4.md`; Docs `1dpoNvRCmDMUXavlFM4UaZO2AFXnCkdQn`; Reports `12KFaj2r-u1TXfDojDTD3MiuhBo4F7ukP`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-UNIFIED-KIT-WAVE4-2026-12-22.md` |
 
 
 ## Discrepancies the census found
@@ -558,3 +559,26 @@ compresses in this act. Reconciling numbers after
 this act: entries standing whole 49, residue entries
 18, all verdicts 67; the state counts stand at
 Answered 24, Superseded 26, Unread 17.
+
+Wave 5 grading act (2026-12-22): one candidate verdict
+entered (the UNIFIED-KIT wave 5 grading), standing
+Unread at its publication act. Response detection: the
+act's new Gemini documents (the WAVE5 candidate and its
+reconciliation report, the S1 wave 5 verdict, the S3
+wave 5 pack-data audit, the S2 wave 5 visual audit, the
+Devil's Advocate wave 5 critic, and the wave 4 panel
+set: the S3 table-layer audit and the S2 blind visual
+audit) were matched against this index's Unread
+verdicts and the plans index's Issued plans by name,
+subject, and the DV-/RP-/SN-/ZP-/SH-/CB- identifier
+vocabulary. Two verdicts move: GEMINI-CRITIC-UNIFIED-
+KIT-WAVE4 and GEMINI-CRITIC-UNIFIED-KIT-WAVE-A-BATCH
+each move Unread to Answered, their answering documents
+named on their rows. No Issued plan of this side is
+taken up by any document in the set; no plan state
+moves. No verdict is superseded by this act's grading
+(it grades a distinct candidate). Pruning (the V3
+form): no entry compresses in this act. Reconciling
+numbers after this act: entries standing whole 50,
+residue entries 18, all verdicts 68; the state counts
+stand at Answered 26, Superseded 26, Unread 16.

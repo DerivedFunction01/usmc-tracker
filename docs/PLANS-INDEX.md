@@ -121,3 +121,16 @@ as taken up, and no published Gemini document
 establishes any Issued plan as taken up. No plan
 state moves. This index's counts stand at 17 plans
 (Issued 9, Taken up 7, Superseded 1).
+
+Response detection, wave 5 grading act (2026-12-22):
+the act's new Gemini documents (the WAVE5 candidate
+and its reconciliation report, the S1, S2, S3, and
+Devil's Advocate wave 5 panels, and the wave 4 S2 and
+S3 audits) were matched against this index's Issued
+plans by name, subject, and the shared identifier
+vocabulary. The WAVE5 candidate is Gemini's own
+reconciliation over its living register copy; it names
+no Issued plan of this side as taken up, and no
+published Gemini document establishes any Issued plan
+as taken up. No plan state moves. This index's counts
+stand at 17 plans (Issued 9, Taken up 7, Superseded 1).

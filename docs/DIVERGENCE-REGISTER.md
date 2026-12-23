@@ -3500,6 +3500,21 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): cured at candidate 
   this side's byte comparison, while each folder's
   READY digests verify. The row stands open.
 
+- Candidate note (gemini-critic-unified-kit-wave5.md,
+  finding 1, 2026-12-22): the form cured at candidate
+  grade on the UNIFIED-KIT line. The WAVE5 candidate's
+  in-tree RELEASE-MANIFEST.json is its own (release_id
+  UNIFIED-KIT-WAVE5-CANDIDATE-2026-12-22, created
+  2026-12-23T01:41:53Z), its artifacts table verifying
+  byte for byte against its tree on this side's hash
+  comparison, the first candidate on the kit line whose
+  in-tree manifest is its own; this side's cp016
+  manifest-version leg PASSes over the tree. Its
+  register-count fields carry the Gemini-side copy's
+  figures (483 total, 451 open), the DV-047 and DV-049
+  ground standing inside the cured form. The row stands
+  open on its promoted closing evidence.
+
 ## DV-046. Gemini's documents declare a Gemini-side canonical register and contract precedence over the shared record
 
 - Subject: the claim, standing in
@@ -3777,6 +3792,32 @@ residue lines 11, archive rows 12, all-time total 49;
 standing whole plus residues equals the all-time
 total, with the DV-026 exception standing as named on
 the face above. Pruning (the V3 form): the
+eligibility test ran over the standing closed set;
+every closed row is cited by an open or
+implemented-unverified row, or stands unconsumed by a
+later standing record over its ground, so no row is
+eligible and no row moves to the archive; the holding
+limb for each held row is the citation limb unless
+the row's own note names the consumption limb.
+
+Maintenance 2026-12-22 (the UNIFIED-KIT wave 5
+candidate pass, gemini-critic-unified-kit-wave5.md):
+candidate notes appended to DV-045 (the in-tree
+manifest its own at candidate grade, the first on the
+kit line; its register-count fields carrying the
+Gemini-side copy's 483 and 451, the DV-049 ground),
+DV-041 (the battery leg in its new form: the blocking
+scanner stands in the WAVE5 tree, split under the cap,
+and crashes at runtime on this side's own run,
+NameError at eaf_blocking_gate_checks.py line 428, so
+its figures do not reproduce from the tree), and
+DV-049 (the cured manifest carrying the copy's counts
+on its face). No row closes on candidate evidence.
+Settled face: standing whole 38 (28 open, 10 closed),
+closed residue lines 11, archive rows 12, all-time
+total 49; standing whole plus residues equals the
+all-time total, with the DV-026 exception standing as
+named on the face above. Pruning (the V3 form): the
 eligibility test ran over the standing closed set;
 every closed row is cited by an open or
 implemented-unverified row, or stands unconsumed by a
