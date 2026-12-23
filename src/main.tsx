@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createAdapters, type AdapterBundle } from "./adapters/index";
 import { api } from "./api";
+import { registerWaveABundleFactory } from "./core/ports/waveABundle";
 import { UnifiedApp } from "./shell/UnifiedApp";
 import tokensCss from "./shell/tokens.css";
 import uiCss from "./ui/ui.css";
@@ -16,6 +17,7 @@ declare global {
 
 window.TrackerApp = api;
 window.TrackerAdapters = createAdapters("");
+registerWaveABundleFactory((packSha256) => createAdapters(packSha256));
 
 function injectStyle(id: string, css: string) {
   if (document.getElementById(id)) return;

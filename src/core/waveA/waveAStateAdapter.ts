@@ -1,8 +1,9 @@
 /** Unified Wave A persistence backed strictly by the compile-time StorageAdapter
  * boundary (StateSnapshotEnvelope per pack/MOS). Replaces the former companion
  * side-store so offline-file and hosted-web (including Postgres) share one path. */
-import { createAdapters, type AdapterBundle, type StateSnapshotEnvelope } from "../../adapters";
+import type { AdapterBundle, StateSnapshotEnvelope } from "../domain/adapterTypes";
 import { sha256Hex } from "../hash";
+import { getWaveABundle } from "../ports/waveABundle";
 import type {
   CustodyEventRecord,
   LifecycleActRecord,
@@ -14,16 +15,9 @@ import type {
 } from "./types";
 
 const SNAPSHOT_KEY = "wave-a";
-const adaptersByPack = new Map<string, AdapterBundle>();
 
 function getBundle(packSha256: string): AdapterBundle {
-  const key = packSha256 || "default";
-  let bundle = adaptersByPack.get(key);
-  if (!bundle) {
-    bundle = createAdapters(key);
-    adaptersByPack.set(key, bundle);
-  }
-  return bundle;
+  return getWaveABundle(packSha256);
 }
 
 function emptyState(packSha256: string): WaveAState {
