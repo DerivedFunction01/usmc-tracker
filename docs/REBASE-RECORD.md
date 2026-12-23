@@ -5077,3 +5077,79 @@ this rebase record stand committed on branch
 gap-register-2026-12-20 at 6744795c7886168f5576659f9174542c0352bfec;
 remote tip verified. This entry follows in the
 act's second records commit on the same branch.
+
+## Main advance, checkpoint fold-022, and deployment, checkpoint-035 (2026-12-23)
+
+Superseded main c4d7068 (checkpoint-034, fold-021)
+preserved first as a full-refs bundle of origin
+(`rebase-archive/usmc-tracker-pre-main-advance-cp035-2026-12-23.bundle`,
+SHA-256 02a3bd6f39bc5fdc01c153c11f6d64ce2e375ff
+2a7e076f6ea5f138d1affbdcd, bundle-verified with
+clone-from-bundle proof taken before the push).
+Checkpoint-035 (v3.26.0-cp035-rc2, promoted from
+UNIFIED-KIT-CP035-RC2-2026-12-23, parent
+checkpoint-034) landed whole on origin main at
+8388c69a978189332f100798a93d218827a79017 over
+c4d7068, tree 32014d840b9f3bae24d7ff7c293dc53f76c461d5,
+1823 tracked files under the tree's own .gitignore
+contract, fast-forward pushes, no force, fresh-clone
+verification of tip and tree after the push;
+register-snapshots branches untouched. The landing
+stands in two commits: the first landing commit
+566beadd1313c9a6853eb6297eb609935c3c0410 carried 57
+gate-run __pycache__ files the act's own gate runs
+had generated in the extracted tree (1880 files),
+and its same-act correction commit 8388c69, the
+standing tip, removed them, its tree proven equal
+to the published tarball tree by write-tree
+comparison over the cleaned extracted tree before
+the commit was formed. Published as checkpoint
+fold-022 (EAF-RELEASE-20261223-1702-fold-022, Drive
+folder `1TWHiiHNXFMcDJkROCI2IUOTcdzR3IC4f`) with
+channel twin REBASE-8388c69 in the bundle channel
+(parts `12a_8NcTb6p_lpYnMm59biODd6FVL7fcG`,
+`1pHxBHX3g_wGbnkjKrnbyCwaZgQiCIGxK`,
+`1QJbAZX0unWFwCuoRWQmU4k-CR6fQZMsv`, bundle SHA-256
+36ecd8a61272f7b5430c57f6cfbcddf6784b597a02cdb8c
+665d65a1487cd7093, 21,539,665 bytes in three parts),
+the channel manifest and the series index updated
+in place, MD5-verified (index at 47 entries). The
+fold line's delta accounting stands on DV-033's
+successor accounting in the divergence register in
+the same act (no re-land item stands after this
+act: both standing items, the DV-051 storage-line
+cure and the version advance, stand carried in this
+base; DV-051 and RP-252 close in the same act).
+
+Deployment (the Vercel leg of the pass 26 act):
+checkpoint-035 deployed to Vercel production from
+the cp035-deploy staging workspace (the standing
+staging shim only in the workspace: the api wrapper
+imports the compiled server build under server/dist,
+and the build command runs build:server before
+build:hosted) with the cached Vercel CLI, as
+deployment dpl_3Xygk9NBq18V6gTZ9xBSCkVmvBX7, aliased
+to https://usmc-tracker.vercel.app. Verified from
+the deployed URL: HTTP 200, served bytes identical
+to the checkpoint's published hosted artifact
+(SHA-256 fff15730938b4fc868851b005c076480e837e99347cb7b02d9accb48987fe0a9);
+ /api/health answering version 3.26.0-cp035-rc2
+with the motor-t pack standing on the Postgres
+store; /api/packs answering the packs (eaf 11,
+motor-t and generic-structures standing);
+/api/inventory answering 612 rows. The face the
+deployment presents, as observed: title "Inventory
+Tracker"; the hosted face boots reading its own
+API with the motor-t pack standing.
+Checkpoint-035's served face stands VERIFIED from
+the deployment leg on this evidence, and it is the
+run's final deployed state.
+
+Records-push tip, pass 26 act (2026-12-23): the
+pass 26 verdict (docs/GEMINI-CRITIC-26-2026-12-23.md),
+the maintained divergence and gap registers and
+their archives, the verdict and plans indexes, and
+this rebase record stand committed on branch
+gap-register-2026-12-20 at TIPPLACEHOLDER;
+remote tip verified. This entry follows in the
+act's second records commit on the same branch.

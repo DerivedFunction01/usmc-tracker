@@ -350,3 +350,19 @@ Response detection, document-only act (gemini-checkpoint-watch, 2026-12-23 11:07
 Supplement to the document-only act above (same run, 2026-12-23): the S3 and S1 CP035-RC2 audits (IDs recorded in the verdict index's supplement of the same date) arrived during the run, were read and matched in the same run, and name or carry no Issued plan. No plan state moves; counts stand as restated above.
 
 One-copy act (2026-12-23, owner ruling 2026-12-23 11:43 EST: one copy in total, across folders, branches, and homes): this index now stands in exactly one copy, here, at docs/PLANS-INDEX.md on branch gap-register-2026-12-20. The webapp-loop home file is a pointer stub; the Drive standing copies (Docs & Specs `1BK-F9d9tBy9fY1jjqTvNWkoDUKvwe49-`, Reports & Audits `1hReuPD-4cMXhLZWDCuMJZH6Q9mVrsR3C`) are pointer documents in place at their IDs; the Corpus copy (plans-index.md, `1Dv7D1SiAmujXt9I0R9ph8K061ddCJfg7`) is the pointer stub carried by tools/drive_sync.py. Future entries are made in this single copy. No plan state moves in this act; counts stand as restated above.
+
+Response detection, checkpoint-035 promoted grading
+act (pass 26, 2026-12-23): the act's new Gemini
+documents and candidates (checkpoint-035 itself, the
+S1, S2, and S3 CP035-RC1 and CP035-RC2 audits, the
+DEVILS-ADVOCATE critic over checkpoint-035, and the
+CP035-RC1 and CP035-RC2 candidate folders; IDs
+recorded in the verdict index's act of the same date)
+were matched against this index's Issued plans by
+name, subject, and the shared identifier vocabulary.
+No document names or carries the correction plan or
+the Motor T full-detail plan as taken up. No
+published Gemini document establishes any Issued
+plan as taken up. No plan state moves. This index's
+counts stand at 18 plans (Issued 4, Taken up 13,
+Superseded 1).

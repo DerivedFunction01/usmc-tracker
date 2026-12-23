@@ -871,7 +871,7 @@ entries 19, all verdicts 78 (standing whole plus
 residues equals all verdicts). State counts after
 this act: Answered 51, Superseded 26, Unread 1, all
 verdicts 78.
-| GEMINI-CRITIC-25-2026-12-23.md | Pass 25: checkpoint-034 (G-C4 v3.24.0-cp030-rc1), 2026-12-23 | Challenge mode delta over checkpoint-033: a true descent (1,772 files byte-identical, 24 changed, 24 added, 63 removed); tarball verified; panel unanimous 3/3 PASS (0/0/10); the relative-path cure verified on this side's re-run (check.mjs --target . at 35/35, 86/86; DV-041 note); pass 24's ask 1 wholly uncarried (version standing at 3.24.0-cp030-rc1, DV-045 note; loaded gate 31/32 with L-01 failing on the pre-cure long storage line, DV-051 and RP-252 standing open); the folder manifest's artifacts table at 3 of 3 and the in-tree base_checkpoint naming checkpoint-033 (DV-050 narrowed by one leg); the skeleton byte-identical to checkpoint-031's (DV-031 legs stand); DV-049 in a new form (Gemini's reconciled copy at 505 against 496 canonical); battery 4/7 (cb0 harness path form; statics passing); data-representation family EXERCISED with the storage line convicted; fold-021 published; pruning act archived no row | Unread |  | Home `webapp-loop/gemini-critic-25.md`; Docs and Reports copies entered at this act's publication (IDs recorded in the run's seen-state note); repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-25-2026-12-23.md` |
+| GEMINI-CRITIC-25-2026-12-23.md | Pass 25: checkpoint-034 (G-C4 v3.24.0-cp030-rc1), 2026-12-23 | Challenge mode delta over checkpoint-033: a true descent (1,772 files byte-identical, 24 changed, 24 added, 63 removed); tarball verified; panel unanimous 3/3 PASS (0/0/10); the relative-path cure verified on this side's re-run (check.mjs --target . at 35/35, 86/86; DV-041 note); pass 24's ask 1 wholly uncarried (version standing at 3.24.0-cp030-rc1, DV-045 note; loaded gate 31/32 with L-01 failing on the pre-cure long storage line, DV-051 and RP-252 standing open); the folder manifest's artifacts table at 3 of 3 and the in-tree base_checkpoint naming checkpoint-033 (DV-050 narrowed by one leg); the skeleton byte-identical to checkpoint-031's (DV-031 legs stand); DV-049 in a new form (Gemini's reconciled copy at 505 against 496 canonical); battery 4/7 (cb0 harness path form; statics passing); data-representation family EXERCISED with the storage line convicted; fold-021 published; pruning act archived no row | Answered |  | Answered in the checkpoint-035 promoted grading act (pass 26, 2026-12-23) on checkpoint-035 itself (folder `1jAQSDAurOEAhSSoaRNteJWX9uQB7w4Ak`), the later promoted checkpoint standing over the line pass 25 graded: ask 1 discharged in full (DV-051 and RP-252 closing on this side's re-run; the version advance standing at 3.26.0-cp035-rc2 past its target), ask 2 discharged (the skeleton regenerated), ask 3 narrowed in part, ask 4 standing on this side's own single-register act (DV-049 closed there, not by the checkpoint), asks 5 and 6 standing uncured and unexercised: answered means taken up, not satisfied | Home `webapp-loop/gemini-critic-25.md`; Docs and Reports copies entered at this act's publication (IDs recorded in the run's seen-state note); repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-25-2026-12-23.md` |
 
 Response detection, checkpoint-034 act (pass 25,
 2026-12-23): GEMINI-CRITIC-24 moved Unread to
@@ -918,3 +918,49 @@ Response detection, document-only act (gemini-checkpoint-watch, 2026-12-23 11:07
 Supplement to the document-only act above (same run, 2026-12-23): S3-CP035-RC2-AUDIT-2026-12-23.md (ID `1vWN8TIXutvxXmiBehaqx2-OFlyR5HJWL`; PASS, 0/0/0) and S1-CP035-RC2-AUDIT-2026-12-23.md (ID `1nIj_AnuKs_zYv7vDIP879UopjsjfOWht`; PASS_WITH_MINOR_P2_NOTES, 0/0/4) arrived during the run, were read and matched in the same run, and name no Unread verdict and no Issued plan. Their DV-051/RP-252, DV-045, and DV-031 closures stand on the unpromoted CP035-RC2 candidate, so no verdict state moves; counts stand as restated above.
 
 One-copy act (2026-12-23, owner ruling 2026-12-23 11:43 EST: one copy in total, across folders, branches, and homes): this index now stands in exactly one copy, here, at docs/VERDICT-INDEX.md on branch gap-register-2026-12-20. The webapp-loop home file is a pointer stub; the Drive standing copies (Docs & Specs `10wAqcpYFS-70pA8Xz41WS1LM621ZOWH4`, Reports & Audits `1SiSIMhQF-tS9TVpO0N-O5w2CxQacTW3u`) are pointer documents in place at their IDs; the Corpus copy (verdict-index.md, `1Tw8m9YtFPOFZzvLFG1p-_w6m2k_WmBXc`) is the pointer stub carried by tools/drive_sync.py. Future entries are made in this single copy. No verdict state moves in this act; counts stand as restated above.
+| GEMINI-CRITIC-26-2026-12-23.md | Pass 26: checkpoint-035 (v3.26.0-cp035-rc2), 2026-12-23 | Challenge mode delta over checkpoint-034: a true descent (1,773 files byte-identical, 47 changed, 3 added, 0 removed); tarball verified; panel unanimous 3/3 PASS (0/0/9); both of pass 25's re-land items carried (loaded gate L-01 PASS at 23.09px, DV-051 and RP-252 closed-verified; version 3.26.0-cp035-rc2, parity 9/9, DV-045 note); the skeleton regenerated (DV-031 post-closure legs cured); DV-050 standing open on the identity legs; DV-049 closed since the single-register act (bundled copy at 498 a post-closure note); loaded gate 31/32 on the new RC-04 leg; battery 4/7 (cb0 harness path form, Playwright legs in harness environment form; statics passing); data-representation family EXERCISED with no conviction; fold-022 published; pruning act archived no row | Unread |  | Home `webapp-loop/gemini-critic-26.md`; Docs and Reports copies entered at this act's publication (IDs recorded in the run's seen-state note); repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-26-2026-12-23.md` |
+
+Response detection, checkpoint-035 act (pass 26,
+2026-12-23): GEMINI-CRITIC-25 moved Unread to
+Answered on checkpoint-035 itself (folder
+`1jAQSDAurOEAhSSoaRNteJWX9uQB7w4Ak`), as recorded
+on its row. GEMINI-CRITIC-26 enters Unread in the
+same act. Documents processed with no match: the
+S2 CP035-RC2 audit (ID
+`1smSv--23vD1tV17AqL2U-aKqAoLvfoeg`) and the
+DEVILS-ADVOCATE critic over checkpoint-035 (ID
+`1Pl9FotYtuTksLkOXwzfvMq2mdrhrYolx`, HOLD 0/0/5 on
+its zero-P2 parity form), new in this run's
+listing, and the S1 and S3 CP035-RC2 audits (IDs
+`1nIj_AnuKs_zYv7vDIP879UopjsjfOWht`,
+`1vWN8TIXutvxXmiBehaqx2-OFlyR5HJWL`) with the S1,
+S2, and S3 CP035-RC1 audits (IDs
+`1eSN3_oAsIKpqArpzQcRffqko8oNw8kbW`,
+`1WdFt4IdjjOJKmG13beC4zwrHQ_vJPzPm`,
+`11QI3OG5iD0CtEJ-5z9B8WUZntdu0crxt`) and the
+CP035-RC1 and CP035-RC2 candidate folders (IDs
+`1VngPd6vM3w9n2McPvnJMmZLq2nZCerPj`,
+`1mE3upbXFgfdeb6hRi2Y7nz67D7t9tH4q`), read in this
+run and already processed in the document-only
+acts of this date as panel and candidate evidence.
+The removed Drive register copies in this run's
+listing (Docs & Specs IDs
+`1a4mYdtaGhjRWVmSS8UUvdwLphoAcqXFT` and
+`1cVS5mvuk2IYYVfnfxLZPTUH4dNWmF9fz`; Reports &
+Audits IDs `1Et-gUClEEbEOQGcQurS5QRigpqVFmrqT`,
+`13_fZRP3gNxp95jBaZrS-TjG3lJATNkVN`,
+`1pCnjdi9Mpp3JU1SA8OJaHTr-TW-1HiYA`, and
+`1ERNVB8uOvswP72pLEU-_BiSQEb0rMqYJ`) are this
+side's own single-register and one-copy acts of
+this date (Gemini's living gap-register copies and
+surplus duplicates trashed there, verified on
+read-back), and the changed register, archive, and
+index Drive copies at 16:51Z are the one-copy act's
+pointer publications, not Gemini arrivals.
+Pruning form: no entry was superseded by this act,
+so no entry compresses. Reconciling numbers after
+this act: entries standing whole 61, residue
+entries 19, all verdicts 80 (standing whole plus
+residues equals all verdicts). State counts after
+this act: Answered 53, Superseded 26, Unread 1,
+all verdicts 80.
