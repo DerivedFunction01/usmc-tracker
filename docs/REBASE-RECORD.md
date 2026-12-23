@@ -4708,3 +4708,14 @@ Tracker"; the hosted face boots reading its own
 API with the motor-t pack standing.
 Checkpoint-029's served face stands VERIFIED from
 the deployment leg on this evidence.
+
+Records push, pass 20 act (2026-12-23): this act's
+verdict (docs/GEMINI-CRITIC-20-2026-12-23.md), the
+maintained divergence and gap registers, the verdict
+and plans indexes, and this record stand on branch
+gap-register-2026-12-20 at
+98e708b4c1a48612e8107555f684c31d5b7e94d5, over the
+branch's standing tip 61948c4 (the document-only
+response-detection act's commit, fast-forwarded in
+this act, not overwritten); remote tip verified.
+This entry's own commit follows on the same branch.
