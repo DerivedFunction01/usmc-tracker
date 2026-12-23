@@ -1,19 +1,8 @@
 #!/usr/bin/env python3
 """Generate the common pack fastener asset class from its parametric sources.
-
-One parametric source (.param.json, the generic-structures form) per fastener
-class. Classes are distinguished by head and drive form, never by size: sizes
-and thread variants live in the source's parameters block and produce no
-files. Each class yields exactly one canonical mesh (.obj) and the standard
-views (top/plan and front elevation SVGs), all generated here so the
-dynamic-generation ruling has its script from the start.
-
-Axis convention: Y-up, fastener axis on Y, tip (or nut bottom face) at y=0,
-head top at y=h. Dimensions in the sources are millimetres; the mesh is
-written in metres, matching the standing pack form.
-
-Usage: python3 generate_fasteners.py [--pack-root PATH]
-Deterministic: two runs over the same sources produce byte-identical files.
+One .param.json source per class; classes differ by head and drive form, never by size (sizes and threads are parameters and produce no files).
+Axis Y-up on the fastener axis, tip (or nut bottom) at y=0, head top at y=h; source dimensions in millimetres, mesh written in metres.
+Usage: python3 generate_fasteners.py [--pack-root PATH]. Deterministic: two runs over the same sources produce byte-identical files.
 """
 
 import argparse

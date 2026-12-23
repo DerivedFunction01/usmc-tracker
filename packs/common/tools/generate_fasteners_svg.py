@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """SVG views for the common pack fastener asset class.
-
-The plan and elevation renderers for generate_fasteners.py, with the
-Torx star outline polygon they share with the mesh builders, split into
-their own module for the line cap. Rendering behavior is unchanged:
-the generator's outputs are byte-identical to the single-file form.
+The plan and elevation renderers for generate_fasteners.py, with the Torx star outline polygon they share with the mesh builders.
+Split into their own module for the line cap; rendering behavior is unchanged.
+The generator's outputs are byte-identical to the single-file form.
 """
 
 import math
