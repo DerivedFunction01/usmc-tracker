@@ -398,8 +398,7 @@ export function getPackBundle(packId: SupportedPackId): PackBundle {
   }
   // Compose the mounted slices into the working pack's bundle: rows
   // union by identity, the working pack's own rows winning collisions.
-  // This is a read-time composition over the declared closure, never
-  // an import-time merge: each pack's files and state stay its own.
+  // Read-time composition over the declared closure, never import-time.
   let inventoryRows = own.bundle.inventory_rows;
   let catalog = own.bundle.catalog;
   let archetypes = own.bundle.archetypes;

@@ -107,10 +107,8 @@ function isPlainSliceObject(value: unknown): value is Record<string, unknown> {
 }
 
 /** Union-merge of two slice values: arrays union by element identity,
- * plain objects merge key by key, and scalars resolve to the active
- * pack's own value. Elements sharing an identity merge field by field
- * under the same rule, so the active pack's fields win and mounted
- * fields fill what it does not carry. */
+ * plain objects merge key by key, scalars resolve to the active pack's
+ * own value. Shared elements merge field by field under the same rule. */
 function mergeSliceValues(active: unknown, mounted: unknown): unknown {
   if (active == null) return mounted;
   if (mounted == null) return active;
@@ -145,13 +143,16 @@ function mergeSliceValues(active: unknown, mounted: unknown): unknown {
 
 const PACK_QUALIFIED_REF_RE = /^([a-z0-9][a-z0-9-]*):(.+)$/;
 
-/** Parses a declared pack-qualified record reference (`<pack>:<record-id>`),
+export interface PackQualifiedRef {
+  packId: string;
+  recordId: string;
+}
+
+/** Parses a declared pack-qualified record reference (`<pack>:<record-id>`):
  * the form a working pack's record uses to bind a mounted pack's record
- * (for example a shared mesh) without copying it. Returns null for any
- * value that is not in that form. */
-export function parsePackQualifiedRef(
-  raw: string | null | undefined
-): { packId: string; recordId: string } | null {
+ * without copying it. Returns null for any value not in that form. */
+
+export function parsePackQualifiedRef(raw: string | null | undefined): PackQualifiedRef | null {
   if (typeof raw !== "string") return null;
   const m = PACK_QUALIFIED_REF_RE.exec(raw.trim());
   if (!m) return null;
@@ -162,14 +163,8 @@ export function parsePackQualifiedRef(
 }
 
 /** Resolves a pack-qualified reference against the mounts closure of
- * `activePackId`: the reference resolves only when its pack stands in
- * the active pack's declared `extends`/`mounts` closure (or is the
- * active pack itself). A reference into an undeclared pack never
- * resolves. */
-export function resolvePackQualifiedRef(
-  raw: string | null | undefined,
-  activePackId: string | null | undefined
-): { packId: string; recordId: string } | null {
+ * `activePackId`. A reference into an undeclared pack never resolves. */
+export function resolvePackQualifiedRef(raw: string | null | undefined, activePackId: string | null | undefined): PackQualifiedRef | null {
   const parsed = parsePackQualifiedRef(raw);
   if (!parsed) return null;
   const desc = getPackDescriptor(parsed.packId);
@@ -199,14 +194,8 @@ function findRecordByIdentity(node: unknown, recordId: string, depth: number): R
 }
 
 /** Finds the record a pack-qualified reference names, inside the
- * referenced pack's own slice of `byPack`. Returns null when the
- * reference does not resolve through the mounts closure or the record
- * does not stand in that pack's slice. */
-export function resolveReferencedRecord<T>(
-  byPack: Record<string, T> | null | undefined,
-  activePackId: string | null | undefined,
-  rawRef: string | null | undefined
-): Record<string, unknown> | null {
+ * referenced pack's own slice of `byPack`; null when it does not stand. */
+export function resolveReferencedRecord<T>(byPack: Record<string, T> | null | undefined, activePackId: string | null | undefined, rawRef: string | null | undefined): Record<string, unknown> | null {
   if (!byPack || typeof byPack !== "object") return null;
   const resolved = resolvePackQualifiedRef(rawRef, activePackId);
   if (!resolved) return null;
@@ -216,9 +205,7 @@ export function resolveReferencedRecord<T>(
 }
 
 /** Fills fields a record does not carry from the record its declared
- * `*_ref` field binds, when that reference resolves through the mounts
- * closure. The record's own fields always win; the referenced record
- * is never copied into the pack, only read through the closure. */
+ * `*_ref` field binds. Its own fields always win; nothing is copied. */
 function applyReferenceResolution(
   node: unknown,
   byPack: Record<string, unknown>,
@@ -255,15 +242,9 @@ function applyReferenceResolution(
   return changed ? next : node;
 }
 
-/** Selects data for `activePackId` composed over its declared
- * `extends`/`mounts` closure: array and object slices union-merge
- * across the closure with the active pack's own values winning, and
- * declared pack-qualified `*_ref` fields resolve against the mounted
- * packs' slices. Scalar slices (such as an embedded records archive)
- * are not mergeable and stay with the first pack in the closure that
- * carries them, the active pack first, so records and persisted state
- * remain scoped to one pack. Never falls back to a peer pack outside
- * the declared closure. */
+/** Selects data for `activePackId` composed over its declared closure:
+ * slices union-merge with the active pack's values winning, declared
+ * `*_ref` fields resolve, scalar slices stay with the active pack. */
 export function selectPackScopedData<T>(
   byPack: Record<string, T> | null | undefined,
   activePackId: string | null | undefined
