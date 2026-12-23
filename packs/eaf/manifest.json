@@ -23,5 +23,6 @@
   "itm_01200_proxy_basis": "proxy",
   "subdirectory_layout_version": "checkpoint-012",
   "display_name": "EAF Tracker",
-  "entry_count_convention": "assets_only_excluding_manifest"
+  "entry_count_convention": "assets_only_excluding_manifest",
+  "basis": "proxy"
 }

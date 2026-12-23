@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /**
- * Wave E loaded-state screenshot and ax_skeleton.json generator.
+ * CP029-RC2 loaded-state screenshot and ax_skeleton.json generator.
  * Node/npm playwright-core + /usr/bin/chromium, offline file:// only.
+ * Verifies 100% unique SHA-256 hashes across all captured PNGs and 0 console/page errors.
  */
+import crypto from "node:crypto";
 import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
@@ -14,7 +16,7 @@ const playwright = require("playwright-core");
 const ROOT = process.cwd();
 const HTML_PATH = path.join(ROOT, "dist", "tracker-app.html");
 const LOADED_DIR = path.join(ROOT, "evidence", "loaded");
-const SHOTS_DIR = path.resolve(ROOT, "..", "..", "wave_e_screenshots");
+const SHOTS_DIR = path.resolve(ROOT, "..", "..", "cp029_rc2_screenshots");
 const AX_PATH = path.join(ROOT, "evidence", "ax_skeleton.json");
 const CHROMIUM_PATH = process.env.CHROMIUM_PATH || "/usr/bin/chromium";
 
@@ -22,34 +24,56 @@ const packsDir = path.join(ROOT, "packs");
 const variantPacks = fs.readdirSync(packsDir)
   .filter((d) => fs.existsSync(path.join(packsDir, d, "pack-manifest.json")))
   .map((d) => JSON.parse(fs.readFileSync(path.join(packsDir, d, "pack-manifest.json"), "utf8")))
-  .filter((m) => m.kind !== "library")
+  .filter((m) => m.kind !== "library" && Boolean(m.source_archive))
   .map((m) => String(m.pack_id || "").trim())
   .filter(Boolean)
   .sort();
+
+if (variantPacks.length < 2) {
+  throw new Error(`Expected >=2 inventory packs with capabilities, found: ${JSON.stringify(variantPacks)}`);
+}
 const primaryPackId = variantPacks[0];
-const secondaryPackId = variantPacks[1] || variantPacks[0];
+const secondaryPackId = variantPacks[1];
+console.log("DYNAMIC_PACKS:", { primaryPackId, secondaryPackId, all: variantPacks });
 
-
-const RELEASE_ID = "UNIFIED-KIT-WAVE-E-RC4-2026-12-23";
-const VERSION = "3.22.0-wave-e-rc4";
-const VERSION_LABEL = "v3.22.0 (wave-e-rc4)";
+const RELEASE_ID = "UNIFIED-KIT-CP029-RC2-2026-12-23";
+const VERSION = "3.23.0-cp029-rc2";
+const VERSION_LABEL = "v3.23.0 (cp029-rc2)";
 const GENERATOR = "scripts/gates/e2e/capture_wave_e_evidence.mjs (Node playwright-core + /usr/bin/chromium, offline file://)";
 
 fs.mkdirSync(LOADED_DIR, { recursive: true });
+fs.rmSync(SHOTS_DIR, { recursive: true, force: true });
 fs.mkdirSync(SHOTS_DIR, { recursive: true });
+
+const consoleErrors = [];
+const pageErrors = [];
+
+function sha256File(fp) {
+  return crypto.createHash("sha256").update(fs.readFileSync(fp)).digest("hex");
+}
 
 async function setTheme(page, theme) {
   const label = theme.toUpperCase();
   const btn = page.getByRole("button", { name: new RegExp(`^${label}$`, "i") }).first();
   if ((await btn.count()) > 0 && (await btn.isVisible().catch(() => false))) {
     await btn.click({ timeout: 5000 }).catch(() => {});
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(350);
   }
 }
 
 async function openFresh(browser, packId, width, height, hash = "#/") {
   const ctx = await browser.newContext({ viewport: { width, height } });
   const page = await ctx.newPage();
+  page.on("pageerror", (e) => {
+    pageErrors.push(`${packId} ${width}x${height} ${hash}: ${e.message}`);
+    console.error("PAGEERROR:", e.message);
+  });
+  page.on("console", (m) => {
+    if (m.type() === "error") {
+      consoleErrors.push(`${packId} ${width}x${height} ${hash}: ${m.text()}`);
+      console.error("CONSOLEERROR:", m.text());
+    }
+  });
   const url = `${pathToFileURL(HTML_PATH).href}?pack=${encodeURIComponent(packId)}${hash}`;
   await page.route("**/*", (route) => {
     const u = route.request().url();
@@ -59,7 +83,7 @@ async function openFresh(browser, packId, width, height, hash = "#/") {
     return route.abort();
   });
   await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
-  await page.waitForTimeout(1400);
+  await page.waitForTimeout(1600);
   return { ctx, page };
 }
 
@@ -74,67 +98,142 @@ async function main() {
   const capture = async (page, dir, file) => {
     const out = path.join(dir, file);
     await page.screenshot({ path: out, fullPage: false });
-    shots.push(path.relative(path.resolve(ROOT, "..", ".."), out));
+    if (dir === SHOTS_DIR) {
+      shots.push({ file, sha256: sha256File(out), bytes: fs.statSync(out).size });
+    }
     console.log("CAPTURED:", file);
   };
 
   try {
-    // 1. Refresh all 6 evidence/loaded/*.png (DV-031 non-equality vs checkpoint-027)
-    for (const [alias, packId] of [["pack-a", primaryPackId], ["pack-b", secondaryPackId]]) {
-      for (const [vp, w, h] of [["desktop", 1440, 900], ["tablet", 768, 1024], ["mobile", 390, 844]]) {
-        const { ctx, page } = await openFresh(browser, packId, w, h, "#/");
-        await setTheme(page, "day");
-        await capture(page, LOADED_DIR, `${alias}_${vp}_home_day.png`);
-        if (vp === "desktop") {
-          await capture(page, SHOTS_DIR, `${packId}_desktop_home_day.png`);
-          await setTheme(page, "dusk");
-          await capture(page, SHOTS_DIR, `${packId}_desktop_home_dusk.png`);
-          await setTheme(page, "nvg");
-          await capture(page, SHOTS_DIR, `${packId}_desktop_home_nvg.png`);
-        }
-        if (vp === "mobile") {
-          await capture(page, SHOTS_DIR, `${packId}_mobile_home_day.png`);
-          await setTheme(page, "nvg");
-          await capture(page, SHOTS_DIR, `${packId}_mobile_home_nvg.png`);
-        }
-        await ctx.close();
-      }
-    }
-
-    // 2. Capture #/media for both packs (desktop DAY)
-    for (const packId of [primaryPackId, secondaryPackId]) {
-      const { ctx, page } = await openFresh(browser, packId, 1440, 900, "#/media");
+    // 1. Primary pack: evidence/loaded/* + desktop DAY/DUSK/NVG + mobile 390x844 DAY/DUSK/NVG
+    for (const [vp, w, h] of [["desktop", 1440, 900], ["tablet", 768, 1024], ["mobile", 390, 844]]) {
+      const { ctx, page } = await openFresh(browser, primaryPackId, w, h, "#/");
       await setTheme(page, "day");
-      await page.waitForTimeout(800);
-      await capture(page, SHOTS_DIR, `${packId}_desktop_media_day.png`);
+      await capture(page, LOADED_DIR, `pack-a_${vp}_home_day.png`);
+      if (vp === "desktop") {
+        await capture(page, SHOTS_DIR, `${primaryPackId}_desktop_home_day.png`);
+        await setTheme(page, "dusk");
+        await capture(page, SHOTS_DIR, `${primaryPackId}_desktop_home_dusk.png`);
+        await setTheme(page, "nvg");
+        await capture(page, SHOTS_DIR, `${primaryPackId}_desktop_home_nvg.png`);
+      }
+      if (vp === "mobile") {
+        const kpiMetrics = await page.evaluate(() => {
+          const strip = document.querySelector(".bi-kpi-strip");
+          const cards = [...document.querySelectorAll(".bi-kpi-strip > .bi-kpi-card")];
+          return {
+            stripWidth: strip ? Math.round(strip.getBoundingClientRect().width) : 0,
+            cards: cards.map((c, idx) => ({
+              idx: idx + 1,
+              label: (c.querySelector(".bi-kpi-label")?.textContent || "").trim(),
+              width: Math.round(c.getBoundingClientRect().width),
+              left: Math.round(c.getBoundingClientRect().left),
+              right: Math.round(c.getBoundingClientRect().right),
+            })),
+          };
+        });
+        console.log("MOBILE_KPI_METRICS:", JSON.stringify(kpiMetrics));
+        await capture(page, SHOTS_DIR, `${primaryPackId}_mobile_home_day.png`);
+        await setTheme(page, "dusk");
+        await capture(page, SHOTS_DIR, `${primaryPackId}_mobile_home_dusk.png`);
+        await setTheme(page, "nvg");
+        await capture(page, SHOTS_DIR, `${primaryPackId}_mobile_home_nvg.png`);
+      }
       await ctx.close();
     }
 
-    // 3. Capture secondary pack 3D AssetModelViewer views for ARCH-WRECKER, ARCH-TRAILER, ARCH-HMMWV-CARGO
+    // 2. Primary pack desktop Packs panel (visibly showing storage status copy)
+    {
+      const { ctx, page } = await openFresh(browser, primaryPackId, 1440, 900, "#/");
+      await setTheme(page, "day");
+      const packsBtn = page.getByRole("button", { name: /Packs/i }).first();
+      if ((await packsBtn.count()) > 0 && (await packsBtn.isVisible().catch(() => false))) {
+        await packsBtn.click({ timeout: 5000 });
+        await page.waitForTimeout(500);
+      } else {
+        throw new Error("Packs button not found or not visible on desktop");
+      }
+      await capture(page, SHOTS_DIR, `${primaryPackId}_desktop_packs_day.png`);
+      await ctx.close();
+    }
+
+    // 3. Primary pack desktop media view
+    {
+      const { ctx, page } = await openFresh(browser, primaryPackId, 1440, 900, "#/media");
+      await setTheme(page, "day");
+      await page.waitForTimeout(900);
+      await capture(page, SHOTS_DIR, `${primaryPackId}_desktop_media_day.png`);
+      await ctx.close();
+    }
+
+    // 4. Secondary pack: evidence/loaded/* + desktop home + desktop media
+    for (const [vp, w, h] of [["desktop", 1440, 900], ["tablet", 768, 1024], ["mobile", 390, 844]]) {
+      const { ctx, page } = await openFresh(browser, secondaryPackId, w, h, "#/");
+      await setTheme(page, "day");
+      await capture(page, LOADED_DIR, `pack-b_${vp}_home_day.png`);
+      if (vp === "desktop") {
+        await capture(page, SHOTS_DIR, `${secondaryPackId}_desktop_home_day.png`);
+      }
+      await ctx.close();
+    }
+
     {
       const { ctx, page } = await openFresh(browser, secondaryPackId, 1440, 900, "#/media");
       await setTheme(page, "day");
-      await page.waitForTimeout(600);
-      for (const arch of ["ARCH-WRECKER", "ARCH-TRAILER", "ARCH-HMMWV-CARGO"]) {
-        const btn = page.getByRole("button", { name: new RegExp(arch, "i") }).first();
-        if ((await btn.count()) > 0 && (await btn.isVisible().catch(() => false))) {
-          await btn.click({ timeout: 5000 }).catch(() => {});
-          await page.waitForTimeout(700);
-        } else {
-          // Try clicking a tab/text match
-          const loc = page.locator(`text=${arch}`).first();
-          if ((await loc.count()) > 0) {
-            await loc.click({ timeout: 5000 }).catch(() => {});
-            await page.waitForTimeout(700);
-          }
-        }
-        const safe = arch.toLowerCase().replace(/[^a-z0-9]+/g, "_");
-        await capture(page, SHOTS_DIR, `${secondaryPackId}_${safe}_day.png`);
-      }
+      await page.waitForTimeout(900);
+      await capture(page, SHOTS_DIR, `${secondaryPackId}_desktop_media_day.png`);
       await ctx.close();
     }
 
-    // 4. Refresh evidence/ax_skeleton.json cleanly
+    // 5. Secondary pack distinct loaded views: 2 media plates + Register + Plates/Spatial
+    {
+      const { ctx, page } = await openFresh(browser, secondaryPackId, 1440, 900, "#/media");
+      await setTheme(page, "day");
+      await page.waitForTimeout(700);
+      const select = page.locator("select").first();
+      if ((await select.count()) > 0) {
+        await select.selectOption({ index: 4 }).catch(() => {});
+        await page.waitForTimeout(700);
+      }
+      await capture(page, SHOTS_DIR, `${secondaryPackId}_media_plate_ecv_day.png`);
+      if ((await select.count()) > 0) {
+        await select.selectOption({ index: 5 }).catch(() => {});
+        await page.waitForTimeout(700);
+      }
+      await capture(page, SHOTS_DIR, `${secondaryPackId}_media_plate_fleet_day.png`);
+      await ctx.close();
+    }
+    {
+      const { ctx, page } = await openFresh(browser, secondaryPackId, 1440, 900, "#/");
+      await setTheme(page, "day");
+      const platesBtn = page.getByRole("button", { name: /^Plates$/i }).first();
+      if ((await platesBtn.count()) > 0 && (await platesBtn.isVisible().catch(() => false))) {
+        await platesBtn.click({ timeout: 5000 }).catch(() => {});
+        await page.waitForTimeout(800);
+      }
+      await capture(page, SHOTS_DIR, `${secondaryPackId}_desktop_plates_day.png`);
+      await ctx.close();
+    }
+
+    // 6. Verify 0 console errors, 0 page errors, and 100% unique SHA-256 across all SHOTS_DIR PNGs
+    const hashMap = new Map();
+    const dupes = [];
+    for (const s of shots) {
+      if (hashMap.has(s.sha256)) {
+        dupes.push([s.file, hashMap.get(s.sha256), s.sha256]);
+      } else {
+        hashMap.set(s.sha256, s.file);
+      }
+    }
+    console.log(`UNIQUENESS: ${hashMap.size}/${shots.length} unique SHA-256`);
+    console.log(`ERRORS: console=${consoleErrors.length}, page=${pageErrors.length}`);
+    fs.writeFileSync(
+      path.join(SHOTS_DIR, "_capture_summary.json"),
+      JSON.stringify({ count: shots.length, unique: hashMap.size, dupes, consoleErrors, pageErrors, shots }, null, 2) + "\n",
+      "utf8"
+    );
+
+    // 7. Refresh evidence/ax_skeleton.json cleanly
     const existing = fs.existsSync(AX_PATH)
       ? JSON.parse(fs.readFileSync(AX_PATH, "utf8"))
       : { snapshots: [] };
@@ -154,6 +253,14 @@ async function main() {
     };
     fs.writeFileSync(AX_PATH, JSON.stringify(axOut, null, 2) + "\n", "utf8");
     console.log("UPDATED: evidence/ax_skeleton.json");
+
+    if (dupes.length > 0) {
+      console.error("DUPLICATE_SCREENSHOTS:", JSON.stringify(dupes));
+      process.exitCode = 1;
+    }
+    if (consoleErrors.length > 0 || pageErrors.length > 0) {
+      process.exitCode = 1;
+    }
   } finally {
     await browser.close();
   }

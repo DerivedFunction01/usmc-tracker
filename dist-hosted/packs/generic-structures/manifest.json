@@ -13,5 +13,6 @@
     "svg": 38,
     "json": 20
   },
-  "entry_count_convention": "assets_only_excluding_manifest"
+  "entry_count_convention": "assets_only_excluding_manifest",
+  "basis": "proxy"
 }

@@ -1,7 +1,7 @@
 {
   "name": "ops-tracker-static-app",
   "private": true,
-  "version": "3.22.0-wave-e-rc4",
+  "version": "3.23.0-cp029-rc2",
   "type": "module",
   "scripts": {
     "build": "node build.mjs --target=offline-file",

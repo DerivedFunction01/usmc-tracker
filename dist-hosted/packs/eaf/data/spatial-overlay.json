@@ -2662,7 +2662,9 @@
       "system": "AM-2 matting",
       "end_item_ref": null,
       "verification_status": "provisional",
-      "notes": "External image reference (not embedded)."
+      "notes": "External image reference (not embedded).",
+      "basis": "proxy",
+      "dimensional_claim": false
     },
     {
       "asset_id": "AST-EAF-PLT-BAK12",
@@ -2680,7 +2682,9 @@
       "system": "BAK-12 (analogue)",
       "end_item_ref": null,
       "verification_status": "provisional",
-      "notes": "Analogue system; fenced, never read as unit holdings"
+      "notes": "Analogue system; fenced, never read as unit holdings",
+      "basis": "proxy",
+      "dimensional_claim": false
     },
     {
       "asset_id": "AST-EAF-PLT-DCP",
@@ -2698,7 +2702,9 @@
       "system": "DCP-F83",
       "end_item_ref": null,
       "verification_status": "provisional",
-      "notes": "External image reference (not embedded)."
+      "notes": "External image reference (not embedded).",
+      "basis": "proxy",
+      "dimensional_claim": false
     },
     {
       "asset_id": "AST-EAF-PLT-E28",
@@ -2716,7 +2722,9 @@
       "system": "E-28 (analogue)",
       "end_item_ref": null,
       "verification_status": "provisional",
-      "notes": "Analogue system; fenced, never read as unit holdings"
+      "notes": "Analogue system; fenced, never read as unit holdings",
+      "basis": "proxy",
+      "dimensional_claim": false
     },
     {
       "asset_id": "AST-EAF-PLT-F95",
@@ -2734,7 +2742,9 @@
       "system": "F-95 / PSA Flat Top",
       "end_item_ref": null,
       "verification_status": "provisional",
-      "notes": "External image reference (not embedded)."
+      "notes": "External image reference (not embedded).",
+      "basis": "proxy",
+      "dimensional_claim": false
     },
     {
       "asset_id": "AST-EAF-PLT-GEOPROBE",
@@ -2752,7 +2762,9 @@
       "system": "Geoprobe",
       "end_item_ref": null,
       "verification_status": "provisional",
-      "notes": "External image reference (not embedded)."
+      "notes": "External image reference (not embedded).",
+      "basis": "proxy",
+      "dimensional_claim": false
     },
     {
       "asset_id": "AST-EAF-PLT-LIGHTING",
@@ -2770,7 +2782,9 @@
       "system": "Expeditionary lighting",
       "end_item_ref": null,
       "verification_status": "provisional",
-      "notes": "External image reference (not embedded)."
+      "notes": "External image reference (not embedded).",
+      "basis": "proxy",
+      "dimensional_claim": false
     },
     {
       "asset_id": "AST-EAF-PLT-M31-PROXY",
@@ -2788,7 +2802,9 @@
       "system": "M31 MCEAGS",
       "end_item_ref": null,
       "verification_status": "provisional",
-      "notes": "No item row claims a callout: no held source states one"
+      "notes": "No item row claims a callout: no held source states one",
+      "basis": "proxy",
+      "dimensional_claim": false
     },
     {
       "asset_id": "AST-EAF-PLT-TOOLROOM",
@@ -2806,7 +2822,9 @@
       "system": "GM Toolkit, Toolbox, tool-room stock",
       "end_item_ref": null,
       "verification_status": "provisional",
-      "notes": "External image reference (not embedded)."
+      "notes": "External image reference (not embedded).",
+      "basis": "proxy",
+      "dimensional_claim": false
     },
     {
       "asset_id": "AST-EAF-PLT-VIPIR",
@@ -2824,7 +2842,9 @@
       "system": "VIPIR-L204",
       "end_item_ref": null,
       "verification_status": "provisional",
-      "notes": "External image reference (not embedded)."
+      "notes": "External image reference (not embedded).",
+      "basis": "proxy",
+      "dimensional_claim": false
     }
   ],
   "coverage_gaps": [

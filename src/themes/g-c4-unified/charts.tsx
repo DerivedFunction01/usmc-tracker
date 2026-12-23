@@ -357,9 +357,9 @@ export function ParetoChart({
               let labelY =
                 top.length === 1
                   ? Math.min(padT + plotH - 8, by + 18)
-                  : cumPoints[i] && Math.abs((by - 9) - cumPoints[i].cy) < 15
-                    ? (cumPoints[i].cy <= by - 9 ? Math.min(padT + plotH - 6, by + 13) : Math.max(padT + 10, cumPoints[i].cy - 12))
-                    : by - 6;
+                  : cumPoints[i] && Math.abs((by - 6) - cumPoints[i].cy) < 14
+                    ? Math.max(padT + 10, Math.min(by - 6, cumPoints[i].cy - 10))
+                    : Math.max(padT + 10, by - 6);
               if (Math.abs(labelY - y80) < 11) {
                 labelY = Math.max(padT + 10, y80 - 6);
               }

@@ -445,6 +445,15 @@ from { transform: scaleX(0.08); }
   .wa-header-bar { flex-direction: column; align-items: stretch; }
   .wa-sig-grid { grid-template-columns: 1fr; }
   .bi-card, .gc2-card { padding: 10px; overflow-x: auto; }
+  /* S2-P1-1: Span odd trailing KPI card full width even when .bi-zero-kpi-strip follows */
+  .bi-kpi-strip > .bi-kpi-card:nth-child(odd):not(:has(~ .bi-kpi-card)),
+  .bi-kpi-strip > .bi-kpi-card:last-child:nth-child(odd),
+  .bi-kpi-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .bi-kpi-strip > .bi-zero-kpi-strip {
+    grid-column: 1 / -1;
+  }
 }
 @media (max-width: 480px) {
   .wa-action-grid { grid-template-columns: 1fr; }

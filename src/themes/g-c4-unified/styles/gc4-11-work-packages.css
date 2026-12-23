@@ -296,13 +296,12 @@ table.kv { margin-bottom: 12px; }
 }
 @media (max-width: 640px) {
   div.gc4-subtab-bar, div[role="tablist"], .bi-main .gc4-subtab-bar, .bi-main [role="tablist"] {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    padding-right: 28px;
-    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
-    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 4px;
+    padding-right: 0;
+    mask-image: none;
+    -webkit-mask-image: none;
   }
   .gc4-subtab-bar::-webkit-scrollbar, [role="tablist"]::-webkit-scrollbar { display: none; }
   .bi-bookmark-row {
@@ -311,9 +310,9 @@ table.kv { margin-bottom: 12px; }
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
     padding-bottom: 2px;
-    padding-right: 24px;
-    mask-image: linear-gradient(to right, var(--bi-ink) 88%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to right, var(--bi-ink) 88%, transparent 100%);
+    padding-right: 2px;
+    mask-image: none;
+    -webkit-mask-image: none;
   }
   .bi-bookmark-row::-webkit-scrollbar { display: none; }
   .bi-bookmark-btn { flex: 0 0 auto; white-space: nowrap; }

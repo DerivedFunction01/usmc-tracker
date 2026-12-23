@@ -863,5 +863,6 @@
   },
   "sync_mode": "offline-only",
   "default_owner_role": "MAINT_CHIEF",
-  "short_label": "EAF"
+  "short_label": "EAF",
+  "basis": "proxy"
 }

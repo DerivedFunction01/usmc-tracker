@@ -29,10 +29,10 @@ export function PacksPanel({ operator, onOperator }: Props) {
   };
 
   const storageStatusLabel = packs.divergence
-    ? "Divergence warning"
+    ? "Divergence warning (reconcile)"
     : packs.sentinel?.dirty
       ? "Unsaved changes"
-      : "Healthy";
+      : "Healthy (synced)";
 
   const storageStatusClass = packs.divergence
     ? "pp-storage-summary pp-storage-warn"
