@@ -4719,3 +4719,65 @@ branch's standing tip 61948c4 (the document-only
 response-detection act's commit, fast-forwarded in
 this act, not overwritten); remote tip verified.
 This entry's own commit follows on the same branch.
+
+## Main advance — checkpoint-030 on main, checkpoint fold-017 (2026-12-23)
+
+Origin main stood at `8d128d6` (checkpoint-029
+landed whole, checkpoint fold-016) while
+checkpoint-030 stood promoted in Drive only.
+Cured in the checkpoint watch's pass 21 act, in
+the step 2 publication form: the pre-advance main
+preserved first as a full-refs bundle of origin
+(`rebase-archive/usmc-tracker-pre-main-advance-cp030-2026-12-23.bundle`,
+SHA-256 5821168c51cf78e05ca6163dacee246c94e04bf57a4934c3e99d27c038f1c267,
+bundle-verified with clone-from-bundle proof taken
+before the push, the bundle's origin/main ref at
+8d128d6); the checkpoint's published tree whole on
+main at `f52cbcfb9ae00f06f4f8e33a570cf3a27ac5f17a`
+over `8d128d6`, tree
+`8414080ecbfe7a5716daae83c6afb7f83452caf9`, 1685
+tracked files under the tree's own .gitignore
+contract, tree equality proven by write-tree
+comparison before the commit (an independent
+scratch index over the extracted promoted tree
+hashing to the same tree); fast-forward push, no
+force; fresh-clone verification of tip and tree
+after the push; the register-snapshots branches
+untouched. The new main is published as checkpoint
+fold-017 (EAF-RELEASE-20261223-1102-fold-017,
+Drive folder `1Siv35yF4rIDZwXNHJ3L4-duH03JRofYf`)
+with channel twin REBASE-f52cbcf in the bundle
+channel (parts `1k1ZdTNocSMjMU5EUnGSUJrX-yuTWMygi`
+and `1wZZT84yrsSXe5Zbh2OFJVBxYtUXPFocN`, bundle
+SHA-256 d2895ac60f2cc960adef7e7d0445500e9952dd1075b8e6eec602b87c33b47b5b,
+14,517,276 bytes in two parts) and the series
+index updated in place, MD5-verified (index at 42
+entries). The fold line's delta accounting stands
+on DV-033's successor accounting in the divergence
+register and the gap register in the same act.
+Grading: webapp-loop/gemini-critic-21.md.
+
+Deployment entry, checkpoint-030 (pass 21,
+2026-12-23): checkpoint-030 (G-C4
+v3.24.0-cp030-rc1) deployed to Vercel production
+from the cp030-deploy staging workspace (the
+standing staging shim only in the workspace: the
+api wrapper imports the compiled server build
+under server/dist, and the build command runs
+build:server before build:hosted) with the cached
+Vercel CLI, as deployment
+`dpl_mtjA77Z4wgTyFbpunPvezTVTacsB`, aliased to
+https://usmc-tracker.vercel.app. Verified from the
+deployed URL: HTTP 200, served bytes identical to
+the checkpoint's published hosted artifact
+(SHA-256 e22c66b3940ed60e5f3e974531e464f7f291cf728ffa7a38a9547219b8482fef);
+ /api/health answering version 3.24.0-cp030-rc1
+with the motor-t pack standing on the Postgres
+store; /api/packs answering the packs (eaf 11,
+motor-t and generic-structures standing);
+/api/inventory answering 612 rows. The face the
+deployment presents, as observed: title "Inventory
+Tracker"; the hosted face boots reading its own
+API with the motor-t pack standing.
+Checkpoint-030's served face stands VERIFIED from
+the deployment leg on this evidence.

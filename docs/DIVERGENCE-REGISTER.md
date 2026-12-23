@@ -4255,3 +4255,102 @@ series index), or standing as a re-land item under
 the correction plan's claim protocol (none arising
 from this advance); none re-landed by hand and
 none silently dropped.
+
+## DV-051. The checkpoint-030 PacksPanel clarification lengthens the loaded storage line past the gate's wrap bound
+
+State: open (filed in the checkpoint-030 promoted
+pass, gemini-critic-21.md, finding 7). The promoted
+tree's own loaded gate fails its L-01 leg on this
+side's re-run (30 of 31 PASS, page and console
+errors 0): the storage line reads "Storage
+(metadata): Divergence warning (reconcile)" at
+39.84px against the gate's 36px single-line bound
+(rule storage_line_wrapped). The lengthening is
+this checkpoint's own PacksPanel clarification,
+which separated the metadata sync status from the
+optional payload wording and prefixed the line with
+"(metadata)"; the clarification's graded surface
+(the packs drawer capture) does not exercise the
+gate's L-01 surface, so the regression promoted
+unseen by the panel. RP-252, closed-verified at
+pass 18 on the priced closing leg "L-01 PASS on
+this side's re-run of the tree's own loaded gate",
+reopens in the gap register in this act on that
+leg's failure; RC-04 PASSes on the same run, so
+RP-254 stands undisturbed. Cure: the storage line
+standing single-line at its clarified length on the
+gate's surface (the line's layout reconciled with
+its text). Closing leg: L-01 PASS on this side's
+re-run of the tree's own loaded gate over the cured
+tree, with a record opened on the loaded face.
+
+Maintenance 2026-12-23 (the checkpoint-030 promoted
+pass, gemini-critic-21.md): one row filed (DV-051,
+finding 7); notes appended on DV-045 (finding 3:
+version parity holds at 3.24.0-cp030-rc1 on both
+routers and package.json; the row stands
+closed-verified), DV-031 (finding 4: a post-closure
+note on a row standing closed-verified since the
+thirteenth pass: the skeleton's checkpoint field
+reads the RC1 candidate's own name and its
+generator is the versioned gate script
+capture_wave_e_evidence.mjs, the identity legs
+holding cured; the snapshot set stands at 3 against
+checkpoint-026's 6 and no header_overlaps field
+stands, those legs carried in pass 21's ask 2),
+DV-049 (finding 5), DV-013 (finding 6), DV-050
+(finding 2: the in-tree manifest's artifact table
+carries the same stale values for the third
+consecutive checkpoint, its regeneration standing
+blocked on Gemini's side on an npm build
+environment, per the scanner remediation document),
+and DV-041 (finding 7: the battery at 1 of 7 on the
+promoted tree with every figure unchanged, anti-slop
+40 findings, line cap 20 violations, sds 23 of 30
+with 33 errors; the scanner remediation's cures
+stand in its staged SCANNER-ZERO-RC1 candidate only,
+not promoted, its residuals named on its face). No
+row closes in this act. Settled face: standing
+whole 40 (29 open, 11 closed), closed residue lines
+11, archive rows 12, all-time total 51; standing
+whole plus residues equals the all-time total, with
+the DV-026 exception standing as named on the face
+above. Pruning (the V3 form): the eligibility test
+ran over the standing closed set; no row closed in
+this act, and every closed row is cited by an open
+or implemented-unverified row or stands unconsumed
+by a later standing record over its ground, so no
+row is eligible and no row moves to the archive;
+the holding limb for each held row is the citation
+limb unless the row's own note names the consumption
+limb.
+
+Fold-017 successor accounting (DV-033, the
+checkpoint-030 promoted pass, gemini-critic-21.md):
+origin main advanced from 8d128d6 to f52cbcf in
+this act, the checkpoint-030 tree whole on main
+(tree 8414080ecbfe7a5716daae83c6afb7f83452caf9,
+1685 tracked files, write-tree proof before the
+commit, fast-forward push, no force, fresh-clone
+verification of tip and tree after the push), the
+superseded main preserved first in the full-refs
+bundle usmc-tracker-pre-main-advance-cp030-2026-12-23.bundle
+(SHA-256 5821168c51cf78e05ca6163dacee246c94e04bf57a
+4934c3e99d27c038f1c267, clone-from-bundle proof
+before the push, the bundle's origin/main ref at
+8d128d6), and the new main published as checkpoint
+fold-017 (EAF-RELEASE-20261223-1102-fold-017, Drive
+folder 1Siv35yF4rIDZwXNHJ3L4-duH03JRofYf) with
+channel twin REBASE-f52cbcf (parts
+1k1ZdTNocSMjMU5EUnGSUJrX-yuTWMygi and
+1wZZT84yrsSXe5Zbh2OFJVBxYtUXPFocN) and the series
+index updated in place, MD5-verified (index at 42
+entries). Each fold-line delta: carried in the new
+base already (the fold-016 base whole, in f52cbcf's
+ancestry, with the tree evidence above), superseded
+by the checkpoint line's own later form (fold-016's
+checkpoint form, superseded by fold-017 in the
+series index), or standing as a re-land item under
+the correction plan's claim protocol (none arising
+from this advance); none re-landed by hand and
+none silently dropped.

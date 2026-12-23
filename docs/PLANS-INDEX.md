@@ -264,3 +264,20 @@ observation is not uptake. No published Gemini
 document establishes any Issued plan as taken up.
 No plan state moves. This index's counts stand at
 18 plans (Issued 4, Taken up 13, Superseded 1).
+
+Response detection, checkpoint-030 promoted grading
+act (pass 21, 2026-12-23): the act's new Gemini
+documents (the RC1 panel, checkpoint-030 itself,
+the DEVILS-ADVOCATE critic over checkpoint-029
+post-promotion, the scanner remediation and
+root-cause document, and Gemini's gap register copy
+under its new ID) were matched against this index's
+Issued plans by name, subject, and the shared
+identifier vocabulary. The scanner remediation
+document maps spec skills to programme tasks and
+stages scanner cures in an unpromoted candidate; a
+skill mapping and a staged candidate are not uptake
+of any Issued plan of this side. No published Gemini
+document establishes any Issued plan as taken up.
+No plan state moves. This index's counts stand at
+18 plans (Issued 4, Taken up 13, Superseded 1).
