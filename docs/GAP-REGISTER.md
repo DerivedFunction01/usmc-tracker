@@ -3589,3 +3589,41 @@ rather than recounting the block. No row moves to
 the archive in this act (neither closure is eligible
 under the pruning test, each standing cited as the
 divergence register's maintenance line records).
+
+Maintenance 2026-12-23 (the records-branch
+folder-density cure): the reorganized gate's first
+records-target enforcement reading over this branch
+(folder-density, cap 15, creep 10) read over_cap=6
+and band=14 unregistered, errors=20, at the
+pre-cure tip. This act cures the reading on this
+branch in three movements. docs/audits (18) and
+docs/plans (16) stand subdivided by subject family
+on the Step 2 grouping principle: audits into
+build/, motor-t/, specimens/, packages/, bundles/,
+and proofs/; plans into programme/ and design/;
+both directories stand at 0 direct files and every
+new directory at 9 or fewer. The Step 2 directory
+cure note above, which left this branch's
+MAKING-PLAN.md and CORRECTION-PLAN.md copies
+standing at docs/plans/, is superseded on that
+point: those copies stand at docs/plans/programme/.
+Six pointers moved in the same act (the
+POINTER_SET values in tools/drive_sync.py and the
+six home stubs); the Drive Corpus pointer documents
+carry the pre-move path text until the next
+drive_sync run at the master plan's named refresh
+stages (Step 11), the standing residue form. The
+inherited app tree beside the records (src/,
+packs/, scripts/, tools/) stands removed on its
+census: untouched since the branch point da4523b,
+named by no pointer, its register citations proven
+to name main's tree; it remains recoverable from
+main's history and this branch's earlier commits.
+Left standing, named: var/ and the root build
+files. This branch's own directory contract now
+stands at tools/gate/scanners/data/
+directory-contract.json, its records band register
+seeded at the 11 post-cure band counts. The leg's
+post-cure reading: PASS, over_cap=0, band=11 all
+registered as notices, errors=0. No row moves in
+this act; no count in the blocks above changes.
