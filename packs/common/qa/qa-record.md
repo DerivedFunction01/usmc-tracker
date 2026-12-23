@@ -67,3 +67,11 @@ CRIT-P2-1 closed, both halves. Side elevation: notch 18 px wide at every row fro
 - Render sheets: packs/common/qa/renders/fst-*-sheet.png (six cells each: top down-axis, front elevation, side elevation, perspective 3/4 clay, wireframe 3/4, head top close-up; orthographic cells are true 2D painter projections).
 - Gate report: packs/common/qa/mesh-gate-report.json.
 - Per-class generator verification: geometry_ref.mesh_verification inside each .param.json.
+
+## Gate re-run on the cured instrument (2026-12-23)
+
+The original gate numbers above were issued by the starter mesh gate carrying the off-by-one defect in its sibling-overlap block (group bounding boxes computed from shifted vertex indices). The gate was cured at the spec (starter 18b6134) and the cured script now stands in-tree in usmc-tracker (origin main 813a47e, skills/asset_modeling_qa/scripts/mesh_quality_gate.py, byte-identical to the starter's). This re-run is the gate leg only; the blind-critic visual verdicts above stand as they are.
+
+Re-run form: mesh_quality_gate.py (cured, in-tree at 813a47e), hand_tool class, LOD 0, over all six OBJs. Result: STATUS=pass, exit 0, P0=0, P1=0, P2=6. The twenty P2 GEOM-OVERLAP-001 notes carried open above restate to six on the cured gate; fourteen of the twenty were artifacts of the indexing defect. Per class, buggy gate to cured gate: FST-BUTN-TORX 4 to 2, FST-FLAT-SLOT 6 to 1, FST-HEX-BOLT 1 to 0, FST-HEX-NUT 1 to 1, FST-PAN-PHIL 4 to 1, FST-SOCK-CAP 4 to 1.
+
+The six standing P2 notes are the genuine sibling-nesting cases on single watertight solids: drive recess inside head on FST-FLAT-SLOT, FST-PAN-PHIL and FST-SOCK-CAP (one each); drive recess against head and against head_top on FST-BUTN-TORX (two; the head against head_top and head against shank pairs the buggy gate also reported no longer convict); bore inside head on FST-HEX-NUT (one). They remain carried as open P2s, as before, restated at the cured count of six. Mesh metrics are unchanged from the original run (identical vertex, face and group counts and topology fingerprints per class; no clone clusters). Cured gate report: packs/common/qa/mesh-gate-report-cured.json. The original report (mesh-gate-report.json) stands as issued, superseded in its P2 counts by this section.
