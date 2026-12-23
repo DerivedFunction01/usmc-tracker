@@ -3627,3 +3627,23 @@ seeded at the 11 post-cure band counts. The leg's
 post-cure reading: PASS, over_cap=0, band=11 all
 registered as notices, errors=0. No row moves in
 this act; no count in the blocks above changes.
+
+Correction to the folder-density maintenance note
+above (same date, later in the act): its pointer
+count was understated. The pointer class was wider
+than the sync's POINTER_SET: a full census of the
+home stubs after the act found 16 further stubs
+naming moved documents at their old paths. All 16
+stand updated at both occurrences, so the act's
+pointer surfaces are 28 in total: the 6
+POINTER_SET values in tools/drive_sync.py and 22
+home stubs. The sync's pointer leg verifies 73/73
+as recorded; an extended check over every
+webapp-loop stub naming a branch path resolves 138
+of its 146 references, the 8 unresolved standing
+all inside webapp-loop/drive-publication-inventory
+.md, a dated publication record whose references
+were true when written (five of the eight predate
+this act entire). It stands unrewritten as
+historical record, named here. The Drive Corpus
+residue stands as the note above records.
