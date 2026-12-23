@@ -502,7 +502,7 @@
   align-items: center;
 }
 
-/* CP036-RC1 P2-4: Harmonize DAY/DUSK/NVG polarity button height and visual weight with borderless ToolbarButton */
+/* Harmonize DAY/DUSK/NVG polarity button height and visual weight with borderless ToolbarButton */
 header.ui-app-header.bi-header .gc4-header-polarity {
   display: inline-flex;
   align-items: center;
@@ -544,7 +544,7 @@ header.ui-app-header.bi-header .gc4-header-polarity .bi-polarity-btn.active:hove
   box-shadow: none;
 }
 
-/* CP036-RC1 P2-2 + P2-4: Compact landscape 844x390 media header so Find text input sits above 390px fold */
+/* DA-CP036-P2-3: Compact landscape 844x390 media header so all 5 badges fit on one row and Find text sits above 390px fold */
 @media (max-height: 500px) and (orientation: landscape) {
   header.ui-app-header.bi-header .gc4-header-polarity .bi-polarity-btn,
   header.ui-app-header.bi-header .gc4-header-polarity .ui-btn.bi-polarity-btn,
@@ -563,14 +563,38 @@ header.ui-app-header.bi-header .gc4-header-polarity .bi-polarity-btn.active:hove
     gap: 4px;
     padding-bottom: 4px;
   }
+  .ui-mv-header {
+    align-items: flex-start;
+  }
+  .ui-split:has(.mm-detail) {
+    grid-template-columns: minmax(0, 2.35fr) minmax(200px, 0.78fr);
+    gap: 8px;
+  }
   .ui-mv-meta-badges {
-    gap: 4px;
+    flex-wrap: nowrap;
+    gap: 3px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
   }
   .ui-mv-meta-badges > span,
   .ui-mv-meta-badges > .ui-badge {
-    padding: 1px 6px;
-    font-size: 10.5px;
+    padding: 1px 5px;
+    font-size: 10px;
     line-height: 1.25;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+  .ui-mv-meta-badges > .ui-badge-mono {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ui-mv-meta-badges > .ui-mv-nvg-note {
+    flex: 0 0 auto;
+    white-space: nowrap;
   }
   .ui-mv-controls {
     gap: 3px;

@@ -2,7 +2,7 @@
 
 Self-contained dual-target inventory, readiness, Work Packages DAG, MMP Kanban/Calendar, spatial 3D/2D viewer, and zero-VBA `.xlsx` round-trip application built on a compile-time **Ports & Adapters** boundary.
 
-- **Spec Contract:** [`SPEC.md`](SPEC.md) · [`specs/contract.json`](specs/contract.json) · [`specs/invariants.md`](specs/invariants.md) · [`specs/acceptance-gates.md`](specs/acceptance-gates.md)
+- **Spec Contract:** [`SPEC.md`](SPEC.md), [`specs/contract.json`](specs/contract.json), [`specs/invariants.md`](specs/invariants.md), [`specs/acceptance-gates.md`](specs/acceptance-gates.md)
 - **Agent Onboarding:** [`AGENTS.md`](AGENTS.md)
 - **Adapter Architecture:** [`ADAPTER-BOUNDARY.md`](ADAPTER-BOUNDARY.md)
 

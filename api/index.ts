@@ -1,4 +1,4 @@
-/** Vercel Serverless Function wrapper over server/src/router.ts (G-C4 v3.27.0-cp036-rc1). */
+/** Vercel Serverless Function wrapper over server/src/router.ts (G-C4 v3.28.0-cp037-rc1). */
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { IncomingMessage, ServerResponse } from "node:http";

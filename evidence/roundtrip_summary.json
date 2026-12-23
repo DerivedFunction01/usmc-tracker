@@ -1,0 +1,26 @@
+{
+  "schema": "dv013-roundtrip-summary-v1",
+  "release_id": "UNIFIED-KIT-CP037-RC1-2026-12-23",
+  "version": "3.28.0-cp037-rc1",
+  "recorded_at": "2026-12-23T17:44:40Z",
+  "html_path": "dist/tracker-app.html",
+  "html_sha256": "2cd29a0e777d0f0db0b5ded503b2ed3add3d5232271c28d2bc0bf02af0d104ea",
+  "runs": {
+    "pack-a": {
+      "command": "node tools/roundtrip.mjs --population eaf",
+      "rc": 0,
+      "records_zip_sha256": "cd40e5a88570d1a8a5c4a6a001e8016abc6d8223903fc736f148fa4c3685e0de",
+      "asset_zip_sha256": "2bbe3156b6a2a87c491bcfa9110a0569fcacdf705403105bbd238280a6a21f15",
+      "result_line": "ROUND TRIP CLOSED for population eaf: session CS-MY0FA8PXJZR stands in a fresh browser state; fixture=canonical; asset pack (2268427 bytes) never re-exported.",
+      "evidence_file": "evidence/roundtrip_pack-a.json"
+    },
+    "pack-b": {
+      "command": "node tools/roundtrip.mjs --population motor-t",
+      "rc": 0,
+      "records_zip_sha256": "3e8ca31d89c24b8d4863f80da1c8316b9182834e9c2552a2faaf4cd0fecf801a",
+      "asset_zip_sha256": "feb8b9237f54b50772626d21a500a3b3d36c4f0cc33ffbaa960d7ba86a31c7a2",
+      "result_line": "ROUND TRIP CLOSED for population motor-t: session CS-MY0FAB1WL2P stands in a fresh browser state; fixture=canonical; asset pack (278487 bytes) never re-exported.",
+      "evidence_file": "evidence/roundtrip_pack-b.json"
+    }
+  }
+}

@@ -172,6 +172,49 @@ function main() {
     results.push({ name: "scan_pack_constraints.py", kind: "py", status: r.rc === 0 ? "PASS" : "FAIL", rc: r.rc, ms: r.ms, subchecks_total: sub.total, subchecks_passed: sub.passed, subchecks_failed: sub.failed, summary: summaryLine });
   }
 
+  // Phase 4: DV-041 server-compile leg and zero-byte source leg
+  {
+    const t0 = Date.now();
+    const tscBin = join(target, "node_modules", ".bin", "tsc");
+    const srvTsconfig = join(target, "server", "tsconfig.json");
+    const compiledRouter = join(target, "server", "dist", "server", "src", "router.js");
+    const compiledApi = join(target, "server", "dist", "api", "index.js");
+    let okSrv = false;
+    let srvSummary = "";
+    if (existsSync(tscBin) && existsSync(srvTsconfig)) {
+      const r = runCmd(tscBin, ["-p", srvTsconfig, "--noEmit"], target);
+      okSrv = r.rc === 0;
+      srvSummary = okSrv ? "tsc -p server/tsconfig.json --noEmit PASS" : (r.stderr || r.stdout || "tsc failed").slice(0, 140);
+    } else if (existsSync(compiledRouter) && existsSync(compiledApi)) {
+      const r1 = runCmd(process.execPath, ["--check", compiledRouter], target);
+      const r2 = runCmd(process.execPath, ["--check", compiledApi], target);
+      okSrv = r1.rc === 0 && r2.rc === 0;
+      srvSummary = okSrv ? "compiled server/dist syntax check PASS (no node_modules)" : "compiled server/dist syntax check FAIL";
+    } else {
+      okSrv = false;
+      srvSummary = "missing server/tsconfig.json and compiled server/dist outputs";
+    }
+    results.push({ name: "dv041:server-compile", kind: "dv041", status: okSrv ? "PASS" : "FAIL", rc: okSrv ? 0 : 1, ms: Date.now() - t0, subchecks_total: 1, subchecks_passed: okSrv ? 1 : 0, subchecks_failed: okSrv ? 0 : 1, summary: srvSummary });
+  }
+  {
+    const t0 = Date.now();
+    const zeroBytes = [];
+    const srcExts = [".ts", ".tsx", ".js", ".mjs", ".css", ".py"];
+    const scanDirs = ["src", "server/src", "api", "tools", "scripts"];
+    for (const d of scanDirs) {
+      const fullDir = join(target, d);
+      if (!existsSync(fullDir)) continue;
+      for (const ext of srcExts) {
+        for (const f of listFilesRecursive(fullDir, ext)) {
+          if (statSync(f).size === 0 && !f.endsWith("__init__.py")) zeroBytes.push(relative(target, f).replace(/\\/g, "/"));
+        }
+      }
+    }
+    const okZero = zeroBytes.length === 0;
+    const zSummary = okZero ? "0 zero-byte source files across src/server/api/tools/scripts" : `zero-byte files: ${zeroBytes.slice(0, 5).join(", ")}`;
+    results.push({ name: "dv041:zero-byte-source", kind: "dv041", status: okZero ? "PASS" : "FAIL", rc: okZero ? 0 : 1, ms: Date.now() - t0, subchecks_total: 1, subchecks_passed: okZero ? 1 : 0, subchecks_failed: okZero ? 0 : 1, summary: zSummary });
+  }
+
   const scannersRun = results.length;
   const scannersPassed = results.filter((r) => r.status === "PASS").length;
   const scannersFailed = scannersRun - scannersPassed;
@@ -182,7 +225,7 @@ function main() {
 
   const report = {
     schema: "unified-gate-check",
-    target,
+    target: relative(target, target) || ".",
     discovery_mode: "recursive",
     preflight_checked: preflight.length,
     preflight_failed: preflightFailed.length,

@@ -12,7 +12,7 @@ This document is the human index for the JavaScript scanner suite under `tools/g
 
 ## Wave 1 Decomposition Status (55 Named Scanners + Denylist Backstop)
 
-Wave 1 stands up the runner, registry, denylist backstop (`S1`), and all 17 decomposed scanners from the `da4523b` monolith (`S2`). Remaining steps (`S3`–`S8`) are registered here as `queued` so the full 55+1 shape is locked in one registry.
+Wave 1 stands up the runner, registry, denylist backstop (`S1`), and all 17 decomposed scanners from the `da4523b` monolith (`S2`). Remaining steps (`S3` to `S8`) are registered here as `queued` so the full 55+1 shape is locked in one registry.
 
 ### Decomposed from Standing Monolith (17 scanners - S2, `implemented`)
 

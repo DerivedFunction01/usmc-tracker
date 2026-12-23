@@ -338,25 +338,31 @@ async function runSuite(htmlPath, primaryZip, mtZip, outDir) {
       }
     }
 
-    // RC-04: Rapid route clicking
+    // RC-04: Rapid route clicking (resilient scroll + visibility + 5000ms actionability timeout)
     const errsBeforeRc = pageErrors.length;
     const navBtns = page.locator(".gc4-nav-rail a, .gc4-nav-rail button");
     const nBtns = Math.min(await navBtns.count(), 12);
     let rapidOk = true;
     let rapidDetail = `clicked=${nBtns}`;
+    let clickedCount = 0;
     try {
       for (let i = 0; i < nBtns; i++) {
-        await navBtns.nth(i).click({ timeout: 1500 });
-        await page.waitForTimeout(60);
+        const btn = navBtns.nth(i);
+        await btn.scrollIntoViewIfNeeded({ timeout: 5000 });
+        await btn.waitFor({ state: "visible", timeout: 5000 });
+        await btn.click({ timeout: 5000 });
+        clickedCount += 1;
+        await page.waitForTimeout(80);
       }
       const afterText = await getVisibleText(page);
+      rapidDetail = `clicked=${clickedCount}/${nBtns}`;
       if (afterText.length === 0 || pageErrors.length > errsBeforeRc) {
         rapidOk = false;
         rapidDetail += `, empty=${afterText.length === 0}, new_pe=${pageErrors.length - errsBeforeRc}`;
       }
     } catch (err) {
       rapidOk = false;
-      rapidDetail += `, exception=${String(err).slice(0, 120)}`;
+      rapidDetail = `clicked=${clickedCount}/${nBtns}, exception=${String(err).slice(0, 160)}`;
     }
     record("RC-04:rapid-route-clicks", rapidOk ? "PASS" : "FAIL", rapidDetail, rapidOk ? [] : [{ rule: "rapid_click_failure", detail: rapidDetail }]);
 

@@ -694,7 +694,7 @@ header .gc4-nav-item.active {
   }
 }
 
-/* CP035-RC2: Shared ToolbarButton kit styles (borderless at rest, crisp icons, tight proportional padding) */
+/* Shared kit: Shared ToolbarButton kit styles (borderless at rest, crisp icons, tight proportional padding) */
 .ui-toolbar-btn,
 button.ui-toolbar-btn,
 header button.ui-toolbar-btn,

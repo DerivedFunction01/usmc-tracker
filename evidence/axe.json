@@ -1,6 +1,6 @@
 {
   "schema": "tracker-rendered-evidence-v1",
-  "captured_at": "2026-12-23T12:09:46.725Z",
+  "captured_at": "2026-12-23T18:05:22.818Z",
   "browser": "HeadlessChrome/156.0.8078.114",
   "artifact": "dist/tracker-app.html",
   "scanner": "axe",
@@ -12,7 +12,7 @@
   ],
   "counts": {
     "imgs": 0,
-    "buttons": 64,
+    "buttons": 65,
     "ids": 10,
     "dup_ids": 0
   },

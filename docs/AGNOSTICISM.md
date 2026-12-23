@@ -1,4 +1,4 @@
-# Agnosticism Rules (R1–R7)
+# Agnosticism Rules (R1 to R7)
 
 This document is the operative build law for the population-agnostic inventory application carried by this repository. It implements `docs/MAKING-PLAN.md` §1 and §5.1. Where a rule references a scanner, the machine registry in `tools/gate/registry.mjs` and the human index in `docs/SCANNERS.md` carry its current status.
 

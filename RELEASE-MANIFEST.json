@@ -1,29 +1,29 @@
 {
   "schema": "tracker-release-manifest-v1",
-  "release_id": "UNIFIED-KIT-CP036-RC1-2026-12-23",
-  "version": "3.27.0-cp036-rc1",
-  "generated_at": "2026-12-23T16:54:13Z",
+  "release_id": "UNIFIED-KIT-CP037-RC1-2026-12-23",
+  "version": "3.28.0-cp037-rc1",
+  "generated_at": "2026-12-23T18:12:15Z",
   "status": "READY_FOR_AUDIT",
   "promoted": false,
   "self_certified": false,
-  "base_candidate": "UNIFIED-KIT-CP035-RC2-2026-12-23",
-  "base_checkpoint": "checkpoint-035",
+  "base_candidate": "UNIFIED-KIT-CP036-RC1-2026-12-23",
+  "base_checkpoint": "checkpoint-036",
   "frozen_baseline_ref": "checkpoint-030 (fold-017 main f52cbcfb9ae00f06f4f8e33a570cf3a27ac5f17a)",
   "artifacts": {
     "offline_html": {
       "path": "dist/tracker-app.html",
-      "bytes": 3231163,
-      "sha256": "7525289d1ec640605be2a37303386c1958582e0af75259be6380aa978b132456"
+      "bytes": 3231700,
+      "sha256": "e0187d865527a5cdddc4409a18509661a6fb527c509b0595cee94d8d31ee48b8"
     },
     "hosted_html": {
       "path": "dist-hosted/tracker-app.html",
-      "bytes": 3237888,
-      "sha256": "c19094e3a227925a3b6c5eea63f8df6d0eae87b8e703951ded158b95166a4d44"
+      "bytes": 3238425,
+      "sha256": "56419820501effdfd707e212b678abc0027a67894070079766d8233468047cf9"
     },
     "hosted_index": {
       "path": "dist-hosted/index.html",
-      "bytes": 3237888,
-      "sha256": "c19094e3a227925a3b6c5eea63f8df6d0eae87b8e703951ded158b95166a4d44"
+      "bytes": 3238425,
+      "sha256": "56419820501effdfd707e212b678abc0027a67894070079766d8233468047cf9"
     }
   },
   "remediations_applied": [
@@ -546,13 +546,26 @@
     "S3-RC12-P2-4: Removed dead unimported src/shell/styles/gc4-11b-work-packages-part2.css",
     "S3-RC12-P2-5: Drive screenshots/ copied byte-identically from built tarball evidence/loaded/ (25/25 PNGs)"
   ],
-  "candidate_revision": "cp036-rc1",
-  "built_at": "2026-12-23T16:54:13Z",
+  "candidate_revision": "cp037-rc1",
+  "built_at": "2026-12-23T17:44:46Z",
   "cp036_rc1_closures": [
     "P2-1: Expanded #/media screenshot coverage to 36 unique PNGs across desktop (1440x900) and landscape (844x390) x DAY/DUSK/NVG for both primary pack and secondary pack, organized in evidence/loaded/ subfolders under folder_density cap",
     "P2-2: Compacted landscape 844x390 #/media header and metadata chip spacing so Find text on page... sits above the 390px bottom fold (secondary pack bottom=333px, primary pack bottom=312px)",
     "P2-3: Standardized split tarball uploads part01 and part02 to application/octet-stream raw MIME",
     "P2-4: Harmonized DAY/DUSK/NVG polarity buttons to 30px height and subtle accent-soft active styling matching adjacent borderless ToolbarButton header utilities with high contrast and zero hover override",
     "P2-5: Added verified source_archive_sha256 (0d1e3b18acfbb7655326cae9d0d5952558350c6afb163d77e914ebefec295e62) to secondary fleet pack manifest and dist-hosted mirror (0 provenance-diff notices), bumped all 9 version-parity surfaces to 3.27.0-cp036-rc1, and regenerated evidence/ax_skeleton.json"
+  ],
+  "version_label": "v3.28.0 (cp037-rc1)",
+  "open_asks_reconciliation": {
+    "in_tree_carried_ids_count": 456,
+    "canonical_register_note": "Canonical GAP-REGISTER-2026-12-20.md open count after Pass 26 is 458 (per Pass 26 critic report); in-tree list carries 456 bundled IDs without fabricating 2 unbundled IDs."
+  },
+  "cp037_rc1_closures": [
+    "RC-04: Hardened rapid-route-clicks in scripts/gates/e2e/playwright_loaded_gate.mjs (scrollIntoViewIfNeeded, visibility wait, 5000ms actionability timeout, 80ms settle, exact clicked index reporting); verified 32/32 PASS.",
+    "DV-050: Aligned in-tree RELEASE-MANIFEST.json identity fields (release_id, version, candidate_revision=cp037-rc1, base_candidate=UNIFIED-KIT-CP036-RC1-2026-12-23, base_checkpoint=checkpoint-036, status=READY_FOR_AUDIT, promoted=false, open_asks_reconciliation).",
+    "DV-013: Recorded sequential replayable tools/roundtrip.mjs runs for both primary and secondary packs in evidence/roundtrip_pack-a.json, evidence/roundtrip_pack-b.json, and evidence/roundtrip_summary.json.",
+    "DV-041: Added dv041:server-compile and dv041:zero-byte-source legs to tools/gate/check.mjs and regenerated evidence/unified_gate_report.json with zero stale CP035-RC2 or CP036-RC1 labels.",
+    "Separators: Stripped U+2013, U+2014, U+00B7, and U+2022 from README.md, docs/AGNOSTICISM.md, and docs/SCANNERS.md while preserving Markdown table pipe syntax (19 vendored skills/ files noted honestly).",
+    "Version parity: Bumped all 9 surfaces to 3.28.0-cp037-rc1 / v3.28.0 (cp037-rc1) and regenerated evidence/ax_skeleton.json matching dist/tracker-app.html SHA-256."
   ]
 }
