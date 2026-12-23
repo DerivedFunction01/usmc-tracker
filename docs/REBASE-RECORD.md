@@ -4781,3 +4781,14 @@ Tracker"; the hosted face boots reading its own
 API with the motor-t pack standing.
 Checkpoint-030's served face stands VERIFIED from
 the deployment leg on this evidence.
+
+Records-push tip, pass 21 act (2026-12-23): the
+pass 21 verdict (docs/GEMINI-CRITIC-21-2026-12-23.md),
+the maintained divergence and gap registers, the
+verdict and plans indexes, and this rebase record
+stand committed on branch gap-register-2026-12-20
+at d26918a1d3d052422b4ba87cfcabf3e3ebd3ef93 over
+the branch's standing tip 72910a1 (pass 20's
+follow-up commit), fast-forwarded, not overwritten;
+remote tip verified. This entry follows in the
+act's second records commit on the same branch.
