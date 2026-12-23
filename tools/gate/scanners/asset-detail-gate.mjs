@@ -20,6 +20,7 @@ const FLOORS = {
   structure: { minV: 120, minF: 120, minG: 3, minBytes: 5120 },
   tool_case: { minV: 100, minF: 90, minG: 3, minBytes: 4000 },
   hand_tool: { minV: 48, minF: 40, minG: 2, minBytes: 1800 },
+  fastener: { minV: 48, minF: 40, minG: 2, minBytes: 1800 },
 };
 
 const VALID_BASIS_VALUES = new Set(["proxy", "held", "documented", "nominal", "unverified"]);
@@ -175,7 +176,37 @@ function classifyLod(relPath, headerMeta) {
   return 0;
 }
 
-function classifyAsset(relPath, stats) {
+// Fastener identity is declared, not inferred: a fastener-assets-manifest
+// names each class family's OBJ in families[].files.obj.path, resolved
+// against the manifest's own directory. An OBJ standing in that set carries
+// the fastener class whatever its filename heuristics would say.
+function discoverFastenerObjPaths(scanTarget) {
+  const paths = new Set();
+  const manifests = walkFiles(scanTarget, new Set([".json"])).filter(
+    (p) => basename(p) === "fastener-manifest.json"
+  );
+  for (const mPath of manifests) {
+    let data;
+    try {
+      data = JSON.parse(readFileSync(mPath, "utf8"));
+    } catch {
+      continue;
+    }
+    if (!data || data.schema !== "fastener-assets-manifest") continue;
+    const dir = resolve(mPath, "..");
+    const families = Array.isArray(data.families) ? data.families : [];
+    for (const fam of families) {
+      const objPath = fam && fam.files && fam.files.obj && fam.files.obj.path;
+      if (typeof objPath === "string" && objPath) paths.add(resolve(dir, objPath));
+    }
+  }
+  return paths;
+}
+
+function classifyAsset(relPath, stats, fullPath, fastenerObjPaths) {
+  if (fullPath && fastenerObjPaths && fastenerObjPaths.has(fullPath)) {
+    return "fastener";
+  }
   const lp = relPath.toLowerCase();
   const fn = basename(lp);
   if (
@@ -304,6 +335,7 @@ function main() {
 
   const extManifest = loadExternalManifest(opts.manifest);
   const manifestIndex = indexManifestAssets(extManifest);
+  const fastenerObjPaths = discoverFastenerObjPaths(scanTarget);
 
   const violations = [];
   const warnings = [];
@@ -329,7 +361,7 @@ function main() {
 
     const stats = parseObjFile(fullPath);
     const lod = classifyLod(relPath, stats.headerMeta);
-    const assetClass = classifyAsset(relPath, stats);
+    const assetClass = classifyAsset(relPath, stats, fullPath, fastenerObjPaths);
     const floor = FLOORS[assetClass];
     const typeKey = normalizeAssetTypeKey(relPath);
     const mEntry =
