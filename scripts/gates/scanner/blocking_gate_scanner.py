@@ -222,7 +222,7 @@ def check_fake_fixtures(root: Path) -> tuple[str, list[dict[str, Any]], dict[str
                 if has_seq and not is_comment_line(line, p.suffix.lower()) and "blocking_gate_scanner" not in rel:
                     blocking.append(make_finding(
                         "FAKE-003", "ERROR",
-                        "Sequential boilerplate fixture naming pattern detected (e.g. Component 001, PREFIX-PN-0001, ITM-PREFIX-001, 5305-00-100-0002, PREFIX-KIT-A/B)",
+                        "Sequential boilerplate fixture naming pattern detected (numbered generic component, part-number, item-id, NSN, or kit-pair sequence)",
                         rel, idx, stripped,
                     ))
                     continue

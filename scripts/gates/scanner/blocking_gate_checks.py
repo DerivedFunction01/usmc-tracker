@@ -536,9 +536,23 @@ def check_no_hardcoded_pack_names(root: Path) -> tuple[str, list[dict[str, Any]]
                 continue
             files_scanned += 1
             rel = str(p.relative_to(root)).replace("\\", "/")
+            in_open_asks = False
             for idx, line in enumerate(txt.splitlines(), 1):
-                if not line.strip():
+                sline = line.strip()
+                if not sline:
                     continue
+                if rel == "RELEASE-MANIFEST.json":
+                    if '"open_asks_carried"' in sline and '[' in sline:
+                        in_open_asks = True
+                        if ']' in sline:
+                            in_open_asks = False
+                        continue
+                    if in_open_asks:
+                        if ']' in sline:
+                            in_open_asks = False
+                            continue
+                        if re.fullmatch(r'"[A-Z]{2,6}-[A-Za-z0-9-]+",?', sline):
+                            continue
                 for pack_id, rel_mf, variant, rx in term_entries:
                     if rx.search(line):
                         findings.append(make_finding(

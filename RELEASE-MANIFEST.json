@@ -1,32 +1,31 @@
 {
   "schema": "tracker-release-manifest-v1",
-  "release_id": "UNIFIED-KIT-CP025-RC2-2026-12-22",
-  "version": "3.19.0-cp025-rc2",
-  "generated_at": "2026-12-23T03:46:18Z",
-  "status": "CANDIDATE",
+  "release_id": "UNIFIED-KIT-CP026-RC1-2026-12-22",
+  "version": "3.20.0-cp026-rc1",
+  "generated_at": "2026-12-23T04:21:57Z",
+  "status": "candidate-ready-for-audit",
   "promoted": false,
   "self_certified": false,
-  "base_candidate": "UNIFIED-KIT-CP025-RC1-2026-12-22",
+  "base_candidate": "UNIFIED-KIT-CP025-RC2-2026-12-22",
   "base_checkpoint": {
-    "checkpoint": "checkpoint-024",
-    "release_id": "checkpoint-024",
-    "folder_drive_id": "1PnRia2TGz5dphUrvDWJXi--6_bfc8kne",
-    "tarball_drive_id": "13DWCDt7NZO4JO6DyHuPoOoB4HZL36jtw",
-    "tarball_sha256": "423da0fc692b9bcb01563cb6d7684ba9aaf01ecfd426bd901dbf268e7e911d2d"
+    "checkpoint_id": "checkpoint-025",
+    "folder_id": "1emiyoLet-bvXJqjslFtDk90dpGsWJiVy",
+    "tarball_id": "119WdaLBnAx1Bda-Dt7tP939_4YeGSNd1",
+    "tarball_sha256": "b8c78fcf72cae15611755bb00fbb3bea2076ed263b320d792ae333417a790f0e"
   },
   "frozen_baseline_ref": "checkpoint-001..024, fold-010 (untouched)",
   "artifacts": {
     "dist/tracker-app.html": {
       "bytes": 2861155,
-      "sha256": "ff16735bc91f9ed62431ea69bcc443478b22a3a2334d37b261e6a6c190273a02"
+      "sha256": "01e49b154943caa5a42096f4c0b20f1152ed3b0ea786f226a54f8507d72e2853"
     },
     "dist-hosted/tracker-app.html": {
       "bytes": 2867882,
-      "sha256": "349728dd0b4b9ca4b817f04ee5810a2efc6c330629ea297f8c6b1b8ea4f93776"
+      "sha256": "aece28fed015fbf3cc75bc37a302970212f797b185e884717d1406f125063fa8"
     },
     "dist-hosted/index.html": {
       "bytes": 2867882,
-      "sha256": "349728dd0b4b9ca4b817f04ee5810a2efc6c330629ea297f8c6b1b8ea4f93776"
+      "sha256": "aece28fed015fbf3cc75bc37a302970212f797b185e884717d1406f125063fa8"
     }
   },
   "remediations_applied": [
@@ -497,5 +496,13 @@
     "ZP-04",
     "ZP-05",
     "ZP-06"
+  ],
+  "changes_closed_this_candidate": [
+    "DV-045-rebuild-server-dist-3.20.0-cp026-rc1-zero-stale-cp025-strings",
+    "add-autodiscovered-tools-gate-scanners-version-parity-mjs-9-surfaces",
+    "DV-031-regenerate-fresh-evidence-ax-skeleton-json-via-playwright-core-1.52.0",
+    "DV-046-collapse-forked-gap-register-into-canonical-file-renumber-RP-252-to-RP-253",
+    "S1-CP025-RC2-P2-01-exclude-canonical-register-ids-in-open-asks-carried-PACK-LEAK-001",
+    "S3-CP025-RC2-P2-01-neutralize-FAKE-003-self-match-message-blocking-gate-scanner"
   ]
 }
