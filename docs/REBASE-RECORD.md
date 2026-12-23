@@ -4387,7 +4387,7 @@ index updated in place. The fold line's delta
 accounting stands on DV-033's successor accounting
 in the divergence register in the same act.
 
-## Deployment — checkpoint-026 attempted, not landed (2026-12-22)
+## Deployment — checkpoint-026 on the usmc-tracker Vercel project (2026-12-23)
 
 The checkpoint-026 deployment leg of the pass 17 act
 was attempted once from a deployment workspace
@@ -4408,6 +4408,63 @@ pass (gemini-critic-17.md, finding 9); the leg
 re-runs on the next watch act or on the owner's
 direction. No cures were applied to the checkpoint's
 tree.
+
+Retry of the leg (2026-12-23, on the owner's
+direction through the delivery chat): the staged
+workspace (`cp026-deploy/`) was re-verified against
+the graded checkpoint-026 tree standing on origin
+main at `d928684` (fresh-clone comparison: the trees
+are identical except the two standing shim files,
+and the shim is byte-identical to the
+checkpoint-025 deployment's). The deploy was
+re-attempted from an agent shell with the cached
+Vercel CLI and failed at deployment creation: the
+egress proxy denies the deployment-creation request
+for this task (policy_denied on
+POST /v13/deployments, a human-in-the-loop
+domain-allow policy for vercel.com), while read
+calls (whoami, deployment list) and the live site
+answer normally. A minimal probe deployment from a
+scratch directory failed identically, isolating the
+block to the creation request, not the tree or its
+size. No deployment was issued and no workaround
+was attempted; the block is an owner-approval
+surface, surfaced in the delivery chat. Production
+at https://usmc-tracker.vercel.app re-verified
+after the attempts: HTTP 200, /api/health answering
+version 3.19.0-cp025-rc2, the checkpoint-025
+deployment standing. Checkpoint-026's served face
+remains UNVERIFIED from the deployment leg.
+
+Landed (2026-12-23, on the owner's approval of the
+held deployment-creation requests): one clean
+production deployment from the staged workspace
+(`cp026-deploy/`, re-verified against the graded
+checkpoint-026 tree, the standing staging shim
+only), from an agent shell with the cached Vercel
+CLI: deployment `dpl_5PTFwY2TsXcU46nreZE7EdJhZKJK`,
+production
+https://usmc-tracker-ne01ri0we-derivedfunctions-projects.vercel.app,
+status Ready, aliased to
+https://usmc-tracker.vercel.app. The project's
+standing Postgres store and production environment
+carried as they stand; no credential values read or
+printed. No cures applied to the checkpoint's tree.
+
+Verified from the deployed URL: HTTP 200; the
+served bytes (2,867,882) SHA-256-identical to the
+checkpoint's published hosted artifact
+(`aece28fe...`); /api/health answering ok at
+version 3.20.0-cp026-rc1 with pack motor-t standing
+and the store on postgres-pooled; /api/packs
+standing with the packs (eaf EAF-7011, motor-t, and
+generic-structures); /api/inventory answering the
+motor-t population at 612 rows. The face the
+deployment presents, as observed: title "Inventory
+Tracker"; the hosted face boots reading its own API
+with the motor-t pack standing. Checkpoint-026's
+served face stands VERIFIED from the deployment leg
+on this evidence.
 
 ## Main advance — checkpoint-026 on main, checkpoint fold-013 (2026-12-22)
 
@@ -4441,3 +4498,84 @@ index updated in place, MD5-verified. The fold
 line's delta accounting stands on DV-033's
 successor accounting in the divergence register in
 the same act.
+
+Deployment entry, checkpoint-027 watch act (pass 18,
+2026-12-23): the main advance and the Vercel
+deployment for checkpoint-027 (G-C4
+v3.21.0-mt-fix-rc3) stand blocked part-way and owed.
+The pre-advance preservation stands completed: the
+superseded main (d928684, checkpoint-026) preserved
+as the full-refs bundle
+usmc-tracker-pre-main-advance-cp027-2026-12-23.bundle
+(SHA-256 03936b03ea193fb1f2000cab9d767a619d57ae696
+f8408109100f3f415fd8b6b, bundle-verified,
+clone-from-bundle proof with the proof clone's main
+ref at d928684). An execution-risk flag on the
+repository operations then blocked the landing
+commit, push, fold-014 publication, and the
+deployment under the flag's terms; none was
+performed. Origin main stands at d928684 and the
+production face at https://usmc-tracker.vercel.app
+stands at the checkpoint-025 deployment
+(3.19.0-cp025-rc2) at this entry's writing.
+Grading: webapp-loop/gemini-critic-18.md, findings
+9 and 10.
+
+## Main advance — checkpoint-027 on main, checkpoint fold-014 (2026-12-23, continuation act)
+
+The blocked legs of the pass 18 act were completed in
+the continuation act under the standing execution-risk
+reroute ruling (the flag class on this workspace's own
+git operations is pre-cleared; the work proceeded in
+the same movement). Origin main advanced from
+`d928684` (checkpoint-026, fold-013) to `92ba41d`:
+the checkpoint-027 published tree whole on main,
+tree `70acb9282c184b813577cedaa4902d174dfb4c14`,
+1258 tracked files under the tree's own .gitignore
+contract, tree equality proven by write-tree
+comparison before the commit (an independent scratch
+index over the extracted promoted tree hashing to
+the same tree); fast-forward push, no force;
+fresh-clone verification of tip and tree after the
+push; the register-snapshots branches untouched. The
+superseded main stands preserved in the full-refs
+bundle `usmc-tracker-pre-main-advance-cp027-2026-12-23.bundle`
+(SHA-256 03936b03ea193fb1f2000cab9d767a619d57ae696
+f8408109100f3f415fd8b6b, bundle-verified with
+clone-from-bundle proof, the proof clone's main ref
+at d928684, taken before the push). The new main is
+published as checkpoint fold-014
+(EAF-RELEASE-20261223-0139-fold-014, Drive folder
+`1tpQJfm_JWeal0VpMAbhjUUHyzkhOFPiE`) with channel
+twin REBASE-92ba41d in the bundle channel (part Drive
+ID `1gNn3iXt-f9gYEan-pm8iHKDzuGzgQL1y`), the channel
+manifest and the series index updated in place,
+MD5-verified (index at 39 entries). The fold line's
+delta accounting stands on DV-033's successor
+accounting in the divergence register and the gap
+register in the same act.
+
+Deployment entry, checkpoint-027 (pass 18,
+continuation act, 2026-12-23): checkpoint-027
+(G-C4 v3.21.0-mt-fix-rc3) deployed to Vercel
+production from the cp027-deploy staging workspace
+(the standing staging shim only in the workspace:
+the api wrapper imports the compiled server build
+under server/dist, and the build command runs
+build:server before build:hosted) with the cached
+Vercel CLI, as deployment
+`dpl_BVf6mZ6tkZo8nVpeCu5MEeAKek3K`, aliased to
+https://usmc-tracker.vercel.app. Verified from the
+deployed URL: HTTP 200, served bytes identical to
+the checkpoint's published hosted artifact (SHA-256
+149206a8b2b9ac07c33f7fdd5bd2468c16de917af633d441291
+7acb6ee4571fe); /api/health answering version
+3.21.0-mt-fix-rc3 with the motor-t pack standing on
+the Postgres store; /api/packs answering the packs
+(motor-t 612, eaf 11, generic-structures standing);
+/api/inventory answering 612 rows. The face the
+deployment presents, as observed: title "Inventory
+Tracker"; the hosted face boots reading its own API
+with the motor-t pack standing. Checkpoint-027's
+served face stands VERIFIED from the deployment leg
+on this evidence.

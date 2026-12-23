@@ -211,3 +211,17 @@ publication act, on the owner's direction of
 established as citing or carrying it. State counts
 after this act: Issued 4, Taken up 13, Landed 0,
 Superseded 1, all plans 18.
+
+Response detection, checkpoint-027 promoted grading
+act (pass 18, 2026-12-23): the act's new Gemini
+documents were matched against this index's Issued
+plans by name, subject, and the shared identifier
+vocabulary. The S3 PACK-ISO-RC2 audit
+(1c1Y9Ru-Ua6JN8h5Hfjs_KMtxQTvlQ7I6) challenges the
+Motor T full-detail plan at its pre-adoption gate and
+notes this index's currency for it; a challenge is
+not uptake. The Devil's Advocate post-promotion
+critic observes the plan's landing and names no
+Issued plan as taken up. No plan state moves. This
+index's counts stand at 18 plans (Issued 4, Taken up
+13, Superseded 1).
