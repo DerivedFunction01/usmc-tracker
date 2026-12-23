@@ -8,12 +8,12 @@
     "obj_files": 6,
     "param_json_files": 6,
     "svg_files": 12,
-    "total_vertices": 4042,
-    "total_faces": 8064,
+    "total_vertices": 3023,
+    "total_faces": 6026,
     "degenerate_faces_total": 0,
     "non_manifold_edges_total": 0,
     "inconsistent_winding_edges_total": 0,
-    "total_obj_bytes": 220632
+    "total_obj_bytes": 164247
   },
   "families": [
     {
@@ -25,19 +25,19 @@
       "standard_ref": "ISO 7380 form (button head screw, hexalobular socket)",
       "dimensions_m": {
         "d": 0.01,
-        "h": 0.0189,
+        "h": 0.0186,
         "w": 0.01
       },
       "files": {
         "obj": {
           "path": "obj/fst-button-torx.obj",
-          "bytes": 43345,
-          "sha256": "d756116ab78faea53649c556b146a81f328765cc84127dd92ad4c387e91edf94"
+          "bytes": 36745,
+          "sha256": "b7741dc2cc90a7230dae3caa2e763f84aa2e8110b593d4f2542e03cc945edf6e"
         },
         "param_json": {
           "path": "geometry/fst-button-torx.param.json",
-          "bytes": 2938,
-          "sha256": "80c38155a9d006c2d4ffde216d597c6b06e2b20e6af201ac7f3d46fe19909bf0"
+          "bytes": 3181,
+          "sha256": "53fb9396572a9bb5dbc8966c353c5729c49f1ab1cf4a7ff1fde9b45084768525"
         },
         "svg_top": {
           "path": "svg/plan/fst-button-torx-top.svg",
@@ -46,30 +46,30 @@
         },
         "svg_elev": {
           "path": "svg/elev/fst-button-torx-elev.svg",
-          "bytes": 1775,
-          "sha256": "46eca68d343925df9e372b443b898b4a26912ab859819bd859492bfd839ab75f"
+          "bytes": 1834,
+          "sha256": "36a384369a49a97e312403c4af061189a69ef292ec17b72b73aef6e2b1a16edf"
         }
       },
       "mesh_verification": {
-        "vertices": 794,
-        "faces": 1584,
+        "vertices": 674,
+        "faces": 1344,
         "groups": 4,
-        "bytes": 43345,
-        "edges": 2376,
+        "bytes": 36745,
+        "edges": 2016,
         "degenerate_faces": 0,
         "non_manifold_edges": 0,
         "inconsistent_winding_edges": 0,
         "bbox_m": {
           "w": 0.01,
           "d": 0.01,
-          "h": 0.0189,
+          "h": 0.01864,
           "y_min": 0.0,
-          "y_max": 0.0189
+          "y_max": 0.01864
         },
         "bbox_delta_m": {
           "dw": 0.0,
           "dd": 0.0,
-          "dh": 0.0
+          "dh": 4e-05
         }
       }
     },
@@ -88,13 +88,13 @@
       "files": {
         "obj": {
           "path": "obj/fst-flat-slot.obj",
-          "bytes": 35677,
-          "sha256": "d3a17e252b18e748c7737797b97bd19a30bb2100142ecd8ffb279500eed4fcaf"
+          "bytes": 19649,
+          "sha256": "73c119a3e79ec0e7f6b4d27de04269d636a982baefd58bc867d262d002f3f364"
         },
         "param_json": {
           "path": "geometry/fst-flat-slot.param.json",
-          "bytes": 2737,
-          "sha256": "329623b1513096937842f9320806bdc9e845493ce110790dfa5c74e026606a4b"
+          "bytes": 2742,
+          "sha256": "6fcc690250d664e065dd68efce2d4e9c6490077e88db91ef55eb014feb4f25e6"
         },
         "svg_top": {
           "path": "svg/plan/fst-flat-slot-top.svg",
@@ -108,23 +108,23 @@
         }
       },
       "mesh_verification": {
-        "vertices": 650,
-        "faces": 1296,
+        "vertices": 363,
+        "faces": 722,
         "groups": 4,
-        "bytes": 35677,
-        "edges": 1944,
+        "bytes": 19649,
+        "edges": 1083,
         "degenerate_faces": 0,
         "non_manifold_edges": 0,
         "inconsistent_winding_edges": 0,
         "bbox_m": {
-          "w": 0.01,
+          "w": 0.00993,
           "d": 0.01,
           "h": 0.023,
           "y_min": 0.0,
           "y_max": 0.023
         },
         "bbox_delta_m": {
-          "dw": 0.0,
+          "dw": -7e-05,
           "dd": 0.0,
           "dh": 0.0
         }
@@ -261,13 +261,13 @@
       "files": {
         "obj": {
           "path": "obj/fst-pan-phillips.obj",
-          "bytes": 43448,
-          "sha256": "ea775f5f3bd469c72c7bb133f0d7be34c290499857105b2fc38d26a42fde9db2"
+          "bytes": 28828,
+          "sha256": "e2464cc6ff5aa827c4f5698432d3d46ae5e4d6d9b6f21004cc7fadd919eddd11"
         },
         "param_json": {
           "path": "geometry/fst-pan-phillips.param.json",
           "bytes": 2868,
-          "sha256": "69b1db1385d28bfec91600a46f203f99758e9daa6fe42542db5f9abd1d0367ba"
+          "sha256": "6e9383ca8b21bb2e9e28249d1aed8511a5394d8941bb8290e1efd7da23351763"
         },
         "svg_top": {
           "path": "svg/plan/fst-pan-phillips-top.svg",
@@ -281,11 +281,11 @@
         }
       },
       "mesh_verification": {
-        "vertices": 794,
-        "faces": 1584,
+        "vertices": 530,
+        "faces": 1056,
         "groups": 4,
-        "bytes": 43448,
-        "edges": 2376,
+        "bytes": 28828,
+        "edges": 1584,
         "degenerate_faces": 0,
         "non_manifold_edges": 0,
         "inconsistent_winding_edges": 0,
@@ -318,13 +318,13 @@
       "files": {
         "obj": {
           "path": "obj/fst-socket-cap.obj",
-          "bytes": 43353,
-          "sha256": "26a6125d6ee7d45b04822ec74df59530b430abcd576eecbe584b7e046e63b412"
+          "bytes": 24216,
+          "sha256": "84b1be740539f36f8a865814a9eae8acee073ff8e7756c5c5d16bd869f3063b5"
         },
         "param_json": {
           "path": "geometry/fst-socket-cap.param.json",
-          "bytes": 2777,
-          "sha256": "254d7fee7f92e04d138a6a064e6f22e1ce1a2deeb7f0b55ccb0c879c2e83600f"
+          "bytes": 2776,
+          "sha256": "d6844f521944164e6d7c5b02782dfe081e145884e594c1689fe78d52014a100f"
         },
         "svg_top": {
           "path": "svg/plan/fst-socket-cap-top.svg",
@@ -338,11 +338,11 @@
         }
       },
       "mesh_verification": {
-        "vertices": 794,
-        "faces": 1584,
+        "vertices": 446,
+        "faces": 888,
         "groups": 4,
-        "bytes": 43353,
-        "edges": 2376,
+        "bytes": 24216,
+        "edges": 1332,
         "degenerate_faces": 0,
         "non_manifold_edges": 0,
         "inconsistent_winding_edges": 0,

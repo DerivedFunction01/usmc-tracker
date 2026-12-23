@@ -81,27 +81,27 @@
   "status": "authored",
   "geometry_ref": {
     "obj_path": "obj/fst-flat-slot.obj",
-    "obj_sha256": "d3a17e252b18e748c7737797b97bd19a30bb2100142ecd8ffb279500eed4fcaf",
+    "obj_sha256": "73c119a3e79ec0e7f6b4d27de04269d636a982baefd58bc867d262d002f3f364",
     "reusable_single_mesh": true,
     "reference_form": "common:<pack>/assets/obj path resolved through the mounts closure; never copied into a working pack",
     "mesh_verification": {
-      "vertices": 650,
-      "faces": 1296,
+      "vertices": 363,
+      "faces": 722,
       "groups": 4,
-      "bytes": 35677,
-      "edges": 1944,
+      "bytes": 19649,
+      "edges": 1083,
       "degenerate_faces": 0,
       "non_manifold_edges": 0,
       "inconsistent_winding_edges": 0,
       "bbox_m": {
-        "w": 0.01,
+        "w": 0.00993,
         "d": 0.01,
         "h": 0.023,
         "y_min": 0.0,
         "y_max": 0.023
       },
       "bbox_delta_m": {
-        "dw": 0.0,
+        "dw": -7e-05,
         "dd": 0.0,
         "dh": 0.0
       }

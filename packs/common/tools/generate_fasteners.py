@@ -27,7 +27,6 @@ from collections import Counter, defaultdict
 SEG = 72  # radial segments for round sections (matches hex sampling so
 # rings at the same angles can be strip-joined across sections)
 HEX_SEG = 72  # angular samples for hex boundary rings
-CAP_RING_FRACTIONS = (0.22, 0.45, 0.65, 0.82, 0.93, 1.0)
 
 
 # ---------------------------------------------------------------- mesh core
@@ -111,24 +110,6 @@ def strip(mesh, outer, inner, group):
         mesh.quad(group, outer[i], inner[i], inner[j], outer[j])
 
 
-def in_polygon(x, z, poly):
-    inside = False
-    m = len(poly)
-    for i in range(m):
-        x1, z1 = poly[i]
-        x2, z2 = poly[(i + 1) % m]
-        if (z1 > z) != (z2 > z):
-            xin = x1 + (z - z1) * (x2 - x1) / (z2 - z1)
-            if x < xin:
-                inside = not inside
-    return inside
-
-
-def in_hex(x, z, r_corner):
-    poly = [(r_corner * math.cos(k * math.pi / 3.0),
-             r_corner * math.sin(k * math.pi / 3.0)) for k in range(6)]
-    return in_polygon(x, z, poly)
-
 
 def star_polygon(r_out, r_in):
     poly = []
@@ -139,78 +120,227 @@ def star_polygon(r_out, r_in):
     return poly
 
 
-def cap_heightfield(mesh, radius, top_y, depth_fn, group_top, group_recess):
-    """Polar-grid top cap; vertices inside the drive recess drop by depth."""
-    sectors = SEG
-    grid = []
-    center = mesh.v(0.0, top_y - depth_fn(0.0, 0.0), 0.0)
-    for frac in CAP_RING_FRACTIONS:
-        ring = []
-        for i in range(sectors):
-            a = 2 * math.pi * i / sectors
-            x, z = radius * frac * math.cos(a), radius * frac * math.sin(a)
-            ring.append(mesh.v(x, top_y - depth_fn(x, z), z))
-        grid.append(ring)
 
-    def grp(pts):
-        ys = [mesh.verts[p][1] for p in pts]
-        return group_recess if min(ys) < top_y - 1e-9 else group_top
+def cap_with_recess(mesh, cap_radius, top_y, polygon, depth,
+                    group_top, group_recess):
+    """Exact prismatic drive recess in a flat circular cap.
 
-    first = grid[0]
-    for i in range(sectors):
-        j = (i + 1) % sectors
-        tri = [center, first[j], first[i]]  # wound +Y, matching the ring quads
-        mesh.face(grp(tri), tri)
-    for k in range(len(grid) - 1):
-        for i in range(sectors):
-            j = (i + 1) % sectors
-            quad = [grid[k][i], grid[k][j], grid[k + 1][j], grid[k + 1][i]]
-            mesh.quad(grp(quad), *quad)
-    return grid[-1]
+    polygon: (x, z) points of the recess outline, ordered by increasing
+    atan2(z, x). Walls are exact polygon prisms, the floor a fan at
+    top_y - depth, and the top face a zipper annulus between the outer
+    circle (SEG samples) and the polygon ring, so the drive outline reads
+    with straight edges in top view. The cap's outer ring dedupes onto the
+    head lathe's top ring at the same radius and height.
+    """
+    pts3d = [(x, top_y, z) for (x, z) in polygon]
+    outer = ring_pts(mesh, cap_radius, top_y)
+    _recess_core(mesh, outer, pts3d, top_y - depth, group_top, group_recess)
+
+
+def zipper_annulus(mesh, outer, outer_ang, inner, inner_ang, group):
+    """Triangulate the band between two angle-ordered rings (outer and
+    inner boundary loops around the same centre, angles in [0, 2*pi),
+    increasing). Triangle order winds +Y for a horizontal band; for a
+    sloped band (cone side) it follows the lathe convention."""
+    n, m = len(outer), len(inner)
+    o_ext = outer + [outer[0]]
+    oa_ext = outer_ang + [outer_ang[0] + 2 * math.pi]
+    i_ext = inner + [inner[0]]
+    ia_ext = inner_ang + [inner_ang[0] + 2 * math.pi]
+    oi = ii = 0
+    while oi < n or ii < m:
+        if ii == m or (oi < n and oa_ext[oi + 1] <= ia_ext[ii + 1]):
+            mesh.face(group, [o_ext[oi], i_ext[ii], o_ext[oi + 1]])
+            oi += 1
+        else:
+            mesh.face(group, [o_ext[oi], i_ext[ii], i_ext[ii + 1]])
+            ii += 1
+
+
+def zipper_open(mesh, first, first_ang, second, second_ang, group):
+    """Triangulate the open strip between two angle-ordered polylines
+    (no wrap). Triangle forms are the lathe forms: first ring is the
+    lower boundary, second the upper, winding outward."""
+    n, m = len(first), len(second)
+    oi = ii = 0
+    while oi < n - 1 or ii < m - 1:
+        if ii == m - 1 or (oi < n - 1 and first_ang[oi + 1] <= second_ang[ii + 1]):
+            mesh.face(group, [first[oi], second[ii], first[oi + 1]])
+            oi += 1
+        else:
+            mesh.face(group, [first[oi], second[ii], second[ii + 1]])
+            ii += 1
+
+
+def _recess_core(mesh, outer, pts3d, floor_y, group_top, group_recess):
+    """Shared recess construction: polygon top ring at per-vertex heights
+    (flat cap or curved dome surface), prismatic walls, flat floor fan,
+    zipper annulus from the outer ring to the polygon ring."""
+    polygon = [(x, z) for (x, _y, z) in pts3d]
+    top_ring = [mesh.v(x, y, z) for (x, y, z) in pts3d]
+    floor_ring = [mesh.v(x, floor_y, z) for (x, z) in polygon]
+    strip(mesh, top_ring, floor_ring, group_recess)
+    center = mesh.v(0.0, floor_y, 0.0)
+    fan(mesh, center, floor_ring, group_recess, flip=True)
+    outer_ang = [2 * math.pi * i / SEG for i in range(SEG)]
+    inner_ang = [math.atan2(z, x) % (2 * math.pi) for (x, z) in polygon]
+    zipper_annulus(mesh, outer, outer_ang, top_ring, inner_ang, group_top)
+    return outer
+
+
+def face_checked(mesh, group, pts, want):
+    """Emit a fan over pts (index list, planar polygon) as triangles from
+    pts[0], flipping each triangle if its normal opposes the wanted
+    direction (a unit-ish vector compared by dot product sign)."""
+    p0 = mesh.verts[pts[0]]
+    for i in range(1, len(pts) - 1):
+        tri = [pts[0], pts[i], pts[i + 1]]
+        a, b, c = (mesh.verts[tri[0]], mesh.verts[tri[1]], mesh.verts[tri[2]])
+        ab = [b[k] - a[k] for k in range(3)]
+        ac = [c[k] - a[k] for k in range(3)]
+        n = (ab[1] * ac[2] - ab[2] * ac[1],
+             ab[2] * ac[0] - ab[0] * ac[2],
+             ab[0] * ac[1] - ab[1] * ac[0])
+        if n[0] * want[0] + n[1] * want[1] + n[2] * want[2] < 0:
+            tri = [tri[0], tri[2], tri[1]]
+        mesh.faces.append((group, tri))
 
 
 # ---------------------------------------------------------------- builders
 # All geometry_mm values come from the parametric source. Units: mm in,
 # metres out (scale 0.001 applied at build).
 
-def screw_base(mesh, g):
-    """Tip + shank lathe; returns (rings, length_m)."""
+def screw_base(mesh, g, n=SEG):
+    """Tip + shank lathe at n sectors; returns length_m."""
     rs = g["shank_diameter"] / 2.0 * 0.001
     length = g["length_under_head"] * 0.001
     cham = g.get("tip_chamfer", 0.8) * 0.001
-    rings = lathe(mesh, [(rs * 0.6, 0.0), (rs, cham), (rs, length)], "shank")
+    rings = lathe(mesh, [(rs * 0.6, 0.0), (rs, cham), (rs, length)], "shank", n=n)
     bottom_center = mesh.v(0.0, 0.0, 0.0)
     fan(mesh, bottom_center, rings[0], "shank")  # default order winds -Y (outward)
     return length
 
 
-def finish_cap(mesh, cap_radius_mm, top_y, depth_fn):
-    return cap_heightfield(mesh, cap_radius_mm * 0.001, top_y, depth_fn,
-                           "head_top", "drive_recess")
-
 
 def build_flat_slot(g):
+    """True frustum with a milled slot channel. The head is the exact cone
+    frustum; the channel cuts it with two vertical wall planes at
+    z = +/-half, a flat floor at floor_y clipped to the cone (rectangle
+    plus the two exit segments out to the floor-level cone radius), and
+    cone patches above floor level whose lower edges are the F-level arcs
+    and whose side edges are the wall/cone intersection segments. In side
+    elevation the projected notch is therefore a rectangle: parallel
+    walls, uniform width (the CRIT-P2-1 cure)."""
     mesh = Mesh()
-    length = screw_base(mesh, g)
+    rs = g["shank_diameter"] / 2.0 * 0.001
+    length = g["length_under_head"] * 0.001
+    cham = g.get("tip_chamfer", 0.8) * 0.001
+    rings = lathe(mesh, [(rs * 0.6, 0.0), (rs, cham), (rs, length)], "shank")
+    bottom_center = mesh.v(0.0, 0.0, 0.0)
+    fan(mesh, bottom_center, rings[0], "shank")
+
     rh = g["head_diameter"] / 2.0 * 0.001
     hh = g["head_height"] * 0.001
-    rs = g["shank_diameter"] / 2.0 * 0.001
     top_y = length + hh
+    floor_y = top_y - g["drive_depth"] * 0.001
     half = g["drive_width"] / 2.0 * 0.001
-    depth = g["drive_depth"] * 0.001
-    fn = lambda x, z: depth if abs(z) <= half else 0.0
-    # the slot channel cuts through the rim: the cone's top ring is displaced
-    # by the same depth function, so the cap's outer ring dedupes onto it and
-    # the slot floor meets the cone side in a notch, watertight
-    base = ring_pts(mesh, rs, length)
-    top = []
-    for i in range(SEG):
-        a = 2 * math.pi * i / SEG
-        x, z = rh * math.cos(a), rh * math.sin(a)
-        top.append(mesh.v(x, top_y - fn(x, z), z))
-    strip(mesh, base, top, "head")
-    finish_cap(mesh, g["head_diameter"] / 2.0, top_y, fn)
+    # cone radius at floor level, and the wall/floor intersection abscissa
+    r_f = rs + (rh - rs) * (floor_y - length) / hh
+    xf = math.sqrt(r_f * r_f - half * half)
+    xc = math.sqrt(rh * rh - half * half)
+    tc = math.asin(half / rh)          # rim chord endpoint angle
+    ph0 = math.asin(half / r_f)        # floor-level chord endpoint angle
+    two_pi = 2 * math.pi
+
+    def pt(x, y, z):
+        return mesh.v(x, y, z)
+
+    # corners: rim (top) and floor chord endpoints
+    c_t_p = pt(xc, top_y, half)
+    c_t_n = pt(-xc, top_y, half)
+    c_t_nn = pt(-xc, top_y, -half)
+    c_t_pn = pt(xc, top_y, -half)
+    d_f_p = pt(xf, floor_y, half)
+    d_f_n = pt(-xf, floor_y, half)
+    d_f_nn = pt(-xf, floor_y, -half)
+    d_f_pn = pt(xf, floor_y, -half)
+
+    # The floor-level boundary is one loop shared by every surface that
+    # meets it: circle samples plus the four chord corners (at radius xf,
+    # inside the circle), angle-sorted. The lower cone band, the upper
+    # patches, and the floor exit fans all take their edges from this
+    # loop, so each of its edges carries exactly two faces.
+    band_pts = [(two_pi * k / SEG, pt(r_f * math.cos(two_pi * k / SEG), floor_y,
+                                      r_f * math.sin(two_pi * k / SEG)))
+                for k in range(SEG)]
+    band_pts += [(ph0, d_f_p), (math.pi - ph0, d_f_n),
+                 (math.pi + ph0, d_f_nn), (two_pi - ph0, d_f_pn)]
+    band_pts.sort(key=lambda t: t[0])
+    f_loop = [idx for (_a, idx) in band_pts]
+    f_loop_ang = [a for (a, _idx) in band_pts]
+    base = rings[-1]
+    base_ang = [two_pi * i / SEG for i in range(SEG)]
+    zipper_annulus(mesh, base, base_ang, f_loop, f_loop_ang, "head")
+
+    def loop_range(lo, hi):
+        """F-loop points with unwrapped angles in (lo, hi), in order."""
+        out = []
+        for (a, idx) in band_pts:
+            au = a + two_pi if a < ph0 else a
+            if lo < au < hi:
+                out.append((au, idx))
+        return [idx for (_au, idx) in sorted(out)]
+
+    # rim samples at top level, outside the band only (the notch
+    # interrupts the rim inside the band), skipping any within 2.5
+    # degrees of a chord angle
+    chord_angles = [tc, math.pi - tc, math.pi + tc, two_pi - tc]
+    rim = []  # (angle, index)
+    for k in range(SEG):
+        a = two_pi * k / SEG
+        if abs(math.sin(a)) <= half / rh:
+            continue
+        if any(min(abs(a - ca), two_pi - abs(a - ca)) < math.radians(2.5)
+               for ca in chord_angles):
+            continue
+        rim.append((a, pt(rh * math.cos(a), top_y, rh * math.sin(a))))
+
+    def arc(pts, lo, hi):
+        return [(a, idx) for (a, idx) in pts if lo < a < hi]
+
+    # upper cone patches above floor level: zipper between the F-loop arc
+    # (lower) and the rim arc (upper); the side edges are the wall/cone
+    # intersection segments between the corner pairs
+    rim_up = [(tc, c_t_p)] + arc(rim, tc, math.pi - tc) + [(math.pi - tc, c_t_n)]
+    f_up = [d_f_p] + loop_range(ph0, math.pi - ph0) + [d_f_n]
+    f_up_ang = [ph0] + [a for (a, _i) in sorted(
+        [(a, idx) for (a, idx) in band_pts if ph0 < a < math.pi - ph0])] + [math.pi - ph0]
+    zipper_open(mesh, f_up, f_up_ang,
+                [i for (_a, i) in rim_up], [a for (a, _i) in rim_up], "head")
+    rim_dn = [(math.pi + tc, c_t_nn)] + arc(rim, math.pi + tc, two_pi - tc) + [(two_pi - tc, c_t_pn)]
+    f_dn = [d_f_nn] + loop_range(math.pi + ph0, two_pi - ph0) + [d_f_pn]
+    f_dn_ang = [math.pi + ph0] + [a for (a, _i) in sorted(
+        [(a, idx) for (a, idx) in band_pts if math.pi + ph0 < a < two_pi - ph0])] + [two_pi - ph0]
+    zipper_open(mesh, f_dn, f_dn_ang,
+                [i for (_a, i) in rim_dn], [a for (a, _i) in rim_dn], "head")
+
+    # top faces: the two circular segments either side of the slot band
+    seg_1 = [c_t_p] + [i for (_a, i) in arc(rim, tc, math.pi - tc)] + [c_t_n]
+    seg_2 = [c_t_nn] + [i for (_a, i) in arc(rim, math.pi + tc, two_pi - tc)] + [c_t_pn]
+    face_checked(mesh, "head_top", seg_1, (0.0, 1.0, 0.0))
+    face_checked(mesh, "head_top", seg_2, (0.0, 1.0, 0.0))
+    # slot walls: planar trapezoids in z = +/-half (wider at the rim in
+    # their own plane; edge-on and parallel in side elevation)
+    face_checked(mesh, "drive_recess", [c_t_p, c_t_n, d_f_n, d_f_p], (0.0, 0.0, -1.0))
+    face_checked(mesh, "drive_recess", [c_t_nn, c_t_pn, d_f_pn, d_f_nn], (0.0, 0.0, 1.0))
+    # floor: rectangle plus the two exit segments out to the F-level ring
+    face_checked(mesh, "drive_recess", [d_f_n, d_f_p, d_f_pn, d_f_nn], (0.0, 1.0, 0.0))
+    exit_1 = [d_f_pn] + loop_range(two_pi - ph0, two_pi + ph0) + [d_f_p]
+    exit_2 = [d_f_n] + loop_range(math.pi - ph0, math.pi + ph0) + [d_f_nn]
+    face_checked(mesh, "drive_recess", exit_1, (0.0, 1.0, 0.0))
+    face_checked(mesh, "drive_recess", exit_2, (0.0, 1.0, 0.0))
     return mesh
+
 
 
 def build_pan_phillips(g):
@@ -219,16 +349,19 @@ def build_pan_phillips(g):
     rh = g["head_diameter"] / 2.0 * 0.001
     hh = g["head_height"] * 0.001
     rs = g["shank_diameter"] / 2.0 * 0.001
-    rings = lathe(mesh, [(rs, length), (rh * 0.97, length + 0.25 * hh),
-                         (rh, length + 0.6 * hh), (rh * 0.93, length + hh)], "head")
+    # flat bearing underside (a short fillet step out from the shank), then
+    # the rim rise and the chamfered top edge of the pan form
+    rings = lathe(mesh, [(rs, length), (rh * 0.97, length),
+                         (rh, length + 0.35 * hh), (rh * 0.97, length + 0.8 * hh),
+                         (rh * 0.93, length + hh)], "head")
     top_y = length + hh
-    half = g["drive_width"] / 2.0 * 0.001
-    depth = g["drive_depth"] * 0.001
-    cap_r = g["head_diameter"] / 2.0 * 0.93 * 0.001
-    reach = 0.55 * cap_r  # a Phillips recess never reaches the rim
-    fn = lambda x, z: depth if ((abs(x) <= half or abs(z) <= half)
-                                and x * x + z * z <= reach * reach) else 0.0
-    finish_cap(mesh, g["head_diameter"] / 2.0 * 0.93, top_y, fn)
+    w = g["drive_width"] / 2.0 * 0.001
+    reach = 2.3 * 0.001  # cross extent 4.6 mm overall, inside the rim
+    plus = [(reach, w), (w, w), (w, reach), (-w, reach), (-w, w), (-reach, w),
+            (-reach, -w), (-w, -w), (-w, -reach), (w, -reach), (w, -w),
+            (reach, -w)]
+    cap_with_recess(mesh, rh * 0.93, top_y, plus, g["drive_depth"] * 0.001,
+                    "head_top", "drive_recess")
     return mesh
 
 
@@ -242,27 +375,40 @@ def build_socket_cap(g):
                          (rh, length + 0.94 * hh), (rh * 0.94, length + hh)], "head")
     top_y = length + hh
     r_corner = (g["drive_across_flats"] / math.sqrt(3.0)) * 0.001
-    depth = g["drive_depth"] * 0.001
-    fn = lambda x, z: depth if in_hex(x, z, r_corner) else 0.0
-    finish_cap(mesh, g["head_diameter"] / 2.0 * 0.94, top_y, fn)
+    hexagon = [(r_corner * math.cos(k * math.pi / 3.0),
+                r_corner * math.sin(k * math.pi / 3.0)) for k in range(6)]
+    cap_with_recess(mesh, rh * 0.94, top_y, hexagon, g["drive_depth"] * 0.001,
+                    "head_top", "drive_recess")
     return mesh
 
 
 def build_button_torx(g):
     mesh = Mesh()
     length = screw_base(mesh, g)
-    rh = g["head_diameter"] / 2.0 * 0.001
-    hh = g["head_height"] * 0.001
+    rh_mm = g["head_diameter"] / 2.0
+    hh_mm = g["head_height"]
     rs = g["shank_diameter"] / 2.0 * 0.001
-    rings = lathe(mesh, [(rs, length), (rh, length + 0.3 * hh),
-                         (rh * 0.9, length + 0.75 * hh),
-                         (rh * 0.72, length + hh)], "head")
-    top_y = length + hh
+    # Spherical dome over a flat bearing underside. Sphere through the rim
+    # (r = rh at t = 0) and the apex (t = hh at r = 0); centre at t = hh - R.
+    # The Torx mouth follows the dome surface, so the modelled maximum
+    # material height is the dome height at the star's inner vertices; the
+    # source's dimensions_m states that measured height.
+    big_r = (rh_mm * rh_mm + hh_mm * hh_mm) / (2.0 * hh_mm)
+    centre = hh_mm - big_r
+
+    def t_of_r(r_mm):
+        return centre + math.sqrt(max(big_r * big_r - r_mm * r_mm, 0.0))
+
+    profile = [(rs, length), (rh_mm * 0.001, length)]
+    for r_mm in (4.6, 4.2, 3.8, 3.4, 3.0):
+        profile.append((r_mm * 0.001, length + t_of_r(r_mm) * 0.001))
+    rings = lathe(mesh, profile, "head")
     r_out = g["drive_outer_diameter"] / 2.0 * 0.001
     star = star_polygon(r_out, r_out * 0.78)
-    depth = g["drive_depth"] * 0.001
-    fn = lambda x, z: depth if in_polygon(x, z, star) else 0.0
-    finish_cap(mesh, g["head_diameter"] / 2.0 * 0.72, top_y, fn)
+    pts3d = [(x, length + t_of_r(math.hypot(x, z) * 1000.0) * 0.001, z)
+             for (x, z) in star]
+    floor_y = length + (hh_mm - g["drive_depth"]) * 0.001
+    _recess_core(mesh, rings[-1], pts3d, floor_y, "head_top", "drive_recess")
     return mesh
 
 
@@ -517,6 +663,30 @@ def elev_svg(param, slug):
             wf = g["washer_face_thickness"]
             out.append('    ' + rect(-af * 0.475, length, af * 0.95, wf, tok["primary"]).strip())
             out.append('    ' + rect(-af / 2.0, length + wf, af, hh, tok["primary"]).strip())
+        elif fid == "FST-BUTN-TORX":
+            # spherical dome silhouette with the socket notch at the crown;
+            # the mouth follows the dome, the floor sits at hh - depth
+            rh = g["head_diameter"] / 2.0
+            big_r = (rh * rh + hh * hh) / (2.0 * hh)
+            centre = hh - big_r
+
+            def t_of_r(r_mm):
+                return centre + math.sqrt(max(big_r * big_r - r_mm * r_mm, 0.0))
+
+            mouth = g["drive_outer_diameter"] / 2.0
+            pts = []
+            xs = [rh * k / 8.0 for k in range(8, -1, -1)]
+            for x in xs:
+                if abs(x) >= mouth:
+                    pts.append((cx + x * scale, base_y - (length + t_of_r(abs(x))) * scale))
+            pts.append((cx + mouth * scale, base_y - (length + hh - g["drive_depth"]) * scale))
+            pts.append((cx - mouth * scale, base_y - (length + hh - g["drive_depth"]) * scale))
+            for x in [-v for v in xs]:
+                if abs(x) >= mouth:
+                    pts.append((cx + x * scale, base_y - (length + t_of_r(abs(x))) * scale))
+            pts.append((cx - rh * scale, base_y - length * scale))
+            pts.append((cx + rh * scale, base_y - length * scale))
+            out.append('    <polygon points="%s" fill="%s" stroke="%s" stroke-width="1.4"/>' % (poly_pts(pts), tok["primary"], tok["stroke"]))
         else:
             rh = g["head_diameter"] / 2.0
             out.append('    ' + rect(-rh, length, 2 * rh, hh, tok["primary"]).strip())
@@ -525,9 +695,6 @@ def elev_svg(param, slug):
                 out.append('    <rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (cx - w / 2.0, base_y - (length + hh) * scale, w, g["drive_depth"] * scale, "#F8FAFC"))
             elif fid == "FST-PAN-PHIL":
                 w = g["drive_width"] * scale
-                out.append('    <rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (cx - w / 2.0, base_y - (length + hh) * scale, w, g["drive_depth"] * scale, "#F8FAFC"))
-            elif fid == "FST-BUTN-TORX":
-                w = g["drive_outer_diameter"] * scale * 0.8
                 out.append('    <rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (cx - w / 2.0, base_y - (length + hh) * scale, w, g["drive_depth"] * scale, "#F8FAFC"))
     out.append('  </g>')
     out.append('  <g id="layer-dims">')
