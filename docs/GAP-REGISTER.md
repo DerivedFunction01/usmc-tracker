@@ -3261,3 +3261,79 @@ DV-033's successor accounting in the divergence
 register in the same act; no re-land item stands
 after this act); none re-landed by hand and none
 silently dropped.
+
+Maintenance 2026-12-23 (the correction_loop
+adoption act): the tracker seat adopts the
+correction_loop skill (landed at the starter,
+e761a0c; synced into the tracker repo at
+skills/correction_loop/, usmc bb8feb9b) as this
+register's correction flow, and declares the
+recurrence trigger at the skill's default: the
+second recurrence of a class converts its cure
+from instance fixing to a class cure, a class
+census with a root cause ending in a preventive
+action with its own owner. The correction plan
+(47 components, CP-01 to CP-47, with cross-cutting
+class CC-1; closure on cross-side evidence under
+its D6) is the programme's designed loop, and it
+stands designed-not-run in the skill's term:
+issued and unexecuted, no pass P-01 to P-12
+fired, held by the owner's code-edit pause of
+2026-12-20, which is its named holding cause and
+not a defect of the plan; this register's rows
+continue to age against it. Two standing
+recurrence specimens read against the declared
+trigger in this act. DV-050 (divergence register;
+the promoted tree's release manifest carrying a
+predecessor's artifact table and identity):
+filed at pass 20 over checkpoint-029, standing
+again at pass 21 over checkpoint-030, and
+recurring in successor identity-leg forms at
+passes 22 to 25, narrowed at passes 26 and 27
+(the artifact tables cured, the identity legs
+standing in part: status READY_FOR_AUDIT and
+promoted false, base_candidate naming an
+intermediate candidate, open_asks_carried against
+this register's count). The second recurrence is
+met, several times over. The class is
+release-manifest identity at promotion, and its
+cure stands converted to a class cure: the
+pass-by-pass narrowing of DV-050's legs is
+instance fixing past the trigger, and the class
+census with its preventive action (the row's own
+cure names the form: the manifest regenerated
+from the candidate's own build at candidate
+close, with a hash leg for the artifact table in
+the candidate gate) stands owed, not begun; it
+is build work under the code-edit pause. The
+DV-051 / RP-252 pair (the loaded gate's L-01
+storage-line leg on a promoted tree): RP-252
+filed at pass 15, closed-verified at pass 18,
+recurring in the storage-line form at pass 21
+(DV-051 filed, RP-252 reopened), cured and
+re-closed at pass 22 and held at pass 23, then
+recurring a second time at pass 24, when the
+checkpoint-033 line switch dropped the landed
+cure (both rows reopened; the failure standing
+again at pass 25), and re-landed and
+closed-verified at pass 26 over checkpoint-035;
+both rows stand consumed and archived at pass
+27. The second recurrence is met, at pass 24.
+The class is cure survival across checkpoint
+promotions: a landed cure lost whole when a
+successor checkpoint does not descend from the
+tree that carried it. The rows' instance cure
+stands landed and verified on the promoted line;
+the class cure the trigger converts to, a class
+census with the line-switch loss as its
+root-cause form ending in a preventive action
+(a promotion-time descent check that a landed
+cure stands in the successor tree), stands owed,
+not begun, as build work under the code-edit
+pause. No row is filed, opened, closed, or
+renumbered by this act; the register's settled
+face stands unchanged (standing whole 480 unique
+IDs, 485 row entries: open 464,
+implemented-unverified 6, closed-verified 12,
+closed-other 3; closed residue lines 21, archive
+rows 21, all-time total 501).
