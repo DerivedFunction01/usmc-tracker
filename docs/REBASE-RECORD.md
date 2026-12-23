@@ -5000,7 +5000,11 @@ Checkpoint-033's served face stands VERIFIED from
 the deployment leg on this evidence, and it is the
 run's final deployed state.
 
-Records-push tip, pass 24 act (2026-12-23): recorded
-in the act's records commit on branch
-gap-register-2026-12-20 following this entry (the
-tip stands in the run's seen-state note).
+Records-push tip, pass 24 act (2026-12-23): the
+pass 24 verdict (docs/GEMINI-CRITIC-24-2026-12-23.md),
+the maintained divergence and gap registers and
+their archives, the verdict and plans indexes, and
+this rebase record stand committed on branch
+gap-register-2026-12-20 at 28136935a7779b437c26bf98ada99a644ef1b2d8;
+remote tip verified. This entry follows in the
+act's second records commit on the same branch.
