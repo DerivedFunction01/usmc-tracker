@@ -4162,3 +4162,96 @@ series index), or standing as a re-land item under
 the correction plan's claim protocol (none arising
 from this advance); none re-landed by hand and
 none silently dropped.
+
+## DV-050. The checkpoint-029 tree's in-tree manifest carries checkpoint-028's artifact table
+
+State: open (filed in the checkpoint-029 promoted
+pass, gemini-critic-20.md, finding 2). The promoted
+tree's own RELEASE-MANIFEST.json artifacts block was
+never regenerated for the CP029 candidate: it carries
+checkpoint-028's exact values (dist 4,067,106 bytes at
+e7009d2e25cdb9f5a3086ee5fc8b20031b4eb569a4539598a
+69f9e790bae37b9; dist-hosted 4,073,833 bytes at
+00c1c5694d13a9a9d5b73acbe19f8c0ce1c8be318e6f9d1
+6ba194b4950c9e3b9), matching neither the files in its
+own tarball (dist 4,067,733 bytes at 613178a9...;
+dist-hosted 4,074,460 bytes at e4d47e9e..., both
+verified against the folder promotion manifest in
+the same act) nor the folder manifest. Its scalar
+fields stand stale in part (candidate_revision
+"wave-e-rc4", base_candidate the Wave E RC3
+candidate, generated_at and built_at in
+checkpoint-028's era), though release_id and version
+stand updated. A tree whose own manifest prices the
+predecessor's artifacts cannot be verified from the
+tree alone; this side's battery does not catch it
+(its manifest-version leg prices version strings,
+not artifact hashes). Cure: regenerate the in-tree
+manifest's artifact table and scalar fields from
+the candidate's own build at candidate close, and
+carry a hash leg for the artifact table in the
+candidate gate, in DV-016 and DV-034's cure form.
+
+Maintenance 2026-12-23 (the checkpoint-029 promoted
+pass, gemini-critic-20.md): one row filed (DV-050,
+finding 2); notes appended on DV-045 (finding 3:
+version parity holds at 3.23.0-cp029-rc2 on both
+routers and package.json; the row stands
+closed-verified), DV-031 (finding 4: a post-closure
+note on a row standing closed-verified since the
+thirteenth pass: the skeleton's checkpoint field
+reads the RC2 candidate's own name and its generator
+is the versioned gate script
+capture_wave_e_evidence.mjs, the identity legs
+holding cured; the snapshot set stands at 3 against
+checkpoint-026's 6 and no header_overlaps field
+stands, those legs carried in pass 20's ask 2),
+DV-049 (finding 5), DV-013 (finding 6), and DV-041
+(finding 7: the battery at 1 of 7 on the promoted
+tree, anti-slop 40 findings against 44 at
+checkpoint-028, line cap 20 violations unchanged,
+sds 23 of 30 with 33 errors unchanged). No row
+closes in this act. Settled face: standing whole 39
+(28 open, 11 closed), closed residue lines 11,
+archive rows 12, all-time total 50; standing whole
+plus residues equals the all-time total, with the
+DV-026 exception standing as named on the face
+above. Pruning (the V3 form): the eligibility test
+ran over the standing closed set; no row closed in
+this act, and every closed row is cited by an open
+or implemented-unverified row or stands unconsumed
+by a later standing record over its ground, so no
+row is eligible and no row moves to the archive;
+the holding limb for each held row is the citation
+limb unless the row's own note names the consumption
+limb.
+
+Fold-016 successor accounting (DV-033, the
+checkpoint-029 promoted pass, gemini-critic-20.md):
+origin main advanced from 130a6c0 to 8d128d6 in
+this act, the checkpoint-029 tree whole on main
+(tree 6176587a5024e710bc2c80f296184fa8a64d5c94,
+1685 tracked files, write-tree proof before the
+commit, fast-forward push, no force, fresh-clone
+verification of tip and tree after the push), the
+superseded main preserved first in the full-refs
+bundle usmc-tracker-pre-main-advance-cp029-2026-12-23.bundle
+(SHA-256 9d91b1ae51d461f684d5ea29da83b1f1d84c09cd
+de4182f30250e961c8525058, clone-from-bundle proof
+before the push), and the new main published as
+checkpoint fold-016
+(EAF-RELEASE-20261223-1020-fold-016, Drive folder
+1iFdT2uSs6Li5VIWlX0u6dQ296jIuZMvT) with channel
+twin REBASE-8d128d6 (parts
+1pBJs7-ekF9ju01M4n3lVl98AlOeuhMsv and
+1yV6_O41aS9AiRWo6RtTxDrzDZTQ6doLP) and the series
+index updated in place, MD5-verified (index at 41
+entries). Each fold-line delta: carried in the new
+base already (the fold-015 base whole, in 8d128d6's
+ancestry, with the tree evidence above), superseded
+by the checkpoint line's own later form (fold-015's
+checkpoint form, superseded by fold-016 in the
+series index), or standing as a re-land item under
+the correction plan's claim protocol (none arising
+from this advance); none re-landed by hand and
+none silently dropped.

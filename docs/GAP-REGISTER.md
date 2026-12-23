@@ -2660,3 +2660,62 @@ checkpoint-028 tree stands whole on origin main at
 fold-015; the fold line's delta accounting stands
 on DV-033's successor accounting in the divergence
 register in the same act.
+
+DV-050 (section 3 mirror, filed in the checkpoint-029
+promoted pass, gemini-critic-20.md, finding 2): the
+promoted tree's in-tree RELEASE-MANIFEST.json artifact
+table carries checkpoint-028's exact values, matching
+neither its own tarball's artifacts nor the folder
+promotion manifest; state open; the row's home and
+cure form stand on DV-050 in the divergence register.
+
+Maintenance 2026-12-23 (the checkpoint-029 promoted
+pass, gemini-critic-20.md): one row filed (DV-050,
+its section 3 mirror above); no row closes in this
+act. RP-252 and RP-254 stand closed-verified, held
+on this tree's loaded gate (31 of 31 PASS on this
+side's re-run, L-01 and RC-04 PASS; no regression).
+The data-representation family stands EXERCISED on
+this tree (the loaded population read on the gate's
+drive over both packs; no new representation row
+filed from the sampled surfaces; RP-255 to RP-258
+stand open; the loaded storage line's clarified
+standing form, "Divergence warning (reconcile)",
+recorded at finding 8 of the pass, not a row). The
+DV-013 provenance parity stands cured on the primary
+eaf and generic-structures surfaces on this tree
+(the eaf overlay at 10 of 10 basis and
+dimensional_claim; the eaf and generic-structures
+manifests carrying top-level basis), its residual
+legacy legs and the recorded-run leg standing as
+pass 20's finding 6 records. Notes stand on RP-234,
+RP-235, and RP-241 (the battery legs at their new
+figures on the promoted tree: anti-slop 40 findings,
+line cap 20 violations, sds 23 of 30 with 33 errors;
+the battery stands at 1 of 7). Gemini's register
+copy stands reconciled under DV-049 in the
+divergence register (498 items on its face against
+the canonical 494, under its new Drive ID
+1gAC8uPmCXPeF8hMYHYDZdtwhgtFQT02O; its
+tick-20261223-0357-h20 entry performs the
+reconciliation on the copy's face, the
+RP-128-C..RP-132-C disambiguation standing in the
+copy only; RP-253 absent as a table row from the
+canonical register); the canonical register is not
+overwritten with the copy. The register stands at
+495 items all-time: standing whole 482 unique IDs
+(487 row entries: open 458, implemented-unverified
+6, closed-verified 20, closed-other 3), closed
+residue lines 13, archive rows 13; standing whole
+plus archived equals the all-time total and the
+residue count equals the archive count. Pruning
+(the V3 form): the closed set was tested; every
+closed row stands cited in the text of open rows or
+standing maintenance entries, so the citation limb
+holds the set and no row moves to the archive.
+Fold-016 accounting: the checkpoint-029 tree stands
+whole on origin main at 8d128d6 (tree 6176587a) in
+this act, published as fold-016; the fold line's
+delta accounting stands on DV-033's successor
+accounting in the divergence register in the same
+act.

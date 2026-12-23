@@ -4646,3 +4646,65 @@ Tracker"; the hosted face boots reading its own
 API with the motor-t pack standing. Checkpoint-028's
 served face stands VERIFIED from the deployment leg
 on this evidence.
+
+## Main advance — checkpoint-029 on main, checkpoint fold-016 (2026-12-23)
+
+Origin main stood at `130a6c0` (checkpoint-028
+landed whole, checkpoint fold-015) while
+checkpoint-029 stood promoted in Drive only.
+Cured in the checkpoint watch's pass 20 act, in
+the step 2 publication form: the pre-advance main
+preserved first as a full-refs bundle of origin
+(`rebase-archive/usmc-tracker-pre-main-advance-cp029-2026-12-23.bundle`,
+SHA-256 9d91b1ae51d461f684d5ea29da83b1f1d84c09cdde4182f30250e961c8525058,
+bundle-verified with clone-from-bundle proof taken
+before the push, the proof clone's main ref at
+130a6c0); the checkpoint's published tree whole on
+main at `8d128d67046665b1eee66a21944c3e69a8c0deb2`
+over `130a6c0`, tree
+`6176587a5024e710bc2c80f296184fa8a64d5c94`, 1685
+tracked files under the tree's own .gitignore
+contract, tree equality proven by write-tree
+comparison before the commit (an independent
+scratch index over the extracted promoted tree
+hashing to the same tree); fast-forward push, no
+force; fresh-clone verification of tip and tree
+after the push; the register-snapshots branches
+untouched. The new main is published as checkpoint
+fold-016 (EAF-RELEASE-20261223-1020-fold-016,
+Drive folder `1iFdT2uSs6Li5VIWlX0u6dQ296jIuZMvT`)
+with channel twin REBASE-8d128d6 in the bundle
+channel (parts `1pBJs7-ekF9ju01M4n3lVl98AlOeuhMsv`
+and `1yV6_O41aS9AiRWo6RtTxDrzDZTQ6doLP`, bundle
+SHA-256 a69a8fbdc0800b1c198a9fd8d8361ebd139c912f0952feba3329b40887a8912e,
+13,878,288 bytes in two parts) and the series
+index updated in place, MD5-verified (index at 41
+entries). The fold line's delta accounting stands
+on DV-033's successor accounting in the divergence
+register and the gap register in the same act.
+Grading: webapp-loop/gemini-critic-20.md.
+
+Deployment entry, checkpoint-029 (pass 20,
+2026-12-23): checkpoint-029 (G-C4
+v3.23.0-cp029-rc2) deployed to Vercel production
+from the cp029-deploy staging workspace (the
+standing staging shim only in the workspace: the
+api wrapper imports the compiled server build
+under server/dist, and the build command runs
+build:server before build:hosted) with the cached
+Vercel CLI, as deployment
+`dpl_DcoKeYUoLV37wYAcP1r7imwf8EyE`, aliased to
+https://usmc-tracker.vercel.app. Verified from the
+deployed URL: HTTP 200, served bytes identical to
+the checkpoint's published hosted artifact
+(SHA-256 e4d47e9e0d49a88c6656091f1b58069b34c708c6ce4fc3296482a4f391e65c20);
+ /api/health answering version 3.23.0-cp029-rc2
+with the motor-t pack standing on the Postgres
+store; /api/packs answering the packs (eaf 11,
+motor-t and generic-structures standing);
+/api/inventory answering 612 rows. The face the
+deployment presents, as observed: title "Inventory
+Tracker"; the hosted face boots reading its own
+API with the motor-t pack standing.
+Checkpoint-029's served face stands VERIFIED from
+the deployment leg on this evidence.
