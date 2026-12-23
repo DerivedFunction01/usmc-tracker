@@ -74,12 +74,14 @@
   "overlay_default": "locatedness",
   "geometry_ref": {
     "obj_path": "obj/str-reel-cable.obj",
-    "obj_sha256": "380ccd49f7de79fe9f1ede55c3cf152061d858a7e69a415f355cc74ff8b9393a",
+    "obj_sha256": "d553f51142eaf9f27cb6e333e5c066251f75c7e3e597525abe9b11e7af495d1c",
     "reusable_single_mesh": true,
     "mesh_verification": {
-      "vertices": 126,
-      "faces": 228,
-      "edges": 342,
+      "vertices": 514,
+      "faces": 940,
+      "groups": 4,
+      "bytes": 66721,
+      "edges": 1410,
       "degenerate_faces": 0,
       "non_manifold_edges": 0,
       "inconsistent_winding_edges": 0,

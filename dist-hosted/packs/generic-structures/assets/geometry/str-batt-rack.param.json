@@ -74,12 +74,14 @@
   "overlay_default": "last_verified",
   "geometry_ref": {
     "obj_path": "obj/str-batt-rack.obj",
-    "obj_sha256": "0d484b240ae7e5f0e3f9861c173e7b907cf331de734331228b070767fcfecee7",
+    "obj_sha256": "c43c4785e5a3a48a0506457bdac5a03c366bb35882263262bc0c94f4693dec41",
     "reusable_single_mesh": true,
     "mesh_verification": {
-      "vertices": 64,
-      "faces": 96,
-      "edges": 144,
+      "vertices": 636,
+      "faces": 1036,
+      "groups": 6,
+      "bytes": 75434,
+      "edges": 1554,
       "degenerate_faces": 0,
       "non_manifold_edges": 0,
       "inconsistent_winding_edges": 0,

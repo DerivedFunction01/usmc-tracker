@@ -1,10 +1,10 @@
 {
   "schema": "ax-skeleton-v1",
-  "checkpoint": "UNIFIED-KIT-MT-FIXTURES-RC2-2026-12-23",
-  "candidate_revision": "3.21.0-mt-fix-rc3",
-  "version": "3.21.0-mt-fix-rc3",
-  "generated_at": "2026-12-23T05:53:21Z",
-  "generator": "temp_1007.mjs (Node playwright-core@1.52.0 + /usr/bin/chromium, offline file://)",
+  "checkpoint": "UNIFIED-KIT-WAVE-E-RC4-2026-12-23",
+  "candidate_revision": "3.22.0-wave-e-rc4",
+  "version": "3.22.0-wave-e-rc4",
+  "generated_at": "2026-12-23T07:22:29Z",
+  "generator": "scripts/gates/e2e/capture_wave_e_evidence.mjs (Node playwright-core + /usr/bin/chromium, offline file://)",
   "viewports": [
     "1440x900",
     "390x844"
@@ -23,8 +23,8 @@
       "key": "motor-t_desktop_1440x900",
       "pack": "motor-t",
       "viewport": "1440x900",
-      "version_banner": "v3.21.0-mt-fix-rc3",
-      "header_app_version": "v3.21.0 (mt-fix-rc3)",
+      "version_banner": "v3.22.0-wave-e-rc4",
+      "header_app_version": "v3.22.0 (wave-e-rc4)",
       "pack_pill": "motor-t (612 items)",
       "empty_media_state": false,
       "overflow_x": 0
@@ -33,8 +33,8 @@
       "key": "motor-t_mobile_390x844",
       "pack": "motor-t",
       "viewport": "390x844",
-      "version_banner": "v3.21.0-mt-fix-rc3",
-      "header_app_version": "v3.21.0 (mt-fix-rc3)",
+      "version_banner": "v3.22.0-wave-e-rc4",
+      "header_app_version": "v3.22.0 (wave-e-rc4)",
       "pack_pill": "motor-t (612 items)",
       "empty_media_state": false,
       "overflow_x": 0
@@ -43,8 +43,8 @@
       "key": "eaf_desktop_1440x900",
       "pack": "eaf",
       "viewport": "1440x900",
-      "version_banner": "v3.21.0-mt-fix-rc3",
-      "header_app_version": "v3.21.0 (mt-fix-rc3)",
+      "version_banner": "v3.22.0-wave-e-rc4",
+      "header_app_version": "v3.22.0 (wave-e-rc4)",
       "pack_pill": "eaf (65 items)",
       "empty_media_state": false,
       "overflow_x": 0

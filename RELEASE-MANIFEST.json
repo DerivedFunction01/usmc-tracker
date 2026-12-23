@@ -1,31 +1,34 @@
 {
   "schema": "tracker-release-manifest-v1",
-  "release_id": "UNIFIED-KIT-MT-FIXTURES-RC3-2026-12-23",
-  "version": "3.21.0-mt-fix-rc3",
-  "generated_at": "2026-12-23T05:53:21Z",
-  "status": "candidate-ready-for-audit",
+  "release_id": "UNIFIED-KIT-WAVE-E-RC4-2026-12-23",
+  "version": "3.22.0-wave-e-rc4",
+  "generated_at": "2026-12-23T07:21:52Z",
+  "status": "READY_FOR_AUDIT",
   "promoted": false,
   "self_certified": false,
-  "base_candidate": "UNIFIED-KIT-MT-FIXTURES-RC2-2026-12-23",
+  "base_candidate": "UNIFIED-KIT-WAVE-E-RC3-2026-12-23",
   "base_checkpoint": {
-    "checkpoint_id": "checkpoint-026",
-    "folder_id": "12NJWgElMtfLVTX1Zh2Gc4ZSEsE26htwR",
-    "tarball_id": "1fJFUjzXodl4a6Pb7LpC6Jc-uAPWcYyC8",
-    "tarball_sha256": "a377ddf8ff931bdda4edcd47097ef013886e11b44731500e5f5937e14abe5c55"
+    "id": "checkpoint-027",
+    "folder_id": "1KQ_WhKABKPEqRqm0I6RUxtSyWXTt0t5s",
+    "tarball_id": "1282jtzggBM17DoTMBFT6x831tjjn5Lxf",
+    "tarball_sha256": "b94115ea6f6c65a1263403f6fad52eb1269ff90883f400c2696968c672aa0e3f"
   },
-  "frozen_baseline_ref": "checkpoint-001..026, fold-010, fold-011 (untouched)",
+  "frozen_baseline_ref": "checkpoint-027 (sha256:b94115ea6f6c65a1263403f6fad52eb1269ff90883f400c2696968c672aa0e3f)",
   "artifacts": {
-    "dist/tracker-app.html": {
-      "bytes": 3114532,
-      "sha256": "51d180f7c465a57fee26bf7ef3a2c3e2f1d7661f0acb33f130437125e0f03d93"
+    "offline_html": {
+      "path": "dist/tracker-app.html",
+      "bytes": 4067106,
+      "sha256": "e7009d2e25cdb9f5a3086ee5fc8b20031b4eb569a4539598a69f9e790bae37b9"
     },
-    "dist-hosted/tracker-app.html": {
-      "bytes": 3121259,
-      "sha256": "149206a8b2b9ac07c33f7fdd5bd2468c16de917af633d4412917acb6ee4571fe"
+    "hosted_html": {
+      "path": "dist-hosted/tracker-app.html",
+      "bytes": 4073833,
+      "sha256": "00c1c5694d13a9a9d5b73acbe19f8c0ce1c8be318e6f9d16ba194b4950c9e3b9"
     },
-    "dist-hosted/index.html": {
-      "bytes": 3121259,
-      "sha256": "149206a8b2b9ac07c33f7fdd5bd2468c16de917af633d4412917acb6ee4571fe"
+    "hosted_index": {
+      "path": "dist-hosted/index.html",
+      "bytes": 4073833,
+      "sha256": "00c1c5694d13a9a9d5b73acbe19f8c0ce1c8be318e6f9d16ba194b4950c9e3b9"
     }
   },
   "remediations_applied": [
@@ -58,6 +61,21 @@
       "id": "S1-MTFIX-RC2-P2-02",
       "scope": "manifest-hygiene",
       "summary": "Cleared stale historical CP025-RC1 entries from remediations_applied."
+    },
+    {
+      "id": "WAVE-E-RC4-ADG-77",
+      "scope": "repo-wide-asset-detail-gate",
+      "summary": "Cleared all 77 asset-detail-gate.mjs violations without weakening the gate: split 3 MTVR meshes into 6 explicit wheel groups (wheel_fl/fr/ml/mr/rl/rr), upgraded 5 checkpoint-027 DETAIL-FLOOR meshes with grounded multi-part proxy geometry, synced embedded-meshes-mt.json, and gave 141 colliding Wave A tool-variant/LOD OBJs plus mtvr_mk23 distinct variant topology and fingerprints."
+    },
+    {
+      "id": "WAVE-E-RC4-S2-S3",
+      "scope": "wave-e-rc4-winding-grounding-polarities",
+      "summary": "Fixed S2 P1-1 outward face winding (0 negative-volume sub-groups) across jltv_m1279_iter-1.obj (cab_windshield, turret_ring), mt_garage_shell_iter-1.obj (5 shell groups), and mt_yard_frame_iter-1.obj (yard_apron, wash_pad); moved 12 stray cross-axle tube faces from wheel_fr/mr/rr into chassis_frame on all 3 MTVRs (91 faces per wheel); normalized garage shell and yard frame from Z-up to Y-up grounded y_min=0.0; synced embedded-meshes-mt.json and dist-hosted mirrors; updated AssetModelViewer.tsx:1 comment to v3.22.0-wave-e-rc4; added DAY/DUSK/NVG desktop and mobile screenshots."
+    },
+    {
+      "id": "WAVE-E-RC4-S3-P1-1",
+      "scope": "embedded-meshes-stride3-flat-array",
+      "summary": "Flattened nested [x, y, z] vertex arrays to flat stride-3 float arrays (len(v) == 3 * vert_count, zero nested arrays, zero NaN/Infinity, all face indices in bounds) across ARCH-MTVR (2436), ARCH-JLTV (1848), ARCH-TRAILER (1608), and ARCH-WRECKER (2172) in secondary pack embedded mesh JSON and mirrored byte-for-byte into dist-hosted/secondary pack embedded mesh JSON. Updated AssetModelViewer.tsx:1 header comment and bumped all 9 version surfaces to 3.22.0-wave-e-rc4."
     }
   ],
   "secondary_pack_plates_note": "Secondary fleet pack carries 169 real payloads (64 OBJ, 94 strict-XML SVG, 11 JSON text_layer), 11 manual_page assets with basis: proxy and dimensional_claim: false, 55 plate_callouts, and 51 media_mappings with explicit kind values. Legacy cross-pack rows have been removed from the primary pack overlay.",
@@ -137,16 +155,14 @@
     "DV-028",
     "DV-029",
     "DV-030",
-    "DV-031",
     "DV-032",
-    "DV-033",
     "DV-036",
     "DV-037",
     "DV-038",
     "DV-039",
     "DV-040",
     "DV-041",
-    "DV-044",
+    "DV-045",
     "EAFG-002",
     "EAFG-003",
     "EAFG-004",
@@ -284,15 +300,11 @@
     "RP-125",
     "RP-126",
     "RP-128",
-    "RP-128-P11",
     "RP-129",
-    "RP-129-P11",
     "RP-13",
     "RP-130",
-    "RP-130-P11",
     "RP-131",
     "RP-132",
-    "RP-132-P11",
     "RP-133",
     "RP-134",
     "RP-135",
@@ -401,17 +413,23 @@
     "RP-23",
     "RP-231",
     "RP-232",
-    "RP-233",
     "RP-234",
     "RP-235",
+    "RP-236",
+    "RP-237",
+    "RP-238",
+    "RP-239",
     "RP-24",
     "RP-240",
-    "RP-247",
-    "RP-248",
-    "RP-249",
+    "RP-241",
+    "RP-243",
+    "RP-244",
+    "RP-245",
     "RP-25",
-    "RP-250",
-    "RP-251",
+    "RP-255",
+    "RP-256",
+    "RP-257",
+    "RP-258",
     "RP-26",
     "RP-27",
     "RP-28",
@@ -520,15 +538,16 @@
     "ZP-06"
   ],
   "changes_closed_this_candidate": [
-    "S2-MTFIX-RC2-P1-01",
-    "S2-MTFIX-RC2-P2-02",
-    "S2-MTFIX-RC2-P2-03",
-    "S3-MTFIX-RC2-P2-04",
-    "S3-MTFIX-RC2-P2-01",
-    "S3-MTFIX-RC2-P2-02",
-    "S3-MTFIX-RC2-P2-03",
-    "S1-MTFIX-RC2-P2-02"
+    "Merged Wave A (55 fleet assets / 220 LOD 0-3 OBJs) into active secondary pack and dist-hosted mirror",
+    "Merged Wave B (14 q3c/other assets / 56 LOD 0-3 OBJs) into active primary pack and dist-hosted mirror",
+    "Merged Wave C (19 shared structural families) into library pack and dist-hosted mirror",
+    "Merged Wave D (48 Q4 hand tools) into active primary pack and installed asset-detail-gate.mjs into tools/gate/scanners/",
+    "Carried forward pack-isolation.mjs and compatible isolation changes from UNIFIED-KIT-PACK-ISO-RC2-2026-12-23",
+    "Reversed inward-wound face normals on ARCH-WRECKER (boom_gantry, boom_main, boom_extension, hydraulic_lift) and ARCH-TRAILER (lunette_ring, jack_leg) in both OBJ and embedded mesh JSON",
+    "Reconciled all open rows in open_asks_carried against canonical GAP-REGISTER-2026-12-20.md",
+    "Refreshed evidence/ax_skeleton.json with non-temp generator name and checkpoint UNIFIED-KIT-WAVE-E-RC4-2026-12-23",
+    "Bumped all 9 version surfaces to 3.22.0-wave-e-rc4 (v3.22.0 (wave-e-rc4)) and rebuilt offline-file, hosted-web, and server targets"
   ],
-  "candidate_revision": "3.21.0-mt-fix-rc3",
-  "built_at": "2026-12-23T05:53:21Z"
+  "candidate_revision": "wave-e-rc4",
+  "built_at": "2026-12-23T06:45:30Z"
 }

@@ -207,7 +207,7 @@ export function buildListsSheetXml(meta: XlsxMeta, zones: string[], categories: 
   const statuses = ["FMC", "NMCM", "MISSING", "HOLD", "SKIP", "GREEN", "AMBER", "RED"];
   const confidences = ["HIGH", "MED", "LOW", "MANUAL"];
   const actions = ["APPLY", "REVIEW", "REJECT"];
-  const safeZones = zones.length > 0 ? zones : ["Tool Room", "CPTL Trio", "Bay 1", "YARD-06", "Bay A"];
+  const safeZones = zones.length > 0 ? zones : ["Zone A", "Zone B", "Zone C", "Zone D", "Zone E"];
   const safeCats = categories.length > 0 ? categories : ["Tools", "Gauges", "Hardware", "Matting", "Safety"];
   const params: Array<[string, string | number]> = [
     ["unit_label", meta.unit_label ?? "GENERIC UNIT / MOS-AGNOSTIC"],

@@ -16,6 +16,11 @@ const API_BASE_URL = TARGET === "hosted-web" ? (process.env.API_BASE_URL || "/ap
 const OUT_DIR = join(HERE, TARGET === "hosted-web" ? "dist-hosted" : "dist");
 const OUT = join(OUT_DIR, "tracker-app.html");
 
+function toStringArray(val) {
+  if (!Array.isArray(val)) return [];
+  return val.map((x) => String(x || "").trim().toLowerCase().replace(/_/g, "-")).filter(Boolean);
+}
+
 function discoverStarterPacks() {
   const packsRoot = join(HERE, "packs");
   if (!existsSync(packsRoot)) return [];
@@ -26,13 +31,31 @@ function discoverStarterPacks() {
     const pmPath = join(dir, "pack-manifest.json");
     if (!existsSync(pmPath)) continue;
     const pm = JSON.parse(readFileSync(pmPath, "utf8"));
+    const packId = String(pm.pack_id || name).trim().toLowerCase().replace(/_/g, "-");
+    const recordsFile = `records-pack-${packId}.zip`;
+    const assetFile = `asset-pack-${packId}.zip`;
+    const hasRecordsPack = existsSync(join(dir, recordsFile));
+    const hasAssetPack = existsSync(join(dir, assetFile));
     entries.push({
-      pack_id: String(pm.pack_id || name),
+      pack_id: packId,
       mos_id: String(pm.mos_id || name.toUpperCase()),
       display_name: String(pm.display_name || name),
       pack_namespace: String(pm.pack_namespace || `packs/${name}/`),
       sync_mode: String(pm.sync_mode || "offline-only"),
       counts: pm.counts || {},
+      extends: toStringArray(pm.extends),
+      mounts: toStringArray(pm.mounts),
+      shared_layers: toStringArray(pm.shared_layers),
+      has_records_pack: hasRecordsPack,
+      has_asset_pack: hasAssetPack,
+      records_pack_file: hasRecordsPack ? recordsFile : null,
+      asset_pack_file: hasAssetPack ? assetFile : null,
+      has_spatial_models: existsSync(join(dir, "data", "spatial-models-v2.1.json")),
+      has_grouped_families: existsSync(join(dir, "data", "grouped-families-v2.1.json")),
+      has_media_mappings: existsSync(join(dir, "data", "media-mappings.json")),
+      has_spatial_overlay: existsSync(join(dir, "data", "spatial-overlay.json")),
+      has_mmp_tasks: existsSync(join(dir, "mmp_tasks.json")),
+      starter_records_embedded: hasRecordsPack,
     });
   }
   return entries;
@@ -94,7 +117,8 @@ const virtualEmbeddedMeshesPlugin = {
   },
 };
 
-
+/** Strictly pack-keyed data map: `{ [pack_id]: parsedJson }`.
+ * Never returns only the first pack found alphabetically. */
 const virtualPackDataPlugin = {
   name: "virtual-pack-data",
   setup(buildApi) {
@@ -109,39 +133,81 @@ const virtualPackDataPlugin = {
       const packDirs = existsSync(packsRoot)
         ? readdirSync(packsRoot).filter((d) => statSync(join(packsRoot, d)).isDirectory()).sort()
         : [];
-      const candidates = [];
+      const byPack = {};
       for (const d of packDirs) {
         const candidate = join(packsRoot, d, "data", fileName);
-        if (existsSync(candidate)) candidates.push(candidate);
-      }
-      if (candidates.length === 1) {
-        const b64 = Buffer.from(readFileSync(candidates[0], "utf8"), "utf8").toString("base64");
-        return {
-          contents: `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`,
-          loader: "js",
-        };
-      }
-      if (candidates.length > 1) {
-        const merged = {};
-        const mergeListKeys = new Set(["assets", "media_mappings", "coverage_gaps", "populations", "entities", "entity_roles", "spatial_edges", "spatial_frames", "spatial_transforms", "scene_bindings"]);
-        for (const c of candidates) {
-          const obj = JSON.parse(readFileSync(c, "utf8"));
-          for (const [k, v] of Object.entries(obj)) {
-            if (Array.isArray(v) && mergeListKeys.has(k)) {
-              const prev = Array.isArray(merged[k]) ? merged[k] : [];
-              merged[k] = prev.concat(v);
-            } else if (!(k in merged)) {
-              merged[k] = v;
-            }
+        if (existsSync(candidate)) {
+          try {
+            const key = d.trim().toLowerCase().replace(/_/g, "-");
+            byPack[key] = JSON.parse(readFileSync(candidate, "utf8"));
+          } catch (err) {
+            throw new Error(`Invalid JSON in ${candidate}: ${err instanceof Error ? err.message : String(err)}`);
           }
         }
-        const b64 = Buffer.from(JSON.stringify(merged), "utf8").toString("base64");
-        return {
-          contents: `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`,
-          loader: "js",
-        };
       }
-      return { contents: "export default {};", loader: "js" };
+      const b64 = Buffer.from(JSON.stringify(byPack), "utf8").toString("base64");
+      return {
+        contents: `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`,
+        loader: "js",
+      };
+    });
+  },
+};
+
+/** Pack-keyed embedded starter records zips (`{ [pack_id]: base64Zip }`) so fresh loads
+ * mount real browsable records with zero manual file-picker gate. */
+const virtualStarterRecordsPlugin = {
+  name: "virtual-starter-records",
+  setup(buildApi) {
+    buildApi.onResolve({ filter: /^virtual:starter-records$/ }, (args) => ({
+      path: args.path,
+      namespace: "starter-records",
+    }));
+    buildApi.onLoad({ filter: /.*/, namespace: "starter-records" }, () => {
+      const byPack = {};
+      for (const entry of PACK_REGISTRY) {
+        if (!entry.records_pack_file) continue;
+        const zipPath = join(HERE, "packs", entry.pack_id, entry.records_pack_file);
+        if (existsSync(zipPath)) {
+          byPack[entry.pack_id] = readFileSync(zipPath).toString("base64");
+        }
+      }
+      const b64 = Buffer.from(JSON.stringify(byPack), "utf8").toString("base64");
+      return {
+        contents: `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`,
+        loader: "js",
+      };
+    });
+  },
+};
+
+/** Pack-keyed starter MMP / drill board tasks (`{ [pack_id]: task[] }`). */
+const virtualPackMmpTasksPlugin = {
+  name: "virtual-pack-mmp-tasks",
+  setup(buildApi) {
+    buildApi.onResolve({ filter: /^virtual:pack-mmp-tasks$/ }, (args) => ({
+      path: args.path,
+      namespace: "pack-mmp-tasks",
+    }));
+    buildApi.onLoad({ filter: /.*/, namespace: "pack-mmp-tasks" }, () => {
+      const byPack = {};
+      for (const entry of PACK_REGISTRY) {
+        const p = join(HERE, "packs", entry.pack_id, "mmp_tasks.json");
+        if (existsSync(p)) {
+          try {
+            const parsed = JSON.parse(readFileSync(p, "utf8"));
+            if (Array.isArray(parsed)) byPack[entry.pack_id] = parsed;
+            else if (parsed && Array.isArray(parsed.tasks)) byPack[entry.pack_id] = parsed.tasks;
+          } catch {
+            byPack[entry.pack_id] = [];
+          }
+        }
+      }
+      const b64 = Buffer.from(JSON.stringify(byPack), "utf8").toString("base64");
+      return {
+        contents: `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`,
+        loader: "js",
+      };
     });
   },
 };
@@ -173,7 +239,13 @@ const result = await build({
   banner: {
     js: `var __PACK_REGISTRY__=(()=>{const _b=atob(${JSON.stringify(Buffer.from(JSON.stringify(PACK_REGISTRY), "utf8").toString("base64"))});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);return JSON.parse(new TextDecoder().decode(_u));})();`,
   },
-  plugins: [inlineCssImportsPlugin, virtualEmbeddedMeshesPlugin, virtualPackDataPlugin],
+  plugins: [
+    inlineCssImportsPlugin,
+    virtualEmbeddedMeshesPlugin,
+    virtualPackDataPlugin,
+    virtualStarterRecordsPlugin,
+    virtualPackMmpTasksPlugin,
+  ],
   loader: { ".css": "text" },
   write: false,
   logLevel: "info",

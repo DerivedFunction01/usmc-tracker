@@ -185,12 +185,14 @@
   "overlay_default": "locatedness",
   "geometry_ref": {
     "obj_path": "obj/str-cart-rolling.obj",
-    "obj_sha256": "221ceff050495b27584a55eaba9845d1858ce44e52bbe4f0c6bc5e68b0969324",
+    "obj_sha256": "b0ef01b094df91a2e5b3577fb180373207c13e3474b34a85e467705e67140c68",
     "reusable_single_mesh": true,
     "mesh_verification": {
-      "vertices": 168,
-      "faces": 288,
-      "edges": 432,
+      "vertices": 506,
+      "faces": 876,
+      "groups": 4,
+      "bytes": 62746,
+      "edges": 1314,
       "degenerate_faces": 0,
       "non_manifold_edges": 0,
       "inconsistent_winding_edges": 0,

@@ -78,12 +78,14 @@
   "overlay_default": "last_verified",
   "geometry_ref": {
     "obj_path": "obj/str-cyl-cage.obj",
-    "obj_sha256": "91097958c8f118f1bd263ce6e3b16203d444ae7eca2191bcd0d5a7320e354a50",
+    "obj_sha256": "b934fe798f06bca5880cb5baf4652731ed7fa097332db8098533b450e99a3d7a",
     "reusable_single_mesh": true,
     "mesh_verification": {
-      "vertices": 144,
-      "faces": 216,
-      "edges": 324,
+      "vertices": 644,
+      "faces": 1116,
+      "groups": 5,
+      "bytes": 80631,
+      "edges": 1674,
       "degenerate_faces": 0,
       "non_manifold_edges": 0,
       "inconsistent_winding_edges": 0,

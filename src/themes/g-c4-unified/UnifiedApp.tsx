@@ -1,4 +1,4 @@
-/** G-C4 v3.21.0 (mt-fix-rc3) Unified Multi-Mode Ops Workspace Shell.
+/** G-C4 v3.22.0 (wave-e-rc4) Unified Multi-Mode Ops Workspace Shell.
  * Strictly zero SQL - all data flows through src/core/ports/. */
 import { Component, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from "react";
 import { Kbd } from "./HelpPopover";
@@ -51,6 +51,8 @@ import { MmpKanbanBoard } from "./mmp/MmpKanbanBoard";
 import { MmpCalendarView } from "./mmp/MmpCalendarView";
 import { buildNodeExceptionMap, type MmpStatus, type MmpTask } from "../../core/domain/mmpSchema";
 import { WorkPackagesPanel } from "./wp/WorkPackagesPanel";
+import starterMmpByPack from "virtual:pack-mmp-tasks";
+import { normalizePackKey, packStorageKey, selectPackScopedData } from "../../core/packIsolation";
 import type { ThemePolarity } from "./types";
 
 interface NavEntry {
@@ -203,6 +205,38 @@ function flattenLocations(nodes: LocationTreeNode[]): Array<{ id: string; name: 
   return out;
 }
 
+function readPersistedMmpTasks(packKey: string | null | undefined): MmpTask[] {
+  const norm = normalizePackKey(packKey);
+  if (!norm || norm === "none" || norm === "unloaded") return [];
+  if (typeof window !== "undefined") {
+    try {
+      const raw = window.localStorage.getItem(packStorageKey(norm, "mmp-tasks-v1"));
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed as MmpTask[];
+      }
+    } catch {
+      // ignore storage errors on restricted file:// origins
+    }
+  }
+  const seeded = selectPackScopedData(
+    (starterMmpByPack ?? {}) as Record<string, unknown[]>,
+    norm
+  );
+  return Array.isArray(seeded) ? (seeded as MmpTask[]) : [];
+}
+
+function writePersistedMmpTasks(packKey: string | null | undefined, tasks: MmpTask[]): void {
+  const norm = normalizePackKey(packKey);
+  if (!norm || norm === "none" || norm === "unloaded") return;
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(packStorageKey(norm, "mmp-tasks-v1"), JSON.stringify(tasks));
+  } catch {
+    // ignore storage errors on restricted file:// origins
+  }
+}
+
 export function UnifiedApp() {
   const { view, param, navigate } = useHashRoute();
   const packs = usePacks();
@@ -301,12 +335,29 @@ export function UnifiedApp() {
     document.documentElement.setAttribute("data-motion", motionEnabled ? "on" : "off");
   }, [motionEnabled]);
 
-  // Clear drill filter & operational queues on pack switch to guarantee zero cross-pack leakage
+  const activePackStorageId = packs.activePackKey ?? (normalizePackKey(packs.population) || null);
+  const mmpLoadedForRef = useRef<string | null>(null);
+
+  // Restore pack_id-scoped drill board / MMP tasks and clear transient drill filters on pack switch
   useEffect(() => {
     setDrillOptions(null);
     setDrillItemId(null);
-    setMmpTasks([]);
-  }, [analytics.packId]);
+    if (!activePackStorageId) {
+      mmpLoadedForRef.current = null;
+      setMmpTasks([]);
+      return;
+    }
+    const restored = readPersistedMmpTasks(activePackStorageId);
+    mmpLoadedForRef.current = activePackStorageId;
+    setMmpTasks(restored);
+  }, [activePackStorageId]);
+
+  // Persist drill board / MMP tasks cleanly per pack_id across reloads/closes
+  useEffect(() => {
+    if (!activePackStorageId) return;
+    if (mmpLoadedForRef.current !== activePackStorageId) return;
+    writePersistedMmpTasks(activePackStorageId, mmpTasks);
+  }, [activePackStorageId, mmpTasks]);
 
   // Dismiss Packs drawer on Escape or outside click and return focus to trigger
   useEffect(() => {
@@ -415,7 +466,7 @@ export function UnifiedApp() {
               data-testid="header-app-version"
               title="G-C4 Workspace"
             >
-              v3.21.0 (mt-fix-rc3)
+              v3.22.0 (wave-e-rc4)
             </span>
             {chordPending && (
               <span
@@ -431,9 +482,11 @@ export function UnifiedApp() {
         controls={
           <>
             <span className="cad-strip-item cad-pop-flat" data-testid="pack-status-pill">
-              {packs.ready
-                ? `${packs.population} (${packs.itemCount.toLocaleString()} items)`
-                : "Embedded assets active. No inventory pack."}
+              {packs.missingPackId
+                ? `Missing pack: ${packs.missingPackId}`
+                : packs.ready
+                  ? `${packs.population} (${packs.itemCount.toLocaleString()} items)`
+                  : "No pack mounted"}
             </span>
             <SegmentedControl<ThemePolarity>
               ariaLabel="Theme polarity"
@@ -514,9 +567,27 @@ export function UnifiedApp() {
         <>
         <div className="bi-drawer-scrim wa-no-print" aria-hidden="true" onMouseDown={() => setPacksOpen(false)} onClick={() => setPacksOpen(false)} />
         <div ref={packsDrawerRef} className="bi-drawer wa-no-print" role="dialog" aria-label="Packs and workspace settings">
+          {packs.availablePacks.length > 1 && (
+            <section className="panel" data-testid="pack-switcher" aria-label="Switch active pack">
+              <div className="row">
+                {packs.availablePacks.map((p) => (
+                  <Button
+                    key={p.pack_id}
+                    size="compact"
+                    variant={packs.activePackKey === p.pack_id ? "primary" : "default"}
+                    data-testid={`pack-switcher-btn-${p.pack_id}`}
+                    aria-pressed={packs.activePackKey === p.pack_id}
+                    onClick={() => void packs.switchPack(p.pack_id)}
+                  >
+                    {p.pack_id}
+                  </Button>
+                ))}
+              </div>
+            </section>
+          )}
           <PacksPanel operator={operator} onOperator={setOperator} />
           <div className="gc4-drawer-settings" data-testid="drawer-settings">
-            <span data-testid="app-version">G-C4 v3.21.0 (mt-fix-rc3)</span>
+            <span data-testid="app-version">G-C4 v3.22.0 (wave-e-rc4)</span>
             <SegmentedControl<ThemePolarity>
               ariaLabel="Color polarity"
               className="bi-polarity-group gc4-drawer-polarity"
@@ -544,6 +615,28 @@ export function UnifiedApp() {
       )}
 
       <main className="bi-main">
+        {packs.missingPackId ? (
+          <section className="gc2-card gc4-error-boundary" role="alert" data-testid="missing-pack-state">
+            <h2 className="wa-title">Requested pack not available</h2>
+            <p className="wa-sub">
+              Pack <code>{packs.missingPackId}</code> is not registered or mounted. Cross-pack fallback is disabled by policy.
+            </p>
+            {packs.availablePacks.length > 0 && (
+              <div className="row" data-testid="missing-pack-switcher">
+                {packs.availablePacks.map((p) => (
+                  <Button
+                    key={p.pack_id}
+                    variant="primary"
+                    data-testid={`switch-pack-${p.pack_id}`}
+                    onClick={() => void packs.switchPack(p.pack_id)}
+                  >
+                    Open {p.display_name}
+                  </Button>
+                ))}
+              </div>
+            )}
+          </section>
+        ) : (
         <RouteErrorBoundary routeKey={`${view}:${analytics.packId ?? ""}`} onRecover={() => navigate("home")}>
         <div key={view} className="gc4-panel-enter">
         {view === "home" && (
@@ -662,6 +755,7 @@ export function UnifiedApp() {
         )}
         </div>
         </RouteErrorBoundary>
+        )}
       </main>
 
       <CommandPalette

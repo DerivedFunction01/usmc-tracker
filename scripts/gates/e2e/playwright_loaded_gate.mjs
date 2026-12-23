@@ -176,14 +176,20 @@ async function runSuite(htmlPath, primaryZip, mtZip, outDir) {
     });
     page.on("pageerror", (err) => pageErrors.push(String(err)));
 
-    // L-00: Unloaded Shell
+    // L-00: Auto-mounted starter pack or neutral empty shell contract
     await page.goto(htmlUrl, { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(600);
     const pillText = await page.locator('[data-testid="pack-status-pill"]').innerText();
     const ov0 = await getOverflowX(page);
+    const l00Ok =
+      (/\(\d+\s+items\)/i.test(pillText) ||
+        pillText.includes("No pack mounted") ||
+        pillText.includes("Embedded assets active. No inventory pack.")) &&
+      !pillText.toLowerCase().includes("missing pack") &&
+      ov0 === 0;
     record(
       "L-00:unloaded-shell",
-      pillText.includes("Embedded assets active. No inventory pack.") && ov0 === 0 ? "PASS" : "FAIL",
+      l00Ok ? "PASS" : "FAIL",
       `pill='${pillText.trim()}', overflowX=${ov0}`,
     );
 

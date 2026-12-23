@@ -10,6 +10,7 @@ import {
   type RegisterOptions,
 } from "../../core/ports";
 import { humanLabel } from "../../core/domain/humanLabels";
+import { packStorageKey } from "../../core/packIsolation";
 import {
   DistributionBars,
   ParetoChart,
@@ -38,9 +39,10 @@ interface Props {
   onSetPolarity: (polarity: ThemePolarity) => void;
 }
 
-function loadCustomBookmarks(): BiBookmark[] {
+function loadCustomBookmarks(packId: string | null | undefined): BiBookmark[] {
+  if (!packId) return [];
   try {
-    const raw = localStorage.getItem(BOOKMARKS_KEY);
+    const raw = localStorage.getItem(packStorageKey(packId, BOOKMARKS_KEY));
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
@@ -49,9 +51,10 @@ function loadCustomBookmarks(): BiBookmark[] {
   }
 }
 
-function saveCustomBookmarks(list: BiBookmark[]): void {
+function saveCustomBookmarks(packId: string | null | undefined, list: BiBookmark[]): void {
+  if (!packId) return;
   try {
-    localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(list));
+    localStorage.setItem(packStorageKey(packId, BOOKMARKS_KEY), JSON.stringify(list));
   } catch {
     /* file:// storage is best-effort */
   }
@@ -66,11 +69,12 @@ export function BiDashboard({
   const analytics = useAnalytics();
   const [slicers, setSlicers] = useState<BiSlicers>(EMPTY_SLICERS);
   const [activeBookmarkId, setActiveBookmarkId] = useState<string>("preset-all");
-  const [customBookmarks, setCustomBookmarks] = useState<BiBookmark[]>(() => loadCustomBookmarks());
+  const [customBookmarks, setCustomBookmarks] = useState<BiBookmark[]>(() => loadCustomBookmarks(analytics.population));
 
   useEffect(() => {
     setSlicers(EMPTY_SLICERS);
     setActiveBookmarkId("preset-all");
+    setCustomBookmarks(loadCustomBookmarks(analytics.population));
   }, [analytics.population]);
 
   const allBookmarks = useMemo(() => {
@@ -100,7 +104,7 @@ export function BiDashboard({
     };
     const next = [bm, ...customBookmarks].slice(0, 6);
     setCustomBookmarks(next);
-    saveCustomBookmarks(next);
+    saveCustomBookmarks(analytics.population, next);
     setActiveBookmarkId(bm.id);
   };
 

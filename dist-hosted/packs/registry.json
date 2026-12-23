@@ -13,12 +13,25 @@
         "manuals": 0,
         "figures": 89,
         "callouts": 0
-      }
+      },
+      "extends": [],
+      "mounts": [],
+      "shared_layers": [],
+      "has_records_pack": true,
+      "has_asset_pack": true,
+      "records_pack_file": "records-pack-eaf.zip",
+      "asset_pack_file": "asset-pack-eaf.zip",
+      "has_spatial_models": true,
+      "has_grouped_families": true,
+      "has_media_mappings": true,
+      "has_spatial_overlay": true,
+      "has_mmp_tasks": false,
+      "starter_records_embedded": true
     },
     {
       "pack_id": "generic-structures",
       "mos_id": "SHARED-STRUCTURES",
-      "display_name": "Generic Facility Structures Batch 1",
+      "display_name": "Generic Facility Structures Wave C",
       "pack_namespace": "packs/generic-structures/",
       "sync_mode": "offline-only",
       "counts": {
@@ -26,7 +39,20 @@
         "obj": 19,
         "svg": 38,
         "json": 20
-      }
+      },
+      "extends": [],
+      "mounts": [],
+      "shared_layers": [],
+      "has_records_pack": false,
+      "has_asset_pack": false,
+      "records_pack_file": null,
+      "asset_pack_file": null,
+      "has_spatial_models": false,
+      "has_grouped_families": false,
+      "has_media_mappings": false,
+      "has_spatial_overlay": false,
+      "has_mmp_tasks": false,
+      "starter_records_embedded": false
     },
     {
       "pack_id": "motor-t",
@@ -41,7 +67,20 @@
         "manuals": 0,
         "figures": 83,
         "callouts": 0
-      }
+      },
+      "extends": [],
+      "mounts": [],
+      "shared_layers": [],
+      "has_records_pack": true,
+      "has_asset_pack": true,
+      "records_pack_file": "records-pack-motor-t.zip",
+      "asset_pack_file": "asset-pack-motor-t.zip",
+      "has_spatial_models": false,
+      "has_grouped_families": false,
+      "has_media_mappings": true,
+      "has_spatial_overlay": true,
+      "has_mmp_tasks": true,
+      "starter_records_embedded": true
     }
   ]
 }

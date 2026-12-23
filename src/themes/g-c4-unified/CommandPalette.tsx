@@ -1,8 +1,9 @@
 /* Global Scoped Spatial Omni-Finder (`/` and `⌘K`) for G-C4 v2.1 (Branch C spine). */
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { AnalyticsItemRow, ViewKey } from "../../core/ports";
-import groupedRaw from "virtual:pack-data/grouped-families-v2.1";
-import modelsRaw from "virtual:pack-data/spatial-models-v2.1";
+import groupedRawByPack from "virtual:pack-data/grouped-families-v2.1";
+import modelsRawByPack from "virtual:pack-data/spatial-models-v2.1";
+import { selectPackScopedData } from "../../core/packIsolation";
 import { Button, Input } from "../../ui";
 
 export type WorkspaceMode = "field" | "desk" | "ops";
@@ -221,9 +222,10 @@ export function CommandPalette({
       },
     }));
 
-    const q5Families = isPrimaryPack
-      ? ((groupedRaw as { families: Array<{ family_id: string; short_name: string; code: string; instance_count: number }> }).families || [])
-      : [];
+    const scopedGrouped = isPrimaryPack
+      ? selectPackScopedData(groupedRawByPack as unknown as Record<string, { families?: Array<{ family_id: string; short_name: string; code: string; instance_count: number }> }>, packId)
+      : null;
+    const q5Families = Array.isArray(scopedGrouped?.families) ? scopedGrouped.families : [];
     const familyActions: PaletteAction[] = q5Families.map((f) => ({
       id: `fam-${f.family_id}`,
       scope: "#",
@@ -234,9 +236,10 @@ export function CommandPalette({
       run: () => jumpToSpatial({ kind: "family", targetId: f.family_id }),
     }));
 
-    const drillItems = isPrimaryPack
-      ? ((modelsRaw as { queue2_bay_yard?: { open_drill_visit_items?: string[] } }).queue2_bay_yard?.open_drill_visit_items || [])
-      : [];
+    const scopedModels = isPrimaryPack
+      ? selectPackScopedData(modelsRawByPack as unknown as Record<string, { queue2_bay_yard?: { open_drill_visit_items?: string[] } }>, packId)
+      : null;
+    const drillItems = scopedModels?.queue2_bay_yard?.open_drill_visit_items || [];
     const drillActions: PaletteAction[] = drillItems.map((txt, idx) => ({
       id: `drill-${idx}`,
       scope: "@",

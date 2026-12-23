@@ -3,7 +3,12 @@
 
 /** Round 2 I/O Round-Trip Types, Catalog Builder & Export Profiles (G-C4 v2.1).
  * Pure offline file:// TypeScript - zero SQL, zero CDN, zero SheetJS 0.18.5. */
-import groupedRaw from "virtual:pack-data/grouped-families-v2.1";
+import groupedRawByPack from "virtual:pack-data/grouped-families-v2.1";
+function selectPackScoped<T>(byPack: Record<string, T> | null | undefined, id: string | null | undefined): T | null {
+  if (!byPack || !id) return null;
+  const k = id.trim().toLowerCase().replace(/_/g, "-");
+  return Object.prototype.hasOwnProperty.call(byPack, k) ? byPack[k] : null;
+}
 
 export type IoCellState = "skip" | "zero" | "qty";
 export type IoCommitSource = "paper_ai" | "notes" | "excel_paste" | "grid" | "undo";
@@ -200,14 +205,15 @@ const PINNED_SEED: Omit<IoCatalogItem, "anchorId">[] = [
   },
 ];
 
-export function buildInitialCatalog(): IoCatalogItem[] {
+export function buildInitialCatalog(activePackId?: string | null): IoCatalogItem[] {
   const seen = new Set<string>();
   const out: IoCatalogItem[] = [];
   for (const row of PINNED_SEED) {
     seen.add(row.id);
     out.push({ ...row, anchorId: `A${String(out.length + 1).padStart(2, "0")}` });
   }
-  const fams = ((groupedRaw as unknown as { families?: RawFamily[] }).families || []);
+  const scopedGrouped = activePackId ? selectPackScoped(groupedRawByPack as unknown as Record<string, { families?: RawFamily[] }>, activePackId) : null;
+  const fams = Array.isArray(scopedGrouped?.families) ? scopedGrouped.families : [];
   const perFamCap = 3;
   for (const fam of fams) {
     let added = 0;

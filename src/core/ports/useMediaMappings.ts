@@ -3,7 +3,8 @@
  * and additive manual-page / native PDF selectable text-layer pointers.
  * Strictly zero BLOBs - SHA-256 pointers only, normalized [0,1] regions and text spans. */
 import { useMemo } from "react";
-import mediaRaw from "virtual:pack-data/media-mappings";
+import mediaRawByPack from "virtual:pack-data/media-mappings";
+import { getAllowedPackIds, normalizePackKey } from "../packIsolation";
 import { store } from "../instance";
 import { useStoreVersion } from "./useStoreSubscription";
 
@@ -141,12 +142,54 @@ interface MediaPayload {
   coverage_gaps?: RawCoverageGap[];
 }
 
-const PAYLOAD = mediaRaw as unknown as MediaPayload;
+const PAYLOADS_BY_PACK = (mediaRawByPack ?? {}) as unknown as Record<string, MediaPayload>;
 
 function normalizePopulation(pop: string): string {
-  const p = pop.trim().toLowerCase();
-  if (!p) return "unloaded";
-  return p;
+  const p = normalizePackKey(pop);
+  return p || "unloaded";
+}
+
+function collectScopedMedia(populationKey: string): MediaPayload {
+  const allowed = getAllowedPackIds(populationKey);
+  const assets: MediaAssetRecord[] = [];
+  const media_mappings: MediaMappingRecord[] = [];
+  const coverage_gaps: RawCoverageGap[] = [];
+  let schema = "media-mappings-v1";
+  let d2_safe = true;
+  let blobs_embedded = false;
+  for (const id of allowed) {
+    const p = PAYLOADS_BY_PACK[id];
+    if (!p || !Array.isArray(p.assets)) continue;
+    schema = p.schema || schema;
+    d2_safe = p.d2_safe ?? d2_safe;
+    blobs_embedded = p.blobs_embedded ?? blobs_embedded;
+    for (const a of p.assets) {
+      if (normalizePackKey(a.population) === id || allowed.includes(normalizePackKey(a.population))) {
+        assets.push(a);
+      }
+    }
+    for (const m of (p.media_mappings ?? [])) {
+      if (normalizePackKey(m.population) === id || allowed.includes(normalizePackKey(m.population))) {
+        media_mappings.push(m);
+      }
+    }
+    for (const g of (p.coverage_gaps ?? [])) {
+      if (normalizePackKey(g.population) === id || allowed.includes(normalizePackKey(g.population))) {
+        coverage_gaps.push(g);
+      }
+    }
+  }
+  return {
+    schema,
+    d2_safe,
+    sqlite_mutated: false,
+    blobs_embedded,
+    coordinate_system: "normalized-0-1",
+    relations_allowed: ["depicts", "documents", "evidences"],
+    assets,
+    media_mappings,
+    coverage_gaps,
+  };
 }
 
 export interface MediaMappingsPort {
@@ -176,8 +219,9 @@ export function useMediaMappings(population: string): MediaMappingsPort {
   const db = store.db;
 
   return useMemo(() => {
-    const assets = PAYLOAD.assets.filter((a) => a.population === populationKey);
-    const mappings = PAYLOAD.media_mappings.filter((m) => m.population === populationKey);
+    const PAYLOAD = collectScopedMedia(populationKey);
+    const assets = PAYLOAD.assets;
+    const mappings = PAYLOAD.media_mappings;
     const assetMap = new Map<string, MediaAssetRecord>();
     for (const a of assets) assetMap.set(a.asset_id, a);
 
@@ -210,7 +254,6 @@ export function useMediaMappings(population: string): MediaMappingsPort {
       .sort((a, b) => a.entity_kind.localeCompare(b.entity_kind) || a.entity_id.localeCompare(b.entity_id));
 
     const coverageGaps: CoverageGapRow[] = (PAYLOAD.coverage_gaps ?? [])
-      .filter((g) => g.population === populationKey)
       .map((g) => ({
         entity_kind: g.entity_kind,
         entity_id: g.entity_id,

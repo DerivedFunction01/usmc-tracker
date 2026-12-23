@@ -2,7 +2,8 @@
  * Exposes read-only M-31 iter-25, Queue 2 iter-9, Queue 3A/3B/3C, and Queue 4 manifests
  * + m31.state.sync v1.0 envelope emitter. Zero SQLite mutation, zero runtime CDN. */
 import { useCallback, useMemo, useState } from "react";
-import modelsRaw from "virtual:pack-data/spatial-models-v2.1";
+import modelsRawByPack from "virtual:pack-data/spatial-models-v2.1";
+import { selectPackScopedData } from "../../packIsolation";
 
 export interface DriveAnchor {
   title: string;
@@ -228,9 +229,9 @@ export interface StateSyncEnvelope {
   };
 }
 
-const MODELS_PAYLOAD = modelsRaw as unknown as SpatialModelsPayload;
+const MODELS_BY_PACK = (modelsRawByPack ?? {}) as unknown as Record<string, SpatialModelsPayload>;
 
-export function useSpatialModels() {
+export function useSpatialModels(activePackId?: string | null) {
   const [lastSync, setLastSync] = useState<StateSyncEnvelope | null>(null);
 
   const emitSync = useCallback((selectedEntityId: string, activeModel: string) => {
@@ -259,12 +260,18 @@ export function useSpatialModels() {
     return envelope;
   }, []);
 
+  const data = useMemo(
+    () => selectPackScopedData(MODELS_BY_PACK, activePackId ?? null),
+    [activePackId],
+  );
+
   return useMemo(
     () => ({
-      data: MODELS_PAYLOAD,
+      data,
+      missing: data === null,
       lastSync,
       emitSync,
     }),
-    [lastSync, emitSync]
+    [data, lastSync, emitSync]
   );
 }

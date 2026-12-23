@@ -1,4 +1,4 @@
-/** Zero-CDN Interactive 3D/2D Mesh & Orthographic SVG Viewer (G-C4 v3.21.0-mt-fix-rc3).
+/** Zero-CDN Interactive 3D/2D Mesh & Orthographic SVG Viewer (G-C4 v3.22.0-wave-e-rc4).
  * Embedded pack meshes render on first load with wheel zoom, drag orbit,
  * Shift-drag / 2-finger pan, pinch zoom, simplified chrome, and landscape-first fullscreen mode. */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";

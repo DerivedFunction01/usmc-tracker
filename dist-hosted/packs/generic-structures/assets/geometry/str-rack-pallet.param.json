@@ -227,12 +227,14 @@
   "overlay_default": "fullness",
   "geometry_ref": {
     "obj_path": "obj/str-rack-pallet.obj",
-    "obj_sha256": "f0c94c66f4cb20bb37a278b979c9cf00d8233d21df6034ed14f15112b027daf2",
+    "obj_sha256": "6c75cc2a6114d672e3d4378ee03f76e89377bfa23fa71b03b7275277a66c1d6a",
     "reusable_single_mesh": true,
     "mesh_verification": {
-      "vertices": 168,
-      "faces": 252,
-      "edges": 378,
+      "vertices": 472,
+      "faces": 708,
+      "groups": 5,
+      "bytes": 52327,
+      "edges": 1062,
       "degenerate_faces": 0,
       "non_manifold_edges": 0,
       "inconsistent_winding_edges": 0,

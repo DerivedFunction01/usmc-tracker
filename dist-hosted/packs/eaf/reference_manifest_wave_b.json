@@ -1,0 +1,1116 @@
+{
+  "manifest_id": "reference_manifest_wave_b",
+  "wave": "Wave B (P1, Queue 3C and eaf/other)",
+  "plan_ref": "ASSET-QUALITY-EQUALIZATION-PLAN.md (1BcWK4zB_Ph6TxMskk6hbw9mJdYufagqz)",
+  "source_diagnosis_ref": "ASSET-DETAIL-DIAGNOSIS-M31-VS-ALL-2026-12-23.md (1NSFCTksOp28jOL_8VW_jPsPHsy-N_jss)",
+  "source_baseline_tarball": "UNIFIED-KIT-CP026-RC1-BUILT.tar.gz (1fJFUjzXodl4a6Pb7LpC6Jc-uAPWcYyC8, read-only)",
+  "generated_at_utc": "2026-12-23T05:38:15Z",
+  "offline_only": true,
+  "runtime_cdn_urls": [],
+  "seller_watermarks": false,
+  "privacy_excluded_photos_used": false,
+  "privacy_exclusion_list": [
+    "#18",
+    "#33",
+    "#36",
+    "PAR-12-v1.obj",
+    "PAR-12-v2.obj",
+    "PAR-12-v3.obj"
+  ],
+  "default_basis": "proxy",
+  "dimensional_claim": false,
+  "total_assets": 14,
+  "total_lod_files": 56,
+  "assets": [
+    {
+      "asset_id": "CNT-02-PALLET-BOX",
+      "stem": "cnt-02-pallet-box",
+      "family": "eaf/q3c",
+      "asset_class": "container",
+      "source_rel_path": "packs/eaf/assets/q3c/containers/cnt-02-pallet-box_iter-1.obj",
+      "basis": "proxy",
+      "photo_stand_in": true,
+      "dimensional_claim": false,
+      "reference_provenance": "USMC / DoD F-95 / 463L palletized cargo box typology (public domain reference geometry)",
+      "license_note": "Original procedural proxy geometry derived from public-domain/standard mechanical typologies",
+      "before_stub_metrics": {
+        "v": 112,
+        "f": 84,
+        "g": 5,
+        "bytes": 4197
+      },
+      "after_lod0_metrics": {
+        "v": 1080,
+        "f": 948,
+        "g": 6,
+        "bytes": 88156,
+        "groups": [
+          "pallet_deck",
+          "low_box",
+          "frame_posts",
+          "latches_handles",
+          "full_box",
+          "tie_down_bars"
+        ],
+        "bbox_min": [
+          -1.408,
+          0.0,
+          -0.522
+        ],
+        "bbox_max": [
+          1.408,
+          1.16,
+          0.535
+        ],
+        "bbox_size": [
+          2.816,
+          1.16,
+          1.057
+        ]
+      },
+      "lod_files": {
+        "0": {
+          "file": "obj/q3c/cnt-02-pallet-box_lod0.obj",
+          "v": 1080,
+          "f": 948,
+          "g": 6,
+          "bytes": 88156
+        },
+        "1": {
+          "file": "obj/q3c/cnt-02-pallet-box_lod1.obj",
+          "v": 1048,
+          "f": 900,
+          "g": 6,
+          "bytes": 84424
+        },
+        "2": {
+          "file": "obj/q3c/cnt-02-pallet-box_lod2.obj",
+          "v": 952,
+          "f": 804,
+          "g": 6,
+          "bytes": 75864
+        },
+        "3": {
+          "file": "obj/q3c/cnt-02-pallet-box_lod3.obj",
+          "v": 632,
+          "f": 516,
+          "g": 6,
+          "bytes": 48492
+        }
+      },
+      "gate5_floor_pass": true
+    },
+    {
+      "asset_id": "SUP-05-PULL-TEST-KIT",
+      "stem": "sup-05-pull-test-kit",
+      "family": "eaf/q3c",
+      "asset_class": "equipment",
+      "source_rel_path": "packs/eaf/assets/q3c/support-b/sup-05-pull-test-kit_iter-1.obj",
+      "basis": "proxy",
+      "photo_stand_in": true,
+      "dimensional_claim": false,
+      "reference_provenance": "Hydraulic anchor pull-test bridge and digital crane scale typology (engineering proxy)",
+      "license_note": "Original procedural proxy geometry derived from public-domain/standard mechanical typologies",
+      "before_stub_metrics": {
+        "v": 122,
+        "f": 144,
+        "g": 5,
+        "bytes": 5100
+      },
+      "after_lod0_metrics": {
+        "v": 1214,
+        "f": 1450,
+        "g": 6,
+        "bytes": 120535,
+        "groups": [
+          "steel_bridge",
+          "hyd_ram",
+          "gauge_dial",
+          "crane_scale",
+          "scale_stand",
+          "carry_handle"
+        ],
+        "bbox_min": [
+          -0.28,
+          0.0,
+          -0.09
+        ],
+        "bbox_max": [
+          0.495,
+          0.51,
+          0.09
+        ],
+        "bbox_size": [
+          0.775,
+          0.51,
+          0.18
+        ]
+      },
+      "lod_files": {
+        "0": {
+          "file": "obj/q3c/sup-05-pull-test-kit_lod0.obj",
+          "v": 1214,
+          "f": 1450,
+          "g": 6,
+          "bytes": 120535
+        },
+        "1": {
+          "file": "obj/q3c/sup-05-pull-test-kit_lod1.obj",
+          "v": 1018,
+          "f": 1192,
+          "g": 6,
+          "bytes": 98424
+        },
+        "2": {
+          "file": "obj/q3c/sup-05-pull-test-kit_lod2.obj",
+          "v": 822,
+          "f": 934,
+          "g": 6,
+          "bytes": 77374
+        },
+        "3": {
+          "file": "obj/q3c/sup-05-pull-test-kit_lod3.obj",
+          "v": 516,
+          "f": 595,
+          "g": 6,
+          "bytes": 48522
+        }
+      },
+      "gate5_floor_pass": true
+    },
+    {
+      "asset_id": "SUP-04-ROTARY-HAMMER",
+      "stem": "sup-04-rotary-hammer",
+      "family": "eaf/q3c",
+      "asset_class": "equipment",
+      "source_rel_path": "packs/eaf/assets/q3c/support-b/sup-04-rotary-hammer_iter-1.obj",
+      "basis": "proxy",
+      "photo_stand_in": true,
+      "dimensional_claim": false,
+      "reference_provenance": "SDS-Max heavy rotary hammer drill class profile (engineering proxy)",
+      "license_note": "Original procedural proxy geometry derived from public-domain/standard mechanical typologies",
+      "before_stub_metrics": {
+        "v": 124,
+        "f": 156,
+        "g": 5,
+        "bytes": 5231
+      },
+      "after_lod0_metrics": {
+        "v": 1144,
+        "f": 1252,
+        "g": 6,
+        "bytes": 107721,
+        "groups": [
+          "body_teal",
+          "gear_metal",
+          "grip_black",
+          "aux_side_handle",
+          "bit_steel",
+          "trigger_controls"
+        ],
+        "bbox_min": [
+          -0.275,
+          0.0,
+          -0.06
+        ],
+        "bbox_max": [
+          0.54,
+          0.195,
+          0.185
+        ],
+        "bbox_size": [
+          0.815,
+          0.195,
+          0.245
+        ]
+      },
+      "lod_files": {
+        "0": {
+          "file": "obj/q3c/sup-04-rotary-hammer_lod0.obj",
+          "v": 1144,
+          "f": 1252,
+          "g": 6,
+          "bytes": 107721
+        },
+        "1": {
+          "file": "obj/q3c/sup-04-rotary-hammer_lod1.obj",
+          "v": 956,
+          "f": 1030,
+          "g": 6,
+          "bytes": 87942
+        },
+        "2": {
+          "file": "obj/q3c/sup-04-rotary-hammer_lod2.obj",
+          "v": 768,
+          "f": 808,
+          "g": 6,
+          "bytes": 69473
+        },
+        "3": {
+          "file": "obj/q3c/sup-04-rotary-hammer_lod3.obj",
+          "v": 536,
+          "f": 560,
+          "g": 6,
+          "bytes": 47992
+        }
+      },
+      "gate5_floor_pass": true
+    },
+    {
+      "asset_id": "CNT-03-TOOLBOX-CRATE",
+      "stem": "cnt-03-toolbox-crate",
+      "family": "eaf/q3c",
+      "asset_class": "container",
+      "source_rel_path": "packs/eaf/assets/q3c/containers/cnt-03-toolbox-crate_iter-1.obj",
+      "basis": "proxy",
+      "photo_stand_in": true,
+      "dimensional_claim": false,
+      "reference_provenance": "Rolling 5-drawer shop tool chest, portable toolbox, PPE crate, and blow-molded case class",
+      "license_note": "Original procedural proxy geometry derived from public-domain/standard mechanical typologies",
+      "before_stub_metrics": {
+        "v": 192,
+        "f": 198,
+        "g": 7,
+        "bytes": 7863
+      },
+      "after_lod0_metrics": {
+        "v": 1394,
+        "f": 1508,
+        "g": 8,
+        "bytes": 131377,
+        "groups": [
+          "red_chest",
+          "casters",
+          "push_handle",
+          "drawer_pulls",
+          "black_tb",
+          "grey_banding",
+          "ppe_crate",
+          "makita_case"
+        ],
+        "bbox_min": [
+          -1.513,
+          0.0,
+          -0.265
+        ],
+        "bbox_max": [
+          1.42,
+          0.99,
+          0.292
+        ],
+        "bbox_size": [
+          2.933,
+          0.99,
+          0.557
+        ]
+      },
+      "lod_files": {
+        "0": {
+          "file": "obj/q3c/cnt-03-toolbox-crate_lod0.obj",
+          "v": 1394,
+          "f": 1508,
+          "g": 8,
+          "bytes": 131377
+        },
+        "1": {
+          "file": "obj/q3c/cnt-03-toolbox-crate_lod1.obj",
+          "v": 1226,
+          "f": 1288,
+          "g": 8,
+          "bytes": 112498
+        },
+        "2": {
+          "file": "obj/q3c/cnt-03-toolbox-crate_lod2.obj",
+          "v": 1058,
+          "f": 1068,
+          "g": 8,
+          "bytes": 93533
+        },
+        "3": {
+          "file": "obj/q3c/cnt-03-toolbox-crate_lod3.obj",
+          "v": 762,
+          "f": 744,
+          "g": 8,
+          "bytes": 65183
+        }
+      },
+      "gate5_floor_pass": true
+    },
+    {
+      "asset_id": "SUP-03-BOTTLE-JACK",
+      "stem": "sup-03-bottle-jack",
+      "family": "eaf/q3c",
+      "asset_class": "equipment",
+      "source_rel_path": "packs/eaf/assets/q3c/support-a/sup-03-bottle-jack_iter-1.obj",
+      "basis": "proxy",
+      "photo_stand_in": true,
+      "dimensional_claim": false,
+      "reference_provenance": "8-ton hydraulic bottle jack class profile (pump boss, release valve, ram, saddle, handle)",
+      "license_note": "Original procedural proxy geometry derived from public-domain/standard mechanical typologies",
+      "before_stub_metrics": {
+        "v": 168,
+        "f": 228,
+        "g": 5,
+        "bytes": 7344
+      },
+      "after_lod0_metrics": {
+        "v": 696,
+        "f": 918,
+        "g": 6,
+        "bytes": 71478,
+        "groups": [
+          "iron_base",
+          "pump_valve",
+          "cylinder",
+          "ram_steel",
+          "lifting_saddle",
+          "handle"
+        ],
+        "bbox_min": [
+          -0.092,
+          0.0,
+          -0.0665
+        ],
+        "bbox_max": [
+          0.42,
+          0.366,
+          0.0665
+        ],
+        "bbox_size": [
+          0.512,
+          0.366,
+          0.133
+        ]
+      },
+      "lod_files": {
+        "0": {
+          "file": "obj/q3c/sup-03-bottle-jack_lod0.obj",
+          "v": 696,
+          "f": 918,
+          "g": 6,
+          "bytes": 71478
+        },
+        "1": {
+          "file": "obj/q3c/sup-03-bottle-jack_lod1.obj",
+          "v": 574,
+          "f": 743,
+          "g": 6,
+          "bytes": 58155
+        },
+        "2": {
+          "file": "obj/q3c/sup-03-bottle-jack_lod2.obj",
+          "v": 454,
+          "f": 571,
+          "g": 6,
+          "bytes": 45069
+        },
+        "3": {
+          "file": "obj/q3c/sup-03-bottle-jack_lod3.obj",
+          "v": 314,
+          "f": 399,
+          "g": 6,
+          "bytes": 31092
+        }
+      },
+      "gate5_floor_pass": true
+    },
+    {
+      "asset_id": "GREY-SHELF-GENERIC-BIN",
+      "stem": "grey-shelf-generic-bin",
+      "family": "eaf/other",
+      "asset_class": "structure",
+      "source_rel_path": "packs/eaf/assets/clusters/grey-shelf-misc/grey-shelf-generic-bin_iter-1.obj",
+      "basis": "proxy",
+      "photo_stand_in": true,
+      "dimensional_claim": false,
+      "reference_provenance": "Open-front stacking industrial hopper parts bin class profile",
+      "license_note": "Original procedural proxy geometry derived from public-domain/standard mechanical typologies",
+      "before_stub_metrics": {
+        "v": 64,
+        "f": 48,
+        "g": 1,
+        "bytes": 3297
+      },
+      "after_lod0_metrics": {
+        "v": 272,
+        "f": 216,
+        "g": 4,
+        "bytes": 21001,
+        "groups": [
+          "bin_shell",
+          "stacking_rim",
+          "reinforcing_ribs",
+          "label_holder"
+        ],
+        "bbox_min": [
+          -0.232,
+          0.0,
+          -0.162
+        ],
+        "bbox_max": [
+          0.232,
+          0.232,
+          0.165
+        ],
+        "bbox_size": [
+          0.464,
+          0.232,
+          0.327
+        ]
+      },
+      "lod_files": {
+        "0": {
+          "file": "obj/other/grey-shelf-generic-bin_lod0.obj",
+          "v": 272,
+          "f": 216,
+          "g": 4,
+          "bytes": 21001
+        },
+        "1": {
+          "file": "obj/other/grey-shelf-generic-bin_lod1.obj",
+          "v": 272,
+          "f": 216,
+          "g": 4,
+          "bytes": 21001
+        },
+        "2": {
+          "file": "obj/other/grey-shelf-generic-bin_lod2.obj",
+          "v": 272,
+          "f": 216,
+          "g": 4,
+          "bytes": 21001
+        },
+        "3": {
+          "file": "obj/other/grey-shelf-generic-bin_lod3.obj",
+          "v": 128,
+          "f": 96,
+          "g": 4,
+          "bytes": 9206
+        }
+      },
+      "gate5_floor_pass": true
+    },
+    {
+      "asset_id": "BAY06-WORKTABLE-CART",
+      "stem": "bay-06-worktable-cart",
+      "family": "eaf/other",
+      "asset_class": "structure",
+      "source_rel_path": "packs/eaf/assets/clusters/bay-06/bay-06-worktable-cart_iter-1.obj",
+      "basis": "proxy",
+      "photo_stand_in": true,
+      "dimensional_claim": false,
+      "reference_provenance": "Heavy-duty steel mobile worktable cart with casters, lower shelf, and drawers",
+      "license_note": "Original procedural proxy geometry derived from public-domain/standard mechanical typologies",
+      "before_stub_metrics": {
+        "v": 80,
+        "f": 60,
+        "g": 1,
+        "bytes": 3966
+      },
+      "after_lod0_metrics": {
+        "v": 1010,
+        "f": 1102,
+        "g": 6,
+        "bytes": 93559,
+        "groups": [
+          "frame_legs",
+          "lower_shelf",
+          "worktop",
+          "drawers",
+          "push_handle",
+          "casters"
+        ],
+        "bbox_min": [
+          -0.78,
+          0.0,
+          -0.4
+        ],
+        "bbox_max": [
+          0.885,
+          0.96,
+          0.4
+        ],
+        "bbox_size": [
+          1.665,
+          0.96,
+          0.8
+        ]
+      },
+      "lod_files": {
+        "0": {
+          "file": "obj/other/bay-06-worktable-cart_lod0.obj",
+          "v": 1010,
+          "f": 1102,
+          "g": 6,
+          "bytes": 93559
+        },
+        "1": {
+          "file": "obj/other/bay-06-worktable-cart_lod1.obj",
+          "v": 874,
+          "f": 930,
+          "g": 6,
+          "bytes": 79347
+        },
+        "2": {
+          "file": "obj/other/bay-06-worktable-cart_lod2.obj",
+          "v": 738,
+          "f": 758,
+          "g": 6,
+          "bytes": 65524
+        },
+        "3": {
+          "file": "obj/other/bay-06-worktable-cart_lod3.obj",
+          "v": 522,
+          "f": 522,
+          "g": 6,
+          "bytes": 45262
+        }
+      },
+      "gate5_floor_pass": true
+    },
+    {
+      "asset_id": "BAY06-ZONE-STATION",
+      "stem": "bay-06-zone-station",
+      "family": "eaf/other",
+      "asset_class": "structure",
+      "source_rel_path": "packs/eaf/assets/clusters/bay-06/bay-06-zone-station_iter-1.obj",
+      "basis": "proxy",
+      "photo_stand_in": true,
+      "dimensional_claim": false,
+      "reference_provenance": "EAF enclosed maintenance bay workstation frame, canopy, and rear bench typology",
+      "license_note": "Original procedural proxy geometry derived from public-domain/standard mechanical typologies",
+      "before_stub_metrics": {
+        "v": 80,
+        "f": 60,
+        "g": 1,
+        "bytes": 3996
+      },
+      "after_lod0_metrics": {
+        "v": 528,
+        "f": 418,
+        "g": 6,
+        "bytes": 41134,
+        "groups": [
+          "frame_columns",
+          "canopy_roof",
+          "rear_wall",
+          "workbench",
+          "light_fixtures",
+          "floor_perimeter"
+        ],
+        "bbox_min": [
+          -2.12,
+          0.0,
+          -1.62
+        ],
+        "bbox_max": [
+          2.12,
+          3.08,
+          1.62
+        ],
+        "bbox_size": [
+          4.24,
+          3.08,
+          3.24
+        ]
+      },
+      "lod_files": {
+        "0": {
+          "file": "obj/other/bay-06-zone-station_lod0.obj",
+          "v": 528,
+          "f": 418,
+          "g": 6,
+          "bytes": 41134
+        },
+        "1": {
+          "file": "obj/other/bay-06-zone-station_lod1.obj",
+          "v": 528,
+          "f": 418,
+          "g": 6,
+          "bytes": 41134
+        },
+        "2": {
+          "file": "obj/other/bay-06-zone-station_lod2.obj",
+          "v": 528,
+          "f": 418,
+          "g": 6,
+          "bytes": 41134
+        },
+        "3": {
+          "file": "obj/other/bay-06-zone-station_lod3.obj",
+          "v": 264,
+          "f": 198,
+          "g": 6,
+          "bytes": 19328
+        }
+      },
+      "gate5_floor_pass": true
+    },
+    {
+      "asset_id": "GM2-STATION-CABINET",
+      "stem": "gm-2-station-cabinet",
+      "family": "eaf/other",
+      "asset_class": "structure",
+      "source_rel_path": "packs/eaf/assets/clusters/gm-1-gm-2/gm-2-station-cabinet_iter-1.obj",
+      "basis": "proxy",
+      "photo_stand_in": true,
+      "dimensional_claim": false,
+      "reference_provenance": "Industrial tall double-door louvered steel storage cabinet typology",
+      "license_note": "Original procedural proxy geometry derived from public-domain/standard mechanical typologies",
+      "before_stub_metrics": {
+        "v": 80,
+        "f": 60,
+        "g": 1,
+        "bytes": 3959
+      },
+      "after_lod0_metrics": {
+        "v": 608,
+        "f": 694,
+        "g": 5,
+        "bytes": 56890,
+        "groups": [
+          "cabinet_base",
+          "cabinet_body",
+          "doors",
+          "hinges_handles",
+          "vents"
+        ],
+        "bbox_min": [
+          -0.635,
+          0.0,
+          -0.33
+        ],
+        "bbox_max": [
+          0.635,
+          1.95,
+          0.376
+        ],
+        "bbox_size": [
+          1.27,
+          1.95,
+          0.706
+        ]
+      },
+      "lod_files": {
+        "0": {
+          "file": "obj/other/gm-2-station-cabinet_lod0.obj",
+          "v": 608,
+          "f": 694,
+          "g": 5,
+          "bytes": 56890
+        },
+        "1": {
+          "file": "obj/other/gm-2-station-cabinet_lod1.obj",
+          "v": 544,
+          "f": 598,
+          "g": 5,
+          "bytes": 49746
+        },
+        "2": {
+          "file": "obj/other/gm-2-station-cabinet_lod2.obj",
+          "v": 480,
+          "f": 502,
+          "g": 5,
+          "bytes": 42602
+        },
+        "3": {
+          "file": "obj/other/gm-2-station-cabinet_lod3.obj",
+          "v": 296,
+          "f": 306,
+          "g": 5,
+          "bytes": 25607
+        }
+      },
+      "gate5_floor_pass": true
+    },
+    {
+      "asset_id": "GREY-SHELF-RACK-UNIT",
+      "stem": "grey-shelf-rack-unit",
+      "family": "eaf/other",
+      "asset_class": "structure",
+      "source_rel_path": "packs/eaf/assets/clusters/grey-shelf-misc/grey-shelf-rack-unit_iter-1.obj",
+      "basis": "proxy",
+      "photo_stand_in": true,
+      "dimensional_claim": false,
+      "reference_provenance": "5-tier industrial bolted steel shelving rack unit with totes",
+      "license_note": "Original procedural proxy geometry derived from public-domain/standard mechanical typologies",
+      "before_stub_metrics": {
+        "v": 80,
+        "f": 60,
+        "g": 1,
+        "bytes": 3998
+      },
+      "after_lod0_metrics": {
+        "v": 584,
+        "f": 458,
+        "g": 4,
+        "bytes": 44924,
+        "groups": [
+          "uprights",
+          "shelves",
+          "cross_braces",
+          "shelf_totes"
+        ],
+        "bbox_min": [
+          -0.622,
+          0.0,
+          -0.312
+        ],
+        "bbox_max": [
+          0.622,
+          1.96,
+          0.312
+        ],
+        "bbox_size": [
+          1.244,
+          1.96,
+          0.624
+        ]
+      },
+      "lod_files": {
+        "0": {
+          "file": "obj/other/grey-shelf-rack-unit_lod0.obj",
+          "v": 584,
+          "f": 458,
+          "g": 4,
+          "bytes": 44924
+        },
+        "1": {
+          "file": "obj/other/grey-shelf-rack-unit_lod1.obj",
+          "v": 584,
+          "f": 458,
+          "g": 4,
+          "bytes": 44924
+        },
+        "2": {
+          "file": "obj/other/grey-shelf-rack-unit_lod2.obj",
+          "v": 584,
+          "f": 458,
+          "g": 4,
+          "bytes": 44924
+        },
+        "3": {
+          "file": "obj/other/grey-shelf-rack-unit_lod3.obj",
+          "v": 344,
+          "f": 258,
+          "g": 4,
+          "bytes": 25128
+        }
+      },
+      "gate5_floor_pass": true
+    },
+    {
+      "asset_id": "ETCHED-TOOL-TRAY-MODULE",
+      "stem": "etched-tool-tray-module",
+      "family": "eaf/other",
+      "asset_class": "tool_case",
+      "source_rel_path": "packs/eaf/assets/clusters/etched-tool/etched-tool-tray-module_iter-1.obj",
+      "basis": "proxy",
+      "photo_stand_in": true,
+      "dimensional_claim": false,
+      "reference_provenance": "Dual-layer foam-inlay etched tool control tray module class",
+      "license_note": "Original procedural proxy geometry derived from public-domain/standard mechanical typologies",
+      "before_stub_metrics": {
+        "v": 96,
+        "f": 72,
+        "g": 1,
+        "bytes": 4691
+      },
+      "after_lod0_metrics": {
+        "v": 1074,
+        "f": 1266,
+        "g": 7,
+        "bytes": 105417,
+        "groups": [
+          "tray_shell",
+          "foam_insert",
+          "socket_row",
+          "wrench_row",
+          "ratchet_driver",
+          "handles",
+          "label_plate"
+        ],
+        "bbox_min": [
+          -0.348,
+          0.0,
+          -0.22
+        ],
+        "bbox_max": [
+          0.348,
+          0.095,
+          0.228
+        ],
+        "bbox_size": [
+          0.696,
+          0.095,
+          0.448
+        ]
+      },
+      "lod_files": {
+        "0": {
+          "file": "obj/other/etched-tool-tray-module_lod0.obj",
+          "v": 1074,
+          "f": 1266,
+          "g": 7,
+          "bytes": 105417
+        },
+        "1": {
+          "file": "obj/other/etched-tool-tray-module_lod1.obj",
+          "v": 906,
+          "f": 1046,
+          "g": 7,
+          "bytes": 86866
+        },
+        "2": {
+          "file": "obj/other/etched-tool-tray-module_lod2.obj",
+          "v": 738,
+          "f": 826,
+          "g": 7,
+          "bytes": 69246
+        },
+        "3": {
+          "file": "obj/other/etched-tool-tray-module_lod3.obj",
+          "v": 450,
+          "f": 506,
+          "g": 7,
+          "bytes": 41925
+        }
+      },
+      "gate5_floor_pass": true
+    },
+    {
+      "asset_id": "ETCHED-SHADOWBOARD-RACK",
+      "stem": "etched-shadowboard-rack",
+      "family": "eaf/other",
+      "asset_class": "structure",
+      "source_rel_path": "packs/eaf/assets/clusters/etched-tool/etched-shadowboard-rack_iter-1.obj",
+      "basis": "proxy",
+      "photo_stand_in": true,
+      "dimensional_claim": false,
+      "reference_provenance": "Free-standing A-frame tool shadowboard rack with hanging rails",
+      "license_note": "Original procedural proxy geometry derived from public-domain/standard mechanical typologies",
+      "before_stub_metrics": {
+        "v": 104,
+        "f": 78,
+        "g": 1,
+        "bytes": 5028
+      },
+      "after_lod0_metrics": {
+        "v": 1064,
+        "f": 1156,
+        "g": 5,
+        "bytes": 99015,
+        "groups": [
+          "rack_frame",
+          "shadow_panels",
+          "tool_rails",
+          "hanging_tools",
+          "feet_caps"
+        ],
+        "bbox_min": [
+          -0.785,
+          0.0,
+          -0.32
+        ],
+        "bbox_max": [
+          0.785,
+          1.92,
+          0.32
+        ],
+        "bbox_size": [
+          1.57,
+          1.92,
+          0.64
+        ]
+      },
+      "lod_files": {
+        "0": {
+          "file": "obj/other/etched-shadowboard-rack_lod0.obj",
+          "v": 1064,
+          "f": 1156,
+          "g": 5,
+          "bytes": 99015
+        },
+        "1": {
+          "file": "obj/other/etched-shadowboard-rack_lod1.obj",
+          "v": 904,
+          "f": 964,
+          "g": 5,
+          "bytes": 82444
+        },
+        "2": {
+          "file": "obj/other/etched-shadowboard-rack_lod2.obj",
+          "v": 744,
+          "f": 772,
+          "g": 5,
+          "bytes": 66708
+        },
+        "3": {
+          "file": "obj/other/etched-shadowboard-rack_lod3.obj",
+          "v": 464,
+          "f": 480,
+          "g": 5,
+          "bytes": 41119
+        }
+      },
+      "gate5_floor_pass": true
+    },
+    {
+      "asset_id": "ITM-01200-SNAPON-MULTIMETER",
+      "stem": "itm-01200-snapon-multimeter",
+      "family": "eaf/other",
+      "asset_class": "tool_case",
+      "source_rel_path": "packs/eaf/assets/clusters/grey-shelf-misc/itm-01200-snapon-multimeter_iter-1.obj",
+      "basis": "proxy",
+      "photo_stand_in": true,
+      "dimensional_claim": false,
+      "reference_provenance": "Handheld digital multimeter with protective holster, LCD bezel, rotary dial, and 4 jacks",
+      "license_note": "Original procedural proxy geometry derived from public-domain/standard mechanical typologies",
+      "before_stub_metrics": {
+        "v": 160,
+        "f": 120,
+        "g": 1,
+        "bytes": 7666
+      },
+      "after_lod0_metrics": {
+        "v": 754,
+        "f": 800,
+        "g": 8,
+        "bytes": 68565,
+        "groups": [
+          "holster_body",
+          "grip_ribs",
+          "face_plate",
+          "lcd_screen",
+          "buttons",
+          "rotary_dial",
+          "input_jacks",
+          "tilt_stand"
+        ],
+        "bbox_min": [
+          -0.053,
+          0.0,
+          -0.034
+        ],
+        "bbox_max": [
+          0.053,
+          0.198,
+          0.04
+        ],
+        "bbox_size": [
+          0.106,
+          0.198,
+          0.074
+        ]
+      },
+      "lod_files": {
+        "0": {
+          "file": "obj/other/itm-01200-snapon-multimeter_lod0.obj",
+          "v": 754,
+          "f": 800,
+          "g": 8,
+          "bytes": 68565
+        },
+        "1": {
+          "file": "obj/other/itm-01200-snapon-multimeter_lod1.obj",
+          "v": 648,
+          "f": 673,
+          "g": 8,
+          "bytes": 58126
+        },
+        "2": {
+          "file": "obj/other/itm-01200-snapon-multimeter_lod2.obj",
+          "v": 542,
+          "f": 546,
+          "g": 8,
+          "bytes": 47700
+        },
+        "3": {
+          "file": "obj/other/itm-01200-snapon-multimeter_lod3.obj",
+          "v": 368,
+          "f": 365,
+          "g": 8,
+          "bytes": 31805
+        }
+      },
+      "gate5_floor_pass": true
+    },
+    {
+      "asset_id": "GM1-STATION-CABINET",
+      "stem": "gm-1-station-cabinet",
+      "family": "eaf/other",
+      "asset_class": "structure",
+      "source_rel_path": "packs/eaf/assets/clusters/gm-1-gm-2/gm-1-station-cabinet_iter-1.obj",
+      "basis": "proxy",
+      "photo_stand_in": true,
+      "dimensional_claim": false,
+      "reference_provenance": "Heavy-duty modular 6-drawer rolling steel cabinet with worktop and casters",
+      "license_note": "Original procedural proxy geometry derived from public-domain/standard mechanical typologies",
+      "before_stub_metrics": {
+        "v": 176,
+        "f": 132,
+        "g": 1,
+        "bytes": 8345
+      },
+      "after_lod0_metrics": {
+        "v": 1242,
+        "f": 1398,
+        "g": 5,
+        "bytes": 119154,
+        "groups": [
+          "cabinet_body",
+          "worktop",
+          "drawers",
+          "push_handle",
+          "casters"
+        ],
+        "bbox_min": [
+          -0.54,
+          0.0,
+          -0.31
+        ],
+        "bbox_max": [
+          0.619,
+          1.1,
+          0.337
+        ],
+        "bbox_size": [
+          1.159,
+          1.1,
+          0.647
+        ]
+      },
+      "lod_files": {
+        "0": {
+          "file": "obj/other/gm-1-station-cabinet_lod0.obj",
+          "v": 1242,
+          "f": 1398,
+          "g": 5,
+          "bytes": 119154
+        },
+        "1": {
+          "file": "obj/other/gm-1-station-cabinet_lod1.obj",
+          "v": 1074,
+          "f": 1178,
+          "g": 5,
+          "bytes": 100266
+        },
+        "2": {
+          "file": "obj/other/gm-1-station-cabinet_lod2.obj",
+          "v": 906,
+          "f": 958,
+          "g": 5,
+          "bytes": 81920
+        },
+        "3": {
+          "file": "obj/other/gm-1-station-cabinet_lod3.obj",
+          "v": 562,
+          "f": 594,
+          "g": 5,
+          "bytes": 50239
+        }
+      },
+      "gate5_floor_pass": true
+    }
+  ]
+}

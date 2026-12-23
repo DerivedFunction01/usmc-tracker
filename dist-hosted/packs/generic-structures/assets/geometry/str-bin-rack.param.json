@@ -182,12 +182,14 @@
   "overlay_default": "shortfall",
   "geometry_ref": {
     "obj_path": "obj/str-bin-rack.obj",
-    "obj_sha256": "b1454fabdfe7b81e7011742b4830aae77bad2324fe062953ba654d8f690c170d",
+    "obj_sha256": "c9852b6779cd4aabae0ed689b5970c77403c6a5ef4f579857f8c97decbfe1243",
     "reusable_single_mesh": true,
     "mesh_verification": {
-      "vertices": 232,
-      "faces": 348,
-      "edges": 522,
+      "vertices": 656,
+      "faces": 1032,
+      "groups": 5,
+      "bytes": 75669,
+      "edges": 1548,
       "degenerate_faces": 0,
       "non_manifold_edges": 0,
       "inconsistent_winding_edges": 0,

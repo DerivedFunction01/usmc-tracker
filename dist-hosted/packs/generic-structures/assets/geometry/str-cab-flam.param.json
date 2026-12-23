@@ -188,12 +188,14 @@
   "overlay_default": "last_verified",
   "geometry_ref": {
     "obj_path": "obj/str-cab-flam.obj",
-    "obj_sha256": "c68e6c18baf7cadc1f2d5cff797cde8a57a7f539f270b92954191a2014f6475b",
+    "obj_sha256": "12716538cb94bc93ca013b741b3f089cd41c294e2c4128423f4de7694390f180",
     "reusable_single_mesh": true,
     "mesh_verification": {
-      "vertices": 48,
-      "faces": 72,
-      "edges": 108,
+      "vertices": 416,
+      "faces": 736,
+      "groups": 4,
+      "bytes": 52333,
+      "edges": 1104,
       "degenerate_faces": 0,
       "non_manifold_edges": 0,
       "inconsistent_winding_edges": 0,

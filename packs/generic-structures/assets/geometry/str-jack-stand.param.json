@@ -76,12 +76,14 @@
   "overlay_default": "count_state",
   "geometry_ref": {
     "obj_path": "obj/str-jack-stand.obj",
-    "obj_sha256": "6c60f803143e3cfb83783a4cb784543c357f2b377e8ad037cdbd7b165530453c",
+    "obj_sha256": "e21606dfbffa6565db70669bc4a63ee288d6dd5ac568e7e0ebde173bc36583df",
     "reusable_single_mesh": true,
     "mesh_verification": {
-      "vertices": 40,
-      "faces": 60,
-      "edges": 90,
+      "vertices": 180,
+      "faces": 272,
+      "groups": 4,
+      "bytes": 19725,
+      "edges": 408,
       "degenerate_faces": 0,
       "non_manifold_edges": 0,
       "inconsistent_winding_edges": 0,

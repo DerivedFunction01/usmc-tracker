@@ -1,7 +1,8 @@
 /** Headless port for the D2-safe open-ended spatial-overlay.json companion layer.
  * Zero SQLite mutation and zero SQL in views/themes. */
 import { useMemo } from "react";
-import overlayRaw from "virtual:pack-data/spatial-overlay";
+import overlayRawByPack from "virtual:pack-data/spatial-overlay";
+import { getAllowedPackIds, normalizePackKey } from "../packIsolation";
 
 export interface SpatialEntity {
   population: string;
@@ -64,12 +65,50 @@ interface OverlayPayload {
   scene_bindings: SceneBinding[];
 }
 
-const OVERLAY = overlayRaw as unknown as OverlayPayload;
+const OVERLAYS_BY_PACK = (overlayRawByPack ?? {}) as unknown as Record<string, OverlayPayload>;
 
 function normalizePopulation(pop: string): string {
-  const p = pop.trim().toLowerCase();
-  if (!p) return "unloaded";
-  return p;
+  const p = normalizePackKey(pop);
+  return p || "unloaded";
+}
+
+function collectScopedOverlay(populationKey: string): OverlayPayload {
+  const allowed = getAllowedPackIds(populationKey);
+  const entities: SpatialEntity[] = [];
+  const entity_roles: SpatialRole[] = [];
+  const spatial_edges: SpatialEdge[] = [];
+  const scene_bindings: SceneBinding[] = [];
+  let schema = "spatial-overlay-v1";
+  let d2_safe = true;
+  for (const id of allowed) {
+    const ov = OVERLAYS_BY_PACK[id];
+    if (!ov || !Array.isArray(ov.entities)) continue;
+    schema = ov.schema || schema;
+    d2_safe = ov.d2_safe ?? d2_safe;
+    for (const e of ov.entities) {
+      if (allowed.includes(normalizePackKey(e.population))) entities.push(e);
+    }
+    for (const r of (ov.entity_roles ?? [])) {
+      if (allowed.includes(normalizePackKey(r.population))) entity_roles.push(r);
+    }
+    for (const e of (ov.spatial_edges ?? [])) {
+      if (allowed.includes(normalizePackKey(e.population))) spatial_edges.push(e);
+    }
+    for (const b of (ov.scene_bindings ?? [])) {
+      if (allowed.includes(normalizePackKey(b.population))) scene_bindings.push(b);
+    }
+  }
+  return {
+    schema,
+    d2_safe,
+    sqlite_mutated: false,
+    closed_enums: false,
+    metric_dimensions_fabricated: false,
+    entities,
+    entity_roles,
+    spatial_edges,
+    scene_bindings,
+  };
 }
 
 export function entityKey(kind: string, id: string): string {
@@ -98,10 +137,11 @@ export function useSpatialOverlay(population: string): SpatialOverlayPort {
   const populationKey = normalizePopulation(population);
 
   return useMemo(() => {
-    const entities = OVERLAY.entities.filter((e) => e.population === populationKey);
-    const roles = OVERLAY.entity_roles.filter((r) => r.population === populationKey);
-    const edges = OVERLAY.spatial_edges.filter((e) => e.population === populationKey);
-    const bindings = OVERLAY.scene_bindings.filter((b) => b.population === populationKey);
+    const OVERLAY = collectScopedOverlay(populationKey);
+    const entities = OVERLAY.entities;
+    const roles = OVERLAY.entity_roles;
+    const edges = OVERLAY.spatial_edges;
+    const bindings = OVERLAY.scene_bindings;
 
     const entityMap = new Map<string, SpatialEntity>();
     for (const e of entities) entityMap.set(entityKey(e.entity_kind, e.entity_id), e);

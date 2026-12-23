@@ -8,7 +8,8 @@ import { MroTriageCockpit, type PickZoneId } from "./MroTriageCockpit";
 import { RadialQuickMenu, type RadialActionId } from "./RadialQuickMenu";
 import { computeSafePaddedViewBox } from "./viewerMath";
 import type { Q5FamilyRecord } from "./zipHydrator";
-import groupedRaw from "virtual:pack-data/grouped-families-v2.1";
+import groupedRawByPack from "virtual:pack-data/grouped-families-v2.1";
+import { selectPackScopedData } from "../../../core/packIsolation";
 import type { SpatialJumpDetail } from "../CommandPalette";
 import { useSpatialModels } from "../../../core/ports";
 import { Badge, Button, StatusBanner, DataTable } from "../../../ui";
@@ -60,12 +61,15 @@ function prefersReducedMotionBay(): boolean {
 const fmtMeta = (v: string): string => v.replace(/_/g, " ");
 
 export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
-  const { data, lastSync, emitSync } = useSpatialModels();
+  const { data, lastSync, emitSync } = useSpatialModels(population);
   const [activeModelId, setActiveModelId] = useState<string>("PRIMARY-ASSET");
   const viewerRef = useRef<HTMLDivElement | null>(null);
   const familyRef = useRef<HTMLDivElement | null>(null);
   const [requestedPartName, setRequestedPartName] = useState<string | null>(null);
-  const [q5Families, setQ5Families] = useState<Q5FamilyRecord[]>(() => (groupedRaw as unknown as { families: Q5FamilyRecord[] }).families);
+  const [q5Families, setQ5Families] = useState<Q5FamilyRecord[]>(() => {
+    const scoped = selectPackScopedData(groupedRawByPack as unknown as Record<string, { families?: Q5FamilyRecord[] }>, population);
+    return Array.isArray(scoped?.families) ? scoped.families : [];
+  });
   const [q5Hydrated, setQ5Hydrated] = useState(false);
   const [unreturnedOnly, setUnreturnedOnly] = useState(false);
   const [bayFocus, setBayFocus] = useState<BayFocusId>("yard");
@@ -144,9 +148,10 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
         emitSync(detail.modelId, detail.modelId);
         viewerRef.current?.scrollIntoView({ behavior: prefersReducedMotionBay() ? "auto" : "smooth", block: "nearest" });
       } else if (detail.kind === "part" && detail.partName) {
-        setActiveModelId(detail.modelId || m31.model_id);
+        const fallbackModelId = data?.m31_hero?.model_id || "PRIMARY-ASSET";
+        setActiveModelId(detail.modelId || fallbackModelId);
         setRequestedPartName(detail.partName);
-        emitSync(detail.partName, detail.modelId || m31.model_id);
+        emitSync(detail.partName, detail.modelId || fallbackModelId);
         viewerRef.current?.scrollIntoView({ behavior: prefersReducedMotionBay() ? "auto" : "smooth", block: "nearest" });
       } else if (detail.kind === "drill" && typeof detail.drillIdx === "number") {
         setActiveDrillIdx(detail.drillIdx);
@@ -172,7 +177,6 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
     if (syncEntity) emitSync(syncEntity, modelId);
     viewerRef.current?.scrollIntoView({ behavior: prefersReducedMotionBay() ? "auto" : "smooth", block: "nearest" });
   };
-  const { m31_hero: m31, queue2_bay_yard: q2, graduated_queues: gq, hygiene, sync_protocol: sync } = data;
   const isMt = population.toLowerCase().includes("motor") || population.toLowerCase() === "mt";
 
   if (isMt) {
@@ -219,6 +223,23 @@ export function SpatialModelsPanel({ population }: SpatialModelsPanelProps) {
       </section>
     );
   }
+
+  if (!data) {
+    return (
+      <section className="panel sm-wrap" data-testid="missing-spatial-surface" aria-label="Spatial models unavailable">
+        <div className="sm-head">
+          <div>
+            <h2 className="sm-title">Spatial Models</h2>
+            <div className="bi-subtitle">
+              No spatial models layer declared for active pack <code>{population || "none"}</code>. Cross-pack fallback is disabled.
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  const { m31_hero: m31, queue2_bay_yard: q2, graduated_queues: gq, hygiene, sync_protocol: sync } = data;
 
   return (
     <section

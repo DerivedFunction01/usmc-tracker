@@ -86,12 +86,14 @@
   "overlay_default": "fullness",
   "geometry_ref": {
     "obj_path": "obj/str-rack-tire.obj",
-    "obj_sha256": "1ac4da41ef1834f7688fed4bc897e4d2c66eec43cf6bca2ef2a0fabe331d8ff9",
+    "obj_sha256": "77e7965432ec65475c9279eac0cc60ae571220b44541bc94b99dab78268d1e82",
     "reusable_single_mesh": true,
     "mesh_verification": {
-      "vertices": 112,
-      "faces": 168,
-      "edges": 252,
+      "vertices": 264,
+      "faces": 396,
+      "groups": 4,
+      "bytes": 29010,
+      "edges": 594,
       "degenerate_faces": 0,
       "non_manifold_edges": 0,
       "inconsistent_winding_edges": 0,

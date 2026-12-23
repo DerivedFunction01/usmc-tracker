@@ -5,6 +5,7 @@ import { countItems } from "../queries";
 import { download, type RecordsManifest } from "../packio";
 import type { RequiredAsset, StorageReport } from "../store";
 import type { Sentinel } from "../workstate";
+import { getRegisteredPacks, normalizePackKey } from "../packIsolation";
 import { useStoreVersion } from "./useStoreSubscription";
 
 export interface PacksPort {
@@ -19,6 +20,10 @@ export interface PacksPort {
   divergence: string | null;
   missing: RequiredAsset[];
   messages: string[];
+  availablePacks: RegisteredStarterPack[];
+  activePackKey: string | null;
+  missingPackId: string | null;
+  switchPack: (packId: string) => Promise<void>;
   importRecordsPack: (file: File) => Promise<void>;
   importAssetPack: (file: File) => Promise<void>;
   exportRecordsPack: (operator: string) => Promise<void>;
@@ -43,6 +48,15 @@ export function usePacks(): PacksPort {
       live = false;
     };
   }, [version]);
+
+  const switchPack = useCallback(async (packId: string) => {
+    try {
+      const report = await store.mountStarterPack(packId);
+      note(`switched to ${normalizePackKey(packId)}: ${report.detail}`);
+    } catch (err) {
+      note(`switch refused: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }, [note]);
 
   const importRecordsPack = useCallback(async (file: File) => {
     try {
@@ -100,6 +114,10 @@ export function usePacks(): PacksPort {
     divergence: store.divergence,
     missing,
     messages,
+    availablePacks: getRegisteredPacks().filter((p) => Boolean(p.starter_records_embedded)),
+    activePackKey: store.activePackKey ?? (normalizePackKey(store.population) || null),
+    missingPackId: store.missingPackId,
+    switchPack,
     importRecordsPack,
     importAssetPack,
     exportRecordsPack,

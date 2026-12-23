@@ -1,7 +1,7 @@
 {
   "schema": "structure-assets-manifest",
-  "batch_id": "GENERIC-STRUCTURES-ASSETS-BATCH1-2026-12-22",
-  "generated_at": "2026-12-22T21:38:42Z",
+  "batch_id": "WAVE-C-GENERIC-STRUCTURES-2026-12-23",
+  "generated_at": "2026-12-23T05:37:16Z",
   "source_spec": "GENERIC-STRUCTURES-CATALOG-2026-12-22.md (1PCjJzSQerOP_1FjwnUsFeqg5TLgKmyal)",
   "source_catalog": "structure_catalog_v1.json (1TV-qATFJ3mJKDXEeBgcWSBAgBYDZfT8w)",
   "summary": {
@@ -16,15 +16,17 @@
     "obj_files": 19,
     "param_json_files": 19,
     "svg_files": 38,
-    "total_vertices": 2012,
-    "total_faces": 3240,
+    "total_vertices": 7716,
+    "total_faces": 13068,
     "xml_valid_svgs": 38,
     "degenerate_faces_total": 0,
     "non_manifold_edges_total": 0,
     "inconsistent_winding_edges_total": 0,
     "max_bbox_delta_m": 0.0,
     "hygiene_issues_count": 0,
-    "ver_suffix_hits_count": 0
+    "ver_suffix_hits_count": 0,
+    "total_obj_bytes": 941963,
+    "blocky_stubs_remaining": 0
   },
   "finish_palette": [
     {

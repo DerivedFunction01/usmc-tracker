@@ -6,6 +6,15 @@ import {
   type MemberSelection,
 } from "./workstate";
 import { sha256Hex } from "./hash";
+import starterRecordsByPack from "virtual:starter-records";
+import {
+  decodeBase64ToBytes,
+  getPackDescriptor,
+  getRegisteredPacks,
+  normalizePackKey,
+  packStorageKey,
+  resolvePackIdFromUrl,
+} from "./packIsolation";
 import {
   readPack, readManifest, writeRecordsPack, writeAssetPack,
   type RecordsManifest, type AssetManifest,
@@ -50,6 +59,9 @@ export class TrackerStore {
   };
   manifest: RecordsManifest | null = null;
   divergence: string | null = null;
+  missingPackId: string | null = null;
+  activePackKey: string | null = null;
+  private initStarted = false;
   sessionAssets = new Map<string, { assetId: string; storageKey: string; bytes: Uint8Array; sha256: string; byteSize: number; kind: string; renditionOf: string | null }>();
   private objectUrls = new Map<string, string>();
   private persistRequested = false;
@@ -76,12 +88,56 @@ export class TrackerStore {
   }
 
   async init(): Promise<void> {
+    if (this.initStarted) return;
+    this.initStarted = true;
     if (!this.cache) this.cache = await openAssetCache();
     if (!this.workState) {
       this.workState = await openWorkingState();
       this.report.workingStateSelection = this.workState.selection;
       await this.detectStorage();
+      const requested = resolvePackIdFromUrl();
+      if (requested) {
+        const desc = getPackDescriptor(requested);
+        if (!desc) {
+          // Fail closed: explicit missing-pack state, zero cross-pack fallback.
+          this.missingPackId = requested;
+          this.activePackKey = null;
+          this.emit();
+          return;
+        }
+        this.missingPackId = null;
+        await this.restoreWorkingState();
+        if (this.db && normalizePackKey(this.population) === normalizePackKey(desc.pack_id)) {
+          this.activePackKey = normalizePackKey(desc.pack_id);
+          this.emit();
+          return;
+        }
+        const b64 = (starterRecordsByPack ?? {})[normalizePackKey(desc.pack_id)];
+        if (b64) {
+          await this.loadRecordsPackInternal(decodeBase64ToBytes(b64));
+          this.activePackKey = normalizePackKey(desc.pack_id);
+          this.emit();
+          return;
+        }
+        this.missingPackId = normalizePackKey(desc.pack_id);
+        this.emit();
+        return;
+      }
       await this.restoreWorkingState();
+      if (this.db) {
+        this.activePackKey = normalizePackKey(this.population);
+        this.emit();
+        return;
+      }
+      // Fresh load with no ?pack= param: auto-mount first registered pack with embedded starter records.
+      const firstStarter = getRegisteredPacks().find(
+        (p) => Boolean((starterRecordsByPack ?? {})[normalizePackKey(p.pack_id)])
+      );
+      if (firstStarter) {
+        const id = normalizePackKey(firstStarter.pack_id);
+        await this.loadRecordsPackInternal(decodeBase64ToBytes((starterRecordsByPack ?? {})[id]));
+        this.activePackKey = id;
+      }
       this.emit();
     }
   }
@@ -156,10 +212,10 @@ export class TrackerStore {
     try {
       // The secondary probe surface: a value here that does not
       // survive is itself a detection result, never a store.
-      localStorage.setItem(
-        "tracker-sentinel",
-        JSON.stringify({ packId: this.sentinel.packId, savedAt: new Date().toISOString() })
-      );
+      const sentinelKey = packStorageKey(this.sentinel.population, "sentinel");
+      const sentinelPayload = JSON.stringify({ packId: this.sentinel.packId, population: this.sentinel.population, savedAt: new Date().toISOString() });
+      localStorage.setItem(sentinelKey, sentinelPayload);
+      localStorage.setItem("tracker-sentinel", sentinelPayload);
     } catch { /* localStorage on file:// is undefined behavior; tolerated */ }
   }
 
@@ -218,8 +274,46 @@ export class TrackerStore {
     return missing;
   }
 
+  async mountStarterPack(packId: string): Promise<ImportReport> {
+    await this.init();
+    const key = normalizePackKey(packId);
+    const desc = getPackDescriptor(key);
+    const b64 = desc ? (starterRecordsByPack ?? {})[normalizePackKey(desc.pack_id)] : undefined;
+    if (!desc || !b64) {
+      this.missingPackId = key || "unknown";
+      this.db?.close();
+      this.db = null;
+      this.manifest = null;
+      this.activePackKey = null;
+      this.emit();
+      throw new Error(`starter pack unavailable: ${key}`);
+    }
+    this.missingPackId = null;
+    const report = await this.loadRecordsPackInternal(decodeBase64ToBytes(b64));
+    this.activePackKey = normalizePackKey(desc.pack_id);
+    if (typeof window !== "undefined") {
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("pack", this.activePackKey);
+        window.history.replaceState(window.history.state, "", url.toString());
+      } catch {
+        // file:// fallback
+      }
+    }
+    this.emit();
+    return report;
+  }
+
   async loadRecordsPack(bytes: Uint8Array): Promise<ImportReport> {
     await this.init();
+    this.missingPackId = null;
+    const report = await this.loadRecordsPackInternal(bytes);
+    this.activePackKey = normalizePackKey(this.population) || null;
+    this.emit();
+    return report;
+  }
+
+  private async loadRecordsPackInternal(bytes: Uint8Array): Promise<ImportReport> {
     const files = readPack(bytes);
     const manifest = readManifest<RecordsManifest>(files, "pack-manifest.json", "records-manifest.json");
     const dbBytes = files[manifest.db_file];

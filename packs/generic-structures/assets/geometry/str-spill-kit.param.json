@@ -89,12 +89,14 @@
   "overlay_default": "last_verified",
   "geometry_ref": {
     "obj_path": "obj/str-spill-kit.obj",
-    "obj_sha256": "20143743f7d5cf1a1f60d536a69ed4dc2a95b19a57b98a1a16bf37580c3e686a",
+    "obj_sha256": "4b1a393df3946c67586512726f201caf00fef85dade629aa0f2db4d73901c2c7",
     "reusable_single_mesh": true,
     "mesh_verification": {
-      "vertices": 102,
-      "faces": 192,
-      "edges": 288,
+      "vertices": 382,
+      "faces": 744,
+      "groups": 3,
+      "bytes": 52207,
+      "edges": 1116,
       "degenerate_faces": 0,
       "non_manifold_edges": 0,
       "inconsistent_winding_edges": 0,
