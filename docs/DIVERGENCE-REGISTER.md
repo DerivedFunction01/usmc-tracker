@@ -3938,3 +3938,71 @@ no row is eligible and no row moves to the archive;
 the holding limb for each held row is the citation
 limb unless the row's own note names the
 consumption limb.
+
+Maintenance 2026-12-22 (the checkpoint-026 promoted
+pass, gemini-critic-17.md): DV-045's closure scope
+note discharged (the promoted tree's precompiled
+server/dist stands at the release's own version,
+3.20.0-cp026-rc1, verified in the tree; the carried
+P2 S1-CP025-RC2-P2-02 cured in the artifact).
+Notes appended on DV-031 (a post-closure
+confirmation: the promoted tree's skeleton is
+regenerated on the CP026-RC1 run at top level and
+all six snapshot entries carry the candidate's own
+version, the snapshot-header leg the checkpoint-025
+notes left standing cured in the artifact; the row
+stands closed-verified since the thirteenth pass
+under its own reconciliation note), DV-049
+(Gemini's register copy consolidated to a single
+register at 500 rows, the forked CP025-RC2 copy
+collapsed back; its appearance row stands at
+RP-253, RP-252 and RP-254 absent from the copy; the
+canonical register stands at 490 after this act,
+RP-252 and RP-254 this side's; the row stands
+open), DV-041 (the battery leg at its new figures:
+1 of 7, cp016 7 of 8, anti-slop 22 findings, line
+cap 14 violations, sds 24 of 30 with 28 errors),
+DV-013 (the asset pack carried byte-identical and
+verified, SHA-256 2bbe3156; the recorded round-trip
+run against the published artifacts stands
+UNVERIFIED from this side, the harness's fflate and
+sql.js dependencies standing absent in the
+published tree; the row stands open on that leg),
+and DV-033's successor accounting (the fold-013
+advance below). No row closes in this act. Settled
+face: standing whole 38 (27 open, 11 closed),
+closed residue lines 11, archive rows 12, all-time
+total 49; standing whole plus residues equals the
+all-time total, with the DV-026 exception standing
+as named on the face above. Pruning (the V3 form):
+the eligibility test ran over the standing closed
+set; no row closed in this act, and every closed
+row is cited by an open or implemented-unverified
+row or stands unconsumed by a later standing record
+over its ground, so no row is eligible and no row
+moves to the archive; the holding limb for each
+held row is the citation limb unless the row's own
+note names the consumption limb.
+
+Fold-013 successor accounting (DV-033, the
+checkpoint-026 promoted pass, gemini-critic-17.md):
+origin main advanced from 82ad150 to d928684 in
+this act, the checkpoint-026 tree whole on main
+(tree a0a21743cd678a53299cd89505fcc0c80cc6e62d,
+1211 tracked files, write-tree proof, fast-forward
+push, fresh-clone verification), the superseded
+main preserved first in the full-refs bundle
+usmc-tracker-pre-main-advance-cp026-2026-12-22.bundle
+(SHA-256 3afac5efcb74fb5e232a26ba201bc6234d22fd26
+dcbda37301cee2432ddfc41a, clone-from-bundle proof
+before the push), and the new main published as
+checkpoint fold-013
+(EAF-RELEASE-20261223-0019-fold-013). Each fold-line
+delta: carried in the new base already (the fold-012
+base whole, in d928684's ancestry, with the tree
+evidence above), superseded by the checkpoint
+line's own later form (fold-012's checkpoint form,
+superseded by fold-013 in the series index), or
+standing as a re-land item under the correction
+plan's claim protocol (none arising from this
+advance); none re-landed by hand.
