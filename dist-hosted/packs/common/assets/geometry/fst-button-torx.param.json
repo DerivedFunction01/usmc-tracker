@@ -1,0 +1,126 @@
+{
+  "axis_convention": "Y-up, axis on Y, tip at y=0, head top at y=h; sizes and thread variants are parameters, never files",
+  "basis": "proxy",
+  "basis_tag": "proxy",
+  "containment_class": "none",
+  "dimensional_claim": false,
+  "dimensions_m": {
+    "d": 0.01,
+    "h": 0.0186,
+    "w": 0.01
+  },
+  "drive_form": "torx_six_lobe",
+  "family_id": "FST-BUTN-TORX",
+  "finish_variants": [
+    {
+      "category": "shop_finish",
+      "color_tokens": {
+        "accent": "#DCE2E8",
+        "dusk_primary": "#C4CBD4",
+        "primary": "#B0B7C0",
+        "secondary": "#7E8792",
+        "stroke": "#374151"
+      },
+      "finish_id": "FIN-BRUSHED-SS",
+      "label": "Brushed Stainless Steel",
+      "material": "brushed_stainless",
+      "standard_ref": "ISO 7380 A2 stainless typical finish"
+    }
+  ],
+  "geometry_mm": {
+    "drive_depth": 1.4,
+    "drive_outer_diameter": 4.4,
+    "head_diameter": 10.0,
+    "head_height": 2.9,
+    "length_under_head": 16.0,
+    "shank_diameter": 5.0,
+    "tip_chamfer": 0.8
+  },
+  "group": "Fasteners",
+  "head_form": "button_dome",
+  "label": "Button Head Screw, Torx Drive",
+  "parameters": {
+    "length_under_head_mm": {
+      "default": 16,
+      "enum": [
+        8,
+        10,
+        12,
+        16,
+        20,
+        25
+      ],
+      "unit": "mm"
+    },
+    "nominal_diameter_mm": {
+      "default": 5,
+      "enum": [
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "unit": "mm"
+    },
+    "thread_pitch_mm": {
+      "default": 0.8,
+      "enum": [
+        0.5,
+        0.7,
+        0.8,
+        1.0,
+        1.25
+      ],
+      "note": "ISO coarse pitch for the nominal diameter; thread form is a parameter, not modelled geometry",
+      "unit": "mm"
+    },
+    "torx_size": {
+      "default": "T25",
+      "enum": [
+        "T10",
+        "T15",
+        "T20",
+        "T25",
+        "T30"
+      ],
+      "unit": "option"
+    }
+  },
+  "sizing_variants": [],
+  "standard_ref": "ISO 7380 form (button head screw, hexalobular socket)",
+  "status": "authored",
+  "geometry_ref": {
+    "obj_path": "obj/fst-button-torx.obj",
+    "obj_sha256": "b7741dc2cc90a7230dae3caa2e763f84aa2e8110b593d4f2542e03cc945edf6e",
+    "reusable_single_mesh": true,
+    "reference_form": "common:<pack>/assets/obj path resolved through the mounts closure; never copied into a working pack",
+    "mesh_verification": {
+      "vertices": 674,
+      "faces": 1344,
+      "groups": 4,
+      "bytes": 36745,
+      "edges": 2016,
+      "degenerate_faces": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_winding_edges": 0,
+      "bbox_m": {
+        "w": 0.01,
+        "d": 0.01,
+        "h": 0.01864,
+        "y_min": 0.0,
+        "y_max": 0.01864
+      },
+      "bbox_delta_m": {
+        "dw": 0.0,
+        "dd": 0.0,
+        "dh": 4e-05
+      }
+    }
+  },
+  "svg_refs": {
+    "top_down": "svg/plan/fst-button-torx-top.svg",
+    "front_elevation": "svg/elev/fst-button-torx-elev.svg"
+  },
+  "form_note": "Head height 2.9 mm is the ISO nominal un-recessed dome height; the Torx mouth follows the dome surface and truncates the apex, so the modelled maximum material height is 2.64 mm and dimensions_m states the measured form."
+}

@@ -1,0 +1,114 @@
+{
+  "axis_convention": "Y-up, axis on Y, tip at y=0, head top at y=h; sizes and thread variants are parameters, never files",
+  "basis": "proxy",
+  "basis_tag": "proxy",
+  "containment_class": "none",
+  "dimensional_claim": false,
+  "dimensions_m": {
+    "d": 0.013,
+    "h": 0.0357,
+    "w": 0.015,
+    "note": "w is across corners, d is across flats for hex forms"
+  },
+  "drive_form": "external_hex",
+  "family_id": "FST-HEX-BOLT",
+  "finish_variants": [
+    {
+      "category": "shop_finish",
+      "color_tokens": {
+        "accent": "#CBD5E1",
+        "dusk_primary": "#A8B5C7",
+        "primary": "#94A3B8",
+        "secondary": "#64748B",
+        "stroke": "#334155"
+      },
+      "finish_id": "FIN-GALV-STEEL",
+      "label": "Galvanized Steel",
+      "material": "galvanized_steel",
+      "standard_ref": "Common pack fastener default"
+    }
+  ],
+  "geometry_mm": {
+    "head_across_flats": 13.0,
+    "head_height": 5.3,
+    "length_under_head": 30.0,
+    "shank_diameter": 8.0,
+    "tip_chamfer": 1.0,
+    "washer_face_thickness": 0.4
+  },
+  "group": "Fasteners",
+  "head_form": "hex_with_washer_face",
+  "label": "Hex Head Bolt",
+  "parameters": {
+    "length_under_head_mm": {
+      "default": 30,
+      "enum": [
+        16,
+        20,
+        25,
+        30,
+        40,
+        50
+      ],
+      "unit": "mm"
+    },
+    "nominal_diameter_mm": {
+      "default": 8,
+      "enum": [
+        5,
+        6,
+        8,
+        10,
+        12
+      ],
+      "unit": "mm"
+    },
+    "thread_pitch_mm": {
+      "default": 1.25,
+      "enum": [
+        0.8,
+        1.0,
+        1.25,
+        1.5,
+        1.75
+      ],
+      "note": "ISO coarse pitch for the nominal diameter; thread form is a parameter, not modelled geometry",
+      "unit": "mm"
+    }
+  },
+  "sizing_variants": [],
+  "standard_ref": "ISO 4014 form (hexagon head bolt, product grades A/B)",
+  "status": "authored",
+  "geometry_ref": {
+    "obj_path": "obj/fst-hex-bolt.obj",
+    "obj_sha256": "a1aa89bf16861bd5060c0f26a1c9c9ab3f1ac9662a309463ed13768f445f377d",
+    "reusable_single_mesh": true,
+    "reference_form": "common:<pack>/assets/obj path resolved through the mounts closure; never copied into a working pack",
+    "mesh_verification": {
+      "vertices": 578,
+      "faces": 1152,
+      "groups": 3,
+      "bytes": 31438,
+      "edges": 1728,
+      "degenerate_faces": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_winding_edges": 0,
+      "bbox_m": {
+        "w": 0.01501,
+        "d": 0.013,
+        "h": 0.0357,
+        "y_min": 0.0,
+        "y_max": 0.0357
+      },
+      "bbox_delta_m": {
+        "dw": 1e-05,
+        "dd": 0.0,
+        "dh": 0.0
+      }
+    }
+  },
+  "svg_refs": {
+    "top_down": "svg/plan/fst-hex-bolt-top.svg",
+    "front_elevation": "svg/elev/fst-hex-bolt-elev.svg"
+  }
+}

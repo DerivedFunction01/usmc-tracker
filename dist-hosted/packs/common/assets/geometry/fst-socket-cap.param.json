@@ -1,0 +1,114 @@
+{
+  "axis_convention": "Y-up, axis on Y, tip at y=0, head top at y=h; sizes and thread variants are parameters, never files",
+  "basis": "proxy",
+  "basis_tag": "proxy",
+  "containment_class": "none",
+  "dimensional_claim": false,
+  "dimensions_m": {
+    "d": 0.01,
+    "h": 0.031,
+    "w": 0.01
+  },
+  "drive_form": "hex_socket",
+  "family_id": "FST-SOCK-CAP",
+  "finish_variants": [
+    {
+      "category": "shop_finish",
+      "color_tokens": {
+        "accent": "#71717A",
+        "dusk_primary": "#52525B",
+        "primary": "#27272A",
+        "secondary": "#18181B",
+        "stroke": "#09090B"
+      },
+      "finish_id": "FIN-BLACK-OXIDE",
+      "label": "Black Oxide Alloy Steel",
+      "material": "black_oxide_steel",
+      "standard_ref": "ISO 4762 property class 12.9 typical finish"
+    }
+  ],
+  "geometry_mm": {
+    "drive_across_flats": 5.0,
+    "drive_depth": 3.0,
+    "head_diameter": 10.0,
+    "head_height": 6.0,
+    "length_under_head": 25.0,
+    "shank_diameter": 6.0,
+    "tip_chamfer": 0.9
+  },
+  "group": "Fasteners",
+  "head_form": "socket_cap_cylindrical",
+  "label": "Socket Head Cap Screw, Hex Socket Drive",
+  "parameters": {
+    "length_under_head_mm": {
+      "default": 25,
+      "enum": [
+        12,
+        16,
+        20,
+        25,
+        30,
+        40
+      ],
+      "unit": "mm"
+    },
+    "nominal_diameter_mm": {
+      "default": 6,
+      "enum": [
+        4,
+        5,
+        6,
+        8,
+        10
+      ],
+      "unit": "mm"
+    },
+    "thread_pitch_mm": {
+      "default": 1.0,
+      "enum": [
+        0.7,
+        0.8,
+        1.0,
+        1.25,
+        1.5
+      ],
+      "note": "ISO coarse pitch for the nominal diameter; thread form is a parameter, not modelled geometry",
+      "unit": "mm"
+    }
+  },
+  "sizing_variants": [],
+  "standard_ref": "ISO 4762 form (hexagon socket head cap screw)",
+  "status": "authored",
+  "geometry_ref": {
+    "obj_path": "obj/fst-socket-cap.obj",
+    "obj_sha256": "84b1be740539f36f8a865814a9eae8acee073ff8e7756c5c5d16bd869f3063b5",
+    "reusable_single_mesh": true,
+    "reference_form": "common:<pack>/assets/obj path resolved through the mounts closure; never copied into a working pack",
+    "mesh_verification": {
+      "vertices": 446,
+      "faces": 888,
+      "groups": 4,
+      "bytes": 24216,
+      "edges": 1332,
+      "degenerate_faces": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_winding_edges": 0,
+      "bbox_m": {
+        "w": 0.01,
+        "d": 0.01,
+        "h": 0.031,
+        "y_min": 0.0,
+        "y_max": 0.031
+      },
+      "bbox_delta_m": {
+        "dw": 0.0,
+        "dd": 0.0,
+        "dh": 0.0
+      }
+    }
+  },
+  "svg_refs": {
+    "top_down": "svg/plan/fst-socket-cap-top.svg",
+    "front_elevation": "svg/elev/fst-socket-cap-elev.svg"
+  }
+}
