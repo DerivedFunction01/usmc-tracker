@@ -176,10 +176,9 @@ function classifyLod(relPath, headerMeta) {
   return 0;
 }
 
-// Fastener identity is declared, not inferred: a fastener-assets-manifest
-// names each class family's OBJ in families[].files.obj.path, resolved
-// against the manifest's own directory. An OBJ standing in that set carries
-// the fastener class whatever its filename heuristics would say.
+// Fastener identity is declared, not inferred: a fastener-assets-manifest names
+// each family's OBJ in families[].files.obj.path, resolved against the manifest's
+// own directory; an OBJ in that set carries the fastener class over filename heuristics.
 function discoverFastenerObjPaths(scanTarget) {
   const paths = new Set();
   const manifests = walkFiles(scanTarget, new Set([".json"])).filter(
