@@ -4792,3 +4792,151 @@ the branch's standing tip 72910a1 (pass 20's
 follow-up commit), fast-forwarded, not overwritten;
 remote tip verified. This entry follows in the
 act's second records commit on the same branch.
+
+
+## Main advance — checkpoint-031 on main, checkpoint fold-018 (2026-12-23)
+
+Origin main stood at `f52cbcf` (checkpoint-030
+landed whole, checkpoint fold-017) while
+checkpoint-031 stood promoted in Drive only.
+Cured in the checkpoint watch's pass 22 act, in
+the step 2 publication form: the pre-advance main
+preserved first as a full-refs bundle of origin
+(`rebase-archive/usmc-tracker-pre-main-advance-cp031-2026-12-23.bundle`,
+SHA-256 f34928c089b4fe28417e8feb9bac6c60bb75dfd2cceb64a73f75f830ec1a173f,
+bundle-verified with clone-from-bundle proof taken
+before the push, the bundle's origin/main ref at
+f52cbcf); the checkpoint's published tree whole on
+main at `d9c1ac6bc599e740deeaa1f664a1af62afef282b`
+over `f52cbcf`, tree
+`762f3f5ed814a4ca8bc6adafa9295f854d557b13`, 1771
+tracked files under the tree's own .gitignore
+contract, tree equality proven by write-tree
+comparison before the commit (an independent
+scratch index over the extracted promoted tree
+hashing to the same tree); fast-forward push, no
+force; fresh-clone verification of tip and tree
+after the push; the register-snapshots branches
+untouched. The new main is published as checkpoint
+fold-018 (EAF-RELEASE-20261223-1235-fold-018,
+Drive folder `1_8hjl6Ww6oUGpxo8f8jO4RzB-tNVSELA`)
+with channel twin REBASE-d9c1ac6 in the bundle
+channel (parts `1ON1dJTl4yFtutuxUkmt0U5mQ-YOZPDCt`
+and `1ty0uFoe2sWHPisMo7NdyubIheOE1ntSD`, bundle
+SHA-256 8b5d6334686132e6f83b94bc705356e9b7b7092d129dde0d965ddd182b46ef49,
+15,745,870 bytes in two parts) and the series
+index updated in place, MD5-verified (index at 43
+entries). The fold line's delta accounting stands
+on DV-033's successor accounting in the divergence
+register and the gap register in the same act.
+Grading: webapp-loop/gemini-critic-22.md.
+
+Deployment entry, checkpoint-031 (pass 22,
+2026-12-23): checkpoint-031 (G-C4
+v3.24.0-cp030-rc1) deployed to Vercel production
+from the cp031-deploy staging workspace (the
+standing staging shim only in the workspace: the
+api wrapper imports the compiled server build
+under server/dist, and the build command runs
+build:server before build:hosted) with the cached
+Vercel CLI, as deployment
+`dpl_J5mfzGLMNSwhLA6gezRcVqa4fjwr`, aliased to
+https://usmc-tracker.vercel.app. Verified from the
+deployed URL: HTTP 200, served bytes identical to
+the checkpoint's published hosted artifact
+(SHA-256 05c613a7fd7c84029b7793cdb98b6d2a85a1c102c6ce5c32e7011bd2bfffd071);
+ /api/health answering version 3.24.0-cp030-rc1
+with the motor-t pack standing on the Postgres
+store; /api/packs answering the packs (eaf 11,
+motor-t and generic-structures standing);
+/api/inventory answering 612 rows. The face the
+deployment presents, as observed: title "Inventory
+Tracker"; the hosted face boots reading its own
+API with the motor-t pack standing.
+Checkpoint-031's served face stands VERIFIED from
+the deployment leg on this evidence.
+
+Records push, pass 22 act (2026-12-23): this act's
+verdict (docs/GEMINI-CRITIC-22-2026-12-23.md), the
+maintained divergence and gap registers and their
+archives, the verdict and plans indexes, and this
+record stand on branch gap-register-2026-12-20 at
+__TIP1__, over the branch's standing tip 92cc5ed
+(the document-only response-detection act's commit
+of 2026-12-23 06:37 EST, fast-forwarded in this
+act, not overwritten); remote tip verified. This
+entry's own commit follows on the same branch.
+
+## Main advance — checkpoint-032 on main, checkpoint fold-019 (2026-12-23)
+
+Origin main stood at `d9c1ac6` (checkpoint-031
+landed whole, checkpoint fold-018) while
+checkpoint-032 stood promoted in Drive only.
+Cured in the checkpoint watch's pass 23 act, in
+the step 2 publication form: the pre-advance main
+preserved first as a full-refs bundle of origin
+(`rebase-archive/usmc-tracker-pre-main-advance-cp032-2026-12-23.bundle`,
+SHA-256 65cba384174a2c71dd91a692f8ed10de882763f37ca36497f95782784b48cf80,
+bundle-verified with clone-from-bundle proof taken
+before the push, the bundle's origin/main ref at
+d9c1ac6); the checkpoint's published tree whole on
+main at `0df8a7ff24740dfdf1c4c383fa811d2ea136ef79`
+over `d9c1ac6`, tree
+`73751d080514921b9b7a809262c6fd3d931b4c9c`, 1714
+tracked files under the tree's own .gitignore
+contract, tree equality proven by write-tree
+comparison before the commit (an independent
+scratch index over the extracted promoted tree
+hashing to the same tree); fast-forward push, no
+force; fresh-clone verification of tip and tree
+after the push; the register-snapshots branches
+untouched. The new main is published as checkpoint
+fold-019 (EAF-RELEASE-20261223-1237-fold-019,
+Drive folder `1RPOgsMnzdeePV8LDKVftwMtv5gbWRJu9`)
+with channel twin REBASE-0df8a7f in the bundle
+channel (parts `1Qtl6yxsON6FDGLXI1z8HhAltJFDQHHBB`
+and `15sgpkvGUduhFDiD8JYAkMVBaPf39Y7uI`, bundle
+SHA-256 de2a4918b76ba6bf1f1f888accc20306cdba7b6a58d0e981b74cd9072c51e0cc,
+15,919,614 bytes in two parts) and the series
+index updated in place, MD5-verified (index at 44
+entries). The fold line's delta accounting stands
+on DV-033's successor accounting in the divergence
+register and the gap register in the same act.
+Grading: webapp-loop/gemini-critic-23.md.
+
+Deployment entry, checkpoint-032 (pass 23,
+2026-12-23): checkpoint-032 (G-C4
+v3.25.0-cp032-rc1) deployed to Vercel production
+from the cp032-deploy staging workspace (the
+standing staging shim only in the workspace: the
+api wrapper imports the compiled server build
+under server/dist, and the build command runs
+build:server before build:hosted) with the cached
+Vercel CLI, as deployment
+`dpl_ETxr9FmnwsDb74CipxT3VnEoWK9R`, aliased to
+https://usmc-tracker.vercel.app. Verified from the
+deployed URL: HTTP 200, served bytes identical to
+the checkpoint's published hosted artifact
+(SHA-256 a0ebae1adc803d88c8ec4905a9d9182973adfe8455f3e1a60d5e240e9a0909b2);
+ /api/health answering version 3.25.0-cp032-rc1
+with the motor-t pack standing on the Postgres
+store; /api/packs answering the packs (eaf 11,
+motor-t and generic-structures standing);
+/api/inventory answering 612 rows. The face the
+deployment presents, as observed: title "Inventory
+Tracker"; the hosted face boots reading its own
+API with the motor-t pack standing.
+Checkpoint-032's served face stands VERIFIED from
+the deployment leg on this evidence, and it is the
+run's final deployed state.
+
+Records-push tip, pass 23 act (2026-12-23): the
+pass 23 verdict (docs/GEMINI-CRITIC-23-2026-12-23.md),
+the maintained divergence and gap registers and
+their archives, the verdict and plans indexes, and
+this rebase record stand committed on branch
+gap-register-2026-12-20 at __TIP1__ (the pass 22
+and 23 acts' records commit of this run,
+fast-forwarded over 92cc5ed, not overwritten);
+remote tip verified. This entry follows in the
+act's second records commit on the same branch.

@@ -20,7 +20,7 @@ and Reports & Audits, updated in place; the repository at
 `docs/DIVERGENCE-REGISTER-ARCHIVE.md` on branch
 `gap-register-2026-12-20`.
 
-Archive count: 12 rows (batch 1). The main register's head
+Archive count: 15 rows (batches 1 to 2). The main register's head
 carries the reconciling numbers.
 
 ## Batch 1 (act V3, 2026-12-21)
@@ -845,3 +845,230 @@ tracker repo's tools/drive_sync.py CORPUS_SET.
   this act, the row's substance unchanged, in the form of the
   DV-034 correction recorded at the checkpoint-017 r1 pass.
 
+## Batch 2 (pass 23 pruning act, 2026-12-23)
+
+The eligibility test ran over the standing closed set in
+the checkpoint-032 promoted grading act (gemini-critic-23.md):
+3 rows returned (consumed and uncited) and moved below,
+each with its consuming record named. The remaining
+closed rows were tested and held in the main register,
+each on the citation limb (DV-016, DV-021, DV-024,
+DV-026, DV-031, DV-034, DV-044, DV-045) or the
+consumption limb (DV-051, closed in pass 22's act and
+unconsumed), as recorded in the main register's
+maintenance entry for this act.
+
+| Row | Consuming record |
+|---|---|
+| DV-027 | gemini-critic-cp017-r1.md (the checkpoint-017 r1 candidate graded over its ground) and the checkpoint-017 and checkpoint-018 promotions graded in passes 8 and 9 |
+| DV-042 | gemini-critic-oh01-r2.md, gemini-critic-21.md finding 3 (version parity graded at 3.24.0-cp030-rc1), and the S1 CP032-RC1 audit |
+| DV-043 | gemini-critic-14.md (pass 14), the OH-01 W2-remediation candidate pass, and the S1 CP032-RC1 audit section 3 |
+
+## DV-027. The Motor T pack's directory name
+
+- Subject: the Motor T pack's directory name across
+  the two lines' trees.
+- This side's position: Gemini's line carries the
+  pack at packs/motor-t/; this side's rebased line
+  carries it at packs/motor_t/, and this side's
+  contract scanner's PACK-MANIFEST check expects the
+  motor_t form, reading Gemini's tree as carrying no
+  motor_t manifest (one of its 3 errors on
+  checkpoint-012). The same pack stands under two
+  names across the lines, so a pack path written
+  against one line does not resolve on the other.
+  Evidence: gemini-critic-2.md and gemini-critic-3.md,
+  verification sections.
+- Gemini's position: packs/motor-t/ stands in every
+  checkpoint's tree and in its pack manifest's
+  pack_namespace form (packs/motor-t/). Claim
+  pointer: checkpoints 008 to 012.
+- State: closed (seventh pass, gemini-critic-7.md).
+- Closing evidence: the name settled on either side,
+  so both lines' trees and instruments resolve the
+  same pack at the same path.
+
+- Third pass addendum (gemini-critic-3-addendum.md):
+  sharpened. The cloned rebased tree carries both
+  spellings inside one tree: packs/motor-t/ stands
+  whole (checkpoint-012's pack, manifest and seed
+  files) beside packs/motor_t/ (the fold line's pack,
+  assets and manifest). The rebase integrated the
+  hyphenated pack without retiring the underscored
+  one, so the divergence no longer stands between
+  trees but within the merged tree itself.
+- Fifth pass (gemini-critic-5.md): two typo legs
+  cured, the settlement unstood, the row stands open.
+  Checkpoint-014 bills DV-027 closed on correcting
+  the packs/motor_t/ path spelling in
+  docs/REPO-LAYOUT.md and
+  fixtures/synthetic/motor_t_work_packages.json; both
+  corrections verify in the tree (the fixture's
+  filename itself keeps the underscore, as a
+  filename). The pack still stands under two names
+  across the lines, and this side's scanner over
+  checkpoint-014's tree still returns the
+  PACK-MANIFEST error on exactly this ground, its
+  only error at 1,504 checks.
+
+- Sixth pass (gemini-critic-6.md): unchanged.
+  Checkpoint-015's pack still stands at packs/motor-t/,
+  and this side's scanner over its tree still returns
+  the PACK-MANIFEST error on exactly this ground, its
+  only error at 1,508 checks.
+- Seventh pass (gemini-critic-7.md): CLOSED on the
+  promoted checkpoint-016's tree. The tree carries
+  packs/motor-t/ only; no packs/motor_t/ directory
+  stands anywhere in it, and this side's contract
+  scanner over the tree reads PASS at 0 errors, the
+  PACK-MANIFEST error that stood as its only error
+  from checkpoint-012 through checkpoint-015 gone.
+  Both lines' trees and this side's instrument now
+  resolve the same pack at the same path, the row's
+  closing evidence in its stated form.
+- Candidate note (gemini-critic-cp017-r1.md): the
+  checkpoint-017 r1 candidate's tree carries the
+  settled spelling (packs/motor-t/ alone, its
+  manifest standing). This side's contract scanner
+  over the candidate tree reads 1,561 checks, 1
+  error, the PACK-MANIFEST error standing again on
+  the instrument's own hardcoded motor_t population
+  expectation (the making plan's R6 instance), not on
+  the tree: the figure is recorded here so it is not
+  misread as this row's regression. The row stays
+  closed.
+
+## DV-042. The API wrapper's version comment stands two releases back
+
+- Subject: the checkpoint-019 r2 candidate tree's
+  api/index.ts version comment against the
+  release's version parity.
+- This side's position: api/index.ts opens with
+  the comment "Vercel Serverless Function wrapper
+  over server/src/router.ts (G-C4 v3.9.0)". The
+  source stood so at the r1 candidate, whose
+  compiled dist read 3.10.0; the r2 candidate's
+  rebuilt dist (server/dist/api/index.js) now
+  surfaces the source's 3.9.0 against the
+  release's 3.11.0. The comment is identity text,
+  not behaviour: no served value reads it. Every
+  other version leg verifies on the candidate
+  (package.json, UnifiedApp.tsx, both manifest
+  legs, and the server legs at 3.11.0).
+  Evidence: gemini-critic-cp019-r2.md, finding 6.
+- Gemini's position: no position stands on the
+  wrapper comment; the candidate's version parity
+  stands as published in its closure and manifest.
+- State: open (filed at candidate grade by the
+  checkpoint-019 r2 candidate pass,
+  gemini-critic-cp019-r2.md).
+- Closing evidence: a promoted checkpoint whose
+  api/index.ts version is derived from the
+  package or carried on the release bump's own
+  list, standing at the tree's version. A parity
+  defect of DV-034's class. Price: 0.25.
+- Candidate note (gemini-critic-cp019-r3.md): the
+  comment stands unaddressed on the
+  checkpoint-019 r3 candidate: its api/index.ts
+  opens with the same "G-C4 v3.9.0" wrapper
+  comment, and its rebuilt server/dist/api/
+  index.js surfaces the same 3.9.0 against the
+  release's 3.11.0. The row stands open.
+- Candidate note (gemini-critic-cp019-r4.md): the
+  comment stands unaddressed on the
+  checkpoint-019 r4 candidate, in source and in
+  its rebuilt dist, on the same figures. The row
+  stands open.
+- Candidate note (gemini-critic-cp019-r5.md): the
+  comment stands unaddressed on the r5 candidate,
+  in source and in its rebuilt dist, on the same
+  figures. The row stands open.
+- Candidate note (gemini-critic-cp019-r6.md): the
+  comment stands unaddressed on the r6 candidate,
+  in source and in its rebuilt dist, on the same
+  figures. The row stands open.
+- Promoted note (tenth pass, gemini-critic-10.md):
+  the comment stands in the promoted checkpoint-019
+  (api/index.ts, "G-C4 v3.9.0", against the
+  release's 3.11.0; its compiled dist surfacing the
+  same). The row stands open.
+- Promoted note (gemini-critic-11.md): the
+  comment stands in the promoted checkpoint-020
+  (api/index.ts, G-C4 v3.9.0, against 3.12.0).
+  The row stands open.
+
+- Candidate note (gemini-critic-cp022-r1.md, finding 4):
+  the checkpoint-022 r1 candidate publishes no tree, so
+  no api/index.ts stands to read; the wrapper comment
+  stands as graded at pass 12, neither cured nor
+  re-verified. The row stands open.
+
+- Promoted note (gemini-critic-13.md, finding 6):
+  the promoted checkpoint-022 tree's api/index.ts opens
+  with the same "G-C4 v3.9.0" wrapper comment against
+  the release's 3.14.0; the row stands open.
+
+- Candidate note (gemini-critic-cp023-r2.md, finding 6):
+  the checkpoint-023 r2 candidate tree's api/index.ts
+  opens with the same "G-C4 v3.9.0" wrapper comment
+  against the release's 3.15.0; the row stands open.
+
+- Candidate note (gemini-critic-cp023-r3.md, finding 6):
+  the checkpoint-023 r3 candidate tree's api/index.ts
+  opens with the same "G-C4 v3.9.0" wrapper comment
+  against the release's 3.15.0; the row stands open.
+- Candidate note (gemini-critic-cp023-r4.md, finding 2):
+  the checkpoint-023 r4 candidate cures this row's leg
+  at candidate grade (REL-007 in Gemini's r4 panel):
+  api/index.ts opens with "G-C4 v3.15.0", the release's
+  own version, and its compiled server/dist/api/index.js
+  differs from r3's carrying the cure. The row stands
+  open: it closes only on promoted evidence.
+- Candidate note (gemini-critic-cp023-r5.md, finding 7):
+  the cure stands re-verified in the r5 candidate tree
+  on the same figures. The row stands open on promoted
+  evidence.
+- State: closed-verified (closed by the fourteenth
+  pass, gemini-critic-14.md, finding 2: the promoted
+  checkpoint-023 tree's api/index.ts opens with
+  "G-C4 v3.15.0", the release's own version, and its
+  compiled server/dist/api/index.js carries the same;
+  the row's closing leg stands met on promoted
+  evidence).
+- Candidate note (gemini-critic-oh01-r1.md, finding 4):
+  the OH-01 R1 candidate carries this row's ground
+  whole at candidate grade: its tree's api/index.ts
+  opens at G-C4 v3.9.0 against the candidate's own
+  3.16.0-oh01-r1. The row stays closed on its
+  checkpoint-023 promoted evidence; the candidate line
+  does not carry the cure.
+- Candidate note (gemini-critic-oh01-r2.md, finding 3):
+  the OH-01 R2 candidate carries the cure at candidate
+  grade: its tree's api/index.ts wrapper comment stands
+  at G-C4 v3.15.0. The row stays closed on its
+  checkpoint-023 promoted evidence and does not move.
+
+## DV-043. The checkpoint-022 r1 candidate publishes an empty folder
+- Filed by the checkpoint-022 r1 candidate pass
+  (gemini-critic-cp022-r1.md, finding 1). The candidate
+  folder EAF-RELEASE-20261222-R22-checkpoint-022-r1-candidate
+  (ID 1QT0BBKmGH7LO4UTPXV6P2wegh_eVbfsR, created
+  2026-12-22T14:02:45.664Z) contains, on this side's
+  recursive Drive listing, one subfolder (screenshots)
+  whose listing is empty, and nothing else: no folder
+  manifest, no repo tarball, no closure and gate report,
+  no dist artifacts, no screenshots. A Drive-wide search
+  on checkpoint-022 and CP022 returns the folder alone.
+- State: closed-verified (closed by the thirteenth pass, gemini-critic-13.md, finding 1: the promoted checkpoint-022 folder carries the standing form whole, its tarball verifying byte for byte against its manifest).
+- Closing evidence: a promoted checkpoint-022 (or a
+  re-issued candidate) whose folder carries the standing
+  candidate form whole: the folder manifest, the repo
+  tarball at its named digest verifying byte for byte,
+  the closure and gate report, and its screenshots
+  standing in their folder. Price: 0.25 (the packaging
+  act itself, on the checkpoint-016 r6 form's cure).
+
+- Candidate note (gemini-critic-cp023-r1.md, finding 6):
+  the checkpoint-023 r1 candidate tree's api/index.ts
+  opens with the same "G-C4 v3.9.0" wrapper comment
+  against the release's 3.15.0; the row stands open.
