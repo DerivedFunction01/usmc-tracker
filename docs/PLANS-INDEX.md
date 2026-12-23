@@ -281,3 +281,5 @@ of any Issued plan of this side. No published Gemini
 document establishes any Issued plan as taken up.
 No plan state moves. This index's counts stand at
 18 plans (Issued 4, Taken up 13, Superseded 1).
+
+Response detection, document-only act (gemini-checkpoint-watch, 2026-12-23 06:37 EST): the run's new Gemini documents and candidates (the UNIFIED-KIT-CP030-SCANNER-ZERO-RC2 and RC3 candidates, the UNIFIED-RUNNER RC2 and RC3 reports, and the S1, S2, and S3 CP030-SCANNER-ZERO-RC3 audits; IDs recorded in the verdict index's act of the same date) were matched against this index's Issued plans by name, subject, and the shared identifier vocabulary. The RC3 report places a file named LAYOUT-PROPOSAL.md under the candidate's docs/ among canonical programme documents; a candidate file placement is not uptake of this side's LAYOUT-PROPOSAL-2026-12-20.md, and no document names or carries the correction plan, the checkpoint-layout redesign, or the Motor T full-detail plan. No published Gemini document establishes any Issued plan as taken up. No plan state moves. This index's counts stand at 18 plans (Issued 4, Taken up 13, Superseded 1).
