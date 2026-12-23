@@ -5190,3 +5190,40 @@ the Postgres store, /api/packs answering, and
 /api/inventory answering 612 rows; face title
 "Inventory Tracker". Records push of this act:
 branch gap-register-2026-12-20 at 1e86202df95bbe4deb8634605b736554f9c10bfd.
+
+Deployment and advance entry (pass 28, the
+checkpoint-037 promoted grading act, 2026-12-23):
+checkpoint-037 (v3.28.0-cp037-rc1) landed whole on
+origin main at 48921bc7820e3f3b0059d9999690c80f39c99901
+over 2d9d510, tree
+4029552a04e8aa67096495e2f7c97a21ad1c56fc, 1843 tracked
+files, one landing commit, fast-forward push, no
+force, fresh-clone verification of tip and tree after
+the push; the superseded main preserved first in the
+full-refs bundle
+usmc-tracker-pre-main-advance-cp037-2026-12-23.bundle
+(SHA-256 b864dd23125d8d331677e88c2aac294a14c70f
+228e129c4de047274646ad1dfd, bundle-verified,
+clone-from-bundle proof before the push); the new
+main published as checkpoint fold-024
+(EAF-RELEASE-20261223-1923-fold-024, Drive folder
+1DktWtVbREH-eA-x6oZ7rlXkU9tYf6tqt) with channel twin
+REBASE-48921bc (bundle SHA-256
+ad16023f9e5155a6802f0681072d62a98e625961b8d89347e9
+cb90d9ad4f9f1e, 26,717,241 bytes in four parts), the
+channel manifest and the series index updated in
+place, MD5-verified (index at 49 entries).
+Checkpoint-037 deployed to Vercel production from
+the cp037-deploy staging workspace (the standing
+staging shim only in the workspace) with the cached
+Vercel CLI, as deployment
+dpl_7y8yLH3oGtQB3kRoLTsG8oDooQBQ, aliased to
+https://usmc-tracker.vercel.app; verified HTTP 200,
+served bytes identical to the published hosted
+artifact (SHA-256 56419820501effdfd707e212b678abc0
+027a67894070079766d8233468047cf9), /api/health at
+3.28.0-cp037-rc1 with the motor-t pack standing on
+the Postgres store, /api/packs answering, and
+/api/inventory answering 612 rows; face title
+"Inventory Tracker". Records push of this act:
+branch gap-register-2026-12-20 at TIPPLACEHOLDER.

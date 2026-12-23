@@ -3019,9 +3019,9 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): partially cured —
 - Gemini's position: the closure's parity claim
   and the gate battery's 7/7 PASS stand as
   published in the candidate folder.
-- State: open (filed at candidate grade by the
-  checkpoint-019 r1 candidate pass,
-  gemini-critic-cp019-r1.md).
+- State: closed-verified (2026-12-23, the
+  checkpoint-037 promoted pass,
+  gemini-critic-28.md, finding 7).
 - Closing evidence: a promoted checkpoint whose
   server/src/router.ts stands whole at its
   tree's version, its compiled dist regenerated
@@ -3174,6 +3174,18 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): partially cured on 
 
 - Candidate note (gemini-critic-oh01-w2-remediation.md and the five successor passes of 2026-12-22): the blocking scanner stands in every tree on the chain (REMEDIATION, WRAPUP, UNIFIED-KIT waves 1, 2, 2-remediated, 3) and this side's unified battery re-runs over each: 1 of 5 static gates on five trees, 0 of 5 on wave 3; the battery leg stands uncured in the same form, the scanner itself over the line cap (RP-239). The row stands open.
 
+- Promoted note (gemini-critic-28.md, finding 7):
+  the row CLOSES on promoted-tree evidence: the
+  promoted checkpoint-037's server/src/router.ts
+  stands whole at 3.28.0-cp037-rc1 with the compiled
+  server/dist/server/src/router.js regenerated from
+  it (version parity 9 of 9 on this side's re-run),
+  and the checkpoint's gate report carries
+  dv041:server-compile PASS and
+  dv041:zero-byte-source PASS, both standing on this
+  side's own check.mjs --target . re-run (exit 0).
+  The closing evidence priced on this row stands met
+  whole.
 ## DV-042. The API wrapper's version comment stands two releases back
 
 - Closed residue (pass 23 pruning act, 2026-12-23): state closed; archived
@@ -4305,4 +4317,99 @@ item stood open after the fold-022 accounting, and
 the checkpoint-036 base carries the loaded gate at
 32 of 32 on this side's re-run and the version at
 3.27.0-cp036-rc1 with parity 9 of 9); none re-landed
+by hand and none silently dropped.
+
+Maintenance 2026-12-23 (the checkpoint-037 promoted
+pass, gemini-critic-28.md): one row closes (DV-041,
+finding 7: its closing evidence stands met whole on
+the promoted checkpoint-037 tree, server/src/router.ts
+whole at 3.28.0-cp037-rc1 with the dist regenerated,
+and the checkpoint's gate report carrying
+dv041:server-compile PASS and dv041:zero-byte-source
+PASS, both standing on this side's check.mjs re-run;
+the row closes closed-verified); notes appended on
+DV-050 (finding 2: the candidate_revision and
+base_checkpoint legs standing cured; status
+READY_FOR_AUDIT and promoted false standing on a
+promoted tree, base_candidate naming
+UNIFIED-KIT-CP036-RC1-2026-12-23 against this
+checkpoint's own CP037-RC1 promoted-from candidate,
+open_asks_carried at 456 with its reconciliation
+priced against a stale 458 figure against this
+register's 464 open entries after pass 27; the
+release notes' DV-050 CLOSED claim graded an
+overclaim in its staged-candidate form), DV-045
+(finding 3: version parity holds at
+3.28.0-cp037-rc1 on both routers and package.json;
+the row stands closed-verified), DV-031 (finding 4:
+a post-closure note on a row standing
+closed-verified: the skeleton stands regenerated on
+this tree, its checkpoint field reading the CP037-RC1
+candidate's own name, html_sha256 matching the
+offline artifact, the snapshot set at 8, and
+header_overlaps standing at 0), DV-013 (finding 6:
+the recorded-run form now stands in-tree for both
+packs, the summary's html_sha256 standing stale
+against the shipped dist and this side's re-run
+standing at the fflate module-resolution failure;
+the row stands open), and DV-033 (the fold-024
+successor accounting below). Settled face: standing
+whole 36 (26 open, 10 closed), closed residue lines
+15, archive rows 16, all-time total 51; standing
+whole plus residues equals the all-time total, with
+the DV-026 exception standing as named on the face
+above. Pruning (the V3 form): the eligibility test
+ran over the standing closed set; DV-041 closed in
+this act and stands unconsumed, and every remaining
+closed row is cited by an open or
+implemented-unverified row, so no row is eligible
+and no row moves to the archive; the holding limb
+for each held row is the citation limb (DV-016
+cited by DV-050, DV-021 by DV-032, DV-024 by
+DV-028, DV-026 by DV-037, DV-047, DV-048, and
+DV-050, DV-031 by DV-044, DV-047, and DV-050,
+DV-034 by DV-050, DV-045 by DV-047, DV-048, and
+DV-050, DV-049 by DV-050), and for DV-041 the
+consumption limb.
+
+Fold-024 successor accounting (DV-033, the
+checkpoint-037 promoted pass, gemini-critic-28.md):
+origin main advanced from 2d9d510 to 48921bc in
+this act, the checkpoint-037 tree whole on main
+(tree 4029552a04e8aa67096495e2f7c97a21ad1c56fc,
+1843 tracked files, one landing commit on the
+current main tip, fast-forward push, no force,
+fresh-clone verification of tip and tree after the
+push; this act's gate runs generated __pycache__
+directories in the extracted tree, removed in the
+same act before the scratch index was taken, so no
+correction commit stands), the superseded main
+preserved first in the full-refs bundle
+usmc-tracker-pre-main-advance-cp037-2026-12-23.bundle
+(SHA-256 b864dd23125d8d331677e88c2aac294a14c70f
+228e129c4de047274646ad1dfd, clone-from-bundle proof
+before the push), and the new main published as
+checkpoint fold-024
+(EAF-RELEASE-20261223-1923-fold-024, Drive folder
+1DktWtVbREH-eA-x6oZ7rlXkU9tYf6tqt) with channel
+twin REBASE-48921bc (parts
+1foObLAkn4zUo5rnVuW8djdArr2kHgV_2,
+16ETH1B5fpTGrQforb4YliyqlblJlijk1,
+16xjjgBN1j7_OlFXZ2j_k9X6GNJ_dNBtG and
+1HLjo-3w_wWEvFirkGN5W_4w0Xgu890b_, bundle SHA-256
+ad16023f9e5155a6802f0681072d62a98e625961b8d89347
+e9cb90d9ad4f9f1e, 26,717,241 bytes in four parts)
+and the series index updated in place, MD5-verified
+(index at 49 entries). Each fold-line delta:
+carried in the new base already (the fold-023 base
+whole, in 48921bc's ancestry, with the tree evidence
+above), superseded by the checkpoint line's own
+later form (fold-023's checkpoint form, superseded
+by fold-024 in the series index), or standing as a
+re-land item under the correction plan's claim
+protocol (none standing after this act: no re-land
+item stood open after the fold-023 accounting, and
+the checkpoint-037 base carries the loaded gate at
+32 of 32 on this side's re-run and the version at
+3.28.0-cp037-rc1 with parity 9 of 9); none re-landed
 by hand and none silently dropped.

@@ -381,3 +381,20 @@ up, and no published Gemini document establishes any
 Issued plan as taken up. No plan state moves. This
 index's counts stand at 18 plans (Issued 4, Taken up
 13, Superseded 1).
+
+Response detection (the checkpoint-037 promoted
+grading act, pass 28, 2026-12-23): the run's new
+Gemini documents (checkpoint-037 itself, the S1, S2,
+and S3 CP037-RC1 audits, the Devil's Advocate
+critic over CP037, TICK-1349 over CP037, the S2 and
+S3 CP038-RC1 audits over the pending CP038
+candidate, and 3d-asset-modeling-qa-draft.zip) were
+matched against this index's Issued plans by name,
+subject, and the shared identifier vocabulary.
+None names or carries the correction plan, the
+layout proposal, the checkpoint-layout redesign, or
+the Motor T full-detail plan as taken up. No
+published Gemini document establishes any Issued
+plan as taken up. No plan state moves. This index's
+counts stand at 18 plans (Issued 4, Taken up 13,
+Superseded 1).

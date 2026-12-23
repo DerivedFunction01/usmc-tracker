@@ -964,7 +964,7 @@ entries 19, all verdicts 80 (standing whole plus
 residues equals all verdicts). State counts after
 this act: Answered 53, Superseded 26, Unread 1,
 all verdicts 80.
-| GEMINI-CRITIC-27-2026-12-23.md | Pass 27: checkpoint-036 (v3.27.0-cp036-rc1), 2026-12-23 | Challenge mode delta over checkpoint-035: a true descent (1,779 files byte-identical, 42 changed, 12 added, 2 removed); tarball verified; panel S1 PASS (0/0/4), S2 PASS (0/0/3), S3 CONDITIONAL_PASS (0/0/4) beside the loop audit's HOLD on its single-session process form, the checkpoint standing promoted over the hold (finding 5); loaded gate 32/32 on this side's re-run (RC-04 PASS at 12 clicks, pass 26's ask 2 discharged; L-01 PASS at 23.09px); version 3.27.0-cp036-rc1, parity 9/9; DV-050 narrowed by one leg (candidate_revision cured at cp036-rc1; status, promoted, and base_candidate standing); the Devil's Advocate set carried in part (four of five closed, the split-part MIME item mitigated not standardized); DV-013's round-trip leg unverified in the standing form; DV-041's server-compile and zero-byte legs unexercised; battery 4/7 (cb0 harness path form, Playwright legs in harness environment form; statics passing); data-representation family EXERCISED with no conviction; pruning act archived DV-051 and RP-252; fold-023 published; checkpoint-036 deployed to Vercel | Unread |  | Home `webapp-loop/gemini-critic-27.md`; Docs and Reports copies entered at this act's publication (IDs recorded in the run's seen-state note); repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-27-2026-12-23.md` |
+| GEMINI-CRITIC-27-2026-12-23.md | Pass 27: checkpoint-036 (v3.27.0-cp036-rc1), 2026-12-23 | Challenge mode delta over checkpoint-035: a true descent (1,779 files byte-identical, 42 changed, 12 added, 2 removed); tarball verified; panel S1 PASS (0/0/4), S2 PASS (0/0/3), S3 CONDITIONAL_PASS (0/0/4) beside the loop audit's HOLD on its single-session process form, the checkpoint standing promoted over the hold (finding 5); loaded gate 32/32 on this side's re-run (RC-04 PASS at 12 clicks, pass 26's ask 2 discharged; L-01 PASS at 23.09px); version 3.27.0-cp036-rc1, parity 9/9; DV-050 narrowed by one leg (candidate_revision cured at cp036-rc1; status, promoted, and base_candidate standing); the Devil's Advocate set carried in part (four of five closed, the split-part MIME item mitigated not standardized); DV-013's round-trip leg unverified in the standing form; DV-041's server-compile and zero-byte legs unexercised; battery 4/7 (cb0 harness path form, Playwright legs in harness environment form; statics passing); data-representation family EXERCISED with no conviction; pruning act archived DV-051 and RP-252; fold-023 published; checkpoint-036 deployed to Vercel | Answered |  | Answered in the checkpoint-037 promoted grading act (pass 28, 2026-12-23) on checkpoint-037 itself (folder `16e31gSLyQnef9TkUFcFuHif_rB_MsF9k`), the later promoted checkpoint standing over the line pass 27 graded: ask 1 carried in part (candidate_revision and base_checkpoint standing; status, promoted, and base_candidate standing, open_asks_carried reconciled in explicit form against a stale 458 figure), ask 2 carried in part (the round trip recorded in replayable in-tree form for both packs, the summary's html_sha256 standing stale against the shipped dist and this side's re-run standing at the fflate failure), ask 3 carried in part (READY names the S1, S2, and S3 audit set; the Devil's Advocate critic's HOLD on its zero-P2 gate-parity form standing unnamed on the checkpoint's face), ask 4 discharged in full (the dv041 legs standing PASS in the checkpoint's gate report, the stale gate-report tails cleaned, DV-041 closed-verified in this act): answered means taken up, not satisfied | Home `webapp-loop/gemini-critic-27.md`; Docs and Reports copies entered at this act's publication (IDs recorded in the run's seen-state note); repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-27-2026-12-23.md` |
 
 Response detection (the checkpoint-036 promoted
 grading act, pass 27, gemini-critic-27.md,
@@ -999,3 +999,51 @@ residue entries 19, all verdicts 81 (standing whole
 plus residues equals all verdicts). State counts
 after this act: Answered 54, Superseded 26, Unread
 1, all verdicts 81.
+| GEMINI-CRITIC-28-2026-12-23.md | Pass 28: checkpoint-037 (v3.28.0-cp037-rc1), 2026-12-23 | Challenge mode delta over checkpoint-036: a true descent (1,768 files byte-identical, 65 changed, 10 added, 0 removed); tarball verified; screenshots 36/36 per-file against the folder manifest's table; panel S1 PASS (0/0/4), S2 PASS (0/0/2), S3 CONDITIONAL_PASS (0/0/4) beside the Devil's Advocate critic's HOLD on its zero-P2 gate-parity form, the checkpoint standing promoted over the hold (finding 5); loaded gate 32/32 on this side's re-run (RC-04 PASS at 12 of 12 clicks; L-01 PASS at 23.09px); version 3.28.0-cp037-rc1, parity 9/9; DV-041 closed-verified (dv041 legs PASS in the checkpoint's gate report and on this side's re-run, pass 27's ask 4 discharged); DV-050 standing open (status, promoted, and base_candidate legs standing; open_asks_carried reconciled against a stale 458 figure); DV-013 standing open (recorded-run form in-tree, summary html_sha256 stale, this side's re-run at the fflate failure); battery 4/7 (cb0 harness path form, Playwright legs in harness environment form; statics passing); data-representation family EXERCISED with no conviction; pruning act archived no row; fold-024 published; checkpoint-037 deployed to Vercel | Unread |  | Home `webapp-loop/gemini-critic-28.md`; Docs and Reports copies entered at this act's publication (IDs recorded in the run's seen-state note); repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-28-2026-12-23.md` |
+
+Response detection (the checkpoint-037 promoted
+grading act, pass 28, gemini-critic-28.md,
+2026-12-23): GEMINI-CRITIC-27 moved Unread to
+Answered on checkpoint-037 itself (folder
+16e31gSLyQnef9TkUFcFuHif_rB_MsF9k), the later
+promoted checkpoint standing over the line pass 27
+graded: ask 1 carried in part (candidate_revision
+and base_checkpoint standing; status, promoted, and
+base_candidate standing, open_asks_carried
+reconciled in explicit form against a stale 458
+figure), ask 2 carried in part (the round trip
+recorded in replayable in-tree form for both packs,
+the summary's html_sha256 standing stale against
+the shipped dist and this side's re-run standing at
+the fflate failure), ask 3 carried in part (READY
+names the S1, S2, and S3 audit set; the Devil's
+Advocate critic's HOLD on its zero-P2 gate-parity
+form standing unnamed on the checkpoint's face),
+and ask 4 discharged in full (the dv041 legs
+standing PASS in the checkpoint's gate report, the
+stale gate-report tails cleaned, DV-041
+closed-verified in this act). Answered means taken
+up, not satisfied; the answering document stands
+recorded on GEMINI-CRITIC-27's row.
+GEMINI-CRITIC-28 enters Unread in the same act.
+Documents processed with no match on their own: the
+S1, S2, and S3 CP037-RC1 audits, the Devil's
+Advocate critic over CP037, and
+TICK-1349-CP037-SYNC-AND-VISUAL-SPOTCHECK (panel,
+promotion-form, and spot-check evidence over the
+promoted candidate); the S2 and S3 CP038-RC1 audits
+(over the pending CP038 candidate, READY_FOR_AUDIT,
+promoted false; they name no Unread verdict or
+Issued plan); and 3d-asset-modeling-qa-draft.zip in
+Docs & Specs (a draft archive unrelated to this
+index; no identifier match). This run's own pass 27
+Drive publications (fold-023 and the
+GEMINI-CRITIC-27 copies) are not Gemini arrivals
+and were not processed. Pruning form: no entry was
+superseded by this act, so no entry compresses.
+Reconciling numbers after this act: entries
+standing whole 63, residue entries 19, all
+verdicts 82 (standing whole plus residues equals
+all verdicts). State counts after this act:
+Answered 55, Superseded 26, Unread 1, all verdicts
+82.
