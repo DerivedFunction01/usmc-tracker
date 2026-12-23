@@ -5074,6 +5074,6 @@ pass 25 verdict (docs/GEMINI-CRITIC-25-2026-12-23.md),
 the maintained divergence and gap registers and
 their archives, the verdict and plans indexes, and
 this rebase record stand committed on branch
-gap-register-2026-12-20 at TIPPLACEHOLDER;
+gap-register-2026-12-20 at 6744795c7886168f5576659f9174542c0352bfec;
 remote tip verified. This entry follows in the
 act's second records commit on the same branch.
