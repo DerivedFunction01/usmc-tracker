@@ -1,0 +1,114 @@
+{
+  "axis_convention": "Y-up, axis on Y, tip at y=0, head top at y=h; sizes and thread variants are parameters, never files",
+  "basis": "proxy",
+  "basis_tag": "proxy",
+  "containment_class": "none",
+  "dimensional_claim": false,
+  "dimensions_m": {
+    "d": 0.01,
+    "h": 0.023,
+    "w": 0.01
+  },
+  "drive_form": "slotted",
+  "family_id": "FST-FLAT-SLOT",
+  "finish_variants": [
+    {
+      "category": "shop_finish",
+      "color_tokens": {
+        "accent": "#CBD5E1",
+        "dusk_primary": "#A8B5C7",
+        "primary": "#94A3B8",
+        "secondary": "#64748B",
+        "stroke": "#334155"
+      },
+      "finish_id": "FIN-GALV-STEEL",
+      "label": "Galvanized Steel",
+      "material": "galvanized_steel",
+      "standard_ref": "Common pack fastener default"
+    }
+  ],
+  "geometry_mm": {
+    "drive_depth": 1.4,
+    "drive_width": 1.2,
+    "head_diameter": 10.0,
+    "head_height": 3.0,
+    "length_under_head": 20.0,
+    "shank_diameter": 5.0,
+    "tip_chamfer": 0.8
+  },
+  "group": "Fasteners",
+  "head_form": "flat_countersunk_82deg",
+  "label": "Flat Head Screw, Slotted Drive",
+  "parameters": {
+    "length_under_head_mm": {
+      "default": 20,
+      "enum": [
+        10,
+        12,
+        16,
+        20,
+        25,
+        30
+      ],
+      "unit": "mm"
+    },
+    "nominal_diameter_mm": {
+      "default": 5,
+      "enum": [
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "unit": "mm"
+    },
+    "thread_pitch_mm": {
+      "default": 0.8,
+      "enum": [
+        0.5,
+        0.7,
+        0.8,
+        1.0,
+        1.25
+      ],
+      "note": "ISO coarse pitch for the nominal diameter; thread form is a parameter, not modelled geometry",
+      "unit": "mm"
+    }
+  },
+  "sizing_variants": [],
+  "standard_ref": "ISO 2009 form (slotted countersunk flat head screw)",
+  "status": "authored",
+  "geometry_ref": {
+    "obj_path": "obj/fst-flat-slot.obj",
+    "obj_sha256": "d3a17e252b18e748c7737797b97bd19a30bb2100142ecd8ffb279500eed4fcaf",
+    "reusable_single_mesh": true,
+    "reference_form": "common:<pack>/assets/obj path resolved through the mounts closure; never copied into a working pack",
+    "mesh_verification": {
+      "vertices": 650,
+      "faces": 1296,
+      "groups": 4,
+      "bytes": 35677,
+      "edges": 1944,
+      "degenerate_faces": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_winding_edges": 0,
+      "bbox_m": {
+        "w": 0.01,
+        "d": 0.01,
+        "h": 0.023,
+        "y_min": 0.0,
+        "y_max": 0.023
+      },
+      "bbox_delta_m": {
+        "dw": 0.0,
+        "dd": 0.0,
+        "dh": 0.0
+      }
+    }
+  },
+  "svg_refs": {
+    "top_down": "svg/plan/fst-flat-slot-top.svg",
+    "front_elevation": "svg/elev/fst-flat-slot-elev.svg"
+  }
+}

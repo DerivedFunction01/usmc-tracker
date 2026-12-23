@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460.0 428.0" width="460" height="428" role="img" aria-label="FST-SOCK-CAP Front Elevation">
+  <title>FST-SOCK-CAP Front Elevation</title>
+  <desc>Parametric front elevation for Socket Head Cap Screw, Hex Socket Drive (overall 31.0 mm), generated from the .param.json source.</desc>
+  <rect x="0" y="0" width="460.0" height="428.0" fill="#F8FAFC"/>
+  <rect x="12" y="12" width="436.0" height="46" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+  <text x="24" y="33" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">FST-SOCK-CAP FRONT ELEVATION</text>
+  <text x="24" y="49" font-family="Arial, sans-serif" font-size="10.5" fill="#334155">Socket Head Cap Screw, Hex Socket Drive (overall 31.0 mm)</text>
+  <text x="436.0" y="33" text-anchor="end" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">FIN-BLACK-OXIDE</text>
+  <text x="436.0" y="49" text-anchor="end" font-family="Arial, sans-serif" font-size="9.5" fill="#64748B">common pack, mounts reference</text>
+  <g id="layer-hero">
+    <rect x="183.0" y="147.0" width="54.0" height="225.0" fill="#18181B" stroke="#09090B" stroke-width="1.4"/>
+    <rect x="165.0" y="93.0" width="90.0" height="54.0" fill="#27272A" stroke="#09090B" stroke-width="1.4"/>
+    <rect x="187.5" y="93.0" width="45.0" height="27.0" fill="#F8FAFC"/>
+  </g>
+  <g id="layer-dims">
+    <line x1="330.0" y1="372.0" x2="330.0" y2="93.0" stroke="#0F172A" stroke-width="1"/>
+    <text x="335.0" y="232.5" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#0F172A">H = 31.0 mm</text>
+    <line x1="110.0" y1="382.0" x2="310.0" y2="382.0" stroke="#0F172A" stroke-width="1"/>
+  </g>
+</svg>

@@ -1,0 +1,367 @@
+{
+  "overall_status": "pass",
+  "files_scanned": 6,
+  "asset_class": "hand_tool",
+  "lod": 0,
+  "totals": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 19
+  },
+  "clone_clusters": [],
+  "assets": [
+    {
+      "file": "fst-button-torx.obj",
+      "path": "packs/common/assets/obj/fst-button-torx.obj",
+      "status": "pass",
+      "metrics": {
+        "verts": 794,
+        "used_verts": 794,
+        "faces": 1584,
+        "groups": 4,
+        "bytes": 43345,
+        "avg_faces_per_group": 396.0,
+        "bbox_min": [
+          -0.005,
+          0.0,
+          -0.005
+        ],
+        "bbox_max": [
+          0.005,
+          0.0189,
+          0.005
+        ],
+        "bbox_dims": [
+          0.01,
+          0.0189,
+          0.01
+        ],
+        "topology_fingerprint": "794:1584:4:0.5:0.5",
+        "zero_area_faces": 0,
+        "total_edges": 2376,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "winding_conflicts": 0,
+        "component_count": 1,
+        "orphan_verts": 0
+      },
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 4
+      },
+      "findings": [
+        {
+          "severity": "P2",
+          "code": "GEOM-OVERLAP-001",
+          "message": "Sibling groups drive_recess and head bounding boxes overlap by 100% of the smaller group's volume; confirm the interpenetration is a real joint, not a proxy envelope."
+        },
+        {
+          "severity": "P2",
+          "code": "GEOM-OVERLAP-001",
+          "message": "Sibling groups drive_recess and head_top bounding boxes overlap by 100% of the smaller group's volume; confirm the interpenetration is a real joint, not a proxy envelope."
+        },
+        {
+          "severity": "P2",
+          "code": "GEOM-OVERLAP-001",
+          "message": "Sibling groups head and head_top bounding boxes overlap by 100% of the smaller group's volume; confirm the interpenetration is a real joint, not a proxy envelope."
+        },
+        {
+          "severity": "P2",
+          "code": "GEOM-OVERLAP-001",
+          "message": "Sibling groups head and shank bounding boxes overlap by 100% of the smaller group's volume; confirm the interpenetration is a real joint, not a proxy envelope."
+        }
+      ]
+    },
+    {
+      "file": "fst-flat-slot.obj",
+      "path": "packs/common/assets/obj/fst-flat-slot.obj",
+      "status": "pass",
+      "metrics": {
+        "verts": 650,
+        "used_verts": 650,
+        "faces": 1296,
+        "groups": 4,
+        "bytes": 35677,
+        "avg_faces_per_group": 324.0,
+        "bbox_min": [
+          -0.005,
+          0.0,
+          -0.005
+        ],
+        "bbox_max": [
+          0.005,
+          0.023,
+          0.005
+        ],
+        "bbox_dims": [
+          0.01,
+          0.023,
+          0.01
+        ],
+        "topology_fingerprint": "650:1296:4:0.4:0.4",
+        "zero_area_faces": 0,
+        "total_edges": 1944,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "winding_conflicts": 0,
+        "component_count": 1,
+        "orphan_verts": 0
+      },
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 5
+      },
+      "findings": [
+        {
+          "severity": "P2",
+          "code": "GEOM-OVERLAP-001",
+          "message": "Sibling groups drive_recess and head bounding boxes overlap by 100% of the smaller group's volume; confirm the interpenetration is a real joint, not a proxy envelope."
+        },
+        {
+          "severity": "P2",
+          "code": "GEOM-OVERLAP-001",
+          "message": "Sibling groups drive_recess and head_top bounding boxes overlap by 29% of the smaller group's volume; confirm the interpenetration is a real joint, not a proxy envelope."
+        },
+        {
+          "severity": "P2",
+          "code": "GEOM-OVERLAP-001",
+          "message": "Sibling groups drive_recess and shank bounding boxes overlap by 58% of the smaller group's volume; confirm the interpenetration is a real joint, not a proxy envelope."
+        },
+        {
+          "severity": "P2",
+          "code": "GEOM-OVERLAP-001",
+          "message": "Sibling groups head and head_top bounding boxes overlap by 100% of the smaller group's volume; confirm the interpenetration is a real joint, not a proxy envelope."
+        },
+        {
+          "severity": "P2",
+          "code": "GEOM-OVERLAP-001",
+          "message": "Sibling groups head and shank bounding boxes overlap by 100% of the smaller group's volume; confirm the interpenetration is a real joint, not a proxy envelope."
+        }
+      ]
+    },
+    {
+      "file": "fst-hex-bolt.obj",
+      "path": "packs/common/assets/obj/fst-hex-bolt.obj",
+      "status": "pass",
+      "metrics": {
+        "verts": 578,
+        "used_verts": 578,
+        "faces": 1152,
+        "groups": 3,
+        "bytes": 31438,
+        "avg_faces_per_group": 384.0,
+        "bbox_min": [
+          -0.0075,
+          0.0,
+          -0.0065
+        ],
+        "bbox_max": [
+          0.0075,
+          0.0357,
+          0.0065
+        ],
+        "bbox_dims": [
+          0.015,
+          0.0357,
+          0.013
+        ],
+        "topology_fingerprint": "578:1152:3:0.4:0.4",
+        "zero_area_faces": 0,
+        "total_edges": 1728,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "winding_conflicts": 0,
+        "component_count": 1,
+        "orphan_verts": 0
+      },
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 1
+      },
+      "findings": [
+        {
+          "severity": "P2",
+          "code": "GEOM-OVERLAP-001",
+          "message": "Sibling groups shank and washer_face bounding boxes overlap by 100% of the smaller group's volume; confirm the interpenetration is a real joint, not a proxy envelope."
+        }
+      ]
+    },
+    {
+      "file": "fst-hex-nut.obj",
+      "path": "packs/common/assets/obj/fst-hex-nut.obj",
+      "status": "pass",
+      "metrics": {
+        "verts": 432,
+        "used_verts": 432,
+        "faces": 864,
+        "groups": 2,
+        "bytes": 23371,
+        "avg_faces_per_group": 432.0,
+        "bbox_min": [
+          -0.0075,
+          0.0,
+          -0.0065
+        ],
+        "bbox_max": [
+          0.0075,
+          0.0068,
+          0.0065
+        ],
+        "bbox_dims": [
+          0.015,
+          0.0068,
+          0.013
+        ],
+        "topology_fingerprint": "432:864:2:0.9:0.5",
+        "zero_area_faces": 0,
+        "total_edges": 1296,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "winding_conflicts": 0,
+        "component_count": 1,
+        "orphan_verts": 0
+      },
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 1
+      },
+      "findings": [
+        {
+          "severity": "P2",
+          "code": "GEOM-OVERLAP-001",
+          "message": "Sibling groups bore and head bounding boxes overlap by 100% of the smaller group's volume; confirm the interpenetration is a real joint, not a proxy envelope."
+        }
+      ]
+    },
+    {
+      "file": "fst-pan-phillips.obj",
+      "path": "packs/common/assets/obj/fst-pan-phillips.obj",
+      "status": "pass",
+      "metrics": {
+        "verts": 794,
+        "used_verts": 794,
+        "faces": 1584,
+        "groups": 4,
+        "bytes": 43448,
+        "avg_faces_per_group": 396.0,
+        "bbox_min": [
+          -0.005,
+          0.0,
+          -0.005
+        ],
+        "bbox_max": [
+          0.005,
+          0.0235,
+          0.005
+        ],
+        "bbox_dims": [
+          0.01,
+          0.0235,
+          0.01
+        ],
+        "topology_fingerprint": "794:1584:4:0.4:0.4",
+        "zero_area_faces": 0,
+        "total_edges": 2376,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "winding_conflicts": 0,
+        "component_count": 1,
+        "orphan_verts": 0
+      },
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 4
+      },
+      "findings": [
+        {
+          "severity": "P2",
+          "code": "GEOM-OVERLAP-001",
+          "message": "Sibling groups drive_recess and head bounding boxes overlap by 100% of the smaller group's volume; confirm the interpenetration is a real joint, not a proxy envelope."
+        },
+        {
+          "severity": "P2",
+          "code": "GEOM-OVERLAP-001",
+          "message": "Sibling groups drive_recess and head_top bounding boxes overlap by 100% of the smaller group's volume; confirm the interpenetration is a real joint, not a proxy envelope."
+        },
+        {
+          "severity": "P2",
+          "code": "GEOM-OVERLAP-001",
+          "message": "Sibling groups head and head_top bounding boxes overlap by 100% of the smaller group's volume; confirm the interpenetration is a real joint, not a proxy envelope."
+        },
+        {
+          "severity": "P2",
+          "code": "GEOM-OVERLAP-001",
+          "message": "Sibling groups head and shank bounding boxes overlap by 100% of the smaller group's volume; confirm the interpenetration is a real joint, not a proxy envelope."
+        }
+      ]
+    },
+    {
+      "file": "fst-socket-cap.obj",
+      "path": "packs/common/assets/obj/fst-socket-cap.obj",
+      "status": "pass",
+      "metrics": {
+        "verts": 794,
+        "used_verts": 794,
+        "faces": 1584,
+        "groups": 4,
+        "bytes": 43353,
+        "avg_faces_per_group": 396.0,
+        "bbox_min": [
+          -0.005,
+          0.0,
+          -0.005
+        ],
+        "bbox_max": [
+          0.005,
+          0.031,
+          0.005
+        ],
+        "bbox_dims": [
+          0.01,
+          0.031,
+          0.01
+        ],
+        "topology_fingerprint": "794:1584:4:0.3:0.3",
+        "zero_area_faces": 0,
+        "total_edges": 2376,
+        "open_edges": 0,
+        "non_manifold_edges": 0,
+        "winding_conflicts": 0,
+        "component_count": 1,
+        "orphan_verts": 0
+      },
+      "counts": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 4
+      },
+      "findings": [
+        {
+          "severity": "P2",
+          "code": "GEOM-OVERLAP-001",
+          "message": "Sibling groups drive_recess and head bounding boxes overlap by 100% of the smaller group's volume; confirm the interpenetration is a real joint, not a proxy envelope."
+        },
+        {
+          "severity": "P2",
+          "code": "GEOM-OVERLAP-001",
+          "message": "Sibling groups drive_recess and head_top bounding boxes overlap by 100% of the smaller group's volume; confirm the interpenetration is a real joint, not a proxy envelope."
+        },
+        {
+          "severity": "P2",
+          "code": "GEOM-OVERLAP-001",
+          "message": "Sibling groups head and head_top bounding boxes overlap by 100% of the smaller group's volume; confirm the interpenetration is a real joint, not a proxy envelope."
+        },
+        {
+          "severity": "P2",
+          "code": "GEOM-OVERLAP-001",
+          "message": "Sibling groups head and shank bounding boxes overlap by 100% of the smaller group's volume; confirm the interpenetration is a real joint, not a proxy envelope."
+        }
+      ]
+    }
+  ]
+}

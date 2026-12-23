@@ -1,0 +1,100 @@
+{
+  "axis_convention": "Y-up, axis on Y, bottom face at y=0, top face at y=h; the through bore stands for the internal thread, whose size is a parameter, never a file",
+  "basis": "proxy",
+  "basis_tag": "proxy",
+  "containment_class": "none",
+  "dimensional_claim": false,
+  "dimensions_m": {
+    "d": 0.013,
+    "h": 0.0068,
+    "w": 0.015,
+    "note": "w is across corners, d is across flats for hex forms"
+  },
+  "drive_form": "external_hex",
+  "family_id": "FST-HEX-NUT",
+  "finish_variants": [
+    {
+      "category": "shop_finish",
+      "color_tokens": {
+        "accent": "#CBD5E1",
+        "dusk_primary": "#A8B5C7",
+        "primary": "#94A3B8",
+        "secondary": "#64748B",
+        "stroke": "#334155"
+      },
+      "finish_id": "FIN-GALV-STEEL",
+      "label": "Galvanized Steel",
+      "material": "galvanized_steel",
+      "standard_ref": "Common pack fastener default"
+    }
+  ],
+  "geometry_mm": {
+    "bore_diameter": 6.8,
+    "chamfer_diameter": 12.2,
+    "head_across_flats": 13.0,
+    "head_height": 6.8
+  },
+  "group": "Fasteners",
+  "head_form": "hex_prism_chamfered",
+  "label": "Hex Nut",
+  "parameters": {
+    "nominal_diameter_mm": {
+      "default": 8,
+      "enum": [
+        5,
+        6,
+        8,
+        10,
+        12
+      ],
+      "unit": "mm"
+    },
+    "thread_pitch_mm": {
+      "default": 1.25,
+      "enum": [
+        0.8,
+        1.0,
+        1.25,
+        1.5,
+        1.75
+      ],
+      "note": "ISO coarse pitch for the nominal diameter; internal thread form is a parameter, not modelled geometry",
+      "unit": "mm"
+    }
+  },
+  "sizing_variants": [],
+  "standard_ref": "ISO 4032 form (hexagon regular nut, style 1)",
+  "status": "authored",
+  "geometry_ref": {
+    "obj_path": "obj/fst-hex-nut.obj",
+    "obj_sha256": "d0879c1e77f8239c556d4d2018319c2be5b122a252d7cf3beca2d287cab50e7a",
+    "reusable_single_mesh": true,
+    "reference_form": "common:<pack>/assets/obj path resolved through the mounts closure; never copied into a working pack",
+    "mesh_verification": {
+      "vertices": 432,
+      "faces": 864,
+      "groups": 2,
+      "bytes": 23371,
+      "edges": 1296,
+      "degenerate_faces": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_winding_edges": 0,
+      "bbox_m": {
+        "w": 0.01501,
+        "d": 0.013,
+        "h": 0.0068,
+        "y_min": 0.0,
+        "y_max": 0.0068
+      },
+      "bbox_delta_m": {
+        "dw": 1e-05,
+        "dd": 0.0,
+        "dh": 0.0
+      }
+    }
+  },
+  "svg_refs": {
+    "top_down": "svg/plan/fst-hex-nut-top.svg",
+    "front_elevation": "svg/elev/fst-hex-nut-elev.svg"
+  }
+}

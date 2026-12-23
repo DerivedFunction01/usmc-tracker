@@ -1,0 +1,123 @@
+{
+  "axis_convention": "Y-up, axis on Y, tip at y=0, head top at y=h; sizes and thread variants are parameters, never files",
+  "basis": "proxy",
+  "basis_tag": "proxy",
+  "containment_class": "none",
+  "dimensional_claim": false,
+  "dimensions_m": {
+    "d": 0.01,
+    "h": 0.0235,
+    "w": 0.01
+  },
+  "drive_form": "phillips_cross",
+  "family_id": "FST-PAN-PHIL",
+  "finish_variants": [
+    {
+      "category": "shop_finish",
+      "color_tokens": {
+        "accent": "#CBD5E1",
+        "dusk_primary": "#A8B5C7",
+        "primary": "#94A3B8",
+        "secondary": "#64748B",
+        "stroke": "#334155"
+      },
+      "finish_id": "FIN-GALV-STEEL",
+      "label": "Galvanized Steel",
+      "material": "galvanized_steel",
+      "standard_ref": "Common pack fastener default"
+    }
+  ],
+  "geometry_mm": {
+    "drive_depth": 1.9,
+    "drive_width": 1.7,
+    "head_diameter": 10.0,
+    "head_height": 3.5,
+    "length_under_head": 20.0,
+    "shank_diameter": 5.0,
+    "tip_chamfer": 0.8
+  },
+  "group": "Fasteners",
+  "head_form": "pan",
+  "label": "Pan Head Screw, Phillips Drive",
+  "parameters": {
+    "length_under_head_mm": {
+      "default": 20,
+      "enum": [
+        10,
+        12,
+        16,
+        20,
+        25,
+        30
+      ],
+      "unit": "mm"
+    },
+    "nominal_diameter_mm": {
+      "default": 5,
+      "enum": [
+        3,
+        4,
+        5,
+        6,
+        8
+      ],
+      "unit": "mm"
+    },
+    "phillips_size": {
+      "default": 2,
+      "enum": [
+        1,
+        2,
+        3
+      ],
+      "unit": "option"
+    },
+    "thread_pitch_mm": {
+      "default": 0.8,
+      "enum": [
+        0.5,
+        0.7,
+        0.8,
+        1.0,
+        1.25
+      ],
+      "note": "ISO coarse pitch for the nominal diameter; thread form is a parameter, not modelled geometry",
+      "unit": "mm"
+    }
+  },
+  "sizing_variants": [],
+  "standard_ref": "ISO 7045 form (pan head screw, Phillips cross recess)",
+  "status": "authored",
+  "geometry_ref": {
+    "obj_path": "obj/fst-pan-phillips.obj",
+    "obj_sha256": "ea775f5f3bd469c72c7bb133f0d7be34c290499857105b2fc38d26a42fde9db2",
+    "reusable_single_mesh": true,
+    "reference_form": "common:<pack>/assets/obj path resolved through the mounts closure; never copied into a working pack",
+    "mesh_verification": {
+      "vertices": 794,
+      "faces": 1584,
+      "groups": 4,
+      "bytes": 43448,
+      "edges": 2376,
+      "degenerate_faces": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_winding_edges": 0,
+      "bbox_m": {
+        "w": 0.01,
+        "d": 0.01,
+        "h": 0.0235,
+        "y_min": 0.0,
+        "y_max": 0.0235
+      },
+      "bbox_delta_m": {
+        "dw": 0.0,
+        "dd": 0.0,
+        "dh": 0.0
+      }
+    }
+  },
+  "svg_refs": {
+    "top_down": "svg/plan/fst-pan-phillips-top.svg",
+    "front_elevation": "svg/elev/fst-pan-phillips-elev.svg"
+  }
+}

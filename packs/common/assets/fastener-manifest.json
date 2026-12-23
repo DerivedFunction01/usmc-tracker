@@ -1,0 +1,366 @@
+{
+  "schema": "fastener-assets-manifest",
+  "pack_id": "common",
+  "class": "fasteners",
+  "generator": "tools/generate_fasteners.py",
+  "summary": {
+    "classes": 6,
+    "obj_files": 6,
+    "param_json_files": 6,
+    "svg_files": 12,
+    "total_vertices": 4042,
+    "total_faces": 8064,
+    "degenerate_faces_total": 0,
+    "non_manifold_edges_total": 0,
+    "inconsistent_winding_edges_total": 0,
+    "total_obj_bytes": 220632
+  },
+  "families": [
+    {
+      "family_id": "FST-BUTN-TORX",
+      "group": "Fasteners",
+      "label": "Button Head Screw, Torx Drive",
+      "head_form": "button_dome",
+      "drive_form": "torx_six_lobe",
+      "standard_ref": "ISO 7380 form (button head screw, hexalobular socket)",
+      "dimensions_m": {
+        "d": 0.01,
+        "h": 0.0189,
+        "w": 0.01
+      },
+      "files": {
+        "obj": {
+          "path": "obj/fst-button-torx.obj",
+          "bytes": 43345,
+          "sha256": "d756116ab78faea53649c556b146a81f328765cc84127dd92ad4c387e91edf94"
+        },
+        "param_json": {
+          "path": "geometry/fst-button-torx.param.json",
+          "bytes": 2938,
+          "sha256": "80c38155a9d006c2d4ffde216d597c6b06e2b20e6af201ac7f3d46fe19909bf0"
+        },
+        "svg_top": {
+          "path": "svg/plan/fst-button-torx-top.svg",
+          "bytes": 1677,
+          "sha256": "88ea33fa752dffdd132838b6724c5c5816dae5e19ff804e669b14099e91b989c"
+        },
+        "svg_elev": {
+          "path": "svg/elev/fst-button-torx-elev.svg",
+          "bytes": 1775,
+          "sha256": "46eca68d343925df9e372b443b898b4a26912ab859819bd859492bfd839ab75f"
+        }
+      },
+      "mesh_verification": {
+        "vertices": 794,
+        "faces": 1584,
+        "groups": 4,
+        "bytes": 43345,
+        "edges": 2376,
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "inconsistent_winding_edges": 0,
+        "bbox_m": {
+          "w": 0.01,
+          "d": 0.01,
+          "h": 0.0189,
+          "y_min": 0.0,
+          "y_max": 0.0189
+        },
+        "bbox_delta_m": {
+          "dw": 0.0,
+          "dd": 0.0,
+          "dh": 0.0
+        }
+      }
+    },
+    {
+      "family_id": "FST-FLAT-SLOT",
+      "group": "Fasteners",
+      "label": "Flat Head Screw, Slotted Drive",
+      "head_form": "flat_countersunk_82deg",
+      "drive_form": "slotted",
+      "standard_ref": "ISO 2009 form (slotted countersunk flat head screw)",
+      "dimensions_m": {
+        "d": 0.01,
+        "h": 0.023,
+        "w": 0.01
+      },
+      "files": {
+        "obj": {
+          "path": "obj/fst-flat-slot.obj",
+          "bytes": 35677,
+          "sha256": "d3a17e252b18e748c7737797b97bd19a30bb2100142ecd8ffb279500eed4fcaf"
+        },
+        "param_json": {
+          "path": "geometry/fst-flat-slot.param.json",
+          "bytes": 2737,
+          "sha256": "329623b1513096937842f9320806bdc9e845493ce110790dfa5c74e026606a4b"
+        },
+        "svg_top": {
+          "path": "svg/plan/fst-flat-slot-top.svg",
+          "bytes": 1571,
+          "sha256": "b23c7de0b1ce44810f83ca7637957272872fdad6b02b62b1394b4506299b1390"
+        },
+        "svg_elev": {
+          "path": "svg/elev/fst-flat-slot-elev.svg",
+          "bytes": 1790,
+          "sha256": "3882a3cf4f0f670daccb2e2e820011f5e89a1b5b8ade6abc02989037198bac50"
+        }
+      },
+      "mesh_verification": {
+        "vertices": 650,
+        "faces": 1296,
+        "groups": 4,
+        "bytes": 35677,
+        "edges": 1944,
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "inconsistent_winding_edges": 0,
+        "bbox_m": {
+          "w": 0.01,
+          "d": 0.01,
+          "h": 0.023,
+          "y_min": 0.0,
+          "y_max": 0.023
+        },
+        "bbox_delta_m": {
+          "dw": 0.0,
+          "dd": 0.0,
+          "dh": 0.0
+        }
+      }
+    },
+    {
+      "family_id": "FST-HEX-BOLT",
+      "group": "Fasteners",
+      "label": "Hex Head Bolt",
+      "head_form": "hex_with_washer_face",
+      "drive_form": "external_hex",
+      "standard_ref": "ISO 4014 form (hexagon head bolt, product grades A/B)",
+      "dimensions_m": {
+        "d": 0.013,
+        "h": 0.0357,
+        "w": 0.015,
+        "note": "w is across corners, d is across flats for hex forms"
+      },
+      "files": {
+        "obj": {
+          "path": "obj/fst-hex-bolt.obj",
+          "bytes": 31438,
+          "sha256": "a1aa89bf16861bd5060c0f26a1c9c9ab3f1ac9662a309463ed13768f445f377d"
+        },
+        "param_json": {
+          "path": "geometry/fst-hex-bolt.param.json",
+          "bytes": 2794,
+          "sha256": "5f1b4f063463f0d552bf1ff2ec0833bbf27d0f724cc1802c9bab0bd284c37be4"
+        },
+        "svg_top": {
+          "path": "svg/plan/fst-hex-bolt-top.svg",
+          "bytes": 1510,
+          "sha256": "d6074aa8d0537b3c10121787c591517d64cab6cbb775ac59eaf7a0089666eb1c"
+        },
+        "svg_elev": {
+          "path": "svg/elev/fst-hex-bolt-elev.svg",
+          "bytes": 1774,
+          "sha256": "67253a9cd8ac8d4587195e858b17a49854ef39abc6a72485371ea2a098456bc5"
+        }
+      },
+      "mesh_verification": {
+        "vertices": 578,
+        "faces": 1152,
+        "groups": 3,
+        "bytes": 31438,
+        "edges": 1728,
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "inconsistent_winding_edges": 0,
+        "bbox_m": {
+          "w": 0.01501,
+          "d": 0.013,
+          "h": 0.0357,
+          "y_min": 0.0,
+          "y_max": 0.0357
+        },
+        "bbox_delta_m": {
+          "dw": 1e-05,
+          "dd": 0.0,
+          "dh": 0.0
+        }
+      }
+    },
+    {
+      "family_id": "FST-HEX-NUT",
+      "group": "Fasteners",
+      "label": "Hex Nut",
+      "head_form": "hex_prism_chamfered",
+      "drive_form": "external_hex",
+      "standard_ref": "ISO 4032 form (hexagon regular nut, style 1)",
+      "dimensions_m": {
+        "d": 0.013,
+        "h": 0.0068,
+        "w": 0.015,
+        "note": "w is across corners, d is across flats for hex forms"
+      },
+      "files": {
+        "obj": {
+          "path": "obj/fst-hex-nut.obj",
+          "bytes": 23371,
+          "sha256": "d0879c1e77f8239c556d4d2018319c2be5b122a252d7cf3beca2d287cab50e7a"
+        },
+        "param_json": {
+          "path": "geometry/fst-hex-nut.param.json",
+          "bytes": 2592,
+          "sha256": "442b6bb4661ba5d50d5a6e8da8d91cb29b182760a867761efd28ffa6042e5aeb"
+        },
+        "svg_top": {
+          "path": "svg/plan/fst-hex-nut-top.svg",
+          "bytes": 1591,
+          "sha256": "543ee7f494220a8e52647d888e5b31e29dd639eaafbe9cbce51a2d8c070e564e"
+        },
+        "svg_elev": {
+          "path": "svg/elev/fst-hex-nut-elev.svg",
+          "bytes": 1648,
+          "sha256": "f98aa6bf7d9810bef34079b598be4a6a55f8632b45e659e590b0d613a5d8d672"
+        }
+      },
+      "mesh_verification": {
+        "vertices": 432,
+        "faces": 864,
+        "groups": 2,
+        "bytes": 23371,
+        "edges": 1296,
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "inconsistent_winding_edges": 0,
+        "bbox_m": {
+          "w": 0.01501,
+          "d": 0.013,
+          "h": 0.0068,
+          "y_min": 0.0,
+          "y_max": 0.0068
+        },
+        "bbox_delta_m": {
+          "dw": 1e-05,
+          "dd": 0.0,
+          "dh": 0.0
+        }
+      }
+    },
+    {
+      "family_id": "FST-PAN-PHIL",
+      "group": "Fasteners",
+      "label": "Pan Head Screw, Phillips Drive",
+      "head_form": "pan",
+      "drive_form": "phillips_cross",
+      "standard_ref": "ISO 7045 form (pan head screw, Phillips cross recess)",
+      "dimensions_m": {
+        "d": 0.01,
+        "h": 0.0235,
+        "w": 0.01
+      },
+      "files": {
+        "obj": {
+          "path": "obj/fst-pan-phillips.obj",
+          "bytes": 43448,
+          "sha256": "ea775f5f3bd469c72c7bb133f0d7be34c290499857105b2fc38d26a42fde9db2"
+        },
+        "param_json": {
+          "path": "geometry/fst-pan-phillips.param.json",
+          "bytes": 2868,
+          "sha256": "69b1db1385d28bfec91600a46f203f99758e9daa6fe42542db5f9abd1d0367ba"
+        },
+        "svg_top": {
+          "path": "svg/plan/fst-pan-phillips-top.svg",
+          "bytes": 1643,
+          "sha256": "fc8447408d49869a50b9b399300c49b57b224181703bdb52f5c93f17919f8403"
+        },
+        "svg_elev": {
+          "path": "svg/elev/fst-pan-phillips-elev.svg",
+          "bytes": 1774,
+          "sha256": "05f6bac1f64a77a05e6b135005fdc56761487fb947e1ece462f0b8b3adb32327"
+        }
+      },
+      "mesh_verification": {
+        "vertices": 794,
+        "faces": 1584,
+        "groups": 4,
+        "bytes": 43448,
+        "edges": 2376,
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "inconsistent_winding_edges": 0,
+        "bbox_m": {
+          "w": 0.01,
+          "d": 0.01,
+          "h": 0.0235,
+          "y_min": 0.0,
+          "y_max": 0.0235
+        },
+        "bbox_delta_m": {
+          "dw": 0.0,
+          "dd": 0.0,
+          "dh": 0.0
+        }
+      }
+    },
+    {
+      "family_id": "FST-SOCK-CAP",
+      "group": "Fasteners",
+      "label": "Socket Head Cap Screw, Hex Socket Drive",
+      "head_form": "socket_cap_cylindrical",
+      "drive_form": "hex_socket",
+      "standard_ref": "ISO 4762 form (hexagon socket head cap screw)",
+      "dimensions_m": {
+        "d": 0.01,
+        "h": 0.031,
+        "w": 0.01
+      },
+      "files": {
+        "obj": {
+          "path": "obj/fst-socket-cap.obj",
+          "bytes": 43353,
+          "sha256": "26a6125d6ee7d45b04822ec74df59530b430abcd576eecbe584b7e046e63b412"
+        },
+        "param_json": {
+          "path": "geometry/fst-socket-cap.param.json",
+          "bytes": 2777,
+          "sha256": "254d7fee7f92e04d138a6a064e6f22e1ce1a2deeb7f0b55ccb0c879c2e83600f"
+        },
+        "svg_top": {
+          "path": "svg/plan/fst-socket-cap-top.svg",
+          "bytes": 1623,
+          "sha256": "6448634835912dcfa8f00b16a6138fc6359b54184f278265272591e7c6fbd555"
+        },
+        "svg_elev": {
+          "path": "svg/elev/fst-socket-cap-elev.svg",
+          "bytes": 1790,
+          "sha256": "e4765a2081cefb8ae119febb3a2719681b44285a23e30f33f17866312b1735ac"
+        }
+      },
+      "mesh_verification": {
+        "vertices": 794,
+        "faces": 1584,
+        "groups": 4,
+        "bytes": 43353,
+        "edges": 2376,
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "inconsistent_winding_edges": 0,
+        "bbox_m": {
+          "w": 0.01,
+          "d": 0.01,
+          "h": 0.031,
+          "y_min": 0.0,
+          "y_max": 0.031
+        },
+        "bbox_delta_m": {
+          "dw": 0.0,
+          "dd": 0.0,
+          "dh": 0.0
+        }
+      }
+    }
+  ],
+  "basis": "proxy",
+  "dimensional_claim": false
+}
