@@ -3066,3 +3066,28 @@ standing outside the two Drive folders (the
 superseded and stub copies in the other side's
 own folders) are not standing registers and are
 untouched; they stand as history.
+
+Maintenance 2026-12-23 (the one-copy act, owner
+ruling 2026-12-23 11:43 EST: one copy in total,
+across folders, branches, and homes): this
+register now stands in exactly one copy, here, at
+docs/GAP-REGISTER.md on branch
+gap-register-2026-12-20. Every other surface that
+carried it carries a pointer instead: the
+webapp-loop home file is a pointer stub; the
+Drive standing copies (Docs & Specs
+1oKmcglWaDM88niX1zTQoQKVHM711s_KX, Reports &
+Audits 1RpmhBuQZCJPqsAJVzTh51hGp7VmXCptn) are
+pointer documents in place at their IDs; the
+Corpus copy (gap-register.md,
+1bnzMTdQcQ8FDcG5Sdu-0c5Zs80ouV7dq) is the pointer
+stub carried by tools/drive_sync.py, whose
+pointer leg verifies it stands and names this
+home. Two surplus Reports & Audits copies
+(1Et-gUClEEbEOQGcQurS5QRigpqVFmrqT and
+1ERNVB8uOvswP72pLEU-_BiSQEb0rMqYJ, byte-identical
+duplicates standing in that folder) were trashed
+in the act, verified trashed on read-back. No row
+is filed, closed, or renumbered in this act; the
+register's counts stand as restated in the
+single-register maintenance entry above.

@@ -1072,3 +1072,5 @@ maintenance entry for this act.
   the checkpoint-023 r1 candidate tree's api/index.ts
   opens with the same "G-C4 v3.9.0" wrapper comment
   against the release's 3.15.0; the row stands open.
+
+Maintenance 2026-12-23 (the one-copy act, owner ruling 2026-12-23 11:43 EST): this archive now stands in exactly one copy, here, at docs/DIVERGENCE-REGISTER-ARCHIVE.md on branch gap-register-2026-12-20. The webapp-loop home file is a pointer stub; the Drive standing copies (Docs & Specs 1KlWOnsucf9gsVa9JP80xeSEEp48WkJ95, Reports & Audits 1T9n9l4HUX94ntY0E9Mes_-1CyCxjfTa3) are pointer documents in place at their IDs; the Corpus copy (divergence-register-archive.md, 1hsexQMLGp33_uLxM-xFWq5mVzVZrN3Sc) is the pointer stub carried by tools/drive_sync.py. No row moves in this act.

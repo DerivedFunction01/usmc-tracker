@@ -4584,3 +4584,25 @@ as named on the face above. Pruning (the V3 form)
 is not run in this act, which is not a pass act;
 DV-049 stands whole in the closed set for the next
 pass's test, and no row moves to the archive.
+
+Maintenance 2026-12-23 (the one-copy act, owner
+ruling 2026-12-23 11:43 EST): this register now
+stands in exactly one copy, here, at
+docs/DIVERGENCE-REGISTER.md on branch
+gap-register-2026-12-20. Every other surface that
+carried it carries a pointer instead: the
+webapp-loop home file is a pointer stub; the
+Drive standing copies (Docs & Specs
+18c0nDSWLutQ6Sku29YQlPCvV8aHetL5U, Reports &
+Audits 1z7CLpDExK9NZcxCTOBeb_x0kOXmd6uqZ) are
+pointer documents in place at their IDs; the
+Corpus copy (divergence-register.md,
+1clz4LTKdQuCKzKWQ-hBpEC112qIZPrR7) is the pointer
+stub carried by tools/drive_sync.py. One surplus
+Docs & Specs copy
+(1a4mYdtaGhjRWVmSS8UUvdwLphoAcqXFT, a stale
+snapshot whose bytes stand preserved in this
+branch's history at 454f1de) was trashed in the
+act, verified trashed on read-back. No row moves
+in this act; the settled face stands as restated
+above.
