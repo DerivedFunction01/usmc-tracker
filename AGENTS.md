@@ -15,7 +15,7 @@ Unified, pack-agnostic operations tracker with dual-target builds (`offline-file
 - `src/shell/`: single shell home (`src/themes/` retired), including `wp/`, `mmp/`, `io/`, `waveA/`, `ops/`.
 - `src/ui/`: the component kit (`primitives/`, `layout/`, `media/`, `overlays/`).
 - `src/views/`: top-level application views (including `PacksPanel.tsx`).
-- `packs/<pack_id>/`: isolated data packs (zero pack names outside `packs/<pack_id>/`); standing packs: `eaf`, `generic-structures`, `motor-t`.
+- `packs/<pack_id>/`: isolated data packs (zero pack names outside `packs/<pack_id>/`); standing packs: `common`, `eaf`, `generic-structures`, `motor-t`.
 - `server/`: backend API server (`build:server` -> `server/dist/`).
 - `tools/gate/`: recursive `.mjs` scanners + the leg registry (`registry.mjs`) + unified fail-closed `check.mjs`.
 - `scripts/gates/`: carried Python scanners (each with its `port-*` todo in the registry) + `check.py` delegator + Playwright E2E harness.
