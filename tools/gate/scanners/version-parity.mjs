@@ -1,12 +1,5 @@
 #!/usr/bin/env node
-/**
- * Fail-closed cross-surface version parity scanner.
- * Compares package.json, RELEASE-MANIFEST.json, server/src/router.ts,
- * compiled server/dist/server/src/router.js, api/index.ts,
- * compiled server/dist/api/index.js, UnifiedApp.tsx, ViewCube.tsx,
- * and evidence/ax_skeleton.json.
- * Exits 0 on exact parity across all surfaces, 1 on any missing file or mismatch.
- */
+// Version parity scanner.
 import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 

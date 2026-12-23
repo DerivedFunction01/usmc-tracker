@@ -107,7 +107,22 @@ const virtualEmbeddedMeshesPlugin = {
         }
       }
       const rel = candidates.find((c) => existsSync(c));
-      const rawJson = rel ? readFileSync(rel, "utf8") : JSON.stringify({ models: {} });
+      let rawJson = rel ? readFileSync(rel, "utf8") : JSON.stringify({ models: {} });
+      if (rel) {
+        const parsed = JSON.parse(rawJson);
+        if (parsed && parsed.shard_files && typeof parsed.shard_files === "object") {
+          const baseDir = dirname(rel);
+          const merged = { ...(parsed.models || {}) };
+          for (const [mid, sPath] of Object.entries(parsed.shard_files)) {
+            const full = join(baseDir, String(sPath));
+            if (existsSync(full)) merged[mid] = JSON.parse(readFileSync(full, "utf8"));
+          }
+          parsed.models = merged;
+          delete parsed.shard_files;
+          delete parsed.sharded;
+          rawJson = JSON.stringify(parsed);
+        }
+      }
       const b64 = Buffer.from(rawJson, "utf8").toString("base64");
       return {
         contents: `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`,

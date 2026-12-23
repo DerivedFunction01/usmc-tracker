@@ -1,26 +1,5 @@
 #!/usr/bin/env node
-/**
- * Pack-agnostic, auto-discovered quantitative mesh-detail and anti-template
- * scanner (Gate 5, RP-255..RP-258).
- *
- * Zero external dependencies beyond Node built-ins.
- * Zero hardcoded pack names: discovers packs dynamically via pack-manifest.json.
- *
- * Enforces:
- * 1. Bare 8v/6f cube ban across all active packs (rc=1).
- * 2. G5 privacy exclusion: zero PAR-12 .obj fastener meshes (rc=1).
- * 3. Category-appropriate vertex/face/group/byte floors honoring LOD 0-3.
- * 4. Anti-template / topology-uniqueness check (RP-258): computes
- *    scale-invariant fingerprints (v, f, g, sorted bbox ratios) per .obj
- *    and fails closed when distinct asset types collapse onto one template.
- * 5. Metadata contract checks: explicit basis tags in OBJ headers/manifests,
- *    multi-axle wheel-group minimums (mtvr >= 6 wheel groups/clusters), and
- *    trailer cab-mismatch rejection.
- * 6. Byte-for-byte packs/ vs dist-hosted/packs/ mirror check when dist-hosted exists.
- *
- * CLI:
- *   node asset-detail-gate.mjs [--root|--target <repo_root>] [--scan-dir <obj_dir>] [--manifest <manifest.json>] [--json <out.json>]
- */
+// Asset detail quality gate.
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { basename, extname, join, relative, resolve } from "node:path";
 import { createHash } from "node:crypto";

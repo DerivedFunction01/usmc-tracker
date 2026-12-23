@@ -7,6 +7,7 @@ exports.getPackSummaryIfExists = getPackSummaryIfExists;
 exports.getPackBundle = getPackBundle;
 exports.listPackSummaries = listPackSummaries;
 const node_fs_1 = require("node:fs");
+const packEnv_1 = require("./packEnv");
 const node_path_1 = require("node:path");
 const mmpSchema_1 = require("../../src/core/domain/mmpSchema");
 const workPackageSchema_1 = require("../../src/core/domain/workPackageSchema");
@@ -100,7 +101,7 @@ function matchSupportedPack(value) {
     return null;
 }
 function getDefaultPackId() {
-    const envDefault = (process.env.DEFAULT_PACK_ID ?? "").trim().toLowerCase();
+    const envDefault = (0, packEnv_1.readConfiguredDefaultPackId)();
     if (envDefault) {
         const matched = matchSupportedPack(envDefault);
         if (matched)

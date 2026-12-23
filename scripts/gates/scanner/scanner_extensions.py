@@ -4,6 +4,15 @@
 from __future__ import annotations
 
 from pathlib import Path
+
+def _find_repo_root(start: Path) -> Path:
+    cur = start.resolve()
+    while cur != cur.parent:
+        if (cur / 'package.json').exists():
+            return cur
+        cur = cur.parent
+    return start.resolve()
+
 import re
 from typing import Any
 import zipfile
@@ -738,7 +747,7 @@ def scan_xlsx_for_cross_pack_leaks(
 ) -> tuple[str, list[dict[str, Any]]]:
     """Unzip an exported .xlsx workbook and assert zero pack-specific leakage tokens in XML content."""
     findings: list[dict[str, Any]] = []
-    resolved_root = repo_root or Path(__file__).resolve().parents[3]
+    resolved_root = repo_root or _find_repo_root(Path(__file__).parent)
     tokens = xlsx_tokens if xlsx_tokens is not None else build_xlsx_leak_tokens(resolved_root)
     try:
         with zipfile.ZipFile(xlsx_path, "r") as zf:

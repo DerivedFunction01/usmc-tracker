@@ -10,6 +10,15 @@ from html.parser import HTMLParser
 import json
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+def _find_repo_root(start: Path) -> Path:
+    cur = start.resolve()
+    while cur != cur.parent:
+        if (cur / 'package.json').exists():
+            return cur
+        cur = cur.parent
+    return start.resolve()
+
 import re
 import shutil
 import sys
@@ -29,7 +38,7 @@ MIN_BUNDLED_PNGS = 10
 def _load_frozen_baselines() -> dict[str, dict[str, Any]]:
     import json as _json
     out: dict[str, dict[str, Any]] = {}
-    packs_dir = Path(__file__).resolve().parents[2] / "packs"
+    packs_dir = _find_repo_root(Path(__file__).parent) / "packs"
     if packs_dir.is_dir():
         for d in sorted(packs_dir.iterdir()):
             rp = d / "gate-rules.json"

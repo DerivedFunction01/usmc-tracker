@@ -1,16 +1,5 @@
 #!/usr/bin/env python3
-"""
-Wave 1 static policy scanner for Unified Tracker (versionless, single source of truth).
-Enforces:
-  1. VER-SUFFIX-001: Ban v1/v2/v3... version suffixes in filenames, variables, and functions
-     (scoped cleanly to prevent false positives on vendor IDs like NV242, URLs, or external packages).
-  2. NPACK-HARDCODE-001: Flag hardcoded starter-pack IDs in UI, routing,
-     store defaults, tests, and scanner logic.
-
-Exit codes:
-  0 = PASS (0 violations)
-  1 = FAIL (1+ violations)
-"""
+"""Policy static scanner."""
 from __future__ import annotations
 
 import argparse
@@ -19,6 +8,15 @@ import os
 import re
 import sys
 from pathlib import Path
+
+def _find_repo_root(start: Path) -> Path:
+    cur = start.resolve()
+    while cur != cur.parent:
+        if (cur / 'package.json').exists():
+            return cur
+        cur = cur.parent
+    return start.resolve()
+
 from typing import Any
 
 SKIP_DIRS = {
@@ -59,7 +57,7 @@ URL_OR_IMPORT_RE = re.compile(r"(?:https?://|^\s*import\s+.*from\s+['\"])")
 # Hardcoded 2-pack IDs in UI, routing, store, tests, or scanners
 def _load_pack_id_re() -> re.Pattern[str]:
     ids: list[str] = []
-    packs_dir = Path(__file__).resolve().parents[2] / "packs"
+    packs_dir = _find_repo_root(Path(__file__).parent) / "packs"
     if packs_dir.is_dir():
         for d in sorted(packs_dir.iterdir()):
             if d.is_dir() and (d / "pack-manifest.json").is_file():
@@ -244,10 +242,14 @@ def self_check() -> int:
 
 def main() -> int:
     p = argparse.ArgumentParser(description="Wave 1 static policy scanner (version suffix + N-pack hardcoding)")
+    p.add_argument("target_pos", nargs="?", default=None, help="Optional positional target repo root")
     p.add_argument("--target", default=".", help="Repository root directory to scan")
     p.add_argument("--out-json", default="", help="Optional path to write JSON report")
     p.add_argument("--self-check", action="store_true", help="Run built-in positive/negative self-check")
     args = p.parse_args()
+    if args.target_pos and args.target and Path(args.target_pos).resolve() != Path(args.target).resolve():
+        p.error('Conflicting positional target and --target')
+    args.target = args.target_pos or args.target or '.'
 
     if args.self_check:
         return self_check()

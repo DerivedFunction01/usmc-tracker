@@ -10,7 +10,7 @@
     "start:server": "node server/dist/server/src/index.js",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src tools build.mjs eslint.config.mjs",
-    "check": "tsc --noEmit && eslint src tools build.mjs eslint.config.mjs && node build.mjs --target=offline-file",
+    "check": "node tools/gate/check.mjs --target .",
     "test:workstate": "node tools/test-workstate.mjs",
     "test:db": "node tools/test-db-inline.mjs",
     "test:roundtrip": "node tools/roundtrip.mjs",

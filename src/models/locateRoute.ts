@@ -12,7 +12,7 @@ export type LocateTargetKind =
   | "hotspot"
   | "structure";
 
-export interface LocateRouteV1 {
+export interface LocateRoute {
   pack: LocatePackId;
   kind: LocateTargetKind;
   entityId: string;
@@ -31,7 +31,7 @@ const VALID_KINDS = new Set<string>([
   "structure",
 ]);
 
-export function buildLocateRoute(route: LocateRouteV1): string {
+export function buildLocateRoute(route: LocateRoute): string {
   const base = `#/locate/${encodeURIComponent(route.pack)}/${encodeURIComponent(route.kind)}/${encodeURIComponent(route.entityId)}`;
   const params = new URLSearchParams();
   if (route.hotspotId) params.set("hotspot", route.hotspotId);
@@ -41,7 +41,7 @@ export function buildLocateRoute(route: LocateRouteV1): string {
   return qs ? `${base}?${qs}` : base;
 }
 
-export function parseLocateRoute(hash: string): LocateRouteV1 | null {
+export function parseLocateRoute(hash: string): LocateRoute | null {
   if (!hash || !hash.startsWith("#/locate/")) return null;
   const withoutPrefix = hash.slice("#/locate/".length);
   const [pathPart, queryPart] = withoutPrefix.split("?", 2);
@@ -54,7 +54,7 @@ export function parseLocateRoute(hash: string): LocateRouteV1 | null {
   if (!entityId) return null;
 
   const params = new URLSearchParams(queryPart ?? "");
-  const route: LocateRouteV1 = {
+  const route: LocateRoute = {
     pack: decodeURIComponent(rawPack),
     kind: kind as LocateTargetKind,
     entityId,

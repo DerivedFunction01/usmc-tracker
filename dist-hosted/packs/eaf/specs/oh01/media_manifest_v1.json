@@ -1,7 +1,7 @@
 {
   "schema": "tracker-media-manifest-v1",
   "schema_ref": "tracker://schemas/media-hotspot/v1.json",
-  "title": "MediaHotspotV1 Normalized Manifest",
+  "title": "MediaHotspot Normalized Manifest",
   "source_spec": "MEDIA-MANIFEST-RECONCILIATION-2026-12-22.md (1O0NthXQn_xPjN7rTEjtzdq1yTlMiKSJ0)",
   "baseline_checkpoint": "checkpoint-021",
   "summary": {

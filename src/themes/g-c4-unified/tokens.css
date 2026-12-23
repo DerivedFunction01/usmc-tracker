@@ -248,3 +248,46 @@
     --z-top: 9999;
   }
 }
+
+/* Asset model semantic material tokens (day / dark / nvg) */
+:root {
+  --amv-tire-day: #32373d;
+  --amv-tire-dark: #2a2f36;
+  --amv-tire-nvg: #1c3320;
+  --amv-chassis-day: #4f554e;
+  --amv-chassis-dark: #4a514c;
+  --amv-chassis-nvg: #26472c;
+  --amv-glass-day: #647d94;
+  --amv-glass-dark: #4e6478;
+  --amv-glass-nvg: #2e5c3a;
+  --amv-frame-day: #686e66;
+  --amv-frame-dark: #5d645c;
+  --amv-frame-nvg: #2c5433;
+  --amv-canvas-day: #8b7d5e;
+  --amv-canvas-dark: #7e7356;
+  --amv-canvas-nvg: #3b7044;
+  --amv-light-std: #d8d3b8;
+  --amv-light-nvg: #74c283;
+  --amv-body-day: #70785a;
+  --amv-body-dark: #666e54;
+  --amv-body-nvg: #33613c;
+}
+.amv-sub-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.amv-proxy-badge {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: var(--surface-raised, var(--surface-2));
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ui-dot-6 { width: 6px; height: 6px; }
+.ui-dot-8 { width: 8px; height: 8px; }

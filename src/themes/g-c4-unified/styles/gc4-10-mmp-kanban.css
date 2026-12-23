@@ -225,11 +225,13 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 600;
+  white-space: nowrap;
+  max-width: 100%;
   cursor: pointer;
   list-style: none;
-  padding: 4px 10px;
+  padding: 3px 10px;
   border-radius: var(--radius-md-sm);
   border: 1px solid var(--bi-border);
   background: var(--bi-surface-2);

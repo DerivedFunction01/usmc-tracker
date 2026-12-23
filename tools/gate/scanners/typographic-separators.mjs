@@ -1,12 +1,5 @@
 #!/usr/bin/env node
-/**
- * Fail-closed blocking scanner enforcing 0 em-dash, en-dash, middot, bullet,
- * and pipe separators (plus HTML/JS/CSS glyph escape hacks) across all UI,
- * HTML, TS, JS, CSS, SVG, JSON, and dist-hosted/ files.
- *
- * Strictly fail-closed: exits non-zero (1) if files_scanned === 0 or target
- * directory does not exist.
- */
+// Typographic separator scanner.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { extname, join, relative, resolve } from "node:path";
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";

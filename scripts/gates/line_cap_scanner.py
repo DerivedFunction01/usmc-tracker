@@ -151,10 +151,14 @@ def scan_line_caps(repo_root: Path, label: str = "") -> dict[str, Any]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Strict zero-exception file line-cap scanner")
-    parser.add_argument("--target", required=True, help="Target repo root directory")
+    parser.add_argument("target_pos", nargs="?", default=None, help="Optional positional target repo root")
+    parser.add_argument("--target", default=None, help="Target repo root directory")
     parser.add_argument("--label", default="", help="Optional report label")
     parser.add_argument("--out-json", default="", help="Optional JSON report output path")
     args = parser.parse_args()
+    if args.target_pos and args.target and Path(args.target_pos).resolve() != Path(args.target).resolve():
+        parser.error('Conflicting positional target and --target')
+    args.target = args.target or args.target_pos or '.'
 
     target = Path(args.target).resolve()
     if not target.is_dir():

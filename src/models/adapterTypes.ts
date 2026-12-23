@@ -2,11 +2,8 @@
 // Layer: models (leaf package, zero imports from adapters/themes/features)
 
 /**
- * Build-Time Ports & Adapters Contracts (G-C4 v2.5)
- *
- * Strictly zero runtime sniffing: bundler selects either `offline-file`
- * or `hosted-web` via compile-time `__BUILD_TARGET__` define so the
- * unselected adapter is completely dead-code eliminated (tree-shaken).
+ * Build-time ports & adapters contracts: bundler selects `offline-file`
+ * or `hosted-web` via `__BUILD_TARGET__` so the unused adapter tree-shakes.
  */
 
 export type BuildTarget = "offline-file" | "hosted-web";

@@ -2,33 +2,31 @@
   "schema": "tracker-release-manifest-v1",
   "release_id": "UNIFIED-KIT-CP030-RC1-2026-12-23",
   "version": "3.24.0-cp030-rc1",
-  "generated_at": "2026-12-23T07:21:52Z",
+  "generated_at": "2026-12-23T11:28:39Z",
   "status": "READY_FOR_AUDIT",
   "promoted": false,
   "self_certified": false,
-  "base_candidate": "UNIFIED-KIT-WAVE-E-RC3-2026-12-23",
-  "base_checkpoint": {
-    "id": "checkpoint-027",
-    "folder_id": "1KQ_WhKABKPEqRqm0I6RUxtSyWXTt0t5s",
-    "tarball_id": "1282jtzggBM17DoTMBFT6x831tjjn5Lxf",
-    "tarball_sha256": "b94115ea6f6c65a1263403f6fad52eb1269ff90883f400c2696968c672aa0e3f"
-  },
+  "base_candidate": "UNIFIED-KIT-CP030-SCANNER-ZERO-RC2-2026-12-23",
+  "base_checkpoint": "checkpoint-030",
   "frozen_baseline_ref": "checkpoint-027 (sha256:b94115ea6f6c65a1263403f6fad52eb1269ff90883f400c2696968c672aa0e3f)",
   "artifacts": {
     "offline_html": {
       "path": "dist/tracker-app.html",
-      "bytes": 4067106,
-      "sha256": "e7009d2e25cdb9f5a3086ee5fc8b20031b4eb569a4539598a69f9e790bae37b9"
+      "bytes": 3269560,
+      "sha256": "f9be05b72821bc521a807e300023d8d3f4e9b51f632c06ac56eccf6dea1e3dee",
+      "size_bytes": 3269560
     },
     "hosted_html": {
       "path": "dist-hosted/tracker-app.html",
-      "bytes": 4073833,
-      "sha256": "00c1c5694d13a9a9d5b73acbe19f8c0ce1c8be318e6f9d16ba194b4950c9e3b9"
+      "bytes": 3276287,
+      "sha256": "05c613a7fd7c84029b7793cdb98b6d2a85a1c102c6ce5c32e7011bd2bfffd071",
+      "size_bytes": 3276287
     },
     "hosted_index": {
       "path": "dist-hosted/index.html",
-      "bytes": 4073833,
-      "sha256": "00c1c5694d13a9a9d5b73acbe19f8c0ce1c8be318e6f9d16ba194b4950c9e3b9"
+      "bytes": 3276287,
+      "sha256": "05c613a7fd7c84029b7793cdb98b6d2a85a1c102c6ce5c32e7011bd2bfffd071",
+      "size_bytes": 3276287
     }
   },
   "remediations_applied": [
@@ -548,6 +546,6 @@
     "Refreshed evidence/ax_skeleton.json with non-temp generator name and checkpoint UNIFIED-KIT-WAVE-E-RC4-2026-12-23",
     "Bumped all 9 version surfaces to 3.24.0-cp030-rc1 (v3.24.0 (cp030-rc1)) and rebuilt offline-file, hosted-web, and server targets"
   ],
-  "candidate_revision": "wave-e-rc4",
-  "built_at": "2026-12-23T06:45:30Z"
+  "candidate_revision": "UNIFIED-KIT-CP030-SCANNER-ZERO-RC3-2026-12-23",
+  "built_at": "2026-12-23T11:28:39Z"
 }

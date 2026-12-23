@@ -1,17 +1,5 @@
 #!/usr/bin/env node
-/**
- * Fail-closed, pack-agnostic static scanner for strict pack isolation:
- * 1. Every packs/<id>/pack-manifest.json declares valid pack_id; any extends/mounts
- *    reference only existing registered peer packs (opt-in overlap only).
- * 2. build.mjs emits pack-keyed virtual:pack-data maps and virtual:starter-records
- *    (never returning only the first pack found alphabetically).
- * 3. useMediaMappings.ts and useSpatialOverlay.ts never truncate hyphenated pack IDs
- *    via split("-").
- * 4. src/core/packIsolation.ts exposes getAllowedPackIds, selectPackScopedData,
- *    and packStorageKey.
- * 5. UnifiedApp.tsx persists drill board / MMP tasks keyed by pack_id and renders
- *    an explicit fail-closed missing-pack-state view.
- */
+// Pack isolation scanner.
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";

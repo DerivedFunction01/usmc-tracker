@@ -1,4 +1,5 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { readConfiguredDefaultPackId } from "./packEnv";
 import { join, resolve } from "node:path";
 import { INITIAL_MMP_TASKS, type MmpTask } from "../../src/core/domain/mmpSchema";
 import {
@@ -190,7 +191,7 @@ function matchSupportedPack(value: string): SupportedPackId | null {
 }
 
 export function getDefaultPackId(): SupportedPackId {
-  const envDefault = (process.env.DEFAULT_PACK_ID ?? "").trim().toLowerCase();
+  const envDefault = readConfiguredDefaultPackId();
   if (envDefault) {
     const matched = matchSupportedPack(envDefault);
     if (matched) return matched;

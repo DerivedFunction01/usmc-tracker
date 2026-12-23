@@ -5,10 +5,14 @@
 @import "./styles/gc4-02-navigation-dock.css" layer(components);
 @import "./styles/gc4-03-dashboard-kpi.css" layer(components);
 @import "./styles/gc4-04-charts-badges.css" layer(components);
+@import "./styles/gc4-04b-charts-badges-part2.css" layer(components);
 @import "./styles/gc4-05-forms-controls.css" layer(components);
 @import "./styles/gc4-06-drawers-modals.css" layer(components);
 @import "./styles/gc4-07-tables-trees.css" layer(components);
 @import "./styles/gc4-08-spatial-viewer.css" layer(components);
+@import "./styles/gc4-08b-spatial-viewer-part2.css" layer(components);
 @import "./styles/gc4-09-media-mappings.css" layer(components);
+@import "./styles/gc4-09b-media-mappings-part2.css" layer(components);
 @import "./styles/gc4-10-mmp-kanban.css" layer(components);
 @import "./styles/gc4-11-work-packages.css" layer(components);
+@import "./styles/gc4-11b-work-packages-part2.css" layer(components);

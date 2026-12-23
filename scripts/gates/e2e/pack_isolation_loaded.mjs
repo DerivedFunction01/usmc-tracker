@@ -1,22 +1,12 @@
 #!/usr/bin/env node
-/**
- * Loaded-state Playwright runtime isolation and persistence gate (Node/npm Playwright).
- * 100% pack-agnostic: discovers all starter packs dynamically from packs/<id>/pack-manifest.json.
- * Verifies:
- * 1. Fresh load of ?pack=<secondary> opens browsable records with zero manual file-picker import.
- * 2. Cross-pack isolation: zero bleed of primary pack vocabulary or records into secondary pack.
- * 3. Drill board / MMP task persisted under secondary pack survives page reload and does not bleed
- *    into primary pack.
- * 4. Unknown ?pack=<missing> fails closed with [data-testid="missing-pack-state"].
- * 5. Zero horizontal overflow across 1440x900, 768x1024, and 390x844 viewports.
- */
+// Loaded-state pack isolation check.
 import { chromium } from "playwright";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const REPO_ROOT = resolve(process.argv[2] || process.cwd());
 const HTML_PATH = join(REPO_ROOT, "dist", "tracker-app.html");
-const SHOTS_DIR = resolve(process.argv[3] || "/tmp/pack-iso-screenshots");
+const SHOTS_DIR = resolve(process.argv[3] || ".cache/pack-iso-screenshots");
 mkdirSync(SHOTS_DIR, { recursive: true });
 
 const FILE_URL = `file://${HTML_PATH}`;

@@ -1,4 +1,4 @@
-// OH-01 Bound Substrate Interface: MediaHotspotV1 (media_manifest_v1.json)
+// OH-01 Bound Substrate Interface: MediaHotspot (media_manifest_v1.json)
 // Layer: models (leaf package, zero runtime imports)
 
 export type MediaGeometryGrade =
@@ -25,7 +25,7 @@ export type MediaTargetType =
 
 export type NormalizedBBox = readonly [number, number, number, number];
 
-export interface MediaHotspotV1 {
+export interface MediaHotspot {
   hotspot_id: string;
   asset_id: string;
   bbox: NormalizedBBox;
@@ -40,7 +40,7 @@ export interface MediaHotspotV1 {
   leader_anchor?: readonly [number, number];
 }
 
-export interface MediaRenditionPairV1 {
+export interface MediaRenditionPair {
   rendition_asset_id: string;
   rendition_bytes: number;
   zip_path: string;
@@ -56,7 +56,7 @@ export interface MediaRenditionPairV1 {
   rendition_state: string;
 }
 
-export interface MediaManifestV1 {
+export interface MediaManifest {
   schema: "tracker-media-manifest-v1";
   schema_ref: "tracker://schemas/media-hotspot/v1.json";
   title: string;
@@ -80,8 +80,8 @@ export interface MediaManifestV1 {
     };
     geometry_policy: string;
   };
-  carried_rendition_pairs: MediaRenditionPairV1[];
-  seed_hotspots: MediaHotspotV1[];
+  carried_rendition_pairs: MediaRenditionPair[];
+  seed_hotspots: MediaHotspot[];
 }
 
 export function isNormalizedBBox(value: unknown): value is NormalizedBBox {
@@ -91,7 +91,7 @@ export function isNormalizedBBox(value: unknown): value is NormalizedBBox {
   );
 }
 
-export function isMediaHotspotV1(value: unknown): value is MediaHotspotV1 {
+export function isMediaHotspot(value: unknown): value is MediaHotspot {
   if (!value || typeof value !== "object") return false;
   const r = value as Record<string, unknown>;
   return (

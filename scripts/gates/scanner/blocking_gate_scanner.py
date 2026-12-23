@@ -1,24 +1,5 @@
 #!/usr/bin/env python3
-"""
-blocking_gate_scanner.py
-Deterministic blocking gate scanner extending scan_pack_constraints.py / cp016_gate_scanner.py
-to cover Dec 21-22, 2026 tracker defects without weakening or waiving any existing rule.
-
-Rule Families:
-  FAKE-001 / FAKE-002   Self-labeled fake fixtures (rendered/data vs code comments)
-  SEP-001  / SEP-002    UI-BAN-EMDASH-MIDDOT-PIPE + glyph substitution hacks
-  SEP-MD-001            Banned separators in Markdown specs/errata/closure docs
-  CLS-001  .. CLS-004   Closure matrix, open_asks_carried, None_ prefix, version_banner
-  REL-001  .. REL-007   DV-031, DV-043, raw MIME, symlinks, privacy (#18/#33/#36), DV-041, DV-042
-  PLN-001  .. PLN-002   Plan/register ID collisions & arithmetic mismatches
-  PER-001  .. PER-007   BOUNDED-DISCOVERY-PERSONAS.md required fields
-  PACK-LEAK-000/001     Dynamic pack-manifest hardcoded-name leak scanner
-  AUTO-SCAN-000/001     Fail-closed auto-discovery for tools/gate/scanners/
-
-Exit codes:
-  0 = All blocking checks PASS
-  1 = One or more blocking checks FAIL
-"""
+"""Blocking gate scanner."""
 from __future__ import annotations
 
 import argparse
@@ -91,10 +72,6 @@ SKIP_DIRS = {"node_modules", ".git", "__pycache__", ".venv", "dist-ssr"}
 CODE_SUFFIXES = {".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"}
 UI_TEXT_SUFFIXES = {".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".css", ".html", ".json"}
 TEST_PATH_HINTS = ("__tests__", ".test.", ".spec.", "/tests/", "scripts/gates/", "scanner/")
-
-
-def utc_now_iso() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def sha256_file(path: Path) -> str:
@@ -215,7 +192,7 @@ def check_fake_fixtures(root: Path) -> tuple[str, list[dict[str, Any]], dict[str
                 has_syn = bool(FAKE_PREFIX_RE.search(line))
                 has_seq = bool(SEQUENTIAL_BOILERPLATE_RE.search(line))
                 if has_seq and any(p in rel for p in ("packs/", "manifest.json", "SpatialGraphTab.tsx")):
-                    comments.append(make_finding("FAKE-003", "INFO", "Pre-existing legacy pack entity reference outside fixture generator (tracked for follow-on migration)", rel, idx, stripped))
+                    comments.append(make_finding("FAKE-003", "INFO", "Pre-existing historical pack entity reference outside fixture generator (tracked for follow-on migration)", rel, idx, stripped))
                     has_seq = False
                 if not (has_word or has_syn or has_seq):
                     continue
@@ -681,7 +658,7 @@ def main(argv: list[str] | None = None) -> int:
 
     results: dict[str, Any] = {
         "schema": "blocking-gate-scan-v1",
-        "generated_at": utc_now_iso(),
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "target": str(args.target) if args.target else None,
         "gates": {},
         "summary": {},

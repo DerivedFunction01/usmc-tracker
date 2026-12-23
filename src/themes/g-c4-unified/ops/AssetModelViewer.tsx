@@ -37,6 +37,11 @@ export interface AssetModelViewerProps {
   population?: string;
 }
 
+function amvToken(name: string): string {
+  if (typeof document === "undefined") return "currentColor";
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "currentColor";
+}
+
 function normalizeZUpToYUp(m: EmbeddedMesh): EmbeddedMesh {
   const srcV = m.v || [];
   const nv = new Array<number>(srcV.length);
@@ -72,25 +77,25 @@ function getSemanticVehicleFill(groupName: string, theme: string, fallback: stri
   const isNvg = theme === "nvg";
   const isDark = theme === "dark";
   if (g.includes("tire") || (g.includes("wheel") && !g.includes("hub") && !g.includes("rim"))) {
-    return isNvg ? "#1c3320" : isDark ? "#2a2f36" : "#32373d";
+    return amvToken(isNvg ? "--amv-tire-nvg" : isDark ? "--amv-tire-dark" : "--amv-tire-day");
   }
   if (g.includes("hub") || g.includes("rim") || g.includes("chassis") || g.includes("frame") || g.includes("bumper") || g.includes("shackle") || g.includes("bullbar") || g.includes("grille") || g.includes("winch") || g.includes("jack") || g.includes("lunette") || g.includes("outrigger")) {
-    return isNvg ? "#26472c" : isDark ? "#4a514c" : "#4f554e";
+    return amvToken(isNvg ? "--amv-chassis-nvg" : isDark ? "--amv-chassis-dark" : "--amv-chassis-day");
   }
   if (g.includes("glass") || g.includes("windshield")) {
-    return isNvg ? "#2e5c3a" : isDark ? "#4e6478" : "#647d94";
+    return amvToken(isNvg ? "--amv-glass-nvg" : isDark ? "--amv-glass-dark" : "--amv-glass-day");
   }
   if (g.includes("eng-") || g.includes("battery") || g.includes("cooling") || g.includes("intake") || g.includes("alt-belt")) {
-    return isNvg ? "#2c5433" : isDark ? "#5d645c" : "#686e66";
+    return amvToken(isNvg ? "--amv-frame-nvg" : isDark ? "--amv-frame-dark" : "--amv-frame-day");
   }
   if (g.includes("turret") || g.includes("shield") || g.includes("boom") || g.includes("gantry") || g.includes("hydraulic") || g.includes("recovery") || g.includes("bow") || g.includes("shelter") || g.includes("hvac") || g.includes("mast")) {
-    return isNvg ? "#3b7044" : isDark ? "#7e7356" : "#8b7d5e";
+    return amvToken(isNvg ? "--amv-canvas-nvg" : isDark ? "--amv-canvas-dark" : "--amv-canvas-day");
   }
   if (g.includes("headlight")) {
-    return isNvg ? "#74c283" : "#d8d3b8";
+    return amvToken(isNvg ? "--amv-light-nvg" : "--amv-light-std");
   }
   if (g.includes("hood") || g.includes("cab") || g.includes("body") || g.includes("fender") || g.includes("cargo") || g.includes("tailgate") || g.includes("bulkhead") || g.includes("spare") || g.includes("fording") || g.includes("mirror") || g.includes("armored") || g.includes("drawbar")) {
-    return isNvg ? "#33613c" : isDark ? "#666e54" : "#70785a";
+    return amvToken(isNvg ? "--amv-body-nvg" : isDark ? "--amv-body-dark" : "--amv-body-day");
   }
   return fallback;
 }
@@ -504,7 +509,7 @@ export function AssetModelViewer({
               {packStatus}
             </span>
           </div>
-          <div className="amv-sub" style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+          <div className="amv-sub amv-sub-row">
             <span>{mesh.label} ({allModelList.length} models)</span>
             {mesh.basis === "proxy" && (
               <span

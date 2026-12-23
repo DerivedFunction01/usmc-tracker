@@ -1,19 +1,5 @@
 #!/usr/bin/env node
-/**
- * dom_geometry_gate.mjs (OH-01-R6 hardened)
- * Node/npm Playwright ONLY blocking visual/DOM geometry scanner.
- * Requires: playwright-core@1.52.0 + /usr/bin/chromium (zero Python Playwright).
- *
- * Rules enforced:
- *   DOM-001  Below-fold clipping on #/media (e.g. wireframe surface bottom <= vh on 844x390)
- *   DOM-002  Badge/pill/region-index bounding-box overlap (e.g. Badge 4/5 on 390x844)
- *   DOM-003  Rendered DOM banned typographic separators (em-dash, en-dash, middot, bullet, pipe)
- *   DOM-004  Element-level right-edge clipping (header controls/nav, subtitles, visible table cells)
- *   DOM-005  Landscape #/media meta-badges vs controls abutment (gap >= 2px)
- *
- * Usage:
- *   node dom_geometry_gate.mjs --html /path/to/dist/tracker-app.html [--json-out report.json]
- */
+// DOM geometry gate.
 import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";

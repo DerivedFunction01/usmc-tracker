@@ -1,22 +1,5 @@
 #!/usr/bin/env node
-/**
- * Auto-discovered, pack-agnostic pack completeness gate.
- * Iterates all starter packs discovered from packs/<id>/pack-manifest.json
- * (zero hardcoded pack names).
- *
- * Works both post-`npm ci` (using fflate/sql.js if present) and on a clean
- * extracted tarball without node_modules (using Node built-in zlib zip reader
- * and stdlib Python sqlite3 fallback when sql.js is absent).
- *
- * Fails closed (exit 1) if any variant pack:
- * - has a missing or stub asset-pack-<id>.zip (<10 KB or 0 carried payloads)
- * - has 0 media_mappings entries (in both tracker.db and data/media-mappings.json)
- * - collapses all spatial records into <=1 trivial location stub without explicit
- *   spatial_single_location_exempt: true in pack-manifest.json.
- *
- * Library packs (no records-pack-*.zip, no asset-pack-*.zip, no inventory_seed.json)
- * are reported and skipped cleanly.
- */
+// Pack completeness scanner.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

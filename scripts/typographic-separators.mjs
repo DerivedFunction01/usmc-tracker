@@ -1,10 +1,5 @@
 #!/usr/bin/env node
-/**
- * Canonical UI-BAN-EMDASH-MIDDOT-PIPE scanner (single source of truth).
- * Enforces zero U+2014 (em_dash), U+2013 (en_dash), U+00B7 (middot),
- * U+2022 (bullet), and U+007C (pipe separator) across source, packs,
- * and built dist/ output. Fails closed when files_scanned === 0.
- */
+// Typographic separator scanner.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";

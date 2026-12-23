@@ -1,20 +1,5 @@
 #!/usr/bin/env node
-/**
- * Fail-closed blocking scanner that dynamically reads pack IDs, slugs,
- * display names, short labels, MOS IDs, and aliases from every
- * packs/<pack-id>/pack-manifest.json and fails non-zero if any pack-specific
- * name or separator variant (hyphen, space, underscore, or collapsed;
- * case-insensitive) appears in:
- * - file contents anywhere in core app source, server, router, UI components,
- *   CSS, shared types, or gate/scanner code outside packs/<pack-id>/ (PACK-LEAK-001)
- * - file names or relative directory paths anywhere outside packs/<pack-id>/
- *   (and dist/packs/<pack-id>/, dist-hosted/packs/<pack-id>/), including
- *   tools/, scripts/, scanners/, specs/, docs/, evidence/, dist/, and root (PACK-LEAK-002)
- *
- * Strictly fail-closed:
- * - Exits non-zero if 0 pack-manifest.json files are loaded.
- * - Exits non-zero if 0 core files are scanned outside packs/.
- */
+// Pack-neutral name scanner.
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { extname, join, relative, resolve } from "node:path";

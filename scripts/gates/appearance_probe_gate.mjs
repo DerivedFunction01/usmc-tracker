@@ -1,26 +1,5 @@
 #!/usr/bin/env node
-/**
- * appearance_probe_gate.mjs (RP-252)
- * Fast, deterministic, offline rendered-appearance pre-audit gate.
- * Adapts generic measurePaintedInvisible, measureTruncation, and parameterized
- * measureGeometry probes with zero pack-specific or route-specific hardcoding.
- *
- * Rules:
- *   APP-001  Painted-invisible text (contrast < 1.5:1 against composited background)
- *   APP-002  Element-level clipping/truncation (non-exempt clip-x/clip-y/clamp)
- *   APP-003  Interactive and text bounding-box overlap (non-exempt geomOvl/truncOvl)
- *   APP-004  Standalone touch target floor (< 23.5px on either axis)
- *
- * Non-blocking WARNs:
- *   APP-WARN-ELLIPSIS     Intentional ellipsis on header title (h1.bi-title)
- *   APP-WARN-NESTED-LINK  Nested [role="link"] inside an interactive ancestor
- *   APP-WARN-DESKTOP-44   24..43px controls at desktop width (>= 1024px)
- *
- * Exit codes:
- *   0  PASS
- *   1  FAIL (blocking defect detected)
- *   2  INFRA (missing playwright-core, chromium, HTML bundle, or pack zip)
- */
+// Appearance probe gate.
 import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";

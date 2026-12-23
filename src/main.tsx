@@ -5,6 +5,7 @@ import { api } from "./api";
 import { UnifiedApp } from "./themes/g-c4-unified/UnifiedApp";
 import tokensCss from "./themes/g-c4-unified/tokens.css";
 import uiCss from "./ui/ui.css";
+import uiPart2Css from "./ui/ui-part2.css";
 import gc4Css from "./themes/g-c4-unified/gc4.css";
 
 declare global {
@@ -27,6 +28,7 @@ function injectStyle(id: string, css: string) {
 
 injectStyle("gc4-tokens-css", tokensCss);
 injectStyle("gc4-ui-kit-css", uiCss);
+injectStyle("gc4-ui-kit-part2-css", uiPart2Css);
 injectStyle("gc4-unified-css", gc4Css);
 
 const rootEl = document.getElementById("root") ?? document.body.appendChild(document.createElement("div"));

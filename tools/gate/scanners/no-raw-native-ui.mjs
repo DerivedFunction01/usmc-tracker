@@ -1,18 +1,5 @@
 #!/usr/bin/env node
-/**
- * Fail-closed blocking scanner enforcing unified UI kit primitives in consumer
- * TSX/JSX files (zero raw native form/action elements outside src/ui/).
- *
- * Scanned directories: src/themes/, src/views/, src/features/, src/components/, src/pages/
- * Exempted directory:  src/ui/ (unified kit primitive wrappers)
- *
- * Strictly fail-closed: exits non-zero (1) if target directory does not exist
- * or files_scanned === 0.
- *
- * Usage:
- *   node no-raw-native-ui.mjs [--root DIR | --target DIR | DIR] [--json] [--strict-layout]
- *   node no-raw-native-ui.mjs --self-check
- */
+// Raw native UI element scanner.
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { extname, join, relative, resolve } from "node:path";
@@ -100,10 +87,7 @@ function collectFiles(repoRoot) {
   return files;
 }
 
-/**
- * Extract the opening tag slice from index `start` (at '<') through its
- * closing '>' (or up to maxLen chars), ignoring '>' inside quoted strings.
- */
+// Element scan helper.
 function readTagSnippet(source, start, maxLen = 300) {
   let i = start;
   const limit = Math.min(source.length, start + maxLen);
@@ -131,10 +115,7 @@ function readTagSnippet(source, start, maxLen = 300) {
   return source.slice(start, limit);
 }
 
-/**
- * Detect `type="hidden"` or `type="file"` (single, double, or JSX braced string)
- * on raw <input ...> opening tags.
- */
+// Element scan helper.
 function detectInputSpecialType(tagSnippet) {
   const m = tagSnippet.match(/\btype\s*=\s*(?:"([^"]+)"|'([^']+)'|\{\s*(?:"([^"]+)"|'([^']+)')\s*\})/i);
   if (!m) return null;
@@ -143,14 +124,7 @@ function detectInputSpecialType(tagSnippet) {
   return null;
 }
 
-/**
- * Scan a TSX/JSX source string for raw native HTML opening tags while skipping:
- * - single-line comments (// ...)
- * - block comments (/* ... *\/, which also covers JSX {/* ... *\/})
- * - single-quoted and double-quoted string literals (reset on unescaped newline
- *   so prose apostrophes in JSX text never swallow following elements)
- * - template literal text outside ${...} expressions
- */
+// Element scan helper.
 function scanSource(source, rel) {
   const findings = [];
   const layoutFindings = [];

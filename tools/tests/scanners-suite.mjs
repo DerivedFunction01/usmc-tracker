@@ -1,10 +1,5 @@
 #!/usr/bin/env node
-/**
- * WS-5 Scanners Test Suite (tools/tests/scanners-suite.mjs)
- * Runs --self-check and --target across every scanner in tools/gate/scanners/
- * plus scripts/gates/scanner/blocking_gate_scanner.py --self-check.
- * Pure Node built-ins only. Fails closed if 0 scanners discovered.
- */
+// Scanner self-test suite.
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";

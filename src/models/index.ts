@@ -4,6 +4,6 @@ export * from "./adapterTypes";
 export * from "./waveATypes";
 export * from "./themeTypes";
 export * from "./ioTypes";
-export * from "./mediaHotspotV1";
-export * from "./structureFamilyV1";
+export * from "./mediaHotspot";
+export * from "./structureFamily";
 export * from "./locateRoute";

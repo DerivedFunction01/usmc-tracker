@@ -1,12 +1,4 @@
-/**
- * Pack-agnostic core workflow builders and validators for WS-2/WS-4 domain contracts:
- * - CP-18 / IO-14 / IO-15: lifecycle acts and standalone broken-tool reports
- * - CP-19 / IO-18: extended custody kinds, directing authority, recordsTravel, expected return
- * - CP-24: append-only location movement records
- * - CP-32: attributed authorship identity resolution
- *
- * Pure offline functions with zero adapter, UI, or pack imports.
- */
+// Shared workflow domain contracts.
 import type {
   BrokenToolReportRecord,
   CustodyEventKind,
