@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import ast
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -45,27 +44,21 @@ EXPLICIT_IMMUTABLE_DATA_EXCLUSIONS: frozenset[str] = frozenset({
 
 
 def read_cb0_line_caps(repo_root: Path) -> tuple[int, int, str]:
-    """Read FILE_MAX_LINES and FILE_CREEP_LINES from scripts/scanner/common.py."""
-    common_py = repo_root / "scripts" / "scanner" / "common.py"
+    """Read the line-cap constants from tools/gate/scanners/data/line-cap.json."""
+    contract = repo_root / "tools" / "gate" / "scanners" / "data" / "line-cap.json"
     max_lines = 800
     creep_lines = 700
     source = "default-cb0-fallback"
-    if common_py.is_file():
-        tree = ast.parse(common_py.read_text(encoding="utf-8"))
-        found_max = False
-        found_creep = False
-        for node in tree.body:
-            if isinstance(node, ast.Assign):
-                for target in node.targets:
-                    if isinstance(target, ast.Name) and isinstance(node.value, ast.Constant) and isinstance(node.value.value, int):
-                        if target.id == "FILE_MAX_LINES":
-                            max_lines = int(node.value.value)
-                            found_max = True
-                        elif target.id == "FILE_CREEP_LINES":
-                            creep_lines = int(node.value.value)
-                            found_creep = True
-        if found_max or found_creep:
-            source = "scripts/scanner/common.py"
+    if contract.is_file():
+        try:
+            data = json.loads(contract.read_text(encoding="utf-8"))
+            if isinstance(data.get("max_lines"), int):
+                max_lines = int(data["max_lines"])
+            if isinstance(data.get("creep_lines"), int):
+                creep_lines = int(data["creep_lines"])
+            source = "tools/gate/scanners/data/line-cap.json"
+        except (OSError, json.JSONDecodeError):
+            pass
     return max_lines, creep_lines, source
 
 

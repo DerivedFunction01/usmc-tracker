@@ -1,0 +1,1 @@
+{"creep_lines":700,"max_lines":800,"note":"Line-cap constants for the gate's line-cap family. Home moved here from scripts/scanner/common.py when scripts/scanner/ (the unwired duplicate scanner home) dropped in the gate reorganization; this JSON is the one standing source both the carried Python scanner and its JS port (port-line-cap) read."}

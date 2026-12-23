@@ -1,0 +1,42 @@
+{
+  "code": {
+    "band_register": {
+      "src/core": 11,
+      "src/shell": 11,
+      "src/shell/ops": 14,
+      "src/ui/layout": 12,
+      "src/ui/primitives": 15,
+      "tools/gate/scanners": 15,
+      "tools/gate/scanners/rendered": 13
+    },
+    "cap": 15,
+    "creep": 10,
+    "extensions": [
+      ".ts",
+      ".tsx",
+      ".css",
+      ".mjs",
+      ".js"
+    ],
+    "band_register_note": "Seeded at the counts measured on the gate-reorganization landing tree (base 896ad65 plus the reorganization delta). Over the cap and standing as findings, not register entries: src/core/domain (17), src/core/ports (17), src/shell/styles (16). The shell entry's cure is the frontend discard; the two core entries are backend grouping cures."
+  },
+  "note": "Directory contract for the folder-density family, in Steam's JS density form (the transfer shape): a per-directory direct-file cap, a creep band below it, and a band register whose recorded counts never raise. A directory in the band that is missing from the register, or that grows past its recorded count, is a finding; a register entry whose directory has left the band is a stale finding. Register entries are seeded at the counts measured by the landing that brings a directory into the band; the cure for a band directory that needs to grow is decomposition into intent subfolders, never a raised count.",
+  "records": {
+    "band_register": {},
+    "cap": 15,
+    "creep": 10,
+    "extensions": null
+  },
+  "skip_dirs": [
+    "node_modules",
+    ".git",
+    "__pycache__",
+    "dist",
+    "dist-hosted",
+    "var",
+    "evidence",
+    ".plans",
+    "downloads",
+    "coverage"
+  ]
+}

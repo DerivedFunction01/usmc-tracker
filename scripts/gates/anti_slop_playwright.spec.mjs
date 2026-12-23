@@ -28,20 +28,6 @@ export async function runAntiSlopDomAudit(page, contract, label = "default") {
         if (!m) return null;
         return { r: Number(m[1]), g: Number(m[2]), b: Number(m[3]), a: m[4] === undefined ? 1 : Number(m[4]) };
       };
-      const lum = ({ r, g, b }) => {
-        const c = [r, g, b].map((v) => {
-          const s = v / 255;
-          return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-        });
-        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-      };
-      const contrastRatio = (fg, bg) => {
-        const l1 = lum(fg);
-        const l2 = lum(bg);
-        const hi = Math.max(l1, l2);
-        const lo = Math.min(l1, l2);
-        return (hi + 0.05) / (lo + 0.05);
-      };
       const isVisible = (el) => {
         const cs = getComputedStyle(el);
         if (cs.display === "none" || cs.visibility === "hidden" || Number(cs.opacity) === 0) return false;
@@ -172,22 +158,8 @@ export async function runAntiSlopDomAudit(page, contract, label = "default") {
       const bodyPx = parseFloat(getComputedStyle(document.body).fontSize) || 14;
       const headingRatio = bodyPx > 0 ? headingPx / bodyPx : 0;
 
-      // 8. Contrast floor sampling (visible text buttons & badges)
-      const lowContrastSamples = [];
-      for (const el of visiblePills.slice(0, 30)) {
-        const cs = getComputedStyle(el);
-        const fg = parseRgb(cs.color);
-        const bg = effectiveBg(el);
-        if (fg && bg) {
-          const ratio = contrastRatio(fg, bg);
-          if (ratio < ceilings.ui_border_contrast_min_wcag_1411) {
-            lowContrastSamples.push({
-              text: (el.textContent || "").trim().slice(0, 24),
-              ratio: Number(ratio.toFixed(2)),
-            });
-          }
-        }
-      }
+      // 8. (Contrast sampling dropped as a separate implementation;
+      // see the contract's shared_rule_classes contrast note.)
 
       // 9. Raw enum, snake_case, and internal jargon in visible operator DOM
       const foundEnums = badEnums.filter((tok) => new RegExp(`\\b${tok}\\b`).test(bodyText));
@@ -222,8 +194,6 @@ export async function runAntiSlopDomAudit(page, contract, label = "default") {
           storageTextLen: storageText.length,
           minFontPx: Number(minFontPx.toFixed(2)),
           headingRatio: Number(headingRatio.toFixed(2)),
-          lowContrastCount: lowContrastSamples.length,
-          lowContrastSamples,
           foundEnums,
           foundSnakes,
           foundJargon,
@@ -324,13 +294,6 @@ export async function runAntiSlopDomAudit(page, contract, label = "default") {
       actual: m.rawUlVisible,
       ceiling: ceilings.raw_ul_in_operational_views_max,
       pass: m.rawUlVisible <= ceilings.raw_ul_in_operational_views_max,
-    },
-    {
-      name: "low_contrast_chrome_count",
-      actual: m.lowContrastCount,
-      ceiling: 0,
-      pass: m.lowContrastCount === 0,
-      detail: JSON.stringify(m.lowContrastSamples),
     },
     {
       name: "horizontal_overflow_px",

@@ -228,6 +228,58 @@ function isPipeViolation(line, s, ext, rel) {
   return true;
 }
 
+// Markdown leg, ported from the Python blocking scanner's
+// check_markdown_separators (SEP-MD-001) when the typographic family
+// resolved to this JS scanner as its canonical form: Markdown files
+// are scanned for the banned separator characters and for the pipe
+// separator in prose, skipping fenced code blocks and table rows.
+export function scanMarkdown(repoRoot) {
+  const root = resolve(repoRoot);
+  const hits = [];
+  const mdFiles = [];
+  const mdRoots = [join(root, "docs"), root];
+  const seen = new Set();
+  for (const mdRoot of mdRoots) {
+    if (!existsSync(mdRoot)) continue;
+    const candidates = mdRoot === root
+      ? readdirSync(root).filter((n) => n.toLowerCase().endsWith(".md")).map((n) => join(root, n))
+      : walk(mdRoot).filter((f) => f.toLowerCase().endsWith(".md"));
+    for (const f of candidates) {
+      const norm = resolve(f);
+      if (seen.has(norm)) continue;
+      seen.add(norm);
+      mdFiles.push(f);
+    }
+  }
+  for (const file of mdFiles) {
+    const rel = relative(root, file).replace(/\\/g, "/");
+    const lines = readFileSync(file, "utf8").split(/\r?\n/);
+    let inCodeFence = false;
+    for (let i = 0; i < lines.length; i += 1) {
+      const line = lines[i];
+      if (line.trim().startsWith("```")) {
+        inCodeFence = !inCodeFence;
+        continue;
+      }
+      if (inCodeFence) continue;
+      for (const b of BANNED_CHARS) {
+        if (line.includes(b.ch)) {
+          hits.push({ file: rel, line: i + 1, type: b.name, rule_id: "SEP-MD-001", text: line.trim().slice(0, 140) });
+        }
+      }
+      const s = line.trim();
+      const isTableRow = s.startsWith("|") && s.endsWith("|");
+      // Inline code spans are code, not prose: a pipe inside backticks
+      // (a union type, a command form) is not a prose separator.
+      const proseOnly = s.replace(/`[^`]*`/g, "``");
+      if (!isTableRow && proseOnly.includes(" | ")) {
+        hits.push({ file: rel, line: i + 1, type: "pipe_prose", rule_id: "SEP-MD-001", text: s.slice(0, 140) });
+      }
+    }
+  }
+  return { files_scanned: mdFiles.length, hits };
+}
+
 export function scanSrc(repoRoot) {
   const root = resolve(repoRoot);
   const hits = [];
@@ -344,6 +396,11 @@ export function scanSrc(repoRoot) {
     }
   }
 
+  // Markdown leg (SEP-MD-001), the canonical form of the Python
+  // blocking scanner's former markdown_separators gate.
+  const md = scanMarkdown(root);
+  for (const h of md.hits) hits.push(h);
+
   for (const h of hits) {
     counts[h.type] = (counts[h.type] || 0) + 1;
   }
@@ -351,6 +408,7 @@ export function scanSrc(repoRoot) {
   return {
     verdict: hits.length === 0 ? "PASS" : "FAIL",
     files_scanned: files.length,
+    md_files_scanned: md.files_scanned,
     counts,
     hits,
   };
@@ -452,6 +510,23 @@ export function runSelfCheck() {
     checks.react_xml_exemption_blocks_partial_snippet =
       reactMutRes.verdict === "FAIL" &&
       reactMutRes.hits.some((h) => h.rule_id === "SEP-002" && h.type === "js_unicode_escape");
+
+    // 6. Markdown leg (SEP-MD-001): banned characters and pipe prose in
+    // Markdown convict; table rows and fenced code blocks do not.
+    const mdDir = join(td, "markdown");
+    mkdirSync(join(mdDir, "docs"), { recursive: true });
+    mkdirSync(join(mdDir, "src"), { recursive: true });
+    writeFileSync(join(mdDir, "src", "app.ts"), "export const ok = 1;\n");
+    writeFileSync(
+      join(mdDir, "docs", "dirty.md"),
+      `# Title \u2014 Draft\n\nAlpha | Beta in prose.\n\n| Col A | Col B |\n| --- | --- |\n\n\`\`\`\nconst x = "a \u2014 b";\n\`\`\`\n`
+    );
+    writeFileSync(join(mdDir, "docs", "clean.md"), "# Clean\n\nNo banned separators here.\n\nMode is `'a' | 'b'` in code ticks.\n");
+    const mdRes = scanSrc(mdDir);
+    const mdHits = mdRes.hits.filter((h) => h.rule_id === "SEP-MD-001");
+    checks.markdown_leg_convicts_prose = mdRes.verdict === "FAIL" && mdHits.length === 2
+      && mdHits.some((h) => h.type === "em_dash") && mdHits.some((h) => h.type === "pipe_prose");
+    checks.markdown_leg_scans_docs = mdRes.md_files_scanned === 2;
 
     const allOk = Object.values(checks).every(Boolean);
     return {

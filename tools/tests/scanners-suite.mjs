@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// Scanner self-test suite.
+// Scanner self-test suite: recursive discovery over the one scanner
+// home; target verdicts belong to the gate and are evidence here.
 import { spawnSync } from "node:child_process";
-import { existsSync, readdirSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { existsSync, readdirSync, statSync } from "node:fs";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -10,11 +11,11 @@ const repoRoot = resolve(__dirname, "..", "..");
 const scannersDir = join(repoRoot, "tools", "gate", "scanners");
 const blockingScanner = join(repoRoot, "scripts", "gates", "scanner", "blocking_gate_scanner.py");
 
-function runCmd(label, cmd, args) {
+function runCmd(label, cmd, args, timeout = 120000) {
   const res = spawnSync(cmd, args, {
     cwd: repoRoot,
     encoding: "utf8",
-    timeout: 120000,
+    timeout,
     shell: false,
   });
   const ok = res.status === 0;
@@ -27,15 +28,24 @@ function runCmd(label, cmd, args) {
   };
 }
 
+function listScannersRecursive(dir) {
+  const out = [];
+  for (const name of readdirSync(dir).sort()) {
+    if (name === "node_modules" || name === "__pycache__") continue;
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) out.push(...listScannersRecursive(full));
+    else if (name.endsWith(".mjs") && !name.startsWith("_")) out.push(full);
+  }
+  return out.sort();
+}
+
 function main() {
   if (!existsSync(scannersDir)) {
     console.error(JSON.stringify({ verdict: "FAIL", error: "MISSING_SCANNERS_DIR", scannersDir }));
     process.exit(1);
   }
 
-  const mjsScanners = readdirSync(scannersDir)
-    .filter((f) => f.endsWith(".mjs") && !f.startsWith("_"))
-    .sort();
+  const mjsScanners = listScannersRecursive(scannersDir);
 
   if (mjsScanners.length === 0) {
     console.error(JSON.stringify({ verdict: "FAIL", error: "FAIL_CLOSED_ZERO_SCANNERS" }));
@@ -43,15 +53,17 @@ function main() {
   }
 
   const results = [];
+  const targetEvidence = [];
 
-  for (const name of mjsScanners) {
-    const full = join(scannersDir, name);
-    results.push(runCmd(`self-check:${name}`, process.execPath, [full, "--self-check"]));
-    results.push(runCmd(`target:${name}`, process.execPath, [full, "--target", repoRoot]));
+  for (const full of mjsScanners) {
+    const rel = relative(repoRoot, full).replace(/\\/g, "/");
+    results.push(runCmd(`self-check:${rel}`, process.execPath, [full, "--self-check"]));
+    const t = runCmd(`target:${rel}`, process.execPath, [full, "--target", repoRoot], 300000);
+    targetEvidence.push({ scanner: rel, target_status: t.ok ? "PASS" : "FAIL", status: t.status });
   }
 
   if (existsSync(blockingScanner)) {
-    results.push(runCmd("self-check:blocking_gate_scanner.py", "python3", [blockingScanner, "--self-check"]));
+    results.push(runCmd("self-check:scripts/gates/scanner/blocking_gate_scanner.py", "python3", [blockingScanner, "--self-check"], 300000));
   }
 
   const passed = results.filter((r) => r.ok).length;
@@ -59,13 +71,14 @@ function main() {
   const verdict = failed.length === 0 ? "PASS" : "FAIL";
 
   console.log(JSON.stringify({
-    suite: "ws5-scanners-suite",
+    suite: "scanners-suite",
     verdict,
     scanners_count: mjsScanners.length,
     checks_total: results.length,
     checks_passed: passed,
     checks_failed: failed.length,
     results,
+    target_evidence: targetEvidence,
   }, null, 2));
 
   process.exit(verdict === "PASS" ? 0 : 1);

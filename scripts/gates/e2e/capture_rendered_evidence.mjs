@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Captures real live Headless Chromium rendered-state evidence snapshots
- * for all 7 snapshot-backed rendered scanners under tools/gate/scanners/rendered/.
+ * Captures live Headless Chromium rendered-state evidence snapshots
+ * for the snapshot-backed rendered scanners, dom-extras included.
  */
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -187,11 +187,155 @@ try {
     return { viewport: "390x844", background: cs.backgroundColor, color: cs.color, bodyTextLength: textLen, violations };
   });
 
+  // 8. dom-extras: badge overlap, painted-invisible, target floors,
+  // measured per viewport (desktop, tablet, mobile).
+  const extrasViewports = [
+    { name: "desktop_1440x900", width: 1440, height: 900, isTouch: false },
+    { name: "tablet_768x1024", width: 768, height: 1024, isTouch: true },
+    { name: "mobile_390x844", width: 390, height: 844, isTouch: true },
+  ];
+  const extrasViolations = [];
+  const extrasWarnings = [];
+  const extrasCounts = { badges_checked: 0, badge_overlaps: 0, painted_invisible: 0, targets_checked: 0, sub24: 0, sub44_touch: 0, sub44_desktop: 0 };
+  for (const vp of extrasViewports) {
+    const vpPage = await context.newPage();
+    await vpPage.setViewportSize({ width: vp.width, height: vp.height });
+    await vpPage.goto(pathToFileURL(htmlPath).href, { waitUntil: "domcontentloaded", timeout: 30000 });
+    await vpPage.waitForTimeout(600);
+    const res = await vpPage.evaluate((cfg) => {
+      const isVisible = (el) => {
+        const cs = getComputedStyle(el);
+        if (cs.display === "none" || cs.visibility === "hidden") return false;
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.height > 0;
+      };
+      const describe = (el) => {
+        const id = el.id ? `#${el.id}` : "";
+        const cls = typeof el.className === "string" && el.className ? `.${el.className.trim().split(/\s+/).slice(0, 2).join(".")}` : "";
+        return `${el.tagName.toLowerCase()}${id}${cls}`;
+      };
+      // Badge overlap (dom_geometry_gate DOM-00x form).
+      const badges = [...document.querySelectorAll(".ui-mv-region-idx, .ui-mv-badge, [data-testid^='region-badge']")]
+        .filter(isVisible)
+        .map((el) => ({ el, rect: el.getBoundingClientRect(), text: (el.textContent || "").trim().slice(0, 24) }));
+      let badgeOverlaps = 0;
+      const badgeViolations = [];
+      for (let i = 0; i < badges.length; i++) {
+        for (let j = i + 1; j < badges.length; j++) {
+          const a = badges[i].rect;
+          const b = badges[j].rect;
+          const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+          const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+          if (ox > 1 && oy > 1) {
+            badgeOverlaps += 1;
+            badgeViolations.push(`Badge overlap between '${badges[i].text}' and '${badges[j].text}' (${Math.round(ox)}x${Math.round(oy)}px)`);
+          }
+        }
+      }
+      // Painted-invisible (appearance_probe_gate form): direct text
+      // painted at a contrast ratio under 1.5 against its effective
+      // background.
+      const parseRGB = (s) => {
+        const m = /rgba?\(([^)]+)\)/.exec(s || "");
+        if (!m) return null;
+        const parts = m[1].split(",").map((x) => parseFloat(x));
+        return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
+      };
+      const luminance = ({ r, g, b }) => {
+        const f = (c) => {
+          const s = c / 255;
+          return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        };
+        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+      };
+      const effectiveBg = (el) => {
+        let cur = el;
+        while (cur) {
+          const bg = parseRGB(getComputedStyle(cur).backgroundColor);
+          if (bg && bg.a > 0) return bg;
+          cur = cur.parentElement;
+        }
+        return { r: 255, g: 255, b: 255, a: 1 };
+      };
+      const paintedInvisible = [];
+      for (const el of document.body.querySelectorAll("*")) {
+        if (el.namespaceURI && el.namespaceURI.includes("svg")) continue;
+        const ownText = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent || "").join("").trim();
+        if (!ownText) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2) continue;
+        const cs = getComputedStyle(el);
+        if (cs.display === "none" || cs.visibility === "hidden" || parseFloat(cs.opacity) === 0) continue;
+        const fg = parseRGB(cs.color);
+        if (!fg) continue;
+        const bg = effectiveBg(el);
+        const l1 = luminance(fg);
+        const l2 = luminance(bg);
+        const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+        if (ratio < 1.5) {
+          paintedInvisible.push(`${describe(el)} "${ownText.slice(0, 40)}" contrast=${Math.round(ratio * 100) / 100}`);
+        }
+      }
+      // Target-size floors (appearance_probe_gate form): the 24px
+      // floor everywhere; the 44px floor on touch viewports.
+      const INTERACTIVE = "a[href], button, input, select, textarea, summary, [role='button'], [role='link']";
+      const targetBox = (el) => {
+        const rect = el.getBoundingClientRect();
+        if (el instanceof HTMLInputElement && (el.type === "checkbox" || el.type === "radio")) {
+          const label = el.closest("label");
+          if (label) {
+            const lr = label.getBoundingClientRect();
+            if (lr.width >= rect.width && lr.height >= rect.height) return lr;
+          }
+        }
+        return rect;
+      };
+      const sub24 = [];
+      const sub44 = [];
+      let targetsChecked = 0;
+      for (const el of document.querySelectorAll(INTERACTIVE)) {
+        if (el.disabled || el.closest('[aria-hidden="true"]') || !isVisible(el)) continue;
+        targetsChecked += 1;
+        const box = targetBox(el);
+        if (box.width < 23.5 || box.height < 23.5) sub24.push(`${describe(el)} ${Math.round(box.width)}x${Math.round(box.height)}px`);
+        else if (box.width < 43.5 || box.height < 43.5) sub44.push(`${describe(el)} ${Math.round(box.width)}x${Math.round(box.height)}px`);
+      }
+      return {
+        badgesChecked: badges.length,
+        badgeOverlaps,
+        badgeViolations,
+        paintedInvisible,
+        targetsChecked,
+        sub24,
+        sub44,
+        isTouch: cfg.isTouch,
+      };
+    }, { isTouch: vp.isTouch });
+    extrasCounts.badges_checked += res.badgesChecked;
+    extrasCounts.badge_overlaps += res.badgeOverlaps;
+    extrasCounts.painted_invisible += res.paintedInvisible.length;
+    extrasCounts.targets_checked += res.targetsChecked;
+    extrasCounts.sub24 += res.sub24.length;
+    for (const v of res.badgeViolations) extrasViolations.push(`[${vp.name}] ${v}`);
+    for (const v of res.paintedInvisible) extrasViolations.push(`[${vp.name}] Painted-invisible text: ${v}`);
+    for (const v of res.sub24) extrasViolations.push(`[${vp.name}] Interactive target under the 24px floor: ${v}`);
+    if (res.isTouch) {
+      extrasCounts.sub44_touch += res.sub44.length;
+      for (const v of res.sub44) extrasViolations.push(`[${vp.name}] Interactive target under the 44px touch floor: ${v}`);
+    } else {
+      extrasCounts.sub44_desktop += res.sub44.length;
+      for (const v of res.sub44) extrasWarnings.push(`[${vp.name}] Interactive target under 44px on a non-touch viewport: ${v}`);
+    }
+    await vpPage.close();
+  }
+  const domExtrasResult = { counts: extrasCounts, violations: extrasViolations, warnings: extrasWarnings };
+
   const base = { schema: "tracker-rendered-evidence-v1", captured_at: capturedAt, browser: `HeadlessChrome/${browserVersion}`, artifact: "dist/tracker-app.html" };
   const files = {
     "axe.json": { ...base, scanner: "axe", ...axeResult },
     "block-separation.json": { ...base, scanner: "block-separation", ...blockSepResult },
     "dead-click.json": { ...base, scanner: "dead-click", ...deadClickResult, clicked_count: navCount, page_errors: pageErrors.length, violations: deadViolations },
+    "dom-extras.json": { ...base, scanner: "dom-extras", ...domExtrasResult },
     "geometry.json": { ...base, scanner: "geometry", ...geoResult },
     "page-growth.json": { ...base, scanner: "page-growth", height_1440x900: h1440, height_1280x720: h1280, overflow_1280x720: overflow1280, violations: growthViolations },
     "parity.json": { ...base, scanner: "parity", ...parityData },

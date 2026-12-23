@@ -471,12 +471,85 @@ def _build_pack_token_re(variant: str) -> re.Pattern[str]:
     return re.compile(rf"(?<![A-Za-z0-9]){esc}(?![A-Za-z0-9])", re.IGNORECASE)
 
 
+def _token_segments(name: str) -> set[str]:
+    segments: set[str] = set()
+    for part in re.split(r"[^A-Za-z0-9]+", str(name)):
+        if not part:
+            continue
+        segments.add(part.lower())
+        for sub in re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", part).split(" "):
+            if sub:
+                segments.add(sub.lower())
+    return segments
+
+
+def _machinery_standing(root: Path, term: str) -> list[str]:
+    """Pre-existence test, mirroring the canonical JS scanner's rule."""
+    evidence: list[str] = []
+    text_exts = {".mjs", ".cjs", ".js", ".jsx", ".ts", ".tsx", ".py"}
+    for home in ("tools", "scripts"):
+        base = root / home
+        if not base.is_dir():
+            continue
+        for dirpath, dirnames, filenames in os.walk(base):
+            dirnames[:] = [d for d in sorted(dirnames) if d not in {"node_modules", ".git", "__pycache__"}]
+            cur = Path(dirpath)
+            for name in sorted(dirnames) + sorted(filenames):
+                if term in _token_segments(name) and len(evidence) < 4:
+                    rel = str((cur / name).relative_to(root)).replace("\\", "/")
+                    if rel not in evidence:
+                        evidence.append(rel)
+            for fname in sorted(filenames):
+                if len(evidence) >= 4:
+                    break
+                if Path(fname).suffix.lower() not in text_exts:
+                    continue
+                txt = read_text_safe(cur / fname)
+                if txt is None:
+                    continue
+                code_only = re.sub(r"([\"'`])(?:\\.|(?!\1)[^\\])*\1", '""', txt)
+                for ident in re.findall(r"[A-Za-z_$][A-Za-z0-9_$]*", code_only):
+                    if term in _token_segments(ident):
+                        rel = str((cur / fname).relative_to(root)).replace("\\", "/")
+                        if rel not in evidence:
+                            evidence.append(rel)
+                        break
+    return evidence
+
+
 def check_no_hardcoded_pack_names(root: Path) -> tuple[str, list[dict[str, Any]], dict[str, Any]]:
     findings: list[dict[str, Any]] = []
     packs_dir = root / "packs"
     manifests: list[str] = []
     term_entries: list[tuple[str, str, str, re.Pattern[str]]] = []
     seen_dedup: set[str] = set()
+    excluded_terms: list[dict[str, Any]] = []
+
+    # Derivation rule: canonical form in the JS scanner; never an
+    # allowlist entry (see docs/SCANNERS.md, pack-leakage row).
+    shared_substrate: set[str] = set()
+    if packs_dir.exists() and packs_dir.is_dir():
+        mounted_by: dict[str, list[str]] = {}
+        manifest_data: dict[str, Any] = {}
+        for entry in sorted(packs_dir.iterdir()):
+            if not entry.is_dir():
+                continue
+            mf = entry / "pack-manifest.json"
+            if not mf.exists():
+                continue
+            try:
+                manifest_data[entry.name] = json.loads(mf.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+        for entry_name, data in manifest_data.items():
+            mounts = data.get("mounts") if isinstance(data, dict) else None
+            if isinstance(mounts, list):
+                for target in mounts:
+                    if isinstance(target, str) and target.strip() and target.strip() != entry_name:
+                        mounted_by.setdefault(target.strip(), []).append(entry_name)
+        shared_substrate = {name for name in manifest_data if name in mounted_by}
+
+    standing_cache: dict[str, list[str]] = {}
 
     if packs_dir.exists() and packs_dir.is_dir():
         for entry in sorted(packs_dir.iterdir()):
@@ -491,24 +564,41 @@ def check_no_hardcoded_pack_names(root: Path) -> tuple[str, list[dict[str, Any]]
                 continue
             rel_mf = str(mf.relative_to(root)).replace("\\", "/")
             manifests.append(rel_mf)
-            raw_terms = [entry.name]
+            pack_id_names = {entry.name.lower()}
+            if isinstance(data, dict) and isinstance(data.get("pack_id"), str) and data["pack_id"].strip():
+                pack_id_names.add(data["pack_id"].strip().lower())
+            raw_terms: list[tuple[str, bool]] = [(entry.name, True)]
             if isinstance(data, dict):
                 for k, v in data.items():
                     if k.lower() in PACK_MANIFEST_KEYS:
-                        _collect_strings(v, raw_terms)
-            for raw in raw_terms:
+                        collected: list[str] = []
+                        _collect_strings(v, collected)
+                        for raw in collected:
+                            raw_terms.append((raw, raw.strip().lower() in pack_id_names))
+            is_shared = entry.name in shared_substrate
+            for raw, from_pack_id in raw_terms:
                 for variant in _expand_pack_variants(raw):
                     dk = f"{entry.name}::{variant}"
-                    if dk not in seen_dedup:
-                        seen_dedup.add(dk)
-                        term_entries.append((entry.name, rel_mf, variant, _build_pack_token_re(variant)))
+                    if dk in seen_dedup:
+                        continue
+                    seen_dedup.add(dk)
+                    if is_shared:
+                        excluded_terms.append({"pack_id": entry.name, "variant": variant, "ground": "shared-substrate"})
+                        continue
+                    if from_pack_id and re.fullmatch(r"[a-z0-9]+", variant):
+                        if variant not in standing_cache:
+                            standing_cache[variant] = _machinery_standing(root, variant)
+                        if standing_cache[variant]:
+                            excluded_terms.append({"pack_id": entry.name, "variant": variant, "ground": "pre-existing-machinery-vocabulary", "evidence": standing_cache[variant]})
+                            continue
+                    term_entries.append((entry.name, rel_mf, variant, _build_pack_token_re(variant)))
 
     if not manifests:
         findings.append(make_finding(
             "PACK-LEAK-000", "ERROR",
             "FAIL_CLOSED: 0 pack-manifest.json files found under packs/",
         ))
-        return "FAIL", findings, {"manifests_loaded": 0, "files_scanned": 0, "terms_checked": 0}
+        return "FAIL", findings, {"manifests_loaded": 0, "files_scanned": 0, "terms_checked": 0, "excluded_terms": excluded_terms, "shared_substrate_packs": sorted(shared_substrate)}
 
     files_scanned = 0
     for dirpath, dirnames, filenames in os.walk(root):
@@ -572,6 +662,8 @@ def check_no_hardcoded_pack_names(root: Path) -> tuple[str, list[dict[str, Any]]
     return status, findings, {
         "manifests_loaded": len(manifests),
         "terms_checked": len(term_entries),
+        "excluded_terms": excluded_terms,
+        "shared_substrate_packs": sorted(shared_substrate),
         "files_scanned": files_scanned,
         "hits": len(findings),
     }

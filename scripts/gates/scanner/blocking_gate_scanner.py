@@ -645,6 +645,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--drive-listing", type=Path, help="Drive folder listing JSON for MIME + DV-043 timestamp checks")
     ap.add_argument("--plan", type=Path, action="append", default=[], help="Plan/erratum Markdown file(s) for register & arithmetic checks")
     ap.add_argument("--json-out", type=Path, help="Write structured JSON report to path")
+    ap.add_argument("--gate", dest="gates", action="append", default=[], help="Run only the named gate (repeatable). Gate names: fake_fixtures, ui_typographic_separators, no_hardcoded_pack_names, autodiscovered_scanners, closure_and_ax_integrity, release_bundle_hygiene, markdown_separators, plan_register_integrity, persona_discovery_fields. Without --gate, every gate whose inputs are present runs (the standing combined form).")
     ap.add_argument("--self-check", action="store_true", help="Run built-in regex/detector self-test")
     args = ap.parse_args(argv)
 
@@ -664,17 +665,33 @@ def main(argv: list[str] | None = None) -> int:
         "summary": {},
     }
 
+    # Per-gate decomposition: without --gate the combined run is
+    # unchanged; with --gate only the named legs run.
+    selected = set(args.gates) if args.gates else None
+    known_gates = {
+        "fake_fixtures", "ui_typographic_separators", "no_hardcoded_pack_names",
+        "autodiscovered_scanners", "closure_and_ax_integrity", "release_bundle_hygiene",
+        "markdown_separators", "plan_register_integrity", "persona_discovery_fields",
+    }
+    if selected is not None:
+        unknown = selected - known_gates
+        if unknown:
+            ap.error(f"unknown --gate name(s): {', '.join(sorted(unknown))}; known: {', '.join(sorted(known_gates))}")
+
+    def wanted(name: str) -> bool:
+        return selected is None or name in selected
+
     if args.target:
         root = args.target.resolve()
-        gates = [
-            ("fake_fixtures", check_fake_fixtures(root)),
-            ("ui_typographic_separators", check_ui_separators_and_hacks(root)),
-            ("no_hardcoded_pack_names", check_no_hardcoded_pack_names(root)),
-            ("autodiscovered_scanners", check_autodiscovered_scanners(root)),
-            ("closure_and_ax_integrity", check_closure_and_ax_integrity(root, args.closure)),
+        gate_thunks = [
+            ("fake_fixtures", lambda: check_fake_fixtures(root)),
+            ("ui_typographic_separators", lambda: check_ui_separators_and_hacks(root)),
+            ("no_hardcoded_pack_names", lambda: check_no_hardcoded_pack_names(root)),
+            ("autodiscovered_scanners", lambda: check_autodiscovered_scanners(root)),
+            ("closure_and_ax_integrity", lambda: check_closure_and_ax_integrity(root, args.closure)),
             (
                 "release_bundle_hygiene",
-                check_release_bundle_hygiene(
+                lambda: check_release_bundle_hygiene(
                     root,
                     tarball_path=args.tarball,
                     prev_tarball_path=args.prev_tarball,
@@ -683,7 +700,10 @@ def main(argv: list[str] | None = None) -> int:
                 ),
             ),
         ]
-        for name, (status, findings, stats) in gates:
+        for name, thunk in gate_thunks:
+            if not wanted(name):
+                continue
+            status, findings, stats = thunk()
             results["gates"][name] = {"status": status, "stats": stats, "findings": findings}
 
     md_sep_paths: list[Path] = list(args.plan)
@@ -696,15 +716,15 @@ def main(argv: list[str] | None = None) -> int:
             cand = args.target.resolve() / rel_md
             if cand.exists() and cand not in md_sep_paths:
                 md_sep_paths.append(cand)
-    if md_sep_paths:
+    if md_sep_paths and wanted("markdown_separators"):
         st, fl, stats = check_markdown_separators(md_sep_paths)
         results["gates"]["markdown_separators"] = {"status": st, "stats": stats, "findings": fl}
 
-    if args.plan:
+    if args.plan and wanted("plan_register_integrity"):
         st, fl, stats = check_plan_and_register_integrity(args.plan)
         results["gates"]["plan_register_integrity"] = {"status": st, "stats": stats, "findings": fl}
 
-    if args.personas:
+    if args.personas and wanted("persona_discovery_fields"):
         st, fl, stats = check_persona_discovery_fields(args.personas)
         results["gates"]["persona_discovery_fields"] = {"status": st, "stats": stats, "findings": fl}
 

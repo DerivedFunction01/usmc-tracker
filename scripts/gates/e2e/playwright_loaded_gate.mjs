@@ -4,6 +4,7 @@
  * Ports and replaces scripts/gates/e2e/playwright_loaded_gate.py (zero Python Playwright dependency).
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { loadContract, runAntiSlopDomAudit } from "../anti_slop_playwright.spec.mjs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
@@ -207,6 +208,17 @@ async function runSuite(htmlPath, primaryZip, mtZip, outDir) {
     if (pillAfter.toLowerCase().includes("no inventory pack") || (_GATE_RULES.primaryId && !pillAfter.toLowerCase().includes(_GATE_RULES.primaryId.toLowerCase()))) l01Issues.push({ rule: "pack_load_failed", detail: `pill='${pillAfter}'` });
     if (storageH !== null && storageH > 36) l01Issues.push({ rule: "storage_line_wrapped", detail: `height=${storageH}px > 36px` });
     record("L-01:load-primary-and-storage-line", l01Issues.length === 0 ? "PASS" : "FAIL", `pill='${pillAfter}', storage='${storageTxt}' (${storageH}px)`, l01Issues);
+
+    // AS-01: anti-slop live DOM audit, reading the same
+    // tokens.contract.json the static form reads.
+    try {
+      const asContract = loadContract();
+      const audit = await runAntiSlopDomAudit(page, asContract, "loaded-gate-desktop");
+      const asIssues = audit.checks.filter((c) => !c.pass).map((c) => ({ rule: `anti_slop:${c.name}`, detail: `actual=${JSON.stringify(c.actual)} ceiling=${JSON.stringify(c.ceiling)}${c.detail ? ` ${c.detail}` : ""}` }));
+      record("AS-01:anti-slop-live-audit", audit.verdict === "PASS" ? "PASS" : "FAIL", `checks=${audit.passed}/${audit.total}`, asIssues);
+    } catch (err) {
+      record("AS-01:anti-slop-live-audit", "FAIL", `audit error: ${String(err).slice(0, 200)}`, [{ rule: "anti_slop_audit_error", detail: String(err).slice(0, 300) }]);
+    }
 
     // RC-01: Packs drawer Escape & outside-click
     let drawerEscOk = false;

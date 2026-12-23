@@ -1,9 +1,12 @@
 #!/usr/bin/env node
-// Unified fail-closed aggregate-then-verdict gate runner (recursive discovery, zero slices).
+// Unified fail-closed aggregate-then-verdict gate runner.
+// Every leg is named in tools/gate/registry.mjs; no Python phase
+// inside this runner (preflight is node --check only).
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { CARRIED_PY_LEGS, INTERNAL_LEGS, TARGET_LEGS, blockingLegs, discoverJsLegs } from "./registry.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(HERE, "..", "..");
@@ -13,6 +16,9 @@ function parseArgs(argv) {
   let targetSet = false;
   let jsonOut = "";
   let extraPyDir = "";
+  let recordsTarget = "";
+  const planFiles = [];
+  let personasFile = "";
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === "--target" && argv[i + 1]) {
@@ -24,13 +30,22 @@ function parseArgs(argv) {
     } else if (a === "--json-out" && argv[i + 1]) {
       jsonOut = resolve(argv[++i]);
     } else if (a === "--extra-py-dir" && argv[i + 1]) {
+      // Accepted for the check.py delegator's compatibility; the
+      // pack-constraints leg is registered in-tree and no external
+      // copy is compiled or run.
       extraPyDir = resolve(argv[++i]);
+    } else if (a === "--records-target" && argv[i + 1]) {
+      recordsTarget = resolve(process.cwd(), argv[++i]);
+    } else if (a === "--plan" && argv[i + 1]) {
+      planFiles.push(resolve(process.cwd(), argv[++i]));
+    } else if (a === "--personas" && argv[i + 1]) {
+      personasFile = resolve(process.cwd(), argv[++i]);
     } else if (!a.startsWith("-") && !targetSet) {
       target = resolve(a);
       targetSet = true;
     }
   }
-  return { target, jsonOut, extraPyDir };
+  return { target, jsonOut, extraPyDir, recordsTarget, planFiles, personasFile };
 }
 
 function listFilesRecursive(dir, ext) {
@@ -92,87 +107,101 @@ function extractSubchecks(name, stdout, rc) {
   return { total: 1, passed: rc === 0 ? 1 : 0, failed: rc === 0 ? 0 : 1 };
 }
 
-function main() {
-  const { target: parsedTarget, jsonOut, extraPyDir } = parseArgs(process.argv.slice(2));
-  const target = resolve(process.cwd(), parsedTarget);
-  const mjsScanners = listFilesRecursive(join(target, "tools", "gate", "scanners"), ".mjs");
-  const allGateMjs = listFilesRecursive(join(target, "tools", "gate"), ".mjs");
-  const pyGateDir = join(target, "scripts", "gates");
-  const allGatePy = listFilesRecursive(pyGateDir, ".py");
-
-  const pyToCompile = [...allGatePy];
-  const extraScanPath = extraPyDir ? join(extraPyDir, "scan_pack_constraints.py") : "";
-  if (extraScanPath && existsSync(extraScanPath)) {
-    pyToCompile.push(extraScanPath);
+function jsLegArgs(leg, target) {
+  const full = join(target, leg.module);
+  if (leg.argForm === "positional") return [full, target];
+  if (leg.argForm === "denylist") {
+    const args = [full, "--target", target, "--denylist", join(target, "tools", "gate", "scanners", "repo-portability-denylist.json")];
+    const localEnv = (process.env.PORTABILITY_DENYLIST_PATH || "").trim();
+    const localFile = join(target, ".local", "portability-denylist.json");
+    if (localEnv) args.push("--extra-denylist", resolve(localEnv));
+    else if (existsSync(localFile)) args.push("--extra-denylist", localFile);
+    return args;
   }
+  return [full, "--target", target];
+}
 
-  // Phase 1: Pre-flight syntax/parse guard across ALL discovered files (zero silent skips)
+function pyLegArgs(leg, target, inputs) {
+  const full = join(target, leg.module);
+  if (leg.argForm === "positional") return [full, target];
+  if (leg.argForm === "blocking-gate") {
+    const args = [full, "--target", target, "--gate", leg.gate];
+    if (leg.gate === "plan_register_integrity") for (const p of inputs.planFiles) args.push("--plan", p);
+    if (leg.gate === "persona_discovery_fields" && inputs.personasFile) args.push("--personas", inputs.personasFile);
+    if (leg.gate === "markdown_separators") {
+      for (const p of inputs.planFiles) args.push("--plan", p);
+      if (inputs.personasFile) args.push("--personas", inputs.personasFile);
+    }
+    return args;
+  }
+  return [full, "--target", target];
+}
+
+function main() {
+  const parsed = parseArgs(process.argv.slice(2));
+  const target = resolve(process.cwd(), parsed.target);
+  const inputs = { planFiles: parsed.planFiles, personasFile: parsed.personasFile };
+
+  // Phase 1: Pre-flight syntax guard over the gate's own .mjs files
+  // (node --check only; the py_compile leg died with the Python phase).
+  const allGateMjs = listFilesRecursive(join(target, "tools", "gate"), ".mjs");
   const preflight = [];
   for (const f of allGateMjs) {
     const rel = relative(target, f).replace(/\\/g, "/");
     const r = runCmd(process.execPath, ["--check", f], target);
     preflight.push({ file: rel, kind: "node--check", ok: r.rc === 0, rc: r.rc, err: r.stderr });
   }
-  for (const f of pyToCompile) {
-    const rel = f.startsWith(target) ? relative(target, f).replace(/\\/g, "/") : f;
-    const r = runCmd("python3", ["-m", "py_compile", f], target);
-    preflight.push({ file: rel, kind: "py_compile", ok: r.rc === 0, rc: r.rc, err: r.stderr });
-  }
-
   const preflightFailed = preflight.filter((p) => !p.ok);
   const results = [];
+  const carried = [];
 
-  // Phase 2: Run EVERY recursively discovered .mjs scanner (aggregate-then-verdict)
-  for (const f of mjsScanners) {
-    const rel = relative(target, f).replace(/\\/g, "/");
-    let args;
-    if (rel.endsWith("typographic-separators.mjs")) {
-      args = [f, target];
-    } else if (rel.endsWith("repo-portability-denylist.mjs")) {
-      args = [f, "--target", target, "--denylist", join(target, "tools", "gate", "scanners", "repo-portability-denylist.json")];
-      const localEnv = (process.env.PORTABILITY_DENYLIST_PATH || "").trim();
-      const localFile = join(target, ".local", "portability-denylist.json");
-      if (localEnv) args.push("--extra-denylist", resolve(localEnv));
-      else if (existsSync(localFile)) args.push("--extra-denylist", localFile);
-    } else {
-      args = [f, "--target", target];
+  const recordRun = (leg, cmd, args, kind) => {
+    const full = join(target, leg.module);
+    if (!existsSync(full)) {
+      results.push({ name: leg.id, family: leg.family, kind, status: "FAIL", rc: 1, ms: 0, subchecks_total: 1, subchecks_passed: 0, subchecks_failed: 1, summary: "MISSING required scanner" });
+      return;
     }
-    const r = runCmd(process.execPath, args, target);
+    const r = runCmd(cmd, args, target);
     const summaryLine = (r.stdout.split("\n").find((l) => l.trim()) || r.stderr.split("\n")[0] || "").slice(0, 140);
-    const sub = extractSubchecks(rel, r.stdout, r.rc);
-    results.push({ name: rel, kind: "mjs", status: r.rc === 0 ? "PASS" : "FAIL", rc: r.rc, ms: r.ms, subchecks_total: sub.total, subchecks_passed: sub.passed, subchecks_failed: sub.failed, summary: summaryLine });
+    const sub = extractSubchecks(leg.module, r.stdout, r.rc);
+    results.push({ name: leg.id, family: leg.family, kind, status: r.rc === 0 ? "PASS" : "FAIL", rc: r.rc, ms: r.ms, subchecks_total: sub.total, subchecks_passed: sub.passed, subchecks_failed: sub.failed, summary: summaryLine });
+  };
+
+  // Phase 2: every JS scanner the registry discovers (aggregate-then-verdict)
+  for (const leg of discoverJsLegs(target)) {
+    recordRun(leg, process.execPath, jsLegArgs(leg, target), "mjs");
   }
 
-  // Phase 3: Run EVERY static Python scanner suite (no slices)
-  const pyJobs = [
-    { rel: "scripts/gates/line_cap_scanner.py", args: ["--target", target] },
-    { rel: "scripts/gates/anti_slop_static_scan.py", args: [target] },
-    { rel: "scripts/gates/run_sds_scanners.py", args: ["--target", target] },
-    { rel: "scripts/gates/policy_static_scanner.py", args: ["--target", target] },
-    { rel: "scripts/gates/scanner/blocking_gate_scanner.py", args: ["--target", target] },
-    { rel: "scripts/gates/scanner/cp016_gate_scanner.py", args: ["--target", target] },
-    { rel: "scripts/gates/scan_pack_constraints.py", args: ["--target", target] },
-  ];
-  for (const job of pyJobs) {
-    const full = join(target, job.rel);
-    if (!existsSync(full)) {
-      results.push({ name: job.rel, kind: "py", status: "FAIL", rc: 1, ms: 0, subchecks_total: 1, subchecks_passed: 0, subchecks_failed: 1, summary: "MISSING required scanner" });
+  // Phase 3: carried Python legs, each named with its port todo. The
+  // blocking scanner runs decomposed, one registered leg per gate.
+  for (const leg of CARRIED_PY_LEGS) {
+    recordRun(leg, "python3", pyLegArgs(leg, target, inputs), "py-carried");
+  }
+  for (const leg of blockingLegs()) {
+    if (leg.input_gated) {
+      const supplied = leg.gate === "plan_register_integrity" ? inputs.planFiles.length > 0 : Boolean(inputs.personasFile);
+      if (!supplied) {
+        carried.push({ name: leg.id, family: leg.family, kind: leg.kind, status: "CARRIED", port_todo: leg.port_todo, reason: `input-gated leg; runs when the runner is handed ${leg.input}` });
+        continue;
+      }
+    }
+    recordRun(leg, "python3", pyLegArgs(leg, target, inputs), "py-carried");
+  }
+
+  // Phase 4: named target legs (the records-branch density target)
+  for (const leg of TARGET_LEGS) {
+    if (!parsed.recordsTarget) {
+      carried.push({ name: leg.id, family: leg.family, kind: leg.kind, status: "CARRIED", reason: `runs when the runner is handed ${leg.flag} <records-branch checkout>` });
       continue;
     }
-    const r = runCmd("python3", [full, ...job.args], target);
+    const full = join(target, leg.module);
+    const r = runCmd(process.execPath, [full, "--target", parsed.recordsTarget, "--target-kind", "records"], target);
     const summaryLine = (r.stdout.split("\n").find((l) => l.trim()) || r.stderr.split("\n")[0] || "").slice(0, 140);
-    const sub = extractSubchecks(job.rel, r.stdout, r.rc);
-    results.push({ name: job.rel, kind: "py", status: r.rc === 0 ? "PASS" : "FAIL", rc: r.rc, ms: r.ms, subchecks_total: sub.total, subchecks_passed: sub.passed, subchecks_failed: sub.failed, summary: summaryLine });
+    const sub = extractSubchecks(leg.module, r.stdout, r.rc);
+    results.push({ name: leg.id, family: leg.family, kind: leg.kind, status: r.rc === 0 ? "PASS" : "FAIL", rc: r.rc, ms: r.ms, subchecks_total: sub.total, subchecks_passed: sub.passed, subchecks_failed: sub.failed, summary: summaryLine });
   }
 
-  if (extraScanPath && existsSync(extraScanPath)) {
-    const r = runCmd("python3", [extraScanPath, "--target", target], target);
-    const summaryLine = (r.stdout.split("\n").find((l) => l.trim()) || r.stderr.split("\n")[0] || "").slice(0, 140);
-    const sub = extractSubchecks("scan_pack_constraints.py", r.stdout, r.rc);
-    results.push({ name: "scan_pack_constraints.py", kind: "py", status: r.rc === 0 ? "PASS" : "FAIL", rc: r.rc, ms: r.ms, subchecks_total: sub.total, subchecks_passed: sub.passed, subchecks_failed: sub.failed, summary: summaryLine });
-  }
-
-  // Phase 4: DV-041 server-compile leg and zero-byte source leg
+  // Phase 5: DV-041 server-compile leg and zero-byte source leg
   {
     const t0 = Date.now();
     const tscBin = join(target, "node_modules", ".bin", "tsc");
@@ -194,7 +223,7 @@ function main() {
       okSrv = false;
       srvSummary = "missing server/tsconfig.json and compiled server/dist outputs";
     }
-    results.push({ name: "dv041:server-compile", kind: "dv041", status: okSrv ? "PASS" : "FAIL", rc: okSrv ? 0 : 1, ms: Date.now() - t0, subchecks_total: 1, subchecks_passed: okSrv ? 1 : 0, subchecks_failed: okSrv ? 0 : 1, summary: srvSummary });
+    results.push({ name: "dv041:server-compile", family: "dv041", kind: "internal", status: okSrv ? "PASS" : "FAIL", rc: okSrv ? 0 : 1, ms: Date.now() - t0, subchecks_total: 1, subchecks_passed: okSrv ? 1 : 0, subchecks_failed: okSrv ? 0 : 1, summary: srvSummary });
   }
   {
     const t0 = Date.now();
@@ -212,7 +241,7 @@ function main() {
     }
     const okZero = zeroBytes.length === 0;
     const zSummary = okZero ? "0 zero-byte source files across src/server/api/tools/scripts" : `zero-byte files: ${zeroBytes.slice(0, 5).join(", ")}`;
-    results.push({ name: "dv041:zero-byte-source", kind: "dv041", status: okZero ? "PASS" : "FAIL", rc: okZero ? 0 : 1, ms: Date.now() - t0, subchecks_total: 1, subchecks_passed: okZero ? 1 : 0, subchecks_failed: okZero ? 0 : 1, summary: zSummary });
+    results.push({ name: "dv041:zero-byte-source", family: "dv041", kind: "internal", status: okZero ? "PASS" : "FAIL", rc: okZero ? 0 : 1, ms: Date.now() - t0, subchecks_total: 1, subchecks_passed: okZero ? 1 : 0, subchecks_failed: okZero ? 0 : 1, summary: zSummary });
   }
 
   const scannersRun = results.length;
@@ -226,7 +255,8 @@ function main() {
   const report = {
     schema: "unified-gate-check",
     target: relative(target, target) || ".",
-    discovery_mode: "recursive",
+    discovery_mode: "registry",
+    registry: "tools/gate/registry.mjs",
     preflight_checked: preflight.length,
     preflight_failed: preflightFailed.length,
     preflight_failures: preflightFailed,
@@ -236,14 +266,18 @@ function main() {
     checks_total: subTotal,
     checks_passed: subPassed,
     checks_failed: subFailed,
+    carried,
     verdict: ok ? "PASS" : "FAIL",
     results,
   };
-  if (jsonOut) writeFileSync(jsonOut, JSON.stringify(report, null, 2) + "\n");
+  if (parsed.jsonOut) writeFileSync(parsed.jsonOut, JSON.stringify(report, null, 2) + "\n");
 
   console.log(`[${ok ? "PASS" : "FAIL"}] unified-gate-check: preflight=${preflight.length - preflightFailed.length}/${preflight.length} runners=${scannersPassed}/${scannersRun} checks=${subPassed}/${subTotal} ${ok ? "PASS" : "FAIL"}`);
   for (const r of results) {
     console.log(`  [${r.status}] ${r.name} (${r.subchecks_passed}/${r.subchecks_total}, ${r.ms}ms): ${r.summary}`);
+  }
+  for (const c of carried) {
+    console.log(`  [CARRIED] ${c.name}: ${c.reason}${c.port_todo ? ` (port: ${c.port_todo})` : ""}`);
   }
   if (preflightFailed.length > 0) {
     for (const p of preflightFailed) console.error(`  [PREFLIGHT FAIL] ${p.kind} ${p.file}: ${p.err}`);

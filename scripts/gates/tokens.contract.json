@@ -118,5 +118,90 @@
     "Are all role codes, reason codes, and field labels human-readable prose (zero SCREAMING_CASE / snake_case leaks)?",
     "Is operational chrome utilitarian and compact (single-line status, zero multi-sentence explainer dumps)?",
     "Would a Microsoft Fluent 2 / Chromium / Linear design reviewer ship this screen unchanged?"
-  ]
+  ],
+  "shared_rule_classes": {
+    "note": "The anti-slop family's rule classes, defined once here and read by both its forms (the static scanner anti_slop_static_scan.py and the live DOM audit in playwright_loaded_gate.mjs leg AS-01, via anti_slop_playwright.spec.mjs runAntiSlopDomAudit). A class defined in either form's code instead of here is the duplication this contract exists to end.",
+    "classes": [
+      {
+        "id": "badge-truth",
+        "contract_key": "forbidden_static_badge_labels",
+        "meaning": "static status-word badge labels forbidden in UI copy; semantic badge truth is data-derived, never a hardcoded status word"
+      },
+      {
+        "id": "raw-enum-leak",
+        "contract_key": "forbidden_dom_enums",
+        "meaning": "raw enum values forbidden as visible operator text"
+      },
+      {
+        "id": "raw-snake-leak",
+        "contract_key": "forbidden_dom_snake_case",
+        "meaning": "snake_case identifiers forbidden as visible operator text"
+      },
+      {
+        "id": "internal-jargon",
+        "contract_key": "forbidden_internal_jargon",
+        "meaning": "internal engineering jargon forbidden as visible operator text"
+      }
+    ],
+    "contrast_note": "Contrast is not a shared sampling class: rendered a11y contrast belongs to axe (tools/gate/scanners/rendered/axe.mjs), and the token-pair class belongs to the contrast-pairs scanner reading contrast_pairs below. The live audit's former per-element contrast sampling was a separate implementation and is dropped, not carried."
+  },
+  "contrast_pairs": {
+    "note": "Ruled token pairs for the contrast-pairs scanner (Steam's form): each pair is a foreground token read on a background token in every polarity scope that defines both, held to its bar. Text pairs take ceilings.body_text_contrast_min_wcag_aa; non-text pairs (essential boundaries and indicators) take ceilings.ui_border_contrast_min_wcag_1411. Hairline decorative tokens (--bi-border, --bi-grid) are not ruled pairs; the essential-boundary tokens are --bi-border-strong and --bi-accent.",
+    "text_pairs": [
+      [
+        "--bi-ink",
+        "--bi-bg"
+      ],
+      [
+        "--bi-ink",
+        "--bi-surface"
+      ],
+      [
+        "--bi-ink-muted",
+        "--bi-bg"
+      ],
+      [
+        "--bi-ink-muted",
+        "--bi-surface"
+      ],
+      [
+        "--bi-accent-ink",
+        "--bi-accent"
+      ],
+      [
+        "--bi-active-ink",
+        "--bi-active-bg"
+      ],
+      [
+        "--bi-ok",
+        "--bi-ok-soft"
+      ],
+      [
+        "--bi-warn",
+        "--bi-warn-soft"
+      ],
+      [
+        "--bi-bad",
+        "--bi-bad-soft"
+      ],
+      [
+        "--bi-ink",
+        "--bi-accent-soft"
+      ]
+    ],
+    "nontext_pairs": [
+      [
+        "--bi-border-strong",
+        "--bi-bg"
+      ],
+      [
+        "--bi-border-strong",
+        "--bi-surface"
+      ],
+      [
+        "--bi-accent",
+        "--bi-bg"
+      ]
+    ]
+  }
 }

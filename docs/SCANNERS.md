@@ -2,6 +2,37 @@
 
 This document is the human index for the JavaScript scanner suite under `tools/gate/`. The machine registry is `tools/gate/registry.mjs`. It implements `docs/MAKING-PLAN.md` §2 and §5.2.
 
+## Gate Organization (reorganized form)
+
+One gate runner, one scanner home, one registration form:
+
+- **Runner:** `tools/gate/check.mjs` (the `scripts/gates/check.py` delegator forwards to it). Preflight is `node --check` over the gate's own `.mjs` files only - there is no Python phase inside the JS runner.
+- **Scanner home:** `tools/gate/scanners/`, discovered recursively (including `data/` and `rendered/`). A scanner file standing in the home is a leg.
+- **Registration:** `tools/gate/registry.mjs` names every leg: JS scanners by discovery with their family and argument form; Python legs as carried entries, each naming its port todo (the `port-*` lines) and its carried counts; the DV-041 pair as internal legs; the records-branch density leg as a named target leg.
+- **Blocking scanner, decomposed:** `scripts/gates/scanner/blocking_gate_scanner.py` takes `--gate <name>` (repeatable); the registry carries one leg per gate - 7 in the default battery plus 2 input-gated legs (`plan_register_integrity` on `--plan`, `persona_discovery_fields` on `--personas`) that run when the runner is handed their inputs and are reported as carried otherwise. Port todo: `port-blocking-gate`.
+- **Records target:** `node tools/gate/check.mjs --target . --records-target <records-branch checkout>` runs the folder-density leg over the records branch, so the density limit is enforced where the records live. Without the flag the leg is reported as carried.
+- **Scanner self-tests:** `tools/tests/scanners-suite.mjs` discovers the home recursively and runs every scanner's self-check plus the blocking scanner's; target verdicts belong to the gate and are reported in the suite as evidence only.
+
+Canonical forms per family (counts and constants live in the owning scanner or contract, never restated here):
+
+| Family | Canonical form |
+| --- | --- |
+| Rendered DOM | the `rendered/` snapshot pair; `dom_geometry_gate.mjs` and `appearance_probe_gate.mjs` dropped as standalone implementations, their badge-overlap, painted-invisible, and target-floor checks folded into the capture producer (`scripts/gates/e2e/capture_rendered_evidence.mjs`) and read by `rendered/dom-extras.mjs`; the touch floors and the tablet viewport are enforced checks in the producer |
+| Anti-slop | one contract (`scripts/gates/tokens.contract.json`) read by both forms; its `shared_rule_classes` names the four rule classes once; the live form runs as leg AS-01 of `playwright_loaded_gate.mjs`; contrast sampling dropped as a separate implementation - rendered a11y contrast is `rendered/axe`, the token-pair class is `contrast-pairs.mjs` reading the contract's `contrast_pairs` |
+| Typographic separators | `typographic-separators.mjs`, carrying the Markdown leg (SEP-MD-001) ported from the Python form; the blocking scanner's duplicate Markdown gate is carried under `port-blocking-gate` |
+| Pack leakage | `no-hardcoded-pack-names.mjs`; the scanner prevents cross-MOS leakage or bias, and its derivation excludes a pack's terms on two grounds it verifies itself: the pack is the shared substrate (declared as a mounts target by the working packs, reference through the mounts closure being the sanctioned form), or the term independently passes the pre-existence test as generic machinery vocabulary (the pack's own name as a single token standing in `tools/` or `scripts/` as a path segment or a code identifier segment, string literals stripped). Exclusions are reported with ground and evidence, never silent; a working pack's specific term in another pack's files or in generic machinery still convicts |
+| Parametric duplication | `parametric-duplication.mjs`: geometry stands once per form for one parametric class; a second mesh differing by a parameter value of the class's own source (size, thread, color - the color axis standing as finish values, resolved through the material layer) is the duplication defect; declared form variants stand |
+| Pack constraints (CB-0) | `scripts/gates/scan_pack_constraints.py`, the one standing copy; `scripts/scanner/` dropped entire; port todo `port-pack-constraints` |
+| Line cap | carried Python scanner reading its constants from `tools/gate/scanners/data/line-cap.json`; the port takes Steam's self-contained JS form; port todo `port-line-cap` |
+| SDS bundle | carried Python suite, replaced at its port by a JS sync on the end state, never ported line-by-line; port todo `port-sds-bundle` |
+| Policy static | carried Python scanner (its vendor-token checks stay in this family); port todo `port-policy-static` |
+| CP016 trio | carried Python scanner; port todo `port-cp016-trio` |
+| Import boundary | `oh01-import-boundary-gate.mjs`, resolution-based for the core and adapters zones: a core file importing the adapters' root entry convicts, at any depth |
+| CSS aggregate | `css-aggregate.mjs` with its contract at `tools/gate/scanners/data/css-aggregate.json`: one definition per selector tree-wide, a total-CSS ceiling set from the kit's measured need, every loaded stylesheet owned by a kit family; the shell-owned sheets and the kit's token file standing in the shell are named as findings until the frontend discard |
+| Directory density | `folder-density.mjs` in Steam's JS form, contract and band register at `tools/gate/scanners/data/directory-contract.json`; the records target reports the records branch's flat `docs/` home as it stands, its grouping being the register act's cure, not the gate's |
+
+The Wave tables below remain the decomposition program's registry of named scanners and their landing status; the organization above is how the standing gate runs them.
+
 ## Gate Runner & Quartet Rule
 
 - **Runner:** `tools/gate/check.mjs` runs a `node --check` parse guard over every implemented gate module, then runs every implemented leg with its own verdict line and population count. Exit status is the conjunction of all run legs.

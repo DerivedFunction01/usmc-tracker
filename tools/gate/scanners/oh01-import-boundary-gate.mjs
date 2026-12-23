@@ -28,14 +28,14 @@ const RULES = [
   {
     zone: "adapters",
     dir: "src/adapters",
-    forbidden: [/from\s+["']\.\.\/shell\//],
-    description: "src/adapters must never import from src/shell.",
+    forbiddenRoots: ["src/shell"],
+    description: "src/adapters must never import from src/shell (resolved-path form: the shell root entry itself is convicted, not only paths under it).",
   },
   {
     zone: "core",
     dir: "src/core",
-    forbidden: [/from\s+["']\.\.\/shell\//, /from\s+["']\.\.\/adapters\//],
-    description: "src/core must never import from src/shell or src/adapters.",
+    forbiddenRoots: ["src/shell", "src/adapters"],
+    description: "src/core must never import from src/shell or src/adapters (resolved-path form: the adapters root entry itself is convicted, not only paths under it — the regex form's hole, closed by construction).",
   },
   {
     zone: "packs",
@@ -61,6 +61,28 @@ function uiImportAllowed(typeOnly, resolved) {
   }
   if (resolved.startsWith("src/adapters")) return resolved === "src/adapters/types";
   return true;
+}
+
+function resolvedRootForbidden(rule, fromRel, spec) {
+  if (!spec.startsWith(".")) return false;
+  const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(fromRel), spec));
+  return rule.forbiddenRoots.some((root) => resolved === root || resolved.startsWith(`${root}/`));
+}
+
+function resolvedRootViolations(targetRoot, rule, files) {
+  const violations = [];
+  for (const file of files) {
+    const rel = path.relative(targetRoot, file).replace(/\\/g, "/");
+    const lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
+    for (let i = 0; i < lines.length; i += 1) {
+      const m = IMPORT_RX.exec(lines[i]);
+      if (!m) continue;
+      if (resolvedRootForbidden(rule, rel, m[2])) {
+        violations.push({ zone: rule.zone, file: rel, line: i + 1, rule: rule.description, excerpt: lines[i].trim().slice(0, 140) });
+      }
+    }
+  }
+  return violations;
 }
 
 function uiViolations(targetRoot, rule, files) {
@@ -111,6 +133,11 @@ function scanTree(targetRoot) {
       violations.push(...uiViolations(targetRoot, rule, ruleFiles));
       continue;
     }
+    if (rule.forbiddenRoots) {
+      filesScanned += ruleFiles.length;
+      violations.push(...resolvedRootViolations(targetRoot, rule, ruleFiles));
+      continue;
+    }
     for (const file of ruleFiles) {
       filesScanned += 1;
       const text = fs.readFileSync(file, "utf8");
@@ -148,8 +175,14 @@ function scanTree(targetRoot) {
 function selfCheck() {
   const cases = [
     { zone: "models", sample: 'import { foo } from "../../adapters/web";' },
-    { zone: "adapters", sample: 'import { bar } from "../shell/ui";' },
-    { zone: "core", sample: 'import { baz } from "../shell/types";' },
+    { zone: "adapters", sample: 'import { bar } from "../shell/ui";', fromFile: "src/adapters/web.ts" },
+    { zone: "adapters", sample: 'import { bar } from "../shell";', fromFile: "src/adapters/web.ts" },
+    { zone: "core", sample: 'import { baz } from "../shell/types";', fromFile: "src/core/instance.ts" },
+    { zone: "core", sample: 'import { baz } from "../adapters";', fromFile: "src/core/instance.ts" },
+    { zone: "core", sample: 'import { baz } from "../../adapters";', fromFile: "src/core/waveA/state.ts" },
+    { zone: "core", sample: 'import { baz } from "../adapters/types";', fromFile: "src/core/instance.ts" },
+    { zone: "core", sample: 'import { baz } from "./ports/facades/labels";', fromFile: "src/core/instance.ts", expectAllowed: true },
+    { zone: "core", sample: 'import { baz } from "../core/domain/index";', fromFile: "src/core/waveA/state.ts", expectAllowed: true },
     { zone: "packs", sample: 'import { qux } from "../../src/models";' },
     { zone: "ui", sample: 'import { quux } from "../core/domain/humanLabels";', fromFile: "src/shell/Panel.tsx" },
     { zone: "ui", sample: 'import { quux } from "../core/packIsolation";', fromFile: "src/shell/Panel.tsx" },
@@ -164,6 +197,9 @@ function selfCheck() {
       const m = IMPORT_RX.exec(c.sample);
       const resolved = path.posix.normalize(path.posix.join(path.posix.dirname(c.fromFile), m[2]));
       caught = !uiImportAllowed(Boolean(m[1]), resolved);
+    } else if (rule.forbiddenRoots) {
+      const m = IMPORT_RX.exec(c.sample);
+      caught = resolvedRootForbidden(rule, c.fromFile, m[2]);
     } else {
       caught = rule.forbidden.some((rx) => rx.test(c.sample));
     }

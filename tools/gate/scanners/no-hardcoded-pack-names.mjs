@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// Pack-neutral name scanner.
+// Pack-neutral name scanner: prevents cross-MOS leakage or bias.
+// Term derivation (a rule, never an allowlist) is stated in
+// docs/SCANNERS.md, pack-leakage row; exclusions are always reported.
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { extname, join, relative, resolve } from "node:path";
@@ -155,17 +157,86 @@ function isInsidePackMirror(rel, packIds) {
   return false;
 }
 
+const MACHINERY_HOMES = ["tools", "scripts"];
+const MACHINERY_TEXT_EXTENSIONS = new Set([".mjs", ".cjs", ".js", ".jsx", ".ts", ".tsx", ".py"]);
+
+function tokenSegments(name) {
+  const segments = new Set();
+  for (const part of String(name).split(/[^A-Za-z0-9]+/)) {
+    if (!part) continue;
+    segments.add(part.toLowerCase());
+    for (const sub of part.replace(/([a-z0-9])([A-Z])/g, "$1 $2").split(" ")) {
+      if (sub) segments.add(sub.toLowerCase());
+    }
+  }
+  return segments;
+}
+
+// Pre-existence test: does `term` already stand in the tree's
+// machinery as a path or identifier segment? Returns evidence paths.
+function machineryStanding(repoRoot, term) {
+  const evidence = [];
+  const seenEvidence = new Set();
+  const addEvidence = (rel) => {
+    if (evidence.length < 4 && !seenEvidence.has(rel)) {
+      seenEvidence.add(rel);
+      evidence.push(rel);
+    }
+  };
+  const visit = (dir) => {
+    if (!existsSync(dir)) return;
+    for (const name of readdirSync(dir).sort()) {
+      if (name === "node_modules" || name === ".git" || name === "__pycache__") continue;
+      const full = join(dir, name);
+      const rel = relative(repoRoot, full).replace(/\\/g, "/");
+      let st;
+      try {
+        st = statSync(full);
+      } catch {
+        continue;
+      }
+      if (tokenSegments(name).has(term)) addEvidence(rel);
+      if (st.isDirectory()) {
+        visit(full);
+      } else if (st.isFile() && MACHINERY_TEXT_EXTENSIONS.has(extname(name).toLowerCase())) {
+        let text;
+        try {
+          text = readFileSync(full, "utf8");
+        } catch {
+          continue;
+        }
+        // Identifier evidence is read from code, not quoted content:
+        // string literals are stripped first (see docs/SCANNERS.md).
+        const codeOnly = text.replace(/(["'`])(?:\\.|(?!\1)[^\\])*\1/g, '""');
+        const identifiers = codeOnly.match(/[A-Za-z_$][A-Za-z0-9_$]*/g) || [];
+        for (const ident of identifiers) {
+          if (tokenSegments(ident).has(term)) {
+            addEvidence(rel);
+            break;
+          }
+        }
+      }
+    }
+  };
+  for (const home of MACHINERY_HOMES) visit(join(repoRoot, home));
+  return evidence;
+}
+
 export function loadDeclaredPackTerms(repoRoot) {
   const packsDir = join(repoRoot, "packs");
   const manifests = [];
   const packIds = new Set();
   const termEntries = [];
+  const excludedTerms = [];
   const seenKey = new Set();
 
   if (!existsSync(packsDir) || !statSync(packsDir).isDirectory()) {
-    return { manifests, packIds, termEntries };
+    return { manifests, packIds, termEntries, excludedTerms, sharedSubstratePacks: [] };
   }
 
+  // First pass: read every manifest, so mounts declarations are known
+  // before any pack's terms are derived.
+  const packData = [];
   for (const entry of readdirSync(packsDir).sort()) {
     const pDir = join(packsDir, entry);
     let st;
@@ -184,27 +255,86 @@ export function loadDeclaredPackTerms(repoRoot) {
     } catch {
       continue;
     }
+    packData.push({ entry, data, relManifest: relative(repoRoot, manifestPath).replace(/\\/g, "/") });
+  }
 
+  // Shared substrate: a pack declared as a mounts target by other packs.
+  const mountedBy = new Map();
+  for (const { entry, data } of packData) {
+    const mounts = data && Array.isArray(data.mounts) ? data.mounts : [];
+    for (const target of mounts) {
+      if (typeof target !== "string" || !target.trim() || target.trim() === entry) continue;
+      if (!mountedBy.has(target.trim())) mountedBy.set(target.trim(), []);
+      mountedBy.get(target.trim()).push(entry);
+    }
+  }
+  const sharedSubstratePacks = packData
+    .map(({ entry, data }) => {
+      const ids = [entry, data && typeof data.pack_id === "string" ? data.pack_id.trim() : ""];
+      for (const id of ids) {
+        if (id && mountedBy.has(id)) return entry;
+      }
+      return null;
+    })
+    .filter(Boolean);
+
+  const standingCache = new Map();
+  const standingFor = (term) => {
+    if (!standingCache.has(term)) standingCache.set(term, machineryStanding(repoRoot, term));
+    return standingCache.get(term);
+  };
+
+  for (const { entry, data, relManifest } of packData) {
     packIds.add(entry);
     if (data && typeof data.pack_id === "string" && data.pack_id.trim()) {
       packIds.add(data.pack_id.trim());
     }
-
-    const relManifest = relative(repoRoot, manifestPath).replace(/\\/g, "/");
     manifests.push(relManifest);
 
-    const rawTerms = [entry];
+    const isSharedSubstrate = sharedSubstratePacks.includes(entry);
+    const packIdNames = new Set([entry.toLowerCase()]);
+    if (data && typeof data.pack_id === "string" && data.pack_id.trim()) {
+      packIdNames.add(data.pack_id.trim().toLowerCase());
+    }
+
+    const rawTerms = [{ raw: entry, fromPackId: true }];
     for (const [k, v] of Object.entries(data)) {
       if (MANIFEST_STRING_KEYS.has(k.toLowerCase())) {
-        collectStringsFromValue(v, rawTerms);
+        const collected = [];
+        collectStringsFromValue(v, collected);
+        for (const raw of collected) {
+          rawTerms.push({ raw, fromPackId: packIdNames.has(raw.trim().toLowerCase()) });
+        }
       }
     }
 
-    for (const raw of rawTerms) {
+    for (const { raw, fromPackId } of rawTerms) {
       for (const variant of expandVariants(raw)) {
         const dedup = `${entry}::${variant}`;
         if (seenKey.has(dedup)) continue;
         seenKey.add(dedup);
+        if (isSharedSubstrate) {
+          excludedTerms.push({
+            pack_id: entry,
+            variant,
+            ground: "shared-substrate",
+            evidence: (mountedBy.get(entry) || []).map((m) => `packs/${m}/pack-manifest.json mounts`),
+          });
+          continue;
+        }
+        // Pre-existence applies to the pack's own name as a single token.
+        if (fromPackId && /^[a-z0-9]+$/.test(variant)) {
+          const evidence = standingFor(variant);
+          if (evidence.length > 0) {
+            excludedTerms.push({
+              pack_id: entry,
+              variant,
+              ground: "pre-existing-machinery-vocabulary",
+              evidence,
+            });
+            continue;
+          }
+        }
         termEntries.push({
           packId: entry,
           manifest: relManifest,
@@ -215,7 +345,7 @@ export function loadDeclaredPackTerms(repoRoot) {
     }
   }
 
-  return { manifests, packIds, termEntries };
+  return { manifests, packIds, termEntries, excludedTerms, sharedSubstratePacks };
 }
 
 function walkCoreFiles(root, dir, out) {
@@ -232,7 +362,6 @@ function walkCoreFiles(root, dir, out) {
     if (
       rel === "scripts/gates/policy_static_scanner.py" ||
       rel === "scripts/gates/tokens.contract.json" ||
-      rel === "scripts/gates/run_all_gates.py" ||
       rel === "scripts/verify-dual-target.mjs"
     ) continue;
 
@@ -298,7 +427,7 @@ export function scanNoHardcodedPackNames(repoRoot) {
     };
   }
 
-  const { manifests, packIds, termEntries } = loadDeclaredPackTerms(root);
+  const { manifests, packIds, termEntries, excludedTerms, sharedSubstratePacks } = loadDeclaredPackTerms(root);
   if (manifests.length === 0) {
     return {
       verdict: "FAIL",
@@ -406,6 +535,8 @@ export function scanNoHardcodedPackNames(repoRoot) {
     manifests_loaded: manifests.length,
     manifests,
     terms_checked: termEntries.length,
+    excluded_terms: excludedTerms,
+    shared_substrate_packs: sharedSubstratePacks,
     files_scanned: coreFiles.length,
     paths_scanned: allPaths.length,
     content_hits: contentHits,
@@ -511,6 +642,66 @@ export function runSelfCheck() {
     );
     checks.dirty_filename_fails = dirtyPathRes.verdict === "FAIL" && pathHitFiles.has(`src/${shortId}_widget.ts`);
     checks.dirty_scanner_expanded_filename_fails = pathHitFiles.has(`scripts/gates/scanner/${expandedFile}`);
+
+    // 6. Shared substrate exclusion by derivation.
+    const sharedDir = join(td, "shared-substrate");
+    const commonId = "com" + "mon";
+    const workerId = "wor" + "ker";
+    mkdirSync(join(sharedDir, "packs", commonId), { recursive: true });
+    mkdirSync(join(sharedDir, "packs", workerId), { recursive: true });
+    mkdirSync(join(sharedDir, "tools", "gate"), { recursive: true });
+    writeFileSync(
+      join(sharedDir, "packs", commonId, "pack-manifest.json"),
+      JSON.stringify({ id: commonId, pack_id: commonId, displayName: "Com" + "mon Shop" })
+    );
+    writeFileSync(
+      join(sharedDir, "packs", workerId, "pack-manifest.json"),
+      JSON.stringify({ id: workerId, pack_id: workerId, displayName: "Wor" + "ker Pack", mounts: [commonId] })
+    );
+    writeFileSync(join(sharedDir, "tools", "gate", "shared-lib.mjs"), `export const lib = "${commonId}";\n`);
+    const sharedRes = scanNoHardcodedPackNames(sharedDir);
+    checks.shared_substrate_excluded = sharedRes.verdict === "PASS" && sharedRes.hits.length === 0
+      && sharedRes.shared_substrate_packs.includes(commonId)
+      && sharedRes.excluded_terms.some((e) => e.pack_id === commonId && e.ground === "shared-substrate");
+
+    // 7. Pre-existing generic vocabulary exclusion, no mounts needed.
+    const preDir = join(td, "pre-existing");
+    mkdirSync(join(preDir, "packs", commonId), { recursive: true });
+    mkdirSync(join(preDir, "tools", "gate"), { recursive: true });
+    mkdirSync(join(preDir, "scripts"), { recursive: true });
+    mkdirSync(join(preDir, "src"), { recursive: true });
+    writeFileSync(
+      join(preDir, "packs", commonId, "pack-manifest.json"),
+      JSON.stringify({ id: commonId, pack_id: commonId, displayName: "Com" + "mon Shop" })
+    );
+    writeFileSync(join(preDir, "tools", "gate", `${commonId}.mjs`), "export const ok = 1;\n");
+    writeFileSync(join(preDir, "scripts", "util.py"), `def most_${commonId}(items):\n    return items\n`);
+    writeFileSync(join(preDir, "src", "app.ts"), `import { ok } from "../tools/gate/${commonId}.mjs";\nexport const x = ok;\n`);
+    const preRes = scanNoHardcodedPackNames(preDir);
+    checks.pre_existing_vocabulary_excluded = preRes.verdict === "PASS" && preRes.hits.length === 0
+      && preRes.excluded_terms.some((e) => e.pack_id === commonId && e.variant === commonId && e.ground === "pre-existing-machinery-vocabulary");
+
+    // 8. Cross-MOS conviction after the cure still convicts.
+    const crossDir = join(td, "cross-mos");
+    const specificId = "vip" + "er-9";
+    mkdirSync(join(crossDir, "packs", commonId), { recursive: true });
+    mkdirSync(join(crossDir, "packs", specificId), { recursive: true });
+    mkdirSync(join(crossDir, "tools", "gate"), { recursive: true });
+    mkdirSync(join(crossDir, "src"), { recursive: true });
+    writeFileSync(
+      join(crossDir, "packs", commonId, "pack-manifest.json"),
+      JSON.stringify({ id: commonId, pack_id: commonId, displayName: "Com" + "mon Shop" })
+    );
+    writeFileSync(
+      join(crossDir, "packs", specificId, "pack-manifest.json"),
+      JSON.stringify({ id: specificId, pack_id: specificId, displayName: "Vip" + "er Nine", mounts: [commonId] })
+    );
+    writeFileSync(join(crossDir, "tools", "gate", "helper.mjs"), `export const squadron = "${specificId}";\n`);
+    writeFileSync(join(crossDir, "src", "app.ts"), "export const ok = 1;\n");
+    const crossRes = scanNoHardcodedPackNames(crossDir);
+    checks.cross_mos_specific_term_still_convicts = crossRes.verdict === "FAIL"
+      && crossRes.hits.some((h) => h.pack_id === specificId && h.file === "tools/gate/helper.mjs")
+      && !crossRes.hits.some((h) => h.pack_id === commonId);
 
     const allOk = Object.values(checks).every(Boolean);
     return {
