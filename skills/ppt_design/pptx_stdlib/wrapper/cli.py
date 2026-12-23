@@ -90,7 +90,7 @@ def _coverage(args):
     if args.cls:
         rows = [r for r in rows if r[2] == args.cls]
     for eid, name, cls, seam in rows:
-        print("%-6s %-18s %s - %s" % (eid, cls, name, seam))
+        print("%-6s %-18s %s — %s" % (eid, cls, name, seam))
     print("counts:", coverage.counts())
     return 0
 

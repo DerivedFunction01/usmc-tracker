@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare a rendered SVG (PNG) against its reference/seed image. Usage: compare_render.py <reference> <render> [--theme NAME] [--themes PATH]
 Aspect is preserved (letterbox pad to square). Emits per-band (20) row/column IoU (the diff profile), row/col ink-profile correlations, and palette distance vs the reference; --theme also computes distance vs the theme palette (the Original-mode bar).
-Reports light-on-light risk for both sides: the share of each subject within mask threshold of its own background (those pixels cannot enter the mask, capping IoU - the meter-limited rule)."""
+Reports light-on-light risk for both sides: the share of each subject within mask threshold of its own background (those pixels cannot enter the mask, capping IoU — the meter-limited rule)."""
 import argparse, json
 from pathlib import Path
 import numpy as np

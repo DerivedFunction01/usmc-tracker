@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Analyze a reference/seed image with PIL+numpy. Usage: analyze_image.py <image> [--colors 8] [--mask-out PATH] [--bands 20]
 Transparent images: the alpha channel defines the subject; RGB is composited onto white for palette (never read alpha as black). Always writes a silhouette mask PNG (default <file>_silhouette.png).
-Prints JSON with palette, bbox, and row/col ink profiles at --bands resolution (20 = build default). Coverage > 0.9 = full-bleed scene: bbox/profiles describe the frame, so a warning (stderr + JSON "warnings") names the working routes - per-colour segmentation or a builder density grid."""
+Prints JSON with palette, bbox, and row/col ink profiles at --bands resolution (20 = build default). Coverage > 0.9 = full-bleed scene: bbox/profiles describe the frame, so a warning (stderr + JSON "warnings") names the working routes — per-colour segmentation or a builder density grid."""
 import argparse, json, sys
 from pathlib import Path
 import numpy as np
@@ -53,7 +53,7 @@ def main():
     coverage = float(mask.mean())
     warnings = []
     if coverage > 0.9:
-        msg = ("FULL-BLEED SCENE: subject coverage %.3f > 0.9 - the bounding box and the "
+        msg = ("FULL-BLEED SCENE: subject coverage %.3f > 0.9 — the bounding box and the "
                "row/column ink profiles describe the FRAME, not a subject, and cannot place "
                "parts. Use per-colour segmentation of the reference or a builder-written "
                "density grid to establish component positions." % coverage)

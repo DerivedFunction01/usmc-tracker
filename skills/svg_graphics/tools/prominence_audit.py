@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prominence audit for an SVG. Usage: prominence_audit.py <file.svg> --lead <group-id> [--marker <role-or-#RRGGBB>] [--classmates id1,id2,...] [--layers "Name=id1,id2;Name2=id3,..."] [--floor 0.10]
-Reports: (a) reserved-hue audit - every fill colour inside the Lead group and whether it occurs outside it; any non-Lead fill within the floor distance of the marker colour (the Lead's individuating colour: --marker, or its most saturated fill) is a leak; (b) the marker's minimum palette distance (RGB euclidean on 0-255 channels, normalized by 441) to class-mate subject fills (default: all fills outside the Lead), excluding structural roles (line, paper) when the file carries data-t attributes - the report says so when it does not.
-Reports: (c) with --layers, per-layer detail density - per subject group, shapes + subpaths (lint_svg's counting), a <use> weighted by its part's shapes + subpaths, per-layer means in the order given; a group that is a <use> or subpath field is divided by its instance/subpath count (density is per subject, never a raw group total). Exit: 0 = pass, 1 = reserved-hue leak or marker distance below the floor, 2 = usage error (unknown id, no marker found)."""
+Reports: (a) reserved-hue audit — every fill colour inside the Lead group and whether it occurs outside it; any non-Lead fill within the floor distance of the marker colour (the Lead's individuating colour: --marker, or its most saturated fill) is a leak; (b) the marker's minimum palette distance (RGB euclidean on 0-255 channels, normalized by 441) to class-mate subject fills (default: all fills outside the Lead), excluding structural roles (line, paper) when the file carries data-t attributes — the report says so when it does not.
+Reports: (c) with --layers, per-layer detail density — per subject group, shapes + subpaths (lint_svg's counting), a <use> weighted by its part's shapes + subpaths, per-layer means in the order given; a group that is a <use> or subpath field is divided by its instance/subpath count (density is per subject, never a raw group total). Exit: 0 = pass, 1 = reserved-hue leak or marker distance below the floor, 2 = usage error (unknown id, no marker found)."""
 import argparse, colorsys, sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -256,7 +256,7 @@ def main():
                          for hx, rgb, role, _ in cm_subject))
         d_min, hx_min, role_min = ranked[0]
         print(f"marker min distance to {cm_label}: {d_min:.3f} "
-              f"(nearest: {hx_min} role {role_min or '-'}) - "
+              f"(nearest: {hx_min} role {role_min or '-'}) — "
               f"{'PASS' if d_min >= a.floor else 'FAIL'} vs floor {a.floor:.2f}")
     else:
         d_min = None

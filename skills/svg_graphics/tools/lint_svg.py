@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Lint an SVG against the svg_graphics skill rules. Usage: lint_svg.py <file.svg> --tier spot|mark|scene|complex
 <defs> shapes count toward the tier budget/floor and their fills/strokes are role-checked; scene and defs counts are reported separately and summed. The atmosphere exemption is a declaration: a <defs> group carrying data-atmosphere="field" exempts its <use> instances from the Complex instance cap.
-Complex: subpath budget cap 600 (scene + defs) and five canvases - 960x540, 1200x675, 1080x720 (3:2), 1200x900 (4:3), 675x1200 (portrait). Reuse ratio is reported, not gated (it gates only repeat-class scenes, the coverage check's knowledge). External references are checked on parsed href/src attributes (SVG xmlns whitelisted); tier floors enforced; subpaths reported."""
+Complex: subpath budget cap 600 (scene + defs) and five canvases — 960x540, 1200x675, 1080x720 (3:2), 1200x900 (4:3), 675x1200 (portrait). Reuse ratio is reported, not gated (it gates only repeat-class scenes, the coverage check's knowledge). External references are checked on parsed href/src attributes (SVG xmlns whitelisted); tier floors enforced; subpaths reported."""
 import argparse, sys, xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -65,7 +65,7 @@ def main():
     shapes = shapes_scene + shapes_defs
     subpaths = subpaths_scene + subpaths_defs
     if shapes > mx: fails.append(f"shape count {shapes} (scene {shapes_scene} + defs {shapes_defs}) > tier budget {mx}")
-    if shapes < mn: fails.append(f"shape count {shapes} (scene {shapes_scene} + defs {shapes_defs}) < tier floor {mn} (too generic - detail budget unspent)")
+    if shapes < mn: fails.append(f"shape count {shapes} (scene {shapes_scene} + defs {shapes_defs}) < tier floor {mn} (too generic — detail budget unspent)")
     if size > max_bytes: fails.append(f"file size {size}B > tier guide {max_bytes}B")
     ratio = None
     if a.tier == "complex":
