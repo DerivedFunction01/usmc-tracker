@@ -2809,9 +2809,17 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): the WRAPUP candidat
 
 ## DV-036. The ports seam bypassed in its letter
 
-- State: OPEN (filed by the layout and separation
+- State: implemented-unverified (cure landed on
+  main at 405be15f766efcca461bf2bfd75b603c5baeb298,
+  backend act three-cure landing, 2026-12-23:
+  eight port facades under src/core/ports/facades/,
+  shell and view consumers repointed, the boundary
+  gate's ui allowlist zone at zero violations on
+  the landed tree's gate run; closure awaits the
+  verifier's census in the row's closing-evidence
+  form). Filed by the layout and separation
   audit, 2026-12-22, layout-separation-audit.md,
-  verdict 3).
+  verdict 3.
 - This side's position: ADAPTER-BOUNDARY.md's
   repository boundary map allows src/views/ and
   src/themes/ exactly two import sources,
@@ -2855,9 +2863,16 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): the WRAPUP candidat
 
 ## DV-037. The core imports the adapter layer
 
-- State: OPEN (filed by the layout and separation
-  audit, 2026-12-22, layout-separation-audit.md,
-  verdict 1).
+- State: implemented-unverified (cure landed on
+  main at 405be15f766efcca461bf2bfd75b603c5baeb298,
+  backend act three-cure landing, 2026-12-23:
+  waveAStateAdapter repointed to the new
+  src/core/ports/waveABundle port, the boundary
+  gate at violation_count 0 on the landed tree;
+  closure awaits the verifier's census in the
+  row's closing-evidence form). Filed by the
+  layout and separation audit, 2026-12-22,
+  layout-separation-audit.md, verdict 1.
 - This side's position: src/core/waveA/
   waveAStateAdapter.ts line 4 imports createAdapters,
   the AdapterBundle type, and the StateSnapshotEnvelope
@@ -2886,9 +2901,16 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): the WRAPUP candidat
 
 ## DV-038. No single home for the domain model
 
-- State: OPEN (filed by the layout and separation
-  audit, 2026-12-22, layout-separation-audit.md,
-  verdict 2).
+- State: implemented-unverified (cure landed on
+  main at 405be15f766efcca461bf2bfd75b603c5baeb298,
+  backend act three-cure landing, 2026-12-23:
+  the model home consolidated under
+  src/core/domain, ports' projections derived
+  from that home; closure awaits the verifier's
+  census in the row's closing-evidence form).
+  Filed by the layout and separation audit,
+  2026-12-22, layout-separation-audit.md,
+  verdict 2.
 - This side's position: the promoted checkpoint-017
   tree carries no model module. core/db.ts types a
   row as Record<string, unknown>; each port mints
@@ -2919,6 +2941,8 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): the WRAPUP candidat
   side's census (IP-8's verification form).
 
 Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): partially cured — a single model home stands at src/models/; backward-compatible re-export shims remain at the legacy paths on the candidate's own document, so the re-minting is consolidated, not eliminated. The row stands.
+
+Landing (2026-12-23, backend act): the cure landed on main at 405be15f766efcca461bf2bfd75b603c5baeb298 with the model home at src/core/domain (the src/models files moved there, the domain barrel and itemProjections carrying the record shapes, ports and consumers repointed, the two mixed type/value shims deleted). The row's state moves to implemented-unverified on that evidence; the verifier's census in the closing-evidence form decides closure.
 
 ## DV-039. Two component systems
 
