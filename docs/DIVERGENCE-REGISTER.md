@@ -2524,6 +2524,8 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): the WRAPUP candidat
 
 - Successor accounting 2026-12-22 (pass 15): checkpoint-024's tree whole on main at 9c2e9bf over 969a7b1, tree cecf2d90, fresh-clone verified (623 tracked files, write-tree comparison proof before the commit), published as checkpoint fold-011 (EAF-RELEASE-20261223-fold-011) with channel twin REBASE-9c2e9bf; the pre-advance main preserved in the rebase archive bundle usmc-tracker-pre-main-advance-cp024-2026-12-22.bundle (SHA-256 532b74e888691f9ca93f857f072164465600fb1df73d02201046c1859b95b514, bundle-verified with clone-from-bundle proof before the push). Each fold-line delta stands accounted in fold-011's evidence record: carried in the new base already (the fold-010 base whole, in 9c2e9bf's ancestry), superseded by the checkpoint line's own later form (fold-010's checkpoint form, superseded by fold-011 in the series index), or standing as a re-land item under the correction plan's claim protocol (none arising from this advance); none re-landed by hand.
 
+- Successor accounting 2026-12-22 (pass 16): checkpoint-025's tree whole on main at 82ad150 over 9c2e9bf, tree ad226fd7, fresh-clone verified (1208 tracked files, write-tree comparison proof before the commit), published as checkpoint fold-012 (EAF-RELEASE-20261222-2330-fold-012) with channel twin REBASE-82ad150; the pre-advance main preserved in the rebase archive bundle usmc-tracker-pre-main-advance-cp025-2026-12-22.bundle (SHA-256 9455a7209f2099f02ec9e10bf99bdae3df364352b6d866db4dfde244feb66c01, bundle-verified with clone-from-bundle proof before the push). Each fold-line delta stands accounted in fold-012's evidence record: carried in the new base already (the fold-011 base whole, in 82ad150's ancestry), superseded by the checkpoint line's own later form (fold-011's checkpoint form, superseded by fold-012 in the series index), or standing as a re-land item under the correction plan's claim protocol (none arising from this advance); none re-landed by hand.
+
 ## DV-034. The checkpoint-016 candidate's in-tree manifest identity
 
 - Subject: the checkpoint-016 r3 candidate's
@@ -3466,10 +3468,13 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): the WRAPUP candidat
   manifests and closure notes stand as published in
   their candidate folders; no candidate manifest stands
   in either tree.
-- State: open (filed at candidate grade by the OH-01
-  R1 candidate pass, gemini-critic-oh01-r1.md, finding
-  5; standing on the R2 candidate in the same form,
-  gemini-critic-oh01-r2.md, finding 5).
+- State: closed-verified (sixteenth pass,
+  gemini-critic-16.md: the closing evidence stands
+  met on the promoted checkpoint-025 tree, the cp016
+  manifest-version leg PASS and the deployed
+  /api/health answering 3.19.0-cp025-rc2; filed at
+  candidate grade by the OH-01 R1 candidate pass,
+  gemini-critic-oh01-r1.md, finding 5).
 - Closing evidence: a promoted checkpoint (or a
   candidate carried to promotion) whose in-tree
   manifest is its own, its version standing against its
@@ -3516,6 +3521,27 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): cured at candidate 
   figures (483 total, 451 open), the DV-047 and DV-049
   ground standing inside the cured form. The row stands
   open on its promoted closing evidence.
+
+- Sixteenth pass (gemini-critic-16.md): the row
+  CLOSES closed-verified on this side's evidence.
+  The cp016 manifest_version_matches_release check
+  PASSes on the promoted checkpoint-025 tree (the
+  battery's cp016 leg stands at 7 of 8, its sole
+  failure backend_db_security, another row's
+  ground): server/src/router.ts reads
+  VERSION = "3.19.0-cp025-rc2" against the manifest's
+  3.19.0-cp025-rc2. The deployed leg confirms live:
+  /api/health on the production deployment of this
+  checkpoint answers version 3.19.0-cp025-rc2. One
+  leg stands recorded against the closure's scope:
+  the tree's precompiled server/dist still carries
+  3.19.0-cp025-rc1 (the checkpoint verdict's own
+  carried P2, S1-CP025-RC2-P2-02); the deployment's
+  build:server leg recompiles from source, so the
+  served face answers the release's own version.
+  The row's closing evidence (the cp016 check PASS
+  and /api/health answering the release's version)
+  stands met.
 
 ## DV-046. Gemini's documents declare a Gemini-side canonical register and contract precedence over the shared record
 
@@ -3864,3 +3890,51 @@ eligible and no row moves to the archive; the
 holding limb for each held row is the citation limb
 unless the row's own note names the consumption
 limb.
+
+Maintenance 2026-12-22 (the checkpoint-025 promoted
+pass, gemini-critic-16.md): DV-045 closes
+closed-verified (the cp016 manifest-version leg
+PASSes on the promoted tree, router source at
+3.19.0-cp025-rc2, and the deployed /api/health
+answers 3.19.0-cp025-rc2; the tree's precompiled
+server/dist standing at 3.19.0-cp025-rc1 is recorded
+on its row as the closure's scope note, the
+checkpoint verdict's own carried P2). Notes appended
+on DV-049 (Gemini's register copy now at 500 rows,
+its lint passing 500 of 500 on its own face; the
+canonical register stands at 490 after this act,
+RP-252 and RP-254 this side's; Gemini's appearance
+row renumbered to RP-253 on its side, a number the
+canonical register has not issued; the row stands
+open), DV-041 (the battery leg at its new figures:
+1 of 7, cp016 7 of 8, anti-slop 22 findings, line
+cap 14 violations, sds 24 of 30 with 27 errors),
+DV-031 (the skeleton leg in its next form: the
+promoted tree's ax_skeleton.json is regenerated on
+the CP025-RC2 run at top level, its six snapshot
+entries still carrying the rc1 header version),
+DV-013 (the asset-pack leg cured in the artifact:
+packs/eaf/asset-pack-eaf.zip stands in the
+published tree at 162 entries, 89 svg, 71 obj, 0
+placeholder PNGs, SHA-256 2bbe3156, verified by
+this side; the recorded round-trip run against the
+published artifacts stands UNVERIFIED from this
+side, the harness's fflate dependency standing
+absent in this side's environment; the row stands
+open on that leg), and DV-033's successor
+accounting (the fold-012 advance below). One row
+closes in this act. Settled face: standing whole 38
+(27 open, 11 closed), closed residue lines 11,
+archive rows 12, all-time total 49; standing whole
+plus residues equals the all-time total, with the
+DV-026 exception standing as named on the face
+above. Pruning (the V3 form): the eligibility test
+ran over the standing closed set; DV-045, closed in
+this act, stands unconsumed by a later standing
+record over its ground (the consumption limb), and
+every other closed row is cited by an open or
+implemented-unverified row or stands unconsumed, so
+no row is eligible and no row moves to the archive;
+the holding limb for each held row is the citation
+limb unless the row's own note names the
+consumption limb.
