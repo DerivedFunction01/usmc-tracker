@@ -100,6 +100,17 @@ interface RawPackManifest {
   system_prefix?: string;
   default_parent_sys?: string;
   default_support_sys?: string;
+  extends?: string[];
+  mounts?: string[];
+}
+
+/** Which bundle slices a pack actually declares on disk. Composition
+ * merges only declared slices: a mounted pack with no file for a slice
+ * contributes nothing for it, never the loader's built-in defaults. */
+interface DeclaredSlices {
+  inventory: boolean;
+  workPackages: boolean;
+  mmpTasks: boolean;
 }
 
 interface DiscoveredPackEntry {
@@ -133,6 +144,10 @@ function readJsonFile<T>(filePath: string): T | null {
 
 let cachedEntries: Map<SupportedPackId, DiscoveredPackEntry> | null = null;
 const cachedBundles = new Map<SupportedPackId, PackBundle>();
+const cachedOwnBundles = new Map<
+  SupportedPackId,
+  { bundle: PackBundle; declared: DeclaredSlices }
+>();
 
 function discoverPacks(): Map<SupportedPackId, DiscoveredPackEntry> {
   if (cachedEntries) return cachedEntries;
@@ -197,7 +212,17 @@ export function getDefaultPackId(): SupportedPackId {
     if (matched) return matched;
   }
   const entries = discoverPacks();
-  const sorted = [...entries.keys()].sort();
+  // A pack named as another pack's extends/mounts target exists to be
+  // composed into a working pack; it is never the default population.
+  const mountTargets = new Set<string>();
+  for (const entry of entries.values()) {
+    for (const ref of [...(entry.manifest.extends ?? []), ...(entry.manifest.mounts ?? [])]) {
+      const matched = matchSupportedPack(ref);
+      if (matched) mountTargets.add(matched);
+    }
+  }
+  const standalone = [...entries.keys()].filter((id) => !mountTargets.has(id)).sort();
+  const sorted = standalone.length > 0 ? standalone : [...entries.keys()].sort();
   if (sorted.length === 0) {
     return "default";
   }
@@ -237,7 +262,7 @@ export function getPackSummaryIfExists(packId: string): PackSummary | null {
   return getPackBundle(matched).summary;
 }
 
-function loadPackFromManifest(entry: DiscoveredPackEntry): PackBundle {
+function loadOwnPack(entry: DiscoveredPackEntry): { bundle: PackBundle; declared: DeclaredSlices } {
   const { packId, dirName, dirPath, manifest } = entry;
   const legacy = readJsonFile<RawPackManifest>(join(dirPath, "manifest.json"));
   const wpFile = readJsonFile<{
@@ -282,7 +307,7 @@ function loadPackFromManifest(entry: DiscoveredPackEntry): PackBundle {
       sl3_waiver: c.sl3_waiver ?? null,
     }));
 
-  return {
+  const bundle: PackBundle = {
     summary: {
       pack_id: packId,
       mos_id: mosId,
@@ -304,6 +329,57 @@ function loadPackFromManifest(entry: DiscoveredPackEntry): PackBundle {
     inventory_rows: invRows,
     seed_triage_holds: triageFile?.holds ?? [],
   };
+  return {
+    bundle,
+    declared: {
+      inventory: invFile != null,
+      workPackages: wpFile != null,
+      mmpTasks: mmpFile != null,
+    },
+  };
+}
+
+function getOwnPack(packId: SupportedPackId): { bundle: PackBundle; declared: DeclaredSlices } {
+  const existing = cachedOwnBundles.get(packId);
+  if (existing) return existing;
+  const entry = discoverPacks().get(packId)!;
+  const own = loadOwnPack(entry);
+  cachedOwnBundles.set(packId, own);
+  return own;
+}
+
+function unionByIdentity<T>(own: T[], mounted: T[], keyOf: (item: T) => string): T[] {
+  const seen = new Set(own.map(keyOf));
+  const out = [...own];
+  for (const item of mounted) {
+    const key = keyOf(item);
+    if (!seen.has(key)) {
+      seen.add(key);
+      out.push(item);
+    }
+  }
+  return out;
+}
+
+/** The pack's declared extends/mounts closure, itself first, in
+ * declaration order, cycle-safe and depth-capped, mirroring the
+ * client's closure rule. Undeclared packs never enter the closure. */
+function resolveComposedEntries(entry: DiscoveredPackEntry): DiscoveredPackEntry[] {
+  const entries = discoverPacks();
+  const out: DiscoveredPackEntry[] = [];
+  const seen = new Set<string>();
+  const visit = (e: DiscoveredPackEntry, depth: number) => {
+    if (seen.has(e.packId)) return;
+    seen.add(e.packId);
+    out.push(e);
+    if (depth >= 4) return;
+    for (const ref of [...(e.manifest.extends ?? []), ...(e.manifest.mounts ?? [])]) {
+      const matched = matchSupportedPack(ref);
+      if (matched && entries.has(matched)) visit(entries.get(matched)!, depth + 1);
+    }
+  };
+  visit(entry, 0);
+  return out;
 }
 
 export function getPackBundle(packId: SupportedPackId): PackBundle {
@@ -314,7 +390,52 @@ export function getPackBundle(packId: SupportedPackId): PackBundle {
   const existing = cachedBundles.get(matched);
   if (existing) return existing;
   const entry = discoverPacks().get(matched)!;
-  const bundle = loadPackFromManifest(entry);
+  const own = getOwnPack(matched);
+  const closure = resolveComposedEntries(entry);
+  if (closure.length <= 1) {
+    cachedBundles.set(matched, own.bundle);
+    return own.bundle;
+  }
+  // Compose the mounted slices into the working pack's bundle: rows
+  // union by identity, the working pack's own rows winning collisions.
+  // This is a read-time composition over the declared closure, never
+  // an import-time merge: each pack's files and state stay its own.
+  let inventoryRows = own.bundle.inventory_rows;
+  let catalog = own.bundle.catalog;
+  let archetypes = own.bundle.archetypes;
+  let workPackages = own.bundle.work_packages;
+  let requirements = own.bundle.requirements;
+  let mmpTasks = own.bundle.mmp_tasks;
+  for (const mountedEntry of closure.slice(1)) {
+    const mounted = getOwnPack(mountedEntry.packId);
+    if (mounted.declared.inventory) {
+      inventoryRows = unionByIdentity(inventoryRows, mounted.bundle.inventory_rows, (r) => r.uid);
+    }
+    if (mounted.declared.workPackages) {
+      catalog = unionByIdentity(catalog, mounted.bundle.catalog, (c) => c.uid);
+      archetypes = unionByIdentity(archetypes, mounted.bundle.archetypes, (a) => a.archetype_uid);
+      workPackages = unionByIdentity(workPackages, mounted.bundle.work_packages, (w) => w.wp_uid);
+      requirements = unionByIdentity(requirements, mounted.bundle.requirements, (r) => r.req_uid);
+    }
+    if (mounted.declared.mmpTasks) {
+      mmpTasks = unionByIdentity(mmpTasks, mounted.bundle.mmp_tasks, (t) => t.task_uid);
+    }
+  }
+  const bundle: PackBundle = {
+    ...own.bundle,
+    summary: {
+      ...own.bundle.summary,
+      inventory_count: inventoryRows.length,
+      work_package_count: workPackages.length,
+      mmp_task_count: mmpTasks.length,
+    },
+    work_packages: workPackages,
+    requirements,
+    catalog,
+    archetypes,
+    mmp_tasks: mmpTasks,
+    inventory_rows: inventoryRows,
+  };
   cachedBundles.set(matched, bundle);
   return bundle;
 }

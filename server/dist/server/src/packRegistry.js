@@ -46,6 +46,7 @@ function readJsonFile(filePath) {
 }
 let cachedEntries = null;
 const cachedBundles = new Map();
+const cachedOwnBundles = new Map();
 function discoverPacks() {
     if (cachedEntries)
         return cachedEntries;
@@ -108,7 +109,18 @@ function getDefaultPackId() {
             return matched;
     }
     const entries = discoverPacks();
-    const sorted = [...entries.keys()].sort();
+    // A pack named as another pack's extends/mounts target exists to be
+    // composed into a working pack; it is never the default population.
+    const mountTargets = new Set();
+    for (const entry of entries.values()) {
+        for (const ref of [...(entry.manifest.extends ?? []), ...(entry.manifest.mounts ?? [])]) {
+            const matched = matchSupportedPack(ref);
+            if (matched)
+                mountTargets.add(matched);
+        }
+    }
+    const standalone = [...entries.keys()].filter((id) => !mountTargets.has(id)).sort();
+    const sorted = standalone.length > 0 ? standalone : [...entries.keys()].sort();
     if (sorted.length === 0) {
         return "default";
     }
@@ -145,7 +157,7 @@ function getPackSummaryIfExists(packId) {
         return null;
     return getPackBundle(matched).summary;
 }
-function loadPackFromManifest(entry) {
+function loadOwnPack(entry) {
     const { packId, dirName, dirPath, manifest } = entry;
     const legacy = readJsonFile((0, node_path_1.join)(dirPath, "manifest.json"));
     const wpFile = readJsonFile((0, node_path_1.join)(dirPath, "work_packages.json"));
@@ -181,7 +193,7 @@ function loadPackFromManifest(entry) {
             nmcs_eta: c.nmcs_eta ?? null,
             sl3_waiver: c.sl3_waiver ?? null,
         }));
-    return {
+    const bundle = {
         summary: {
             pack_id: packId,
             mos_id: mosId,
@@ -203,6 +215,58 @@ function loadPackFromManifest(entry) {
         inventory_rows: invRows,
         seed_triage_holds: triageFile?.holds ?? [],
     };
+    return {
+        bundle,
+        declared: {
+            inventory: invFile != null,
+            workPackages: wpFile != null,
+            mmpTasks: mmpFile != null,
+        },
+    };
+}
+function getOwnPack(packId) {
+    const existing = cachedOwnBundles.get(packId);
+    if (existing)
+        return existing;
+    const entry = discoverPacks().get(packId);
+    const own = loadOwnPack(entry);
+    cachedOwnBundles.set(packId, own);
+    return own;
+}
+function unionByIdentity(own, mounted, keyOf) {
+    const seen = new Set(own.map(keyOf));
+    const out = [...own];
+    for (const item of mounted) {
+        const key = keyOf(item);
+        if (!seen.has(key)) {
+            seen.add(key);
+            out.push(item);
+        }
+    }
+    return out;
+}
+/** The pack's declared extends/mounts closure, itself first, in
+ * declaration order, cycle-safe and depth-capped, mirroring the
+ * client's closure rule. Undeclared packs never enter the closure. */
+function resolveComposedEntries(entry) {
+    const entries = discoverPacks();
+    const out = [];
+    const seen = new Set();
+    const visit = (e, depth) => {
+        if (seen.has(e.packId))
+            return;
+        seen.add(e.packId);
+        out.push(e);
+        if (depth >= 4)
+            return;
+        for (const ref of [...(e.manifest.extends ?? []), ...(e.manifest.mounts ?? [])]) {
+            const matched = matchSupportedPack(ref);
+            if (matched && entries.has(matched))
+                visit(entries.get(matched), depth + 1);
+        }
+    };
+    visit(entry, 0);
+    return out;
 }
 function getPackBundle(packId) {
     const matched = matchSupportedPack(packId);
@@ -213,7 +277,52 @@ function getPackBundle(packId) {
     if (existing)
         return existing;
     const entry = discoverPacks().get(matched);
-    const bundle = loadPackFromManifest(entry);
+    const own = getOwnPack(matched);
+    const closure = resolveComposedEntries(entry);
+    if (closure.length <= 1) {
+        cachedBundles.set(matched, own.bundle);
+        return own.bundle;
+    }
+    // Compose the mounted slices into the working pack's bundle: rows
+    // union by identity, the working pack's own rows winning collisions.
+    // This is a read-time composition over the declared closure, never
+    // an import-time merge: each pack's files and state stay its own.
+    let inventoryRows = own.bundle.inventory_rows;
+    let catalog = own.bundle.catalog;
+    let archetypes = own.bundle.archetypes;
+    let workPackages = own.bundle.work_packages;
+    let requirements = own.bundle.requirements;
+    let mmpTasks = own.bundle.mmp_tasks;
+    for (const mountedEntry of closure.slice(1)) {
+        const mounted = getOwnPack(mountedEntry.packId);
+        if (mounted.declared.inventory) {
+            inventoryRows = unionByIdentity(inventoryRows, mounted.bundle.inventory_rows, (r) => r.uid);
+        }
+        if (mounted.declared.workPackages) {
+            catalog = unionByIdentity(catalog, mounted.bundle.catalog, (c) => c.uid);
+            archetypes = unionByIdentity(archetypes, mounted.bundle.archetypes, (a) => a.archetype_uid);
+            workPackages = unionByIdentity(workPackages, mounted.bundle.work_packages, (w) => w.wp_uid);
+            requirements = unionByIdentity(requirements, mounted.bundle.requirements, (r) => r.req_uid);
+        }
+        if (mounted.declared.mmpTasks) {
+            mmpTasks = unionByIdentity(mmpTasks, mounted.bundle.mmp_tasks, (t) => t.task_uid);
+        }
+    }
+    const bundle = {
+        ...own.bundle,
+        summary: {
+            ...own.bundle.summary,
+            inventory_count: inventoryRows.length,
+            work_package_count: workPackages.length,
+            mmp_task_count: mmpTasks.length,
+        },
+        work_packages: workPackages,
+        requirements,
+        catalog,
+        archetypes,
+        mmp_tasks: mmpTasks,
+        inventory_rows: inventoryRows,
+    };
     cachedBundles.set(matched, bundle);
     return bundle;
 }
