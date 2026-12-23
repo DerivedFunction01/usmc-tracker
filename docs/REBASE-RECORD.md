@@ -5153,3 +5153,40 @@ this rebase record stand committed on branch
 gap-register-2026-12-20 at 01c29925dc4677d1ecc98a8acefbc119675435e6;
 remote tip verified. This entry follows in the
 act's second records commit on the same branch.
+
+Deployment and advance entry (pass 27, the
+checkpoint-036 promoted grading act, 2026-12-23):
+checkpoint-036 (v3.27.0-cp036-rc1) landed whole on
+origin main at 2d9d5108b7457703c22368e443896ccf3528f091
+over 8388c69, tree
+d7886dbfcd94a1e4d4908eb5e02cdc9844849236, 1833 tracked
+files, one landing commit, fast-forward push, no
+force, fresh-clone verification of tip and tree after
+the push; the superseded main preserved first in the
+full-refs bundle
+usmc-tracker-pre-main-advance-cp036-2026-12-23.bundle
+(SHA-256 162ed15a7a84e3294300dc9fae40a292d68b099d7
+b1c6e900708149d422bebdf, bundle-verified,
+clone-from-bundle proof before the push); the new
+main published as checkpoint fold-023
+(EAF-RELEASE-20261223-1752-fold-023, Drive folder
+15GjQxdS1W4ftJWXkbqXBYTIm-6UnU22b) with channel twin
+REBASE-2d9d510 (bundle SHA-256
+3a1726c75fe7a45b0d477224f54d586e7cda218d5c133ceb8
+b61b7323cb2b1e4, 24,104,983 bytes in four parts), the
+channel manifest and the series index updated in
+place, MD5-verified (index at 48 entries).
+Checkpoint-036 deployed to Vercel production from
+the cp036-deploy staging workspace (the standing
+staging shim only in the workspace) with the cached
+Vercel CLI, as deployment
+dpl_BZzCkBAATKkUWuwrs1bVNNdSLKXN, aliased to
+https://usmc-tracker.vercel.app; verified HTTP 200,
+served bytes identical to the published hosted
+artifact (SHA-256 c19094e3a227925a3b6c5eea63f8df6d0
+eae87b8e703951ded158b95166a4d44), /api/health at
+3.27.0-cp036-rc1 with the motor-t pack standing on
+the Postgres store, /api/packs answering, and
+/api/inventory answering 612 rows; face title
+"Inventory Tracker". Records push of this act:
+branch gap-register-2026-12-20 at TIPPLACEHOLDER.

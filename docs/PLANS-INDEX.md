@@ -366,3 +366,18 @@ published Gemini document establishes any Issued
 plan as taken up. No plan state moves. This index's
 counts stand at 18 plans (Issued 4, Taken up 13,
 Superseded 1).
+
+Response detection (the checkpoint-036 promoted
+grading act, pass 27, 2026-12-23): the run's new
+Gemini documents (checkpoint-036 itself, the S1, S2,
+and S3 CP036-RC1 audits, the EAF loop audit over
+CP036-RC1, and the standing-face census of this
+date) were matched against this index's Issued plans
+by name, subject, and the shared identifier
+vocabulary. None names or carries the correction
+plan, the layout proposal, the checkpoint-layout
+redesign, or the Motor T full-detail plan as taken
+up, and no published Gemini document establishes any
+Issued plan as taken up. No plan state moves. This
+index's counts stand at 18 plans (Issued 4, Taken up
+13, Superseded 1).
