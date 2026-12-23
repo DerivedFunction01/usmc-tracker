@@ -1,6 +1,7 @@
 export { Button, type ButtonProps, type ButtonVariant, type ButtonSize } from "./primitives/Button";
 export { Icon, type IconProps, type IconSize } from "./primitives/Icon";
 export { IconButton, type IconButtonProps } from "./primitives/IconButton";
+export { ToolbarButton, type ToolbarButtonProps } from "./primitives/ToolbarButton";
 export { Input, type InputProps } from "./primitives/Input";
 export { FileInput, FileTrigger, type FileInputProps, type FileTriggerProps } from "./primitives/FileInput";
 export { Textarea, type TextareaProps } from "./primitives/Textarea";

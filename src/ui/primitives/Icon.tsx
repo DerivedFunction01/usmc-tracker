@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 
-export type IconSize = 12 | 14 | 16;
+export type IconSize = 12 | 14 | 16 | 18 | 20;
 
 export interface IconProps {
   as: LucideIcon;

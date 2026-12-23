@@ -1,7 +1,7 @@
 /** Extracted SlicerBar component with single-line Chrome/Fluent 2 bookmarks bar and ResizeObserver overflow. */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Bookmark, ChevronsRight, Filter, Plus, RotateCcw } from "lucide-react";
-import { Button, Field, Input, Select } from "../ui";
+import { Button, Field, Input, Select, ToolbarButton } from "../ui";
 import type { AnalyticsFacetOption } from "../core/ports";
 import {
   EMPTY_SLICERS,
@@ -25,7 +25,8 @@ interface Props {
   onResetAll: () => void;
 }
 
-const OVERFLOW_BTN_RESERVE_PX = 42;
+const OVERFLOW_BTN_RESERVE_PX = 46;
+const ACTIONS_DIVIDER_PAD_PX = 10;
 const ITEM_GAP_PX = 4;
 
 export function SlicerBar({
@@ -48,7 +49,9 @@ export function SlicerBar({
   const [overflowOpen, setOverflowOpen] = useState(false);
   const [visibleCount, setVisibleCount] = useState(bookmarks.length);
 
+  const rowRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const actionsRef = useRef<HTMLDivElement | null>(null);
   const measureRef = useRef<HTMLDivElement | null>(null);
   const overflowWrapRef = useRef<HTMLDivElement | null>(null);
   const saveWrapRef = useRef<HTMLDivElement | null>(null);
@@ -60,8 +63,14 @@ export function SlicerBar({
       setVisibleCount(bookmarks.length);
       return;
     }
-    const available = track.clientWidth;
-    if (available <= 0) {
+    const row = rowRef.current;
+    const actions = actionsRef.current;
+    const rowAvail = row ? row.clientWidth : track.clientWidth;
+    const actionsW = actions ? Math.ceil(actions.getBoundingClientRect().width) : 0;
+    const labelEl = row ? row.querySelector('.bi-bm-label') : null;
+    const labelW = labelEl ? Math.ceil(labelEl.getBoundingClientRect().width) + 6 : 0;
+    const trackAvail = Math.max(0, Math.min(track.clientWidth, rowAvail - labelW - actionsW - ACTIONS_DIVIDER_PAD_PX));
+    if (rowAvail <= 0) {
       setVisibleCount(bookmarks.length);
       return;
     }
@@ -72,11 +81,13 @@ export function SlicerBar({
     }
     const widths = children.map((el) => Math.ceil(el.getBoundingClientRect().width) + ITEM_GAP_PX);
     const totalAll = widths.reduce((sum, w) => sum + w, 0);
-    if (totalAll <= available) {
+    if (totalAll <= trackAvail) {
       setVisibleCount(bookmarks.length);
       return;
     }
-    const budget = Math.max(0, available - OVERFLOW_BTN_RESERVE_PX);
+    const hasOverflowRendered = Boolean(overflowWrapRef.current);
+    const reserve = hasOverflowRendered ? 4 : OVERFLOW_BTN_RESERVE_PX;
+    const budget = Math.max(0, trackAvail - reserve);
     let used = 0;
     let count = 0;
     for (let i = 0; i < widths.length; i += 1) {
@@ -105,6 +116,7 @@ export function SlicerBar({
     const ro = new ResizeObserver(() => {
       recalcOverflow();
     });
+    if (rowRef.current) ro.observe(rowRef.current);
     ro.observe(track);
     window.addEventListener("resize", recalcOverflow);
     return () => {
@@ -155,7 +167,7 @@ export function SlicerBar({
 
   return (
     <section className="bi-bar" aria-label="Bookmarks and cross-filtering slicers">
-      <div className="bi-bookmark-row" data-testid="bookmarks-bar">
+      <div className="bi-bookmark-row" data-testid="bookmarks-bar" ref={rowRef}>
         <span className="bi-section-label bi-bm-label" title="Bookmarks">
           <Bookmark size={12} className="gc4-icon-va" aria-hidden="true" />
           <span className="bi-bm-label-text">Bookmarks</span>
@@ -177,26 +189,23 @@ export function SlicerBar({
           ))}
         </div>
 
-        <div className="bi-bookmark-actions">
+        <div className="bi-bookmark-actions" ref={actionsRef}>
           {overflowBookmarks.length > 0 && (
             <div className="bi-bookmark-overflow-wrap" ref={overflowWrapRef}>
-              <Button
-                size="compact"
-                variant="ghost"
+              <ToolbarButton
                 className="bi-bookmark-btn bi-bookmark-overflow-trigger"
                 data-testid="bookmarks-overflow-trigger"
                 aria-haspopup="menu"
                 aria-expanded={overflowOpen}
-                aria-label={`More bookmarks (${overflowBookmarks.length})`}
-                title={`More bookmarks (${overflowBookmarks.length})`}
+                label={`More bookmarks (${overflowBookmarks.length})`}
                 onClick={() => {
                   setShowSave(false);
                   setOverflowOpen((v) => !v);
                 }}
               >
-                <ChevronsRight size={13} aria-hidden="true" />
+                <ChevronsRight size={16} aria-hidden="true" />
                 <span className="bi-bookmark-overflow-count">{overflowBookmarks.length}</span>
-              </Button>
+              </ToolbarButton>
               {overflowOpen && (
                 <div
                   className="bi-bookmark-overflow-menu"
@@ -227,22 +236,19 @@ export function SlicerBar({
           )}
 
           <div className="bi-bookmark-save-wrap" ref={saveWrapRef}>
-            <Button
-              size="compact"
-              variant="ghost"
+            <ToolbarButton
               className="bi-bookmark-btn bi-bookmark-save-btn"
               data-testid="bookmarks-save-trigger"
               aria-expanded={showSave}
-              aria-label="Save current view as bookmark"
-              title="Save current view as bookmark"
+              label="Save current view as bookmark"
               onClick={() => {
                 setOverflowOpen(false);
                 setShowSave((v) => !v);
               }}
             >
-              <Plus size={12} aria-hidden="true" />
+              <Plus size={16} aria-hidden="true" />
               <span className="bi-bm-save-text">Save view</span>
-            </Button>
+            </ToolbarButton>
             {showSave && (
               <div className="bi-bookmark-save-popover" role="dialog" aria-label="Save bookmark">
                 <Input

@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { Badge } from "../primitives/Badge";
 import { Button } from "../primitives/Button";
-import { IconButton } from "../primitives/IconButton";
+import { ToolbarButton } from "../primitives/ToolbarButton";
 import { Input } from "../primitives/Input";
 import { Kbd } from "../primitives/Kbd";
 import { Select } from "../primitives/Select";
@@ -599,53 +599,55 @@ export function MediaViewer({
         </div>
 
         <div className="ui-mv-controls">
-          <IconButton
+          <ToolbarButton
             icon={railOpen ? PanelLeftClose : PanelLeftOpen}
+            iconSize={18}
+            active={railOpen}
             label={railOpen ? "Hide thumbnail rail" : "Show thumbnail rail"}
-            size="compact"
             onClick={() => setRailOpen((v) => !v)}
           />
-          <IconButton
+          <ToolbarButton
             icon={showOverlay ? Eye : EyeOff}
+            iconSize={18}
+            active={showOverlay}
             label={showOverlay ? "Hide [0,1] region overlay" : "Show [0,1] region overlay"}
-            size="compact"
             onClick={() => setShowOverlay((v) => !v)}
           />
-          <IconButton
+          <ToolbarButton
             icon={ZoomOut}
+            iconSize={18}
             label="Zoom out"
-            size="compact"
             onClick={() => setZoom((z) => clampZoom(z - 0.25))}
           />
           <span className="ui-mv-zoom-readout ui-tnum">{Math.round(zoom * 100)}%</span>
-          <IconButton
+          <ToolbarButton
             icon={ZoomIn}
+            iconSize={18}
             label="Zoom in"
-            size="compact"
             onClick={() => setZoom((z) => clampZoom(z + 0.25))}
           />
-          <IconButton
+          <ToolbarButton
             icon={RotateCcw}
+            iconSize={18}
             label="Reset zoom and pan"
-            size="compact"
             onClick={() => {
               setZoom(1);
               setPan({ x: 0, y: 0 });
             }}
           />
           {docStyle === "scan" && (
-            <Button
-              size="compact"
+            <ToolbarButton
+              active={originalPaper}
               onClick={() => setOriginalPaper((v) => !v)}
               title="Toggle inverted slate paper vs dimmed original paper in DUSK mode"
             >
               {originalPaper ? "Inverted" : "Paper"}
-            </Button>
+            </ToolbarButton>
           )}
-          <IconButton
+          <ToolbarButton
             icon={Maximize2}
+            iconSize={18}
             label="Open full-screen lightbox"
-            size="compact"
             onClick={() => setLightboxOpen(true)}
           />
         </div>
@@ -654,15 +656,15 @@ export function MediaViewer({
       {/* Stepper + figure jump + in-page text search (no endless vertical PDF scroll) */}
       <div className="ui-mv-nav-row">
         <div className="ui-mv-pager" role="group" aria-label="Manual page stepper">
-          <Button size="compact" onClick={goPrev} disabled={safeIndex === 0} aria-label="Previous page">
-            <ChevronLeft size={14} /> Prev
-          </Button>
+          <ToolbarButton onClick={goPrev} disabled={safeIndex === 0} label="Previous page" icon={ChevronLeft} iconSize={16}>
+            Prev
+          </ToolbarButton>
           <span className="ui-mv-pager-count ui-tnum">
             {safeIndex + 1} / {pages.length}
           </span>
-          <Button size="compact" onClick={goNext} disabled={safeIndex >= pages.length - 1} aria-label="Next page">
-            Next <ChevronRight size={14} />
-          </Button>
+          <ToolbarButton onClick={goNext} disabled={safeIndex >= pages.length - 1} label="Next page" trailingIcon={ChevronRight} iconSize={16}>
+            Next
+          </ToolbarButton>
         </div>
         {pages.length > 1 && (
           <Select

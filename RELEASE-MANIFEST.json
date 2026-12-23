@@ -1,29 +1,29 @@
 {
   "schema": "tracker-release-manifest-v1",
-  "release_id": "UNIFIED-KIT-CP034-RC1-2026-12-23",
-  "version": "3.24.0-cp030-rc1",
-  "generated_at": "2026-12-23T14:46:15Z",
+  "release_id": "UNIFIED-KIT-CP035-RC2-2026-12-23",
+  "version": "3.26.0-cp035-rc2",
+  "generated_at": "2026-12-23T15:53:37Z",
   "status": "READY_FOR_AUDIT",
   "promoted": false,
   "self_certified": false,
-  "base_candidate": "UNIFIED-KIT-CP030-SCANNER-ZERO-RC12-2026-12-23",
-  "base_checkpoint": "checkpoint-033",
+  "base_candidate": "UNIFIED-KIT-CP035-RC1-2026-12-23",
+  "base_checkpoint": "checkpoint-034",
   "frozen_baseline_ref": "checkpoint-030 (fold-017 main f52cbcfb9ae00f06f4f8e33a570cf3a27ac5f17a)",
   "artifacts": {
     "offline_html": {
       "path": "dist/tracker-app.html",
-      "bytes": 3225151,
-      "sha256": "3070c0734b21889601e1756e08cd448b1fdabf1134b1334341f3e45fd719c3d1"
+      "bytes": 3227805,
+      "sha256": "a62dce4429b98023b22c679063be9d54616d363e5f0565e8ebe01e26bd46a440"
     },
     "hosted_html": {
       "path": "dist-hosted/tracker-app.html",
-      "bytes": 3231876,
-      "sha256": "0c277c5eebcccffaae35eea899c7c038f59a820dcde8bc75ac0b3669d89960b0"
+      "bytes": 3234530,
+      "sha256": "fff15730938b4fc868851b005c076480e837e99347cb7b02d9accb48987fe0a9"
     },
     "hosted_index": {
       "path": "dist-hosted/index.html",
-      "bytes": 3231876,
-      "sha256": "0c277c5eebcccffaae35eea899c7c038f59a820dcde8bc75ac0b3669d89960b0"
+      "bytes": 3234530,
+      "sha256": "fff15730938b4fc868851b005c076480e837e99347cb7b02d9accb48987fe0a9"
     }
   },
   "remediations_applied": [

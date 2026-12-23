@@ -223,13 +223,16 @@
 .pp-storage-details { margin: 6px 0 10px; }
 .pp-storage-summary {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 6px;
   font-size: 0.78rem;
   font-weight: 600;
-  white-space: normal;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 32px;
+  line-height: 1.2;
   box-sizing: border-box;
   max-width: 100%;
   cursor: pointer;
@@ -628,9 +631,9 @@ header .gc4-nav-item.active {
   .gc4-subtab-bar,
   [role="tablist"] {
     position: relative;
-    padding-right: 28px;
-    -webkit-mask-image: linear-gradient(to right, currentColor 0%, currentColor 84%, transparent 100%);
-    mask-image: linear-gradient(to right, currentColor 0%, currentColor 84%, transparent 100%);
+    padding-right: 32px;
+    -webkit-mask-image: linear-gradient(to right, black 0%, black 78%, transparent 100%);
+    mask-image: linear-gradient(to right, black 0%, black 78%, transparent 100%);
   }
 }
 
@@ -689,4 +692,83 @@ header .gc4-nav-item.active {
     font-size: 20px;
     line-height: 1.1;
   }
+}
+
+/* CP035-RC2: Shared ToolbarButton kit styles (borderless at rest, crisp icons, tight proportional padding) */
+.ui-toolbar-btn,
+button.ui-toolbar-btn,
+header button.ui-toolbar-btn,
+.ui-mv-controls button.ui-toolbar-btn,
+.ui-mv-nav-row button.ui-toolbar-btn,
+.bi-bookmark-row button.ui-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  height: 30px;
+  min-height: 28px;
+  min-width: 28px;
+  padding: 0 8px;
+  border: 0;
+  border-color: transparent;
+  border-radius: 6px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--bi-ink);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ui-toolbar-btn-icon,
+button.ui-toolbar-btn-icon,
+.ui-mv-controls button.ui-toolbar-btn-icon {
+  width: 30px;
+  height: 30px;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0;
+}
+.ui-toolbar-btn:hover:not(:disabled) {
+  background: var(--bi-hover-bg, color-mix(in srgb, var(--bi-ink) 10%, transparent));
+  border: 0;
+}
+.ui-toolbar-btn.active,
+.ui-toolbar-btn[aria-pressed="true"] {
+  background: var(--bi-active-bg);
+  color: var(--bi-active-ink);
+  border: 0;
+}
+.ui-toolbar-btn:focus-visible {
+  outline: 2px solid var(--bi-accent);
+  outline-offset: 1px;
+}
+.ui-toolbar-btn:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+/* S2-CP035-P1-1: Strict single-row non-wrapping bookmarks bar on all viewports including 390px mobile */
+.bi-bookmark-row {
+  flex-wrap: nowrap;
+  align-items: center;
+  overflow: hidden;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.bi-bookmark-track {
+  flex: 1 1 0%;
+  min-width: 0;
+  overflow: hidden;
+  flex-wrap: nowrap;
+}
+.bi-bookmark-actions {
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  margin-left: auto;
+  white-space: nowrap;
 }

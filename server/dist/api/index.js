@@ -2,7 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getStore = getStore;
 exports.default = handler;
-/** Vercel Serverless Function wrapper over server/src/router.ts (G-C4 v3.24.0-cp030-rc1). */
+/** Vercel Serverless Function wrapper over server/src/router.ts (G-C4 v3.26.0-cp035-rc2). */
 const node_os_1 = require("node:os");
 const node_path_1 = require("node:path");
 const pgStore_1 = require("../server/src/pgStore");

@@ -1,8 +1,8 @@
-/** G-C4 v3.24.0 (cp030-rc1) Unified Multi-Mode Ops Workspace Shell.
+/** G-C4 v3.26.0 (cp035-rc2) Unified Multi-Mode Ops Workspace Shell.
  * Strictly zero SQL - all data flows through src/core/ports/. */
 import { Component, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from "react";
 import { Kbd } from "./HelpPopover";
-import { AppHeader, Button, SegmentedControl, Badge, SectionTabs } from "../ui";
+import { AppHeader, Button, SegmentedControl, Badge, SectionTabs, ToolbarButton } from "../ui";
 import {
   ArrowLeftRight,
   ArrowUpDown,
@@ -466,7 +466,7 @@ export function UnifiedApp() {
               data-testid="header-app-version"
               title="G-C4 Workspace"
             >
-              v3.24.0 (cp030-rc1)
+              v3.26.0 (cp035-rc2)
             </span>
             {chordPending && (
               <span
@@ -500,20 +500,25 @@ export function UnifiedApp() {
                 { value: "nvg", label: "NVG", dataAttrs: { "data-header-polarity": "nvg" } },
               ]}
             />
-            <Button
+            <ToolbarButton
               className="gc4-util-btn"
+              icon={Search}
+              iconSize={16}
               onClick={() => setPaletteOpen(true)}
-              aria-label="Open command palette"
+              label="Open command palette"
             >
-              <Search size={13} aria-hidden="true" /><span className="gc4-search-lbl-full">⌘K / Search</span><span className="gc4-search-lbl-compact">Search</span>
-            </Button>
-            <Button
+              <span className="gc4-search-lbl-full">⌘K / Search</span><span className="gc4-search-lbl-compact">Search</span>
+            </ToolbarButton>
+            <ToolbarButton
               ref={packsBtnRef}
+              icon={PackageOpen}
+              iconSize={16}
+              active={showPacks}
               onClick={() => setPacksOpen((v) => !v)}
               aria-expanded={showPacks}
               className={showPacks ? "gc4-util-btn active" : "gc4-util-btn"}
             >
-              <PackageOpen size={14} aria-hidden="true" /> Packs
+              Packs
               {!packs.ready && (
                 <Badge
                   tone="warn"
@@ -522,17 +527,19 @@ export function UnifiedApp() {
                   <span className="gc4-packs-offline-dot" data-testid="packs-offline-cue" aria-label="Offline, no inventory pack loaded" />Offline
                 </Badge>
               )}
-            </Button>
-            <Button
+            </ToolbarButton>
+            <ToolbarButton
               className="gc4-mobile-nav-toggle"
               data-testid="mobile-nav-toggle"
+              icon={mobileNavOpen ? X : Menu}
+              iconSize={18}
+              active={mobileNavOpen}
               aria-expanded={mobileNavOpen}
               aria-controls="gc4-grouped-nav"
               onClick={() => setMobileNavOpen((v) => !v)}
             >
-              {mobileNavOpen ? <X size={15} aria-hidden="true" /> : <Menu size={15} aria-hidden="true" />}
               <span>{activeNav.label}</span>
-            </Button>
+            </ToolbarButton>
           </>
         }
         nav={
@@ -587,7 +594,7 @@ export function UnifiedApp() {
           )}
           <PacksPanel operator={operator} onOperator={setOperator} />
           <div className="gc4-drawer-settings" data-testid="drawer-settings">
-            <span data-testid="app-version">G-C4 v3.24.0 (cp030-rc1)</span>
+            <span data-testid="app-version">G-C4 v3.26.0 (cp035-rc2)</span>
             <SegmentedControl<ThemePolarity>
               ariaLabel="Color polarity"
               className="bi-polarity-group gc4-drawer-polarity"

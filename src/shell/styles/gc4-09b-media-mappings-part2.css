@@ -56,7 +56,8 @@
     mask-image: none;
     -webkit-mask-image: none;
     flex-wrap: nowrap;
-    overflow-x: auto;
+    align-items: center;
+    overflow: hidden;
     scrollbar-width: none;
     gap: 6px;
     padding: 2px 2px 4px;
@@ -173,9 +174,9 @@
     padding-right: 10px;
     gap: 6px;
   }
-  .gc4-seg-group button,
-  .ui-mv-controls button,
-  .ui-mv-nav-row button,
+  .gc4-seg-group button:not(.ui-toolbar-btn),
+  .ui-mv-controls button:not(.ui-toolbar-btn),
+  .ui-mv-nav-row button:not(.ui-toolbar-btn),
   .ui-mv-nav-row select {
     min-height: 44px;
     height: 44px;
@@ -195,20 +196,20 @@
 
 /* DA-CP19R2-P0-01 & P1-01: Landscape 844x390 header buttons >= 44px & canvas >= 240px */
 @media (max-height: 500px) {
-  header.bi-header button,
-  .bi-header .gc4-util-btn,
-  .bi-header .gc4-mobile-nav-toggle,
+  header.bi-header button:not(.ui-toolbar-btn),
+  .bi-header .gc4-util-btn:not(.ui-toolbar-btn),
+  .bi-header .gc4-mobile-nav-toggle:not(.ui-toolbar-btn),
   .bi-header .bi-polarity-btn,
-  .bi-header-top button,
-  .bi-controls button,
+  .bi-header-top button:not(.ui-toolbar-btn),
+  .bi-controls button:not(.ui-toolbar-btn),
   .bi-nav-btn,
-  .bi-search-btn {
+  .bi-search-btn:not(.ui-toolbar-btn) {
     min-height: 44px;
     height: 44px;
   }
-  .gc4-seg-group button,
-  .ui-mv-controls button,
-  .ui-mv-nav-row button {
+  .gc4-seg-group button:not(.ui-toolbar-btn),
+  .ui-mv-controls button:not(.ui-toolbar-btn),
+  .ui-mv-nav-row button:not(.ui-toolbar-btn) {
     min-height: 44px;
     height: 44px;
   }

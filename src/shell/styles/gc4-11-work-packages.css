@@ -302,14 +302,15 @@ table.kv { margin-bottom: 12px; }
     -webkit-overflow-scrolling: touch;
     gap: 2px;
     max-width: 100%;
-    padding-right: 4px;
-    mask-image: none;
-    -webkit-mask-image: none;
+    padding-right: 32px;
+    -webkit-mask-image: linear-gradient(to right, black 0%, black 78%, transparent 100%);
+    mask-image: linear-gradient(to right, black 0%, black 78%, transparent 100%);
   }
   .gc4-subtab-bar::-webkit-scrollbar, [role="tablist"]::-webkit-scrollbar { display: none; }
   .bi-bookmark-row {
-    flex-wrap: wrap;
-    overflow-x: visible;
+    flex-wrap: nowrap;
+    align-items: center;
+    overflow: hidden;
     gap: 6px;
     padding: 2px 0;
     max-width: 100%;

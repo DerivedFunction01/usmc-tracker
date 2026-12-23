@@ -29,7 +29,7 @@ export function PacksPanel({ operator, onOperator }: Props) {
   };
 
   const storageStatusLabel = packs.divergence
-    ? "Divergence warning (reconcile)"
+    ? "Diverged (reconcile)"
     : packs.sentinel?.dirty
       ? "Unsaved changes"
       : "Healthy (synced)";
@@ -77,7 +77,7 @@ export function PacksPanel({ operator, onOperator }: Props) {
           open={Boolean(packs.divergence)}
         >
           <summary className={storageStatusClass} data-testid="storage-status-line">
-            Storage (metadata): {storageStatusLabel}
+            Storage: {storageStatusLabel}
           </summary>
         <div role="list" className="compact">
           <div role="listitem">
