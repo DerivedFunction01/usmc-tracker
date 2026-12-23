@@ -479,8 +479,8 @@
       min-height: var(--row-h-touch, 44px);
     }
     .bi-header .gc4-util-btn:not(.active) {
-      border-color: var(--bi-border-strong);
-      background: var(--bi-surface);
+      border-color: transparent;
+      background: transparent;
     }
   }
   /* Wave 3: Landscape 844x390 #/media above-fold & badge-clearance guard */

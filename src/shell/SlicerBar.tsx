@@ -1,6 +1,6 @@
-/** Extracted SlicerBar component (P2 refactor to keep BiDashboard < 700 lines). */
-import { useState } from "react";
-import { Bookmark, Filter, RotateCcw } from "lucide-react";
+/** Extracted SlicerBar component with single-line Chrome/Fluent 2 bookmarks bar and ResizeObserver overflow. */
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Bookmark, ChevronsRight, Filter, Plus, RotateCcw } from "lucide-react";
 import { Button, Field, Input, Select } from "../ui";
 import type { AnalyticsFacetOption } from "../core/ports";
 import {
@@ -25,6 +25,9 @@ interface Props {
   onResetAll: () => void;
 }
 
+const OVERFLOW_BTN_RESERVE_PX = 42;
+const ITEM_GAP_PX = 4;
+
 export function SlicerBar({
   slicers,
   bookmarks,
@@ -42,6 +45,101 @@ export function SlicerBar({
   const [showSave, setShowSave] = useState(false);
   const [bmName, setBmName] = useState("");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [overflowOpen, setOverflowOpen] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(bookmarks.length);
+
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const measureRef = useRef<HTMLDivElement | null>(null);
+  const overflowWrapRef = useRef<HTMLDivElement | null>(null);
+  const saveWrapRef = useRef<HTMLDivElement | null>(null);
+
+  const recalcOverflow = useCallback(() => {
+    const track = trackRef.current;
+    const measure = measureRef.current;
+    if (!track || !measure) {
+      setVisibleCount(bookmarks.length);
+      return;
+    }
+    const available = track.clientWidth;
+    if (available <= 0) {
+      setVisibleCount(bookmarks.length);
+      return;
+    }
+    const children = Array.from(measure.children) as HTMLElement[];
+    if (children.length === 0) {
+      setVisibleCount(0);
+      return;
+    }
+    const widths = children.map((el) => Math.ceil(el.getBoundingClientRect().width) + ITEM_GAP_PX);
+    const totalAll = widths.reduce((sum, w) => sum + w, 0);
+    if (totalAll <= available) {
+      setVisibleCount(bookmarks.length);
+      return;
+    }
+    const budget = Math.max(0, available - OVERFLOW_BTN_RESERVE_PX);
+    let used = 0;
+    let count = 0;
+    for (let i = 0; i < widths.length; i += 1) {
+      const next = used + widths[i];
+      if (next <= budget) {
+        used = next;
+        count += 1;
+      } else {
+        break;
+      }
+    }
+    setVisibleCount(count);
+  }, [bookmarks.length]);
+
+  useLayoutEffect(() => {
+    recalcOverflow();
+  }, [bookmarks, recalcOverflow]);
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", recalcOverflow);
+      return () => window.removeEventListener("resize", recalcOverflow);
+    }
+    const ro = new ResizeObserver(() => {
+      recalcOverflow();
+    });
+    ro.observe(track);
+    window.addEventListener("resize", recalcOverflow);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", recalcOverflow);
+    };
+  }, [recalcOverflow]);
+
+  useEffect(() => {
+    if (!overflowOpen && !showSave) return;
+    const onPointerDown = (ev: MouseEvent) => {
+      const target = ev.target as Node;
+      if (overflowOpen && overflowWrapRef.current && !overflowWrapRef.current.contains(target)) {
+        setOverflowOpen(false);
+      }
+      if (showSave && saveWrapRef.current && !saveWrapRef.current.contains(target)) {
+        setShowSave(false);
+      }
+    };
+    const onKeyDown = (ev: KeyboardEvent) => {
+      if (ev.key === "Escape") {
+        setOverflowOpen(false);
+        setShowSave(false);
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [overflowOpen, showSave]);
+
+  const inlineBookmarks = bookmarks.slice(0, visibleCount);
+  const overflowBookmarks = bookmarks.slice(visibleCount);
 
   const chips: { key: keyof BiSlicers; label: string }[] = [];
   if (slicers.shortfallClass) chips.push({ key: "shortfallClass", label: `Class: ${slicers.shortfallClass}` });
@@ -57,51 +155,134 @@ export function SlicerBar({
 
   return (
     <section className="bi-bar" aria-label="Bookmarks and cross-filtering slicers">
-      <div className="bi-bookmark-row">
-        <span className="bi-section-label">
-          <Bookmark size={12} className="gc4-icon-va" /> Bookmarks
+      <div className="bi-bookmark-row" data-testid="bookmarks-bar">
+        <span className="bi-section-label bi-bm-label" title="Bookmarks">
+          <Bookmark size={12} className="gc4-icon-va" aria-hidden="true" />
+          <span className="bi-bm-label-text">Bookmarks</span>
         </span>
-        {bookmarks.map((bm) => (
-          <Button
-            key={bm.id}
-            size="compact"
-            className={activeBookmarkId === bm.id ? "bi-bookmark-btn active" : "bi-bookmark-btn"}
-            onClick={() => onApplyBookmark(bm)}
-            title={bm.description}
-          >
-            {bm.label}
-          </Button>
-        ))}
-        <Button
-          size="compact"
-          className="bi-bookmark-btn"
-          onClick={() => setShowSave((v) => !v)}
-        >
-          + Save view
-        </Button>
-        {showSave && (
-          <span className="row gc4-m0">
-            <Input
-              value={bmName}
-              onChange={(e) => setBmName(e.target.value)}
-              placeholder="Bookmark name"
-              aria-label="Bookmark name"
-              className="gc4-w-150"
-            />
+
+        <div className="bi-bookmark-track" ref={trackRef} role="toolbar" aria-label="Saved bookmarks">
+          {inlineBookmarks.map((bm) => (
+            <Button
+              key={bm.id}
+              size="compact"
+              variant="ghost"
+              className={activeBookmarkId === bm.id ? "bi-bookmark-btn active" : "bi-bookmark-btn"}
+              onClick={() => onApplyBookmark(bm)}
+              title={bm.description || bm.label}
+              aria-pressed={activeBookmarkId === bm.id}
+            >
+              {bm.label}
+            </Button>
+          ))}
+        </div>
+
+        <div className="bi-bookmark-actions">
+          {overflowBookmarks.length > 0 && (
+            <div className="bi-bookmark-overflow-wrap" ref={overflowWrapRef}>
+              <Button
+                size="compact"
+                variant="ghost"
+                className="bi-bookmark-btn bi-bookmark-overflow-trigger"
+                data-testid="bookmarks-overflow-trigger"
+                aria-haspopup="menu"
+                aria-expanded={overflowOpen}
+                aria-label={`More bookmarks (${overflowBookmarks.length})`}
+                title={`More bookmarks (${overflowBookmarks.length})`}
+                onClick={() => {
+                  setShowSave(false);
+                  setOverflowOpen((v) => !v);
+                }}
+              >
+                <ChevronsRight size={13} aria-hidden="true" />
+                <span className="bi-bookmark-overflow-count">{overflowBookmarks.length}</span>
+              </Button>
+              {overflowOpen && (
+                <div
+                  className="bi-bookmark-overflow-menu"
+                  data-testid="bookmarks-overflow-menu"
+                  role="menu"
+                  aria-label="More bookmarks"
+                >
+                  {overflowBookmarks.map((bm) => (
+                    <Button
+                      key={bm.id}
+                      size="compact"
+                      variant="ghost"
+                      role="menuitem"
+                      className={activeBookmarkId === bm.id ? "bi-bookmark-menu-item active" : "bi-bookmark-menu-item"}
+                      onClick={() => {
+                        onApplyBookmark(bm);
+                        setOverflowOpen(false);
+                      }}
+                      title={bm.description || bm.label}
+                    >
+                      <Bookmark size={12} aria-hidden="true" />
+                      <span>{bm.label}</span>
+                    </Button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
+          <div className="bi-bookmark-save-wrap" ref={saveWrapRef}>
             <Button
               size="compact"
-              variant="primary"
+              variant="ghost"
+              className="bi-bookmark-btn bi-bookmark-save-btn"
+              data-testid="bookmarks-save-trigger"
+              aria-expanded={showSave}
+              aria-label="Save current view as bookmark"
+              title="Save current view as bookmark"
               onClick={() => {
-                if (!bmName.trim()) return;
-                onSaveBookmark(bmName.trim());
-                setBmName("");
-                setShowSave(false);
+                setOverflowOpen(false);
+                setShowSave((v) => !v);
               }}
             >
-              Save
+              <Plus size={12} aria-hidden="true" />
+              <span className="bi-bm-save-text">Save view</span>
             </Button>
-          </span>
-        )}
+            {showSave && (
+              <div className="bi-bookmark-save-popover" role="dialog" aria-label="Save bookmark">
+                <Input
+                  value={bmName}
+                  onChange={(e) => setBmName(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && bmName.trim()) {
+                      onSaveBookmark(bmName.trim());
+                      setBmName("");
+                      setShowSave(false);
+                    }
+                  }}
+                  placeholder="Bookmark name"
+                  aria-label="Bookmark name"
+                  className="gc4-w-150"
+                />
+                <Button
+                  size="compact"
+                  variant="primary"
+                  onClick={() => {
+                    if (!bmName.trim()) return;
+                    onSaveBookmark(bmName.trim());
+                    setBmName("");
+                    setShowSave(false);
+                  }}
+                >
+                  Save
+                </Button>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="bi-bookmark-measure" ref={measureRef} aria-hidden="true">
+          {bookmarks.map((bm) => (
+            <span key={bm.id} className="bi-bookmark-btn bi-bookmark-measure-item">
+              {bm.label}
+            </span>
+          ))}
+        </div>
       </div>
 
       <Button
@@ -168,7 +349,7 @@ export function SlicerBar({
             type="search"
             value={slicers.search}
             onChange={(e) => onUpdateSlicer("search", e.target.value)}
-            placeholder="ID, name, P/N, NSN…"
+            placeholder="ID, name, P/N, NSN..."
           />
         </Field>
       </div>

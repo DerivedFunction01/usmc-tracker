@@ -1,33 +1,29 @@
 {
   "schema": "tracker-release-manifest-v1",
-  "release_id": "UNIFIED-KIT-CP030-SCANNER-ZERO-RC12-2026-12-23",
+  "release_id": "UNIFIED-KIT-CP034-RC1-2026-12-23",
   "version": "3.24.0-cp030-rc1",
-  "generated_at": "2026-12-23T13:59:49Z",
+  "generated_at": "2026-12-23T14:46:15Z",
   "status": "READY_FOR_AUDIT",
   "promoted": false,
   "self_certified": false,
-  "base_candidate": "UNIFIED-KIT-CP030-SCANNER-ZERO-RC11-2026-12-23",
-  "base_checkpoint": {
-    "id": "checkpoint-030",
-    "fold_id": "fold-017",
-    "main_commit": "f52cbcfb9ae00f06f4f8e33a570cf3a27ac5f17a"
-  },
+  "base_candidate": "UNIFIED-KIT-CP030-SCANNER-ZERO-RC12-2026-12-23",
+  "base_checkpoint": "checkpoint-033",
   "frozen_baseline_ref": "checkpoint-030 (fold-017 main f52cbcfb9ae00f06f4f8e33a570cf3a27ac5f17a)",
   "artifacts": {
     "offline_html": {
       "path": "dist/tracker-app.html",
-      "bytes": 3212761,
-      "sha256": "1f1052f279af0d3ab33bccec68c18db59f3bec0c1206140ec548f5442bbb4167"
+      "bytes": 3225151,
+      "sha256": "3070c0734b21889601e1756e08cd448b1fdabf1134b1334341f3e45fd719c3d1"
     },
     "hosted_html": {
       "path": "dist-hosted/tracker-app.html",
-      "bytes": 3219486,
-      "sha256": "bfd658db2802f27005081f29bd122776a52d0a0b6c37bb50ece825e523a2f940"
+      "bytes": 3231876,
+      "sha256": "0c277c5eebcccffaae35eea899c7c038f59a820dcde8bc75ac0b3669d89960b0"
     },
     "hosted_index": {
       "path": "dist-hosted/index.html",
-      "bytes": 3219486,
-      "sha256": "bfd658db2802f27005081f29bd122776a52d0a0b6c37bb50ece825e523a2f940"
+      "bytes": 3231876,
+      "sha256": "0c277c5eebcccffaae35eea899c7c038f59a820dcde8bc75ac0b3669d89960b0"
     }
   },
   "remediations_applied": [
@@ -537,20 +533,19 @@
     "ZP-06"
   ],
   "changes_closed_this_candidate": [
-    "Unified npm run check and npm run verify to node tools/gate/check.mjs --target . (fail-closed aggregate-then-verdict, recursive auto-discovery, 35 runners / 86 checks, zero waivers, zero external assistant-directory dependency)",
-    "Cherry-picked Wave 4 nested data/ (5) and rendered/ (12) scanners plus tools/gate/common.mjs; set all 7 snapshot-backed rendered scanners to fail closed when evidence/*.json is missing and bundled 7 real live Headless Chromium snapshots under evidence/",
-    "Added fail-closed tools/gate/scanners/release-manifest-freshness.mjs (DV-050 structural cure, --self-check negative_caught=2)",
-    "Completed M-G2 src/shell/ migration and updated oh01-import-boundary-gate.mjs, eslint.config.mjs, policy_static_scanner.py, scan_pack_common.py, core_checks.py, no-raw-native-ui.mjs, specs/contract.json, and useAnalytics.ts to enforce src/shell/",
-    "Synced 16 spec-driven-starter skills (105 files) into skills/, added canonical docs/ (AGNOSTICISM.md, LAYOUT-PROPOSAL.md, MAKING-PLAN.md + MAKING-PLAN-PART2.md, SCANNERS.md), and rewrote concise root AGENTS.md",
-    "Evidence baseline: evidence/ax_skeleton.json generated at UNIFIED-KIT-CP030-RC1-2026-12-23 (3.24.0-cp030-rc1, 2026-12-23T10:41:37Z); 7 live Chromium rendered snapshots captured at RC4 (0 violations, 0 page/console errors)",
-    "RC5/RC6 closures: updated RELEASE-MANIFEST.json metadata & changes_closed_this_candidate; aligned checks.json policy_static_scanner count to files=300; fixed OPS_SUBTABS 'Spatial Graph' -> 'Spatial' and added fail-closed missing-tab guards for both OPS_SUBTABS and mmp-calendar in playwright_loaded_gate.mjs (32/32 PASS)",
-    "RC7 portability & hygiene gate: added fail-closed tools/gate/scanners/repo-portability-denylist.mjs + repo-portability-denylist.json (37 rules aligned with workhorse-core hygiene patterns, --self-check 4/4 PASS), remediated all live repo offenders (hardcoded container path in capture_wave_e_evidence.mjs, external cloud drive URL in SpatialModelsPanel.tsx, external assistant-directory wording in AGENTS.md/RELEASE-MANIFEST.json, vendor refs in tokens.contract.json/specs/invariants.md/theme-compilation.md/Playwright launchers, and legacy desk hardware-label wording in packs/ & specs/), auto-discovered by npm run check (35/35 runners PASS)",
-    "RC8 audit P2 closures: tightened repo-portability-denylist.mjs (strict rc===2 self-checks incl. malformed JSON, lstatSync symlink skip, surfaced readErrors, skipped_size stdout, zero em-dashes), tightened 3 edge-case regexes (ai-ref-08 lowercase editor-name pattern, hw-ref-05 hyphen-prefixed hostnames with digit suffix, path-ref-06 any drive letter A-Z Users path) with 6/6 --self-check regressions, removed 11 em-dashes from theme-compilation.md, added engines.node >=20.19.0 to package.json, refreshed checks.json (candidate=RC8, files=301, repo-portability-denylist entry), kept all 7 verified-existing scanner_rule_files (each has active rule hits), aligned READY_FOR_AUDIT.json schema with Dec 22 postmortem (uploaded_last_at, tarball, artifact_count, screenshots_count), and bundled screenshots/ evidence subfolder",
-    "RC9 untracked denylist separation (workhorse-core pattern): added .gitignore entries (.local/, .local/portability-denylist.json), tracked schema template tools/gate/scanners/portability-denylist.example.json (placeholder shapes only), general cloud-drive URL ID-shape rule ext-ref-05, strict rc=2 in repo-portability-denylist.mjs when no denylist is provided, updated check.mjs to pass explicit structural rules and auto-merge untracked PORTABILITY_DENYLIST_PATH / .local/portability-denylist.json when present, scanned live tree with 64 external Drive IDs (102 combined rules) and remediated all 5 leaked Drive IDs (RELEASE-MANIFEST.json base_checkpoint.folder_id + 4 pack/dist-hosted plan_ref parenthetical IDs); --self-check 7/7 PASS",
-    "RC10 blind-audit P1/P2 closures: stripped 44 unique real Drive IDs across 23 tracked files (S3-RC9-01, verified 0 broad hits), fixed 390px mobile Packs drawer badge wrapping and bottom padding/overflow containment (S2-RC9-P1-01), capitalized divergence warning in src/core/store.ts (S2-RC9-P2-02), ensured mobile_390_home_collapsed.png closes any open drawer (S2-RC9-P2-01), removed em-dash in blocking_gate_checks.py:190 (S3-RC9-03), deduplicated RELEASE-MANIFEST changes_closed_this_candidate (S1-P2-1/S3-RC9-04), and aligned checks.json byte counts and denylist CLI flags (S1-P2-2/S1-P2-3).",
-    "RC11 blind-audit P1/P2 closures: compacted 390px mobile header (removed 220px column flex-basis gap, kept version single-line, restored DAY DUSK NVG visibility, S2-RC10-P1-01), wrapped 390px BOOKMARKS row to eliminate Night Shift right-edge clipping (S2-RC10-P1-02), made 390px subtab bar single-row horizontal scroll (S2-RC10-P2-01), stripped all __pycache__ and .pyc files right before packaging (S1-RC10-P2-01/S3-RC10-P2-01), recorded exact build_server byte count (906 bytes) in checks.json (S1-RC10-P2-02), and cleaned U+2014 em-dashes across 95 non-dist text files while preserving scanner regex literals (S3-RC10-P2-02).",
-    "RC12 P1 closures: resolved relative --target paths in scripts/gates/scan_pack_constraints.py and scripts/gates/scan_pack_common.py (P1-1); moved compact 390px mobile header CSS into imported src/shell/styles/gc4-11-work-packages.css with single-line version badge, full title visibility, and integrated DAY DUSK NVG toggle plus tablet/landscape auto-height fix (P1-2); captured 17 unique dual-pack Playwright screenshots via file:// URLs covering primary and secondary packs across desktop, tablet, mobile 390px, and landscape 844x390 in DAY, DUSK, and NVG themes (P1-3)."
+    "Hardened tools/gate/check.mjs --target absolute path resolution (supports --target . and --target=.)",
+    "DA-P0-1: Audited all 8 scanner rmSync calls (isolated to os.tmpdir() only; zero target deletion) and verified identical file count before/after check.mjs --target .",
+    "DA-P1-1: Verified node tools/gate/check.mjs --target . exits 0 (35/35 runners PASS)",
+    "DA-P1-2: Captured complete 25-PNG matrix across both packs x 4 viewports (1440x900, 768x1024, 390x844, 844x390) x 3 themes (DAY, DUSK, NVG) plus collapsed mobile home",
+    "DA-P1-3: Fixed 844x390 landscape KPI fold clipping (single-row 5-col slicer grid), fixed desktop Pareto X-axis label truncation, and added 390px mobile sub-tab scroll fade affordance",
+    "User UI: Converted bookmarks bar to flat single-row Chrome/Fluent 2 bar with ResizeObserver overflow dropdown menu (zero wrapping even with 20+ bookmarks)",
+    "User UI: Removed surrounding box borders on bookmark, nav bar, polarity, and header ghost buttons (flat at rest, subtle hover/active tint, preserved focus-visible ring)",
+    "S3-RC12-P2-1: Standardized bbox format across all 7 sharded vehicle meshes to 6-element float array matching viewerMath.ts and AssetModelViewer.tsx",
+    "S3-RC12-P2-2: Added basis='proxy' and dimensional_claim=false to structure-manifest.json (mirrored to dist-hosted)",
+    "S3-RC12-P2-3: Added dimensional_claim=false to nested proxy_references in pack manifest files (mirrored to dist-hosted)",
+    "S3-RC12-P2-4: Removed dead unimported src/shell/styles/gc4-11b-work-packages-part2.css",
+    "S3-RC12-P2-5: Drive screenshots/ copied byte-identically from built tarball evidence/loaded/ (25/25 PNGs)"
   ],
-  "candidate_revision": "cp030-scanner-zero-rc12",
-  "built_at": "2026-12-23T13:59:49Z"
+  "candidate_revision": "cp034-rc1",
+  "built_at": "2026-12-23T14:46:15Z"
 }

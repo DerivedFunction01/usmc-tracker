@@ -146,7 +146,7 @@
 .gc4-util-btn:focus-visible { outline: 2px solid var(--bi-accent); outline-offset: -2px; border-color: transparent; }
 .gc4-util-btn.active { background: var(--bi-active-bg); color: var(--bi-active-ink); border-color: transparent; }
 @media (pointer: coarse), (max-width: 900px) {
-  .gc4-util-btn { border-color: var(--bi-border-strong); background: var(--bi-surface); }
+  .gc4-util-btn { border-color: transparent; background: transparent; }
 }
 .gc4-mobile-nav-toggle {
   display: none;
@@ -302,4 +302,391 @@
   .wa-density-compact .ui-btn-compact { padding: 0 7px; }
   .wa-custody-grid .wa-form-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; }
   .wa-custody-grid .wa-btn-row { grid-column: 1 / -1; }
+}
+
+/* CP034-RC1: Flat Chrome / Fluent 2 single-line bookmarks bar + borderless nav/toolbar buttons */
+
+/* Single-row non-wrapping bookmarks bar */
+.bi-bookmark-row {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  height: 32px;
+  padding: 0 2px;
+  border-bottom: 1px solid var(--bi-border);
+  overflow: visible;
+}
+
+.bi-bookmark-row .bi-bm-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  margin-right: 2px;
+  padding-right: 8px;
+  border-right: 1px solid var(--bi-border);
+  white-space: nowrap;
+}
+
+.bi-bookmark-track {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.bi-bookmark-actions {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  padding-left: 6px;
+  border-left: 1px solid var(--bi-border);
+}
+
+.bi-bookmark-overflow-wrap,
+.bi-bookmark-save-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+/* Flat borderless bookmark items at rest (zero pill/chip borders, subtle hover tint) */
+.bi-bookmark-row .bi-bookmark-btn,
+button.bi-bookmark-btn,
+.ui-btn.bi-bookmark-btn,
+.bi-bookmark-measure-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  height: 26px;
+  min-height: 26px;
+  padding: 2px 8px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-color: transparent;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--bi-ink-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.bi-bookmark-row .bi-bookmark-btn:hover,
+button.bi-bookmark-btn:hover,
+.ui-btn.bi-bookmark-btn:hover {
+  border-color: transparent;
+  border-bottom-color: var(--bi-border-strong);
+  background: var(--bi-surface-2, var(--bi-surface-alt));
+  color: var(--bi-ink);
+  box-shadow: none;
+}
+
+.bi-bookmark-row .bi-bookmark-btn.active,
+button.bi-bookmark-btn.active,
+.ui-btn.bi-bookmark-btn.active {
+  border-color: transparent;
+  border-bottom-color: var(--bi-accent);
+  background: var(--bi-active-bg);
+  color: var(--bi-active-ink);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.bi-bookmark-row .bi-bookmark-btn:focus-visible,
+button.bi-bookmark-btn:focus-visible,
+.ui-btn.bi-bookmark-btn:focus-visible {
+  outline: 2px solid var(--bi-accent);
+  outline-offset: -2px;
+}
+
+.bi-bookmark-overflow-trigger {
+  gap: 2px;
+  padding: 2px 6px;
+}
+
+.bi-bookmark-overflow-count {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Overflow dropdown menu */
+.bi-bookmark-overflow-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 90;
+  min-width: 196px;
+  max-width: 280px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid var(--bi-border-strong);
+  border-radius: 4px;
+  background: var(--bi-surface);
+  box-shadow: var(--bi-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.bi-bookmark-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--bi-ink);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.bi-bookmark-menu-item:hover {
+  border-color: transparent;
+  background: var(--bi-surface-2, var(--bi-surface-alt));
+}
+
+.bi-bookmark-menu-item.active {
+  background: var(--bi-active-bg);
+  color: var(--bi-active-ink);
+  font-weight: 600;
+}
+
+.bi-bookmark-menu-item:focus-visible {
+  outline: 2px solid var(--bi-accent);
+  outline-offset: -2px;
+}
+
+/* Save view anchored popover (keeps bookmarks bar strictly 1 row) */
+.bi-bookmark-save-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--bi-border-strong);
+  border-radius: 4px;
+  background: var(--bi-surface);
+  box-shadow: var(--bi-shadow);
+}
+
+/* Hidden width-measurement strip */
+.bi-bookmark-measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+/* Remove surrounding box borders from nav bar, polarity, utility, and header ghost buttons */
+.bi-polarity-group {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.bi-polarity-btn,
+.gc4-header-polarity .bi-polarity-btn,
+.gc4-nav-item,
+.bi-nav-btn,
+.gc4-util-btn,
+.bi-header .gc4-util-btn,
+.gc4-mobile-nav-toggle,
+.bi-header .gc4-mobile-nav-toggle {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-color: transparent;
+  box-shadow: none;
+  background: transparent;
+}
+
+.bi-polarity-btn:hover,
+.gc4-header-polarity .bi-polarity-btn:hover,
+.gc4-nav-item:hover,
+.bi-nav-btn:hover,
+.gc4-util-btn:hover,
+.bi-header .gc4-util-btn:hover,
+.gc4-mobile-nav-toggle:hover,
+.bi-header .gc4-mobile-nav-toggle:hover {
+  border-color: transparent;
+  background: var(--bi-surface-2, var(--bi-surface-alt));
+  box-shadow: none;
+}
+
+.bi-polarity-btn.active,
+.gc4-header-polarity .bi-polarity-btn.active,
+.gc4-nav-item.active,
+.bi-nav-btn.active,
+.gc4-util-btn.active,
+.bi-header .gc4-util-btn.active {
+  border-color: transparent;
+  border-bottom-color: var(--bi-accent);
+  background: var(--bi-active-bg);
+  color: var(--bi-active-ink);
+  box-shadow: none;
+}
+
+.bi-polarity-btn:focus-visible,
+.gc4-nav-item:focus-visible,
+.bi-nav-btn:focus-visible,
+.gc4-util-btn:focus-visible,
+.gc4-mobile-nav-toggle:focus-visible {
+  outline: 2px solid var(--bi-accent);
+  outline-offset: -2px;
+}
+
+/* Keep solid primary CTA buttons visually distinct when explicitly variant="primary" */
+.ui-btn-primary.bi-nav-btn.active {
+  background: var(--bi-accent);
+  color: var(--bi-surface);
+  border-bottom-color: transparent;
+}
+
+/* Responsive: keep single slim row on tablet, mobile, and landscape */
+@media (max-width: 900px) {
+  .bi-bookmark-row {
+    flex-wrap: nowrap;
+    overflow: visible;
+    height: 36px;
+    min-height: 36px;
+  }
+  .bi-bookmark-row .bi-bookmark-btn,
+  button.bi-bookmark-btn,
+  .ui-btn.bi-bookmark-btn {
+    min-height: 32px;
+    height: 32px;
+    padding: 2px 7px;
+  }
+  .bi-header .gc4-util-btn:not(.active),
+  .gc4-util-btn {
+    border: 0;
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .bi-bookmark-row .bi-bm-label-text,
+  .bi-bookmark-row .bi-bm-save-text {
+    display: none;
+  }
+  .bi-bookmark-row .bi-bm-label {
+    padding-right: 4px;
+  }
+  .bi-bookmark-row .bi-bookmark-actions {
+    padding-left: 4px;
+  }
+}
+
+/* CP034-RC1 P1-3 + flat Fluent 2 active state refinement */
+.bi-bookmark-row .ui-btn.bi-bookmark-btn.active,
+.bi-bookmark-row .ui-btn-ghost.bi-bookmark-btn.active,
+header .gc4-header-polarity .ui-btn.bi-polarity-btn.active,
+header .gc4-nav-item.active {
+  background: var(--bi-active-bg);
+  color: var(--bi-active-ink);
+  border: 0;
+  border-bottom: 2px solid var(--bi-accent);
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+/* 390px mobile sub-tab right-edge scroll fade affordance (signals Media Mappings) */
+@media (max-width: 640px) {
+  .gc4-subtab-bar,
+  [role="tablist"] {
+    position: relative;
+    padding-right: 28px;
+    -webkit-mask-image: linear-gradient(to right, currentColor 0%, currentColor 84%, transparent 100%);
+    mask-image: linear-gradient(to right, currentColor 0%, currentColor 84%, transparent 100%);
+  }
+}
+
+/* Landscape 844x390: compact header, single-row 5-col slicer grid, full KPI row above fold */
+@media (max-height: 500px) and (min-width: 641px) {
+  header.ui-app-header.bi-header {
+    padding: 2px 8px;
+  }
+  .bi-subtab-bar,
+  .gc4-subtab-bar,
+  [role="tablist"] {
+    min-height: 28px;
+    padding: 0 4px;
+  }
+  .bi-bar {
+    padding: 4px 8px;
+    gap: 4px;
+  }
+  .bi-bookmark-row {
+    height: 28px;
+    min-height: 28px;
+  }
+  .bi-bookmark-row .bi-bookmark-btn,
+  button.bi-bookmark-btn,
+  .ui-btn.bi-bookmark-btn {
+    height: 24px;
+    min-height: 24px;
+    padding: 1px 7px;
+  }
+  .bi-slicer-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .bi-slicer-field {
+    gap: 1px;
+  }
+  .bi-slicer-field label {
+    font-size: 9px;
+    line-height: 1.1;
+  }
+  .bi-slicer-field select,
+  .bi-slicer-field input {
+    height: 26px;
+    min-height: 26px;
+    padding: 2px 5px;
+    font-size: 11px;
+  }
+  .bi-kpi-grid {
+    gap: 6px;
+  }
+  .bi-kpi-card {
+    padding: 6px 10px;
+  }
+  .bi-kpi-val,
+  .bi-kpi-value {
+    font-size: 20px;
+    line-height: 1.1;
+  }
 }

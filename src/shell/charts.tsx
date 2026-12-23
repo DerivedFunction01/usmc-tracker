@@ -190,7 +190,15 @@ export function abbreviateAxis(label: string): string {
   const arch = label.match(/^ARCH-([A-Z0-9]+)-([A-Z0-9]+)/i);
   if (arch) return `${arch[1]} ${arch[2]}`;
   const cleaned = label.replace(/\s+/g, " ").trim();
-  return cleaned.length > 14 ? `${cleaned.slice(0, 13)}…` : cleaned;
+  if (cleaned.length <= 18) return cleaned;
+  const words = cleaned.split(" ");
+  let out = "";
+  for (const w of words) {
+    const next = out ? `${out} ${w}` : w;
+    if (next.length > 18) break;
+    out = next;
+  }
+  return (out || cleaned.slice(0, 18)).replace(/[\s&/\-]+$/, "");
 }
 
 export function ParetoChart({

@@ -16,7 +16,10 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
     if (a === "--target" && argv[i + 1]) {
-      target = resolve(argv[++i]);
+      target = resolve(process.cwd(), argv[++i]);
+      targetSet = true;
+    } else if (a.startsWith("--target=")) {
+      target = resolve(process.cwd(), a.slice("--target=".length));
       targetSet = true;
     } else if (a === "--json-out" && argv[i + 1]) {
       jsonOut = resolve(argv[++i]);
@@ -90,7 +93,8 @@ function extractSubchecks(name, stdout, rc) {
 }
 
 function main() {
-  const { target, jsonOut, extraPyDir } = parseArgs(process.argv.slice(2));
+  const { target: parsedTarget, jsonOut, extraPyDir } = parseArgs(process.argv.slice(2));
+  const target = resolve(process.cwd(), parsedTarget);
   const mjsScanners = listFilesRecursive(join(target, "tools", "gate", "scanners"), ".mjs");
   const allGateMjs = listFilesRecursive(join(target, "tools", "gate"), ".mjs");
   const pyGateDir = join(target, "scripts", "gates");
