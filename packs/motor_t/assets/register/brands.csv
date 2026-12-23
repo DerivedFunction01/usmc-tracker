@@ -1,3 +1,0 @@
-id,brand_as_written,canonical_name,class,sectors_served,government_channels,civilian_channel,tool_control_lines,held_items,source_ref,notes
-BR-MT-AMG,AM General,AM General LLC,OEM,military wheeled vehicles,HMMWV prime contractor (CAGEC 34623 in TM 9-2320-280-24P),,,HMMWV end item and CAGE 34623 part rows,TM 9-2320-280-24P CAGEC column; TM 11240-OD legend,CAGEC 19207 rows are TACOM-managed numbers and are not attributed to the brand.
-BR-MT-OSH,Oshkosh,Oshkosh Defense,OEM,military wheeled vehicles,MTVR prime contractor (TM 11240-OD manufacturer field),,,MTVR end item and part rows,TM 11240-OD Section II; SECO MTVR platform listing,
