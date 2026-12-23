@@ -253,4 +253,4 @@ closes on candidate evidence.
   evidence.
 
 Repo: branch gap-register-2026-12-20,
-docs/GEMINI-CRITIC-CP023-R5-2026-12-22.md.
+docs/verdicts/candidates-cp020-023/GEMINI-CRITIC-CP023-R5-2026-12-22.md.

@@ -4,7 +4,7 @@ Rebase plan step 5 (`head-to-head-gc4-vs-fold.md`, axis 6).
 The standing findings SF2 and SF5 to SF11 stand re-issued as
 contracts against the base this side now builds on: GC4
 checkpoint-002 (v2.5.1), whose storage and served layer is the
-`StorageAdapter` of `docs/ADAPTER-BOUNDARY.md` (offline-file
+`StorageAdapter` of `docs/governance/ADAPTER-BOUNDARY.md` (offline-file
 form: IndexedDB plus user-selected snapshot files), the staging
 diff contract as its sync seam, and the waveA store
 (`src/core/waveA/`) carrying triage, custody, and turnover as

@@ -3518,3 +3518,48 @@ closed-other 3), closed residue lines 21, archive
 rows 21, all-time total 506; standing whole plus
 archived equals the all-time total and the residue
 count equals the archive count.
+
+Maintenance 2026-12-23 (the master plan's Step 2
+directory cure, executed with the accounting cure
+above): this branch's docs home stood at 272 direct
+files and no subdirectories, thirteen times the
+standing cap of 20. The home is grouped in this act:
+the six living records (this register, the divergence
+register, the two archives, the verdict index, the
+plans index) stand at docs root, and the 266 dated
+documents stand in per-class subdirectories, no
+directory carrying more than 20 direct files:
+verdicts (passes in two ranges, candidate gradings in
+four families, critic forms, round verdicts, rebase
+and home-defect verdicts), plans, designs, audits,
+research, sources, spatial, governance, reload-drive,
+the rounds in per-round homes, and the themes in two
+ranges. Every document keeps its name and its one
+copy; only its directory changes. Pointers moved in
+the same movement: the path references inside this
+branch's files (59), the home pointer stubs (251
+references in 121 files at webapp-loop root, 8 more in
+the four stubs standing outside it), and the
+POINTER_SET paths in tools/drive_sync.py (67 of its
+73 entries; the six living records' paths are
+unchanged at root). Verification after the move:
+every POINTER_SET path exists on this branch (73 of
+73), every pointer stub names this branch and its
+document's new path (73 of 73, the local leg of the
+sync's verify_pointers), and no directory exceeds the
+cap. Three names stand excepted from the in-branch
+reference rewrite, on the record: docs/REPO-LAYOUT.md,
+whose references in these files name the main tree's
+governing document (which stands at that path on
+main; this branch's copy moves to docs/governance/
+unrewritten, no pointer naming it as this branch's
+copy standing anywhere), and docs/MAKING-PLAN.md and
+docs/CORRECTION-PLAN.md, whose plain references name
+the making-plan and correction-plan branches' copies
+expressly; those branches' copies do not move, and
+this branch's copies stand at docs/plans/. The Drive
+Corpus pointer documents carry the pre-move path text
+until the next drive_sync run, which stands at the
+master plan's named refresh stages (Step 11), not in
+this act; the sync's verify leg reads the residue
+then.

@@ -117,7 +117,7 @@ standing until a promoted checkpoint-017 carries it.
    resolveHostedConfig, the same read in the same
    form. The tree's own adapter boundary document
    states the rule the read breaks
-   (docs/ADAPTER-BOUNDARY.md line 5: no runtime
+   (docs/governance/ADAPTER-BOUNDARY.md line 5: no runtime
    sniffing, never via window.location checks), as
    at r3, r5, and r6. The r8 closure does not claim
    the row at all: its register answers its r7-audit
@@ -585,7 +585,7 @@ remains the line's tip, standing on origin main at
   motor-t manifest's source_archive and convention
   legs, the EAF manifest's digest fields and
   convention); src/adapters/hosted-web/config.ts at
-  lines 14 to 17 and docs/ADAPTER-BOUNDARY.md at
+  lines 14 to 17 and docs/governance/ADAPTER-BOUNDARY.md at
   line 5; the SpatialModelsPanel.tsx line 285;
   UnifiedApp.tsx's location.search reads;
   MediaMappingsTab.tsx at lines 125, 154 to 155, 189

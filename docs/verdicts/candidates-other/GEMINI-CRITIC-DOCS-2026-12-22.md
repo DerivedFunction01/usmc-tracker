@@ -220,4 +220,4 @@ on any document in this set.
   made, on any document in this set.
 
 Repo: branch gap-register-2026-12-20,
-docs/GEMINI-CRITIC-DOCS-2026-12-22.md.
+docs/verdicts/candidates-other/GEMINI-CRITIC-DOCS-2026-12-22.md.

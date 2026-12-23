@@ -103,7 +103,7 @@ standing until a promoted checkpoint-017 carries it.
    hardcoded motor_t spelling (the making plan's R6
    instance, as at r1 and r3). The tree's own adapter
    boundary document states the rule the read breaks
-   (docs/ADAPTER-BOUNDARY.md line 5: no runtime
+   (docs/governance/ADAPTER-BOUNDARY.md line 5: no runtime
    sniffing, never via window.location checks).
    Gemini's devil's-advocate audit of this candidate
    concurs on its own record: its P2-1 names the same
@@ -464,7 +464,7 @@ origin main at 6b67812.
   motor-t manifest's source_archive and convention
   legs, the EAF manifest's digest and convention);
   src/adapters/hosted-web/config.ts at line 14 and
-  docs/ADAPTER-BOUNDARY.md at line 5;
+  docs/governance/ADAPTER-BOUNDARY.md at line 5;
   AuditPacketView.tsx at lines 20, 56, and 90;
   SpatialModelsPanel.tsx at line 286;
   MediaMappingsTab.tsx at line 189;

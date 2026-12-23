@@ -121,7 +121,7 @@
 
 8. **The docs the repo carries do not yet include the
    rules' home or the suite's index.** The tree carries
-   `docs/ADAPTER-BOUNDARY.md` and `docs/REPO-LAYOUT.md`. It
+   `docs/governance/ADAPTER-BOUNDARY.md` and `docs/REPO-LAYOUT.md`. It
    carries no agnosticism rules document, no scanner
    registry, and no pack contract. The starter's form puts
    the registry in the checks documentation as a table (one

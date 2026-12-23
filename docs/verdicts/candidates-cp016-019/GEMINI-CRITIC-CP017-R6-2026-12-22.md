@@ -135,7 +135,7 @@ standing until a promoted checkpoint-017 carries it.
    window.location.search ?pack= read inside
    resolveHostedConfig, the same line, the same form.
    The tree's own adapter boundary document states
-   the rule the read breaks (docs/ADAPTER-BOUNDARY.md
+   the rule the read breaks (docs/governance/ADAPTER-BOUNDARY.md
    line 5: no runtime sniffing, never via
    window.location checks), as at r3 and r5. The
    closure's claim answers a second instance in the
@@ -478,7 +478,7 @@ tip, standing on origin main at 6b67812.
   motor-t manifest's source_archive and convention
   legs, the EAF manifest's digest fields and
   convention); src/adapters/hosted-web/config.ts at
-  line 14 and docs/ADAPTER-BOUNDARY.md at line 5;
+  line 14 and docs/governance/ADAPTER-BOUNDARY.md at line 5;
   the SpatialModelsPanel.tsx urlPack read's absence
   and its line 285; UnifiedApp.tsx's location.search
   reads; AuditPacketView.tsx's formatter and storage

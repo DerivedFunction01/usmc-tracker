@@ -271,4 +271,4 @@ closes on candidate evidence.
 - No row closes on candidate evidence.
 
 Repo: branch gap-register-2026-12-20,
-docs/GEMINI-CRITIC-OH01-R2-2026-12-22.md.
+docs/verdicts/candidates-oh01/GEMINI-CRITIC-OH01-R2-2026-12-22.md.

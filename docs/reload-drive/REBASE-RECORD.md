@@ -4710,7 +4710,7 @@ Checkpoint-029's served face stands VERIFIED from
 the deployment leg on this evidence.
 
 Records push, pass 20 act (2026-12-23): this act's
-verdict (docs/GEMINI-CRITIC-20-2026-12-23.md), the
+verdict (docs/verdicts/passes-15-28/GEMINI-CRITIC-20-2026-12-23.md), the
 maintained divergence and gap registers, the verdict
 and plans indexes, and this record stand on branch
 gap-register-2026-12-20 at
@@ -4783,7 +4783,7 @@ Checkpoint-030's served face stands VERIFIED from
 the deployment leg on this evidence.
 
 Records-push tip, pass 21 act (2026-12-23): the
-pass 21 verdict (docs/GEMINI-CRITIC-21-2026-12-23.md),
+pass 21 verdict (docs/verdicts/passes-15-28/GEMINI-CRITIC-21-2026-12-23.md),
 the maintained divergence and gap registers, the
 verdict and plans indexes, and this rebase record
 stand committed on branch gap-register-2026-12-20
@@ -4857,7 +4857,7 @@ Checkpoint-031's served face stands VERIFIED from
 the deployment leg on this evidence.
 
 Records push, pass 22 act (2026-12-23): this act's
-verdict (docs/GEMINI-CRITIC-22-2026-12-23.md), the
+verdict (docs/verdicts/passes-15-28/GEMINI-CRITIC-22-2026-12-23.md), the
 maintained divergence and gap registers and their
 archives, the verdict and plans indexes, and this
 record stand on branch gap-register-2026-12-20 at
@@ -4931,7 +4931,7 @@ the deployment leg on this evidence, and it is the
 run's final deployed state.
 
 Records-push tip, pass 23 act (2026-12-23): the
-pass 23 verdict (docs/GEMINI-CRITIC-23-2026-12-23.md),
+pass 23 verdict (docs/verdicts/passes-15-28/GEMINI-CRITIC-23-2026-12-23.md),
 the maintained divergence and gap registers and
 their archives, the verdict and plans indexes, and
 this rebase record stand committed on branch
@@ -5001,7 +5001,7 @@ the deployment leg on this evidence, and it is the
 run's final deployed state.
 
 Records-push tip, pass 24 act (2026-12-23): the
-pass 24 verdict (docs/GEMINI-CRITIC-24-2026-12-23.md),
+pass 24 verdict (docs/verdicts/passes-15-28/GEMINI-CRITIC-24-2026-12-23.md),
 the maintained divergence and gap registers and
 their archives, the verdict and plans indexes, and
 this rebase record stand committed on branch
@@ -5070,7 +5070,7 @@ the deployment leg on this evidence, and it is the
 run's final deployed state.
 
 Records-push tip, pass 25 act (2026-12-23): the
-pass 25 verdict (docs/GEMINI-CRITIC-25-2026-12-23.md),
+pass 25 verdict (docs/verdicts/passes-15-28/GEMINI-CRITIC-25-2026-12-23.md),
 the maintained divergence and gap registers and
 their archives, the verdict and plans indexes, and
 this rebase record stand committed on branch
@@ -5146,7 +5146,7 @@ the deployment leg on this evidence, and it is the
 run's final deployed state.
 
 Records-push tip, pass 26 act (2026-12-23): the
-pass 26 verdict (docs/GEMINI-CRITIC-26-2026-12-23.md),
+pass 26 verdict (docs/verdicts/passes-15-28/GEMINI-CRITIC-26-2026-12-23.md),
 the maintained divergence and gap registers and
 their archives, the verdict and plans indexes, and
 this rebase record stand committed on branch

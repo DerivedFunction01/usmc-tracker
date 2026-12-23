@@ -261,4 +261,4 @@ candidate folder, not here.
   Drive CLI downloads), the leg named in finding 6.
 
 Repo: branch gap-register-2026-12-20,
-docs/GEMINI-CRITIC-14-2026-12-22.md.
+docs/verdicts/passes-01-14/GEMINI-CRITIC-14-2026-12-22.md.
