@@ -1,4 +1,4 @@
-# Hard Invariants (`checkpoint-003`, G-C4 v2.6.0)
+# Hard Invariants (`checkpoint-037`, G-C4 v3.28.0-cp037-rc1)
 
 Every pull request, patch, or checkpoint must satisfy all invariants below without exception.
 
@@ -30,5 +30,5 @@ Every pull request, patch, or checkpoint must satisfy all invariants below witho
 
 ## 4. Layering Boundary (G1 Zero-SQL)
 
-- `src/views/**` and `src/themes/**` MUST NOT import `src/core/store`, `db`, `instance`, `queries`, `sessions`, `packio`, `workstate`, `assets`, `hash`, or `routing` directly.
-- All view/theme data and mutations flow strictly through `src/core/ports/` (enforced by `eslint.config.mjs`).
+- `src/views/**`, `src/shell/**`, and `src/ui/**` MUST NOT import `src/core/store`, `db`, `instance`, `queries`, `sessions`, `packio`, `workstate`, `assets`, `hash`, or `routing` directly.
+- All view/shell data and mutations flow strictly through `src/core/ports/` (enforced by `eslint.config.mjs` and the boundary gate, `tools/gate/scanners/oh01-import-boundary-gate.mjs`).

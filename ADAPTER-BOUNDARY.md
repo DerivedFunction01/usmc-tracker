@@ -1,6 +1,6 @@
-# EAF / M31 Ports & Adapters Build-Time Boundary (`checkpoint-007`, G-C4 v3.0.0)
+# EAF / M31 Ports & Adapters Build-Time Boundary (`checkpoint-037`, G-C4 v3.28.0-cp037-rc1)
 
-- **Status:** Locked contract for `checkpoint-007` (`EAF-RELEASE-20261220-R7-checkpoint-007`).
+- **Status:** Locked contract for `checkpoint-037` (`UNIFIED-KIT-CP037-RC1-2026-12-23`).
 - **Core Rule:** Gov-PC `file://` limitations live behind one compile-time adapter implementation (`offline-file`). Hosted/Vercel deployments swap in `hosted-web` at build time without changing domain logic, UI themes, or MOS asset packs.
 - **No Runtime Sniffing:** Select adapters exclusively via compile-time constant `__BUILD_TARGET__` (`'offline-file' | 'hosted-web'`), never via `window.location` checks, enabling true esbuild dead-code elimination (tree-shaking).
 
@@ -19,13 +19,12 @@
 | --- | --- | --- |
 | `src/core/` | Domain logic (`src/core/domain/`), shared utils (`src/core/utils/`), SQLite/workstate, Wave A store, data JSON | Pure TS + `sql.js`/`fflate` |
 | `src/core/ports/` | Headless React hooks (the sole UI data seam) | `src/core/**` |
-| `src/views/`, `src/themes/` | Zero-SQL UI views & G-C4 Unified shell | `src/core/ports/**`, `src/adapters/types` |
+| `src/views/`, `src/shell/`, `src/ui/` | Zero-SQL UI views, the Unified shell, and the kit | `src/core/ports/**`, `src/adapters/types` |
 | `src/adapters/offline-file/` | Gov-PC `file://` edge implementations | `src/adapters/types` |
 | `src/adapters/hosted-web/` | Hosted HTTP edge implementations | `src/adapters/types` |
-| `server/src/` | Node/TS HTTP API sharing `io/`, `mmp/`, `wp/` directly | Node stdlib + shared pure TS domain modules |
+| `server/src/` | Node/TS HTTP API sharing the `src/core/domain/` modules (mmp schema, work-package schema/rollup, xlsx writer) | Node stdlib + shared pure TS domain modules |
 | `api/index.ts`, `vercel.json` | Thin Vercel serverless wrapper & routing | `server/src/**` |
-| `packs/eaf/` | Finalized plain-text spatial pack (`62` `.obj`, `79` `.svg`, `manifest.json`) | Assets only |
-| `fixtures/synthetic/` | Isolated synthetic test fixtures | Test/fixture only |
+| `packs/eaf/` | Finalized plain-text spatial pack (counts stand in its `manifest.json`) | Assets only |
 
 ## Dead-Code Elimination (DCE) & Gate Rules
 
@@ -37,4 +36,4 @@
    - Zero external CDN URLs or font links.
    - Zero `navigator.serviceWorker` registrations.
    - Zero embedded API keys, tokens, or wildcard CORS headers.
-3. **Enforcement:** Run `npm run verify` (`scripts/verify-dual-target.mjs`) and, when available, `scan_eaf_constraints.py` (`0` errors).
+3. **Enforcement:** Run the canonical gate, `npm run verify` (`tools/gate/check.mjs`), to `0` errors.

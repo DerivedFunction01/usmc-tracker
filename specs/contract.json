@@ -1,9 +1,9 @@
 {
   "schema": "ops.spec-contract/v1",
-  "checkpoint": "checkpoint-003",
-  "release_id": "OPS-RELEASE-20261220-R3-checkpoint-003",
-  "package_version": "2.6.0",
-  "base_checkpoint": "checkpoint-002",
+  "checkpoint": "checkpoint-037",
+  "release_id": "UNIFIED-KIT-CP037-RC1-2026-12-23",
+  "package_version": "3.28.0-cp037-rc1",
+  "base_checkpoint": "checkpoint-036",
   "domain": {
     "mos_agnostic": true,
     "modules": [
@@ -96,8 +96,8 @@
     "zero_addresses_or_gps": true,
     "zero_par12_obj_files": true,
     "expected_primary_pack_assets": {
-      "obj_count": 62,
-      "svg_count": 79,
+      "obj_count": 71,
+      "svg_count": 89,
       "svg_strict_xml_valid": true
     }
   },

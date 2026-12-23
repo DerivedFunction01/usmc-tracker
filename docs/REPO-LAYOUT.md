@@ -1,21 +1,26 @@
-# EAF / M31 Clean Repository Layout (`checkpoint-023`, G-C4 v3.15.0)
+# EAF / M31 Repository Layout (`checkpoint-037`, G-C4 v3.28.0-cp037-rc1)
 
 ## Tracked in Git (IN)
-- `src/`: pure TypeScript/React/CSS/JSON core source + `src/adapters/` build-time edge stubs
-- `scripts/`: standalone `.py` automation, constraint scanner (`scan_eaf_constraints.py`), loop scheduler (`eaf_loop_schedule.py`)
-- `packs/eaf/`: finalized plain-text spatial assets (`.obj`, `.svg`, `.json`) + `manifest.json` (`mos_id: "EAF-7011"`)
-- `packs/motor-t/`: isolated Motor T MOS-agnostic proof pack + `manifest.json` (`mos_id: "MOTOR-T"`)
-- `docs/`: `ADAPTER-BOUNDARY.md`, `REPO-LAYOUT.md`
-- `register.lock.json`: pinned pointer to compressed register snapshot on replaceable single-commit orphan branch
-- `RELEASE-MANIFEST.json`: immutable checkpoint manifest & SHA-256 index
+
+- `SPEC.md`, `specs/` (`contract.json`, `invariants.md`, `acceptance-gates.md`): the spec contract surface; `AGENTS.md`, `README.md`, `ADAPTER-BOUNDARY.md` at the root.
+- `src/`: TypeScript/React source. `src/core/` domain logic and engines, with `src/core/domain/` the single model home and `src/core/ports/` the port hooks and facades; `src/adapters/` compile-time edge adapters (`offline-file/`, `hosted-web/`); `src/shell/` the unified workspace shell; `src/ui/` the component kit; `src/views/` the application views.
+- `server/`: Node/TypeScript API server (`build:server` -> `server/dist/`); `api/index.ts` + `vercel.json`: the Vercel serverless wrapper; `db/migrations/`: database migrations.
+- `tools/gate/`: the canonical gate (`check.mjs`) and its `.mjs` scanners under `tools/gate/scanners/`; `scripts/`: the static Python gate legs and scanners (`scripts/gates/`, including the vendored `sds_bundle/` and the `scanner/` sub-home), `scripts/scanner/`, and standalone automation (`.py`, `.mjs`).
+- `packs/eaf/` (`mos_id: "EAF-7011"`), `packs/generic-structures/` (`mos_id: "SHARED-STRUCTURES"`), `packs/motor-t/` (`mos_id: "MOTOR-T"`): isolated data packs, each with its `manifest.json`; pack-internal asset archives are tracked pack content.
+- `docs/`: `AGNOSTICISM.md`, `BOUNDED-DISCOVERY-PERSONAS.md`, `LAYOUT-PROPOSAL.md`, `MAKING-PLAN.md`, `MAKING-PLAN-PART2.md`, `OH-01-LAYER-BOUNDARIES.md`, `RELEASE-PROMOTION.md`, `REPO-LAYOUT.md`, `SCANNERS.md`, `SE-CHECKLIST-INTEGRATION.md`.
+- `skills/`: the synced spec-driven-starter skills (17 standing; the repo is a registered sync carrier).
+- `evidence/`: rendered-gate evidence JSON (the version-parity scanner reads `evidence/ax_skeleton.json`).
+- `dist/tracker-app.html` and `dist-hosted/`: the tracked build outputs of the two targets.
+- `RELEASE-MANIFEST.json`: the release manifest and SHA-256 index, regenerated from live builds at each landing.
+- `register.lock.json`: the register-lock schema and discovery rule; the `eaf` and `motor-t` packs carry their own `register.lock.json`, and the registers themselves stand on the records branch (`gap-register-2026-12-20`) under `docs/`.
 
 ## Excluded from Git (OUT)
-- Compiled HTML (`dist/`, `*.html`, `*.raw.html`)
-- Release `.zip` archives (`*.zip`) and tarballs (`*.tar.gz`)
-- QA screenshots (`evidence/`, `*.png`) and raw field photos (`*.jpg`, `*.jpeg`)
-- Binary workbooks/databases (`*.xlsx`, `*.xls`, `*.db`, `*.sqlite`)
-- Build/runtime caches (`node_modules/`, `__pycache__/`, `.eslintcache`)
-- Forbidden assets: `PAR-12` `.obj` files (`0` allowed) and excluded photos `#18`, `#33`, `#36`
+
+- Build/runtime caches (`node_modules/`, `__pycache__/`, `.eslintcache`) and the locally provisioned portability denylist (`.local/`, untracked by design).
+- Standalone release archives (`*.zip`, `*.tar.gz`) outside `packs/`; pack-internal archives are pack content (above).
+- Local working state: `.plans/` plan bundles and the workbench harness state (`workbench.yaml`, `workbench/` registry data) in the seat checkout.
+- Forbidden assets: `PAR-12` `.obj` files (`0` allowed) and the contract's excluded photos `#18`, `#33`, `#36`, with zero addresses/GPS anywhere (see `specs/contract.json`).
 
 ## Plan Status Reconciliation (Plans Index)
-- **`IP-8` status:** **Superseded** by `OVERHAUL-PLAN-2026-12-22.md` (not an active standalone plan). Directory layout references in this file remain descriptive for `checkpoint-023` (`G-C4 v3.15.0`).
+
+- **`IP-8` status:** **Superseded** by `OVERHAUL-PLAN-2026-12-22.md` (not an active standalone plan). Plan states stand in the plans index on the records branch; this file states the tree layout only.

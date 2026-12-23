@@ -11,10 +11,11 @@ Unified, pack-agnostic operations tracker with dual-target builds (`offline-file
 
 ## Layout
 
-- `src/shell/`: single shell home (`src/themes/` retired).
-- `src/models/`: canonical versionless model types.
+- `src/core/`: domain logic and engines; `src/core/domain/` is the single model home (DV-038), `src/core/ports/` the port hooks and facades (the sole UI data seam).
+- `src/shell/`: single shell home (`src/themes/` retired), including `wp/`, `mmp/`, `io/`, `waveA/`, `ops/`.
+- `src/ui/`: the component kit (`primitives/`, `layout/`, `media/`, `overlays/`).
 - `src/views/`: top-level application views (including `PacksPanel.tsx`).
-- `packs/<pack_id>/`: isolated starter data packs (zero pack names outside `packs/<pack_id>/`).
+- `packs/<pack_id>/`: isolated data packs (zero pack names outside `packs/<pack_id>/`); standing packs: `eaf`, `generic-structures`, `motor-t`.
 - `server/`: backend API server (`build:server` -> `server/dist/`).
 - `tools/gate/`: recursive `.mjs` scanners + unified fail-closed `check.mjs`.
 - `scripts/gates/`: static Python scanners + `check.py` delegator + Playwright E2E harness.
@@ -23,9 +24,11 @@ Unified, pack-agnostic operations tracker with dual-target builds (`offline-file
 
 ## Synced Skills (`skills/`)
 
-- Build & review: `coding_plan`, `coding_implementation`, `code_quality_review`, `coding_compaction`.
-- Critic & UX: `harsh_ui_critic` (with 6 census modules), `persona_discovery`, `bounded_discovery`.
-- Verification & governance: `source_verification`, `research_basis_before_landing`, `meta_analysis`, `retrospective_analysis`, `skill_authoring`.
+- Build & review: `coding_plan`, `coding_implementation`, `code_quality_review`, `coding_compaction`, `skill_authoring`.
+- Critic & UX: `harsh_ui_critic` (with its census modules), `persona_discovery`, `bounded_discovery`.
+- Research: `deep_research`, `scoped_open_research`, `source_verification`, `research_basis_before_landing`.
+- Governance & analysis: `correction_loop`, `meta_analysis`, `retrospective_analysis`.
+- Design & media: `ppt_design`, `svg_graphics`.
 
 ## Hard Rules
 

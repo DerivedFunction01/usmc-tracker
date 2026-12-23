@@ -36,7 +36,7 @@ Pass criterion: **`0` errors**.
 Every change - whether made by a human or a cold autonomous agent with zero prior context - follows this 5-step loop:
 
 1. **Spec Update**: Update `SPEC.md`, `specs/contract.json`, `specs/invariants.md`, or `ADAPTER-BOUNDARY.md` if any contract, target, port, or invariant changes.
-2. **Implement**: Make minimal, modular changes inside the proper boundary (`src/core/` for domain logic, `src/core/ports/` for hooks, `src/views/` or `src/themes/` for zero-SQL UI, `src/adapters/` for edge I/O, `server/` or `api/` for hosted API, `packs/` for assets).
+2. **Implement**: Make minimal, modular changes inside the proper boundary (`src/core/` for domain logic, `src/core/ports/` for hooks, `src/views/`, `src/shell/`, or `src/ui/` for zero-SQL UI, `src/adapters/` for edge I/O, `server/` or `api/` for hosted API, `packs/` for assets).
 3. **Verify**: Run `npm run verify` (and `scan_eaf_constraints.py` if available). Fix every failure before proceeding.
 4. **Blind Critic**: Perform an independent read-only review checking spec compliance, offline isolation, accessibility/polarity, security, and visual hygiene. Fix all `P0` / `P1` issues.
 5. **Checkpoint**: Cut an immutable `checkpoint-NNN` release only on qualifying major changes (schema/API/adapter contract changes, major feature modules, finalized asset milestones, or P0/P1 fixes) with SHA-256 manifest, reproducible tarball, and cold-start verification. Never overwrite prior checkpoints or frozen baselines.

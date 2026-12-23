@@ -1,4 +1,4 @@
-# EAF / M31 Inventory Tracker (`checkpoint-003`, G-C4 v2.6.0)
+# EAF / M31 Inventory Tracker (`checkpoint-037`, G-C4 v3.28.0-cp037-rc1)
 
 Self-contained dual-target inventory, readiness, Work Packages DAG, MMP Kanban/Calendar, spatial 3D/2D viewer, and zero-VBA `.xlsx` round-trip application built on a compile-time **Ports & Adapters** boundary.
 
@@ -60,19 +60,18 @@ npm run start:server
 
 ## Full Verification Suite
 
-Run all checks (typecheck, lint, offline build + tree-shake scan, hosted build, server build, Node API smoke `12/12`, workstate tests, and `79/79` SVG strict-XML validation) with one command:
+Run the canonical gate (every scanner under `tools/gate/scanners/` plus the static Python legs under `scripts/gates/`, fail-closed) with one command. Typecheck, the three builds, and the test runners (`test:workstate`, `test:db`, `test:roundtrip`) are separate standard scripts, named in `AGENTS.md`:
 
 ```bash
 npm run verify
 ```
 
-> **Note for Node 18:** ESLint 10's default `stylish` formatter calls `util.styleText` (Node 20+). `npm run verify` automatically switches to `-f json` on Node `< 20` so lint runs cleanly on Node 18+.
+> **Note for Node 18:** ESLint 10's default `stylish` formatter calls `util.styleText` (Node 20+); run `npm run lint` with `-f json` on Node `< 20` so lint runs cleanly on Node 18+.
 
 ## Layout Overview
 
 - `src/adapters/` - 4 compile-time edge adapters (`Storage`, `Assets`, `SyncAuth`, `AiAssist`)
 - `src/core/` & `src/core/ports/` - Domain logic, SQLite/workstate engine, Wave A store, and headless React ports
-- `src/views/` & `src/themes/g-c4-unified/` - Strictly zero-SQL UI views, unified workspace shell, Work Packages DAG, MMP Kanban/Calendar, `.xlsx` I/O, spatial 3D/2D viewer
+- `src/views/` - Strictly zero-SQL UI views; `src/shell/` - the unified workspace shell, Work Packages DAG, MMP Kanban/Calendar, `.xlsx` I/O, spatial 3D/2D viewer; `src/ui/` - the component kit
 - `server/` & `api/index.ts` - Shared-core Node/TypeScript API backend & Vercel entry
-- `packs/eaf/` - `62` `.obj` 3D meshes + `79` XML-valid `.svg` 2D diagrams + `manifest.json`
-- `fixtures/synthetic/` - Isolated synthetic test fixtures
+- `packs/eaf/` - 3D meshes + XML-valid 2D diagrams + `manifest.json` (the manifest owns the standing counts)
