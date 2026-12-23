@@ -3235,6 +3235,8 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): partially cured —
 
 Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): partially cured on this tree — server/src/router.ts stands at 22,761 bytes and the blocking scanner stands in tree at scripts/gates/scanner/; the battery leg stands (no gate report in the candidate's evidence/ carries a server-compile or zero-byte leg). The row stands.
 
+- Candidate note (gemini-critic-oh01-w2-remediation.md and the five successor passes of 2026-12-22): the blocking scanner stands in every tree on the chain (REMEDIATION, WRAPUP, UNIFIED-KIT waves 1, 2, 2-remediated, 3) and this side's unified battery re-runs over each: 1 of 5 static gates on five trees, 0 of 5 on wave 3; the battery leg stands uncured in the same form, the scanner itself over the line cap (RP-239). The row stands open.
+
 ## DV-042. The API wrapper's version comment stands two releases back
 
 - Subject: the checkpoint-019 r2 candidate tree's
@@ -3485,6 +3487,8 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): the WRAPUP candidat
 
 Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): cured at candidate grade — the in-tree RELEASE-MANIFEST.json is the candidate's own (release_id oh01-w2-wrapup-candidate, version 3.17.0-oh01-w2 matching package.json), not a base checkpoint's finalized manifest, and its artifacts table matches the tree (both artifact hashes verified byte-for-byte). Closure awaits promoted evidence.
 
+- Candidate note (gemini-critic-unified-kit-wave1.md, wave2, wave2-remediated, and wave3 passes, 2026-12-22): the successor form. Every UNIFIED-KIT wave's in-tree RELEASE-MANIFEST.json is the OH-01-W2-WRAPUP candidate's manifest verbatim (release_id oh01-w2-wrapup-candidate, created 2026-12-22T23:17:24Z), its artifact digests the WRAPUP candidate's, failing against each wave's own tree on this side's byte comparison; each wave's own identity stands only in its folder READY_FOR_AUDIT.json, whose digests verify. The cp016 manifest-version leg PASSes on each because version and package agree (3.17.0-oh01-w2, the chain base's version): the leg does not read release_id against the candidate. The WRAPUP candidate's own in-tree manifest is its own and verifies, and the REMEDIATION candidate's likewise: the form is specific to the UNIFIED-KIT line. The row stands open.
+
 ## DV-046. Gemini's documents declare a Gemini-side canonical register and contract precedence over the shared record
 
 - Subject: the claim, standing in
@@ -3585,6 +3589,8 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): cured at candidate 
   own tree, its named base, and the canonical
   register. Price: 0.25 (the manifest stamp act).
 
+- Candidate note (gemini-critic-oh01-w2-remediation.md, finding 2): the identity legs stand cured at candidate grade on the REMEDIATION candidate and stand cured on its WRAPUP successor (badge v3.17.0 (oh01-w2) verified in both bundles by the S3 panel, base_candidate naming the R6 candidate). The counts leg stands: both manifests carry the Gemini-side register copy's figures (483 rows, 451 open) against the canonical register's 484 all-time and 450 open at this act, the DV-046 ground. The row stands open on its counts leg and its promoted closing evidence.
+
 Maintenance 2026-12-22 (the OH-01 W2-merge candidate
 pass, gemini-critic-oh01-w2-merge.md): DV-047 filed
 open (the W2-merge manifest's stale identity fields
@@ -3646,4 +3652,77 @@ register stands at 47 rows all-time: 36 standing
 whole (26 open, 10 closed), 11 closed residues, 12
 archived (the twelfth being DV-026's
 pre-reopening row).
+
+## DV-048. The W2-remediation candidate's loaded state fails this side's drive while its readiness record claims loaded evidence
+
+- Subject: the OH-01-W2-REMEDIATION candidate's
+  dist/tracker-app.html against its READY_FOR_AUDIT.json's
+  loaded-screenshots claim (14 loaded screenshots, 0
+  duplicate groups).
+- This side's position: this side's standing Playwright
+  loaded gate, driven over the candidate's extracted
+  artifact with the standing EAF and motor-t fixture
+  packs, reads 29 of 31 legs: the pack-load leg FAILs
+  (the face standing at "Embedded assets active. No
+  inventory pack." after import) and the rapid-route
+  leg times out behind it; a second run crashes on the
+  reload leg against the closed page. The loaded state
+  was never reached, so the data-representation family
+  records UNEXERCISED on this candidate. The W2-merge
+  base loaded 31 of 31 on the same drive and harness,
+  and the WRAPUP successor loads 31 of 31: the failure
+  is this candidate's. Evidence:
+  gemini-critic-oh01-w2-remediation.md, finding 6;
+  the drive reports in oh01-w2-rem-watch/thisside-loaded/.
+- Gemini's position: the candidate's READY record and
+  its bundled screenshots stand as published in the
+  candidate folder; its DA panel's verdict over the
+  candidate is FAIL / HOLD on other grounds.
+- State: open (filed at candidate grade by the
+  OH-01 W2-remediation candidate pass,
+  gemini-critic-oh01-w2-remediation.md).
+- Closing evidence: a promoted checkpoint on this
+  chain whose tree loads a pack under this side's
+  standing loaded drive, 31 of 31, with the loaded
+  captures in its evidence set its own. Price: 0.5.
+- Successor note (gemini-critic-oh01-w2-wrapup.md,
+  finding 5): the failure does not reproduce on the
+  WRAPUP candidate (31 of 31 on this side's drive);
+  the row stands open on its promoted closing
+  evidence, and as the record that the remediation
+  candidate's loaded claims did not stand against
+  this side's drive.
+
+Maintenance 2026-12-22 (the six-candidate grading
+act: gemini-critic-oh01-w2-remediation.md,
+gemini-critic-oh01-w2-wrapup.md,
+gemini-critic-unified-kit-wave1.md,
+gemini-critic-unified-kit-wave2.md,
+gemini-critic-unified-kit-wave2-remediated.md,
+gemini-critic-unified-kit-wave3.md): DV-048 filed
+open; candidate notes filed on DV-041, DV-045, and
+DV-047 as recorded on their rows. The act first
+settled the provenance of the run's changed Drive
+copies of this register: both standing Drive copies
+(Docs & Specs 18c0nDSWLutQ6Sku29YQlPCvV8aHetL5U,
+Reports & Audits 1z7CLpDExK9NZcxCTOBeb_x0kOXmd6uqZ)
+read MD5 643c2e1a5b8f1f3668c6f4b95c80c553, byte-identical
+to the home copy at the act's start, so the
+23:47Z modifications are this side's own standing
+sync, not Gemini edits, and nothing was adopted from
+them. No row closes on candidate evidence. Settled
+face: standing whole 37 (27 open, 10 closed), closed
+residue lines 11, archive rows 12, all-time total 48;
+standing whole plus residues equals the all-time
+total, with the DV-026 exception standing as named
+on the face above (its pre-reopening row in the
+archive, its reopened row whole). Pruning (the V3
+form): the eligibility test ran over the standing
+closed set; every closed row is cited by an open or
+implemented-unverified row, or stands unconsumed by a
+later standing record over its ground, so no row is
+eligible and no row moves to the archive; the
+holding limb for each held row is the citation limb
+unless the row's own note names the consumption
+limb.
 

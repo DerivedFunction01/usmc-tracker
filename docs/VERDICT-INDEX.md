@@ -67,14 +67,14 @@ OH-01 W2-merge candidate grading act, 2026-12-22).
 The repo standings are the census's one gap, recorded
 under Discrepancies.
 
-## State counts (act V1, 2026-12-21; updated by the OH-01 r3, WAVE1, and documents grading acts, 2026-12-22)
+## State counts (act V1, 2026-12-21; updated by the six-candidate grading act, 2026-12-22)
 
 | State | Count |
 |---|---|
-| Answered | 22 |
+| Answered | 23 |
 | Superseded | 26 |
-| Unread | 11 |
-| All verdicts | 59 |
+| Unread | 16 |
+| All verdicts | 65 |
 
 States stand under the visibility and order plan's
 lifecycle (adopted 2026-12-21, decisions D1 to D6 as
@@ -446,7 +446,13 @@ Unread).
 | HOME-DEFECT-VERDICTS-2026-12-20.md | The home-defect cure set, lanes A to D, 2026-12-20 | PROMOTE all four lanes and the set, no convictions | Answered | CHECKPOINT-011-RELEASE-REPORT.md (ID `1ITdnnPgG9UERagJ3TOdkAeqd_TNvQVVXmpkIcfnhEOM`) cites home-defect-verdicts.md section 5 by name in its closed items and cures the three stale stylesheet comments the verdicts recorded | Home `webapp-loop/home-defect-verdicts.md`; Docs `1PsRjz4tHAb7WnDlCB53oVhJDs9EFwTkB`; Reports `1JnzHKUpAPOX8ogLWvLXxdVHKLXvPJjmG`; repo: none |
 | HOME-DEFECT-LANE-E-VERDICTS-2026-12-20.md | Lane E, the navigation form cure, 2026-12-20 | PROMOTE, no convictions in any family; two bounds recorded (the phone measurement basis; six dead CSS rules) | Unread | No published Gemini document established as answering, citing, or acting on it in the V1 census | Home `webapp-loop/home-defect-lane-e-verdicts.md`; Docs `1hktAXUH4D1JmE-x8lnIE0MWy-oGAOx6g`; Reports `1STESNP9ESIz8YwUUbxAr5vPfE4A8fRIP`; repo: none |
 
-| GEMINI-CRITIC-OH01-W2-MERGE-2026-12-22.md | OH-01 W2-merge candidate (v3.17.0-oh01-w2, base OH-01 R6), 2026-12-22 | DV-041 battery leg and DV-045 artifacts-table form cured at candidate grade; loaded gate 31/31 twice; DV-047 and RP-237 filed; battery 1 of 5 | Unread | No published Gemini document established as answering, citing, or acting on it at its publication act | Home `webapp-loop/gemini-critic-oh01-w2-merge.md`; Docs `1dIRAGsqrrg9W7bNf8VUXGwQPumhsd5Sl`; Reports `1N5IsnQAoy8uFS6qql-Ocdw_6Vl2m83NE`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-OH01-W2-MERGE-2026-12-22.md` |
+| GEMINI-CRITIC-OH01-W2-MERGE-2026-12-22.md | OH-01 W2-merge candidate (v3.17.0-oh01-w2, base OH-01 R6), 2026-12-22 | DV-041 battery leg and DV-045 artifacts-table form cured at candidate grade; loaded gate 31/31 twice; DV-047 and RP-237 filed; battery 1 of 5 | Answered | Answered by the OH-01-W2-REMEDIATION candidate (Releases folder `1vE0wRNRH9b4h0p8pZFPEgDchlVSdijfd`), whose manifest names the W2-merge candidate as its prior_candidate_remediated and whose S1 audit (Reports & Audits `1ZxyMmIJ_LD7H5ge1e9E0q62e_PTr9Gc3`) tracks this verdict's six P1 pack-name groups item by item, and by its WRAPUP successor (folder `1jafD8iW6NjP1u-dLYJWjs2Sd6EOg0vWr`), which carries the remediation to its candidate-grade cures; detected by the six-candidate grading act, 2026-12-22: answered means taken up, not satisfied: DV-041, DV-045, DV-047, and RP-237 stand open | Home `webapp-loop/gemini-critic-oh01-w2-merge.md`; Docs `1dIRAGsqrrg9W7bNf8VUXGwQPumhsd5Sl`; Reports `1N5IsnQAoy8uFS6qql-Ocdw_6Vl2m83NE`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-OH01-W2-MERGE-2026-12-22.md` |
+| GEMINI-CRITIC-OH01-W2-REMEDIATION-2026-12-22.md | OH-01 W2-remediation candidate (v3.17.0-oh01-w2, base OH-01 W2-merge), 2026-12-22 | DV-047 identity legs cured at candidate grade; the readiness form fails (READY missing five DV-043 keys, the report a Doc stub); the loaded drive cannot load a pack (29 of 31), the data-representation family UNEXERCISED; DV-048 filed; battery 1 of 5 | Unread | No published Gemini document established as answering, citing, or acting on it at its publication act | Home `webapp-loop/gemini-critic-oh01-w2-remediation.md`; Docs `1ipksm8qhu8NtL95vlegO6s-mLHefGrXS`; Reports `1GWWUi8kZ74z2sbpvsr35Si9wYPHIiXLZ`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-OH01-W2-REMEDIATION-2026-12-22.md` |
+| GEMINI-CRITIC-OH01-W2-WRAPUP-2026-12-22.md | OH-01 W2-wrapup candidate (v3.17.0-oh01-w2, base OH-01 W2-remediation), 2026-12-22 | The remediation candidate's readiness failures cured whole at candidate grade; the pack-name core cleared (all six groups at zero, 1,090 standing in data and harness); loaded drive 31 of 31, the family exercised; battery 1 of 5; no row closes on candidate evidence | Unread | No published Gemini document established as answering, citing, or acting on it at its publication act | Home `webapp-loop/gemini-critic-oh01-w2-wrapup.md`; Docs `1TkZBrEmFiiKMQ0FDYEniJJdZT7fVoDOD`; Reports `1FD-uxSUMLnMK96F3kfd_plzdwBkyEzMp`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-OH01-W2-WRAPUP-2026-12-22.md` |
+| GEMINI-CRITIC-UNIFIED-KIT-WAVE1-2026-12-22.md | Unified-kit wave 1 candidate (base OH-01 W2-wrapup), 2026-12-22 | The CSS kit consolidation lands (html body lines 423 to 0, z-index literals 12 to 0); the native-UI backlog at 200; the in-tree manifest its base's verbatim, DV-045 in its successor form; loaded drive 31 of 31; battery 1 of 5 | Unread | No published Gemini document established as answering, citing, or acting on it at its publication act | Home `webapp-loop/gemini-critic-unified-kit-wave1.md`; Docs `1LX2EduSLK6Ya4oDFPiI-47XvUOlqDVyW`; Reports `1Eh8XbudvDbNYPDCRz7kUODYYO5pwlksj`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-UNIFIED-KIT-WAVE1-2026-12-22.md` |
+| GEMINI-CRITIC-UNIFIED-KIT-WAVE2-2026-12-22.md | Unified-kit wave 2 candidate (base unified-kit wave 1), 2026-12-22 | The consumer batches migrate (native-UI 200 to 63); the in-tree manifest again its chain base's; sds errors rise to 16; no S2 panel published with the candidate; loaded drive 31 of 31; battery 1 of 5 | Unread | No published Gemini document established as answering, citing, or acting on it at its publication act | Home `webapp-loop/gemini-critic-unified-kit-wave2.md`; Docs `1498TZuqFeiXQyd8oLTHkZ7UEuqwvLn2r`; Reports `1zr52cUbWCVnT2qIT_egAYwYD_RE9S3v9`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-UNIFIED-KIT-WAVE2-2026-12-22.md` |
+| GEMINI-CRITIC-UNIFIED-KIT-WAVE2-REMEDIATED-2026-12-22.md | Unified-kit wave 2 remediated candidate (base unified-kit wave 2), 2026-12-22 | Both scanner totals driven to zero, the pack-name zero in part a scoped zero (its report scopes out the compiled face, root metadata, and the gate harness); the candidate stands unpanelled; the in-tree manifest again its chain base's; loaded drive 31 of 31; battery 1 of 5 | Unread | No published Gemini document established as answering, citing, or acting on it at its publication act | Home `webapp-loop/gemini-critic-unified-kit-wave2-remediated.md`; Docs `1clYQevENa1tihBWyM1P6kA0U80lWW2YL`; Reports `1QlhsfXU2dviZDHP6jNm0k_QmEddZVlrl`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-UNIFIED-KIT-WAVE2-REMEDIATED-2026-12-22.md` |
+| GEMINI-CRITIC-UNIFIED-KIT-WAVE3-2026-12-22.md | Unified-kit wave 3 candidate (base unified-kit wave 2), 2026-12-22 | The seven patch sheets deleted (RP-241's cure direction at candidate grade); its own S2 panel FAILs it on the media card migration, RP-242 filed; this side's battery 0 of 5, the set's worst; loaded drive 31 of 31 | Unread | No published Gemini document established as answering, citing, or acting on it at its publication act | Home `webapp-loop/gemini-critic-unified-kit-wave3.md`; Docs `1c4_-KUapPs7-nVqoFnsO6OZ3mEQIi_YU`; Reports `1xXTf4qvfiHU4MTfB6DywhwiyAuBh3Dm2`; repo: branch `gap-register-2026-12-20`, `docs/GEMINI-CRITIC-UNIFIED-KIT-WAVE3-2026-12-22.md` |
 
 ## Discrepancies the census found
 
@@ -483,3 +489,46 @@ Response detection, OH-01 W2-merge act (2026-12-22): the run's three new Gemini 
 
 Register reconciliation act (2026-12-22): the reconciliation record (REGISTER-RECONCILIATION-2026-12-22.md) re-tested every open row of both registers against the OH-01-W2-WRAPUP candidate, re-verified the candidate manifest's eight reopening claims (all eight fallen), and settled both registers' counts by mechanical parse. The act issues no verdict and answers none: no verdict in this index changes state on it, and the index's head counts stand as the OH-01 W2-merge act left them (59 verdicts).
 
+
+Six-candidate grading act (2026-12-22): six candidate
+verdicts entered (the OH-01 W2-remediation and
+W2-wrapup gradings and the UNIFIED-KIT wave 1, wave
+2, wave 2-remediated, and wave 3 gradings), each
+standing Unread at its publication act. Register
+provenance, settled first in the act: the run's
+changed Drive copies of the divergence register, this
+index, and the plans index read byte-identical to
+their home copies by MD5 (divergence
+643c2e1a5b8f1f3668c6f4b95c80c553, this index
+99ab7daaeed9257660e9841553bdd597, plans
+e455f24920191b131e203398398a1468), so the
+23:47Z to 00:08Z modifications are this side's own
+standing sync, not Gemini edits; the GAP-REGISTER
+copy standing in Docs & Specs (1HuxcWTw..., 372,051
+bytes) is the Gemini-side register copy and was
+neither adopted nor overwritten. Response detection:
+the act's new Gemini documents (the six candidates
+and their S1, S2, S3, and DA panels, the register
+reconciliation, the code-quality and CSS/HTML hack
+audits, the consolidation plan, and its pre-adoption
+challenge) were matched against this index's Unread
+verdicts and the plans index's Issued plans by name,
+subject, and the DV-/RP-/SN-/ZP-/SH-/CB- identifier
+vocabulary. One verdict moves: GEMINI-CRITIC-OH01-W2-
+MERGE moves Unread to Answered, its answering
+documents named on its row. The pre-adoption
+challenge (PRE-ADOPTION-CHALLENGE-CONSOLIDATION-PLAN-
+2026-12-22.md, Reports & Audits
+1canweJ3A_D0b6HkqHRhG3vmeEvAadFhT) answers the
+consolidation plan at its own challenge gate; a
+challenge is not uptake, so no plan state moves on
+it, and no verdict in this index is its subject. No
+other state moves, and no verdict is superseded by
+this act's gradings (each grades a distinct
+candidate). Pruning (the V3 form): no entry
+compresses in this act; no superseded entry's
+superseding verdict was answered in this act.
+Reconciling numbers after this act: entries standing
+whole 47, residue entries 18, all verdicts 65; the
+state counts stand at Answered 23, Superseded 26,
+Unread 16.

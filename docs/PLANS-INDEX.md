@@ -95,3 +95,16 @@ Register reconciliation act (2026-12-22): the reconciliation record (REGISTER-RE
 
 Consolidation plan publication act (2026-12-22): the consolidation plan entered as Issued. No other plan's state moves: the overhaul plan stays Taken up, its OH-01 superseded in part only on this plan's adoption, which has not occurred. This index's counts stand at 17 plans (Issued 9, Taken up 7, Superseded 1).
 
+
+Response detection, six-candidate grading act
+(2026-12-22): the act's new Gemini documents were
+matched against this index's Issued plans by name,
+subject, and the shared identifier vocabulary. The
+pre-adoption challenge to the consolidation plan
+(PRE-ADOPTION-CHALLENGE-CONSOLIDATION-PLAN-2026-12-22.md,
+Reports & Audits 1canweJ3A_D0b6HkqHRhG3vmeEvAadFhT)
+arrives at the gate the plan's own text ends at; a
+challenge is not uptake, and no published Gemini
+document establishes any Issued plan as taken up. No
+plan state moves. This index's counts stand at 17
+plans (Issued 9, Taken up 7, Superseded 1).
