@@ -4940,3 +4940,67 @@ and 23 acts' records commit of this run,
 fast-forwarded over 92cc5ed, not overwritten);
 remote tip verified. This entry follows in the
 act's second records commit on the same branch.
+
+## Main advance, checkpoint fold-020, and deployment, checkpoint-033 (2026-12-23)
+
+Superseded main 0df8a7f (checkpoint-032, fold-019)
+preserved first as a full-refs bundle of origin
+(`rebase-archive/usmc-tracker-pre-main-advance-cp033-2026-12-23.bundle`,
+SHA-256 dc86e0f220756a60164b67c929f0950e0e12f340
+48046c31b8623b2f7756a86e, bundle-verified with
+clone-from-bundle proof taken before the push, the
+bundle's origin/main ref at 0df8a7f). Checkpoint-033
+(G-C4 v3.24.0-cp030-rc1, promoted from
+UNIFIED-KIT-CP030-SCANNER-ZERO-RC12-2026-12-23, base
+candidate RC11) landed whole on origin main at
+e4d47c348f4e0a2a9911c17df4cc2959314db71c over
+0df8a7f, tree ec51214e716f6ffbf6022fdca2b9378e9adbbee2,
+1859 tracked files under the tree's own .gitignore
+contract, write-tree comparison proof before the
+commit, fast-forward push, no force, fresh-clone
+verification of tip and tree after the push;
+register-snapshots branches untouched. Published as
+checkpoint fold-020 (EAF-RELEASE-20261223-1443-fold-020,
+Drive folder `1fO7VtZkUI5Pzbdgvz2kSZlT5_6r5w9RV`)
+with channel twin REBASE-e4d47c3 in the bundle
+channel (parts `16EylDRyQ27ZFRFFdIjwfpz7i7ORJsdNy`,
+`1pV0UqJ0ZjltybG0ETLXzuPpdjUgAXYFU`,
+`1VU-AvMOWzluzNTjj-q5nWwrgprSBrRcc`, bundle
+SHA-256 d0301b758eda9146ce7cddbdfc5c71ce4e6eae666
+881b71ebb4e1d75085bf88d, 17,076,657 bytes in three
+parts), the channel manifest and the series index
+updated in place, MD5-verified (index at 45
+entries). The fold line's delta accounting stands
+on DV-033's successor accounting in the divergence
+register in the same act (two re-land items named
+there: the DV-051 storage-line cure and the
+3.25.0-cp032-rc1 version advance).
+
+Deployment (the Vercel leg of the pass 24 act):
+checkpoint-033 deployed to Vercel production from
+the cp033-deploy staging workspace (the standing
+staging shim only in the workspace: the api wrapper
+imports the compiled server build under server/dist,
+and the build command runs build:server before
+build:hosted) with the cached Vercel CLI, as
+deployment dpl_7pteqVpV2cEDKGcqYD4ZvhKkP5FD, aliased
+to https://usmc-tracker.vercel.app. Verified from
+the deployed URL: HTTP 200, served bytes identical
+to the checkpoint's published hosted artifact
+(SHA-256 bfd658db2802f27005081f29bd122776a52d0a0b6c37bb50ece825e523a2f940);
+ /api/health answering version 3.24.0-cp030-rc1
+with the motor-t pack standing on the Postgres
+store; /api/packs answering the packs (eaf 11,
+motor-t and generic-structures standing);
+/api/inventory answering 612 rows. The face the
+deployment presents, as observed: title "Inventory
+Tracker"; the hosted face boots reading its own
+API with the motor-t pack standing.
+Checkpoint-033's served face stands VERIFIED from
+the deployment leg on this evidence, and it is the
+run's final deployed state.
+
+Records-push tip, pass 24 act (2026-12-23): recorded
+in the act's records commit on branch
+gap-register-2026-12-20 following this entry (the
+tip stands in the run's seen-state note).
