@@ -1,0 +1,18 @@
+{
+ "schema": "mos-pack-manifest-v1",
+ "pack_id": "common",
+ "mos_id": "COMMON",
+ "display_name": "Common Shop and Kit Library",
+ "pack_namespace": "packs/common/",
+ "register_ver": "common-reg-2026.12.23",
+ "labeling_ver": "common-lbl-v1",
+ "assets_ver": "common-assets-96-v1",
+ "dimensional_claim": false,
+ "basis": "proxy",
+ "entry_count": 96,
+ "format_counts": {
+  "obj": 48,
+  "svg": 48
+ },
+ "entry_count_convention": "assets_only_excluding_manifest"
+}

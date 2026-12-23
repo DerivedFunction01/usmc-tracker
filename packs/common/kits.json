@@ -1,0 +1,53 @@
+{
+ "schema": "common-kit-library-v1",
+ "pack_id": "common",
+ "kits": [
+  {
+   "kit_id": "GMTK",
+   "name": "General Mechanic's Tool Kit (GMTK)",
+   "nsn": "5180-01-548-7634",
+   "supply_catalog": "SC 5180-99-CL-B16",
+   "part_number": "GMTK-5180",
+   "basis": "proxy",
+   "variants": [
+    {
+     "variant_uid": "TOOL-GMTK-01",
+     "manufacturer": "Snap-on",
+     "model": "GMTK 173-pc Set",
+     "part_number": "GMTK-5180",
+     "nsn": "5180-01-548-7634"
+    },
+    {
+     "variant_uid": "TOOL-GMTK-02",
+     "manufacturer": "Proto / Stanley",
+     "model": "GMTK 173-pc Set",
+     "part_number": "GMTK-5180",
+     "nsn": "5180-01-548-7634"
+    },
+    {
+     "variant_uid": "TOOL-GMTK-03",
+     "manufacturer": "Armstrong",
+     "model": "GMTK 173-pc Set",
+     "part_number": "GMTK-5180",
+     "nsn": "5180-01-548-7634"
+    },
+    {
+     "variant_uid": "TOOL-GMTK-04",
+     "manufacturer": "GearWrench",
+     "model": "GMTK 173-pc Set",
+     "part_number": "GMTK-5180",
+     "nsn": "5180-01-548-7634"
+    }
+   ],
+   "item_level_expansion": {
+    "source": "data/grouped-families-v2.1.json",
+    "family_count": 11,
+    "instance_rows": 722,
+    "kit_grain_counterparts": [
+     "GM-1",
+     "GM-2"
+    ]
+   }
+  }
+ ]
+}
