@@ -106,13 +106,8 @@ def strip(mesh, outer, inner, group):
 def cap_with_recess(mesh, cap_radius, top_y, polygon, depth,
                     group_top, group_recess):
     """Exact prismatic drive recess in a flat circular cap.
-
-    polygon: (x, z) points of the recess outline, ordered by increasing
-    atan2(z, x). Walls are exact polygon prisms, the floor a fan at
-    top_y - depth, and the top face a zipper annulus between the outer
-    circle (SEG samples) and the polygon ring, so the drive outline reads
-    with straight edges in top view. The cap's outer ring dedupes onto the
-    head lathe's top ring at the same radius and height.
+    polygon: (x, z) outline ordered by increasing atan2(z, x); walls are exact prisms, the floor a fan at top_y - depth, the top face a zipper annulus between the SEG-sampled outer circle and the polygon ring.
+    The cap's outer ring dedupes onto the head lathe's top ring at the same radius and height.
     """
     pts3d = [(x, top_y, z) for (x, z) in polygon]
     outer = ring_pts(mesh, cap_radius, top_y)
@@ -120,10 +115,8 @@ def cap_with_recess(mesh, cap_radius, top_y, polygon, depth,
 
 
 def zipper_annulus(mesh, outer, outer_ang, inner, inner_ang, group):
-    """Triangulate the band between two angle-ordered rings (outer and
-    inner boundary loops around the same centre, angles in [0, 2*pi),
-    increasing). Triangle order winds +Y for a horizontal band; for a
-    sloped band (cone side) it follows the lathe convention."""
+    """Triangulate the band between two angle-ordered rings around the same centre (angles in [0, 2*pi), increasing).
+    Triangle order winds +Y for a horizontal band; a sloped band (cone side) follows the lathe convention."""
     n, m = len(outer), len(inner)
     o_ext = outer + [outer[0]]
     oa_ext = outer_ang + [outer_ang[0] + 2 * math.pi]
@@ -205,14 +198,8 @@ def screw_base(mesh, g, n=SEG):
 
 
 def build_flat_slot(g):
-    """True frustum with a milled slot channel. The head is the exact cone
-    frustum; the channel cuts it with two vertical wall planes at
-    z = +/-half, a flat floor at floor_y clipped to the cone (rectangle
-    plus the two exit segments out to the floor-level cone radius), and
-    cone patches above floor level whose lower edges are the F-level arcs
-    and whose side edges are the wall/cone intersection segments. In side
-    elevation the projected notch is therefore a rectangle: parallel
-    walls, uniform width (the CRIT-P2-1 cure)."""
+    """True frustum with a milled slot channel: two vertical wall planes at z = +/-half, a flat floor at floor_y clipped to the cone, cone patches above floor level on the wall/cone intersection segments.
+    In side elevation the projected notch is a rectangle: parallel walls, uniform width (the CRIT-P2-1 cure)."""
     mesh = Mesh()
     rs = g["shank_diameter"] / 2.0 * 0.001
     length = g["length_under_head"] * 0.001
@@ -247,11 +234,8 @@ def build_flat_slot(g):
     d_f_nn = pt(-xf, floor_y, -half)
     d_f_pn = pt(xf, floor_y, -half)
 
-    # The floor-level boundary is one loop shared by every surface that
-    # meets it: circle samples plus the four chord corners (at radius xf,
-    # inside the circle), angle-sorted. The lower cone band, the upper
-    # patches, and the floor exit fans all take their edges from this
-    # loop, so each of its edges carries exactly two faces.
+    # The floor-level boundary is one loop shared by every surface that meets it: circle samples plus the four chord corners (at radius xf, inside the circle), angle-sorted.
+    # The lower cone band, the upper patches, and the floor exit fans all take their edges from this loop, so each of its edges carries exactly two faces.
     band_pts = [(two_pi * k / SEG, pt(r_f * math.cos(two_pi * k / SEG), floor_y,
                                       r_f * math.sin(two_pi * k / SEG)))
                 for k in range(SEG)]
@@ -370,11 +354,8 @@ def build_button_torx(g):
     rh_mm = g["head_diameter"] / 2.0
     hh_mm = g["head_height"]
     rs = g["shank_diameter"] / 2.0 * 0.001
-    # Spherical dome over a flat bearing underside. Sphere through the rim
-    # (r = rh at t = 0) and the apex (t = hh at r = 0); centre at t = hh - R.
-    # The Torx mouth follows the dome surface, so the modelled maximum
-    # material height is the dome height at the star's inner vertices; the
-    # source's dimensions_m states that measured height.
+    # Spherical dome over a flat bearing underside: sphere through the rim (r = rh at t = 0) and the apex (t = hh at r = 0); centre at t = hh - R.
+    # The Torx mouth follows the dome surface, so the modelled maximum material height is the dome height at the star's inner vertices; the source's dimensions_m states that measured height.
     big_r = (rh_mm * rh_mm + hh_mm * hh_mm) / (2.0 * hh_mm)
     centre = hh_mm - big_r
 
