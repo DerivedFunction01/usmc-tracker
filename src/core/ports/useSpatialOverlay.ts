@@ -69,7 +69,7 @@ const OVERLAY = overlayRaw as unknown as OverlayPayload;
 function normalizePopulation(pop: string): string {
   const p = pop.trim().toLowerCase();
   if (!p) return "unloaded";
-  return p.split("-")[0] || p;
+  return p;
 }
 
 export function entityKey(kind: string, id: string): string {

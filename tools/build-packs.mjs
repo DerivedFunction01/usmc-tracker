@@ -85,7 +85,7 @@ console.log(`records pack: ${recordsZip.length} bytes, db ${dbBytes.length} byte
 // ---------- asset pack ----------
 const assetRows = db.exec(
   `SELECT id, kind, scheme, storage_key, sha256, byte_size, rendition_of,
-          rendition_state, status, intake_status
+          rendition_state, status, intake_status, source_artifact
      FROM assets ORDER BY id`);
 const entries = {};
 const carried = [];
@@ -93,7 +93,7 @@ const notCarried = [];
 if (assetRows.length) {
   for (const row of assetRows[0].values) {
     const [id, kind, scheme, storageKey, hash, byteSize, renditionOf,
-      renditionState, status, intakeStatus] = row;
+      renditionState, status, intakeStatus, sourceArtifact] = row;
     if (intakeStatus === "pending") {
       console.error(`asset ${id}: a pending intake record does not ship`);
       process.exit(1);
@@ -117,9 +117,13 @@ if (assetRows.length) {
       console.error(`asset ${id}: payload expected but no --assets-root given`);
       process.exit(1);
     }
-    const payloadPath = join(assetsRoot, storageKey);
+    let payloadPath = join(assetsRoot, storageKey);
+    if (!existsSync(payloadPath) && sourceArtifact) {
+      const altPath = join(assetsRoot, String(sourceArtifact));
+      if (existsSync(altPath)) payloadPath = altPath;
+    }
     if (!existsSync(payloadPath)) {
-      console.error(`asset ${id}: payload missing from the asset store (${storageKey})`);
+      console.error(`asset ${id}: payload missing from the asset store (${storageKey} / ${sourceArtifact || "none"})`);
       process.exit(1);
     }
     const data = new Uint8Array(readFileSync(payloadPath));

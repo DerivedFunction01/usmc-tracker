@@ -21,7 +21,7 @@ import {
   type TriageHoldRecord,
 } from "./store";
 
-export const VERSION = "3.20.0-cp026-rc1";
+export const VERSION = "3.21.0-mt-fix-rc3";
 const DEFAULT_REF_DATE = "2026-12-20";
 const JSON_SOFT_CAP_BYTES = Math.floor(1.5 * 1024 * 1024); // 1.5 MB soft cap (413)
 

@@ -1,0 +1,89 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "TM 9-2320-280-24P",
+  "plate_id": "PLT-MT-F144",
+  "page_num": 1,
+  "width_pt": 1200,
+  "height_pt": 800,
+  "has_text_layer": true,
+  "full_text": "PLT-MT-F144 Front Control Arms, Ball Joints, and Mounting Hardware TM 9-2320-280-24P Fig. 144 (Exploded Schematic Proxy, Figure = Plate, Item = Callout) TM 9-2320-280-24P HMMWV M998 / ECV Front Suspension 1: Upper Control Arm Assembly (RH/LH) 2: Upper Ball Joint, Press/Bolt Mount 3: Steering Knuckle / Spindle Housing 4: Lower Control Arm, Forged A-Arm 5: Lower Ball Joint Assembly (Load) 6: Control Arm Pivot Bushing & Bolt 7: Coil Spring & Upper Isolator Seat 8: Geared Hub / Half-Shaft Flange Source basis: public US Army TM 9-2320-280-24P Fig. 144 reference proxy. Verify exact NSN/CAGE against active RPSTL before ordering.",
+  "spans": [
+    {
+      "str": "PLT-MT-F144 Front Control Arms, Ball Joints, and Mounting Hardware",
+      "x": 0.035,
+      "y": 0.045,
+      "w": 0.72,
+      "h": 0.045
+    },
+    {
+      "str": "TM 9-2320-280-24P Fig. 144 (Exploded Schematic Proxy, Figure = Plate, Item = Callout)",
+      "x": 0.035,
+      "y": 0.09,
+      "w": 0.72,
+      "h": 0.03
+    },
+    {
+      "str": "1: Upper Control Arm Assembly (RH/LH)",
+      "x": 0.6,
+      "y": 0.22,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "2: Upper Ball Joint, Press/Bolt Mount",
+      "x": 0.6,
+      "y": 0.25,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "3: Steering Knuckle / Spindle Housing",
+      "x": 0.6,
+      "y": 0.28,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "4: Lower Control Arm, Forged A-Arm",
+      "x": 0.6,
+      "y": 0.31,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "5: Lower Ball Joint Assembly (Load)",
+      "x": 0.6,
+      "y": 0.34,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "6: Control Arm Pivot Bushing & Bolt",
+      "x": 0.6,
+      "y": 0.37,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "7: Coil Spring & Upper Isolator Seat",
+      "x": 0.6,
+      "y": 0.4,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "8: Geared Hub / Half-Shaft Flange",
+      "x": 0.6,
+      "y": 0.43,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "Source basis: public US Army TM 9-2320-280-24P Fig. 144 reference proxy. Verify exact NSN/CAGE against active RPSTL before ordering.",
+      "x": 0.033,
+      "y": 0.935,
+      "w": 0.68,
+      "h": 0.03
+    }
+  ]
+}

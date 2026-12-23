@@ -1,0 +1,68 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "TM 9-2320-280-24P",
+  "plate_id": "PLT-MT-F20",
+  "page_num": 1,
+  "width_pt": 1200,
+  "height_pt": 800,
+  "has_text_layer": true,
+  "full_text": "PLT-MT-F20 Glow Plug and Pre-Heat Harness Assembly TM 9-2320-280-24P Fig. 20 (6.5L Diesel Starting Aid Schematic Proxy) TM 9-2320-280-24P HMMWV 6.5L Engine Starting Aid 1: Glow Plug Element (24V System) 2: Threaded Body & Tapered Seal Seat 3: Blade Terminal Connector Boot 4: Engine Harness Branch Lead 5: Pre-Heat Control Box / Relay Source basis: public US Army TM 9-2320-280-24P Fig. 20 reference proxy. Test resistance with calibrated multimeter.",
+  "spans": [
+    {
+      "str": "PLT-MT-F20 Glow Plug and Pre-Heat Harness Assembly",
+      "x": 0.035,
+      "y": 0.045,
+      "w": 0.72,
+      "h": 0.045
+    },
+    {
+      "str": "TM 9-2320-280-24P Fig. 20 (6.5L Diesel Starting Aid Schematic Proxy)",
+      "x": 0.035,
+      "y": 0.09,
+      "w": 0.72,
+      "h": 0.03
+    },
+    {
+      "str": "1: Glow Plug Element (24V System)",
+      "x": 0.6,
+      "y": 0.22,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "2: Threaded Body & Tapered Seal Seat",
+      "x": 0.6,
+      "y": 0.25,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "3: Blade Terminal Connector Boot",
+      "x": 0.6,
+      "y": 0.28,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "4: Engine Harness Branch Lead",
+      "x": 0.6,
+      "y": 0.31,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "5: Pre-Heat Control Box / Relay",
+      "x": 0.6,
+      "y": 0.34,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "Source basis: public US Army TM 9-2320-280-24P Fig. 20 reference proxy. Test resistance with calibrated multimeter.",
+      "x": 0.033,
+      "y": 0.935,
+      "w": 0.68,
+      "h": 0.03
+    }
+  ]
+}

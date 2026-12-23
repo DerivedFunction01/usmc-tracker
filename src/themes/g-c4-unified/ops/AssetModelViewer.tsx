@@ -1,4 +1,4 @@
-/** Zero-CDN Interactive 3D/2D Mesh & Orthographic SVG Viewer (G-C4 v3.9.0 / checkpoint-017).
+/** Zero-CDN Interactive 3D/2D Mesh & Orthographic SVG Viewer (G-C4 v3.21.0-mt-fix-rc3).
  * Embedded pack meshes render on first load with wheel zoom, drag orbit,
  * Shift-drag / 2-finger pan, pinch zoom, simplified chrome, and landscape-first fullscreen mode. */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -67,6 +67,34 @@ function normalizeZUpToYUp(m: EmbeddedMesh): EmbeddedMesh {
   };
 }
 
+function getSemanticVehicleFill(groupName: string, theme: string, fallback: string): string {
+  const g = (groupName || "").toLowerCase();
+  const isNvg = theme === "nvg";
+  const isDark = theme === "dark";
+  if (g.includes("tire") || (g.includes("wheel") && !g.includes("hub") && !g.includes("rim"))) {
+    return isNvg ? "#1c3320" : isDark ? "#2a2f36" : "#32373d";
+  }
+  if (g.includes("hub") || g.includes("rim") || g.includes("chassis") || g.includes("frame") || g.includes("bumper") || g.includes("shackle") || g.includes("bullbar") || g.includes("grille") || g.includes("winch") || g.includes("jack") || g.includes("lunette") || g.includes("outrigger")) {
+    return isNvg ? "#26472c" : isDark ? "#4a514c" : "#4f554e";
+  }
+  if (g.includes("glass") || g.includes("windshield")) {
+    return isNvg ? "#2e5c3a" : isDark ? "#4e6478" : "#647d94";
+  }
+  if (g.includes("eng-") || g.includes("battery") || g.includes("cooling") || g.includes("intake") || g.includes("alt-belt")) {
+    return isNvg ? "#2c5433" : isDark ? "#5d645c" : "#686e66";
+  }
+  if (g.includes("turret") || g.includes("shield") || g.includes("boom") || g.includes("gantry") || g.includes("hydraulic") || g.includes("recovery") || g.includes("bow") || g.includes("shelter") || g.includes("hvac") || g.includes("mast")) {
+    return isNvg ? "#3b7044" : isDark ? "#7e7356" : "#8b7d5e";
+  }
+  if (g.includes("headlight")) {
+    return isNvg ? "#74c283" : "#d8d3b8";
+  }
+  if (g.includes("hood") || g.includes("cab") || g.includes("body") || g.includes("fender") || g.includes("cargo") || g.includes("tailgate") || g.includes("bulkhead") || g.includes("spare") || g.includes("fording") || g.includes("mirror") || g.includes("armored") || g.includes("drawbar")) {
+    return isNvg ? "#33613c" : isDark ? "#666e54" : "#70785a";
+  }
+  return fallback;
+}
+
 export function AssetModelViewer({
   selectedModelId, onSelectModel, requestedPartName, onClearRequestedPart, onQ5FamiliesLoaded, polarity, population = "",
 }: AssetModelViewerProps) {
@@ -77,7 +105,7 @@ export function AssetModelViewer({
   const allModelsMap = useMemo(() => {
     const base: Record<string, EmbeddedMesh> = {};
     for (const [k, v] of Object.entries(activeMeshPack.models)) {
-      base[k] = isSecondaryPack ? normalizeZUpToYUp(v) : v;
+      base[k] = v;
     }
     return { ...base, ...hydratedModels };
   }, [activeMeshPack, hydratedModels, isSecondaryPack]);
@@ -131,7 +159,7 @@ export function AssetModelViewer({
     setPackStatus(`${activeMeshPack.model_count} embedded (${population ? population.toUpperCase() : "PACK"})`);
     setPan({ x: 0, y: 0 });
     setZoom(1.0);
-  }, [isSecondaryPack, activeMeshPack.model_count]);
+  }, [isSecondaryPack, activeMeshPack.model_count, population]);
 
   const handleLoadSpatialZip = async (file: File | null) => {
     if (!file) return;
@@ -374,7 +402,6 @@ export function AssetModelViewer({
       drawList.push({ z: zsum / pts.length, gid, pts, shade, clipped });
     };
 
-    const subdivThresh = Math.max(0.45, mesh.span * 0.14);
     for (let i = 0; i < f.length; i++) {
       const face = f[i], gid = face[0];
       if (hiddenGroups[gid]) continue;
@@ -391,30 +418,6 @@ export function AssetModelViewer({
       }
       if (wpts.length < 3) continue;
       const clipped = sliceOn && (coordSum / wpts.length) > sliceThresh;
-      if (isSecondaryPack && wpts.length === 4) {
-        const d01 = Math.hypot(wpts[1][0] - wpts[0][0], wpts[1][1] - wpts[0][1], wpts[1][2] - wpts[0][2]);
-        const d12 = Math.hypot(wpts[2][0] - wpts[1][0], wpts[2][1] - wpts[1][1], wpts[2][2] - wpts[1][2]);
-        if (d01 > subdivThresh || d12 > subdivThresh) {
-          const nu = Math.max(1, Math.min(4, Math.ceil(d01 / subdivThresh)));
-          const nv = Math.max(1, Math.min(4, Math.ceil(d12 / subdivThresh)));
-          const bilerp = (u: number, t: number): [number, number, number] => [
-            (1 - u) * (1 - t) * wpts[0][0] + u * (1 - t) * wpts[1][0] + u * t * wpts[2][0] + (1 - u) * t * wpts[3][0],
-            (1 - u) * (1 - t) * wpts[0][1] + u * (1 - t) * wpts[1][1] + u * t * wpts[2][1] + (1 - u) * t * wpts[3][1],
-            (1 - u) * (1 - t) * wpts[0][2] + u * (1 - t) * wpts[1][2] + u * t * wpts[2][2] + (1 - u) * t * wpts[3][2],
-          ];
-          for (let iu = 0; iu < nu; iu++) {
-            for (let iv = 0; iv < nv; iv++) {
-              pushProjectedFace(gid, [
-                bilerp(iu / nu, iv / nv),
-                bilerp((iu + 1) / nu, iv / nv),
-                bilerp((iu + 1) / nu, (iv + 1) / nv),
-                bilerp(iu / nu, (iv + 1) / nv),
-              ], clipped);
-            }
-          }
-          continue;
-        }
-      }
       pushProjectedFace(gid, wpts, clipped);
     }
     groupCentroidsRef.current = Array.from(gAcc.entries()).map(([gid, a]) => ({ gid, sx: a.sx / a.n, sy: a.sy / a.n }));
@@ -423,6 +426,7 @@ export function AssetModelViewer({
     for (let i = 0; i < drawList.length; i++) {
       const item = drawList[i];
       if (item.clipped && !xray) continue;
+      const baseFill = isSecondaryPack ? getSemanticVehicleFill(groups[item.gid] || "", domTheme, pal.fills[item.gid % pal.fills.length]) : pal.fills[item.gid % pal.fills.length];
       const isHi = focusGid !== null && item.gid === focusGid;
       const isDim = (focusGid !== null && item.gid !== focusGid) || (isolated && activeGroupIdx !== null && item.gid !== activeGroupIdx);
       ctx.beginPath();
@@ -437,15 +441,15 @@ export function AssetModelViewer({
         ctx.lineWidth = 1.1; ctx.strokeStyle = pal.highlightStroke; ctx.stroke();
       } else if (isDim) {
         ctx.globalAlpha = isolated ? 0.06 : xray ? 0.08 : 0.14;
-        if (!wireframe && !isolated) { ctx.fillStyle = shadeHex(pal.fills[item.gid % pal.fills.length], item.shade); ctx.fill(); }
+        if (!wireframe && !isolated) { ctx.fillStyle = shadeHex(baseFill, item.shade); ctx.fill(); }
         ctx.lineWidth = 0.35; ctx.strokeStyle = pal.wire; ctx.stroke();
       } else if (xray) {
         ctx.globalAlpha = 0.22;
-        if (!wireframe) { ctx.fillStyle = shadeHex(pal.fills[item.gid % pal.fills.length], item.shade); ctx.fill(); }
+        if (!wireframe) { ctx.fillStyle = shadeHex(baseFill, item.shade); ctx.fill(); }
         ctx.globalAlpha = 0.65; ctx.lineWidth = 0.65; ctx.strokeStyle = pal.wire; ctx.stroke();
       } else {
         ctx.globalAlpha = 1; ctx.lineWidth = wireframe ? 0.95 : 0.45;
-        if (!wireframe) { ctx.fillStyle = shadeHex(pal.fills[item.gid % pal.fills.length], item.shade); ctx.fill(); }
+        if (!wireframe) { ctx.fillStyle = shadeHex(baseFill, item.shade); ctx.fill(); }
         ctx.strokeStyle = wireframe ? pal.wire : pal.stroke; ctx.stroke();
       }
     }
@@ -497,12 +501,28 @@ export function AssetModelViewer({
               </HelpPopover>
             </h3>
             <span className="cad-status-inline" data-testid="viewer-pack-status">
-              <span className={`cad-dot ${allModelList.length > 0 ? "ok" : "muted"}`} aria-hidden="true" />
               {packStatus}
             </span>
           </div>
-          <div className="amv-sub">
-            {mesh.label} ({allModelList.length} models)
+          <div className="amv-sub" style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+            <span>{mesh.label} ({allModelList.length} models)</span>
+            {mesh.basis === "proxy" && (
+              <span
+                data-testid="viewer-basis-proxy-badge"
+                style={{
+                  fontSize: "11px",
+                  fontWeight: 600,
+                  lineHeight: 1.2,
+                  padding: "2px 7px",
+                  borderRadius: "999px",
+                  border: "1px solid currentColor",
+                  opacity: 0.9,
+                  whiteSpace: "nowrap",
+                }}
+              >
+                basis: proxy
+              </span>
+            )}
           </div>
         </div>
         <div className="amv-controls-top">

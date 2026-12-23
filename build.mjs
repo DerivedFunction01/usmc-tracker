@@ -109,15 +109,37 @@ const virtualPackDataPlugin = {
       const packDirs = existsSync(packsRoot)
         ? readdirSync(packsRoot).filter((d) => statSync(join(packsRoot, d)).isDirectory()).sort()
         : [];
+      const candidates = [];
       for (const d of packDirs) {
         const candidate = join(packsRoot, d, "data", fileName);
-        if (existsSync(candidate)) {
-          const b64 = Buffer.from(readFileSync(candidate, "utf8"), "utf8").toString("base64");
-          return {
-            contents: `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`,
-            loader: "js",
-          };
+        if (existsSync(candidate)) candidates.push(candidate);
+      }
+      if (candidates.length === 1) {
+        const b64 = Buffer.from(readFileSync(candidates[0], "utf8"), "utf8").toString("base64");
+        return {
+          contents: `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`,
+          loader: "js",
+        };
+      }
+      if (candidates.length > 1) {
+        const merged = {};
+        const mergeListKeys = new Set(["assets", "media_mappings", "coverage_gaps", "populations", "entities", "entity_roles", "spatial_edges", "spatial_frames", "spatial_transforms", "scene_bindings"]);
+        for (const c of candidates) {
+          const obj = JSON.parse(readFileSync(c, "utf8"));
+          for (const [k, v] of Object.entries(obj)) {
+            if (Array.isArray(v) && mergeListKeys.has(k)) {
+              const prev = Array.isArray(merged[k]) ? merged[k] : [];
+              merged[k] = prev.concat(v);
+            } else if (!(k in merged)) {
+              merged[k] = v;
+            }
+          }
         }
+        const b64 = Buffer.from(JSON.stringify(merged), "utf8").toString("base64");
+        return {
+          contents: `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`,
+          loader: "js",
+        };
       }
       return { contents: "export default {};", loader: "js" };
     });

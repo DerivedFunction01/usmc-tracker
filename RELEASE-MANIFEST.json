@@ -1,44 +1,66 @@
 {
   "schema": "tracker-release-manifest-v1",
-  "release_id": "UNIFIED-KIT-CP026-RC1-2026-12-22",
-  "version": "3.20.0-cp026-rc1",
-  "generated_at": "2026-12-23T04:21:57Z",
+  "release_id": "UNIFIED-KIT-MT-FIXTURES-RC3-2026-12-23",
+  "version": "3.21.0-mt-fix-rc3",
+  "generated_at": "2026-12-23T05:53:21Z",
   "status": "candidate-ready-for-audit",
   "promoted": false,
   "self_certified": false,
-  "base_candidate": "UNIFIED-KIT-CP025-RC2-2026-12-22",
+  "base_candidate": "UNIFIED-KIT-MT-FIXTURES-RC2-2026-12-23",
   "base_checkpoint": {
-    "checkpoint_id": "checkpoint-025",
-    "folder_id": "1emiyoLet-bvXJqjslFtDk90dpGsWJiVy",
-    "tarball_id": "119WdaLBnAx1Bda-Dt7tP939_4YeGSNd1",
-    "tarball_sha256": "b8c78fcf72cae15611755bb00fbb3bea2076ed263b320d792ae333417a790f0e"
+    "checkpoint_id": "checkpoint-026",
+    "folder_id": "12NJWgElMtfLVTX1Zh2Gc4ZSEsE26htwR",
+    "tarball_id": "1fJFUjzXodl4a6Pb7LpC6Jc-uAPWcYyC8",
+    "tarball_sha256": "a377ddf8ff931bdda4edcd47097ef013886e11b44731500e5f5937e14abe5c55"
   },
-  "frozen_baseline_ref": "checkpoint-001..024, fold-010 (untouched)",
+  "frozen_baseline_ref": "checkpoint-001..026, fold-010, fold-011 (untouched)",
   "artifacts": {
     "dist/tracker-app.html": {
-      "bytes": 2861155,
-      "sha256": "01e49b154943caa5a42096f4c0b20f1152ed3b0ea786f226a54f8507d72e2853"
+      "bytes": 3114532,
+      "sha256": "51d180f7c465a57fee26bf7ef3a2c3e2f1d7661f0acb33f130437125e0f03d93"
     },
     "dist-hosted/tracker-app.html": {
-      "bytes": 2867882,
-      "sha256": "aece28fed015fbf3cc75bc37a302970212f797b185e884717d1406f125063fa8"
+      "bytes": 3121259,
+      "sha256": "149206a8b2b9ac07c33f7fdd5bd2468c16de917af633d4412917acb6ee4571fe"
     },
     "dist-hosted/index.html": {
-      "bytes": 2867882,
-      "sha256": "aece28fed015fbf3cc75bc37a302970212f797b185e884717d1406f125063fa8"
+      "bytes": 3121259,
+      "sha256": "149206a8b2b9ac07c33f7fdd5bd2468c16de917af633d4412917acb6ee4571fe"
     }
   },
   "remediations_applied": [
-    "S1-CP025-RC1-P1-01-regenerate-RELEASE-MANIFEST-with-exact-post-build-sha256-and-cp024-base",
-    "S1-CP025-RC1-P1-01-sync-version-3.19.0-cp025-rc2-across-manifest-package-api-ui-viewcube-router-ax",
-    "S3-CP025-RC1-P1-01-fix-RP-252-5-col-schema-state-implemented-unverified-and-strict-gap-register-lint",
-    "S3-CP025-RC1-P1-02-package-161-real-primary-assets-in-asset-pack-zip-zero-placeholder-pngs",
-    "S3-CP025-RC1-P2-01-rename-structure-manifest-schema-to-structure-assets-manifest",
-    "S3-CP025-RC1-P2-02-add-versionless-pack-manifest-json-to-shared-structures-pack",
-    "S1-CP025-RC1-P2-01-upload-all-12-inline-pngs-plus-48-png-matrix-zip",
-    "S1-CP025-RC1-P2-04-sync-repo-typographic-separators-mjs-to-gemini-scripts"
+    {
+      "id": "S2-MTFIX-RC2-P1-01",
+      "scope": "secondary-fleet-3d-geometry",
+      "summary": "Repositioned recovery body, winch, boom gantry, main boom, extension boom, hydraulic lift cylinders, and outriggers from front cab (-X) to rear tandem-axle bed (+X), removing the open rear cargo bed."
+    },
+    {
+      "id": "S2-MTFIX-RC2-P2-02",
+      "scope": "secondary-fleet-3d-geometry",
+      "summary": "Replaced parallel straight drawbar rails on the single-axle trailer with a converging A-frame, apex coupler crossmember joining the lunette ring, and jack-leg transverse brace."
+    },
+    {
+      "id": "S2-MTFIX-RC2-P2-03",
+      "scope": "secondary-fleet-3d-geometry",
+      "summary": "Removed unused zero-face leading wrapper group from both heavy truck archetypes and reindexed face group indices cleanly."
+    },
+    {
+      "id": "S3-MTFIX-RC2-P2-04",
+      "scope": "secondary-pack-provenance",
+      "summary": "Added explicit basis=proxy and dimensional_claim=false keys to all 11 asset objects in the secondary pack spatial overlay and its hosted mirror."
+    },
+    {
+      "id": "S3-MTFIX-RC2-P2-01..03",
+      "scope": "viewer-hygiene",
+      "summary": "Removed unused subdivThresh variable, updated viewer header comment to 3.21.0-mt-fix-rc3, and added population to the packStatus effect dependency array."
+    },
+    {
+      "id": "S1-MTFIX-RC2-P2-02",
+      "scope": "manifest-hygiene",
+      "summary": "Cleared stale historical CP025-RC1 entries from remediations_applied."
+    }
   ],
-  "secondary_pack_plates_note": "Secondary fleet pack carries zero photographic plates (carried: []) because no photographic asset plates exist yet.",
+  "secondary_pack_plates_note": "Secondary fleet pack carries 169 real payloads (64 OBJ, 94 strict-XML SVG, 11 JSON text_layer), 11 manual_page assets with basis: proxy and dimensional_claim: false, 55 plate_callouts, and 51 media_mappings with explicit kind values. Legacy cross-pack rows have been removed from the primary pack overlay.",
   "open_asks_carried": [
     "CB-SF10",
     "CB-SF11",
@@ -498,11 +520,15 @@
     "ZP-06"
   ],
   "changes_closed_this_candidate": [
-    "DV-045-rebuild-server-dist-3.20.0-cp026-rc1-zero-stale-cp025-strings",
-    "add-autodiscovered-tools-gate-scanners-version-parity-mjs-9-surfaces",
-    "DV-031-regenerate-fresh-evidence-ax-skeleton-json-via-playwright-core-1.52.0",
-    "DV-046-collapse-forked-gap-register-into-canonical-file-renumber-RP-252-to-RP-253",
-    "S1-CP025-RC2-P2-01-exclude-canonical-register-ids-in-open-asks-carried-PACK-LEAK-001",
-    "S3-CP025-RC2-P2-01-neutralize-FAKE-003-self-match-message-blocking-gate-scanner"
-  ]
+    "S2-MTFIX-RC2-P1-01",
+    "S2-MTFIX-RC2-P2-02",
+    "S2-MTFIX-RC2-P2-03",
+    "S3-MTFIX-RC2-P2-04",
+    "S3-MTFIX-RC2-P2-01",
+    "S3-MTFIX-RC2-P2-02",
+    "S3-MTFIX-RC2-P2-03",
+    "S1-MTFIX-RC2-P2-02"
+  ],
+  "candidate_revision": "3.21.0-mt-fix-rc3",
+  "built_at": "2026-12-23T05:53:21Z"
 }

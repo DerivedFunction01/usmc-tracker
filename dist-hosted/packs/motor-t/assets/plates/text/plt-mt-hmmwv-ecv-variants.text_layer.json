@@ -1,0 +1,68 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "TM 9-2320-387-10",
+  "plate_id": "PLT-MT-HMMWV-ECV",
+  "page_num": 1,
+  "width_pt": 1200,
+  "height_pt": 800,
+  "has_text_layer": true,
+  "full_text": "PLT-MT-HMMWV-ECV HMMWV ECV Variants (M1151A1, M1152A1, M1165A1) TM 9-2320-387-10 & AM General OEM Spec Sheet Comparison (Side Profiles, Proxy) TM 9-2320-387-10 HMMWV ECV Tactical Fleet 1: M1151A1 Armament Carrier (12,100 lb GVW) 2: M1152A1 Cargo/Troop (13,450 lb GVW) 3: M1165A1 Utility (12,100/13,450 lb GVW) 4: Tire 37x12.50R16.5 LR-E (2610-01-563-8328) 5: Towed Load Limit: 4,200 lb (M1152/M1165) OEM specs: L 194.0 in (4.93 m), W 91.0 in (2.31 m), 6.5L Turbo Diesel V8, 190 HP, 37x12.50R16.5 LR-E tires (NSN 2610-01-563-8328).",
+  "spans": [
+    {
+      "str": "PLT-MT-HMMWV-ECV HMMWV ECV Variants (M1151A1, M1152A1, M1165A1)",
+      "x": 0.035,
+      "y": 0.045,
+      "w": 0.72,
+      "h": 0.045
+    },
+    {
+      "str": "TM 9-2320-387-10 & AM General OEM Spec Sheet Comparison (Side Profiles, Proxy)",
+      "x": 0.035,
+      "y": 0.09,
+      "w": 0.72,
+      "h": 0.03
+    },
+    {
+      "str": "1: M1151A1 Armament Carrier (12,100 lb GVW)",
+      "x": 0.6,
+      "y": 0.22,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "2: M1152A1 Cargo/Troop (13,450 lb GVW)",
+      "x": 0.6,
+      "y": 0.25,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "3: M1165A1 Utility (12,100/13,450 lb GVW)",
+      "x": 0.6,
+      "y": 0.28,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "4: Tire 37x12.50R16.5 LR-E (2610-01-563-8328)",
+      "x": 0.6,
+      "y": 0.31,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "5: Towed Load Limit: 4,200 lb (M1152/M1165)",
+      "x": 0.6,
+      "y": 0.34,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "OEM specs: L 194.0 in (4.93 m), W 91.0 in (2.31 m), 6.5L Turbo Diesel V8, 190 HP, 37x12.50R16.5 LR-E tires (NSN 2610-01-563-8328).",
+      "x": 0.033,
+      "y": 0.935,
+      "w": 0.68,
+      "h": 0.03
+    }
+  ]
+}

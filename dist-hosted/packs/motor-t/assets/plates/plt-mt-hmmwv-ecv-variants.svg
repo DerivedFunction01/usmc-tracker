@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="HMMWV ECV Variants (M1151A1, M1152A1, M1165A1)">
+  <defs>
+    <pattern id="grid_PLT-MT-HMMWV-ECV" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dbe2ea" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arr_PLT-MT-HMMWV-ECV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="800" fill="#f8fafc"/>
+  <rect x="20" y="20" width="1160" height="760" fill="url(#grid_PLT-MT-HMMWV-ECV)" stroke="#334155" stroke-width="2"/>
+  <rect x="20" y="20" width="1160" height="74" fill="#0f172a"/>
+  <text x="42" y="54" fill="#f8fafc" font-family="ui-monospace, Menlo, monospace" font-size="19" font-weight="700">PLT-MT-HMMWV-ECV : HMMWV ECV Variants (M1151A1, M1152A1, M1165A1)</text>
+  <text x="42" y="79" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13">TM 9-2320-387-10 &amp; AM General OEM Spec Sheet Comparison (Side Profiles, Proxy)</text>
+  <rect x="945" y="34" width="215" height="44" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="1052" y="53" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="11">TM 9-2320-387-10</text>
+  <text x="1052" y="70" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="10">BASIS: PROXY (NON-METRIC)</text>
+  <g stroke="#0f172a" stroke-width="2">
+    <!-- M1151A1 -->
+    <rect x="70" y="155" width="320" height="105" rx="6" fill="#e2e8f0"/>
+    <path d="M 110 230 L 110 190 L 200 185 L 270 185 L 330 205 L 350 230 Z" fill="#84a98c"/>
+    <rect x="210" y="170" width="44" height="18" fill="#52796f"/>
+    <circle cx="145" cy="234" r="21" fill="#1e293b"/>
+    <circle cx="315" cy="234" r="21" fill="#1e293b"/>
+    <text x="80" y="146" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">M1151A1 ARMAMENT (12,100 lb GVW)</text>
+    <!-- M1152A1 -->
+    <rect x="70" y="325" width="320" height="105" rx="6" fill="#e2e8f0"/>
+    <path d="M 110 400 L 110 365 L 220 360 L 350 360 L 350 400 Z" fill="#84a98c"/>
+    <circle cx="145" cy="404" r="21" fill="#1e293b"/>
+    <circle cx="315" cy="404" r="21" fill="#1e293b"/>
+    <text x="80" y="316" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">M1152A1 CARGO (13,450 lb GVW, 4,200 lb Tow)</text>
+    <!-- M1165A1 -->
+    <rect x="70" y="495" width="320" height="105" rx="6" fill="#e2e8f0"/>
+    <path d="M 110 570 L 110 532 L 260 526 L 345 538 L 350 570 Z" fill="#84a98c"/>
+    <circle cx="145" cy="574" r="21" fill="#1e293b"/>
+    <circle cx="315" cy="574" r="21" fill="#1e293b"/>
+    <text x="80" y="486" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">M1165A1 UTILITY (B3 Armor 9,870 lb Curb)</text>
+    <!-- Spec matrix -->
+    <rect x="430" y="155" width="725" height="210" rx="6" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+    <rect x="430" y="155" width="725" height="30" fill="#1e293b"/>
+    <text x="448" y="175" fill="#f8fafc" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">VERIFIED OEM ENVELOPE &amp; POWERTRAIN SUMMARY</text>
+    <text x="448" y="210" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="12">Length: 194.0 in (4.93 m)   Width: 91.0 in (2.31 m)   Wheelbase: 130.0 in (3.30 m)</text>
+    <text x="448" y="236" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="12">Height: 75.0 to 78.3 in (1.91 to 1.99 m)   Ground Clearance: 17.2 to 17.4 in</text>
+    <text x="448" y="262" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="12">Engine: GEP 6.5L Turbo Diesel V8 (190 HP @ 3,400 RPM, 380 lb-ft @ 1,700 RPM)</text>
+    <text x="448" y="288" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="12">Trans: 4-Speed Auto (4L80E/GTP)   Fuel: 25 gal   Electrical: Dual 14V/28V</text>
+    <text x="448" y="314" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="12">Fording: 30 in (60 in w/ kit)   Turning Radius: 25 ft   Run-Flat: 30 mi @ 30 mph</text>
+    <text x="448" y="340" fill="#334155" font-family="ui-monospace, Menlo, monospace" font-size="12">Class IX PM Kit: Oil 4330-01-398-8484, Air 2940-01-188-3776, Pri Fuel 4330-01-190-3579</text>
+  </g>
+  <rect x="430" y="395" width="725" height="154" rx="4" fill="#ffffff" stroke="#475569" stroke-width="1.2"/>
+  <rect x="430" y="395" width="725" height="26" fill="#334155"/>
+  <text x="442" y="413" fill="#f8fafc" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">CALLOUT INDEX (PROXY REF)</text>
+  <text x="442" y="441" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11">1: M1151A1 Armament Carrier (12,100 lb GVW, MT-HV-A-*)</text>
+  <text x="442" y="465" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11">2: M1152A1 Cargo/Troop (13,450 lb GVW, MT-HV-C-*)</text>
+  <text x="442" y="489" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11">3: M1165A1 Utility (12,100/13,450 lb GVW)</text>
+  <text x="442" y="513" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11">4: Tire 37x12.50R16.5 LR-E (NSN 2610-01-563-8328)</text>
+  <text x="442" y="537" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11">5: Towed Load Limit: 4,200 lb (M1152/M1165)</text>
+  <rect x="20" y="738" width="1160" height="42" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+  <text x="40" y="763" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11">OEM specs: L 194.0 in (4.93 m), W 91.0 in (2.31 m), 6.5L Turbo Diesel V8, 190 HP, 37x12.50R16.5 LR-E tires (NSN 2610-01-563-8328).</text>
+  <text x="1160" y="763" text-anchor="end" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="11">dimensional_claim: false / zero GPS / zero PII</text>
+</svg>

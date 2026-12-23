@@ -146,7 +146,7 @@ const PAYLOAD = mediaRaw as unknown as MediaPayload;
 function normalizePopulation(pop: string): string {
   const p = pop.trim().toLowerCase();
   if (!p) return "unloaded";
-  return p.split("-")[0] || p;
+  return p;
 }
 
 export interface MediaMappingsPort {

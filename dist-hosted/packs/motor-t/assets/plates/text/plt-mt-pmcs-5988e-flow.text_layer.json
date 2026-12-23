@@ -1,0 +1,75 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "DA-5988-E / MCO 4790.2",
+  "plate_id": "PLT-MT-PMCS",
+  "page_num": 1,
+  "width_pt": 1200,
+  "height_pt": 800,
+  "has_text_layer": true,
+  "full_text": "PLT-MT-PMCS Class IX/III PMCS and DA Form 5988-E Workflow Proxy TM 9-2320-387-10 Before/During/After, MCO 4790.2 Deadline Rule, & Verified Filters DA-5988-E / MCO 4790.2 PMCS / Supply Support / POL Oil Filter 6.5L: NSN 4330-01-398-8484 Primary Fuel: NSN 4330-01-190-3579 Air Filter Elem: NSN 2940-01-188-3776 Trans Filter Kit: NSN 4330-01-121-6350 Alt Drive Belt: NSN 3030-01-179-7606 POL: 15W-40, 80W-90 GL-5, DOT 5 Brake Workflow proxy: Before/During/After operator checks -> DA 5988-E / GCSS-MC SR -> Class IX/III issue -> QC verification.",
+  "spans": [
+    {
+      "str": "PLT-MT-PMCS Class IX/III PMCS and DA Form 5988-E Workflow Proxy",
+      "x": 0.035,
+      "y": 0.045,
+      "w": 0.72,
+      "h": 0.045
+    },
+    {
+      "str": "TM 9-2320-387-10 Before/During/After, MCO 4790.2 Deadline Rule, & Verified Filters",
+      "x": 0.035,
+      "y": 0.09,
+      "w": 0.72,
+      "h": 0.03
+    },
+    {
+      "str": "Oil Filter 6.5L: NSN 4330-01-398-8484",
+      "x": 0.6,
+      "y": 0.22,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "Primary Fuel: NSN 4330-01-190-3579",
+      "x": 0.6,
+      "y": 0.25,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "Air Filter Elem: NSN 2940-01-188-3776",
+      "x": 0.6,
+      "y": 0.28,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "Trans Filter Kit: NSN 4330-01-121-6350",
+      "x": 0.6,
+      "y": 0.31,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "Alt Drive Belt: NSN 3030-01-179-7606",
+      "x": 0.6,
+      "y": 0.34,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "POL: 15W-40, 80W-90 GL-5, DOT 5 Brake",
+      "x": 0.6,
+      "y": 0.37,
+      "w": 0.36,
+      "h": 0.025
+    },
+    {
+      "str": "Workflow proxy: Before/During/After operator checks -> DA 5988-E / GCSS-MC SR -> Class IX/III issue -> QC verification.",
+      "x": 0.033,
+      "y": 0.935,
+      "w": 0.68,
+      "h": 0.03
+    }
+  ]
+}
