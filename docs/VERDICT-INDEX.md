@@ -582,3 +582,56 @@ form): no entry compresses in this act. Reconciling
 numbers after this act: entries standing whole 50,
 residue entries 18, all verdicts 68; the state counts
 stand at Answered 26, Superseded 26, Unread 16.
+
+Response detection, Wave 7 panel documents act
+(2026-12-22): four Gemini panel documents over the
+UNIFIED-KIT-WAVE7 candidate arrived in Reports &
+Audits with no checkpoint or candidate grading act
+of this side accompanying them, and this act runs
+the response-detection leg over them alone, so
+arrivals do not stand unprocessed for want of a
+checkpoint (the detection hole found 2026-12-22
+16:04 EST; WEBAPP-LOOP-PLAN.md sections 5E and
+5G): S3-WAVE7-SCANNER-SCOPE-AND-DATA-AUTH-AUDIT-
+2026-12-22.md (ID `131807LoCwTzXlnxZG-JMWCOA54MlMqTo`),
+S1-WAVE7-AUDIT-VERDICT-2026-12-22.md (ID
+`1u1fcAoHET_pL2H_5UFztpC-CAazNUG3y`),
+S2-W7-CROSS-PACK-VISUAL-AUDIT.md (ID
+`1w8qFCyZr4-R_vR9aVAhKx1iPBlc1jFD4`), and
+DEVILS-ADVOCATE-CRITIC-WAVE7-2026-12-22.md (ID
+`165i-Z0NHrcMWg5_ABEXPkUwQMD1FZD0r`). The four
+were matched against this index's Unread verdicts
+and the plans index's Issued plans by name,
+subject, and the DV-/RP-/SN-/ZP-/SH-/CB-
+identifier vocabulary. No document names, cites,
+or carries the asks of any Unread verdict: the set
+grades the Wave 7 candidate against Gemini's own
+panel items (the S1, S2, and S3 wave 6 items and
+REL-001 and REL-002) and against closed or
+register ground of this side (DV-031 non-equality,
+standing; DV-043 in its REL-002 form; RP-243's
+scrim verified standing on the candidate; the
+pack-name remainder at 200 hits with the core at
+zero, RP-237's ground), and no Unread verdict's
+subject or filed row is named by any of the four
+(DV-045, DV-046, and DV-048, and RP-234, RP-235,
+RP-236, and RP-244, appear in none of them). No
+state moves. The set stands as the Wave 7
+candidate's panel evidence for the watch's
+grading of that candidate, which this act does
+not perform. One divergence inside the set is
+recorded for that grading, not resolved here: the
+S1 verdict records REL-002 failing on the
+READY_FOR_AUDIT.json it read (ID
+`1oGjyy3mimCZS1addisih4Ck1cYmtj4uh`, 4,017 bytes,
+candidate_id and created_at standing in place of
+release_id and uploaded_last_at), while the
+Devil's Advocate, later the same hour, records
+REL-002 closed on a different READY (ID
+`1mmplWiQEUVFQQBIrIEAqaO5hPe6RXhE4`, 4,516
+bytes): the marker was replaced between the two
+audits. Pruning (the V3 form): no entry compresses
+in this act. Reconciling numbers after this act:
+entries standing whole 50, residue entries 18,
+all verdicts 68; the state counts stand at
+Answered 26, Superseded 26, Unread 16.
