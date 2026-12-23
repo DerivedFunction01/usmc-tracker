@@ -4099,3 +4099,66 @@ series index), or standing as a re-land item under
 the correction plan's claim protocol (none arising
 from this advance); none re-landed by hand and
 none silently dropped.
+
+Maintenance 2026-12-23 (the checkpoint-028 promoted
+pass, gemini-critic-19.md): notes appended on DV-045
+(finding 3: version parity holds at
+3.22.0-wave-e-rc4 on both routers; the row stands
+closed-verified), DV-031 (finding 4: a post-closure
+partial cure on a row standing closed-verified since
+the thirteenth pass: the skeleton's top-level
+checkpoint field reads the RC4 candidate's own name
+and its generator is the versioned gate script
+capture_wave_e_evidence.mjs, the two identity legs
+of pass 18's ask 2 cured; the snapshot set stands
+at 3 against checkpoint-026's 6 and no
+header_overlaps field stands, those legs carried in
+pass 19's ask 2), DV-049 (finding 5), DV-013
+(finding 6), and DV-041 (finding 7: the battery at
+1 of 7 on the promoted tree, anti-slop 44 findings
+as at checkpoint-027, line cap 20 violations against
+16, sds 23 of 30 with 33 errors against 29). No row
+closes in this act. Settled face: standing whole 38
+(27 open, 11 closed), closed residue lines 11,
+archive rows 12, all-time total 49; standing whole
+plus residues equals the all-time total, with the
+DV-026 exception standing as named on the face
+above. Pruning (the V3 form): the eligibility test
+ran over the standing closed set; no row closed in
+this act, and every closed row is cited by an open
+or implemented-unverified row or stands unconsumed
+by a later standing record over its ground, so no
+row is eligible and no row moves to the archive;
+the holding limb for each held row is the citation
+limb unless the row's own note names the consumption
+limb.
+
+Fold-015 successor accounting (DV-033, the
+checkpoint-028 promoted pass, gemini-critic-19.md):
+origin main advanced from 92ba41d to 130a6c0 in
+this act, the checkpoint-028 tree whole on main
+(tree 4844520ad62f829d2afec2dc7fdcc61d78803560,
+1685 tracked files, write-tree proof before the
+commit, fast-forward push, no force, fresh-clone
+verification of tip and tree after the push), the
+superseded main preserved first in the full-refs
+bundle usmc-tracker-pre-main-advance-cp028-2026-12-23.bundle
+(SHA-256 8d663ef546cf449663fb5dfc963faa6a5eb78f4542
+2bb04f0cb599144a551f58, clone-from-bundle proof
+before the push), and the new main published as
+checkpoint fold-015
+(EAF-RELEASE-20261223-0813-fold-015, Drive folder
+1YC0TgG1UpUxGaQMJwRVEiai-Mpfhsg_C) with channel
+twin REBASE-130a6c0 (parts
+1wNtuwu1k2aTmd_QOpQ-L7vHLf7gLP_Qz and
+11L0Hec0mG0eobIUXVEP9e05sTQbrYBN1) and the series
+index updated in place, MD5-verified (index at 40
+entries). Each fold-line delta: carried in the new
+base already (the fold-014 base whole, in 130a6c0's
+ancestry, with the tree evidence above), superseded
+by the checkpoint line's own later form (fold-014's
+checkpoint form, superseded by fold-015 in the
+series index), or standing as a re-land item under
+the correction plan's claim protocol (none arising
+from this advance); none re-landed by hand and
+none silently dropped.

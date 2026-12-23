@@ -229,3 +229,19 @@ index's counts stand at 18 plans (Issued 4, Taken up
 Response detection, document-only act (gemini-checkpoint-watch, 2026-12-23): the run's new Gemini documents (the S1, S2, and S3 PACK-ISO-RC3 audits, the superseded-stub S1 RC3 Doc copy, and the S2 PACK-ISO-RC2 audit carried unprocessed from the pass 18 act; IDs recorded in the verdict index's act of the same date) were matched against this index's Issued plans by name, subject, and the shared identifier vocabulary. The S3 RC3 audit lists MOTOR-T-FULL-DETAIL-PLAN-2026-12-23.md only among the four Issued rows whose flags it verified against this index; a verification listing is not uptake, and no published Gemini document establishes any Issued plan as taken up. No plan state moves. This index's counts stand at 18 plans (Issued 4, Taken up 13, Superseded 1).
 
 Supplement to the document-only act above (same run, 2026-12-23): the S1, S2, and S3 WAVE-E-RC2 audits (IDs recorded in the verdict index's supplement of the same date) arrived during the run, were read and matched in the same run, and name or carry no Issued plan. No plan state moves; counts stand as restated above.
+
+Response detection, checkpoint-028 promoted grading
+act (pass 19, 2026-12-23): the act's new Gemini
+documents (the RC3 and RC4 panels, the RC3 Devil's
+Advocate critic, checkpoint-028 itself, Gemini's gap
+register copy under its new ID, and the S2
+PACK-ISO-RC2 audit carried from the pass 18 act)
+were matched against this index's Issued plans by
+name, subject, and the shared identifier vocabulary.
+The RC3 Devil's Advocate critic holds the RC3
+candidate on the register lint and names the indexes'
+unreconciled state; a hold and an index observation
+are not uptake. No published Gemini document
+establishes any Issued plan as taken up. No plan
+state moves. This index's counts stand at 18 plans
+(Issued 4, Taken up 13, Superseded 1).

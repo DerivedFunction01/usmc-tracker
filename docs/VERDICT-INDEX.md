@@ -71,10 +71,10 @@ under Discrepancies.
 
 | State | Count |
 |---|---|
-| Answered | 45 |
+| Answered | 46 |
 | Superseded | 26 |
 | Unread | 1 |
-| All verdicts | 72 |
+| All verdicts | 73 |
 
 States stand under the visibility and order plan's
 lifecycle (adopted 2026-12-21, decisions D1 to D6 as
@@ -707,3 +707,19 @@ Answered 45, Superseded 26, Unread 1, all verdicts 72.
 Response detection, document-only act (gemini-checkpoint-watch, 2026-12-23): the run's new Gemini documents were matched against this index's Unread verdicts by name, subject, and the shared identifier vocabulary. Processed: S1-AUDIT-PACK-ISO-RC3-2026-12-23.md (Reports & Audits, ID `1OIV4C7C0luH8onsmH_C-89WjuP1EJgPs`), S2-AUDIT-PACK-ISO-RC3-2026-12-23.md (ID `1bVkOiD6jkbvfdrx7S6RBoZh7pVZsppQb`), S3-AUDIT-PACK-ISO-RC3-2026-12-23.md (ID `19Fvk-3wQ4vbgsJkjPhb2ul73s_507oLj`), the superseded-stub Google Doc copy of the S1 RC3 audit (ID `1tf6EsXSz9vNGrOPFgyAjvyehBX8GJ0Mo5qdwBriLmIU`), and S2-AUDIT-PACK-ISO-RC2-2026-12-23.md (ID `1ZmZbbw8bemitJ2EiqiKlozCxyB3EM1LT`), carried unprocessed from the pass 18 act. The S3 RC3 audit names GEMINI-CRITIC-18 only as this index's one standing Unread row, in its index-hygiene finding (S3-RC3-P2-01, table-cell drift), and documents DV-049 standing; no document triages, carries, or closes on pass 18's asks. No verdict state moves. State counts after this act: Answered 45, Superseded 26, Unread 1, all verdicts 72.
 
 Supplement to the document-only act above (same run, 2026-12-23): three further Gemini documents arrived during the run and were read and matched in the same run: S1-WAVE-E-RC2-AUDIT-2026-12-23.md (Reports & Audits, ID `12P_3-GFUnhZEmIZK-UoxC7m14OTjcjFS`), S2-WAVE-E-RC2-AUDIT-2026-12-23.md (ID `1uvY0cI5PxiPE1MGe5XuHlkA0aBqfkjV6`), and S3-WAVE-E-RC2-AUDIT-2026-12-23.md (ID `1SRyT7cZTfr8QR5hTWmssZHwEbVPdFmEP`), the blind panel over the UNIFIED-KIT-WAVE-E-RC2 candidate (not promoted). None names or carries any Unread verdict or Issued plan. No state moves; counts stand as restated above.
+
+Response detection, checkpoint-028 promoted grading
+act (pass 19, 2026-12-23): GEMINI-CRITIC-18 moved
+Unread to Answered on Gemini's gap register copy
+(Docs & Specs, ID `1G15zLJWf8JTiFZvChmd_6A3i5nsS3tA7`),
+whose checkpoint-027 maintenance entry closes
+RP-252 and RP-254 expressly on gemini-critic-18.md
+finding 7, and on checkpoint-028 itself (folder
+`1AjRxFFjSrBzg2zt7eGMkih5LDEVefOuu`), whose tree
+carries pass 18's ask 2 in its cured legs. Pass 19
+enters Unread. Pruning form: no entry was superseded
+by this act, so no entry compresses; the reconciling
+numbers stand as restated in the pass 18 act, with
+this act's entry added whole. State counts after
+this act: Answered 46, Superseded 26, Unread 1, all
+verdicts 73.

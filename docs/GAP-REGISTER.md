@@ -2617,3 +2617,46 @@ standing maintenance entries, so the citation limb
 holds both and neither moves to the archive; no
 other closed row was eligible, and no row moves to
 the archive.
+
+Maintenance 2026-12-23 (the checkpoint-028 promoted
+pass, gemini-critic-19.md): no row closes in this
+act. RP-252 and RP-254 stand closed-verified, held
+on this tree's loaded gate (31 of 31 PASS on this
+side's re-run, L-01 and RC-04 PASS; no regression).
+The data-representation family stands EXERCISED on
+this tree (the loaded population read on the gate's
+drive over both packs; no new representation row
+filed from the sampled surfaces; RP-255 to RP-258
+stand open; the loaded storage line's wording
+change, "Divergence warning" against
+checkpoint-027's "Healthy", recorded as an
+observation at finding 8 of the pass, not a row).
+Notes stand on RP-234, RP-235, and RP-241 (the
+battery legs at their new figures on the promoted
+tree: anti-slop 44 findings, line cap 20 violations,
+sds 23 of 30 with 33 errors; the battery stands at
+1 of 7). Gemini's register copy stands reconciled
+under DV-049 in the divergence register (498 items
+on its face against the canonical 494, under its
+new Drive ID 1G15zLJWf8JTiFZvChmd_6A3i5nsS3tA7; its
+lint reconciliation disambiguated RP-128..RP-132 to
+RP-128-C..RP-132-C on its own face, a form standing
+in neither canonical register; RP-253 absent as a
+table row from both registers); the canonical
+register is not overwritten with the copy. The
+register stands at 494 items all-time: standing
+whole 481 unique IDs (486 row entries: open 457,
+implemented-unverified 6, closed-verified 20,
+closed-other 3), closed residue lines 13, archive
+rows 13; standing whole plus archived equals the
+all-time total and the residue count equals the
+archive count. Pruning (the V3 form): the closed
+set was tested; every closed row stands cited in
+the text of open rows or standing maintenance
+entries, so the citation limb holds the set and no
+row moves to the archive. Fold-015 accounting: the
+checkpoint-028 tree stands whole on origin main at
+130a6c0 (tree 4844520a) in this act, published as
+fold-015; the fold line's delta accounting stands
+on DV-033's successor accounting in the divergence
+register in the same act.
