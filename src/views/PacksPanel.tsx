@@ -77,7 +77,7 @@ export function PacksPanel({ operator, onOperator }: Props) {
           open={Boolean(packs.divergence)}
         >
           <summary className={storageStatusClass} data-testid="storage-status-line">
-            Storage: {storageStatusLabel}
+            Storage (metadata): {storageStatusLabel}
           </summary>
         <div role="list" className="compact">
           <div role="listitem">
@@ -134,7 +134,7 @@ export function PacksPanel({ operator, onOperator }: Props) {
       {packs.missing.length > 0 && (
         <details className="pp-tech-details">
           <summary className="pp-tech-summary">
-            {packs.missing.length} asset payload{packs.missing.length === 1 ? "" : "s"} needed - import asset pack or delta
+            {packs.missing.length} optional asset payload{packs.missing.length === 1 ? "" : "s"} not cached locally (fetched on demand or import asset pack / delta)
           </summary>
           <div role="list" className="compact">
             {packs.missing.slice(0, 8).map((a) => (

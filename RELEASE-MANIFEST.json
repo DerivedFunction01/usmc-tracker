@@ -1,7 +1,7 @@
 {
   "schema": "tracker-release-manifest-v1",
-  "release_id": "UNIFIED-KIT-CP029-RC2-2026-12-23",
-  "version": "3.23.0-cp029-rc2",
+  "release_id": "UNIFIED-KIT-CP030-RC1-2026-12-23",
+  "version": "3.24.0-cp030-rc1",
   "generated_at": "2026-12-23T07:21:52Z",
   "status": "READY_FOR_AUDIT",
   "promoted": false,
@@ -70,12 +70,12 @@
     {
       "id": "WAVE-E-RC4-S2-S3",
       "scope": "wave-e-rc4-winding-grounding-polarities",
-      "summary": "Fixed S2 P1-1 outward face winding (0 negative-volume sub-groups) across jltv_m1279_iter-1.obj (cab_windshield, turret_ring), mt_garage_shell_iter-1.obj (5 shell groups), and mt_yard_frame_iter-1.obj (yard_apron, wash_pad); moved 12 stray cross-axle tube faces from wheel_fr/mr/rr into chassis_frame on all 3 MTVRs (91 faces per wheel); normalized garage shell and yard frame from Z-up to Y-up grounded y_min=0.0; synced embedded-meshes-mt.json and dist-hosted mirrors; updated AssetModelViewer.tsx:1 comment to v3.23.0-cp029-rc2; added DAY/DUSK/NVG desktop and mobile screenshots."
+      "summary": "Fixed S2 P1-1 outward face winding (0 negative-volume sub-groups) across jltv_m1279_iter-1.obj (cab_windshield, turret_ring), mt_garage_shell_iter-1.obj (5 shell groups), and mt_yard_frame_iter-1.obj (yard_apron, wash_pad); moved 12 stray cross-axle tube faces from wheel_fr/mr/rr into chassis_frame on all 3 MTVRs (91 faces per wheel); normalized garage shell and yard frame from Z-up to Y-up grounded y_min=0.0; synced embedded-meshes-mt.json and dist-hosted mirrors; updated AssetModelViewer.tsx:1 comment to v3.24.0-cp030-rc1; added DAY/DUSK/NVG desktop and mobile screenshots."
     },
     {
       "id": "WAVE-E-RC4-S3-P1-1",
       "scope": "embedded-meshes-stride3-flat-array",
-      "summary": "Flattened nested [x, y, z] vertex arrays to flat stride-3 float arrays (len(v) == 3 * vert_count, zero nested arrays, zero NaN/Infinity, all face indices in bounds) across ARCH-MTVR (2436), ARCH-JLTV (1848), ARCH-TRAILER (1608), and ARCH-WRECKER (2172) in secondary pack embedded mesh JSON and mirrored byte-for-byte into dist-hosted/secondary pack embedded mesh JSON. Updated AssetModelViewer.tsx:1 header comment and bumped all 9 version surfaces to 3.23.0-cp029-rc2."
+      "summary": "Flattened nested [x, y, z] vertex arrays to flat stride-3 float arrays (len(v) == 3 * vert_count, zero nested arrays, zero NaN/Infinity, all face indices in bounds) across ARCH-MTVR (2436), ARCH-JLTV (1848), ARCH-TRAILER (1608), and ARCH-WRECKER (2172) in secondary pack embedded mesh JSON and mirrored byte-for-byte into dist-hosted/secondary pack embedded mesh JSON. Updated AssetModelViewer.tsx:1 header comment and bumped all 9 version surfaces to 3.24.0-cp030-rc1."
     }
   ],
   "secondary_pack_plates_note": "Secondary fleet pack carries 169 real payloads (64 OBJ, 94 strict-XML SVG, 11 JSON text_layer), 11 manual_page assets with basis: proxy and dimensional_claim: false, 55 plate_callouts, and 51 media_mappings with explicit kind values. Legacy cross-pack rows have been removed from the primary pack overlay.",
@@ -546,7 +546,7 @@
     "Reversed inward-wound face normals on ARCH-WRECKER (boom_gantry, boom_main, boom_extension, hydraulic_lift) and ARCH-TRAILER (lunette_ring, jack_leg) in both OBJ and embedded mesh JSON",
     "Reconciled all open rows in open_asks_carried against canonical GAP-REGISTER-2026-12-20.md",
     "Refreshed evidence/ax_skeleton.json with non-temp generator name and checkpoint UNIFIED-KIT-WAVE-E-RC4-2026-12-23",
-    "Bumped all 9 version surfaces to 3.23.0-cp029-rc2 (v3.23.0 (cp029-rc2)) and rebuilt offline-file, hosted-web, and server targets"
+    "Bumped all 9 version surfaces to 3.24.0-cp030-rc1 (v3.24.0 (cp030-rc1)) and rebuilt offline-file, hosted-web, and server targets"
   ],
   "candidate_revision": "wave-e-rc4",
   "built_at": "2026-12-23T06:45:30Z"

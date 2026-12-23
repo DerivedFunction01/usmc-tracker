@@ -354,16 +354,67 @@ export function ParetoChart({
               strokeWidth={selected ? 1.8 : 0}
             />
             {(() => {
-              let labelY =
-                top.length === 1
-                  ? Math.min(padT + plotH - 8, by + 18)
-                  : cumPoints[i] && Math.abs((by - 6) - cumPoints[i].cy) < 14
-                    ? Math.max(padT + 10, Math.min(by - 6, cumPoints[i].cy - 10))
-                    : Math.max(padT + 10, by - 6);
-              if (Math.abs(labelY - y80) < 11) {
-                labelY = Math.max(padT + 10, y80 - 6);
+              const labelX = bx + barW / 2;
+              const minSegDist = (px: number, py: number): number => {
+                let best = Infinity;
+                for (let j = 0; j < cumPoints.length; j += 1) {
+                  const pt = cumPoints[j];
+                  const dDot = Math.hypot(px - pt.cx, py - pt.cy);
+                  if (dDot < best) best = dDot;
+                  if (j < cumPoints.length - 1) {
+                    const q = cumPoints[j + 1];
+                    const dx = q.cx - pt.cx;
+                    const dy = q.cy - pt.cy;
+                    const len2 = dx * dx + dy * dy;
+                    const tSeg = len2 > 0 ? Math.max(0, Math.min(1, ((px - pt.cx) * dx + (py - pt.cy) * dy) / len2)) : 0;
+                    const sx = pt.cx + tSeg * dx;
+                    const sy = pt.cy + tSeg * dy;
+                    const dSeg = Math.hypot(px - sx, py - sy);
+                    if (dSeg < best) best = dSeg;
+                  }
+                }
+                const d80 = Math.abs(py - y80);
+                if (d80 < best) best = d80;
+                return best;
+              };
+              const candidates: number[] = [];
+              if (top.length === 1 && bh >= 24) {
+                candidates.push(Math.min(padT + plotH - 8, by + 18));
               }
-              const insideBar = labelY > by + 2 && labelY < padT + plotH - 2 && bh >= 20;
+              if (by - 8 >= padT + 11) candidates.push(by - 8);
+              if (bh >= 24) candidates.push(by + 16);
+              if (bh >= 36) candidates.push(by + 28);
+              if (bh >= 24) candidates.push(Math.min(padT + plotH - 8, by + bh / 2 + 4));
+              if (bh >= 20) candidates.push(padT + plotH - 7);
+              if (by - 18 >= padT + 11) candidates.push(by - 18);
+              if (cumPoints[i] && cumPoints[i].cy - 16 >= padT + 11) {
+                candidates.push(cumPoints[i].cy - 16);
+              }
+              if (cumPoints[i] && cumPoints[i].cy + 18 <= padT + plotH - 7) {
+                candidates.push(cumPoints[i].cy + 18);
+              }
+              if (candidates.length === 0) candidates.push(Math.max(padT + 11, by - 6));
+              const CLEAR_THRESHOLD = 13.5;
+              let labelY = candidates[0];
+              let foundClear = false;
+              for (const cyCand of candidates) {
+                if (minSegDist(labelX, cyCand - 4) >= CLEAR_THRESHOLD && minSegDist(labelX, cyCand) >= CLEAR_THRESHOLD) {
+                  labelY = cyCand;
+                  foundClear = true;
+                  break;
+                }
+              }
+              if (!foundClear) {
+                let bestScore = -1;
+                for (const cyCand of candidates) {
+                  const sc = Math.min(minSegDist(labelX, cyCand - 4), minSegDist(labelX, cyCand));
+                  if (sc > bestScore) {
+                    bestScore = sc;
+                    labelY = cyCand;
+                  }
+                }
+              }
+              const insideBar = labelY > by + 4 && labelY < padT + plotH - 2 && bh >= 20;
               return (
                 <text
                   x={bx + barW / 2}

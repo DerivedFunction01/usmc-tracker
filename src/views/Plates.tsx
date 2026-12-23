@@ -27,9 +27,9 @@ export function Plates({ selectedPlateId, onSelectPlate }: Props) {
                     {String(p.id)}
                   </Button>
                 </td>
-                <td>{String(p.system ?? "")}</td>
-                <td>{String(p.source_grade ?? "")}</td>
-                <td>{String(p.rendition_grade ?? "")}</td>
+                <td>{String(p.system || p.title || "")}</td>
+                <td>{String(p.source_grade || (p.figure_no ? `Fig. ${p.figure_no}` : "N/A"))}</td>
+                <td>{String(p.rendition_grade || (Number(p.anchored) > 0 ? "Vector SVG (anchored)" : "Vector SVG"))}</td>
                 <td>{String(p.anchored ?? 0)}</td>
               </tr>
             ))}
@@ -45,10 +45,10 @@ export function Plates({ selectedPlateId, onSelectPlate }: Props) {
       <Button className="linklike" onClick={() => onSelectPlate(null)}>
         Back to the plate index
       </Button>
-      <h2>{String(detail.plate?.id ?? selectedPlateId)}: {String(detail.plate?.system ?? "")}</h2>
+      <h2>{String(detail.plate?.id ?? selectedPlateId)}: {String(detail.plate?.system || detail.plate?.title || "")}</h2>
       <p>
-        Source grade {String(detail.plate?.source_grade ?? "")}, rendition{" "}
-        {String(detail.plate?.rendition_grade ?? "")}. {String(detail.plate?.source_description ?? "")}
+        Source grade {String(detail.plate?.source_grade || (detail.plate?.figure_no ? `Fig. ${detail.plate.figure_no}` : "N/A"))}, rendition{" "}
+        {String(detail.plate?.rendition_grade || (detail.callouts.length > 0 ? "Vector SVG (anchored)" : "Vector SVG"))}. {String(detail.plate?.source_description ?? "")}
       </p>
       {detail.imageUrl ? (
         <img className="plate-image" src={detail.imageUrl} alt={String(detail.plate?.id ?? selectedPlateId)} />
