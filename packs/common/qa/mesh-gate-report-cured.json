@@ -12,7 +12,7 @@
   "assets": [
     {
       "file": "fst-button-torx.obj",
-      "path": "/home/hatch/workspace/eaf-inventory-research/fastener-worktree/packs/common/assets/obj/fst-button-torx.obj",
+      "path": "packs/common/assets/obj/fst-button-torx.obj",
       "status": "pass",
       "metrics": {
         "verts": 674,
@@ -65,7 +65,7 @@
     },
     {
       "file": "fst-flat-slot.obj",
-      "path": "/home/hatch/workspace/eaf-inventory-research/fastener-worktree/packs/common/assets/obj/fst-flat-slot.obj",
+      "path": "packs/common/assets/obj/fst-flat-slot.obj",
       "status": "pass",
       "metrics": {
         "verts": 363,
@@ -113,7 +113,7 @@
     },
     {
       "file": "fst-hex-bolt.obj",
-      "path": "/home/hatch/workspace/eaf-inventory-research/fastener-worktree/packs/common/assets/obj/fst-hex-bolt.obj",
+      "path": "packs/common/assets/obj/fst-hex-bolt.obj",
       "status": "pass",
       "metrics": {
         "verts": 578,
@@ -155,7 +155,7 @@
     },
     {
       "file": "fst-hex-nut.obj",
-      "path": "/home/hatch/workspace/eaf-inventory-research/fastener-worktree/packs/common/assets/obj/fst-hex-nut.obj",
+      "path": "packs/common/assets/obj/fst-hex-nut.obj",
       "status": "pass",
       "metrics": {
         "verts": 432,
@@ -203,7 +203,7 @@
     },
     {
       "file": "fst-pan-phillips.obj",
-      "path": "/home/hatch/workspace/eaf-inventory-research/fastener-worktree/packs/common/assets/obj/fst-pan-phillips.obj",
+      "path": "packs/common/assets/obj/fst-pan-phillips.obj",
       "status": "pass",
       "metrics": {
         "verts": 530,
@@ -251,7 +251,7 @@
     },
     {
       "file": "fst-socket-cap.obj",
-      "path": "/home/hatch/workspace/eaf-inventory-research/fastener-worktree/packs/common/assets/obj/fst-socket-cap.obj",
+      "path": "packs/common/assets/obj/fst-socket-cap.obj",
       "status": "pass",
       "metrics": {
         "verts": 446,
