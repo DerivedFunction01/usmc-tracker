@@ -67,14 +67,14 @@ OH-01 W2-merge candidate grading act, 2026-12-22).
 The repo standings are the census's one gap, recorded
 under Discrepancies.
 
-## State counts (act V1, 2026-12-21; updated by the six-candidate grading act, 2026-12-22)
+## State counts (act V1, 2026-12-21; updated by the six-candidate grading act, 2026-12-22; restated 2026-12-23 by the master plan's Step 2 accounting cure to the counts the checkpoint-037 promoted pass act (the twenty-eighth pass) settled at this index's tail: the head stood at 74 verdicts, Answered 47, through the acts that brought the index to 82)
 
 | State | Count |
 |---|---|
-| Answered | 47 |
+| Answered | 55 |
 | Superseded | 26 |
 | Unread | 1 |
-| All verdicts | 74 |
+| All verdicts | 82 |
 
 States stand under the visibility and order plan's
 lifecycle (adopted 2026-12-21, decisions D1 to D6 as

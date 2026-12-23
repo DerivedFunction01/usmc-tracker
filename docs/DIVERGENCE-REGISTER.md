@@ -2341,6 +2341,27 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): partially cured —
 
 Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): the WRAPUP candidate manifest's claim that this row stands reopened FALLS on re-verification under §5G — the pass-13 promoted closure stands; the candidate tree's evidence is its base candidate's (skeleton naming OH-01-R6), which reopens nothing. DV-031-class ground standing in the candidate tree itself (the skeleton's version split; evidence/loaded's captures standing as byte-identical cross-pack pairs) is recorded in the reconciliation record for the promoted pass; it does not move this row.
 
+- Accounting note (2026-12-23, the master plan's Step 2
+  accounting cure): this row's standing state is
+  closed-verified, as its head state line reads (closed
+  by the thirteenth pass, gemini-critic-13.md, finding
+  3). The "stands open" sentences in the notes above
+  (the tenth pass's reopening, the eleventh and twelfth
+  passes' promoted notes, the cp022-r1 candidate note)
+  are superseded mid-section notes, each predating the
+  pass-13 closure, and the reconciliation paragraph
+  immediately above rules the closure stands against
+  the candidate reopening claim. A section reading that
+  takes the cp022-r1 note as the row's state yields a
+  twenty-seventh open row against the register's
+  settled face; that reading is the mechanism of the
+  26-against-27 discrepancy the Gemini handoff
+  reconciliation recorded, and it does not stand. The
+  row is counted closed-verified in every settled face
+  from pass 13 on, pass 23's post-closure confirmation
+  and pass 27's citation-limb holding (cited by DV-044,
+  DV-047, DV-050) included.
+
 ## DV-032. The motor-t pack's entry_count convention
 
 - Subject: packs/motor-t/manifest.json's entry_count
@@ -3223,6 +3244,15 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): partially cured on 
   under the pruning lifecycle. The row stands whole and unedited
   in webapp-loop/divergence-register-archive.md (batch 2,
   2026-12-23), consumed by gemini-critic-14.md (pass 14), the OH-01 W2-remediation candidate pass, and the S1 CP032-RC1 audit section 3.
+- Closure evidence (named 2026-12-23, the master plan's
+  Step 2 accounting cure): closed-verified by the
+  thirteenth pass, gemini-critic-13.md, finding 1 (the
+  promoted checkpoint-022 folder carries the standing
+  form whole, its tarball verifying byte for byte
+  against its manifest), as the row's archive copy
+  states on its face. The pointer stands here so the
+  residue carries the closure act, not only its
+  consuming records.
 
 ## DV-044. The checkpoint-023 candidate's evidence regeneration is a header re-stamp
 - Filed by the checkpoint-023 r1 candidate pass
@@ -4437,3 +4467,83 @@ the checkpoint-037 base carries the loaded gate at
 32 of 32 on this side's re-run and the version at
 3.28.0-cp037-rc1 with parity 9 of 9); none re-landed
 by hand and none silently dropped.
+
+Maintenance 2026-12-23 (the master plan's Step 2
+register accounting cure, 2026-12-23-gemini-handoff-
+master-plan): the register's accounting recomputed
+mechanically from its rows at this act, and the
+defects the Gemini handoff reconciliation recorded
+against it cured or resolved on the evidence.
+
+The recount. Sections split on their row headers; a
+section is a residue when its body opens with the
+closed-residue line. Main register: 51 sections,
+standing whole 36, closed residue lines 15. Archive:
+16 sections. The four reconciling numbers: standing
+whole 36 plus residues 15 equals the all-time total
+51; archive rows 16 equals residues 15 plus one, the
+one being DV-026, the exception named on this face
+since the pass that settled it: DV-026's pre-reopening
+whole row stands in the archive (batch 1) and its
+reopened, re-closed row stands whole in this register,
+recorded as-is under the registrar form with no
+deletion from either home. The archive's head stood
+at 15 rows, batches 1 to 2, after batch 3 (the pass
+27 pruning act) had moved DV-051; the head is
+restated to 16 rows, batches 1 to 3, in this act, the
+archive's sections unchanged.
+
+Whole-row states, from each section's own state line:
+open 24 (DV-001, DV-003 to DV-009, DV-013, DV-014,
+DV-015, DV-017, DV-023, DV-028, DV-029, DV-030,
+DV-032, DV-039, DV-040, DV-044, DV-046, DV-047,
+DV-048, DV-050), closed 9 (closed: DV-016, DV-021,
+DV-024, DV-034, DV-049; closed-verified: DV-031,
+DV-041, DV-045; and DV-026, closed, standing whole
+under the exception above), implemented-unverified 3
+(DV-036, DV-037, DV-038, moved by the backend act's
+landing on main at 405be15). 24 plus 9 plus 3 equals
+36. Settled face after this act: standing whole 36
+(24 open, 9 closed, 3 implemented-unverified), closed
+residue lines 15, archive rows 16, all-time total 51.
+
+The 26-against-27 reading, resolved. The handoff
+reconciliation's Deliverable 1 restated this
+register's settled face (at 779a146, before the
+landing act) as 26 open and 10 closed, and recorded
+that a section reading yields 27 candidate open IDs
+against the face's 26. Recomputed from the rows at
+779a146, the settled face stood at 27 open and 9
+closed, as this register's own pass 27 settled face
+states; the only state changes since are the three
+implemented-unverified moves above. The
+reconciliation's restatement is a miscount in the
+reconciliation, with its mechanism named: its open
+enumeration omits DV-046 (filed open at the owed
+grading pass, 2026-12-22) and counts DV-031 open
+against its pass-13 closed-verified closure, the
+second error fed by DV-031's superseded mid-section
+"stands open" notes, which the accounting note
+appended to DV-031's row in this act now rules on the
+row's face. The plan claim annex's divergence
+denominator (26 open) inherits the miscount; the
+corrected in-scope mass is 27 rows (24 open, 3
+implemented-unverified), accounted in the gap
+register's Step 2 entry.
+
+Closure evidence pointers, supplied. DV-043: closed-
+verified by the thirteenth pass, gemini-critic-13.md,
+finding 1, as its archive row states; the pointer is
+now named on its residue in this register as well.
+DV-049: closed by the single-register act of
+2026-12-23 on the owner's direction (2026-12-23
+11:32 EST), its Closure entry standing on its own
+row: the three trashed copies of Gemini's living
+register named there by Drive ID, the full naming in
+the gap register's maintenance entry of the same
+date. Neither row is reopened: the evidence stood on
+the rows; what was owed was the pointer in the form
+the reconciliation's pass could read, and it stands
+supplied. No row is filed, opened, closed, or
+renumbered by this act beyond the two residue and
+note amendments above.

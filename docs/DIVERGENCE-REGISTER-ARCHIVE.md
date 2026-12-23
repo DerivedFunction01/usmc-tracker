@@ -20,8 +20,13 @@ and Reports & Audits, updated in place; the repository at
 `docs/DIVERGENCE-REGISTER-ARCHIVE.md` on branch
 `gap-register-2026-12-20`.
 
-Archive count: 15 rows (batches 1 to 2). The main register's head
-carries the reconciling numbers.
+Archive count: 16 rows (batches 1 to 3: batch 1, 12 rows;
+batch 2, 3 rows; batch 3, the pass 27 pruning act, 1 row,
+DV-051). The main register's head carries the reconciling
+numbers. (Count restated 2026-12-23, the master plan's
+Step 2 accounting cure: the head stood at 15 rows, batches
+1 to 2, after batch 3 had moved DV-051 here; the sections
+below always carried the 16 rows.)
 
 ## Batch 1 (act V3, 2026-12-21)
 
