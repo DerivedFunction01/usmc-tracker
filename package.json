@@ -1,7 +1,7 @@
 {
   "name": "ops-tracker-static-app",
   "private": true,
-  "version": "3.24.0-cp030-rc1",
+  "version": "3.25.0-cp032-rc1",
   "type": "module",
   "scripts": {
     "build": "node build.mjs --target=offline-file",

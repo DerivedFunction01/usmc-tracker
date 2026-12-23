@@ -1,32 +1,35 @@
 {
   "schema": "tracker-release-manifest-v1",
-  "release_id": "UNIFIED-KIT-CP030-RC1-2026-12-23",
-  "version": "3.24.0-cp030-rc1",
-  "generated_at": "2026-12-23T11:28:39Z",
+  "release_id": "UNIFIED-KIT-CP032-RC1-2026-12-23",
+  "version": "3.25.0-cp032-rc1",
+  "generated_at": "2026-12-23T12:01:42Z",
   "status": "READY_FOR_AUDIT",
   "promoted": false,
   "self_certified": false,
-  "base_candidate": "UNIFIED-KIT-CP030-SCANNER-ZERO-RC2-2026-12-23",
-  "base_checkpoint": "checkpoint-030",
+  "base_candidate": "UNIFIED-KIT-CP030-SCANNER-ZERO-RC3-2026-12-23",
+  "base_checkpoint": {
+    "checkpoint_id": "checkpoint-031",
+    "tarball_sha256": "ef67d4c801a2ec26c0337d26df6a2f7e97f8a8413055cf0c5526660f4cd30c71"
+  },
   "frozen_baseline_ref": "checkpoint-027 (sha256:b94115ea6f6c65a1263403f6fad52eb1269ff90883f400c2696968c672aa0e3f)",
   "artifacts": {
     "offline_html": {
       "path": "dist/tracker-app.html",
-      "bytes": 3269560,
-      "sha256": "f9be05b72821bc521a807e300023d8d3f4e9b51f632c06ac56eccf6dea1e3dee",
-      "size_bytes": 3269560
+      "bytes": 3269908,
+      "sha256": "a8af0d2b1f0446c0584e4313d53617147f7f8d034598bac29efbadb88b43365a",
+      "size_bytes": 3269908
     },
     "hosted_html": {
       "path": "dist-hosted/tracker-app.html",
-      "bytes": 3276287,
-      "sha256": "05c613a7fd7c84029b7793cdb98b6d2a85a1c102c6ce5c32e7011bd2bfffd071",
-      "size_bytes": 3276287
+      "bytes": 3276635,
+      "sha256": "a0ebae1adc803d88c8ec4905a9d9182973adfe8455f3e1a60d5e240e9a0909b2",
+      "size_bytes": 3276635
     },
     "hosted_index": {
       "path": "dist-hosted/index.html",
-      "bytes": 3276287,
-      "sha256": "05c613a7fd7c84029b7793cdb98b6d2a85a1c102c6ce5c32e7011bd2bfffd071",
-      "size_bytes": 3276287
+      "bytes": 3276635,
+      "sha256": "a0ebae1adc803d88c8ec4905a9d9182973adfe8455f3e1a60d5e240e9a0909b2",
+      "size_bytes": 3276635
     }
   },
   "remediations_applied": [
@@ -544,8 +547,10 @@
     "Reversed inward-wound face normals on ARCH-WRECKER (boom_gantry, boom_main, boom_extension, hydraulic_lift) and ARCH-TRAILER (lunette_ring, jack_leg) in both OBJ and embedded mesh JSON",
     "Reconciled all open rows in open_asks_carried against canonical GAP-REGISTER-2026-12-20.md",
     "Refreshed evidence/ax_skeleton.json with non-temp generator name and checkpoint UNIFIED-KIT-WAVE-E-RC4-2026-12-23",
-    "Bumped all 9 version surfaces to 3.24.0-cp030-rc1 (v3.24.0 (cp030-rc1)) and rebuilt offline-file, hosted-web, and server targets"
+    "Bumped all 9 version surfaces to 3.24.0-cp030-rc1 (v3.24.0 (cp030-rc1)) and rebuilt offline-file, hosted-web, and server targets",
+    "RP-252 / DV-051: shortened PacksPanel storage status labels and enforced single-line ellipsis truncation on .pp-storage-summary across gc4-07, gc4-10, and gc4-11 CSS",
+    "Bumped all version-parity surfaces to 3.25.0-cp032-rc1 (v3.25.0 (cp032-rc1)) and rebuilt server/dist, dist/tracker-app.html, dist-hosted/tracker-app.html, and dist-hosted/index.html"
   ],
-  "candidate_revision": "UNIFIED-KIT-CP030-SCANNER-ZERO-RC3-2026-12-23",
-  "built_at": "2026-12-23T11:28:39Z"
+  "candidate_revision": "UNIFIED-KIT-CP032-RC1-2026-12-23",
+  "built_at": "2026-12-23T12:01:42Z"
 }

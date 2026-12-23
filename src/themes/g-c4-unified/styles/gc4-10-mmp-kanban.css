@@ -222,13 +222,15 @@
 }
 .pp-storage-details { margin: 6px 0 10px; }
 .pp-storage-summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  line-height: 1.25;
+  max-height: 32px;
   font-size: 0.78rem;
   font-weight: 600;
-  white-space: nowrap;
-  max-width: 100%;
   cursor: pointer;
   list-style: none;
   padding: 3px 10px;

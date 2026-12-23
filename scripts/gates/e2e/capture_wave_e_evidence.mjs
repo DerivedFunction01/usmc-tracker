@@ -16,7 +16,7 @@ const playwright = require("playwright-core");
 const ROOT = process.cwd();
 const HTML_PATH = path.join(ROOT, "dist", "tracker-app.html");
 const LOADED_DIR = path.join(ROOT, "evidence", "loaded");
-const SHOTS_DIR = "/working_dir/c_1384cfd91d4ee76d/artifacts/file_generation/ttl=63d/output/cp030_screenshots";
+const SHOTS_DIR = "/working_dir/c_6cd60a8d42787cfc/artifacts/file_generation/ttl=63d/output/cp032_screenshots";
 const AX_PATH = path.join(ROOT, "evidence", "ax_skeleton.json");
 const CHROMIUM_PATH = process.env.CHROMIUM_PATH || "/usr/bin/chromium";
 
@@ -36,9 +36,9 @@ const primaryPackId = variantPacks[0];
 const secondaryPackId = variantPacks[1];
 console.log("DYNAMIC_PACKS:", { primaryPackId, secondaryPackId, all: variantPacks });
 
-const RELEASE_ID = "UNIFIED-KIT-CP030-RC1-2026-12-23";
-const VERSION = "3.24.0-cp030-rc1";
-const VERSION_LABEL = "v3.24.0 (cp030-rc1)";
+const RELEASE_ID = "UNIFIED-KIT-CP032-RC1-2026-12-23";
+const VERSION = "3.25.0-cp032-rc1";
+const VERSION_LABEL = "v3.25.0 (cp032-rc1)";
 const GENERATOR = "scripts/gates/e2e/capture_wave_e_evidence.mjs (Node playwright-core + /usr/bin/chromium, offline file://)";
 
 fs.mkdirSync(LOADED_DIR, { recursive: true });
@@ -163,6 +163,18 @@ async function main() {
       await setTheme(page, "day");
       await page.waitForTimeout(900);
       await capture(page, SHOTS_DIR, `${primaryPackId}_desktop_media_day.png`);
+      await ctx.close();
+    }
+
+    // 3b. Primary pack landscape 844x390 #/media DAY & NVG (DOM-001 stays closed)
+    {
+      const { ctx, page } = await openFresh(browser, primaryPackId, 844, 390, "#/media");
+      await setTheme(page, "day");
+      await page.waitForTimeout(700);
+      await capture(page, SHOTS_DIR, `${primaryPackId}_landscape_844x390_media_day.png`);
+      await setTheme(page, "nvg");
+      await page.waitForTimeout(700);
+      await capture(page, SHOTS_DIR, `${primaryPackId}_landscape_844x390_media_nvg.png`);
       await ctx.close();
     }
 

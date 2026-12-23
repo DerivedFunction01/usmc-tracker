@@ -612,3 +612,13 @@ table.kv { margin-bottom: 12px; }
     font-size: 11px;
   }
 }
+
+.pp-storage-summary {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  line-height: 1.25;
+  max-height: 32px;
+}
