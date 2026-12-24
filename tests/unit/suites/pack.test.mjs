@@ -54,6 +54,55 @@ test("packio: readManifest falls back to the legacy name and convicts absence", 
   );
 });
 
+test("packio: parsePackManifest projects the schema of record and folds the rest into extensions", () => {
+  const parsed = packio.parsePackManifest({
+    schema: "mos-pack-manifest-v1",
+    schema_name: "pack-manifest",
+    pack_id: "pack-z",
+    mos_id: "MOS-Z",
+    display_name: "Pack Z",
+    assets_ver: "z-assets-1",
+    dimensional_claim: false,
+    mounts: ["pack-a"],
+    counts: { assets: 3, parts: 2 },
+    files: [{ path: "assets/z.obj", bytes: 4, sha256: "e".repeat(64) }],
+    pack_specific_note: "folded",
+    entry_count: 3,
+    extensions: { declared_home: "kept", entry_count: 99 },
+  });
+  assert.equal(parsed.pack_id, "pack-z");
+  assert.equal(parsed.assets_ver, "z-assets-1");
+  assert.deepEqual(parsed.mounts, ["pack-a"]);
+  assert.deepEqual(parsed.counts, { assets: 3, parts: 2 });
+  assert.equal(parsed.files.length, 1);
+  assert.equal("pack_specific_note" in parsed, false);
+  assert.equal("entry_count" in parsed, false);
+  assert.equal(parsed.extensions.pack_specific_note, "folded");
+  assert.equal(parsed.extensions.declared_home, "kept");
+  // A key declared under extensions wins over the folded top-level copy.
+  assert.equal(parsed.extensions.entry_count, 99);
+});
+
+test("packio: parsePackManifest convicts a foreign schema and a missing pack_id", () => {
+  assert.throws(() => packio.parsePackManifest({ schema: "other-v9", pack_id: "pack-z" }), /schema is not/);
+  assert.throws(() => packio.parsePackManifest({ schema: "mos-pack-manifest-v1" }), /no pack_id/);
+  assert.throws(() => packio.parsePackManifest("not-an-object"), /not a JSON object/);
+});
+
+test("packio: readPackManifest reads the pack name and falls back to the legacy name", () => {
+  const body = JSON.stringify({ schema: "mos-pack-manifest-v1", pack_id: "pack-z", mos_id: "MOS-Z" });
+  assert.equal(packio.readPackManifest({ "pack-manifest.json": strToU8(body) }).pack_id, "pack-z");
+  assert.equal(packio.readPackManifest({ "manifest.json": strToU8(body) }).mos_id, "MOS-Z");
+  assert.throws(() => packio.readPackManifest({}), /carries no pack-manifest\.json/);
+});
+
+test("packio: isPackManifestEntryName recognizes manifest entries at any depth", () => {
+  assert.equal(packio.isPackManifestEntryName("pack-manifest.json"), true);
+  assert.equal(packio.isPackManifestEntryName("folder/manifest.json"), true);
+  assert.equal(packio.isPackManifestEntryName("folder/other.json"), false);
+  assert.equal(packio.isPackManifestEntryName("pack-manifest.json.bak"), false);
+});
+
 test("packio: writeAssetPack places payloads under assets and carries the manifest", () => {
   const bytes = packio.writeAssetPack(
     [{ storage_key: "img/plate-1.bin", bytes: new Uint8Array([7, 8]) }],

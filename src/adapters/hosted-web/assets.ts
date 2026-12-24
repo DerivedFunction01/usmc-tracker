@@ -1,3 +1,4 @@
+import type { AssetManifest as PackAssetManifest } from "../../core/packio";
 import type { AssetManifest, AssetsAdapter } from "../types";
 import type { HostedWebConfig } from "./config";
 
@@ -25,7 +26,7 @@ export class HostedHttpAssetsAdapter implements AssetsAdapter {
   async fetchManifest(): Promise<AssetManifest> {
     const res = await fetch(this.urlFor("pack-manifest.json"), { method: "GET" });
     if (!res.ok) throw new Error(`HTTP ${res.status} loading asset manifest`);
-    const parsed = (await res.json()) as { assets_ver?: string; paths?: string[] };
+    const parsed = (await res.json()) as PackAssetManifest & { paths?: string[] };
     if (typeof parsed.assets_ver === "string") this.ver = parsed.assets_ver;
     this.manifestPaths = Array.isArray(parsed.paths) ? [...parsed.paths].sort() : [];
     return {

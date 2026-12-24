@@ -1,5 +1,6 @@
 /* Headless client-side .zip hydrator (G-C4 v2.7.0). */
 import { readAndHashZip } from "../../core/ports";
+import { isPackManifestEntryName, parsePackManifest } from "../../core/packio";
 import type { EmbeddedMesh } from "./viewerMath";
 import type { Q5FamilyRecord, Q5InstanceRow } from "../../core/domain/itemProjections";
 
@@ -130,6 +131,7 @@ export async function hydrateSpatialZip(file: File): Promise<HydratedZipResult> 
   let objCount = 0;
   let svgCount = 0;
   let jsonCount = 0;
+  let sawPackManifest = false;
   let packKind: HydratedZipResult["packKind"] = "generic-zip";
 
   for (const name of entryNames) {
@@ -143,14 +145,16 @@ export async function hydrateSpatialZip(file: File): Promise<HydratedZipResult> 
       svgNames.push(name);
     } else if (low.endsWith(".json")) {
       jsonCount++;
-      if (
-        low === "pack-manifest.json" ||
-        low.endsWith("/pack-manifest.json") ||
-        low === "manifest.json" ||
-        low.endsWith("/manifest.json")
-      ) {
+      if (isPackManifestEntryName(low)) {
         try {
           const parsed = JSON.parse(decoder.decode(files[name])) as Record<string, unknown>;
+          try {
+            parsePackManifest(parsed);
+            sawPackManifest = true;
+          } catch {
+            // Not a pack manifest under the schema of record; the
+            // class-record readings below still apply to the entry.
+          }
           if (parsed.queue === "Q5_GROUPED_TOOL_FAMILIES" && Array.isArray(parsed.families)) {
             packKind = "q5-grouped-tools";
             q5Families = (parsed.families as Array<Record<string, unknown>>).map((fam) => ({
@@ -195,7 +199,7 @@ export async function hydrateSpatialZip(file: File): Promise<HydratedZipResult> 
     }
   }
 
-  if (packKind === "generic-zip" && (file.name.toLowerCase().includes("spatial-assets") || objCount > 20)) {
+  if (packKind === "generic-zip" && (sawPackManifest || objCount > 20)) {
     packKind = "spatial-assets";
   }
 

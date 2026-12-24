@@ -20,7 +20,7 @@ import {
   resolvePackIdFromUrl,
 } from "./packIsolation";
 import {
-  readPack, readManifest, writeRecordsPack, writeAssetPack,
+  readPack, readManifest, writeRecordsPack, writeAssetPack, PACK_MANIFEST_NAME,
   type RecordsManifest, type AssetManifest,
 } from "./packio";
 
@@ -415,7 +415,7 @@ export class TrackerStore {
   private async loadRecordsPackInternal(bytes: Uint8Array): Promise<ImportReport> {
     this.clearUnloadMarker();
     const files = readPack(bytes);
-    const manifest = readManifest<RecordsManifest>(files, "pack-manifest.json", "records-manifest.json");
+    const manifest = readManifest<RecordsManifest>(files, PACK_MANIFEST_NAME, "records-manifest.json");
     const dbBytes = files[manifest.db_file];
     if (!dbBytes) throw new Error(`records pack carries no ${manifest.db_file}`);
     const digest = await sha256Hex(dbBytes);
@@ -477,7 +477,7 @@ export class TrackerStore {
       try {
         const files = readPack(decodeBase64ToBytes(b64));
         const mountedManifest = readManifest<RecordsManifest>(
-          files, "pack-manifest.json", "records-manifest.json");
+          files, PACK_MANIFEST_NAME, "records-manifest.json");
         const mountedBytes = files[mountedManifest.db_file];
         if (!mountedBytes) continue;
         const mountedDb = await TrackerDb.open(mountedBytes);
@@ -536,7 +536,7 @@ export class TrackerStore {
 
   private async ingestAssetPack(bytes: Uint8Array): Promise<ImportReport> {
     const files = readPack(bytes);
-    const manifest = readManifest<AssetManifest>(files, "pack-manifest.json", "assets-manifest.json");
+    const manifest = readManifest<AssetManifest>(files, PACK_MANIFEST_NAME, "assets-manifest.json");
     let added = 0;
     let skipped = 0;
     for (const entry of manifest.carried) {
