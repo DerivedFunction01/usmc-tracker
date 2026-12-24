@@ -1,0 +1,145 @@
+/* Unit suite runner. The harness contract stands in HARNESS.md beside
+ * this file: read it before adding a suite.
+ *
+ * Form: esbuild bundles the TypeScript modules under test into a
+ * fresh temp dir (the standing test scripts' form), then node --test
+ * runs every suite file under suites/ in parallel, one process per
+ * file. Offline throughout: the bundles carry their dependencies,
+ * the fixtures are fictional and fixed, and no suite reaches a
+ * network, a live database, or the tree's own state dirs.
+ */
+import { build } from "esbuild";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(HERE, "..", "..");
+const SUITES = join(HERE, "suites");
+
+const bundleDir = mkdtempSync(join(tmpdir(), "tracker-unit-bundles-"));
+
+// A fictional pack registry in the build's own shape, standing in for
+// the __PACK_REGISTRY__ global the build injects. No real pack id
+// appears: pack-a is a standalone seeded pack, pack-b extends pack-a,
+// pack-c is a records-less library other packs mount.
+const FIXTURE_REGISTRY = [
+  {
+    pack_id: "pack-a",
+    mos_id: "mos-a",
+    starter_records_embedded: true,
+    has_inventory_seed: true,
+    extends: [],
+    mounts: [],
+  },
+  {
+    pack_id: "pack-b",
+    mos_id: "mos-b",
+    starter_records_embedded: true,
+    has_inventory_seed: false,
+    extends: ["pack-a"],
+    mounts: [],
+  },
+  {
+    pack_id: "pack-c",
+    mos_id: "mos-c",
+    starter_records_embedded: false,
+    has_inventory_seed: false,
+    extends: [],
+    mounts: [],
+  },
+];
+
+const coreEntry = join(bundleDir, "core-entry.ts");
+writeFileSync(
+  coreEntry,
+  [
+    `export * as hash from ${JSON.stringify(join(ROOT, "src/core/hash.ts"))};`,
+    `export * as routing from ${JSON.stringify(join(ROOT, "src/core/routing.ts"))};`,
+    `export * as csv from ${JSON.stringify(join(ROOT, "src/core/utils/csv.ts"))};`,
+    `export * as dates from ${JSON.stringify(join(ROOT, "src/core/utils/dates.ts"))};`,
+    `export * as naturalCompare from ${JSON.stringify(join(ROOT, "src/core/utils/naturalCompare.ts"))};`,
+    `export * as humanLabels from ${JSON.stringify(join(ROOT, "src/core/domain/humanLabels.ts"))};`,
+    `export * as locateRoute from ${JSON.stringify(join(ROOT, "src/core/domain/locateRoute.ts"))};`,
+    `export * as mediaHotspot from ${JSON.stringify(join(ROOT, "src/core/domain/mediaHotspot.ts"))};`,
+    `export * as structureFamily from ${JSON.stringify(join(ROOT, "src/core/domain/structureFamily.ts"))};`,
+    `export * as mmpSchema from ${JSON.stringify(join(ROOT, "src/core/domain/mmpSchema.ts"))};`,
+    `export * as workPackageSchema from ${JSON.stringify(join(ROOT, "src/core/domain/workPackageSchema.ts"))};`,
+    `export * as workPackageRollup from ${JSON.stringify(join(ROOT, "src/core/domain/workPackageRollup.ts"))};`,
+    `export * as recordGovernance from ${JSON.stringify(join(ROOT, "src/core/domain/recordGovernance.ts"))};`,
+    `export * as workflowContracts from ${JSON.stringify(join(ROOT, "src/core/domain/workflowContracts.ts"))};`,
+    `export * as itemProjections from ${JSON.stringify(join(ROOT, "src/core/domain/itemProjections.ts"))};`,
+    `export * as xlsxWriter from ${JSON.stringify(join(ROOT, "src/core/domain/xlsxWriter.ts"))};`,
+    `export * as xlsxTemplates from ${JSON.stringify(join(ROOT, "src/core/domain/xlsxTemplates.ts"))};`,
+    `export * as assets from ${JSON.stringify(join(ROOT, "src/core/assets.ts"))};`,
+    `export * as packio from ${JSON.stringify(join(ROOT, "src/core/packio.ts"))};`,
+    `export * as packIsolation from ${JSON.stringify(join(ROOT, "src/core/packIsolation.ts"))};`,
+    `export { TrackerDb } from ${JSON.stringify(join(ROOT, "src/core/db.ts"))};`,
+    `export * as queries from ${JSON.stringify(join(ROOT, "src/core/queries.ts"))};`,
+    `export * as sessions from ${JSON.stringify(join(ROOT, "src/core/sessions.ts"))};`,
+    `export * as qrSvg from ${JSON.stringify(join(ROOT, "src/core/waveA/qrSvg.ts"))};`,
+    `export * as waveA from ${JSON.stringify(join(ROOT, "src/core/waveA/waveAStateAdapter.ts"))};`,
+    `export * as deltaIo from ${JSON.stringify(join(ROOT, "src/core/waveA/deltaIo.ts"))};`,
+    `import { createAdapters as __createAdapters } from ${JSON.stringify(join(ROOT, "src/adapters/index.ts"))};`,
+    `import { registerWaveABundleFactory as __registerWaveABundleFactory } from ${JSON.stringify(join(ROOT, "src/core/ports/waveABundle.ts"))};`,
+    `__registerWaveABundleFactory((packSha256) => __createAdapters(packSha256));`,
+    "",
+  ].join("\n")
+);
+
+await build({
+  entryPoints: [coreEntry],
+  bundle: true,
+  format: "esm",
+  platform: "node",
+  outfile: join(bundleDir, "core.mjs"),
+  external: ["node:fs", "node:crypto", "node:path", "node:os", "fs", "crypto", "path", "os"],
+  banner: { js: 'import { createRequire as __cr } from "node:module"; const require = __cr(import.meta.url);' },
+  define: {
+    __BUILD_TARGET__: JSON.stringify("offline-file"),
+    __API_BASE_URL__: JSON.stringify(""),
+    __PACK_REGISTRY__: JSON.stringify(FIXTURE_REGISTRY),
+  },
+  logLevel: "silent",
+});
+
+const serverEntry = join(bundleDir, "server-entry.ts");
+writeFileSync(
+  serverEntry,
+  [
+    `export * as store from ${JSON.stringify(join(ROOT, "server/src/store.ts"))};`,
+    `export * as router from ${JSON.stringify(join(ROOT, "server/src/router.ts"))};`,
+    `export * as packRegistry from ${JSON.stringify(join(ROOT, "server/src/packRegistry.ts"))};`,
+    `export * as packEnv from ${JSON.stringify(join(ROOT, "server/src/packEnv.ts"))};`,
+    "",
+  ].join("\n")
+);
+
+await build({
+  entryPoints: [serverEntry],
+  bundle: true,
+  format: "cjs",
+  platform: "node",
+  outfile: join(bundleDir, "server.cjs"),
+  logLevel: "silent",
+});
+
+const suiteFiles = readdirSync(SUITES)
+  .filter((name) => name.endsWith(".test.mjs"))
+  .sort()
+  .map((name) => join(SUITES, name));
+
+if (suiteFiles.length === 0) {
+  console.error("unit runner: no suite files under tests/unit/suites");
+  process.exit(1);
+}
+
+const result = spawnSync(process.execPath, ["--test", ...suiteFiles], {
+  cwd: ROOT,
+  stdio: "inherit",
+  env: { ...process.env, TRACKER_UNIT_BUNDLE_DIR: bundleDir },
+});
+
+process.exit(typeof result.status === "number" ? result.status : 1);

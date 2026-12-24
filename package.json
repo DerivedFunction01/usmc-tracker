@@ -14,6 +14,7 @@
     "test:workstate": "node tools/test-workstate.mjs",
     "test:db": "node tools/test-db-inline.mjs",
     "test:roundtrip": "node tools/roundtrip.mjs",
+    "test:unit": "node tests/unit/run.mjs",
     "verify": "node tools/gate/check.mjs --target .",
     "migrate": "node scripts/migrate.mjs",
     "seed": "node scripts/seed.mjs",
