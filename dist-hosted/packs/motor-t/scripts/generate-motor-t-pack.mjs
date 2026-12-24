@@ -1,7 +1,7 @@
 /* Deterministic generator for packs/motor-t/ showcase pack (612 rows, 7 archetypes).
  * JS port of generate-motor-t-pack.py; output is byte-identical to the
  * Python form (see the port proof record). */
-import { readdirSync, rmSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   OUT,
@@ -16,6 +16,7 @@ import {
 import { F } from "./pyformat.mjs";
 import { buildWorkPackages } from "./motor_t_packages.mjs";
 import { applySeedCures, countsByField, writeComposedPair } from "./seed_compose.mjs";
+import { buildVehicleState, registerEndItems } from "./vehicle_state.mjs";
 
 const ARCHETYPES = [
   {
@@ -481,8 +482,45 @@ function listFilesRecursive(dir) {
   return out;
 }
 
+/* The MTD-06 vehicle state derivation over the build's own inputs:
+ * the cured rows, the MMP tasks and work packages, the triage holds,
+ * and the register of record's end items as MTD-02 completed them.
+ * The register inputs are read before either build mode runs (the
+ * full mode rebuilds OUT whole); where the register does not stand,
+ * the join stands empty with its absences named. */
+function readRegisterInputs() {
+  const registerCsvPath = join(OUT, "register", "items.csv");
+  const endItems = existsSync(registerCsvPath)
+    ? registerEndItems(readFileSync(registerCsvPath, "utf8"))
+    : [];
+  const lockPath = join(OUT, "register.lock.json");
+  const lock = existsSync(lockPath) ? JSON.parse(readFileSync(lockPath, "utf8")) : null;
+  return { endItems, lock };
+}
+
+/* The state document is a derived data file at the seed pair's
+ * scale, so it stands in the seed writer's compact form, not the
+ * pack-file indent form. */
+function writeVehicleState(vehicleState) {
+  writeFileSync(join(OUT, "vehicle_state.json"), `${JSON.stringify(vehicleState)}\n`, "utf8");
+}
+
+function buildStateDocument(invRows, triage, wpPack, mmpTasks, endItems, lock) {
+  return buildVehicleState({
+    rows: invRows,
+    tasks: mmpTasks,
+    wpFile: wpPack,
+    holds: triage,
+    archetypes: ARCHETYPES,
+    endItems,
+    registerVer: lock?.current_snapshot?.register_ver ?? null,
+    asOf: REF_DATE,
+  });
+}
+
 function main() {
   const seedsOnly = process.argv.includes("--seeds-only");
+  const { endItems, lock } = readRegisterInputs();
   if (!seedsOnly) {
     rmSync(OUT, { recursive: true, force: true });
     ensureDir(OUT);
@@ -490,6 +528,8 @@ function main() {
 
   const [invRows, triage] = buildInventoryAndTriage();
   applySeedCures(invRows);
+  const [wpPack, mmpTasks] = buildWorkPackages(invRows, ARCHETYPES);
+  const vehicleState = buildStateDocument(invRows, triage, wpPack, mmpTasks, endItems, lock);
 
   if (seedsOnly) {
     // The composed pair: tool_family rows stand in packs/common under
@@ -497,11 +537,10 @@ function main() {
     // pack-file regeneration in this mode.
     const [mtRows, cmRows] = writeComposedPair(invRows, OUT);
     writeJson(join(OUT, "triage_holds.json"), { schema: "eaf-triage-holds-v1", pack_id: "motor-t", holds: triage });
-    console.log(`Regenerated composed seed pair: motor-t ${mtRows.length} rows, common ${cmRows.length} rows, ${triage.length} holds`);
+    writeVehicleState(vehicleState);
+    console.log(`Regenerated composed seed pair: motor-t ${mtRows.length} rows, common ${cmRows.length} rows, ${triage.length} holds, ${vehicleState.vehicles.length} vehicle state records`);
     return;
   }
-
-  const [wpPack, mmpTasks] = buildWorkPackages(invRows, ARCHETYPES);
 
   writeJson(join(OUT, "archetypes.json"), ARCHETYPES);
   const distinctManufacturers = [...new Set(invRows.filter((r) => r.manufacturer).map((r) => r.manufacturer))].sort();
@@ -518,6 +557,7 @@ function main() {
   writeJson(join(OUT, "work_packages.json"), wpPack);
   writeJson(join(OUT, "mmp_tasks.json"), { schema: "eaf-mmp-tasks-v1", pack_id: "motor-t", mos_id: "MOTOR-T", tasks: mmpTasks });
   writeJson(join(OUT, "triage_holds.json"), { schema: "eaf-triage-holds-v1", pack_id: "motor-t", holds: triage });
+  writeVehicleState(vehicleState);
   writeJson(join(OUT, "bay_yard_scene_contract.json"), {
     schema: "bay-yard-scene-contract-v1", pack_id: "motor-t",
     basis: "proxy", dimensional_claim: false, privacy_clean: true,
@@ -552,7 +592,7 @@ function main() {
     schema: "mos-pack-manifest-v1", pack_id: "motor-t", mos_id: "MOTOR-T",
     display_name: "Motor Transport / HMMWV Fleet Showcase",
     pack_namespace: "packs/motor-t/", source_archive: "motor-t-spatial-assets-v3.1.0.zip",
-    register_ver: "mt-reg-2026.12.24-mtd02", labeling_ver: "mt-lbl-v3.1",
+    register_ver: "mt-reg-2026.12.24-mtd06", labeling_ver: "mt-lbl-v3.1",
     assets_ver: `mt-assets-${allFiles.length + 1}-v3.1.0`,
     dimensional_claim: false, basis: "proxy", lod_fastener_ban: true,
     inventory_row_count: invRows.length, archetype_count: ARCHETYPES.length,

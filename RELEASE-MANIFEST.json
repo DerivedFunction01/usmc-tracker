@@ -2,7 +2,7 @@
   "schema": "tracker-release-manifest-v1",
   "release_id": "UNIFIED-KIT-CP043-2026-12-24",
   "version": "3.32.0-cp043-rc1",
-  "generated_at": "2026-12-23T21:00:21Z",
+  "generated_at": "2026-12-24T13:31:56Z",
   "status": "READY_FOR_AUDIT",
   "promoted": false,
   "self_certified": false,
@@ -12,18 +12,18 @@
   "artifacts": {
     "offline_html": {
       "path": "dist/tracker-app.html",
-      "bytes": 3231911,
-      "sha256": "232dd80fcee67a28b67fc075a68a2f523e5518a88beb334321a2d50fa7108d70"
+      "bytes": 3014898,
+      "sha256": "779686c53727c31aebf5bacb32e0f7be473708c69e69441bb3b295e75631a140"
     },
     "hosted_html": {
       "path": "dist-hosted/tracker-app.html",
-      "bytes": 3238636,
-      "sha256": "f2b8e59b41dd5385376fcae7fb6a1a2d929c078c67ffe3e99cde48d3c6372027"
+      "bytes": 3021035,
+      "sha256": "b675abf120f24a0457d5707f60b1026c6c4df5cc50e353e09d4fe3deb409916d"
     },
     "hosted_index": {
       "path": "dist-hosted/index.html",
-      "bytes": 3238636,
-      "sha256": "f2b8e59b41dd5385376fcae7fb6a1a2d929c078c67ffe3e99cde48d3c6372027"
+      "bytes": 3021035,
+      "sha256": "b675abf120f24a0457d5707f60b1026c6c4df5cc50e353e09d4fe3deb409916d"
     }
   },
   "remediations_applied": [
@@ -546,8 +546,8 @@
     "S3-RC12-P2-4: Removed dead unimported src/shell/styles/gc4-11b-work-packages-part2.css",
     "S3-RC12-P2-5: Drive screenshots/ copied byte-identically from built tarball evidence/loaded/ (25/25 PNGs)"
   ],
-  "candidate_revision": "cp037-rc1",
-  "built_at": "2026-12-23T21:00:21Z",
+  "candidate_revision": "cp043-adopted1",
+  "built_at": "2026-12-24T13:31:56Z",
   "cp036_rc1_closures": [
     "P2-1: Expanded #/media screenshot coverage to 36 unique PNGs across desktop (1440x900) and landscape (844x390) x DAY/DUSK/NVG for both primary pack and secondary pack, organized in evidence/loaded/ subfolders under folder_density cap",
     "P2-2: Compacted landscape 844x390 #/media header and metadata chip spacing so Find text on page... sits above the 390px bottom fold (secondary pack bottom=333px, primary pack bottom=312px)",
@@ -568,5 +568,12 @@
     "Separators: Stripped U+2013, U+2014, U+00B7, and U+2022 from README.md, docs/AGNOSTICISM.md, and docs/SCANNERS.md while preserving Markdown table pipe syntax (19 vendored skills/ files noted honestly).",
     "Version parity: Bumped all 9 surfaces to 3.28.0-cp037-rc1 / v3.28.0 (cp037-rc1) and regenerated evidence/ax_skeleton.json matching dist/tracker-app.html SHA-256."
   ],
-  "descent": "checkpoint-043 descends from checkpoint-042 (branch checkpoint-042-2026-12-24, built from origin main 6848cef) through origin main's token-gated writes client leg at c88e867: the served-state client presents an operator write token, held in the browser's local store, as a bearer credential on the served-state write only; the settings surface carries the masked token entry; the kit Input admits the password type. The server guard already stood in the base tree: under the read-only standing, the state and triage writes require a bearer token matched against the deployment environment's write-token variable. That variable stands set on the project's production environment in the enablement act, its value held only in that environment and in the driving process, named in records by its existence and home alone. The read-only standing itself stands unlifted, so tokenless writes remain refused. App version restated to 3.32.0-cp043-rc1."
+  "descent": "checkpoint-043 descends from checkpoint-042 (branch checkpoint-042-2026-12-24, built from origin main 6848cef) through origin main's token-gated writes client leg at c88e867: the served-state client presents an operator write token, held in the browser's local store, as a bearer credential on the served-state write only; the settings surface carries the masked token entry; the kit Input admits the password type. The server guard already stood in the base tree: under the read-only standing, the state and triage writes require a bearer token matched against the deployment environment's write-token variable. That variable stands set on the project's production environment in the enablement act, its value held only in that environment and in the driving process, named in records by its existence and home alone. The read-only standing itself stands unlifted, so tokenless writes remain refused. App version restated to 3.32.0-cp043-rc1.",
+  "built_from_commit": "5782e36ee7fce45a3a5e8e865ef3b4c8fc788046",
+  "descent_claims": [
+    {
+      "id": "TOKEN-GATED-WRITES-CLIENT",
+      "commit": "c88e86783fc9d149ab3f12a187ca664275f97caf"
+    }
+  ]
 }

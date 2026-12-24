@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.getStore = getStore;
 exports.default = handler;
 // @ts-nocheck: the wrapper imports the compiled server build (server/dist), which carries no .d.ts.
-/** Vercel Serverless Function wrapper over server/src/router.ts (G-C4 v3.28.0-cp037-rc1). */
+/** Vercel Serverless Function wrapper over server/src/router.ts (G-C4 v3.32.0-cp043-rc1). */
 const node_os_1 = require("node:os");
 const node_path_1 = require("node:path");
 const pgStore_js_1 = require("../server/dist/server/src/pgStore.js");
