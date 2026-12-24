@@ -1,9 +1,9 @@
 {
   "schema": "ops.spec-contract/v1",
-  "checkpoint": "checkpoint-037",
-  "release_id": "UNIFIED-KIT-CP037-RC1-2026-12-23",
-  "package_version": "3.28.0-cp037-rc1",
-  "base_checkpoint": "checkpoint-036",
+  "checkpoint": "checkpoint-043",
+  "release_id": "UNIFIED-KIT-CP043-2026-12-24",
+  "package_version": "3.32.0-cp043-rc1",
+  "base_checkpoint": "checkpoint-042",
   "domain": {
     "mos_agnostic": true,
     "modules": [
@@ -15,9 +15,9 @@
       "scoped-reference-packs"
     ],
     "zero_sql_boundary": {
-      "allowed_layers": ["src/core/**", "src/core/ports/**"],
-      "forbidden_layers": ["src/views/**", "src/shell/**"],
-      "enforced_by": "eslint.config.mjs"
+      "allowed_layers": ["src/core/ports/**"],
+      "forbidden_layers": ["src/views/**", "src/shell/**", "src/ui/**"],
+      "enforced_by": "tools/gate/scanners/oh01-import-boundary-gate.mjs"
     }
   },
   "targets": {
@@ -105,13 +105,12 @@
     "typecheck",
     "lint",
     "build:offline",
-    "offline-tree-shake-scan",
     "build:hosted",
     "build:server",
-    "node-api-smoke-12",
     "test:workstate",
-    "svg-strict-xml-79",
-    "cold-start-proof"
+    "test:db",
+    "test:roundtrip",
+    "canonical-gate"
   ],
   "verify_entrypoint": "npm run verify"
 }

@@ -1,6 +1,6 @@
-# Inventory Tracker Ports & Adapters Build-Time Boundary (`checkpoint-037`, G-C4 v3.28.0-cp037-rc1)
+# Inventory Tracker Ports & Adapters Build-Time Boundary (`checkpoint-043`, G-C4 v3.32.0-cp043-rc1)
 
-- **Status:** Locked contract for `checkpoint-037` (`UNIFIED-KIT-CP037-RC1-2026-12-23`).
+- **Status:** Locked contract for `checkpoint-043` (`UNIFIED-KIT-CP043-2026-12-24`).
 - **Core Rule:** Gov-PC `file://` limitations live behind one compile-time adapter implementation (`offline-file`). Hosted/Vercel deployments swap in `hosted-web` at build time without changing domain logic, UI themes, or MOS asset packs.
 - **No Runtime Sniffing:** Select adapters exclusively via compile-time constant `__BUILD_TARGET__` (`'offline-file' | 'hosted-web'`), never via `window.location` checks, enabling true esbuild dead-code elimination (tree-shaking).
 
@@ -23,8 +23,8 @@
 | `src/adapters/offline-file/` | Gov-PC `file://` edge implementations | `src/adapters/types` |
 | `src/adapters/hosted-web/` | Hosted HTTP edge implementations | `src/adapters/types` |
 | `server/src/` | Node/TS HTTP API sharing the `src/core/domain/` modules (mmp schema, work-package schema/rollup, xlsx writer) | Node stdlib + shared pure TS domain modules |
-| `api/index.ts`, `vercel.json` | Thin Vercel serverless wrapper & routing | `server/src/**` |
-| `packs/eaf/` | Finalized plain-text spatial pack (counts stand in its `manifest.json`) | Assets only |
+| `api/index.ts`, `vercel.json` | Thin Vercel serverless wrapper & routing over the compiled server build | `server/dist/server/src/**` |
+| `packs/<pack_id>/` | Isolated plain-text data packs (counts stand in each pack's `manifest.json`) | Assets and pack data only |
 
 ## Dead-Code Elimination (DCE) & Gate Rules
 

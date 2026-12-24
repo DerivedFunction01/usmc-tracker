@@ -1,4 +1,4 @@
-# Inventory Tracker (`checkpoint-037`, G-C4 v3.28.0-cp037-rc1)
+# Inventory Tracker (`checkpoint-043`, G-C4 v3.32.0-cp043-rc1)
 
 Self-contained dual-target inventory, readiness, Work Packages DAG, MMP Kanban/Calendar, spatial 3D/2D viewer, and zero-VBA `.xlsx` round-trip application built on a compile-time **Ports & Adapters** boundary.
 
@@ -51,16 +51,16 @@ npm run start:server
 
 `vercel.json` is pre-configured:
 
-- `buildCommand`: `npm run build:hosted`
+- `buildCommand`: `npm run build:server && npm run build:hosted`
 - `outputDirectory`: `dist-hosted`
 - Rewrites `/api/(.*)` -> `/api/index` (`api/index.ts`, wrapping `server/src/router.ts`)
 - SPA fallback `/(.*)` -> `/index.html`
 
-> For multi-instance production hosting, replace `FileStateStore(join(tmpdir(), "gc4-state-store.json"))` in `api/index.ts` with a persistent `StateStore` implementation (Postgres / KV / S3).
+> Store selection stands in `api/index.ts` and `server/src/index.ts`: `DATABASE_URL` selects `PostgresStateStore`; the file store is the local fallback, and the production wrapper requires `DATABASE_URL`.
 
 ## Full Verification Suite
 
-Run the canonical gate (every scanner under `tools/gate/scanners/` plus the static Python legs under `scripts/gates/`, fail-closed) with one command. Typecheck, the three builds, and the test runners (`test:workstate`, `test:db`, `test:roundtrip`) are separate standard scripts, named in `AGENTS.md`:
+Run the canonical gate (every scanner under `tools/gate/scanners/`, fail-closed; `scripts/gates/check.py` is the delegator to the same JS runner) with one command. Typecheck, the three builds, and the test runners (`test:workstate`, `test:db`, `test:roundtrip`) are separate standard scripts, named in `AGENTS.md`:
 
 ```bash
 npm run verify
@@ -72,6 +72,6 @@ npm run verify
 
 - `src/adapters/` - 4 compile-time edge adapters (`Storage`, `Assets`, `SyncAuth`, `AiAssist`)
 - `src/core/` & `src/core/ports/` - Domain logic, SQLite/workstate engine, Wave A store, and headless React ports
-- `src/views/` - Strictly zero-SQL UI views; `src/shell/` - the unified workspace shell, Work Packages DAG, MMP Kanban/Calendar, `.xlsx` I/O, spatial 3D/2D viewer; `src/ui/` - the component kit
+- `src/views/` - Strictly zero-SQL UI views grouped by family (Work Packages and MMP under `plan/`, `.xlsx` I/O under `handoff/io/`); `src/shell/` - wiring only (composition root, destination model, packs drawer, served-state client); `src/ui/` - the component kit, including the spatial viewers under `media/`
 - `server/` & `api/index.ts` - Shared-core Node/TypeScript API backend & Vercel entry
-- `packs/eaf/` - 3D meshes + XML-valid 2D diagrams + `manifest.json` (the manifest owns the standing counts)
+- `packs/<pack_id>/` - isolated data packs; each pack's `manifest.json` owns its standing counts
