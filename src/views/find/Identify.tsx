@@ -1,65 +1,110 @@
-import { useIdentify } from "../core/ports";
-import { cleanText, formatProvenance } from "../core/ports/facades/labels";
-import { Button, Input } from "../ui";
+import {
+  Button,
+  DataTable,
+  EmptyStrip,
+  Input,
+  KeyValueTable,
+  Modal,
+  type DataTableColumn,
+} from "../../ui";
+import { useIdentify, type Row } from "../../core/ports";
+import { cleanText, formatProvenance } from "../../core/ports/facades/labels";
 
-/* The identify utility: one fragment entry, present on every */
-export function Identify() {
+function candidateDetails(c: Row): string {
+  const part = cleanText(c.part_number);
+  const nsn = cleanText(c.nsn);
+  const prov = formatProvenance(c.basis_class, c.verification_status, null);
+  return [part ? `Part ${part}` : "", nsn ? `NSN ${nsn}` : "", prov].filter(Boolean).join(", ");
+}
+
+/** The identify composition: one fragment entry, the candidate table,
+ * and the chosen record. It renders undocked as the Find surface and
+ * docked as the shell's Identify sheet; the composition is one. */
+export function IdentifyBody() {
   const id = useIdentify();
   if (!id.ready) return <p>Import a records pack to open the register.</p>;
 
+  const columns: DataTableColumn<Row>[] = [
+    {
+      key: "name",
+      header: "Candidate",
+      priority: true,
+      cell: (c) => String(c.canonical_name || c.name_as_written),
+    },
+    { key: "details", header: "Identity", priority: true, cell: (c) => candidateDetails(c) },
+  ];
+
   return (
-    <div>
-      <h2>Identify: name this thing</h2>
-      <div className="row">
+    <div className="ui-view">
+      <div className="ui-form-row">
         <Input
           value={id.fragment}
           onChange={(e) => id.setFragment(e.target.value)}
-          placeholder="a worn number, an etched mark, a name fragment"
-          onKeyDown={(e) => { if (e.key === "Enter") id.search(); }}
+          placeholder="A worn number, an etched mark, a name fragment"
+          aria-label="Fragment"
+          onKeyDown={(e) => {
+            if (e.key === "Enter") id.search();
+          }}
         />
-        <Button onClick={id.search}>Search the register</Button>
+        <Button variant="primary" onClick={id.search}>
+          Search the register
+        </Button>
       </div>
       {id.candidates !== null && (
-        <div>
-          <h3>Candidates: {id.candidates.length}</h3>
-          <div role="list" className="compact">
-            {id.candidates.map((c) => {
-              const part = cleanText(c.part_number);
-              const nsn = cleanText(c.nsn);
-              const prov = formatProvenance(c.basis_class, c.verification_status, null);
-              const details = [
-                part ? `Part ${part}` : "",
-                nsn ? `NSN ${nsn}` : "",
-                prov,
-              ].filter(Boolean).join(", ");
-              return (
-                <div role="listitem" key={String(c.id)}>
-                  <Button className="linklike" onClick={() => id.selectCandidate(c)}>
-                    {String(c.canonical_name || c.name_as_written)}
-                  </Button>
-                  {details ? ` - ${details}` : ""}
-                </div>
-              );
-            })}
-            {!id.candidates.length && (
-              <div role="listitem">
-                No candidate. The fragment stands unmatched; it enters the
-                nomenclature resolution queue when the register is next built.
-              </div>
-            )}
-          </div>
-        </div>
+        <>
+          <h3 className="ui-section-title">Candidates: {id.candidates.length}</h3>
+          <DataTable
+            columns={columns}
+            rows={id.candidates}
+            rowKey={(c) => String(c.id)}
+            selectedKey={id.chosen ? String(id.chosen.id) : null}
+            onSelect={(c) => id.selectCandidate(c)}
+            emptyMessage="No candidate. The fragment stands unmatched; it enters the nomenclature resolution queue when the register is next built."
+            ariaLabel="Identify candidates"
+          />
+        </>
       )}
       {id.chosen && (
-        <section className="panel">
-          <h3>{String(id.chosen.canonical_name || id.chosen.name_as_written)}</h3>
-          <p>
-            Register ID {String(id.chosen.id)}, Location:{" "}
-            {id.chosenLocationName ?? "Unlocated"}
-            {cleanText(id.chosen.qty_on_hand_raw) ? `, On hand: ${cleanText(id.chosen.qty_on_hand_raw)}` : ""}
-          </p>
+        <section aria-label="Identified item">
+          <h3 className="ui-section-title">
+            {String(id.chosen.canonical_name || id.chosen.name_as_written)}
+          </h3>
+          <KeyValueTable
+            rows={[
+              { label: "Register ID", value: String(id.chosen.id) },
+              { label: "Location", value: id.chosenLocationName ?? "Unlocated" },
+              ...(cleanText(id.chosen.qty_on_hand_raw)
+                ? [{ label: "On hand", value: cleanText(id.chosen.qty_on_hand_raw) }]
+                : []),
+            ]}
+          />
         </section>
       )}
     </div>
+  );
+}
+
+export function Identify() {
+  return (
+    <div className="ui-view">
+      <div className="ui-view-head">
+        <h2 className="ui-view-title">Identify</h2>
+        <span className="ui-view-sub">Name this thing from a fragment</span>
+      </div>
+      <IdentifyBody />
+    </div>
+  );
+}
+
+export interface IdentifySheetProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+export function IdentifySheet({ open, onClose }: IdentifySheetProps) {
+  return (
+    <Modal open={open} onClose={onClose} title="Identify">
+      <IdentifyBody />
+    </Modal>
   );
 }

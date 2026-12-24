@@ -15,7 +15,9 @@ export type ViewKey =
   | "media"
   | "io"
   | "mmp"
-  | "wp";
+  | "wp"
+  | "readiness"
+  | "inspect";
 
 export const VALID_VIEWS: readonly ViewKey[] = [
   "home",
@@ -32,6 +34,8 @@ export const VALID_VIEWS: readonly ViewKey[] = [
   "io",
   "mmp",
   "wp",
+  "readiness",
+  "inspect",
 ] as const;
 
 export interface ParsedRoute {

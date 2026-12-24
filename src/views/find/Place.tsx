@@ -1,24 +1,110 @@
-import { useState } from "react";
-import { ChevronDown, ChevronRight, MapPin, Package } from "lucide-react";
-import { useLocationTree, type LocationTreeNode } from "../core/ports";
-import { cleanText } from "../core/ports/facades/labels";
-import { Badge, Button, EmptyStrip, PaginationBar, usePagination } from "../ui";
+import { useMemo, useState, type ReactNode } from "react";
+import { ChevronDown, ChevronRight, MapPin } from "lucide-react";
+import {
+  Button,
+  DataTable,
+  EmptyState,
+  EmptyStrip,
+  KeyValueTable,
+  MapView,
+  MediaViewer,
+  type DataTableColumn,
+  type MapTile,
+  type MapViewMode,
+  type MediaViewerPage,
+} from "../../ui";
+import {
+  useAnalytics,
+  useLocationTree,
+  useMediaMappings,
+  useSpatialOverlay,
+  type LocationTreeNode,
+  type Row,
+  type SpatialEntity,
+} from "../../core/ports";
+import { humanLabel } from "../../core/ports/facades/labels";
 
 interface Props {
   selectedNodeId: string | null;
   onSelectNode: (id: string | null) => void;
 }
 
-/** The place surface: scannable location hierarchy with collapsible nodes,
- * aligned count badges, and paginated tray/contents cards. */
+function tierFor(count: number, max: number, shortfalls: number): MapTile["tier"] {
+  if (shortfalls > 0) return "fault";
+  if (count === 0) return "t0";
+  const ratio = count / Math.max(1, max);
+  if (ratio >= 0.65) return "t3";
+  if (ratio >= 0.3) return "t2";
+  return "t1";
+}
+
+/** Place: MapView's own destination. Board renders the place tiles
+ * and the location tree with the selected place's contents; Walk
+ * renders the spatial graph; Picture renders the place's media in
+ * the viewer. The unlocated tray is a tile and a table of its own,
+ * never merged into a place. */
 export function Place({ selectedNodeId, onSelectNode }: Props) {
   const tree = useLocationTree(selectedNodeId);
+  const analytics = useAnalytics();
+  const overlay = useSpatialOverlay(analytics.population);
+  const media = useMediaMappings(analytics.population);
+  const [mode, setMode] = useState<MapViewMode>("board");
   const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set());
+  const [walkEntityKey, setWalkEntityKey] = useState<string | null>(null);
 
-  const trayPager = usePagination(tree.tray, { initialPageSize: 15, pageSizes: [15, 30, 60] });
-  const contentsPager = usePagination(tree.selectedContents, { initialPageSize: 20, pageSizes: [20, 50, 100] });
+  const tiles = useMemo<MapTile[]>(() => {
+    const byBay = new Map<string, { name: string; count: number; shortfalls: number }>();
+    for (const it of analytics.items) {
+      const key = it.unlocated ? "__unlocated__" : it.rootBayId;
+      const cur = byBay.get(key) ?? {
+        name: it.unlocated ? "Unlocated tray" : it.rootBayName,
+        count: 0,
+        shortfalls: 0,
+      };
+      cur.count += 1;
+      if (it.shortfallClass) cur.shortfalls += 1;
+      byBay.set(key, cur);
+    }
+    const max = Math.max(1, ...[...byBay.values()].map((v) => v.count));
+    return [...byBay.entries()]
+      .map(([id, v]) => ({
+        id,
+        name: v.name,
+        count: v.count,
+        shortfalls: v.shortfalls,
+        tier: tierFor(v.count, max, v.shortfalls),
+        selected: selectedNodeId === id,
+      }))
+      .sort((a, b) => Number(a.id === "__unlocated__") - Number(b.id === "__unlocated__") || b.count - a.count);
+  }, [analytics.items, selectedNodeId]);
 
-  if (!tree.ready) return <p>Import a records pack to open the register.</p>;
+  const picturePages = useMemo<MediaViewerPage[]>(() => {
+    if (!selectedNodeId) return [];
+    const assetIds = new Set(media.mappingsForEntity(selectedNodeId).map((m) => m.asset_id));
+    return media.assets
+      .filter((a) => assetIds.has(a.asset_id))
+      .map((a, idx) => ({
+        id: a.asset_id,
+        title: a.title,
+        sha256: a.sha256,
+        pageNum: idx + 1,
+        figureRef: a.plate_id,
+        sectionRef: a.system,
+        mimeType: a.mime_type ?? "image/webp",
+        docStyle: a.doc_style ?? (a.asset_kind === "photo" ? "photo" : "scan"),
+        storageKey: a.view_key ?? `pages/${a.sha256.slice(0, 2)}/${a.sha256}.webp`,
+        thumbKey: a.thumb_key,
+        textLayerKey: a.text_layer_key ?? undefined,
+        pdfKey: a.pdf_key ?? null,
+        renditionGrade: a.rendition_grade,
+        sourceGrade: a.source_grade,
+        photoStandIn: a.photo_stand_in,
+        provisionalProxy: a.provisional_proxy,
+      }));
+  }, [media, selectedNodeId]);
+  const [pictureIdx, setPictureIdx] = useState(0);
+
+  if (!tree.ready) return <p>Import a records pack to open places.</p>;
 
   const toggleCollapse = (id: string) => {
     setCollapsed((prev) => {
@@ -29,160 +115,158 @@ export function Place({ selectedNodeId, onSelectNode }: Props) {
     });
   };
 
-  const renderNode = (node: LocationTreeNode, depth = 0): React.ReactNode => {
+  const renderNode = (node: LocationTreeNode, depth = 0): ReactNode => {
     const hasChildren = node.children.length > 0;
     const isCollapsed = collapsed.has(node.id);
     const isSelected = selectedNodeId === node.id;
-
     return (
-      <div key={node.id} className="place-tree-branch" data-depth={depth}>
+      <div key={node.id}>
         <div
-          className={`place-tree-row${isSelected ? " is-selected" : ""}`}
-          style={{ paddingLeft: `${Math.min(depth, 5) * 16 + 8}px` }}
+          className="ui-form-row"
+          style={{ paddingLeft: `${Math.min(depth, 5) * 16}px`, alignItems: "center" }}
         >
           {hasChildren ? (
             <Button
-              className="place-tree-chevron"
+              size="compact"
+              variant="ghost"
               aria-label={isCollapsed ? `Expand ${node.name}` : `Collapse ${node.name}`}
               aria-expanded={!isCollapsed}
               onClick={() => toggleCollapse(node.id)}
             >
-              {isCollapsed ? <ChevronRight size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
+              {isCollapsed ? (
+                <ChevronRight size={14} aria-hidden="true" />
+              ) : (
+                <ChevronDown size={14} aria-hidden="true" />
+              )}
             </Button>
           ) : (
-            <span className="place-tree-spacer" aria-hidden="true" />
+            <span style={{ width: 28 }} aria-hidden="true" />
           )}
           <Button
-            className="place-tree-label"
+            variant={isSelected ? "primary" : "ghost"}
+            size="compact"
             onClick={() => onSelectNode(node.id)}
             aria-current={isSelected ? "true" : undefined}
           >
-            <MapPin size={13} aria-hidden="true" className="place-tree-icon" />
-            <span className="place-tree-name">{node.name}</span>
+            <MapPin size={13} aria-hidden="true" /> {node.name}
           </Button>
           {node.rollupCount !== null && (
-            <Badge tone={node.rollupCount > 0 ? "accent" : "neutral"}>
-              {node.rollupCount.toLocaleString()}
-            </Badge>
+            <span className="ui-muted ui-tnum">{node.rollupCount.toLocaleString()}</span>
           )}
         </div>
-        {hasChildren && !isCollapsed && (
-          <div className="place-tree-children">
-            {node.children.map((child) => renderNode(child, depth + 1))}
-          </div>
-        )}
+        {hasChildren && !isCollapsed && node.children.map((child) => renderNode(child, depth + 1))}
       </div>
     );
   };
 
+  const contentColumns: DataTableColumn<Row>[] = [
+    { key: "name", header: "Item", priority: true, cell: (r) => String(r.canonical_name || r.name_as_written) },
+    { key: "id", header: "ID", priority: true, cell: (r) => <span className="ui-mono">{String(r.id)}</span> },
+    { key: "oh", header: "On hand", numeric: true, cell: (r) => String(r.qty_on_hand_raw ?? "") },
+  ];
+
+  const walkColumns: DataTableColumn<SpatialEntity>[] = [
+    { key: "name", header: "Entity", priority: true, cell: (e) => e.label || e.entity_id },
+    { key: "kind", header: "Kind", priority: true, cell: (e) => humanLabel(e.entity_kind) || e.entity_kind },
+    { key: "id", header: "ID", cell: (e) => <span className="ui-mono">{e.entity_id}</span> },
+  ];
+  const walkEntity = walkEntityKey ? overlay.entityMap.get(walkEntityKey) ?? null : null;
+  const walkEdges = walkEntity
+    ? [
+        ...overlay.edgesFrom(walkEntity.entity_kind, walkEntity.entity_id),
+        ...overlay.edgesTo(walkEntity.entity_kind, walkEntity.entity_id),
+      ]
+    : [];
+
   return (
-    <div className="place-surface" data-testid="place-surface">
-      <div className="place-head">
-        <h2>Place</h2>
-        <span className="place-head-meta">
-          {tree.roots.length} top-level locations, {tree.trayTotal.toLocaleString()} unlocated{" "}
-          <Button
-            className="amv-mini-btn"
-            onClick={() => { window.location.hash = "#/home?opsTab=spatial"; }}
-          >
-            Open Spatial Map ↗
-          </Button>
+    <div className="ui-view" data-testid="place-surface">
+      <div className="ui-view-head">
+        <h2 className="ui-view-title">Place</h2>
+        <span className="ui-view-sub">
+          {tree.roots.length} top-level locations, {tree.trayTotal.toLocaleString()} unlocated
         </span>
       </div>
-      <div className="place-grid">
-        <section className="panel place-card" aria-label="Locations hierarchy">
-          <div className="place-card-head">
-            <h3>Locations</h3>
-            <Badge tone="neutral">{tree.roots.length}</Badge>
+      <MapView
+        mode={mode}
+        onModeChange={setMode}
+        tiles={tiles}
+        onTileSelect={(id) => onSelectNode(id === "__unlocated__" ? null : id)}
+        walk={
+          <div className="ui-view">
+            <DataTable
+              columns={walkColumns}
+              rows={overlay.entities}
+              rowKey={(e) => `${e.entity_kind}:${e.entity_id}`}
+              selectedKey={walkEntityKey}
+              onSelect={(e) => setWalkEntityKey(`${e.entity_kind}:${e.entity_id}`)}
+              emptyMessage="No spatial entities stand in this population."
+              ariaLabel="Spatial entities"
+            />
+            {walkEntity && (
+              <KeyValueTable
+                rows={[
+                  { label: "Entity", value: walkEntity.label || walkEntity.entity_id },
+                  { label: "Kind", value: humanLabel(walkEntity.entity_kind) || walkEntity.entity_kind },
+                  ...walkEdges.map((edge, i) => ({
+                    label: `Edge ${i + 1}`,
+                    value: `${humanLabel(edge.relation) || edge.relation}: ${edge.from_id} to ${edge.to_id}`,
+                  })),
+                ]}
+              />
+            )}
           </div>
-          {tree.roots.length > 0 ? (
-            <div className="place-tree" role="tree" aria-label="Location hierarchy">
-              {tree.roots.map((root) => renderNode(root, 0))}
-            </div>
+        }
+        picture={
+          picturePages.length > 0 ? (
+            <MediaViewer
+              pages={picturePages}
+              activeIndex={Math.min(pictureIdx, picturePages.length - 1)}
+              onPageChange={setPictureIdx}
+              resolveAssetUrl={media.resolveAssetUrl}
+              resolveTextLayer={media.resolveTextLayer}
+            />
           ) : (
-            <EmptyStrip message="No locations defined in active pack." />
-          )}
-        </section>
-
-        <section className="panel place-card" aria-label="No-location tray">
-          <div className="place-card-head">
-            <h3>Unlocated tray</h3>
-            <Badge tone={tree.trayTotal > 0 ? "warn" : "ok"}>
-              {tree.trayTotal.toLocaleString()}
-            </Badge>
-          </div>
-          {tree.tray.length > 0 ? (
-            <>
-              <div className="place-item-list">
-                {trayPager.pageItems.map((item) => (
-                  <div key={String(item.id)} className="place-item-row">
-                    <Package size={13} aria-hidden="true" className="place-item-icon" />
-                    <span className="place-item-name">
-                      {String(item.canonical_name || item.name_as_written)}
-                    </span>
-                    <code className="place-item-id">{String(item.id)}</code>
-                  </div>
-                ))}
+            <EmptyState message="No media stands mapped to the selected place." />
+          )
+        }
+      />
+      {mode === "board" && (
+        <>
+          <section aria-label="Locations hierarchy">
+            <h3 className="ui-section-title">Locations</h3>
+            {tree.roots.length > 0 ? (
+              <div role="tree" aria-label="Location hierarchy">
+                {tree.roots.map((root) => renderNode(root, 0))}
               </div>
-              {tree.tray.length > trayPager.pageSize && (
-                <PaginationBar
-                  page={trayPager.page}
-                  totalPages={trayPager.totalPages}
-                  totalItems={trayPager.totalItems}
-                  pageSize={trayPager.pageSize}
-                  pageSizes={trayPager.pageSizes}
-                  onPageChange={trayPager.setPage}
-                  onPageSizeChange={trayPager.setPageSize}
-                  label="items"
-                />
-              )}
-            </>
-          ) : (
-            <EmptyStrip message="All items have an assigned location." />
+            ) : (
+              <EmptyStrip message="No locations defined in active pack." />
+            )}
+          </section>
+          {tree.selectedNode && (
+            <section aria-label="Selected location contents">
+              <h3 className="ui-section-title">
+                {String(tree.selectedNode.name)} ({tree.selectedContents.length.toLocaleString()})
+              </h3>
+              <DataTable
+                columns={contentColumns}
+                rows={tree.selectedContents}
+                rowKey={(r) => String(r.id)}
+                emptyMessage="Nothing is held at this location or below it."
+                ariaLabel="Location contents"
+              />
+            </section>
           )}
-        </section>
-      </div>
-
-      {tree.selectedNode && (
-        <section className="panel place-card" aria-label="Selected location contents">
-          <div className="place-card-head">
-            <h3>{String(tree.selectedNode.name)}</h3>
-            <Badge tone="accent">{tree.selectedContents.length.toLocaleString()} {tree.selectedContents.length === 1 ? "item" : "items"}</Badge>
-          </div>
-          {tree.selectedContents.length > 0 ? (
-            <>
-              <div className="place-item-list">
-                {contentsPager.pageItems.map((item) => {
-                  const oh = cleanText(item.qty_on_hand_raw);
-                  return (
-                    <div key={String(item.id)} className="place-item-row">
-                      <Package size={13} aria-hidden="true" className="place-item-icon" />
-                      <span className="place-item-name">
-                        {String(item.canonical_name || item.name_as_written)}
-                      </span>
-                      <code className="place-item-id">{String(item.id)}</code>
-                      {oh && <Badge tone="ok">OH {oh}</Badge>}
-                    </div>
-                  );
-                })}
-              </div>
-              {tree.selectedContents.length > contentsPager.pageSize && (
-                <PaginationBar
-                  page={contentsPager.page}
-                  totalPages={contentsPager.totalPages}
-                  totalItems={contentsPager.totalItems}
-                  pageSize={contentsPager.pageSize}
-                  pageSizes={contentsPager.pageSizes}
-                  onPageChange={contentsPager.setPage}
-                  onPageSizeChange={contentsPager.setPageSize}
-                  label="items"
-                />
-              )}
-            </>
-          ) : (
-            <EmptyStrip message="Nothing is held at this location or below it." />
-          )}
-        </section>
+          <section aria-label="No-location tray">
+            <h3 className="ui-section-title">Unlocated tray ({tree.trayTotal.toLocaleString()})</h3>
+            <DataTable
+              columns={contentColumns}
+              rows={tree.tray}
+              rowKey={(r) => String(r.id)}
+              emptyMessage="All items have an assigned location."
+              ariaLabel="Unlocated tray"
+            />
+          </section>
+        </>
       )}
     </div>
   );
