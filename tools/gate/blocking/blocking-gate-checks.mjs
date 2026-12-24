@@ -6,7 +6,7 @@ import {
 } from "node:fs";
 import { extname, join } from "node:path";
 import {
-  ERO_MLSR_RE, GPS_RE, PAR12_OBJ_RE, RESTRICTED_ITEM_RE,
+  ERO_MLSR_RE, GPS_RE, PAR12_OBJ_RE, RESTRICTED_ITEM_RE, SKIP_DIRS,
   makeFinding, readTarMembers, readTextSafe, relPosix,
   sha256Buffer, sha256File, splitLines, walkFiles,
 } from "./blocking-gate-lib.mjs";
@@ -29,6 +29,11 @@ function walkAllEntries(root) {
       return;
     }
     for (const ent of entries) {
+      // RP-269, carried into the JS form at the union: SKIP_DIRS are
+      // install/generated state, never bundle content; the sweep
+      // prunes them exactly as the cured Python form, so the verdict
+      // is install-invariant and a symlink outside them still convicts.
+      if (SKIP_DIRS.has(ent.name)) continue;
       const full = join(dir, ent.name);
       out.push(full);
       if (ent.isSymbolicLink()) continue;
@@ -71,17 +76,14 @@ export function checkReleaseBundleHygiene(
         ));
       }
     }
-    // Carried defect, reproduced faithfully: the Python source reads
-    // (manifest.base_checkpoint or {}).get(...) here, which raises
-    // AttributeError when base_checkpoint stands as a string.
-    const baseCheckpoint = manifest.base_checkpoint || {};
-    if (typeof baseCheckpoint !== "object" || Array.isArray(baseCheckpoint)) {
-      const pyType = typeof baseCheckpoint === "string" ? "str" : Array.isArray(baseCheckpoint) ? "list" : typeof baseCheckpoint === "number" ? "int" : "bool";
-      throw new Error(
-        `AttributeError: '${pyType}' object has no attribute 'get' (carried defect: the Python hygiene leg reads base_checkpoint as a mapping; the manifest carries it as a string)`,
-      );
-    }
-    const baseSha = baseCheckpoint.tarball_sha256;
+    // Cured at the union: the Python source read base_checkpoint as a
+    // mapping and raised when it stands as a string. A string names a
+    // checkpoint and carries no tarball SHA, so the REL-001 comparison
+    // reads a SHA only from a mapping form.
+    const baseCheckpoint = manifest.base_checkpoint;
+    const baseSha = (baseCheckpoint && typeof baseCheckpoint === "object" && !Array.isArray(baseCheckpoint))
+      ? baseCheckpoint.tarball_sha256
+      : undefined;
     if (baseSha && tarSha === baseSha) {
       findings.push(makeFinding(
         "REL-001", "ERROR",
@@ -311,9 +313,10 @@ export function checkReleaseBundleHygiene(
   return [status, findings, meta];
 }
 
-// The plan leg carries a defect from its Python source, reproduced
-// faithfully below and named in this lane's report: its range check
-// reads a per-file map that is never assigned (seen_ids for row_ids).
+// The plan leg's range check is cured at the union: the Python
+// source read a per-file map that was never assigned (seen_ids for
+// row_ids), so the check never completed over a non-erratum file;
+// it reads rowIds below, the map this function builds.
 export function checkPlanAndRegisterIntegrity(planPaths) {
   const findings = [];
   let filesChecked = 0;
@@ -392,12 +395,30 @@ export function checkPlanAndRegisterIntegrity(planPaths) {
       }
     }
     if (!isErratum) {
-      // Defect reproduced from the Python source (see the note above
-      // this function): the source evaluates a name that is never
-      // assigned at exactly this point, for every non-erratum file.
-      throw new ReferenceError(
-        "seen_ids is not defined (carried defect: the Python range check reads seen_ids, never assigned; the per-file map it builds is row_ids)",
+      // Dynamic duplicate-ID range check: flag un-disambiguated range
+      // references that overlap any colliding register IDs.
+      const dupIds = new Set(
+        [...rowIds].filter(([, lnos]) => lnos.length > 1).map(([rid]) => rid),
       );
+      for (const mRng of txt.matchAll(/\b([A-Z]{2,5})-(\d{1,4})\s*(?:to|\.\.|-)\s*(?:\1-)?(\d{1,4})\b/g)) {
+        const startN = Number.parseInt(mRng[2], 10);
+        const endN = Number.parseInt(mRng[3], 10);
+        if (endN - startN > 0 && endN - startN <= 50) {
+          const colliding = [];
+          for (let n = startN; n <= endN; n += 1) {
+            const id = `${mRng[1]}-${n}`;
+            if (dupIds.has(id)) colliding.push(id);
+          }
+          colliding.sort();
+          if (colliding.length) {
+            findings.push(makeFinding(
+              "PLN-001", "ERROR",
+              `Un-disambiguated range reference '${mRng[0]}' overlaps colliding ID(s): ${colliding.slice(0, 5).join(", ")}`,
+              name,
+            ));
+          }
+        }
+      }
     }
   }
 
