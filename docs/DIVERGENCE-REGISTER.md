@@ -3668,8 +3668,15 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): cured at candidate 
   standing invariants, and the refreshed contract
   declares itself the single living source of
   truth for all tracker loops and sessions.
-- State: open (filed by the documents pass,
-  gemini-critic-docs.md, finding 3, 2026-12-22).
+- State: closed (2026-12-24, the Step 10 round
+  carriage: closed on the second limb of its
+  closing evidence, the registrar-form
+  reconciliation executed as register acts on the
+  canonical register itself; the reading and the
+  counterweight stand in the closure note at this
+  row's end). Earlier state: open (filed by the
+  documents pass, gemini-critic-docs.md, finding
+  3, 2026-12-22).
 - Closing evidence: a Gemini document withdrawing
   the canonicality and precedence claims, or a
   registrar-form reconciliation of the two
@@ -3678,6 +3685,54 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): cured at candidate 
   count questions decided in the register's own
   maintenance form, not by a copy's lint). Price:
   0.25 (the registrar reconciliation act).
+
+- Closure (2026-12-24, the Step 10 round
+  carriage, on the coordinator's ruling): the
+  row's closing evidence is disjunctive, and it
+  closes on its second limb. Limb 1 stands
+  unmet: no Gemini document withdrawing the
+  canonicality and precedence claims stands
+  anywhere in the record (the verdict index
+  carries GEMINI-CRITIC-DOCS-2026-12-22 as
+  Answered, taken up not satisfied), and the
+  claims stand in the four named documents as
+  written. Limb 2's three components stand, each
+  executed as a register act on the canonical
+  register itself: the two copies reconciled to
+  one in the single-register act of 2026-12-23
+  (owner direction 11:32 EST; the copy's three
+  standing copies trashed and verified trashed
+  on read-back, the one-copy act of the same
+  date leaving the canonical register the only
+  register standing in any home); the rename
+  question (the RP-128..RP-132 collisions)
+  decided against the copy's forms under the
+  pass-14 registrar decision and the
+  disambiguation taken in the master plan's
+  Step 2 accounting cure (registrar decision 1,
+  2026-12-23), recorded on each row pair in the
+  gap register (the pass-11 filing rows carrying
+  the -P11 suffix, closed-verified; the bare IDs
+  naming the alternatives-census rows); and the
+  count question decided by the standing-face
+  census act's mechanical parse of the canonical
+  register, recorded in its maintenance entry in
+  the form "the parse governs," against both
+  sides' stated faces. The counterweight stands
+  named: DV-049's closure note in the drop act
+  records that DV-046 stands open, its claims
+  not withdrawn by that act; that note answers
+  limb 1 for the drop act alone, and the
+  accounting cure and the census parse are
+  register acts of the same date deciding the
+  two questions limb 2 names, in the register's
+  own maintenance form; no act since has
+  revisited the row. The row closes on the
+  assembled evidence, as this register closes
+  rows on assembled evidence; it is recorded as
+  closed, not closed-verified, the evidence
+  being register acts rather than a critic
+  verdict over an artifact.
 
 ## DV-047. The W2-merge manifest's identity fields name the wrong candidate and carry the Gemini-side register's counts
 
@@ -4905,3 +4960,26 @@ closed residue lines 15, all-time total 51;
 standing whole plus residues equals the
 all-time total, with the DV-026 exception
 standing as named on the face above.
+
+Maintenance 2026-12-24 (the Step 10 register round
+carriage): DV-046 closes on the second limb of
+its closing evidence, on the coordinator's
+ruling, the reading and the counterweight
+(DV-049's closure note) recorded on the row.
+The state is recorded as closed, not
+closed-verified: the evidence is the assembled
+register acts (the single-register act and the
+Step 2 accounting cure of 2026-12-23, and the
+standing-face census parse), not a critic
+verdict over an artifact, and limb 1 (a Gemini
+withdrawal document) stands unmet and is
+recorded as unmet on the row. No other row
+moves in this act; the gap register's carriage
+of the same round stands in its own maintenance
+entry. Settled face: standing whole 36 (open 20,
+closed-verified 7, closed-other 7,
+implemented-unverified 2), closed residue lines
+15, all-time total 51; standing whole plus
+residues equals the all-time total, with the
+DV-026 exception standing as named on the face
+above.
