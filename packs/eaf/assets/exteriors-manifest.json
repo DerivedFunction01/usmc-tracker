@@ -11,7 +11,7 @@
       "family_id": "EXTERIOR-STAIR-LOADING-DOCK",
       "group": "exteriors",
       "label": "EXTERIOR-STAIR-LOADING-DOCK",
-      "prefix": "ext-",
+      "prefix": "exterior-",
       "dimensions_m": {
         "x": 5.4,
         "y": 2.29,
@@ -22,12 +22,12 @@
       },
       "files": {
         "obj": {
-          "path": "obj/exteriors/ext-exterior-stair-loading-dock.obj",
+          "path": "obj/exteriors/exterior-stair-loading-dock.obj",
           "bytes": 31394,
           "sha256": "1ea14eb04d995f8a4c53ade1703fedd664a27d41615b8d4a705f156ee13ddd6c"
         },
         "spec_json": {
-          "path": "geometry/exteriors/ext-exterior-stair-loading-dock.spec.json",
+          "path": "geometry/exteriors/exterior-stair-loading-dock.spec.json",
           "bytes": 5004,
           "sha256": "309c7cd35298014f13dce4c8b1c027e80c00bf089e4e8ec25ce567ddc7e8c455"
         }

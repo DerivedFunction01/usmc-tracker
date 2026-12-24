@@ -276,8 +276,8 @@
     },
     {
       "path": "assets/exteriors-manifest.json",
-      "bytes": 1102,
-      "sha256": "577388c9b69c30f730e065aa2e47cd17e2704a4d071fdffad704c380f20d001f"
+      "bytes": 1099,
+      "sha256": "8f70e27bab4a1904ca78ad5a90bf45b5a21ecd8104f564a9a9f590b71618605f"
     },
     {
       "path": "assets/geometry/bay-06/bay-06-worktable-cart_iter-1.spec.json",
@@ -315,7 +315,7 @@
       "sha256": "a1f70efb383f0840b577c782de10f03cd0fad2b098af13533b393a6a0601f5ac"
     },
     {
-      "path": "assets/geometry/exteriors/ext-exterior-stair-loading-dock.spec.json",
+      "path": "assets/geometry/exteriors/exterior-stair-loading-dock.spec.json",
       "bytes": 5004,
       "sha256": "309c7cd35298014f13dce4c8b1c027e80c00bf089e4e8ec25ce567ddc7e8c455"
     },
@@ -695,7 +695,7 @@
       "sha256": "ba589ee700411506c9e7f49cb5f9c3e145b1043104fee0ac454206e8b2913329"
     },
     {
-      "path": "assets/obj/exteriors/ext-exterior-stair-loading-dock.obj",
+      "path": "assets/obj/exteriors/exterior-stair-loading-dock.obj",
       "bytes": 31394,
       "sha256": "1ea14eb04d995f8a4c53ade1703fedd664a27d41615b8d4a705f156ee13ddd6c"
     },
