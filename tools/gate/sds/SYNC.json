@@ -1,0 +1,93 @@
+{
+  "schema": "sds-sync-v1",
+  "starter_commit": "5ce62b4afff391add3e4856121d0a397fa8e0e22",
+  "catalog_source": "var/config/spec-sync.json gate_catalog",
+  "selection": "gate support modules (common, population, pyast) plus the non-rendered scanner modules; the rendered family syncs under its own family's acts, not the SDS bundle's",
+  "files": [
+    {
+      "source": "tools/gate/common.mjs",
+      "dest": "tools/gate/sds/common.mjs",
+      "sha256": "3844f8a2b59935b1080424bc26a0e0e9a96f4f7d3fe135ddc2e6194131f9c735"
+    },
+    {
+      "source": "tools/gate/population.mjs",
+      "dest": "tools/gate/sds/population.mjs",
+      "sha256": "2884d8c18e27562c3201916057613c27f5f6ed147df9e28f1aa8e8533d9f8bf7"
+    },
+    {
+      "source": "tools/gate/pyast.mjs",
+      "dest": "tools/gate/sds/pyast.mjs",
+      "sha256": "542b2100b8548ef80e16b1afcdaee593e7ddcbc5837ee8cd5cba522a18d561a7"
+    },
+    {
+      "source": "tools/gate/scanners/adapter-sniff.mjs",
+      "dest": "tools/gate/sds/scanners/adapter-sniff.mjs",
+      "sha256": "260e94d0addb1b40108afc6e6c763a5b755081502af0d4e75ae6ac86366bc536"
+    },
+    {
+      "source": "tools/gate/scanners/asset-detail.mjs",
+      "dest": "tools/gate/sds/scanners/asset-detail.mjs",
+      "sha256": "516aa475196d8edd64c94d6ee56d6b2439f8183e4c594fc1a6f0b5bb186bd9c8"
+    },
+    {
+      "source": "tools/gate/scanners/denylist.mjs",
+      "dest": "tools/gate/sds/scanners/denylist.mjs",
+      "sha256": "a8d4a71fada2c046c4de20e783ad444d00a67267ac62e46eddf4e61837e1451e"
+    },
+    {
+      "source": "tools/gate/scanners/import-boundary.mjs",
+      "dest": "tools/gate/sds/scanners/import-boundary.mjs",
+      "sha256": "5dbb5906e59e0eb234cd67ad802b57d4294d5aa6f141c49b0bf3cb4d42c18280"
+    },
+    {
+      "source": "tools/gate/scanners/length.mjs",
+      "dest": "tools/gate/sds/scanners/length.mjs",
+      "sha256": "e356d200e1e262e0064d7a636dce545804b4e5c3b398d244eb2d4881d347c262"
+    },
+    {
+      "source": "tools/gate/scanners/living_dates.mjs",
+      "dest": "tools/gate/sds/scanners/living_dates.mjs",
+      "sha256": "410f859a46afc7f60d3ba5925fdef199ed29977f8d8d8b380209631f95500d0f"
+    },
+    {
+      "source": "tools/gate/scanners/path_discipline.mjs",
+      "dest": "tools/gate/sds/scanners/path_discipline.mjs",
+      "sha256": "a2a2a33d446c2fde9437c6546bfe782673be449fc9d7824a02947cd26e85ec09"
+    },
+    {
+      "source": "tools/gate/scanners/portability.mjs",
+      "dest": "tools/gate/sds/scanners/portability.mjs",
+      "sha256": "a776fda608db730a09303a1c18ca1e5da0994964d6568d3c642232a6b6b958f3"
+    },
+    {
+      "source": "tools/gate/scanners/privacy-gates-counted.mjs",
+      "dest": "tools/gate/sds/scanners/privacy-gates-counted.mjs",
+      "sha256": "6514a51975f6269aa309c5016824d7c1c140b922e3606c36a84258134b7888a7"
+    },
+    {
+      "source": "tools/gate/scanners/release-freshness.mjs",
+      "dest": "tools/gate/sds/scanners/release-freshness.mjs",
+      "sha256": "f5bf65e99fd4c19c6f0be9b69d4b865c4bb1fe377572c77ddc48c439c9c1cd4e"
+    },
+    {
+      "source": "tools/gate/scanners/stand-in-carriage.mjs",
+      "dest": "tools/gate/sds/scanners/stand-in-carriage.mjs",
+      "sha256": "3bdffc02a5a5a65cd5e3dff38117f682eb728509399da8408bb975eca02ee7f6"
+    },
+    {
+      "source": "tools/gate/scanners/time_ownership.mjs",
+      "dest": "tools/gate/sds/scanners/time_ownership.mjs",
+      "sha256": "7f26889e567809508205a473023c8cbf9c1045e111833156c108589b35d05fb4"
+    },
+    {
+      "source": "tools/gate/scanners/typographic-separators.mjs",
+      "dest": "tools/gate/sds/scanners/typographic-separators.mjs",
+      "sha256": "bfd3e5d10afc00ae7f0866c40257ab7ddf34871c607441bfca49a93566686883"
+    },
+    {
+      "source": "tools/gate/scanners/writer_uniqueness.mjs",
+      "dest": "tools/gate/sds/scanners/writer_uniqueness.mjs",
+      "sha256": "f44f68ffcd8f2539d2e7ea533a2799cbdc9b8e4773b8c0c6e8502f8633eb9e49"
+    }
+  ]
+}

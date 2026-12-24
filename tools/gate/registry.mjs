@@ -49,17 +49,30 @@ function jsArgForm(rel) {
 
 export function discoverJsLegs(target) {
   const scannersDir = join(target, "tools", "gate", "scanners");
-  return listMjsRecursive(scannersDir).map((full) => {
+  const legs = listMjsRecursive(scannersDir).map((full) => {
     const rel = relative(target, full).replace(/\\/g, "/");
     const family = JS_FAMILIES[rel] || (rel.includes("/rendered/") ? "rendered-dom" : "scanner");
     return { id: rel, family, kind: "js", module: rel, argForm: jsArgForm(rel) };
   });
+  // The SDS bundle's end state: the starter's scanner set synced
+  // byte-identical under tools/gate/sds/ by tools/gate/sync-sds.mjs
+  // (provenance in tools/gate/sds/SYNC.json), discovered here as
+  // the sds-bundle family. Support modules stand beside the
+  // scanners, outside this discovery root, and are never legs.
+  const sdsDir = join(target, "tools", "gate", "sds", "scanners");
+  for (const full of listMjsRecursive(sdsDir)) {
+    const rel = relative(target, full).replace(/\\/g, "/");
+    legs.push({ id: `sds:${rel.split("/").pop()}`, family: "sds-bundle", kind: "js", module: rel, argForm: "target-flag" });
+  }
+  return legs;
 }
 
 export const CARRIED_PY_LEGS = [
   { id: "line-cap", family: "line-cap", kind: "py-carried", module: "scripts/gates/line_cap_scanner.py", argForm: "target-flag", port_todo: "port-line-cap", counts: "cap 800 / creep 700, constants in tools/gate/scanners/data/line-cap.json" },
   { id: "anti-slop-static", family: "anti-slop", kind: "py-carried", module: "scripts/gates/anti_slop_static_scan.py", argForm: "positional", port_todo: "port-anti-slop", counts: "10 static gates over the shared tokens.contract.json" },
-  { id: "sds-bundle", family: "sds-bundle", kind: "py-carried", module: "scripts/gates/run_sds_scanners.py", argForm: "target-flag", port_todo: "port-sds-bundle", counts: "30 vendored scanners; replaced by a JS sync on the end state, never ported line-by-line" },
+  // The sds-bundle leg is no longer carried: it stands as the
+  // discovered JS legs under tools/gate/sds/scanners/ (see
+  // discoverJsLegs), synced from the starter by sync-sds.mjs.
   { id: "policy-static", family: "policy", kind: "py-carried", module: "scripts/gates/policy_static_scanner.py", argForm: "target-flag", port_todo: "port-policy-static", counts: "1 suite (version-suffix, pack-name vendor checks)" },
   { id: "cp016-trio", family: "cp016", kind: "py-carried", module: "scripts/gates/scanner/cp016_gate_scanner.py", argForm: "target-flag", port_todo: "port-cp016-trio", counts: "8 checks" },
   { id: "pack-constraints", family: "pack-suite", kind: "py-carried", module: "scripts/gates/scan_pack_constraints.py", argForm: "target-flag", port_todo: "port-pack-constraints", counts: "19 checks (the one standing CB-0 copy; scripts/scanner/ dropped)" },

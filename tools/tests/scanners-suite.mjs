@@ -46,6 +46,10 @@ function main() {
   }
 
   const mjsScanners = listScannersRecursive(scannersDir);
+  // The synced SDS home (tools/gate/sds/scanners) stands under the
+  // same self-check discipline as the scanner home proper.
+  const sdsScannersDir = join(repoRoot, "tools", "gate", "sds", "scanners");
+  if (existsSync(sdsScannersDir)) mjsScanners.push(...listScannersRecursive(sdsScannersDir));
 
   if (mjsScanners.length === 0) {
     console.error(JSON.stringify({ verdict: "FAIL", error: "FAIL_CLOSED_ZERO_SCANNERS" }));
