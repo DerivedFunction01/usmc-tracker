@@ -79,6 +79,9 @@ export function Plates({ selectedPlateId, onSelectPlate }: Props) {
       cell: (r) => String(r.canonical_name || r.name_as_written || r.item_id || ""),
     },
     { key: "part", header: "Part number", cell: (r) => String(r.part_number ?? "") },
+    { key: "nsn", header: "NSN", cell: (r) => String(r.nsn ?? "") },
+    { key: "cage", header: "CAGE", cell: (r) => String(r.cage ?? "") },
+    { key: "qty", header: "Qty", numeric: true, cell: (r) => (r.qty == null ? "" : String(r.qty)) },
   ];
 
   return (

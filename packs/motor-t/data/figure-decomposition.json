@@ -1,0 +1,9259 @@
+{
+ "tranche": "MTD-03 tranche 1",
+ "figures": [
+  {
+   "plate_id": "PLT-MT-F20",
+   "book": "tm-9-2320-280-24p-1",
+   "figure": "20",
+   "figure_no": "20",
+   "title": null,
+   "raster": "plates/plt-mt-f20.png",
+   "rows": [
+    {
+     "figure": "20",
+     "item": 1,
+     "smr": "PAOZZ",
+     "nsn": "2920-01-188-3863",
+     "cage": "70040",
+     "part_number": "5614017",
+     "description": "GLOW PLUG",
+     "usable_on": null,
+     "qty": 8,
+     "xa": false,
+     "src_line": 4173,
+     "id": "RP-280-F20-001-01"
+    }
+   ],
+   "anchors": {
+    "1": [
+     0.695,
+     0.05,
+     0.12,
+     0.888
+    ]
+   }
+  },
+  {
+   "plate_id": "PLT-MT-F143",
+   "book": "tm-9-2320-280-24p-1",
+   "figure": "143",
+   "figure_no": "143",
+   "title": "Figure 143. Front Knuckle and Geared Hub Assembly",
+   "raster": "plates/plt-mt-f143.png",
+   "rows": [
+    {
+     "figure": "143",
+     "item": 1,
+     "smr": "PAOFF",
+     "nsn": "2530-01-413-3653",
+     "cage": "34623",
+     "part_number": "6009352",
+     "description": "SPINDLE,WHEEL,DRIVI FRONT,L.H.,FOR     2 R.H. REPLACE ITEM 19 WITH ITEM 35",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": null,
+     "xa": false,
+     "src_line": 17511,
+     "id": "RP-280-F143-001-01"
+    },
+    {
+     "figure": "143",
+     "item": 2,
+     "smr": "PAOZZ",
+     "nsn": "5330-01-203-6551",
+     "cage": "63769",
+     "part_number": "CR",
+     "description": "535094-60       .SEAL,NONMETALLIC SP",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17514,
+     "id": "RP-280-F143-002-01"
+    },
+    {
+     "figure": "143",
+     "item": 3,
+     "smr": "PAFZZ",
+     "nsn": "3110-00-100-5937",
+     "cage": "34623",
+     "part_number": "5568228",
+     "description": ".BEARING,ROLLER,TAPE",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17516,
+     "id": "RP-280-F143-003-01"
+    },
+    {
+     "figure": "143",
+     "item": 4,
+     "smr": "PAFZZ",
+     "nsn": "5365-01-174-8186",
+     "cage": "34623",
+     "part_number": "5573989",
+     "description": ".SPACER,RING OUTER",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17518,
+     "id": "RP-280-F143-004-01"
+    },
+    {
+     "figure": "143",
+     "item": 5,
+     "smr": "PAOZZ",
+     "nsn": "5365-00-077-7341",
+     "cage": "24617",
+     "part_number": "453006",
+     "description": ".PLUG,PIPE UPPER",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17520,
+     "id": "RP-280-F143-005-01"
+    },
+    {
+     "figure": "143",
+     "item": 6,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-231-0596",
+     "cage": "34623",
+     "part_number": "5573688",
+     "description": ".WASHER,LOCK UPPER",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17522,
+     "id": "RP-280-F143-006-01"
+    },
+    {
+     "figure": "143",
+     "item": 7,
+     "smr": "XAFFF",
+     "nsn": null,
+     "cage": "34623",
+     "part_number": "5593993",
+     "description": ".KNUCKLE AND GEAR",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": true,
+     "src_line": 17524,
+     "id": "RP-280-F143-007-01"
+    },
+    {
+     "figure": "143",
+     "item": 8,
+     "smr": "PAFZZ",
+     "nsn": "5310-01-473-3373",
+     "cage": "34623",
+     "part_number": "6009454",
+     "description": ".SPACER,SLEEVE",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17526,
+     "id": "RP-280-F143-008-01"
+    },
+    {
+     "figure": "143",
+     "item": 9,
+     "smr": "PAFZZ",
+     "nsn": "3110-01-027-4475",
+     "cage": "34623",
+     "part_number": "5568226",
+     "description": ".BEARING,ROLLER,TAPE UPPER",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 2,
+     "xa": false,
+     "src_line": 17528,
+     "id": "RP-280-F143-009-01"
+    },
+    {
+     "figure": "143",
+     "item": 10,
+     "smr": "PAFZZ",
+     "nsn": "3020-01-432-2553",
+     "cage": "34623",
+     "part_number": "6009453",
+     "description": ".GEAR,SPUR UPPER",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17530,
+     "id": "RP-280-F143-010-01"
+    },
+    {
+     "figure": "143",
+     "item": 11,
+     "smr": "PAOZZ",
+     "nsn": "5330-01-180-9099",
+     "cage": "73680",
+     "part_number": "2994-2106",
+     "description": ".SEAL,PLAIN UPPER",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17532,
+     "id": "RP-280-F143-011-01"
+    },
+    {
+     "figure": "143",
+     "item": 12,
+     "smr": "PAOZZ",
+     "nsn": "5330-01-176-0825",
+     "cage": "34623",
+     "part_number": "5573692",
+     "description": ".GASKET 0.005......................    V",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": null,
+     "xa": false,
+     "src_line": 17534,
+     "id": "RP-280-F143-012-01"
+    },
+    {
+     "figure": "143",
+     "item": 13,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-174-8493",
+     "cage": "34623",
+     "part_number": "5574002",
+     "description": ".RETAINER UPPER",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17536,
+     "id": "RP-280-F143-013-01"
+    },
+    {
+     "figure": "143",
+     "item": 14,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-080-6004",
+     "cage": "96906",
+     "part_number": "MS27183-14",
+     "description": ".WASHER,FLAT UPPER,3/8",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 4,
+     "xa": false,
+     "src_line": 17538,
+     "id": "RP-280-F143-014-01"
+    },
+    {
+     "figure": "143",
+     "item": 15,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-068-0510",
+     "cage": "80204",
+     "part_number": "B1821BH038C100N",
+     "description": ".SCREW,CAP,HEXAGON H UPPER,3/8-16      4 X 1.00",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": null,
+     "xa": false,
+     "src_line": 17540,
+     "id": "RP-280-F143-015-01"
+    },
+    {
+     "figure": "143",
+     "item": 16,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-071-2067",
+     "cage": "80204",
+     "part_number": "B1821BH050C125N",
+     "description": ".SCREW,CAP,HEXAGON H 1/2-13 X 1.25",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 4,
+     "xa": false,
+     "src_line": 17543,
+     "id": "RP-280-F143-016-01"
+    },
+    {
+     "figure": "143",
+     "item": 17,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-809-5998",
+     "cage": "96906",
+     "part_number": "MS27183-18",
+     "description": ".WASHER,FLAT 1/2",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 4,
+     "xa": false,
+     "src_line": 17545,
+     "id": "RP-280-F143-017-01"
+    },
+    {
+     "figure": "143",
+     "item": 18,
+     "smr": "PAOZZ",
+     "nsn": "4730-00-012-7951",
+     "cage": "93334",
+     "part_number": "127951",
+     "description": ".PLUG,PIPE",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 2,
+     "xa": false,
+     "src_line": 17547,
+     "id": "RP-280-F143-018-01"
+    },
+    {
+     "figure": "143",
+     "item": 19,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-433-8702",
+     "cage": "34623",
+     "part_number": "6005121",
+     "description": ".COVER,STEERING L.H",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17549,
+     "id": "RP-280-F143-019-01"
+    },
+    {
+     "figure": "143",
+     "item": 20,
+     "smr": "PAOZZ",
+     "nsn": "5330-01-456-8823",
+     "cage": "34623",
+     "part_number": "6005193",
+     "description": ".SEAL ASSEMBLY,SPINDLE",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17551,
+     "id": "RP-280-F143-020-01"
+    },
+    {
+     "figure": "143",
+     "item": 21,
+     "smr": "PAOZZ",
+     "nsn": "5325-00-514-1299",
+     "cage": "79136",
+     "part_number": "5008-125MD",
+     "description": ".RING,RETAINING",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17553,
+     "id": "RP-280-F143-021-01"
+    },
+    {
+     "figure": "143",
+     "item": 22,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-449-2495",
+     "cage": "34623",
+     "part_number": "5715160",
+     "description": ".SPINDLE AND STUD ASSEMBLY",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17555,
+     "id": "RP-280-F143-022-01"
+    },
+    {
+     "figure": "143",
+     "item": 23,
+     "smr": "PAOZZ",
+     "nsn": "5365-01-414-2902",
+     "cage": "34623",
+     "part_number": "5594531-B",
+     "description": "..SPACER,SLEEVE.....................   1 143-1 SECTION II           TM9-2320-280-24P (1)    (2)     (3)         (4)        (5)                      (6)                     (7) ITEM    SMR                           PART NO    CODE    NSN        CAGEC      NUMBER       DESCRIPTION AND USABLE ON CODES(UOC) QTY",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": null,
+     "xa": false,
+     "src_line": 17557,
+     "id": "RP-280-F143-023-01"
+    },
+    {
+     "figure": "143",
+     "item": 24,
+     "smr": "PAOZZ",
+     "nsn": "5307-01-196-4937",
+     "cage": "34623",
+     "part_number": "5568211",
+     "description": "..STUD,SELF-LOCKING 9/16-18 X 1.50",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 8,
+     "xa": false,
+     "src_line": 17567,
+     "id": "RP-280-F143-024-01"
+    },
+    {
+     "figure": "143",
+     "item": 25,
+     "smr": "XAOZZ",
+     "nsn": null,
+     "cage": "34623",
+     "part_number": "6009349",
+     "description": "..SPINDLE,WHEEL,DRIVI",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": true,
+     "src_line": 17569,
+     "id": "RP-280-F143-025-01"
+    },
+    {
+     "figure": "143",
+     "item": 26,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-382-5031",
+     "cage": "19207",
+     "part_number": "12342680",
+     "description": ".NUT,PLAIN,ROUND",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17571,
+     "id": "RP-280-F143-026-01"
+    },
+    {
+     "figure": "143",
+     "item": 27,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-213-4185",
+     "cage": "34623",
+     "part_number": "5584462",
+     "description": ".WASHER,KEY 1-3/8",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17573,
+     "id": "RP-280-F143-027-01"
+    },
+    {
+     "figure": "143",
+     "item": 28,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-174-8607",
+     "cage": "34623",
+     "part_number": "5573684",
+     "description": ".WASHER,KEY 1-3/8",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17575,
+     "id": "RP-280-F143-028-01"
+    },
+    {
+     "figure": "143",
+     "item": 29,
+     "smr": "PAOZZ",
+     "nsn": "3110-00-100-5920",
+     "cage": "34623",
+     "part_number": "5568227",
+     "description": ".BEARING,ROLLER TAPE INNER",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17577,
+     "id": "RP-280-F143-029-01"
+    },
+    {
+     "figure": "143",
+     "item": 30,
+     "smr": "PAOZZ",
+     "nsn": "5365-01-456-2032",
+     "cage": "34623",
+     "part_number": "6001784",
+     "description": ".SPACER,RING",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17579,
+     "id": "RP-280-F143-030-01"
+    },
+    {
+     "figure": "143",
+     "item": 31,
+     "smr": "PAOZZ",
+     "nsn": "5365-01-414-2895",
+     "cage": "34623",
+     "part_number": "06009350",
+     "description": ".SPACER,SLEEVE",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17581,
+     "id": "RP-280-F143-031-01"
+    },
+    {
+     "figure": "143",
+     "item": 32,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-174-2271",
+     "cage": "34623",
+     "part_number": "5574924",
+     "description": ".COVER,ACCESS",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17583,
+     "id": "RP-280-F143-032-01"
+    },
+    {
+     "figure": "143",
+     "item": 33,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-176-0839",
+     "cage": "34623",
+     "part_number": "5573687",
+     "description": ".WASHER,FLAT",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17585,
+     "id": "RP-280-F143-033-01"
+    },
+    {
+     "figure": "143",
+     "item": 34,
+     "smr": "PAOZZ",
+     "nsn": "5365-01-177-5720",
+     "cage": "34623",
+     "part_number": "5573690",
+     "description": ".PLUG,MACHINE THREAD",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17587,
+     "id": "RP-280-F143-034-01"
+    },
+    {
+     "figure": "143",
+     "item": 35,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-433-8003",
+     "cage": "34623",
+     "part_number": "6005120",
+     "description": ".ARM,CONTROL R.H",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17589,
+     "id": "RP-280-F143-035-01"
+    },
+    {
+     "figure": "143",
+     "item": 36,
+     "smr": "PAOZZ",
+     "nsn": "5306-00-226-4823",
+     "cage": "80204",
+     "part_number": "B1821BH031C056N",
+     "description": ".BOLT,MACHINE 5/16-18 X 5/8",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 8,
+     "xa": false,
+     "src_line": 17591,
+     "id": "RP-280-F143-036-01"
+    },
+    {
+     "figure": "143",
+     "item": 37,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-081-4219",
+     "cage": "96906",
+     "part_number": "MS27183-12",
+     "description": ".WASHER,FLAT 5/16",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 8,
+     "xa": false,
+     "src_line": 17593,
+     "id": "RP-280-F143-037-01"
+    },
+    {
+     "figure": "143",
+     "item": 38,
+     "smr": "PAFZZ",
+     "nsn": "3020-01-476-2701",
+     "cage": "34623",
+     "part_number": "6009452",
+     "description": ".GEAR,SPUR.LOWER",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17595,
+     "id": "RP-280-F143-038-01"
+    },
+    {
+     "figure": "143",
+     "item": 39,
+     "smr": "PAOZZ",
+     "nsn": "4730-00-045-9769",
+     "cage": "96906",
+     "part_number": "MS49006-6",
+     "description": ".PLUG,PIPE,MAGNETIC",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17597,
+     "id": "RP-280-F143-039-01"
+    },
+    {
+     "figure": "143",
+     "item": 40,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-071-2069",
+     "cage": "80204",
+     "part_number": "B1821BH050C150N",
+     "description": "SCREW,CAP,HEXAGON H 1/2-13 X 1.50",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 2,
+     "xa": false,
+     "src_line": 17599,
+     "id": "RP-280-F143-040-01"
+    },
+    {
+     "figure": "143",
+     "item": 41,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-272-9981",
+     "cage": "96906",
+     "part_number": "MS51471-01",
+     "description": "NUT,PLAIN,HEXAGON 1/2-13",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 2,
+     "xa": false,
+     "src_line": 17601,
+     "id": "RP-280-F143-041-01"
+    }
+   ],
+   "anchors": {
+    "1": [
+     0.02,
+     0.045,
+     0.04,
+     0.04
+    ],
+    "10": [
+     0.52,
+     0.35,
+     0.06,
+     0.055
+    ],
+    "11": [
+     0.57,
+     0.425,
+     0.04,
+     0.055
+    ],
+    "12": [
+     0.61,
+     0.395,
+     0.055,
+     0.075
+    ],
+    "13": [
+     0.67,
+     0.37,
+     0.055,
+     0.075
+    ],
+    "14": [
+     0.705,
+     0.365,
+     0.02,
+     0.025
+    ],
+    "15": [
+     0.725,
+     0.35,
+     0.035,
+     0.025
+    ],
+    "16": [
+     0.905,
+     0.39,
+     0.035,
+     0.025
+    ],
+    "17": [
+     0.88,
+     0.405,
+     0.02,
+     0.02
+    ],
+    "18": [
+     0.94,
+     0.425,
+     0.025,
+     0.02
+    ],
+    "19": [
+     0.83,
+     0.415,
+     0.125,
+     0.13
+    ],
+    "2": [
+     0.055,
+     0.565,
+     0.045,
+     0.08
+    ],
+    "20": [
+     0.8,
+     0.48,
+     0.04,
+     0.045
+    ],
+    "21": [
+     0.765,
+     0.495,
+     0.03,
+     0.045
+    ],
+    "22": [
+     0.195,
+     0.045,
+     0.04,
+     0.04
+    ],
+    "23": [
+     0.715,
+     0.515,
+     0.045,
+     0.035
+    ],
+    "24": [
+     0.105,
+     0.695,
+     0.04,
+     0.025
+    ],
+    "25": [
+     0.025,
+     0.71,
+     0.23,
+     0.175
+    ],
+    "26": [
+     0.69,
+     0.53,
+     0.035,
+     0.045
+    ],
+    "27": [
+     0.655,
+     0.54,
+     0.035,
+     0.045
+    ],
+    "28": [
+     0.625,
+     0.55,
+     0.035,
+     0.05
+    ],
+    "29": [
+     0.59,
+     0.565,
+     0.04,
+     0.055
+    ],
+    "3": [
+     0.105,
+     0.545,
+     0.1,
+     0.09
+    ],
+    "30": [
+     0.55,
+     0.58,
+     0.045,
+     0.055
+    ],
+    "31": [
+     0.465,
+     0.625,
+     0.045,
+     0.05
+    ],
+    "32": [
+     0.435,
+     0.675,
+     0.08,
+     0.18
+    ],
+    "33": [
+     0.535,
+     0.795,
+     0.025,
+     0.03
+    ],
+    "34": [
+     0.555,
+     0.81,
+     0.035,
+     0.03
+    ],
+    "35": [
+     0.855,
+     0.715,
+     0.14,
+     0.14
+    ],
+    "36": [
+     0.555,
+     0.855,
+     0.035,
+     0.025
+    ],
+    "37": [
+     0.53,
+     0.84,
+     0.025,
+     0.03
+    ],
+    "38": [
+     0.31,
+     0.66,
+     0.075,
+     0.095
+    ],
+    "39": [
+     0.285,
+     0.615,
+     0.025,
+     0.025
+    ],
+    "4": [
+     0.21,
+     0.525,
+     0.035,
+     0.055
+    ],
+    "40": [
+     0.465,
+     0.945,
+     0.035,
+     0.025
+    ],
+    "41": [
+     0.43,
+     0.96,
+     0.025,
+     0.025
+    ],
+    "5": [
+     0.22,
+     0.415,
+     0.03,
+     0.03
+    ],
+    "6": [
+     0.245,
+     0.41,
+     0.025,
+     0.03
+    ],
+    "7": [
+     0.25,
+     0.365,
+     0.165,
+     0.255
+    ],
+    "8": [
+     0.425,
+     0.415,
+     0.02,
+     0.025
+    ],
+    "9": [
+     0.445,
+     0.38,
+     0.095,
+     0.075
+    ]
+   }
+  },
+  {
+   "plate_id": "PLT-MT-F144",
+   "book": "tm-9-2320-280-24p-1",
+   "figure": "144",
+   "figure_no": "144",
+   "title": null,
+   "raster": "plates/plt-mt-f144.png",
+   "rows": [
+    {
+     "figure": "144",
+     "item": 1,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-947-4361",
+     "cage": "80204",
+     "part_number": "B1821BH075C475N",
+     "description": "SCREW,CAP,HEXAGON H 3/4-10 X 4.75",
+     "usable_on": null,
+     "qty": 6,
+     "xa": false,
+     "src_line": 17630,
+     "id": "RP-280-F144-001-01"
+    },
+    {
+     "figure": "144",
+     "item": 2,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-147-4052",
+     "cage": "23862",
+     "part_number": "2436168",
+     "description": "WASHER,FLAT 3/4",
+     "usable_on": null,
+     "qty": 16,
+     "xa": false,
+     "src_line": 17631,
+     "id": "RP-280-F144-002-01"
+    },
+    {
+     "figure": "144",
+     "item": 3,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-409-3333",
+     "cage": "96906",
+     "part_number": "MS51943-45",
+     "description": "NUT,SELF-LOCKING,HE 3/4-10",
+     "usable_on": null,
+     "qty": 8,
+     "xa": false,
+     "src_line": 17632,
+     "id": "RP-280-F144-003-01"
+    },
+    {
+     "figure": "144",
+     "item": 4,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-814-0673",
+     "cage": "96906",
+     "part_number": "MS51943-33",
+     "description": "NUT,SELF-LOCKING,HE 5/16-18",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,B16,B17,B18,HVY,H11,H13,H14,H15,H16,H17,H18,H20,H21,H24,H25,H26,H27,H28,MMM",
+     "qty": 8,
+     "xa": false,
+     "src_line": 17633,
+     "id": "RP-280-F144-004-01"
+    },
+    {
+     "figure": "144",
+     "item": 4,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-814-0672",
+     "cage": "96906",
+     "part_number": "MS51943-36",
+     "description": "NUT,SELF-LOCKING,HE 3/8-24",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 8,
+     "xa": false,
+     "src_line": 17638,
+     "id": "RP-280-F144-004-02"
+    },
+    {
+     "figure": "144",
+     "item": 5,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-119-1024",
+     "cage": "24617",
+     "part_number": "2436162",
+     "description": "WASHER,FLAT 5/16",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,B16,B17,B18,HVY,H11,H13,H14,H15,H16,H17,H18,H20,H21,H24,H25,H26,H27,H28,MMM",
+     "qty": 16,
+     "xa": false,
+     "src_line": 17640,
+     "id": "RP-280-F144-005-01"
+    },
+    {
+     "figure": "144",
+     "item": 5,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-412-4013",
+     "cage": "24617",
+     "part_number": "2436163",
+     "description": "WASHER,FLAT 3/8",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 16,
+     "xa": false,
+     "src_line": 17645,
+     "id": "RP-280-F144-005-02"
+    },
+    {
+     "figure": "144",
+     "item": 6,
+     "smr": "PAOFF",
+     "nsn": "2530-01-175-7211",
+     "cage": "34623",
+     "part_number": "5584769",
+     "description": "ARM,CONTROL,VEHICUL FRONT,L.H",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,B16,B17,B18,HVY,H11,H13,H14,H15,H16,H17,H18,H20,H21,H24,H25,H26,H27,H28,MMM",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17647,
+     "id": "RP-280-F144-006-01"
+    },
+    {
+     "figure": "144",
+     "item": 6,
+     "smr": "PAOFF",
+     "nsn": "2530-01-176-4650",
+     "cage": "34623",
+     "part_number": "12338268-2",
+     "description": "ARM,CONTROL,VEHICUL FRONT,R.H",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,B16,B17,B18,HVY,H11,H13,H14,H15,H16,H17,H18,H20,H21,H24,H25,H26,H27,H28,MMM",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17652,
+     "id": "RP-280-F144-006-02"
+    },
+    {
+     "figure": "144",
+     "item": 6,
+     "smr": "PAOFF",
+     "nsn": "2530-01-414-7844",
+     "cage": "19207",
+     "part_number": "12460167",
+     "description": "ARM,CONTROL,VEHICUL FRONT,L.H",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17657,
+     "id": "RP-280-F144-006-03"
+    },
+    {
+     "figure": "144",
+     "item": 6,
+     "smr": "PAOFF",
+     "nsn": "2530-01-413-1365",
+     "cage": "19207",
+     "part_number": "12460151",
+     "description": "ARM,CONTROL,VEHICUL FRONT,R.H",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17659,
+     "id": "RP-280-F144-006-04"
+    },
+    {
+     "figure": "144",
+     "item": 7,
+     "smr": "PAFZZ",
+     "nsn": "3120-01-186-5527",
+     "cage": "19207",
+     "part_number": "12338270",
+     "description": ".BUSHING,SLEEVE",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 17661,
+     "id": "RP-280-F144-007-01"
+    },
+    {
+     "figure": "144",
+     "item": 8,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-188-3685",
+     "cage": "98349",
+     "part_number": "C-205-TEZ-35",
+     "description": "PARTS KIT,BALL JOIN",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,B16,B17,B18,HVY,H11,H13,H14,H15,H16,H17,H18,H20,H21,H24,H25,H26,H27,H28,MMM",
+     "qty": 2,
+     "xa": false,
+     "src_line": 17662,
+     "id": "RP-280-F144-008-01"
+    },
+    {
+     "figure": "144",
+     "item": 8,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-413-1366",
+     "cage": "34623",
+     "part_number": "6007755",
+     "description": "PARTS KIT,BALL JOIN",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 2,
+     "xa": false,
+     "src_line": 17667,
+     "id": "RP-280-F144-008-02"
+    },
+    {
+     "figure": "144",
+     "item": 9,
+     "smr": "PAOZZ",
+     "nsn": "4730-00-050-4203",
+     "cage": "96906",
+     "part_number": "MS15001-1",
+     "description": ".FITTING,LUBRICATION",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 17669,
+     "id": "RP-280-F144-009-01"
+    },
+    {
+     "figure": "144",
+     "item": 10,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-850-7004",
+     "cage": "96906",
+     "part_number": "MS35692-54",
+     "description": ".NUT,PLAIN,SLOTTED,H 5/8-18",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 17670,
+     "id": "RP-280-F144-010-01"
+    },
+    {
+     "figure": "144",
+     "item": 11,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-210-1324",
+     "cage": "19207",
+     "part_number": "12338320",
+     "description": "RETAINER,BALL JOINT UPPER",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,B16,B17,B18,HVY,H11,H13,H14,H15,H16,H17,H18,H20,H21,H24,H25,H26,H27,H28,MMM",
+     "qty": 2,
+     "xa": false,
+     "src_line": 17671,
+     "id": "RP-280-F144-011-01"
+    },
+    {
+     "figure": "144",
+     "item": 12,
+     "smr": "PAOZZ",
+     "nsn": "5305-01-412-5994",
+     "cage": "19207",
+     "part_number": "12460159",
+     "description": "SCREW,CAP,HEXAGON H 3/8-24 X 1.375",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 8,
+     "xa": false,
+     "src_line": 17676,
+     "id": "RP-280-F144-012-01"
+    },
+    {
+     "figure": "144",
+     "item": 12,
+     "smr": "PAOZZ",
+     "nsn": "5306-00-226-4829",
+     "cage": "80204",
+     "part_number": "B1821BH031C125N",
+     "description": "SCREW,CAP,HEXAGON H 5/16-18 X 1.125     8 144-1 SECTION II           TM9-2320-280-24P C02 (1)   (2)    (3)          (4)        (5)                     (6)                      (7) ITEM   SMR                           PART NO   CODE   NSN         CAGEC      NUMBER      DESCRIPTION AND USABLE ON CODES(UOC) QTY",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,B16,B17,B18,HVY,H11,H13,H14,H15,H16,H17,H18,H20,H21,H24,H25,H26,H27,H28,MMM",
+     "qty": null,
+     "xa": false,
+     "src_line": 17678,
+     "id": "RP-280-F144-012-02"
+    },
+    {
+     "figure": "144",
+     "item": 13,
+     "smr": "PAOZZ",
+     "nsn": "5315-00-012-0123",
+     "cage": "15434",
+     "part_number": "C2798",
+     "description": "PIN,COTTER 1/8 X 1-1/4",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 17691,
+     "id": "RP-280-F144-013-01"
+    },
+    {
+     "figure": "144",
+     "item": 14,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-935-9021",
+     "cage": "96906",
+     "part_number": "MS51943-35",
+     "description": "NUT,SELF-LOCKING,HE 3/8-16",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,B16,B17,B18,HVY,H11,H13,H14,H15,H16,H17,H18,H20,H21,H24,H25,H26,H27,H28,MMM",
+     "qty": 8,
+     "xa": false,
+     "src_line": 17692,
+     "id": "RP-280-F144-014-01"
+    },
+    {
+     "figure": "144",
+     "item": 14,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-150-4003",
+     "cage": "24617",
+     "part_number": "9422299",
+     "description": "NUT,SELF-LOCKING,HE 7/16-14 UNC",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 8,
+     "xa": false,
+     "src_line": 17697,
+     "id": "RP-280-F144-014-02"
+    },
+    {
+     "figure": "144",
+     "item": 15,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-412-4013",
+     "cage": "24617",
+     "part_number": "2436163",
+     "description": "WASHER,FLAT 3/8",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,B16,B17,B18,HVY,H11,H13,H14,H15,H16,H17,H18,H20,H21,H24,H25,H26,H27,H28,MMM",
+     "qty": 16,
+     "xa": false,
+     "src_line": 17699,
+     "id": "RP-280-F144-015-01"
+    },
+    {
+     "figure": "144",
+     "item": 15,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-809-4085",
+     "cage": "96906",
+     "part_number": "MS27183-16",
+     "description": "WASHER,FLAT 7/16",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 16,
+     "xa": false,
+     "src_line": 17704,
+     "id": "RP-280-F144-015-02"
+    },
+    {
+     "figure": "144",
+     "item": 16,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-688-2111",
+     "cage": "80204",
+     "part_number": "B1821BH038C138N",
+     "description": "SCREW,CAP,HEXAGON H 3/8-16 X 1.375",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,B16,B17,B18,HVY,H11,H13,H14,H15,H16,H17,H18,H20,H21,H24,H25,H26,H27,H28,MMM",
+     "qty": 8,
+     "xa": false,
+     "src_line": 17706,
+     "id": "RP-280-F144-016-01"
+    },
+    {
+     "figure": "144",
+     "item": 16,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-071-2055",
+     "cage": "80204",
+     "part_number": "B1821BH044C150N",
+     "description": "SCREW,CAP,HEXAGON H 7/16-14 X 1.50",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 8,
+     "xa": false,
+     "src_line": 17711,
+     "id": "RP-280-F144-016-02"
+    },
+    {
+     "figure": "144",
+     "item": 17,
+     "smr": "PAOZZ",
+     "nsn": "3040-01-422-9390",
+     "cage": "34623",
+     "part_number": "6006645",
+     "description": "BALL JOINT LOWER",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,BVY,B15,B16,B17,B18,B20,B24,B25,C17,HVY,NNN",
+     "qty": 2,
+     "xa": false,
+     "src_line": 17713,
+     "id": "RP-280-F144-017-01"
+    },
+    {
+     "figure": "144",
+     "item": 17,
+     "smr": "PAOZZ",
+     "nsn": "3040-01-188-3684",
+     "cage": "19207",
+     "part_number": "12338328",
+     "description": "PARTS KIT,BALL JOIN LOWER",
+     "usable_on": "H11,H13,H14,H15,H16,H17,H18,H20,H21,H24,H25,H26,H27,H28,MMM",
+     "qty": 2,
+     "xa": false,
+     "src_line": 17717,
+     "id": "RP-280-F144-017-02"
+    },
+    {
+     "figure": "144",
+     "item": 18,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-850-7004",
+     "cage": "96906",
+     "part_number": "MS35692-54",
+     "description": ".NUT,PLAIN,SLOTTED,H 5/8-18",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 17720,
+     "id": "RP-280-F144-018-01"
+    },
+    {
+     "figure": "144",
+     "item": 19,
+     "smr": "PAOZZ",
+     "nsn": "4730-00-050-4203",
+     "cage": "24617",
+     "part_number": "9417901",
+     "description": ".FITTING,LUBRICATION",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 17721,
+     "id": "RP-280-F144-019-01"
+    },
+    {
+     "figure": "144",
+     "item": 20,
+     "smr": "PAOFF",
+     "nsn": "2530-01-175-7212",
+     "cage": "34623",
+     "part_number": "5579475",
+     "description": "ARM,CONTROL,VEHICUL LOWER FRONT,       1 R.H",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,B16,B17,B18,HVY,H11,H13,H14,H15,H16,H17,H18,H20,H21,H24,H25,H26,H27,H28,MMM",
+     "qty": null,
+     "xa": false,
+     "src_line": 17722,
+     "id": "RP-280-F144-020-01"
+    },
+    {
+     "figure": "144",
+     "item": 20,
+     "smr": "PAOFF",
+     "nsn": "2530-01-175-7213",
+     "cage": "34623",
+     "part_number": "5579474",
+     "description": "ARM,CONTROL,VEHICUL LOWER FRONT,       1 L.H",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,B16,B17,B18,HVY,H11,H13,H14,H15,H16,H17,H18,H20,H21,H24,H25,H26,H27,H28,MMM",
+     "qty": null,
+     "xa": false,
+     "src_line": 17728,
+     "id": "RP-280-F144-020-02"
+    },
+    {
+     "figure": "144",
+     "item": 20,
+     "smr": "PAOFF",
+     "nsn": "2530-01-420-7895",
+     "cage": "34623",
+     "part_number": "6016751",
+     "description": "ARM,CONTROL,VEHICUL LOWER FRONT L.H",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17734,
+     "id": "RP-280-F144-020-03"
+    },
+    {
+     "figure": "144",
+     "item": 20,
+     "smr": "PAOFF",
+     "nsn": "2530-01-420-8634",
+     "cage": "34623",
+     "part_number": "6013199",
+     "description": "ARM,CONTROL,VEHICUL LOWER FRONT R.H",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 17736,
+     "id": "RP-280-F144-020-04"
+    },
+    {
+     "figure": "144",
+     "item": 21,
+     "smr": "PAFZZ",
+     "nsn": "3120-01-186-5527",
+     "cage": "19207",
+     "part_number": "12338270",
+     "description": ".BUSHING,SLEEVE LOWER",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 17738,
+     "id": "RP-280-F144-021-01"
+    },
+    {
+     "figure": "144",
+     "item": 22,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-947-4362",
+     "cage": "80204",
+     "part_number": "B1821BH075C500N",
+     "description": "SCREW,CAP,HEXAGON H 3/4-10 X 5.00",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 17739,
+     "id": "RP-280-F144-022-01"
+    }
+   ],
+   "anchors": {
+    "1": [
+     0.18,
+     0.255,
+     0.075,
+     0.03
+    ],
+    "10": [
+     0.865,
+     0.535,
+     0.03,
+     0.025
+    ],
+    "11": [
+     0.835,
+     0.575,
+     0.115,
+     0.04
+    ],
+    "12": [
+     0.895,
+     0.65,
+     0.025,
+     0.055
+    ],
+    "13": [
+     0.805,
+     0.57,
+     0.075,
+     0.025
+    ],
+    "14": [
+     0.65,
+     0.58,
+     0.025,
+     0.025
+    ],
+    "15": [
+     0.65,
+     0.605,
+     0.03,
+     0.02
+    ],
+    "16": [
+     0.72,
+     0.875,
+     0.025,
+     0.055
+    ],
+    "17": [
+     0.495,
+     0.8,
+     0.075,
+     0.085
+    ],
+    "18": [
+     0.52,
+     0.885,
+     0.03,
+     0.025
+    ],
+    "19": [
+     0.475,
+     0.785,
+     0.03,
+     0.025
+    ],
+    "2": [
+     0.265,
+     0.245,
+     0.02,
+     0.03
+    ],
+    "20": [
+     0.215,
+     0.61,
+     0.385,
+     0.145
+    ],
+    "21": [
+     0.575,
+     0.55,
+     0.065,
+     0.04
+    ],
+    "22": [
+     0.02,
+     0.655,
+     0.075,
+     0.035
+    ],
+    "3": [
+     0.58,
+     0.17,
+     0.025,
+     0.025
+    ],
+    "4": [
+     0.845,
+     0.125,
+     0.025,
+     0.02
+    ],
+    "5": [
+     0.845,
+     0.155,
+     0.025,
+     0.015
+    ],
+    "6": [
+     0.54,
+     0.26,
+     0.32,
+     0.125
+    ],
+    "7": [
+     0.475,
+     0.305,
+     0.055,
+     0.035
+    ],
+    "8": [
+     0.835,
+     0.44,
+     0.075,
+     0.095
+    ],
+    "9": [
+     0.825,
+     0.425,
+     0.03,
+     0.025
+    ]
+   }
+  },
+  {
+   "plate_id": "PLT-MT-F169",
+   "book": "tm-9-2320-280-24p-1",
+   "figure": "169",
+   "figure_no": "169",
+   "title": null,
+   "raster": "plates/plt-mt-f169.png",
+   "rows": [
+    {
+     "figure": "169",
+     "item": 1,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-935-9021",
+     "cage": "96906",
+     "part_number": "MS51943-35",
+     "description": "NUT,SELF-LOCKING,HE 3/8-16 PART OF      1 KIT P/N 57K3205",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 20241,
+     "id": "RP-280-F169-001-01"
+    },
+    {
+     "figure": "169",
+     "item": 2,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-637-9541",
+     "cage": "96906",
+     "part_number": "MS35338-46",
+     "description": "WASHER,LOCK 3/8",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 20243,
+     "id": "RP-280-F169-002-01"
+    },
+    {
+     "figure": "169",
+     "item": 3,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-188-0745",
+     "cage": "34623",
+     "part_number": "5585103",
+     "description": "WASHER,KEY PART OF KIT P/N 57K3205",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 20244,
+     "id": "RP-280-F169-003-01"
+    },
+    {
+     "figure": "169",
+     "item": 4,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-188-1093",
+     "cage": "19207",
+     "part_number": "12339308",
+     "description": "WASHER,RECESSED USE WITH STEERING       2 GEAR P/N 1419",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 20245,
+     "id": "RP-280-F169-004-01"
+    },
+    {
+     "figure": "169",
+     "item": 5,
+     "smr": "PAOZZ",
+     "nsn": "5315-01-201-3592",
+     "cage": "19207",
+     "part_number": "12339310",
+     "description": "PIN,STRAIGHT,THREAD PART OF KIT P/N     1 57K3205",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 20247,
+     "id": "RP-280-F169-005-01"
+    },
+    {
+     "figure": "169",
+     "item": 6,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-411-2729",
+     "cage": "19207",
+     "part_number": "12446803",
+     "description": "STEERING WHEEL",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 20249,
+     "id": "RP-280-F169-006-01"
+    },
+    {
+     "figure": "169",
+     "item": 7,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-126-3842",
+     "cage": "19207",
+     "part_number": "7063812",
+     "description": "NUT,PLAIN,HEXAGON 5/8-18",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 20250,
+     "id": "RP-280-F169-007-01"
+    },
+    {
+     "figure": "169",
+     "item": 8,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-411-2735",
+     "cage": "34623",
+     "part_number": "12446802",
+     "description": "HOUSING,STEERING CO PART OF KIT P/N     1 57K3205",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 20251,
+     "id": "RP-280-F169-008-01"
+    },
+    {
+     "figure": "169",
+     "item": 9,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-383-5740",
+     "cage": "34623",
+     "part_number": "12342875",
+     "description": "SUPPORT,STEERING CO USBL EFF 100,       1 000 AND ABOVE",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,BVY,B15,B16,B17,B18,B20,B24,B25,C17,HVY,NNN",
+     "qty": null,
+     "xa": false,
+     "src_line": 20253,
+     "id": "RP-280-F169-009-01"
+    },
+    {
+     "figure": "169",
+     "item": 10,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-225-3843",
+     "cage": "80204",
+     "part_number": "B1821BH025C100N",
+     "description": "SCREW,CAP,HEXAGON H 1/4-20 X 1.00,      1 USBL EFF 100,000 AND ABOVE",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,BVY,B15,B16,B17,B18,B20,B24,B25,C17,HVY,NNN",
+     "qty": null,
+     "xa": false,
+     "src_line": 20258,
+     "id": "RP-280-F169-010-01"
+    },
+    {
+     "figure": "169",
+     "item": 11,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-809-4058",
+     "cage": "96906",
+     "part_number": "MS27183-10",
+     "description": "WASHER,FLAT USBL EFF 100,000 AND        2 ABOVE",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,BVY,B15,B16,B17,B18,B20,B24,B25,C17,HVY,NNN",
+     "qty": null,
+     "xa": false,
+     "src_line": 20263,
+     "id": "RP-280-F169-011-01"
+    },
+    {
+     "figure": "169",
+     "item": 12,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-088-1251",
+     "cage": "81349",
+     "part_number": "M45913/1-4CG5C",
+     "description": "NUT,SELF-LOCKING,HE USBL EFF 100,       1 000 AND ABOVE",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,BVY,B15,B16,B17,B18,B20,B24,B25,C17,HVY,NNN",
+     "qty": null,
+     "xa": false,
+     "src_line": 20268,
+     "id": "RP-280-F169-012-01"
+    },
+    {
+     "figure": "169",
+     "item": 13,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-384-7154",
+     "cage": "19207",
+     "part_number": "12342876",
+     "description": "SUPPORT,STEERING CO USBL EFF 100,       1 000 AND ABOVE",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,BVY,B15,B16,B17,B18,B20,B24,B25,C17,HVY,NNN",
+     "qty": null,
+     "xa": false,
+     "src_line": 20273,
+     "id": "RP-280-F169-013-01"
+    },
+    {
+     "figure": "169",
+     "item": 14,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-840-6222",
+     "cage": "19207",
+     "part_number": "8712289-4",
+     "description": "NUT,SELF-LOCKING,HE 7/16-20",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 20278,
+     "id": "RP-280-F169-014-01"
+    },
+    {
+     "figure": "169",
+     "item": 15,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-809-4085",
+     "cage": "96906",
+     "part_number": "MS27183-16",
+     "description": "WASHER,FLAT 7/16",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 20279,
+     "id": "RP-280-F169-015-01"
+    },
+    {
+     "figure": "169",
+     "item": 16,
+     "smr": "PAOZZ",
+     "nsn": "4730-00-172-0010",
+     "cage": "96906",
+     "part_number": "MS15002-1",
+     "description": "FITTING,LUBRICATION",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 20280,
+     "id": "RP-280-F169-016-01"
+    },
+    {
+     "figure": "169",
+     "item": 17,
+     "smr": "PAOOO",
+     "nsn": "2520-01-214-2565",
+     "cage": "78500",
+     "part_number": "902-04-48-244",
+     "description": "PROPELLER SHAFT WIT",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 20281,
+     "id": "RP-280-F169-017-01"
+    },
+    {
+     "figure": "169",
+     "item": 18,
+     "smr": "PAOZZ",
+     "nsn": "5365-01-193-2951",
+     "cage": "34623",
+     "part_number": "5582851",
+     "description": "SPACER,PLATE USBL EFF 1 THRU 46161",
+     "usable_on": "H11,H13,H14,H15,H16,H17,H18,H20,H21,H24,H25,H26,H27,H28,MMM",
+     "qty": 1,
+     "xa": false,
+     "src_line": 20282,
+     "id": "RP-280-F169-018-01"
+    },
+    {
+     "figure": "169",
+     "item": 19,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-934-9764",
+     "cage": "96906",
+     "part_number": "MS35649-205",
+     "description": "NUT,PLAIN,HEXAGON #10-24, USBL EFF      3 46162 AND ABOVE..................... 169-1 SECTION II           TM9-2320-280-24P C02 (1)   (2)    (3)          (4)        (5)                     (6)                      (7) ITEM   SMR                           PART NO   CODE   NSN         CAGEC      NUMBER      DESCRIPTION AND USABLE ON CODES(UOC) QTY",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 20285,
+     "id": "RP-280-F169-019-01"
+    },
+    {
+     "figure": "169",
+     "item": 20,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-014-5850",
+     "cage": "96906",
+     "part_number": "MS27183-42",
+     "description": "WASHER,FLAT #10, USBL EFF 46162        6 AND ABOVE",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 20295,
+     "id": "RP-280-F169-020-01"
+    },
+    {
+     "figure": "169",
+     "item": 21,
+     "smr": "PAOZZ",
+     "nsn": "2530-00-753-7285",
+     "cage": "96881",
+     "part_number": "14L14-F",
+     "description": "NYLINER USBL EFF 46162 AND ABOVE",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 20297,
+     "id": "RP-280-F169-021-01"
+    },
+    {
+     "figure": "169",
+     "item": 22,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-240-0194",
+     "cage": "96906",
+     "part_number": "MS51849-76",
+     "description": "SCREW,MACHINE #10-24 X 3/4, USBL       3 EFF 46162 AND ABOVE",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 20298,
+     "id": "RP-280-F169-022-01"
+    },
+    {
+     "figure": "169",
+     "item": 23,
+     "smr": "PCOZZ",
+     "nsn": "2530-01-285-8381",
+     "cage": "34623",
+     "part_number": "SF-5597695",
+     "description": "BOOT,VEHICULAR COMP USBL EFF 46162     1 AND ABOVE",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 20300,
+     "id": "RP-280-F169-023-01"
+    },
+    {
+     "figure": "169",
+     "item": 24,
+     "smr": "PAOZZ",
+     "nsn": "5330-01-209-7723",
+     "cage": "34623",
+     "part_number": "5584384",
+     "description": "SEAL,PLAIN USBL EFF 1 THRU 46161",
+     "usable_on": "H11,H13,H14,H15,H16,H17,H18,H20,H21,H24,H25,H26,H27,H28,MMM",
+     "qty": 1,
+     "xa": false,
+     "src_line": 20302,
+     "id": "RP-280-F169-024-01"
+    },
+    {
+     "figure": "169",
+     "item": 25,
+     "smr": "PAOZZ",
+     "nsn": "4730-00-585-2653",
+     "cage": "36251",
+     "part_number": "5311",
+     "description": "FITTING,LUBRICATION",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 20305,
+     "id": "RP-280-F169-025-01"
+    },
+    {
+     "figure": "169",
+     "item": 26,
+     "smr": "PAOZZ",
+     "nsn": "5306-01-192-2207",
+     "cage": "7X677",
+     "part_number": "454977",
+     "description": "BOLT,MACHINE 7/16-20 X 2.00",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 20306,
+     "id": "RP-280-F169-026-01"
+    },
+    {
+     "figure": "169",
+     "item": 27,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-061-4650",
+     "cage": "96906",
+     "part_number": "MS51943-31",
+     "description": "NUT,SELF-LOCKING,HE 1/4-20 PART OF     6 KIT P/N 57K3205",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 20307,
+     "id": "RP-280-F169-027-01"
+    },
+    {
+     "figure": "169",
+     "item": 28,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-102-3270",
+     "cage": "24617",
+     "part_number": "2436161",
+     "description": "WASHER,FLAT 1/4",
+     "usable_on": null,
+     "qty": 8,
+     "xa": false,
+     "src_line": 20309,
+     "id": "RP-280-F169-028-01"
+    },
+    {
+     "figure": "169",
+     "item": 29,
+     "smr": "PAOZZ",
+     "nsn": "2520-00-352-2168",
+     "cage": "78500",
+     "part_number": "CPL6R50",
+     "description": "SPIDER,UNIVERSAL JO",
+     "usable_on": "HVY,H11,H13,H14,H15,H16,H17,H18,H20,H21,H24,H25,H26,H27,H28,MMM",
+     "qty": 2,
+     "xa": false,
+     "src_line": 20310,
+     "id": "RP-280-F169-029-01"
+    },
+    {
+     "figure": "169",
+     "item": 30,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-225-3843",
+     "cage": "80204",
+     "part_number": "B1821BH025C100N",
+     "description": "SCREW,CAP,HEXAGON H 1/4-20 X 1.00      4 PART OF KIT P/N 57K3205",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 20313,
+     "id": "RP-280-F169-030-01"
+    },
+    {
+     "figure": "169",
+     "item": 31,
+     "smr": "PAOZZ",
+     "nsn": "5305-01-481-7254",
+     "cage": "34623",
+     "part_number": "12342440",
+     "description": "BOLT,SHOULDER 1/4-20 X 7/8,USE         2 WITH STEERING GEAR P/N 1493",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,B16,B17,B18,HVY,H11,H13,H14,H15,H16,H17,H18,H20,H21,H24,H25,H26,H27,H28,MMM",
+     "qty": null,
+     "xa": false,
+     "src_line": 20315,
+     "id": "RP-280-F169-031-01"
+    },
+    {
+     "figure": "169",
+     "item": 31,
+     "smr": "PAOZZ",
+     "nsn": "5305-01-449-1983",
+     "cage": "19207",
+     "part_number": "12447027",
+     "description": "SCREW,CAP,SOCKET HE 5/16-18X.750,      2 USE WITH STEERING GEAR P/N 12446802 PART OF KIT P/N 57K3205",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 20321,
+     "id": "RP-280-F169-031-02"
+    },
+    {
+     "figure": "169",
+     "item": 32,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-257-7719",
+     "cage": "34623",
+     "part_number": "5593235",
+     "description": "WASHER,FLAT 5/16",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,B16,B17,B18,HVY,H11,H13,H14,H15,H16,H17,H18,H20,H21,H24,H25,H26,H27,H28,MMM",
+     "qty": 2,
+     "xa": false,
+     "src_line": 20324,
+     "id": "RP-280-F169-032-01"
+    },
+    {
+     "figure": "169",
+     "item": 32,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-119-1024",
+     "cage": "24617",
+     "part_number": "2436162",
+     "description": "WASHER,FLAT 5/16,USE WITH STEERING     4 GEAR P/N 12446802 PART OF KIT P/N 57K3205",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": null,
+     "xa": false,
+     "src_line": 20329,
+     "id": "RP-280-F169-032-02"
+    },
+    {
+     "figure": "169",
+     "item": 33,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-061-4650",
+     "cage": "96906",
+     "part_number": "MS51943-31",
+     "description": "NUT,SELF-LOCKING,HE 1/4-20",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,B16,B17,B18,HVY,H11,H13,H14,H15,H16,H17,H18,H20,H21,H24,H25,H26,H27,H28,MMM",
+     "qty": 2,
+     "xa": false,
+     "src_line": 20333,
+     "id": "RP-280-F169-033-01"
+    },
+    {
+     "figure": "169",
+     "item": 33,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-814-0673",
+     "cage": "96906",
+     "part_number": "MS51943-33",
+     "description": "NUT,SELF-LOCKING,HE 5/16-18,USE        2 WITH STEERING GEAR P/N 12446802 PART OF KIT P/N 57K3205",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": null,
+     "xa": false,
+     "src_line": 20338,
+     "id": "RP-280-F169-033-02"
+    }
+   ],
+   "anchors": {
+    "1": [
+     0.185,
+     0.085,
+     0.025,
+     0.025
+    ],
+    "10": [
+     0.615,
+     0.445,
+     0.035,
+     0.02
+    ],
+    "11": [
+     0.6,
+     0.44,
+     0.02,
+     0.02
+    ],
+    "12": [
+     0.47,
+     0.425,
+     0.025,
+     0.02
+    ],
+    "13": [
+     0.49,
+     0.355,
+     0.07,
+     0.08
+    ],
+    "14": [
+     0.375,
+     0.44,
+     0.03,
+     0.025
+    ],
+    "15": [
+     0.35,
+     0.455,
+     0.02,
+     0.02
+    ],
+    "16": [
+     0.35,
+     0.48,
+     0.035,
+     0.02
+    ],
+    "17": [
+     0.24,
+     0.415,
+     0.135,
+     0.19
+    ],
+    "18": [
+     0.34,
+     0.585,
+     0.085,
+     0.085
+    ],
+    "19": [
+     0.505,
+     0.595,
+     0.025,
+     0.025
+    ],
+    "2": [
+     0.23,
+     0.095,
+     0.018,
+     0.025
+    ],
+    "20": [
+     0.535,
+     0.595,
+     0.02,
+     0.025
+    ],
+    "21": [
+     0.525,
+     0.515,
+     0.035,
+     0.025
+    ],
+    "22": [
+     0.66,
+     0.53,
+     0.035,
+     0.025
+    ],
+    "23": [
+     0.535,
+     0.535,
+     0.115,
+     0.115
+    ],
+    "24": [
+     0.385,
+     0.665,
+     0.085,
+     0.085
+    ],
+    "25": [
+     0.115,
+     0.44,
+     0.045,
+     0.025
+    ],
+    "26": [
+     0.135,
+     0.475,
+     0.055,
+     0.03
+    ],
+    "27": [
+     0.425,
+     0.775,
+     0.025,
+     0.02
+    ],
+    "28": [
+     0.415,
+     0.765,
+     0.02,
+     0.02
+    ],
+    "29": [
+     0.375,
+     0.815,
+     0.055,
+     0.045
+    ],
+    "3": [
+     0.26,
+     0.085,
+     0.03,
+     0.045
+    ],
+    "30": [
+     0.27,
+     0.625,
+     0.03,
+     0.02
+    ],
+    "31": [
+     0.34,
+     0.335,
+     0.035,
+     0.02
+    ],
+    "32": [
+     0.245,
+     0.215,
+     0.02,
+     0.025
+    ],
+    "33": [
+     0.205,
+     0.205,
+     0.025,
+     0.025
+    ],
+    "4": [
+     0.425,
+     0.13,
+     0.055,
+     0.035
+    ],
+    "5": [
+     0.51,
+     0.155,
+     0.12,
+     0.045
+    ],
+    "6": [
+     0.69,
+     0.105,
+     0.17,
+     0.21
+    ],
+    "7": [
+     0.86,
+     0.15,
+     0.03,
+     0.025
+    ],
+    "8": [
+     0.435,
+     0.255,
+     0.215,
+     0.11
+    ],
+    "9": [
+     0.545,
+     0.335,
+     0.105,
+     0.09
+    ]
+   }
+  },
+  {
+   "plate_id": "PLT-MT-F205",
+   "book": "tm-9-2320-280-24p-1",
+   "figure": "205",
+   "figure_no": "205",
+   "title": "Figure 205. Left Hand Splash Shield, Radiator Side Armor, and Hood Prop Rod",
+   "raster": "plates/plt-mt-f205.png",
+   "rows": [
+    {
+     "figure": "205",
+     "item": 1,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-814-0673",
+     "cage": "96906",
+     "part_number": "MS51943-33",
+     "description": "NUT,SELF-LOCKING,HE 5/16-18",
+     "usable_on": "A11,A15,A24,A25,A26,A27,B15,B16,B17,B18,B24,B25,C17,H11,H15,H16,H17,H18,H24,H25,H26,H27,MMM",
+     "qty": 4,
+     "xa": false,
+     "src_line": 23271,
+     "id": "RP-280-F205-001-01"
+    },
+    {
+     "figure": "205",
+     "item": 2,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-087-7493",
+     "cage": "96906",
+     "part_number": "MS27183-13",
+     "description": "WASHER,FLAT 3/8",
+     "usable_on": "A11,A15,A24,A25,A26,A27,B16,B17,B18,H11,H15,H16,H17,H18,H24,H25,H26,H27,MMM",
+     "qty": 13,
+     "xa": false,
+     "src_line": 23275,
+     "id": "RP-280-F205-002-01"
+    },
+    {
+     "figure": "205",
+     "item": 2,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-087-7493",
+     "cage": "96906",
+     "part_number": "MS27183-13",
+     "description": "WASHER,FLAT 3/8",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 11,
+     "xa": false,
+     "src_line": 23279,
+     "id": "RP-280-F205-002-02"
+    },
+    {
+     "figure": "205",
+     "item": 3,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-185-0386",
+     "cage": "19207",
+     "part_number": "12338630",
+     "description": "STRAP,RETAINING UPPER",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 23281,
+     "id": "RP-280-F205-003-01"
+    },
+    {
+     "figure": "205",
+     "item": 4,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-240-0194",
+     "cage": "96906",
+     "part_number": "MS51849-76",
+     "description": "SCREW,MACHINE #10-24 X 3/4",
+     "usable_on": null,
+     "qty": 7,
+     "xa": false,
+     "src_line": 23282,
+     "id": "RP-280-F205-004-01"
+    },
+    {
+     "figure": "205",
+     "item": 5,
+     "smr": "PAOZZ",
+     "nsn": "5330-01-334-2834",
+     "cage": "19207",
+     "part_number": "12342355",
+     "description": "GASKET",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 23283,
+     "id": "RP-280-F205-005-01"
+    },
+    {
+     "figure": "205",
+     "item": 6,
+     "smr": "PAOZZ",
+     "nsn": "5330-01-340-5627",
+     "cage": "19207",
+     "part_number": "12342357",
+     "description": "SEAL,NONMETALLIC SP L.H",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 23284,
+     "id": "RP-280-F205-006-01"
+    },
+    {
+     "figure": "205",
+     "item": 7,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-257-7719",
+     "cage": "34623",
+     "part_number": "5593235",
+     "description": "WASHER,FLAT 5/16",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 23285,
+     "id": "RP-280-F205-007-01"
+    },
+    {
+     "figure": "205",
+     "item": 8,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-253-0060",
+     "cage": "34623",
+     "part_number": "5593261",
+     "description": "WASHER,FLAT 3/8",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 23286,
+     "id": "RP-280-F205-008-01"
+    },
+    {
+     "figure": "205",
+     "item": 9,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-935-9021",
+     "cage": "96906",
+     "part_number": "MS51943-35",
+     "description": "NUT,SELF-LOCKING,HE 3/8-16",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 23287,
+     "id": "RP-280-F205-009-01"
+    },
+    {
+     "figure": "205",
+     "item": 10,
+     "smr": "PFOZZ",
+     "nsn": "5340-01-220-3084",
+     "cage": "19207",
+     "part_number": "12338629",
+     "description": "BRACKET,ANGLE",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 23288,
+     "id": "RP-280-F205-010-01"
+    },
+    {
+     "figure": "205",
+     "item": 11,
+     "smr": "PAOZZ",
+     "nsn": "5365-01-252-9214",
+     "cage": "34623",
+     "part_number": "5591577-B",
+     "description": "SPACER,PLATE",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 23289,
+     "id": "RP-280-F205-011-01"
+    },
+    {
+     "figure": "205",
+     "item": 12,
+     "smr": "PAOZZ",
+     "nsn": "2540-01-176-6521",
+     "cage": "34623",
+     "part_number": "12446953",
+     "description": "GUARD,SPLASH,VEHICU L.H",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 23290,
+     "id": "RP-280-F205-012-01"
+    },
+    {
+     "figure": "205",
+     "item": 13,
+     "smr": "XAOZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12446771",
+     "description": ".GUARD,SPLASH,VEHICU",
+     "usable_on": null,
+     "qty": 1,
+     "xa": true,
+     "src_line": 23291,
+     "id": "RP-280-F205-013-01"
+    },
+    {
+     "figure": "205",
+     "item": 14,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-115-9934",
+     "cage": "96906",
+     "part_number": "MS51849-55",
+     "description": ".SCREW,MACHINE #8-32 X 5/8",
+     "usable_on": null,
+     "qty": 3,
+     "xa": false,
+     "src_line": 23292,
+     "id": "RP-280-F205-014-01"
+    },
+    {
+     "figure": "205",
+     "item": 15,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-213-4192",
+     "cage": "7X677",
+     "part_number": "9423534",
+     "description": ".WASHER,FLAT #8",
+     "usable_on": null,
+     "qty": 3,
+     "xa": false,
+     "src_line": 23293,
+     "id": "RP-280-F205-015-01"
+    },
+    {
+     "figure": "205",
+     "item": 16,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-457-0459",
+     "cage": "19207",
+     "part_number": "12446770",
+     "description": ".COVER,ACCESS",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 23294,
+     "id": "RP-280-F205-016-01"
+    },
+    {
+     "figure": "205",
+     "item": 17,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "34623",
+     "part_number": "1494255",
+     "description": ".RETAINER,ASSEMBLED #8-32",
+     "usable_on": null,
+     "qty": 3,
+     "xa": false,
+     "src_line": 23295,
+     "id": "RP-280-F205-017-01"
+    },
+    {
+     "figure": "205",
+     "item": 18,
+     "smr": "PAOZZ",
+     "nsn": "5365-01-246-8281",
+     "cage": "19207",
+     "part_number": "12338637",
+     "description": "SUPPORT ASSEMBLY,B",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 23296,
+     "id": "RP-280-F205-018-01"
+    },
+    {
+     "figure": "205",
+     "item": 19,
+     "smr": "PAOZZ",
+     "nsn": "5320-01-033-8643",
+     "cage": "11815",
+     "part_number": "CR3242-6-2",
+     "description": "RIVET,BLIND 3/16 DIA",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 23297,
+     "id": "RP-280-F205-019-01"
+    },
+    {
+     "figure": "205",
+     "item": 20,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-725-2317",
+     "cage": "80204",
+     "part_number": "B1821BH038C150N",
+     "description": "SCREW,CAP,HEXAGON H 3/8-16 X 1.50",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 23298,
+     "id": "RP-280-F205-020-01"
+    },
+    {
+     "figure": "205",
+     "item": 21,
+     "smr": "PAOZZ",
+     "nsn": "5315-00-842-3044",
+     "cage": "14351",
+     "part_number": "X601",
+     "description": "PIN,COTTER 3/32 X 3/4",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 23299,
+     "id": "RP-280-F205-021-01"
+    },
+    {
+     "figure": "205",
+     "item": 22,
+     "smr": "PFOZZ",
+     "nsn": "2510-01-185-6118",
+     "cage": "19207",
+     "part_number": "12338915",
+     "description": "ROD,HOOD,VEHICULAR",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 23300,
+     "id": "RP-280-F205-022-01"
+    },
+    {
+     "figure": "205",
+     "item": 23,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-582-5965",
+     "cage": "96906",
+     "part_number": "MS35338-44",
+     "description": "WASHER,LOCK 1/4",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 23301,
+     "id": "RP-280-F205-023-01"
+    },
+    {
+     "figure": "205",
+     "item": 24,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-550-1537",
+     "cage": "81348",
+     "part_number": "FFS107TYPEBSTYLE",
+     "description": "SCREW,TAPPING 1/4-28 X 1.00",
+     "usable_on": "10P",
+     "qty": 4,
+     "xa": false,
+     "src_line": 23302,
+     "id": "RP-280-F205-024-01"
+    },
+    {
+     "figure": "205",
+     "item": 25,
+     "smr": "PAOZZ",
+     "nsn": "5306-01-186-7129",
+     "cage": "34623",
+     "part_number": "5578418",
+     "description": "BOLT,EYE",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 23304,
+     "id": "RP-280-F205-025-01"
+    },
+    {
+     "figure": "205",
+     "item": 26,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-119-1024",
+     "cage": "24617",
+     "part_number": "2436162",
+     "description": "WASHER,FLAT 5/16",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 23305,
+     "id": "RP-280-F205-026-01"
+    },
+    {
+     "figure": "205",
+     "item": 27,
+     "smr": "PAOZZ",
+     "nsn": "3120-01-186-7715",
+     "cage": "19207",
+     "part_number": "12338895",
+     "description": "BUSHING,SLEEVE",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 23306,
+     "id": "RP-280-F205-027-01"
+    },
+    {
+     "figure": "205",
+     "item": 28,
+     "smr": "PFOZZ",
+     "nsn": "5340-01-186-7229",
+     "cage": "34623",
+     "part_number": "5578414",
+     "description": "STRAP,RETAINING",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 23307,
+     "id": "RP-280-F205-028-01"
+    },
+    {
+     "figure": "205",
+     "item": 29,
+     "smr": "PAOZZ",
+     "nsn": "5325-00-282-1830",
+     "cage": "96906",
+     "part_number": "MS16624-1066",
+     "description": "RING,RETAINING",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 23308,
+     "id": "RP-280-F205-029-01"
+    },
+    {
+     "figure": "205",
+     "item": 30,
+     "smr": "PAOZZ",
+     "nsn": "5360-01-255-9899",
+     "cage": "73821",
+     "part_number": "C0850-081-2250-M",
+     "description": "SPRING,HELICAL,COMP",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 23309,
+     "id": "RP-280-F205-030-01"
+    },
+    {
+     "figure": "205",
+     "item": 31,
+     "smr": "PAOZZ",
+     "nsn": "5306-00-225-8499",
+     "cage": "80205",
+     "part_number": "MS90725-34",
+     "description": "BOLT,MACHINE 5/16-18 X 1.00",
+     "usable_on": null,
+     "qty": 3,
+     "xa": false,
+     "src_line": 23310,
+     "id": "RP-280-F205-031-01"
+    },
+    {
+     "figure": "205",
+     "item": 32,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-407-9566",
+     "cage": "96906",
+     "part_number": "MS35338-45",
+     "description": "WASHER,LOCK 5/16",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,B15,B16,B17,B18,B20,B24,B25,C17,HVY,H11,H13,H14,H15,H16,H17,H18,H20,H24,MMM",
+     "qty": 1,
+     "xa": false,
+     "src_line": 23311,
+     "id": "RP-280-F205-032-01"
+    },
+    {
+     "figure": "205",
+     "item": 33,
+     "smr": "PAOZZ",
+     "nsn": "5305-01-253-2993",
+     "cage": "34623",
+     "part_number": "5593258",
+     "description": "SCREW,TAPPING 5/16-18 X 1.00.......    1 205-1 SECTION II           TM9-2320-280-24P (1)    (2)     (3)         (4)        (5)                      (6)                     (7) ITEM    SMR                           PART NO    CODE    NSN        CAGEC      NUMBER       DESCRIPTION AND USABLE ON CODES(UOC) QTY",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,B15,B16,B17,B18,B20,B24,B25,C17,HVY,H11,H13,H14,H15,H16,H17,H18,H20,H24,MMM",
+     "qty": null,
+     "xa": false,
+     "src_line": 23316,
+     "id": "RP-280-F205-033-01"
+    },
+    {
+     "figure": "205",
+     "item": 34,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-761-0654",
+     "cage": "96906",
+     "part_number": "MS51967-9",
+     "description": "NUT,PLAIN,HEXAGON 3/8-16",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 2,
+     "xa": false,
+     "src_line": 23329,
+     "id": "RP-280-F205-034-01"
+    },
+    {
+     "figure": "205",
+     "item": 35,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-637-9541",
+     "cage": "96906",
+     "part_number": "MS35338-46",
+     "description": "WASHER,LOCK 3/8",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 2,
+     "xa": false,
+     "src_line": 23331,
+     "id": "RP-280-F205-035-01"
+    },
+    {
+     "figure": "205",
+     "item": 36,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-087-7493",
+     "cage": "96906",
+     "part_number": "MS27183-13",
+     "description": "WASHER,FLAT 3/8",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 2,
+     "xa": false,
+     "src_line": 23333,
+     "id": "RP-280-F205-036-01"
+    },
+    {
+     "figure": "205",
+     "item": 37,
+     "smr": "PFOZZ",
+     "nsn": "2510-01-185-3107",
+     "cage": "34623",
+     "part_number": "5578547",
+     "description": "SHIELD,RADIATOR,VEH BASIC, L.H",
+     "usable_on": "A11,A15,B15,B16,B17,B18,C17,H11,H15,H16,H17,H18,MMM",
+     "qty": 1,
+     "xa": false,
+     "src_line": 23335,
+     "id": "RP-280-F205-037-01"
+    },
+    {
+     "figure": "205",
+     "item": 37,
+     "smr": "PFOZZ",
+     "nsn": "9515-01-189-9728",
+     "cage": "19207",
+     "part_number": "12338640-2",
+     "description": "ARMOR PLATE SUPPLEMENTAL, L.H",
+     "usable_on": "A24,A25,A26,A27,B24,B25,H24,H25,H26,H27",
+     "qty": 1,
+     "xa": false,
+     "src_line": 23338,
+     "id": "RP-280-F205-037-02"
+    },
+    {
+     "figure": "205",
+     "item": 38,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-208-1918",
+     "cage": "88044",
+     "part_number": "AN365-1024A",
+     "description": "NUT,SELF-LOCKING,HE #10-24",
+     "usable_on": null,
+     "qty": 7,
+     "xa": false,
+     "src_line": 23341,
+     "id": "RP-280-F205-038-01"
+    },
+    {
+     "figure": "205",
+     "item": 39,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-014-5850",
+     "cage": "96906",
+     "part_number": "MS27183-42",
+     "description": "WASHER,FLAT #10",
+     "usable_on": null,
+     "qty": 7,
+     "xa": false,
+     "src_line": 23342,
+     "id": "RP-280-F205-039-01"
+    },
+    {
+     "figure": "205",
+     "item": 40,
+     "smr": "PAOZZ",
+     "nsn": "5330-01-185-8715",
+     "cage": "34623",
+     "part_number": "5593910",
+     "description": "SEAL,NONMETALLIC SP L.H",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 23343,
+     "id": "RP-280-F205-040-01"
+    },
+    {
+     "figure": "205",
+     "item": 41,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-186-5520",
+     "cage": "19207",
+     "part_number": "12338634-1",
+     "description": "PLATE,MENDING LOWER",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 23344,
+     "id": "RP-280-F205-041-01"
+    }
+   ],
+   "anchors": {
+    "1": [
+     0.335,
+     0.325,
+     0.025,
+     0.025
+    ],
+    "10": [
+     0.535,
+     0.345,
+     0.03,
+     0.04
+    ],
+    "11": [
+     0.565,
+     0.385,
+     0.025,
+     0.025
+    ],
+    "12": [
+     0.02,
+     0.045,
+     0.04,
+     0.04
+    ],
+    "13": [
+     0.175,
+     0.425,
+     0.375,
+     0.185
+    ],
+    "14": [
+     0.405,
+     0.895,
+     0.025,
+     0.025
+    ],
+    "15": [
+     0.39,
+     0.885,
+     0.018,
+     0.02
+    ],
+    "16": [
+     0.28,
+     0.815,
+     0.11,
+     0.105
+    ],
+    "17": [
+     0.27,
+     0.495,
+     0.03,
+     0.025
+    ],
+    "18": [
+     0.565,
+     0.54,
+     0.045,
+     0.045
+    ],
+    "19": [
+     0.615,
+     0.545,
+     0.045,
+     0.035
+    ],
+    "2": [
+     0.085,
+     0.365,
+     0.02,
+     0.025
+    ],
+    "20": [
+     0.62,
+     0.575,
+     0.045,
+     0.03
+    ],
+    "21": [
+     0.89,
+     0.505,
+     0.015,
+     0.03
+    ],
+    "22": [
+     0.885,
+     0.565,
+     0.085,
+     0.285
+    ],
+    "23": [
+     0.79,
+     0.745,
+     0.025,
+     0.025
+    ],
+    "24": [
+     0.82,
+     0.765,
+     0.045,
+     0.03
+    ],
+    "25": [
+     0.825,
+     0.855,
+     0.09,
+     0.045
+    ],
+    "26": [
+     0.81,
+     0.825,
+     0.02,
+     0.025
+    ],
+    "27": [
+     0.62,
+     0.675,
+     0.025,
+     0.02
+    ],
+    "28": [
+     0.695,
+     0.735,
+     0.05,
+     0.085
+    ],
+    "29": [
+     0.68,
+     0.715,
+     0.02,
+     0.02
+    ],
+    "3": [
+     0.1,
+     0.355,
+     0.15,
+     0.085
+    ],
+    "30": [
+     0.645,
+     0.69,
+     0.025,
+     0.025
+    ],
+    "31": [
+     0.565,
+     0.6,
+     0.045,
+     0.03
+    ],
+    "32": [
+     0.635,
+     0.775,
+     0.02,
+     0.02
+    ],
+    "33": [
+     0.65,
+     0.79,
+     0.055,
+     0.03
+    ],
+    "34": [
+     0.585,
+     0.755,
+     0.025,
+     0.025
+    ],
+    "35": [
+     0.565,
+     0.745,
+     0.02,
+     0.025
+    ],
+    "36": [
+     0.545,
+     0.73,
+     0.03,
+     0.03
+    ],
+    "37": [
+     0.365,
+     0.575,
+     0.175,
+     0.185
+    ],
+    "38": [
+     0.245,
+     0.605,
+     0.02,
+     0.02
+    ],
+    "39": [
+     0.245,
+     0.58,
+     0.02,
+     0.015
+    ],
+    "4": [
+     0.155,
+     0.33,
+     0.02,
+     0.035
+    ],
+    "40": [
+     0.095,
+     0.415,
+     0.09,
+     0.11
+    ],
+    "41": [
+     0.08,
+     0.495,
+     0.015,
+     0.04
+    ],
+    "5": [
+     0.27,
+     0.165,
+     0.08,
+     0.035
+    ],
+    "6": [
+     0.26,
+     0.205,
+     0.08,
+     0.04
+    ],
+    "7": [
+     0.355,
+     0.345,
+     0.02,
+     0.025
+    ],
+    "8": [
+     0.375,
+     0.36,
+     0.025,
+     0.03
+    ],
+    "9": [
+     0.48,
+     0.325,
+     0.02,
+     0.02
+    ]
+   }
+  },
+  {
+   "plate_id": "PLT-MT-F333",
+   "book": "tm-9-2320-280-24p-2",
+   "figure": "333",
+   "figure_no": "333",
+   "title": null,
+   "raster": "plates/plt-mt-f333.png",
+   "rows": [
+    {
+     "figure": "333",
+     "item": 1,
+     "smr": "PAOZZ",
+     "nsn": "5905-01-183-9636",
+     "cage": "19207",
+     "part_number": "12338468",
+     "description": "RESISTOR,FIXED,WIRE",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 1283,
+     "id": "RP-280-F333-001-01"
+    },
+    {
+     "figure": "333",
+     "item": 2,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-251-0711",
+     "cage": "34623",
+     "part_number": "5593038",
+     "description": "NUT,PLAIN,HEXAGON 1/4-20",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 1284,
+     "id": "RP-280-F333-002-01"
+    },
+    {
+     "figure": "333",
+     "item": 3,
+     "smr": "PAOZZ",
+     "nsn": "4730-01-088-7798",
+     "cage": "76599",
+     "part_number": "4816-SS-305",
+     "description": "CLAMP,HOSE",
+     "usable_on": null,
+     "qty": 10,
+     "xa": false,
+     "src_line": 1285,
+     "id": "RP-280-F333-003-01"
+    },
+    {
+     "figure": "333",
+     "item": 4,
+     "smr": "MFOZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12339293-1",
+     "description": "TUBE,BENT,NONMETALL MAKE FROM HOSE,     4 P/N MS521301A203R,2.5 INCHES LONG",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 1286,
+     "id": "RP-280-F333-004-01"
+    },
+    {
+     "figure": "333",
+     "item": 5,
+     "smr": "PAOZZ",
+     "nsn": "4710-01-210-3504",
+     "cage": "19207",
+     "part_number": "12339263",
+     "description": "TUBE,BENT,METALLIC",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 1288,
+     "id": "RP-280-F333-005-01"
+    },
+    {
+     "figure": "333",
+     "item": 6,
+     "smr": "PFOZZ",
+     "nsn": "5340-01-214-3615",
+     "cage": "21450",
+     "part_number": "137197",
+     "description": "CLAMP,LOOP",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 1289,
+     "id": "RP-280-F333-006-01"
+    },
+    {
+     "figure": "333",
+     "item": 7,
+     "smr": "PAOZZ",
+     "nsn": "4720-01-473-2352",
+     "cage": "34623",
+     "part_number": "RCSK18121",
+     "description": "TUBE,BENT,METALLIC",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 1290,
+     "id": "RP-280-F333-007-01"
+    },
+    {
+     "figure": "333",
+     "item": 7,
+     "smr": "PAOZZ",
+     "nsn": "4710-01-488-6076",
+     "cage": "34623",
+     "part_number": "12469479",
+     "description": "TUBE,BENT,METALLIC (SERIAL NUMBER      1 196901 AND ABOVE)",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": null,
+     "xa": false,
+     "src_line": 1292,
+     "id": "RP-280-F333-007-02"
+    },
+    {
+     "figure": "333",
+     "item": 7,
+     "smr": "PAOZZ",
+     "nsn": "4710-01-210-3503",
+     "cage": "34623",
+     "part_number": "5590284",
+     "description": "TUBE,BENT,METALLIC",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,B16,B17,B18,HVY,H11,H13,H14,H15,H16,H17,H18,H20,H21,H24,H25,H26,H27,H28,MMM",
+     "qty": 1,
+     "xa": false,
+     "src_line": 1295,
+     "id": "RP-280-F333-007-03"
+    },
+    {
+     "figure": "333",
+     "item": 8,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-102-3270",
+     "cage": "24617",
+     "part_number": "2436161",
+     "description": "WASHER,FLAT 1/4",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 1300,
+     "id": "RP-280-F333-008-01"
+    },
+    {
+     "figure": "333",
+     "item": 9,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-068-0502",
+     "cage": "96906",
+     "part_number": "MS90725-6",
+     "description": "SCREW,CAP,HEXAGON H 1/4-20 X 3/4",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 1301,
+     "id": "RP-280-F333-009-01"
+    },
+    {
+     "figure": "333",
+     "item": 10,
+     "smr": "PAOZZ",
+     "nsn": "5325-00-281-1557",
+     "cage": "70485",
+     "part_number": "AN931-10-14",
+     "description": "GROMMET,NONMETALLIC",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 1302,
+     "id": "RP-280-F333-010-01"
+    },
+    {
+     "figure": "333",
+     "item": 11,
+     "smr": "PFOOO",
+     "nsn": "2540-01-190-7079",
+     "cage": "92878",
+     "part_number": "30250",
+     "description": "HEATER,VEHICULAR,CO",
+     "usable_on": "AVY,A11,A13,A14,A15,A20,A24,A25,A26,A27,B16,B17,B18,HVY,H11,H13,H14,H15,H16,H17,H18,H20,H21,H24,H25,H26,H27,H28,MMM",
+     "qty": 1,
+     "xa": false,
+     "src_line": 1303,
+     "id": "RP-280-F333-011-01"
+    },
+    {
+     "figure": "333",
+     "item": 11,
+     "smr": "PFOOO",
+     "nsn": "2540-01-474-3217",
+     "cage": "19207",
+     "part_number": "12447007",
+     "description": "HEATER,VEHICULAR,CO",
+     "usable_on": "BVY,B15,B20,B24,B25,C17,NNN",
+     "qty": 1,
+     "xa": false,
+     "src_line": 1308,
+     "id": "RP-280-F333-011-02"
+    },
+    {
+     "figure": "333",
+     "item": 12,
+     "smr": "PAOOO",
+     "nsn": "6105-01-211-6635",
+     "cage": "92878",
+     "part_number": "30266",
+     "description": ".MOTOR,DIRECT CURREN",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 1310,
+     "id": "RP-280-F333-012-01"
+    },
+    {
+     "figure": "333",
+     "item": 13,
+     "smr": "PAOZZ",
+     "nsn": "6105-01-463-5260",
+     "cage": "92878",
+     "part_number": "30042",
+     "description": "..MOTOR,DIRECT CURREN",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 1311,
+     "id": "RP-280-F333-013-01"
+    },
+    {
+     "figure": "333",
+     "item": 14,
+     "smr": "PAOZZ",
+     "nsn": "5305-01-380-9163",
+     "cage": "24617",
+     "part_number": "9414313",
+     "description": "..SCREW,ASSEMBLED WAS 1/4-20 X 11/     2 32",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 1312,
+     "id": "RP-280-F333-014-01"
+    },
+    {
+     "figure": "333",
+     "item": 15,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-014-5850",
+     "cage": "96906",
+     "part_number": "MS27183-42",
+     "description": "..WASHER,FLAT #10",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 1314,
+     "id": "RP-280-F333-015-01"
+    },
+    {
+     "figure": "333",
+     "item": 16,
+     "smr": "PFOZZ",
+     "nsn": "5340-01-381-2248",
+     "cage": "19207",
+     "part_number": "12342809",
+     "description": "..PLATE,MOUNTING",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 1315,
+     "id": "RP-280-F333-016-01"
+    },
+    {
+     "figure": "333",
+     "item": 17,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-576-5752",
+     "cage": "80205",
+     "part_number": "MS35333-39",
+     "description": "..WASHER,LOCK #10",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 1316,
+     "id": "RP-280-F333-017-01"
+    },
+    {
+     "figure": "333",
+     "item": 18,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-934-9751",
+     "cage": "80205",
+     "part_number": "MS35650-302",
+     "description": "..NUT,PLAIN,HEXAGON #10-32",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 1317,
+     "id": "RP-280-F333-018-01"
+    },
+    {
+     "figure": "333",
+     "item": 19,
+     "smr": "PAOZZ",
+     "nsn": "2930-01-385-9108",
+     "cage": "19207",
+     "part_number": "12342808",
+     "description": "..IMPELLER,FAN,AXIAL",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 1318,
+     "id": "RP-280-F333-019-01"
+    },
+    {
+     "figure": "333",
+     "item": 20,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-724-5812",
+     "cage": "80205",
+     "part_number": "MS51964-65",
+     "description": "..SETSCREW 1/4-28 X .312",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 1319,
+     "id": "RP-280-F333-020-01"
+    },
+    {
+     "figure": "333",
+     "item": 21,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-814-0673",
+     "cage": "96906",
+     "part_number": "MS51943-33",
+     "description": "NUT,SELF-LOCKING,HE 5/16-18",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 1320,
+     "id": "RP-280-F333-021-01"
+    },
+    {
+     "figure": "333",
+     "item": 22,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-119-1024",
+     "cage": "24617",
+     "part_number": "2436162",
+     "description": "WASHER,FLAT 5/16",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 1321,
+     "id": "RP-280-F333-022-01"
+    },
+    {
+     "figure": "333",
+     "item": 23,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-081-4219",
+     "cage": "96906",
+     "part_number": "MS27183-12",
+     "description": "WASHER,FLAT 5/16",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 1322,
+     "id": "RP-280-F333-023-01"
+    },
+    {
+     "figure": "333",
+     "item": 24,
+     "smr": "PAOZZ",
+     "nsn": "5306-00-225-8499",
+     "cage": "80205",
+     "part_number": "MS90725-34",
+     "description": "BOLT,MACHINE 5/16-18 X 1.00",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 1323,
+     "id": "RP-280-F333-024-01"
+    },
+    {
+     "figure": "333",
+     "item": 25,
+     "smr": "PFOZZ",
+     "nsn": "5325-01-209-7843",
+     "cage": "19207",
+     "part_number": "12339402",
+     "description": "GROMMET,NONMETALLIC 1/4 X 5/8",
+     "usable_on": null,
+     "qty": 16,
+     "xa": false,
+     "src_line": 1324,
+     "id": "RP-280-F333-025-01"
+    },
+    {
+     "figure": "333",
+     "item": 26,
+     "smr": "PAOZZ",
+     "nsn": "4720-01-212-6403",
+     "cage": "34623",
+     "part_number": "12340029",
+     "description": "DUCT,AIR INTAKE",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 1325,
+     "id": "RP-280-F333-026-01"
+    },
+    {
+     "figure": "333",
+     "item": 27,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-198-1723",
+     "cage": "19207",
+     "part_number": "12339998-14",
+     "description": "NUT,PLAIN,BLIND RIV",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 1326,
+     "id": "RP-280-F333-027-01"
+    },
+    {
+     "figure": "333",
+     "item": 28,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-934-9747",
+     "cage": "96906",
+     "part_number": "MS35649-262",
+     "description": "NUT,PLAIN,HEXAGON #6-32",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 1327,
+     "id": "RP-280-F333-028-01"
+    },
+    {
+     "figure": "333",
+     "item": 29,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-045-4007",
+     "cage": "80205",
+     "part_number": "MS35338-41",
+     "description": "WASHER,LOCK #6",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 1328,
+     "id": "RP-280-F333-029-01"
+    },
+    {
+     "figure": "333",
+     "item": 30,
+     "smr": "PAOZZ",
+     "nsn": "5340-00-990-7610",
+     "cage": "96906",
+     "part_number": "MS21333-66",
+     "description": "CLAMP,LOOP",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 1329,
+     "id": "RP-280-F333-030-01"
+    },
+    {
+     "figure": "333",
+     "item": 31,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-227-1543",
+     "cage": "96906",
+     "part_number": "MS51849-33",
+     "description": "SCREW,MACHINE #6-32 X .62..........     1 333-1 SECTION II           TM9-2320-280-24P C02 (1)   (2)    (3)          (4)        (5)                    (6)                      (7) ITEM   SMR                           PART NO   CODE   NSN         CAGEC      NUMBER     DESCRIPTION AND USABLE ON CODES(UOC) QTY",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 1330,
+     "id": "RP-280-F333-031-01"
+    },
+    {
+     "figure": "333",
+     "item": 32,
+     "smr": "PAOZZ",
+     "nsn": "5975-01-034-5871",
+     "cage": "96906",
+     "part_number": "MS3367-7-0",
+     "description": "STRAP,TIEDOWN,ELECT",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 1339,
+     "id": "RP-280-F333-032-01"
+    },
+    {
+     "figure": "333",
+     "item": 33,
+     "smr": "PAOZZ",
+     "nsn": "5325-00-249-6345",
+     "cage": "70485",
+     "part_number": "2758",
+     "description": "GROMMET,NONMETALLIC",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 1340,
+     "id": "RP-280-F333-033-01"
+    },
+    {
+     "figure": "333",
+     "item": 34,
+     "smr": "PAOZZ",
+     "nsn": "5325-00-291-9366",
+     "cage": "96906",
+     "part_number": "MS35489-11",
+     "description": "GROMMET,NONMETALLIC",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 1341,
+     "id": "RP-280-F333-034-01"
+    },
+    {
+     "figure": "333",
+     "item": 35,
+     "smr": "PAOZZ",
+     "nsn": "2590-01-194-6990",
+     "cage": "19207",
+     "part_number": "12340531-3",
+     "description": "CONTROL ASSEMBLY,PU DEFROSTER",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 1342,
+     "id": "RP-280-F333-035-01"
+    },
+    {
+     "figure": "333",
+     "item": 36,
+     "smr": "PAOZZ",
+     "nsn": "2590-01-212-4956",
+     "cage": "19207",
+     "part_number": "12340531-4",
+     "description": "CONTROL ASSEMBLY,PU HEATER",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 1343,
+     "id": "RP-280-F333-036-01"
+    },
+    {
+     "figure": "333",
+     "item": 37,
+     "smr": "PAOZZ",
+     "nsn": "4820-01-189-2107",
+     "cage": "34623",
+     "part_number": "12339966",
+     "description": "VALVE,STOP-CHECK",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 1344,
+     "id": "RP-280-F333-037-01"
+    },
+    {
+     "figure": "333",
+     "item": 38,
+     "smr": "PAOZZ",
+     "nsn": "4720-01-189-2218",
+     "cage": "19207",
+     "part_number": "12339251",
+     "description": "HOSE,PREFORMED",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 1345,
+     "id": "RP-280-F333-038-01"
+    },
+    {
+     "figure": "333",
+     "item": 39,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-061-4650",
+     "cage": "29510",
+     "part_number": "26110R1",
+     "description": "NUT,SELF-LOCKING,HE 1/4-20",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 1346,
+     "id": "RP-280-F333-039-01"
+    },
+    {
+     "figure": "333",
+     "item": 40,
+     "smr": "PAOZZ",
+     "nsn": "5305-01-268-5680",
+     "cage": "34623",
+     "part_number": "5593030",
+     "description": "SCREW,ASSEMBLED WAS 1/4-20 X 5/8",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 1347,
+     "id": "RP-280-F333-040-01"
+    },
+    {
+     "figure": "333",
+     "item": 41,
+     "smr": "PAOZZ",
+     "nsn": "4730-01-488-6163",
+     "cage": "34623",
+     "part_number": "12469491",
+     "description": "ELBOW,HOSE (SERIAL NUMBER 196901       1 AND ABOVE)",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 1348,
+     "id": "RP-280-F333-041-01"
+    }
+   ],
+   "anchors": {
+    "1": [
+     0.065,
+     0.215,
+     0.105,
+     0.105
+    ],
+    "10": [
+     0.49,
+     0.515,
+     0.02,
+     0.02
+    ],
+    "11": [
+     0.505,
+     0.535,
+     0.245,
+     0.185
+    ],
+    "12": [
+     0.115,
+     0.045,
+     0.04,
+     0.04
+    ],
+    "13": [
+     0.375,
+     0.625,
+     0.055,
+     0.045
+    ],
+    "14": [
+     0.43,
+     0.64,
+     0.02,
+     0.02
+    ],
+    "15": [
+     0.415,
+     0.67,
+     0.018,
+     0.018
+    ],
+    "16": [
+     0.435,
+     0.665,
+     0.055,
+     0.055
+    ],
+    "17": [
+     0.475,
+     0.755,
+     0.018,
+     0.018
+    ],
+    "18": [
+     0.49,
+     0.76,
+     0.02,
+     0.02
+    ],
+    "19": [
+     0.495,
+     0.705,
+     0.055,
+     0.05
+    ],
+    "2": [
+     0.15,
+     0.245,
+     0.02,
+     0.02
+    ],
+    "20": [
+     0.55,
+     0.71,
+     0.012,
+     0.018
+    ],
+    "21": [
+     0.685,
+     0.525,
+     0.02,
+     0.018
+    ],
+    "22": [
+     0.715,
+     0.535,
+     0.02,
+     0.02
+    ],
+    "23": [
+     0.785,
+     0.57,
+     0.02,
+     0.02
+    ],
+    "24": [
+     0.81,
+     0.58,
+     0.04,
+     0.02
+    ],
+    "25": [
+     0.855,
+     0.615,
+     0.02,
+     0.025
+    ],
+    "26": [
+     0.815,
+     0.64,
+     0.16,
+     0.165
+    ],
+    "27": [
+     0.42,
+     0.835,
+     0.018,
+     0.018
+    ],
+    "28": [
+     0.365,
+     0.825,
+     0.02,
+     0.02
+    ],
+    "29": [
+     0.36,
+     0.805,
+     0.02,
+     0.015
+    ],
+    "3": [
+     0.225,
+     0.175,
+     0.02,
+     0.02
+    ],
+    "30": [
+     0.365,
+     0.775,
+     0.04,
+     0.025
+    ],
+    "31": [
+     0.365,
+     0.75,
+     0.018,
+     0.03
+    ],
+    "32": [
+     0.325,
+     0.785,
+     0.035,
+     0.03
+    ],
+    "33": [
+     0.32,
+     0.77,
+     0.02,
+     0.02
+    ],
+    "34": [
+     0.175,
+     0.465,
+     0.025,
+     0.03
+    ],
+    "35": [
+     0.045,
+     0.715,
+     0.11,
+     0.045
+    ],
+    "36": [
+     0.085,
+     0.475,
+     0.095,
+     0.04
+    ],
+    "37": [
+     0.295,
+     0.435,
+     0.055,
+     0.035
+    ],
+    "38": [
+     0.235,
+     0.395,
+     0.045,
+     0.045
+    ],
+    "39": [
+     0.275,
+     0.315,
+     0.02,
+     0.018
+    ],
+    "4": [
+     0.235,
+     0.185,
+     0.075,
+     0.035
+    ],
+    "40": [
+     0.15,
+     0.32,
+     0.018,
+     0.02
+    ],
+    "41": [
+     0.58,
+     0.215,
+     0.045,
+     0.045
+    ],
+    "5": [
+     0.32,
+     0.26,
+     0.055,
+     0.075
+    ],
+    "6": [
+     0.33,
+     0.32,
+     0.025,
+     0.025
+    ],
+    "7": [
+     0.445,
+     0.275,
+     0.055,
+     0.085
+    ],
+    "8": [
+     0.3,
+     0.325,
+     0.018,
+     0.018
+    ],
+    "9": [
+     0.46,
+     0.385,
+     0.04,
+     0.02
+    ]
+   }
+  },
+  {
+   "plate_id": "PLT-MT-392-F1",
+   "book": "tm-9-2330-392-14p-appf",
+   "figure": "1",
+   "figure_no": "F-1",
+   "title": "Figure F-1. Trailer Lights",
+   "raster": "plates/plt-mt-392-f1.png",
+   "rows": [
+    {
+     "figure": "1",
+     "item": 1,
+     "smr": "PAOOO",
+     "nsn": "6220-01-372-3883",
+     "cage": "19207",
+     "part_number": "12375837",
+     "description": "TAILLIGHT,VEHICULAR",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8671,
+     "id": "RP-392-F1-001-01"
+    },
+    {
+     "figure": "1",
+     "item": 2,
+     "smr": "PAOZZ",
+     "nsn": "5331-00-462-0907",
+     "cage": "19207",
+     "part_number": "11639519-2",
+     "description": ".O-RING",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8672,
+     "id": "RP-392-F1-002-01"
+    },
+    {
+     "figure": "1",
+     "item": 3,
+     "smr": "PAOZZ",
+     "nsn": "6220-01-359-2870",
+     "cage": "19207",
+     "part_number": "12375841",
+     "description": ".LENS,LIGHT",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8673,
+     "id": "RP-392-F1-003-01"
+    },
+    {
+     "figure": "1",
+     "item": 4,
+     "smr": "PAOZZ",
+     "nsn": "6240-00-019-3093",
+     "cage": "96787",
+     "part_number": "A6324",
+     "description": ".LAMP,INCANDESCENT",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8674,
+     "id": "RP-392-F1-004-01"
+    },
+    {
+     "figure": "1",
+     "item": 5,
+     "smr": "PAOZZ",
+     "nsn": "6240-00-044-6914",
+     "cage": "08806",
+     "part_number": "GE1683",
+     "description": ".LAMP,INCANDESCENT",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8675,
+     "id": "RP-392-F1-005-01"
+    },
+    {
+     "figure": "1",
+     "item": 6,
+     "smr": "PAOZZ",
+     "nsn": "6220-01-284-2709",
+     "cage": "19207",
+     "part_number": "12360850-1",
+     "description": ".LIGHT,MARKER,CLEARA",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8676,
+     "id": "RP-392-F1-006-01"
+    },
+    {
+     "figure": "1",
+     "item": 7,
+     "smr": "PAOZZ",
+     "nsn": "6220-01-297-3217",
+     "cage": "19207",
+     "part_number": "12360870-2",
+     "description": ".STOP LIGHT,VEHICULA",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8677,
+     "id": "RP-392-F1-007-01"
+    },
+    {
+     "figure": "1",
+     "item": 8,
+     "smr": "XAOZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12375838",
+     "description": ".BODY ASSEMBLY",
+     "usable_on": null,
+     "qty": 2,
+     "xa": true,
+     "src_line": 8678,
+     "id": "RP-392-F1-008-01"
+    },
+    {
+     "figure": "1",
+     "item": 9,
+     "smr": "PAOZZ",
+     "nsn": "6150-01-417-7502",
+     "cage": "33875",
+     "part_number": "12449511",
+     "description": "BUS,CONDUCTOR",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8679,
+     "id": "RP-392-F1-009-01"
+    },
+    {
+     "figure": "1",
+     "item": 10,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-543-4372",
+     "cage": "80204",
+     "part_number": "B1821BH038C0",
+     "description": "SCREW,CAP,HEXAGON H",
+     "usable_on": "75N",
+     "qty": 4,
+     "xa": false,
+     "src_line": 8680,
+     "id": "RP-392-F1-010-01"
+    },
+    {
+     "figure": "1",
+     "item": 11,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-055-8817",
+     "cage": "06853",
+     "part_number": "204235",
+     "description": "WASHER,FLAT",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 8682,
+     "id": "RP-392-F1-011-01"
+    },
+    {
+     "figure": "1",
+     "item": 12,
+     "smr": "PAOZZ",
+     "nsn": "5342-01-194-3128",
+     "cage": "34623",
+     "part_number": "5575569",
+     "description": "BRACKET",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8683,
+     "id": "RP-392-F1-012-01"
+    },
+    {
+     "figure": "1",
+     "item": 13,
+     "smr": "PAOZZ",
+     "nsn": "5320-01-414-2171",
+     "cage": "11815",
+     "part_number": "BAPK-69",
+     "description": "RIVET,BLIND",
+     "usable_on": null,
+     "qty": 16,
+     "xa": false,
+     "src_line": 8684,
+     "id": "RP-392-F1-013-01"
+    },
+    {
+     "figure": "1",
+     "item": 14,
+     "smr": "PAOZZ",
+     "nsn": "6220-01-200-0897",
+     "cage": "19207",
+     "part_number": "12338709",
+     "description": "HOUSING,LIGHT",
+     "usable_on": null,
+     "qty": 6,
+     "xa": false,
+     "src_line": 8685,
+     "id": "RP-392-F1-014-01"
+    },
+    {
+     "figure": "1",
+     "item": 15,
+     "smr": "PAOZZ",
+     "nsn": "5320-01-414-2171",
+     "cage": "11815",
+     "part_number": "BAPK-69",
+     "description": "RIVET,BLIND",
+     "usable_on": null,
+     "qty": 12,
+     "xa": false,
+     "src_line": 8686,
+     "id": "RP-392-F1-015-01"
+    },
+    {
+     "figure": "1",
+     "item": 16,
+     "smr": "PAOZZ",
+     "nsn": "6220-00-577-3434",
+     "cage": "96906",
+     "part_number": "MS35423-1",
+     "description": "LIGHT,MARKER,CLEARA",
+     "usable_on": null,
+     "qty": 5,
+     "xa": false,
+     "src_line": 8687,
+     "id": "RP-392-F1-016-01"
+    },
+    {
+     "figure": "1",
+     "item": 16,
+     "smr": "PAOZZ",
+     "nsn": "6220-00-726-1916",
+     "cage": "96906",
+     "part_number": "MS35423-2",
+     "description": "LIGHT,MARKER,CLEARA",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 8688,
+     "id": "RP-392-F1-016-02"
+    },
+    {
+     "figure": "1",
+     "item": 17,
+     "smr": "PAOZZ",
+     "nsn": "6240-00-019-0877",
+     "cage": "46717",
+     "part_number": "LA-361-9",
+     "description": ".LAMP,INCANDESCENT",
+     "usable_on": null,
+     "qty": 9,
+     "xa": false,
+     "src_line": 8689,
+     "id": "RP-392-F1-017-01"
+    },
+    {
+     "figure": "1",
+     "item": 18,
+     "smr": "PAOZZ",
+     "nsn": "6220-00-299-7425",
+     "cage": "96906",
+     "part_number": "MS35421-1",
+     "description": ".LENS,LIGHT     USED ON P/N MS35423-1    5 ONLY",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 8690,
+     "id": "RP-392-F1-018-01"
+    },
+    {
+     "figure": "1",
+     "item": 18,
+     "smr": "PAOZZ",
+     "nsn": "6220-00-299-7426",
+     "cage": "96906",
+     "part_number": "MS35421-2",
+     "description": ".LENS,LIGHT     USED ON P/N MS35423-2 ONLY4",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 8692,
+     "id": "RP-392-F1-018-02"
+    },
+    {
+     "figure": "1",
+     "item": 19,
+     "smr": "PAOZZ",
+     "nsn": "6220-00-752-6516",
+     "cage": "73331",
+     "part_number": "5939830",
+     "description": "RETAINER,LENS",
+     "usable_on": null,
+     "qty": 9,
+     "xa": false,
+     "src_line": 8694,
+     "id": "RP-392-F1-019-01"
+    },
+    {
+     "figure": "1",
+     "item": 20,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-701-5071",
+     "cage": "96906",
+     "part_number": "MS51959-61",
+     "description": "SCREW,MACHINE",
+     "usable_on": null,
+     "qty": 18,
+     "xa": false,
+     "src_line": 8695,
+     "id": "RP-392-F1-020-01"
+    },
+    {
+     "figure": "1",
+     "item": 21,
+     "smr": "PAOZZ",
+     "nsn": "6220-00-729-9295",
+     "cage": "96906",
+     "part_number": "MS35422-1",
+     "description": ".LIGHT,MARKER,CLEARA",
+     "usable_on": null,
+     "qty": 9,
+     "xa": false,
+     "src_line": 8696,
+     "id": "RP-392-F1-021-01"
+    }
+   ],
+   "anchors": {
+    "1": [
+     0.81,
+     0.135,
+     0.115,
+     0.165
+    ],
+    "10": [
+     0.025,
+     0.105,
+     0.03,
+     0.03
+    ],
+    "11": [
+     0.055,
+     0.11,
+     0.03,
+     0.03
+    ],
+    "12": [
+     0.225,
+     0.135,
+     0.125,
+     0.165
+    ],
+    "13": [
+     0.48,
+     0.215,
+     0.035,
+     0.03
+    ],
+    "14": [
+     0.24,
+     0.47,
+     0.095,
+     0.165
+    ],
+    "15": [
+     0.285,
+     0.47,
+     0.035,
+     0.035
+    ],
+    "16": [
+     0.275,
+     0.49,
+     0.05,
+     0.08
+    ],
+    "17": [
+     0.33,
+     0.555,
+     0.045,
+     0.04
+    ],
+    "18": [
+     0.405,
+     0.56,
+     0.065,
+     0.085
+    ],
+    "19": [
+     0.49,
+     0.555,
+     0.1,
+     0.155
+    ],
+    "2": [
+     0.758,
+     0.12,
+     0.075,
+     0.155
+    ],
+    "20": [
+     0.605,
+     0.605,
+     0.035,
+     0.03
+    ],
+    "21": [
+     0.235,
+     0.875,
+     0.14,
+     0.095
+    ],
+    "3": [
+     0.835,
+     0.145,
+     0.09,
+     0.155
+    ],
+    "4": [
+     0.74,
+     0.305,
+     0.04,
+     0.03
+    ],
+    "5": [
+     0.76,
+     0.335,
+     0.045,
+     0.035
+    ],
+    "6": [
+     0.73,
+     0.35,
+     0.055,
+     0.035
+    ],
+    "7": [
+     0.66,
+     0.345,
+     0.045,
+     0.035
+    ],
+    "8": [
+     0.545,
+     0.24,
+     0.145,
+     0.145
+    ],
+    "9": [
+     0.07,
+     0.115,
+     0.085,
+     0.075
+    ]
+   }
+  },
+  {
+   "plate_id": "PLT-MT-392-F2",
+   "book": "tm-9-2330-392-14p-appf",
+   "figure": "2",
+   "figure_no": "F-2",
+   "title": "Figure F-2. Wiring Harness",
+   "raster": "plates/plt-mt-392-f2.png",
+   "rows": [
+    {
+     "figure": "2",
+     "item": 1,
+     "smr": "PAOZZ",
+     "nsn": "6150-01-167-6522",
+     "cage": "19207",
+     "part_number": "10891263-1",
+     "description": "CABLE ASSEMBLY,SPEC",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8727,
+     "id": "RP-392-F2-001-01"
+    },
+    {
+     "figure": "2",
+     "item": 2,
+     "smr": "PFFZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12449997",
+     "description": "WIRING HARNESS,BRAN      CHASSIS",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8728,
+     "id": "RP-392-F2-002-01"
+    },
+    {
+     "figure": "2",
+     "item": 2,
+     "smr": "PFFZZ",
+     "nsn": "6150-01-413-3481",
+     "cage": "33875",
+     "part_number": "12449998",
+     "description": "WIRING HARNESS,BRAN      CARGO",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8729,
+     "id": "RP-392-F2-002-02"
+    },
+    {
+     "figure": "2",
+     "item": 3,
+     "smr": "PAOZZ",
+     "nsn": "5320-01-414-1459",
+     "cage": "17446",
+     "part_number": "12449500-3",
+     "description": "RIVET,BLIND     .250 DIA X .110-.189 .    19 GRIP",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 8730,
+     "id": "RP-392-F2-003-01"
+    },
+    {
+     "figure": "2",
+     "item": 4,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-414-2172",
+     "cage": "18076",
+     "part_number": "12449366-3",
+     "description": "CLAMP,LOOP    3/4 DIA",
+     "usable_on": null,
+     "qty": 22,
+     "xa": false,
+     "src_line": 8732,
+     "id": "RP-392-F2-004-01"
+    },
+    {
+     "figure": "2",
+     "item": 5,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-414-1453",
+     "cage": "18076",
+     "part_number": "12449366-2",
+     "description": "CLAMP,LOOP    1/2 DIA",
+     "usable_on": null,
+     "qty": 9,
+     "xa": false,
+     "src_line": 8733,
+     "id": "RP-392-F2-005-01"
+    },
+    {
+     "figure": "2",
+     "item": 6,
+     "smr": "PAOZZ",
+     "nsn": "5320-01-412-8088",
+     "cage": "9K475",
+     "part_number": "BOM-R8-9",
+     "description": "RIVET,BLIND     .250 DIA X .532-.594 .    12 GRIP",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 8734,
+     "id": "RP-392-F2-006-01"
+    },
+    {
+     "figure": "2",
+     "item": 7,
+     "smr": "PAOZZ",
+     "nsn": "5325-00-276-6056",
+     "cage": "94135",
+     "part_number": "MS35489-106",
+     "description": "GROMMET,NONMETALLIC",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8736,
+     "id": "RP-392-F2-007-01"
+    },
+    {
+     "figure": "2",
+     "item": 8,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "9K475",
+     "part_number": "BOM-R8-10",
+     "description": "RIVET,BLIND     .250 DIA X .595-.656 .     1 GRIP",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 8737,
+     "id": "RP-392-F2-008-01"
+    }
+   ],
+   "anchors": {
+    "1": [
+     0.005,
+     0.26,
+     0.06,
+     0.035
+    ],
+    "2": [
+     0.34,
+     0.145,
+     0.48,
+     0.03
+    ],
+    "3": [
+     0.415,
+     0.865,
+     0.045,
+     0.03
+    ],
+    "4": [
+     0.565,
+     0.145,
+     0.03,
+     0.035
+    ],
+    "5": [
+     0.315,
+     0.795,
+     0.065,
+     0.045
+    ],
+    "6": [
+     0.8,
+     0.485,
+     0.03,
+     0.035
+    ],
+    "7": [
+     0.715,
+     0.83,
+     0.04,
+     0.04
+    ],
+    "8": [
+     0.645,
+     0.855,
+     0.055,
+     0.035
+    ]
+   }
+  },
+  {
+   "plate_id": "PLT-MT-392-F3",
+   "book": "tm-9-2330-392-14p-appf",
+   "figure": "3",
+   "figure_no": "F-3",
+   "title": "Figure F-3. Axle Assembly",
+   "raster": "plates/plt-mt-392-f3.png",
+   "rows": [
+    {
+     "figure": "3",
+     "item": 1,
+     "smr": "PAFZZ",
+     "nsn": "2530-01-420-9983",
+     "cage": "0Z890",
+     "part_number": "094231",
+     "description": "AXLE,VEHICULAR,NOND",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8769,
+     "id": "RP-392-F3-001-01"
+    },
+    {
+     "figure": "3",
+     "item": 2,
+     "smr": "PAFZZ",
+     "nsn": "5310-01-412-1777",
+     "cage": "19207",
+     "part_number": "12449377-1",
+     "description": "NUT,SELF-LOCKING,HE",
+     "usable_on": null,
+     "qty": 8,
+     "xa": false,
+     "src_line": 8770,
+     "id": "RP-392-F3-002-01"
+    },
+    {
+     "figure": "3",
+     "item": 3,
+     "smr": "PAFZZ",
+     "nsn": "5310-01-416-6520",
+     "cage": "19207",
+     "part_number": "12449379-6",
+     "description": "WASHER,FLAT",
+     "usable_on": null,
+     "qty": 8,
+     "xa": false,
+     "src_line": 8771,
+     "id": "RP-392-F3-003-01"
+    },
+    {
+     "figure": "3",
+     "item": 4,
+     "smr": "PAFZZ",
+     "nsn": "5305-00-724-7220",
+     "cage": "80204",
+     "part_number": "B1821BH063C1",
+     "description": "SCREW,CAP,HEXAGON H",
+     "usable_on": "50N",
+     "qty": 8,
+     "xa": false,
+     "src_line": 8772,
+     "id": "RP-392-F3-004-01"
+    }
+   ],
+   "anchors": {
+    "1": [
+     0.23,
+     0.02,
+     0.58,
+     0.07
+    ],
+    "2": [
+     0.27,
+     0.65,
+     0.04,
+     0.035
+    ],
+    "3": [
+     0.27,
+     0.605,
+     0.045,
+     0.03
+    ],
+    "4": [
+     0.275,
+     0.365,
+     0.04,
+     0.055
+    ]
+   }
+  },
+  {
+   "plate_id": "PLT-MT-392-F4",
+   "book": "tm-9-2330-392-14p-appf",
+   "figure": "4",
+   "figure_no": "F-4",
+   "title": "Figure F-4. Handbrakes",
+   "raster": "plates/plt-mt-392-f4.png",
+   "rows": [
+    {
+     "figure": "4",
+     "item": 1,
+     "smr": "PAOZZ",
+     "nsn": "2510-01-415-2636",
+     "cage": "92867",
+     "part_number": "01191510",
+     "description": "LEVER,ACCELERATOR",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8804,
+     "id": "RP-392-F4-001-01"
+    },
+    {
+     "figure": "4",
+     "item": 2,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-412-1774",
+     "cage": "19207",
+     "part_number": "12449377-9",
+     "description": "NUT,SELF-LOCKING,HE",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 8805,
+     "id": "RP-392-F4-002-01"
+    },
+    {
+     "figure": "4",
+     "item": 3,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-081-4219",
+     "cage": "96906",
+     "part_number": "MS27183-12",
+     "description": "WASHER,FLAT",
+     "usable_on": null,
+     "qty": 8,
+     "xa": false,
+     "src_line": 8806,
+     "id": "RP-392-F4-003-01"
+    },
+    {
+     "figure": "4",
+     "item": 4,
+     "smr": "PAOZZ",
+     "nsn": "5315-00-584-9053",
+     "cage": "92867",
+     "part_number": "81000129",
+     "description": "PIN,STRAIGHT,HEADED",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8807,
+     "id": "RP-392-F4-004-01"
+    },
+    {
+     "figure": "4",
+     "item": 5,
+     "smr": "PAOZZ",
+     "nsn": "5315-01-372-8923",
+     "cage": "92867",
+     "part_number": "84000139",
+     "description": "PIN,COTTER",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8808,
+     "id": "RP-392-F4-005-01"
+    },
+    {
+     "figure": "4",
+     "item": 6,
+     "smr": "PAOZZ",
+     "nsn": "5306-00-226-4832",
+     "cage": "80204",
+     "part_number": "B1821BH031C1",
+     "description": "BOLT,MACHINE",
+     "usable_on": "75N",
+     "qty": 4,
+     "xa": false,
+     "src_line": 8809,
+     "id": "RP-392-F4-006-01"
+    },
+    {
+     "figure": "4",
+     "item": 7,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-414-9307",
+     "cage": "92867",
+     "part_number": "15642901",
+     "description": "CABLE AND CONDUIT A",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8811,
+     "id": "RP-392-F4-007-01"
+    },
+    {
+     "figure": "4",
+     "item": 8,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-414-2173",
+     "cage": "18076",
+     "part_number": "12449366-1",
+     "description": "CLAMP,LOOP    1/4 DIA",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 8812,
+     "id": "RP-392-F4-008-01"
+    },
+    {
+     "figure": "4",
+     "item": 9,
+     "smr": "PAOZZ",
+     "nsn": "5320-01-414-1459",
+     "cage": "17446",
+     "part_number": "12449500-3",
+     "description": "RIVET,BLIND     .250 DIA X .308-.387 .    4 GRIP",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 8813,
+     "id": "RP-392-F4-009-01"
+    }
+   ],
+   "anchors": {
+    "1": [
+     0.01,
+     0.075,
+     0.55,
+     0.085
+    ],
+    "2": [
+     0.61,
+     0.24,
+     0.035,
+     0.035
+    ],
+    "3": [
+     0.64,
+     0.27,
+     0.035,
+     0.035
+    ],
+    "4": [
+     0.73,
+     0.195,
+     0.04,
+     0.04
+    ],
+    "5": [
+     0.77,
+     0.135,
+     0.03,
+     0.05
+    ],
+    "6": [
+     0.905,
+     0.45,
+     0.06,
+     0.04
+    ],
+    "7": [
+     0.45,
+     0.405,
+     0.25,
+     0.115
+    ],
+    "8": [
+     0.505,
+     0.845,
+     0.055,
+     0.035
+    ],
+    "9": [
+     0.52,
+     0.895,
+     0.03,
+     0.035
+    ]
+   }
+  },
+  {
+   "plate_id": "PLT-MT-392-F5",
+   "book": "tm-9-2330-392-14p-appf",
+   "figure": "5",
+   "figure_no": "F-5",
+   "title": "Figure F-5. Service Brakes",
+   "raster": "plates/plt-mt-392-f5.png",
+   "rows": [
+    {
+     "figure": "5",
+     "item": 1,
+     "smr": "PFOOO",
+     "nsn": "2530-01-414-9317",
+     "cage": "94189",
+     "part_number": "42030",
+     "description": "BRAKE,SHOE TYPE RH",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8843,
+     "id": "RP-392-F5-001-01"
+    },
+    {
+     "figure": "5",
+     "item": 1,
+     "smr": "PFOOO",
+     "nsn": "2530-01-414-9314",
+     "cage": "94189",
+     "part_number": "42031",
+     "description": "BRAKE,SHOE TYPE LH",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8844,
+     "id": "RP-392-F5-001-02"
+    },
+    {
+     "figure": "5",
+     "item": 2,
+     "smr": "PFOZZ",
+     "nsn": "2530-01-287-6869",
+     "cage": "94189",
+     "part_number": "18496",
+     "description": ".PLATE,BACKING,BRAKE",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8845,
+     "id": "RP-392-F5-002-01"
+    },
+    {
+     "figure": "5",
+     "item": 3,
+     "smr": "PAOZZ",
+     "nsn": "5315-01-287-8770",
+     "cage": "94189",
+     "part_number": "18508",
+     "description": ".PIN,TOGGLE,HEADED",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 8846,
+     "id": "RP-392-F5-003-01"
+    },
+    {
+     "figure": "5",
+     "item": 4,
+     "smr": "PAOZZ",
+     "nsn": "5305-01-321-3522",
+     "cage": "94189",
+     "part_number": "23457",
+     "description": ".SCREW ASSEMBLY,PANE",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 8847,
+     "id": "RP-392-F5-004-01"
+    },
+    {
+     "figure": "5",
+     "item": 5,
+     "smr": "PAOZZ",
+     "nsn": "5340-00-714-3113",
+     "cage": "80724",
+     "part_number": "W1368",
+     "description": ".COVER,ACCESS",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8848,
+     "id": "RP-392-F5-005-01"
+    },
+    {
+     "figure": "5",
+     "item": 6,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-320-1980",
+     "cage": "94189",
+     "part_number": "17406",
+     "description": ".NUT,SELF-LOCKING,HE",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 8849,
+     "id": "RP-392-F5-006-01"
+    },
+    {
+     "figure": "5",
+     "item": 7,
+     "smr": "PAOZZ",
+     "nsn": "5315-01-319-9194",
+     "cage": "94189",
+     "part_number": "9796",
+     "description": ".PIN,STRAIGHT,HEADLE",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8850,
+     "id": "RP-392-F5-007-01"
+    },
+    {
+     "figure": "5",
+     "item": 8,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-326-0768",
+     "cage": "94189",
+     "part_number": "18497",
+     "description": ".BRAKE SHOE",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8851,
+     "id": "RP-392-F5-008-01"
+    },
+    {
+     "figure": "5",
+     "item": 9,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-412-1285",
+     "cage": "94189",
+     "part_number": "18502",
+     "description": ".LEVER,MANUAL CONTRO",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8852,
+     "id": "RP-392-F5-009-01"
+    },
+    {
+     "figure": "5",
+     "item": 10,
+     "smr": "PAOZZ",
+     "nsn": "5305-01-412-6287",
+     "cage": "94189",
+     "part_number": "12972",
+     "description": ".SCREW,CAP,HEXAGON H",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8853,
+     "id": "RP-392-F5-010-01"
+    },
+    {
+     "figure": "5",
+     "item": 11,
+     "smr": "PAOZZ",
+     "nsn": "5360-01-320-5815",
+     "cage": "94189",
+     "part_number": "9784",
+     "description": ".SPRING,HELICAL,COMP",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8854,
+     "id": "RP-392-F5-011-01"
+    },
+    {
+     "figure": "5",
+     "item": 12,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-412-5210",
+     "cage": "94189",
+     "part_number": "24668",
+     "description": ".LINK,ACTUATING BRAK USED ON .....     1 P/N 42030 ONLY",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 8855,
+     "id": "RP-392-F5-012-01"
+    },
+    {
+     "figure": "5",
+     "item": 12,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-412-5211",
+     "cage": "94189",
+     "part_number": "24669",
+     "description": ".LINK,ACTUATING BRAK USED ON .....     1 P/N 42031 ONLY",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 8857,
+     "id": "RP-392-F5-012-02"
+    },
+    {
+     "figure": "5",
+     "item": 13,
+     "smr": "PAOZZ",
+     "nsn": "5325-01-412-5998",
+     "cage": "94189",
+     "part_number": "7778",
+     "description": ".RING,RETAINING",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8859,
+     "id": "RP-392-F5-013-01"
+    },
+    {
+     "figure": "5",
+     "item": 14,
+     "smr": "PAOZZ",
+     "nsn": "5360-01-320-5819",
+     "cage": "94189",
+     "part_number": "9790",
+     "description": ".SPRING,HELICAL,EXTE",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8860,
+     "id": "RP-392-F5-014-01"
+    },
+    {
+     "figure": "5",
+     "item": 15,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-263-7061",
+     "cage": "94189",
+     "part_number": "9789",
+     "description": ".CUP,HYDRAULIC BRAKE",
+     "usable_on": null,
+     "qty": 8,
+     "xa": false,
+     "src_line": 8861,
+     "id": "RP-392-F5-015-01"
+    },
+    {
+     "figure": "5",
+     "item": 16,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-287-9409",
+     "cage": "94189",
+     "part_number": "18836",
+     "description": ".SOCKET,BRAKE ADJUST",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8862,
+     "id": "RP-392-F5-016-01"
+    },
+    {
+     "figure": "5",
+     "item": 17,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-288-3979",
+     "cage": "94189",
+     "part_number": "23323",
+     "description": ".ADJUSTING SCREW ASS",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8863,
+     "id": "RP-392-F5-017-01"
+    },
+    {
+     "figure": "5",
+     "item": 18,
+     "smr": "PAOZZ",
+     "nsn": "5360-01-320-5820",
+     "cage": "94189",
+     "part_number": "6814",
+     "description": ".SPRING,HELICAL,EXTE",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8864,
+     "id": "RP-392-F5-018-01"
+    },
+    {
+     "figure": "5",
+     "item": 19,
+     "smr": "PAOZZ",
+     "nsn": "5360-01-320-5818",
+     "cage": "94189",
+     "part_number": "9785",
+     "description": ".SPRING,HELICAL,EXTE",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8865,
+     "id": "RP-392-F5-019-01"
+    },
+    {
+     "figure": "5",
+     "item": 20,
+     "smr": "PAOZZ",
+     "nsn": "5360-01-288-5870",
+     "cage": "94189",
+     "part_number": "9786",
+     "description": ".SPRING,HELICAL,EXTE",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8866,
+     "id": "RP-392-F5-020-01"
+    },
+    {
+     "figure": "5",
+     "item": 21,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-412-0861",
+     "cage": "94189",
+     "part_number": "18950",
+     "description": ".WASHER,FLAT",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8867,
+     "id": "RP-392-F5-021-01"
+    },
+    {
+     "figure": "5",
+     "item": 22,
+     "smr": "PAOZZ",
+     "nsn": "5360-01-287-7297",
+     "cage": "94189",
+     "part_number": "9791",
+     "description": ".SPRING,HELICAL,COMP",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8868,
+     "id": "RP-392-F5-022-01"
+    },
+    {
+     "figure": "5",
+     "item": 23,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-277-0300",
+     "cage": "94189",
+     "part_number": "9795",
+     "description": ".CLIP,SPRING TENSION",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8869,
+     "id": "RP-392-F5-023-01"
+    },
+    {
+     "figure": "5",
+     "item": 24,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-320-1987",
+     "cage": "94189",
+     "part_number": "9794",
+     "description": ".WASHER,LOCK",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8870,
+     "id": "RP-392-F5-024-01"
+    },
+    {
+     "figure": "5",
+     "item": 25,
+     "smr": "PAOZA",
+     "nsn": "5330-01-269-7265",
+     "cage": "94189",
+     "part_number": "7820",
+     "description": ".WASHER,TRANSPORTER",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 8871,
+     "id": "RP-392-F5-025-01"
+    },
+    {
+     "figure": "5",
+     "item": 26,
+     "smr": "PAOZZ",
+     "nsn": "5306-01-100-5113",
+     "cage": "94189",
+     "part_number": "7949",
+     "description": ".BOLT",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8872,
+     "id": "RP-392-F5-026-01"
+    },
+    {
+     "figure": "5",
+     "item": 27,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-287-4451",
+     "cage": "94189",
+     "part_number": "18503",
+     "description": ".BRAKE,SHOE TYPE",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8873,
+     "id": "RP-392-F5-027-01"
+    },
+    {
+     "figure": "5",
+     "item": 28,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-320-1686",
+     "cage": "94189",
+     "part_number": "9792",
+     "description": ".LINK,PARKING BRAKE USED ON ......     1 P/N 42030 ONLY",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 8874,
+     "id": "RP-392-F5-028-01"
+    },
+    {
+     "figure": "5",
+     "item": 28,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-320-1687",
+     "cage": "94189",
+     "part_number": "9793",
+     "description": ".LINK,PARKING BRAKE USED ON ......     1 P/N 42031 ONLY",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 8876,
+     "id": "RP-392-F5-028-02"
+    },
+    {
+     "figure": "5",
+     "item": 29,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-412-5209",
+     "cage": "94189",
+     "part_number": "17917",
+     "description": ".LINK,ACTUATING BRAK",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8878,
+     "id": "RP-392-F5-029-01"
+    },
+    {
+     "figure": "5",
+     "item": 30,
+     "smr": "PAOZZ",
+     "nsn": "2530-00-161-7575",
+     "cage": "94189",
+     "part_number": "9776",
+     "description": ".CYLINDER ASSEMBLY,H RH USED ON .. P/N 42030 ONLY",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 8879,
+     "id": "RP-392-F5-030-01"
+    },
+    {
+     "figure": "5",
+     "item": 30,
+     "smr": "PAOZZ",
+     "nsn": "2530-00-161-7576",
+     "cage": "94189",
+     "part_number": "9777",
+     "description": ".CYLINDER ASSEMBLY,H LH USED ON ..     1 P/N 42031 ONLY",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 8881,
+     "id": "RP-392-F5-030-02"
+    },
+    {
+     "figure": "5",
+     "item": 31,
+     "smr": "XDOZZ",
+     "nsn": null,
+     "cage": "33875",
+     "part_number": "12449392",
+     "description": ".STUD,CONTINUOUS THR",
+     "usable_on": null,
+     "qty": 10,
+     "xa": true,
+     "src_line": 8883,
+     "id": "RP-392-F5-031-01"
+    },
+    {
+     "figure": "5",
+     "item": 32,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12449377-5",
+     "description": ".NUT,SELF-LOCKING,HE",
+     "usable_on": null,
+     "qty": 10,
+     "xa": false,
+     "src_line": 8884,
+     "id": "RP-392-F5-032-01"
+    }
+   ],
+   "anchors": {
+    "1": [
+     0.04,
+     0.075,
+     0.04,
+     0.04
+    ],
+    "10": [
+     0.48,
+     0.76,
+     0.05,
+     0.045
+    ],
+    "11": [
+     0.4,
+     0.725,
+     0.06,
+     0.045
+    ],
+    "12": [
+     0.35,
+     0.62,
+     0.07,
+     0.12
+    ],
+    "13": [
+     0.315,
+     0.71,
+     0.035,
+     0.04
+    ],
+    "14": [
+     0.24,
+     0.685,
+     0.055,
+     0.045
+    ],
+    "15": [
+     0.185,
+     0.64,
+     0.045,
+     0.045
+    ],
+    "16": [
+     0.185,
+     0.775,
+     0.04,
+     0.04
+    ],
+    "17": [
+     0.2,
+     0.79,
+     0.06,
+     0.045
+    ],
+    "18": [
+     0.265,
+     0.825,
+     0.04,
+     0.07
+    ],
+    "19": [
+     0.095,
+     0.745,
+     0.07,
+     0.09
+    ],
+    "2": [
+     0.64,
+     0.165,
+     0.19,
+     0.28
+    ],
+    "20": [
+     0.01,
+     0.7,
+     0.07,
+     0.045
+    ],
+    "21": [
+     0.105,
+     0.655,
+     0.045,
+     0.055
+    ],
+    "22": [
+     0.205,
+     0.635,
+     0.045,
+     0.04
+    ],
+    "23": [
+     0.24,
+     0.495,
+     0.04,
+     0.04
+    ],
+    "24": [
+     0.265,
+     0.475,
+     0.04,
+     0.04
+    ],
+    "25": [
+     0.295,
+     0.445,
+     0.035,
+     0.035
+    ],
+    "26": [
+     0.425,
+     0.52,
+     0.045,
+     0.04
+    ],
+    "27": [
+     0.34,
+     0.38,
+     0.14,
+     0.18
+    ],
+    "28": [
+     0.525,
+     0.35,
+     0.06,
+     0.1
+    ],
+    "29": [
+     0.555,
+     0.34,
+     0.055,
+     0.08
+    ],
+    "3": [
+     0.83,
+     0.125,
+     0.06,
+     0.04
+    ],
+    "30": [
+     0.605,
+     0.33,
+     0.075,
+     0.065
+    ],
+    "31": [
+     0.645,
+     0.415,
+     0.05,
+     0.045
+    ],
+    "32": [
+     0.965,
+     0.195,
+     0.03,
+     0.04
+    ],
+    "4": [
+     0.81,
+     0.145,
+     0.035,
+     0.035
+    ],
+    "5": [
+     0.845,
+     0.325,
+     0.045,
+     0.045
+    ],
+    "6": [
+     0.585,
+     0.385,
+     0.04,
+     0.04
+    ],
+    "7": [
+     0.6,
+     0.505,
+     0.07,
+     0.055
+    ],
+    "8": [
+     0.485,
+     0.475,
+     0.09,
+     0.22
+    ],
+    "9": [
+     0.51,
+     0.655,
+     0.045,
+     0.045
+    ]
+   }
+  },
+  {
+   "plate_id": "PLT-MT-392-F6",
+   "book": "tm-9-2330-392-14p-appf",
+   "figure": "6",
+   "figure_no": "F-6",
+   "title": "Figure F-6. Brake Actuator",
+   "raster": "plates/plt-mt-392-f6.png",
+   "rows": [
+    {
+     "figure": "6",
+     "item": 1,
+     "smr": "XDOOO",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12449800",
+     "description": "ACTUATOR,HYDRAULIC-",
+     "usable_on": null,
+     "qty": 1,
+     "xa": true,
+     "src_line": 8933,
+     "id": "RP-392-F6-001-01"
+    },
+    {
+     "figure": "6",
+     "item": 2,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-412-1278",
+     "cage": "94189",
+     "part_number": "43593",
+     "description": ".LEVER,LOCK-RELEASE",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8934,
+     "id": "RP-392-F6-002-01"
+    },
+    {
+     "figure": "6",
+     "item": 3,
+     "smr": "PFOZZ",
+     "nsn": "5360-01-269-7266",
+     "cage": "81996",
+     "part_number": "17803",
+     "description": ".SPRING,BREAKAWAY TR",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8935,
+     "id": "RP-392-F6-003-01"
+    },
+    {
+     "figure": "6",
+     "item": 4,
+     "smr": "PAOZZ",
+     "nsn": "5306-01-258-0830",
+     "cage": "94189",
+     "part_number": "10273",
+     "description": ".BOLT,MACHINE",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8936,
+     "id": "RP-392-F6-004-01"
+    },
+    {
+     "figure": "6",
+     "item": 5,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-412-3863",
+     "cage": "94189",
+     "part_number": "4390500",
+     "description": ".PUSH ROD,HYDRAULIC",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8937,
+     "id": "RP-392-F6-005-01"
+    },
+    {
+     "figure": "6",
+     "item": 6,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-412-1281",
+     "cage": "94189",
+     "part_number": "17762",
+     "description": ".PLATE,MOUNTING",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8938,
+     "id": "RP-392-F6-006-01"
+    },
+    {
+     "figure": "6",
+     "item": 7,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-121-0786",
+     "cage": "94189",
+     "part_number": "10271",
+     "description": ".CYLINDER ASSEMBLY,H",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8939,
+     "id": "RP-392-F6-007-01"
+    },
+    {
+     "figure": "6",
+     "item": 8,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-349-6920",
+     "cage": "94189",
+     "part_number": "17556",
+     "description": ".MASTER CYLINDER POW",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8940,
+     "id": "RP-392-F6-008-01"
+    },
+    {
+     "figure": "6",
+     "item": 9,
+     "smr": "PAOZZ",
+     "nsn": "5360-01-269-7264",
+     "cage": "8X093",
+     "part_number": "10274",
+     "description": ".SPRING,TRANSPORTER",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8941,
+     "id": "RP-392-F6-009-01"
+    },
+    {
+     "figure": "6",
+     "item": 10,
+     "smr": "PAOZA",
+     "nsn": "5330-01-269-7265",
+     "cage": "94189",
+     "part_number": "7820",
+     "description": ".WASHER,TRANSPORTER",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8942,
+     "id": "RP-392-F6-010-01"
+    },
+    {
+     "figure": "6",
+     "item": 11,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-100-5112",
+     "cage": "94189",
+     "part_number": "7976",
+     "description": ".NUT",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8943,
+     "id": "RP-392-F6-011-01"
+    },
+    {
+     "figure": "6",
+     "item": 12,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-412-1284",
+     "cage": "94189",
+     "part_number": "18066",
+     "description": ".COVER,ACCESS",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8944,
+     "id": "RP-392-F6-012-01"
+    },
+    {
+     "figure": "6",
+     "item": 13,
+     "smr": "PAOZZ",
+     "nsn": "4730-01-412-6769",
+     "cage": "5P512",
+     "part_number": "12098",
+     "description": ".RESTRICTOR,FLUID FL",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8945,
+     "id": "RP-392-F6-013-01"
+    },
+    {
+     "figure": "6",
+     "item": 14,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "80204",
+     "part_number": "S630NA84CAG123.BOLT,MACHINE,ASEMBL",
+     "description": "5/16-18 X 5/8\"       4 54BNBA3",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 8946,
+     "id": "RP-392-F6-014-01"
+    },
+    {
+     "figure": "6",
+     "item": 15,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "80204",
+     "part_number": "W221NAAW087NN0.WASHER,FLAT",
+     "description": "7/8\" ID ...............      1 39NNBA1",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 8948,
+     "id": "RP-392-F6-015-01"
+    },
+    {
+     "figure": "6",
+     "item": 16,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-269-4040",
+     "cage": "81349",
+     "part_number": "M45913/1-",
+     "description": ".NUT,SELF-LOCKING,HE    5/8-13UNC .....   1 10CG5C",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 8950,
+     "id": "RP-392-F6-016-01"
+    },
+    {
+     "figure": "6",
+     "item": 17,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "80204",
+     "part_number": "W221NAAW062NN0.WASHER,FLAT",
+     "description": "5/8\" ID, USE ON TOP ...      1 39NNBA1       BOLT ONLY",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 8952,
+     "id": "RP-392-F6-017-01"
+    },
+    {
+     "figure": "6",
+     "item": 18,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12479776",
+     "description": ".ROLLER,LINEAR-ROTAR",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8954,
+     "id": "RP-392-F6-018-01"
+    },
+    {
+     "figure": "6",
+     "item": 19,
+     "smr": "PAOZZ",
+     "nsn": "3040-01-349-6927",
+     "cage": "94189",
+     "part_number": "12426",
+     "description": ".DAMPER,INERTIA",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8955,
+     "id": "RP-392-F6-019-01"
+    },
+    {
+     "figure": "6",
+     "item": 20,
+     "smr": "PFOZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12479774",
+     "description": ".COUPLER,DRAWBAR,RIN",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8956,
+     "id": "RP-392-F6-020-01"
+    },
+    {
+     "figure": "6",
+     "item": 21,
+     "smr": "PAOZZ",
+     "nsn": "1740-01-269-7270",
+     "cage": "94189",
+     "part_number": "17772",
+     "description": ".PIN,DAMPER TRANSPOR",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8957,
+     "id": "RP-392-F6-021-01"
+    },
+    {
+     "figure": "6",
+     "item": 22,
+     "smr": "PAOZZ",
+     "nsn": "5315-00-012-0123",
+     "cage": "80059",
+     "part_number": "AN380-4-5",
+     "description": ".PIN,COTTER",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8958,
+     "id": "RP-392-F6-022-01"
+    },
+    {
+     "figure": "6",
+     "item": 23,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12479775",
+     "description": ".ROLLER ASSEMBLY,TRA",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8959,
+     "id": "RP-392-F6-023-01"
+    },
+    {
+     "figure": "6",
+     "item": 24,
+     "smr": "PFOZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12479772",
+     "description": ".HOUSING",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8960,
+     "id": "RP-392-F6-024-01"
+    },
+    {
+     "figure": "6",
+     "item": 25,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "80204",
+     "part_number": "B210NA00CAP393.SCREW,CAP,HEXAGON",
+     "description": "H    5/8-13 X 5.25,    1 54BNBA        GR",
+     "usable_on": null,
+     "qty": 8,
+     "xa": false,
+     "src_line": 8961,
+     "id": "RP-392-F6-025-01"
+    },
+    {
+     "figure": "6",
+     "item": 26,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12479777",
+     "description": ".PIN,TRANSPORTER AIR",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8963,
+     "id": "RP-392-F6-026-01"
+    },
+    {
+     "figure": "6",
+     "item": 27,
+     "smr": "PAOZZ",
+     "nsn": "5975-00-984-6582",
+     "cage": "96906",
+     "part_number": "MS3367-1-0",
+     "description": ".STRAP,TIEDOWN,ELECT",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8964,
+     "id": "RP-392-F6-027-01"
+    },
+    {
+     "figure": "6",
+     "item": 28,
+     "smr": "PAOZZ",
+     "nsn": "4720-01-416-5916",
+     "cage": "0Z899",
+     "part_number": "18024-MF",
+     "description": "HOSE ASSEMBLY,NONME",
+     "usable_on": null,
+     "qty": 3,
+     "xa": false,
+     "src_line": 8965,
+     "id": "RP-392-F6-028-01"
+    },
+    {
+     "figure": "6",
+     "item": 29,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-414-1453",
+     "cage": "18076",
+     "part_number": "12449366-2",
+     "description": "CLAMP,LOOP",
+     "usable_on": null,
+     "qty": 3,
+     "xa": false,
+     "src_line": 8966,
+     "id": "RP-392-F6-029-01"
+    },
+    {
+     "figure": "6",
+     "item": 30,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12449366-5",
+     "description": "CLAMP,LOOP",
+     "usable_on": null,
+     "qty": 5,
+     "xa": false,
+     "src_line": 8967,
+     "id": "RP-392-F6-030-01"
+    },
+    {
+     "figure": "6",
+     "item": 31,
+     "smr": "PAOZZ",
+     "nsn": "4710-01-413-4029",
+     "cage": "33875",
+     "part_number": "12449602",
+     "description": "TUBE ASSEMBLY,METAL",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8968,
+     "id": "RP-392-F6-031-01"
+    },
+    {
+     "figure": "6",
+     "item": 32,
+     "smr": "PAOZZ",
+     "nsn": "4730-00-287-1706",
+     "cage": "44940",
+     "part_number": "502-0373",
+     "description": "TEE,TUBE",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8969,
+     "id": "RP-392-F6-032-01"
+    },
+    {
+     "figure": "6",
+     "item": 33,
+     "smr": "PAOZZ",
+     "nsn": "4710-01-412-6770",
+     "cage": "33875",
+     "part_number": "12449603",
+     "description": "TUBE ASSEMBLY,METAL",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8970,
+     "id": "RP-392-F6-033-01"
+    },
+    {
+     "figure": "6",
+     "item": 34,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "80204",
+     "part_number": "B210NA00CAM363SCREW,CAP,HEXAGON",
+     "description": "H .................     1 54BNBA1",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 8971,
+     "id": "RP-392-F6-034-01"
+    },
+    {
+     "figure": "6",
+     "item": 35,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "80204",
+     "part_number": "B210NA00CAP393SCREW,CAP,HEXAGON",
+     "description": "H    5/8-13 X 5.25, .   1 54BNBA        GR",
+     "usable_on": null,
+     "qty": 8,
+     "xa": false,
+     "src_line": 8973,
+     "id": "RP-392-F6-035-01"
+    },
+    {
+     "figure": "6",
+     "item": 36,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-269-4040",
+     "cage": "81349",
+     "part_number": "M45913/1-",
+     "description": "NUT,SELF-LOCKING,HE    5/8-13UNC ......   1 10CG5C",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 8975,
+     "id": "RP-392-F6-036-01"
+    },
+    {
+     "figure": "6",
+     "item": 37,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-412-1773",
+     "cage": "19207",
+     "part_number": "12449377-3",
+     "description": "NUT,SELF-LOCKING,HE",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8977,
+     "id": "RP-392-F6-037-01"
+    },
+    {
+     "figure": "6",
+     "item": 38,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-809-5998",
+     "cage": "96906",
+     "part_number": "MS27183-18",
+     "description": "WASHER,FLAT",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8978,
+     "id": "RP-392-F6-038-01"
+    },
+    {
+     "figure": "6",
+     "item": 39,
+     "smr": "PAOZZ",
+     "nsn": "4710-01-413-4031",
+     "cage": "33875",
+     "part_number": "12449601",
+     "description": "TUBE ASSEMBLY,METAL",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 8979,
+     "id": "RP-392-F6-039-01"
+    },
+    {
+     "figure": "6",
+     "item": 40,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-415-1896",
+     "cage": "33875",
+     "part_number": "12449371",
+     "description": "CLIP,SPRING TENSION",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8980,
+     "id": "RP-392-F6-040-01"
+    },
+    {
+     "figure": "6",
+     "item": 41,
+     "smr": "PAOZZ",
+     "nsn": "5305-01-414-5631",
+     "cage": "33875",
+     "part_number": "12449499",
+     "description": "SETSCREW",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8981,
+     "id": "RP-392-F6-041-01"
+    },
+    {
+     "figure": "6",
+     "item": 42,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-414-2178",
+     "cage": "18076",
+     "part_number": "12449366-4",
+     "description": "CLAMP,LOOP",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 8982,
+     "id": "RP-392-F6-042-01"
+    }
+   ],
+   "anchors": {
+    "1": [
+     0.245,
+     0.125,
+     0.035,
+     0.035
+    ],
+    "10": [
+     0.685,
+     0.255,
+     0.03,
+     0.045
+    ],
+    "11": [
+     0.7,
+     0.25,
+     0.03,
+     0.045
+    ],
+    "12": [
+     0.75,
+     0.255,
+     0.045,
+     0.045
+    ],
+    "13": [
+     0.755,
+     0.3,
+     0.035,
+     0.035
+    ],
+    "14": [
+     0.445,
+     0.275,
+     0.035,
+     0.035
+    ],
+    "15": [
+     0.605,
+     0.345,
+     0.035,
+     0.03
+    ],
+    "16": [
+     0.575,
+     0.36,
+     0.035,
+     0.03
+    ],
+    "17": [
+     0.545,
+     0.355,
+     0.03,
+     0.03
+    ],
+    "18": [
+     0.35,
+     0.385,
+     0.07,
+     0.04
+    ],
+    "19": [
+     0.325,
+     0.4,
+     0.06,
+     0.045
+    ],
+    "2": [
+     0.525,
+     0.18,
+     0.055,
+     0.09
+    ],
+    "20": [
+     0.215,
+     0.385,
+     0.075,
+     0.055
+    ],
+    "21": [
+     0.23,
+     0.35,
+     0.04,
+     0.03
+    ],
+    "22": [
+     0.245,
+     0.335,
+     0.03,
+     0.03
+    ],
+    "23": [
+     0.335,
+     0.35,
+     0.055,
+     0.03
+    ],
+    "24": [
+     0.435,
+     0.315,
+     0.115,
+     0.075
+    ],
+    "25": [
+     0.28,
+     0.285,
+     0.06,
+     0.035
+    ],
+    "26": [
+     0.365,
+     0.285,
+     0.055,
+     0.035
+    ],
+    "27": [
+     0.445,
+     0.15,
+     0.04,
+     0.04
+    ],
+    "28": [
+     0.47,
+     0.565,
+     0.06,
+     0.04
+    ],
+    "29": [
+     0.52,
+     0.6,
+     0.035,
+     0.03
+    ],
+    "3": [
+     0.59,
+     0.185,
+     0.04,
+     0.055
+    ],
+    "30": [
+     0.415,
+     0.605,
+     0.035,
+     0.03
+    ],
+    "31": [
+     0.57,
+     0.7,
+     0.12,
+     0.08
+    ],
+    "32": [
+     0.39,
+     0.725,
+     0.035,
+     0.035
+    ],
+    "33": [
+     0.335,
+     0.735,
+     0.06,
+     0.04
+    ],
+    "34": [
+     0.245,
+     0.815,
+     0.04,
+     0.04
+    ],
+    "35": [
+     0.23,
+     0.835,
+     0.04,
+     0.04
+    ],
+    "36": [
+     0.035,
+     0.765,
+     0.035,
+     0.03
+    ],
+    "37": [
+     0.085,
+     0.745,
+     0.03,
+     0.03
+    ],
+    "38": [
+     0.11,
+     0.745,
+     0.03,
+     0.035
+    ],
+    "39": [
+     0.31,
+     0.625,
+     0.15,
+     0.07
+    ],
+    "4": [
+     0.57,
+     0.285,
+     0.03,
+     0.04
+    ],
+    "40": [
+     0.715,
+     0.795,
+     0.05,
+     0.035
+    ],
+    "41": [
+     0.705,
+     0.94,
+     0.035,
+     0.03
+    ],
+    "42": [
+     0.775,
+     0.935,
+     0.04,
+     0.04
+    ],
+    "5": [
+     0.59,
+     0.28,
+     0.03,
+     0.045
+    ],
+    "6": [
+     0.615,
+     0.275,
+     0.03,
+     0.04
+    ],
+    "7": [
+     0.635,
+     0.27,
+     0.03,
+     0.04
+    ],
+    "8": [
+     0.65,
+     0.265,
+     0.03,
+     0.045
+    ],
+    "9": [
+     0.67,
+     0.26,
+     0.03,
+     0.045
+    ]
+   }
+  },
+  {
+   "plate_id": "PLT-MT-392-F7",
+   "book": "tm-9-2330-392-14p-appf",
+   "figure": "7",
+   "figure_no": "F-7",
+   "title": "Figure F-7. Brake Drum",
+   "raster": "plates/plt-mt-392-f7.png",
+   "rows": [
+    {
+     "figure": "7",
+     "item": 1,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-412-9564",
+     "cage": "19207",
+     "part_number": "12449384",
+     "description": "CAP,GREASE",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9011,
+     "id": "RP-392-F7-001-01"
+    },
+    {
+     "figure": "7",
+     "item": 2,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-176-8117",
+     "cage": "74080",
+     "part_number": "A63-45-16",
+     "description": "NUT,PLAIN,SLOTTED,H",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9012,
+     "id": "RP-392-F7-002-01"
+    },
+    {
+     "figure": "7",
+     "item": 3,
+     "smr": "PAOZZ",
+     "nsn": "5315-01-417-1051",
+     "cage": "0Z890",
+     "part_number": "91901",
+     "description": "PIN,COTTER",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9013,
+     "id": "RP-392-F7-003-01"
+    },
+    {
+     "figure": "7",
+     "item": 4,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-417-2927",
+     "cage": "0Z890",
+     "part_number": "90509",
+     "description": "WASHER,FLAT",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9014,
+     "id": "RP-392-F7-004-01"
+    },
+    {
+     "figure": "7",
+     "item": 5,
+     "smr": "PAOZZ",
+     "nsn": "3110-00-142-4355",
+     "cage": "08162",
+     "part_number": "14125A",
+     "description": "CONE AND ROLLERS,TA",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9015,
+     "id": "RP-392-F7-005-01"
+    },
+    {
+     "figure": "7",
+     "item": 6,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-412-7571",
+     "cage": "0Z890",
+     "part_number": "9089324",
+     "description": "BRAKE DRUM",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9016,
+     "id": "RP-392-F7-006-01"
+    },
+    {
+     "figure": "7",
+     "item": 7,
+     "smr": "PAOZZ",
+     "nsn": "3110-00-100-3541",
+     "cage": "24617",
+     "part_number": "25580",
+     "description": "CONE AND ROLLERS,TA",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9017,
+     "id": "RP-392-F7-007-01"
+    },
+    {
+     "figure": "7",
+     "item": 8,
+     "smr": "PAOZZ",
+     "nsn": "5330-01-412-4447",
+     "cage": "80201",
+     "part_number": "22532",
+     "description": "SEAL,PLAIN ENCASED",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9018,
+     "id": "RP-392-F7-008-01"
+    },
+    {
+     "figure": "7",
+     "item": 9,
+     "smr": "PAOZZ",
+     "nsn": "5306-01-418-9086",
+     "cage": "0Z890",
+     "part_number": "9251100",
+     "description": "BOLT,SHOULDER",
+     "usable_on": null,
+     "qty": 16,
+     "xa": false,
+     "src_line": 9019,
+     "id": "RP-392-F7-009-01"
+    },
+    {
+     "figure": "7",
+     "item": 10,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-414-6476",
+     "cage": "0Z890",
+     "part_number": "90640",
+     "description": "NUT,PLAIN,CAP",
+     "usable_on": null,
+     "qty": 16,
+     "xa": false,
+     "src_line": 9020,
+     "id": "RP-392-F7-010-01"
+    }
+   ],
+   "anchors": {
+    "1": [
+     0.075,
+     0.545,
+     0.07,
+     0.11
+    ],
+    "10": [
+     0.305,
+     0.55,
+     0.04,
+     0.04
+    ],
+    "2": [
+     0.17,
+     0.54,
+     0.05,
+     0.055
+    ],
+    "3": [
+     0.165,
+     0.385,
+     0.035,
+     0.09
+    ],
+    "4": [
+     0.235,
+     0.49,
+     0.045,
+     0.06
+    ],
+    "5": [
+     0.285,
+     0.46,
+     0.08,
+     0.1
+    ],
+    "6": [
+     0.345,
+     0.195,
+     0.3,
+     0.36
+    ],
+    "7": [
+     0.545,
+     0.29,
+     0.11,
+     0.11
+    ],
+    "8": [
+     0.815,
+     0.215,
+     0.09,
+     0.11
+    ],
+    "9": [
+     0.365,
+     0.505,
+     0.06,
+     0.04
+    ]
+   }
+  },
+  {
+   "plate_id": "PLT-MT-392-F8",
+   "book": "tm-9-2330-392-14p-appf",
+   "figure": "8",
+   "figure_no": "F-8",
+   "title": "Figure F-8. Wheel and Runflat",
+   "raster": "plates/plt-mt-392-f8.png",
+   "rows": [
+    {
+     "figure": "8",
+     "item": 1,
+     "smr": "AOOOO",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12342641",
+     "description": "WHEEL AND RUNFLAT",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9050,
+     "id": "RP-392-F8-001-01"
+    },
+    {
+     "figure": "8",
+     "item": 2,
+     "smr": "PAOOO",
+     "nsn": "2530-01-336-5740",
+     "cage": "19207",
+     "part_number": "12342642",
+     "description": ".RIM,WHEEL,PNEUMATIC",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9051,
+     "id": "RP-392-F8-002-01"
+    },
+    {
+     "figure": "8",
+     "item": 3,
+     "smr": "PAOZZ",
+     "nsn": "5306-01-336-7175",
+     "cage": "19207",
+     "part_number": "12342758",
+     "description": "..BOLT,RIBBED NECK",
+     "usable_on": null,
+     "qty": 12,
+     "xa": false,
+     "src_line": 9052,
+     "id": "RP-392-F8-003-01"
+    },
+    {
+     "figure": "8",
+     "item": 4,
+     "smr": "PAOZZ",
+     "nsn": "5331-01-335-8878",
+     "cage": "19207",
+     "part_number": "12342633",
+     "description": ".O-RING",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9053,
+     "id": "RP-392-F8-004-01"
+    },
+    {
+     "figure": "8",
+     "item": 5,
+     "smr": "PAOZZ",
+     "nsn": "2640-01-334-9453",
+     "cage": "19207",
+     "part_number": "12342638",
+     "description": ".RUNFLAT,INSERT",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9054,
+     "id": "RP-392-F8-005-01"
+    },
+    {
+     "figure": "8",
+     "item": 6,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-338-2730",
+     "cage": "34623",
+     "part_number": "12342639",
+     "description": ".BEADLOCK,TIRE RIM",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9055,
+     "id": "RP-392-F8-006-01"
+    },
+    {
+     "figure": "8",
+     "item": 7,
+     "smr": "PAOZZ",
+     "nsn": "2530-01-336-3127",
+     "cage": "19207",
+     "part_number": "12342640",
+     "description": ".RIM,WHEEL,PNEUMATIC",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9056,
+     "id": "RP-392-F8-007-01"
+    },
+    {
+     "figure": "8",
+     "item": 8,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-198-7585",
+     "cage": "19207",
+     "part_number": "12339501",
+     "description": ".NUT,SELF-LOCKING,HE",
+     "usable_on": null,
+     "qty": 12,
+     "xa": false,
+     "src_line": 9057,
+     "id": "RP-392-F8-008-01"
+    },
+    {
+     "figure": "8",
+     "item": 9,
+     "smr": "PAOZZ",
+     "nsn": "2640-01-098-2029",
+     "cage": "81348",
+     "part_number": "TYIV/CL1/",
+     "description": ".CAP,PNEUMATIC VALVE ..............     1 TRVC8",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 9058,
+     "id": "RP-392-F8-009-01"
+    },
+    {
+     "figure": "8",
+     "item": 10,
+     "smr": "PAOZA",
+     "nsn": "4820-00-087-0323",
+     "cage": "73842",
+     "part_number": "TRC1",
+     "description": ".VALVE CORE",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9060,
+     "id": "RP-392-F8-010-01"
+    },
+    {
+     "figure": "8",
+     "item": 11,
+     "smr": "PAOZZ",
+     "nsn": "2640-01-335-4583",
+     "cage": "19207",
+     "part_number": "12342634",
+     "description": ".VALVE,PNEUMATIC TIR",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9061,
+     "id": "RP-392-F8-011-01"
+    },
+    {
+     "figure": "8",
+     "item": 12,
+     "smr": "PAOZZ",
+     "nsn": "4730-01-346-1063",
+     "cage": "41885",
+     "part_number": "90619",
+     "description": ".ADAPTER,STRAIGHT,PI",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9062,
+     "id": "RP-392-F8-012-01"
+    },
+    {
+     "figure": "8",
+     "item": 13,
+     "smr": "PAOZZ",
+     "nsn": "5331-01-346-3806",
+     "cage": "19207",
+     "part_number": "12342794",
+     "description": ".O-RING",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9063,
+     "id": "RP-392-F8-013-01"
+    },
+    {
+     "figure": "8",
+     "item": 14,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-449-2376",
+     "cage": "96906",
+     "part_number": "MS21245-8",
+     "description": ".NUT,SELF-LOCKING,HE",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9064,
+     "id": "RP-392-F8-014-01"
+    },
+    {
+     "figure": "8",
+     "item": 15,
+     "smr": "MOOZZ",
+     "nsn": null,
+     "cage": "34623",
+     "part_number": "5588618-13",
+     "description": ".TAPE,ADHESIVE,ACRYL   MAKE FROM P/N    1 353191, CAGE",
+     "usable_on": null,
+     "qty": 30076,
+     "xa": false,
+     "src_line": 9065,
+     "id": "RP-392-F8-015-01"
+    },
+    {
+     "figure": "8",
+     "item": 16,
+     "smr": "PAOZZ",
+     "nsn": "2640-01-262-9517",
+     "cage": "19207",
+     "part_number": "12339497",
+     "description": ".LUBRICANT,RUN FLAT",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9067,
+     "id": "RP-392-F8-016-01"
+    }
+   ],
+   "anchors": {
+    "1": [
+     0.065,
+     0.005,
+     0.04,
+     0.04
+    ],
+    "10": [
+     0.88,
+     0.845,
+     0.03,
+     0.035
+    ],
+    "11": [
+     0.86,
+     0.865,
+     0.035,
+     0.035
+    ],
+    "12": [
+     0.835,
+     0.89,
+     0.035,
+     0.035
+    ],
+    "13": [
+     0.81,
+     0.925,
+     0.03,
+     0.03
+    ],
+    "14": [
+     0.81,
+     0.775,
+     0.035,
+     0.035
+    ],
+    "15": [
+     0.245,
+     0.405,
+     0.045,
+     0.1
+    ],
+    "16": [
+     0.205,
+     0.435,
+     0.04,
+     0.085
+    ],
+    "2": [
+     0.01,
+     0.09,
+     0.2,
+     0.23
+    ],
+    "3": [
+     0.14,
+     0.115,
+     0.04,
+     0.04
+    ],
+    "4": [
+     0.2,
+     0.195,
+     0.11,
+     0.175
+    ],
+    "5": [
+     0.285,
+     0.23,
+     0.195,
+     0.26
+    ],
+    "6": [
+     0.685,
+     0.5,
+     0.145,
+     0.175
+    ],
+    "7": [
+     0.83,
+     0.565,
+     0.13,
+     0.17
+    ],
+    "8": [
+     0.915,
+     0.655,
+     0.035,
+     0.035
+    ],
+    "9": [
+     0.9,
+     0.815,
+     0.035,
+     0.035
+    ]
+   }
+  },
+  {
+   "plate_id": "PLT-MT-392-F9",
+   "book": "tm-9-2330-392-14p-appf",
+   "figure": "9",
+   "figure_no": "F-9",
+   "title": "Figure F-9. Pneumatic Tire",
+   "raster": "plates/plt-mt-392-f9.png",
+   "rows": [
+    {
+     "figure": "9",
+     "item": 1,
+     "smr": "PCOHH",
+     "nsn": "2610-01-333-7632",
+     "cage": "19207",
+     "part_number": "12342644",
+     "description": "TIRE,PNEUMATIC,VEHI",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9098,
+     "id": "RP-392-F9-001-01"
+    }
+   ],
+   "anchors": {
+    "1": [
+     0.105,
+     0.145,
+     0.795,
+     0.76
+    ]
+   }
+  },
+  {
+   "plate_id": "PLT-MT-392-F10",
+   "book": "tm-9-2330-392-14p-appf",
+   "figure": "10",
+   "figure_no": "F-10",
+   "title": "Figure F-10. Safety Chains",
+   "raster": "plates/plt-mt-392-f10.png",
+   "rows": [
+    {
+     "figure": "10",
+     "item": 1,
+     "smr": "PAOZZ",
+     "nsn": "4010-01-412-1282",
+     "cage": "33875",
+     "part_number": "12449501",
+     "description": "CHAIN ASSEMBLY,SING",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9132,
+     "id": "RP-392-F10-001-01"
+    },
+    {
+     "figure": "10",
+     "item": 2,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-412-1773",
+     "cage": "19207",
+     "part_number": "12449377-3",
+     "description": "NUT,SELF-LOCKING,HE",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9133,
+     "id": "RP-392-F10-002-01"
+    },
+    {
+     "figure": "10",
+     "item": 3,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-071-2084",
+     "cage": "80204",
+     "part_number": "B1821BH050C5",
+     "description": "SCREW,CAP,HEXAGON H",
+     "usable_on": "50N",
+     "qty": 1,
+     "xa": false,
+     "src_line": 9134,
+     "id": "RP-392-F10-003-01"
+    }
+   ],
+   "anchors": {
+    "1": [
+     0.835,
+     0.185,
+     0.095,
+     0.345
+    ],
+    "2": [
+     0.925,
+     0.125,
+     0.045,
+     0.04
+    ],
+    "3": [
+     0.03,
+     0.54,
+     0.16,
+     0.07
+    ]
+   }
+  },
+  {
+   "plate_id": "PLT-MT-392-F11",
+   "book": "tm-9-2330-392-14p-appf",
+   "figure": "11",
+   "figure_no": "F-11",
+   "title": "Figure F-11. Landing Gear",
+   "raster": "plates/plt-mt-392-f11.png",
+   "rows": [
+    {
+     "figure": "11",
+     "item": 1,
+     "smr": "PAOOO",
+     "nsn": null,
+     "cage": "01084",
+     "part_number": "10182",
+     "description": "SUPPORT,RETRACTABLE    (5000 LB)",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9166,
+     "id": "RP-392-F11-001-01"
+    },
+    {
+     "figure": "11",
+     "item": 2,
+     "smr": "PBOOO",
+     "nsn": "2590-01-414-5547",
+     "cage": "19207",
+     "part_number": "12449368",
+     "description": "SUPPORT,RETRACTABLE",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9167,
+     "id": "RP-392-F11-002-01"
+    },
+    {
+     "figure": "11",
+     "item": 3,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "60153",
+     "part_number": "090091",
+     "description": ".SHIM .............................     V",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 9168,
+     "id": "RP-392-F11-003-01"
+    },
+    {
+     "figure": "11",
+     "item": 4,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "60153",
+     "part_number": "100026",
+     "description": ".PIN,HOLLOW",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9169,
+     "id": "RP-392-F11-004-01"
+    },
+    {
+     "figure": "11",
+     "item": 5,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "60153",
+     "part_number": "030465",
+     "description": ".GEAR,BEVEL",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9170,
+     "id": "RP-392-F11-005-01"
+    },
+    {
+     "figure": "11",
+     "item": 6,
+     "smr": "PAOZZ",
+     "nsn": "3040-01-412-9566",
+     "cage": "0Z894",
+     "part_number": "280104-5",
+     "description": ".COVER,FITTED,HOUSIN",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9171,
+     "id": "RP-392-F11-006-01"
+    },
+    {
+     "figure": "11",
+     "item": 7,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "60153",
+     "part_number": "030464",
+     "description": ".GEAR,BEVEL",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9172,
+     "id": "RP-392-F11-007-01"
+    },
+    {
+     "figure": "11",
+     "item": 8,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-412-0864",
+     "cage": "0Z894",
+     "part_number": "120044",
+     "description": ".NUT,PLAIN,ASSEMBLED",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9173,
+     "id": "RP-392-F11-008-01"
+    },
+    {
+     "figure": "11",
+     "item": 9,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-412-1890",
+     "cage": "0Z894",
+     "part_number": "130051",
+     "description": ".WASHER,LOCK",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9174,
+     "id": "RP-392-F11-009-01"
+    },
+    {
+     "figure": "11",
+     "item": 10,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "60153",
+     "part_number": "140032",
+     "description": ".FITTING,LUBRICATION    M6",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9175,
+     "id": "RP-392-F11-010-01"
+    },
+    {
+     "figure": "11",
+     "item": 11,
+     "smr": "PAOZZ",
+     "nsn": "5315-01-412-0585",
+     "cage": "0Z894",
+     "part_number": "280302-18",
+     "description": ".PIN,SPRING",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9176,
+     "id": "RP-392-F11-011-01"
+    },
+    {
+     "figure": "11",
+     "item": 12,
+     "smr": "PAOZZ",
+     "nsn": "5315-01-411-9955",
+     "cage": "0Z894",
+     "part_number": "100025",
+     "description": ".PIN,COTTER",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9177,
+     "id": "RP-392-F11-012-01"
+    },
+    {
+     "figure": "11",
+     "item": 13,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-412-1886",
+     "cage": "0Z894",
+     "part_number": "120054",
+     "description": ".NUT,SELF-LOCKING,EX",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9178,
+     "id": "RP-392-F11-013-01"
+    },
+    {
+     "figure": "11",
+     "item": 14,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-421-9828",
+     "cage": "0Z894",
+     "part_number": "280064",
+     "description": ".CASTER,SWIVEL",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9179,
+     "id": "RP-392-F11-014-01"
+    },
+    {
+     "figure": "11",
+     "item": 15,
+     "smr": "PAOZA",
+     "nsn": "5306-00-402-2581",
+     "cage": "0Z894",
+     "part_number": "110116",
+     "description": ".BOLT,MACHINE",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9180,
+     "id": "RP-392-F11-015-01"
+    },
+    {
+     "figure": "11",
+     "item": 16,
+     "smr": "PAOZZ",
+     "nsn": "5120-01-412-5649",
+     "cage": "0Z894",
+     "part_number": "280532-2",
+     "description": ".TUBE ASSEMBLY,JACK",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9181,
+     "id": "RP-392-F11-016-01"
+    },
+    {
+     "figure": "11",
+     "item": 17,
+     "smr": "PAOZZ",
+     "nsn": "5120-01-412-8034",
+     "cage": "0Z894",
+     "part_number": "280532-1",
+     "description": ".TUBE ASSEMBLY,JACK",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9182,
+     "id": "RP-392-F11-017-01"
+    },
+    {
+     "figure": "11",
+     "item": 18,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-412-0859",
+     "cage": "0Z894",
+     "part_number": "120064",
+     "description": ".NUT,SELF-LOCKING,RO",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9183,
+     "id": "RP-392-F11-018-01"
+    },
+    {
+     "figure": "11",
+     "item": 19,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-412-1885",
+     "cage": "0Z894",
+     "part_number": "280300-8",
+     "description": ".HANDLE,CRANK",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9184,
+     "id": "RP-392-F11-019-01"
+    },
+    {
+     "figure": "11",
+     "item": 20,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-412-1889",
+     "cage": "0Z894",
+     "part_number": "130052",
+     "description": ".WASHER,FLAT",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9185,
+     "id": "RP-392-F11-020-01"
+    },
+    {
+     "figure": "11",
+     "item": 21,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-412-1883",
+     "cage": "0Z894",
+     "part_number": "280304-7",
+     "description": ".HANDLE,CRANK",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9186,
+     "id": "RP-392-F11-021-01"
+    },
+    {
+     "figure": "11",
+     "item": 22,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-412-8073",
+     "cage": "0Z894",
+     "part_number": "110085",
+     "description": ".BOLT,BARREL",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9187,
+     "id": "RP-392-F11-022-01"
+    },
+    {
+     "figure": "11",
+     "item": 23,
+     "smr": "PAOOO",
+     "nsn": "2590-01-416-3276",
+     "cage": "33875",
+     "part_number": "12449506",
+     "description": "LEG,INNER,SHOE,JACK",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9188,
+     "id": "RP-392-F11-023-01"
+    },
+    {
+     "figure": "11",
+     "item": 24,
+     "smr": "PAOZZ",
+     "nsn": "4710-01-414-0328",
+     "cage": "33875",
+     "part_number": "12449566",
+     "description": ".TUBE,METALLIC",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9189,
+     "id": "RP-392-F11-024-01"
+    },
+    {
+     "figure": "11",
+     "item": 25,
+     "smr": "PAOZZ",
+     "nsn": "2590-01-412-8175",
+     "cage": "33875",
+     "part_number": "12449567",
+     "description": ".SHOE,JACK-SUPPORT",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9190,
+     "id": "RP-392-F11-025-01"
+    },
+    {
+     "figure": "11",
+     "item": 26,
+     "smr": "XDOZZ",
+     "nsn": null,
+     "cage": "39428",
+     "part_number": "98320A625",
+     "description": ".PIN,QUICK,RELEASE",
+     "usable_on": null,
+     "qty": 2,
+     "xa": true,
+     "src_line": 9191,
+     "id": "RP-392-F11-026-01"
+    },
+    {
+     "figure": "11",
+     "item": 27,
+     "smr": "PAOZZ",
+     "nsn": "4010-01-413-0269",
+     "cage": "33875",
+     "part_number": "12449510",
+     "description": ".WIRE ROPE ASSEMBLY,",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9192,
+     "id": "RP-392-F11-027-01"
+    },
+    {
+     "figure": "11",
+     "item": 28,
+     "smr": "PAOOO",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12449591",
+     "description": "LEG,INNER,SHOE,JACK",
+     "usable_on": "CMT",
+     "qty": 2,
+     "xa": false,
+     "src_line": 9193,
+     "id": "RP-392-F11-028-01"
+    },
+    {
+     "figure": "11",
+     "item": 29,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12449592",
+     "description": ".TUBE,METALLIC",
+     "usable_on": "CMT",
+     "qty": 1,
+     "xa": false,
+     "src_line": 9195,
+     "id": "RP-392-F11-029-01"
+    },
+    {
+     "figure": "11",
+     "item": 30,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12449596",
+     "description": ".SHOE,JACK-SUPPORT",
+     "usable_on": "CMT",
+     "qty": 1,
+     "xa": false,
+     "src_line": 9197,
+     "id": "RP-392-F11-030-01"
+    },
+    {
+     "figure": "11",
+     "item": 31,
+     "smr": "XDOZZ",
+     "nsn": null,
+     "cage": "80205",
+     "part_number": "MS17985C1085",
+     "description": ".PIN,QUICK,RELEASE",
+     "usable_on": "CMT",
+     "qty": 2,
+     "xa": true,
+     "src_line": 9199,
+     "id": "RP-392-F11-031-01"
+    },
+    {
+     "figure": "11",
+     "item": 32,
+     "smr": "PAOZZ",
+     "nsn": "4010-01-413-0269",
+     "cage": "33875",
+     "part_number": "12449510",
+     "description": ".WIRE ROPE ASSEMBLY,",
+     "usable_on": "CMT",
+     "qty": 2,
+     "xa": false,
+     "src_line": 9201,
+     "id": "RP-392-F11-032-01"
+    }
+   ],
+   "anchors": {
+    "1": [
+     0.245,
+     0.185,
+     0.095,
+     0.105
+    ],
+    "10": [
+     0.855,
+     0.365,
+     0.025,
+     0.03
+    ],
+    "11": [
+     0.865,
+     0.465,
+     0.045,
+     0.045
+    ],
+    "12": [
+     0.87,
+     0.515,
+     0.025,
+     0.03
+    ],
+    "13": [
+     0.82,
+     0.55,
+     0.03,
+     0.025
+    ],
+    "14": [
+     0.7,
+     0.58,
+     0.1,
+     0.09
+    ],
+    "15": [
+     0.63,
+     0.575,
+     0.055,
+     0.035
+    ],
+    "16": [
+     0.725,
+     0.48,
+     0.055,
+     0.12
+    ],
+    "17": [
+     0.73,
+     0.38,
+     0.055,
+     0.11
+    ],
+    "18": [
+     0.56,
+     0.5,
+     0.03,
+     0.03
+    ],
+    "19": [
+     0.585,
+     0.48,
+     0.04,
+     0.03
+    ],
+    "2": [
+     0.58,
+     0.12,
+     0.35,
+     0.56
+    ],
+    "20": [
+     0.625,
+     0.46,
+     0.03,
+     0.025
+    ],
+    "21": [
+     0.675,
+     0.4,
+     0.045,
+     0.08
+    ],
+    "22": [
+     0.615,
+     0.38,
+     0.05,
+     0.03
+    ],
+    "23": [
+     0.325,
+     0.66,
+     0.23,
+     0.32
+    ],
+    "24": [
+     0.365,
+     0.68,
+     0.055,
+     0.24
+    ],
+    "25": [
+     0.325,
+     0.9,
+     0.19,
+     0.08
+    ],
+    "26": [
+     0.325,
+     0.805,
+     0.03,
+     0.045
+    ],
+    "27": [
+     0.3,
+     0.73,
+     0.035,
+     0.1
+    ],
+    "28": [
+     0.175,
+     0.57,
+     0.23,
+     0.4
+    ],
+    "29": [
+     0.225,
+     0.585,
+     0.06,
+     0.26
+    ],
+    "3": [
+     0.635,
+     0.22,
+     0.04,
+     0.035
+    ],
+    "30": [
+     0.175,
+     0.845,
+     0.19,
+     0.09
+    ],
+    "31": [
+     0.21,
+     0.73,
+     0.03,
+     0.045
+    ],
+    "32": [
+     0.2,
+     0.655,
+     0.035,
+     0.1
+    ],
+    "4": [
+     0.665,
+     0.21,
+     0.03,
+     0.02
+    ],
+    "5": [
+     0.685,
+     0.215,
+     0.045,
+     0.04
+    ],
+    "6": [
+     0.695,
+     0.135,
+     0.11,
+     0.05
+    ],
+    "7": [
+     0.72,
+     0.25,
+     0.06,
+     0.025
+    ],
+    "8": [
+     0.835,
+     0.315,
+     0.03,
+     0.02
+    ],
+    "9": [
+     0.815,
+     0.335,
+     0.035,
+     0.02
+    ]
+   }
+  },
+  {
+   "plate_id": "PLT-MT-392-F12",
+   "book": "tm-9-2330-392-14p-appf",
+   "figure": "12",
+   "figure_no": "F-12",
+   "title": "Figure F-12. Shock Absorber",
+   "raster": "plates/plt-mt-392-f12.png",
+   "rows": [
+    {
+     "figure": "12",
+     "item": 1,
+     "smr": "PAOZZ",
+     "nsn": "2510-01-190-3862",
+     "cage": "76445",
+     "part_number": "70113",
+     "description": "SHOCK ABSORBER,DIRE",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9233,
+     "id": "RP-392-F12-001-01"
+    },
+    {
+     "figure": "12",
+     "item": 2,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-412-0863",
+     "cage": "19207",
+     "part_number": "12449379-8",
+     "description": "WASHER,FLAT",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9234,
+     "id": "RP-392-F12-002-01"
+    },
+    {
+     "figure": "12",
+     "item": 3,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-414-3664",
+     "cage": "19207",
+     "part_number": "12449398-2",
+     "description": "NUT,PLAIN,CASTELLAT",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9235,
+     "id": "RP-392-F12-003-01"
+    },
+    {
+     "figure": "12",
+     "item": 4,
+     "smr": "PAOZZ",
+     "nsn": "5315-01-416-5358",
+     "cage": "19207",
+     "part_number": "12449364-3",
+     "description": "PIN,COTTER",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9236,
+     "id": "RP-392-F12-004-01"
+    },
+    {
+     "figure": "12",
+     "item": 5,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-071-2067",
+     "cage": "80204",
+     "part_number": "B1821BH050C1",
+     "description": "SCREW,CAP,HEXAGON H",
+     "usable_on": "25N",
+     "qty": 2,
+     "xa": false,
+     "src_line": 9237,
+     "id": "RP-392-F12-005-01"
+    },
+    {
+     "figure": "12",
+     "item": 6,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-809-5998",
+     "cage": "96906",
+     "part_number": "MS27183-18",
+     "description": "WASHER,FLAT",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 9239,
+     "id": "RP-392-F12-006-01"
+    },
+    {
+     "figure": "12",
+     "item": 7,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-412-1773",
+     "cage": "19207",
+     "part_number": "12449377-3",
+     "description": "NUT,SELF-LOCKING,HE",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9240,
+     "id": "RP-392-F12-007-01"
+    },
+    {
+     "figure": "12",
+     "item": 8,
+     "smr": "PAOZZ",
+     "nsn": "5305-01-415-4725",
+     "cage": "12128",
+     "part_number": "590832B",
+     "description": "SCREW,CAP,HEXAGON H",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9241,
+     "id": "RP-392-F12-008-01"
+    },
+    {
+     "figure": "12",
+     "item": 9,
+     "smr": "PAOZZ",
+     "nsn": "2590-01-417-5816",
+     "cage": "19207",
+     "part_number": "12449996",
+     "description": "BRACKET,VEHICULAR C",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9242,
+     "id": "RP-392-F12-009-01"
+    }
+   ],
+   "anchors": {
+    "1": [
+     0.395,
+     0.555,
+     0.17,
+     0.16
+    ],
+    "2": [
+     0.615,
+     0.715,
+     0.065,
+     0.085
+    ],
+    "3": [
+     0.685,
+     0.76,
+     0.065,
+     0.075
+    ],
+    "4": [
+     0.735,
+     0.82,
+     0.075,
+     0.055
+    ],
+    "5": [
+     0.36,
+     0.525,
+     0.06,
+     0.09
+    ],
+    "6": [
+     0.205,
+     0.285,
+     0.035,
+     0.045
+    ],
+    "7": [
+     0.165,
+     0.255,
+     0.035,
+     0.04
+    ],
+    "8": [
+     0.03,
+     0.235,
+     0.16,
+     0.125
+    ],
+    "9": [
+     0.215,
+     0.335,
+     0.14,
+     0.19
+    ]
+   }
+  },
+  {
+   "plate_id": "PLT-MT-392-F13",
+   "book": "tm-9-2330-392-14p-appf",
+   "figure": "13",
+   "figure_no": "F-13",
+   "title": "Figure F-13. Tailgate",
+   "raster": "plates/plt-mt-392-f13.png",
+   "rows": [
+    {
+     "figure": "13",
+     "item": 1,
+     "smr": "PAOOO",
+     "nsn": "2510-01-414-2264",
+     "cage": "33875",
+     "part_number": "12449549",
+     "description": "TAILGATE,VEHICLE BO",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9318,
+     "id": "RP-392-F13-001-01"
+    },
+    {
+     "figure": "13",
+     "item": 2,
+     "smr": "PAOZZ",
+     "nsn": "2510-01-416-1427",
+     "cage": "33875",
+     "part_number": "12449579",
+     "description": ".HINGE,DOOR,VEHICULA",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9319,
+     "id": "RP-392-F13-002-01"
+    },
+    {
+     "figure": "13",
+     "item": 3,
+     "smr": "PAOZZ",
+     "nsn": "5306-00-226-4833",
+     "cage": "80204",
+     "part_number": "B1821BH031C200.BOLT,MACHINE",
+     "description": ".......................             4 N",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 9320,
+     "id": "RP-392-F13-003-01"
+    },
+    {
+     "figure": "13",
+     "item": 4,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-081-4219",
+     "cage": "96906",
+     "part_number": "MS27183-12",
+     "description": ".WASHER,FLAT",
+     "usable_on": null,
+     "qty": 8,
+     "xa": false,
+     "src_line": 9322,
+     "id": "RP-392-F13-004-01"
+    },
+    {
+     "figure": "13",
+     "item": 5,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12449377-4",
+     "description": ".NUT,HEXAGON",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9323,
+     "id": "RP-392-F13-005-01"
+    },
+    {
+     "figure": "13",
+     "item": 6,
+     "smr": "PAOZZ",
+     "nsn": "2510-01-416-3272",
+     "cage": "33875",
+     "part_number": "12449550",
+     "description": ".TAILGATE,VEHICLE BO",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9324,
+     "id": "RP-392-F13-006-01"
+    },
+    {
+     "figure": "13",
+     "item": 7,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-415-0637",
+     "cage": "33875",
+     "part_number": "12449553-1",
+     "description": ".BRACKET,ANGLE     RH",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9325,
+     "id": "RP-392-F13-007-01"
+    },
+    {
+     "figure": "13",
+     "item": 7,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-415-1274",
+     "cage": "33875",
+     "part_number": "12449553-2",
+     "description": ".BRACKET,ANGLE     LH",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9326,
+     "id": "RP-392-F13-007-02"
+    },
+    {
+     "figure": "13",
+     "item": 8,
+     "smr": "PAOZZ",
+     "nsn": "5320-01-416-1794",
+     "cage": "17446",
+     "part_number": "12449374-1",
+     "description": ".RIVET,BLIND     .250 DIA X .345-.406 ..         6 GRIP",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 9327,
+     "id": "RP-392-F13-008-01"
+    },
+    {
+     "figure": "13",
+     "item": 9,
+     "smr": "PAOZZ",
+     "nsn": "2590-01-416-4526",
+     "cage": "33875",
+     "part_number": "12449554-1",
+     "description": ".CONTROL ASSEMBLY,PU       RH",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9329,
+     "id": "RP-392-F13-009-01"
+    },
+    {
+     "figure": "13",
+     "item": 9,
+     "smr": "PAOZZ",
+     "nsn": "4010-01-416-8873",
+     "cage": "33875",
+     "part_number": "12449554-2",
+     "description": ".WIRE ROPE ASSEMBLY,       LH",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9330,
+     "id": "RP-392-F13-009-02"
+    },
+    {
+     "figure": "13",
+     "item": 10,
+     "smr": "PAOZZ",
+     "nsn": "4010-01-413-0269",
+     "cage": "33875",
+     "part_number": "12449510",
+     "description": "WIRE ROPE ASSEMBLY,",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9331,
+     "id": "RP-392-F13-010-01"
+    },
+    {
+     "figure": "13",
+     "item": 11,
+     "smr": "XDOZZ",
+     "nsn": null,
+     "cage": "39428",
+     "part_number": "98320A625",
+     "description": "PIN,QUICK,RELEASE",
+     "usable_on": null,
+     "qty": 2,
+     "xa": true,
+     "src_line": 9332,
+     "id": "RP-392-F13-011-01"
+    },
+    {
+     "figure": "13",
+     "item": 12,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-412-1773",
+     "cage": "19207",
+     "part_number": "12449377-3",
+     "description": "NUT,SELF-LOCKING,HE",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9333,
+     "id": "RP-392-F13-012-01"
+    },
+    {
+     "figure": "13",
+     "item": 13,
+     "smr": "PAOZZ",
+     "nsn": "5310-00-614-3505",
+     "cage": "96906",
+     "part_number": "MS15795-820",
+     "description": "WASHER,FLAT",
+     "usable_on": "HMT,LMT",
+     "qty": 6,
+     "xa": false,
+     "src_line": 9334,
+     "id": "RP-392-F13-013-01"
+    },
+    {
+     "figure": "13",
+     "item": 14,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-412-1891",
+     "cage": "33875",
+     "part_number": "12449534",
+     "description": "STRIKE,CATCH",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9336,
+     "id": "RP-392-F13-014-01"
+    },
+    {
+     "figure": "13",
+     "item": 15,
+     "smr": "PAOZZ",
+     "nsn": "5305-01-416-1793",
+     "cage": "39428",
+     "part_number": "12449564",
+     "description": "SCREW,SHOULDER",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9337,
+     "id": "RP-392-F13-015-01"
+    },
+    {
+     "figure": "13",
+     "item": 16,
+     "smr": "PAOZZ",
+     "nsn": "2910-01-412-8976",
+     "cage": "33875",
+     "part_number": "12449535",
+     "description": "LATCH,TAILGATE",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9338,
+     "id": "RP-392-F13-016-01"
+    },
+    {
+     "figure": "13",
+     "item": 17,
+     "smr": "PAOZZ",
+     "nsn": "2590-01-415-3162",
+     "cage": "70485",
+     "part_number": "12449521",
+     "description": "PAD,CUSHIONING",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9339,
+     "id": "RP-392-F13-017-01"
+    },
+    {
+     "figure": "13",
+     "item": 18,
+     "smr": "PAOZZ",
+     "nsn": "2510-01-416-1426",
+     "cage": "33875",
+     "part_number": "12449578",
+     "description": "HINGE,DOOR,VEHICULA",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9340,
+     "id": "RP-392-F13-018-01"
+    },
+    {
+     "figure": "13",
+     "item": 19,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "17446",
+     "part_number": "12449374-2",
+     "description": "RIVET,BLIND    .250 DIA X .470-.531 ...          8 GRIP",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 9341,
+     "id": "RP-392-F13-019-01"
+    },
+    {
+     "figure": "13",
+     "item": 19,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "17446",
+     "part_number": "BOM-R8-10",
+     "description": "RIVET,BLIND .250 DIA X .595-.656 ...             8 GRIP (USED WITH HINGE SHIM)",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 9343,
+     "id": "RP-392-F13-019-02"
+    },
+    {
+     "figure": "13",
+     "item": 20,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "17446",
+     "part_number": "MBP-R8-M5",
+     "description": "RIVET,BLIND .250 DIA X .268-.346 ...             6 GRIP",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 9345,
+     "id": "RP-392-F13-020-01"
+    },
+    {
+     "figure": "13",
+     "item": 21,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-412-1288",
+     "cage": "33875",
+     "part_number": "12449555",
+     "description": "BRACKET,MOUNTING",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9347,
+     "id": "RP-392-F13-021-01"
+    },
+    {
+     "figure": "13",
+     "item": 22,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-948-0749",
+     "cage": "80204",
+     "part_number": "B1821BH075F225SCREW,CAP,HEXAGON",
+     "description": "H .................             1 N",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 9348,
+     "id": "RP-392-F13-022-01"
+    },
+    {
+     "figure": "13",
+     "item": 24,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-412-1779",
+     "cage": "19207",
+     "part_number": "12449387-2",
+     "description": "WASHER,LOCK",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9350,
+     "id": "RP-392-F13-024-01"
+    },
+    {
+     "figure": "13",
+     "item": 25,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-412-1777",
+     "cage": "19207",
+     "part_number": "12449377-1",
+     "description": "NUT,SELF-LOCKING,HE",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9351,
+     "id": "RP-392-F13-025-01"
+    },
+    {
+     "figure": "13",
+     "item": 26,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-416-6520",
+     "cage": "19207",
+     "part_number": "12449379-6",
+     "description": "WASHER,FLAT",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9352,
+     "id": "RP-392-F13-026-01"
+    },
+    {
+     "figure": "13",
+     "item": 27,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-724-7220",
+     "cage": "80204",
+     "part_number": "B1821BH063C150SCREW,CAP,HEXAGON",
+     "description": "H .................             2 N",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 9353,
+     "id": "RP-392-F13-027-01"
+    },
+    {
+     "figure": "13",
+     "item": 28,
+     "smr": "PAOZZ",
+     "nsn": "4910-01-413-8722",
+     "cage": "33875",
+     "part_number": "12449580",
+     "description": "PIVOT JACK",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9355,
+     "id": "RP-392-F13-028-01"
+    },
+    {
+     "figure": "13",
+     "item": 29,
+     "smr": "PAOZZ",
+     "nsn": "5340-01-412-1286",
+     "cage": "27182",
+     "part_number": "S10-41XXZN01",
+     "description": "COVER,ACCESS",
+     "usable_on": null,
+     "qty": 12,
+     "xa": false,
+     "src_line": 9356,
+     "id": "RP-392-F13-029-01"
+    },
+    {
+     "figure": "13",
+     "item": 30,
+     "smr": "PAOZZ",
+     "nsn": "5320-01-414-1459",
+     "cage": "17446",
+     "part_number": "12449500-3",
+     "description": "RIVET,BLIND .250 DIA X .308-.387 ...         48 GRIP",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 9357,
+     "id": "RP-392-F13-030-01"
+    },
+    {
+     "figure": "13",
+     "item": 31,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12449378-2",
+     "description": "SCREW,CAP,HEXAGON H",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 9359,
+     "id": "RP-392-F13-031-01"
+    },
+    {
+     "figure": "13",
+     "item": 32,
+     "smr": "PAOZZ",
+     "nsn": "4030-01-316-1551",
+     "cage": "19207",
+     "part_number": "12342354",
+     "description": "SHACKLE",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 9360,
+     "id": "RP-392-F13-032-01"
+    },
+    {
+     "figure": "13",
+     "item": 33,
+     "smr": "PAOZZ",
+     "nsn": "5315-01-412-1771",
+     "cage": "19207",
+     "part_number": "12449364-1",
+     "description": "PIN,COTTER",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 9361,
+     "id": "RP-392-F13-033-01"
+    },
+    {
+     "figure": "13",
+     "item": 34,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12449398-1",
+     "description": "NUT,HEXAGON",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 9362,
+     "id": "RP-392-F13-034-01"
+    },
+    {
+     "figure": "13",
+     "item": 35,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12449377-11",
+     "description": "NUT,SELF-LOCKING,HE",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9363,
+     "id": "RP-392-F13-035-01"
+    },
+    {
+     "figure": "13",
+     "item": 36,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-055-8817",
+     "cage": "06853",
+     "part_number": "204235",
+     "description": "WASHER,FLAT",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9364,
+     "id": "RP-392-F13-036-01"
+    },
+    {
+     "figure": "13",
+     "item": 37,
+     "smr": "PAOZZ",
+     "nsn": "5305-01-415-1924",
+     "cage": "19207",
+     "part_number": "12449528",
+     "description": "SCREW,SHOULDER",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9365,
+     "id": "RP-392-F13-037-01"
+    },
+    {
+     "figure": "13",
+     "item": 38,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12449495",
+     "description": "SHIM,HINGE ..........................        V",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 9366,
+     "id": "RP-392-F13-038-01"
+    }
+   ],
+   "anchors": {
+    "1": [
+     0.285,
+     0.175,
+     0.58,
+     0.07
+    ],
+    "10": [
+     0.39,
+     0.285,
+     0.48,
+     0.06
+    ],
+    "11": [
+     0.885,
+     0.325,
+     0.03,
+     0.05
+    ],
+    "12": [
+     0.835,
+     0.435,
+     0.03,
+     0.02
+    ],
+    "13": [
+     0.495,
+     0.315,
+     0.045,
+     0.055
+    ],
+    "14": [
+     0.825,
+     0.385,
+     0.075,
+     0.045
+    ],
+    "15": [
+     0.845,
+     0.35,
+     0.03,
+     0.035
+    ],
+    "16": [
+     0.495,
+     0.33,
+     0.14,
+     0.055
+    ],
+    "17": [
+     0.35,
+     0.345,
+     0.025,
+     0.03
+    ],
+    "18": [
+     0.6,
+     0.495,
+     0.075,
+     0.035
+    ],
+    "19": [
+     0.565,
+     0.51,
+     0.045,
+     0.025
+    ],
+    "2": [
+     0.745,
+     0.035,
+     0.185,
+     0.05
+    ],
+    "20": [
+     0.69,
+     0.5,
+     0.03,
+     0.02
+    ],
+    "21": [
+     0.115,
+     0.48,
+     0.055,
+     0.055
+    ],
+    "22": [
+     0.24,
+     0.665,
+     0.095,
+     0.035
+    ],
+    "24": [
+     0.445,
+     0.675,
+     0.03,
+     0.03
+    ],
+    "25": [
+     0.585,
+     0.655,
+     0.025,
+     0.02
+    ],
+    "26": [
+     0.605,
+     0.66,
+     0.025,
+     0.02
+    ],
+    "27": [
+     0.835,
+     0.735,
+     0.075,
+     0.055
+    ],
+    "28": [
+     0.615,
+     0.715,
+     0.17,
+     0.07
+    ],
+    "29": [
+     0.505,
+     0.835,
+     0.4,
+     0.075
+    ],
+    "3": [
+     0.545,
+     0.015,
+     0.06,
+     0.04
+    ],
+    "30": [
+     0.905,
+     0.85,
+     0.03,
+     0.025
+    ],
+    "31": [
+     0.645,
+     0.895,
+     0.1,
+     0.045
+    ],
+    "32": [
+     0.64,
+     0.935,
+     0.11,
+     0.06
+    ],
+    "33": [
+     0.525,
+     0.935,
+     0.03,
+     0.025
+    ],
+    "34": [
+     0.54,
+     0.915,
+     0.045,
+     0.035
+    ],
+    "35": [
+     0.245,
+     0.225,
+     0.035,
+     0.025
+    ],
+    "36": [
+     0.045,
+     0.2,
+     0.03,
+     0.025
+    ],
+    "37": [
+     0.005,
+     0.195,
+     0.04,
+     0.02
+    ],
+    "38": [
+     0.7,
+     0.495,
+     0.045,
+     0.035
+    ],
+    "4": [
+     0.565,
+     0.045,
+     0.07,
+     0.03
+    ],
+    "5": [
+     0.56,
+     0.135,
+     0.06,
+     0.025
+    ],
+    "6": [
+     0.395,
+     0.075,
+     0.185,
+     0.07
+    ],
+    "7": [
+     0.095,
+     0.215,
+     0.165,
+     0.06
+    ],
+    "8": [
+     0.135,
+     0.195,
+     0.025,
+     0.035
+    ],
+    "9": [
+     0.175,
+     0.185,
+     0.08,
+     0.05
+    ]
+   }
+  },
+  {
+   "plate_id": "PLT-MT-392-F14",
+   "book": "tm-9-2330-392-14p-appf",
+   "figure": "14",
+   "figure_no": "F-14",
+   "title": "Figure F-14. Accessory Items",
+   "raster": "plates/plt-mt-392-f14.png",
+   "rows": [
+    {
+     "figure": "14",
+     "item": 1,
+     "smr": "PAOZZ",
+     "nsn": "9905-00-205-2795",
+     "cage": "96906",
+     "part_number": "MS35387-1",
+     "description": "REFLECTOR,INDICATIN",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 9396,
+     "id": "RP-392-F14-001-01"
+    },
+    {
+     "figure": "14",
+     "item": 2,
+     "smr": "PAOZZ",
+     "nsn": "5320-01-414-2171",
+     "cage": "11815",
+     "part_number": "BAPK-69",
+     "description": "RIVET,BLIND     .198 DIA X .562-.575 .    8 GRIP",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 9397,
+     "id": "RP-392-F14-002-01"
+    },
+    {
+     "figure": "14",
+     "item": 3,
+     "smr": "PAOZZ",
+     "nsn": "9905-00-202-3639",
+     "cage": "96906",
+     "part_number": "MS35387-2",
+     "description": "REFLECTOR,INDICATIN",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9399,
+     "id": "RP-392-F14-003-01"
+    },
+    {
+     "figure": "14",
+     "item": 4,
+     "smr": "PAOZZ",
+     "nsn": "5320-01-414-2171",
+     "cage": "11815",
+     "part_number": "BAPK-69",
+     "description": "RIVET,BLIND     .198 DIA X .562-.575 .    4 GRIP",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 9400,
+     "id": "RP-392-F14-004-01"
+    },
+    {
+     "figure": "14",
+     "item": 5,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "3D536",
+     "part_number": "4448",
+     "description": "BRACKET,VEHICULAR C",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9402,
+     "id": "RP-392-F14-005-01"
+    },
+    {
+     "figure": "14",
+     "item": 6,
+     "smr": "PAOZZ",
+     "nsn": "2590-01-168-1489",
+     "cage": "19207",
+     "part_number": "7064504",
+     "description": ".BRACKET,ASSEMBLY LI",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9403,
+     "id": "RP-392-F14-006-01"
+    },
+    {
+     "figure": "14",
+     "item": 7,
+     "smr": "PAOZZ",
+     "nsn": "5340-00-968-4060",
+     "cage": "19207",
+     "part_number": "8690527",
+     "description": ".STRAP,WEBBING",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9404,
+     "id": "RP-392-F14-007-01"
+    }
+   ],
+   "anchors": {
+    "1": [
+     0.08,
+     0.11,
+     0.06,
+     0.07
+    ],
+    "2": [
+     0.035,
+     0.14,
+     0.06,
+     0.06
+    ],
+    "3": [
+     0.795,
+     0.225,
+     0.06,
+     0.07
+    ],
+    "4": [
+     0.73,
+     0.27,
+     0.06,
+     0.06
+    ],
+    "5": [
+     0.145,
+     0.6,
+     0.04,
+     0.08
+    ],
+    "6": [
+     0.255,
+     0.56,
+     0.05,
+     0.07
+    ],
+    "7": [
+     0.295,
+     0.56,
+     0.04,
+     0.09
+    ]
+   }
+  },
+  {
+   "plate_id": "PLT-MT-392-F15",
+   "book": "tm-9-2330-392-14p-appf",
+   "figure": "15",
+   "figure_no": "F-15",
+   "title": "Figure F-15. Data Plates",
+   "raster": "plates/plt-mt-392-f15.png",
+   "rows": [
+    {
+     "figure": "15",
+     "item": 1,
+     "smr": "PFOZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12449616-1",
+     "description": "PLATE,IDENTIFICATIO      (HMT)",
+     "usable_on": "HMT",
+     "qty": 1,
+     "xa": false,
+     "src_line": 9435,
+     "id": "RP-392-F15-001-01"
+    },
+    {
+     "figure": "15",
+     "item": 1,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12449616-2",
+     "description": "PLATE,IDENTIFICATIO      (LMT)",
+     "usable_on": "LMT",
+     "qty": 1,
+     "xa": false,
+     "src_line": 9437,
+     "id": "RP-392-F15-001-02"
+    },
+    {
+     "figure": "15",
+     "item": 2,
+     "smr": "PAOZZ",
+     "nsn": "5320-01-416-3092",
+     "cage": "07707",
+     "part_number": "12449496-1",
+     "description": "RIVET,BLIND     .125 DIA X .126-.187 .     4 GRIP",
+     "usable_on": null,
+     "qty": null,
+     "xa": false,
+     "src_line": 9439,
+     "id": "RP-392-F15-002-01"
+    },
+    {
+     "figure": "15",
+     "item": 3,
+     "smr": "PFOZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12449610-1",
+     "description": "PLATE,IDENTIFICATIO      (HMT)",
+     "usable_on": "HMT",
+     "qty": 1,
+     "xa": false,
+     "src_line": 9441,
+     "id": "RP-392-F15-003-01"
+    },
+    {
+     "figure": "15",
+     "item": 3,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12449610-2",
+     "description": "PLATE,INSTRUCTION     (CMT)",
+     "usable_on": "CMT",
+     "qty": 1,
+     "xa": false,
+     "src_line": 9443,
+     "id": "RP-392-F15-003-02"
+    },
+    {
+     "figure": "15",
+     "item": 3,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12449610-3",
+     "description": "PLATE,INSTRUCTION     (LMT)",
+     "usable_on": "LMT",
+     "qty": 1,
+     "xa": false,
+     "src_line": 9445,
+     "id": "RP-392-F15-003-03"
+    },
+    {
+     "figure": "15",
+     "item": 4,
+     "smr": "PAOZZ",
+     "nsn": "5320-01-416-3091",
+     "cage": "07707",
+     "part_number": "12449496-2",
+     "description": "RIVET,BLIND     .125 DIA X .251-.312",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 9447,
+     "id": "RP-392-F15-004-01"
+    }
+   ],
+   "anchors": {
+    "1": [
+     0.31,
+     0.78,
+     0.09,
+     0.13
+    ],
+    "2": [
+     0.38,
+     0.81,
+     0.12,
+     0.13
+    ],
+    "3": [
+     0.825,
+     0.78,
+     0.055,
+     0.06
+    ],
+    "4": [
+     0.69,
+     0.8,
+     0.09,
+     0.15
+    ]
+   }
+  },
+  {
+   "plate_id": "PLT-MT-392-F16",
+   "book": "tm-9-2330-392-14p-appf",
+   "figure": "16",
+   "figure_no": "F-16",
+   "title": "Figure F-16. Cargo Body Soft Top",
+   "raster": "plates/plt-mt-392-f16.png",
+   "rows": [
+    {
+     "figure": "16",
+     "item": 1,
+     "smr": "PFOOO",
+     "nsn": "2540-01-413-6985",
+     "cage": "30076",
+     "part_number": "12449608",
+     "description": "COVER,FITTED,VEHICU",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9479,
+     "id": "RP-392-F16-001-01"
+    },
+    {
+     "figure": "16",
+     "item": 2,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "30076",
+     "part_number": "12449606",
+     "description": ".BRACKET,CENTER",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 9480,
+     "id": "RP-392-F16-002-01"
+    },
+    {
+     "figure": "16",
+     "item": 3,
+     "smr": "PAOZZ",
+     "nsn": "5305-00-543-4372",
+     "cage": "80204",
+     "part_number": "B1821BH038C0",
+     "description": ".SCREW,CAP,HEXAGON H",
+     "usable_on": "75N",
+     "qty": 32,
+     "xa": false,
+     "src_line": 9481,
+     "id": "RP-392-F16-003-01"
+    },
+    {
+     "figure": "16",
+     "item": 4,
+     "smr": "PAOZZ",
+     "nsn": "5310-01-055-8817",
+     "cage": "06853",
+     "part_number": "204235",
+     "description": ".WASHER,FLAT",
+     "usable_on": null,
+     "qty": 32,
+     "xa": false,
+     "src_line": 9483,
+     "id": "RP-392-F16-004-01"
+    },
+    {
+     "figure": "16",
+     "item": 5,
+     "smr": "XDOZZ",
+     "nsn": "5340-01-414-1454",
+     "cage": "19207",
+     "part_number": "12340517-1",
+     "description": ".STRAP,RETAINING",
+     "usable_on": null,
+     "qty": 21,
+     "xa": true,
+     "src_line": 9484,
+     "id": "RP-392-F16-005-01"
+    },
+    {
+     "figure": "16",
+     "item": 6,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "30076",
+     "part_number": "12449605",
+     "description": ".BRACKET,FRONT/REAR",
+     "usable_on": null,
+     "qty": 4,
+     "xa": false,
+     "src_line": 9485,
+     "id": "RP-392-F16-006-01"
+    },
+    {
+     "figure": "16",
+     "item": 7,
+     "smr": "PAOZZ",
+     "nsn": "2540-01-200-6611",
+     "cage": "19207",
+     "part_number": "12340764-2",
+     "description": ".BOW,VEHICULAR TOP",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9486,
+     "id": "RP-392-F16-007-01"
+    },
+    {
+     "figure": "16",
+     "item": 8,
+     "smr": "PAOZZ",
+     "nsn": "2540-01-199-6760",
+     "cage": "19207",
+     "part_number": "12340747",
+     "description": ".BOW,VEHICULAR TOP",
+     "usable_on": null,
+     "qty": 2,
+     "xa": false,
+     "src_line": 9487,
+     "id": "RP-392-F16-008-01"
+    },
+    {
+     "figure": "16",
+     "item": 9,
+     "smr": "PAOZZ",
+     "nsn": "2540-01-199-6761",
+     "cage": "19207",
+     "part_number": "12340764-1",
+     "description": ".BOW,VEHICULAR TOP",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9488,
+     "id": "RP-392-F16-009-01"
+    },
+    {
+     "figure": "16",
+     "item": 10,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "19207",
+     "part_number": "12470989-1",
+     "description": ".COVER,CARGO CAMO",
+     "usable_on": null,
+     "qty": 1,
+     "xa": false,
+     "src_line": 9489,
+     "id": "RP-392-F16-010-01"
+    },
+    {
+     "figure": "16",
+     "item": 11,
+     "smr": "PAOZZ",
+     "nsn": null,
+     "cage": "78276",
+     "part_number": "ALS4-616-150",
+     "description": ".RIVNUT",
+     "usable_on": null,
+     "qty": 32,
+     "xa": false,
+     "src_line": 9490,
+     "id": "RP-392-F16-011-01"
+    }
+   ],
+   "anchors": {
+    "1": [
+     0.095,
+     0.015,
+     0.32,
+     0.12
+    ],
+    "10": [
+     0.25,
+     0.03,
+     0.17,
+     0.1
+    ],
+    "11": [
+     0.84,
+     0.435,
+     0.03,
+     0.025
+    ],
+    "2": [
+     0.715,
+     0.03,
+     0.14,
+     0.33
+    ],
+    "3": [
+     0.835,
+     0.2,
+     0.045,
+     0.045
+    ],
+    "4": [
+     0.845,
+     0.245,
+     0.04,
+     0.025
+    ],
+    "5": [
+     0.755,
+     0.815,
+     0.045,
+     0.08
+    ],
+    "6": [
+     0.2,
+     0.5,
+     0.18,
+     0.34
+    ],
+    "7": [
+     0.29,
+     0.23,
+     0.045,
+     0.15
+    ],
+    "8": [
+     0.145,
+     0.15,
+     0.18,
+     0.07
+    ],
+    "9": [
+     0.075,
+     0.115,
+     0.03,
+     0.06
+    ]
+   }
+  }
+ ]
+}

@@ -100,13 +100,44 @@ export function listPlateCallouts(db: TrackerDb, plateId: string): Row[] {
 export function listPlateCalloutRows(db: TrackerDb, plateId: string): Row[] {
   const cols = tableColumns(db, "items");
   const partNumber = cols.has("part_number") ? "i.part_number" : "NULL AS part_number";
+  const repairCols = tableColumns(db, "repair_rows");
+  if (repairCols.size === 0) {
+    return db.query(
+      `SELECT c.plate_id, c.callout_no, c.item_id,
+              i.canonical_name, i.name_as_written, ${partNumber},
+              NULL AS nsn, NULL AS cage, NULL AS smr, NULL AS usable_on, NULL AS qty
+         FROM plate_callouts c
+         LEFT JOIN items i ON i.id = c.item_id
+        WHERE c.plate_id = ? ORDER BY c.callout_no, c.item_id`,
+      [plateId]
+    );
+  }
   return db.query(
     `SELECT c.plate_id, c.callout_no, c.item_id,
-            i.canonical_name, i.name_as_written, ${partNumber}
+            COALESCE(i.canonical_name, rr.description) AS canonical_name,
+            i.name_as_written,
+            COALESCE(${partNumber}, rr.part_number) AS part_number,
+            rr.nsn, rr.cage, rr.smr, rr.usable_on, rr.qty
        FROM plate_callouts c
        LEFT JOIN items i ON i.id = c.item_id
-      WHERE c.plate_id = ? ORDER BY c.callout_no, c.item_id`,
+       LEFT JOIN repair_rows rr ON rr.id = c.item_id
+      WHERE c.plate_id = ? ORDER BY CAST(c.callout_no AS INTEGER), c.item_id`,
     [plateId]
+  );
+}
+
+/* Reverse keying for decomposed figures: a part identifier (part number, NSN, or
+   description fragment) names its figure's plate and callout. */
+export function findFigureRowsByIdentifier(db: TrackerDb, fragment: string, limit = 50): Row[] {
+  if (tableColumns(db, "repair_rows").size === 0) return [];
+  const like = `%${fragment.replace(/[%_]/g, "")}%`;
+  return db.query(
+    `SELECT rr.*, c.plate_id, c.callout_no
+       FROM repair_rows rr
+       JOIN plate_callouts c ON c.item_id = rr.id
+      WHERE rr.part_number LIKE ? OR rr.nsn LIKE ? OR rr.description LIKE ?
+      ORDER BY c.plate_id, CAST(c.callout_no AS INTEGER) LIMIT ?`,
+    [like, like, like, limit]
   );
 }
 

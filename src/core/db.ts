@@ -17,6 +17,11 @@ CREATE TABLE kit_members (kit_id TEXT, item_id TEXT);
 CREATE TABLE kits (id TEXT PRIMARY KEY, name TEXT);
 CREATE TABLE requisitions (id TEXT PRIMARY KEY, state TEXT);
 CREATE TABLE plate_callouts (plate_id TEXT, callout_no TEXT, item_id TEXT);
+CREATE TABLE repair_rows (
+  id TEXT PRIMARY KEY, book TEXT, figure TEXT, item_no INTEGER,
+  smr TEXT, nsn TEXT, cage TEXT, part_number TEXT, description TEXT,
+  usable_on TEXT, qty REAL, xa INTEGER
+);
 CREATE TABLE shortfalls (
   id TEXT PRIMARY KEY, item_id TEXT, shortfall_class TEXT, qty_short REAL, note TEXT
 );
