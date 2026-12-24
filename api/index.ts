@@ -1,10 +1,11 @@
+// @ts-nocheck: the wrapper imports the compiled server build (server/dist), which carries no .d.ts.
 /** Vercel Serverless Function wrapper over server/src/router.ts (G-C4 v3.28.0-cp037-rc1). */
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { PostgresStateStore } from "../server/src/pgStore";
-import { handleApiRequest } from "../server/src/router";
-import { FileStateStore, type StateStore } from "../server/src/store";
+import { PostgresStateStore } from "../server/dist/server/src/pgStore.js";
+import { handleApiRequest } from "../server/dist/server/src/router.js";
+import { FileStateStore, type StateStore } from "../server/dist/server/src/store.js";
 
 let cachedStore: StateStore | null = null;
 
