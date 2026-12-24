@@ -4,11 +4,11 @@
  * Dynamically discovers every packs/<pack-id>/pack-manifest.json and seeds its data.
  * Usage: DATABASE_URL_UNPOOLED=postgres://... npm run seed
  */
-import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
+import { hashState } from "./canonical-hash.mjs";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const connStr = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
@@ -17,10 +17,9 @@ if (!connStr) {
   process.exit(1);
 }
 
-function hashState(obj) {
-  const hex = createHash("sha256").update(JSON.stringify(obj)).digest("hex").slice(0, 16);
-  return { baseHash: `sha256:${hex}`, etag: `"${hex}"` };
-}
+/* hashState is homed in scripts/canonical-hash.mjs, restated to the
+ * canonical form owned by src/core/hash.ts and pinned by the
+ * fixture-parity suite. */
 
 function readJson(p) {
   return existsSync(p) ? JSON.parse(readFileSync(p, "utf-8")) : null;
