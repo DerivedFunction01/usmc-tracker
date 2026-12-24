@@ -13,10 +13,10 @@
   "include": [
     "src/**/*.ts",
     "../api/index.ts",
-    "../src/core/domain/workPackageSchema.ts",
-    "../src/core/domain/workPackageRollup.ts",
-    "../src/core/domain/mmpSchema.ts",
-    "../src/core/domain/xlsxTemplates.ts",
-    "../src/core/domain/xlsxWriter.ts"
+    "../src/core/domain/plan/workPackageSchema.ts",
+    "../src/core/domain/plan/workPackageRollup.ts",
+    "../src/core/domain/plan/mmpSchema.ts",
+    "../src/core/domain/xlsx/xlsxTemplates.ts",
+    "../src/core/domain/xlsx/xlsxWriter.ts"
   ]
 }

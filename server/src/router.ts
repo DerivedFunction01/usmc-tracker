@@ -1,12 +1,12 @@
 import { timingSafeEqual } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { buildMmpIcs } from "../../src/core/domain/mmpSchema";
+import { buildMmpIcs } from "../../src/core/domain/plan/mmpSchema";
 import {
   detectRunContentions,
   evaluateWorkPackageRun,
-} from "../../src/core/domain/workPackageRollup";
-import { validateWorkPackageDag } from "../../src/core/domain/workPackageSchema";
-import { buildFieldCountXlsxBytes, buildXlsxBytes, type XlsxExportOptions } from "../../src/core/domain/xlsxWriter";
+} from "../../src/core/domain/plan/workPackageRollup";
+import { validateWorkPackageDag } from "../../src/core/domain/plan/workPackageSchema";
+import { buildFieldCountXlsxBytes, buildXlsxBytes, type XlsxExportOptions } from "../../src/core/domain/xlsx/xlsxWriter";
 import {
   UnknownPackError,
   getDefaultPackId,

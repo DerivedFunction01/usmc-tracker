@@ -1,6 +1,6 @@
 /** Zero-dependency OOXML (.xlsx) writer using bundled fflate (Seed C+A+B, zero macros). */
 import { strToU8, zipSync } from "fflate";
-import { downloadBlob } from "../utils/download";
+import { downloadBlob } from "../../utils/download";
 import {
   STYLES_XML,
   buildCorePropsXml,

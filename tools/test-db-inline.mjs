@@ -28,7 +28,7 @@ export { openCountSession, closeCountSession } from ${JSON.stringify(join(ROOT, 
 export { deriveKitSplits, getProgrammeExposureSummary, listCountLines } from ${JSON.stringify(join(ROOT, "src/core/queries.ts"))};
 export * as waveA from ${JSON.stringify(join(ROOT, "src/core/waveA/waveAStateAdapter.ts"))};
 import { createAdapters as __createAdapters } from ${JSON.stringify(join(ROOT, "src/adapters/index.ts"))};
-import { registerWaveABundleFactory as __registerWaveABundleFactory } from ${JSON.stringify(join(ROOT, "src/core/ports/waveABundle.ts"))};
+import { registerWaveABundleFactory as __registerWaveABundleFactory } from ${JSON.stringify(join(ROOT, "src/core/ports/waveA/waveABundle.ts"))};
 __registerWaveABundleFactory((packSha256) => __createAdapters(packSha256));
 `
 );

@@ -1,7 +1,7 @@
 /** Headless port for Register (Systems + Item Detail + Photo Attach + Condition) view. */
 import { useCallback, useMemo } from "react";
-import { store } from "../instance";
-import type { Row } from "../db";
+import { store } from "../../instance";
+import type { Row } from "../../db";
 import {
   getItemById,
   getItemCondition,
@@ -14,9 +14,9 @@ import {
   listSystems,
   naturalCompare,
   setItemCondition,
-} from "../queries";
-import { attachPhoto as actAttachPhoto } from "../sessions";
-import { useStoreVersion } from "./useStoreSubscription";
+} from "../../queries";
+import { attachPhoto as actAttachPhoto } from "../../sessions";
+import { useStoreVersion } from "../store/useStoreSubscription";
 
 export interface RegisterOptions {
   shortfallClass?: string | null;

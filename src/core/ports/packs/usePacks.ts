@@ -1,12 +1,12 @@
 /** Headless port for PacksPanel (import/export + storage status). */
 import { useCallback, useEffect, useState } from "react";
-import { store } from "../instance";
-import { countItems } from "../queries";
-import { download, type RecordsManifest } from "../packio";
-import type { RequiredAsset, StorageReport } from "../store";
-import type { Sentinel } from "../workstate";
-import { getRegisteredPacks, normalizePackKey } from "../packIsolation";
-import { useStoreVersion } from "./useStoreSubscription";
+import { store } from "../../instance";
+import { countItems } from "../../queries";
+import { download, type RecordsManifest } from "../../packio";
+import type { RequiredAsset, StorageReport } from "../../store";
+import type { Sentinel } from "../../workstate";
+import { getRegisteredPacks, normalizePackKey } from "../../packIsolation";
+import { useStoreVersion } from "../store/useStoreSubscription";
 
 export interface PacksPort {
   ready: boolean;

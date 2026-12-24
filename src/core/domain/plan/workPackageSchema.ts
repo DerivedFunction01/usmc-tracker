@@ -1,5 +1,5 @@
-import { splitDelimitedLine } from "../utils/csv";
-import { addDaysIso, formatIcsDtStamp, icsEscape, isValidIsoDate } from "../utils/dates";
+import { splitDelimitedLine } from "../../utils/csv";
+import { addDaysIso, formatIcsDtStamp, icsEscape, isValidIsoDate } from "../../utils/dates";
 
 /** Canonical Work Packages Schema, DAG Cycle Check, Variant Resolver, CSV/TSV & .ics Builders (G-C4 v2.4).
  * Pure offline, zero-AI, zero-PII, MOS- & unit-agnostic. Supports fleet pack gaps (GAP-2/3/4/5). */
@@ -158,7 +158,7 @@ export interface WpImportResult {
   requirements: WorkPackageRequirement[];
 }
 
-export { isValidIsoDate as isValidWpIsoDate, addDaysIso as addDaysWpIso, diffDaysIso as diffDaysWpIso } from "../utils/dates";
+export { isValidIsoDate as isValidWpIsoDate, addDaysIso as addDaysWpIso, diffDaysIso as diffDaysWpIso } from "../../utils/dates";
 
 /** Resolve direct requirements for a WorkPackage, applying delta-only parent_wp_uid overrides. */
 export function resolveDirectRequirements(

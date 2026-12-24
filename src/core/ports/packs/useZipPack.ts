@@ -1,8 +1,8 @@
 /** Headless port for reading and optionally SHA-256-verifying a client-picked .zip archive.
  * Keeps views/themes isolated from direct `core/packio` and `core/hash` imports (G1 boundary).
  */
-import { sha256Hex, subtleAvailable } from "../hash";
-import { readPack, type PackFiles } from "../packio";
+import { sha256Hex, subtleAvailable } from "../../hash";
+import { readPack, type PackFiles } from "../../packio";
 
 export interface VerifiedZipPack {
   files: PackFiles;

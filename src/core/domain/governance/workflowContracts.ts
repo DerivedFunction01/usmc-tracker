@@ -6,7 +6,7 @@ import type {
   LifecycleActKind,
   LifecycleActRecord,
   LocationMovementRecord,
-} from "./waveATypes";
+} from "../waveATypes";
 import { deepFreeze } from "./recordGovernance";
 
 const AUTHORITY_REQUIRED_CUSTODY_KINDS = new Set<CustodyEventKind>([

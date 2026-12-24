@@ -5,7 +5,7 @@ import {
   readCurrentRoute,
   type ParsedRoute,
   type ViewKey,
-} from "../routing";
+} from "../../routing";
 
 export interface HashRoutePort {
   route: ParsedRoute;

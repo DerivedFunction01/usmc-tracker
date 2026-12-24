@@ -1,13 +1,13 @@
 /** Headless zero-SQL port for A6 Offline SVG QR & laminated Shadow Board Print Studio. */
 import { useCallback, useMemo } from "react";
-import { store } from "../instance";
-import { itemsInLocationSubtree, listLocations } from "../queries";
-import { generateQrSvg } from "../waveA/qrSvg";
-import type { PrintableLabelSpec } from "../waveA/types";
-import { useStoreVersion } from "./useStoreSubscription";
-import type { ShadowBoardItem } from "../domain/itemProjections";
+import { store } from "../../instance";
+import { itemsInLocationSubtree, listLocations } from "../../queries";
+import { generateQrSvg } from "../../waveA/qrSvg";
+import type { PrintableLabelSpec } from "../../waveA/types";
+import { useStoreVersion } from "../store/useStoreSubscription";
+import type { ShadowBoardItem } from "../../domain/itemProjections";
 
-export type { ShadowBoardItem } from "../domain/itemProjections";
+export type { ShadowBoardItem } from "../../domain/itemProjections";
 
 export interface PrintLocationOption {
   id: string;

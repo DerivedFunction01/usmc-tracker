@@ -2,7 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createAdapters, type AdapterBundle } from "./adapters/index";
 import { api } from "./api";
-import { registerWaveABundleFactory } from "./core/ports/waveABundle";
+import { registerWaveABundleFactory } from "./core/ports/waveA/waveABundle";
 import { App } from "./shell/App";
 import tokensCss from "./ui/tokens.css";
 import primitivesCss from "./ui/primitives.css";

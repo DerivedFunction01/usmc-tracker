@@ -4,22 +4,22 @@
  * Strictly zero BLOBs - SHA-256 pointers only, normalized [0,1] regions and text spans. */
 import { useMemo } from "react";
 import mediaRawByPack from "virtual:pack-data/media-mappings";
-import { getAllowedPackIds, normalizePackKey } from "../packIsolation";
-import { store } from "../instance";
-import { useStoreVersion } from "./useStoreSubscription";
+import { getAllowedPackIds, normalizePackKey } from "../../packIsolation";
+import { store } from "../../instance";
+import { useStoreVersion } from "../store/useStoreSubscription";
 import type {
   MediaEntityKind,
   MediaMappingRecord,
   MediaMappingRelation as MediaRelation,
   NormalizedRegion,
-} from "../domain/itemProjections";
+} from "../../domain/itemProjections";
 
 export type {
   MediaEntityKind,
   MediaMappingRecord,
   MediaMappingRelation as MediaRelation,
   NormalizedRegion,
-} from "../domain/itemProjections";
+} from "../../domain/itemProjections";
 
 export type MediaAssetKind =
   | "plate_raster"

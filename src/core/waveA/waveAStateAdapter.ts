@@ -3,7 +3,7 @@
  * side-store so offline-file and hosted-web (including Postgres) share one path. */
 import type { AdapterBundle, StateSnapshotEnvelope } from "../domain/adapterTypes";
 import { sha256Hex } from "../hash";
-import { getWaveABundle } from "../ports/waveABundle";
+import { getWaveABundle } from "../ports/waveA/waveABundle";
 import type {
   CustodyEventRecord,
   LifecycleActRecord,

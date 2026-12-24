@@ -1,9 +1,9 @@
 /** Headless port for Identify (fragment lookup) view. */
 import { useCallback, useState } from "react";
-import { store } from "../instance";
-import type { Row } from "../db";
-import { findOpenSessionForLocation, getLocationName, searchIdentifyCandidates } from "../queries";
-import { useStoreVersion } from "./useStoreSubscription";
+import { store } from "../../instance";
+import type { Row } from "../../db";
+import { findOpenSessionForLocation, getLocationName, searchIdentifyCandidates } from "../../queries";
+import { useStoreVersion } from "../store/useStoreSubscription";
 
 export interface IdentifyPort {
   ready: boolean;

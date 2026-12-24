@@ -1,31 +1,31 @@
 /** Headless ports barrel (G1 zero-SQL boundary for views and themes). */
-export { useStoreVersion, useInitStore } from "./useStoreSubscription";
-export { useHashRoute, type HashRoutePort } from "./useHashRoute";
+export { useStoreVersion, useInitStore } from "./store/useStoreSubscription";
+export { useHashRoute, type HashRoutePort } from "./store/useHashRoute";
 export {
   useHoldBoard,
   type HoldBoardPort,
   type ShortfallResult,
   type BoardResult,
-} from "./useHoldBoard";
+} from "./sessions/useHoldBoard";
 export {
   useLocationTree,
   type LocationTreeNode,
   type LocationTreePort,
-} from "./useLocationTree";
-export { usePlateDetail, type PlateDetailPort } from "./usePlateDetail";
+} from "./find/useLocationTree";
+export { usePlateDetail, type PlateDetailPort } from "./media/usePlateDetail";
 export {
   useCountSession,
   type CountSessionPort,
   type CloseSummary,
   type SessionScope,
-} from "./useCountSession";
-export { useIdentify, type IdentifyPort } from "./useIdentify";
-export { usePacks, type PacksPort } from "./usePacks";
+} from "./sessions/useCountSession";
+export { useIdentify, type IdentifyPort } from "./find/useIdentify";
+export { usePacks, type PacksPort } from "./packs/usePacks";
 export {
   useRegister,
   type RegisterOptions,
   type RegisterPort,
-} from "./useRegister";
+} from "./find/useRegister";
 export {
   useAnalytics,
   isDamagedCondition,
@@ -33,7 +33,7 @@ export {
   type AnalyticsItemRow,
   type AnalyticsShortfallRow,
   type AnalyticsFacetOption,
-} from "./useAnalytics";
+} from "./find/useAnalytics";
 export {
   useSpatialOverlay,
   entityKey,
@@ -42,7 +42,7 @@ export {
   type SpatialRole,
   type SpatialEdge,
   type SceneBinding,
-} from "./useSpatialOverlay";
+} from "./spatial/useSpatialOverlay";
 export {
   useSpatialModels,
   type SpatialModelsPayload,
@@ -65,7 +65,7 @@ export {
   type MediaRelation,
   type NormalizedRegion,
   type CoverageGapRow,
-} from "./useMediaMappings";
+} from "./media/useMediaMappings";
 export {
   useTriageInbox,
   useFsmaoPacket,
@@ -94,8 +94,8 @@ export {
   type TurnoverDiff,
   type TurnoverSnapshotRecord,
   type WaveADeltaBundle,
-} from "./waveAPort";
+} from "./waveA/waveAPort";
 export { naturalCompare } from "../utils/naturalCompare";
 export type { Row } from "../db";
 export type { ViewKey, ParsedRoute } from "../routing";
-export { readAndHashZip, type VerifiedZipPack } from "./useZipPack";
+export { readAndHashZip, type VerifiedZipPack } from "./packs/useZipPack";

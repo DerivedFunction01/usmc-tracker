@@ -1,8 +1,8 @@
 /** Headless port for Sessions (Count Sessions + Receipts) view.
  * All five mutating paths persist via store.afterMutation() (E3). */
 import { useCallback, useMemo } from "react";
-import { store } from "../instance";
-import type { Row } from "../db";
+import { store } from "../../instance";
+import type { Row } from "../../db";
 import {
   countAdjustmentsForSession,
   getCountSessionById,
@@ -11,7 +11,7 @@ import {
   listKits,
   listLocationScopes,
   listRequisitions,
-} from "../queries";
+} from "../../queries";
 import {
   addUnexpectedLine as actAddUnexpectedLine,
   closeCountSession as actCloseCountSession,
@@ -20,8 +20,8 @@ import {
   setCountLine as actSetCountLine,
   type CloseSummary,
   type SessionScope,
-} from "../sessions";
-import { useStoreVersion } from "./useStoreSubscription";
+} from "../../sessions";
+import { useStoreVersion } from "../store/useStoreSubscription";
 
 export type { CloseSummary, SessionScope };
 

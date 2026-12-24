@@ -1,7 +1,7 @@
 /** Pure zero-AI Work Packages Roll-Up Engine (G-C4 v2.4).
  * Deterministic GO / AT_RISK / NO_GO, parametric ScaleRule, pool_archetype selection (GAP-3),
  * usage-based PMCS meter checks (GAP-2), overlap/CONTENTION detection, MMP spawn, and .xlsx Pull Sheet. */
-import type { XlsxExportOptions, XlsxInventoryRow } from "./xlsxWriter";
+import type { XlsxExportOptions, XlsxInventoryRow } from "../xlsx/xlsxWriter";
 import type { MmpTask } from "./mmpSchema";
 import {
   addDaysWpIso,

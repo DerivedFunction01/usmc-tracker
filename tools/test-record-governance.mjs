@@ -1,5 +1,5 @@
-/* Unit tests for src/core/domain/recordGovernance.ts (CAND-FR-04, CAND-FR-05)
- * and src/core/domain/workflowContracts.ts (CP-18/IO-14/IO-15, CP-19/IO-18, CP-24, CP-32) */
+/* Unit tests for src/core/domain/governance/recordGovernance.ts (CAND-FR-04, CAND-FR-05)
+ * and src/core/domain/governance/workflowContracts.ts (CP-18/IO-14/IO-15, CP-19/IO-18, CP-24, CP-32) */
 import { build } from "esbuild";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -13,7 +13,7 @@ const outWf = join(tmpDir, "workflowContracts.mjs");
 
 try {
   await build({
-    entryPoints: [join(HERE, "..", "src", "core", "domain", "recordGovernance.ts")],
+    entryPoints: [join(HERE, "..", "src", "core", "domain", "governance", "recordGovernance.ts")],
     bundle: true,
     format: "esm",
     platform: "neutral",
@@ -21,7 +21,7 @@ try {
     logLevel: "silent",
   });
   await build({
-    entryPoints: [join(HERE, "..", "src", "core", "domain", "workflowContracts.ts")],
+    entryPoints: [join(HERE, "..", "src", "core", "domain", "governance", "workflowContracts.ts")],
     bundle: true,
     format: "esm",
     platform: "neutral",

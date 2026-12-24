@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { readConfiguredDefaultPackId } from "./packEnv";
 import { join, resolve } from "node:path";
-import { INITIAL_MMP_TASKS, type MmpTask } from "../../src/core/domain/mmpSchema";
+import { INITIAL_MMP_TASKS, type MmpTask } from "../../src/core/domain/plan/mmpSchema";
 import {
   INITIAL_WORK_PACKAGES,
   INITIAL_WP_CATALOG,
@@ -10,7 +10,7 @@ import {
   type WorkPackage,
   type WorkPackageRequirement,
   type WpCatalogItem,
-} from "../../src/core/domain/workPackageSchema";
+} from "../../src/core/domain/plan/workPackageSchema";
 
 export type SupportedPackId = string;
 

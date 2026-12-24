@@ -1,8 +1,8 @@
 /** Headless port for Home (Hold Board) view. */
-import { store } from "../instance";
-import type { Row } from "../db";
-import { countItems } from "../queries";
-import { useStoreVersion } from "./useStoreSubscription";
+import { store } from "../../instance";
+import type { Row } from "../../db";
+import { countItems } from "../../queries";
+import { useStoreVersion } from "../store/useStoreSubscription";
 
 export interface ShortfallClassSummary {
   computed?: number;

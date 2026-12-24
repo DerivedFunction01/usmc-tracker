@@ -1,7 +1,7 @@
 /** Headless port for Place (Location Tree) view. */
 import { useMemo } from "react";
-import { store } from "../instance";
-import type { Row } from "../db";
+import { store } from "../../instance";
+import type { Row } from "../../db";
 import {
   countNoLocationTray,
   getLocationById,
@@ -9,8 +9,8 @@ import {
   listLocations,
   listNoLocationTray,
   naturalCompare,
-} from "../queries";
-import { useStoreVersion } from "./useStoreSubscription";
+} from "../../queries";
+import { useStoreVersion } from "../store/useStoreSubscription";
 
 export interface LocationTreeNode {
   id: string;

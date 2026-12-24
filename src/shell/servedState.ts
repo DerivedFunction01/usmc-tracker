@@ -6,7 +6,7 @@
  * cannot reach, keeps the local store alone: a refused or
  * unreachable write never discards the local standing, and the
  * sync claims nothing it did not read back. */
-import type { MmpTask } from "../core/domain/mmpSchema";
+import type { MmpTask } from "../core/domain/plan/mmpSchema";
 
 const STATE_KEY = "mmp-tasks";
 const WRITE_TOKEN_KEY = "tracker-write-token";

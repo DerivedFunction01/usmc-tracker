@@ -1,8 +1,8 @@
 /** Headless port for Plates (Index + Plate Detail) view.
  * Keeps all React hooks unconditionally above any early return (E1). */
 import { useEffect, useState } from "react";
-import { store } from "../instance";
-import type { Row } from "../db";
+import { store } from "../../instance";
+import type { Row } from "../../db";
 import {
   getPlateById,
   listPlateCallouts,
@@ -11,9 +11,9 @@ import {
   listPlateParts,
   listPlatesWithCalloutCounts,
   naturalCompare,
-} from "../queries";
+} from "../../queries";
 import { useMediaMappings } from "./useMediaMappings";
-import { useStoreVersion } from "./useStoreSubscription";
+import { useStoreVersion } from "../store/useStoreSubscription";
 
 export interface PlateHotspot {
   itemId: string;

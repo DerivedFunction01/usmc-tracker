@@ -3,17 +3,17 @@
  * condition_code/condition_note records so src/shell/
  * stays 100% zero-SQL. */
 import { useMemo } from "react";
-import { store } from "../instance";
+import { store } from "../../instance";
 import {
   listAllItems,
   listAllShortfalls,
   listLocations,
   naturalCompare,
-} from "../queries";
-import { useStoreVersion } from "./useStoreSubscription";
-import type { AnalyticsItemRow } from "../domain/itemProjections";
+} from "../../queries";
+import { useStoreVersion } from "../store/useStoreSubscription";
+import type { AnalyticsItemRow } from "../../domain/itemProjections";
 
-export type { AnalyticsItemRow } from "../domain/itemProjections";
+export type { AnalyticsItemRow } from "../../domain/itemProjections";
 
 
 export interface AnalyticsShortfallRow {

@@ -18,7 +18,7 @@ import {
   putCustodyEvent,
   putTurnoverSnapshot,
 } from "../../waveA/waveAStateAdapter";
-import { useStoreVersion } from "../useStoreSubscription";
+import { useStoreVersion } from "../store/useStoreSubscription";
 
 function makeEventId(prefix: string): string {
   const rand = Math.random().toString(36).slice(2, 8).toUpperCase();

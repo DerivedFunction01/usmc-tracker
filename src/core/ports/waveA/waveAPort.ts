@@ -1,7 +1,7 @@
 /** Headless zero-SQL port for Wave A features (A1 Triage, A2 FSMAO Audit, A3 Turnover Diff, A4 Tool Loaner FOD Timer, A6 Print Studio). */
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { store } from "../instance";
-import { countNoLocationTray, listLocations } from "../queries";
+import { store } from "../../instance";
+import { countNoLocationTray, listLocations } from "../../queries";
 import type {
   FsmaoPacketData,
   RequisitionState,
@@ -10,7 +10,7 @@ import type {
   TriageQueueItem,
   TriageQueueSummary,
   TriageStatus,
-} from "../waveA/types";
+} from "../../waveA/types";
 import {
   deleteTriageDecision,
   getActiveOperatorId,
@@ -18,10 +18,10 @@ import {
   listTriageDecisions,
   probeWaveABackend,
   putTriageDecision,
-} from "../waveA/waveAStateAdapter";
-import { useStoreVersion } from "./useStoreSubscription";
+} from "../../waveA/waveAStateAdapter";
+import { useStoreVersion } from "../store/useStoreSubscription";
 
-export { generateQrSvg } from "../waveA/qrSvg";
+export { generateQrSvg } from "../../waveA/qrSvg";
 export type {
   ActiveLoanerRow,
   CustodyEventKind,
@@ -45,7 +45,7 @@ export type {
   TriageStatus,
   WaveADeltaBundle,
   WaveAState,
-} from "../waveA/types";
+} from "../../waveA/types";
 
 export interface TriageInboxPort {
   ready: boolean;
@@ -464,7 +464,7 @@ export {
   useCustodyAndTurnover,
   type CustodyAndTurnoverPort,
   type CustodyItemOption,
-} from "./waveA/useCustodyAndTurnover";
+} from "./useCustodyAndTurnover";
 
 export {
   usePrintStudio,
@@ -472,4 +472,4 @@ export {
   type PrintStudioPort,
   type ShadowBoardItem,
 } from "./usePrintStudio";
-export { exportWaveADeltasJson, importWaveADeltasJson } from "../waveA/deltaIo";
+export { exportWaveADeltasJson, importWaveADeltasJson } from "../../waveA/deltaIo";

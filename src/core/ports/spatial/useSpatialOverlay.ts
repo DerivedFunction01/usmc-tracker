@@ -2,7 +2,7 @@
  * Zero SQLite mutation and zero SQL in views/themes. */
 import { useMemo } from "react";
 import overlayRawByPack from "virtual:pack-data/spatial-overlay";
-import { getAllowedPackIds, normalizePackKey } from "../packIsolation";
+import { getAllowedPackIds, normalizePackKey } from "../../packIsolation";
 
 export interface SpatialEntity {
   population: string;

@@ -74,7 +74,7 @@ export function scanPackIsolation(repoRoot) {
   }
 
   // Check hyphenated pack IDs are preserved in ports.
-  for (const rel of ["src/core/ports/useMediaMappings.ts", "src/core/ports/useSpatialOverlay.ts"]) {
+  for (const rel of ["src/core/ports/media/useMediaMappings.ts", "src/core/ports/spatial/useSpatialOverlay.ts"]) {
     const p = join(root, rel);
     const key = rel.includes("Media") ? "media_preserves_hyphenated_id" : "overlay_preserves_hyphenated_id";
     if (!existsSync(p)) {
@@ -133,7 +133,7 @@ export function runSelfCheck() {
   try {
     // Negative probe: missing manifests and split('-') bug
     mkdirSync(join(td, "src/core/ports"), { recursive: true });
-    writeFileSync(join(td, "src/core/ports/useMediaMappings.ts"), 'const x = p.split("-")[0];\n');
+    writeFileSync(join(td, "src/core/ports/media/useMediaMappings.ts"), 'const x = p.split("-")[0];\n');
     const bad = scanPackIsolation(td);
     const ok = bad.verdict === "FAIL" && bad.findings.length >= 4;
     return { verdict: ok ? "PASS" : "FAIL", negative_probe_findings: bad.findings.length };
