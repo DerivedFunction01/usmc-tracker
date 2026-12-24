@@ -1,6 +1,6 @@
 # Pack-Asset Contract
 
-Status: adopted. Adopted on the owner's direction of 2026-12-24 (the pack-organization commission), after review against the standing packs and code on dev. Where the drafting record contradicted the draft, the contract was amended to the record before landing; the amendments stand named in the landing act's record. This contract extends `specs/pack-asset-layout.md` (the adopted layout specification) with the two things that specification does not state: the schemas of the records that bind pack assets, and the organizational law that keeps consumers generic. Where this contract and the layout specification conflict, this contract governs on schema and consumer obligations, and the layout specification governs on placement and naming.
+Status: adopted. Adopted on the owner's direction (the pack-organization commission), after review against the standing packs and code on dev. Where the drafting record contradicted the draft, the contract was amended to the record before landing; the amendments stand named in the landing act's record. This contract extends `specs/pack-asset-layout.md` (the adopted layout specification) with the two things that specification does not state: the schemas of the records that bind pack assets, and the organizational law that keeps consumers generic. Where this contract and the layout specification conflict, this contract governs on schema and consumer obligations, and the layout specification governs on placement and naming.
 
 ## 0. The governing principle: organization, not code
 
@@ -170,7 +170,7 @@ A staged set (a graded wave bundle, a candidate set, a remade asset) is intaken 
 
 ## 10. Conformance standing
 
-Measured against this contract and the layout specification, at adoption (dev as landed 2026-12-24):
+Measured against this contract and the layout specification, at adoption:
 
 - common: conforms on naming and class manifests, and its class-manifest bindings resolve whole (100 of 100). Standing against it: QA evidence inside the pack (`qa/` carries mesh-gate reports and renders, against section 2's rule that generated output never stands in a pack); its pack manifest lacks `short_label`, `mounts`, and `extensions`, carries one pack-specific top-level field (`inventory_row_count`), and does not bind its seed in `files[]`; its `files[]` hashes stand stale on 48 of 96 entries against the standing files.
 - generic-structures: conforms on placement and naming. Standing against it: its param sources' `svg_refs` paths in the flat form (none of 38 resolve; layout specification section 10) and its structure manifest's bindings stale in whole (0 of 76 resolve, the svg entries in the same flat form); its pack manifest lacks `register_ver`, `labeling_ver`, `assets_ver`, `mounts`, `capabilities`, `source_manuals`, and `extensions`, carries six pack-specific top-level fields, and states its `counts` in a divergent key set (`assets`, `obj`, `svg`, `json` against section 6.1's six population counts); the structure manifest carries no `pack_id`, `class`, or `generator`; no seed role stands in the pack, neither distribution zip stands, and `data/structure-catalog.json` stands unbound in `files[]`; its `files[]` hashes stand stale on 5 of 77 entries.
