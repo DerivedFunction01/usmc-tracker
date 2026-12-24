@@ -2,9 +2,9 @@
   "ceiling_lines": 1600,
   "ceiling_basis": "the frontend rework design of record (2026-12-23-frontend-rework-design.md): the rebuilt kit stands in five family sheets plus the view-surface sheet under a 1600-line aggregate budget; the shell stack is deleted whole by the discard",
   "baseline": {
-    "measured_on": "frontend rework build tree (branch frontend-rework-2026-12-23): 6 CSS files, 935 total lines, 0 duplicated selectors, 0 unowned loaded sheets, 0 unloaded sheets",
+    "measured_on": "frontend rework build tree (branch frontend-rework-2026-12-23): 6 CSS files, 936 total lines, 0 duplicated selectors, 0 unowned loaded sheets, 0 unloaded sheets",
     "duplicate_selectors": [],
-    "total_lines": 935,
+    "total_lines": 936,
     "unowned_loaded": [],
     "unloaded": []
   }
