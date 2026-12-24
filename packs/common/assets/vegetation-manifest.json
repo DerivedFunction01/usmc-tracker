@@ -1,0 +1,335 @@
+{
+  "schema": "vegetation-assets-manifest",
+  "pack_id": "common",
+  "class": "vegetation-terrain",
+  "source": {
+    "addition": "VEGETATION-TERRAIN-ASSET-ADDITION-2026-12-23",
+    "drive_folder_id": "1we5KKuJUpTar0OvW0YOBW-4BefjJ7kHC",
+    "zip": "vegetation-terrain-assets-2026-12-23.zip",
+    "zip_bytes": 2315564
+  },
+  "summary": {
+    "families": 6,
+    "obj_files": 6,
+    "spec_json_files": 6,
+    "svg_files": 6,
+    "mtl_files": 1,
+    "total_vertices": 3027,
+    "total_faces": 5658,
+    "total_obj_bytes": 160759
+  },
+  "families": [
+    {
+      "family_id": "VEG-TREE-BROADLEAF",
+      "group": "Vegetation and Terrain",
+      "label": "Mid-size broadleaf shade tree",
+      "fidelity_tier": "provisional_proxy",
+      "dimensions_m": {
+        "x": 5.2,
+        "y": 7.5,
+        "z": 5.1
+      },
+      "files": {
+        "obj": {
+          "path": "obj/vegetation/veg-tree-broadleaf.obj",
+          "bytes": 26926,
+          "sha256": "91c4d51583ee4de09242008c6dd14374784ff4471acdc968c42490d7f08adc4c"
+        },
+        "spec_json": {
+          "path": "geometry/vegetation/veg-tree-broadleaf.spec.json",
+          "bytes": 6076,
+          "sha256": "03bebad0f8d49e5db33d55c656d5257d76f11a38be127dd4b371d46af19f8c0e"
+        },
+        "svg_elev": {
+          "path": "svg/elev/vegetation/veg-tree-broadleaf-elev.svg",
+          "bytes": 1565,
+          "sha256": "7391e44cb48b54de398716729b03b8fe8c31861ade49317331f6c5138273f268"
+        },
+        "mtl": {
+          "path": "materials/vegetation/veg-materials.mtl",
+          "bytes": 2290,
+          "sha256": "8a06bbc1101e10cc3a7fce0d66b51717fb2c11926d7a164dc6c5c72b4875dbb9"
+        }
+      },
+      "mesh_verification": {
+        "vertices": 500,
+        "faces": 948,
+        "groups": 13,
+        "bbox_m": {
+          "x": 5.2,
+          "y": 7.5,
+          "z": 5.1
+        },
+        "y_min": 0.0,
+        "gate": {
+          "instrument": "mesh_quality_gate.py (cured form, spec-driven-starter 18b6134)",
+          "verdict": "pass",
+          "p0": 0,
+          "p1": 0,
+          "p2": 40,
+          "record": "webapp-loop/asset-qa-rerun-cured-gate-2026-12-23-2.md"
+        }
+      }
+    },
+    {
+      "family_id": "VEG-TREE-CONIFER",
+      "group": "Vegetation and Terrain",
+      "label": "Evergreen pine/conifer tree",
+      "fidelity_tier": "provisional_proxy",
+      "dimensions_m": {
+        "x": 3.6,
+        "y": 8.5,
+        "z": 3.55
+      },
+      "files": {
+        "obj": {
+          "path": "obj/vegetation/veg-tree-conifer.obj",
+          "bytes": 27782,
+          "sha256": "174d1d421177b896a734b0af654d28c9eb3c3ad323932838a17b164d635781a3"
+        },
+        "spec_json": {
+          "path": "geometry/vegetation/veg-tree-conifer.spec.json",
+          "bytes": 4706,
+          "sha256": "11e6174f70f45170d08784f2da264e6ec0799222310eb8091ca8abc23774336a"
+        },
+        "svg_elev": {
+          "path": "svg/elev/vegetation/veg-tree-conifer-elev.svg",
+          "bytes": 1720,
+          "sha256": "5b8d6085c4837110f2162f6256dc8f81aa8f0006417b22cd4e388ff4d2dc4ecb"
+        },
+        "mtl": {
+          "path": "materials/vegetation/veg-materials.mtl",
+          "bytes": 2290,
+          "sha256": "8a06bbc1101e10cc3a7fce0d66b51717fb2c11926d7a164dc6c5c72b4875dbb9"
+        }
+      },
+      "mesh_verification": {
+        "vertices": 514,
+        "faces": 992,
+        "groups": 9,
+        "bbox_m": {
+          "x": 3.6,
+          "y": 8.5,
+          "z": 3.55
+        },
+        "y_min": 0.0,
+        "gate": {
+          "instrument": "mesh_quality_gate.py (cured form, spec-driven-starter 18b6134)",
+          "verdict": "pass",
+          "p0": 0,
+          "p1": 0,
+          "p2": 14,
+          "record": "webapp-loop/asset-qa-rerun-cured-gate-2026-12-23-2.md"
+        }
+      }
+    },
+    {
+      "family_id": "VEG-SHRUB-CLUSTER",
+      "group": "Vegetation and Terrain",
+      "label": "Low multi-lobe perimeter shrub/hedge cluster",
+      "fidelity_tier": "provisional_proxy",
+      "dimensions_m": {
+        "x": 2.2,
+        "y": 1.2,
+        "z": 1.3
+      },
+      "files": {
+        "obj": {
+          "path": "obj/vegetation/veg-shrub-cluster.obj",
+          "bytes": 19708,
+          "sha256": "2414d61aa0d46313d246e1f781274a8ba5a1650d0fe7efc349d54cabf5b66df6"
+        },
+        "spec_json": {
+          "path": "geometry/vegetation/veg-shrub-cluster.spec.json",
+          "bytes": 4420,
+          "sha256": "ac9a77eebb2ade841cc9297927190f2f93174fad4d34eed0af7133abebe07be4"
+        },
+        "svg_elev": {
+          "path": "svg/elev/vegetation/veg-shrub-cluster-elev.svg",
+          "bytes": 1693,
+          "sha256": "ef7267811f464293cc01b75b7534f01e7992402c9ca5f9e5aef146f9cbebb925"
+        },
+        "mtl": {
+          "path": "materials/vegetation/veg-materials.mtl",
+          "bytes": 2290,
+          "sha256": "8a06bbc1101e10cc3a7fce0d66b51717fb2c11926d7a164dc6c5c72b4875dbb9"
+        }
+      },
+      "mesh_verification": {
+        "vertices": 372,
+        "faces": 696,
+        "groups": 8,
+        "bbox_m": {
+          "x": 2.2,
+          "y": 1.2,
+          "z": 1.3
+        },
+        "y_min": 0.0,
+        "gate": {
+          "instrument": "mesh_quality_gate.py (cured form, spec-driven-starter 18b6134)",
+          "verdict": "pass",
+          "p0": 0,
+          "p1": 0,
+          "p2": 19,
+          "record": "webapp-loop/asset-qa-rerun-cured-gate-2026-12-23-2.md"
+        }
+      }
+    },
+    {
+      "family_id": "VEG-SCRUB-TUFT",
+      "group": "Vegetation and Terrain",
+      "label": "Modular tall grass/scrub ground-cover patch",
+      "fidelity_tier": "provisional_proxy",
+      "dimensions_m": {
+        "x": 1.6,
+        "y": 0.45,
+        "z": 1.4
+      },
+      "files": {
+        "obj": {
+          "path": "obj/vegetation/veg-scrub-tuft.obj",
+          "bytes": 53586,
+          "sha256": "ddf2b349823c1f77d615ffbcd0295dcab313f33133c57cf137e06104db4b19a0"
+        },
+        "spec_json": {
+          "path": "geometry/vegetation/veg-scrub-tuft.spec.json",
+          "bytes": 4351,
+          "sha256": "0df74d9ea7a6b3049c1e6084effe5c6df4fb720968b230a8cdef34372c0c0aea"
+        },
+        "svg_elev": {
+          "path": "svg/elev/vegetation/veg-scrub-tuft-elev.svg",
+          "bytes": 1591,
+          "sha256": "50e2754187be230a01b55191f8aa6a0622805f684333f835d9433e91c9da7252"
+        },
+        "mtl": {
+          "path": "materials/vegetation/veg-materials.mtl",
+          "bytes": 2290,
+          "sha256": "8a06bbc1101e10cc3a7fce0d66b51717fb2c11926d7a164dc6c5c72b4875dbb9"
+        }
+      },
+      "mesh_verification": {
+        "vertices": 1018,
+        "faces": 1856,
+        "groups": 8,
+        "bbox_m": {
+          "x": 1.6,
+          "y": 0.45,
+          "z": 1.4
+        },
+        "y_min": 0.0,
+        "gate": {
+          "instrument": "mesh_quality_gate.py (cured form, spec-driven-starter 18b6134)",
+          "verdict": "pass",
+          "p0": 0,
+          "p1": 0,
+          "p2": 14,
+          "record": "webapp-loop/asset-qa-rerun-cured-gate-2026-12-23-2.md"
+        }
+      }
+    },
+    {
+      "family_id": "VEG-TERRAIN-BERM",
+      "group": "Vegetation and Terrain",
+      "label": "Modular gravel/earth perimeter berm or spoil mound",
+      "fidelity_tier": "provisional_proxy",
+      "dimensions_m": {
+        "x": 6.0,
+        "y": 1.1,
+        "z": 2.6
+      },
+      "files": {
+        "obj": {
+          "path": "obj/vegetation/veg-terrain-berm.obj",
+          "bytes": 19220,
+          "sha256": "dba7388908a4d91d4246e9cf1245d733f1bb7aa57ba1c69e63f44333cc9d44d9"
+        },
+        "spec_json": {
+          "path": "geometry/vegetation/veg-terrain-berm.spec.json",
+          "bytes": 3429,
+          "sha256": "69357b000b36f3c484fa2f2796f37a4bbf9c216e992526f685ac70884f96affd"
+        },
+        "svg_elev": {
+          "path": "svg/elev/vegetation/veg-terrain-berm-elev.svg",
+          "bytes": 1390,
+          "sha256": "c9bfe28fb4cf216c8736c2ea4269f0f84c71986a30af47763504ff8b6f2534ca"
+        },
+        "mtl": {
+          "path": "materials/vegetation/veg-materials.mtl",
+          "bytes": 2290,
+          "sha256": "8a06bbc1101e10cc3a7fce0d66b51717fb2c11926d7a164dc6c5c72b4875dbb9"
+        }
+      },
+      "mesh_verification": {
+        "vertices": 365,
+        "faces": 686,
+        "groups": 5,
+        "bbox_m": {
+          "x": 6.0,
+          "y": 1.1,
+          "z": 2.6
+        },
+        "y_min": 0.0,
+        "gate": {
+          "instrument": "mesh_quality_gate.py (cured form, spec-driven-starter 18b6134)",
+          "verdict": "pass",
+          "p0": 0,
+          "p1": 0,
+          "p2": 5,
+          "record": "webapp-loop/asset-qa-rerun-cured-gate-2026-12-23-2.md"
+        }
+      }
+    },
+    {
+      "family_id": "VEG-ROCK-CLUSTER",
+      "group": "Vegetation and Terrain",
+      "label": "Fieldstone/boulder terrain cluster",
+      "fidelity_tier": "provisional_proxy",
+      "dimensions_m": {
+        "x": 2.2,
+        "y": 0.95,
+        "z": 1.7
+      },
+      "files": {
+        "obj": {
+          "path": "obj/vegetation/veg-rock-cluster.obj",
+          "bytes": 13537,
+          "sha256": "0682e0b3fe4fd4cc936a41b6fea9ea7dca6598f3dd549d0eaaebc7f9046f535e"
+        },
+        "spec_json": {
+          "path": "geometry/vegetation/veg-rock-cluster.spec.json",
+          "bytes": 3765,
+          "sha256": "8d653873611216c912351bd87ffe734c45b47aee7b47b2411943507e0c1d8f9f"
+        },
+        "svg_elev": {
+          "path": "svg/elev/vegetation/veg-rock-cluster-elev.svg",
+          "bytes": 1619,
+          "sha256": "6cc0c8b69d8a4b5caab425cf84589111939f730879faa0b4ea3d385e15c2b961"
+        },
+        "mtl": {
+          "path": "materials/vegetation/veg-materials.mtl",
+          "bytes": 2290,
+          "sha256": "8a06bbc1101e10cc3a7fce0d66b51717fb2c11926d7a164dc6c5c72b4875dbb9"
+        }
+      },
+      "mesh_verification": {
+        "vertices": 258,
+        "faces": 480,
+        "groups": 6,
+        "bbox_m": {
+          "x": 2.2,
+          "y": 0.95,
+          "z": 1.7
+        },
+        "y_min": 0.0,
+        "gate": {
+          "instrument": "mesh_quality_gate.py (cured form, spec-driven-starter 18b6134)",
+          "verdict": "pass",
+          "p0": 0,
+          "p1": 0,
+          "p2": 12,
+          "record": "webapp-loop/asset-qa-rerun-cured-gate-2026-12-23-2.md"
+        }
+      }
+    }
+  ]
+}

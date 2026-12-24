@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140" role="img" aria-label="48-ft Tandem-Axle Flatbed Equipment Trailer">
+  <title>48-ft Tandem-Axle Flatbed Equipment Trailer</title>
+  <rect x="0" y="0" width="240" height="140" fill="#f4f6f8"/>
+  <line x1="12" y1="114" x2="228" y2="114" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="22" y="54" width="6" height="32" fill="#334155" stroke="#0f172a" stroke-width="1"/>
+  <rect x="22" y="84" width="196" height="6" fill="#9a6b3e" stroke="#334155" stroke-width="1.2"/>
+  <rect x="52" y="90" width="120" height="6" fill="#334155"/>
+  <rect x="33" y="90" width="4" height="5" fill="#475569"/>
+  <rect x="60" y="90" width="5" height="17" fill="#334155"/>
+  <rect x="57" y="106" width="11" height="3" fill="#1e293b"/>
+  <rect x="92" y="94" width="22" height="10" rx="1" fill="#cbd5e1" stroke="#334155" stroke-width="1"/>
+  <rect x="214" y="90" width="4" height="16" fill="#1e293b"/>
+  <circle cx="182" cy="105" r="9" fill="#1f2937" stroke="#0f172a" stroke-width="1"/>
+  <circle cx="182" cy="105" r="4.5" fill="#cbd5e1"/>
+  <circle cx="202" cy="105" r="9" fill="#1f2937" stroke="#0f172a" stroke-width="1"/>
+  <circle cx="202" cy="105" r="4.5" fill="#cbd5e1"/>
+  <text x="12" y="18" font-family="sans-serif" font-size="11" font-weight="600" fill="#1e293b">semi_trailer_flatbed_48ft</text>
+  <text x="12" y="131" font-family="monospace" font-size="9" fill="#475569">14.63m L x 2.59m W x 1.52m deck (rack 2.82m)</text>
+</svg>
