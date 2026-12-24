@@ -65,7 +65,7 @@ export const DESTINATION_MODEL: readonly DestinationModelGroup[] = [
       { key: "guardrails", label: "Guardrails", served: false },
       { key: "logic-form", label: "Logic Form", served: false },
       { key: "mmp", label: "MMP", served: true, view: "mmp" },
-      { key: "wp", label: "Work Pkgs", served: true, view: "wp" },
+      { key: "wp", label: "Work Packages", served: true, view: "wp" },
       { key: "readiness", label: "Readiness", served: true, view: "readiness" },
     ],
   },
@@ -90,14 +90,21 @@ export const DESTINATION_MODEL: readonly DestinationModelGroup[] = [
   },
 ];
 
-/** The renderable groups: served rows only, empty groups dropped. */
-export function servedGroups(): DestinationGroup[] {
+/** The renderable groups: served rows only, empty groups dropped.
+ * `values` carries the shell's served values per view (a count or a
+ * standing total read from the ports): a row with a served value
+ * renders it, a row without one stands bare, never a zero. */
+export function servedGroups(values?: Readonly<Record<string, string>>): DestinationGroup[] {
   return DESTINATION_MODEL.map((group) => ({
     id: group.id,
     label: group.label,
     destinations: group.entries
       .filter((e) => e.served && e.view)
-      .map((e) => ({ key: e.view as string, label: e.label })),
+      .map((e) => ({
+        key: e.view as string,
+        label: e.label,
+        value: values?.[e.view as string],
+      })),
   })).filter((g) => g.destinations.length > 0);
 }
 

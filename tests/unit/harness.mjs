@@ -22,6 +22,14 @@ export function loadCore() {
   return corePromise;
 }
 
+let uiPromise = null;
+export function loadUi() {
+  if (!uiPromise) {
+    uiPromise = import(pathToFileURL(join(bundleDir, "ui.mjs")).href);
+  }
+  return uiPromise;
+}
+
 let serverModule = null;
 export function loadServer() {
   if (!serverModule) {

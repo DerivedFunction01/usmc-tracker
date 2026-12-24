@@ -107,6 +107,23 @@ await build({
   logLevel: "silent",
 });
 
+// The palette's pure model stands outside src/core (it is kit
+// logic with no DOM in it); it bundles on its own so the targeting
+// suite proves the palette's decisions in the same offline form.
+const uiEntry = join(bundleDir, "ui-entry.ts");
+writeFileSync(
+  uiEntry,
+  `export * as paletteModel from ${JSON.stringify(join(ROOT, "src/ui/overlays/paletteModel.ts"))};\n`
+);
+await build({
+  entryPoints: [uiEntry],
+  bundle: true,
+  format: "esm",
+  platform: "node",
+  outfile: join(bundleDir, "ui.mjs"),
+  logLevel: "silent",
+});
+
 const serverEntry = join(bundleDir, "server-entry.ts");
 writeFileSync(
   serverEntry,

@@ -58,6 +58,7 @@ export {
   CommandPalette,
   type CommandPaletteProps,
   type PaletteEntry,
+  type PaletteHomeGroup,
   type PaletteProvider,
 } from "./overlays/CommandPalette";
 export { EmptyStrip, type EmptyStripProps } from "./overlays/EmptyStrip";

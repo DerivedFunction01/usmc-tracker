@@ -15,15 +15,15 @@ export interface WorkPackagesProps {
 
 type WpSubView = "packages" | "checklists";
 
-/** Work Pkgs: the work package surface over the shell-owned MMP task
- * record; run spawns land on the MMP board. The Checklists section is
+/** Work Packages: the work package surface over the shell-owned MMP
+ * task record; run spawns land on the MMP board. The Checklists section is
  * the SE checklist module (OH-08): templates and their executions. */
 export function WorkPackages({ packId, refDate, existingMmpTasks, onSpawnMmpTasks, onNavigate }: WorkPackagesProps) {
   const [subView, setSubView] = useState<WpSubView>("packages");
   return (
     <div className="ui-view">
       <div className="ui-view-head">
-        <h2 className="ui-view-title">Work Pkgs - Work Packages</h2>
+        <h2 className="ui-view-title">Work Packages</h2>
       </div>
       <SectionTabs
         ariaLabel="Work Packages views"

@@ -111,3 +111,11 @@ Standing coverage, by surface, at the suite's landing:
 - `server/src/index`: the HTTP bootstrap, a live-server entry in
   the same tooling-layer standing; the router it serves is covered
   whole.
+- `src/ui/overlays/paletteModel`: the palette's pure model (query
+  mode, matching, grouping, scope narrowing), in `targeting`,
+  bundled on its own by the runner beside the core and server
+  bundles. The kit component that renders the model's decisions is
+  a rendering surface, covered by the loaded gate and the driven
+  checks, not the unit form. The locate deep link's parsing and
+  landing map stand in `targeting` over `src/core/routing` and
+  `src/core/domain/locateRoute` from the core bundle.

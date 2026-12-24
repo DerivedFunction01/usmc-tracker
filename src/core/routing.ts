@@ -1,5 +1,6 @@
 /** Hash-based routing helpers compatible with file:// single-file HTML builds.
  * No History API pathname writes and no service worker (D3). */
+import { parseLocateRoute, type LocateRoute } from "./domain/locateRoute";
 
 export type ViewKey =
   | "home"
@@ -17,7 +18,8 @@ export type ViewKey =
   | "mmp"
   | "wp"
   | "readiness"
-  | "inspect";
+  | "inspect"
+  | "locate";
 
 export const VALID_VIEWS: readonly ViewKey[] = [
   "home",
@@ -36,6 +38,7 @@ export const VALID_VIEWS: readonly ViewKey[] = [
   "wp",
   "readiness",
   "inspect",
+  "locate",
 ] as const;
 
 export interface ParsedRoute {
@@ -46,6 +49,10 @@ export interface ParsedRoute {
 export function parseHash(hash: string): ParsedRoute {
   const cleaned = hash.replace(/^#\/?/, "").trim();
   if (!cleaned) return { view: "home", param: null };
+  // The locate deep-link form (#/locate/<pack>/<kind>/<entity>) stands
+  // as its own route: the shell resolves it onto the surface that
+  // honours the kind, so a copied link lands inside the record.
+  if (cleaned.startsWith("locate/")) return { view: "locate", param: cleaned };
   const [rawView, ...rest] = cleaned.split("/");
   const view = VALID_VIEWS.includes(rawView as ViewKey) ? (rawView as ViewKey) : "home";
   const rawParam = rest.join("/").trim();
@@ -72,5 +79,37 @@ export function navigateHash(view: ViewKey, param?: string | null): void {
   const target = formatHash(view, param);
   if (window.location.hash !== target) {
     window.location.hash = target;
+  }
+}
+
+export interface LocateLanding {
+  view: ViewKey;
+  param: string;
+  route: LocateRoute;
+}
+
+/** The surface that honours each locate kind: a location or a
+ * structure lands on its place, a plate or a hotspot on its plate, an
+ * asset on its record inspection, an item or a kit on its register
+ * record (the shell reads the register landing's param as the drill
+ * item). A kind no surface honours resolves to null and the link
+ * stands unlanded rather than mislanded. */
+export function locateLanding(hash: string): LocateLanding | null {
+  const route = parseLocateRoute(hash.startsWith("#") ? hash : `#${hash}`);
+  if (!route) return null;
+  switch (route.kind) {
+    case "location":
+    case "structure":
+      return { view: "place", param: route.entityId, route };
+    case "plate":
+    case "hotspot":
+      return { view: "plates", param: route.entityId, route };
+    case "asset":
+      return { view: "inspect", param: route.entityId, route };
+    case "item":
+    case "kit":
+      return { view: "register", param: route.entityId, route };
+    default:
+      return null;
   }
 }

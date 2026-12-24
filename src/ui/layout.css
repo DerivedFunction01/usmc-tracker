@@ -16,6 +16,7 @@
 .ui-destnav-item { display: flex; align-items: center; gap: 8px; width: 100%; min-height: var(--row-h); padding: 4px 8px; font: inherit; font-size: 13px; text-align: left; color: var(--text); background: transparent; border: 1px solid transparent; border-radius: var(--radius-sm); cursor: pointer; box-sizing: border-box; }
 .ui-destnav-item:hover { background: var(--accent-soft); }
 .ui-destnav-item.is-active { background: var(--active-bg); color: var(--active-ink); border-color: var(--active-border); font-weight: 600; }
+.ui-destnav-value { margin-left: auto; font-size: 12px; color: var(--muted); }
 .ui-destnav-index .ui-destnav-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 6px; }
 .ui-destnav-index .ui-destnav-item { border-color: var(--border); background: var(--surface); min-height: var(--row-h-touch); }
 .ui-toolbar { display: flex; align-items: center; gap: 8px; min-height: var(--toolbar-h); flex-wrap: nowrap; }

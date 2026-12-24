@@ -9,18 +9,30 @@ import {
   Kbd,
   SegmentedControl,
   ToolbarButton,
+  type PaletteHomeGroup,
   type PaletteProvider,
 } from "../ui";
 import {
+  buildLocateRoute,
+  locateLanding,
   useAnalytics,
+  useCountSession,
   useHashRoute,
   useInitStore,
   useLocationTree,
   usePacks,
+  usePlateDetail,
   type LocationTreeNode,
   type RegisterOptions,
   type ViewKey,
 } from "../core/ports";
+import {
+  readPaletteHome,
+  recordRecentSearch,
+  recordRecentView,
+  saveSearch,
+  type PaletteHomeState,
+} from "./paletteHome";
 import { normalizePackKey, packStorageKey, selectPackScopedData } from "../core/ports/facades/packScope";
 import { loadServedMmpTasks, saveServedMmpTasks, servedStateReachable } from "./servedState";
 import type { ThemePolarity } from "../core/domain/themeTypes";
@@ -160,6 +172,7 @@ const CHORD_ROUTES: Record<string, ViewKey> = {
   r: "register",
   p: "place",
   l: "plates",
+  i: "identify",
   s: "sessions",
   c: "custody",
   t: "triage",
@@ -191,6 +204,8 @@ export function App() {
   const packs = usePacks();
   const analytics = useAnalytics();
   const locationTree = useLocationTree(null);
+  const plateDetail = usePlateDetail(null);
+  const countSession = useCountSession(null);
 
   const [operator, setOperator] = useState("");
   const [polarity, setPolarity] = useState<ThemePolarity>(() => {
@@ -209,6 +224,8 @@ export function App() {
   const [packsOpen, setPacksOpen] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [paletteSeed, setPaletteSeed] = useState<string | undefined>(undefined);
+  const [paletteHome, setPaletteHome] = useState<PaletteHomeState>(() => readPaletteHome(null));
   const [identifyOpen, setIdentifyOpen] = useState(false);
   const [drillOptions, setDrillOptions] = useState<RegisterOptions | null>(readPersistedDrillOptions);
   const [drillItemId, setDrillItemId] = useState<string | null>(null);
@@ -219,8 +236,26 @@ export function App() {
   const mmpServedRef = useRef<MmpServedStanding | null>(null);
 
   const shellTitle = formatShellTitle(packs.ready, packs.population, packs.manifest?.display_name);
-  const groups = useMemo(() => servedGroups(), []);
   const activePackStorageId = packs.activePackKey ?? (normalizePackKey(packs.population) || null);
+
+  // Served values standing on the nav rows, read from the ports the
+  // shell already holds: a row with no served value stands bare.
+  const navValues = useMemo<Record<string, string>>(() => {
+    const values: Record<string, string> = {};
+    if (analytics.baseline.shortfalls > 0) values.home = String(analytics.baseline.shortfalls);
+    if (analytics.baseline.totalItems > 0)
+      values.register = analytics.baseline.totalItems.toLocaleString();
+    const flatCount = flattenLocations(locationTree.roots).length;
+    if (flatCount > 0) values.place = String(flatCount);
+    if (plateDetail.plates.length > 0) values.plates = String(plateDetail.plates.length);
+    if (countSession.sessions.length > 0) values.sessions = String(countSession.sessions.length);
+    return values;
+  }, [analytics.baseline, locationTree.roots, plateDetail.plates, countSession.sessions]);
+  const groups = useMemo(() => servedGroups(navValues), [navValues]);
+
+  useEffect(() => {
+    setPaletteHome(readPaletteHome(activePackStorageId));
+  }, [activePackStorageId]);
 
   useEffect(() => {
     useInitStore();
@@ -357,8 +392,64 @@ export function App() {
     else if (entityKind === "location") navigate("place", entityId);
   };
 
+  // The locate deep link resolves onto the surface that honours its
+  // kind, so a copied link lands inside the record it names. A link
+  // naming another registered pack switches the pack first and lands
+  // on the honouring destination; a link for an unmounted pack or an
+  // unhonoured kind lands on Home rather than mislanding.
+  useEffect(() => {
+    if (view !== "locate" || !param) return;
+    const hash = `#/${param}`;
+    const landing = locateLanding(hash);
+    if (!landing) {
+      navigate("home");
+      return;
+    }
+    const routePack = normalizePackKey(landing.route.pack);
+    const mounted =
+      routePack !== "" &&
+      (routePack === normalizePackKey(packs.population) || routePack === activePackStorageId);
+    if (!mounted) {
+      const registered = packs.availablePacks.some(
+        (p) => normalizePackKey(p.pack_id) === routePack,
+      );
+      if (registered && routePack) {
+        void packs.switchPack(landing.route.pack);
+        navigate(landing.view);
+      } else {
+        navigate("home");
+      }
+      return;
+    }
+    const label =
+      landing.view === "register"
+        ? (analytics.items.find((it) => it.id === landing.param)?.label ?? landing.param)
+        : landing.view === "plates"
+          ? String(
+              plateDetail.plates.find((p) => String(p.id) === landing.param)?.system ??
+                landing.param,
+            )
+          : landing.param;
+    setPaletteHome(
+      recordRecentView(
+        activePackStorageId,
+        { label, type: landing.route.kind, hash },
+        Date.now(),
+      ),
+    );
+    if (landing.view === "register") {
+      drillToRegister({}, landing.param);
+    } else {
+      navigate(landing.view, landing.param);
+    }
+  }, [view, param]);
+
   const paletteProviders: PaletteProvider[] = useMemo(() => {
     const flatLocations = flattenLocations(locationTree.roots);
+    const routePack = activePackStorageId ?? packs.population;
+    const land = (kind: "item" | "plate" | "location", entityId: string) => () => {
+      window.location.hash = buildLocateRoute({ pack: routePack, kind, entityId });
+    };
     return [
       {
         id: "destinations",
@@ -374,20 +465,32 @@ export function App() {
           ),
       },
       {
+        // The whole standing population, uncapped: the palette's
+        // model matches over every record the pack serves.
         id: "records",
         entries: (query: string) => {
           if (!query.trim()) return [];
-          return analytics.items.slice(0, 120).map((it) => ({
+          return analytics.items.map((it) => ({
             id: it.id,
-            name:
-              it.label && it.label.trim() !== it.id.trim()
-                ? `${it.id}: ${it.label}`
-                : it.systemOrKit
-                  ? `${it.id}: ${it.systemOrKit}`
-                  : it.id,
+            name: it.label,
+            code: it.id,
             type: "Record",
-            hint: it.partNumber || it.nsn || "Register",
-            run: () => drillToRegister({}, it.id),
+            hint: it.partNumber || it.nsn || undefined,
+            run: land("item", it.id),
+          }));
+        },
+      },
+      {
+        id: "plates",
+        entries: (query: string) => {
+          if (!query.trim()) return [];
+          return plateDetail.plates.map((p) => ({
+            id: String(p.id),
+            name: String(p.system || p.title || p.id),
+            code: String(p.id),
+            type: "Plate",
+            hint: p.figure_no ? `Fig. ${String(p.figure_no)}` : undefined,
+            run: land("plate", String(p.id)),
           }));
         },
       },
@@ -397,10 +500,28 @@ export function App() {
           if (!query.trim()) return [];
           return flatLocations.map((loc) => ({
             id: loc.id,
-            name: loc.id === "__unlocated__" ? "Unlocated" : loc.name ? `${loc.id}: ${loc.name}` : loc.id,
+            name: loc.id === "__unlocated__" ? "Unlocated" : loc.name || loc.id,
+            code: loc.id === "__unlocated__" ? undefined : loc.id,
             type: "Place",
-            hint: "Place",
-            run: () => navigate("place", loc.id),
+            hint: undefined,
+            run:
+              loc.id === "__unlocated__"
+                ? () => navigate("place", loc.id)
+                : land("location", loc.id),
+          }));
+        },
+      },
+      {
+        id: "sessions",
+        entries: (query: string) => {
+          if (!query.trim()) return [];
+          return countSession.sessions.map((s) => ({
+            id: String(s.id),
+            name: String(s.scope_ref || s.id),
+            code: String(s.id),
+            type: "Session",
+            hint: s.state ? String(s.state) : undefined,
+            run: () => navigate("sessions", String(s.id)),
           }));
         },
       },
@@ -425,7 +546,56 @@ export function App() {
       },
     ];
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [groups, analytics.items, locationTree.roots, navigate]);
+  }, [
+    groups,
+    analytics.items,
+    locationTree.roots,
+    plateDetail.plates,
+    countSession.sessions,
+    activePackStorageId,
+    packs.population,
+    navigate,
+  ]);
+
+  const paletteHomeGroups: PaletteHomeGroup[] = useMemo(
+    () => [
+      {
+        id: "recent-searches",
+        label: "Recent searches",
+        entries: paletteHome.recentSearches.map((e) => ({
+          id: `recent-search:${e.text}`,
+          name: e.text,
+          type: "Search",
+          keepOpen: true,
+          run: () => setPaletteSeed(e.text),
+        })),
+      },
+      {
+        id: "saved-searches",
+        label: "Saved searches",
+        entries: paletteHome.savedSearches.map((e) => ({
+          id: `saved-search:${e.text}`,
+          name: e.name,
+          type: "Search",
+          keepOpen: true,
+          run: () => setPaletteSeed(e.text),
+        })),
+      },
+      {
+        id: "recently-viewed",
+        label: "Recently viewed",
+        entries: paletteHome.recentViews.map((v) => ({
+          id: `recent-view:${v.hash}`,
+          name: v.label,
+          type: v.type,
+          run: () => {
+            window.location.hash = v.hash;
+          },
+        })),
+      },
+    ],
+    [paletteHome],
+  );
 
   const navTo = (key: string) => {
     navigate(key as ViewKey);
@@ -453,7 +623,7 @@ export function App() {
               : "No pack mounted"}
         </span>
         {chordPending && (
-          <span data-testid="chord-indicator" title="G chord: H Home, R Register, P Place, L Plates, S Sessions, C Custody, T Triage, A Audit, O I/O, M MMP, W Work Pkgs, D Readiness">
+          <span data-testid="chord-indicator" title="G chord: H Home, R Register, P Place, L Plates, I Identify, S Sessions, C Custody, T Triage, A Audit, O I/O, M MMP, W Work Packages, D Readiness">
             G <Kbd>R</Kbd>
             <Kbd>P</Kbd>
             <Kbd>C</Kbd>
@@ -645,7 +815,34 @@ export function App() {
         onJoinSession={(sessionId) => navigate("sessions", sessionId)}
         onOpenPlate={openPlateAtItem}
       />
-      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} providers={paletteProviders} />
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => {
+          setPaletteOpen(false);
+          setPaletteSeed(undefined);
+        }}
+        providers={paletteProviders}
+        homeGroups={paletteHomeGroups}
+        seedQuery={paletteSeed}
+        onSaveSearch={(q) => setPaletteHome(saveSearch(activePackStorageId, q, Date.now()))}
+        onRun={(entry, rawQuery) => {
+          const text = rawQuery.trimStart().startsWith(">")
+            ? ""
+            : rawQuery.trim();
+          if (text && entry.type !== "Act") {
+            setPaletteHome(recordRecentSearch(activePackStorageId, text, Date.now()));
+          }
+          if (entry.type === "Destination") {
+            setPaletteHome(
+              recordRecentView(
+                activePackStorageId,
+                { label: entry.name, type: "Destination", hash: `#/${entry.id}` },
+                Date.now(),
+              ),
+            );
+          }
+        }}
+      />
     </div>
   );
 }

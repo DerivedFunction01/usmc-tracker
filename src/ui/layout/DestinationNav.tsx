@@ -4,6 +4,10 @@ export interface DestinationEntry {
   key: string;
   label: string;
   icon?: ReactNode;
+  /** A served value standing on the row (a count or a standing
+   * total). Absent leaves the row bare; a value is never rendered
+   * as a fabricated zero. */
+  value?: string;
 }
 
 export interface DestinationGroup {
@@ -57,6 +61,7 @@ export function DestinationNav({
                   >
                     {d.icon}
                     <span>{d.label}</span>
+                    {d.value && <span className="ui-destnav-value">{d.value}</span>}
                   </button>
                 </li>
               );

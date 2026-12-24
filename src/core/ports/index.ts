@@ -131,4 +131,6 @@ export { naturalCompare } from "../utils/naturalCompare";
 export type { Row } from "../db";
 export type { KitSplitSummary, LocationLevel } from "../queries";
 export type { ViewKey, ParsedRoute } from "../routing";
+export { locateLanding, type LocateLanding } from "../routing";
+export { buildLocateRoute, type LocateRoute } from "../domain/locateRoute";
 export { readAndHashZip, type VerifiedZipPack } from "./packs/useZipPack";

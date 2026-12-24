@@ -10,11 +10,18 @@ import {
 import { useIdentify, type Row } from "../../core/ports";
 import { cleanText, formatProvenance } from "../../core/ports/facades/labels";
 
-function candidateDetails(c: Row): string {
+function candidatePart(c: Row) {
   const part = cleanText(c.part_number);
+  return part ? <code>{part}</code> : "";
+}
+
+function candidateNsn(c: Row) {
   const nsn = cleanText(c.nsn);
-  const prov = formatProvenance(c.basis_class, c.verification_status, null);
-  return [part ? `Part ${part}` : "", nsn ? `NSN ${nsn}` : "", prov].filter(Boolean).join(", ");
+  return nsn ? <code>{nsn}</code> : "";
+}
+
+function candidateBasis(c: Row): string {
+  return formatProvenance(c.basis_class, c.verification_status, null);
 }
 
 export interface IdentifyActs {
@@ -37,7 +44,9 @@ export function IdentifyBody({ onOpenPlace, onJoinSession, onOpenPlate }: Identi
       priority: true,
       cell: (c) => String(c.canonical_name || c.name_as_written),
     },
-    { key: "details", header: "Identity", priority: true, cell: (c) => candidateDetails(c) },
+    { key: "part", header: "Part number", priority: true, cell: candidatePart },
+    { key: "nsn", header: "NSN", priority: true, cell: candidateNsn },
+    { key: "basis", header: "Basis", cell: candidateBasis },
   ];
 
   return (
@@ -65,7 +74,7 @@ export function IdentifyBody({ onOpenPlace, onJoinSession, onOpenPlate }: Identi
             rowKey={(c) => String(c.id)}
             selectedKey={id.chosen ? String(id.chosen.id) : null}
             onSelect={(c) => id.selectCandidate(c)}
-            emptyMessage="No candidate. The fragment stands unmatched; it enters the nomenclature resolution queue when the register is next built."
+            emptyMessage="No candidate. The fragment stands unmatched."
             ariaLabel="Identify candidates"
           />
         </>
