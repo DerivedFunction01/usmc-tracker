@@ -19,7 +19,10 @@
  * are not separable from slug words and stand under the charset
  * and prefix grammar instead. Declared prefixes are the
  * specification's class-kind prefixes (str-, fst-, plt-) unioned
- * with the family prefixes the tree's own class manifests declare.
+ * with the prefixes the tree's own class manifests carry: a class
+ * manifest's declared prefix field where one stands declared, and
+ * otherwise the family-head derivation from its family_id values,
+ * the fallback for a class manifest that declares no prefix field.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -71,6 +74,11 @@ function declaredPrefixes(root, packs) {
       if (!path.basename(f).endsWith("-manifest.json")) continue;
       const parsed = readJsonSafe(f);
       if (!parsed.ok || !parsed.data) continue;
+      const declared = typeof parsed.data.prefix === "string" ? parsed.data.prefix.trim().toLowerCase() : "";
+      if (/^[a-z0-9]+-$/.test(declared)) {
+        prefixes.add(declared);
+        continue;
+      }
       const families = Array.isArray(parsed.data.families) ? parsed.data.families : [];
       for (const fam of families) {
         const id = typeof fam?.family_id === "string" ? fam.family_id : "";
@@ -407,6 +415,12 @@ export function selfTest() {
       geometry_ref: { obj_path: "obj/fst-hex-bolt.obj" },
       svg_refs: { top_down: "svg/plan/fst-hex-bolt-top.svg", front_elevation: "svg/elev/fst-hex-bolt-elev.svg" },
     }));
+    // A class whose declared prefix is digit-bearing: the class
+    // manifest's prefix field declares it in the contract form,
+    // and its family_id head (Q5-FAM-01) is not letters alone, so
+    // the family-head derivation could never state it.
+    writeFile(dir, "packs/shared/assets/q5-grouped-manifest.json", JSON.stringify({ schema: "q5-grouped-assets-manifest", prefix: "q5-", families: [{ family_id: "Q5-FAM-01", files: {} }] }));
+    writeFile(dir, "packs/shared/assets/geometry/q5-grouped/q5-fam-01.spec.json", "{}\n");
     writeFile(dir, "packs/shared/assets/obj/fst-hex-bolt.obj", "o bolt\n");
     writeFile(dir, "packs/shared/assets/svg/plan/fst-hex-bolt-top.svg", "<svg/>\n");
     writeFile(dir, "packs/shared/assets/svg/elev/fst-hex-bolt-elev.svg", "<svg/>\n");
@@ -493,6 +507,22 @@ export function selfTest() {
     const missing = bad.findings.filter((f) => f.category === "rendition-declared-missing");
     assert.equal(missing.length, 2);
     assert.equal(bad.findings.filter((f) => f.category === "rendition-undeclared-on-disk").length, 0);
+
+    // Declared-prefix conviction: on a tree whose only class
+    // declares the digit-bearing prefix, a file under that prefix
+    // validates (the conforming tree above) and a file outside it
+    // still convicts by filename-prefix, exactly once.
+    const outside = withTempDir("gate_pack_layout_prefix_", (d4) => {
+      writeFile(d4, "packs/shared/pack-manifest.json", JSON.stringify({ id: "shared", mounts: [] }));
+      writeFile(d4, "packs/shared/assets/q5-grouped-manifest.json", JSON.stringify({ schema: "q5-grouped-assets-manifest", prefix: "q5-", families: [{ family_id: "Q5-FAM-01", files: {} }] }));
+      writeFile(d4, "packs/shared/assets/geometry/q5-grouped/q5-fam-01.spec.json", "{}\n");
+      writeFile(d4, "packs/shared/assets/geometry/q5-grouped/zz-fam-01.spec.json", "{}\n");
+      return scan(d4);
+    });
+    assert.equal(outside.verdict, "FAIL");
+    assert.equal(outside.findings.length, 1, JSON.stringify(outside.findings, null, 2));
+    assert.equal(outside.findings[0].category, "filename-prefix");
+    assert.ok(outside.findings[0].path.endsWith("zz-fam-01.spec.json"));
 
     // Fail-closed: no packs population at all.
     const empty = withTempDir("gate_pack_layout_empty_", (d3) => scan(d3));
