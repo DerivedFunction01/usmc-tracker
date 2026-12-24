@@ -78,11 +78,11 @@ export function AuditPacket({ onNavigate }: Props) {
       </div>
 
       <section aria-label="Pack integrity">
-        <h3 className="ui-section-title">1. Pack Integrity and SHA-256 Lineage</h3>
+        <h3 className="ui-section-title">1. Pack Integrity</h3>
         <KeyValueTable
           rows={[
             { label: "Population", value: data.populationLabel },
-            { label: "Active Pack SHA-256", value: <span className="ui-mono">{data.packSha256}</span> },
+            { label: "Pack ID", value: <span className="ui-mono">{data.packSha256.slice(0, 12)}</span> },
             { label: "NAVSUP P-485 Closed Sessions", value: String(data.closedSessionsCount) },
             {
               label: "Lineage Validated",

@@ -10,7 +10,7 @@ import {
   FilterBar,
   Input,
   KeyValueTable,
-  SegmentedControl,
+  SectionTabs,
   Select,
   SplitPane,
   StatusDot,
@@ -64,7 +64,7 @@ function buildIdentityLine(item: Row): string {
 }
 
 function qtyDisplay(item: Row): string {
-  const oh = cleanText(item.qty_on_hand_raw);
+  const oh = cleanText(item.qty_on_hand_raw) || cleanText(item.qty_on_hand_num);
   const req = cleanText(item.qty_required_raw);
   if (oh && req) return `${oh} / ${req}`;
   if (oh) return `${oh} OH`;
@@ -101,31 +101,89 @@ interface Props {
   onNavigate?: (view: ViewKey, param?: string | null) => void;
 }
 
-type DetailSegment = "record" | "condition" | "media";
+type DetailSegment = "record" | "containment" | "lifecycle" | "history";
 
-/** Register: FilterBar over the one DataTable, the Inspector beside it
- * on desktop and over it as a drawer below desktop width, and the full
- * record as a segmented surface with the staged condition edit. */
+interface RegisterJournal {
+  search: string;
+  statusFilter: string;
+  system: { v: string | null } | null;
+  inspectedId: string | null;
+  segment: DetailSegment;
+  scrollTop: number;
+}
+
+/** The surface's standing state, journaled per population: leaving
+ * the surface (for the inspect route above all) and returning
+ * restores it field for field. */
+const journalByPopulation = new Map<string, RegisterJournal>();
+
+/** Register: FilterBar over the one DataTable, the Inspector beside
+ * it on desktop and over it as a drawer below desktop width. The
+ * Inspector is the only detail form: the singular record stands in
+ * it segmented (Record, Containment, Lifecycle, History). */
 export function Register({ initialOptions, initialItemId, onClearExternalFilter, onNavigate }: Props) {
   const [system, setSystem] = useState<{ v: string | null } | null>(null);
-  const [itemId, setItemId] = useState<string | null>(initialItemId ?? null);
   const [localSearch, setLocalSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [note, setNote] = useState("");
   const [condCode, setCondCode] = useState("");
   const [condNote, setCondNote] = useState("");
   const [condMsg, setCondMsg] = useState("");
-  const [inspectedId, setInspectedId] = useState<string | null>(null);
+  const [inspectedId, setInspectedId] = useState<string | null>(initialItemId ?? null);
   const [segment, setSegment] = useState<DetailSegment>("record");
   const belowDesktop = useBelowDesktop();
   const fileRef = useRef<HTMLInputElement>(null);
+  const restoredForRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (initialItemId) setItemId(initialItemId);
+    if (initialItemId) setInspectedId(initialItemId);
   }, [initialItemId]);
 
   const activeOptions = initialOptions ?? undefined;
-  const reg = useRegister(system, itemId, activeOptions);
+  const reg = useRegister(system, inspectedId, activeOptions);
+  const population = reg.population;
+
+  // Restore the journaled state for this population, once it stands.
+  useEffect(() => {
+    if (!reg.ready || !population || restoredForRef.current === population) return;
+    restoredForRef.current = population;
+    const saved = journalByPopulation.get(population);
+    if (!saved) return;
+    setLocalSearch(saved.search);
+    setStatusFilter(saved.statusFilter);
+    setSystem(saved.system);
+    setSegment(saved.segment);
+    if (!initialItemId) setInspectedId(saved.inspectedId);
+    const main = document.querySelector(".ui-app-main");
+    if (main && saved.scrollTop > 0) {
+      requestAnimationFrame(() => {
+        main.scrollTop = saved.scrollTop;
+      });
+    }
+  }, [reg.ready, population, initialItemId]);
+
+  // Journal the standing state as it changes, and at unmount.
+  useEffect(() => {
+    if (!population) return;
+    const main = document.querySelector(".ui-app-main");
+    journalByPopulation.set(population, {
+      search: localSearch,
+      statusFilter,
+      system,
+      inspectedId,
+      segment,
+      scrollTop: main?.scrollTop ?? journalByPopulation.get(population)?.scrollTop ?? 0,
+    });
+  }, [population, localSearch, statusFilter, system, inspectedId, segment]);
+
+  useEffect(() => {
+    return () => {
+      if (!population) return;
+      const main = document.querySelector(".ui-app-main");
+      const prev = journalByPopulation.get(population);
+      if (prev && main) journalByPopulation.set(population, { ...prev, scrollTop: main.scrollTop });
+    };
+  }, [population]);
 
   const statusOptions = useMemo(() => {
     const seen = new Map<string, number>();
@@ -169,12 +227,12 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
 
   useEffect(() => {
     setCondMsg("");
-  }, [itemId]);
+  }, [inspectedId]);
 
   useEffect(() => {
     setCondCode(reg.itemCondition.conditionCode);
     setCondNote(reg.itemCondition.conditionNote);
-  }, [itemId, reg.itemCondition.conditionCode, reg.itemCondition.conditionNote]);
+  }, [inspectedId, reg.itemCondition.conditionCode, reg.itemCondition.conditionNote]);
 
   if (!reg.ready) return <p>Import a records pack to open the register.</p>;
 
@@ -188,144 +246,9 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
         activeOptions.search),
   );
 
-  if (itemId) {
-    const item = reg.item;
-    if (!item) {
-      return (
-        <EmptyStrip
-          message="Item not held in active register."
-          action={
-            <Button variant="ghost" size="compact" onClick={() => setItemId(null)}>
-              Back to register
-            </Button>
-          }
-        />
-      );
-    }
-    const identityLine = buildIdentityLine(item);
-    const systemKit = cleanText(item.system_or_kit);
-    const qtyRequired = cleanText(item.qty_required_raw);
-    const qtyOnHand = cleanText(item.qty_on_hand_raw);
-    const conditionText = formatConditionCode(reg.itemCondition.conditionCode);
-    const provenanceText = formatProvenance(item.basis_class, item.verification_status, item.settled_by);
-    const sourceText = cleanText(item.source_ref);
-
-    return (
-      <div className="ui-view">
-        <div className="ui-form-row">
-          <Button variant="ghost" size="compact" onClick={() => setItemId(null)}>
-            Back to register
-          </Button>
-          {onNavigate && (
-            <Button variant="ghost" size="compact" onClick={() => onNavigate("inspect", itemId)}>
-              Inspect model
-            </Button>
-          )}
-        </div>
-        <h2 className="ui-view-title">{label(item)}</h2>
-        <SegmentedControl
-          ariaLabel="Record segment"
-          options={[
-            { value: "record", label: "Record" },
-            { value: "condition", label: "Condition" },
-            { value: "media", label: `Media (${reg.photos.length})` },
-          ]}
-          value={segment}
-          onChange={(v) => setSegment(v as DetailSegment)}
-        />
-        {segment === "record" && (
-          <KeyValueTable
-            rows={[
-              { label: "Register ID", value: String(item.id) },
-              ...(identityLine ? [{ label: "Identity", value: identityLine }] : []),
-              ...(systemKit ? [{ label: "System or kit", value: systemKit }] : []),
-              ...(qtyRequired ? [{ label: "Quantity required", value: qtyRequired }] : []),
-              ...(qtyOnHand ? [{ label: "Quantity on hand", value: qtyOnHand }] : []),
-              ...(conditionText ? [{ label: "Condition code", value: conditionText }] : []),
-              ...(provenanceText ? [{ label: "Provenance", value: provenanceText }] : []),
-              ...(sourceText ? [{ label: "Source", value: sourceText }] : []),
-            ]}
-          />
-        )}
-        {segment === "condition" && (
-          <section aria-label="Condition record">
-            <div className="ui-form-grid">
-              <Field label="Code">
-                <Select
-                  label="Condition code"
-                  compact
-                  value={condCode}
-                  onChange={(val) => setCondCode(val)}
-                  options={CONDITION_CODE_OPTIONS}
-                />
-              </Field>
-              <Field label="Note">
-                <Input
-                  value={condNote}
-                  onChange={(e) => setCondNote(e.target.value)}
-                  placeholder="Inspection observation or deficiency note"
-                />
-              </Field>
-              <div>
-                <Button
-                  size="compact"
-                  variant="primary"
-                  onClick={() => {
-                    try {
-                      reg.updateCondition(itemId, condCode, condNote);
-                      setCondMsg("Condition saved.");
-                    } catch (err) {
-                      setCondMsg(`Save failed: ${err instanceof Error ? err.message : String(err)}`);
-                    }
-                  }}
-                >
-                  Save condition
-                </Button>
-              </div>
-              {condMsg && <p className="ui-muted">{condMsg}</p>}
-            </div>
-          </section>
-        )}
-        {segment === "media" && (
-          <section aria-label="Item media">
-            <div role="list">
-              {reg.photos.map((p) => (
-                <div role="listitem" key={String(p.id)}>
-                  {String(p.id)} {String(p.caption ?? "")}
-                </div>
-              ))}
-              {reg.photos.length === 0 && <EmptyStrip message="No photographs held against this item." />}
-            </div>
-            <div className="ui-form-row">
-              <FileTrigger
-                ref={fileRef}
-                accept="image/*"
-                size="compact"
-                onChange={async (e) => {
-                  const file = e.target.files?.[0];
-                  e.target.value = "";
-                  if (!file) return;
-                  try {
-                    const id = await reg.attachPhoto(itemId, file, "");
-                    setNote(`Photograph attached as ${id}; export the asset-delta pack to move it`);
-                  } catch (err) {
-                    setNote(`Attach refused: ${err instanceof Error ? err.message : String(err)}`);
-                  }
-                }}
-              >
-                Attach a photograph
-              </FileTrigger>
-              {note && <span className="ui-muted">{note}</span>}
-            </div>
-          </section>
-        )}
-      </div>
-    );
-  }
-
   const hasLocalFilter = Boolean(localSearch.trim() || statusFilter || system);
   const inspectedRow = inspectedId
-    ? filteredItems.find((r) => String(r.id) === inspectedId) ?? null
+    ? filteredItems.find((r) => String(r.id) === inspectedId) ?? reg.item
     : null;
 
   const columns: DataTableColumn<Row>[] = [
@@ -398,35 +321,214 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
           {String(inspectedRow.id)}
         </Badge>
       </div>
-      <KeyValueTable
-        rows={[
-          ...(fscOf(inspectedRow.nsn)
-            ? [{ label: "FSC", value: fscOf(inspectedRow.nsn) }]
-            : []),
-          ...(cleanText(inspectedRow.system_or_kit)
-            ? [{ label: "System", value: cleanText(inspectedRow.system_or_kit) }]
-            : []),
-          ...(cleanText(inspectedRow.part_number)
-            ? [{ label: "Part No.", value: cleanText(inspectedRow.part_number) }]
-            : []),
-          ...(cleanText(inspectedRow.nsn)
-            ? [{ label: "NSN", value: cleanText(inspectedRow.nsn) }]
-            : []),
-          ...(cleanText(inspectedRow.qty_required_raw)
-            ? [{ label: "Required", value: cleanText(inspectedRow.qty_required_raw) }]
-            : []),
-          ...(cleanText(inspectedRow.qty_on_hand_raw)
-            ? [{ label: "On hand", value: cleanText(inspectedRow.qty_on_hand_raw) }]
-            : []),
-          {
-            label: "Status",
-            value: humanLabel(inspectedRow.verification_status) || "Unverified",
-          },
+      <SectionTabs
+        ariaLabel="Record segments"
+        tabs={[
+          { id: "record", label: "Record" },
+          { id: "containment", label: "Containment" },
+          { id: "lifecycle", label: "Lifecycle" },
+          { id: "history", label: "History" },
         ]}
+        activeId={segment}
+        onSelect={(id) => setSegment(id as DetailSegment)}
       />
-      <Button variant="primary" size="compact" onClick={() => setItemId(String(inspectedRow.id))}>
-        Open full record
-      </Button>
+      {segment === "record" && (
+        <>
+          <KeyValueTable
+            rows={[
+              ...(buildIdentityLine(inspectedRow)
+                ? [{ label: "Identity", value: buildIdentityLine(inspectedRow) }]
+                : []),
+              ...(fscOf(inspectedRow.nsn)
+                ? [{ label: "FSC", value: fscOf(inspectedRow.nsn) }]
+                : []),
+              ...(cleanText(inspectedRow.system_or_kit)
+                ? [{ label: "System", value: cleanText(inspectedRow.system_or_kit) }]
+                : []),
+              ...(cleanText(inspectedRow.part_number)
+                ? [{ label: "Part No.", value: cleanText(inspectedRow.part_number) }]
+                : []),
+              ...(cleanText(inspectedRow.nsn)
+                ? [{ label: "NSN", value: cleanText(inspectedRow.nsn) }]
+                : []),
+              ...(cleanText(inspectedRow.qty_required_raw)
+                ? [{ label: "Required", value: cleanText(inspectedRow.qty_required_raw) }]
+                : []),
+              {
+                label: "On hand",
+                value:
+                  cleanText(inspectedRow.qty_on_hand_raw) ||
+                  cleanText(inspectedRow.qty_on_hand_num) ||
+                  "Not recorded",
+              },
+              {
+                label: "Status",
+                value: humanLabel(inspectedRow.verification_status) || "Unverified",
+              },
+            ]}
+          />
+          <section aria-label="Item media">
+            <h4 className="ui-section-title">Media ({reg.photos.length})</h4>
+            <div role="list">
+              {reg.photos.map((p) => (
+                <div role="listitem" key={String(p.id)}>
+                  {String(p.id)} {String(p.caption ?? "")}
+                </div>
+              ))}
+              {reg.photos.length === 0 && <EmptyStrip message="No photographs held against this item." />}
+            </div>
+            <div className="ui-form-row">
+              <FileTrigger
+                ref={fileRef}
+                accept="image/*"
+                size="compact"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  e.target.value = "";
+                  if (!file || !inspectedId) return;
+                  try {
+                    const id = await reg.attachPhoto(inspectedId, file, "");
+                    setNote(`Photograph attached as ${id}; export the asset-delta pack to move it`);
+                  } catch (err) {
+                    setNote(`Attach refused: ${err instanceof Error ? err.message : String(err)}`);
+                  }
+                }}
+              >
+                Attach a photograph
+              </FileTrigger>
+              {note && <span className="ui-muted">{note}</span>}
+            </div>
+          </section>
+        </>
+      )}
+      {segment === "containment" && (
+        <KeyValueTable
+          rows={[
+            {
+              label: "Location",
+              value: reg.containment.locationName
+                ? `${reg.containment.locationName} (${cleanText(inspectedRow.location_id)})`
+                : "Unlocated",
+            },
+            ...(cleanText(inspectedRow.plate_id)
+              ? [
+                  {
+                    label: "Plate",
+                    value: cleanText(inspectedRow.callout_no)
+                      ? `${cleanText(inspectedRow.plate_id)}, callout ${cleanText(inspectedRow.callout_no)}`
+                      : cleanText(inspectedRow.plate_id),
+                  },
+                ]
+              : []),
+            ...(cleanText(inspectedRow.system_or_kit)
+              ? [{ label: "System or kit", value: cleanText(inspectedRow.system_or_kit) }]
+              : []),
+            ...(reg.containment.kits.length > 0
+              ? [{ label: "Kit membership", value: reg.containment.kits.join(", ") }]
+              : []),
+          ]}
+        />
+      )}
+      {segment === "lifecycle" && (
+        <>
+          <KeyValueTable
+            rows={[
+              {
+                label: "Condition code",
+                value: formatConditionCode(reg.itemCondition.conditionCode) || "Not recorded",
+              },
+              ...(reg.itemCondition.conditionNote
+                ? [{ label: "Condition note", value: reg.itemCondition.conditionNote }]
+                : []),
+              {
+                label: "Verification",
+                value: humanLabel(inspectedRow.verification_status) || "Unverified",
+              },
+              ...(formatProvenance(inspectedRow.basis_class, inspectedRow.verification_status, inspectedRow.settled_by)
+                ? [
+                    {
+                      label: "Provenance",
+                      value: formatProvenance(
+                        inspectedRow.basis_class,
+                        inspectedRow.verification_status,
+                        inspectedRow.settled_by,
+                      ),
+                    },
+                  ]
+                : []),
+              ...(cleanText(inspectedRow.source_ref)
+                ? [{ label: "Source", value: cleanText(inspectedRow.source_ref) }]
+                : []),
+            ]}
+          />
+          <section aria-label="Condition record">
+            <div className="ui-form-grid">
+              <Field label="Code">
+                <Select
+                  label="Condition code"
+                  compact
+                  value={condCode}
+                  onChange={(val) => setCondCode(val)}
+                  options={CONDITION_CODE_OPTIONS}
+                />
+              </Field>
+              <Field label="Note">
+                <Input
+                  value={condNote}
+                  onChange={(e) => setCondNote(e.target.value)}
+                  placeholder="Inspection observation or deficiency note"
+                />
+              </Field>
+              <div>
+                <Button
+                  size="compact"
+                  variant="primary"
+                  onClick={() => {
+                    if (!inspectedId) return;
+                    try {
+                      reg.updateCondition(inspectedId, condCode, condNote);
+                      setCondMsg("Condition saved.");
+                    } catch (err) {
+                      setCondMsg(`Save failed: ${err instanceof Error ? err.message : String(err)}`);
+                    }
+                  }}
+                >
+                  Save condition
+                </Button>
+              </div>
+              {condMsg && <p className="ui-muted">{condMsg}</p>}
+            </div>
+          </section>
+        </>
+      )}
+      {segment === "history" && (
+        <div role="list" aria-label="Record history">
+          {reg.history.adjustments.map((a) => (
+            <div role="listitem" key={String(a.id)}>
+              Count adjustment {String(a.adjusted_on ?? "")}: recount {String(a.recount_qty ?? "")}
+              {a.reason ? `, ${String(a.reason)}` : ""} ({String(a.author ?? "")})
+            </div>
+          ))}
+          {reg.history.shortfalls.map((s) => (
+            <div role="listitem" key={String(s.id)}>
+              Shortfall {humanLabel(s.shortfall_class ?? s.class) || String(s.shortfall_class ?? s.class ?? "")}
+              {s.note ? `: ${String(s.note)}` : ""}
+            </div>
+          ))}
+          {reg.history.adjustments.length === 0 && reg.history.shortfalls.length === 0 && (
+            <EmptyStrip message="No adjustments or shortfalls stand on this record." />
+          )}
+        </div>
+      )}
+      {onNavigate && (
+        <Button
+          variant="ghost"
+          size="compact"
+          onClick={() => onNavigate("inspect", String(inspectedRow.id))}
+        >
+          Inspect model
+        </Button>
+      )}
     </div>
   );
 

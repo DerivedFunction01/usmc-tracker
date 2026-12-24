@@ -171,7 +171,7 @@ export function Custody() {
       <div className="ui-view-head">
         <h2 className="ui-view-title">Custody and Shift Turnover</h2>
         <span className="ui-view-sub">
-          {port.storageBackend}: {port.population || "Active Pack"}, {port.activeLoaners.length} loaners,{" "}
+          {port.population || "Active Pack"}, {port.activeLoaners.length} loaners,{" "}
           {port.snapshots.length} snapshots
         </span>
       </div>

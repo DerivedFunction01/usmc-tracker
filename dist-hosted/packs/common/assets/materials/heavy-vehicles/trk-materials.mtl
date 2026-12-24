@@ -1,0 +1,85 @@
+# Shared materials for Class 8 generic tractor-trailer asset additions
+
+newmtl mat_fleet_white
+Ka 0.18 0.19 0.20
+Kd 0.86 0.87 0.85
+Ks 0.35 0.35 0.35
+Ns 60.0
+d 1.0
+
+newmtl mat_cab_navy
+Ka 0.08 0.10 0.14
+Kd 0.19 0.28 0.39
+Ks 0.42 0.44 0.48
+Ns 72.0
+d 1.0
+
+newmtl mat_steel_dark
+Ka 0.07 0.07 0.08
+Kd 0.20 0.22 0.24
+Ks 0.30 0.30 0.32
+Ns 40.0
+d 1.0
+
+newmtl mat_aluminum_rib
+Ka 0.18 0.19 0.20
+Kd 0.74 0.76 0.78
+Ks 0.50 0.52 0.54
+Ns 80.0
+d 1.0
+
+newmtl mat_chrome
+Ka 0.22 0.23 0.25
+Kd 0.78 0.80 0.84
+Ks 0.90 0.90 0.92
+Ns 140.0
+d 1.0
+
+newmtl mat_tire_rubber
+Ka 0.04 0.04 0.04
+Kd 0.11 0.11 0.12
+Ks 0.08 0.08 0.08
+Ns 12.0
+d 1.0
+
+newmtl mat_cab_glass
+Ka 0.06 0.09 0.12
+Kd 0.16 0.26 0.34
+Ks 0.85 0.90 0.95
+Ns 160.0
+d 1.0
+
+newmtl mat_wood_deck
+Ka 0.14 0.10 0.07
+Kd 0.48 0.35 0.22
+Ks 0.08 0.07 0.06
+Ns 14.0
+d 1.0
+
+newmtl mat_amber_light
+Ka 0.25 0.15 0.02
+Kd 0.92 0.58 0.08
+Ks 0.40 0.30 0.10
+Ns 50.0
+d 1.0
+
+newmtl mat_red_light
+Ka 0.22 0.03 0.03
+Kd 0.84 0.12 0.10
+Ks 0.40 0.20 0.20
+Ns 50.0
+d 1.0
+
+newmtl mat_headlight
+Ka 0.26 0.26 0.24
+Kd 0.95 0.94 0.86
+Ks 0.70 0.70 0.65
+Ns 110.0
+d 1.0
+
+newmtl mat_mudflap_rubber
+Ka 0.04 0.04 0.04
+Kd 0.13 0.13 0.14
+Ks 0.05 0.05 0.05
+Ns 10.0
+d 1.0

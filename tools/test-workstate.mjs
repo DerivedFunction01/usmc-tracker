@@ -34,6 +34,7 @@ function fakeMember(name, behavior) {
     saved: null,
     async save(s) { this.saved = s; },
     async load() { return this.saved; },
+    async clear() { this.saved = null; },
   };
   return {
     name,
@@ -74,9 +75,13 @@ function fakeMember(name, behavior) {
     composite.selection.selected === "floor" && attempts.length === 2 &&
     attempts[0].ok === false && attempts[0].reason.includes("SecurityError"),
     JSON.stringify(attempts));
-  check("form: the composite's form names the selection and the decline",
-    composite.form.includes("floor") && composite.form.includes("declined"),
+  check("form: the composite's form is the selected member's form, no narration",
+    composite.form === "fake floor",
     composite.form);
+  await composite.clear();
+  check("clear: a cleared composite loads empty",
+    (await composite.load()) === null,
+    "load after clear");
 }
 
 /* 3. The real OPFS member against an in-memory OPFS: it opens,

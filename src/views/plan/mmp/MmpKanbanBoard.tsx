@@ -4,7 +4,7 @@ import { humanLabel } from "../../../core/ports/facades/labels";
  * 390px tap column switcher bar, explicit sign-off prompt for Done/Verified, click-to-zoom spatial link. */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, MapPin, Plus } from "lucide-react";
-import { HelpPopover, Kbd } from "../../../ui";
+import { HelpPopover } from "../../../ui";
 import { Button, Input, Select } from "../../../ui";
 import {
   ALLOWED_CATEGORIES,
@@ -23,6 +23,7 @@ export interface MmpKanbanBoardProps {
   refDate: string;
   onMoveTask: (uid: string, nextStatus: MmpStatus, signOffInitials?: string) => void;
   onAddTask: (task: MmpTask) => void;
+  onDiscardTask: (uid: string) => void;
   onZoomToNode: (nodeId: string, itemId?: string) => void;
 }
 
@@ -31,6 +32,7 @@ export function MmpKanbanBoard({
   refDate,
   onMoveTask,
   onAddTask,
+  onDiscardTask,
   onZoomToNode,
 }: MmpKanbanBoardProps) {
   const [activeCol, setActiveCol] = useState<MmpStatus>("THIS_DRILL");
@@ -150,7 +152,6 @@ export function MmpKanbanBoard({
     <div className="mmp-board-wrap" data-testid="mmp-kanban-board">
       <div className="mmp-board-bar">
         <div className="mmp-keys-hint">
-          <Kbd>J</Kbd><Kbd>K</Kbd> nav, <Kbd>H</Kbd><Kbd>L</Kbd> col, <Kbd>1</Kbd>-<Kbd>5</Kbd> move, <Kbd>Enter</Kbd> zoom
           <HelpPopover label="Kanban help" testId="help-mmp-kanban">
             Flat 5-column MMP board. Click any card to zoom to its linked asset/room. Moving to Done (5) requires custodian initials.
           </HelpPopover>
@@ -295,6 +296,19 @@ export function MmpKanbanBoard({
                             onChange={(val) => requestMove(t, val as MmpStatus)}
                             options={MMP_KANBAN_COLUMNS.map((opt) => ({ value: opt.key, label: `${opt.num}. ${opt.shortLabel}` }))}
                           />
+                          <span onClick={(e) => e.stopPropagation()}>
+                            <Button
+                              size="compact"
+                              variant="danger"
+                              armable
+                              armLabel="Discard task?"
+                              aria-label={`Discard task ${t.task_uid}`}
+                              data-testid={`mmp-discard-${t.task_uid}`}
+                              onClick={() => onDiscardTask(t.task_uid)}
+                            >
+                              Discard
+                            </Button>
+                          </span>
                         </div>
                       </article>
                     );

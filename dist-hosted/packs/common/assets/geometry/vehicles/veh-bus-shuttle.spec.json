@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "gov_bus_shuttle",
+  "display_name": "Generic Transit Shuttle Bus",
+  "asset_class": "vehicle",
+  "fidelity_tier": "provisional_proxy",
+  "owner_determination_notes": "Tolerances follow the canonical grounded form (max of tolerance_abs_m and tolerance_pct) under skills/asset_modeling_qa/references/lod-and-budgets.md; class floors in the gate are sanity floors declared as owner determinations.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 7.6,
+    "y": 2.95,
+    "z": 2.44,
+    "tolerance_pct": 1.0,
+    "basis": "owner_determination: generic cutaway shuttle bus class envelope (approx. 7.60 m L x 2.44 m W x 2.95 m H, wheelbase 4.50 m)",
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REF-gov_bus_shuttle-01",
+      "tier": "secondary",
+      "type": "oem_class_envelope",
+      "locator": "GSA cutaway shuttle bus class (Ford E-450 / Blue Bird proportions: ~7.60 m L x 2.44 m W x 2.95 m H, WB 4.50 m)",
+      "status": "provisional_proxy",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "body_lower",
+      "part_name": "Body Lower",
+      "side": "centerline",
+      "station_x": "full_length",
+      "height_band_y": "body",
+      "facing_normal": "symmetric",
+      "parent_mount": "chassis",
+      "evidence_tier": "provisional_proxy"
+    },
+    {
+      "group_id": "bumper_front",
+      "part_name": "Bumper Front",
+      "side": "centerline",
+      "station_x": "full_length",
+      "height_band_y": "body",
+      "facing_normal": "symmetric",
+      "parent_mount": "chassis",
+      "evidence_tier": "provisional_proxy"
+    },
+    {
+      "group_id": "bumper_rear",
+      "part_name": "Bumper Rear",
+      "side": "centerline",
+      "station_x": "full_length",
+      "height_band_y": "body",
+      "facing_normal": "symmetric",
+      "parent_mount": "chassis",
+      "evidence_tier": "provisional_proxy"
+    },
+    {
+      "group_id": "chassis",
+      "part_name": "Chassis",
+      "side": "centerline",
+      "station_x": "full_length",
+      "height_band_y": "body",
+      "facing_normal": "symmetric",
+      "parent_mount": "chassis",
+      "evidence_tier": "provisional_proxy"
+    },
+    {
+      "group_id": "destination_box",
+      "part_name": "Destination Box",
+      "side": "centerline",
+      "station_x": "full_length",
+      "height_band_y": "body",
+      "facing_normal": "symmetric",
+      "parent_mount": "chassis",
+      "evidence_tier": "provisional_proxy"
+    },
+    {
+      "group_id": "entry_door",
+      "part_name": "Entry Door",
+      "side": "centerline",
+      "station_x": "full_length",
+      "height_band_y": "body",
+      "facing_normal": "symmetric",
+      "parent_mount": "chassis",
+      "evidence_tier": "provisional_proxy"
+    },
+    {
+      "group_id": "grille",
+      "part_name": "Grille",
+      "side": "centerline",
+      "station_x": "full_length",
+      "height_band_y": "body",
+      "facing_normal": "symmetric",
+      "parent_mount": "chassis",
+      "evidence_tier": "provisional_proxy"
+    },
+    {
+      "group_id": "headlights",
+      "part_name": "Headlights",
+      "side": "centerline",
+      "station_x": "full_length",
+      "height_band_y": "body",
+      "facing_normal": "symmetric",
+      "parent_mount": "chassis",
+      "evidence_tier": "provisional_proxy"
+    },
+    {
+      "group_id": "hood",
+      "part_name": "Hood",
+      "side": "centerline",
+      "station_x": "full_length",
+      "height_band_y": "body",
+      "facing_normal": "symmetric",
+      "parent_mount": "chassis",
+      "evidence_tier": "provisional_proxy"
+    },
+    {
+      "group_id": "hvac_pod",
+      "part_name": "Hvac Pod",
+      "side": "centerline",
+      "station_x": "full_length",
+      "height_band_y": "body",
+      "facing_normal": "symmetric",
+      "parent_mount": "chassis",
+      "evidence_tier": "provisional_proxy"
+    },
+    {
+      "group_id": "side_mirrors",
+      "part_name": "Side Mirrors",
+      "side": "centerline",
+      "station_x": "full_length",
+      "height_band_y": "body",
+      "facing_normal": "symmetric",
+      "parent_mount": "chassis",
+      "evidence_tier": "provisional_proxy"
+    },
+    {
+      "group_id": "taillights",
+      "part_name": "Taillights",
+      "side": "centerline",
+      "station_x": "full_length",
+      "height_band_y": "body",
+      "facing_normal": "symmetric",
+      "parent_mount": "chassis",
+      "evidence_tier": "provisional_proxy"
+    },
+    {
+      "group_id": "wheel_rims",
+      "part_name": "Wheel Rims",
+      "side": "centerline",
+      "station_x": "full_length",
+      "height_band_y": "body",
+      "facing_normal": "symmetric",
+      "parent_mount": "chassis",
+      "evidence_tier": "provisional_proxy"
+    },
+    {
+      "group_id": "wheels_tires",
+      "part_name": "Wheels Tires",
+      "side": "centerline",
+      "station_x": "full_length",
+      "height_band_y": "body",
+      "facing_normal": "symmetric",
+      "parent_mount": "chassis",
+      "evidence_tier": "provisional_proxy"
+    },
+    {
+      "group_id": "window_bays",
+      "part_name": "Window Bays",
+      "side": "centerline",
+      "station_x": "full_length",
+      "height_band_y": "body",
+      "facing_normal": "symmetric",
+      "parent_mount": "chassis",
+      "evidence_tier": "provisional_proxy"
+    },
+    {
+      "group_id": "windshield",
+      "part_name": "Windshield",
+      "side": "centerline",
+      "station_x": "full_length",
+      "height_band_y": "body",
+      "facing_normal": "symmetric",
+      "parent_mount": "chassis",
+      "evidence_tier": "provisional_proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Interior seating, dashboard, and underbody drivetrain are simplified external-view proxies."
+  ],
+  "required_verification_views": [
+    "ortho_front_-X",
+    "ortho_rear_+X",
+    "ortho_left_-Z",
+    "ortho_right_+Z",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "persp_3q_rear_left",
+    "closeup_key_subassemblies",
+    "clay_neutral",
+    "wireframe_overlay",
+    "reference_side_by_side_contact_sheet"
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  }
+}

@@ -2,7 +2,7 @@
 import { useCallback, useState } from "react";
 import { store } from "../instance";
 import type { Row } from "../db";
-import { getLocationName, searchIdentifyCandidates } from "../queries";
+import { findOpenSessionForLocation, getLocationName, searchIdentifyCandidates } from "../queries";
 import { useStoreVersion } from "./useStoreSubscription";
 
 export interface IdentifyPort {
@@ -12,6 +12,8 @@ export interface IdentifyPort {
   candidates: Row[] | null;
   chosen: Row | null;
   chosenLocationName: string | null;
+  chosenLocationId: string | null;
+  chosenOpenSessionId: string | null;
   search: () => void;
   selectCandidate: (candidate: Row) => void;
 }
@@ -43,6 +45,9 @@ export function useIdentify(): IdentifyPort {
     db && chosen && chosen.location_id
       ? getLocationName(db, String(chosen.location_id))
       : null;
+  const chosenLocationId = chosen && chosen.location_id ? String(chosen.location_id) : null;
+  const chosenOpenSession =
+    db && chosenLocationId ? findOpenSessionForLocation(db, chosenLocationId) : null;
 
   return {
     ready: Boolean(db),
@@ -51,6 +56,8 @@ export function useIdentify(): IdentifyPort {
     candidates,
     chosen,
     chosenLocationName,
+    chosenLocationId,
+    chosenOpenSessionId: chosenOpenSession ? String(chosenOpenSession.id) : null,
     search,
     selectCandidate,
   };

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140" role="img" aria-label="Double-leaf wire fence gate with barbed wire outrigger">
+  <rect x="0" y="0" width="240" height="140" rx="10" fill="#F2F4F7"/>
+  <line x1="14" y1="118" x2="226" y2="118" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="28" y1="38" x2="36" y2="16" stroke="#475569" stroke-width="2.4"/>
+  <line x1="90" y1="38" x2="98" y2="16" stroke="#475569" stroke-width="2.4"/>
+  <line x1="142" y1="38" x2="150" y2="16" stroke="#475569" stroke-width="2.4"/>
+  <line x1="204" y1="38" x2="212" y2="16" stroke="#475569" stroke-width="2.4"/>
+  <line x1="28" y1="18" x2="216" y2="18" stroke="#64748B" stroke-width="1.2"/>
+  <line x1="26" y1="25" x2="214" y2="25" stroke="#64748B" stroke-width="1.2"/>
+  <line x1="24" y1="32" x2="212" y2="32" stroke="#64748B" stroke-width="1.2"/>
+  <rect x="26" y="36" width="6" height="82" fill="#334155"/>
+  <rect x="208" y="36" width="6" height="82" fill="#334155"/>
+  <rect x="34" y="40" width="84" height="70" fill="none" stroke="#475569" stroke-width="3"/>
+  <rect x="122" y="40" width="84" height="70" fill="none" stroke="#475569" stroke-width="3"/>
+  <g stroke="#64748B" stroke-width="0.9">
+    <line x1="34" y1="40" x2="118" y2="110"/><line x1="118" y1="40" x2="34" y2="110"/>
+    <line x1="122" y1="40" x2="206" y2="110"/><line x1="206" y1="40" x2="122" y2="110"/>
+    <line x1="55" y1="40" x2="55" y2="110"/><line x1="76" y1="40" x2="76" y2="110"/><line x1="97" y1="40" x2="97" y2="110"/>
+    <line x1="143" y1="40" x2="143" y2="110"/><line x1="164" y1="40" x2="164" y2="110"/><line x1="185" y1="40" x2="185" y2="110"/>
+    <line x1="34" y1="75" x2="118" y2="75"/><line x1="122" y1="75" x2="206" y2="75"/>
+  </g>
+  <rect x="111" y="71" width="18" height="8" rx="1.5" fill="#F2560D" stroke="#9A3412" stroke-width="0.9"/>
+  <circle cx="127" cy="114" r="4" fill="#1E242B"/>
+  <text x="120" y="133" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="600" fill="#334155">wire_fence_gate_barbed (3.66x2.41 m)</text>
+</svg>

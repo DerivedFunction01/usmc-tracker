@@ -15,6 +15,27 @@ export function getRegisteredPacks(): RegisteredStarterPack[] {
   return __PACK_REGISTRY__;
 }
 
+/** The opening default, by the server's own rule read over the
+ * registry the build carries: a pack named as another pack's
+ * extends/mounts target is never the default; among the standalone
+ * packs with records, one carrying an inventory seed stands first,
+ * then registry order. Returns null when no pack carries records. */
+export function getDefaultStarterPackId(): string | null {
+  const reg = getRegisteredPacks().filter((p) => Boolean(p.starter_records_embedded));
+  if (reg.length === 0) return null;
+  const mountTargets = new Set<string>();
+  for (const p of getRegisteredPacks()) {
+    for (const ref of [...(p.extends ?? []), ...(p.mounts ?? [])]) {
+      const peer = getPackDescriptor(ref);
+      mountTargets.add(normalizePackKey(peer ? peer.pack_id : ref));
+    }
+  }
+  const standalone = reg.filter((p) => !mountTargets.has(normalizePackKey(p.pack_id)));
+  const pool = standalone.length > 0 ? standalone : reg;
+  const seeded = pool.find((p) => Boolean(p.has_inventory_seed));
+  return normalizePackKey((seeded ?? pool[0]).pack_id);
+}
+
 export function getPackDescriptor(packId: string | null | undefined): RegisteredStarterPack | null {
   const norm = normalizePackKey(packId);
   if (!norm) return null;

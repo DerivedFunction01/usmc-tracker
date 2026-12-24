@@ -82,3 +82,4 @@ export {
   type ModelViewerProps,
   type EmbeddedMesh,
 } from "./media/ModelViewer";
+export { ModelViewerRoute } from "./media/ModelViewerRoute";

@@ -478,7 +478,12 @@ export function App() {
                 onSelectSession={(id) => navigate("sessions", id)}
               />
             )}
-            {view === "identify" && <Identify />}
+            {view === "identify" && (
+              <Identify
+                onOpenPlace={(locationId) => navigate("place", locationId)}
+                onJoinSession={(sessionId) => navigate("sessions", sessionId)}
+              />
+            )}
             {view === "triage" && <Triage onNavigate={navigate} />}
             {view === "audit" && <AuditPacket onNavigate={navigate} />}
             {view === "custody" && <Custody />}
@@ -551,7 +556,12 @@ export function App() {
         operator={operator}
         onOperator={setOperator}
       />
-      <IdentifySheet open={identifyOpen} onClose={() => setIdentifyOpen(false)} />
+      <IdentifySheet
+        open={identifyOpen}
+        onClose={() => setIdentifyOpen(false)}
+        onOpenPlace={(locationId) => navigate("place", locationId)}
+        onJoinSession={(sessionId) => navigate("sessions", sessionId)}
+      />
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} providers={paletteProviders} />
     </div>
   );

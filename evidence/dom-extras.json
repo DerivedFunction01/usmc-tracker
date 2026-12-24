@@ -1,0 +1,36 @@
+{
+  "schema": "tracker-rendered-evidence-v1",
+  "captured_at": "2026-12-24T06:41:03.008Z",
+  "browser": "HeadlessChrome (playwright)",
+  "artifact": "dist-hosted/tracker-app.html",
+  "scanner": "dom-extras",
+  "counts": {
+    "badges_checked": 0,
+    "badge_overlaps": 0,
+    "painted_invisible": 0,
+    "targets_checked": 33,
+    "sub24": 0,
+    "sub44_touch": 0,
+    "sub44_desktop": 17
+  },
+  "violations": [],
+  "warnings": [
+    "[desktop_1440x900] Interactive target under 44px on a non-touch viewport: button.ui-btn.ui-btn-ghost.ui-btn-compact.ui-segmented-btn.is-active.active 38x44px",
+    "[desktop_1440x900] Interactive target under 44px on a non-touch viewport: button.ui-btn.ui-btn-ghost.ui-btn-compact.ui-segmented-btn 40x44px",
+    "[desktop_1440x900] Interactive target under 44px on a non-touch viewport: button.ui-destnav-item.is-active 208x36px",
+    "[desktop_1440x900] Interactive target under 44px on a non-touch viewport: button.ui-destnav-item 208x36px",
+    "[desktop_1440x900] Interactive target under 44px on a non-touch viewport: button.ui-destnav-item 208x36px",
+    "[desktop_1440x900] Interactive target under 44px on a non-touch viewport: button.ui-destnav-item 208x36px",
+    "[desktop_1440x900] Interactive target under 44px on a non-touch viewport: button.ui-destnav-item 208x36px",
+    "[desktop_1440x900] Interactive target under 44px on a non-touch viewport: button.ui-destnav-item 208x36px",
+    "[desktop_1440x900] Interactive target under 44px on a non-touch viewport: button.ui-destnav-item 208x36px",
+    "[desktop_1440x900] Interactive target under 44px on a non-touch viewport: button.ui-destnav-item 208x36px",
+    "[desktop_1440x900] Interactive target under 44px on a non-touch viewport: button.ui-destnav-item 208x36px",
+    "[desktop_1440x900] Interactive target under 44px on a non-touch viewport: button.ui-destnav-item 208x36px",
+    "[desktop_1440x900] Interactive target under 44px on a non-touch viewport: button.ui-destnav-item 208x36px",
+    "[desktop_1440x900] Interactive target under 44px on a non-touch viewport: button.ui-destnav-item 208x36px",
+    "[desktop_1440x900] Interactive target under 44px on a non-touch viewport: button.ui-destnav-item 208x36px",
+    "[desktop_1440x900] Interactive target under 44px on a non-touch viewport: button.ui-destnav-item 208x36px",
+    "[desktop_1440x900] Interactive target under 44px on a non-touch viewport: button.ui-destnav-item 208x36px"
+  ]
+}

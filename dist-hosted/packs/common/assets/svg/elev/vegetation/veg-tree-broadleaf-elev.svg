@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="140" viewBox="0 0 240 140" role="img" aria-label="tree_broadleaf_shade">
+  <rect x="0" y="0" width="240" height="140" fill="#f4f6f2" stroke="#2c3a2b" stroke-width="1.5"/>
+  <line x1="16" y1="112" x2="224" y2="112" stroke="#5b6659" stroke-width="1" stroke-dasharray="4 3"/>
+  <!-- Elevation (left) -->
+  <path d="M58 112 L63 82 L60 66 L67 66 L66 84 L73 112 Z" fill="#6d5239" stroke="#2b1f14" stroke-width="1.2"/>
+  <polygon points="40,68 48,48 64,34 80,42 90,60 82,76 58,78" fill="#3f6e33" stroke="#1f3a19" stroke-width="1.2"/>
+  <polygon points="46,52 58,28 74,30 82,48 66,58" fill="#528640" stroke="#1f3a19" stroke-width="1"/>
+  <polygon points="34,62 46,48 56,60 48,74" fill="#2e5425" stroke="#1f3a19" stroke-width="1"/>
+  <!-- Top plan (right) -->
+  <g transform="translate(172,66)">
+    <polygon points="-28,-8 -16,-26 8,-30 28,-16 30,8 16,26 -10,28 -26,14" fill="#3f6e33" stroke="#1f3a19" stroke-width="1.2"/>
+    <polygon points="-14,-10 4,-18 18,-6 14,12 -4,16 -16,6" fill="#528640" stroke="#1f3a19" stroke-width="0.9"/>
+    <circle cx="0" cy="0" r="4" fill="#6d5239" stroke="#2b1f14" stroke-width="0.8"/>
+  </g>
+  <text x="12" y="18" font-family="sans-serif" font-size="11" font-weight="bold" fill="#1e2a1d">tree_broadleaf_shade</text>
+  <text x="12" y="130" font-family="monospace" font-size="9.5" fill="#3a4738">ELEV: 7.50m H x 5.20m DIA (Y=0.0)</text>
+  <text x="150" y="130" font-family="monospace" font-size="9.5" fill="#3a4738">PLAN VIEW</text>
+</svg>

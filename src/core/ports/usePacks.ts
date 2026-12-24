@@ -24,6 +24,7 @@ export interface PacksPort {
   activePackKey: string | null;
   missingPackId: string | null;
   switchPack: (packId: string) => Promise<void>;
+  unloadPack: () => Promise<void>;
   importRecordsPack: (file: File) => Promise<void>;
   importAssetPack: (file: File) => Promise<void>;
   exportRecordsPack: (operator: string) => Promise<void>;
@@ -55,6 +56,15 @@ export function usePacks(): PacksPort {
       note(`switched to ${normalizePackKey(packId)}: ${report.detail}`);
     } catch (err) {
       note(`switch refused: ${err instanceof Error ? err.message : String(err)}`);
+    }
+  }, [note]);
+
+  const unloadPack = useCallback(async () => {
+    try {
+      await store.unloadPack();
+      note("pack unloaded");
+    } catch (err) {
+      note(`unload refused: ${err instanceof Error ? err.message : String(err)}`);
     }
   }, [note]);
 
@@ -114,10 +124,11 @@ export function usePacks(): PacksPort {
     divergence: store.divergence,
     missing,
     messages,
-    availablePacks: getRegisteredPacks().filter((p) => Boolean(p.starter_records_embedded)),
+    availablePacks: getRegisteredPacks(),
     activePackKey: store.activePackKey ?? (normalizePackKey(store.population) || null),
     missingPackId: store.missingPackId,
     switchPack,
+    unloadPack,
     importRecordsPack,
     importAssetPack,
     exportRecordsPack,
