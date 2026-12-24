@@ -1,7 +1,7 @@
 /* Deterministic generator for packs/motor-t/ showcase pack (612 rows, 7 archetypes).
  * JS port of generate-motor-t-pack.py; output is byte-identical to the
  * Python form (see the port proof record). */
-import { existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   OUT,
@@ -498,6 +498,13 @@ function readRegisterInputs() {
   return { endItems, lock };
 }
 
+/* The state document is a derived data file at the seed pair's
+ * scale, so it stands in the seed writer's compact form, not the
+ * pack-file indent form. */
+function writeVehicleState(vehicleState) {
+  writeFileSync(join(OUT, "vehicle_state.json"), `${JSON.stringify(vehicleState)}\n`, "utf8");
+}
+
 function buildStateDocument(invRows, triage, wpPack, mmpTasks, endItems, lock) {
   return buildVehicleState({
     rows: invRows,
@@ -530,7 +537,7 @@ function main() {
     // pack-file regeneration in this mode.
     const [mtRows, cmRows] = writeComposedPair(invRows, OUT);
     writeJson(join(OUT, "triage_holds.json"), { schema: "eaf-triage-holds-v1", pack_id: "motor-t", holds: triage });
-    writeJson(join(OUT, "vehicle_state.json"), vehicleState);
+    writeVehicleState(vehicleState);
     console.log(`Regenerated composed seed pair: motor-t ${mtRows.length} rows, common ${cmRows.length} rows, ${triage.length} holds, ${vehicleState.vehicles.length} vehicle state records`);
     return;
   }
@@ -550,7 +557,7 @@ function main() {
   writeJson(join(OUT, "work_packages.json"), wpPack);
   writeJson(join(OUT, "mmp_tasks.json"), { schema: "eaf-mmp-tasks-v1", pack_id: "motor-t", mos_id: "MOTOR-T", tasks: mmpTasks });
   writeJson(join(OUT, "triage_holds.json"), { schema: "eaf-triage-holds-v1", pack_id: "motor-t", holds: triage });
-  writeJson(join(OUT, "vehicle_state.json"), vehicleState);
+  writeVehicleState(vehicleState);
   writeJson(join(OUT, "bay_yard_scene_contract.json"), {
     schema: "bay-yard-scene-contract-v1", pack_id: "motor-t",
     basis: "proxy", dimensional_claim: false, privacy_clean: true,
