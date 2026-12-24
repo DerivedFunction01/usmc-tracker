@@ -13,8 +13,8 @@ export interface MapTile {
 }
 
 export interface MapViewProps {
-  mode: MapViewMode;
-  onModeChange: (mode: MapViewMode) => void;
+  mode?: MapViewMode;
+  onModeChange?: (mode: MapViewMode) => void;
   modes?: readonly MapViewMode[];
   /** Board mode: the place's own tiles. */
   tiles?: readonly MapTile[];
@@ -38,7 +38,7 @@ const MODE_LABELS: Record<MapViewMode, string> = {
  * unlocated tray is a tile of its own, never merged into a place.
  */
 export function MapView({
-  mode,
+  mode = "board",
   onModeChange,
   modes = ["board", "walk", "picture"],
   tiles = [],
@@ -49,12 +49,14 @@ export function MapView({
 }: MapViewProps) {
   return (
     <div className="ui-mapview" aria-label={ariaLabel}>
-      <SegmentedControl
-        ariaLabel="Place mode"
-        options={modes.map((m) => ({ value: m, label: MODE_LABELS[m] }))}
-        value={mode}
-        onChange={onModeChange}
-      />
+      {modes.length > 1 && onModeChange && (
+        <SegmentedControl
+          ariaLabel="Place mode"
+          options={modes.map((m) => ({ value: m, label: MODE_LABELS[m] }))}
+          value={mode}
+          onChange={onModeChange}
+        />
+      )}
       {mode === "board" && (
         <div className="ui-mapview-board">
           {tiles.map((tile) => (

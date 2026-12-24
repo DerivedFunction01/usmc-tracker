@@ -198,6 +198,7 @@ export function Readiness({ onNavigate }: Props) {
           <section aria-label="Bay density">
             <h3 className="ui-section-title">Bay density</h3>
             <MapView
+              modes={["board"]}
               tiles={heatCells.map((cell) => ({
                 id: cell.id,
                 name: shortBayLabel(cell.name),
