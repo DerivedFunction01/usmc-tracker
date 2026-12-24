@@ -86,14 +86,14 @@
   "overlay_default": "fullness",
   "geometry_ref": {
     "obj_path": "obj/str-rack-tire.obj",
-    "obj_sha256": "77e7965432ec65475c9279eac0cc60ae571220b44541bc94b99dab78268d1e82",
+    "obj_sha256": "41f3cc95b8385194d33c576c6030c3b2eb768211d858060f5830e2ab303b4b78",
     "reusable_single_mesh": true,
     "mesh_verification": {
-      "vertices": 264,
-      "faces": 396,
-      "groups": 4,
-      "bytes": 29010,
-      "edges": 594,
+      "vertices": 1470,
+      "faces": 1404,
+      "groups": 5,
+      "bytes": 66655,
+      "edges": 2808,
       "degenerate_faces": 0,
       "non_manifold_edges": 0,
       "inconsistent_winding_edges": 0,
@@ -112,7 +112,7 @@
     }
   },
   "svg_refs": {
-    "top_down": "svg/str-rack-tire-top.svg",
-    "front_elevation": "svg/str-rack-tire-elev.svg"
+    "top_down": "svg/plan/str-rack-tire-top.svg",
+    "front_elevation": "svg/elev/str-rack-tire-elev.svg"
   }
 }

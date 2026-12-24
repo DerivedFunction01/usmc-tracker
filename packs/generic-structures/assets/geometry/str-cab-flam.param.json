@@ -188,14 +188,14 @@
   "overlay_default": "last_verified",
   "geometry_ref": {
     "obj_path": "obj/str-cab-flam.obj",
-    "obj_sha256": "12716538cb94bc93ca013b741b3f089cd41c294e2c4128423f4de7694390f180",
+    "obj_sha256": "3cd71ab812787ef52c18cc6493903121bb310c896026c251a52bea7446f9f06f",
     "reusable_single_mesh": true,
     "mesh_verification": {
-      "vertices": 416,
-      "faces": 736,
-      "groups": 4,
-      "bytes": 52333,
-      "edges": 1104,
+      "vertices": 776,
+      "faces": 1024,
+      "groups": 5,
+      "bytes": 36560,
+      "edges": 1752,
       "degenerate_faces": 0,
       "non_manifold_edges": 0,
       "inconsistent_winding_edges": 0,
@@ -214,7 +214,7 @@
     }
   },
   "svg_refs": {
-    "top_down": "svg/str-cab-flam-top.svg",
-    "front_elevation": "svg/str-cab-flam-elev.svg"
+    "top_down": "svg/plan/str-cab-flam-top.svg",
+    "front_elevation": "svg/elev/str-cab-flam-elev.svg"
   }
 }

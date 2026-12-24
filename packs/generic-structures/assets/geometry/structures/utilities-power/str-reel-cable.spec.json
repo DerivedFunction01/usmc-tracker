@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "STR-REEL-CABLE",
+  "display_name": "Cable / Hose / Tape Reel",
+  "source_rel_path": "packs/generic-structures/assets/obj/str-reel-cable.obj",
+  "asset_class": "structure",
+  "lod": 0,
+  "fidelity_tier": "provisional_proxy",
+  "dimensional_claim": false,
+  "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 0.46,
+    "y": 0.51,
+    "z": 0.46,
+    "tolerance_pct": 1.0,
+    "basis": "proxy",
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REF-WAVE4-STR-REEL-CABLE",
+      "tier": "proxy",
+      "type": "in_repo_procedural_geometry",
+      "locator": "packs/generic-structures/assets/obj/str-reel-cable.obj",
+      "status": "supported",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "crank_guide",
+      "part_name": "Crank Guide",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "spool_flanges",
+      "part_name": "Spool Flanges",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "stand_frame",
+      "part_name": "Stand Frame",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "wound_cable",
+      "part_name": "Wound Cable",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Provisional proxy geometry audited under Wave 4; external dimensional claim is false until reference imagery or manual table is supplied."
+  ],
+  "required_verification_views": [
+    "ortho_front_-X",
+    "ortho_side_+Z",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "wireframe_overlay",
+    "polarity_day_dusk_nvg"
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  },
+  "param_metadata": {
+    "family_id": "STR-REEL-CABLE",
+    "group": "Utilities & Power",
+    "label": "Cable / Hose / Tape Reel",
+    "status": "new_missing",
+    "containment_class": "none",
+    "clearance_m": {
+      "front": 1.2,
+      "rear": 0.1,
+      "left": 0.15,
+      "right": 0.15,
+      "overhead": 0.15
+    },
+    "parameters": {
+      "reel_kind": {
+        "unit": "option",
+        "enum": [
+          "power",
+          "air_hose",
+          "grounding",
+          "arresting_tape"
+        ],
+        "default": "power"
+      },
+      "length_m": {
+        "unit": "m",
+        "min": 10,
+        "max": 100,
+        "step": 5,
+        "default": 30
+      }
+    },
+    "sizing_variants": [],
+    "finish_variants": [
+      {
+        "finish_id": "FIN-ANODIZED-BLK",
+        "label": "Black Anodized Aluminum",
+        "category": "shop_finish",
+        "material": "anodized_aluminum",
+        "color_tokens": {
+          "primary": "#27272A",
+          "secondary": "#18181B",
+          "accent": "#71717A",
+          "dusk_primary": "#52525B",
+          "stroke": "#09090B"
+        }
+      },
+      {
+        "finish_id": "FIN-ANODIZED-CLR",
+        "label": "Clear Anodized Aluminum",
+        "category": "shop_finish",
+        "material": "anodized_aluminum",
+        "color_tokens": {
+          "primary": "#A1A1AA",
+          "secondary": "#71717A",
+          "accent": "#E4E4E7",
+          "dusk_primary": "#BDBDC7",
+          "stroke": "#27272A"
+        }
+      }
+    ]
+  }
+}

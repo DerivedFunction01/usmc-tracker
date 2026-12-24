@@ -227,14 +227,14 @@
   "overlay_default": "fullness",
   "geometry_ref": {
     "obj_path": "obj/str-rack-pallet.obj",
-    "obj_sha256": "6c75cc2a6114d672e3d4378ee03f76e89377bfa23fa71b03b7275277a66c1d6a",
+    "obj_sha256": "6065aa384b05fb1a12711fe707a66bd6b6caba1ed8bd15612bbb9d5a26aaa071",
     "reusable_single_mesh": true,
     "mesh_verification": {
-      "vertices": 472,
-      "faces": 708,
-      "groups": 5,
-      "bytes": 52327,
-      "edges": 1062,
+      "vertices": 2242,
+      "faces": 2124,
+      "groups": 6,
+      "bytes": 102906,
+      "edges": 4248,
       "degenerate_faces": 0,
       "non_manifold_edges": 0,
       "inconsistent_winding_edges": 0,
@@ -253,7 +253,7 @@
     }
   },
   "svg_refs": {
-    "top_down": "svg/str-rack-pallet-top.svg",
-    "front_elevation": "svg/str-rack-pallet-elev.svg"
+    "top_down": "svg/plan/str-rack-pallet-top.svg",
+    "front_elevation": "svg/elev/str-rack-pallet-elev.svg"
   }
 }

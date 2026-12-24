@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "STR-RACK-TIRE",
+  "display_name": "Heavy Vehicle Tire Rack",
+  "source_rel_path": "packs/generic-structures/assets/obj/str-rack-tire.obj",
+  "asset_class": "structure",
+  "lod": 0,
+  "fidelity_tier": "provisional_proxy",
+  "dimensional_claim": false,
+  "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 2.44,
+    "y": 2.13,
+    "z": 0.61,
+    "tolerance_pct": 1.0,
+    "basis": "proxy",
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REF-WAVE4-STR-RACK-TIRE",
+      "tier": "proxy",
+      "type": "in_repo_procedural_geometry",
+      "locator": "packs/generic-structures/assets/obj/str-rack-tire.obj",
+      "status": "supported",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "bracing",
+      "part_name": "Bracing",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "tire_beams",
+      "part_name": "Tire Beams",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "upright_frame",
+      "part_name": "Upright Frame",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Provisional proxy geometry audited under Wave 4; external dimensional claim is false until reference imagery or manual table is supplied."
+  ],
+  "required_verification_views": [
+    "ortho_front_-X",
+    "ortho_side_+Z",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "wireframe_overlay",
+    "polarity_day_dusk_nvg"
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  },
+  "param_metadata": {
+    "family_id": "STR-RACK-TIRE",
+    "group": "Racking & Storage",
+    "label": "Heavy Vehicle Tire Rack",
+    "status": "new_missing",
+    "containment_class": "bulk",
+    "clearance_m": {
+      "front": 1.8,
+      "rear": 0.1,
+      "left": 0.1,
+      "right": 0.1,
+      "overhead": 0.5
+    },
+    "parameters": {
+      "W": {
+        "unit": "in",
+        "enum": [
+          60,
+          72,
+          96
+        ],
+        "default": 96
+      },
+      "D": {
+        "unit": "in",
+        "enum": [
+          18,
+          24,
+          30
+        ],
+        "default": 24
+      },
+      "H": {
+        "unit": "in",
+        "enum": [
+          72,
+          84,
+          96
+        ],
+        "default": 84
+      },
+      "tiers": {
+        "unit": "count",
+        "min": 1,
+        "max": 3,
+        "step": 1,
+        "default": 2
+      },
+      "load_rating_lb": {
+        "unit": "lb",
+        "min": 1200,
+        "max": 4000,
+        "step": 200,
+        "default": 2400
+      }
+    },
+    "sizing_variants": [],
+    "finish_variants": [
+      {
+        "finish_id": "FIN-GREY-MATTE",
+        "label": "Industrial Grey Matte Powder Coat",
+        "category": "functional_safety",
+        "material": "matte_powder_coat",
+        "standard_ref": "General storage default",
+        "color_tokens": {
+          "primary": "#6B7280",
+          "secondary": "#4B5563",
+          "accent": "#9CA3AF",
+          "dusk_primary": "#8B95A5",
+          "stroke": "#1F2937"
+        }
+      }
+    ]
+  }
+}

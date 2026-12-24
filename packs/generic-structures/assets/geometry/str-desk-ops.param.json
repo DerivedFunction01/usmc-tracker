@@ -92,14 +92,14 @@
   "overlay_default": "locatedness",
   "geometry_ref": {
     "obj_path": "obj/str-desk-ops.obj",
-    "obj_sha256": "ef377fa6efdc255f068b036f63ceeb8a2b4055a1d42d97c341cec12b07c243c5",
+    "obj_sha256": "d6595237b5c24361cb5a7843d84d3920ac6969f97c195198bc1321e126d02422",
     "reusable_single_mesh": true,
     "mesh_verification": {
-      "vertices": 170,
-      "faces": 268,
-      "groups": 4,
-      "bytes": 19156,
-      "edges": 402,
+      "vertices": 540,
+      "faces": 564,
+      "groups": 5,
+      "bytes": 23912,
+      "edges": 1068,
       "degenerate_faces": 0,
       "non_manifold_edges": 0,
       "inconsistent_winding_edges": 0,
@@ -118,7 +118,7 @@
     }
   },
   "svg_refs": {
-    "top_down": "svg/str-desk-ops-top.svg",
-    "front_elevation": "svg/str-desk-ops-elev.svg"
+    "top_down": "svg/plan/str-desk-ops-top.svg",
+    "front_elevation": "svg/elev/str-desk-ops-elev.svg"
   }
 }

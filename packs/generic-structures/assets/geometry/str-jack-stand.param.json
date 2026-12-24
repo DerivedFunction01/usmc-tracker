@@ -76,14 +76,14 @@
   "overlay_default": "count_state",
   "geometry_ref": {
     "obj_path": "obj/str-jack-stand.obj",
-    "obj_sha256": "e21606dfbffa6565db70669bc4a63ee288d6dd5ac568e7e0ebde173bc36583df",
+    "obj_sha256": "5af57e704131ed1ed30c7e74ae34dc7f0231b0dcfe4b28b46afacce4c85e5147",
     "reusable_single_mesh": true,
     "mesh_verification": {
-      "vertices": 180,
-      "faces": 272,
-      "groups": 4,
-      "bytes": 19725,
-      "edges": 408,
+      "vertices": 620,
+      "faces": 624,
+      "groups": 5,
+      "bytes": 27268,
+      "edges": 1200,
       "degenerate_faces": 0,
       "non_manifold_edges": 0,
       "inconsistent_winding_edges": 0,
@@ -102,7 +102,7 @@
     }
   },
   "svg_refs": {
-    "top_down": "svg/str-jack-stand-top.svg",
-    "front_elevation": "svg/str-jack-stand-elev.svg"
+    "top_down": "svg/plan/str-jack-stand-top.svg",
+    "front_elevation": "svg/elev/str-jack-stand-elev.svg"
   }
 }

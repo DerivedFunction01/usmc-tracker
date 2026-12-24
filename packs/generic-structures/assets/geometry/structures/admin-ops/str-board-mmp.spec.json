@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "STR-BOARD-MMP",
+  "display_name": "Whiteboard / Magnetic Status / MMP Board",
+  "source_rel_path": "packs/generic-structures/assets/obj/str-board-mmp.obj",
+  "asset_class": "structure",
+  "lod": 0,
+  "fidelity_tier": "provisional_proxy",
+  "dimensional_claim": false,
+  "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 2.44,
+    "y": 1.22,
+    "z": 0.1,
+    "tolerance_pct": 1.0,
+    "basis": "proxy",
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REF-WAVE4-STR-BOARD-MMP",
+      "tier": "proxy",
+      "type": "in_repo_procedural_geometry",
+      "locator": "packs/generic-structures/assets/obj/str-board-mmp.obj",
+      "status": "supported",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "magnetic_cards",
+      "part_name": "Magnetic Cards",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "marker_tray",
+      "part_name": "Marker Tray",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "mount_brackets",
+      "part_name": "Mount Brackets",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "perimeter_frame",
+      "part_name": "Perimeter Frame",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "status_grid",
+      "part_name": "Status Grid",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "writing_surface",
+      "part_name": "Writing Surface",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Provisional proxy geometry audited under Wave 4; external dimensional claim is false until reference imagery or manual table is supplied."
+  ],
+  "required_verification_views": [
+    "ortho_front_-X",
+    "ortho_side_+Z",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "wireframe_overlay",
+    "polarity_day_dusk_nvg"
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  },
+  "param_metadata": {
+    "family_id": "STR-BOARD-MMP",
+    "group": "Admin & Ops",
+    "label": "Whiteboard / Magnetic Status / MMP Board",
+    "status": "new_missing",
+    "containment_class": "document",
+    "clearance_m": {
+      "front": 1.22,
+      "rear": 0.0,
+      "left": 0.15,
+      "right": 0.15,
+      "overhead": 0.1
+    },
+    "parameters": {
+      "W": {
+        "unit": "in",
+        "enum": [
+          48,
+          72,
+          96
+        ],
+        "default": 96
+      },
+      "H": {
+        "unit": "in",
+        "enum": [
+          36,
+          48
+        ],
+        "default": 48
+      }
+    },
+    "sizing_variants": [],
+    "finish_variants": [
+      {
+        "finish_id": "FIN-BOARD-WHITE",
+        "label": "White / Slate Frame",
+        "category": "functional_safety",
+        "material": "porcelain_enamel",
+        "standard_ref": "Magnetic MMP status board",
+        "color_tokens": {
+          "primary": "#F1F5F9",
+          "secondary": "#CBD5E1",
+          "accent": "#334155",
+          "dusk_primary": "#E2E8F0",
+          "stroke": "#475569"
+        }
+      }
+    ]
+  }
+}

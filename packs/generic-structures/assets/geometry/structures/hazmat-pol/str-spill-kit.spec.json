@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "STR-SPILL-KIT",
+  "display_name": "Spill Kit Station / Yellow Overpack Drum",
+  "source_rel_path": "packs/generic-structures/assets/obj/str-spill-kit.obj",
+  "asset_class": "structure",
+  "lod": 0,
+  "fidelity_tier": "provisional_proxy",
+  "dimensional_claim": false,
+  "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 0.61,
+    "y": 1.07,
+    "z": 0.61,
+    "tolerance_pct": 1.0,
+    "basis": "proxy",
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REF-WAVE4-STR-SPILL-KIT",
+      "tier": "proxy",
+      "type": "in_repo_procedural_geometry",
+      "locator": "packs/generic-structures/assets/obj/str-spill-kit.obj",
+      "status": "supported",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "collar_lid",
+      "part_name": "Collar Lid",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "drum_body",
+      "part_name": "Drum Body",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "lid_lugs",
+      "part_name": "Lid Lugs",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Provisional proxy geometry audited under Wave 4; external dimensional claim is false until reference imagery or manual table is supplied."
+  ],
+  "required_verification_views": [
+    "ortho_front_-X",
+    "ortho_side_+Z",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "wireframe_overlay",
+    "polarity_day_dusk_nvg"
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  },
+  "param_metadata": {
+    "family_id": "STR-SPILL-KIT",
+    "group": "HAZMAT & POL",
+    "label": "Spill Kit Station / Yellow Overpack Drum",
+    "status": "new_missing",
+    "containment_class": "liquid",
+    "clearance_m": {
+      "front": 0.91,
+      "rear": 0.15,
+      "left": 0.15,
+      "right": 0.15,
+      "overhead": 0.45
+    },
+    "parameters": {
+      "capacity_gal": {
+        "unit": "gal",
+        "enum": [
+          20,
+          65,
+          95
+        ],
+        "default": 95
+      },
+      "kit_type": {
+        "unit": "option",
+        "enum": [
+          "universal",
+          "oil_only",
+          "hazmat"
+        ],
+        "default": "universal"
+      }
+    },
+    "sizing_variants": [
+      {
+        "variant_id": "VAR-OVERPACK-95G",
+        "label": "31.5x31.5x41.5 in, 95-gal yellow salvage/overpack drum",
+        "dims_in": {
+          "w": 31.5,
+          "d": 31.5,
+          "h": 41.5
+        },
+        "dims_m": {
+          "w": 0.8,
+          "d": 0.8,
+          "h": 1.05
+        },
+        "clearance_m": {
+          "front": 0.91,
+          "rear": 0.15,
+          "left": 0.15,
+          "right": 0.15,
+          "overhead": 0.45
+        },
+        "load_rating_lb": 1000,
+        "config": {
+          "capacity_gal": 95
+        }
+      }
+    ],
+    "finish_variants": [
+      {
+        "finish_id": "FIN-SAFETY-YELLOW",
+        "label": "Safety Yellow",
+        "category": "functional_safety",
+        "material": "matte_powder_coat",
+        "standard_ref": "OSHA/ANSI Z535",
+        "color_tokens": {
+          "primary": "#D9A404",
+          "secondary": "#9A7200",
+          "accent": "#1F2937",
+          "dusk_primary": "#F2C12E",
+          "stroke": "#4A3700"
+        }
+      }
+    ]
+  }
+}
