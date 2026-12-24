@@ -22,7 +22,7 @@ import {
   type ViewKey,
 } from "../core/ports";
 import { normalizePackKey, packStorageKey, selectPackScopedData } from "../core/ports/facades/packScope";
-import { loadServedMmpTasks, saveServedMmpTasks, servedStateReachable } from "../core/servedState";
+import { loadServedMmpTasks, saveServedMmpTasks, servedStateReachable } from "./servedState";
 import type { ThemePolarity } from "../core/domain/themeTypes";
 import type { MmpTask } from "../core/ports/facades/mmp";
 import starterMmpByPack from "virtual:pack-mmp-tasks";
@@ -170,6 +170,19 @@ const CHORD_ROUTES: Record<string, ViewKey> = {
   d: "readiness",
 };
 
+/** The board's standing in the deployment's served state: the
+ * doc hash pushes ride, the doc they preserve, and the task
+ * JSON last known to stand served (an unchanged set is not
+ * pushed again). The ref carrying it stands null where the
+ * served state does not stand for the pack: the local store
+ * alone carries the board. */
+interface MmpServedStanding {
+  packId: string;
+  baseHash: string;
+  doc: Record<string, unknown>;
+  json: string;
+}
+
 /** The composition root: route, pack and polarity wiring, the nav
  * forms, the packs drawer, the palette providers, the view switch.
  * Wiring only; surfaces live in src/views. */
@@ -203,17 +216,7 @@ export function App() {
   const [mmpTasks, setMmpTasks] = useState<MmpTask[]>([]);
   const chordTimerRef = useRef<number>(0);
   const mmpLoadedForRef = useRef<string | null>(null);
-  /** The board's standing in the deployment's served state: the
-   * doc hash pushes ride, the doc they preserve, and the task
-   * JSON last known to stand served (an unchanged set is not
-   * pushed again). Null where the served state does not stand
-   * for this pack: the local store alone carries the board. */
-  const mmpServedRef = useRef<{
-    packId: string;
-    baseHash: string;
-    doc: Record<string, unknown>;
-    json: string;
-  } | null>(null);
+  const mmpServedRef = useRef<MmpServedStanding | null>(null);
 
   const shellTitle = formatShellTitle(packs.ready, packs.population, packs.manifest?.display_name);
   const groups = useMemo(() => servedGroups(), []);
