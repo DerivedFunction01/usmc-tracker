@@ -8850,6 +8850,614 @@
     "doc_id": "tm-9-2320-280-24p-2",
     "figure_ref": "Figure 415"
    }
+  },
+  {
+   "asset_id": "AST-MT-F2939397871E",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/f2/f2939397871e801e3be3199c274f475d071005abecd5fce8cee501108a4a96b0.png",
+   "sha256": "f2939397871e801e3be3199c274f475d071005abecd5fce8cee501108a4a96b0",
+   "byte_size": 118266,
+   "mime_type": "image/png",
+   "width_px": 1422,
+   "height_px": 1565,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F416",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 416"
+   }
+  },
+  {
+   "asset_id": "AST-MT-D8621524D031",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/d8/d8621524d031d0487c082e5fbd7bfac5dd536a2a26c7b68d9a9c6580827d56e3.png",
+   "sha256": "d8621524d031d0487c082e5fbd7bfac5dd536a2a26c7b68d9a9c6580827d56e3",
+   "byte_size": 71324,
+   "mime_type": "image/png",
+   "width_px": 1448,
+   "height_px": 1408,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F417",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 417"
+   }
+  },
+  {
+   "asset_id": "AST-MT-635FB4B8A34B",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/63/635fb4b8a34b46e96a77f8a95aee21016d67a2b1c63604c52369fae04eba3802.png",
+   "sha256": "635fb4b8a34b46e96a77f8a95aee21016d67a2b1c63604c52369fae04eba3802",
+   "byte_size": 80620,
+   "mime_type": "image/png",
+   "width_px": 1354,
+   "height_px": 1258,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F418",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 418"
+   }
+  },
+  {
+   "asset_id": "AST-MT-1EB01D28B6A2",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/1e/1eb01d28b6a2fd41b907a7d932292b91d1533546637511c008602bdb079dc0c2.png",
+   "sha256": "1eb01d28b6a2fd41b907a7d932292b91d1533546637511c008602bdb079dc0c2",
+   "byte_size": 83174,
+   "mime_type": "image/png",
+   "width_px": 1401,
+   "height_px": 1150,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F419",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 419"
+   }
+  },
+  {
+   "asset_id": "AST-MT-96F36B6830E3",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/96/96f36b6830e3b8693f5814317dde90ab62d56e0b05a723ac99a36f2c8b05bfc1.png",
+   "sha256": "96f36b6830e3b8693f5814317dde90ab62d56e0b05a723ac99a36f2c8b05bfc1",
+   "byte_size": 126235,
+   "mime_type": "image/png",
+   "width_px": 1401,
+   "height_px": 1687,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F420",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 420"
+   }
+  },
+  {
+   "asset_id": "AST-MT-A07CE5EE5353",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/a0/a07ce5ee53537c9cf10299ec3bc7cb0d9a74f1636a1481a6a60408165339bd1e.png",
+   "sha256": "a07ce5ee53537c9cf10299ec3bc7cb0d9a74f1636a1481a6a60408165339bd1e",
+   "byte_size": 112743,
+   "mime_type": "image/png",
+   "width_px": 1398,
+   "height_px": 1628,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F421",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 421"
+   }
+  },
+  {
+   "asset_id": "AST-MT-3E01E6F9E27A",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/3e/3e01e6f9e27a2441c1c5a6d7be5c6a1c592068e52c97a1bc3b71b599e070f8e1.png",
+   "sha256": "3e01e6f9e27a2441c1c5a6d7be5c6a1c592068e52c97a1bc3b71b599e070f8e1",
+   "byte_size": 157394,
+   "mime_type": "image/png",
+   "width_px": 1401,
+   "height_px": 1772,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F422",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 422"
+   }
+  },
+  {
+   "asset_id": "AST-MT-3D4879D4DED0",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/3d/3d4879d4ded0fa8b91e987f27f35dac23bfdfde29b83c92c83a28db33732c1d6.png",
+   "sha256": "3d4879d4ded0fa8b91e987f27f35dac23bfdfde29b83c92c83a28db33732c1d6",
+   "byte_size": 108472,
+   "mime_type": "image/png",
+   "width_px": 1389,
+   "height_px": 1505,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F423",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 423"
+   }
+  },
+  {
+   "asset_id": "AST-MT-675D6FEAC742",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/67/675d6feac74211ff5620600ffe925d63dd009ea42af7ba98df933f7ec0178ef6.png",
+   "sha256": "675d6feac74211ff5620600ffe925d63dd009ea42af7ba98df933f7ec0178ef6",
+   "byte_size": 86546,
+   "mime_type": "image/png",
+   "width_px": 1433,
+   "height_px": 1532,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F424",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 424"
+   }
+  },
+  {
+   "asset_id": "AST-MT-8EDE3A6E1288",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/8e/8ede3a6e12886d71cbd78b6016ecc8474f7e8d1e39447a89f9f1764d6a16421e.png",
+   "sha256": "8ede3a6e12886d71cbd78b6016ecc8474f7e8d1e39447a89f9f1764d6a16421e",
+   "byte_size": 103920,
+   "mime_type": "image/png",
+   "width_px": 1456,
+   "height_px": 1646,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F425",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 425"
+   }
+  },
+  {
+   "asset_id": "AST-MT-596EA670D83A",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/59/596ea670d83a07aedc58b095d994e6fa856501ae9a8d64365e996836590ae4cf.png",
+   "sha256": "596ea670d83a07aedc58b095d994e6fa856501ae9a8d64365e996836590ae4cf",
+   "byte_size": 104670,
+   "mime_type": "image/png",
+   "width_px": 1455,
+   "height_px": 1685,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F426",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 426"
+   }
+  },
+  {
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/9f/9f5aab1e162d7bc5eadd76f0f8f69f7d2d77cc4f07d1ffe531d24e051528a11e.png",
+   "sha256": "9f5aab1e162d7bc5eadd76f0f8f69f7d2d77cc4f07d1ffe531d24e051528a11e",
+   "byte_size": 99894,
+   "mime_type": "image/png",
+   "width_px": 1455,
+   "height_px": 1682,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F427",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 427"
+   }
+  },
+  {
+   "asset_id": "AST-MT-CBA732917739",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/cb/cba7329177397d9cdf6d164e05cdabc761da5607dbab21243d76e8590ed4c8d7.png",
+   "sha256": "cba7329177397d9cdf6d164e05cdabc761da5607dbab21243d76e8590ed4c8d7",
+   "byte_size": 98620,
+   "mime_type": "image/png",
+   "width_px": 1401,
+   "height_px": 1602,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F428",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 428"
+   }
+  },
+  {
+   "asset_id": "AST-MT-875BFE6799A4",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/87/875bfe6799a42f700eee794f578ee18a04079d872c6dbf452f6361a656f4f823.png",
+   "sha256": "875bfe6799a42f700eee794f578ee18a04079d872c6dbf452f6361a656f4f823",
+   "byte_size": 120592,
+   "mime_type": "image/png",
+   "width_px": 1397,
+   "height_px": 1772,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F429",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 429"
+   }
+  },
+  {
+   "asset_id": "AST-MT-F320978ACF3F",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/f3/f320978acf3fe9a39c29a8014a9f17992d66cfdc7059c92d0bb3fbedbbec2cc8.png",
+   "sha256": "f320978acf3fe9a39c29a8014a9f17992d66cfdc7059c92d0bb3fbedbbec2cc8",
+   "byte_size": 100051,
+   "mime_type": "image/png",
+   "width_px": 1401,
+   "height_px": 1711,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F430",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 430"
+   }
+  },
+  {
+   "asset_id": "AST-MT-F5556BCE1077",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/f5/f5556bce1077b69458f986a97356f9e5cf657103cb0a2bd485490ba6b22040d6.png",
+   "sha256": "f5556bce1077b69458f986a97356f9e5cf657103cb0a2bd485490ba6b22040d6",
+   "byte_size": 75109,
+   "mime_type": "image/png",
+   "width_px": 1401,
+   "height_px": 1555,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F431",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 431"
+   }
+  },
+  {
+   "asset_id": "AST-MT-5931907BD6CB",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/59/5931907bd6cb1bfeec97a154f6ce9d05e47d104d0c7a8114c629eb05a590f061.png",
+   "sha256": "5931907bd6cb1bfeec97a154f6ce9d05e47d104d0c7a8114c629eb05a590f061",
+   "byte_size": 75035,
+   "mime_type": "image/png",
+   "width_px": 1298,
+   "height_px": 1558,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F432",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 432"
+   }
+  },
+  {
+   "asset_id": "AST-MT-E7D9733B04E1",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/e7/e7d9733b04e120e78b50f491579ae070d0090c5ad392fcb8e287d1d0370ce5b5.png",
+   "sha256": "e7d9733b04e120e78b50f491579ae070d0090c5ad392fcb8e287d1d0370ce5b5",
+   "byte_size": 62399,
+   "mime_type": "image/png",
+   "width_px": 1441,
+   "height_px": 1159,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F433",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 433"
+   }
+  },
+  {
+   "asset_id": "AST-MT-1B6ED7DC1027",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/1b/1b6ed7dc10279016cb7b76ce4ee04e0689e9e50f7268328c4f543d5ab8a2bbe8.png",
+   "sha256": "1b6ed7dc10279016cb7b76ce4ee04e0689e9e50f7268328c4f543d5ab8a2bbe8",
+   "byte_size": 87971,
+   "mime_type": "image/png",
+   "width_px": 1401,
+   "height_px": 1700,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F434",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 434"
+   }
+  },
+  {
+   "asset_id": "AST-MT-47F8C5B18D99",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/47/47f8c5b18d997bdc7b9a8ff0d88677c0717d4c46f45af99af332946abc04d2a8.png",
+   "sha256": "47f8c5b18d997bdc7b9a8ff0d88677c0717d4c46f45af99af332946abc04d2a8",
+   "byte_size": 112640,
+   "mime_type": "image/png",
+   "width_px": 1375,
+   "height_px": 1704,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F435",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 435"
+   }
+  },
+  {
+   "asset_id": "AST-MT-58441A390FFD",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/58/58441a390ffd37261ac14923210b1bf6f9f68a8f8a1b07a7be7e27d4c0e1aeb8.png",
+   "sha256": "58441a390ffd37261ac14923210b1bf6f9f68a8f8a1b07a7be7e27d4c0e1aeb8",
+   "byte_size": 47839,
+   "mime_type": "image/png",
+   "width_px": 1401,
+   "height_px": 1591,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F436",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 436"
+   }
+  },
+  {
+   "asset_id": "AST-MT-5C7D219F8900",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/5c/5c7d219f8900534ad9fbc98159d18ef50d0af7c9d29d2296ae38851e75254dde.png",
+   "sha256": "5c7d219f8900534ad9fbc98159d18ef50d0af7c9d29d2296ae38851e75254dde",
+   "byte_size": 111448,
+   "mime_type": "image/png",
+   "width_px": 1401,
+   "height_px": 1718,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F437",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 437"
+   }
+  },
+  {
+   "asset_id": "AST-MT-30CC921B7A43",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/30/30cc921b7a43a4e5a21dad518e142d6c6e5c27631aff2fcc63501c7ddb1cacc4.png",
+   "sha256": "30cc921b7a43a4e5a21dad518e142d6c6e5c27631aff2fcc63501c7ddb1cacc4",
+   "byte_size": 105474,
+   "mime_type": "image/png",
+   "width_px": 1398,
+   "height_px": 1467,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F438",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 438"
+   }
+  },
+  {
+   "asset_id": "AST-MT-D9881CB64415",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/d9/d9881cb64415188b302a9ee1fadb404357595115ee18b892ec57e93502528d12.png",
+   "sha256": "d9881cb64415188b302a9ee1fadb404357595115ee18b892ec57e93502528d12",
+   "byte_size": 54235,
+   "mime_type": "image/png",
+   "width_px": 1392,
+   "height_px": 1035,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F439",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 439"
+   }
+  },
+  {
+   "asset_id": "AST-MT-89F59B372216",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/89/89f59b37221647450f566672ae87a0eac142d801b10dc886de429363be1e133e.png",
+   "sha256": "89f59b37221647450f566672ae87a0eac142d801b10dc886de429363be1e133e",
+   "byte_size": 99968,
+   "mime_type": "image/png",
+   "width_px": 1372,
+   "height_px": 1363,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F440",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 440"
+   }
+  },
+  {
+   "asset_id": "AST-MT-3D0664C7710E",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/3d/3d0664c7710e384c7b10d97d010aae59f859dad88bd62e3bb2b836fdc61c978e.png",
+   "sha256": "3d0664c7710e384c7b10d97d010aae59f859dad88bd62e3bb2b836fdc61c978e",
+   "byte_size": 74358,
+   "mime_type": "image/png",
+   "width_px": 1401,
+   "height_px": 1308,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F441",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 441"
+   }
+  },
+  {
+   "asset_id": "AST-MT-CC6136AF87F2",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/cc/cc6136af87f2f854f9c06ce9a845c4c75be74ab51564dbd0669b4541dbfdab92.png",
+   "sha256": "cc6136af87f2f854f9c06ce9a845c4c75be74ab51564dbd0669b4541dbfdab92",
+   "byte_size": 99791,
+   "mime_type": "image/png",
+   "width_px": 1401,
+   "height_px": 1470,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F442",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 442"
+   }
+  },
+  {
+   "asset_id": "AST-MT-25189EA97A8A",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/25/25189ea97a8a22e0ce091a842667ea832691ca0155a0ba54b52947eda810c028.png",
+   "sha256": "25189ea97a8a22e0ce091a842667ea832691ca0155a0ba54b52947eda810c028",
+   "byte_size": 120848,
+   "mime_type": "image/png",
+   "width_px": 1401,
+   "height_px": 1765,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F443",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 443"
+   }
+  },
+  {
+   "asset_id": "AST-MT-2AD43F338CCC",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/2a/2ad43f338ccca76ac0caf6701d89cf029ecd8d0a5d75e31226a26781b9bd9a28.png",
+   "sha256": "2ad43f338ccca76ac0caf6701d89cf029ecd8d0a5d75e31226a26781b9bd9a28",
+   "byte_size": 88712,
+   "mime_type": "image/png",
+   "width_px": 1401,
+   "height_px": 1411,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F444",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 444"
+   }
+  },
+  {
+   "asset_id": "AST-MT-BEEA021BF500",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/be/beea021bf500712278c5088868836f9ba0b283e52153c5ddd7d43a0d514405a6.png",
+   "sha256": "beea021bf500712278c5088868836f9ba0b283e52153c5ddd7d43a0d514405a6",
+   "byte_size": 116936,
+   "mime_type": "image/png",
+   "width_px": 1379,
+   "height_px": 1528,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F445",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 445"
+   }
+  },
+  {
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/f8/f8c3a81e485900d1f147cdfa790853bf7bf61722a85cfd834aa3dc09763c0fdc.png",
+   "sha256": "f8c3a81e485900d1f147cdfa790853bf7bf61722a85cfd834aa3dc09763c0fdc",
+   "byte_size": 139567,
+   "mime_type": "image/png",
+   "width_px": 1380,
+   "height_px": 1624,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F446",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 446"
+   }
+  },
+  {
+   "asset_id": "AST-MT-12D7E5DB2A0F",
+   "asset_kind": "manual_page",
+   "population": "motor-t",
+   "view_key": "assets/12/12d7e5db2a0f89ea9fb157d71428f38f2c8017ad439759d21bb45c9c2387a044.png",
+   "sha256": "12d7e5db2a0f89ea9fb157d71428f38f2c8017ad439759d21bb45c9c2387a044",
+   "byte_size": 77356,
+   "mime_type": "image/png",
+   "width_px": 1331,
+   "height_px": 1095,
+   "source_grade": "own",
+   "rendition_grade": "own",
+   "provisional_proxy": false,
+   "plate_id": "PLT-MT-F447",
+   "manual": {
+    "doc_id": "tm-9-2320-280-24p-2",
+    "figure_ref": "Figure 447"
+   }
   }
  ],
  "media_mappings": [
@@ -143374,6 +143982,7902 @@
     "y": 0.445,
     "w": 0.051,
     "h": 0.099
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F416",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.605,
+    "y": 0.25,
+    "w": 0.035,
+    "h": 0.045
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.615,
+    "y": 0.295,
+    "w": 0.03,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.21,
+    "y": 0.515,
+    "w": 0.025,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.21,
+    "y": 0.55,
+    "w": 0.03,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.17,
+    "y": 0.64,
+    "w": 0.07,
+    "h": 0.1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.24,
+    "y": 0.63,
+    "w": 0.025,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.26,
+    "y": 0.64,
+    "w": 0.03,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.245,
+    "y": 0.73,
+    "w": 0.04,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.195,
+    "y": 0.785,
+    "w": 0.045,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-010-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.205,
+    "y": 0.765,
+    "w": 0.03,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-011-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.17,
+    "y": 0.76,
+    "w": 0.03,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-012-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.185,
+    "y": 0.645,
+    "w": 0.025,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-013-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.115,
+    "y": 0.66,
+    "w": 0.025,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-014-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.075,
+    "y": 0.65,
+    "w": 0.025,
+    "h": 0.03
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-015-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.165,
+    "y": 0.62,
+    "w": 0.03,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-016-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.345,
+    "y": 0.555,
+    "w": 0.09,
+    "h": 0.07
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-017-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.475,
+    "y": 0.55,
+    "w": 0.03,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-018-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.49,
+    "y": 0.555,
+    "w": 0.08,
+    "h": 0.07
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-019-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.625,
+    "y": 0.55,
+    "w": 0.08,
+    "h": 0.07
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-020-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.78,
+    "y": 0.595,
+    "w": 0.035,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-021-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.905,
+    "y": 0.545,
+    "w": 0.08,
+    "h": 0.075
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-022-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.625,
+    "y": 0.685,
+    "w": 0.08,
+    "h": 0.07
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-023-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.755,
+    "y": 0.685,
+    "w": 0.08,
+    "h": 0.07
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-024-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.215,
+    "y": 0.845,
+    "w": 0.06,
+    "h": 0.045
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-025-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.22,
+    "y": 0.91,
+    "w": 0.03,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-026-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.515,
+    "y": 0.84,
+    "w": 0.08,
+    "h": 0.075
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-027-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.635,
+    "y": 0.845,
+    "w": 0.06,
+    "h": 0.09
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-028-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.805,
+    "y": 0.82,
+    "w": 0.025,
+    "h": 0.045
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-029-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.815,
+    "y": 0.845,
+    "w": 0.075,
+    "h": 0.07
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F2939397871E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F416-030-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.805,
+    "y": 0.91,
+    "w": 0.035,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D8621524D031",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F417",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D8621524D031",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F417-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.31,
+    "y": 0.2,
+    "w": 0.61,
+    "h": 0.22
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D8621524D031",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F417-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.35,
+    "y": 0.155,
+    "w": 0.03,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D8621524D031",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F417-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.355,
+    "y": 0.11,
+    "w": 0.03,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D8621524D031",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F417-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.735,
+    "y": 0.065,
+    "w": 0.03,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D8621524D031",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F417-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.73,
+    "y": 0.115,
+    "w": 0.03,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D8621524D031",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F417-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.205,
+    "y": 0.4,
+    "w": 0.25,
+    "h": 0.4
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D8621524D031",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F417-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.96,
+    "y": 0.53,
+    "w": 0.025,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D8621524D031",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F417-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.915,
+    "y": 0.73,
+    "w": 0.03,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D8621524D031",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F417-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.94,
+    "y": 0.765,
+    "w": 0.02,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D8621524D031",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F417-010-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.895,
+    "y": 0.8,
+    "w": 0.07,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D8621524D031",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F417-011-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.73,
+    "y": 0.39,
+    "w": 0.03,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D8621524D031",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F417-012-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.29,
+    "y": 0.83,
+    "w": 0.09,
+    "h": 0.08
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D8621524D031",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F417-013-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.235,
+    "y": 0.88,
+    "w": 0.11,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D8621524D031",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F417-014-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.04,
+    "y": 0.65,
+    "w": 0.16,
+    "h": 0.08
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D8621524D031",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F417-015-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.05,
+    "y": 0.585,
+    "w": 0.03,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D8621524D031",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F417-016-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.05,
+    "y": 0.51,
+    "w": 0.025,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D8621524D031",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F417-017-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.33,
+    "y": 0.36,
+    "w": 0.28,
+    "h": 0.19
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D8621524D031",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F417-018-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.355,
+    "y": 0.435,
+    "w": 0.03,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-635FB4B8A34B",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F418",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-635FB4B8A34B",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F418-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.215,
+    "y": 0.175,
+    "w": 0.025,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-635FB4B8A34B",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F418-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.22,
+    "y": 0.235,
+    "w": 0.025,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-635FB4B8A34B",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F418-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.225,
+    "y": 0.255,
+    "w": 0.11,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-635FB4B8A34B",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F418-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.68,
+    "y": 0.28,
+    "w": 0.025,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-635FB4B8A34B",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F418-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.68,
+    "y": 0.335,
+    "w": 0.025,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-635FB4B8A34B",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F418-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.775,
+    "y": 0.595,
+    "w": 0.025,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-635FB4B8A34B",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F418-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.705,
+    "y": 0.805,
+    "w": 0.025,
+    "h": 0.045
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-635FB4B8A34B",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F418-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.52,
+    "y": 0.495,
+    "w": 0.025,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-635FB4B8A34B",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F418-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.25,
+    "y": 0.375,
+    "w": 0.025,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-1EB01D28B6A2",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F419",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-1EB01D28B6A2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F419-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.215,
+    "y": 0.115,
+    "w": 0.025,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-1EB01D28B6A2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F419-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.22,
+    "y": 0.17,
+    "w": 0.025,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-1EB01D28B6A2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F419-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.405,
+    "y": 0.145,
+    "w": 0.11,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-1EB01D28B6A2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F419-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.215,
+    "y": 0.335,
+    "w": 0.025,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-1EB01D28B6A2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F419-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.7,
+    "y": 0.145,
+    "w": 0.025,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-1EB01D28B6A2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F419-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.695,
+    "y": 0.195,
+    "w": 0.025,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-1EB01D28B6A2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F419-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.695,
+    "y": 0.535,
+    "w": 0.025,
+    "h": 0.045
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-1EB01D28B6A2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F419-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.635,
+    "y": 0.785,
+    "w": 0.025,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-1EB01D28B6A2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F419-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.425,
+    "y": 0.24,
+    "w": 0.025,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-96F36B6830E3",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F420",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-96F36B6830E3",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F420-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.22,
+    "y": 0.105,
+    "w": 0.025,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-96F36B6830E3",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F420-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.345,
+    "y": 0.05,
+    "w": 0.025,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-96F36B6830E3",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F420-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.345,
+    "y": 0.02,
+    "w": 0.025,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-96F36B6830E3",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F420-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.435,
+    "y": 0.295,
+    "w": 0.025,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-96F36B6830E3",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F420-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.605,
+    "y": 0.845,
+    "w": 0.025,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-96F36B6830E3",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F420-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.215,
+    "y": 0.565,
+    "w": 0.025,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-96F36B6830E3",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F420-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.215,
+    "y": 0.44,
+    "w": 0.025,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-96F36B6830E3",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F420-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.205,
+    "y": 0.445,
+    "w": 0.11,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-96F36B6830E3",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F420-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.215,
+    "y": 0.395,
+    "w": 0.025,
+    "h": 0.045
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-A07CE5EE5353",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F421",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-A07CE5EE5353",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F421-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.25,
+    "y": 0.035,
+    "w": 0.025,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-A07CE5EE5353",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F421-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.25,
+    "y": 0.07,
+    "w": 0.025,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-A07CE5EE5353",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F421-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.39,
+    "y": 0.315,
+    "w": 0.025,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-A07CE5EE5353",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F421-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.395,
+    "y": 0.35,
+    "w": 0.025,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-A07CE5EE5353",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F421-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.44,
+    "y": 0.365,
+    "w": 0.09,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-A07CE5EE5353",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F421-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.395,
+    "y": 0.455,
+    "w": 0.025,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-A07CE5EE5353",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F421-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.945,
+    "y": 0.535,
+    "w": 0.025,
+    "h": 0.045
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-A07CE5EE5353",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F421-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.78,
+    "y": 0.585,
+    "w": 0.025,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-A07CE5EE5353",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F421-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.545,
+    "y": 0.525,
+    "w": 0.025,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-A07CE5EE5353",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F421-010-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.105,
+    "y": 0.545,
+    "w": 0.06,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-A07CE5EE5353",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F421-011-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.105,
+    "y": 0.495,
+    "w": 0.025,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3E01E6F9E27A",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F422",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3E01E6F9E27A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F422-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.55,
+    "y": 0.0,
+    "w": 0.055,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3E01E6F9E27A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F422-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.55,
+    "y": 0.03,
+    "w": 0.055,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3E01E6F9E27A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F422-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.425,
+    "y": 0.085,
+    "w": 0.05,
+    "h": 0.055
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3E01E6F9E27A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F422-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.635,
+    "y": 0.255,
+    "w": 0.05,
+    "h": 0.045
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3E01E6F9E27A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F422-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.38,
+    "y": 0.335,
+    "w": 0.05,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3E01E6F9E27A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F422-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.38,
+    "y": 0.365,
+    "w": 0.05,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3E01E6F9E27A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F422-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.42,
+    "y": 0.375,
+    "w": 0.095,
+    "h": 0.045
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3E01E6F9E27A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F422-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.38,
+    "y": 0.455,
+    "w": 0.05,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3E01E6F9E27A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F422-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.9,
+    "y": 0.71,
+    "w": 0.055,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3E01E6F9E27A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F422-010-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.085,
+    "y": 0.52,
+    "w": 0.065,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3E01E6F9E27A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F422-011-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.08,
+    "y": 0.48,
+    "w": 0.05,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D4879D4DED0",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F423",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D4879D4DED0",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F423-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.305,
+    "y": 0.055,
+    "w": 0.045,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D4879D4DED0",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F423-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.308,
+    "y": 0.095,
+    "w": 0.045,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D4879D4DED0",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F423-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.525,
+    "y": 0.325,
+    "w": 0.045,
+    "h": 0.045
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D4879D4DED0",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F423-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.555,
+    "y": 0.375,
+    "w": 0.05,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D4879D4DED0",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F423-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.565,
+    "y": 0.375,
+    "w": 0.1,
+    "h": 0.065
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D4879D4DED0",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F423-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.63,
+    "y": 0.37,
+    "w": 0.135,
+    "h": 0.14
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D4879D4DED0",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F423-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.93,
+    "y": 0.38,
+    "w": 0.06,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D4879D4DED0",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F423-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.67,
+    "y": 0.625,
+    "w": 0.05,
+    "h": 0.055
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D4879D4DED0",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F423-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.205,
+    "y": 0.45,
+    "w": 0.05,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D4879D4DED0",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F423-010-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.2,
+    "y": 0.345,
+    "w": 0.045,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D4879D4DED0",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F423-011-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.275,
+    "y": 0.355,
+    "w": 0.06,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D4879D4DED0",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F423-012-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.2,
+    "y": 0.305,
+    "w": 0.045,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-675D6FEAC742",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F424",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-675D6FEAC742",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F424-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.45,
+    "y": 0.14,
+    "w": 0.075,
+    "h": 0.075
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-675D6FEAC742",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F424-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.425,
+    "y": 0.585,
+    "w": 0.07,
+    "h": 0.055
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-675D6FEAC742",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F424-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.565,
+    "y": 0.55,
+    "w": 0.09,
+    "h": 0.07
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-675D6FEAC742",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F424-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.715,
+    "y": 0.53,
+    "w": 0.105,
+    "h": 0.085
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-675D6FEAC742",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F424-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.74,
+    "y": 0.605,
+    "w": 0.09,
+    "h": 0.075
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-675D6FEAC742",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F424-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.875,
+    "y": 0.545,
+    "w": 0.095,
+    "h": 0.105
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-675D6FEAC742",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F424-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.095,
+    "y": 0.595,
+    "w": 0.055,
+    "h": 0.045
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-8EDE3A6E1288",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F425",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-8EDE3A6E1288",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F425-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.47,
+    "y": 0.19,
+    "w": 0.055,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-8EDE3A6E1288",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F425-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.075,
+    "y": 0.5,
+    "w": 0.05,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-8EDE3A6E1288",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F425-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.04,
+    "y": 0.505,
+    "w": 0.065,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-8EDE3A6E1288",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F425-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.09,
+    "y": 0.455,
+    "w": 0.21,
+    "h": 0.285
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-8EDE3A6E1288",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F425-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.25,
+    "y": 0.57,
+    "w": 0.05,
+    "h": 0.045
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-8EDE3A6E1288",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F425-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.25,
+    "y": 0.605,
+    "w": 0.05,
+    "h": 0.03
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-8EDE3A6E1288",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F425-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.315,
+    "y": 0.525,
+    "w": 0.12,
+    "h": 0.18
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-8EDE3A6E1288",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F425-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.425,
+    "y": 0.545,
+    "w": 0.05,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-8EDE3A6E1288",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F425-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.445,
+    "y": 0.545,
+    "w": 0.045,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-8EDE3A6E1288",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F425-010-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.205,
+    "y": 0.83,
+    "w": 0.05,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-8EDE3A6E1288",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F425-011-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.04,
+    "y": 0.82,
+    "w": 0.06,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-8EDE3A6E1288",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F425-012-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.595,
+    "y": 0.645,
+    "w": 0.165,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-8EDE3A6E1288",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F425-013-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.595,
+    "y": 0.605,
+    "w": 0.165,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-8EDE3A6E1288",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F425-014-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.725,
+    "y": 0.545,
+    "w": 0.045,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-8EDE3A6E1288",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F425-015-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.72,
+    "y": 0.585,
+    "w": 0.05,
+    "h": 0.03
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-8EDE3A6E1288",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F425-016-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.745,
+    "y": 0.785,
+    "w": 0.05,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-8EDE3A6E1288",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F425-017-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.85,
+    "y": 0.445,
+    "w": 0.09,
+    "h": 0.075
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-8EDE3A6E1288",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F425-018-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.855,
+    "y": 0.675,
+    "w": 0.095,
+    "h": 0.08
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-8EDE3A6E1288",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F425-019-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.91,
+    "y": 0.635,
+    "w": 0.055,
+    "h": 0.06
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F426",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.46,
+    "y": 0.195,
+    "w": 0.045,
+    "h": 0.045
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.5,
+    "y": 0.195,
+    "w": 0.04,
+    "h": 0.045
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.105,
+    "y": 0.555,
+    "w": 0.09,
+    "h": 0.2
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.395,
+    "y": 0.55,
+    "w": 0.05,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.045,
+    "y": 0.59,
+    "w": 0.04,
+    "h": 0.03
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.025,
+    "y": 0.58,
+    "w": 0.045,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.255,
+    "y": 0.505,
+    "w": 0.215,
+    "h": 0.25
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.22,
+    "y": 0.605,
+    "w": 0.05,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.218,
+    "y": 0.638,
+    "w": 0.05,
+    "h": 0.03
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-010-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.42,
+    "y": 0.62,
+    "w": 0.055,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-011-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.42,
+    "y": 0.85,
+    "w": 0.055,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-012-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.265,
+    "y": 0.86,
+    "w": 0.05,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-013-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.59,
+    "y": 0.598,
+    "w": 0.05,
+    "h": 0.03
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-014-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.592,
+    "y": 0.555,
+    "w": 0.045,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-015-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.575,
+    "y": 0.665,
+    "w": 0.125,
+    "h": 0.055
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-016-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.625,
+    "y": 0.71,
+    "w": 0.075,
+    "h": 0.055
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-017-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.705,
+    "y": 0.86,
+    "w": 0.05,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-018-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.633,
+    "y": 0.845,
+    "w": 0.045,
+    "h": 0.032
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-019-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.605,
+    "y": 0.835,
+    "w": 0.045,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-020-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.55,
+    "y": 0.85,
+    "w": 0.055,
+    "h": 0.045
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-021-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.602,
+    "y": 0.735,
+    "w": 0.045,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-022-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.602,
+    "y": 0.715,
+    "w": 0.045,
+    "h": 0.032
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-023-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.85,
+    "y": 0.5,
+    "w": 0.095,
+    "h": 0.085
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-024-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.905,
+    "y": 0.66,
+    "w": 0.055,
+    "h": 0.055
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-025-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.865,
+    "y": 0.695,
+    "w": 0.09,
+    "h": 0.07
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-596EA670D83A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F426-026-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.86,
+    "y": 0.845,
+    "w": 0.09,
+    "h": 0.075
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F427",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.451,
+    "y": 0.182,
+    "w": 0.035,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.47,
+    "y": 0.182,
+    "w": 0.035,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.083,
+    "y": 0.545,
+    "w": 0.03,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.042,
+    "y": 0.551,
+    "w": 0.045,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.075,
+    "y": 0.485,
+    "w": 0.175,
+    "h": 0.26
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.26,
+    "y": 0.596,
+    "w": 0.03,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.255,
+    "y": 0.629,
+    "w": 0.03,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.315,
+    "y": 0.545,
+    "w": 0.095,
+    "h": 0.18
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.434,
+    "y": 0.579,
+    "w": 0.025,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-010-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.455,
+    "y": 0.575,
+    "w": 0.025,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-011-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.206,
+    "y": 0.854,
+    "w": 0.03,
+    "h": 0.03
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-012-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.049,
+    "y": 0.835,
+    "w": 0.035,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-013-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.696,
+    "y": 0.582,
+    "w": 0.03,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-014-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.696,
+    "y": 0.61,
+    "w": 0.03,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-015-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.645,
+    "y": 0.679,
+    "w": 0.085,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-016-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.691,
+    "y": 0.715,
+    "w": 0.035,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-017-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.692,
+    "y": 0.733,
+    "w": 0.025,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-018-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.693,
+    "y": 0.746,
+    "w": 0.025,
+    "h": 0.03
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-019-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.7,
+    "y": 0.867,
+    "w": 0.03,
+    "h": 0.03
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-020-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.741,
+    "y": 0.872,
+    "w": 0.03,
+    "h": 0.03
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-021-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.669,
+    "y": 0.881,
+    "w": 0.025,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-022-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.594,
+    "y": 0.891,
+    "w": 0.03,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-023-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.855,
+    "y": 0.49,
+    "w": 0.095,
+    "h": 0.085
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-024-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.904,
+    "y": 0.655,
+    "w": 0.04,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-9F5AAB1E162D",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F427-025-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.855,
+    "y": 0.695,
+    "w": 0.095,
+    "h": 0.065
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F428",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.428,
+    "y": 0.273,
+    "w": 0.035,
+    "h": 0.03
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.459,
+    "y": 0.266,
+    "w": 0.04,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.19,
+    "y": 0.513,
+    "w": 0.03,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.19,
+    "y": 0.548,
+    "w": 0.03,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.075,
+    "y": 0.625,
+    "w": 0.175,
+    "h": 0.165
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.223,
+    "y": 0.678,
+    "w": 0.025,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.244,
+    "y": 0.686,
+    "w": 0.04,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.217,
+    "y": 0.735,
+    "w": 0.05,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.156,
+    "y": 0.782,
+    "w": 0.06,
+    "h": 0.045
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-010-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.178,
+    "y": 0.76,
+    "w": 0.03,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-011-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.159,
+    "y": 0.777,
+    "w": 0.025,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-012-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.059,
+    "y": 0.767,
+    "w": 0.045,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-013-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.072,
+    "y": 0.686,
+    "w": 0.025,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-014-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.053,
+    "y": 0.663,
+    "w": 0.028,
+    "h": 0.03
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-015-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.151,
+    "y": 0.639,
+    "w": 0.035,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-016-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.325,
+    "y": 0.545,
+    "w": 0.095,
+    "h": 0.085
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-017-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.465,
+    "y": 0.535,
+    "w": 0.095,
+    "h": 0.085
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-018-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.605,
+    "y": 0.535,
+    "w": 0.095,
+    "h": 0.085
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-019-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.768,
+    "y": 0.592,
+    "w": 0.03,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-020-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.88,
+    "y": 0.535,
+    "w": 0.09,
+    "h": 0.085
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-021-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.6,
+    "y": 0.69,
+    "w": 0.095,
+    "h": 0.08
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-022-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.735,
+    "y": 0.69,
+    "w": 0.095,
+    "h": 0.08
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-023-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.185,
+    "y": 0.845,
+    "w": 0.085,
+    "h": 0.06
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CBA732917739",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F428-024-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.319,
+    "y": 0.825,
+    "w": 0.035,
+    "h": 0.03
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F429",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.055,
+    "y": 0.018,
+    "w": 0.12,
+    "h": 0.062
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.315,
+    "y": 0.07,
+    "w": 0.25,
+    "h": 0.105
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.352,
+    "y": 0.072,
+    "w": 0.025,
+    "h": 0.022
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.377,
+    "y": 0.072,
+    "w": 0.022,
+    "h": 0.022
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.627,
+    "y": 0.148,
+    "w": 0.025,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.627,
+    "y": 0.183,
+    "w": 0.025,
+    "h": 0.015
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.225,
+    "y": 0.2,
+    "w": 0.455,
+    "h": 0.135
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.225,
+    "y": 0.295,
+    "w": 0.455,
+    "h": 0.21
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.676,
+    "y": 0.353,
+    "w": 0.035,
+    "h": 0.03
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-010-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.72,
+    "y": 0.345,
+    "w": 0.04,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-011-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.603,
+    "y": 0.432,
+    "w": 0.045,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-012-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.385,
+    "y": 0.393,
+    "w": 0.025,
+    "h": 0.022
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-013-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.098,
+    "y": 0.42,
+    "w": 0.04,
+    "h": 0.03
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-014-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.136,
+    "y": 0.407,
+    "w": 0.025,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-015-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.774,
+    "y": 0.625,
+    "w": 0.025,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-016-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.766,
+    "y": 0.736,
+    "w": 0.03,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-017-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.629,
+    "y": 0.806,
+    "w": 0.028,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-018-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.628,
+    "y": 0.825,
+    "w": 0.028,
+    "h": 0.022
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-019-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.16,
+    "y": 0.615,
+    "w": 0.655,
+    "h": 0.29
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-020-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.583,
+    "y": 0.54,
+    "w": 0.03,
+    "h": 0.07
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-021-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.548,
+    "y": 0.45,
+    "w": 0.04,
+    "h": 0.09
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-022-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.365,
+    "y": 0.397,
+    "w": 0.028,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-023-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.182,
+    "y": 0.55,
+    "w": 0.04,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-024-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.095,
+    "y": 0.475,
+    "w": 0.075,
+    "h": 0.095
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-025-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.197,
+    "y": 0.499,
+    "w": 0.035,
+    "h": 0.03
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-026-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.845,
+    "y": 0.615,
+    "w": 0.08,
+    "h": 0.075
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-027-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.844,
+    "y": 0.691,
+    "w": 0.035,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-028-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.829,
+    "y": 0.733,
+    "w": 0.045,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-029-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.855,
+    "y": 0.77,
+    "w": 0.045,
+    "h": 0.075
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-030-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.198,
+    "y": 0.018,
+    "w": 0.077,
+    "h": 0.067
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-031-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.794,
+    "y": 0.797,
+    "w": 0.05,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-032-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.827,
+    "y": 0.863,
+    "w": 0.05,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-033-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.68,
+    "y": 0.878,
+    "w": 0.03,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-034-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.396,
+    "y": 0.911,
+    "w": 0.045,
+    "h": 0.03
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-035-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.125,
+    "y": 0.915,
+    "w": 0.028,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-036-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.126,
+    "y": 0.936,
+    "w": 0.028,
+    "h": 0.022
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-037-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.128,
+    "y": 0.858,
+    "w": 0.025,
+    "h": 0.055
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-038-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.126,
+    "y": 0.754,
+    "w": 0.028,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-875BFE6799A4",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F429-039-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.127,
+    "y": 0.368,
+    "w": 0.045,
+    "h": 0.03
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F430",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.036,
+    "y": 0.015,
+    "w": 0.098,
+    "h": 0.08
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.281,
+    "y": 0.18,
+    "w": 0.082,
+    "h": 0.042
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.303,
+    "y": 0.166,
+    "w": 0.019,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.239,
+    "y": 0.235,
+    "w": 0.207,
+    "h": 0.149
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.394,
+    "y": 0.404,
+    "w": 0.039,
+    "h": 0.024
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.567,
+    "y": 0.335,
+    "w": 0.034,
+    "h": 0.027
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.303,
+    "y": 0.329,
+    "w": 0.02,
+    "h": 0.036
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.305,
+    "y": 0.312,
+    "w": 0.022,
+    "h": 0.019
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.365,
+    "y": 0.055,
+    "w": 0.167,
+    "h": 0.092
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-010-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.439,
+    "y": 0.103,
+    "w": 0.176,
+    "h": 0.075
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-011-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.501,
+    "y": 0.205,
+    "w": 0.176,
+    "h": 0.078
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-012-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.619,
+    "y": 0.268,
+    "w": 0.02,
+    "h": 0.027
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-013-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.619,
+    "y": 0.304,
+    "w": 0.018,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-014-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.795,
+    "y": 0.23,
+    "w": 0.055,
+    "h": 0.038
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-015-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.838,
+    "y": 0.202,
+    "w": 0.018,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-016-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.836,
+    "y": 0.174,
+    "w": 0.018,
+    "h": 0.034
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-017-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.838,
+    "y": 0.302,
+    "w": 0.018,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-018-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.582,
+    "y": 0.438,
+    "w": 0.018,
+    "h": 0.029
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-019-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.661,
+    "y": 0.424,
+    "w": 0.088,
+    "h": 0.123
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-020-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.764,
+    "y": 0.456,
+    "w": 0.041,
+    "h": 0.021
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-021-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.815,
+    "y": 0.429,
+    "w": 0.052,
+    "h": 0.033
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-022-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.856,
+    "y": 0.423,
+    "w": 0.018,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-023-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.912,
+    "y": 0.552,
+    "w": 0.018,
+    "h": 0.019
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-024-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.939,
+    "y": 0.611,
+    "w": 0.037,
+    "h": 0.027
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-025-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.883,
+    "y": 0.64,
+    "w": 0.034,
+    "h": 0.048
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-026-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.885,
+    "y": 0.606,
+    "w": 0.02,
+    "h": 0.028
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-027-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.792,
+    "y": 0.601,
+    "w": 0.041,
+    "h": 0.032
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-028-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.758,
+    "y": 0.55,
+    "w": 0.037,
+    "h": 0.034
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-029-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.79,
+    "y": 0.462,
+    "w": 0.098,
+    "h": 0.143
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-030-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.179,
+    "y": 0.014,
+    "w": 0.107,
+    "h": 0.079
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-031-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.21,
+    "y": 0.638,
+    "w": 0.324,
+    "h": 0.174
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-032-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.138,
+    "y": 0.732,
+    "w": 0.034,
+    "h": 0.026
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-033-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.118,
+    "y": 0.749,
+    "w": 0.038,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-034-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.478,
+    "y": 0.644,
+    "w": 0.02,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-035-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.479,
+    "y": 0.68,
+    "w": 0.021,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-036-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.441,
+    "y": 0.797,
+    "w": 0.132,
+    "h": 0.093
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-037-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.519,
+    "y": 0.868,
+    "w": 0.018,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-038-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.519,
+    "y": 0.881,
+    "w": 0.02,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-039-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.324,
+    "y": 0.7,
+    "w": 0.023,
+    "h": 0.019
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-040-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.338,
+    "y": 0.692,
+    "w": 0.019,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-041-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.42,
+    "y": 0.905,
+    "w": 0.023,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-042-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.421,
+    "y": 0.921,
+    "w": 0.021,
+    "h": 0.027
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-043-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.172,
+    "y": 0.784,
+    "w": 0.033,
+    "h": 0.028
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-044-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.104,
+    "y": 0.516,
+    "w": 0.296,
+    "h": 0.172
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-045-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.391,
+    "y": 0.446,
+    "w": 0.026,
+    "h": 0.022
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-046-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.277,
+    "y": 0.401,
+    "w": 0.029,
+    "h": 0.022
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-047-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.185,
+    "y": 0.367,
+    "w": 0.026,
+    "h": 0.019
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F320978ACF3F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F430-048-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.062,
+    "y": 0.387,
+    "w": 0.035,
+    "h": 0.019
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F5556BCE1077",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F431",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F5556BCE1077",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F431-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.124,
+    "y": 0.265,
+    "w": 0.114,
+    "h": 0.223
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F5556BCE1077",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F431-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.238,
+    "y": 0.038,
+    "w": 0.023,
+    "h": 0.047
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F5556BCE1077",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F431-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.236,
+    "y": 0.101,
+    "w": 0.026,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F5556BCE1077",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F431-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.234,
+    "y": 0.03,
+    "w": 0.325,
+    "h": 0.144
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F5556BCE1077",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F431-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.653,
+    "y": 0.059,
+    "w": 0.123,
+    "h": 0.157
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F5556BCE1077",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F431-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.32,
+    "y": 0.221,
+    "w": 0.352,
+    "h": 0.243
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F5556BCE1077",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F431-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.205,
+    "y": 0.355,
+    "w": 0.027,
+    "h": 0.021
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F5556BCE1077",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F431-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.475,
+    "y": 0.248,
+    "w": 0.023,
+    "h": 0.067
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-5931907BD6CB",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F432",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-5931907BD6CB",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F432-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.438,
+    "y": 0.092,
+    "w": 0.262,
+    "h": 0.118
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-5931907BD6CB",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F432-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.373,
+    "y": 0.673,
+    "w": 0.061,
+    "h": 0.048
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-5931907BD6CB",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F432-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.332,
+    "y": 0.659,
+    "w": 0.034,
+    "h": 0.037
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-5931907BD6CB",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F432-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.295,
+    "y": 0.637,
+    "w": 0.046,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-5931907BD6CB",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F432-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.407,
+    "y": 0.579,
+    "w": 0.044,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-E7D9733B04E1",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F433",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-E7D9733B04E1",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F433-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.037,
+    "y": 0.14,
+    "w": 0.018,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-E7D9733B04E1",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F433-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.175,
+    "y": 0.165,
+    "w": 0.018,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-E7D9733B04E1",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F433-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.651,
+    "y": 0.15,
+    "w": 0.045,
+    "h": 0.21
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-E7D9733B04E1",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F433-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.8,
+    "y": 0.424,
+    "w": 0.02,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-E7D9733B04E1",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F433-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.81,
+    "y": 0.43,
+    "w": 0.025,
+    "h": 0.055
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-E7D9733B04E1",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F433-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.668,
+    "y": 0.676,
+    "w": 0.046,
+    "h": 0.036
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-E7D9733B04E1",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F433-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.741,
+    "y": 0.726,
+    "w": 0.018,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-E7D9733B04E1",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F433-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.726,
+    "y": 0.721,
+    "w": 0.018,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-E7D9733B04E1",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F433-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.605,
+    "y": 0.625,
+    "w": 0.029,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-E7D9733B04E1",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F433-010-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.678,
+    "y": 0.83,
+    "w": 0.11,
+    "h": 0.074
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-E7D9733B04E1",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F433-011-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.071,
+    "y": 0.109,
+    "w": 0.561,
+    "h": 0.102
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-1B6ED7DC1027",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F434",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-1B6ED7DC1027",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F434-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.445,
+    "y": 0.105,
+    "w": 0.235,
+    "h": 0.165
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-1B6ED7DC1027",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F434-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.687,
+    "y": 0.194,
+    "w": 0.035,
+    "h": 0.028
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-1B6ED7DC1027",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F434-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.832,
+    "y": 0.604,
+    "w": 0.025,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-1B6ED7DC1027",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F434-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.536,
+    "y": 0.749,
+    "w": 0.067,
+    "h": 0.046
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-1B6ED7DC1027",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F434-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.494,
+    "y": 0.747,
+    "w": 0.029,
+    "h": 0.028
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-47F8C5B18D99",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F435",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-47F8C5B18D99",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F435-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.268,
+    "y": 0.172,
+    "w": 0.097,
+    "h": 0.093
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-47F8C5B18D99",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F435-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.384,
+    "y": 0.236,
+    "w": 0.023,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-47F8C5B18D99",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F435-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.737,
+    "y": 0.064,
+    "w": 0.018,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-47F8C5B18D99",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F435-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.708,
+    "y": 0.093,
+    "w": 0.07,
+    "h": 0.226
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-47F8C5B18D99",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F435-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.745,
+    "y": 0.337,
+    "w": 0.018,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-47F8C5B18D99",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F435-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.84,
+    "y": 0.331,
+    "w": 0.018,
+    "h": 0.019
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-47F8C5B18D99",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F435-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.686,
+    "y": 0.609,
+    "w": 0.019,
+    "h": 0.021
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-47F8C5B18D99",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F435-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.406,
+    "y": 0.91,
+    "w": 0.028,
+    "h": 0.029
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-47F8C5B18D99",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F435-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.543,
+    "y": 0.676,
+    "w": 0.033,
+    "h": 0.029
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-47F8C5B18D99",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F435-010-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.516,
+    "y": 0.652,
+    "w": 0.025,
+    "h": 0.024
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-58441A390FFD",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F436",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-58441A390FFD",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F436-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.413,
+    "y": 0.157,
+    "w": 0.16,
+    "h": 0.131
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-58441A390FFD",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F436-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.62,
+    "y": 0.295,
+    "w": 0.055,
+    "h": 0.062
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-58441A390FFD",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F436-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.571,
+    "y": 0.385,
+    "w": 0.082,
+    "h": 0.053
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-58441A390FFD",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F436-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.56,
+    "y": 0.595,
+    "w": 0.026,
+    "h": 0.033
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-58441A390FFD",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F436-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.644,
+    "y": 0.609,
+    "w": 0.032,
+    "h": 0.033
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-58441A390FFD",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F436-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.265,
+    "y": 0.694,
+    "w": 0.576,
+    "h": 0.215
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-58441A390FFD",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F436-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.23,
+    "y": 0.932,
+    "w": 0.032,
+    "h": 0.029
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-58441A390FFD",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F436-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.245,
+    "y": 0.901,
+    "w": 0.027,
+    "h": 0.022
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-58441A390FFD",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F436-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.296,
+    "y": 0.778,
+    "w": 0.027,
+    "h": 0.021
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-58441A390FFD",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F436-010-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.302,
+    "y": 0.755,
+    "w": 0.026,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-58441A390FFD",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F436-011-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.313,
+    "y": 0.688,
+    "w": 0.035,
+    "h": 0.076
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-5C7D219F8900",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F437",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-5C7D219F8900",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F437-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.265,
+    "y": 0.03,
+    "w": 0.603,
+    "h": 0.162
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-5C7D219F8900",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F437-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.743,
+    "y": 0.164,
+    "w": 0.077,
+    "h": 0.028
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-5C7D219F8900",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F437-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.732,
+    "y": 0.19,
+    "w": 0.046,
+    "h": 0.014
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-5C7D219F8900",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F437-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.72,
+    "y": 0.189,
+    "w": 0.02,
+    "h": 0.017
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-5C7D219F8900",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F437-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.618,
+    "y": 0.304,
+    "w": 0.019,
+    "h": 0.017
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-5C7D219F8900",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F437-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.597,
+    "y": 0.306,
+    "w": 0.021,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-5C7D219F8900",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F437-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.575,
+    "y": 0.315,
+    "w": 0.021,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-5C7D219F8900",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F437-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.612,
+    "y": 0.362,
+    "w": 0.041,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-5C7D219F8900",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F437-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.51,
+    "y": 0.327,
+    "w": 0.09,
+    "h": 0.073
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-5C7D219F8900",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F437-010-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.505,
+    "y": 0.38,
+    "w": 0.022,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-5C7D219F8900",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F437-011-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.478,
+    "y": 0.385,
+    "w": 0.028,
+    "h": 0.017
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-5C7D219F8900",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F437-012-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.305,
+    "y": 0.387,
+    "w": 0.043,
+    "h": 0.022
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-30CC921B7A43",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F438",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-30CC921B7A43",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F438-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.068,
+    "y": 0.195,
+    "w": 0.437,
+    "h": 0.155
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-30CC921B7A43",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F438-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.311,
+    "y": 0.183,
+    "w": 0.024,
+    "h": 0.023
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-30CC921B7A43",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F438-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.312,
+    "y": 0.161,
+    "w": 0.021,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-30CC921B7A43",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F438-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.31,
+    "y": 0.129,
+    "w": 0.024,
+    "h": 0.036
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-30CC921B7A43",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F438-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.513,
+    "y": 0.154,
+    "w": 0.025,
+    "h": 0.037
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-30CC921B7A43",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F438-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.537,
+    "y": 0.172,
+    "w": 0.024,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-30CC921B7A43",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F438-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.72,
+    "y": 0.286,
+    "w": 0.023,
+    "h": 0.038
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-30CC921B7A43",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F438-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.715,
+    "y": 0.331,
+    "w": 0.027,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-30CC921B7A43",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F438-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.737,
+    "y": 0.343,
+    "w": 0.023,
+    "h": 0.021
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-30CC921B7A43",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F438-010-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.836,
+    "y": 0.43,
+    "w": 0.052,
+    "h": 0.084
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-30CC921B7A43",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F438-011-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.867,
+    "y": 0.521,
+    "w": 0.023,
+    "h": 0.021
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-30CC921B7A43",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F438-012-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.628,
+    "y": 0.597,
+    "w": 0.035,
+    "h": 0.03
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-30CC921B7A43",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F438-013-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.618,
+    "y": 0.588,
+    "w": 0.022,
+    "h": 0.026
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-30CC921B7A43",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F438-014-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.58,
+    "y": 0.563,
+    "w": 0.037,
+    "h": 0.034
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-30CC921B7A43",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F438-015-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.408,
+    "y": 0.54,
+    "w": 0.038,
+    "h": 0.028
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-30CC921B7A43",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F438-016-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.473,
+    "y": 0.456,
+    "w": 0.038,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-30CC921B7A43",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F438-017-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.491,
+    "y": 0.364,
+    "w": 0.029,
+    "h": 0.03
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-30CC921B7A43",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F438-018-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.475,
+    "y": 0.388,
+    "w": 0.022,
+    "h": 0.021
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-30CC921B7A43",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F438-019-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.459,
+    "y": 0.397,
+    "w": 0.022,
+    "h": 0.022
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-30CC921B7A43",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F438-020-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.431,
+    "y": 0.416,
+    "w": 0.046,
+    "h": 0.052
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-30CC921B7A43",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F438-021-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.359,
+    "y": 0.546,
+    "w": 0.065,
+    "h": 0.036
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D9881CB64415",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F439",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D9881CB64415",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F439-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.447,
+    "y": 0.538,
+    "w": 0.041,
+    "h": 0.032
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D9881CB64415",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F439-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.496,
+    "y": 0.56,
+    "w": 0.02,
+    "h": 0.029
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D9881CB64415",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F439-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.339,
+    "y": 0.598,
+    "w": 0.195,
+    "h": 0.094
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D9881CB64415",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F439-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.647,
+    "y": 0.414,
+    "w": 0.034,
+    "h": 0.052
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D9881CB64415",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F439-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.696,
+    "y": 0.679,
+    "w": 0.019,
+    "h": 0.026
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D9881CB64415",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F439-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.441,
+    "y": 0.821,
+    "w": 0.033,
+    "h": 0.031
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D9881CB64415",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F439-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.423,
+    "y": 0.809,
+    "w": 0.02,
+    "h": 0.026
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D9881CB64415",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F439-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.389,
+    "y": 0.773,
+    "w": 0.025,
+    "h": 0.053
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D9881CB64415",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F439-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.26,
+    "y": 0.709,
+    "w": 0.058,
+    "h": 0.057
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-D9881CB64415",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F439-010-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.253,
+    "y": 0.669,
+    "w": 0.019,
+    "h": 0.024
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F440",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F440-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.42,
+    "y": 0.252,
+    "w": 0.063,
+    "h": 0.033
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F440-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.483,
+    "y": 0.243,
+    "w": 0.021,
+    "h": 0.026
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F440-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.56,
+    "y": 0.194,
+    "w": 0.025,
+    "h": 0.026
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F440-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.548,
+    "y": 0.158,
+    "w": 0.052,
+    "h": 0.032
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F440-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.55,
+    "y": 0.348,
+    "w": 0.054,
+    "h": 0.033
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F440-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.568,
+    "y": 0.112,
+    "w": 0.024,
+    "h": 0.016
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F440-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.567,
+    "y": 0.026,
+    "w": 0.027,
+    "h": 0.072
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F440-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.543,
+    "y": 0.226,
+    "w": 0.072,
+    "h": 0.074
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F440-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.429,
+    "y": 0.297,
+    "w": 0.023,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F440-010-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.241,
+    "y": 0.458,
+    "w": 0.069,
+    "h": 0.028
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F440-011-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.768,
+    "y": 0.372,
+    "w": 0.023,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F440-012-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.833,
+    "y": 0.308,
+    "w": 0.024,
+    "h": 0.057
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F440-013-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.3,
+    "y": 0.404,
+    "w": 0.65,
+    "h": 0.071
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F440-014-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.814,
+    "y": 0.482,
+    "w": 0.065,
+    "h": 0.047
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F440-015-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.836,
+    "y": 0.647,
+    "w": 0.045,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F440-016-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.842,
+    "y": 0.7,
+    "w": 0.023,
+    "h": 0.051
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F440-017-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.79,
+    "y": 0.489,
+    "w": 0.021,
+    "h": 0.019
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F440-018-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.671,
+    "y": 0.594,
+    "w": 0.07,
+    "h": 0.031
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F440-019-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.619,
+    "y": 0.527,
+    "w": 0.047,
+    "h": 0.027
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F440-020-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.532,
+    "y": 0.513,
+    "w": 0.084,
+    "h": 0.049
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F440-021-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.402,
+    "y": 0.306,
+    "w": 0.024,
+    "h": 0.022
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F440-022-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.42,
+    "y": 0.343,
+    "w": 0.066,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-89F59B372216",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F440-023-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.126,
+    "y": 0.325,
+    "w": 0.237,
+    "h": 0.128
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D0664C7710E",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F441",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D0664C7710E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F441-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.016,
+    "y": 0.118,
+    "w": 0.404,
+    "h": 0.674
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D0664C7710E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F441-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.446,
+    "y": 0.305,
+    "w": 0.072,
+    "h": 0.07
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D0664C7710E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F441-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.505,
+    "y": 0.353,
+    "w": 0.031,
+    "h": 0.033
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D0664C7710E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F441-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.456,
+    "y": 0.364,
+    "w": 0.214,
+    "h": 0.314
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D0664C7710E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F441-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.665,
+    "y": 0.545,
+    "w": 0.028,
+    "h": 0.031
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D0664C7710E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F441-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.634,
+    "y": 0.569,
+    "w": 0.025,
+    "h": 0.023
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D0664C7710E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F441-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.613,
+    "y": 0.59,
+    "w": 0.039,
+    "h": 0.044
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D0664C7710E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F441-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.642,
+    "y": 0.635,
+    "w": 0.022,
+    "h": 0.022
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D0664C7710E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F441-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.882,
+    "y": 0.732,
+    "w": 0.035,
+    "h": 0.036
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D0664C7710E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F441-010-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.876,
+    "y": 0.809,
+    "w": 0.024,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D0664C7710E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F441-011-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.725,
+    "y": 0.81,
+    "w": 0.028,
+    "h": 0.03
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D0664C7710E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F441-012-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.621,
+    "y": 0.702,
+    "w": 0.245,
+    "h": 0.098
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D0664C7710E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F441-013-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.163,
+    "y": 0.688,
+    "w": 0.061,
+    "h": 0.044
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-3D0664C7710E",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F441-014-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.12,
+    "y": 0.79,
+    "w": 0.062,
+    "h": 0.043
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CC6136AF87F2",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F442",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CC6136AF87F2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F442-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.077,
+    "y": 0.258,
+    "w": 0.069,
+    "h": 0.032
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CC6136AF87F2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F442-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.496,
+    "y": 0.091,
+    "w": 0.022,
+    "h": 0.033
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CC6136AF87F2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F442-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.106,
+    "y": 0.195,
+    "w": 0.108,
+    "h": 0.247
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CC6136AF87F2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F442-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.521,
+    "y": 0.089,
+    "w": 0.025,
+    "h": 0.028
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CC6136AF87F2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F442-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.412,
+    "y": 0.166,
+    "w": 0.049,
+    "h": 0.033
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CC6136AF87F2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F442-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.431,
+    "y": 0.107,
+    "w": 0.271,
+    "h": 0.109
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CC6136AF87F2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F442-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.613,
+    "y": 0.12,
+    "w": 0.027,
+    "h": 0.031
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CC6136AF87F2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F442-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.634,
+    "y": 0.118,
+    "w": 0.027,
+    "h": 0.031
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CC6136AF87F2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F442-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.481,
+    "y": 0.176,
+    "w": 0.059,
+    "h": 0.038
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CC6136AF87F2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F442-010-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.719,
+    "y": 0.175,
+    "w": 0.055,
+    "h": 0.036
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CC6136AF87F2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F442-011-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.476,
+    "y": 0.238,
+    "w": 0.074,
+    "h": 0.099
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CC6136AF87F2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F442-012-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.433,
+    "y": 0.25,
+    "w": 0.046,
+    "h": 0.09
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CC6136AF87F2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F442-013-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.669,
+    "y": 0.348,
+    "w": 0.019,
+    "h": 0.049
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CC6136AF87F2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F442-014-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.721,
+    "y": 0.379,
+    "w": 0.05,
+    "h": 0.046
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CC6136AF87F2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F442-015-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.575,
+    "y": 0.569,
+    "w": 0.098,
+    "h": 0.094
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CC6136AF87F2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F442-016-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.386,
+    "y": 0.556,
+    "w": 0.599,
+    "h": 0.247
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CC6136AF87F2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F442-017-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.172,
+    "y": 0.561,
+    "w": 0.067,
+    "h": 0.052
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CC6136AF87F2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F442-018-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.09,
+    "y": 0.481,
+    "w": 0.091,
+    "h": 0.037
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CC6136AF87F2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F442-019-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.226,
+    "y": 0.411,
+    "w": 0.083,
+    "h": 0.114
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-CC6136AF87F2",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F442-020-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.249,
+    "y": 0.373,
+    "w": 0.03,
+    "h": 0.027
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-25189EA97A8A",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F443",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-25189EA97A8A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F443-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.197,
+    "y": 0.252,
+    "w": 0.02,
+    "h": 0.015
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-25189EA97A8A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F443-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.225,
+    "y": 0.26,
+    "w": 0.017,
+    "h": 0.017
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-25189EA97A8A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F443-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.246,
+    "y": 0.263,
+    "w": 0.046,
+    "h": 0.104
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-25189EA97A8A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F443-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.33,
+    "y": 0.288,
+    "w": 0.038,
+    "h": 0.035
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-25189EA97A8A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F443-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.387,
+    "y": 0.32,
+    "w": 0.045,
+    "h": 0.031
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-25189EA97A8A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F443-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.292,
+    "y": 0.188,
+    "w": 0.035,
+    "h": 0.043
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-25189EA97A8A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F443-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.294,
+    "y": 0.114,
+    "w": 0.043,
+    "h": 0.023
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-25189EA97A8A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F443-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.347,
+    "y": 0.143,
+    "w": 0.038,
+    "h": 0.03
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-25189EA97A8A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F443-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.678,
+    "y": 0.126,
+    "w": 0.034,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-25189EA97A8A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F443-010-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.777,
+    "y": 0.117,
+    "w": 0.031,
+    "h": 0.03
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-25189EA97A8A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F443-011-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.817,
+    "y": 0.147,
+    "w": 0.089,
+    "h": 0.041
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-25189EA97A8A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F443-012-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.898,
+    "y": 0.385,
+    "w": 0.024,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-25189EA97A8A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F443-013-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.868,
+    "y": 0.385,
+    "w": 0.025,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-25189EA97A8A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F443-014-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.703,
+    "y": 0.307,
+    "w": 0.026,
+    "h": 0.025
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-25189EA97A8A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F443-015-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.279,
+    "y": 0.477,
+    "w": 0.409,
+    "h": 0.311
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-25189EA97A8A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F443-016-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.293,
+    "y": 0.301,
+    "w": 0.232,
+    "h": 0.444
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-25189EA97A8A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F443-017-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.108,
+    "y": 0.819,
+    "w": 0.016,
+    "h": 0.033
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-25189EA97A8A",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F443-018-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.057,
+    "y": 0.425,
+    "w": 0.091,
+    "h": 0.074
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-2AD43F338CCC",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F444",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-2AD43F338CCC",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F444-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.117,
+    "y": 0.309,
+    "w": 0.293,
+    "h": 0.6
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-2AD43F338CCC",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F444-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.769,
+    "y": 0.195,
+    "w": 0.026,
+    "h": 0.033
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-2AD43F338CCC",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F444-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.8,
+    "y": 0.17,
+    "w": 0.031,
+    "h": 0.033
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-2AD43F338CCC",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F444-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.546,
+    "y": 0.445,
+    "w": 0.424,
+    "h": 0.373
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-2AD43F338CCC",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F444-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.534,
+    "y": 0.888,
+    "w": 0.053,
+    "h": 0.047
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-2AD43F338CCC",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F444-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.431,
+    "y": 0.9,
+    "w": 0.061,
+    "h": 0.056
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-2AD43F338CCC",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F444-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.389,
+    "y": 0.846,
+    "w": 0.059,
+    "h": 0.055
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-2AD43F338CCC",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F444-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.077,
+    "y": 0.55,
+    "w": 0.027,
+    "h": 0.031
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-2AD43F338CCC",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F444-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.048,
+    "y": 0.534,
+    "w": 0.03,
+    "h": 0.031
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-BEEA021BF500",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F445",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-BEEA021BF500",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F445-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.318,
+    "y": 0.144,
+    "w": 0.028,
+    "h": 0.016
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-BEEA021BF500",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F445-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.313,
+    "y": 0.125,
+    "w": 0.026,
+    "h": 0.017
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-BEEA021BF500",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F445-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.399,
+    "y": 0.12,
+    "w": 0.027,
+    "h": 0.024
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-BEEA021BF500",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F445-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.432,
+    "y": 0.124,
+    "w": 0.075,
+    "h": 0.022
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-BEEA021BF500",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F445-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.512,
+    "y": 0.113,
+    "w": 0.038,
+    "h": 0.059
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-BEEA021BF500",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F445-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.443,
+    "y": 0.208,
+    "w": 0.167,
+    "h": 0.064
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-BEEA021BF500",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F445-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.682,
+    "y": 0.246,
+    "w": 0.074,
+    "h": 0.044
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-BEEA021BF500",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F445-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.791,
+    "y": 0.284,
+    "w": 0.044,
+    "h": 0.036
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-BEEA021BF500",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F445-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.524,
+    "y": 0.319,
+    "w": 0.059,
+    "h": 0.049
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-BEEA021BF500",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F445-010-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.465,
+    "y": 0.23,
+    "w": 0.026,
+    "h": 0.044
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-BEEA021BF500",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F445-011-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.281,
+    "y": 0.235,
+    "w": 0.144,
+    "h": 0.148
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-BEEA021BF500",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F445-012-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.234,
+    "y": 0.261,
+    "w": 0.1,
+    "h": 0.117
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-BEEA021BF500",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F445-013-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.242,
+    "y": 0.217,
+    "w": 0.027,
+    "h": 0.037
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F446",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.385,
+    "y": 0.102,
+    "w": 0.542,
+    "h": 0.3
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.418,
+    "y": 0.107,
+    "w": 0.04,
+    "h": 0.042
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.438,
+    "y": 0.068,
+    "w": 0.019,
+    "h": 0.037
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.564,
+    "y": 0.067,
+    "w": 0.037,
+    "h": 0.042
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.622,
+    "y": 0.112,
+    "w": 0.03,
+    "h": 0.029
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.649,
+    "y": 0.089,
+    "w": 0.021,
+    "h": 0.034
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.673,
+    "y": 0.122,
+    "w": 0.085,
+    "h": 0.072
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.669,
+    "y": 0.208,
+    "w": 0.019,
+    "h": 0.014
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.671,
+    "y": 0.223,
+    "w": 0.018,
+    "h": 0.017
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-010-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.432,
+    "y": 0.254,
+    "w": 0.024,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-011-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.848,
+    "y": 0.172,
+    "w": 0.026,
+    "h": 0.039
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-012-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.849,
+    "y": 0.214,
+    "w": 0.024,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-013-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.849,
+    "y": 0.245,
+    "w": 0.025,
+    "h": 0.02
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-014-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.761,
+    "y": 0.411,
+    "w": 0.024,
+    "h": 0.05
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-015-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.761,
+    "y": 0.459,
+    "w": 0.026,
+    "h": 0.018
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-016-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.758,
+    "y": 0.615,
+    "w": 0.023,
+    "h": 0.021
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-017-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.672,
+    "y": 0.53,
+    "w": 0.131,
+    "h": 0.072
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-018-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.633,
+    "y": 0.693,
+    "w": 0.262,
+    "h": 0.135
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-019-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.925,
+    "y": 0.715,
+    "w": 0.027,
+    "h": 0.038
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-020-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.586,
+    "y": 0.824,
+    "w": 0.025,
+    "h": 0.024
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-021-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.692,
+    "y": 0.848,
+    "w": 0.03,
+    "h": 0.038
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-022-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.647,
+    "y": 0.852,
+    "w": 0.038,
+    "h": 0.023
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-023-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.43,
+    "y": 0.83,
+    "w": 0.188,
+    "h": 0.085
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-024-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.603,
+    "y": 0.433,
+    "w": 0.035,
+    "h": 0.04
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-025-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.062,
+    "y": 0.295,
+    "w": 0.428,
+    "h": 0.405
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-026-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.041,
+    "y": 0.476,
+    "w": 0.029,
+    "h": 0.041
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-027-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.043,
+    "y": 0.515,
+    "w": 0.025,
+    "h": 0.019
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-028-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.093,
+    "y": 0.694,
+    "w": 0.032,
+    "h": 0.022
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-029-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.235,
+    "y": 0.598,
+    "w": 0.235,
+    "h": 0.144
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-030-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.395,
+    "y": 0.583,
+    "w": 0.125,
+    "h": 0.079
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-031-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.408,
+    "y": 0.58,
+    "w": 0.058,
+    "h": 0.022
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-032-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.468,
+    "y": 0.568,
+    "w": 0.028,
+    "h": 0.032
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-033-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.535,
+    "y": 0.582,
+    "w": 0.028,
+    "h": 0.022
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-034-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.564,
+    "y": 0.503,
+    "w": 0.084,
+    "h": 0.074
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-035-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.408,
+    "y": 0.443,
+    "w": 0.146,
+    "h": 0.099
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-F8C3A81E4859",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F446-036-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.518,
+    "y": 0.409,
+    "w": 0.03,
+    "h": 0.046
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-12D7E5DB2A0F",
+   "entity_kind": "plate",
+   "entity_id": "PLT-MT-F447",
+   "relation": "depicts",
+   "region": {
+    "x": 0,
+    "y": 0,
+    "w": 1,
+    "h": 1
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-12D7E5DB2A0F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F447-001-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.138,
+    "y": 0.425,
+    "w": 0.083,
+    "h": 0.305
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-12D7E5DB2A0F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F447-002-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.443,
+    "y": 0.503,
+    "w": 0.075,
+    "h": 0.032
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-12D7E5DB2A0F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F447-003-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.298,
+    "y": 0.35,
+    "w": 0.033,
+    "h": 0.051
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-12D7E5DB2A0F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F447-004-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.312,
+    "y": 0.158,
+    "w": 0.088,
+    "h": 0.335
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-12D7E5DB2A0F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F447-005-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.214,
+    "y": 0.509,
+    "w": 0.031,
+    "h": 0.041
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-12D7E5DB2A0F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F447-006-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.727,
+    "y": 0.094,
+    "w": 0.033,
+    "h": 0.046
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-12D7E5DB2A0F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F447-007-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.264,
+    "y": 0.539,
+    "w": 0.032,
+    "h": 0.061
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-12D7E5DB2A0F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F447-008-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.295,
+    "y": 0.714,
+    "w": 0.032,
+    "h": 0.029
+   },
+   "kind": "depicts"
+  },
+  {
+   "population": "motor-t",
+   "asset_id": "AST-MT-12D7E5DB2A0F",
+   "entity_kind": "item",
+   "entity_id": "RP-280-F447-009-01",
+   "relation": "depicts",
+   "region": {
+    "x": 0.286,
+    "y": 0.394,
+    "w": 0.028,
+    "h": 0.034
    },
    "kind": "depicts"
   }
