@@ -40,6 +40,19 @@ test("store: a fresh pack seeds at version 1 with the unversioned fallbacks", as
   assert.equal(record.updated_by, "seed");
 });
 
+test("store: pack keys follow the client's rule, the empty key landing on the default pack at the call site", async () => {
+  const s = tempStore();
+  const folded = await s.getState(" Pack_B ");
+  assert.equal(folded.pack_id, "pack-b");
+  const punctuated = await s.getState("pack.b");
+  assert.equal(punctuated.pack_id, "pack.b");
+  const empty = await s.getState("");
+  assert.equal(empty.pack_id, "default");
+  const blank = await s.getState("   ");
+  assert.equal(blank.pack_id, "default");
+  assert.equal(blank.version, empty.version);
+});
+
 test("store: putState advances the version and writes an audit entry", async () => {
   const s = tempStore();
   const written = await s.putState("fixture-pack", "default", { items: [1, 2] }, "operator-1");

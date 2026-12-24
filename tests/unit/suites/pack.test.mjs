@@ -3,14 +3,19 @@
  * isolation half runs against the runner's fictional registry
  * (pack-a standalone and seeded, pack-b extending pack-a, pack-c a
  * records-less library): no real pack id appears in this suite.
+ * The pack-key parity leg also covers the server's pinned second
+ * implementation of the rule (server/src/store.ts normalizePackKey):
+ * the server cannot import the client module, so one fixture set
+ * here holds both implementations to the client's governing form.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { strFromU8, strToU8, zipSync } from "fflate";
-import { loadCore } from "../harness.mjs";
+import { loadCore, loadServer } from "../harness.mjs";
 
 const { packio, packIsolation, assets } = await loadCore();
 const iso = packIsolation;
+const { store: serverStore } = loadServer();
 
 const RECORDS_MANIFEST = {
   pack_kind: "records",
@@ -123,6 +128,37 @@ test("isolation: normalizePackKey trims, lowers, and folds underscores", () => {
   assert.equal(iso.normalizePackKey("PACK-A"), "pack-a");
   assert.equal(iso.normalizePackKey(null), "");
   assert.equal(iso.normalizePackKey(undefined), "");
+});
+
+/* One fixture set for the pack-key rule, read by both
+ * implementations. The cases are the census set (MO-02): the
+ * underscore fold, characters the server's former copy stripped
+ * (punctuation, internal spaces, symbols), case folding beyond
+ * ASCII, and the empty key, which stays empty in the rule itself;
+ * the server's "default" pack is a call-site fallback, proven in
+ * the server suite, and appears here only as a plain input. */
+const PACK_KEY_FIXTURES = [
+  ["pack-a", "pack-a"],
+  [" Pack_B ", "pack-b"],
+  ["PACK-A", "pack-a"],
+  ["a_b_c", "a-b-c"],
+  ["Pack.B", "pack.b"],
+  ["pack b", "pack b"],
+  ["p@ck#1", "p@ck#1"],
+  ["PÄCK_X", "päck-x"],
+  ["-_A_-", "--a--"],
+  ["default", "default"],
+  ["", ""],
+  ["   ", ""],
+  [null, ""],
+  [undefined, ""],
+];
+
+test("pack-key parity: the client and server implementations read one fixture set identically", () => {
+  for (const [raw, expected] of PACK_KEY_FIXTURES) {
+    assert.equal(iso.normalizePackKey(raw), expected, `client normalizePackKey(${String(raw)})`);
+    assert.equal(serverStore.normalizePackKey(raw), expected, `server normalizePackKey(${String(raw)})`);
+  }
 });
 
 test("isolation: the registry reads through descriptors by id and by mos id", () => {
