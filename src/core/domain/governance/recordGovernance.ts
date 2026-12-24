@@ -5,6 +5,8 @@
  * deterministic tamper-evident hash-chain links with zero external dependencies.
  */
 
+import { isValidIsoTimestamp } from "../../utils/dates";
+
 export const GENESIS_HASH = "0".repeat(64);
 
 export type CustodyAction = "check_out" | "check_in" | "override_check_in";
@@ -100,7 +102,7 @@ function requireNonEmpty(value: string, fieldName: string): string {
 function requireIsoTimestamp(value: string | undefined): string {
   const ts = value ?? new Date().toISOString();
   const trimmed = ts.trim();
-  if (!trimmed || Number.isNaN(Date.parse(trimmed))) {
+  if (!trimmed || !isValidIsoTimestamp(trimmed)) {
     throw new Error("Governance validation failed: timestamp must be a valid ISO-8601 string.");
   }
   return trimmed;

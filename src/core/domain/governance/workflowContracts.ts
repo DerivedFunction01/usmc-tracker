@@ -15,6 +15,7 @@ import type {
   QueueResolutionAct,
 } from "../waveATypes";
 import { deepFreeze } from "./recordGovernance";
+import { isValidIsoTimestamp } from "../../utils/dates";
 
 const AUTHORITY_REQUIRED_CUSTODY_KINDS = new Set<CustodyEventKind>([
   "transfer",
@@ -38,7 +39,7 @@ function requireText(value: string | null | undefined, fieldName: string): strin
 
 function requireIso(value: string | undefined, fieldName: string): string {
   const raw = (value ?? new Date().toISOString()).trim();
-  if (!raw || Number.isNaN(Date.parse(raw))) {
+  if (!raw || !isValidIsoTimestamp(raw)) {
     throw new Error(`Workflow validation failed: ${fieldName} must be a valid ISO-8601 string.`);
   }
   return raw;

@@ -1,11 +1,12 @@
 // OH-06 (C7): the spatial and placement system's domain contract.
 // Layer: models (leaf package, zero runtime imports beyond the domain's
-// own governance helpers). Structures are typed objects from the
+// own governance helpers and the shared date helpers). Structures are typed objects from the
 // generic vocabulary (the structure catalog's families); a placement
 // is the act that stands one at a location, in three states.
 import type { StructureCatalog, StructureFamily } from "../structureFamily";
 import type { PlacementRecord, PlacementState, SavedViewRecord } from "../waveATypes";
 import { deepFreeze } from "../governance/recordGovernance";
+import { isValidIsoTimestamp } from "../../utils/dates";
 
 function requireText(value: string | null | undefined, fieldName: string): string {
   const trimmed = typeof value === "string" ? value.trim() : "";
@@ -17,7 +18,7 @@ function requireText(value: string | null | undefined, fieldName: string): strin
 
 function requireIso(value: string | undefined, fieldName: string): string {
   const raw = (value ?? new Date().toISOString()).trim();
-  if (!raw || Number.isNaN(Date.parse(raw))) {
+  if (!raw || !isValidIsoTimestamp(raw)) {
     throw new Error(`Placement validation failed: ${fieldName} must be a valid ISO-8601 string.`);
   }
   return raw;

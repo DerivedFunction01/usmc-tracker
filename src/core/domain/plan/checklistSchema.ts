@@ -12,6 +12,7 @@
  * finding, never a comment. Builders are pure, validated, and return
  * frozen records, in the workflowContracts form. */
 import { deepFreeze } from "../governance/recordGovernance";
+import { isValidIsoTimestamp } from "../../utils/dates";
 
 export type ChecklistStepKind = "check" | "measurement" | "choice" | "note";
 export type ChecklistGateType = "hold" | "witness" | "review";
@@ -155,7 +156,7 @@ function requireText(value: string | null | undefined, fieldName: string): strin
 
 function requireIso(value: string | undefined, fieldName: string): string {
   const v = requireText(value, fieldName);
-  if (Number.isNaN(Date.parse(v))) {
+  if (!isValidIsoTimestamp(v)) {
     throw new Error(`Checklist validation failed: ${fieldName} must be an ISO timestamp.`);
   }
   return v;

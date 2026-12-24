@@ -39,6 +39,7 @@ import {
   humanLabel,
 } from "../../core/ports/facades/labels";
 import { fscOfNsn } from "../../core/ports/facades/identifiers";
+import { formatDisplayDateTime } from "../../core/ports/facades/dates";
 
 function label(item: Row): string {
   return String(item.canonical_name || item.name_as_written || item.id);
@@ -661,7 +662,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
             <div role="list" aria-label="Performed lifecycle acts">
               {lifecycleActs.acts.map((a) => (
                 <div role="listitem" key={a.actId}>
-                  {humanLabel(a.kind) || a.kind} {a.recordedAtIso.slice(0, 16).replace("T", " ")}: {a.note} ({a.author})
+                  {humanLabel(a.kind) || a.kind} {formatDisplayDateTime(a.recordedAtIso)}: {a.note} ({a.author})
                 </div>
               ))}
               {lifecycleActs.acts.length === 0 && (
@@ -687,7 +688,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
           ))}
           {itemMovements.movements.map((m) => (
             <div role="listitem" key={m.movementId}>
-              Moved {m.recordedAtIso.slice(0, 16).replace("T", " ")}: {m.fromLocationId ?? "unlocated"} to{" "}
+              Moved {formatDisplayDateTime(m.recordedAtIso)}: {m.fromLocationId ?? "unlocated"} to{" "}
               {m.toLocationId} ({m.reason}, {m.author})
             </div>
           ))}

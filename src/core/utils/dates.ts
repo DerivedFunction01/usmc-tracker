@@ -8,6 +8,17 @@ export function isValidIsoDate(s: string): boolean {
   return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
 }
 
+/** Timestamp-validity guard: the string parses as a date. The one guard
+ * form for timestamp fields; date-only fields use isValidIsoDate. */
+export function isValidIsoTimestamp(value: string): boolean {
+  return !Number.isNaN(Date.parse(value));
+}
+
+/** Today as an ISO calendar date (UTC): the one today form. */
+export function todayIso(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
 export function addDaysIso(iso: string, days: number): string {
   const [y, m, d] = iso.split("-").map(Number);
   const dt = new Date(Date.UTC(y, m - 1, d + days));

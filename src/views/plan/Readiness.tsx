@@ -20,6 +20,7 @@ import {
   type TurnoverSnapshotRecord,
   type ViewKey,
 } from "../../core/ports";
+import { formatDisplayDateTime } from "../../core/ports/facades/dates";
 
 interface Props {
   onNavigate: (view: ViewKey, param?: string | null, options?: RegisterOptions | null) => void;
@@ -159,7 +160,7 @@ export function Readiness({ onNavigate }: Props) {
       key: "at",
       header: "Taken",
       priority: true,
-      cell: (s) => s.createdAtIso.slice(0, 16).replace("T", " "),
+      cell: (s) => formatDisplayDateTime(s.createdAtIso),
     },
     { key: "items", header: "Items", numeric: true, cell: (s) => s.itemCountSnapshot.toLocaleString() },
     { key: "loaners", header: "Loaners", numeric: true, cell: (s) => String(s.openLoanerIds.length) },

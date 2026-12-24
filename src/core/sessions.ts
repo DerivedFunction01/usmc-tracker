@@ -8,6 +8,7 @@ import {
   type VarianceReasonCode,
 } from "./domain/governance/countContracts";
 import { sha256Hex } from "./hash";
+import { todayIso as today } from "./utils/dates";
 import { getCountPolicy } from "./queries";
 // getCountPolicy is defined in queries.ts; the act layer reads the
 // served policy through it on every act.
@@ -16,10 +17,6 @@ import type { TrackerStore } from "./store";
 function newId(prefix: string): string {
   return prefix + Date.now().toString(36).toUpperCase() +
     Math.floor(Math.random() * 46656).toString(36).toUpperCase().padStart(3, "0");
-}
-
-function today(): string {
-  return new Date().toISOString().slice(0, 10);
 }
 
 export interface SessionScope {
