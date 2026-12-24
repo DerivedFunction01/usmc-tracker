@@ -1,7 +1,12 @@
 // OH-06 (MA-10, MA-11): the binding between a mesh's groups and the
 // register. A group carries the identity of the register item it names
 // (part number or nomenclature, normalized); a group no item names
-// reads as unbound, never as a guessed identity.
+// reads as unbound, never as a guessed identity. The key
+// normalization itself is owned by src/core/domain/identifiers
+// (MO-01) and re-exported here for this module's standing consumers.
+import { normalizeIdentityKey } from "../identifiers";
+
+export { normalizeIdentityKey } from "../identifiers";
 export interface GroupIdentityItem {
   id: string;
   partNumber: string | null;
@@ -17,12 +22,6 @@ export interface GroupIdentity {
   name: string;
   locationId: string | null;
   matchedBy: "part_number" | "name";
-}
-
-/** Normalize a mesh group name or an item's naming to the comparison
- * key: case folded, separators and spacing removed. */
-export function normalizeIdentityKey(value: string): string {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g, "");
 }
 
 export type GroupIdentityIndex = ReadonlyMap<string, GroupIdentity>;

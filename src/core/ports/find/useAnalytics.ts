@@ -10,6 +10,7 @@ import {
   listLocations,
   naturalCompare,
 } from "../../queries";
+import { fscOfNsn } from "../../domain/identifiers";
 import { useStoreVersion } from "../store/useStoreSubscription";
 import type { AnalyticsItemRow } from "../../domain/itemProjections";
 
@@ -66,11 +67,6 @@ const DAMAGED_CODES = new Set(["D", "E", "F", "G", "H", "J", "M", "N", "P", "R",
 export function isDamagedCondition(code: string): boolean {
   const norm = code.trim().toUpperCase();
   return norm !== "" && DAMAGED_CODES.has(norm);
-}
-
-function fscFromNsn(nsn: unknown): string {
-  const digits = String(nsn ?? "").replace(/[^0-9]/g, "");
-  return digits.length >= 4 ? digits.slice(0, 4) : "Unassigned";
 }
 
 function toFiniteNumber(val: unknown): number | null {
@@ -165,7 +161,7 @@ export function useAnalytics(): AnalyticsPort {
         label: String(row.canonical_name || row.name_as_written || id),
         partNumber: String(row.part_number ?? ""),
         nsn: String(row.nsn ?? ""),
-        fscGroup: fscFromNsn(row.nsn),
+        fscGroup: fscOfNsn(row.nsn),
         systemOrKit: String(row.system_or_kit || "(No system stated)"),
         locationId: locId,
         locationName: locName,

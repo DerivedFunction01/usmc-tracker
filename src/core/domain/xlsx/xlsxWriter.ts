@@ -1,6 +1,7 @@
 /** Zero-dependency OOXML (.xlsx) writer using bundled fflate (Seed C+A+B, zero macros). */
 import { strToU8, zipSync } from "fflate";
 import { downloadBlob } from "../../utils/download";
+import { normalizeHeaderKey } from "../identifiers";
 import {
   STYLES_XML,
   buildCorePropsXml,
@@ -118,7 +119,7 @@ function inferCategory(name: string): string {
 function extractInventoryRows(opts: XlsxExportOptions): XlsxInventoryRow[] {
   if (opts.inventoryRows) return opts.inventoryRows;
   const idxOf = (names: string[]) =>
-    opts.headers.findIndex((h) => names.includes(h.toLowerCase().replace(/[^a-z0-9]/g, "")));
+    opts.headers.findIndex((h) => names.includes(normalizeHeaderKey(h)));
   const iId = idxOf(["itemid", "assetid", "itmid", "anchorid"]);
   const iEtched = idxOf(["etchedid", "nsnpn", "pn", "nsn"]);
   const iName = idxOf(["name", "nomenclature", "description", "itemlabel"]);

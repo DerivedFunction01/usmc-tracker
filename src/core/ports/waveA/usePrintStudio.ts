@@ -5,6 +5,7 @@ import { guardedExpr, itemsInLocationSubtree, listLocations } from "../../querie
 import { generateQrSvg } from "../../waveA/qrSvg";
 import type { PrintableLabelSpec } from "../../waveA/types";
 import { useStoreVersion } from "../store/useStoreSubscription";
+import { populationPrefix } from "../../domain/identifiers";
 import type { ShadowBoardItem } from "../../domain/itemProjections";
 
 export type { ShadowBoardItem } from "../../domain/itemProjections";
@@ -28,7 +29,7 @@ export function usePrintStudio(): PrintStudioPort {
   const version = useStoreVersion();
   const db = store.db;
   const population = store.population || "";
-  const prefix = population ? population.toUpperCase().replace(/[^A-Z0-9]+/g, "").slice(0, 4) || "INV" : "INV";
+  const prefix = populationPrefix(population);
 
   const { locations, labels } = useMemo(() => {
     if (!db) {

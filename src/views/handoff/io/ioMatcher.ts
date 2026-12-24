@@ -1,5 +1,10 @@
 import { csvEscape, formulaGuardCell, splitDelimitedLine } from "../../../core/ports/facades/ioUtils";
 import { downloadBlob } from "../../../core/ports/facades/ioUtils";
+import {
+  NOTES_IDENTIFIER_LINE_PATTERN,
+  matchInlineIdentifier,
+  normalizeKey,
+} from "../../../core/ports/facades/identifiers";
 
 /** Pure Offline Deterministic Matcher, Parser & Formula-Safe Export Helpers (G-C4 v2.1).
  * Zero ML, zero network, zero SheetJS 0.18.5. */
@@ -12,10 +17,6 @@ import type {
   MatchCandidate,
   StagedImportRow,
 } from "../../../core/ports/facades/io";
-
-function normalizeKey(s: string): string {
-  return s.toUpperCase().replace(/[^A-Z0-9]/g, "");
-}
 
 function tokenize(s: string): string[] {
   return s
@@ -44,9 +45,8 @@ function scoreCandidates(query: string, catalog: IoCatalogItem[]): MatchCandidat
   }
 
   // Extract inline ITM-xxxxx or A01 token if present inside messy text
-  const idMatch = raw.match(/\b(ITM-\d{4,6}|[A-Z]{2,6}-\d{4,6}|A\d{2,3})\b/i);
-  if (idMatch) {
-    const tok = idMatch[1].toUpperCase();
+  const tok = matchInlineIdentifier(raw);
+  if (tok) {
     for (const item of catalog) {
       if (item.id.toUpperCase() === tok || item.anchorId.toUpperCase() === tok || item.etchedId.toUpperCase() === tok) {
         return [{ item, confidence: 100, reason: "exact" }];
@@ -229,7 +229,7 @@ export function parseSmartPaste(
       // Messy Notes line parsing: e.g. "ITM-01058 2", "3/8 socket x1 missing", "ITM-01484 - ok"
       const mQty = line.match(/^(.+?)\s+[xX]?(-?\d+)\s*(.*)$/);
       const mDash = line.match(/^(.+?)\s+-\s+(ok|missing|zero|\?|-?\d+)\s*(.*)$/i);
-      const mBad = line.match(/^(ITM-\d+|A\d{2,3})\s+([^\s]+)\s*(.*)$/i);
+      const mBad = line.match(NOTES_IDENTIFIER_LINE_PATTERN);
       if (mQty) {
         queryText = mQty[1].trim();
         qtyText = mQty[2].trim();

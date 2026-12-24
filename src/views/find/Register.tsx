@@ -38,14 +38,10 @@ import {
   hasDisplayValue,
   humanLabel,
 } from "../../core/ports/facades/labels";
+import { fscOfNsn } from "../../core/ports/facades/identifiers";
 
 function label(item: Row): string {
   return String(item.canonical_name || item.name_as_written || item.id);
-}
-
-function fscOf(nsn: unknown): string {
-  const digits = String(nsn ?? "").replace(/[^0-9]/g, "");
-  return digits.length >= 4 ? digits.slice(0, 4) : "";
 }
 
 function statusTone(raw: unknown): StatusTone {
@@ -321,7 +317,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
       header: "System / Location",
       cell: (r) => {
         const sysName = cleanText(r.system_or_kit) || "Unassigned";
-        const fsc = fscOf(r.nsn);
+        const fsc = fscOfNsn(r.nsn, "");
         return (
           <span>
             <div>{sysName}</div>
@@ -389,8 +385,8 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
               ...(buildIdentityLine(inspectedRow)
                 ? [{ label: "Identity", value: buildIdentityLine(inspectedRow) }]
                 : []),
-              ...(fscOf(inspectedRow.nsn)
-                ? [{ label: "FSC", value: fscOf(inspectedRow.nsn) }]
+              ...(fscOfNsn(inspectedRow.nsn, "")
+                ? [{ label: "FSC", value: fscOfNsn(inspectedRow.nsn, "") }]
                 : []),
               ...(cleanText(inspectedRow.system_or_kit)
                 ? [{ label: "System", value: cleanText(inspectedRow.system_or_kit) }]
