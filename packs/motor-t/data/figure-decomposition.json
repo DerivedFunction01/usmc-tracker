@@ -219679,7 +219679,11 @@
    "title": "Figure 466. FR12 Refrigerant Parts Kit.",
    "raster": "plates/tm-9-2320-280-24p/f461-f470/plt-mt-f466.png",
    "rows": [],
-   "anchors": {}
+   "anchors": {},
+   "anchor_absence": {
+    "items": [],
+    "ground": "The figure stands DELETED in TM 9-2320-280-24P-2 as acquired: the plate page carries only the word DELETED over the caption, and the Section II list page (Group 3307, FIG. 466 FR12 REFRIGERANT PARTS KIT) prints DELETED in place of the item rows. No repair parts rows and no callouts stand in the book for this figure; the plate served is the book's DELETED plate, and the empty row set and empty anchor set are the book's own state."
+   }
   },
   {
    "plate_id": "PLT-MT-F467",
@@ -219689,7 +219693,11 @@
    "title": "Figure 467. R-12 to FR12 Refrigerant Conversion Retrofit Kit.",
    "raster": "plates/tm-9-2320-280-24p/f461-f470/plt-mt-f467.png",
    "rows": [],
-   "anchors": {}
+   "anchors": {},
+   "anchor_absence": {
+    "items": [],
+    "ground": "The figure stands DELETED in TM 9-2320-280-24P-2 as acquired: the plate page carries only the word DELETED over the caption, and the Section II list page (Group 3307, FIG. 467 R-12 TO FR12 REFRIGERANT CONVERSION RETROFIT KIT) prints DELETED in place of the item rows. No repair parts rows and no callouts stand in the book for this figure; the plate served is the book's DELETED plate, and the empty row set and empty anchor set are the book's own state."
+   }
   },
   {
    "plate_id": "PLT-MT-F468",
