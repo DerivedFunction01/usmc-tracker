@@ -85,7 +85,7 @@ Named here, with grounds, so no step silently thins the pack around them. An exc
 
 - **EX-1, MTVR figure decomposition (archetypes ARCH-MTVR, ARCH-WRECKER).** The MTVR repair-parts corpus (the TM 10629 family's field parts list, 1,112 repair-parts figures in its interactive form) is not publicly released: the family stands as a distribution-limited interactive manual, publicly reachable only as a commercial subscription, which is a purchase, not a public source. The two MTVR archetypes stand at their current depth (public OEM specification material, meshes, served state) and carry no figure decomposition under this plan.
 - **EX-2, JLTV figure decomposition (archetype ARCH-JLTV).** The JLTV technical manuals are not publicly released; the programme's parts data stands under distribution restriction. The archetype stands at its current depth on public OEM specification material, as EX-1.
-- **EX-3, the trailer book's verification (archetype ARCH-TRAILER).** The M1102/M105 trailer book (TM 9-2330-392-14&P) is expected public, of the same distribution class as the HMMWV books, but its distribution statement was not read on its face in this plan's census. MTD-01 reads it first: on a public face the trailer figures enter MTD-03's completion leg; on any other face the trailer joins EX-1's form by that act, named in MTD-01's output.
+- **EX-3, the trailer book's verification (archetype ARCH-TRAILER): resolved by MTD-01's census act (2026-12-24).** The M1102/M105 trailer book (TM 9-2330-392-14&P) was expected public, of the same distribution class as the HMMWV books, but its distribution statement was not read on its face in this plan's census. MTD-01 read it: the acquired book (1 October 1995, with Changes 1 and 2) reads Distribution Statement A, approved for public release, distribution unlimited, on its face. On that verdict the trailer figures enter MTD-03's completion leg: 16 figures at Appendix F, counted in MTD-01's census and inside its restated price. The exception closes on its ground having been read; the census record is `webapp-loop/motor-t-mtd01-source-census-2026-12-24.md`.
 - **EX-4, GCSS-MC hold-code definitions (the pack manifest's GAP-B).** The exact ECOD/LD hold-code definitions stand behind a gated lookup. The pack's hold and deadline states are carried in the tracker's own served vocabulary with their reasons stated as data; no GCSS-MC code table is reproduced.
 - **EX-5, measured physical dimensions (the pack manifest's GAP-D).** The bay dimensions stand as aerial-calibrated proxies with `dimensional_claim: false` on the pack's face. A tape-measured correction is the owner's physical act, not a public source; the claim flag stands as it stands.
 - **Not exceptions, counted absences**: repair-parts rows the books themselves carry without an NSN or CAGEC (the books' XA-coded lines) stand in the absence form and are counted at MTD-02's and MTD-03's censuses as the source's own state; the register's 2 rows without NSN and 4 without part number are resolved from the books where the books carry them, and any the books do not carry are named row by row at MTD-02's census.
@@ -141,7 +141,7 @@ fanout=the two books in parallel lanes, figures as parallel items inside each �
 files: `packs/motor-t/assets/` (the embedded figure illustrations under their plate identities), the pack's plate and plate_callout records at their build inputs, the plate surface's callout carriage in the tree's plate components
 verify: the plate census on the built pack — plates standing (0 at basis), plate_callouts standing (0 at basis), every cited figure's callouts anchored and its rows complete against the book's own row count for that figure, figure by figure; a drawn sample of completed figures re-derived from the books and compared row by row; the lookup drive (the challenger set's job 1 form) reaching all three identifiers from the figure at or under the book's 6 counted acts
 done when: the five cited figures stand whole in the pack with their rows keyed both directions, and the completion leg's figures stand at the census count in the same form
-est: 3 for the cited-figures leg (MT-01 at its row price, MT-05's 0.5 inside it as the keyed table's form), plus the completion leg priced at MTD-01's census: a per-figure rate of 0.5 (illustration, anchored callouts, and the figure's rows authored whole) against the censused figure count of the two books, restated on this plan's face by the census act before adoption is sought on that leg
+est: 3 for the cited-figures leg (MT-01 at its row price, MT-05's 0.5 inside it as the keyed table's form), plus the completion leg at MTD-01's census, restated by the census act (2026-12-24): a per-figure rate of 0.5 (illustration, anchored callouts, and the figure's rows authored whole) against the censused figure count of 904 (541 in TM 9-2320-280-24P: 336 in Vol 1, 205 in Vol 2; 347 in TM 9-2320-387-24P at its acquired change state; 16 in TM 9-2330-392-14&P Appendix F, the trailer figures inside the count on EX-3's resolution), at 452; MTD-03 stands at 455 in whole. The -387 count is a floor: that book's edition of record is its Change 2 state, whose figure delta stands uncounted in the census record's acquisition residue, and the delta adds to the 347 at the same rate when it is enumerated
 
 ### Step MTD-04 — The served population cured to the same discipline
 
@@ -228,7 +228,7 @@ verify: the re-run's verdict standing against the basis verdict job by job; the 
 done when: the fourteen jobs stand driven on the built face with their counts, the censuses read at their §2 values or their residues named, and the closure accounting stands on the record
 est: 2 (MT-07 at 0.5 and MT-08 at 0.5 at their rows' prices, the re-run and closure census at 1)
 
-**Total: 25.75** for the named scope (MTD-01 1.5, MTD-02 3, MTD-03's cited-figures leg 3, MTD-04 5.25, MTD-05 3, MTD-06 3, MTD-07 5, MTD-08 2), plus MTD-03's completion leg at its census rate (0.5 per figure against MTD-01's censused figure count for the two HMMWV books, restated on this plan's face by MTD-01's census act before that leg is staffed), plus the pre-adoption challenge gate at 1 — 26.75 all-in on the named scope. (MTD-07 restated from 5.5 to its summed figure 5 on adoption — amendment F-1; the total and the all-in figure restate with it.) Critical path: MTD-01, MTD-02, MTD-03, MTD-07, MTD-08 at 15 on the named scope, priced on MTD-02 whole; MTD-03 consumes MTD-02's schema act alone, so its lanes overlap MTD-02's row-completion tail in execution and the effective path is shorter by that tail. The completion leg fans out by figure inside MTD-03 and does not extend the path.
+**Total: 477.75** for the named scope (MTD-01 1.5, MTD-02 3, MTD-03 at 455 as restated below, MTD-04 5.25, MTD-05 3, MTD-06 3, MTD-07 5, MTD-08 2), plus the pre-adoption challenge gate at 1 — 478.75 all-in on the named scope. (MTD-03 restated by MTD-01's census act, 2026-12-24: its cited-figures leg at 3 plus its completion leg at the census rate, 0.5 per figure against the censused count of 904 figures for the two HMMWV books and the trailer book, at 452; the named-scope total restates from 25.75 and the all-in figure from 26.75 on that restatement. The -387 leg of the completion count is a floor under the census record's acquisition residue.) (MTD-07 restated from 5.5 to its summed figure 5 on adoption — amendment F-1; the total and the all-in figure restate with it.) Critical path: MTD-01, MTD-02, MTD-03, MTD-07, MTD-08 at 15 on the named scope, priced on MTD-02 whole; MTD-03 consumes MTD-02's schema act alone, so its lanes overlap MTD-02's row-completion tail in execution and the effective path is shorter by that tail. The completion leg fans out by figure inside MTD-03 and does not extend the path.
 
 ## 6. Claim ledger
 
@@ -378,3 +378,24 @@ the master-plan bundle (todos motor-t-detail-mtd01
 to motor-t-detail-mtd08), each carrying that
 sequencing on its face, staffing when the rework
 build lands.
+
+## MTD-01 census act (2026-12-24)
+
+MTD-01 stands executed; its record is
+`webapp-loop/motor-t-mtd01-source-census-2026-12-24.md`
+in the research home. The act's restatements on
+this face: MTD-03's completion leg stands priced
+at 452 against the censused count of 904 figures,
+MTD-03 at 455 in whole, and the plan's totals at
+477.75 named scope and 478.75 all-in (the totals
+paragraph and MTD-03's estimate line carry the
+figures); EX-3 stands resolved at its §4 entry,
+the trailer book's face read as Distribution
+Statement A and its 16 figures inside the count.
+The field census re-measured against origin main
+`df3297a` reproduces the basis counts whole, with
+the two carriage movements the record names. One
+residue stands on the record: the -387 book's
+Change 2 figure delta, uncounted against its leg,
+the restated completion price reading as a floor
+for that leg until the delta is enumerated.
