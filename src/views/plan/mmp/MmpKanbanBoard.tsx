@@ -12,11 +12,13 @@ import {
   MMP_KANBAN_COLUMNS,
   isTaskOverdue,
   mmpDotTone,
+  sortTasksByPriorityRecord,
   type MmpCategory,
   type MmpPriority,
   type MmpStatus,
   type MmpTask,
 } from "../../../core/ports/facades/mmp";
+import { Badge } from "../../../ui";
 
 export interface MmpKanbanBoardProps {
   tasks: MmpTask[];
@@ -52,6 +54,11 @@ export function MmpKanbanBoard({
     for (const c of MMP_KANBAN_COLUMNS) map.set(c.key, []);
     for (const t of tasks) {
       map.get(t.status)?.push(t);
+    }
+    // Cards order by the served priority record (SN-12), not by a
+    // sort order chosen at the board.
+    for (const c of MMP_KANBAN_COLUMNS) {
+      map.set(c.key, sortTasksByPriorityRecord(map.get(c.key) ?? []));
     }
     return map;
   }, [tasks]);
@@ -153,7 +160,7 @@ export function MmpKanbanBoard({
       <div className="mmp-board-bar">
         <div className="mmp-keys-hint">
           <HelpPopover label="Kanban help" testId="help-mmp-kanban">
-            Flat 5-column MMP board. Click any card to zoom to its linked asset/room. Moving to Done (5) requires custodian initials.
+            Sign-off rule: moving a task to Done / Verified requires the custodian's initials.
           </HelpPopover>
         </div>
         <Button
@@ -197,8 +204,8 @@ export function MmpKanbanBoard({
             onChange={(e) => setDraftTitle(e.target.value)}
             required
           />
-          <Select className="amv-select" compact value={draftCat} onChange={(val) => setDraftCat(val as MmpCategory)} label="Category" options={ALLOWED_CATEGORIES.map((c) => ({ value: c, label: c }))} />
-          <Select className="amv-select" compact value={draftPri} onChange={(val) => setDraftPri(val as MmpPriority)} label="Priority" options={ALLOWED_PRIORITIES.map((p) => ({ value: p, label: p }))} />
+          <Select className="amv-select" compact value={draftCat} onChange={(val) => setDraftCat(val as MmpCategory)} label="Category" options={ALLOWED_CATEGORIES.map((c) => ({ value: c, label: humanLabel(c) }))} />
+          <Select className="amv-select" compact value={draftPri} onChange={(val) => setDraftPri(val as MmpPriority)} label="Priority" options={ALLOWED_PRIORITIES.map((p) => ({ value: p, label: humanLabel(p) }))} />
           <Input type="date" className="mmp-input" value={draftDue} onChange={(e) => setDraftDue(e.target.value)} aria-label="Due date" />
           <Input type="text" className="mmp-input" placeholder="Role" value={draftRole} onChange={(e) => setDraftRole(e.target.value)} aria-label="Owner role" />
           <Input type="text" className="mmp-input" placeholder="Room / Asset" value={draftNode} onChange={(e) => setDraftNode(e.target.value)} aria-label="Linked asset or location" />
@@ -209,8 +216,8 @@ export function MmpKanbanBoard({
 
       {signOffTarget && (
         <div className="mmp-signoff-bar" role="dialog" aria-label="Verify task completion" data-testid="mmp-signoff-dialog">
+          <span className="mmp-card-title">{signOffTarget.title}</span>
           <span className="mmp-mono">{signOffTarget.task_uid}</span>
-          <span>Sign off Done / Verified:</span>
           <Input
             type="text"
             className="mmp-input"
@@ -243,10 +250,9 @@ export function MmpKanbanBoard({
                 <span className="mmp-col-count">{list.length}</span>
               </div>
               <div className="mmp-col-body">
-                {list.length === 0 ? (
-                  <div className="mmp-col-empty">-</div>
-                ) : (
-                  list.map((t) => {
+                {list.length === 0
+                  ? null
+                  : list.map((t) => {
                     const overdue = isTaskOverdue(t, refDate);
                     const tone = mmpDotTone(t, refDate);
                     const focused = focusedUid === t.task_uid;
@@ -266,27 +272,28 @@ export function MmpKanbanBoard({
                         }}
                       >
                         <div className="mmp-card-l1">
+                          <span className="mmp-card-title">{t.title}</span>
+                          {overdue && <Badge tone="bad">Overdue</Badge>}
+                          <span className="mmp-date">{t.due_date}</span>
+                        </div>
+                        <div className="mmp-card-l2">
                           <span className="mmp-uid-wrap">
                             <span className={`cad-dot mmp-dot-${tone}`} aria-hidden="true" />
                             <span className="mmp-mono">{t.task_uid}</span>
                           </span>
-                          <span className={`mmp-date${overdue ? " overdue" : ""}`}>
-                            {overdue ? `! ${t.due_date}` : t.due_date}
-                          </span>
-                        </div>
-                        <div className="mmp-card-l2">
-                          <span className="mmp-card-title">{t.title}</span>
                           <span className="mmp-role">{humanLabel(t.owner_role)}</span>
+                          <span className="mmp-priority-item">{humanLabel(t.priority)}</span>
                         </div>
+                        {t.status === "HOLD_PARTS" && t.requirement_ref && (
+                          <div className="mmp-blocks">Blocks: {t.requirement_ref}</div>
+                        )}
                         <div className="mmp-card-l3">
-                          {t.linked_asset_or_loc_uid ? (
+                          {t.linked_asset_or_loc_uid && (
                             <span className="mmp-crumb">
                               <MapPin size={10} aria-hidden="true" /> {t.linked_asset_or_loc_uid}
-                              {t.linked_item_uid ? `, ${t.linked_item_uid}` : ""}
                             </span>
-                          ) : (
-                            <span className="mmp-crumb muted">Unlinked</span>
                           )}
+                          {t.linked_item_uid && <span className="mmp-crumb">{t.linked_item_uid}</span>}
                           <Select
                             className="mmp-move-select"
                             compact
@@ -294,7 +301,7 @@ export function MmpKanbanBoard({
                             value={t.status}
                             onClick={(e) => e.stopPropagation()}
                             onChange={(val) => requestMove(t, val as MmpStatus)}
-                            options={MMP_KANBAN_COLUMNS.map((opt) => ({ value: opt.key, label: `${opt.num}. ${opt.shortLabel}` }))}
+                            options={MMP_KANBAN_COLUMNS.map((opt) => ({ value: opt.key, label: opt.shortLabel }))}
                           />
                           <span onClick={(e) => e.stopPropagation()}>
                             <Button
@@ -312,8 +319,7 @@ export function MmpKanbanBoard({
                         </div>
                       </article>
                     );
-                  })
-                )}
+                  })}
               </div>
             </section>
           );

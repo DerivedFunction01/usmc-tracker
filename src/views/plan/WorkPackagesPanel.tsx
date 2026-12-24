@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Calendar, CheckSquare, Copy, Download, Layers, Plus, Snowflake, Upload } from "lucide-react";
 import { HelpPopover } from "../../ui";
 import { humanLabel } from "../../core/ports/facades/labels";
-import { Button, Checkbox, Input, PaginationBar, Select, Textarea, usePagination } from "../../ui";
+import { Badge, Button, Checkbox, Input, PaginationBar, Select, Textarea, usePagination } from "../../ui";
 import { triggerBlobDownload, type MmpTask } from "../../core/ports/facades/mmp";
 import { triggerFieldCountXlsxDownload, triggerXlsxDownload } from "../../core/ports/facades/xlsx";
 import {
@@ -61,6 +61,21 @@ const VERDICT_TONE: Record<WorkPackageRun["verdict"], "ok" | "warn" | "crit"> = 
   NO_GO: "crit",
 };
 
+const VERDICT_BADGE_TONE: Record<WorkPackageRun["verdict"], "ok" | "warn" | "bad"> = {
+  GO: "ok",
+  AT_RISK: "warn",
+  NO_GO: "bad",
+};
+
+/** Error lines on this panel are display-ready sentences: a leading
+ * machine code (the parser's or the DAG check's) never stands on the
+ * face. */
+function displayError(errorCode: string | undefined, errorMessage: string | undefined): string {
+  const msg = (errorMessage ?? "").replace(/^[A-Z][A-Z_]+:\s*/, "");
+  if (msg) return msg;
+  return errorCode ? "The package does not validate." : "The act failed.";
+}
+
 export function WorkPackagesPanel({
   packId,
   refDate,
@@ -87,9 +102,7 @@ export function WorkPackagesPanel({
   const [newName, setNewName] = useState<string>("");
   const [newChildUid, setNewChildUid] = useState<string>(() => initialWorkPackages[1]?.wp_uid ?? initialWorkPackages[0]?.wp_uid ?? "");
   const [selectedCatalog, setSelectedCatalog] = useState<Record<string, boolean>>({});
-  const [intakeText, setIntakeText] = useState<string>(
-    "req_uid\twp_uid\tkind\tref_uid\tqty_req\tmin_status\tcriticality",
-  );
+  const [intakeText, setIntakeText] = useState<string>("");
 
   useEffect(() => {
     setWps(initialWorkPackages);
@@ -143,14 +156,14 @@ export function WorkPackagesPanel({
       criticality: "go_no_go",
     };
     const check = validateWorkPackageDag([...wps, nextWp], [...reqs, nextReq]);
-    if (!check.ok) { setErrorMsg(`${check.errorCode}: ${check.errorMessage}`); return; }
+    if (!check.ok) { setErrorMsg(displayError(check.errorCode, check.errorMessage)); return; }
     setWps((p) => [...p, nextWp]);
     setReqs((p) => [...p, nextReq]);
     setExpandedWpUid(uid);
     setNewName("");
     setAuthorMode("none");
     setErrorMsg("");
-    setStatusMsg(`Created ${uid} composing ${newChildUid}.`);
+    setStatusMsg("Package created.");
   };
 
   const handleSaveSelection = () => {
@@ -180,7 +193,7 @@ export function WorkPackagesPanel({
     setExpandedWpUid(uid);
     setAuthorMode("none");
     setErrorMsg("");
-    setStatusMsg(`Saved ${uid} (${picked.length} lines).`);
+    setStatusMsg(`Selection saved (${picked.length} lines).`);
   };
 
   const handleCloneVariant = (baseWp: WorkPackage) => {
@@ -201,12 +214,12 @@ export function WorkPackagesPanel({
     setWps((p) => [...p, variant]);
     setExpandedWpUid(uid);
     setErrorMsg("");
-    setStatusMsg(`Cloned delta-only variant ${uid} -> ${baseWp.wp_uid}.`);
+    setStatusMsg("Variant cloned.");
   };
 
   const handleIntakePaste = () => {
     const res = parseWpRequirementsDelimited(intakeText, expandedWpUid || wps[0]?.wp_uid || "WP-NEW");
-    if (!res.ok) { setErrorMsg(`${res.errorCode}: ${res.errorMessage}`); return; }
+    if (!res.ok) { setErrorMsg(displayError(res.errorCode, res.errorMessage)); return; }
     setReqs((p) => [...p, ...res.requirements]);
     setAuthorMode("none");
     setErrorMsg("");
@@ -217,19 +230,19 @@ export function WorkPackagesPanel({
     const added = spawnWpRunToMmpTasks(wp, run, refDate, existingMmpTasks);
     if (added.length === 0) {
       setErrorMsg("");
-      setStatusMsg(`0 new cards for ${wp.wp_uid} (already spawned or all GO).`);
+      setStatusMsg("No new cards (already spawned or all ready).");
       return;
     }
     onSpawnMmpTasks(added);
     setErrorMsg("");
-    setStatusMsg(`Spawned ${added.length} MMP card(s) from ${wp.wp_uid}.`);
+    setStatusMsg(`Spawned ${added.length} MMP cards.`);
   };
 
   const handleExportIcs = (wp: WorkPackage, run: WorkPackageRun) => {
     const fname = `wp-${wp.wp_uid.toLowerCase()}-${run.target_date}.ics`;
     triggerBlobDownload(fname, buildWorkPackageIcs(wp, run, `${refDate}T15:00:00Z`), "text/calendar;charset=utf-8");
     setErrorMsg("");
-    setStatusMsg(`Exported ${fname} (2 milestones).`);
+    setStatusMsg("Calendar exported (2 milestones).");
   };
 
   const handleExportPullSheet = (wp: WorkPackage, run: WorkPackageRun, kind: "ca" | "b") => {
@@ -237,11 +250,11 @@ export function WorkPackagesPanel({
     if (kind === "ca") {
       const fname = `wp-pullsheet-${wp.wp_uid.toLowerCase()}.xlsx`;
       triggerXlsxDownload(fname, opts);
-      setStatusMsg(`Exported ${fname} (Seed C+A).`);
+      setStatusMsg("Pull Sheet exported.");
     } else {
       const fname = `wp-fieldcount-${wp.wp_uid.toLowerCase()}.xlsx`;
       triggerFieldCountXlsxDownload(fname, opts);
-      setStatusMsg(`Exported ${fname} (Seed B B&W).`);
+      setStatusMsg("Field Count Sheet exported.");
     }
     setErrorMsg("");
   };
@@ -252,11 +265,17 @@ export function WorkPackagesPanel({
       [wp.wp_uid]: { ...run, state: "FROZEN", frozen_at: `${refDate}T15:00:00Z` },
     }));
     setErrorMsg("");
-    setStatusMsg(`Frozen snapshot ${run.run_uid}.`);
+    setStatusMsg("Run frozen.");
   };
 
   const activeWp = wps.find((w) => w.wp_uid === expandedWpUid) ?? wps[0];
   const contentionTotal = runs.reduce((acc, r) => acc + r.contention_flags.length, 0);
+  const catalogLabel = (uid: string): string =>
+    initialCatalog.find((c) => c.uid === uid)?.label ?? uid;
+  const wpNameByRunUid = new Map(
+    runs.map((r) => [r.run_uid, wps.find((w) => w.wp_uid === r.wp_uid)?.name ?? r.wp_uid]),
+  );
+  const wpName = (uid: string): string => wps.find((w) => w.wp_uid === uid)?.name ?? uid;
 
   return (
     <section className="wp-wrap" data-testid="wp-workspace-panel" aria-label="Work Packages">
@@ -264,12 +283,11 @@ export function WorkPackagesPanel({
         <div className="wp-title-group">
           <span className="wp-heading">WORK PACKAGES</span>
           <span className="cad-strip-item" data-testid="wp-dag-status">
-            <span className={`cad-dot ${dagCheck.ok ? "mmp-dot-ok" : "mmp-dot-crit"}`} aria-hidden="true" />
-            DAG d={dagCheck.maxDepth}/6
+            <Badge tone={dagCheck.ok ? "ok" : "bad"}>{dagCheck.ok ? "Valid" : "Invalid"}</Badge>
           </span>
           <span className="cad-strip-item" data-testid="wp-contention-count">
             <span className={`cad-dot ${contentionTotal > 0 ? "mmp-dot-crit" : "mmp-dot-ok"}`} aria-hidden="true" />
-            !{contentionTotal}
+            Contention {contentionTotal}
           </span>
           <HelpPopover label="Work Packages help" testId="help-wp-main">
             Composable DAG sub-packages (depth &lt;= 6), deterministic GO/AT RISK/NO-GO roll-up, parametric Scale preview, pool_archetype selection, usage meters, and Seed C/B .xlsx pull sheets. Zero AI / offline.
@@ -287,7 +305,7 @@ export function WorkPackagesPanel({
             <Plus size={12} aria-hidden="true" /> New
           </Button>
           <Button size="compact" variant={authorMode === "save_sel" ? "primary" : "default"} className={`amv-mini-btn${authorMode === "save_sel" ? " active" : ""}`} data-testid="wp-btn-save-sel" onClick={() => setAuthorMode((m) => (m === "save_sel" ? "none" : "save_sel"))}>
-            <CheckSquare size={12} aria-hidden="true" /> Save Sel
+            <CheckSquare size={12} aria-hidden="true" /> Save Selection
           </Button>
           <Button size="compact" className="amv-mini-btn" data-testid="wp-btn-clone" onClick={() => activeWp && handleCloneVariant(activeWp)}>
             <Copy size={12} aria-hidden="true" /> Clone Variant
@@ -303,24 +321,30 @@ export function WorkPackagesPanel({
 
       {authorMode === "new" && (
         <div className="wp-author-bar wa-no-print" data-testid="wp-compose-form">
-          <Input className="mmp-input" placeholder="Package name" value={newName} onChange={(e) => setNewName(e.target.value)} />
-          <Select className="mmp-input" compact value={newChildUid} onChange={(val) => setNewChildUid(val)} label="Child sub-package" options={wps.map((w) => ({ value: w.wp_uid, label: w.wp_uid }))} />
+          <Input className="mmp-input" placeholder="Package name" aria-label="Package name" value={newName} onChange={(e) => setNewName(e.target.value)} />
+          <Select className="mmp-input" compact value={newChildUid} onChange={(val) => setNewChildUid(val)} label="Child sub-package" options={wps.map((w) => ({ value: w.wp_uid, label: `${w.name} (${w.wp_uid})` }))} />
           <Button size="compact" variant="primary" className="bi-nav-btn active" onClick={handleCreateCompose}>Create</Button>
         </div>
       )}
 
       {authorMode === "save_sel" && (
         <div className="wp-author-bar wa-no-print" data-testid="wp-save-sel-form">
-          {initialCatalog.slice(0, 6).map((c) => (
-            <Checkbox key={c.uid} className="mmp-layer-chk" label={c.uid} checked={Boolean(selectedCatalog[c.uid])} onChange={(checked) => setSelectedCatalog((p) => ({ ...p, [c.uid]: checked }))} />
-          ))}
+          <div className="wp-save-sel-list">
+            {initialCatalog.map((c) => (
+              <Checkbox key={c.uid} className="mmp-layer-chk" label={`${c.label} (${c.uid})`} checked={Boolean(selectedCatalog[c.uid])} onChange={(checked) => setSelectedCatalog((p) => ({ ...p, [c.uid]: checked }))} />
+            ))}
+          </div>
           <Button size="compact" variant="primary" className="bi-nav-btn active" onClick={handleSaveSelection}>Save Package</Button>
         </div>
       )}
 
       {authorMode === "intake" && (
         <div className="wp-intake-box wa-no-print" data-testid="wp-intake-form">
+          <div className="wp-intake-columns">
+            Expected columns: req_uid, wp_uid, kind, ref_uid, qty_req, min_status, criticality
+          </div>
           <Textarea className="mmp-input wp-intake-ta" rows={3} value={intakeText} onChange={(e) => setIntakeText(e.target.value)} aria-label="Paste TSV or CSV requirements" />
+          <Button size="compact" onClick={() => setIntakeText("req_uid\twp_uid\tkind\tref_uid\tqty_req\tmin_status\tcriticality")}>Sample</Button>
           <Button variant="primary" onClick={handleIntakePaste}>Validate &amp; Stage</Button>
         </div>
       )}
@@ -346,17 +370,17 @@ export function WorkPackagesPanel({
               >
                 <span className="wp-row-left">
                   <span className={`cad-dot mmp-dot-${tone}`} aria-hidden="true" />
-                  <span className="mmp-mono wp-uid">{wp.wp_uid}</span>
                   <span className="wp-name">{wp.name}</span>
-                  {wp.parent_wp_uid && <span className="wp-tag">DELTA→{wp.parent_wp_uid}</span>}
+                  <span className="mmp-mono wp-uid">{wp.wp_uid}</span>
+                  {wp.parent_wp_uid && <span className="wp-tag">Variant of {wpName(wp.parent_wp_uid)}</span>}
                 </span>
                 <span className="wp-row-right">
-                  <span className={`mmp-mono wp-verdict wp-v-${tone}`}>{VERDICT_LABEL[run.verdict]}</span>
-                  <span className="mmp-mono">{run.ready_count}/{run.total_count}</span>
-                  <span className="mmp-mono wp-date">{run.target_date}</span>
-                  <span className={`mmp-mono${daysOut <= wp.lead_time_days ? " wp-t-hot" : ""}`}>T-{Math.max(0, daysOut)}d</span>
+                  <Badge tone={VERDICT_BADGE_TONE[run.verdict]}>{VERDICT_LABEL[run.verdict]}</Badge>
+                  <span>Ready {run.ready_count} of {run.total_count}</span>
+                  <span>Target {run.target_date}</span>
+                  <span className={daysOut <= wp.lead_time_days ? "wp-t-hot" : ""}>T-{Math.max(0, daysOut)}d</span>
                   {run.contention_flags.length > 0 && (
-                    <span className="mmp-mono wp-ovlp" data-testid={`wp-ovlp-${wp.wp_uid}`}>!{run.contention_flags.length}</span>
+                    <Badge tone="bad">Contention {run.contention_flags.length}</Badge>
                   )}
                 </span>
               </Button>
@@ -364,7 +388,9 @@ export function WorkPackagesPanel({
               {isOpen && (
                 <div className="wp-drawer" data-testid={`wp-drawer-${wp.wp_uid}`}>
                   <div className="wp-drawer-head">
-                    <span className="mmp-mono">Prep: {run.lead_start_date}, Owner: {humanLabel(wp.owner_role)}, State: {humanLabel(run.state)}</span>
+                    <span>Prep {run.lead_start_date}</span>
+                    <span>Owner {humanLabel(wp.owner_role)}</span>
+                    <span>State {humanLabel(run.state)}</span>
                     <Checkbox className="mmp-layer-chk" label={`Show all (${run.items_snapshot.length})`} checked={showAllRows} onChange={(checked) => setShowAllRows(checked)} />
                   </div>
 
@@ -378,7 +404,7 @@ export function WorkPackagesPanel({
                         data-testid={`wp-contention-toggle-${wp.wp_uid}`}
                         onClick={() => setContentionOpen((v) => !v)}
                       >
-                        <span>CONTENTION ({run.contention_flags.length})</span>
+                        <span>Contention ({run.contention_flags.length})</span>
                         <span>{contentionOpen ? "Hide" : "Show"}</span>
                       </Button>
                       {contentionOpen && (
@@ -386,14 +412,15 @@ export function WorkPackagesPanel({
                           {run.contention_flags.map((cf, idx) => (
                             <div key={idx} className="wp-cf-line">
                               <span className="cad-dot mmp-dot-crit" aria-hidden="true" />
-                              <span className="mmp-mono">
-                                CONTENTION {cf.ref_uid} ({cf.kind}): req {cf.combined_req} / avail {cf.available_qty}
-                                {cf.kind === "serialized_overlap" && scaleSites > 1
-                                  ? `, serialized (${scaleSites} sites share 1 asset)`
-                                  : ""}
-                                {", "}
-                                {cf.conflicting_run_uids.join(" vs ")}
-                              </span>
+                              <span className="wp-cf-item">{catalogLabel(cf.ref_uid)}</span>
+                              <span>Required {cf.combined_req}</span>
+                              <span>Available {cf.available_qty}</span>
+                              {cf.kind === "serialized_overlap" && scaleSites > 1 && (
+                                <span>Serialized ({scaleSites} sites share 1 asset)</span>
+                              )}
+                              {cf.conflicting_run_uids.map((runUid) => (
+                                <span key={runUid} className="wp-cf-party">{wpNameByRunUid.get(runUid) ?? runUid}</span>
+                              ))}
                             </div>
                           ))}
                         </div>
@@ -410,15 +437,21 @@ export function WorkPackagesPanel({
                         return (
                           <div key={`${it.source_wp_uid}-${it.req_uid}`} className="wp-line">
                             <span className={`cad-dot mmp-dot-${rowTone}`} aria-hidden="true" />
-                            <span className="mmp-mono wp-line-code">{it.reason_code ?? "OK"}</span>
-                            <span className="mmp-mono">{it.ref_uid}</span>
-                            <span className="mmp-mono">REQ {it.qty_req} / OH {it.on_hand}{it.short_qty > 0 ? ` (-${it.short_qty})` : ""}</span>
-                            <span className="wp-line-meta">
-                              {it.assigned_uids.length > 0 ? `[${it.assigned_uids.join(",")}] ` : ""}
-                              {it.meter_type && it.meter_type !== "none" && it.meter_due !== undefined ? `${it.meter_current ?? 0}/${it.meter_due} ${it.meter_type} ` : ""}
-                              {it.cal_due_date ? `CAL ${it.cal_due_date} ` : ""}
-                              {it.location}
-                            </span>
+                            <span className="wp-line-item">{catalogLabel(it.ref_uid)}</span>
+                            <Badge tone={it.passed ? "ok" : "bad"}>
+                              {it.reason_code ? humanLabel(it.reason_code) : "Ready"}
+                            </Badge>
+                            <span>Required {it.qty_req}</span>
+                            <span>On hand {it.on_hand}</span>
+                            {it.short_qty > 0 && <span>Short {it.short_qty}</span>}
+                            {it.assigned_uids.map((uid) => (
+                              <span key={uid} className="wp-assigned-chip">{uid}</span>
+                            ))}
+                            {it.meter_type && it.meter_type !== "none" && it.meter_due !== undefined && (
+                              <span>Meter {it.meter_current ?? 0} of {it.meter_due} {it.meter_type}</span>
+                            )}
+                            {it.cal_due_date && <span>Calibration due {it.cal_due_date}</span>}
+                            <span>{it.location}</span>
                             <Button size="compact" className="amv-mini-btn wp-zoom-btn" onClick={() => onZoomToNode(it.location.split(" › ")[0] || "Tool Room", it.ref_uid)}>Zoom</Button>
                           </div>
                         );
@@ -429,8 +462,12 @@ export function WorkPackagesPanel({
                   <div className="wp-arch-strip">
                     <Layers size={11} aria-hidden="true" />
                     {initialArchetypes.map((a) => (
-                      <span key={a.archetype_uid} className="mmp-mono wp-arch-item" title={`Curb ${a.curb_wt} lb / GVW ${a.gvw} lb / Payload ${a.payload} lb / Tow ${a.tow_rating} lb`}>
-                        {a.archetype_uid} ({a.gvw}lb)
+                      <span key={a.archetype_uid} className="wp-arch-item">
+                        <span className="wp-arch-name">{a.archetype_uid}</span>
+                        <span>Payload {a.payload} lb</span>
+                        <span>Tow {a.tow_rating} lb</span>
+                        <span>GVW {a.gvw} lb</span>
+                        <span>Curb {a.curb_wt} lb</span>
                       </span>
                     ))}
                   </div>
@@ -440,13 +477,13 @@ export function WorkPackagesPanel({
                       Spawn to MMP
                     </Button>
                     <Button size="compact" className="amv-mini-btn wp-act-btn" data-testid="wp-pullsheet-ca-btn" onClick={() => handleExportPullSheet(wp, run, "ca")}>
-                      <Download size={12} aria-hidden="true" /> Pull .xlsx (C+A)
+                      <Download size={12} aria-hidden="true" /> Pull Sheet
                     </Button>
                     <Button size="compact" className="amv-mini-btn wp-act-btn" data-testid="wp-pullsheet-b-btn" onClick={() => handleExportPullSheet(wp, run, "b")}>
-                      <Download size={12} aria-hidden="true" /> Pull .xlsx (B)
+                      <Download size={12} aria-hidden="true" /> Field Count Sheet
                     </Button>
                     <Button size="compact" className="amv-mini-btn wp-act-btn" data-testid="wp-export-ics-btn" onClick={() => handleExportIcs(wp, run)}>
-                      <Calendar size={12} aria-hidden="true" /> .ics
+                      <Calendar size={12} aria-hidden="true" /> Calendar
                     </Button>
                     <Button size="compact" className="amv-mini-btn wp-act-btn" data-testid="wp-freeze-btn" onClick={() => handleFreeze(wp, run)}>
                       <Snowflake size={12} aria-hidden="true" /> Freeze Run

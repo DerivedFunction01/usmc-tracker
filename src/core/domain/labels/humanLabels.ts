@@ -50,6 +50,32 @@ const ENUM_LABELS: Record<string, string> = {
   unlocated: "Unlocated",
   located: "Located",
 
+  // Operator roles (MMP / work packages)
+  tool_cust: "Tool Custodian",
+  mech_lead: "Mechanic Lead",
+  supply_clk: "Supply Clerk",
+  pltsgt: "Platoon Sergeant",
+  ops_lead: "Ops Lead",
+  tool_custodian: "Tool Custodian",
+
+  // MMP priorities and categories
+  p1_crit: "P1 Critical",
+  p2_high: "P2 High",
+  p3_norm: "P3 Normal",
+  p4_low: "P4 Low",
+  turn_in: "Turn-In",
+  fsmao: "FSMAO",
+  pmcs: "PMCS",
+  cal: "Calibration",
+
+  // Work package snapshot reason codes
+  down_asset: "Asset Down",
+  cal_expired: "Calibration Expired",
+  cal_expiring: "Calibration Expiring",
+  meter_overdue: "Meter Overdue",
+  part_short: "Part Short",
+  orphan_link: "Unlinked Requirement",
+
   // Settlement / authority sources
   human_review: "Human Review",
   operator_confirmed: "Operator Confirmed",

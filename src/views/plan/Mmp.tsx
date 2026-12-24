@@ -1,6 +1,12 @@
 import { useState } from "react";
 import { SectionTabs, StatCard } from "../../ui";
-import { buildNodeExceptionMap, type MmpStatus, type MmpTask } from "../../core/ports/facades/mmp";
+import {
+  buildNodeExceptionMap,
+  MMP_PRIORITY_RECORD,
+  type MmpStatus,
+  type MmpTask,
+} from "../../core/ports/facades/mmp";
+import { humanLabel } from "../../core/ports/facades/labels";
 import { MmpKanbanBoard } from "./mmp/MmpKanbanBoard";
 import { MmpCalendarView } from "./mmp/MmpCalendarView";
 import type { ViewKey } from "../../core/ports";
@@ -30,8 +36,20 @@ export function Mmp({ tasks, refDate, onTasksChange, onNavigate }: MmpProps) {
       </div>
       <div className="ui-stat-strip">
         <StatCard label="Tasks" value={tasks.length.toLocaleString()} />
-        <StatCard label="Overdue links" value={overdue.toLocaleString()} tone={overdue > 0 ? "crit" : "ok"} />
-        <StatCard label="Hold links" value={hold.toLocaleString()} tone={hold > 0 ? "warn" : "neutral"} />
+        {overdue > 0 && (
+          <StatCard label="Overdue links" value={overdue.toLocaleString()} tone="crit" />
+        )}
+        {hold > 0 && <StatCard label="On hold" value={hold.toLocaleString()} tone="warn" />}
+      </div>
+      <div className="mmp-priority-record" data-testid="mmp-priority-record">
+        <span className="mmp-priority-by">
+          Priorities set by {MMP_PRIORITY_RECORD[0].author}, {MMP_PRIORITY_RECORD[0].date}
+        </span>
+        {MMP_PRIORITY_RECORD.map((r) => (
+          <span key={r.priority} className="mmp-priority-item">
+            {humanLabel(r.priority)}
+          </span>
+        ))}
       </div>
       <SectionTabs
         ariaLabel="MMP views"

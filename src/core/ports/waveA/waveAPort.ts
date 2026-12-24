@@ -520,4 +520,11 @@ export {
   type PrintStudioPort,
   type ShadowBoardItem,
 } from "./usePrintStudio";
+
+export {
+  useChecklistExecutions,
+  useChecklistTemplates,
+  type ChecklistExecutionsPort,
+  type ChecklistTemplateStanding,
+} from "./useChecklists";
 export { exportWaveADeltasJson, importWaveADeltasJson } from "../../waveA/deltaIo";

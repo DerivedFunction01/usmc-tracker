@@ -46,6 +46,48 @@ export interface MmpTask {
   ero_sr?: string;
   nmcs_eta?: string;
   sl3_waiver?: string;
+  /** The procedure this task blocks, named on blocked rows (SN-12's
+   * Requirement Link): standing only on tasks whose standing blocks
+   * the named procedure. */
+  requirement_ref?: string;
+}
+
+/** The served priority record (SN-12): priorities are data with an
+ * author and a date, not a sort order chosen at the board. The record
+ * ranks the priorities; the board orders its cards by it. */
+export interface MmpPriorityRecord {
+  priority: MmpPriority;
+  author: string;
+  date: string;
+  basis: string;
+}
+
+export const MMP_PRIORITY_RECORD: readonly MmpPriorityRecord[] = [
+  { priority: "P1_CRIT", author: "Maintenance Chief", date: "2026-12-15", basis: "Safety and calibration holds outrank all scheduled work." },
+  { priority: "P2_HIGH", author: "Maintenance Chief", date: "2026-12-15", basis: "Drill-weekend readiness work and parts holds." },
+  { priority: "P3_NORM", author: "Maintenance Chief", date: "2026-12-15", basis: "Routine programme work at its cadence." },
+  { priority: "P4_LOW", author: "Maintenance Chief", date: "2026-12-15", basis: "Work that rides along when the board is clear." },
+] as const;
+
+export function mmpPriorityRank(
+  priority: MmpPriority,
+  record: readonly MmpPriorityRecord[] = MMP_PRIORITY_RECORD,
+): number {
+  const idx = record.findIndex((r) => r.priority === priority);
+  return idx < 0 ? record.length : idx;
+}
+
+/** Order tasks by the served priority record, then due date, then uid. */
+export function sortTasksByPriorityRecord(
+  tasks: readonly MmpTask[],
+  record: readonly MmpPriorityRecord[] = MMP_PRIORITY_RECORD,
+): MmpTask[] {
+  return [...tasks].sort(
+    (a, b) =>
+      mmpPriorityRank(a.priority, record) - mmpPriorityRank(b.priority, record) ||
+      a.due_date.localeCompare(b.due_date) ||
+      a.task_uid.localeCompare(b.task_uid),
+  );
 }
 
 export interface MmpColumnDef {
@@ -314,6 +356,7 @@ export const INITIAL_MMP_TASKS: MmpTask[] = [
     linked_item_uid: "ITM-01058",
     priority: "P2_HIGH",
     notes: "Pending supply dock receipt voucher.",
+    requirement_ref: "Tool Room turn-in procedure",
   },
   {
     task_uid: "MMP-FSMAO-005",

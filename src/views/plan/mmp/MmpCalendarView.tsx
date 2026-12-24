@@ -3,8 +3,7 @@ import { humanLabel } from "../../../core/ports/facades/labels";
  * Zero external calendar libraries, zero network calls, @media print walkdown stylesheet ready. */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Calendar, ChevronLeft, ChevronRight, Download, ListChecks, Printer, Upload } from "lucide-react";
-import { HelpPopover } from "../../../ui";
-import { Button, Checkbox, FileTrigger } from "../../../ui";
+import { Badge, Button, Checkbox, FileTrigger } from "../../../ui";
 import {
   buildMmpIcs,
   isTaskOverdue,
@@ -120,7 +119,7 @@ export function MmpCalendarView({
     const fname = `ops-mmp-calendar-${refDate}.ics`;
     triggerBlobDownload(fname, ics, "text/calendar;charset=utf-8");
     setErrorMsg("");
-    setStatusMsg(`Exported ${fname} (${filteredTasks.length} events).`);
+    setStatusMsg(`Exported ${filteredTasks.length} events (ICS).`);
   };
 
   const handleExportDelimited = (fmt: "csv" | "tsv") => {
@@ -128,7 +127,7 @@ export function MmpCalendarView({
     const fname = `ops-mmp-tasks-v1-${refDate}.${fmt}`;
     triggerBlobDownload(fname, data, fmt === "csv" ? "text/csv;charset=utf-8" : "text/tab-separated-values;charset=utf-8");
     setErrorMsg("");
-    setStatusMsg(`Exported ${fname} (${tasks.length} tasks).`);
+    setStatusMsg(`Exported ${tasks.length} tasks (${fmt.toUpperCase()}).`);
   };
 
   const handleImportFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -139,12 +138,12 @@ export function MmpCalendarView({
     const res = parseMmpDelimited(text);
     if (!res.ok) {
       setStatusMsg("");
-      setErrorMsg(`${res.errorCode}: ${res.errorMessage}`);
+      setErrorMsg("Import failed. The file is not a valid MMP task sheet.");
       return;
     }
     setErrorMsg("");
     onImportTasks(res.tasks);
-    setStatusMsg(`Imported ${res.tasks.length} tasks (${file.name}).`);
+    setStatusMsg(`Imported ${res.tasks.length} tasks.`);
   };
 
   return (
@@ -158,9 +157,6 @@ export function MmpCalendarView({
           <Button size="compact" className="amv-mini-btn" onClick={() => stepMonth(1)} aria-label="Next month">
             <ChevronRight size={13} aria-hidden="true" />
           </Button>
-          <HelpPopover label="Calendar help" testId="help-mmp-calendar">
-            Pure HTML/SVG offline calendar with R3-04 FEFO dots, Drill-Weekend Agenda print sheet, RFC 5545 .ics export, and strict 11-column CSV/TSV import.
-          </HelpPopover>
         </div>
 
         <div className="mmp-cal-modes">
@@ -211,8 +207,8 @@ export function MmpCalendarView({
       <div className="mmp-layer-row wa-no-print" role="group" aria-label="Calendar layers">
         {([
           ["PMCS", "PMCS"],
-          ["CAL", "CAL / FEFO"],
-          ["INVENTORY", "Inv / FSMAO / Safe"],
+          ["CAL", "Calibration"],
+          ["INVENTORY", "Inventory, FSMAO, Safety"],
           ["TURN-IN", "Turn-In"],
         ] as const).map(([key, label]) => (
           <Checkbox
@@ -260,7 +256,7 @@ export function MmpCalendarView({
                             onClick={() => t.linked_asset_or_loc_uid && onZoomToNode(t.linked_asset_or_loc_uid, t.linked_item_uid || undefined)}
                           >
                             <span className={`cad-dot mmp-dot-${tone}`} aria-hidden="true" />
-                            <span className="mmp-cal-ev-text">{t.category}: {t.title}</span>
+                            <span className="mmp-cal-ev-text">{t.title}</span>
                           </Button>
                         );
                       })}
@@ -293,11 +289,19 @@ export function MmpCalendarView({
                     const overdue = isTaskOverdue(t, refDate);
                     return (
                       <tr key={t.task_uid} className="mmp-agenda-row">
-                        <td className="mmp-mono">{overdue ? `! ${t.task_uid}` : t.task_uid}</td>
-                        <td>{t.title}</td>
-                        <td className="mmp-mono">{t.category}</td>
+                        <td className="mmp-mono">{t.task_uid}</td>
+                        <td>
+                          {t.title}
+                          {overdue && (
+                            <>
+                              {" "}
+                              <Badge tone="bad">Overdue</Badge>
+                            </>
+                          )}
+                        </td>
+                        <td>{humanLabel(t.category)}</td>
                         <td>{humanLabel(t.owner_role)}</td>
-                        <td>{t.linked_asset_or_loc_uid || "-"}</td>
+                        <td>{t.linked_asset_or_loc_uid}</td>
                         <td className="mmp-mono">[ ] _________</td>
                       </tr>
                     );
