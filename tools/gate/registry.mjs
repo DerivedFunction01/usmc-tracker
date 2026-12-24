@@ -22,6 +22,7 @@ const JS_FAMILIES = {
   "tools/gate/scanners/pack-completeness.mjs": "pack-suite",
   "tools/gate/scanners/ported/pack-constraints.mjs": "pack-suite",
   "tools/gate/scanners/pack-isolation.mjs": "pack-suite",
+  "tools/gate/scanners/pack-layout.mjs": "pack-layout",
   "tools/gate/scanners/parametric-duplication.mjs": "pack-suite",
   "tools/gate/scanners/ported/policy-static.mjs": "policy",
   "tools/gate/scanners/release-manifest-freshness.mjs": "release",
