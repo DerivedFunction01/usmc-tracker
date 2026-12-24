@@ -465,3 +465,42 @@ plan's entry, named here; the dated notes stand
 unrewritten as written, and the current figure is
 this act's recount: 19 plans (Issued 3, Taken up
 14, Landed 0, Superseded 2).
+
+Layout specification adoption act (2026-12-24,
+Step 4 of the adopted reconcile-and-frontend-
+rework plan): on the owner's ruling of 2026-12-24
+09:52 EST (get those executed now), the pack-asset
+layout specification (specs/pack-asset-layout.md,
+standing on main and on the union branch dev)
+stands adopted whole, with its three owner
+questions answered as the document recommends:
+OQ-1, the Humvee exteriors take single-form
+acceptance per variant at the move, their colors
+declared as material-layer values, parametric
+sourcing priced separately only if a variant need
+beyond the three standing exteriors is proven;
+OQ-2, the generic-structures catalog is reconciled
+against the structure-manifest's own summary (35
+catalog families: 19 built, 13 tracked, 3 context-
+only) as the only in-tree witness, the fuller text
+governing where the manifest is silent, and the
+reconciliation stated on the re-home act's face;
+OQ-3, the standing filename cures in eaf and
+motor-t ride each pack's next asset act, no
+standalone rename act. The specification's own
+status face is restated to adopted in the same
+movement on the tree. Enforcement follows in the
+same act, in the specification's section 13 form:
+the discovered scanner pack-layout joins the gate,
+challenged against the conformance annex before
+switch-on, its standing violations recorded as the
+enforcement baseline; the OQ-2 re-home executes in
+the same act (the catalog entering the tree at
+specs/generic-structures-catalog.md, the structure-
+manifest's source_spec pointer restated to that
+path). The Humvee move itself is a separate landing
+act that follows, on the specification's section 7
+preconditions. No plan state moves in this act: the
+specification is not a standalone plan in this
+index, and the counts stand at 19 plans (Issued 3,
+Taken up 14, Landed 0, Superseded 2).
