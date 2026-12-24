@@ -3,6 +3,12 @@
  * need is written here once and imported, never copied. All SQL
  * reads for the headless ports live here (G1 zero-SQL views). */
 import type { Row, TrackerDb } from "./db";
+import {
+  COUNT_LINE_STATE_LABELS,
+  DEFAULT_COUNT_POLICY,
+  type CountLineState,
+  type CountPolicy,
+} from "./domain/governance/countContracts";
 
 export { naturalCompare } from "./utils/naturalCompare";
 
@@ -358,9 +364,13 @@ export function getCountSessionById(db: TrackerDb, sessionId: string): Row | nul
 }
 
 export function listCountLines(db: TrackerDb, sessionId: string): Row[] {
+  const cols = tableColumns(db, "items");
+  const partNumber = cols.has("part_number") ? "i.part_number" : "NULL AS part_number";
+  const nsn = cols.has("nsn") ? "i.nsn" : "NULL AS nsn";
   return db.query(
-    `SELECT cl.*, i.canonical_name, i.name_as_written FROM count_lines cl
-       JOIN items i ON i.id = cl.item_id
+    `SELECT cl.*, i.canonical_name, i.name_as_written, ${partNumber}, ${nsn}
+       FROM count_lines cl
+       LEFT JOIN items i ON i.id = cl.item_id
       WHERE cl.session_id = ? ORDER BY cl.position`,
     [sessionId]
   );
@@ -378,8 +388,150 @@ export function listLocationScopes(db: TrackerDb): Row[] {
   return db.query("SELECT id, name FROM locations ORDER BY name");
 }
 
+/** Register items as scope and scan options: served identity only,
+ * the identifier a separate element, never the whole label. */
+export function listRegisterItemOptions(db: TrackerDb): Row[] {
+  const cols = tableColumns(db, "items");
+  const partNumber = cols.has("part_number") ? "part_number" : "NULL AS part_number";
+  return db.query(
+    `SELECT id, canonical_name, name_as_written, ${partNumber} FROM items
+      ORDER BY canonical_name, id`
+  );
+}
+
+/* ---- C9 / OH-07: the served count policy, line states, and the
+ * cycle programme. The policy stands as data: a pack may carry an
+ * override in served_derivations under count_policy; what stands
+ * otherwise is the domain default, served whole either way so no
+ * surface hard-codes a tolerance or a cadence. */
+
+export function getCountPolicy(db: TrackerDb): CountPolicy {
+  let override: Partial<CountPolicy> = {};
+  if (tableColumns(db, "served_derivations").size > 0) {
+    const row = db.queryOne(
+      "SELECT payload FROM served_derivations WHERE name = 'count_policy'");
+    if (row?.payload) {
+      try {
+        override = JSON.parse(String(row.payload)) as Partial<CountPolicy>;
+      } catch {
+        override = {};
+      }
+    }
+  }
+  return {
+    blindDefault: override.blindDefault ?? DEFAULT_COUNT_POLICY.blindDefault,
+    toleranceAbsFloor: override.toleranceAbsFloor ?? DEFAULT_COUNT_POLICY.toleranceAbsFloor,
+    tolerancePct: override.tolerancePct ?? DEFAULT_COUNT_POLICY.tolerancePct,
+    cadenceDays: { ...DEFAULT_COUNT_POLICY.cadenceDays, ...(override.cadenceDays ?? {}) },
+    defaultClass: override.defaultClass ?? DEFAULT_COUNT_POLICY.defaultClass,
+    scopeClasses: { ...(override.scopeClasses ?? {}) },
+  };
+}
+
+export function listCountLineActs(db: TrackerDb, sessionId: string): Row[] {
+  if (tableColumns(db, "count_line_acts").size === 0) return [];
+  return db.query(
+    "SELECT * FROM count_line_acts WHERE session_id = ? ORDER BY rowid",
+    [sessionId]
+  );
+}
+
+export interface CountLineStanding {
+  itemId: string;
+  state: CountLineState;
+  stateLabel: string;
+  countedQty: number | null;
+  damagedQty: number | null;
+  conditionCode: string | null;
+  evidenceAssetId: string | null;
+}
+
+/** Each line's standing in the variance machine, derived from the
+ * append-only acts (the latest act governs) with the legacy capture
+ * summary as the fall-back for a line no act has touched. The label
+ * is served display-ready; no surface renders the stored enum. */
+export function deriveCountLineStates(
+  db: TrackerDb, sessionId: string
+): Map<string, CountLineStanding> {
+  const out = new Map<string, CountLineStanding>();
+  const lines = listCountLines(db, sessionId);
+  const acts = listCountLineActs(db, sessionId);
+  const latest = new Map<string, Row>();
+  for (const act of acts) latest.set(String(act.item_id), act);
+  for (const line of lines) {
+    const itemId = String(line.item_id);
+    const act = latest.get(itemId);
+    let state: CountLineState;
+    if (act) {
+      state = String(act.resulting_state) as CountLineState;
+    } else if (line.counted_qty !== null && line.counted_qty !== undefined) {
+      state = line.scan_state === "unexpected" ? "pending_review" : "counted";
+    } else {
+      state = "uncounted";
+    }
+    out.set(itemId, {
+      itemId,
+      state,
+      stateLabel: COUNT_LINE_STATE_LABELS[state],
+      countedQty: (line.counted_qty as number | null) ?? null,
+      damagedQty: act ? ((act.damaged_qty as number | null) ?? null) : null,
+      conditionCode: act ? ((act.condition_code as string | null) ?? null) : null,
+      evidenceAssetId: act ? ((act.evidence_asset_id as string | null) ?? null) : null,
+    });
+  }
+  return out;
+}
+
+export function listCountAdjustments(db: TrackerDb, sessionId: string): Row[] {
+  return db.query(
+    "SELECT * FROM count_adjustments WHERE session_id = ? ORDER BY adjusted_on, id",
+    [sessionId]
+  );
+}
+
+export interface CycleScopeStanding {
+  scopeRef: string;
+  scopeKind: "location" | "kit";
+  scopeId: string;
+  label: string;
+  className: string;
+  cadenceDays: number;
+  lastCountedOn: string | null;
+  due: boolean;
+}
+
+/** The cycle programme as a served derivation: every location and
+ * kit scope with its class, its cadence, its last closed count, and
+ * whether it stands due under the policy. */
+export function deriveCycleProgramme(
+  db: TrackerDb, policy: CountPolicy, todayIso: string
+): CycleScopeStanding[] {
+  const lastByScope = new Map<string, string>();
+  for (const s of db.query(
+    "SELECT scope_ref, MAX(closed_on) AS last_closed FROM count_sessions WHERE state = 'closed' GROUP BY scope_ref"
+  )) {
+    if (s.scope_ref && s.last_closed) lastByScope.set(String(s.scope_ref), String(s.last_closed));
+  }
+  const todayMs = Date.parse(todayIso);
+  const standing = (scopeRef: string, kind: "location" | "kit", id: string, label: string) => {
+    const className = policy.scopeClasses[scopeRef] ?? policy.defaultClass;
+    const cadenceDays = policy.cadenceDays[className] ?? policy.cadenceDays[policy.defaultClass] ?? 90;
+    const last = lastByScope.get(scopeRef) ?? null;
+    const due = last === null || (todayMs - Date.parse(last)) / 86400000 > cadenceDays;
+    return { scopeRef, scopeKind: kind, scopeId: id, label, className, cadenceDays, lastCountedOn: last, due };
+  };
+  const out: CycleScopeStanding[] = [];
+  for (const loc of listLocationScopes(db)) {
+    out.push(standing(`location:${String(loc.id)}`, "location", String(loc.id), String(loc.name ?? loc.id)));
+  }
+  for (const kit of listKits(db)) {
+    out.push(standing(`kit:${String(kit.id)}`, "kit", String(kit.id), String(kit.name ?? kit.id)));
+  }
+  return out;
+}
+
 export function listKits(db: TrackerDb): Row[] {
-  return db.query("SELECT id FROM kits ORDER BY id");
+  return db.query("SELECT id, name FROM kits ORDER BY name, id");
 }
 
 export function listRequisitions(db: TrackerDb): Row[] {

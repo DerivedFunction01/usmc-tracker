@@ -530,14 +530,24 @@ export function App() {
                 initialItemId={drillItemId}
                 onClearExternalFilter={() => setDrillOptions(null)}
                 onNavigate={navigate}
+                operator={operator}
               />
             )}
-            {view === "place" && <Place selectedNodeId={param} onSelectNode={(id) => navigate("place", id)} />}
+            {view === "place" && (
+              <Place
+                selectedNodeId={param}
+                onSelectNode={(id) => navigate("place", id)}
+                operator={operator}
+                onOpenSession={(id) => navigate("sessions", id)}
+              />
+            )}
             {view === "plates" && (
               <Plates
                 selectedPlateId={param}
                 onSelectPlate={(id) => navigate("plates", id)}
                 onOpenSource={(assetId) => navigate("media", assetId)}
+                operator={operator}
+                onOpenSession={(id) => navigate("sessions", id)}
               />
             )}
             {view === "sessions" && (

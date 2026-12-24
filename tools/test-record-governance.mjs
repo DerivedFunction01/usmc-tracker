@@ -1,5 +1,6 @@
 /* Unit tests for src/core/domain/governance/recordGovernance.ts (CAND-FR-04, CAND-FR-05)
- * and src/core/domain/governance/workflowContracts.ts (CP-18/IO-14/IO-15, CP-19/IO-18, CP-24, CP-32) */
+ * and src/core/domain/governance/workflowContracts.ts (CP-18/IO-14/IO-15, CP-19/IO-18, CP-24, CP-32)
+ * and src/core/domain/governance/countContracts.ts (C9/OH-07: the variance machine) */
 import { build } from "esbuild";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -10,6 +11,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const tmpDir = mkdtempSync(join(tmpdir(), "record-gov-test-"));
 const outGov = join(tmpDir, "recordGovernance.mjs");
 const outWf = join(tmpDir, "workflowContracts.mjs");
+const outCc = join(tmpDir, "countContracts.mjs");
 
 try {
   await build({
@@ -28,10 +30,20 @@ try {
     outfile: outWf,
     logLevel: "silent",
   });
+  await build({
+    entryPoints: [join(HERE, "..", "src", "core", "domain", "governance", "countContracts.ts")],
+    bundle: true,
+    format: "esm",
+    platform: "neutral",
+    outfile: outCc,
+    logLevel: "silent",
+  });
   writeFileSync(outGov + ".marker", "");
 
   const gov = await import(pathToFileURL(outGov).href);
   const wf = await import(pathToFileURL(outWf).href);
+  const cc = await import(pathToFileURL(outCc).href);
+  const { buildCountLineAct, classifyVariance, DEFAULT_COUNT_POLICY } = cc;
   const {
     GENESIS_HASH,
     deepFreeze,
@@ -481,6 +493,60 @@ try {
   check(
     "CB-SF7 queue resolution creates frozen record",
     qr.settledValue === "WRENCH, TORQUE" && qr.queue === "nomenclature" && Object.isFrozen(qr)
+  );
+
+  const actDraft = (over) => ({
+    actId: "cla-1",
+    sessionId: "CS-1",
+    itemId: "ITM-9",
+    actor: "Counter A",
+    sessionCounter: "Counter A",
+    idempotencyKey: "k-1",
+    actedOn: "2026-12-24",
+    ...over,
+  });
+  throwsWith(
+    "C9 count act refuses an act the line state does not admit",
+    () => buildCountLineAct(actDraft({ kind: "approve", currentState: "counted", actor: "Reviewer B" })),
+    "does not stand on a line in state counted"
+  );
+  throwsWith(
+    "C9 count act refuses the counter reviewing their own count",
+    () => buildCountLineAct(actDraft({ kind: "approve", currentState: "pending_review" })),
+    "cannot review their own count"
+  );
+  throwsWith(
+    "C9 damaged act refuses a split with no condition",
+    () =>
+      buildCountLineAct(actDraft({
+        kind: "damaged", currentState: "uncounted", expectedQty: 6, countedQty: 6, damagedQty: 2, conditionCode: " ",
+      })),
+    "conditionCode is required"
+  );
+  throwsWith(
+    "C9 damaged act refuses a damaged quantity over the counted quantity",
+    () =>
+      buildCountLineAct(actDraft({
+        kind: "damaged", currentState: "uncounted", expectedQty: 6, countedQty: 2, damagedQty: 5, conditionCode: "bent",
+      })),
+    "cannot exceed the counted quantity"
+  );
+  throwsWith(
+    "C9 skip act refuses to stand without its coded reason",
+    () => buildCountLineAct(actDraft({ kind: "skip", currentState: "uncounted", reasonCode: null })),
+    "names its coded reason"
+  );
+  const confirmAct = buildCountLineAct(actDraft({ kind: "confirm", currentState: "uncounted", expectedQty: 7 }));
+  check(
+    "C9 confirm act builds a frozen counted record at the expected quantity",
+    confirmAct.countedQty === 7 && confirmAct.resultingState === "counted" && Object.isFrozen(confirmAct)
+  );
+  check(
+    "C9 tolerance classification follows the served policy",
+    classifyVariance(10, 9, DEFAULT_COUNT_POLICY) === "within_tolerance" &&
+      classifyVariance(10, 5, DEFAULT_COUNT_POLICY) === "variance" &&
+      classifyVariance(10, 10, DEFAULT_COUNT_POLICY) === "exact" &&
+      classifyVariance(null, 3, DEFAULT_COUNT_POLICY) === "variance"
   );
 
   if (failures > 0) process.exit(1);

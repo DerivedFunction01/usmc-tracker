@@ -20,6 +20,7 @@ import {
   type StatusTone,
 } from "../../ui";
 import {
+  useCountSession,
   useItemMovements,
   useKitSplits,
   useLifecycleActs,
@@ -110,6 +111,7 @@ interface Props {
   initialItemId?: string | null;
   onClearExternalFilter?: () => void;
   onNavigate?: (view: ViewKey, param?: string | null) => void;
+  operator?: string;
 }
 
 type DetailSegment = "record" | "containment" | "lifecycle" | "history";
@@ -144,7 +146,8 @@ const journalByPopulation = new Map<string, RegisterJournal>();
  * it on desktop and over it as a drawer below desktop width. The
  * Inspector is the only detail form: the singular record stands in
  * it segmented (Record, Containment, Lifecycle, History). */
-export function Register({ initialOptions, initialItemId, onClearExternalFilter, onNavigate }: Props) {
+export function Register({ initialOptions, initialItemId, onClearExternalFilter, onNavigate, operator }: Props) {
+  const counts = useCountSession(null);
   const [system, setSystem] = useState<{ v: string | null } | null>(null);
   const [localSearch, setLocalSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
@@ -352,6 +355,21 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
         <Badge tone="neutral" mono>
           {String(inspectedRow.id)}
         </Badge>
+        {onNavigate && (
+          <Button
+            size="compact"
+            onClick={() => {
+              const id = counts.openSession(
+                { itemId: String(inspectedRow.id) },
+                operator || "operator",
+                counts.policy.blindDefault ? "blind" : "sighted"
+              );
+              onNavigate("sessions", id);
+            }}
+          >
+            Count this item
+          </Button>
+        )}
       </div>
       <SectionTabs
         ariaLabel="Record segments"

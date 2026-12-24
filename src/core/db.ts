@@ -38,6 +38,12 @@ CREATE TABLE count_adjustments (
   id TEXT PRIMARY KEY, session_id TEXT, item_id TEXT, recount_qty REAL,
   reason TEXT, author TEXT, adjusted_on TEXT
 );
+CREATE TABLE count_line_acts (
+  id TEXT PRIMARY KEY, session_id TEXT, item_id TEXT, kind TEXT,
+  actor TEXT, counted_qty REAL, damaged_qty REAL, condition_code TEXT,
+  reason_code TEXT, found_code TEXT, evidence_asset_id TEXT,
+  idempotency_key TEXT UNIQUE, acted_on TEXT, resulting_state TEXT
+);
 CREATE TABLE receipts (
   id TEXT PRIMARY KEY, requisition_id TEXT, qty_received REAL, received_on TEXT,
   receiver TEXT, location_id TEXT, basis_class TEXT, verification_status TEXT

@@ -9,7 +9,7 @@ import {
   ZoomStage,
   type DataTableColumn,
 } from "../../ui";
-import { usePlateDetail, type Row } from "../../core/ports";
+import { useCountSession, usePlateDetail, type Row } from "../../core/ports";
 
 interface Props {
   /** The route param: a plate ID, or plate ID and item ID joined by
@@ -19,6 +19,8 @@ interface Props {
   /** The citation act: open the plate's source document asset in
    * the media viewer at its cited page and figure. */
   onOpenSource?: (assetId: string) => void;
+  operator?: string;
+  onOpenSession?: (sessionId: string) => void;
 }
 
 const ABSENT = "N/A";
@@ -27,11 +29,12 @@ const ABSENT = "N/A";
  * shared ZoomStage with its named points standing on the image in
  * the one overlay component, and the callout list in two-way
  * selection sync with the points. */
-export function Plates({ selectedPlateId, onSelectPlate, onOpenSource }: Props) {
+export function Plates({ selectedPlateId, onSelectPlate, onOpenSource, operator, onOpenSession }: Props) {
   const sep = (selectedPlateId ?? "").indexOf(":");
   const plateId = !selectedPlateId ? null : sep < 0 ? selectedPlateId : selectedPlateId.slice(0, sep);
   const landingItemId = !selectedPlateId || sep < 0 ? null : selectedPlateId.slice(sep + 1) || null;
   const detail = usePlateDetail(plateId);
+  const counts = useCountSession(null);
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
   const [enlarged, setEnlarged] = useState(false);
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -193,6 +196,22 @@ export function Plates({ selectedPlateId, onSelectPlate, onOpenSource }: Props) 
         emptyMessage="No callouts stand on this plate."
         ariaLabel="Plate callouts"
       />
+      {selectedItemId && onOpenSession && (
+        <div className="ui-form-row">
+          <Button
+            onClick={() => {
+              const id = counts.openSession(
+                { itemId: selectedItemId },
+                operator || "operator",
+                counts.policy.blindDefault ? "blind" : "sighted"
+              );
+              onOpenSession(id);
+            }}
+          >
+            Count this item
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

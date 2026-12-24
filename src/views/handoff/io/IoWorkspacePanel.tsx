@@ -11,12 +11,10 @@ import {
   Eye,
   EyeOff,
   FileInput as FileInputIcon,
-  Grid3x3,
   History,
   Printer,
   RotateCcw,
 } from "lucide-react";
-import { ExcelCountGrid } from "./ExcelCountGrid";
 import { Button, Checkbox, EmptyState, SectionTabs, Select, StatusBanner, Textarea } from "../../../ui";
 import { HelpPopover } from "../../../ui";
 import { triggerFieldCountXlsxDownload, triggerXlsxDownload } from "../../../core/ports/facades/xlsx";
@@ -39,7 +37,7 @@ import {
   type IoCountEntry,
 } from "../../../core/ports/facades/io";
 
-type IoSubTab = "paste" | "grid" | "print" | "export" | "audit";
+type IoSubTab = "paste" | "print" | "export" | "audit";
 
 export interface IoWorkspacePanelProps {
   operator: string;
@@ -112,17 +110,6 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
       ...prev.map((b) => (reversesBatchId && b.batchId === reversesBatchId ? { ...b, undoneByBatchId: batchId } : b)),
       entry,
     ]);
-  };
-
-  const handleCommitGridDrafts = (sourceMode: IoCommitSource, note: string) => {
-    const updates = catalog
-      .map((item) => {
-        const c = counts[item.id];
-        if (!c || c.state === "skip") return null;
-        return { itemId: item.id, state: c.state, qty: c.state === "zero" ? 0 : c.qty ?? 0, note: c.note };
-      })
-      .filter((x): x is { itemId: string; state: "zero" | "qty"; qty: number; note: string } => x !== null);
-    if (updates.length > 0) commitBatch(updates, sourceMode, note);
   };
 
   const handleUndoBatch = (target: AuditBatchEntry) => {
@@ -303,7 +290,6 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
         onSelect={(id) => setActiveTab(id as IoSubTab)}
         tabs={[
           { id: "paste", label: "Paste", icon: <FileInputIcon size={14} aria-hidden="true" />, testId: "io-tab-paste" },
-          { id: "grid", label: "Grid", icon: <Grid3x3 size={14} aria-hidden="true" />, testId: "io-tab-grid" },
           { id: "print", label: "Print", icon: <Printer size={14} aria-hidden="true" />, testId: "io-tab-print" },
           { id: "export", label: "Export", icon: <Download size={14} aria-hidden="true" />, testId: "io-tab-export" },
           { id: "audit", label: `Audit Log (${auditLog.length})`, icon: <History size={14} aria-hidden="true" />, testId: "io-tab-audit" },
@@ -319,15 +305,6 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
         />
       )}
 
-      {activeTab === "grid" && (
-        <ExcelCountGrid
-          catalog={catalog}
-          counts={counts}
-          blindMode={blindMode}
-          onUpdateDraftCount={(itemId, entry) => setCounts((prev) => ({ ...prev, [itemId]: entry }))}
-          onCommitAllDrafts={handleCommitGridDrafts}
-        />
-      )}
 
       {activeTab === "print" && (
         <PrintableCountSheet

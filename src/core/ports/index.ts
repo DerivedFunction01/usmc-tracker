@@ -15,9 +15,15 @@ export {
 export { usePlateDetail, type PlateDetailPort } from "./media/usePlateDetail";
 export {
   useCountSession,
+  VARIANCE_REASON_CODES,
+  VARIANCE_REASON_LABELS,
   type CountSessionPort,
-  type CloseSummary,
+  type CloseAccounting,
+  type CountLineStanding,
+  type CycleScopeStanding,
+  type LineActResult,
   type SessionScope,
+  type VarianceReasonCode,
 } from "./sessions/useCountSession";
 export { useIdentify, type IdentifyPort } from "./find/useIdentify";
 export { usePacks, type PacksPort } from "./packs/usePacks";

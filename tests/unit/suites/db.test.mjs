@@ -123,7 +123,7 @@ test("queries: systems group the population", async () => {
 
 test("sessions: a location session opens with expected lines and closes clean", async () => {
   const db = await fixtureDb();
-  const sessionId = sessions.openCountSession(db, { locationId: "LOC-A" }, "Operator One", "spot");
+  const sessionId = sessions.openCountSession(db, { locationId: "LOC-A" }, "Operator One", "blind");
   assert.ok(sessionId.startsWith("CS-"));
   const opened = queries.getCountSessionById(db, sessionId);
   assert.equal(opened.state, "open");
@@ -136,11 +136,19 @@ test("sessions: a location session opens with expected lines and closes clean", 
       ["ITM-2", 5],
     ]
   );
-  sessions.setCountLine(db, sessionId, "ITM-1", 3, "found");
-  sessions.setCountLine(db, sessionId, "ITM-2", 4, "found");
-  const summary = sessions.closeCountSession(db, sessionId, "Operator One", "recount agreed");
-  assert.deepEqual(summary, { lines: 2, found: 2, notScanned: 0, unexpected: 0, variances: 1 });
+  sessions.recordLineAct(db, sessionId, "ITM-1", {
+    kind: "confirm", actor: "Operator One", idempotencyKey: "u-t1-confirm",
+  });
+  sessions.recordLineAct(db, sessionId, "ITM-2", {
+    kind: "count", actor: "Operator One", countedQty: 4, idempotencyKey: "u-t2-count",
+  });
+  const summary = sessions.closeCountSession(db, sessionId, "Operator Two", { "ITM-2": "count_error" });
+  assert.equal(summary.lines, 2);
+  assert.equal(summary.posted, 2);
+  assert.equal(summary.adjustments.length, 1);
+  assert.equal(summary.adjustments[0].reasonCode, "count_error");
   assert.equal(queries.countAdjustmentsForSession(db, sessionId), 1);
+  assert.equal(queries.getItemById(db, "ITM-2").qty_on_hand_num, 4);
   assert.equal(queries.getCountSessionById(db, sessionId).state, "closed");
   assert.equal(queries.findOpenSessionForLocation(db, "LOC-A"), null);
   db.close();
@@ -148,14 +156,24 @@ test("sessions: a location session opens with expected lines and closes clean", 
 
 test("sessions: unexpected lines and per-item scope stand in the same form", async () => {
   const db = await fixtureDb();
-  const sessionId = sessions.openCountSession(db, { itemId: "ITM-3" }, "Operator Two", "spot");
+  const sessionId = sessions.openCountSession(db, { itemId: "ITM-3" }, "Operator Two", "blind");
   assert.equal(queries.getCountSessionById(db, sessionId).scope_ref, "item:ITM-3");
-  sessions.addUnexpectedLine(db, sessionId, "ITM-4", 2);
+  sessions.recordLineAct(db, sessionId, "ITM-3", {
+    kind: "confirm", actor: "Operator Two", idempotencyKey: "u-t3-confirm",
+  });
+  sessions.addUnexpectedLine(db, sessionId, "ITM-4");
+  sessions.recordLineAct(db, sessionId, "ITM-4", {
+    kind: "count", actor: "Operator Two", countedQty: 2, idempotencyKey: "u-t4-count",
+  });
   const lines = queries.listCountLines(db, sessionId);
   assert.equal(lines.length, 2);
-  const summary = sessions.closeCountSession(db, sessionId, "Operator Two", "close out");
+  sessions.recordLineAct(db, sessionId, "ITM-4", {
+    kind: "approve", actor: "Operator One", idempotencyKey: "u-t4-approve",
+  });
+  const summary = sessions.closeCountSession(db, sessionId, "Operator One", {});
   assert.equal(summary.unexpected, 1);
   assert.equal(summary.lines, 2);
+  assert.equal(summary.posted, 2);
   db.close();
 });
 

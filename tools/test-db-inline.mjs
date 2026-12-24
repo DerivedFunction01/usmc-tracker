@@ -24,8 +24,8 @@ const { writeFileSync } = await import("node:fs");
 writeFileSync(
   coreEntry,
   `export { TrackerDb } from ${JSON.stringify(join(ROOT, "src/core/db.ts"))};
-export { openCountSession, closeCountSession } from ${JSON.stringify(join(ROOT, "src/core/sessions.ts"))};
-export { deriveKitSplits, deriveLocationLevels, getProgrammeExposureSummary, listAssetMappings, listCountLines, listPlatesForItem } from ${JSON.stringify(join(ROOT, "src/core/queries.ts"))};
+export { openCountSession, closeCountSession, recordLineAct, addProvisionalLine } from ${JSON.stringify(join(ROOT, "src/core/sessions.ts"))};
+export { deriveKitSplits, deriveLocationLevels, getProgrammeExposureSummary, listAssetMappings, listCountLines, listPlatesForItem, deriveCountLineStates, getCountPolicy } from ${JSON.stringify(join(ROOT, "src/core/queries.ts"))};
 export * as waveA from ${JSON.stringify(join(ROOT, "src/core/waveA/waveAStateAdapter.ts"))};
 import { createAdapters as __createAdapters } from ${JSON.stringify(join(ROOT, "src/adapters/index.ts"))};
 import { registerWaveABundleFactory as __registerWaveABundleFactory } from ${JSON.stringify(join(ROOT, "src/core/ports/waveA/waveABundle.ts"))};
@@ -49,7 +49,7 @@ await build({
 });
 
 const mod = await import(pathToFileURL(coreOut).href);
-const { TrackerDb, openCountSession, deriveKitSplits, deriveLocationLevels, getProgrammeExposureSummary, listAssetMappings, listCountLines, listPlatesForItem, waveA } = mod;
+const { TrackerDb, openCountSession, closeCountSession, recordLineAct, addProvisionalLine, deriveKitSplits, deriveLocationLevels, getProgrammeExposureSummary, listAssetMappings, listCountLines, listPlatesForItem, deriveCountLineStates, getCountPolicy, waveA } = mod;
 
 // 1. Inline SQLite round-trip
 const db = await TrackerDb.empty();
@@ -265,6 +265,158 @@ check(
   JSON.stringify({ platesForItem, assetMappings })
 );
 
+// 8. C9 / OH-07: walk order, the variance machine, segregation,
+// close as the posting moment, provisional lines, recount, damaged.
+reopened.run("INSERT INTO locations VALUES ('LOC-P', NULL, 'Parent Place')");
+reopened.run("INSERT INTO locations VALUES ('LOC-B2', 'LOC-P', 'Second Bay')");
+reopened.run("INSERT INTO locations VALUES ('LOC-A1', 'LOC-P', 'First Bay')");
+reopened.run("INSERT INTO items (id, location_id, qty_on_hand_num, canonical_name, name_as_written) VALUES ('ITM-W3', 'LOC-B2', 5, 'Walk Three', 'WALK THREE')");
+reopened.run("INSERT INTO items (id, location_id, qty_on_hand_num, canonical_name, name_as_written) VALUES ('ITM-W4', 'LOC-B2', 6, 'Walk Four', 'WALK FOUR')");
+reopened.run("INSERT INTO items (id, location_id, qty_on_hand_num, canonical_name, name_as_written) VALUES ('ITM-W2', 'LOC-A1', 10, 'Walk Two', 'WALK TWO')");
+reopened.run("INSERT INTO items (id, location_id, qty_on_hand_num, canonical_name, name_as_written) VALUES ('ITM-W1', 'LOC-A1', 4, 'Walk One', 'WALK ONE')");
+
+const walkId = openCountSession(reopened, { locationId: "LOC-P" }, "Counter A", "blind");
+const walkLines = listCountLines(reopened, walkId);
+check(
+  "c9_walk_order_stored_sequence",
+  JSON.stringify(walkLines.map((l) => l.item_id)) === JSON.stringify(["ITM-W3", "ITM-W4", "ITM-W2", "ITM-W1"]),
+  JSON.stringify(walkLines.map((l) => `${l.position}:${l.item_id}`))
+);
+
+const policy = getCountPolicy(reopened);
+check("c9_policy_served_default", policy.blindDefault === true && policy.cadenceDays.B === 90, JSON.stringify(policy));
+
+const confirmAct = recordLineAct(reopened, walkId, "ITM-W3", {
+  kind: "confirm", actor: "Counter A", idempotencyKey: "t-w3-confirm",
+});
+check("c9_confirm_exact", confirmAct.act.resultingState === "counted", JSON.stringify(confirmAct.act));
+
+const replay = recordLineAct(reopened, walkId, "ITM-W3", {
+  kind: "confirm", actor: "Counter A", idempotencyKey: "t-w3-confirm",
+});
+const w3Acts = reopened.query("SELECT COUNT(*) AS n FROM count_line_acts WHERE session_id = ? AND item_id = 'ITM-W3'", [walkId]);
+check("c9_idempotent_replay", replay.replayed === true && Number(w3Acts[0].n) === 1, JSON.stringify({ replayed: replay.replayed, acts: w3Acts[0].n }));
+
+let invalidThrew = false;
+try {
+  recordLineAct(reopened, walkId, "ITM-W3", {
+    kind: "approve", actor: "Reviewer B", idempotencyKey: "t-w3-approve",
+  });
+} catch { invalidThrew = true; }
+check("c9_invalid_transition_refused", invalidThrew, "approve on a counted line must refuse");
+
+recordLineAct(reopened, walkId, "ITM-W4", {
+  kind: "damaged", actor: "Counter A", countedQty: 6, damagedQty: 2, conditionCode: "bent",
+  idempotencyKey: "t-w4-damaged",
+});
+let damagedThrew = false;
+try {
+  recordLineAct(reopened, walkId, "ITM-W4", {
+    kind: "damaged", actor: "Counter A", countedQty: 6, damagedQty: 1, conditionCode: "",
+    idempotencyKey: "t-w4-damaged-nocond",
+  });
+} catch { damagedThrew = true; }
+const w4Standing = deriveCountLineStates(reopened, walkId).get("ITM-W4");
+check(
+  "c9_damaged_split_by_condition",
+  w4Standing?.state === "counted" && w4Standing?.damagedQty === 2 && w4Standing?.conditionCode === "bent" && damagedThrew,
+  JSON.stringify(w4Standing)
+);
+
+recordLineAct(reopened, walkId, "ITM-W2", {
+  kind: "count", actor: "Counter A", countedQty: 9, idempotencyKey: "t-w2-count",
+});
+const w2Standing = deriveCountLineStates(reopened, walkId).get("ITM-W2");
+check("c9_within_tolerance_auto_approves", w2Standing?.state === "auto_approved", JSON.stringify(w2Standing));
+
+recordLineAct(reopened, walkId, "ITM-W1", {
+  kind: "count", actor: "Counter A", countedQty: 1, idempotencyKey: "t-w1-count",
+});
+let segregationThrew = false;
+try {
+  recordLineAct(reopened, walkId, "ITM-W1", {
+    kind: "approve", actor: "Counter A", idempotencyKey: "t-w1-selfapprove",
+  });
+} catch { segregationThrew = true; }
+check("c9_counter_cannot_review_own_count", segregationThrew, "self-approval must refuse in the contract");
+
+recordLineAct(reopened, walkId, "ITM-W1", {
+  kind: "approve", actor: "Reviewer B", idempotencyKey: "t-w1-approve",
+});
+let selfCloseThrew = false;
+try {
+  closeCountSession(reopened, walkId, "Counter A", {});
+} catch { selfCloseThrew = true; }
+const walkClose = closeCountSession(reopened, walkId, "Reviewer B", { "ITM-W1": "count_error", "ITM-W2": "count_error" });
+const w1After = reopened.queryOne("SELECT qty_on_hand_num FROM items WHERE id = 'ITM-W1'");
+const w2After = reopened.queryOne("SELECT qty_on_hand_num FROM items WHERE id = 'ITM-W2'");
+const walkStates = deriveCountLineStates(reopened, walkId);
+check(
+  "c9_close_posts_with_coded_reasons",
+  selfCloseThrew &&
+    walkClose.posted === 4 &&
+    walkClose.adjustments.length === 2 &&
+    walkClose.adjustments.every((a) => a.reasonCode === "count_error") &&
+    Number(w1After.qty_on_hand_num) === 1 &&
+    Number(w2After.qty_on_hand_num) === 9 &&
+    [...walkStates.values()].every((s) => s.state === "posted"),
+  JSON.stringify({ close: walkClose, w1: w1After, w2: w2After })
+);
+
+// Missing births a shortfall and posts zero.
+const soloId = openCountSession(reopened, { itemId: "ITM-SOLO" }, "Counter A", "blind");
+recordLineAct(reopened, soloId, "ITM-SOLO", {
+  kind: "missing", actor: "Counter A", idempotencyKey: "t-solo-missing",
+});
+const soloClose = closeCountSession(reopened, soloId, "Reviewer B", {});
+const soloAfter = reopened.queryOne("SELECT qty_on_hand_num FROM items WHERE id = 'ITM-SOLO'");
+const soloShortfall = reopened.queryOne("SELECT qty_short FROM shortfalls WHERE item_id = 'ITM-SOLO' AND shortfall_class = 'count_variance'");
+check(
+  "c9_missing_births_shortfall",
+  soloClose.shortfallsBorn.length === 1 &&
+    Number(soloAfter.qty_on_hand_num) === 0 &&
+    Number(soloShortfall?.qty_short) === 3 &&
+    soloClose.adjustments[0]?.reasonCode === "loss",
+  JSON.stringify({ close: soloClose, after: soloAfter, shortfall: soloShortfall })
+);
+
+// Provisional lines and the recount link.
+const kitId = openCountSession(reopened, { kitId: "KIT-INTACT" }, "Counter A", "blind");
+addProvisionalLine(reopened, kitId, "UNKNOWN-7", 2, "Counter A", "t-prov-1");
+recordLineAct(reopened, kitId, "ITM-K3", {
+  kind: "count", actor: "Counter A", countedQty: 5, idempotencyKey: "t-k3-count",
+});
+const recountResult = recordLineAct(reopened, kitId, "ITM-K3", {
+  kind: "recount", actor: "Reviewer B", idempotencyKey: "t-k3-recount",
+});
+recordLineAct(reopened, kitId, "UNKNOWN-7", {
+  kind: "approve", actor: "Reviewer B", idempotencyKey: "t-prov-approve",
+});
+const kitClose = closeCountSession(reopened, kitId, "Reviewer B", {});
+const k3After = reopened.queryOne("SELECT qty_on_hand_num FROM items WHERE id = 'ITM-K3'");
+const provItem = reopened.queryOne("SELECT id FROM items WHERE id = 'UNKNOWN-7'");
+check(
+  "c9_provisional_finding_and_recount_link",
+  recountResult.recountSessionId !== null &&
+    kitClose.recountLines.length === 1 &&
+    kitClose.provisionalFindings.length === 1 &&
+    kitClose.provisionalFindings[0].foundCode === "UNKNOWN-7" &&
+    Number(k3After.qty_on_hand_num) === 1 &&
+    provItem === null,
+  JSON.stringify({ close: kitClose, k3: k3After })
+);
+
+// A close with a line pending review is refused, named.
+const blockedId = openCountSession(reopened, { itemId: "ITM-K1" }, "Counter A", "blind");
+recordLineAct(reopened, blockedId, "ITM-K1", {
+  kind: "count", actor: "Counter A", countedQty: 7, idempotencyKey: "t-k1-count",
+});
+let blockedThrew = false;
+try {
+  closeCountSession(reopened, blockedId, "Reviewer B", {});
+} catch { blockedThrew = true; }
+check("c9_close_refused_pending_review", blockedThrew, "a pending variance must block the close");
+
 reopened.close();
 db.close();
 
@@ -272,4 +424,4 @@ if (failures > 0) {
   console.error(`\n${failures} test(s) FAILED`);
   process.exit(1);
 }
-console.log("\nAll test:db checks PASS (9/9)");
+console.log("\nAll test:db checks PASS");

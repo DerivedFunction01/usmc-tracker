@@ -4,9 +4,11 @@
  * a test double. */
 import { store } from "./core/instance";
 import {
-  openCountSession, setCountLine, addUnexpectedLine, closeCountSession,
-  recordReceipt, attachPhoto, type CloseSummary,
+  openCountSession, setCountLine, addUnexpectedLine, addProvisionalLine,
+  recordLineAct, closeCountSession,
+  recordReceipt, attachPhoto, type CloseAccounting, type LineActInput,
 } from "./core/sessions";
+import type { VarianceReasonCode } from "./core/domain/governance/countContracts";
 
 export const api = {
   version: 1,
@@ -21,7 +23,7 @@ export const api = {
     if (!store.db) throw new Error("no records pack is open");
     return store.db.query(sql, params);
   },
-  openCountSession(scope: { locationId?: string; kitId?: string }, counter: string, mode = "sighted") {
+  openCountSession(scope: { locationId?: string; kitId?: string; itemId?: string }, counter: string, mode = "blind") {
     if (!store.db) throw new Error("no records pack is open");
     return openCountSession(store.db, scope, counter, mode);
   },
@@ -29,13 +31,27 @@ export const api = {
     if (!store.db) throw new Error("no records pack is open");
     setCountLine(store.db, sessionId, itemId, countedQty, scanState);
   },
-  addUnexpectedLine(sessionId: string, itemId: string, countedQty: number) {
+  addUnexpectedLine(sessionId: string, itemId: string) {
     if (!store.db) throw new Error("no records pack is open");
-    addUnexpectedLine(store.db, sessionId, itemId, countedQty);
+    addUnexpectedLine(store.db, sessionId, itemId);
   },
-  closeCountSession(sessionId: string, author: string, reason: string): CloseSummary {
+  recordLineAct(sessionId: string, itemId: string, input: LineActInput) {
     if (!store.db) throw new Error("no records pack is open");
-    const summary = closeCountSession(store.db, sessionId, author, reason);
+    const result = recordLineAct(store.db, sessionId, itemId, input);
+    void store.afterMutation();
+    return result;
+  },
+  addProvisionalLine(sessionId: string, foundCode: string, countedQty: number, actor: string, idempotencyKey: string) {
+    if (!store.db) throw new Error("no records pack is open");
+    const result = addProvisionalLine(store.db, sessionId, foundCode, countedQty, actor, idempotencyKey);
+    void store.afterMutation();
+    return result;
+  },
+  closeCountSession(
+    sessionId: string, author: string, reasons: Record<string, VarianceReasonCode> = {}
+  ): CloseAccounting {
+    if (!store.db) throw new Error("no records pack is open");
+    const summary = closeCountSession(store.db, sessionId, author, reasons);
     void store.afterMutation();
     return summary;
   },

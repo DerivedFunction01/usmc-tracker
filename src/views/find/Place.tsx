@@ -20,6 +20,7 @@ import {
   PLACE_LAYERS,
   snapTargetsForFamily,
   useAnalytics,
+  useCountSession,
   useLocationLevels,
   useLocationTree,
   useMediaMappings,
@@ -36,6 +37,8 @@ import { humanLabel } from "../../core/ports/facades/labels";
 interface Props {
   selectedNodeId: string | null;
   onSelectNode: (id: string | null) => void;
+  operator?: string;
+  onOpenSession?: (sessionId: string) => void;
 }
 
 function tierFor(count: number, max: number, shortfalls: number): MapTile["tier"] {
@@ -50,8 +53,9 @@ function tierFor(count: number, max: number, shortfalls: number): MapTile["tier"
 /** Place: MapView's own destination. Board renders tiles, tree and
  * contents; Walk renders the spatial graph; Picture renders the
  * place's media. The unlocated tray is never merged into a place. */
-export function Place({ selectedNodeId, onSelectNode }: Props) {
+export function Place({ selectedNodeId, onSelectNode, operator, onOpenSession }: Props) {
   const tree = useLocationTree(selectedNodeId);
+  const counts = useCountSession(null);
   const levels = useLocationLevels();
   const analytics = useAnalytics();
   const overlay = useSpatialOverlay(analytics.population);
@@ -316,6 +320,22 @@ export function Place({ selectedNodeId, onSelectNode }: Props) {
               <h3 className="ui-section-title">
                 {String(tree.selectedNode.name)} ({tree.selectedContents.length.toLocaleString()})
               </h3>
+              {onOpenSession && (
+                <div className="ui-form-row">
+                  <Button
+                    onClick={() => {
+                      const id = counts.openSession(
+                        { locationId: String(tree.selectedNode!.id) },
+                        operator || "operator",
+                        counts.policy.blindDefault ? "blind" : "sighted"
+                      );
+                      onOpenSession(id);
+                    }}
+                  >
+                    Count this location
+                  </Button>
+                </div>
+              )}
               {(() => {
                 const level = levels.find((l) => l.locationId === tree.selectedNode?.id);
                 if (!level) return null;

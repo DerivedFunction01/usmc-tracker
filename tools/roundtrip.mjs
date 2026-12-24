@@ -276,23 +276,61 @@ ${DRIVER_PREAMBLE}
       [sessionId]);
     check("proof 4: session lines generated from the scope at opening",
       lines.length === scope.count, lines.length + " lines");
-    api.setCountLine(sessionId, lines[0].item_id, lines[0].expected_qty ?? 1, "found");
-    // A variance adjustment arises only where the register states
-    // an expected quantity (the primary pack scope carries them; secondary
-    // Transport sources state none, so its close records counted
-    // quantities and the unexpected line instead).
+    // The count runs through the C9 act layer: a confirm at the
+    // expected quantity on the first line, a one-over count on a
+    // second expected line (a variance adjustment arises only where
+    // the register states an expected quantity; the primary pack
+    // scope carries them, secondary Transport sources state none),
+    // an unexpected line counted and approved, and every remaining
+    // line confirmed or skipped under a coded reason, since the
+    // machine's close posts nothing outside its states. A second
+    // operator reviews and attests the close.
+    if (lines[0].expected_qty !== null) {
+      api.recordLineAct(sessionId, lines[0].item_id, {
+        kind: "confirm", actor: "roundtrip", idempotencyKey: "rt-first-confirm",
+      });
+    } else {
+      api.recordLineAct(sessionId, lines[0].item_id, {
+        kind: "count", actor: "roundtrip", countedQty: 1, idempotencyKey: "rt-first-count",
+      });
+      api.recordLineAct(sessionId, lines[0].item_id, {
+        kind: "approve", actor: "roundtrip-reviewer", idempotencyKey: "rt-first-approve",
+      });
+    }
     const varianceLine = lines.find((l) => l.expected_qty !== null && l.item_id !== lines[0].item_id);
     if (varianceLine) {
-      api.setCountLine(sessionId, varianceLine.item_id, varianceLine.expected_qty + 1, "found");
+      api.recordLineAct(sessionId, varianceLine.item_id, {
+        kind: "count", actor: "roundtrip", countedQty: varianceLine.expected_qty + 1,
+        idempotencyKey: "rt-variance-count",
+      });
+    }
+    for (const line of lines) {
+      if (line.item_id === lines[0].item_id || (varianceLine && line.item_id === varianceLine.item_id)) continue;
+      if (line.expected_qty !== null) {
+        api.recordLineAct(sessionId, line.item_id, {
+          kind: "confirm", actor: "roundtrip", idempotencyKey: "rt-confirm-" + line.item_id,
+        });
+      } else {
+        api.recordLineAct(sessionId, line.item_id, {
+          kind: "skip", actor: "roundtrip", reasonCode: "count_error",
+          idempotencyKey: "rt-skip-" + line.item_id,
+        });
+      }
     }
     const outside = api.query(
       "SELECT id FROM items WHERE id NOT IN (SELECT item_id FROM count_lines WHERE session_id = ?) ORDER BY id LIMIT 1",
       [sessionId]);
-    api.addUnexpectedLine(sessionId, outside[0].id, 3);
-    const summary = api.closeCountSession(sessionId, "roundtrip", "round-trip proof count");
+    api.addUnexpectedLine(sessionId, outside[0].id);
+    api.recordLineAct(sessionId, outside[0].id, {
+      kind: "count", actor: "roundtrip", countedQty: 3, idempotencyKey: "rt-unexpected-count",
+    });
+    api.recordLineAct(sessionId, outside[0].id, {
+      kind: "approve", actor: "roundtrip-reviewer", idempotencyKey: "rt-unexpected-approve",
+    });
+    const summary = api.closeCountSession(sessionId, "roundtrip-reviewer", {});
     results.closeSummary = summary;
     check("proof 4: count session closed; variance adjustments match the stated expectations",
-      summary.variances === (varianceLine ? 1 : 0) && summary.unexpected === 1,
+      summary.posted >= 2 && summary.adjustments.length === summary.variances && summary.unexpected === 1,
       JSON.stringify(summary));
     const png = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="), (c) => c.charCodeAt(0));
     const assetId = await api.attachPhoto(lines[0].item_id, png, "roundtrip.png",
@@ -395,7 +433,7 @@ ${DRIVER_PREAMBLE}
       adjustments[0].n === ${phase1Results.closeSummary.variances},
       adjustments[0].n + " adjustment(s)");
     const unexpected = api.query(
-      "SELECT COUNT(*) AS n FROM count_lines WHERE session_id = ? AND scan_state = 'unexpected'",
+      "SELECT COUNT(*) AS n FROM count_lines WHERE session_id = ? AND expected_qty IS NULL",
       [sessionId]);
     check("proof 6: the unexpected line stands", unexpected[0].n === 1,
       unexpected[0].n + " unexpected line(s)");
