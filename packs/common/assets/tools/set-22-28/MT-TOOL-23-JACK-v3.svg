@@ -1,7 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
   <title>Hein-Werner HW93652 v3</title>
-  <rect x="14" y="14" width="68" height="68" rx="8" fill="#eef2f6" stroke="#3b4d5e" stroke-width="2"/>
-  <rect x="26" y="34" width="44" height="24" rx="3" fill="#526576"/>
-  <text x="48" y="76" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="600" fill="#1e2a34">JACK v3</text>
+  <rect x="2" y="2" width="92" height="92" rx="8" fill="#eef2f6" stroke="#3b4d5e" stroke-width="2"/>
+  <path d="M8.2 73.0 L11.2 76.0 L77.7 76.0 L80.7 73.0 L80.7 11.0 L77.7 8.0 L11.2 8.0 L8.2 11.0 Z" fill="#526576" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>jack_base</title></path>
+  <path d="M17.7 42.0 L19.1 49.9 L23.1 56.8 L29.3 62.0 L36.8 64.8 L44.8 64.8 L52.4 62.0 L58.5 56.8 L62.5 49.9 L63.9 42.0 L62.5 34.1 L58.5 27.2 L52.4 22.0 L44.8 19.2 L36.8 19.2 L29.3 22.0 L23.1 27.2 L19.1 34.1 Z" fill="#64798c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>hyd_reservoir</title></path>
+  <path d="M15.8 42.0 L17.3 50.6 L21.6 58.1 L28.3 63.7 L36.5 66.7 L45.2 66.7 L53.4 63.7 L60.0 58.1 L64.4 50.6 L65.9 42.0 L64.4 33.4 L60.0 25.9 L53.4 20.3 L45.2 17.3 L36.5 17.3 L28.3 20.3 L21.6 25.9 L17.3 33.4 Z" fill="#42566a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>res_collar</title></path>
+  <path d="M30.7 42.0 L31.3 45.5 L33.0 48.5 L35.7 50.8 L39.0 52.0 L42.6 52.0 L45.9 50.8 L48.6 48.5 L50.4 45.5 L51.0 42.0 L50.4 38.5 L48.6 35.5 L45.9 33.2 L42.6 32.0 L39.0 32.0 L35.7 33.2 L33.0 35.5 L31.3 38.5 Z" fill="#75889c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>lifting_ram</title></path>
+  <path d="M34.4 42.0 L34.7 44.2 L35.9 46.2 L37.6 47.6 L39.7 48.4 L42.0 48.4 L44.1 47.6 L45.8 46.2 L46.9 44.2 L47.3 42.0 L46.9 39.8 L45.8 37.8 L44.1 36.4 L42.0 35.6 L39.7 35.6 L37.6 36.4 L35.9 37.8 L34.7 39.8 Z" fill="#37485c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>ext_screw</title></path>
+  <path d="M31.1 42.0 L31.7 45.3 L33.4 48.2 L35.9 50.4 L39.1 51.6 L42.5 51.6 L45.7 50.4 L48.3 48.2 L50.0 45.3 L50.5 42.0 L50.0 38.7 L48.3 35.8 L45.7 33.6 L42.5 32.4 L39.1 32.4 L35.9 33.6 L33.4 35.8 L31.7 38.7 Z" fill="#8598ab" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>saddle_cap</title></path>
+  <path d="M56.5 42.0 L57.0 44.8 L58.4 47.3 L60.6 49.2 L63.3 50.2 L66.2 50.2 L68.9 49.2 L71.1 47.3 L72.6 44.8 L73.1 42.0 L72.6 39.2 L71.1 36.7 L68.9 34.8 L66.2 33.8 L63.3 33.8 L60.6 34.8 L58.4 36.7 L57.0 39.2 Z" fill="#526576" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>pump_cyl</title></path>
+  <path d="M63.6 48.4 L79.5 48.4 L79.5 35.6 L63.6 35.6 Z" fill="#64798c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>fulcrum_brkt</title></path>
+  <path d="M61.3 42.0 L62.1 45.0 L64.1 47.3 L66.8 48.0 L82.4 48.0 L85.1 47.3 L87.1 45.0 L87.8 42.0 L87.1 39.0 L85.1 36.7 L82.4 36.0 L66.8 36.0 L64.1 36.7 L62.1 39.0 Z" fill="#42566a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>handle_socket</title></path>
+  <path d="M39.9 71.6 L49.0 71.6 L49.0 61.0 L39.9 61.0 Z" fill="#75889c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>release_valve</title></path>
+  <path d="M28.9 50.8 L45.0 76.0 L51.1 76.0 L67.1 50.8 L67.1 40.0 L28.9 40.0 Z" fill="#37485c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>base_gusset_ribs_t23_l0</title></path>
+  <text x="48" y="90" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">JACK v3</text>
 </svg>

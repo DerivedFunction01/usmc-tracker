@@ -1,9 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" width="160" height="140">
   <title>M1102 Trailer Front Ortho</title>
-  <rect x="30" y="28" width="100" height="68" rx="5" fill="#58624b" stroke="#1f2920" stroke-width="2"/>
-  <rect x="42" y="38" width="76" height="24" rx="2" fill="#89a3b2" stroke="#1f2920" stroke-width="1.5"/>
-  <rect x="28" y="88" width="22" height="26" rx="3" fill="#22252a"/>
-  <rect x="110" y="88" width="22" height="26" rx="3" fill="#22252a"/>
-  <text x="80" y="132" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">M1102 Trailer FRONT</text>
+  <path d="M37.6 84.3 L122.4 84.3 L122.4 75.6 L37.6 75.6 Z" fill="#4f5e42" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chassis_frame</title></path>
+  <path d="M26.8 85.4 L133.2 85.4 L133.2 73.4 L26.8 73.4 Z" fill="#5d6e4e" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>bumper_rear</title></path>
+  <path d="M46.5 81.0 L113.5 81.0 L113.5 73.4 L86.2 71.8 L73.8 71.8 L46.5 73.4 Z" fill="#42503a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>drawbar_tongue</title></path>
+  <path d="M74.0 76.7 L86.0 76.7 L86.0 72.3 L74.0 72.3 Z" fill="#68795a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>lunette_ring</title></path>
+  <path d="M77.9 108.2 L82.1 108.2 L82.1 75.6 L77.9 75.6 Z" fill="#39462f" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>jack_leg</title></path>
+  <path d="M27.9 75.6 L132.1 75.6 L132.1 69.1 L27.9 69.1 Z" fill="#71805f" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cargo_bed</title></path>
+  <path d="M27.9 69.1 L132.1 69.1 L132.1 41.9 L27.9 41.9 Z" fill="#55634a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cargo_rails</title></path>
+  <path d="M27.9 69.1 L132.1 69.1 L132.1 37.6 L27.9 37.6 Z" fill="#7d8b6b" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cargo_bulkhead</title></path>
+  <path d="M28.9 69.1 L131.1 69.1 L131.1 41.9 L28.9 41.9 Z" fill="#4f5e42" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cargo_tailgate</title></path>
+  <path d="M17.0 62.5 L143.0 62.5 L143.0 57.1 L17.0 57.1 Z" fill="#5d6e4e" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>fenders</title></path>
+  <path d="M27.9 41.9 L132.1 41.9 L132.1 14.7 L27.9 14.7 Z" fill="#39462f" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cargo_bows</title></path>
+  <path d="M25.7 69.1 L134.3 69.1 L134.3 41.9 L25.7 41.9 Z" fill="#71805f" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>stake_pockets</title></path>
+  <path d="M22.4 87.4 L137.6 87.4 L137.6 81.2 L125.6 77.8 L34.4 77.8 L22.4 81.2 Z" fill="#55634a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>axle_suspension</title></path>
+  <path d="M17.0 97.3 L143.0 97.3 L143.0 62.5 L17.0 62.5 Z" fill="#7d8b6b" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>mudflaps_lights</title></path>
+  <path d="M55.0 78.8 L70.2 81.0 L89.8 81.0 L105.0 78.8 L105.0 72.3 L55.0 72.3 Z" fill="#4f5e42" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chocks_chain_brackets</title></path>
+  <circle cx="23.5" cy="84.3" r="26.3" fill="#22252a" stroke="#111" stroke-width="1.5"><title>wheels_tires</title></circle>
+  <circle cx="136.5" cy="84.3" r="26.3" fill="#22252a" stroke="#111" stroke-width="1.5"><title>wheels_tires</title></circle>
+  <circle cx="14.0" cy="84.3" r="12.5" fill="#22252a" stroke="#111" stroke-width="1.5"><title>wheel_hubs</title></circle>
+  <circle cx="33.0" cy="84.3" r="12.5" fill="#22252a" stroke="#111" stroke-width="1.5"><title>wheel_hubs</title></circle>
+  <circle cx="127.0" cy="84.3" r="12.5" fill="#22252a" stroke="#111" stroke-width="1.5"><title>wheel_hubs</title></circle>
+  <circle cx="146.0" cy="84.3" r="12.5" fill="#22252a" stroke="#111" stroke-width="1.5"><title>wheel_hubs</title></circle>
+  <text x="80" y="134" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">M1102 Trailer FRONT</text>
 </svg>

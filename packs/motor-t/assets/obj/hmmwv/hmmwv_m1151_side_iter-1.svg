@@ -1,9 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140">
   <title>AM General M1151A1 B1 Side Ortho</title>
-  <rect x="22" y="42" width="196" height="56" rx="4" fill="#4f5e42" stroke="#1f2920" stroke-width="2"/>
-  <rect x="122" y="26" width="64" height="32" rx="3" fill="#3a4533" stroke="#1f2920" stroke-width="1.5"/>
-  <circle cx="66" cy="98" r="18" fill="#22252a" stroke="#111" stroke-width="2"/>
-  <circle cx="176" cy="98" r="18" fill="#22252a" stroke="#111" stroke-width="2"/>
-  <text x="120" y="132" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">AM General M1151A1 B1 SIDE (H=1.99m)</text>
+  <path d="M54.3 94.3 L65.9 96.3 L180.4 96.3 L192.0 94.3 L192.0 89.0 L149.0 73.1 L147.0 73.1 L54.3 89.0 Z" fill="#4f5e42" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>MT-M998-CHASSIS</title></path>
+  <path d="M49.6 86.4 L87.4 93.7 L148.3 93.7 L148.3 73.1 L86.7 72.8 L50.3 72.8 L49.6 73.1 Z" fill="#5d6e4e" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>MT-M998-BODY</title></path>
+  <path d="M152.3 90.4 L174.8 90.4 L174.8 81.8 L174.1 77.8 L172.8 77.4 L154.9 77.4 L152.9 77.8 L152.3 81.8 Z" fill="#42503a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>MT-M998-ENG-V8</title></path>
+  <path d="M175.5 86.2 L176.3 91.7 L177.3 91.7 L182.2 89.7 L187.1 77.4 L184.7 76.4 L177.3 75.8 L176.3 75.8 L175.5 81.3 Z" fill="#68795a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>MT-M998-ENG-COOLING</title></path>
+  <path d="M153.4 86.4 L163.0 86.4 L164.2 81.1 L164.2 78.4 L162.4 77.4 L154.1 77.4 L153.4 78.4 Z" fill="#39462f" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>MT-M998-ENG-INTAKE</title></path>
+  <path d="M172.2 83.5 L174.1 89.6 L175.8 89.6 L176.1 83.5 L176.1 78.0 L172.2 78.0 Z" fill="#71805f" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>MT-M998-ENG-ALT-BELT</title></path>
+  <path d="M152.3 89.7 L168.8 89.7 L168.8 81.8 L167.5 80.4 L153.6 80.4 L152.3 81.8 Z" fill="#55634a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>MT-M998-ENG-BATTERIES</title></path>
+  <path d="M170.2 84.4 L177.5 84.4 L177.5 78.4 L170.2 78.4 Z" fill="#7d8b6b" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>MT-M998-ENG-COOLANT-TANK</title></path>
+  <path d="M148.3 74.0 L150.3 88.4 L193.7 79.9 L194.3 78.4 L194.3 77.1 L179.4 74.2 L162.2 72.1 L148.3 72.6 Z" fill="#4f5e42" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>MT-M998-HOOD</title></path>
+  <path d="M193.0 79.8 L194.0 88.4 L196.3 88.4 L197.4 84.9 L197.4 79.9 L196.3 77.4 L194.0 77.4 L193.0 77.9 Z" fill="#5d6e4e" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>MT-M998-GRILLE</title></path>
+  <path d="M42.0 89.7 L44.3 90.4 L196.3 91.0 L200.6 91.0 L204.3 90.0 L204.3 87.0 L201.3 76.5 L199.3 76.5 L48.6 78.0 L42.0 86.7 Z" fill="#42503a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>MT-M998-BUMPER-SHACKLES</title></path>
+  <path d="M49.6 85.1 L52.3 85.1 L152.3 72.8 L152.8 70.5 L152.9 68.4 L149.6 57.6 L145.0 50.3 L86.1 50.3 L72.0 50.6 L60.7 54.3 L51.6 61.2 L49.6 72.5 Z" fill="#68795a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>MT-M998-CAB</title></path>
+  <path d="M42.6 32.1 L50.8 85.1 L53.7 85.1 L155.2 76.1 L156.0 45.3 L156.0 42.7 L77.0 14.0 L76.3 14.2 Z" fill="#39462f" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>MT-M998-FORDING-KIT</title></path>
+  <path d="M35.7 80.3 L36.4 86.1 L44.3 86.1 L49.6 85.7 L49.6 66.5 L44.3 57.6 L36.4 57.6 L35.7 63.4 Z" fill="#55634a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>MT-M998-SPARE-CARRIER</title></path>
+  <path d="M85.1 50.6 L140.4 50.6 L140.4 46.7 L85.1 46.7 Z" fill="#7d8b6b" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>armored_roof</title></path>
+  <path d="M96.7 46.7 L131.1 46.7 L131.1 41.4 L96.7 41.4 Z" fill="#4f5e42" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>turret_ring</title></path>
+  <path d="M108.2 41.4 L123.8 41.4 L123.8 28.1 L119.8 28.1 L108.2 31.4 Z" fill="#5d6e4e" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>gunner_shield</title></path>
+  <path d="M141.4 64.5 L145.7 64.5 L145.7 56.6 L141.4 56.6 Z" fill="#42503a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>side_mirrors</title></path>
+  <circle cx="68.5" cy="95.2" r="15.1" fill="#22252a" stroke="#111" stroke-width="1.5"><title>MT-M998-WHEELS</title></circle>
+  <circle cx="177.8" cy="95.2" r="15.1" fill="#22252a" stroke="#111" stroke-width="1.5"><title>MT-M998-WHEELS</title></circle>
+  <text x="120" y="134" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">AM General M1151A1 B1 SIDE (H=1.99m)</text>
 </svg>

@@ -1,7 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" width="180" height="120">
   <title>Vidmar Class IX Parts Cage Ortho</title>
-  <rect x="20" y="20" width="140" height="72" rx="4" fill="#dfe7ee" stroke="#2f4050" stroke-width="2"/>
-  <text x="90" y="60" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#1e2a34">Vidmar Class IX Parts Cage</text>
-  <text x="90" y="108" text-anchor="middle" font-family="sans-serif" font-size="8.5" fill="#516170">11.0 x 6.5 x 3.0 m</text>
+  <path d="M14.6 71.7 L16.5 71.7 L16.5 34.3 L14.6 34.3 Z" fill="#dfe7ee" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_post_0_-2.4</title></path>
+  <path d="M14.6 71.7 L16.5 71.7 L16.5 34.3 L14.6 34.3 Z" fill="#cdd9e4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_post_0_2.4</title></path>
+  <path d="M64.3 71.7 L66.1 71.7 L66.1 34.3 L64.3 34.3 Z" fill="#bccfdb" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_post_1_-2.4</title></path>
+  <path d="M64.3 71.7 L66.1 71.7 L66.1 34.3 L64.3 34.3 Z" fill="#aebfd0" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_post_1_2.4</title></path>
+  <path d="M113.9 71.7 L115.7 71.7 L115.7 34.3 L113.9 34.3 Z" fill="#9db1c4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_post_2_-2.4</title></path>
+  <path d="M113.9 71.7 L115.7 71.7 L115.7 34.3 L113.9 34.3 Z" fill="#8ca3b8" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_post_2_2.4</title></path>
+  <path d="M163.5 71.7 L165.4 71.7 L165.4 34.3 L163.5 34.3 Z" fill="#dfe7ee" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_post_3_-2.4</title></path>
+  <path d="M163.5 71.7 L165.4 71.7 L165.4 34.3 L163.5 34.3 Z" fill="#cdd9e4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_post_3_2.4</title></path>
+  <path d="M14.0 69.8 L166.0 69.8 L166.0 68.5 L14.0 68.5 Z" fill="#bccfdb" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_rail_-2.4_0.1</title></path>
+  <path d="M14.0 53.7 L166.0 53.7 L166.0 52.3 L14.0 52.3 Z" fill="#aebfd0" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_rail_-2.4_1.1</title></path>
+  <path d="M14.0 36.7 L166.0 36.7 L166.0 35.3 L14.0 35.3 Z" fill="#9db1c4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_rail_-2.4_2.1</title></path>
+  <path d="M14.0 69.8 L166.0 69.8 L166.0 68.5 L14.0 68.5 Z" fill="#8ca3b8" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_rail_2.4_0.1</title></path>
+  <path d="M14.0 53.7 L166.0 53.7 L166.0 52.3 L14.0 52.3 Z" fill="#dfe7ee" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_rail_2.4_1.1</title></path>
+  <path d="M14.0 36.7 L166.0 36.7 L166.0 35.3 L14.0 35.3 Z" fill="#cdd9e4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_rail_2.4_2.1</title></path>
+  <path d="M21.5 69.8 L22.0 69.8 L22.0 36.2 L21.5 36.2 Z" fill="#bccfdb" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_bar_b_0</title></path>
+  <path d="M21.5 69.8 L22.0 69.8 L22.0 36.2 L21.5 36.2 Z" fill="#aebfd0" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_bar_f_0</title></path>
+  <path d="M36.6 69.8 L37.2 69.8 L37.2 36.2 L36.6 36.2 Z" fill="#9db1c4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_bar_b_1</title></path>
+  <path d="M36.6 69.8 L37.2 69.8 L37.2 36.2 L36.6 36.2 Z" fill="#8ca3b8" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_bar_f_1</title></path>
+  <path d="M51.8 69.8 L52.4 69.8 L52.4 36.2 L51.8 36.2 Z" fill="#dfe7ee" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_bar_b_2</title></path>
+  <path d="M51.8 69.8 L52.4 69.8 L52.4 36.2 L51.8 36.2 Z" fill="#cdd9e4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_bar_f_2</title></path>
+  <path d="M67.0 69.8 L67.5 69.8 L67.5 36.2 L67.0 36.2 Z" fill="#bccfdb" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_bar_b_3</title></path>
+  <path d="M67.0 69.8 L67.5 69.8 L67.5 36.2 L67.0 36.2 Z" fill="#aebfd0" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_bar_f_3</title></path>
+  <path d="M82.1 69.8 L82.7 69.8 L82.7 36.2 L82.1 36.2 Z" fill="#9db1c4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_bar_b_4</title></path>
+  <path d="M97.3 69.8 L97.9 69.8 L97.9 36.2 L97.3 36.2 Z" fill="#8ca3b8" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_bar_b_5</title></path>
+  <path d="M112.5 69.8 L113.0 69.8 L113.0 36.2 L112.5 36.2 Z" fill="#dfe7ee" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_bar_b_6</title></path>
+  <path d="M112.5 69.8 L113.0 69.8 L113.0 36.2 L112.5 36.2 Z" fill="#cdd9e4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_bar_f_6</title></path>
+  <path d="M127.6 69.8 L128.2 69.8 L128.2 36.2 L127.6 36.2 Z" fill="#bccfdb" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_bar_b_7</title></path>
+  <path d="M127.6 69.8 L128.2 69.8 L128.2 36.2 L127.6 36.2 Z" fill="#aebfd0" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_bar_f_7</title></path>
+  <path d="M142.8 69.8 L143.4 69.8 L143.4 36.2 L142.8 36.2 Z" fill="#9db1c4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_bar_b_8</title></path>
+  <path d="M142.8 69.8 L143.4 69.8 L143.4 36.2 L142.8 36.2 Z" fill="#8ca3b8" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_bar_f_8</title></path>
+  <path d="M158.0 69.8 L158.5 69.8 L158.5 36.2 L158.0 36.2 Z" fill="#dfe7ee" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_bar_b_9</title></path>
+  <path d="M158.0 69.8 L158.5 69.8 L158.5 36.2 L158.0 36.2 Z" fill="#cdd9e4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cage_bar_f_9</title></path>
+  <path d="M34.3 71.2 L34.8 71.7 L58.3 71.7 L58.8 71.2 L58.8 46.3 L58.3 45.8 L34.8 45.8 L34.3 46.3 Z" fill="#bccfdb" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_body_0</title></path>
+  <path d="M35.6 70.2 L57.5 70.2 L57.5 66.5 L35.6 66.5 Z" fill="#aebfd0" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_drw_0_0</title></path>
+  <path d="M36.3 68.0 L56.9 68.0 L56.9 67.3 L36.3 67.3 Z" fill="#9db1c4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_pull_0_0</title></path>
+  <path d="M35.6 65.5 L57.5 65.5 L57.5 61.9 L35.6 61.9 Z" fill="#8ca3b8" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_drw_0_1</title></path>
+  <path d="M36.3 63.4 L56.9 63.4 L56.9 62.7 L36.3 62.7 Z" fill="#dfe7ee" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_pull_0_1</title></path>
+  <path d="M35.6 60.9 L57.5 60.9 L57.5 57.2 L35.6 57.2 Z" fill="#cdd9e4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_drw_0_2</title></path>
+  <path d="M36.3 58.7 L56.9 58.7 L56.9 58.1 L36.3 58.1 Z" fill="#bccfdb" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_pull_0_2</title></path>
+  <path d="M35.6 56.2 L57.5 56.2 L57.5 52.6 L35.6 52.6 Z" fill="#aebfd0" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_drw_0_3</title></path>
+  <path d="M36.3 54.1 L56.9 54.1 L56.9 53.4 L36.3 53.4 Z" fill="#9db1c4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_pull_0_3</title></path>
+  <path d="M35.6 51.6 L57.5 51.6 L57.5 47.9 L35.6 47.9 Z" fill="#8ca3b8" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_drw_0_4</title></path>
+  <path d="M36.3 49.4 L56.9 49.4 L56.9 48.8 L36.3 48.8 Z" fill="#dfe7ee" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_pull_0_4</title></path>
+  <path d="M77.7 71.2 L78.2 71.7 L101.8 71.7 L102.3 71.2 L102.3 46.3 L101.8 45.8 L78.2 45.8 L77.7 46.3 Z" fill="#cdd9e4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_body_1</title></path>
+  <path d="M79.1 70.2 L100.9 70.2 L100.9 66.5 L79.1 66.5 Z" fill="#bccfdb" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_drw_1_0</title></path>
+  <path d="M79.7 68.0 L100.3 68.0 L100.3 67.3 L79.7 67.3 Z" fill="#aebfd0" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_pull_1_0</title></path>
+  <path d="M79.1 65.5 L100.9 65.5 L100.9 61.9 L79.1 61.9 Z" fill="#9db1c4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_drw_1_1</title></path>
+  <path d="M79.7 63.4 L100.3 63.4 L100.3 62.7 L79.7 62.7 Z" fill="#8ca3b8" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_pull_1_1</title></path>
+  <path d="M79.1 60.9 L100.9 60.9 L100.9 57.2 L79.1 57.2 Z" fill="#dfe7ee" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_drw_1_2</title></path>
+  <path d="M79.7 58.7 L100.3 58.7 L100.3 58.1 L79.7 58.1 Z" fill="#cdd9e4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_pull_1_2</title></path>
+  <path d="M79.1 56.2 L100.9 56.2 L100.9 52.6 L79.1 52.6 Z" fill="#bccfdb" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_drw_1_3</title></path>
+  <path d="M79.7 54.1 L100.3 54.1 L100.3 53.4 L79.7 53.4 Z" fill="#aebfd0" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_pull_1_3</title></path>
+  <path d="M79.1 51.6 L100.9 51.6 L100.9 47.9 L79.1 47.9 Z" fill="#9db1c4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_drw_1_4</title></path>
+  <path d="M79.7 49.4 L100.3 49.4 L100.3 48.8 L79.7 48.8 Z" fill="#8ca3b8" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_pull_1_4</title></path>
+  <path d="M121.2 71.2 L121.7 71.7 L145.2 71.7 L145.7 71.2 L145.7 46.3 L145.2 45.8 L121.7 45.8 L121.2 46.3 Z" fill="#dfe7ee" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_body_2</title></path>
+  <path d="M122.5 70.2 L144.4 70.2 L144.4 66.5 L122.5 66.5 Z" fill="#cdd9e4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_drw_2_0</title></path>
+  <path d="M123.1 68.0 L143.7 68.0 L143.7 67.3 L123.1 67.3 Z" fill="#bccfdb" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_pull_2_0</title></path>
+  <path d="M122.5 65.5 L144.4 65.5 L144.4 61.9 L122.5 61.9 Z" fill="#aebfd0" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_drw_2_1</title></path>
+  <path d="M123.1 63.4 L143.7 63.4 L143.7 62.7 L123.1 62.7 Z" fill="#9db1c4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_pull_2_1</title></path>
+  <path d="M122.5 60.9 L144.4 60.9 L144.4 57.2 L122.5 57.2 Z" fill="#8ca3b8" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_drw_2_2</title></path>
+  <path d="M123.1 58.7 L143.7 58.7 L143.7 58.1 L123.1 58.1 Z" fill="#dfe7ee" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_pull_2_2</title></path>
+  <path d="M122.5 56.2 L144.4 56.2 L144.4 52.6 L122.5 52.6 Z" fill="#cdd9e4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_drw_2_3</title></path>
+  <path d="M123.1 54.1 L143.7 54.1 L143.7 53.4 L123.1 53.4 Z" fill="#bccfdb" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_pull_2_3</title></path>
+  <path d="M122.5 51.6 L144.4 51.6 L144.4 47.9 L122.5 47.9 Z" fill="#aebfd0" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_drw_2_4</title></path>
+  <path d="M123.1 49.4 L143.7 49.4 L143.7 48.8 L123.1 48.8 Z" fill="#9db1c4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vidmar_pull_2_4</title></path>
+  <path d="M22.3 71.5 L33.6 71.5 L33.6 37.0 L22.3 37.0 Z" fill="#8ca3b8" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>shelf_frame_l</title></path>
+  <path d="M28.0 67.0 L40.3 67.0 L40.3 64.7 L28.0 64.7 Z" fill="#dfe7ee" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>bin_row_0</title></path>
+  <path d="M28.0 59.1 L40.3 59.1 L40.3 56.7 L28.0 56.7 Z" fill="#cdd9e4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>bin_row_1</title></path>
+  <path d="M28.0 51.1 L40.3 51.1 L40.3 48.8 L28.0 48.8 Z" fill="#bccfdb" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>bin_row_2</title></path>
+  <path d="M28.0 43.1 L40.3 43.1 L40.3 40.8 L28.0 40.8 Z" fill="#aebfd0" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>bin_row_3</title></path>
+  <text x="90" y="112" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">11.0 x 6.5 x 3.0 m</text>
 </svg>

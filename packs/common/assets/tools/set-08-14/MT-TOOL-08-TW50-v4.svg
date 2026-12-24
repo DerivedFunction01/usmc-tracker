@@ -1,7 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
   <title>Snap-on ATECH3FR250B v4</title>
-  <rect x="14" y="14" width="68" height="68" rx="8" fill="#eef2f6" stroke="#3b4d5e" stroke-width="2"/>
-  <rect x="26" y="34" width="44" height="24" rx="3" fill="#526576"/>
-  <text x="48" y="76" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="600" fill="#1e2a34">TW50 v4</text>
+  <rect x="2" y="2" width="92" height="92" rx="8" fill="#eef2f6" stroke="#3b4d5e" stroke-width="2"/>
+  <path d="M63.0 44.5 L86.4 44.7 L86.4 39.3 L63.0 39.5 Z" fill="#526576" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>grip_body</title></path>
+  <path d="M85.7 44.6 L88.0 43.8 L88.0 40.2 L85.7 39.4 Z" fill="#64798c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>grip_end_cap</title></path>
+  <path d="M66.0 44.8 L66.3 45.0 L66.6 44.8 L66.6 39.2 L66.3 39.0 L66.0 39.2 Z" fill="#42566a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>grip_rib_0</title></path>
+  <path d="M70.2 44.8 L70.5 45.0 L70.8 44.8 L70.8 39.2 L70.5 39.0 L70.2 39.2 Z" fill="#75889c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>grip_rib_1</title></path>
+  <path d="M74.4 44.8 L74.7 45.0 L75.0 44.8 L75.0 39.2 L74.7 39.0 L74.4 39.2 Z" fill="#37485c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>grip_rib_2</title></path>
+  <path d="M78.6 44.8 L78.9 45.0 L79.2 44.8 L79.2 39.2 L78.9 39.0 L78.6 39.2 Z" fill="#8598ab" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>grip_rib_3</title></path>
+  <path d="M82.8 44.8 L83.1 45.0 L83.4 44.8 L83.4 39.2 L83.1 39.0 L82.8 39.2 Z" fill="#526576" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>grip_rib_4</title></path>
+  <path d="M16.4 43.7 L66.4 43.7 L66.4 40.3 L16.4 40.3 Z" fill="#64798c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>torque_beam</title></path>
+  <path d="M48.9 43.6 L49.5 44.2 L61.6 44.2 L62.2 43.6 L62.2 40.4 L61.6 39.8 L49.5 39.8 L48.9 40.4 Z" fill="#42566a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>lcd_pod</title></path>
+  <path d="M52.4 43.3 L59.5 43.3 L59.5 40.7 L52.4 40.7 Z" fill="#75889c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>lcd_screen</title></path>
+  <path d="M50.4 42.0 L50.5 42.4 L51.0 42.6 L51.4 42.4 L51.5 42.0 L51.4 41.6 L51.0 41.4 L50.5 41.6 Z" fill="#37485c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>btn_0</title></path>
+  <path d="M51.5 42.0 L51.6 42.4 L52.0 42.6 L52.5 42.4 L52.6 42.0 L52.5 41.6 L52.0 41.4 L51.6 41.6 Z" fill="#8598ab" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>btn_1</title></path>
+  <path d="M59.5 42.0 L59.7 42.4 L60.1 42.6 L60.5 42.4 L60.7 42.0 L60.5 41.6 L60.1 41.4 L59.7 41.6 Z" fill="#526576" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>btn_2</title></path>
+  <path d="M14.3 43.7 L19.3 43.7 L19.3 40.3 L14.3 40.3 Z" fill="#64798c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>flex_yoke</title></path>
+  <path d="M14.7 43.9 L16.3 43.9 L16.3 40.1 L14.7 40.1 Z" fill="#42566a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>yoke_pin</title></path>
+  <path d="M8.0 42.0 L8.2 43.2 L8.8 44.2 L9.7 44.9 L10.8 45.3 L11.9 45.3 L13.0 44.9 L13.9 44.2 L14.5 43.2 L14.7 42.0 L14.5 40.8 L13.9 39.8 L13.0 39.1 L11.9 38.7 L10.8 38.7 L9.7 39.1 L8.8 39.8 L8.2 40.8 Z" fill="#75889c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>ratchet_head</title></path>
+  <path d="M11.1 42.0 L11.2 42.8 L11.6 43.5 L12.3 44.0 L13.0 44.3 L13.8 44.3 L14.6 44.0 L15.2 43.5 L15.6 42.8 L15.8 42.0 L15.6 41.2 L15.2 40.5 L14.6 40.0 L13.8 39.7 L13.0 39.7 L12.3 40.0 L11.6 40.5 L11.2 41.2 Z" fill="#37485c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>head_shoulder</title></path>
+  <path d="M10.5 42.9 L12.3 42.9 L12.3 41.1 L10.5 41.1 Z" fill="#8598ab" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>square_drive</title></path>
+  <path d="M9.9 42.0 L10.1 42.7 L10.7 43.2 L11.4 43.4 L12.1 43.2 L12.6 42.7 L12.8 42.0 L12.6 41.3 L12.1 40.8 L11.4 40.6 L10.7 40.8 L10.1 41.3 Z" fill="#526576" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>rev_lever</title></path>
+  <text x="48" y="90" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">TW50 v4</text>
 </svg>

@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 140" width="160" height="140">
   <title>Oshkosh MTVR MK23 Front Ortho</title>
-  <rect x="30" y="28" width="100" height="68" rx="5" fill="#4a563d" stroke="#1f2920" stroke-width="2"/>
-  <rect x="42" y="38" width="76" height="24" rx="2" fill="#89a3b2" stroke="#1f2920" stroke-width="1.5"/>
-  <rect x="28" y="88" width="22" height="26" rx="3" fill="#22252a"/>
-  <rect x="110" y="88" width="22" height="26" rx="3" fill="#22252a"/>
-  <text x="80" y="132" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">Oshkosh MTVR MK23 FRONT</text>
+  <path d="M48.9 91.6 L53.9 94.6 L106.1 94.6 L111.1 91.0 L111.1 78.9 L93.8 76.7 L66.2 76.7 L48.9 78.4 Z" fill="#55634a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chassis_frame</title></path>
+  <path d="M46.2 85.8 L113.8 85.8 L113.8 74.2 L105.3 47.6 L54.7 47.6 L46.2 74.2 Z" fill="#7d8b6b" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>hood_bumper</title></path>
+  <path d="M44.2 69.3 L47.3 74.5 L112.7 74.5 L115.8 69.3 L115.8 66.0 L112.7 31.6 L111.6 26.4 L48.4 26.4 L47.3 31.6 L44.2 66.0 Z" fill="#4f5e42" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cab_body</title></path>
+  <path d="M46.3 52.0 L52.8 52.8 L107.2 52.8 L113.7 52.0 L113.7 37.7 L107.2 36.8 L52.8 36.8 L46.3 37.7 Z" fill="#5d6e4e" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cab_glass</title></path>
+  <path d="M46.2 74.8 L113.8 74.8 L113.8 36.0 L46.2 36.0 Z" fill="#42503a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cargo_bed</title></path>
+  <path d="M47.1 47.0 L112.9 47.0 L112.9 16.2 L112.7 14.7 L47.3 14.7 L47.1 16.2 Z" fill="#68795a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cargo_bows</title></path>
+  <path d="M41.2 50.6 L52.9 71.9 L57.8 75.8 L64.0 77.3 L114.0 66.3 L118.8 50.6 L118.8 40.7 L114.0 14.0 L109.8 14.0 L41.2 40.7 Z" fill="#39462f" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>details</title></path>
+  <path d="M50.3 90.2 L109.7 90.2 L109.7 81.4 L99.8 48.4 L60.2 48.4 L50.3 81.4 Z" fill="#71805f" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>rear_pintle_carrier</title></path>
+  <circle cx="51.6" cy="92.1" r="18.8" fill="#22252a" stroke="#111" stroke-width="1.5"><title>wheel_fl, wheel_ml, wheel_rl</title></circle>
+  <circle cx="108.4" cy="92.1" r="18.8" fill="#22252a" stroke="#111" stroke-width="1.5"><title>wheel_fr, wheel_mr, wheel_rr</title></circle>
+  <text x="80" y="134" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">Oshkosh MTVR MK23 FRONT</text>
 </svg>

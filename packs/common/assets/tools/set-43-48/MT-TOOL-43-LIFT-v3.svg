@@ -1,7 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
   <title>Stertil-Koni ST1075 v3</title>
-  <rect x="14" y="14" width="68" height="68" rx="8" fill="#eef2f6" stroke="#3b4d5e" stroke-width="2"/>
-  <rect x="26" y="34" width="44" height="24" rx="3" fill="#526576"/>
-  <text x="48" y="76" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="600" fill="#1e2a34">LIFT v3</text>
+  <rect x="2" y="2" width="92" height="92" rx="8" fill="#eef2f6" stroke="#3b4d5e" stroke-width="2"/>
+  <path d="M18.1 39.3 L77.9 39.3 L77.9 26.2 L18.1 26.2 Z" fill="#526576" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>base_cross</title></path>
+  <path d="M16.8 71.6 L26.6 71.6 L26.6 26.4 L16.8 26.4 Z" fill="#64798c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>fork_leg_-0.48</title></path>
+  <path d="M69.4 71.6 L79.2 71.6 L79.2 26.4 L69.4 26.4 Z" fill="#75889c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>fork_leg_0.48</title></path>
+  <path d="M45.5 26.6 L50.5 26.6 L50.5 16.2 L45.5 16.2 Z" fill="#8598ab" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>rear_dolly</title></path>
+  <path d="M46.9 21.4 L47.2 21.9 L48.0 22.1 L48.8 21.9 L49.1 21.4 L49.1 13.2 L48.8 12.7 L48.0 12.6 L47.2 12.7 L46.9 13.2 Z" fill="#526576" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>tow_bar_s0</title></path>
+  <path d="M46.9 13.2 L47.2 13.9 L48.0 14.2 L48.8 13.9 L49.1 13.2 L49.1 9.1 L48.8 8.4 L48.0 8.1 L47.2 8.4 L46.9 9.1 Z" fill="#64798c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>tow_bar_s1</title></path>
+  <path d="M46.9 10.7 L47.2 11.5 L48.0 11.8 L48.8 11.5 L49.1 10.7 L49.1 9.1 L48.8 8.3 L48.0 8.0 L47.2 8.3 L46.9 9.1 Z" fill="#42566a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>tow_bar_s2</title></path>
+  <path d="M46.9 16.4 L47.2 17.1 L48.0 17.4 L48.8 17.1 L49.1 16.4 L49.1 10.7 L48.8 10.0 L48.0 9.7 L47.2 10.0 L46.9 10.7 Z" fill="#75889c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>tow_bar_s3</title></path>
+  <path d="M38.7 39.5 L40.6 41.4 L55.4 41.4 L57.3 39.5 L57.3 25.9 L55.4 24.0 L40.6 24.0 L38.7 25.9 Z" fill="#37485c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>vertical_mast</title></path>
+  <path d="M44.3 46.2 L44.6 47.6 L45.4 48.8 L46.6 49.6 L48.0 49.9 L49.4 49.6 L50.6 48.8 L51.4 47.6 L51.7 46.2 L51.4 44.8 L50.6 43.6 L49.4 42.8 L48.0 42.5 L46.6 42.8 L45.4 43.6 L44.6 44.8 Z" fill="#8598ab" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>hyd_cylinder</title></path>
+  <path d="M33.8 53.3 L62.2 53.3 L62.2 43.5 L33.8 43.5 Z" fill="#526576" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>carriage_plate</title></path>
+  <path d="M28.9 76.0 L36.5 76.0 L36.5 47.1 L28.9 47.1 Z" fill="#64798c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cradle_arm_-0.28</title></path>
+  <path d="M59.5 76.0 L67.1 76.0 L67.1 47.1 L59.5 47.1 Z" fill="#42566a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cradle_arm_0.28</title></path>
+  <path d="M60.4 39.0 L61.8 40.3 L72.2 40.3 L73.5 39.0 L73.5 26.4 L72.2 25.1 L61.8 25.1 L60.4 26.4 Z" fill="#75889c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>ctrl_console</title></path>
+  <path d="M65.5 43.0 L68.5 43.0 L68.5 41.2 L65.5 41.2 Z" fill="#37485c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>estop_btn</title></path>
+  <path d="M33.0 50.8 L45.2 76.0 L50.8 76.0 L63.0 50.8 L63.0 40.0 L33.0 40.0 Z" fill="#8598ab" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>lifting_arm_pads_t43_l0</title></path>
+  <circle cx="21.7" cy="67.8" r="5.6" fill="#22252a" stroke="#111" stroke-width="1.5"><title>front_wheel_-0.48</title></circle>
+  <circle cx="74.3" cy="67.8" r="5.6" fill="#22252a" stroke="#111" stroke-width="1.5"><title>front_wheel_0.48</title></circle>
+  <text x="48" y="90" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">LIFT v3</text>
 </svg>

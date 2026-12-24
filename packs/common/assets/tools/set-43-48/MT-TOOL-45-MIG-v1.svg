@@ -1,7 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
   <title>Lincoln 210 MP v1</title>
-  <rect x="14" y="14" width="68" height="68" rx="8" fill="#eef2f6" stroke="#3b4d5e" stroke-width="2"/>
-  <rect x="26" y="34" width="44" height="24" rx="3" fill="#526576"/>
-  <text x="48" y="76" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="600" fill="#1e2a34">MIG v1</text>
+  <rect x="2" y="2" width="92" height="92" rx="8" fill="#eef2f6" stroke="#3b4d5e" stroke-width="2"/>
+  <path d="M31.6 66.1 L31.8 67.2 L32.4 68.1 L33.3 68.7 L34.4 68.9 L35.5 68.7 L36.4 68.1 L37.0 67.2 L37.2 66.1 L37.0 65.0 L36.4 64.1 L35.5 63.5 L34.4 63.3 L33.3 63.5 L32.4 64.1 L31.8 65.0 Z" fill="#526576" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>foot_-0.11_-0.19</title></path>
+  <path d="M31.6 17.4 L31.8 18.5 L32.4 19.4 L33.3 20.0 L34.4 20.2 L35.5 20.0 L36.4 19.4 L37.0 18.5 L37.2 17.4 L37.0 16.3 L36.4 15.4 L35.5 14.8 L34.4 14.6 L33.3 14.8 L32.4 15.4 L31.8 16.3 Z" fill="#64798c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>foot_-0.11_0.19</title></path>
+  <path d="M58.8 66.1 L59.0 67.2 L59.6 68.1 L60.5 68.7 L61.6 68.9 L62.7 68.7 L63.6 68.1 L64.2 67.2 L64.4 66.1 L64.2 65.0 L63.6 64.1 L62.7 63.5 L61.6 63.3 L60.5 63.5 L59.6 64.1 L59.0 65.0 Z" fill="#42566a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>foot_0.11_-0.19</title></path>
+  <path d="M58.8 17.4 L59.0 18.5 L59.6 19.4 L60.5 20.0 L61.6 20.2 L62.7 20.0 L63.6 19.4 L64.2 18.5 L64.4 17.4 L64.2 16.3 L63.6 15.4 L62.7 14.8 L61.6 14.6 L60.5 14.8 L59.6 15.4 L59.0 16.3 Z" fill="#75889c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>foot_0.11_0.19</title></path>
+  <path d="M31.0 69.2 L34.0 72.2 L62.0 72.2 L65.0 69.2 L65.0 14.4 L62.0 11.3 L34.0 11.3 L31.0 14.4 Z" fill="#37485c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>welder_body</title></path>
+  <path d="M33.0 73.5 L63.0 73.5 L63.0 70.2 L33.0 70.2 Z" fill="#8598ab" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>front_bezel</title></path>
+  <path d="M38.1 73.9 L57.9 73.9 L57.9 72.3 L38.1 72.3 Z" fill="#526576" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>lcd_window</title></path>
+  <path d="M37.2 75.7 L43.8 75.7 L43.3 71.7 L37.7 71.7 Z" fill="#64798c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>ctrl_knob_-0.06</title></path>
+  <path d="M52.2 75.7 L58.8 75.7 L58.3 71.7 L52.7 71.7 Z" fill="#42566a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>ctrl_knob_0.06</title></path>
+  <path d="M36.9 76.0 L41.4 76.0 L41.4 71.4 L36.9 71.4 Z" fill="#75889c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>dinse_-0.07</title></path>
+  <path d="M45.7 76.0 L50.3 76.0 L50.3 71.4 L45.7 71.4 Z" fill="#37485c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>dinse_0.00</title></path>
+  <path d="M53.9 76.0 L58.4 76.0 L58.4 71.4 L53.9 71.4 Z" fill="#8598ab" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>dinse_0.06</title></path>
+  <path d="M30.0 60.6 L31.7 60.6 L31.7 22.9 L30.0 22.9 Z" fill="#526576" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>louver_-0.14_0</title></path>
+  <path d="M30.0 60.6 L31.7 60.6 L31.7 22.9 L30.0 22.9 Z" fill="#64798c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>louver_-0.14_1</title></path>
+  <path d="M30.0 60.6 L31.7 60.6 L31.7 22.9 L30.0 22.9 Z" fill="#42566a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>louver_-0.14_2</title></path>
+  <path d="M30.0 60.6 L31.7 60.6 L31.7 22.9 L30.0 22.9 Z" fill="#75889c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>louver_-0.14_3</title></path>
+  <path d="M64.3 60.6 L66.0 60.6 L66.0 22.9 L64.3 22.9 Z" fill="#37485c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>louver_0.14_0</title></path>
+  <path d="M64.3 60.6 L66.0 60.6 L66.0 22.9 L64.3 22.9 Z" fill="#8598ab" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>louver_0.14_1</title></path>
+  <path d="M64.3 60.6 L66.0 60.6 L66.0 22.9 L64.3 22.9 Z" fill="#526576" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>louver_0.14_2</title></path>
+  <path d="M64.3 60.6 L66.0 60.6 L66.0 22.9 L64.3 22.9 Z" fill="#64798c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>louver_0.14_3</title></path>
+  <path d="M45.7 12.8 L50.3 12.8 L50.0 8.0 L46.0 8.0 Z" fill="#42566a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>gas_inlet</title></path>
+  <path d="M46.0 57.6 L46.6 58.5 L48.0 58.9 L49.4 58.5 L50.0 57.6 L50.0 51.3 L49.4 50.3 L48.0 49.9 L46.6 50.3 L46.0 51.3 Z" fill="#75889c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>carry_handle_s0</title></path>
+  <path d="M46.0 51.3 L46.6 51.9 L48.0 52.2 L49.4 51.9 L50.0 51.3 L50.0 44.9 L49.4 44.3 L48.0 44.0 L46.6 44.3 L46.0 44.9 Z" fill="#37485c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>carry_handle_s1</title></path>
+  <path d="M46.0 44.9 L50.0 44.9 L50.0 38.6 L46.0 38.6 Z" fill="#8598ab" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>carry_handle_s2</title></path>
+  <path d="M46.0 38.6 L46.6 39.3 L48.0 39.5 L49.4 39.3 L50.0 38.6 L50.0 32.3 L49.4 31.6 L48.0 31.3 L46.6 31.6 L46.0 32.3 Z" fill="#526576" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>carry_handle_s3</title></path>
+  <path d="M46.0 32.3 L46.6 33.2 L48.0 33.6 L49.4 33.2 L50.0 32.3 L50.0 25.9 L49.4 25.0 L48.0 24.6 L46.6 25.0 L46.0 25.9 Z" fill="#64798c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>carry_handle_s4</title></path>
+  <path d="M42.2 50.8 L46.5 76.0 L49.6 76.0 L53.8 50.8 L53.8 40.0 L42.2 40.0 Z" fill="#42566a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>reel_guard_louvers_t45_l0</title></path>
+  <text x="48" y="90" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">MIG v1</text>
 </svg>

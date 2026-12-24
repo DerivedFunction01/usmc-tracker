@@ -1,7 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
   <title>ESCO 10498 Stand v4</title>
-  <rect x="14" y="14" width="68" height="68" rx="8" fill="#eef2f6" stroke="#3b4d5e" stroke-width="2"/>
-  <rect x="26" y="34" width="44" height="24" rx="3" fill="#526576"/>
-  <text x="48" y="76" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="600" fill="#1e2a34">STND v4</text>
+  <rect x="2" y="2" width="92" height="92" rx="8" fill="#eef2f6" stroke="#3b4d5e" stroke-width="2"/>
+  <path d="M65.2 28.4 L65.9 31.7 L67.7 34.5 L70.6 36.4 L73.9 37.1 L77.2 36.4 L80.0 34.5 L81.9 31.7 L82.5 28.4 L81.9 25.1 L80.0 22.3 L77.2 20.4 L73.9 19.8 L70.6 20.4 L67.7 22.3 L65.9 25.1 Z" fill="#526576" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>foot_pad_0</title></path>
+  <path d="M41.0 36.9 L41.2 38.5 L41.9 39.9 L43.0 41.0 L44.4 41.5 L45.8 41.4 L75.1 32.3 L76.3 31.6 L77.2 30.4 L77.5 28.9 L77.3 27.3 L76.6 25.9 L75.4 24.9 L74.1 24.4 L72.7 24.5 L43.4 33.5 L42.2 34.3 L41.3 35.5 Z" fill="#64798c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>tripod_leg_0</title></path>
+  <path d="M30.1 27.0 L62.2 34.3 L62.6 32.6 L62.9 31.1 L63.2 29.9 L63.3 29.4 L31.2 22.1 L31.1 22.6 Z" fill="#42566a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>brace_0</title></path>
+  <path d="M13.5 16.7 L14.1 20.0 L16.0 22.8 L18.8 24.7 L22.1 25.3 L25.4 24.7 L28.3 22.8 L30.1 20.0 L30.8 16.7 L30.1 13.3 L28.3 10.5 L25.4 8.7 L22.1 8.0 L18.8 8.7 L16.0 10.5 L14.1 13.3 Z" fill="#75889c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>foot_pad_1</title></path>
+  <path d="M18.3 17.0 L18.6 18.5 L19.4 19.7 L41.8 40.5 L43.0 41.2 L44.5 41.3 L46.0 40.9 L47.2 39.9 L48.1 38.6 L48.5 37.1 L48.2 35.6 L47.4 34.5 L24.9 13.7 L23.7 12.9 L22.2 12.8 L20.7 13.2 L19.5 14.2 L18.6 15.5 Z" fill="#37485c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>tripod_leg_1</title></path>
+  <path d="M28.3 25.3 L38.0 56.7 L38.5 56.6 L39.7 56.2 L42.8 55.2 L33.1 23.8 L32.6 24.0 Z" fill="#8598ab" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>brace_1</title></path>
+  <path d="M29.2 67.3 L29.8 70.6 L31.7 73.4 L34.5 75.3 L37.8 76.0 L41.1 75.3 L43.9 73.4 L45.8 70.6 L46.5 67.3 L45.8 64.0 L43.9 61.2 L41.1 59.3 L37.8 58.7 L34.5 59.3 L31.7 61.2 L29.8 64.0 Z" fill="#526576" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>foot_pad_2</title></path>
+  <path d="M33.8 67.8 L34.4 69.2 L35.5 70.2 L37.0 70.8 L38.6 70.9 L40.1 70.5 L41.2 69.5 L41.8 68.2 L48.6 38.4 L48.6 37.0 L48.0 35.6 L46.9 34.6 L45.4 34.0 L43.8 33.9 L42.3 34.3 L41.2 35.3 L40.6 36.6 L33.8 66.4 Z" fill="#64798c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>tripod_leg_2</title></path>
+  <path d="M38.6 54.3 L38.9 54.6 L41.0 56.5 L42.2 57.7 L64.6 33.6 L64.2 33.2 L61.3 30.5 L60.9 30.2 Z" fill="#42566a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>brace_2</title></path>
+  <path d="M34.6 37.5 L35.3 41.3 L37.5 44.6 L40.8 46.7 L44.6 47.5 L48.4 46.7 L51.7 44.6 L53.9 41.3 L54.6 37.5 L53.9 33.6 L51.7 30.4 L48.4 28.2 L44.6 27.4 L40.8 28.2 L37.5 30.4 L35.3 33.6 Z" fill="#75889c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>center_sleeve</title></path>
+  <path d="M33.7 37.5 L34.5 41.7 L36.9 45.2 L40.4 47.6 L44.6 48.4 L48.8 47.6 L52.3 45.2 L54.7 41.7 L55.5 37.5 L54.7 33.3 L52.3 29.7 L48.8 27.4 L44.6 26.5 L40.4 27.4 L36.9 29.7 L34.5 33.3 Z" fill="#37485c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>sleeve_collar</title></path>
+  <path d="M38.7 37.5 L39.1 39.7 L40.4 41.7 L42.3 42.9 L44.6 43.4 L46.9 42.9 L48.8 41.7 L50.1 39.7 L50.5 37.5 L50.1 35.2 L48.8 33.3 L46.9 32.0 L44.6 31.5 L42.3 32.0 L40.4 33.3 L39.1 35.2 Z" fill="#8598ab" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>ext_post</title></path>
+  <path d="M29.8 39.3 L59.4 39.3 L59.4 35.6 L29.8 35.6 Z" fill="#526576" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>lock_pin</title></path>
+  <path d="M29.1 37.5 L30.3 43.4 L33.6 48.4 L38.7 51.8 L44.6 53.0 L50.5 51.8 L55.6 48.4 L58.9 43.4 L60.1 37.5 L58.9 31.5 L55.6 26.5 L50.5 23.2 L44.6 22.0 L38.7 23.2 L33.6 26.5 L30.3 31.5 Z" fill="#64798c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>saddle_plate</title></path>
+  <path d="M30.0 37.5 L31.1 43.0 L34.3 47.8 L39.0 50.9 L44.6 52.0 L50.2 50.9 L54.9 47.8 L58.1 43.0 L59.2 37.5 L58.1 31.9 L54.9 27.1 L50.2 24.0 L44.6 22.9 L39.0 24.0 L34.3 27.1 L31.1 31.9 Z" fill="#42566a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>rubber_pad</title></path>
+  <path d="M43.9 50.8 L45.0 76.0 L51.1 76.0 L52.1 50.8 L52.1 40.0 L43.9 40.0 Z" fill="#75889c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>pin_collar_bosses_t28_l0</title></path>
+  <text x="48" y="90" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">STND v4</text>
 </svg>

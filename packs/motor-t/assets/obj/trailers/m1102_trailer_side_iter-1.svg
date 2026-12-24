@@ -1,9 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140">
   <title>M1102 Trailer Side Ortho</title>
-  <rect x="22" y="42" width="196" height="56" rx="4" fill="#58624b" stroke="#1f2920" stroke-width="2"/>
-  <rect x="122" y="26" width="64" height="32" rx="3" fill="#3a4533" stroke="#1f2920" stroke-width="1.5"/>
-  <circle cx="66" cy="98" r="18" fill="#22252a" stroke="#111" stroke-width="2"/>
-  <circle cx="176" cy="98" r="18" fill="#22252a" stroke="#111" stroke-width="2"/>
-  <text x="120" y="132" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">M1102 Trailer SIDE (H=1.32m)</text>
+  <path d="M18.1 82.9 L162.3 82.9 L162.3 74.7 L18.1 74.7 Z" fill="#4f5e42" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chassis_frame</title></path>
+  <path d="M14.5 83.9 L19.6 83.9 L19.6 72.7 L14.5 72.7 Z" fill="#5d6e4e" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>bumper_rear</title></path>
+  <path d="M159.8 79.8 L213.2 79.8 L216.1 78.3 L216.1 71.2 L209.2 71.2 L159.8 72.7 Z" fill="#42503a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>drawbar_tongue</title></path>
+  <path d="M214.8 75.8 L226.0 75.8 L226.0 71.7 L214.8 71.7 Z" fill="#68795a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>lunette_ring</title></path>
+  <path d="M185.7 105.3 L189.8 105.3 L189.8 74.7 L185.7 74.7 Z" fill="#39462f" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>jack_leg</title></path>
+  <path d="M18.1 74.7 L162.3 74.7 L162.3 68.6 L18.1 68.6 Z" fill="#71805f" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cargo_bed</title></path>
+  <path d="M18.1 68.6 L162.3 68.6 L162.3 43.1 L18.1 43.1 Z" fill="#55634a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cargo_rails</title></path>
+  <path d="M158.2 68.6 L162.3 68.6 L162.3 39.1 L158.2 39.1 Z" fill="#7d8b6b" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cargo_bulkhead</title></path>
+  <path d="M17.6 68.6 L21.6 68.6 L21.6 43.1 L17.6 43.1 Z" fill="#4f5e42" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cargo_tailgate</title></path>
+  <path d="M62.4 62.5 L119.5 62.5 L119.5 57.4 L62.4 57.4 Z" fill="#5d6e4e" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>fenders</title></path>
+  <path d="M36.9 43.1 L141.9 43.1 L141.9 17.7 L36.9 17.7 Z" fill="#39462f" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cargo_bows</title></path>
+  <path d="M28.8 68.6 L150.1 68.6 L150.1 43.1 L28.8 43.1 Z" fill="#71805f" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>stake_pockets</title></path>
+  <path d="M69.0 81.9 L90.0 85.8 L91.9 85.8 L113.4 81.9 L113.4 77.8 L94.0 76.8 L87.9 76.8 L69.0 77.8 Z" fill="#55634a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>axle_suspension</title></path>
+  <path d="M14.0 80.9 L61.4 95.1 L63.4 95.1 L63.4 62.5 L61.4 62.5 L14.0 74.7 Z" fill="#7d8b6b" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>mudflaps_lights</title></path>
+  <path d="M171.5 77.8 L208.2 79.8 L214.3 79.8 L214.3 75.8 L179.6 71.7 L171.5 71.7 Z" fill="#4f5e42" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chocks_chain_brackets</title></path>
+  <circle cx="90.9" cy="82.9" r="23.5" fill="#22252a" stroke="#111" stroke-width="1.5"><title>wheels_tires, wheel_hubs</title></circle>
+  <text x="120" y="134" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">M1102 Trailer SIDE (H=1.32m)</text>
 </svg>

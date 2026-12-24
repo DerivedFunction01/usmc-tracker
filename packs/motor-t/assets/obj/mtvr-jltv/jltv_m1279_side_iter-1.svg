@@ -1,9 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140">
   <title>Oshkosh JLTV M1279 Side Ortho</title>
-  <rect x="22" y="42" width="196" height="56" rx="4" fill="#6b6e52" stroke="#1f2920" stroke-width="2"/>
-  <rect x="122" y="26" width="64" height="32" rx="3" fill="#3a4533" stroke="#1f2920" stroke-width="1.5"/>
-  <circle cx="66" cy="98" r="18" fill="#22252a" stroke="#111" stroke-width="2"/>
-  <circle cx="176" cy="98" r="18" fill="#22252a" stroke="#111" stroke-width="2"/>
-  <text x="120" y="132" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">Oshkosh JLTV M1279 SIDE (H=2.60m)</text>
+  <path d="M46.3 92.4 L188.0 92.4 L188.0 79.8 L46.3 79.8 Z" fill="#4f5e42" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chassis_vhull</title></path>
+  <path d="M195.2 88.6 L204.0 88.6 L204.0 77.3 L195.2 77.3 Z" fill="#5d6e4e" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>bumper_front</title></path>
+  <path d="M202.8 79.2 L206.6 79.2 L206.6 63.4 L202.8 63.4 Z" fill="#42503a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>bullbar</title></path>
+  <path d="M203.4 86.1 L209.1 86.1 L209.1 81.0 L203.4 81.0 Z" fill="#68795a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>tow_shackles</title></path>
+  <path d="M144.9 79.8 L196.5 79.8 L196.5 65.3 L144.9 57.8 Z" fill="#39462f" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>hood_body</title></path>
+  <path d="M195.9 77.3 L198.1 77.3 L198.1 66.6 L195.9 66.6 Z" fill="#71805f" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>grille_face</title></path>
+  <path d="M195.9 74.1 L198.4 74.1 L198.4 69.1 L195.9 69.1 Z" fill="#55634a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>headlights</title></path>
+  <path d="M46.3 74.7 L195.2 74.7 L195.2 71.0 L46.3 71.0 Z" fill="#7d8b6b" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>fenders</title></path>
+  <path d="M92.6 79.8 L146.1 79.8 L146.1 55.9 L92.6 55.9 Z" fill="#4f5e42" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cab_body</title></path>
+  <path d="M92.6 55.9 L138.6 55.9 L138.6 39.5 L92.6 38.9 Z" fill="#5d6e4e" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cab_upper</title></path>
+  <path d="M136.5 42.0 L144.1 58.4 L146.9 57.1 L139.4 40.7 Z" fill="#42503a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cab_windshield</title></path>
+  <path d="M98.3 54.0 L133.5 54.0 L133.5 42.6 L98.3 42.6 Z" fill="#68795a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cab_glass</title></path>
+  <path d="M136.7 57.8 L140.5 57.8 L140.5 48.3 L136.7 48.3 Z" fill="#39462f" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>side_mirrors</title></path>
+  <path d="M100.2 39.2 L129.1 39.2 L129.1 34.5 L100.2 34.5 Z" fill="#71805f" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>turret_ring</title></path>
+  <path d="M40.1 79.8 L92.6 79.8 L92.6 71.6 L40.1 71.6 Z" fill="#55634a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cargo_bed</title></path>
+  <path d="M40.1 71.6 L92.6 71.6 L92.6 57.1 L40.1 57.1 Z" fill="#7d8b6b" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cargo_rails</title></path>
+  <path d="M39.1 72.9 L42.3 72.9 L42.3 57.8 L39.1 57.8 Z" fill="#4f5e42" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cargo_tailgate</title></path>
+  <path d="M36.0 87.3 L42.3 87.3 L42.3 79.8 L36.0 79.8 Z" fill="#5d6e4e" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>bumper_rear</title></path>
+  <path d="M88.8 70.7 L89.9 77.0 L92.8 77.0 L93.9 70.7 L93.9 46.4 L92.8 41.4 L89.9 41.4 L88.8 46.4 Z" fill="#39462f" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>exhaust_stack</title></path>
+  <path d="M30.9 86.1 L33.4 86.1 L37.8 85.4 L37.8 81.7 L33.4 81.0 L30.9 81.0 Z" fill="#71805f" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>rear_pintle_shackles</title></path>
+  <path d="M94.3 38.9 L97.2 38.9 L97.2 34.5 L96.1 14.0 L95.4 14.0 L94.3 34.5 Z" fill="#55634a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>roof_antenna</title></path>
+  <circle cx="65.2" cy="91.7" r="18.3" fill="#22252a" stroke="#111" stroke-width="1.5"><title>wheels_tires, wheel_hubs</title></circle>
+  <circle cx="175.4" cy="91.7" r="18.3" fill="#22252a" stroke="#111" stroke-width="1.5"><title>wheels_tires, wheel_hubs</title></circle>
+  <text x="120" y="134" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">Oshkosh JLTV M1279 SIDE (H=2.60m)</text>
 </svg>

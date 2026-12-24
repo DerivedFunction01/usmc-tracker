@@ -1,7 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 120" width="180" height="120">
   <title>Snap-on / Fluke Tool Crib Ortho</title>
-  <rect x="20" y="20" width="140" height="72" rx="4" fill="#dfe7ee" stroke="#2f4050" stroke-width="2"/>
-  <text x="90" y="60" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#1e2a34">Snap-on / Fluke Tool Crib</text>
-  <text x="90" y="108" text-anchor="middle" font-family="sans-serif" font-size="8.5" fill="#516170">10.0 x 6.5 x 2.6 m</text>
+  <path d="M14.0 55.1 L14.4 55.5 L165.6 55.5 L166.0 55.1 L166.0 54.2 L165.6 53.8 L14.4 53.8 L14.0 54.2 Z" fill="#dfe7ee" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>crib_counter_top</title></path>
+  <path d="M17.5 76.5 L162.5 76.5 L162.5 55.3 L17.5 55.3 Z" fill="#cdd9e4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>crib_counter_base</title></path>
+  <path d="M18.2 54.2 L20.4 54.2 L20.4 31.8 L18.2 31.8 Z" fill="#bccfdb" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>crib_post_-3.4</title></path>
+  <path d="M88.9 54.2 L91.1 54.2 L91.1 31.8 L88.9 31.8 Z" fill="#aebfd0" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>crib_post_0.0</title></path>
+  <path d="M159.6 54.2 L161.8 54.2 L161.8 31.8 L159.6 31.8 Z" fill="#9db1c4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>crib_post_3.4</title></path>
+  <path d="M14.0 33.0 L166.0 33.0 L166.0 29.7 L14.0 29.7 Z" fill="#8ca3b8" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>crib_header</title></path>
+  <path d="M31.4 71.9 L32.0 72.5 L63.2 72.5 L63.8 71.9 L63.8 53.2 L63.2 52.6 L32.0 52.6 L31.4 53.2 Z" fill="#dfe7ee" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_body_0</title></path>
+  <path d="M33.6 76.5 L34.9 76.5 L34.9 72.8 L33.6 72.8 Z" fill="#cdd9e4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>caster_0_-2.7_1.0</title></path>
+  <path d="M33.6 76.5 L34.9 76.5 L34.9 72.8 L33.6 72.8 Z" fill="#bccfdb" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>caster_0_-2.7_1.4</title></path>
+  <path d="M60.3 76.5 L61.5 76.5 L61.5 72.8 L60.3 72.8 Z" fill="#aebfd0" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>caster_0_-1.4_1.0</title></path>
+  <path d="M60.3 76.5 L61.5 76.5 L61.5 72.8 L60.3 72.8 Z" fill="#9db1c4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>caster_0_-1.4_1.4</title></path>
+  <path d="M32.8 71.3 L62.3 71.3 L62.3 68.8 L32.8 68.8 Z" fill="#8ca3b8" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_drw_0_0</title></path>
+  <path d="M33.9 69.9 L61.3 69.9 L61.3 69.3 L33.9 69.3 Z" fill="#dfe7ee" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_pull_0_0</title></path>
+  <path d="M32.8 68.0 L62.3 68.0 L62.3 65.5 L32.8 65.5 Z" fill="#cdd9e4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_drw_0_1</title></path>
+  <path d="M33.9 66.6 L61.3 66.6 L61.3 66.0 L33.9 66.0 Z" fill="#bccfdb" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_pull_0_1</title></path>
+  <path d="M32.8 64.6 L62.3 64.6 L62.3 62.1 L32.8 62.1 Z" fill="#aebfd0" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_drw_0_2</title></path>
+  <path d="M33.9 63.3 L61.3 63.3 L61.3 62.7 L33.9 62.7 Z" fill="#9db1c4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_pull_0_2</title></path>
+  <path d="M32.8 61.3 L62.3 61.3 L62.3 58.8 L32.8 58.8 Z" fill="#8ca3b8" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_drw_0_3</title></path>
+  <path d="M33.9 60.0 L61.3 60.0 L61.3 59.3 L33.9 59.3 Z" fill="#dfe7ee" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_pull_0_3</title></path>
+  <path d="M32.8 58.0 L62.3 58.0 L62.3 55.5 L32.8 55.5 Z" fill="#cdd9e4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_drw_0_4</title></path>
+  <path d="M33.9 56.6 L61.3 56.6 L61.3 56.0 L33.9 56.0 Z" fill="#bccfdb" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_pull_0_4</title></path>
+  <path d="M28.1 57.6 L28.2 57.9 L28.5 58.1 L30.5 58.1 L30.8 57.9 L30.9 57.6 L30.8 57.2 L30.5 57.1 L28.5 57.1 L28.2 57.2 Z" fill="#aebfd0" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_hdl_0_s0</title></path>
+  <path d="M27.2 57.6 L27.3 57.9 L27.6 58.1 L28.5 58.1 L28.8 57.9 L28.9 57.6 L28.8 57.2 L28.5 57.1 L27.6 57.1 L27.3 57.2 Z" fill="#9db1c4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_hdl_0_s1</title></path>
+  <path d="M27.2 57.6 L27.3 57.9 L27.6 58.1 L28.5 58.1 L28.8 57.9 L28.9 57.6 L28.8 57.2 L28.5 57.1 L27.6 57.1 L27.3 57.2 Z" fill="#8ca3b8" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_hdl_0_s2</title></path>
+  <path d="M28.1 57.6 L28.2 57.9 L28.5 58.1 L30.5 58.1 L30.8 57.9 L30.9 57.6 L30.8 57.2 L30.5 57.1 L28.5 57.1 L28.2 57.2 Z" fill="#dfe7ee" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_hdl_0_s3</title></path>
+  <path d="M116.2 71.9 L116.8 72.5 L148.0 72.5 L148.6 71.9 L148.6 53.2 L148.0 52.6 L116.8 52.6 L116.2 53.2 Z" fill="#cdd9e4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_body_1</title></path>
+  <path d="M118.5 76.5 L119.7 76.5 L119.7 72.8 L118.5 72.8 Z" fill="#bccfdb" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>caster_1_1.4_1.0</title></path>
+  <path d="M118.5 76.5 L119.7 76.5 L119.7 72.8 L118.5 72.8 Z" fill="#aebfd0" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>caster_1_1.4_1.4</title></path>
+  <path d="M145.1 76.5 L146.4 76.5 L146.4 72.8 L145.1 72.8 Z" fill="#9db1c4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>caster_1_2.7_1.0</title></path>
+  <path d="M145.1 76.5 L146.4 76.5 L146.4 72.8 L145.1 72.8 Z" fill="#8ca3b8" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>caster_1_2.7_1.4</title></path>
+  <path d="M117.7 71.3 L147.2 71.3 L147.2 68.8 L117.7 68.8 Z" fill="#dfe7ee" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_drw_1_0</title></path>
+  <path d="M118.7 69.9 L146.1 69.9 L146.1 69.3 L118.7 69.3 Z" fill="#cdd9e4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_pull_1_0</title></path>
+  <path d="M117.7 68.0 L147.2 68.0 L147.2 65.5 L117.7 65.5 Z" fill="#bccfdb" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_drw_1_1</title></path>
+  <path d="M118.7 66.6 L146.1 66.6 L146.1 66.0 L118.7 66.0 Z" fill="#aebfd0" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_pull_1_1</title></path>
+  <path d="M117.7 64.6 L147.2 64.6 L147.2 62.1 L117.7 62.1 Z" fill="#9db1c4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_drw_1_2</title></path>
+  <path d="M118.7 63.3 L146.1 63.3 L146.1 62.7 L118.7 62.7 Z" fill="#8ca3b8" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_pull_1_2</title></path>
+  <path d="M117.7 61.3 L147.2 61.3 L147.2 58.8 L117.7 58.8 Z" fill="#dfe7ee" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_drw_1_3</title></path>
+  <path d="M118.7 60.0 L146.1 60.0 L146.1 59.3 L118.7 59.3 Z" fill="#cdd9e4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_pull_1_3</title></path>
+  <path d="M117.7 58.0 L147.2 58.0 L147.2 55.5 L117.7 55.5 Z" fill="#bccfdb" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_drw_1_4</title></path>
+  <path d="M118.7 56.6 L146.1 56.6 L146.1 56.0 L118.7 56.0 Z" fill="#aebfd0" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_pull_1_4</title></path>
+  <path d="M113.0 57.6 L113.1 57.9 L113.3 58.1 L115.4 58.1 L115.6 57.9 L115.7 57.6 L115.6 57.2 L115.4 57.1 L113.3 57.1 L113.1 57.2 Z" fill="#9db1c4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_hdl_1_s0</title></path>
+  <path d="M112.0 57.6 L112.1 57.9 L112.5 58.1 L113.3 58.1 L113.6 57.9 L113.8 57.6 L113.6 57.2 L113.3 57.1 L112.5 57.1 L112.1 57.2 Z" fill="#8ca3b8" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_hdl_1_s1</title></path>
+  <path d="M112.0 57.6 L112.1 57.9 L112.5 58.1 L113.3 58.1 L113.6 57.9 L113.8 57.6 L113.6 57.2 L113.3 57.1 L112.5 57.1 L112.1 57.2 Z" fill="#dfe7ee" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_hdl_1_s2</title></path>
+  <path d="M113.0 57.6 L113.1 57.9 L113.3 58.1 L115.4 58.1 L115.6 57.9 L115.7 57.6 L115.6 57.2 L115.4 57.1 L113.3 57.1 L113.1 57.2 Z" fill="#cdd9e4" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chest_hdl_1_s3</title></path>
+  <path d="M14.0 76.1 L166.0 76.1 L166.0 29.5 L14.0 29.5 Z" fill="#bccfdb" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>shadow_wall</title></path>
+  <path d="M21.1 39.5 L158.9 39.5 L158.9 38.2 L21.1 38.2 Z" fill="#aebfd0" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>shadow_shelf</title></path>
+  <text x="90" y="112" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">10.0 x 6.5 x 2.6 m</text>
 </svg>

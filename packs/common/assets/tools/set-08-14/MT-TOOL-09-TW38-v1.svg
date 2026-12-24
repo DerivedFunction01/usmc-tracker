@@ -1,7 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
   <title>Snap-on ATECH2FM100 v1</title>
-  <rect x="14" y="14" width="68" height="68" rx="8" fill="#eef2f6" stroke="#3b4d5e" stroke-width="2"/>
-  <rect x="26" y="34" width="44" height="24" rx="3" fill="#526576"/>
-  <text x="48" y="76" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="600" fill="#1e2a34">TW38 v1</text>
+  <rect x="2" y="2" width="92" height="92" rx="8" fill="#eef2f6" stroke="#3b4d5e" stroke-width="2"/>
+  <path d="M60.2 44.8 L85.9 45.4 L85.9 38.6 L60.2 39.2 Z" fill="#526576" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>grip_taper</title></path>
+  <path d="M59.7 45.4 L60.2 45.7 L60.7 45.4 L60.7 38.6 L60.2 38.3 L59.7 38.6 Z" fill="#64798c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>grip_collar</title></path>
+  <path d="M84.8 45.4 L88.0 44.4 L88.0 39.6 L84.8 38.6 Z" fill="#42566a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>grip_pommel</title></path>
+  <path d="M15.1 44.0 L61.5 44.2 L61.5 39.8 L15.1 40.0 Z" fill="#75889c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>slim_shaft</title></path>
+  <path d="M44.9 44.0 L45.7 44.8 L55.7 44.8 L56.5 44.0 L56.5 40.0 L55.7 39.2 L45.7 39.2 L44.9 40.0 Z" fill="#37485c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>mini_pod</title></path>
+  <path d="M47.3 43.6 L53.3 43.6 L53.3 40.4 L47.3 40.4 Z" fill="#8598ab" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>mini_lcd</title></path>
+  <path d="M8.0 42.0 L8.3 43.5 L9.1 44.7 L10.3 45.5 L11.8 45.8 L13.2 45.5 L14.5 44.7 L15.3 43.5 L15.6 42.0 L15.3 40.5 L14.5 39.3 L13.2 38.5 L11.8 38.2 L10.3 38.5 L9.1 39.3 L8.3 40.5 Z" fill="#526576" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>fixed_head</title></path>
+  <path d="M14.2 44.4 L17.4 44.4 L17.4 39.6 L14.2 39.6 Z" fill="#64798c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>head_neck</title></path>
+  <path d="M10.8 43.0 L12.8 43.0 L12.8 41.0 L10.8 41.0 Z" fill="#42566a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>drive_38</title></path>
+  <path d="M10.0 42.0 L10.3 43.1 L11.2 43.7 L12.3 43.7 L13.2 43.1 L13.6 42.0 L13.2 40.9 L12.3 40.3 L11.2 40.3 L10.3 40.9 Z" fill="#75889c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>dial_cap</title></path>
+  <path d="M35.2 42.1 L47.6 45.8 L48.4 45.8 L60.8 42.1 L60.8 40.5 L35.2 40.5 Z" fill="#37485c" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>ratchet_detent_ring_t09_l0</title></path>
+  <text x="48" y="90" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">TW38 v1</text>
 </svg>

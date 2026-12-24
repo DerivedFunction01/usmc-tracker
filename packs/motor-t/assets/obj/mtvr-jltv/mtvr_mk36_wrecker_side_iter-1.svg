@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140">
   <title>Oshkosh MK36 Wrecker Side Ortho</title>
-  <rect x="22" y="42" width="196" height="56" rx="4" fill="#444d38" stroke="#1f2920" stroke-width="2"/>
-  <rect x="122" y="26" width="64" height="32" rx="3" fill="#3a4533" stroke="#1f2920" stroke-width="1.5"/>
-  <circle cx="66" cy="98" r="18" fill="#22252a" stroke="#111" stroke-width="2"/>
-  <circle cx="176" cy="98" r="18" fill="#22252a" stroke="#111" stroke-width="2"/>
-  <text x="120" y="132" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">Oshkosh MK36 Wrecker SIDE (H=3.65m)</text>
+  <path d="M19.3 86.2 L44.6 94.3 L166.7 94.3 L185.5 86.2 L185.5 80.0 L19.3 80.0 Z" fill="#55634a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>chassis_frame</title></path>
+  <path d="M14.0 87.3 L21.0 87.3 L60.2 77.8 L60.2 56.8 L21.2 56.8 L14.0 78.1 Z" fill="#7d8b6b" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>hood_bumper</title></path>
+  <path d="M30.4 74.1 L54.7 78.3 L92.3 78.3 L92.3 44.2 L91.2 40.0 L55.8 40.0 L30.4 71.5 Z" fill="#4f5e42" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cab_body</title></path>
+  <path d="M53.8 61.0 L55.1 61.0 L84.2 60.3 L84.2 49.0 L55.1 48.3 L53.8 48.3 Z" fill="#5d6e4e" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>cab_glass</title></path>
+  <path d="M58.6 59.3 L96.9 80.5 L104.3 80.5 L104.3 57.7 L96.3 30.2 L92.8 30.2 L58.6 51.4 Z" fill="#42503a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>details</title></path>
+  <path d="M98.0 79.8 L189.9 79.8 L189.9 59.5 L98.0 59.5 Z" fill="#68795a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>recovery_body</title></path>
+  <path d="M104.6 72.6 L119.9 72.6 L119.9 60.6 L104.6 60.6 Z" fill="#39462f" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>winch_drum</title></path>
+  <path d="M149.7 72.2 L155.7 73.0 L160.1 39.1 L154.0 38.3 Z" fill="#71805f" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>boom_gantry</title></path>
+  <path d="M122.5 59.8 L126.0 67.9 L211.3 30.7 L207.8 22.7 Z" fill="#55634a" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>boom_main</title></path>
+  <path d="M201.9 26.9 L204.1 32.1 L226.0 22.7 L223.8 17.5 Z" fill="#7d8b6b" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>boom_extension</title></path>
+  <path d="M146.0 70.5 L148.4 72.5 L171.4 45.1 L169.0 43.2 Z" fill="#4f5e42" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>hydraulic_lift</title></path>
+  <path d="M187.0 96.7 L194.9 96.7 L194.9 77.0 L187.0 77.0 Z" fill="#5d6e4e" fill-opacity="0.88" stroke="#1f2920" stroke-width="1"><title>outriggers</title></path>
+  <circle cx="46.6" cy="92.3" r="14.4" fill="#22252a" stroke="#111" stroke-width="1.5"><title>wheel_fl, wheel_fr</title></circle>
+  <circle cx="131.9" cy="92.3" r="14.4" fill="#22252a" stroke="#111" stroke-width="1.5"><title>wheel_ml, wheel_mr</title></circle>
+  <circle cx="164.7" cy="92.3" r="14.4" fill="#22252a" stroke="#111" stroke-width="1.5"><title>wheel_rl, wheel_rr</title></circle>
+  <text x="120" y="134" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">Oshkosh MK36 Wrecker SIDE (H=3.65m)</text>
 </svg>
