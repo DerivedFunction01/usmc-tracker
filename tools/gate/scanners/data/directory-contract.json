@@ -1,1 +1,56 @@
-{"code":{"band_register":{"src/core":11,"src/shell":11,"src/shell/ops":14,"src/ui/layout":12,"src/ui/primitives":15,"tools/gate/scanners":15,"tools/gate/scanners/rendered":13},"band_register_note":"Seeded at the counts measured on the gate-reorganization landing tree (base 896ad65 plus the reorganization delta). Over the cap and standing as findings, not register entries: src/core/domain (17), src/core/ports (17), src/shell/styles (16). The shell entry's cure is the frontend discard; the two core entries are backend grouping cures.","cap":15,"creep":10,"extensions":[".ts",".tsx",".css",".mjs",".js"]},"note":"Directory contract for the folder-density family, in Steam's JS density form (the transfer shape): a per-directory direct-file cap, a creep band below it, and a band register whose recorded counts never raise. A directory in the band that is missing from the register, or that grows past its recorded count, is a finding; a register entry whose directory has left the band is a stale finding. Register entries are seeded at the counts measured by the landing that brings a directory into the band; the cure for a band directory that needs to grow is decomposition into intent subfolders, never a raised count. This copy stands on the records branch (gap-register-2026-12-20) as that checkout's own contract: the scanner reads the target root's contract first, so the records register below governs records-target runs over this branch. The code section is carried in main's form because the loader requires both sections; the records register is this branch's own and is seeded and shrunk here, never synced from main.","records":{"band_register":{"docs/designs":13,"docs/reload-drive":14,"docs/research":15,"docs/sources":11,"docs/themes/t01-t12":12,"docs/themes/t13-t27":15,"docs/verdicts/candidates-cp016-019":15,"docs/verdicts/critic-forms":13,"docs/verdicts/passes-01-14":15,"docs/verdicts/passes-15-28":14,"docs/verdicts/rounds":14},"band_register_note":"Seeded at the counts measured on the records branch after the 2026-12-23 density cure (docs/audits and docs/plans subdivided; the inherited app tree removed). Every entry is a docs/ class home in the creep band at its measured count. The register only shrinks: a directory that grows past its recorded count, or a new directory entering the band, is cured by decomposition into intent subfolders, never by a raised count.","cap":15,"creep":10,"extensions":null},"skip_dirs":["node_modules",".git","__pycache__","dist","dist-hosted","var","evidence",".plans","downloads","coverage"]}
+{
+ "code": {
+  "band_register": {
+   "src/core": 11,
+   "src/shell": 11,
+   "src/shell/ops": 14,
+   "src/ui/layout": 12,
+   "src/ui/primitives": 15,
+   "tools/gate/scanners": 15,
+   "tools/gate/scanners/rendered": 13
+  },
+  "band_register_note": "Seeded at the counts measured on the gate-reorganization landing tree (base 896ad65 plus the reorganization delta). Over the cap and standing as findings, not register entries: src/core/domain (17), src/core/ports (17), src/shell/styles (16). The shell entry's cure is the frontend discard; the two core entries are backend grouping cures.",
+  "cap": 15,
+  "creep": 10,
+  "extensions": [
+   ".ts",
+   ".tsx",
+   ".css",
+   ".mjs",
+   ".js"
+  ]
+ },
+ "note": "Directory contract for the folder-density family, in Steam's JS density form (the transfer shape): a per-directory direct-file cap, a creep band below it, and a band register whose recorded counts never raise. A directory in the band that is missing from the register, or that grows past its recorded count, is a finding; a register entry whose directory has left the band is a stale finding. Register entries are seeded at the counts measured by the landing that brings a directory into the band; the cure for a band directory that needs to grow is decomposition into intent subfolders, never a raised count. This copy stands on the records branch (gap-register-2026-12-20) as that checkout's own contract: the scanner reads the target root's contract first, so the records register below governs records-target runs over this branch. The code section is carried in main's form because the loader requires both sections; the records register is this branch's own and is seeded and shrunk here, never synced from main.",
+ "records": {
+  "band_register": {
+   "docs/designs": 13,
+   "docs/reload-drive": 14,
+   "docs/research": 15,
+   "docs/sources": 11,
+   "docs/themes/t01-t12": 12,
+   "docs/themes/t13-t27": 15,
+   "docs/verdicts/candidates-cp016-019": 15,
+   "docs/verdicts/critic-forms": 13,
+   "docs/verdicts/passes-01-14": 15,
+   "docs/verdicts/passes-15-28": 14,
+   "docs/verdicts/rounds": 14,
+   "docs/plans/programme": 12
+  },
+  "band_register_note": "Seeded at the counts measured on the records branch after the 2026-12-23 density cure (docs/audits and docs/plans subdivided; the inherited app tree removed). Every entry is a docs/ class home in the creep band at its measured count. The register only shrinks: a directory that grows past its recorded count, or a new directory entering the band, is cured by decomposition into intent subfolders, never by a raised count.",
+  "cap": 15,
+  "creep": 10,
+  "extensions": null
+ },
+ "skip_dirs": [
+  "node_modules",
+  ".git",
+  "__pycache__",
+  "dist",
+  "dist-hosted",
+  "var",
+  "evidence",
+  ".plans",
+  "downloads",
+  "coverage"
+ ]
+}
