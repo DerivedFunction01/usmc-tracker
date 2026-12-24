@@ -292,6 +292,17 @@ export function packStorageKey(packId: string | null | undefined, suffix: string
   return `tracker-pack:${norm}:${suffix}`;
 }
 
+/** The origin-global storage keys: the storage sentinel probe, the
+ * deliberate-unload marker, and the operator write token. These are
+ * not pack-scoped (the sentinel and the unload marker are read
+ * before any pack stands, and the token belongs to the deployment,
+ * not a pack), so they stand as named constants in this key home
+ * beside packStorageKey rather than as literals at their call
+ * sites. */
+export const SENTINEL_STORAGE_KEY = "tracker-sentinel";
+export const UNLOADED_STORAGE_KEY = "tracker-unloaded";
+export const WRITE_TOKEN_STORAGE_KEY = "tracker-write-token";
+
 export function isPackLoadedMatch(
   recordPopulation: string | null | undefined,
   allowedPackIds: string[]

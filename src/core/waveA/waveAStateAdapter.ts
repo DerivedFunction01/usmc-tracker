@@ -1,9 +1,15 @@
 /** Unified Wave A persistence backed strictly by the compile-time StorageAdapter
  * boundary (StateSnapshotEnvelope per pack/MOS). Replaces the former companion
- * side-store so offline-file and hosted-web (including Postgres) share one path. */
-import type { AdapterBundle, StateSnapshotEnvelope } from "../domain/adapterTypes";
-import { sha256Hex } from "../hash";
+ * side-store so offline-file and hosted-web (including Postgres) share one path.
+ * The envelope load/save pair and the partition form stand in
+ * snapshotEnvelope.ts, shared with the checklist state adapter. */
+import type { AdapterBundle } from "../domain/adapterTypes";
 import { getWaveABundle } from "../ports/waveA/waveABundle";
+import {
+  loadSnapshotEnvelope,
+  saveSnapshotEnvelope,
+  type LoadedSnapshot,
+} from "./snapshotEnvelope";
 import type {
   CustodyEventRecord,
   DowntimePeriodRecord,
@@ -18,18 +24,6 @@ import type {
 } from "./types";
 
 const SNAPSHOT_KEY = "wave-a";
-
-/** The wave-a partition, one form for write and read in both targets:
- * the bundle's mos identity is the mounted pack's registry id (the
- * identity the hosted server resolves), and the records pack's lineage
- * sha rides the snapshot key, so acts stay partitioned per records-pack
- * generation while the partition itself stands servable. Keying the
- * bundle by the lineage sha instead sends every hosted load and save to
- * a pack identity the server cannot resolve, where loads read as empty
- * and saves are refused unseen. */
-function snapshotKey(packSha256: string): string {
-  return `${SNAPSHOT_KEY}:${packSha256}`;
-}
 
 function getBundle(packSha256: string): AdapterBundle {
   return getWaveABundle(packSha256);
@@ -78,19 +72,8 @@ export async function probeWaveABackend(packSha256 = "default"): Promise<string>
   return getBundle(packSha256).storage.backendLabel;
 }
 
-async function loadEnvelope(packSha256: string): Promise<{
-  state: WaveAState;
-  etag?: string;
-  baseHash?: string;
-}> {
-  if (!packSha256) return { state: emptyState("") };
-  const bundle = getBundle(packSha256);
-  const env = await bundle.storage.loadSnapshot<WaveAState>(snapshotKey(packSha256));
-  return {
-    state: normalizeState(packSha256, env?.state),
-    etag: env?.etag,
-    baseHash: env?.baseHash,
-  };
+async function loadEnvelope(packSha256: string): Promise<LoadedSnapshot<WaveAState>> {
+  return loadSnapshotEnvelope(SNAPSHOT_KEY, packSha256, normalizeState);
 }
 
 async function saveState(
@@ -99,26 +82,7 @@ async function saveState(
   etag?: string,
   baseHash?: string,
 ): Promise<void> {
-  if (!packSha256) return;
-  const bundle = getBundle(packSha256);
-  // The envelope's baseHash is the optimistic-concurrency precondition:
-  // the hash of the stored state this save derives from, carried forward
-  // from the load unchanged (the form the served-state sync stands on).
-  // Hashing the new state here instead makes the hosted adapter's
-  // If-Match and body base_hash disagree by construction, and the server
-  // refuses every save. Only a first save with no loaded envelope behind
-  // it (the offline form) hashes the state being saved.
-  const carried =
-    baseHash ??
-    (await sha256Hex(new TextEncoder().encode(JSON.stringify(state))));
-  const envelope: StateSnapshotEnvelope<WaveAState> = {
-    mosId: packSha256,
-    baseHash: carried,
-    etag,
-    updatedAt: new Date().toISOString(),
-    state,
-  };
-  await bundle.storage.saveSnapshot(envelope, snapshotKey(packSha256));
+  await saveSnapshotEnvelope(SNAPSHOT_KEY, packSha256, state, etag, baseHash);
 }
 
 export async function loadWaveAState(packSha256: string): Promise<WaveAState> {
@@ -201,15 +165,15 @@ export async function listPlacements(packSha256: string): Promise<PlacementRecor
 }
 
 export async function putPlacement(rec: PlacementRecord): Promise<void> {
-  const { state, etag } = await loadEnvelope(rec.packSha256);
+  const { state, etag, baseHash } = await loadEnvelope(rec.packSha256);
   const rest = state.placements.filter((r) => r.placementId !== rec.placementId);
-  await saveState(rec.packSha256, { ...state, placements: [...rest, rec] }, etag);
+  await saveState(rec.packSha256, { ...state, placements: [...rest, rec] }, etag, baseHash);
 }
 
 export async function deletePlacement(packSha256: string, placementId: string): Promise<void> {
-  const { state, etag } = await loadEnvelope(packSha256);
+  const { state, etag, baseHash } = await loadEnvelope(packSha256);
   const next = state.placements.filter((r) => r.placementId !== placementId);
-  await saveState(packSha256, { ...state, placements: next }, etag);
+  await saveState(packSha256, { ...state, placements: next }, etag, baseHash);
 }
 
 export async function listSavedViews(packSha256: string): Promise<SavedViewRecord[]> {
@@ -217,15 +181,15 @@ export async function listSavedViews(packSha256: string): Promise<SavedViewRecor
 }
 
 export async function putSavedView(rec: SavedViewRecord): Promise<void> {
-  const { state, etag } = await loadEnvelope(rec.packSha256);
+  const { state, etag, baseHash } = await loadEnvelope(rec.packSha256);
   const rest = state.savedViews.filter((r) => r.viewId !== rec.viewId);
-  await saveState(rec.packSha256, { ...state, savedViews: [...rest, rec] }, etag);
+  await saveState(rec.packSha256, { ...state, savedViews: [...rest, rec] }, etag, baseHash);
 }
 
 export async function deleteSavedView(packSha256: string, viewId: string): Promise<void> {
-  const { state, etag } = await loadEnvelope(packSha256);
+  const { state, etag, baseHash } = await loadEnvelope(packSha256);
   const next = state.savedViews.filter((r) => r.viewId !== viewId);
-  await saveState(packSha256, { ...state, savedViews: next }, etag);
+  await saveState(packSha256, { ...state, savedViews: next }, etag, baseHash);
 }
 
 export async function listDowntimePeriods(packSha256: string): Promise<DowntimePeriodRecord[]> {
@@ -233,7 +197,7 @@ export async function listDowntimePeriods(packSha256: string): Promise<DowntimeP
 }
 
 export async function putDowntimePeriod(rec: DowntimePeriodRecord): Promise<void> {
-  const { state, etag } = await loadEnvelope(rec.packSha256);
+  const { state, etag, baseHash } = await loadEnvelope(rec.packSha256);
   const rest = (state.downtimePeriods ?? []).filter((r) => r.periodId !== rec.periodId);
-  await saveState(rec.packSha256, { ...state, downtimePeriods: [...rest, rec] }, etag);
+  await saveState(rec.packSha256, { ...state, downtimePeriods: [...rest, rec] }, etag, baseHash);
 }

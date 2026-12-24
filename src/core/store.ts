@@ -13,6 +13,8 @@ import {
   getDefaultStarterPackId,
   getPackDescriptor,
   getRegisteredPacks,
+  SENTINEL_STORAGE_KEY,
+  UNLOADED_STORAGE_KEY,
   normalizePackKey,
   packStorageKey,
   resolvePackIdFromUrl,
@@ -141,7 +143,7 @@ export class TrackerStore {
       // an act.
       let unloadStands = false;
       try {
-        unloadStands = localStorage.getItem("tracker-unloaded") === "1";
+        unloadStands = localStorage.getItem(UNLOADED_STORAGE_KEY) === "1";
       } catch { /* localStorage may not stand on this origin */ }
       if (!unloadStands && typeof __BUILD_TARGET__ !== "undefined" && __BUILD_TARGET__ === "hosted-web") {
         const defaultId = getDefaultStarterPackId();
@@ -178,7 +180,7 @@ export class TrackerStore {
     this.report.fileSystemAccess =
       typeof (window as unknown as { showSaveFilePicker?: unknown }).showSaveFilePicker === "function";
     try {
-      this.report.localStorageSentinel = localStorage.getItem("tracker-sentinel");
+      this.report.localStorageSentinel = localStorage.getItem(SENTINEL_STORAGE_KEY);
     } catch {
       this.report.localStorageSentinel = null;
     }
@@ -228,7 +230,7 @@ export class TrackerStore {
       const sentinelKey = packStorageKey(this.sentinel.population, "sentinel");
       const sentinelPayload = JSON.stringify({ packId: this.sentinel.packId, population: this.sentinel.population, savedAt: new Date().toISOString() });
       localStorage.setItem(sentinelKey, sentinelPayload);
-      localStorage.setItem("tracker-sentinel", sentinelPayload);
+      localStorage.setItem(SENTINEL_STORAGE_KEY, sentinelPayload);
     } catch { /* localStorage on file:// is undefined behavior; tolerated */ }
   }
 
@@ -387,8 +389,8 @@ export class TrackerStore {
       } catch { /* the in-memory standing is already down */ }
     }
     try {
-      localStorage.removeItem("tracker-sentinel");
-      localStorage.setItem("tracker-unloaded", "1");
+      localStorage.removeItem(SENTINEL_STORAGE_KEY);
+      localStorage.setItem(UNLOADED_STORAGE_KEY, "1");
     } catch { /* localStorage may not stand on this origin */ }
     this.report.restoredFromStorage = false;
     this.emit();
@@ -397,7 +399,7 @@ export class TrackerStore {
   /** A population stands by an act: the unload marker clears. */
   private clearUnloadMarker(): void {
     try {
-      localStorage.removeItem("tracker-unloaded");
+      localStorage.removeItem(UNLOADED_STORAGE_KEY);
     } catch { /* localStorage may not stand on this origin */ }
   }
 
