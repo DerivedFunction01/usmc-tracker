@@ -3118,6 +3118,41 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): partially cured —
   this side's census, and whose tree carries no
   layer instrument scoped to a tree that does not
   exist in it (IP-8's verification form).
+- Census over the promoted checkpoint-040
+  (2026-12-23, the Step 3 verification act;
+  checkpoint-040 at 7033466, published as release
+  index seq 51): discharged in part, not in full;
+  the row stands implemented-unverified. Standing:
+  AGENTS.md, as restated by the union act, reads
+  true against the tree (shell wiring only, the
+  views grouped by family, the kit's five sheets,
+  the gate's landed form); ADAPTER-BOUNDARY.md's
+  adapter homes resolve (src/adapters/types.ts and
+  the two edge homes stand); the layer-instrument
+  limb stands cured (the vendored bundle is gone;
+  the boundary gate reads this tree). Failing, the
+  naming limb, in the form this row's state note
+  predicted: SPEC.md, README.md,
+  docs/REPO-LAYOUT.md, ADAPTER-BOUNDARY.md, and
+  specs/invariants.md still title themselves
+  checkpoint-037, G-C4 v3.28.0-cp037-rc1, over a
+  tree whose face is checkpoint-040 at
+  3.29.0-cp040-rc1; SPEC.md (lines 19 to 22) still
+  homes Work Packages, MMP, I/O, and Wave A in
+  src/shell/wp, src/shell/mmp, src/shell/io, and
+  src/shell/waveA, folders the rework's discard
+  removed entire; docs/REPO-LAYOUT.md (line 8)
+  still describes scripts/ as carrying the static
+  Python gate legs, the vendored sds_bundle, and
+  scripts/scanner, all deleted by the gate
+  reorganization and the heritage deletion. The
+  census is recorded in full in the verification
+  record (webapp-loop/checkpoint-040-step3-blind-
+  verification-2026-12-23.md). Cure: a governing-
+  surface restatement to the checkpoint-040 tree,
+  a named follow-on for the register rounds;
+  closure remains the verifier's census over a
+  promoted checkpoint whose documents name it.
 
 ## DV-041. The candidate tree's server source stands empty
 
