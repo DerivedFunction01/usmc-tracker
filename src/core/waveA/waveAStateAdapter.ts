@@ -18,6 +18,18 @@ import type {
 
 const SNAPSHOT_KEY = "wave-a";
 
+/** The wave-a partition, one form for write and read in both targets:
+ * the bundle's mos identity is the mounted pack's registry id (the
+ * identity the hosted server resolves), and the records pack's lineage
+ * sha rides the snapshot key, so acts stay partitioned per records-pack
+ * generation while the partition itself stands servable. Keying the
+ * bundle by the lineage sha instead sends every hosted load and save to
+ * a pack identity the server cannot resolve, where loads read as empty
+ * and saves are refused unseen. */
+function snapshotKey(packSha256: string): string {
+  return `${SNAPSHOT_KEY}:${packSha256}`;
+}
+
 function getBundle(packSha256: string): AdapterBundle {
   return getWaveABundle(packSha256);
 }
@@ -66,13 +78,15 @@ export async function probeWaveABackend(packSha256 = "default"): Promise<string>
 async function loadEnvelope(packSha256: string): Promise<{
   state: WaveAState;
   etag?: string;
+  baseHash?: string;
 }> {
   if (!packSha256) return { state: emptyState("") };
   const bundle = getBundle(packSha256);
-  const env = await bundle.storage.loadSnapshot<WaveAState>(SNAPSHOT_KEY);
+  const env = await bundle.storage.loadSnapshot<WaveAState>(snapshotKey(packSha256));
   return {
     state: normalizeState(packSha256, env?.state),
     etag: env?.etag,
+    baseHash: env?.baseHash,
   };
 }
 
@@ -80,19 +94,28 @@ async function saveState(
   packSha256: string,
   state: WaveAState,
   etag?: string,
+  baseHash?: string,
 ): Promise<void> {
   if (!packSha256) return;
   const bundle = getBundle(packSha256);
-  const encoded = new TextEncoder().encode(JSON.stringify(state));
-  const baseHash = await sha256Hex(encoded);
+  // The envelope's baseHash is the optimistic-concurrency precondition:
+  // the hash of the stored state this save derives from, carried forward
+  // from the load unchanged (the form the served-state sync stands on).
+  // Hashing the new state here instead makes the hosted adapter's
+  // If-Match and body base_hash disagree by construction, and the server
+  // refuses every save. Only a first save with no loaded envelope behind
+  // it (the offline form) hashes the state being saved.
+  const carried =
+    baseHash ??
+    (await sha256Hex(new TextEncoder().encode(JSON.stringify(state))));
   const envelope: StateSnapshotEnvelope<WaveAState> = {
     mosId: packSha256,
-    baseHash,
+    baseHash: carried,
     etag,
     updatedAt: new Date().toISOString(),
     state,
   };
-  await bundle.storage.saveSnapshot(envelope, SNAPSHOT_KEY);
+  await bundle.storage.saveSnapshot(envelope, snapshotKey(packSha256));
 }
 
 export async function loadWaveAState(packSha256: string): Promise<WaveAState> {
@@ -105,15 +128,15 @@ export async function listTriageDecisions(packSha256: string): Promise<TriageDec
 }
 
 export async function putTriageDecision(rec: TriageDecisionRecord): Promise<void> {
-  const { state, etag } = await loadEnvelope(rec.packSha256);
+  const { state, etag, baseHash } = await loadEnvelope(rec.packSha256);
   const rest = state.triageDecisions.filter((r) => r.id !== rec.id);
-  await saveState(rec.packSha256, { ...state, triageDecisions: [...rest, rec] }, etag);
+  await saveState(rec.packSha256, { ...state, triageDecisions: [...rest, rec] }, etag, baseHash);
 }
 
 export async function deleteTriageDecision(packSha256: string, id: string): Promise<void> {
-  const { state, etag } = await loadEnvelope(packSha256);
+  const { state, etag, baseHash } = await loadEnvelope(packSha256);
   const next = state.triageDecisions.filter((r) => r.id !== id);
-  await saveState(packSha256, { ...state, triageDecisions: next }, etag);
+  await saveState(packSha256, { ...state, triageDecisions: next }, etag, baseHash);
 }
 
 export async function listCustodyEvents(packSha256: string): Promise<CustodyEventRecord[]> {
@@ -121,9 +144,9 @@ export async function listCustodyEvents(packSha256: string): Promise<CustodyEven
 }
 
 export async function putCustodyEvent(rec: CustodyEventRecord): Promise<void> {
-  const { state, etag } = await loadEnvelope(rec.packSha256);
+  const { state, etag, baseHash } = await loadEnvelope(rec.packSha256);
   const rest = state.custodyEvents.filter((r) => r.eventId !== rec.eventId);
-  await saveState(rec.packSha256, { ...state, custodyEvents: [...rest, rec] }, etag);
+  await saveState(rec.packSha256, { ...state, custodyEvents: [...rest, rec] }, etag, baseHash);
 }
 
 export async function listTurnoverSnapshots(packSha256: string): Promise<TurnoverSnapshotRecord[]> {
@@ -131,9 +154,9 @@ export async function listTurnoverSnapshots(packSha256: string): Promise<Turnove
 }
 
 export async function putTurnoverSnapshot(rec: TurnoverSnapshotRecord): Promise<void> {
-  const { state, etag } = await loadEnvelope(rec.packSha256);
+  const { state, etag, baseHash } = await loadEnvelope(rec.packSha256);
   const rest = state.turnoverSnapshots.filter((r) => r.snapshotId !== rec.snapshotId);
-  await saveState(rec.packSha256, { ...state, turnoverSnapshots: [...rest, rec] }, etag);
+  await saveState(rec.packSha256, { ...state, turnoverSnapshots: [...rest, rec] }, etag, baseHash);
 }
 
 export async function listLifecycleActs(packSha256: string): Promise<LifecycleActRecord[]> {
@@ -141,9 +164,9 @@ export async function listLifecycleActs(packSha256: string): Promise<LifecycleAc
 }
 
 export async function putLifecycleAct(rec: LifecycleActRecord): Promise<void> {
-  const { state, etag } = await loadEnvelope(rec.packSha256);
+  const { state, etag, baseHash } = await loadEnvelope(rec.packSha256);
   const rest = state.lifecycleActs.filter((r) => r.actId !== rec.actId);
-  await saveState(rec.packSha256, { ...state, lifecycleActs: [...rest, rec] }, etag);
+  await saveState(rec.packSha256, { ...state, lifecycleActs: [...rest, rec] }, etag, baseHash);
 }
 
 export async function listQueueResolutions(packSha256: string): Promise<QueueResolutionAct[]> {
@@ -151,9 +174,9 @@ export async function listQueueResolutions(packSha256: string): Promise<QueueRes
 }
 
 export async function putQueueResolution(rec: QueueResolutionAct): Promise<void> {
-  const { state, etag } = await loadEnvelope(rec.packSha256);
+  const { state, etag, baseHash } = await loadEnvelope(rec.packSha256);
   const rest = state.queueResolutions.filter((r) => r.resolutionId !== rec.resolutionId);
-  await saveState(rec.packSha256, { ...state, queueResolutions: [...rest, rec] }, etag);
+  await saveState(rec.packSha256, { ...state, queueResolutions: [...rest, rec] }, etag, baseHash);
 }
 
 export async function listLocationMovements(packSha256: string): Promise<LocationMovementRecord[]> {
@@ -161,11 +184,12 @@ export async function listLocationMovements(packSha256: string): Promise<Locatio
 }
 
 export async function appendLocationMovement(rec: LocationMovementRecord): Promise<void> {
-  const { state, etag } = await loadEnvelope(rec.packSha256);
+  const { state, etag, baseHash } = await loadEnvelope(rec.packSha256);
   await saveState(
     rec.packSha256,
     { ...state, locationMovements: [...state.locationMovements, rec] },
     etag,
+    baseHash,
   );
 }
 
