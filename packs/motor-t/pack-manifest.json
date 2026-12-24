@@ -26,7 +26,7 @@
     "assets": 58,
     "assemblies": 7,
     "parts": 528,
-    "manuals": 0,
+    "manuals": 11,
     "figures": 35,
     "callouts": 0
   },
@@ -297,6 +297,61 @@
       "sha256": "238e45d4a3adb03c2ed0ef03ab90083076578909bd722eb00fdd291fa6f492ff"
     },
     {
+      "path": "documents/tm-9-2320-280-10.txt",
+      "bytes": 479786,
+      "sha256": "35de827e3033739c6784f1b3d113797d3f7e39f08b21c5de6abe6373218a660c"
+    },
+    {
+      "path": "documents/tm-9-2320-280-20-1.txt",
+      "bytes": 563954,
+      "sha256": "5769849c1cfe79386dd5fa961c1d49c0eac2a86fb92fe5dca327cb08d755ccbe"
+    },
+    {
+      "path": "documents/tm-9-2320-280-20-2.txt",
+      "bytes": 1090791,
+      "sha256": "0ebda81f6f82db7ec04f416ed7591cecc59b5320229273c54d55b2d920837e2e"
+    },
+    {
+      "path": "documents/tm-9-2320-280-20-3.txt",
+      "bytes": 1328923,
+      "sha256": "900c9a373ac2cc6830a257e6513e25717e14821e17b38f9fa79fae1fb184349c"
+    },
+    {
+      "path": "documents/tm-9-2320-280-24p-1.txt",
+      "bytes": 1354425,
+      "sha256": "8a2f8b5d6b1ff2c8a161d5f8e6e45c5134fd94c3b25895e33c778d2ba9e1ac53"
+    },
+    {
+      "path": "documents/tm-9-2320-280-24p-2.txt",
+      "bytes": 1411283,
+      "sha256": "7d35c1147e8e1c6885b4814227b22b81c6114d320db39f415bdb8c3fe5af09d4"
+    },
+    {
+      "path": "documents/tm-9-2320-280-34.txt",
+      "bytes": 1331172,
+      "sha256": "a9a5eb24b69f5eb74ae101dc71624711e96349fdaf5f721bec51d7d7f3d3bf1c"
+    },
+    {
+      "path": "documents/tm-9-2320-387-10.txt",
+      "bytes": 304563,
+      "sha256": "42d185d5b06fc489cef5503cf5b3947bdacd2ee0ea66395cfff731e498287c2f"
+    },
+    {
+      "path": "documents/tm-9-2320-387-24-1.txt",
+      "bytes": 1416594,
+      "sha256": "0a22b7bad75e5e4471dcdf12cce11d2521448a30fb72bb708a88817c4ee7fc06"
+    },
+    {
+      "path": "documents/tm-9-2320-387-24p.txt",
+      "bytes": 1254546,
+      "sha256": "1e89dfd727e8ab0f7ece55ddf73615cecb9cae068f983041ab75a7ca78a412bb"
+    },
+    {
+      "path": "documents/tm-9-2330-392-14p.txt",
+      "bytes": 386105,
+      "sha256": "84491d5159ff755d119a8aa5378a1a1d014643c85ab875a2ec50ee84aba0cc3f"
+    },
+    {
       "path": "embedded-meshes-mt.json",
       "bytes": 580,
       "sha256": "45697f5de272f890dc05708c5d5539556e94e0c1df271bb66683a78dd4f4dace"
@@ -322,8 +377,258 @@
       "sha256": "39973603a1fcd3ec95dfd4c7c0f862ae6554ab3ef82ae061e9002f6d61fb36ad"
     }
   ],
-  "source_manuals": [],
-  "created_at": "2026-12-24T20:50:17Z",
+  "source_manuals": [
+    {
+      "tm": "TM 9-2320-280-24P-1",
+      "title": "Repair Parts and Special Tools Lists, HMMWV M998 Series, Vol 1 of 2 (USMC TM 2320-24P/8B)",
+      "kind": "rpstl",
+      "edition": "30 March 2001, with Change 2",
+      "distribution": "Approved for public release; distribution is unlimited",
+      "file": {
+        "path": "documents/tm-9-2320-280-24p-1.txt",
+        "bytes": 1354425,
+        "sha256": "8a2f8b5d6b1ff2c8a161d5f8e6e45c5134fd94c3b25895e33c778d2ba9e1ac53"
+      },
+      "source_pdf_sha256": "8d8c134e3561baf798c67cfd18f4994eb4af723a854e98b47d229ad9ef444624",
+      "anchors": {
+        "figures_decomposed": 336,
+        "register_items": [
+          "MT-00003",
+          "MT-00004",
+          "MT-00005",
+          "MT-00006",
+          "MT-00007",
+          "MT-00008",
+          "MT-00009",
+          "MT-00010",
+          "MT-00011",
+          "MT-00012",
+          "MT-00013",
+          "MT-00014",
+          "MT-00015",
+          "MT-00016",
+          "MT-00017",
+          "MT-00018",
+          "MT-00019",
+          "MT-00020",
+          "MT-00021",
+          "MT-00022",
+          "MT-00023",
+          "MT-00024",
+          "MT-00025",
+          "MT-00026",
+          "MT-00027",
+          "MT-00028",
+          "MT-00029",
+          "MT-00044"
+        ],
+        "register_figures": [
+          "PLT-MT-F144",
+          "PLT-MT-F169",
+          "PLT-MT-F20"
+        ]
+      }
+    },
+    {
+      "tm": "TM 9-2320-280-24P-2",
+      "title": "Repair Parts and Special Tools Lists, HMMWV M998 Series, Vol 2 of 2 (USMC TM 2320-24P/8B)",
+      "kind": "rpstl",
+      "edition": "March 2002, with Change 2",
+      "distribution": "Approved for public release; distribution is unlimited",
+      "file": {
+        "path": "documents/tm-9-2320-280-24p-2.txt",
+        "bytes": 1411283,
+        "sha256": "7d35c1147e8e1c6885b4814227b22b81c6114d320db39f415bdb8c3fe5af09d4"
+      },
+      "source_pdf_sha256": "8622b14aaac357854440dddc6b3c88cd968c2d6c21177896774f83b8166b9dc1",
+      "anchors": {
+        "figures_decomposed": 200,
+        "figures_in_book": 205,
+        "register_items": [
+          "MT-00030",
+          "MT-00031",
+          "MT-00032",
+          "MT-00033",
+          "MT-00034",
+          "MT-00035",
+          "MT-00036",
+          "MT-00037",
+          "MT-00038",
+          "MT-00039",
+          "MT-00040",
+          "MT-00041",
+          "MT-00042",
+          "MT-00043"
+        ],
+        "register_figures": [
+          "PLT-MT-F333"
+        ]
+      }
+    },
+    {
+      "tm": "TM 9-2320-387-24P",
+      "title": "Repair Parts and Special Tools Lists, HMMWV ECV: M1113, M1114, M1151, M1152, M1165 (USMC TM 11033-INP)",
+      "kind": "rpstl",
+      "edition": "31 March 2002, with Change 1 (30 July 2004); edition of record is the Change 2 state (31 May 2006), carried text at the acquired Change 1 state",
+      "distribution": "Approved for public release; distribution is unlimited",
+      "file": {
+        "path": "documents/tm-9-2320-387-24p.txt",
+        "bytes": 1254546,
+        "sha256": "1e89dfd727e8ab0f7ece55ddf73615cecb9cae068f983041ab75a7ca78a412bb"
+      },
+      "source_pdf_sha256": "7840c203af168bed427f4fb26f056e35f054f1c1430eade10599cefb2398eb5a",
+      "anchors": {
+        "figures_decomposed": 347
+      }
+    },
+    {
+      "tm": "TM 9-2330-392-14P",
+      "title": "Operator, Unit, and Direct Support Maintenance Manual with Repair Parts and Special Tools List, Trailer M1101/M1102 (RPSTL at Appendix F)",
+      "kind": "rpstl",
+      "edition": "1 October 1995, with Changes 1 and 2",
+      "distribution": "Approved for public release; distribution is unlimited",
+      "file": {
+        "path": "documents/tm-9-2330-392-14p.txt",
+        "bytes": 386105,
+        "sha256": "84491d5159ff755d119a8aa5378a1a1d014643c85ab875a2ec50ee84aba0cc3f"
+      },
+      "source_pdf_sha256": "4be98cd0284cfdd1b2c8f32a9d6cfabd8b801def8e178d6bbbf1bc69da0ebd85",
+      "anchors": {
+        "figures_decomposed": 16
+      }
+    },
+    {
+      "tm": "TM 9-2320-280-10",
+      "title": "Operator's Manual, HMMWV M998 Series",
+      "kind": "operator",
+      "edition": "1996, with Change 3",
+      "distribution": "Approved for public release; distribution is unlimited",
+      "file": {
+        "path": "documents/tm-9-2320-280-10.txt",
+        "bytes": 479786,
+        "sha256": "35de827e3033739c6784f1b3d113797d3f7e39f08b21c5de6abe6373218a660c"
+      },
+      "source_pdf_sha256": "cb95195c7255f3739b0085530051b8b47156d23a85d79991907bec055d3b7701",
+      "anchors": {
+        "register_items": [
+          "MT-00048",
+          "MT-00049",
+          "MT-00050",
+          "MT-00051",
+          "MT-00052",
+          "MT-00053",
+          "MT-00054",
+          "MT-00055",
+          "MT-00056",
+          "MT-00057",
+          "MT-00058",
+          "MT-00059",
+          "MT-00060",
+          "MT-00061",
+          "MT-00062",
+          "MT-00063",
+          "MT-00064",
+          "MT-00065",
+          "MT-00066",
+          "MT-00067"
+        ],
+        "register_figures": [
+          "PLT-MT-APPB"
+        ],
+        "appendix": "Appendix B, Components of End Item and Basic Issue Items Lists"
+      }
+    },
+    {
+      "tm": "TM 9-2320-280-20-1",
+      "title": "Unit Maintenance, HMMWV M998 Series, Vol 1 of 3",
+      "kind": "maintenance",
+      "edition": "30 June 1999",
+      "distribution": "Approved for public release; distribution is unlimited",
+      "file": {
+        "path": "documents/tm-9-2320-280-20-1.txt",
+        "bytes": 563954,
+        "sha256": "5769849c1cfe79386dd5fa961c1d49c0eac2a86fb92fe5dca327cb08d755ccbe"
+      },
+      "source_pdf_sha256": "f869645ac72ac2d08e45b7af35263a8aefe393e7a3777536e906e3d997ecf776",
+      "anchors": {}
+    },
+    {
+      "tm": "TM 9-2320-280-20-2",
+      "title": "Unit Maintenance, HMMWV M998 Series, Vol 2 of 3",
+      "kind": "maintenance",
+      "edition": "30 June 1999",
+      "distribution": "Approved for public release; distribution is unlimited",
+      "file": {
+        "path": "documents/tm-9-2320-280-20-2.txt",
+        "bytes": 1090791,
+        "sha256": "0ebda81f6f82db7ec04f416ed7591cecc59b5320229273c54d55b2d920837e2e"
+      },
+      "source_pdf_sha256": "0a6f8089a861aa901b4b70f931045457dded87f6c619a5129189898cc6dd0d74",
+      "anchors": {}
+    },
+    {
+      "tm": "TM 9-2320-280-20-3",
+      "title": "Unit Maintenance, HMMWV M998 Series, Vol 3 of 3",
+      "kind": "maintenance",
+      "edition": "30 June 1999",
+      "distribution": "Approved for public release; distribution is unlimited",
+      "file": {
+        "path": "documents/tm-9-2320-280-20-3.txt",
+        "bytes": 1328923,
+        "sha256": "900c9a373ac2cc6830a257e6513e25717e14821e17b38f9fa79fae1fb184349c"
+      },
+      "source_pdf_sha256": "90d11ebb3df0daa718faa23ea8b404da684af6fd26d80ce45cb0545de475f467",
+      "anchors": {}
+    },
+    {
+      "tm": "TM 9-2320-280-34",
+      "title": "Direct Support and General Support Maintenance, HMMWV M998 Series",
+      "kind": "maintenance",
+      "edition": "16 March 2001",
+      "distribution": "Approved for public release; distribution is unlimited",
+      "file": {
+        "path": "documents/tm-9-2320-280-34.txt",
+        "bytes": 1331172,
+        "sha256": "a9a5eb24b69f5eb74ae101dc71624711e96349fdaf5f721bec51d7d7f3d3bf1c"
+      },
+      "source_pdf_sha256": "ce8ff97177406a11f6996567a1c35f25856115d183f90bac93ef4f6ec9ef1c4a",
+      "anchors": {}
+    },
+    {
+      "tm": "TM 9-2320-387-10",
+      "title": "Operator's Manual, M1113 and M1114",
+      "kind": "operator",
+      "edition": "15 October 2001, with Change 1",
+      "distribution": "Approved for public release; distribution is unlimited",
+      "file": {
+        "path": "documents/tm-9-2320-387-10.txt",
+        "bytes": 304563,
+        "sha256": "42d185d5b06fc489cef5503cf5b3947bdacd2ee0ea66395cfff731e498287c2f"
+      },
+      "source_pdf_sha256": "227de2bf9178569c13914a2d16c1e2590cdd2d07df32aafaf3a99fedbec6812b",
+      "anchors": {
+        "work_packages": [
+          "WP-MT-PMCS-BEFORE-ANNUAL",
+          "WP-MT-SL3-HMMWV"
+        ]
+      }
+    },
+    {
+      "tm": "TM 9-2320-387-24-1",
+      "title": "Unit, Direct Support, and General Support Maintenance, M1113 and M1114, Vol 1",
+      "kind": "maintenance",
+      "edition": "31 October 2001",
+      "distribution": "Approved for public release; distribution is unlimited",
+      "file": {
+        "path": "documents/tm-9-2320-387-24-1.txt",
+        "bytes": 1416594,
+        "sha256": "0a22b7bad75e5e4471dcdf12cce11d2521448a30fb72bb708a88817c4ee7fc06"
+      },
+      "source_pdf_sha256": "96e20a2a94143d2fb12a726669d38f4da9b93de570424e968e4a0bbb66e18ef4",
+      "anchors": {}
+    }
+  ],
+  "created_at": "2026-12-24T23:09:14Z",
   "extensions": {
     "archetype_count": 7,
     "commercial_brands_grounded": [

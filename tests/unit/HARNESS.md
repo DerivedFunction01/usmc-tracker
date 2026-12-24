@@ -69,7 +69,9 @@ Standing coverage, by surface, at the suite's landing:
 - `src/core/domain`: humanLabels, locateRoute, mediaHotspot, and
   structureFamily in `domain-labels`; workPackageRollup,
   workPackageSchema, and mmpSchema in `domain-work`; recordGovernance,
-  workflowContracts, and xlsxWriter in `domain-records`.
+  workflowContracts, and xlsxWriter in `domain-records`. The
+  parts-request packet builder (partsRequestPacket) stands in
+  `parts-request-packet`.
   itemProjections, adapterTypes, ioTypes, themeTypes, and
   waveATypes are type-only modules; they carry no runtime behavior
   for a unit form to exercise, and their contracts are enforced by

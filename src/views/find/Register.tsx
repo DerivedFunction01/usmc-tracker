@@ -40,6 +40,12 @@ import {
 } from "../../core/ports/facades/labels";
 import { fscOfNsn } from "../../core/ports/facades/identifiers";
 import { formatDisplayDateTime } from "../../core/ports/facades/dates";
+import {
+  buildPartsRequestPacket,
+  partsRequestPacketFilename,
+  renderPartsRequestPacket,
+} from "../../core/ports/facades/partsRequest";
+import { downloadBlob } from "../../core/ports/facades/ioUtils";
 
 function label(item: Row): string {
   return String(item.canonical_name || item.name_as_written || item.id);
@@ -160,6 +166,9 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
   const [lcTarget, setLcTarget] = useState("");
   const [lcCalDue, setLcCalDue] = useState("");
   const [lcMsg, setLcMsg] = useState("");
+  const [prQty, setPrQty] = useState("");
+  const [prDisc, setPrDisc] = useState("");
+  const [prMsg, setPrMsg] = useState("");
   const lifecycleActs = useLifecycleActs(inspectedId);
   const itemMovements = useItemMovements(inspectedId);
   const kitSplits = useKitSplits();
@@ -668,6 +677,57 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
               {lifecycleActs.acts.length === 0 && (
                 <EmptyStrip message="No lifecycle acts stand performed on this record." />
               )}
+            </div>
+          </section>
+          <section aria-label="Parts request packet">
+            <h3 className="ui-section-title">Parts Request</h3>
+            <div className="ui-form-grid">
+              <Field label="Quantity">
+                <Input
+                  value={prQty}
+                  onChange={(event) => setPrQty(event.target.value)}
+                  placeholder="Quantity requested (required)"
+                />
+              </Field>
+              <Field label="Discrepancy">
+                <Input
+                  value={prDisc}
+                  onChange={(event) => setPrDisc(event.target.value)}
+                  placeholder="Discrepancy the request answers (required)"
+                />
+              </Field>
+              <div>
+                <Button
+                  size="compact"
+                  variant="primary"
+                  onClick={() => {
+                    const result = buildPartsRequestPacket({
+                      itemId: String(inspectedRow.id ?? ""),
+                      nomenclature: label(inspectedRow),
+                      nsn: cleanText(inspectedRow.nsn),
+                      partNumber: cleanText(inspectedRow.part_number),
+                      cage: cleanText(inspectedRow.cage),
+                      plateId: cleanText(inspectedRow.plate_id),
+                      calloutNo: cleanText(inspectedRow.callout_no),
+                      quantity: Number(prQty),
+                      discrepancy: prDisc,
+                    });
+                    if (!result.ok) {
+                      setPrMsg(`Packet refused: missing ${result.missing.join(", ")}`);
+                      return;
+                    }
+                    downloadBlob(
+                      renderPartsRequestPacket(result.packet),
+                      partsRequestPacketFilename(result.packet),
+                      "text/plain",
+                    );
+                    setPrMsg(`Packet produced: ${partsRequestPacketFilename(result.packet)}`);
+                  }}
+                >
+                  Produce packet
+                </Button>
+              </div>
+              {prMsg && <p className="ui-muted">{prMsg}</p>}
             </div>
           </section>
         </>
