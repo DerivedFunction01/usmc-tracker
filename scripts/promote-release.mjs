@@ -18,13 +18,12 @@
 // Supports standalone --check immutability and SHA-256 parity inspection
 // without requiring promotion-only flags (--release-id, --critic-ref).
 import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import {
   existsSync, lstatSync, readFileSync, readdirSync, statSync, writeFileSync,
 } from "node:fs";
 import { join, resolve } from "node:path";
 import { gzipSync, gunzipSync } from "node:zlib";
-import { manifestEntryForPath, sha256File } from "./derive-manifest-evidence.mjs";
+import { manifestEntryForPath, sha256Bytes, sha256File } from "./derive-manifest-evidence.mjs";
 
 const EXCLUDE_DIRS = new Set([".git", "node_modules", "__pycache__", ".pytest_cache"]);
 const EXCLUDE_EXTS = new Set([".pyc", ".pyo"]);
@@ -188,7 +187,7 @@ export function buildTarball(repo, outTar) {
   if (remainder !== 0) tar = Buffer.concat([tar, Buffer.alloc(10240 - remainder, 0)]);
   const gz = gzipSync(tar, { level: 9 });
   writeFileSync(outTar, gz);
-  return { bytes: gz.length, sha256: createHash("sha256").update(gz).digest("hex"), entries: files.length };
+  return { bytes: gz.length, sha256: sha256Bytes(gz), entries: files.length };
 }
 
 export function readTarball(tarPath) {
@@ -233,7 +232,7 @@ export function verifyTarballParity(manifestPath, tarPath) {
   const entries = readTarball(tarPath);
   const member = entries.find((e) => e.name === "RELEASE-MANIFEST.json");
   if (!member) return { ok: false, message: `RELEASE-MANIFEST.json missing inside tarball: ${tarPath}` };
-  const tarSha = createHash("sha256").update(member.content).digest("hex");
+  const tarSha = sha256Bytes(member.content);
   if (diskSha !== tarSha) return { ok: false, message: `SHA-256 mismatch: disk=${diskSha} vs tarball=${tarSha}` };
   return { ok: true, message: `SHA-256 parity OK (${diskSha})` };
 }
@@ -487,7 +486,7 @@ function main() {
       const entries = readTarball(resolve(args.packageTarball));
       const member = entries.find((e) => e.name === "RELEASE-MANIFEST.json");
       if (!member) return fail(`RELEASE-MANIFEST.json missing inside tarball: ${args.packageTarball}`);
-      manifestSha256 = createHash("sha256").update(member.content).digest("hex");
+      manifestSha256 = sha256Bytes(member.content);
     } else {
       manifestSha256 = sha256File(manifestPath);
     }

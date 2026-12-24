@@ -4,8 +4,8 @@
  * Node/npm playwright-core + /usr/bin/chromium, offline file:// only.
  * Verifies 100% unique SHA-256 hashes across all captured PNGs and 0 console/page errors.
  */
-import crypto from "node:crypto";
 import { createRequire } from "node:module";
+import { sha256File } from "../../derive-manifest-evidence.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -47,10 +47,6 @@ fs.mkdirSync(SHOTS_DIR, { recursive: true });
 
 const consoleErrors = [];
 const pageErrors = [];
-
-function sha256File(fp) {
-  return crypto.createHash("sha256").update(fs.readFileSync(fp)).digest("hex");
-}
 
 async function setTheme(page, theme) {
   const label = theme.toUpperCase();

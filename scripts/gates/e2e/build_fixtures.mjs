@@ -9,8 +9,8 @@
  * helpers below reproduce CPython json.dumps separators/escaping and
  * round-half-even so the payload bytes match the Python form's.
  */
-import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { sha256Bytes } from "../../derive-manifest-evidence.mjs";
 import { join } from "node:path";
 import initSqlJs from "sql.js";
 import { zipSync } from "fflate";
@@ -20,7 +20,7 @@ const TINY_PNG = Buffer.from(
   "base64",
 );
 
-const sha256Hex = (data) => createHash("sha256").update(data).digest("hex");
+const sha256Hex = sha256Bytes;
 
 // ---- Python-format helpers (json.dumps forms, round-half-even) ----
 function scaledRoundedInt(x, digits) {

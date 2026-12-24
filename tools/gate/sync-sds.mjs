@@ -2,8 +2,8 @@
 // SDS sync: copies the starter's gate-family scanner set into
 // tools/gate/sds/ byte-identical, provenance in sds/SYNC.json.
 // Re-run after any starter gate change; --check verifies only.
-import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { sha256Bytes } from "../../scripts/derive-manifest-evidence.mjs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
@@ -20,10 +20,6 @@ function parseArgs(argv) {
     else if (argv[i] === "--check") check = true;
   }
   return { starter, check };
-}
-
-function sha256(buf) {
-  return createHash("sha256").update(buf).digest("hex");
 }
 
 function catalogSelection(starter) {
@@ -58,10 +54,10 @@ function main() {
   for (const { source, dest } of picked) {
     const bytes = readFileSync(join(starter, source));
     const destFull = join(REPO_ROOT, dest);
-    const digest = sha256(bytes);
+    const digest = sha256Bytes(bytes);
     files.push({ source, dest, sha256: digest });
     if (check) {
-      if (!existsSync(destFull) || sha256(readFileSync(destFull)) !== digest) {
+      if (!existsSync(destFull) || sha256Bytes(readFileSync(destFull)) !== digest) {
         console.log(`  [DRIFT] ${dest}`);
         drift += 1;
       }

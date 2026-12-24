@@ -1,6 +1,6 @@
 /* Synthetic round-trip fixture builder for tools/roundtrip.mjs. */
-import { createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
+import { sha256Bytes } from "../scripts/derive-manifest-evidence.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import initSqlJs from "sql.js";
@@ -8,7 +8,6 @@ import { zipSync } from "fflate";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
-const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 // 1x1 transparent PNG payload used strictly as a synthetic plate image fixture.
 const TINY_PNG = Uint8Array.from(
@@ -133,7 +132,7 @@ export async function buildSyntheticRoundtripPacks(population, outDir) {
     "INSERT INTO items VALUES ('ITM-SYN-003', 'LOC-SYN-OVERFLOW', NULL, NULL, 1, 'Synthetic Pin', 'PIN, SYN', 'SYN-1003', NULL, NULL, 'A', 'synthetic fixture')",
   );
 
-  const imgHash = sha256(TINY_PNG);
+  const imgHash = sha256Bytes(TINY_PNG);
   const imgKey = `${imgHash.slice(0, 2)}/${imgHash}.png`;
   const imgId = `AST-${imgHash.slice(0, 12).toUpperCase()}`;
 
@@ -171,7 +170,7 @@ export async function buildSyntheticRoundtripPacks(population, outDir) {
   );
 
   const dbBytes = db.export();
-  const packId = sha256(dbBytes);
+  const packId = sha256Bytes(dbBytes);
   const recordsManifest = {
     pack_kind: "records",
     pack_id: packId,
@@ -198,7 +197,7 @@ export async function buildSyntheticRoundtripPacks(population, outDir) {
 
   const assetManifest = {
     pack_kind: "assets",
-    pack_id: sha256(TINY_PNG),
+    pack_id: sha256Bytes(TINY_PNG),
     population,
     exporter: "roundtrip-fixture",
     exported_at: exportedAt,

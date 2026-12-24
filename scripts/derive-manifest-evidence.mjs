@@ -14,8 +14,12 @@ export const TRACKED_ARTIFACTS = [
   "server/dist/server/src/router.js",
 ];
 
+export function sha256Bytes(data) {
+  return createHash("sha256").update(data).digest("hex");
+}
+
 export function sha256File(path) {
-  return createHash("sha256").update(readFileSync(path)).digest("hex");
+  return sha256Bytes(readFileSync(path));
 }
 
 function fileMeta(path) {
