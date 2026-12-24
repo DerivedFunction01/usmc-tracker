@@ -3162,6 +3162,37 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): partially cured —
   a named follow-on for the register rounds;
   closure remains the verifier's census over a
   promoted checkpoint whose documents name it.
+- Naming-limb census and cure (2026-12-24, the
+  Step 10 register round, Union 1 lane; census
+  record dv040-naming-limb-census-2026-12-24.md
+  in webapp-loop): the governing set was censused
+  entire against the checkpoint-043 tree on dev
+  and every self-description naming a superseded
+  checkpoint, version, folder home, or deleted
+  machinery was restated to the tree as it stands,
+  on lane branch dv040-naming-limb-2026-12-24 at
+  0ee8e5e off dev f73106a: the five documents the
+  checkpoint-040 census named (README.md, SPEC.md,
+  docs/REPO-LAYOUT.md, ADAPTER-BOUNDARY.md,
+  specs/invariants.md), plus specs/contract.json,
+  specs/acceptance-gates.md, docs/SCANNERS.md,
+  docs/AGNOSTICISM.md, and server/README.md,
+  whose checkpoint, version, homing, and machinery
+  claims the tree likewise contradicted. AGENTS.md
+  read true and stands. The census re-ran over the
+  cured set reading zero contradictions. The row
+  does not close in this act: the scoped
+  version-parity reading over the lane tree leaves
+  one surface failing, evidence/ax_skeleton.json,
+  whose captures still carry the checkpoint-037
+  revision, the standing pre-capture evidence state
+  no document act cures; under the union batching
+  plan the row's movement waits on the union gate's
+  account at Union 1, where the two-state critic's
+  recapture over the union build cures that surface
+  and checkpoint-044 is cut. The row stands
+  implemented-unverified with the naming census
+  discharged and the Union 1 dependency named.
 
 ## DV-041. The candidate tree's server source stands empty
 
@@ -4779,3 +4810,25 @@ closed-other 6, implemented-unverified 2), closed
 residue lines 15, all-time total 51; standing whole
 plus residues equals the all-time total, with the
 DV-026 exception standing as named on the face above.
+
+Maintenance 2026-12-24 (the Step 10 register round,
+DV-040's naming limb, Union 1 lane): no row moves.
+DV-040's naming limb is censused and cured on lane
+branch dv040-naming-limb-2026-12-24 at 0ee8e5e off
+dev f73106a (ten governing documents restated to the
+checkpoint-043 tree; the census re-run reads zero
+contradictions; census record
+dv040-naming-limb-census-2026-12-24.md in
+webapp-loop). The row stands implemented-unverified:
+its movement waits on the Union 1 union gate's
+account, the scoped version-parity reading leaving
+the ax-evidence surface (evidence/ax_skeleton.json,
+checkpoint-037 captures) standing for the Union 1
+critic's recapture, checkpoint-044 the wave's
+checkpoint. The dependency is stated on the row.
+Settled face: standing whole 36 (open 21,
+closed-verified 7, closed-other 6,
+implemented-unverified 2), closed residue lines 15,
+all-time total 51; standing whole plus residues
+equals the all-time total, with the DV-026 exception
+standing as named on the face above.
