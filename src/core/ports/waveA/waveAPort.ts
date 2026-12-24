@@ -1,7 +1,7 @@
 /** Headless zero-SQL port for Wave A features (A1 Triage, A2 FSMAO Audit, A3 Turnover Diff, A4 Tool Loaner FOD Timer, A6 Print Studio). */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { store } from "../../instance";
-import { countNoLocationTray, listLocations } from "../../queries";
+import { countNoLocationTray, guardedExpr, listLocations } from "../../queries";
 import { formatDisplayDateTime } from "../../utils/dates";
 
 /** RP-181: shortfall class labels are served display-ready from this
@@ -154,8 +154,6 @@ export function useTriageInbox(): TriageInboxPort {
       if (r.name) itemCols.add(String(r.name));
     }
     const hasSys = itemCols.has("system_or_kit");
-    const hasPn = itemCols.has("part_number");
-    const hasNsn = itemCols.has("nsn");
 
     const siblingMap = new Map<string, string[]>();
     if (hasSys) {
@@ -177,9 +175,9 @@ export function useTriageInbox(): TriageInboxPort {
     }
 
     const fallbackLocs = locs.slice(0, 2).map((l) => String(l.id));
-    const pnExpr = hasPn ? "part_number" : "NULL AS part_number";
-    const nsnExpr = hasNsn ? "nsn" : "NULL AS nsn";
-    const sysExpr = hasSys ? "system_or_kit" : "NULL AS system_or_kit";
+    const pnExpr = guardedExpr(itemCols, "", "part_number");
+    const nsnExpr = guardedExpr(itemCols, "", "nsn");
+    const sysExpr = guardedExpr(itemCols, "", "system_or_kit");
     const rows = db.query(
       `SELECT id, COALESCE(canonical_name, name_as_written, id) AS nomenclature, ` +
         `${pnExpr}, ${nsnExpr}, ${sysExpr} ` +
@@ -460,7 +458,7 @@ export function useFsmaoPacket(): FsmaoPacketPort {
     const dbDamaged: Array<{ itemId: string; nomenclature: string; conditionNote: string | null }> = [];
     const clCols = colsOf("count_lines");
     if (tables.has("count_lines") && clCols.has("condition_code")) {
-      const noteExpr = clCols.has("condition_note") ? "cl.condition_note" : "NULL AS condition_note";
+      const noteExpr = guardedExpr(clCols, "cl", "condition_note");
       const dmgRows = db.query(
         `SELECT cl.item_id, COALESCE(i.canonical_name, i.name_as_written, cl.item_id) AS nm, ${noteExpr} ` +
           `FROM count_lines cl LEFT JOIN items i ON i.id = cl.item_id ` +

@@ -106,7 +106,7 @@ export function listPlateCallouts(db: TrackerDb, plateId: string): Row[] {
  * all read, so the three can never disagree. */
 export function listPlateCalloutRows(db: TrackerDb, plateId: string): Row[] {
   const cols = tableColumns(db, "items");
-  const partNumber = cols.has("part_number") ? "i.part_number" : "NULL AS part_number";
+  const partNumber = guardedExpr(cols, "i", "part_number");
   const repairCols = tableColumns(db, "repair_rows");
   if (repairCols.size === 0) {
     return db.query(
@@ -194,8 +194,7 @@ export function listItemHistory(
 /* ---- Persistent SQLite condition_code + condition_note (Backport #6) ---- */
 
 function hasColumn(db: TrackerDb, table: string, column: string): boolean {
-  const cols = db.query(`PRAGMA table_info(${table})`);
-  return cols.some((c) => String(c.name) === column);
+  return tableColumns(db, table).has(column);
 }
 
 export function hasConditionColumns(db: TrackerDb): boolean {
@@ -249,14 +248,7 @@ export function listSystems(db: TrackerDb): Row[] {
 }
 
 export function listItemsBySystem(db: TrackerDb, system: string | null): Row[] {
-  const itemCols = new Set<string>();
-  try {
-    for (const r of db.query("PRAGMA table_info(items)")) {
-      if (r.name) itemCols.add(String(r.name));
-    }
-  } catch {
-    // Ignore pragma errors on minimal adapters
-  }
+  const itemCols = tableColumns(db, "items");
   if (!itemCols.has("system_or_kit")) {
     return system === null ? db.query("SELECT * FROM items ORDER BY id") : [];
   }
@@ -335,6 +327,16 @@ export function tableColumns(db: TrackerDb, table: string): Set<string> {
   return cols;
 }
 
+/** The guarded column expression: a served query names a column
+ * only when the opened database carries it, and reads NULL under
+ * the column's own name otherwise, so one query form serves every
+ * schema vintage. `table` is the query's qualifier for the column
+ * ("" when the query names the column bare). */
+export function guardedExpr(cols: Set<string>, table: string, column: string): string {
+  const qualified = table ? `${table}.${column}` : column;
+  return cols.has(column) ? qualified : `NULL AS ${column}`;
+}
+
 export function searchIdentifyCandidates(db: TrackerDb, fragment: string, limit = 50): Row[] {
   const cols = tableColumns(db, "items");
   const present = IDENTIFY_SEARCH_COLUMNS.filter((c) => cols.has(c));
@@ -366,8 +368,8 @@ export function getCountSessionById(db: TrackerDb, sessionId: string): Row | nul
 
 export function listCountLines(db: TrackerDb, sessionId: string): Row[] {
   const cols = tableColumns(db, "items");
-  const partNumber = cols.has("part_number") ? "i.part_number" : "NULL AS part_number";
-  const nsn = cols.has("nsn") ? "i.nsn" : "NULL AS nsn";
+  const partNumber = guardedExpr(cols, "i", "part_number");
+  const nsn = guardedExpr(cols, "i", "nsn");
   return db.query(
     `SELECT cl.*, i.canonical_name, i.name_as_written, ${partNumber}, ${nsn}
        FROM count_lines cl
@@ -393,7 +395,7 @@ export function listLocationScopes(db: TrackerDb): Row[] {
  * the identifier a separate element, never the whole label. */
 export function listRegisterItemOptions(db: TrackerDb): Row[] {
   const cols = tableColumns(db, "items");
-  const partNumber = cols.has("part_number") ? "part_number" : "NULL AS part_number";
+  const partNumber = guardedExpr(cols, "", "part_number");
   return db.query(
     `SELECT id, canonical_name, name_as_written, ${partNumber} FROM items
       ORDER BY canonical_name, id`
@@ -717,10 +719,7 @@ export interface RecordsExportRow {
 }
 
 export function listRecordsForExport(db: TrackerDb, locationId: string | null): RecordsExportRow[] {
-  const cols = new Set<string>();
-  for (const r of db.query("PRAGMA table_info(items)")) {
-    if (r.name) cols.add(String(r.name));
-  }
+  const cols = tableColumns(db, "items");
   const pn = cols.has("part_number") ? "i.part_number" : "NULL";
   const nsn = cols.has("nsn") ? "i.nsn" : "NULL";
   const oh = cols.has("qty_on_hand_num") ? "i.qty_on_hand_num" : "NULL";

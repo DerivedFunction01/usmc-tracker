@@ -1,7 +1,7 @@
 /** Headless zero-SQL port for A6 Offline SVG QR & laminated Shadow Board Print Studio. */
 import { useCallback, useMemo } from "react";
 import { store } from "../../instance";
-import { itemsInLocationSubtree, listLocations } from "../../queries";
+import { guardedExpr, itemsInLocationSubtree, listLocations } from "../../queries";
 import { generateQrSvg } from "../../waveA/qrSvg";
 import type { PrintableLabelSpec } from "../../waveA/types";
 import { useStoreVersion } from "../store/useStoreSubscription";
@@ -61,7 +61,7 @@ export function usePrintStudio(): PrintStudioPort {
     for (const r of db.query("PRAGMA table_info(items)")) {
       if (r.name) itemCols.add(String(r.name));
     }
-    const pnExpr = itemCols.has("part_number") ? "part_number" : "NULL AS part_number";
+    const pnExpr = guardedExpr(itemCols, "", "part_number");
     const sampleItems = db.query(
       `SELECT id, canonical_name, name_as_written, ${pnExpr} FROM items ORDER BY id LIMIT 12`
     );
@@ -91,9 +91,9 @@ export function usePrintStudio(): PrintStudioPort {
       for (const r of db.query("PRAGMA table_info(items)")) {
         if (r.name) itemCols.add(String(r.name));
       }
-      const pnExpr = itemCols.has("part_number") ? "i.part_number" : "NULL AS part_number";
-      const nsnExpr = itemCols.has("nsn") ? "i.nsn" : "NULL AS nsn";
-      const reqExpr = itemCols.has("qty_required_raw") ? "i.qty_required_raw" : "NULL AS qty_required_raw";
+      const pnExpr = guardedExpr(itemCols, "i", "part_number");
+      const nsnExpr = guardedExpr(itemCols, "i", "nsn");
+      const reqExpr = guardedExpr(itemCols, "i", "qty_required_raw");
       const rows = itemsInLocationSubtree(
         db,
         locationId,

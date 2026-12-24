@@ -5,6 +5,7 @@ import type { Row } from "../../db";
 import {
   countNoLocationTray,
   getLocationById,
+  guardedExpr,
   itemsInLocationSubtree,
   listLocations,
   listNoLocationTray,
@@ -90,8 +91,8 @@ export function useLocationTree(selectedNodeId: string | null): LocationTreePort
     } catch {
       // Ignore pragma errors on minimal adapters
     }
-    const ohExpr = itemCols.has("qty_on_hand_raw") ? "i.qty_on_hand_raw" : "NULL AS qty_on_hand_raw";
-    const pnExpr = itemCols.has("part_number") ? "i.part_number" : "NULL AS part_number";
+    const ohExpr = guardedExpr(itemCols, "i", "qty_on_hand_raw");
+    const pnExpr = guardedExpr(itemCols, "i", "part_number");
     const selectedContents = selectedNodeId
       ? itemsInLocationSubtree(
           db,
