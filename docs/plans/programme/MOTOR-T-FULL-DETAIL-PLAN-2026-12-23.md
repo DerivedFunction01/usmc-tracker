@@ -1,6 +1,6 @@
 # Motor T Full-Detail Plan: The Motor Pool Pack at Full Detail, 2026-12-23
 
-Status: draft
+Status: adopted (owner ruling, 2026-12-23 22:48 EST: the Step 7 dispositions adopted as recommended), with the pre-adoption challenge's four amendments folded into this plan's ledger in the open (the amendments section at the end of this plan); execution armed in the workbench under the master-plan bundle (todos motor-t-detail-mtd01 to motor-t-detail-mtd08), sequenced behind the frontend rework build — each step staffs when the rework build lands
 Register: the gap register (`webapp-loop/gap-register.md`), 490 items all-time at authoring — 477 standing whole unique rows (open 455, implemented-unverified 6, closed-verified 18, closed-other 3, over 482 row entries), closed residue lines 13, archive rows 13. The DV claims read through the register's §3 to the divergence register (49 all-time, 38 standing whole, 27 open, 11 closed).
 Basis: the pack census over the promoted checkpoint-025 tree (origin main `82ad150`, G-C4 v3.19.0, the tree the deployment serves) and the deployed face as graded in pass 16 (`webapp-loop/gemini-critic-16.md`); the Motor T register of record (the `register-snapshots/motor-t-3521-3531` snapshot of 2026-12-20, 80 rows, censused first-hand for this plan); the Motor T parts-lookup audit (`webapp-loop/motor-t-parts-lookup-audit.md`, 2026-12-22) and its rows MT-01 to MT-11 at gap register §14; the blind challenger's verdict over the pack (`webapp-loop/challenger-motor-t-2026-12-23.md`, on the task set `webapp-loop/challenger-motor-t-tasks-2026-12-23.md`); the public source base as censused in §3 of this plan. The fixture bound stands on every pack count: the pack populations are fixture populations, and every count below is a fixture-quality fact, never a claim about a live register.
 Executor: unclaimed — adoption assigns the executing lane, and that assignment is the claim on this plan's critical files.
@@ -155,7 +155,7 @@ est=5.25
 fanout=schema and generator | identifier backfill over the public sources | label cures at the holds and asset generators — disjoint files, the seed census is the join
 -->
 
-files: `scripts/generate-motor-t-pack.py` and the seed's build inputs, `packs/motor-t/inventory_seed.json` as regenerated, `packs/motor-t/triage_holds.json` at its generator, the Motor T asset generator (`scripts/motor_t_assets.py`) and the seven LOD-0 meshes' headers as regenerated, the served label layer's Motor T entries
+files: `scripts/generate-motor-t-pack.py` and the seed's build inputs, the composed seed pair as regenerated — `packs/motor-t/inventory_seed.json` (the pack's own 528 rows) and `packs/common/inventory_seed.json` (the 84 tool_family rows standing in the common pack under the mounts composition since the common-pack migration; the discipline legs over tool_family rows run over both seeds, the composed population reading 612) — `packs/motor-t/triage_holds.json` at its generator, the Motor T asset generator (`scripts/motor_t_assets.py`) and the seven LOD-0 meshes' headers as regenerated, the served label layer's Motor T entries
 verify: the seed census re-run against §1's basis counts — placeholder `-ref` forms 0 (377 at basis), configuration strings in part_number 0 (54 at basis), part-kind blank NSN at its cured count (44 at basis), figure, item, and CAGE keys standing in the schema, the Figure 144 subject rows standing; the provenance class read on the row's surfaces in a loaded drive; the fixture-label census over the regenerated pack reading no self-labelling form
 done when: the regenerated population carries the discipline whole, at the generator, with the census counts at their cured values
 est: 5.25 (MT-02 at 2, MT-10 at 0.5, MT-11 at 1, MT-04 at 1, FL-02 at 0.5, FL-03 at 0.25, at their rows' own prices)
@@ -202,14 +202,14 @@ Carry the publications of §3 in the programme's standing document form with sea
 step=7
 todos=motor-t-detail-mtd07
 requires=motor-t-detail-mtd01|motor-t-detail-mtd03
-est=5.5
+est=5
 fanout=the two RPSTLs' carriage in parallel lanes | the companions' carriage | the packet build — the document census is the join
 -->
 
 files: the document corpus's Motor T holdings and their pack anchors, `packs/motor-t/pack-manifest.json` (`source_manuals`), the export machinery's packet form and the item row's packet act
 verify: the document census — publications carried with searchable text standing against the manifest's basis of none, text search over a carried book returning the ball-joint work package, the procedure reached from the job's surface in the specimen drive; the packet produced from the Figure 144 ball-joint row carrying the three identifiers and the quantity with the identity entered once (the challenger set's job 11 mark)
 done when: the pack's books stand carried and searchable with their anchors standing, and the packet is produced from a row without re-entry
-est: 5.5 (MT-06 at its row price of 2, the document carriage at 3 over the two RPSTLs and the companion set, MT-05's table form excluded here as MTD-03 carries it; the renderer exposure re-run priced at 1 inside the carriage)
+est: 5 (MT-06 at its row price of 2, the document carriage at 3 over the two RPSTLs and the companion set, MT-05's table form excluded here as MTD-03 carries it; the renderer exposure re-run priced at 1 inside the carriage; the build-up as summed — amendment F-1 on adoption)
 
 ### Step MTD-08 — Verification: the challenger re-run and the closure census
 
@@ -228,7 +228,7 @@ verify: the re-run's verdict standing against the basis verdict job by job; the 
 done when: the fourteen jobs stand driven on the built face with their counts, the censuses read at their §2 values or their residues named, and the closure accounting stands on the record
 est: 2 (MT-07 at 0.5 and MT-08 at 0.5 at their rows' prices, the re-run and closure census at 1)
 
-**Total: 26.25** for the named scope (MTD-01 1.5, MTD-02 3, MTD-03's cited-figures leg 3, MTD-04 5.25, MTD-05 3, MTD-06 3, MTD-07 5.5, MTD-08 2), plus MTD-03's completion leg at its census rate (0.5 per figure against MTD-01's censused figure count for the two HMMWV books, restated before adoption is sought on that leg), plus the pre-adoption challenge gate at 1 — 27.25 all-in on the named scope. Critical path: MTD-01, MTD-02, MTD-03, MTD-07, MTD-08 at 15 on the named scope, priced on MTD-02 whole; MTD-03 consumes MTD-02's schema act alone, so its lanes overlap MTD-02's row-completion tail in execution and the effective path is shorter by that tail. The completion leg fans out by figure inside MTD-03 and does not extend the path.
+**Total: 25.75** for the named scope (MTD-01 1.5, MTD-02 3, MTD-03's cited-figures leg 3, MTD-04 5.25, MTD-05 3, MTD-06 3, MTD-07 5, MTD-08 2), plus MTD-03's completion leg at its census rate (0.5 per figure against MTD-01's censused figure count for the two HMMWV books, restated on this plan's face by MTD-01's census act before that leg is staffed), plus the pre-adoption challenge gate at 1 — 26.75 all-in on the named scope. (MTD-07 restated from 5.5 to its summed figure 5 on adoption — amendment F-1; the total and the all-in figure restate with it.) Critical path: MTD-01, MTD-02, MTD-03, MTD-07, MTD-08 at 15 on the named scope, priced on MTD-02 whole; MTD-03 consumes MTD-02's schema act alone, so its lanes overlap MTD-02's row-completion tail in execution and the effective path is shorter by that tail. The completion leg fans out by figure inside MTD-03 and does not extend the path.
 
 ## 6. Claim ledger
 
@@ -239,7 +239,7 @@ The register at authoring: the gap register at 490 all-time, its claim populatio
 - MTD-02 claims MT-03 (1.5) and MT-09 (0.25).
 - MTD-03 claims MT-01 (3) and MT-05 (0.5).
 - MTD-04 claims MT-02 (2), MT-10 (0.5), MT-11 (1), MT-04 (1), FL-02 (0.5), FL-03 (0.25).
-- MTD-05 claims no register row: its ground is the challenger verdict's first pack-level finding (the pack standing in no deployed face), which no standing row carries; the row for that finding is filed by the register act that takes the verdict up, and this step's closing census is that row's closing leg when it stands.
+- MTD-05 claims no register row: its ground is the challenger verdict's first pack-level finding (the pack standing in no deployed face), which no standing row carries; the row for that finding is filed by the register act that takes the verdict up, and this step's closing census is that row's closing leg when it stands. The filing stands as a named condition of this step's staffing (amendment F-3 on adoption): MTD-05 is not staffed until the row stands filed.
 - MTD-06 claims CP-37 and DV-014 (priced in the step at 3, neither row carrying a price of its own).
 - MTD-07 claims MT-06 (2).
 - MTD-08 claims MT-07 (0.5) and MT-08 (0.5).
@@ -258,8 +258,8 @@ The overhaul plan (Taken up, unadopted) claims this ground in OH-09 (Motor T who
 
 - RP-229 (Motor T fixture schema identity), claimed by IP-3: the schema-identity cure is a precondition MTD-04's generator work rides; it stays with its plan, cross-pointed, not claimed here.
 - SH-02, SH-03, SH-04, claimed by IP-5: the spatial surface build is that plan's; this plan supplies the pack contents those surfaces display, and claims no surface build.
-- DV-013, claimed by OH-10 and IP-6: its asset-pack leg stands cured in artifact at pass 16; the recorded-run leg is the checkpoint line's, not this plan's.
-- RP-252 and RP-244 (the loaded gate's pack-load accounting): the checkpoint line's gate rows. This plan's drives require a loading pack and record the result on those rows' evidence; their cures are not claimed here.
+- DV-013, claimed by OH-10 and IP-6: the row stands closed-verified (pass 29, 2026-12-23, on the clean roundtrip act), so it no longer stands open to be left standing; this plan neither claims it nor needs to (reason restated on adoption — amendment F-2).
+- RP-244 (the loaded gate's pack-load accounting): the checkpoint line's gate row. This plan's drives require a loading pack and record the result on that row's evidence; its cure is not claimed here. RP-252, named beside it at authoring, stands archived (the pass 27 pruning act), consumed by pass 27's grading, not standing (reason restated on adoption — amendment F-2).
 - RP-236 (the lazy-fixture census): closes by a promoted-tree census, not by a step; MTD-04's and MTD-08's censuses apply the same instrument to the Motor T population as verification, the row itself unclaimed.
 - The remaining sections stand under their standing programmes and claims, unclaimed here because this plan's object is the Motor T pack: §3's DV remainder (26 open divergence rows beyond DV-014), §4 CB (8), §5 SF (10), §6 IO (35), §7's CP remainder beyond CP-37 (47), §8 EAFG (28), §9's RP remainder beyond the rows named above (the representation census's rows, under IP-3's class claim and the correction and overhaul ledgers as they stand), §10 SN (12), §11 IC (8), §12 ZP (6, under IP-4 and IP-5), §13 SH beyond the rows named above, §15's MA remainder beyond the two leg take-overs (16, under OH-04), and §16's FL-01 and FL-04 (the EAF-side label rows, outside this plan's population).
 
@@ -276,7 +276,7 @@ Adoption is gated on a pre-adoption challenge over this plan, run in Challenge m
   type=choice
   options=full figure sets for both HMMWV books|cited and job figures only, remainder as a later plan
   recommended=full figure sets for both HMMWV books
-  answer=
+  answer=full figure sets for both HMMWV books (owner adoption, 2026-12-23)
   -->
 - [ ] The adoption fork against the overhaul: adopt this plan, superseding OH-09 in whole as §6 accounts, or hold this plan and fold its scope back into the overhaul at that plan's adoption, with OH-09 restated to this plan's census and definition?
   Recommendation: adopt this plan. OH-09's product was the lookup completed on the overhaul's new tree; this plan's product is the pack itself at full detail on the standing tree and the deployed face, which is the owner's stated end (the public demo), and its census, source base, and exceptions have no home in the overhaul's form. The overhaul's remaining steps are untouched by the fork either way.
@@ -285,13 +285,80 @@ Adoption is gated on a pre-adoption challenge over this plan, run in Challenge m
   type=choice
   options=adopt this plan, superseding OH-09|fold this scope into the overhaul at its adoption
   recommended=adopt this plan, superseding OH-09
-  answer=
+  answer=adopt this plan, superseding OH-09 (owner adoption, 2026-12-23)
   -->
 
 ## Critical files
 
-- `packs/motor-t/inventory_seed.json` — the served population every field-discipline count reads against, regenerated by MTD-04
+- `packs/motor-t/inventory_seed.json` with `packs/common/inventory_seed.json` — the composed seed pair (528 own rows, and the 84 tool_family rows standing in the common pack under the mounts composition) the served population's field-discipline counts read against, regenerated by MTD-04 (file list restated on adoption — amendment F-4)
 - `packs/motor-t/pack-manifest.json` — the pack's face to the programme: its `source_manuals` stands empty at basis and its honesty notes carry the exceptions' seeds
 - `packs/motor-t/register.lock.json` — the register of record's lock: the spine MTD-02 completes and MTD-06 joins to the served records
 - `src/core/data/media-mappings.json` — the baked media records where the cited plates stand external-referenced and field-shifted at basis
 - `scripts/generate-motor-t-pack.py` — the generator MTD-04 cures at, so the discipline survives regeneration
+
+## Amendments on adoption (2026-12-23)
+
+Adopted by the owner (ruling, 2026-12-23 22:48 EST:
+the Step 7 dispositions adopted as recommended), on
+the pre-adoption challenge's verdict
+(MOTOR-T-FULL-DETAIL-PLAN-CHALLENGE-2026-12-23.md:
+8 claims standing, 4 fallen, 3 unattacked; adoption
+recommended with four amendments). The four
+amendments stand folded into this plan's ledger
+here and at the lines they restate, in the open:
+
+- **F-1 (MTD-07's price).** The step's build-up as
+  written summed to 5 (MT-06 at 2, the document
+  carriage at 3 with the renderer exposure re-run
+  at 1 inside it) against its stated 5.5. The step
+  stands restated to its summed figure, 5, at its
+  estimate lines; the named-scope total restates
+  26.25 to 25.75 and the all-in figure 27.25 to
+  26.75. No scope moves.
+- **F-2 (the left-standing reasons).** Two reasons
+  were stale against the register as it stands.
+  DV-013's reason is restated in the left-standing
+  ledger: the row stands closed-verified at
+  pass 29 (2026-12-23, on the clean roundtrip act)
+  and no longer stands open to be left. RP-252's
+  reason is restated beside it: the row stands
+  archived (the pass 27 pruning act), consumed by
+  pass 27's grading, not standing; RP-244's reason
+  stands as written. No claim moves.
+- **F-3 (MTD-05's ground row).** The step's closing
+  census closes against the register row for the
+  challenger verdict's first finding (the pack
+  standing in no deployed face), which no standing
+  row yet carries. The filing of that row, by the
+  register act that takes the verdict up, stands
+  named in the claim ledger as a condition of
+  MTD-05's staffing: the step is not staffed until
+  the row stands filed. The filing is priced
+  inside that register act, not inside this plan.
+- **F-4 (MTD-04's file list).** The common-pack
+  migration split the served seed after this
+  plan's basis census: the 84 tool_family rows
+  stand in `packs/common/inventory_seed.json`
+  under the mounts composition and the motor-t
+  seed carries 528, the composed population still
+  reading 612. MTD-04's file list, and the
+  critical-files entry, stand restated to the
+  composed seed pair; the census counts stand as
+  composed counts.
+
+The challenge's remaining adoption terms stand as
+adopted: the completion leg at its rate (0.5 per
+figure), its total restated on this plan's face by
+MTD-01's census act before that leg is staffed;
+the figure-completion scope answered for the full
+figure sets of both HMMWV books; and the adoption
+fork answered for this plan, superseding the
+overhaul plan's OH-09 in whole as §6 accounts
+(recorded in the plans index and in the overhaul
+plan's index entry in the same act). Execution is
+sequenced behind the frontend rework build: the
+plan's steps stand armed in the workbench under
+the master-plan bundle (todos motor-t-detail-mtd01
+to motor-t-detail-mtd08), each carrying that
+sequencing on its face, staffing when the rework
+build lands.
