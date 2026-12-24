@@ -9,6 +9,7 @@ import { join, relative } from "node:path";
 const JS_FAMILIES = {
   "tools/gate/scanners/adapter-runtime-sniff.mjs": "adapters",
   "tools/gate/scanners/asset-detail-gate.mjs": "assets",
+  "tools/gate/scanners/blocking/blocking-gate.mjs": "blocking",
   "tools/gate/scanners/contrast-pairs.mjs": "anti-slop",
   "tools/gate/scanners/css-aggregate.mjs": "css-aggregate",
   "tools/gate/scanners/folder-density.mjs": "directory-density",
@@ -47,13 +48,20 @@ function jsArgForm(rel) {
   return "target-flag";
 }
 
+// The blocking scanner's module is served decomposed, one leg per
+// gate, by blockingLegs() below; generic discovery skips it so the
+// family runs exactly once, in its decomposed form.
+const BLOCKING_MODULE = "tools/gate/scanners/blocking/blocking-gate.mjs";
+
 export function discoverJsLegs(target) {
   const scannersDir = join(target, "tools", "gate", "scanners");
-  return listMjsRecursive(scannersDir).map((full) => {
-    const rel = relative(target, full).replace(/\\/g, "/");
-    const family = JS_FAMILIES[rel] || (rel.includes("/rendered/") ? "rendered-dom" : "scanner");
-    return { id: rel, family, kind: "js", module: rel, argForm: jsArgForm(rel) };
-  });
+  return listMjsRecursive(scannersDir)
+    .map((full) => {
+      const rel = relative(target, full).replace(/\\/g, "/");
+      const family = JS_FAMILIES[rel] || (rel.includes("/rendered/") ? "rendered-dom" : "scanner");
+      return { id: rel, family, kind: "js", module: rel, argForm: jsArgForm(rel) };
+    })
+    .filter((leg) => leg.module !== BLOCKING_MODULE);
 }
 
 export const CARRIED_PY_LEGS = [
@@ -67,6 +75,7 @@ export const CARRIED_PY_LEGS = [
 
 // The blocking scanner, decomposed per gate (--gate <name>,
 // repeatable); two legs are input-gated (--plan / --personas).
+// The Markdown leg is not carried: typographic-separators owns it.
 export const BLOCKING_GATES = [
   { gate: "fake_fixtures", input_gated: false },
   { gate: "ui_typographic_separators", input_gated: false },
@@ -74,7 +83,6 @@ export const BLOCKING_GATES = [
   { gate: "autodiscovered_scanners", input_gated: false },
   { gate: "closure_and_ax_integrity", input_gated: false },
   { gate: "release_bundle_hygiene", input_gated: false },
-  { gate: "markdown_separators", input_gated: false, note: "duplicates the canonical JS typographic-separators Markdown leg (SEP-MD-001) until port-blocking-gate lands; carried, not dropped" },
   { gate: "plan_register_integrity", input_gated: true, input: "--plan" },
   { gate: "persona_discovery_fields", input_gated: true, input: "--personas" },
 ];
@@ -83,14 +91,13 @@ export function blockingLegs() {
   return BLOCKING_GATES.map((g) => ({
     id: `blocking:${g.gate}`,
     family: "blocking",
-    kind: "py-carried",
-    module: "scripts/gates/scanner/blocking_gate_scanner.py",
+    kind: "js",
+    module: "tools/gate/scanners/blocking/blocking-gate.mjs",
     argForm: "blocking-gate",
     gate: g.gate,
     input_gated: g.input_gated,
     input: g.input || null,
     note: g.note || null,
-    port_todo: "port-blocking-gate",
   }));
 }
 

@@ -128,10 +128,6 @@ function pyLegArgs(leg, target, inputs) {
     const args = [full, "--target", target, "--gate", leg.gate];
     if (leg.gate === "plan_register_integrity") for (const p of inputs.planFiles) args.push("--plan", p);
     if (leg.gate === "persona_discovery_fields" && inputs.personasFile) args.push("--personas", inputs.personasFile);
-    if (leg.gate === "markdown_separators") {
-      for (const p of inputs.planFiles) args.push("--plan", p);
-      if (inputs.personasFile) args.push("--personas", inputs.personasFile);
-    }
     return args;
   }
   return [full, "--target", target];
@@ -185,7 +181,11 @@ function main() {
         continue;
       }
     }
-    recordRun(leg, "python3", pyLegArgs(leg, target, inputs), "py-carried");
+    if (leg.kind === "js") {
+      recordRun(leg, process.execPath, pyLegArgs(leg, target, inputs), "mjs");
+    } else {
+      recordRun(leg, "python3", pyLegArgs(leg, target, inputs), "py-carried");
+    }
   }
 
   // Phase 4: named target legs (the records-branch density target)
