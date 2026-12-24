@@ -5,8 +5,10 @@ import type { Row } from "../db";
 import {
   getItemById,
   getItemCondition,
+  getItemContainment,
   listAllItems,
   listAllShortfalls,
+  listItemHistory,
   listItemPhotos,
   listItemsBySystem,
   listSystems,
@@ -27,10 +29,13 @@ export interface RegisterOptions {
 
 export interface RegisterPort {
   ready: boolean;
+  population: string;
   systems: Row[];
   items: Row[];
   item: Row | null;
   itemCondition: { conditionCode: string; conditionNote: string };
+  containment: { locationName: string | null; kits: string[] };
+  history: { adjustments: Row[]; shortfalls: Row[] };
   photos: Row[];
   attachPhoto: (itemId: string, file: File, caption?: string) => Promise<string>;
   updateCondition: (itemId: string, conditionCode: string, conditionNote: string) => void;
@@ -66,10 +71,13 @@ export function useRegister(
     if (!db) {
       return {
         ready: false,
+        population: "",
         systems: [] as Row[],
         items: [] as Row[],
         item: null as Row | null,
         itemCondition: { conditionCode: "", conditionNote: "" },
+        containment: { locationName: null, kits: [] as string[] },
+        history: { adjustments: [] as Row[], shortfalls: [] as Row[] },
         photos: [] as Row[],
       };
     }
@@ -78,6 +86,12 @@ export function useRegister(
     const itemCondition = item && selectedItemId
       ? getItemCondition(db, selectedItemId)
       : { conditionCode: "", conditionNote: "" };
+    const containment = item && selectedItemId
+      ? getItemContainment(db, selectedItemId)
+      : { locationName: null, kits: [] as string[] };
+    const history = item && selectedItemId
+      ? listItemHistory(db, selectedItemId)
+      : { adjustments: [] as Row[], shortfalls: [] as Row[] };
 
     let items: Row[];
     if (hasActiveFilter(options)) {
@@ -137,10 +151,13 @@ export function useRegister(
 
     return {
       ready: true,
+      population: store.population,
       systems,
       items,
       item,
       itemCondition,
+      containment,
+      history,
       photos: item && selectedItemId ? listItemPhotos(db, selectedItemId) : [],
     };
   }, [version, selectedSystem, selectedItemId, options]);

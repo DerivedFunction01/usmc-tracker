@@ -12,6 +12,7 @@ interface RegisteredStarterPack {
   has_asset_pack?: boolean;
   records_pack_file?: string | null;
   asset_pack_file?: string | null;
+  has_inventory_seed?: boolean;
   has_spatial_models?: boolean;
   has_grouped_families?: boolean;
   has_media_mappings?: boolean;

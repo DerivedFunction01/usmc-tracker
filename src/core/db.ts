@@ -4,6 +4,56 @@ import initSqlJs from "sql.js/dist/sql-wasm-inline.js";
 
 export type Row = Record<string, unknown>;
 
+const RECORDS_SCHEMA = `
+CREATE TABLE locations (id TEXT PRIMARY KEY, parent_id TEXT, name TEXT);
+CREATE TABLE plates (id TEXT PRIMARY KEY, title TEXT, figure_no TEXT);
+CREATE TABLE items (
+  id TEXT PRIMARY KEY, location_id TEXT, plate_id TEXT, callout_no TEXT,
+  qty_on_hand_num REAL, canonical_name TEXT, name_as_written TEXT,
+  part_number TEXT, nsn TEXT, system_or_kit TEXT,
+  condition_code TEXT, condition_note TEXT
+);
+CREATE TABLE kit_members (kit_id TEXT, item_id TEXT);
+CREATE TABLE kits (id TEXT PRIMARY KEY, name TEXT);
+CREATE TABLE requisitions (id TEXT PRIMARY KEY, state TEXT);
+CREATE TABLE plate_callouts (plate_id TEXT, callout_no TEXT, item_id TEXT);
+CREATE TABLE shortfalls (
+  id TEXT PRIMARY KEY, item_id TEXT, shortfall_class TEXT, qty_short REAL, note TEXT
+);
+CREATE TABLE count_sessions (
+  id TEXT PRIMARY KEY, scope_location_id TEXT, scope_kit_id TEXT, scope_ref TEXT,
+  mode TEXT, state TEXT, opened_on TEXT, closed_on TEXT, counter TEXT,
+  basis_class TEXT, verification_status TEXT
+);
+CREATE TABLE count_lines (
+  session_id TEXT, item_id TEXT, position INTEGER, expected_qty REAL,
+  counted_qty REAL, scan_state TEXT
+);
+CREATE TABLE count_adjustments (
+  id TEXT PRIMARY KEY, session_id TEXT, item_id TEXT, recount_qty REAL,
+  reason TEXT, author TEXT, adjusted_on TEXT
+);
+CREATE TABLE receipts (
+  id TEXT PRIMARY KEY, requisition_id TEXT, qty_received REAL, received_on TEXT,
+  receiver TEXT, location_id TEXT, basis_class TEXT, verification_status TEXT
+);
+CREATE TABLE assets (
+  id TEXT PRIMARY KEY, kind TEXT, scheme TEXT, storage_key TEXT, sha256 TEXT,
+  byte_size INTEGER, media_type TEXT, source_artifact TEXT, basis_class TEXT,
+  grade TEXT, rendition_state TEXT, rendition_of TEXT, rendition_role TEXT,
+  status TEXT, intake_status TEXT, original_filename TEXT, caption TEXT
+);
+CREATE TABLE media_mappings (
+  asset_id TEXT, entity_kind TEXT, entity_id TEXT, coverage_kind TEXT,
+  region_kind TEXT, region_value TEXT
+);
+CREATE TABLE served_derivations (name TEXT PRIMARY KEY, as_of TEXT, payload TEXT);
+CREATE TABLE pack_lineage (
+  seq INTEGER PRIMARY KEY AUTOINCREMENT, parent_pack_id TEXT, exporter TEXT,
+  exported_at TEXT, note TEXT
+);
+`;
+
 let sqlPromise: Promise<Awaited<ReturnType<typeof initSqlJs>>> | null = null;
 
 function sql() {
@@ -24,6 +74,67 @@ export class TrackerDb {
   static async empty(): Promise<TrackerDb> {
     const SQL = await sql();
     return new TrackerDb(new SQL.Database());
+  }
+
+  /** An empty database carrying the records schema: the standing
+   * form of a pack whose served record is an asset library with no
+   * records of its own. */
+  static async emptyWithRecordsSchema(): Promise<TrackerDb> {
+    const db = await TrackerDb.empty();
+    db.db.exec(RECORDS_SCHEMA);
+    return db;
+  }
+
+  /** Union-merge another pack's database into this one, table by
+   * table: rows whose identity already stands here win, mounted
+   * rows fill the rest. Identity is the table's `id` column, or
+   * `name` for served_derivations. Tables with no identity column
+   * are not merged. Returns the per-table counts merged. */
+  mergeFrom(other: TrackerDb): Record<string, number> {
+    const merged: Record<string, number> = {};
+    const tables = other
+      .query("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'")
+      .map((r) => String(r.name));
+    for (const table of tables) {
+      const otherCols = other
+        .query(`PRAGMA table_info(${table})`)
+        .map((r) => String(r.name));
+      const myCols = new Set(
+        this.query(`PRAGMA table_info(${table})`).map((r) => String(r.name))
+      );
+      if (myCols.size === 0) continue;
+      const identity = otherCols.includes("id")
+        ? "id"
+        : table === "served_derivations" && otherCols.includes("name")
+          ? "name"
+          : null;
+      if (!identity || !myCols.has(identity)) continue;
+      const shared = otherCols.filter((c) => myCols.has(c));
+      if (shared.length === 0) continue;
+      const existing = new Set(
+        this.query(`SELECT ${identity} AS k FROM ${table}`).map((r) => String(r.k))
+      );
+      const rows = other.query(`SELECT ${shared.join(", ")} FROM ${table}`);
+      let added = 0;
+      for (const row of rows) {
+        const key = String(row[identity]);
+        if (existing.has(key)) continue;
+        const placeholders = shared.map(() => "?").join(", ");
+        try {
+          this.db.run(
+            `INSERT INTO ${table} (${shared.join(", ")}) VALUES (${placeholders})`,
+            shared.map((c) => row[c]) as never[]
+          );
+          existing.add(key);
+          added += 1;
+        } catch {
+          // A row the standing schema refuses does not merge; the
+          // active pack's own rows are never displaced by one.
+        }
+      }
+      if (added > 0) merged[table] = added;
+    }
+    return merged;
   }
 
   query(sqlText: string, params: unknown[] = []): Row[] {

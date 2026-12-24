@@ -17,10 +17,15 @@ function candidateDetails(c: Row): string {
   return [part ? `Part ${part}` : "", nsn ? `NSN ${nsn}` : "", prov].filter(Boolean).join(", ");
 }
 
+export interface IdentifyActs {
+  onOpenPlace?: (locationId: string) => void;
+  onJoinSession?: (sessionId: string) => void;
+}
+
 /** The identify composition: one fragment entry, the candidate table,
  * and the chosen record. It renders undocked as the Find surface and
  * docked as the shell's Identify sheet; the composition is one. */
-export function IdentifyBody() {
+export function IdentifyBody({ onOpenPlace, onJoinSession }: IdentifyActs = {}) {
   const id = useIdentify();
   if (!id.ready) return <p>Import a records pack to open the register.</p>;
 
@@ -73,25 +78,39 @@ export function IdentifyBody() {
             rows={[
               { label: "Register ID", value: String(id.chosen.id) },
               { label: "Location", value: id.chosenLocationName ?? "Unlocated" },
-              ...(cleanText(id.chosen.qty_on_hand_raw)
-                ? [{ label: "On hand", value: cleanText(id.chosen.qty_on_hand_raw) }]
+              ...(id.chosen.qty_on_hand_num !== null && id.chosen.qty_on_hand_num !== undefined
+                ? [{ label: "On hand", value: String(id.chosen.qty_on_hand_num) }]
                 : []),
             ]}
           />
+          {(onOpenPlace && id.chosenLocationId) || (onJoinSession && id.chosenOpenSessionId) ? (
+            <div className="ui-form-row">
+              {onOpenPlace && id.chosenLocationId && (
+                <Button size="compact" onClick={() => onOpenPlace(id.chosenLocationId!)}>
+                  Open in Place
+                </Button>
+              )}
+              {onJoinSession && id.chosenOpenSessionId && (
+                <Button size="compact" onClick={() => onJoinSession(id.chosenOpenSessionId!)}>
+                  Join the open session
+                </Button>
+              )}
+            </div>
+          ) : null}
         </section>
       )}
     </div>
   );
 }
 
-export function Identify() {
+export function Identify({ onOpenPlace, onJoinSession }: IdentifyActs = {}) {
   return (
     <div className="ui-view">
       <div className="ui-view-head">
         <h2 className="ui-view-title">Identify</h2>
         <span className="ui-view-sub">Name this thing from a fragment</span>
       </div>
-      <IdentifyBody />
+      <IdentifyBody onOpenPlace={onOpenPlace} onJoinSession={onJoinSession} />
     </div>
   );
 }
@@ -99,12 +118,31 @@ export function Identify() {
 export interface IdentifySheetProps {
   open: boolean;
   onClose: () => void;
+  onOpenPlace?: (locationId: string) => void;
+  onJoinSession?: (sessionId: string) => void;
 }
 
-export function IdentifySheet({ open, onClose }: IdentifySheetProps) {
+export function IdentifySheet({ open, onClose, onOpenPlace, onJoinSession }: IdentifySheetProps) {
   return (
     <Modal open={open} onClose={onClose} title="Identify">
-      <IdentifyBody />
+      <IdentifyBody
+        onOpenPlace={
+          onOpenPlace
+            ? (locationId) => {
+                onClose();
+                onOpenPlace(locationId);
+              }
+            : undefined
+        }
+        onJoinSession={
+          onJoinSession
+            ? (sessionId) => {
+                onClose();
+                onJoinSession(sessionId);
+              }
+            : undefined
+        }
+      />
     </Modal>
   );
 }

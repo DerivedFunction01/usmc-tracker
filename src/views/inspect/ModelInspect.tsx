@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Button, EMBEDDED_MODEL_LIST, EmptyState, ModelViewer } from "../../ui";
+import { EMBEDDED_MODEL_LIST, EmptyState, ModelViewerRoute } from "../../ui";
 import type { ViewKey } from "../../core/ports";
 
 export interface ModelInspectProps {
@@ -9,9 +9,11 @@ export interface ModelInspectProps {
   onNavigate: (view: ViewKey, param?: string | null) => void;
 }
 
-/** Inspect: the model viewer's full-screen route under the item's
- * route. Where no model stands bound to the item, the absence is
- * the surface. */
+/** Inspect: the model viewer standing on its own route in the
+ * fullscreen form. Its one Close act (or Escape) returns to the
+ * Register with the item standing; no intermediate act stands in
+ * either direction. Where no model stands bound to the item, the
+ * absence is stated above the pack's model list. */
 export function ModelInspect({ itemId, population, polarity, onNavigate }: ModelInspectProps) {
   const bound = useMemo(
     () => (itemId ? EMBEDDED_MODEL_LIST.find((m) => m.id === itemId) ?? null : null),
@@ -21,29 +23,26 @@ export function ModelInspect({ itemId, population, polarity, onNavigate }: Model
     () => bound?.id ?? EMBEDDED_MODEL_LIST[0]?.id ?? "",
   );
 
-  return (
-    <div className="ui-view">
-      <div className="ui-form-row">
-        <Button variant="ghost" size="compact" onClick={() => onNavigate("register", itemId)}>
-          Register
-        </Button>
-        <h2 className="ui-view-title">Inspect {itemId ?? ""}</h2>
-      </div>
-      {!bound && (
-        <EmptyState
-          message={`No embedded model stands bound to ${itemId ?? "this item"}. The viewer below stands on the pack's model list.`}
-        />
-      )}
-      {EMBEDDED_MODEL_LIST.length > 0 ? (
-        <ModelViewer
-          selectedModelId={selectedModelId}
-          onSelectModel={setSelectedModelId}
-          polarity={polarity}
-          population={population}
-        />
-      ) : (
+  if (EMBEDDED_MODEL_LIST.length === 0) {
+    return (
+      <div className="ui-view">
         <EmptyState message="No embedded models stand in this build." />
-      )}
-    </div>
+      </div>
+    );
+  }
+  return (
+    <ModelViewerRoute
+        title={`Inspect ${itemId ?? ""}`}
+        notice={!bound ? (
+          <EmptyState
+            message={`No embedded model stands bound to ${itemId ?? "this item"}. The viewer stands on the pack's model list.`}
+          />
+        ) : undefined}
+        onClose={() => onNavigate("register", itemId)}
+        selectedModelId={selectedModelId}
+        onSelectModel={setSelectedModelId}
+        polarity={polarity}
+        population={population}
+    />
   );
 }

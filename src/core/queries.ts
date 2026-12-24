@@ -94,6 +94,65 @@ export function listPlateCallouts(db: TrackerDb, plateId: string): Row[] {
   );
 }
 
+/** The plate's callout list with each callout's item resolved: the
+ * one list the index count, the detail count, and the parts table
+ * all read, so the three can never disagree. */
+export function listPlateCalloutRows(db: TrackerDb, plateId: string): Row[] {
+  const cols = tableColumns(db, "items");
+  const partNumber = cols.has("part_number") ? "i.part_number" : "NULL AS part_number";
+  return db.query(
+    `SELECT c.plate_id, c.callout_no, c.item_id,
+            i.canonical_name, i.name_as_written, ${partNumber}
+       FROM plate_callouts c
+       LEFT JOIN items i ON i.id = c.item_id
+      WHERE c.plate_id = ? ORDER BY c.callout_no, c.item_id`,
+    [plateId]
+  );
+}
+
+/* ---- Record containment and history ---- */
+
+export function getItemContainment(
+  db: TrackerDb, itemId: string
+): { locationName: string | null; kits: string[] } {
+  const item = getItemById(db, itemId);
+  const locationName =
+    item && item.location_id ? getLocationName(db, String(item.location_id)) : null;
+  let kits: string[] = [];
+  try {
+    kits = db
+      .query("SELECT kit_id FROM kit_members WHERE item_id = ? ORDER BY kit_id", [itemId])
+      .map((r) => String(r.kit_id));
+  } catch {
+    kits = [];
+  }
+  return { locationName, kits };
+}
+
+export function listItemHistory(
+  db: TrackerDb, itemId: string
+): { adjustments: Row[]; shortfalls: Row[] } {
+  let adjustments: Row[] = [];
+  let shortfalls: Row[] = [];
+  try {
+    adjustments = db.query(
+      "SELECT * FROM count_adjustments WHERE item_id = ? ORDER BY adjusted_on, id",
+      [itemId]
+    );
+  } catch {
+    adjustments = [];
+  }
+  try {
+    shortfalls = db.query(
+      "SELECT * FROM shortfalls WHERE item_id = ? ORDER BY id",
+      [itemId]
+    );
+  } catch {
+    shortfalls = [];
+  }
+  return { adjustments, shortfalls };
+}
+
 /* ---- Persistent SQLite condition_code + condition_note (Backport #6) ---- */
 
 function hasColumn(db: TrackerDb, table: string, column: string): boolean {
@@ -191,16 +250,48 @@ export function listItemPhotos(db: TrackerDb, itemId: string): Row[] {
 
 /* ---- Identify queries ---- */
 
+const IDENTIFY_SEARCH_COLUMNS = [
+  "id",
+  "canonical_name",
+  "name_as_written",
+  "part_number",
+  "nsn",
+  "commercial_equivalent",
+  "local_control_number",
+  "notes",
+] as const;
+
+/** The columns the items table actually carries: packs are built
+ * to different schema vintages, so a served query names only the
+ * columns that stand in the opened database. */
+export function tableColumns(db: TrackerDb, table: string): Set<string> {
+  const cols = new Set<string>();
+  try {
+    for (const r of db.query(`PRAGMA table_info(${table})`)) {
+      if (r.name) cols.add(String(r.name));
+    }
+  } catch {
+    // A table that cannot be described carries no columns.
+  }
+  return cols;
+}
+
 export function searchIdentifyCandidates(db: TrackerDb, fragment: string, limit = 50): Row[] {
-  const like = `%${fragment}%`;
+  const cols = tableColumns(db, "items");
+  const present = IDENTIFY_SEARCH_COLUMNS.filter((c) => cols.has(c));
+  if (present.length === 0) return [];
+  const like = `%${fragment.replace(/[%_]/g, "")}%`;
+  const where = present.map((c) => `${c} LIKE ?`).join(" OR ");
   return db.query(
-    `SELECT * FROM items
-      WHERE canonical_name LIKE ? OR name_as_written LIKE ?
-         OR part_number LIKE ? OR nsn LIKE ?
-         OR commercial_equivalent LIKE ? OR local_control_number LIKE ?
-         OR notes LIKE ?
-      ORDER BY id LIMIT ?`,
-    [like, like, like, like, like, like, like, limit]
+    `SELECT * FROM items WHERE ${where} ORDER BY id LIMIT ?`,
+    [...present.map(() => like), limit]
+  );
+}
+
+export function findOpenSessionForLocation(db: TrackerDb, locationId: string): Row | null {
+  return db.queryOne(
+    "SELECT * FROM count_sessions WHERE state = 'open' AND scope_location_id = ? ORDER BY opened_on DESC, id DESC",
+    [locationId]
   );
 }
 
@@ -232,7 +323,7 @@ export function countAdjustmentsForSession(db: TrackerDb, sessionId: string): nu
 }
 
 export function listLocationScopes(db: TrackerDb): Row[] {
-  return db.query("SELECT id, name FROM locations WHERE id LIKE 'LOC-%' ORDER BY name");
+  return db.query("SELECT id, name FROM locations ORDER BY name");
 }
 
 export function listKits(db: TrackerDb): Row[] {

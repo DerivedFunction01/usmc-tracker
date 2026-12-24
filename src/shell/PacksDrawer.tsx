@@ -24,6 +24,7 @@ export interface PacksDrawerProps {
 interface PackRow {
   pack_id: string;
   display_name: string;
+  has_records: boolean;
 }
 
 /** Packs: the intentional-open drawer. The pack list is the kit
@@ -49,7 +50,17 @@ export function PacksDrawer({ open, onClose, operator, onOperator }: PacksDrawer
       : "Healthy (synced)";
 
   const packColumns: DataTableColumn<PackRow>[] = [
-    { key: "pack", header: "Pack", priority: true, cell: (p) => p.display_name || p.pack_id },
+    {
+      key: "pack",
+      header: "Pack",
+      priority: true,
+      cell: (p) => (
+        <span>
+          {p.display_name || p.pack_id}
+          {!p.has_records && <span className="ui-muted"> (asset library)</span>}
+        </span>
+      ),
+    },
     { key: "id", header: "ID", cell: (p) => <span className="ui-mono">{p.pack_id}</span> },
     {
       key: "state",
@@ -83,7 +94,11 @@ export function PacksDrawer({ open, onClose, operator, onOperator }: PacksDrawer
         {packs.availablePacks.length > 0 && (
           <DataTable
             columns={packColumns}
-            rows={packs.availablePacks.map((p) => ({ pack_id: p.pack_id, display_name: p.display_name }))}
+            rows={packs.availablePacks.map((p) => ({
+              pack_id: p.pack_id,
+              display_name: p.display_name,
+              has_records: Boolean(p.starter_records_embedded),
+            }))}
             rowKey={(p) => p.pack_id}
             selectedKey={packs.activePackKey}
             emptyMessage="No packs stand registered."
@@ -98,7 +113,7 @@ export function PacksDrawer({ open, onClose, operator, onOperator }: PacksDrawer
         </div>
         {packs.manifest && (
           <p className="ui-muted" data-testid="pack-summary-line">
-            {packs.population} ({packs.manifest.counts.items.toLocaleString()} items){" "}
+            {packs.population} ({packs.itemCount.toLocaleString()} items){" "}
             <HelpPopover label="Storage durability help" testId="help-storage">
               Browser storage is a cache, not the record. Export records and asset-delta packs to
               save changes.
@@ -120,16 +135,6 @@ export function PacksDrawer({ open, onClose, operator, onOperator }: PacksDrawer
                 }`,
               },
               { label: "Asset cache", value: packs.storageForm },
-              ...(packs.report.workingStateSelection
-                ? [
-                    {
-                      label: "Composite",
-                      value: `${packs.report.workingStateSelection.selected} (${packs.report.workingStateSelection.attempts
-                        .map((a) => (a.ok ? `${a.member} ok` : `${a.member} skipped`))
-                        .join(", ")})`,
-                    },
-                  ]
-                : []),
               {
                 label: "Persistence",
                 value:
@@ -199,6 +204,15 @@ export function PacksDrawer({ open, onClose, operator, onOperator }: PacksDrawer
           </Button>
           <Button onClick={() => void packs.exportAssetDelta(operator)} disabled={!packs.ready}>
             <Download size={14} aria-hidden="true" /> Export asset-delta pack
+          </Button>
+          <Button
+            variant="danger"
+            armable
+            armLabel="Unload pack?"
+            onClick={() => void packs.unloadPack()}
+            disabled={!packs.ready}
+          >
+            Unload pack
           </Button>
         </div>
         {packs.messages.length > 0 && (

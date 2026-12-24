@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Button,
   DataTable,
@@ -14,11 +14,12 @@ interface Props {
 }
 
 /** Plates: the index as the one DataTable; a plate renders on the
- * shared ZoomStage with callouts and parts in two-way selection sync.
- * No anchor geometry is served, so none is simulated. */
+ * shared ZoomStage with its callout markers standing on the image,
+ * and the callout list in two-way selection sync with the markers. */
 export function Plates({ selectedPlateId, onSelectPlate }: Props) {
   const detail = usePlateDetail(selectedPlateId);
-  const [selectedPartId, setSelectedPartId] = useState<string | null>(null);
+  const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
+  const markerRefs = useRef(new Map<string, HTMLButtonElement | null>());
   if (!detail.ready) return <p>Import a records pack to open plates.</p>;
 
   if (!selectedPlateId) {
@@ -57,24 +58,27 @@ export function Plates({ selectedPlateId, onSelectPlate }: Props) {
     );
   }
 
-  const calloutByItem = new Map<string, string>();
-  for (const c of detail.callouts) {
-    if (c.item_id) calloutByItem.set(String(c.item_id), String(c.callout_no ?? ""));
-  }
-  const partColumns: DataTableColumn<Row>[] = [
+  const selectItem = (itemId: string, centerMarker: boolean) => {
+    setSelectedItemId(itemId);
+    if (centerMarker) {
+      markerRefs.current.get(itemId)?.scrollIntoView({ block: "center", inline: "center" });
+    }
+  };
+
+  const calloutColumns: DataTableColumn<Row>[] = [
     {
       key: "callout",
       header: "Callout",
       priority: true,
-      cell: (item) => calloutByItem.get(String(item.id)) ?? String(item.callout_no ?? ""),
+      cell: (r) => String(r.callout_no ?? ""),
     },
     {
       key: "item",
       header: "Item",
       priority: true,
-      cell: (item) => String(item.canonical_name || item.name_as_written),
+      cell: (r) => String(r.canonical_name || r.name_as_written || r.item_id || ""),
     },
-    { key: "part", header: "Part number", cell: (item) => String(item.part_number ?? "") },
+    { key: "part", header: "Part number", cell: (r) => String(r.part_number ?? "") },
   ];
 
   return (
@@ -99,28 +103,42 @@ export function Plates({ selectedPlateId, onSelectPlate }: Props) {
       </div>
       {detail.imageUrl ? (
         <ZoomStage ariaLabel={`Plate ${String(detail.plate?.id ?? selectedPlateId)}`}>
-          <img src={detail.imageUrl} alt={String(detail.plate?.id ?? selectedPlateId)} />
+          <div className="ui-plate-stage">
+            <img src={detail.imageUrl} alt={String(detail.plate?.id ?? selectedPlateId)} />
+            {detail.hotspots.map((h) => (
+              <button
+                key={h.itemId}
+                type="button"
+                ref={(el) => {
+                  markerRefs.current.set(h.itemId, el);
+                }}
+                className={`ui-plate-marker${selectedItemId === h.itemId ? " is-active" : ""}`}
+                style={{
+                  left: `${(h.x + h.w / 2) * 100}%`,
+                  top: `${(h.y + h.h / 2) * 100}%`,
+                }}
+                aria-label={`Callout ${h.calloutNo || h.itemId}`}
+                aria-pressed={selectedItemId === h.itemId}
+                onClick={() => selectItem(h.itemId, false)}
+              >
+                {h.calloutNo}
+              </button>
+            ))}
+          </div>
         </ZoomStage>
       ) : (
         <EmptyStrip message="No image payload for this plate is held in the asset cache." />
       )}
-      <h3 className="ui-section-title">Parts on this plate: {detail.parts.length}</h3>
+      <h3 className="ui-section-title">Callouts on this plate: {detail.calloutRows.length}</h3>
       <DataTable
-        columns={partColumns}
-        rows={detail.parts}
-        rowKey={(item) => String(item.id)}
-        selectedKey={selectedPartId}
-        onSelect={(item) => setSelectedPartId(String(item.id))}
-        emptyMessage="No parts stand on this plate."
-        ariaLabel="Plate parts"
+        columns={calloutColumns}
+        rows={detail.calloutRows}
+        rowKey={(r) => String(r.item_id)}
+        selectedKey={selectedItemId}
+        onSelect={(r) => selectItem(String(r.item_id), true)}
+        emptyMessage="No callouts stand on this plate."
+        ariaLabel="Plate callouts"
       />
-      {detail.callouts.length > 0 && (
-        <p className="ui-muted">
-          Anchored callouts served for this plate: {detail.callouts.length}. Callout rows carry no
-          anchor geometry, so selection syncs between the callout and its part, and no positional
-          highlight is simulated.
-        </p>
-      )}
     </div>
   );
 }

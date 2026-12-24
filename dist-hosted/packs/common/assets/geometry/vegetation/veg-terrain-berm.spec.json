@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "TER-BERM-MOUND-001",
+  "display_name": "Modular gravel/earth perimeter berm or spoil mound",
+  "asset_class": "structure",
+  "fidelity_tier": "provisional_proxy",
+  "owner_determination_notes": "Generic modular site vegetation and terrain prop. Class floor uses 'structure' (120v/120f/3g/5120B) as the nearest canonical mesh_quality_gate.py sanity floor declared as an owner determination. Dimensional tolerances follow max(tolerance_abs_m=0.005, tolerance_pct=1.0).",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 6.0,
+    "y": 1.1,
+    "z": 2.6,
+    "tolerance_pct": 1.0,
+    "basis": "owner_determination_modular_site_prop",
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REQ-VEG-TER-2026-12-23",
+      "tier": "owner_determination",
+      "type": "modular_asset_brief",
+      "locator": "EAF/Motor-T modular vegetation and terrain asset addition request (2026-12-23)",
+      "status": "supported",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "BERM_EARTH_BODY",
+      "part_name": "Berm Earth Body",
+      "side": "centerline",
+      "station_x": "full_length",
+      "height_band_y": "assembled",
+      "facing_normal": "symmetric",
+      "parent_mount": "ground_or_trunk",
+      "evidence_tier": "proxy",
+      "material": "earth_berm_brown"
+    },
+    {
+      "group_id": "BERM_CREST_RIDGE",
+      "part_name": "Berm Crest Ridge",
+      "side": "centerline",
+      "station_x": "full_length",
+      "height_band_y": "assembled",
+      "facing_normal": "symmetric",
+      "parent_mount": "ground_or_trunk",
+      "evidence_tier": "proxy",
+      "material": "gravel_crest_gray"
+    },
+    {
+      "group_id": "EDGE_STONE_SET_01",
+      "part_name": "Edge Stone Set 01",
+      "side": "centerline",
+      "station_x": "full_length",
+      "height_band_y": "assembled",
+      "facing_normal": "symmetric",
+      "parent_mount": "ground_or_trunk",
+      "evidence_tier": "proxy",
+      "material": "stone_granite_mid"
+    },
+    {
+      "group_id": "EDGE_STONE_SET_02",
+      "part_name": "Edge Stone Set 02",
+      "side": "centerline",
+      "station_x": "full_length",
+      "height_band_y": "assembled",
+      "facing_normal": "symmetric",
+      "parent_mount": "ground_or_trunk",
+      "evidence_tier": "proxy",
+      "material": "stone_granite_mid"
+    },
+    {
+      "group_id": "EDGE_STONE_SET_03",
+      "part_name": "Edge Stone Set 03",
+      "side": "centerline",
+      "station_x": "full_length",
+      "height_band_y": "assembled",
+      "facing_normal": "symmetric",
+      "parent_mount": "ground_or_trunk",
+      "evidence_tier": "proxy",
+      "material": "stone_granite_mid"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Sculpted trapezoidal earthwork berm with gravel crown and toe stones."
+  ],
+  "required_verification_views": [
+    "ortho_front_-X",
+    "ortho_rear_+X",
+    "ortho_left_-Z",
+    "ortho_right_+Z",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "polarity_day_dusk_nvg",
+    "lineup_true_relative_scale"
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  }
+}

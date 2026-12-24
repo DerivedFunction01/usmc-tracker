@@ -20,6 +20,9 @@ export interface WorkingStateStore {
   readonly form: string;
   save(state: WorkingState): Promise<void>;
   load(): Promise<WorkingState | null>;
+  /** Remove the held state entire: after a clear, a load stands
+   * empty, as on a fresh profile. */
+  clear(): Promise<void>;
 }
 
 /** One member's attempt at open, as recorded by the composite:
@@ -91,13 +94,7 @@ export class CompositeWorkingState implements WorkingStateStore {
 
   get form(): string {
     if (!this.selected) return "Local Workspace (not opened)";
-    const declined = this.selection.attempts
-      .filter((a) => !a.ok)
-      .map((a) => `${a.member} declined: ${a.reason}`);
-    return (
-      `composite: ${this.selected.form} selected at open` +
-      (declined.length ? `; ${declined.join("; ")}` : "; first member probed serves")
-    );
+    return this.selected.form;
   }
 
   private store(): WorkingStateStore {
@@ -111,6 +108,10 @@ export class CompositeWorkingState implements WorkingStateStore {
 
   async load(): Promise<WorkingState | null> {
     return this.store().load();
+  }
+
+  async clear(): Promise<void> {
+    return this.store().clear();
   }
 }
 
@@ -180,6 +181,19 @@ class OpfsWorkingState implements WorkingStateStore {
     if (!sentinelText || !dbBytes.length) return null;
     return { dbBytes, sentinel: JSON.parse(sentinelText) as Sentinel };
   }
+
+  async clear(): Promise<void> {
+    // The sentinel is the commit marker: an empty sentinel and an
+    // empty database file are a load that stands empty.
+    const sentinel = await this.file(OPFS_SENTINEL_FILE);
+    const sentinelWrite = await sentinel.createWritable();
+    await sentinelWrite.write("");
+    await sentinelWrite.close();
+    const db = await this.file(OPFS_DB_FILE);
+    const dbWrite = await db.createWritable();
+    await dbWrite.write(new Uint8Array(0));
+    await dbWrite.close();
+  }
 }
 
 export class OpfsMember implements WorkingStateMember {
@@ -229,6 +243,15 @@ function idbPut(db: IDBDatabase, key: string, value: unknown): Promise<void> {
   });
 }
 
+function idbDelete(db: IDBDatabase, key: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE, "readwrite");
+    tx.objectStore(STORE).delete(key);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
 class IndexedDbWorkingState implements WorkingStateStore {
   readonly form = "Local Browser Storage";
   private dbPromise: Promise<IDBDatabase> | null = null;
@@ -250,6 +273,12 @@ class IndexedDbWorkingState implements WorkingStateStore {
     const sentinel = await idbGet<Sentinel>(db, "sentinel");
     if (!dbBytes || !sentinel) return null;
     return { dbBytes, sentinel };
+  }
+
+  async clear(): Promise<void> {
+    const db = await this.db();
+    await idbDelete(db, "db");
+    await idbDelete(db, "sentinel");
   }
 }
 
@@ -278,6 +307,10 @@ class MemoryWorkingState implements WorkingStateStore {
 
   async load(): Promise<WorkingState | null> {
     return this.state;
+  }
+
+  async clear(): Promise<void> {
+    this.state = null;
   }
 }
 

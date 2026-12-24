@@ -62,6 +62,7 @@ export function Mmp({ tasks, refDate, onTasksChange, onNavigate }: MmpProps) {
             );
           }}
           onAddTask={(task) => onTasksChange([...tasks, task])}
+          onDiscardTask={(uid) => onTasksChange(tasks.filter((t) => t.task_uid !== uid))}
           onZoomToNode={zoom}
         />
       ) : (

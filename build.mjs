@@ -50,6 +50,7 @@ function discoverStarterPacks() {
       has_asset_pack: hasAssetPack,
       records_pack_file: hasRecordsPack ? recordsFile : null,
       asset_pack_file: hasAssetPack ? assetFile : null,
+      has_inventory_seed: existsSync(join(dir, "inventory_seed.json")),
       has_spatial_models: existsSync(join(dir, "data", "spatial-models-v2.1.json")),
       has_grouped_families: existsSync(join(dir, "data", "grouped-families-v2.1.json")),
       has_media_mappings: existsSync(join(dir, "data", "media-mappings.json")),

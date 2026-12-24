@@ -1,0 +1,33 @@
+# Material library for roadblock_type3_barricade
+
+newmtl mat_galv_steel
+Ka 0.155 0.163 0.170
+Kd 0.620 0.650 0.680
+Ks 0.450 0.470 0.500
+Ns 58.0
+d 1.0
+illum 2
+
+newmtl mat_reflect_orange
+Ka 0.245 0.105 0.015
+Kd 0.980 0.420 0.060
+Ks 0.600 0.420 0.280
+Ns 96.0
+d 1.0
+illum 2
+
+newmtl mat_reflect_white
+Ka 0.233 0.235 0.230
+Kd 0.930 0.940 0.920
+Ks 0.650 0.650 0.650
+Ns 96.0
+d 1.0
+illum 2
+
+newmtl mat_steel_dark
+Ka 0.070 0.075 0.083
+Kd 0.280 0.300 0.330
+Ks 0.350 0.360 0.380
+Ns 40.0
+d 1.0
+illum 2

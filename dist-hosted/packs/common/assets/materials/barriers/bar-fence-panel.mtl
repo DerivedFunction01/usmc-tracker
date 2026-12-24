@@ -1,0 +1,33 @@
+# Material library for wire_fence_panel_chainlink
+
+newmtl mat_galv_steel
+Ka 0.155 0.163 0.170
+Kd 0.620 0.650 0.680
+Ks 0.450 0.470 0.500
+Ns 58.0
+d 1.0
+illum 2
+
+newmtl mat_rubber_black
+Ka 0.025 0.028 0.030
+Kd 0.100 0.110 0.120
+Ks 0.150 0.150 0.150
+Ns 18.0
+d 1.0
+illum 2
+
+newmtl mat_steel_dark
+Ka 0.070 0.075 0.083
+Kd 0.280 0.300 0.330
+Ks 0.350 0.360 0.380
+Ns 40.0
+d 1.0
+illum 2
+
+newmtl mat_wire_mesh
+Ka 0.135 0.145 0.152
+Kd 0.540 0.580 0.610
+Ks 0.420 0.440 0.460
+Ns 52.0
+d 1.0
+illum 2

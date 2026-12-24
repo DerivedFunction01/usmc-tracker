@@ -9,6 +9,8 @@ import { sha256Hex } from "./hash";
 import starterRecordsByPack from "virtual:starter-records";
 import {
   decodeBase64ToBytes,
+  getAllowedPackIds,
+  getDefaultStarterPackId,
   getPackDescriptor,
   getRegisteredPacks,
   normalizePackKey,
@@ -129,14 +131,18 @@ export class TrackerStore {
         this.emit();
         return;
       }
-      // Fresh load with no ?pack= param: auto-mount first registered pack with embedded starter records.
-      const firstStarter = getRegisteredPacks().find(
-        (p) => Boolean((starterRecordsByPack ?? {})[normalizePackKey(p.pack_id)])
-      );
-      if (firstStarter) {
-        const id = normalizePackKey(firstStarter.pack_id);
-        await this.loadRecordsPackInternal(decodeBase64ToBytes((starterRecordsByPack ?? {})[id]));
-        this.activePackKey = id;
+      // Fresh load with no ?pack= param and no surviving working
+      // state. The hosted face opens on the served default (the
+      // registry rule the server states its default by). The
+      // standalone face opens unloaded: its first face is the
+      // no-pack form, and a population stands only by an act.
+      if (typeof __BUILD_TARGET__ !== "undefined" && __BUILD_TARGET__ === "hosted-web") {
+        const defaultId = getDefaultStarterPackId();
+        const b64 = defaultId ? (starterRecordsByPack ?? {})[defaultId] : undefined;
+        if (defaultId && b64) {
+          await this.loadRecordsPackInternal(decodeBase64ToBytes(b64));
+          this.activePackKey = defaultId;
+        }
       }
       this.emit();
     }
@@ -279,6 +285,12 @@ export class TrackerStore {
     const key = normalizePackKey(packId);
     const desc = getPackDescriptor(key);
     const b64 = desc ? (starterRecordsByPack ?? {})[normalizePackKey(desc.pack_id)] : undefined;
+    if (desc && !b64) {
+      // A registered pack with no records of its own stands as the
+      // library its served record declares: an empty records
+      // standing under its own name, its assets the population.
+      return this.mountLibraryPack(desc);
+    }
     if (!desc || !b64) {
       this.missingPackId = key || "unknown";
       this.db?.close();
@@ -302,6 +314,75 @@ export class TrackerStore {
     }
     this.emit();
     return report;
+  }
+
+  /** Stand a records-less registered pack as a library: the
+   * records schema empty under the pack's own manifest identity,
+   * so every surface renders the population its served record
+   * states (an asset library, no register rows). */
+  private async mountLibraryPack(desc: RegisteredStarterPack): Promise<ImportReport> {
+    const key = normalizePackKey(desc.pack_id);
+    this.missingPackId = null;
+    this.db?.close();
+    this.db = await TrackerDb.emptyWithRecordsSchema();
+    const now = new Date().toISOString();
+    this.manifest = {
+      pack_kind: "records",
+      pack_id: key,
+      parent_pack_id: null,
+      lineage: [key],
+      exporter: "library",
+      exported_at: now,
+      population: key,
+      display_name: desc.display_name,
+      db_file: "tracker.db",
+      db_sha256: key,
+      db_bytes: 0,
+      counts: { items: 0, locations: 0, plates: 0, assets: Number(desc.counts?.assets ?? 0) },
+      served_as_of: "",
+      served_derivations: [],
+    };
+    this.sentinel = {
+      packId: key,
+      parentPackId: null,
+      lineage: [key],
+      exporter: "library",
+      exportedAt: now,
+      population: key,
+      lastExportPackId: null,
+      lastExportAt: null,
+      dirty: false,
+    };
+    this.activePackKey = key;
+    await this.persistWorking();
+    this.emit();
+    return { kind: "library", detail: `${desc.display_name}: asset library, no records` };
+  }
+
+  /** Unload the standing population entire: the working state is
+   * cleared with it, so the no-pack form stands now and at the
+   * next open, until a pack is mounted or imported again. */
+  async unloadPack(): Promise<void> {
+    await this.init();
+    this.db?.close();
+    this.db = null;
+    this.manifest = null;
+    this.sentinel = null;
+    this.divergence = null;
+    this.missingPackId = null;
+    this.activePackKey = null;
+    this.sessionAssets.clear();
+    this.assetPayloadsStoodFor.clear();
+    if (this.workState) {
+      try {
+        await this.workState.clear();
+      } catch { /* the in-memory standing is already down */ }
+    }
+    try {
+      localStorage.removeItem("tracker-sentinel");
+    } catch { /* localStorage may not stand on this origin */ }
+    this.report.restoredFromStorage = false;
+    this.emit();
   }
 
   async loadRecordsPack(bytes: Uint8Array): Promise<ImportReport> {
@@ -333,6 +414,7 @@ export class TrackerStore {
     this.db?.close();
     this.db = await TrackerDb.open(dbBytes);
     this.manifest = manifest;
+    await this.composeMounts();
     this.sentinel = {
       packId: manifest.pack_id,
       parentPackId: manifest.parent_pack_id,
@@ -346,6 +428,7 @@ export class TrackerStore {
     };
     await this.persistWorking();
     this.sessionAssets.clear();
+    void this.standAssetPayloads();
     const missing = await this.missingAssets();
     this.emit();
     return {
@@ -358,8 +441,81 @@ export class TrackerStore {
     };
   }
 
+  /** Compose the standing database over the pack's declared
+   * mounts closure, the same composition the server reads by:
+   * mounted packs' rows fill the standing database, its own rows
+   * win. The manifest's counts restate to the composed totals. */
+  private async composeMounts(): Promise<void> {
+    if (!this.db || !this.manifest) return;
+    const activeKey = normalizePackKey(this.manifest.population);
+    const closure = getAllowedPackIds(activeKey).filter(
+      (id) => id !== activeKey
+    );
+    let mergedAny = false;
+    for (const mountedId of closure) {
+      const b64 = (starterRecordsByPack ?? {})[mountedId];
+      if (!b64) continue;
+      try {
+        const files = readPack(decodeBase64ToBytes(b64));
+        const mountedManifest = readManifest<RecordsManifest>(
+          files, "pack-manifest.json", "records-manifest.json");
+        const mountedBytes = files[mountedManifest.db_file];
+        if (!mountedBytes) continue;
+        const mountedDb = await TrackerDb.open(mountedBytes);
+        const merged = this.db.mergeFrom(mountedDb);
+        mountedDb.close();
+        if (Object.keys(merged).length > 0) mergedAny = true;
+      } catch {
+        // A mounted pack that cannot be read contributes nothing;
+        // the standing pack's own rows are never displaced by it.
+      }
+    }
+    if (mergedAny && this.db && this.manifest) {
+      const counts: Record<string, number> = {};
+      for (const table of ["items", "locations", "plates", "assets"]) {
+        const row = this.db.queryOne(`SELECT COUNT(*) AS n FROM ${table}`);
+        counts[table] = Number(row?.n ?? 0);
+      }
+      this.manifest = { ...this.manifest, counts: { ...this.manifest.counts, ...counts } };
+    }
+  }
+
+  /** Stand the asset payloads the standing population requires:
+   * on the hosted face the packs' asset packs are served beside
+   * the app, and mounting a records pack stands its payloads with
+   * it (its own pack first, then its mounts closure). Anywhere the
+   * fetch cannot reach, payloads stand by the import act alone. */
+  private assetPayloadsStoodFor = new Set<string>();
+
+  private async standAssetPayloads(): Promise<void> {
+    if (typeof window === "undefined" || typeof fetch === "undefined") return;
+    if (!/^https?:$/.test(window.location.protocol)) return;
+    const activeKey = normalizePackKey(this.population);
+    if (!activeKey) return;
+    for (const packId of getAllowedPackIds(activeKey)) {
+      if (this.assetPayloadsStoodFor.has(packId)) continue;
+      this.assetPayloadsStoodFor.add(packId);
+      const desc = getPackDescriptor(packId);
+      if (!desc?.has_asset_pack) continue;
+      try {
+        const res = await fetch(`packs/${packId}/asset-pack-${packId}.zip`);
+        if (!res.ok) continue;
+        const bytes = new Uint8Array(await res.arrayBuffer());
+        await this.ingestAssetPack(bytes);
+      } catch {
+        // The payloads stand by import where the served copy
+        // cannot be reached; the surfaces state the absence.
+      }
+    }
+    this.emit();
+  }
+
   async loadAssetPack(bytes: Uint8Array): Promise<ImportReport> {
     await this.init();
+    return this.ingestAssetPack(bytes);
+  }
+
+  private async ingestAssetPack(bytes: Uint8Array): Promise<ImportReport> {
     const files = readPack(bytes);
     const manifest = readManifest<AssetManifest>(files, "pack-manifest.json", "assets-manifest.json");
     let added = 0;

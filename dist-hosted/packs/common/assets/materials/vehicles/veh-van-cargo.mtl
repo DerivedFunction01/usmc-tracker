@@ -1,0 +1,56 @@
+# Neutral GSA fleet materials
+newmtl gsa_white
+Kd 0.930 0.940 0.950
+Ka 0.18 0.18 0.18
+Ks 0.25 0.25 0.25
+Ns 48.0
+newmtl fleet_silver
+Kd 0.72 0.74 0.77
+Ka 0.16 0.16 0.16
+Ks 0.40 0.40 0.42
+Ns 64.0
+newmtl body_accent
+Kd 0.280 0.380 0.480
+Ka 0.10 0.12 0.16
+Ks 0.25 0.25 0.28
+Ns 40.0
+newmtl charcoal_trim
+Kd 0.17 0.18 0.20
+Ka 0.08 0.08 0.08
+Ks 0.15 0.15 0.15
+Ns 22.0
+newmtl bed_liner
+Kd 0.13 0.14 0.15
+Ka 0.06 0.06 0.06
+Ks 0.06 0.06 0.06
+Ns 8.0
+newmtl glass_tint
+Kd 0.20 0.29 0.38
+Ka 0.08 0.10 0.14
+Ks 0.65 0.72 0.80
+Ns 110.0
+newmtl tire_rubber
+Kd 0.10 0.10 0.11
+Ka 0.04 0.04 0.04
+Ks 0.05 0.05 0.05
+Ns 10.0
+newmtl alloy_rim
+Kd 0.76 0.78 0.80
+Ka 0.15 0.15 0.15
+Ks 0.55 0.55 0.58
+Ns 85.0
+newmtl headlight_lens
+Kd 0.96 0.95 0.84
+Ka 0.45 0.45 0.38
+Ks 0.70 0.70 0.70
+Ns 120.0
+newmtl taillight_red
+Kd 0.78 0.10 0.10
+Ka 0.30 0.04 0.04
+Ks 0.50 0.40 0.40
+Ns 90.0
+newmtl amber_marker
+Kd 0.92 0.58 0.08
+Ka 0.30 0.18 0.02
+Ks 0.40 0.40 0.35
+Ns 60.0

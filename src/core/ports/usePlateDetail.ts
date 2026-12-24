@@ -6,12 +6,23 @@ import type { Row } from "../db";
 import {
   getPlateById,
   listPlateCallouts,
+  listPlateCalloutRows,
   listPlateIdsWithImages,
   listPlateParts,
   listPlatesWithCalloutCounts,
   naturalCompare,
 } from "../queries";
+import { useMediaMappings } from "./useMediaMappings";
 import { useStoreVersion } from "./useStoreSubscription";
+
+export interface PlateHotspot {
+  itemId: string;
+  calloutNo: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
 
 export interface PlateDetailPort {
   ready: boolean;
@@ -19,6 +30,8 @@ export interface PlateDetailPort {
   plate: Row | null;
   parts: Row[];
   callouts: Row[];
+  calloutRows: Row[];
+  hotspots: PlateHotspot[];
   imageUrl: string | null;
   imagePlateIds: string[];
   defaultPlateId: string | null;
@@ -26,14 +39,29 @@ export interface PlateDetailPort {
 
 export function usePlateDetail(plateId: string | null): PlateDetailPort {
   const version = useStoreVersion();
+  const media = useMediaMappings(store.population);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const manifestPackId = store.manifest?.pack_id ?? null;
+
+  const plateAsset = plateId
+    ? media.assets.find((a) => a.plate_id === plateId) ?? null
+    : null;
+  const plateAssetId = plateAsset?.asset_id ?? null;
+  const plateViewKey = plateAsset?.view_key ?? null;
+  const plateMime = plateAsset?.mime_type ?? "image/svg+xml";
 
   useEffect(() => {
     let live = true;
     setImageUrl(null);
     if (!store.db || !plateId) return;
     (async () => {
+      if (plateViewKey) {
+        const url = await store.assetUrl(plateViewKey, plateMime);
+        if (url) {
+          if (live) setImageUrl(url);
+          return;
+        }
+      }
       const images = store.plateImages(plateId);
       for (const img of images) {
         const key = String(img.rendition_key || img.storage_key);
@@ -48,7 +76,7 @@ export function usePlateDetail(plateId: string | null): PlateDetailPort {
     return () => {
       live = false;
     };
-  }, [plateId, manifestPackId, version]);
+  }, [plateId, manifestPackId, version, plateViewKey, plateMime]);
 
   const db = store.db;
   if (!db) {
@@ -58,6 +86,8 @@ export function usePlateDetail(plateId: string | null): PlateDetailPort {
       plate: null,
       parts: [],
       callouts: [],
+      calloutRows: [],
+      hotspots: [],
       imageUrl: null,
       imagePlateIds: [],
       defaultPlateId: null,
@@ -71,12 +101,33 @@ export function usePlateDetail(plateId: string | null): PlateDetailPort {
   const defaultPlateId =
     imagePlateIds[0] ?? (plates.length > 0 ? String(plates[0].id) : null);
 
+  const calloutRows = plateId ? listPlateCalloutRows(db, plateId) : [];
+  const calloutNoByItem = new Map<string, string>();
+  for (const r of calloutRows) {
+    if (r.item_id) calloutNoByItem.set(String(r.item_id), String(r.callout_no ?? ""));
+  }
+  const hotspots: PlateHotspot[] = plateAssetId
+    ? media
+        .mappingsForAsset(plateAssetId)
+        .filter((m) => m.entity_kind === "item" && m.region)
+        .map((m) => ({
+          itemId: m.entity_id,
+          calloutNo: calloutNoByItem.get(m.entity_id) ?? "",
+          x: m.region!.x,
+          y: m.region!.y,
+          w: m.region!.w,
+          h: m.region!.h,
+        }))
+    : [];
+
   return {
     ready: true,
     plates,
     plate: plateId ? getPlateById(db, plateId) : null,
     parts: plateId ? listPlateParts(db, plateId) : [],
     callouts: plateId ? listPlateCallouts(db, plateId) : [],
+    calloutRows,
+    hotspots,
     imageUrl,
     imagePlateIds,
     defaultPlateId,
