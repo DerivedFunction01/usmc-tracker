@@ -580,7 +580,7 @@ export function App() {
         <DestinationNav groups={groups} activeKey={view} onNavigate={navTo} ariaLabel="Destinations" />
         <div className="ui-form-grid">
           <span className="ui-muted" data-testid="app-version">
-            G-C4 v3.28.0 (cp037-rc1)
+            G-C4 v3.32.0 (cp043-rc1)
           </span>
           <SegmentedControl<ThemePolarity>
             ariaLabel="Color polarity"

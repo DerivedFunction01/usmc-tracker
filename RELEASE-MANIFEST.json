@@ -1,13 +1,13 @@
 {
   "schema": "tracker-release-manifest-v1",
-  "release_id": "UNIFIED-KIT-CP037-RC1-2026-12-23",
-  "version": "3.28.0-cp037-rc1",
+  "release_id": "UNIFIED-KIT-CP043-2026-12-24",
+  "version": "3.32.0-cp043-rc1",
   "generated_at": "2026-12-23T21:00:21Z",
   "status": "READY_FOR_AUDIT",
   "promoted": false,
   "self_certified": false,
-  "base_candidate": "UNIFIED-KIT-CP036-RC1-2026-12-23",
-  "base_checkpoint": "checkpoint-036",
+  "base_candidate": "UNIFIED-KIT-CP042-2026-12-24",
+  "base_checkpoint": "checkpoint-042",
   "frozen_baseline_ref": "checkpoint-030 (fold-017 main f52cbcfb9ae00f06f4f8e33a570cf3a27ac5f17a)",
   "artifacts": {
     "offline_html": {
@@ -555,7 +555,7 @@
     "P2-4: Harmonized DAY/DUSK/NVG polarity buttons to 30px height and subtle accent-soft active styling matching adjacent borderless ToolbarButton header utilities with high contrast and zero hover override",
     "P2-5: Added verified source_archive_sha256 (0d1e3b18acfbb7655326cae9d0d5952558350c6afb163d77e914ebefec295e62) to secondary fleet pack manifest and dist-hosted mirror (0 provenance-diff notices), bumped all 9 version-parity surfaces to 3.27.0-cp036-rc1, and regenerated evidence/ax_skeleton.json"
   ],
-  "version_label": "v3.28.0 (cp037-rc1)",
+  "version_label": "v3.32.0 (cp043-rc1)",
   "open_asks_reconciliation": {
     "in_tree_carried_ids_count": 456,
     "canonical_register_note": "Canonical GAP-REGISTER-2026-12-20.md open count after Pass 26 is 458 (per Pass 26 critic report); in-tree list carries 456 bundled IDs without fabricating 2 unbundled IDs."
@@ -567,5 +567,6 @@
     "DV-041: Added dv041:server-compile and dv041:zero-byte-source legs to tools/gate/check.mjs and regenerated evidence/unified_gate_report.json with zero stale CP035-RC2 or CP036-RC1 labels.",
     "Separators: Stripped U+2013, U+2014, U+00B7, and U+2022 from README.md, docs/AGNOSTICISM.md, and docs/SCANNERS.md while preserving Markdown table pipe syntax (19 vendored skills/ files noted honestly).",
     "Version parity: Bumped all 9 surfaces to 3.28.0-cp037-rc1 / v3.28.0 (cp037-rc1) and regenerated evidence/ax_skeleton.json matching dist/tracker-app.html SHA-256."
-  ]
+  ],
+  "descent": "checkpoint-043 descends from checkpoint-042 (branch checkpoint-042-2026-12-24, built from origin main 6848cef) through origin main's token-gated writes client leg at c88e867: the served-state client presents an operator write token, held in the browser's local store, as a bearer credential on the served-state write only; the settings surface carries the masked token entry; the kit Input admits the password type. The server guard already stood in the base tree: under the read-only standing, the state and triage writes require a bearer token matched against the deployment environment's write-token variable. That variable stands set on the project's production environment in the enablement act, its value held only in that environment and in the driving process, named in records by its existence and home alone. The read-only standing itself stands unlifted, so tokenless writes remain refused. App version restated to 3.32.0-cp043-rc1."
 }
