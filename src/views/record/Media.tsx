@@ -98,7 +98,7 @@ export function Media({ population, initialAssetId, onOpenEntity }: Props) {
           docStyle: a.doc_style ?? (a.asset_kind === "photo" ? "photo" : "scan"),
           storageKey:
             a.view_key ??
-            (a.plate_id ? `plate:${a.plate_id}` : `pages/${a.sha256.slice(0, 2)}/${a.sha256}.webp`),
+            (a.plate_id ? `plate:${a.plate_id}` : port.platePageStorageKey(a.sha256)),
           thumbKey: a.thumb_key,
           textLayerKey: a.text_layer_key ?? a.manual?.text_layer_key,
           pdfKey: a.pdf_key ?? a.manual?.pdf_key ?? null,
