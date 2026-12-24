@@ -1,0 +1,38 @@
+{
+  "schema": "eaf-asset-spec-v1",
+  "asset_id": "q4_par-07-08_PAR-08-v1",
+  "source_path": "packs/eaf/assets/q4/par-07-08/PAR-08-v1.obj",
+  "asset_class": "hand_tool",
+  "lod": 0,
+  "basis": "provisional_proxy",
+  "dimensional_claim": false,
+  "fastener_policy": {
+    "par_12_excluded": true,
+    "lod_0_3_fastener_ban_enforced": true
+  },
+  "dimensions_m": {
+    "x": 0.149,
+    "y": 0.1594,
+    "z": 0.0341,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "tolerance_m": 0.02
+  },
+  "required_subassemblies": [
+    {
+      "group_id": "anvil_pad"
+    },
+    {
+      "group_id": "c_frame"
+    },
+    {
+      "group_id": "lead_screw"
+    },
+    {
+      "group_id": "t_handle"
+    }
+  ]
+}

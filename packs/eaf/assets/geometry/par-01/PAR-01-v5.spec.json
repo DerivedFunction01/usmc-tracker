@@ -1,0 +1,41 @@
+{
+  "schema": "eaf-asset-spec-v1",
+  "asset_id": "q4_par-01_PAR-01-v5",
+  "source_path": "packs/eaf/assets/q4/par-01/PAR-01-v5.obj",
+  "asset_class": "hand_tool",
+  "lod": 0,
+  "basis": "provisional_proxy",
+  "dimensional_claim": false,
+  "fastener_policy": {
+    "par_12_excluded": true,
+    "lod_0_3_fastener_ban_enforced": true
+  },
+  "dimensions_m": {
+    "x": 0.282,
+    "y": 0.0348,
+    "z": 0.0281,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "tolerance_m": 0.02
+  },
+  "required_subassemblies": [
+    {
+      "group_id": "drive_lug"
+    },
+    {
+      "group_id": "hinge_head"
+    },
+    {
+      "group_id": "knurled_grip"
+    },
+    {
+      "group_id": "pivot_yoke"
+    },
+    {
+      "group_id": "shaft"
+    }
+  ]
+}

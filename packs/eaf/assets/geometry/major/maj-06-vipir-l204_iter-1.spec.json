@@ -1,0 +1,47 @@
+{
+  "schema": "eaf-asset-spec-v1",
+  "asset_id": "q3c_major_maj-06-vipir-l204_iter-1",
+  "source_path": "packs/eaf/assets/q3c/major/maj-06-vipir-l204_iter-1.obj",
+  "asset_class": "major_equipment",
+  "lod": 0,
+  "basis": "provisional_proxy",
+  "dimensional_claim": false,
+  "fastener_policy": {
+    "par_12_excluded": true,
+    "lod_0_3_fastener_ban_enforced": true
+  },
+  "dimensions_m": {
+    "x": 1.41,
+    "y": 0.675,
+    "z": 0.7229,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "tolerance_m": 0.02
+  },
+  "required_subassemblies": [
+    {
+      "group_id": "antennas"
+    },
+    {
+      "group_id": "e_tool"
+    },
+    {
+      "group_id": "ilbe_pack"
+    },
+    {
+      "group_id": "marker_panel"
+    },
+    {
+      "group_id": "pouches"
+    },
+    {
+      "group_id": "rf_gear"
+    },
+    {
+      "group_id": "vipir_lights"
+    }
+  ]
+}

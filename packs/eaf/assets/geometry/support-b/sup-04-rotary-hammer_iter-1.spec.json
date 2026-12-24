@@ -1,0 +1,44 @@
+{
+  "schema": "eaf-asset-spec-v1",
+  "asset_id": "q3c_support-b_sup-04-rotary-hammer_iter-1",
+  "source_path": "packs/eaf/assets/q3c/support-b/sup-04-rotary-hammer_iter-1.obj",
+  "asset_class": "hand_tool",
+  "lod": 0,
+  "basis": "provisional_proxy",
+  "dimensional_claim": false,
+  "fastener_policy": {
+    "par_12_excluded": true,
+    "lod_0_3_fastener_ban_enforced": true
+  },
+  "dimensions_m": {
+    "x": 0.815,
+    "y": 0.195,
+    "z": 0.245,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "tolerance_m": 0.02
+  },
+  "required_subassemblies": [
+    {
+      "group_id": "aux_side_handle"
+    },
+    {
+      "group_id": "bit_steel"
+    },
+    {
+      "group_id": "body_teal"
+    },
+    {
+      "group_id": "gear_metal"
+    },
+    {
+      "group_id": "grip_black"
+    },
+    {
+      "group_id": "trigger_controls"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "class-assets-manifest",
+  "pack_id": "eaf",
+  "class": "major",
+  "generator": "",
+  "summary": {
+    "families": 2
+  },
+  "families": [
+    {
+      "family_id": "Q3C_MAJOR_MAJ-06-VIPIR-L204_ITER-1",
+      "group": "major",
+      "label": "maj-06-vipir-l204_iter-1",
+      "dimensions_m": {
+        "x": 1.41,
+        "y": 0.675,
+        "z": 0.7229,
+        "tolerance_pct": 2.0,
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "spec_json": {
+          "path": "geometry/major/maj-06-vipir-l204_iter-1.spec.json",
+          "bytes": 913,
+          "sha256": "cb362fff8a81e709033e8757ae5252794850d97807d2fa9daacf49f93797bd59"
+        },
+        "obj": {
+          "path": "q3c/major/maj-06-vipir-l204_iter-1.obj",
+          "bytes": 21421,
+          "sha256": "7f8b566c7ff06ba1e3e57e0ca2e2c5d13047f6ef78386a0e48c662990a660136"
+        }
+      }
+    },
+    {
+      "family_id": "Q3C_MAJOR_MAJ-08-MTVR-MK23_ITER-1",
+      "group": "major",
+      "label": "maj-08-mtvr-mk23_iter-1",
+      "dimensions_m": {
+        "x": 8.05,
+        "y": 3.49,
+        "z": 2.82,
+        "tolerance_pct": 2.0,
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "spec_json": {
+          "path": "geometry/major/maj-08-mtvr-mk23_iter-1.spec.json",
+          "bytes": 1166,
+          "sha256": "ce96153f89d7f2d7d520e5adce275a5c953b9ac20a687888a242147832967f2c"
+        },
+        "obj": {
+          "path": "q3c/major/maj-08-mtvr-mk23_iter-1.obj",
+          "bytes": 76407,
+          "sha256": "266f15c7e072709b065b037dc205e05002250ffb2cab144121a4b4bdf0ce4b54"
+        }
+      }
+    }
+  ],
+  "basis": "proxy",
+  "dimensional_claim": false
+}

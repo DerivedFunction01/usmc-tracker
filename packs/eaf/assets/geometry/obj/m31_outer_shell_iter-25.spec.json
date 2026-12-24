@@ -1,0 +1,128 @@
+{
+  "schema": "eaf-asset-spec-v1",
+  "asset_id": "obj_Q1_m31_outer_shell_iter-25",
+  "source_path": "packs/eaf/assets/obj/Q1/m31_outer_shell_iter-25.obj",
+  "asset_class": "major_equipment",
+  "lod": 0,
+  "basis": "provisional_proxy",
+  "dimensional_claim": false,
+  "fastener_policy": {
+    "par_12_excluded": true,
+    "lod_0_3_fastener_ban_enforced": true
+  },
+  "dimensions_m": {
+    "x": 7.3114,
+    "y": 2.0995,
+    "z": 5.03,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "tolerance_m": 0.02
+  },
+  "required_subassemblies": [
+    {
+      "group_id": "BAK12-F10-HEAD_proxy"
+    },
+    {
+      "group_id": "BAK12-F13-HEAD_proxy"
+    },
+    {
+      "group_id": "M31-ACCUMULATOR_held"
+    },
+    {
+      "group_id": "M31-ANCHOR-BOX5_held"
+    },
+    {
+      "group_id": "M31-BATTERY_held"
+    },
+    {
+      "group_id": "M31-CHASSIS_held"
+    },
+    {
+      "group_id": "M31-CONSOLE_held"
+    },
+    {
+      "group_id": "M31-COOL-TORQUE_proxy"
+    },
+    {
+      "group_id": "M31-ELEC-DIST_proxy"
+    },
+    {
+      "group_id": "M31-EXHAUST-STACK_pub"
+    },
+    {
+      "group_id": "M31-EXT-ANCHOR-PLATE_held"
+    },
+    {
+      "group_id": "M31-FUEL-AIR-PATH_proxy"
+    },
+    {
+      "group_id": "M31-FUEL-TANK_held"
+    },
+    {
+      "group_id": "M31-HOSE-HARNESS_proxy"
+    },
+    {
+      "group_id": "M31-HYD-FILTER_held"
+    },
+    {
+      "group_id": "M31-HYD-PUMP-MANIFOLD_held"
+    },
+    {
+      "group_id": "M31-HYD-SUSPENSION_proxy"
+    },
+    {
+      "group_id": "M31-MOBILITY-BOX_held"
+    },
+    {
+      "group_id": "M31-NITROGEN-SYS_held"
+    },
+    {
+      "group_id": "M31-OIL-FILTER_held"
+    },
+    {
+      "group_id": "M31-POWER-UNIT_proxy"
+    },
+    {
+      "group_id": "M31-POWERPACK-FAN_held"
+    },
+    {
+      "group_id": "M31-REAR-STORAGE-BOX_held"
+    },
+    {
+      "group_id": "M31-ROLLER-ARM_held"
+    },
+    {
+      "group_id": "M31-STANLEY-QD-STATION_held"
+    },
+    {
+      "group_id": "M31-TAPE-DRUM_held"
+    },
+    {
+      "group_id": "M31-TAPE-GUARDS_proxy"
+    },
+    {
+      "group_id": "M31-TAPE-PATH_held"
+    },
+    {
+      "group_id": "M31-TOWBAR_held"
+    },
+    {
+      "group_id": "M31-UNDERBODY-BELLY_held"
+    },
+    {
+      "group_id": "M31-VALVE-FAIRLEAD_held"
+    },
+    {
+      "group_id": "M31-WHEEL-BRAKES_held"
+    },
+    {
+      "group_id": "M31-WHEELS_held"
+    },
+    {
+      "group_id": "M31-WORM-GEAR-REDUCER_proxy"
+    }
+  ]
+}

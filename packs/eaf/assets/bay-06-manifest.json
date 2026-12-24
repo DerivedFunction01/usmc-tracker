@@ -1,0 +1,61 @@
+{
+  "schema": "class-assets-manifest",
+  "pack_id": "eaf",
+  "class": "bay-06",
+  "generator": "",
+  "summary": {
+    "families": 2
+  },
+  "families": [
+    {
+      "family_id": "CLUSTERS_BAY-06_BAY-06-WORKTABLE-CART_ITER-1",
+      "group": "bay-06",
+      "label": "bay-06-worktable-cart_iter-1",
+      "dimensions_m": {
+        "x": 1.665,
+        "y": 0.96,
+        "z": 0.8,
+        "tolerance_pct": 2.0,
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "spec_json": {
+          "path": "geometry/bay-06/bay-06-worktable-cart_iter-1.spec.json",
+          "bytes": 882,
+          "sha256": "a0931a4b7db75d0a3a231e1fae43377b0a793b62e463b61f2c174b3810cc2ee1"
+        },
+        "obj": {
+          "path": "clusters/bay-06/bay-06-worktable-cart_iter-1.obj",
+          "bytes": 70062,
+          "sha256": "011f27645432d47a3e661c6ad24cbf17546be3f5adebc39dd080ee7034b255ae"
+        }
+      }
+    },
+    {
+      "family_id": "CLUSTERS_BAY-06_BAY-06-ZONE-STATION_ITER-1",
+      "group": "bay-06",
+      "label": "bay-06-zone-station_iter-1",
+      "dimensions_m": {
+        "x": 4.24,
+        "y": 3.08,
+        "z": 3.24,
+        "tolerance_pct": 2.0,
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "spec_json": {
+          "path": "geometry/bay-06/bay-06-zone-station_iter-1.spec.json",
+          "bytes": 896,
+          "sha256": "987faef18e5b9053a9fbd21a49312367ebf9c0e70c235ef44d25db1377f90169"
+        },
+        "obj": {
+          "path": "clusters/bay-06/bay-06-zone-station_iter-1.obj",
+          "bytes": 32301,
+          "sha256": "7bd8047123569f66e6365d4bd736f300320583d4323c148b20446a9872b933c3"
+        }
+      }
+    }
+  ],
+  "basis": "proxy",
+  "dimensional_claim": false
+}

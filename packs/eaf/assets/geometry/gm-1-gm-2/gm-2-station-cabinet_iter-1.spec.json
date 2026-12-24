@@ -1,0 +1,41 @@
+{
+  "schema": "eaf-asset-spec-v1",
+  "asset_id": "clusters_gm-1-gm-2_gm-2-station-cabinet_iter-1",
+  "source_path": "packs/eaf/assets/clusters/gm-1-gm-2/gm-2-station-cabinet_iter-1.obj",
+  "asset_class": "structure",
+  "lod": 0,
+  "basis": "provisional_proxy",
+  "dimensional_claim": false,
+  "fastener_policy": {
+    "par_12_excluded": true,
+    "lod_0_3_fastener_ban_enforced": true
+  },
+  "dimensions_m": {
+    "x": 1.27,
+    "y": 1.95,
+    "z": 0.706,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "tolerance_m": 0.02
+  },
+  "required_subassemblies": [
+    {
+      "group_id": "cabinet_base"
+    },
+    {
+      "group_id": "cabinet_body"
+    },
+    {
+      "group_id": "doors"
+    },
+    {
+      "group_id": "hinges_handles"
+    },
+    {
+      "group_id": "vents"
+    }
+  ]
+}

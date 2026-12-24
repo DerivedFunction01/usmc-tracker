@@ -1,0 +1,44 @@
+{
+  "schema": "eaf-asset-spec-v1",
+  "asset_id": "q3c_support-a_sup-03-bottle-jack_iter-1",
+  "source_path": "packs/eaf/assets/q3c/support-a/sup-03-bottle-jack_iter-1.obj",
+  "asset_class": "hand_tool",
+  "lod": 0,
+  "basis": "provisional_proxy",
+  "dimensional_claim": false,
+  "fastener_policy": {
+    "par_12_excluded": true,
+    "lod_0_3_fastener_ban_enforced": true
+  },
+  "dimensions_m": {
+    "x": 0.512,
+    "y": 0.366,
+    "z": 0.133,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "tolerance_m": 0.02
+  },
+  "required_subassemblies": [
+    {
+      "group_id": "cylinder"
+    },
+    {
+      "group_id": "handle"
+    },
+    {
+      "group_id": "iron_base"
+    },
+    {
+      "group_id": "lifting_saddle"
+    },
+    {
+      "group_id": "pump_valve"
+    },
+    {
+      "group_id": "ram_steel"
+    }
+  ]
+}

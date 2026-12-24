@@ -1,0 +1,41 @@
+{
+  "schema": "eaf-asset-spec-v1",
+  "asset_id": "q3c_support-a_sup-02-fluid-hazmat_iter-1",
+  "source_path": "packs/eaf/assets/q3c/support-a/sup-02-fluid-hazmat_iter-1.obj",
+  "asset_class": "structure",
+  "lod": 0,
+  "basis": "provisional_proxy",
+  "dimensional_claim": false,
+  "fastener_policy": {
+    "par_12_excluded": true,
+    "lod_0_3_fastener_ban_enforced": true
+  },
+  "dimensions_m": {
+    "x": 1.71,
+    "y": 1.34,
+    "z": 0.912,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "tolerance_m": 0.02
+  },
+  "required_subassemblies": [
+    {
+      "group_id": "brass_valve"
+    },
+    {
+      "group_id": "drip_pan"
+    },
+    {
+      "group_id": "drum_55gal"
+    },
+    {
+      "group_id": "jerry_can"
+    },
+    {
+      "group_id": "n2_cylinder"
+    }
+  ]
+}
