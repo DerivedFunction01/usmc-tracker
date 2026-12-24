@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "MT-TOOL-12-TW38-v4",
+  "display_name": "3/8-inch Drive Torque Wrench (v4)",
+  "asset_class": "hand_tool",
+  "fidelity_tier": "provisional_proxy",
+  "basis": "proxy",
+  "dimensional_claim": false,
+  "supply_catalog": null,
+  "nsn_reference": null,
+  "owner_determination_notes": "Provisional proxy hand-tool archetype grounded from packs/common/assets/tools/ on dev commit 1c6770a. Dimensional values reflect normalized Y-up mesh bounding box only.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 0.447,
+    "y": 0.044,
+    "z": 0.038,
+    "tolerance_pct": 1.0,
+    "tolerance_abs_m": 0.005,
+    "basis": "proxy"
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REF-REPO-DEV-1C6770A",
+      "tier": "primary",
+      "type": "repository_asset",
+      "locator": "packs/common/assets/tools/set-08-14/MT-TOOL-12-TW38-v4.obj (dev 1c6770a)",
+      "status": "proxy",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "dial_cap",
+      "part_name": "dial cap",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "drive_38",
+      "part_name": "drive 38",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "fixed_head",
+      "part_name": "fixed head",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "grip_collar",
+      "part_name": "grip collar",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "grip_pommel",
+      "part_name": "grip pommel",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "grip_taper",
+      "part_name": "grip taper",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "head_neck",
+      "part_name": "head neck",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "mini_lcd",
+      "part_name": "mini lcd",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "mini_pod",
+      "part_name": "mini pod",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "ratchet_detent_ring_t12_l0",
+      "part_name": "ratchet detent ring t12 l0",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "slim_shaft",
+      "part_name": "slim shaft",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "No primary technical drawing measurements claimed; dimensional_claim is false.",
+    "Sub-assembly names derived from procedural OBJ groups."
+  ],
+  "remediated_in_wave3a": false,
+  "remediation_note": "Normalized Z-up to Y-up grounded (y_min=0.0000 m).",
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  }
+}

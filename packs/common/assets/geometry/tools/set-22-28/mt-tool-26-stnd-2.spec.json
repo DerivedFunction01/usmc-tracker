@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "MT-TOOL-26-STND-v2",
+  "display_name": "Tripod Jack Stand (v2)",
+  "asset_class": "hand_tool",
+  "fidelity_tier": "provisional_proxy",
+  "basis": "proxy",
+  "dimensional_claim": false,
+  "supply_catalog": null,
+  "nsn_reference": null,
+  "owner_determination_notes": "Provisional proxy hand-tool archetype grounded from packs/common/assets/tools/ on dev commit 1c6770a. Dimensional values reflect normalized Y-up mesh bounding box only.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 0.2882,
+    "y": 0.4207,
+    "z": 0.3076,
+    "tolerance_pct": 1.0,
+    "tolerance_abs_m": 0.005,
+    "basis": "proxy"
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REF-REPO-DEV-1C6770A",
+      "tier": "primary",
+      "type": "repository_asset",
+      "locator": "packs/common/assets/tools/set-22-28/MT-TOOL-26-STND-v2.obj (dev 1c6770a)",
+      "status": "proxy",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "brace_0",
+      "part_name": "brace 0",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "brace_1",
+      "part_name": "brace 1",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "brace_2",
+      "part_name": "brace 2",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "center_sleeve",
+      "part_name": "center sleeve",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "ext_post",
+      "part_name": "ext post",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "foot_pad_0",
+      "part_name": "foot pad 0",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "foot_pad_1",
+      "part_name": "foot pad 1",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "foot_pad_2",
+      "part_name": "foot pad 2",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "lock_pin",
+      "part_name": "lock pin",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "pin_retainer_collar_v2",
+      "part_name": "pin retainer collar v2",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "rubber_pad",
+      "part_name": "rubber pad",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "saddle_plate",
+      "part_name": "saddle plate",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "sleeve_collar",
+      "part_name": "sleeve collar",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "tripod_leg_0",
+      "part_name": "tripod leg 0",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "tripod_leg_1",
+      "part_name": "tripod leg 1",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "tripod_leg_2",
+      "part_name": "tripod leg 2",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "No primary technical drawing measurements claimed; dimensional_claim is false.",
+    "Sub-assembly names derived from procedural OBJ groups."
+  ],
+  "remediated_in_wave3a": true,
+  "remediation_note": "Removed visibly floating pin_collar_bosses_t26_l* block; added welded cylindrical retainer collar on lock pin; rotated Z-up to Y-up grounded.",
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  }
+}

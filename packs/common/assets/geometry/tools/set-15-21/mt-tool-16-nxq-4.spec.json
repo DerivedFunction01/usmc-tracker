@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "MT-TOOL-16-NXQ-v4",
+  "display_name": "Diagnostic / Test Meter Pack (NXQ) (v4)",
+  "asset_class": "hand_tool",
+  "fidelity_tier": "provisional_proxy",
+  "basis": "proxy",
+  "dimensional_claim": false,
+  "supply_catalog": null,
+  "nsn_reference": null,
+  "owner_determination_notes": "Provisional proxy hand-tool archetype grounded from packs/common/assets/tools/ on dev commit 1c6770a. Dimensional values reflect normalized Y-up mesh bounding box only.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 0.3849,
+    "y": 0.0566,
+    "z": 0.1572,
+    "tolerance_pct": 1.0,
+    "tolerance_abs_m": 0.005,
+    "basis": "proxy"
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REF-REPO-DEV-1C6770A",
+      "tier": "primary",
+      "type": "repository_asset",
+      "locator": "packs/common/assets/tools/set-15-21/MT-TOOL-16-NXQ-v4.obj (dev 1c6770a)",
+      "status": "proxy",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "bumper_-0.12_-0.06",
+      "part_name": "bumper -0.12 -0.06",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "bumper_-0.12_0.06",
+      "part_name": "bumper -0.12 0.06",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "bumper_0.12_-0.06",
+      "part_name": "bumper 0.12 -0.06",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "bumper_0.12_0.06",
+      "part_name": "bumper 0.12 0.06",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "diag_collar",
+      "part_name": "diag collar",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "diag_lock_ring",
+      "part_name": "diag lock ring",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "fin_b_0",
+      "part_name": "fin b 0",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "fin_b_1",
+      "part_name": "fin b 1",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "fin_b_2",
+      "part_name": "fin b 2",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "fin_b_3",
+      "part_name": "fin b 3",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "fin_b_4",
+      "part_name": "fin b 4",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "fin_f_0",
+      "part_name": "fin f 0",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "fin_f_1",
+      "part_name": "fin f 1",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "fin_f_2",
+      "part_name": "fin f 2",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "fin_f_3",
+      "part_name": "fin f 3",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "fin_f_4",
+      "part_name": "fin f 4",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "latch_keeper_lugs_t16_l0",
+      "part_name": "latch keeper lugs t16 l0",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "led_0",
+      "part_name": "led 0",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "led_1",
+      "part_name": "led 1",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "led_2",
+      "part_name": "led 2",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "led_3",
+      "part_name": "led 3",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "nxq_chassis",
+      "part_name": "nxq chassis",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "pigtail_stub_s0",
+      "part_name": "pigtail stub s0",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "pigtail_stub_s1",
+      "part_name": "pigtail stub s1",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "pigtail_stub_s2",
+      "part_name": "pigtail stub s2",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "pigtail_stub_s3",
+      "part_name": "pigtail stub s3",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "top_bezel",
+      "part_name": "top bezel",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "usb_shroud",
+      "part_name": "usb shroud",
+      "side": "centerline",
+      "evidence_tier": "proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "No primary technical drawing measurements claimed; dimensional_claim is false.",
+    "Sub-assembly names derived from procedural OBJ groups."
+  ],
+  "remediated_in_wave3a": false,
+  "remediation_note": "Normalized Z-up to Y-up grounded (y_min=0.0000 m).",
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  }
+}

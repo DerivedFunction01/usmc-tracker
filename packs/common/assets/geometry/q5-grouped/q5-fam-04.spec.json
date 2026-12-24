@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "Q5-FAM-04",
+  "display_name": "Screwdriver / Nut Driver / Bit Driver Archetype",
+  "asset_class": "hand_tool",
+  "fidelity_tier": "provisional_proxy",
+  "basis": "proxy",
+  "dimensional_claim": false,
+  "owner_determination_notes": "Minimal canonical Wave 3B proxy spec; dimensions derived from existing repo mesh bbox as non-binding proxy envelope.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 0.24,
+    "y": 0.03,
+    "z": 0.03,
+    "tolerance_pct": 5.0,
+    "basis": "proxy",
+    "tolerance_abs_m": 0.01
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REF-GMTK-PROXY-01",
+      "tier": "proxy",
+      "type": "catalog_seed",
+      "locator": "eaf-q5-grouped-tools-v1.zip/svgs/Q5-FAM-04.svg",
+      "status": "proxy",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [],
+  "unverified_or_proxy_notes": [
+    "Q5 grouped family proxy archetype covering 48 rows (GM-1, GM-2, etched tools); basis=proxy, dimensional_claim=false."
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  }
+}
