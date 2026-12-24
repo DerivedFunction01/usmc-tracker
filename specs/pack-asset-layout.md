@@ -2,7 +2,7 @@
 
 Status: adopted. Adopted whole on the owner's ruling, with the three owner questions answered as recommended (OQ-1: single-form acceptance for the Humvee exteriors, colors declared as material-layer values, parametric sourcing priced separately only on a proven variant need; OQ-2: the generic-structures catalog reconciled against the structure-manifest's own summary, the fuller text governing where the manifest is silent, the reconciliation stated on the re-home act's face; OQ-3: the standing filename cures riding each pack's next asset act). Authored under Step 4 of the reconcile-and-frontend-rework plan; the adoption is recorded in the plans index on the records branch (layout specification adoption act) and in the enforcement act's record in the webapp-loop home. Scanner enforcement follows adoption (section 13) and executes in the adoption act; adoption itself moves no pack content, and every cure of a standing nonconformance rides its owning pack's next act, as the conformance annex states.
 
-Scope: every asset file under `packs/`, the references between packs, the built-in material the packs and gate depend on, and the intake of staged candidate asset sets. The specification states the layout as law, measures the standing packs against it in the conformance annex, and names the enforcement legs the gate act adds on adoption.
+Scope: every asset file under `packs/`, the references between packs, the built-in material the packs and gate depend on, and the intake of staged candidate asset sets. The specification states the layout as law, measures the standing packs against it in the conformance annex, and names the enforcement legs the gate act adds on adoption. The schemas of the records this specification names, and the consumer obligations over them, stand in `specs/PACK-ASSET-CONTRACT.md`; where the two documents differ, the contract governs on schema and consumer obligations and this specification governs on placement and naming.
 
 ## 1. Pack homes
 
@@ -13,7 +13,7 @@ Scope: every asset file under `packs/`, the references between packs, the built-
 | eaf | `packs/eaf/` | Working pack: its own records, instances, and locations; common content bound by reference only. |
 | motor-t | `packs/motor-t/` | Working pack: its own records, instances, and locations; common content bound by reference only. |
 
-A pack root carries its `pack-manifest.json` (schema `mos-pack-manifest-v1`), its `manifest.json`, its seed and register files, and its asset subtree. The distribution zips at a pack root (`asset-pack-<pack>.zip`, `records-pack-<pack>.zip`) are generated from the pack's content and restated by the act that changes the content; a zip is never an asset's home.
+A pack root carries its `pack-manifest.json` (schema `mos-pack-manifest-v1`), its `manifest.json` (a duplicate of the pack manifest, standing as a named nonconformance under the pack-asset contract, cured per pack at its next asset act), its seed and register files, and its asset subtree. The distribution zips at a pack root (`asset-pack-<pack>.zip`, `records-pack-<pack>.zip`) are generated from the pack's content and restated by the act that changes the content; a zip is never an asset's home.
 
 ## 2. Per-class homes inside a pack
 
