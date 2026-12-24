@@ -1,0 +1,135 @@
+{
+ "schema": "hmmwv-assets-manifest",
+ "pack_id": "motor-t",
+ "class": "hmmwv",
+ "summary": {
+  "families": 3,
+  "obj_files": 3,
+  "lod_obj_files": 0,
+  "spec_json_files": 3,
+  "total_vertices": 9320,
+  "total_faces": 7868,
+  "total_obj_bytes": 422201
+ },
+ "families": [
+  {
+   "family_id": "HMMWV_M1151_ITER-1",
+   "group": "hmmwv",
+   "label": "Hmmwv M1151 Iter 1",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 5.09,
+    "y": 2.8991,
+    "z": 2.48,
+    "tolerance_pct": 1.0,
+    "basis": "proxy",
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "obj": {
+     "path": "obj/hmmwv/hmmwv_m1151_iter-1.obj",
+     "bytes": 142202,
+     "sha256": "1c5213cbed05593e8ffad8bf7285a0ee793bac35f4d38b9acf1dd98847b7fd5b"
+    },
+    "spec_json": {
+     "path": "geometry/hmmwv/hmmwv_m1151_iter-1.spec.json",
+     "bytes": 6832,
+     "sha256": "28042598e8f8a14cea8b47d487c5806cc38e922aa9262f9cef4e2beef1dc72a5"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 3140,
+    "faces": 2644,
+    "groups": 20,
+    "bbox_m": {
+     "x": 5.09,
+     "y": 2.8991,
+     "z": 2.48
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "HMMWV_M1152_ITER-1",
+   "group": "hmmwv",
+   "label": "Hmmwv M1152 Iter 1",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 5.09,
+    "y": 2.8991,
+    "z": 2.48,
+    "tolerance_pct": 1.0,
+    "basis": "proxy",
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "obj": {
+     "path": "obj/hmmwv/hmmwv_m1152_iter-1.obj",
+     "bytes": 139408,
+     "sha256": "e269b8f1f7f7e725fc2a51d4590619aacb262ca4f38bf4153793dfabdd3ddd23"
+    },
+    "spec_json": {
+     "path": "geometry/hmmwv/hmmwv_m1152_iter-1.spec.json",
+     "bytes": 6570,
+     "sha256": "f8147618836ded81868202167f4aee0ae1c18a50b289cbc9f58c71fb4b913dde"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 3078,
+    "faces": 2600,
+    "groups": 19,
+    "bbox_m": {
+     "x": 5.09,
+     "y": 2.8991,
+     "z": 2.48
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "HMMWV_M1165_ITER-1",
+   "group": "hmmwv",
+   "label": "Hmmwv M1165 Iter 1",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 5.09,
+    "y": 3.0431,
+    "z": 2.48,
+    "tolerance_pct": 1.0,
+    "basis": "proxy",
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "obj": {
+     "path": "obj/hmmwv/hmmwv_m1165_iter-1.obj",
+     "bytes": 140591,
+     "sha256": "af65ec95f193c910e11fd24b12501996ca10fab869d342b0572ab388b48c5bee"
+    },
+    "spec_json": {
+     "path": "geometry/hmmwv/hmmwv_m1165_iter-1.spec.json",
+     "bytes": 6836,
+     "sha256": "10871d38a3ffbf1b664b0c1c2100559302b5d0842ebfe31ee0537dcd577908ce"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 3102,
+    "faces": 2624,
+    "groups": 20,
+    "bbox_m": {
+     "x": 5.09,
+     "y": 3.0431,
+     "z": 2.48
+    },
+    "y_min": 0.0
+   }
+  }
+ ],
+ "source": {
+  "zip": "wave4-specs-and-remediated-objs.zip",
+  "staged_roots": [
+   "remediated_objs/",
+   "specs/"
+  ],
+  "intake": "pack-intake-motor-t-2026-12-24"
+ }
+}

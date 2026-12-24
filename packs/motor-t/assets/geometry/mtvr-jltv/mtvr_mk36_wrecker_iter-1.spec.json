@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "MTVR_MK36_WRECKER_ITER-1",
+  "display_name": "Mtvr Mk36 Wrecker Iter 1",
+  "source_rel_path": "packs/motor-t/assets/obj/mtvr-jltv/mtvr_mk36_wrecker_iter-1.obj",
+  "asset_class": "vehicle",
+  "lod": 0,
+  "fidelity_tier": "provisional_proxy",
+  "dimensional_claim": false,
+  "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 9.691,
+    "y": 4.069,
+    "z": 2.74,
+    "tolerance_pct": 1.0,
+    "basis": "proxy",
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REF-WAVE4-MTVR_MK36_WRECKER_ITER-1",
+      "tier": "proxy",
+      "type": "in_repo_procedural_geometry",
+      "locator": "packs/motor-t/assets/obj/mtvr-jltv/mtvr_mk36_wrecker_iter-1.obj",
+      "status": "supported",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "boom_extension",
+      "part_name": "Boom Extension",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "boom_gantry",
+      "part_name": "Boom Gantry",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "boom_main",
+      "part_name": "Boom Main",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "cab_body",
+      "part_name": "Cab Body",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "cab_glass",
+      "part_name": "Cab Glass",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "chassis_frame",
+      "part_name": "Chassis Frame",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "details",
+      "part_name": "Details",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "hood_bumper",
+      "part_name": "Hood Bumper",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "hydraulic_lift",
+      "part_name": "Hydraulic Lift",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "outriggers",
+      "part_name": "Outriggers",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "recovery_body",
+      "part_name": "Recovery Body",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "wheel_fl",
+      "part_name": "Wheel Fl",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "wheel_fr",
+      "part_name": "Wheel Fr",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "wheel_ml",
+      "part_name": "Wheel Ml",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "wheel_mr",
+      "part_name": "Wheel Mr",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "wheel_rl",
+      "part_name": "Wheel Rl",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "wheel_rr",
+      "part_name": "Wheel Rr",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "winch_drum",
+      "part_name": "Winch Drum",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Provisional proxy geometry audited under Wave 4; external dimensional claim is false until reference imagery or manual table is supplied."
+  ],
+  "required_verification_views": [
+    "ortho_front_-X",
+    "ortho_side_+Z",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "wireframe_overlay",
+    "polarity_day_dusk_nvg"
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  }
+}

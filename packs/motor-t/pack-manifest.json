@@ -1,1 +1,458 @@
-{"schema":"mos-pack-manifest-v1","pack_id":"motor-t","mos_id":"MOTOR-T","display_name":"Motor Transport / HMMWV Fleet Showcase","pack_namespace":"packs/motor-t/","source_archive":"motor-t-spatial-assets-v3.1.0.zip","register_ver":"mt-reg-2026.12.24-mtd06","labeling_ver":"mt-lbl-v3.1","assets_ver":"mt-assets-154-v3.1.0","dimensional_claim":false,"basis":"proxy","lod_fastener_ban":true,"inventory_row_count":528,"archetype_count":7,"entry_count":58,"format_counts":{"obj":16,"svg":35,"json":7},"privacy_exclusions_enforced":["#18","#33","#36","zero-gps","zero-addresses","zero-maps-labels","zero-edipi"],"commercial_brands_grounded":["ACDelco / GEP","AM General","AM General / Bosch","AM General / Donaldson","Amerex","Ames / Fiskars","Ancra","Armstrong","Baldwin / Fleetguard","CDI Torque","CRC","Checkers","Chevron / Mobil","Crosby","Crosby / McKissick","Delco Remy","Delco Remy / Niehoff","Demco / OEM","ESCO","EnerSys / Hawker","Exide / Mil-Spec","First Aid Only","Fluke","GEP / OEM","GM / Allison","Gates","Gates / AM General","GearWrench","Goodyear","Hein-Werner","Hutchinson","Ingersoll Rand","Justrite","Knipex","Lincoln Electric","Loctite / Permatex","Milwaukee","Mitutoyo","Mobil","Moog","NOCO","New Pig","Nexiq","Oshkosh Defense","Pelican / Hardigg","Permatex","Permatex / OEM","Peterson","Plews / Edelmann","Pollak","Proto / Stanley","Scepter / Midwest","Schutt / Silver Eagle","Shell Rotella","Snap-on","Spicer","Stertil-Koni","Timken / Spicer","Truck-Lite","Vidmar / Stanley","WIX","WIX / Baldwin / ACDelco"],"honest_absence_notes":{"GAP-A":"Exact line-item NSNs inside TM 9-2320-387-10-HR table B-1 and ECV serpentine belt NSN were not extracted verbatim; flagged for owner PDF verification.","GAP-B":"Exact GCSS-MC ECOD/LD hold code definitions and any Motor T-specific 60-day PMCS rule require direct GCSS-MC GPN / MCO 4790.2 lookup.","GAP-C":"Exact quart fill capacities for 4L80E/GTP trans, NV242 t-case, hypoid diffs, and portal hubs are secondary-guide estimates pending raw TM LO verification.","GAP-D":"53.0 x 22.5 m Motor T garage bay dimensions are aerial-calibrated proxies (dimensional_claim: false) pending physical tape-measure verification."},"proxy_references":{"basis":"proxy","us_army_equivalents":["TM 9-2320-280 (M998/A1 HMMWV Operator/Unit baseline)","TM 9-2320-387-10 / -24-1 (ECV M1151/M1152/M1165)","LO 9-2320-387 (Lubrication/fill intervals - proxy pending raw table check)","SC 5180-99-CL-B16 (GMTK NSN 5180-01-548-7634 proxy)","DA Form 5988-E / 2404 PMCS workflow (proxy for USMC NAVMC 10560 / GCSS-MC SR)","DA Pam 750-8 / AR 750-1 maintenance intervals"],"cots_commercial_proxy_note":"62 verified commercial/OEM manufacturers modeled as realistic proxy catalog references; zero fabricated NSNs (unverified NSNs left blank).","dimensional_claim":false},"population_note":"612-row commercial/OEM showcase pack (374 rows with NSN: 134 military_nsn_verified, 240 nsn_proxy_verified; 238 rows without NSN: 160 commercial_verified, 60 oem_verified, 18 commercial_proxy). Distinct from any 80-row unit register (MT-00001..MT-00080).","nsn_breakdown":{"total_rows":612,"rows_with_nsn":374,"military_nsn_verified":134,"nsn_proxy_verified":240,"rows_without_nsn":238,"commercial_verified":160,"oem_verified":60,"commercial_proxy":18,"distinct_from_unit_register":"MT-00001..MT-00080 (80-row unit register)"},"entry_count_convention":"assets_only_excluding_manifest","schema_name":"pack-manifest","created_at":"2026-12-22T00:00:00Z","capabilities":{"bom_hierarchy":false,"media_assets":true,"spatial_models":true,"triage_holds":true,"work_packages":true},"source_manuals":[],"counts":{"assets":58,"assemblies":7,"parts":528,"manuals":0,"figures":35,"callouts":0},"files":[{"path":"archetypes.json","bytes":4094,"sha256":"2727591155a87d96538233430c38f74e6ad93f501133ce2517768324ec9c880b"},{"path":"assets/bay/mt_battery_hazmat_iter-1.obj","bytes":381,"sha256":"f5f215d239c2957c3527e2107d75d4868ced8096d2f1ed02ab2a7dff94a7e95c"},{"path":"assets/bay/mt_battery_hazmat_ortho_iter-1.svg","bytes":8855,"sha256":"abd1723b2f62e8b8f51b7cb8fc9926e1333ef6e8c7bde94b6ed7d2a46bb9ffa5"},{"path":"assets/bay/mt_bay_lift_pit_iter-1.obj","bytes":379,"sha256":"5299b11518508efd452a370a8d0a9b937121789ce9c149d9ec3436a298319c3b"},{"path":"assets/bay/mt_bay_lift_pit_ortho_iter-1.svg","bytes":10305,"sha256":"4871b480f7dc9aa3f653bb11599ac1c253b336c9c5bfef62ae7659fbc74a379f"},{"path":"assets/bay/mt_dispatch_desk_iter-1.obj","bytes":376,"sha256":"6265b7ba3d7955ba3829b41e4c09eb6005fd1bc1f93738cee67324cf2fa5fb0c"},{"path":"assets/bay/mt_dispatch_desk_ortho_iter-1.svg","bytes":7030,"sha256":"c01b751820bc8eb7211bb9c6753a93b99d336372da5580cdd413321bc01ed3fa"},{"path":"assets/bay/mt_garage_elevation_iter-1.svg","bytes":1007,"sha256":"27bef758d6b34c81cf618d44feccb047a8e44b01078f6704edc47ef6bf4c7b0a"},{"path":"assets/bay/mt_garage_floorplan_iter-1.svg","bytes":5855,"sha256":"1c8379058b3ab4dca74aef3dac2e8077fc6f984210e777de5f4b4e76134fe8cc"},{"path":"assets/bay/mt_garage_shell_iter-1.obj","bytes":1540,"sha256":"e04e0161f4782fc2ccb35044919b2d96d0e74dd730bf2e70af28cbe24f587e01"},{"path":"assets/bay/mt_parts_cage_iter-1.obj","bytes":372,"sha256":"6cb1be671fcf675b30aaea0d07d06d4361b28576fe5839000a61dc530a7e1440"},{"path":"assets/bay/mt_parts_cage_ortho_iter-1.svg","bytes":12042,"sha256":"8d361a39049e098feafb5f687fe873a70480c45951c284c348ab67ab55b28d86"},{"path":"assets/bay/mt_pol_berm_rack_iter-1.obj","bytes":379,"sha256":"e2bc3b8c65e1c90cbc63b1da5de8f2f286265ad07bdaa9ffd7e7e3f7778ede8a"},{"path":"assets/bay/mt_pol_berm_rack_ortho_iter-1.svg","bytes":7605,"sha256":"a5d56dc936d62997ffa0b1af28d6331a643247df22abcbb192753185aee87f6e"},{"path":"assets/bay/mt_tool_crib_iter-1.obj","bytes":370,"sha256":"3652e40bab156ec61855b951f21a69522d81279838ccb142689f2f3f8c3b4f02"},{"path":"assets/bay/mt_tool_crib_ortho_iter-1.svg","bytes":8634,"sha256":"46dc062e6c8af058a75170f0ab22d5cb65685103761a50bc3265da76bc42251b"},{"path":"assets/obj/hmmwv/hmmwv_m1151_front_iter-1.svg","bytes":4380,"sha256":"46fc9415128daa44324d12601f1bd9a9dbb9b0a8ac3164a570e7fdb7ee2c9139"},{"path":"assets/obj/hmmwv/hmmwv_m1151_iter-1.obj","bytes":2933,"sha256":"f82fa12d0ca15b0fabf9659a6fc138db9e9c76375865bb59d8a6c7fae1b275ed"},{"path":"assets/obj/hmmwv/hmmwv_m1151_side_iter-1.svg","bytes":4257,"sha256":"0cd3200060abd4046bd60c3afdecc55cd36abbce763a7a20da774d49c50eb3ae"},{"path":"assets/obj/hmmwv/hmmwv_m1151_top_iter-1.svg","bytes":4484,"sha256":"13e725725da81f59a2614ace6187668fe08bf9571da5587ff51c220d18d60bb1"},{"path":"assets/obj/hmmwv/hmmwv_m1152_front_iter-1.svg","bytes":4205,"sha256":"f0a090bbd778c76aac9ae114e7b0e4208bdfb1d894b316facfd25dc7eaf9aecb"},{"path":"assets/obj/hmmwv/hmmwv_m1152_iter-1.obj","bytes":2936,"sha256":"5af4bddec9cb9cbf9b6f60856e9182009618e775b93de16bf6781725e72e42a6"},{"path":"assets/obj/hmmwv/hmmwv_m1152_side_iter-1.svg","bytes":4084,"sha256":"ac92eade8df8712489a65616c3712a4833a0b32dc54c5ef998c765a607ff5f25"},{"path":"assets/obj/hmmwv/hmmwv_m1152_top_iter-1.svg","bytes":4138,"sha256":"18d616ad93a8570a32c717825038251af1684433d668c7b723fed801d38e8f29"},{"path":"assets/obj/hmmwv/hmmwv_m1165_front_iter-1.svg","bytes":4366,"sha256":"99fa2f684a189526d48e5de1d3fa167c589166d9693f40d8afc12973626fd2eb"},{"path":"assets/obj/hmmwv/hmmwv_m1165_iter-1.obj","bytes":2934,"sha256":"de129a17b75e38ab2bc6e8d963453298ac3552da47b4d4e784413af9c181506b"},{"path":"assets/obj/hmmwv/hmmwv_m1165_side_iter-1.svg","bytes":4243,"sha256":"65e4372a27bc1ba4d40ef89fea8b54e4a073deabb617ed273eab394605c3c07b"},{"path":"assets/obj/hmmwv/hmmwv_m1165_top_iter-1.svg","bytes":4339,"sha256":"b319fc6ebeecdbf1bce98050eab1faf5a5043e3e2ab508dbdb2c24b3ec1f8d72"},{"path":"assets/obj/mtvr-jltv/jltv_m1279_front_iter-1.svg","bytes":4392,"sha256":"09b4dab806ff697559232718f64be8f039985ea06401f1af3b98d8473de5ced6"},{"path":"assets/obj/mtvr-jltv/jltv_m1279_iter-1.obj","bytes":2930,"sha256":"546b4a6d49ba12ccff51e5c896a392f0445798da64ebb7d4ba87abcb9c2df12f"},{"path":"assets/obj/mtvr-jltv/jltv_m1279_side_iter-1.svg","bytes":4114,"sha256":"1fdeeb1bb0bde212c1ea16365e4da22d47484ba7f72dba891f1536b0f677767e"},{"path":"assets/obj/mtvr-jltv/jltv_m1279_top_iter-1.svg","bytes":4331,"sha256":"4beb26662f3c800dde457b55e897a56be7ba74124371c9c5dd7fef57cc3a5bbe"},{"path":"assets/obj/mtvr-jltv/mtvr_mk23_front_iter-1.svg","bytes":2192,"sha256":"855cc5a442dc1c5a4213527e56fcef713b2858e5547180d6b282f1a60b0f7c53"},{"path":"assets/obj/mtvr-jltv/mtvr_mk23_iter-1.obj","bytes":2929,"sha256":"4731cfc9c69750489ed63892c8d29f486c7833dd95090739811b4ac61b738e94"},{"path":"assets/obj/mtvr-jltv/mtvr_mk23_side_iter-1.svg","bytes":2190,"sha256":"2ec92903c2d630f9af2f8d6d091ddebcf148330db6cb7887d020291c33a84fa5"},{"path":"assets/obj/mtvr-jltv/mtvr_mk23_top_iter-1.svg","bytes":2970,"sha256":"8be7c4adc07f76350b07d38e7876312f852a2000bf4cc28fbd6123799e365aca"},{"path":"assets/obj/mtvr-jltv/mtvr_mk36_wrecker_front_iter-1.svg","bytes":2794,"sha256":"911cd8006a8c39f35015912113f18d42aaa2f9fb4b072069e5276f2fc5f935f5"},{"path":"assets/obj/mtvr-jltv/mtvr_mk36_wrecker_iter-1.obj","bytes":3191,"sha256":"de80ad3ce462020a355efa9446d6b96ed73495fae56e2abd7a573bf0dee4707d"},{"path":"assets/obj/mtvr-jltv/mtvr_mk36_wrecker_side_iter-1.svg","bytes":2811,"sha256":"72de51f846dcea527f3c414c984897d7e98a4d58566eb972031525c4dc0cb960"},{"path":"assets/obj/mtvr-jltv/mtvr_mk36_wrecker_top_iter-1.svg","bytes":3602,"sha256":"8e643059d329721e972e41446ce68acbf7dcf53cff8ee79ca8712dbfad3ca6a0"},{"path":"assets/obj/trailers/m1102_trailer_front_iter-1.svg","bytes":3575,"sha256":"d77458b31d9ecd237ba8fad16341531daae41e1bad3b953384a2addbfbbbdc8a"},{"path":"assets/obj/trailers/m1102_trailer_iter-1.obj","bytes":2670,"sha256":"e02da1ca4b0f4166a934818c5bbef4cedc601a99dde6acbdb3482b725bd17d13"},{"path":"assets/obj/trailers/m1102_trailer_side_iter-1.svg","bytes":3036,"sha256":"ffd392e93e0213077b6dc514a25722258418aaa8ee1a153f298ad19f2a404447"},{"path":"assets/obj/trailers/m1102_trailer_top_iter-1.svg","bytes":3455,"sha256":"13b2d5796d5ad7149d4600d284b09511ef53462f9f52306e90539a9638058c2e"},{"path":"assets/yard/mt_lot_deadline_detail_iter-1.svg","bytes":1342,"sha256":"a494fb1c36d8b428fa85614fe0c111ffb32c7393bf101fcbbaaa56dd9cb878f8"},{"path":"assets/yard/mt_lot_ready_detail_iter-1.svg","bytes":1565,"sha256":"8fa851f5def5d0bf9197c3e0f1668838805aea850559faee2e28679289d4674e"},{"path":"assets/yard/mt_wash_fuel_island_iter-1.obj","bytes":356,"sha256":"db1790f7623f13d31ee57dcd3748e3a063492f9497771a9e74f76ec3e10c483d"},{"path":"assets/yard/mt_yard_frame_iter-1.obj","bytes":674,"sha256":"dc9749728a23aa43870c706de75c20a42be85850e771e9ab22194839bf54f739"},{"path":"assets/yard/mt_yard_layout_top_iter-1.svg","bytes":3274,"sha256":"e25c6b95a7eccf18b9da653924a8a22ca1122e6f8b36dd7ae7a4dcdb72b11e61"},{"path":"assets/yard/mt_yard_wash_fuel_detail_iter-1.svg","bytes":11560,"sha256":"5fcd52aa7e1d5aab31043ffd3ea11453132130947003dac7be73e005a019ff7d"},{"path":"assets/yard/mt_yd_stage_detail_iter-1.svg","bytes":1478,"sha256":"84f3cbf762190a6bf4e145379f1e4af2124bc1e7f78cadd88af22991e7d46a4a"},{"path":"assets/yard/mt_yd_trailer_detail_iter-1.svg","bytes":1288,"sha256":"5d5aa071e92542515954beb7568e0ce502de2383f532fa56406fa46126044cae"},{"path":"bay_yard_scene_contract.json","bytes":904,"sha256":"238e45d4a3adb03c2ed0ef03ab90083076578909bd722eb00fdd291fa6f492ff"},{"path":"embedded-meshes-mt.json","bytes":20870,"sha256":"4169fddf4b9ea8a08112fd0398ec2145d6c0fd972b61c79f372c30bd9df394cc"},{"path":"inventory_seed.json","bytes":483128,"sha256":"d1472385f25d288d51a705df55642168cd0094e65126aa70559d124b636e4d42"},{"path":"mmp_tasks.json","bytes":2644,"sha256":"26e4f9c7b4ef7fe3f4e252b029782e54dc980ca57a78e8bcb81628064d69d2d2"},{"path":"triage_holds.json","bytes":4679,"sha256":"a12a1ea6105e13d945eba19bd9bfcb9258dfeb306b81f888fc2db0b9b0d61695"},{"path":"work_packages.json","bytes":113204,"sha256":"8ea2d87b6b389bf3ce172ec00cb250074e69e0c69d81ceeeffae24a519fed8f0"}],"privacy_attestation":{"exclusions_enforced":["#18","#33","#36"],"par12_obj_count":0,"zero_gps":true,"zero_pii":true,"zero_edipi":true},"sync_mode":"offline-only","default_owner_role":"MT_MAINT_CHIEF","short_label":"MT","par12_obj_count":0,"mounts":["common","generic-structures"]}
+{
+  "schema": "mos-pack-manifest-v1",
+  "schema_name": "pack-manifest",
+  "pack_id": "motor-t",
+  "mos_id": "MOTOR-T",
+  "display_name": "Motor Transport / HMMWV Fleet Showcase",
+  "short_label": "MT",
+  "pack_namespace": "packs/motor-t/",
+  "register_ver": "mt-reg-2026.12.24-mtd06",
+  "labeling_ver": "mt-lbl-v3.1",
+  "assets_ver": "mt-assets-154-v3.2.0",
+  "dimensional_claim": false,
+  "basis": "proxy",
+  "mounts": [
+    "common",
+    "generic-structures"
+  ],
+  "capabilities": {
+    "bom_hierarchy": false,
+    "media_assets": true,
+    "spatial_models": true,
+    "triage_holds": true,
+    "work_packages": true
+  },
+  "counts": {
+    "assets": 58,
+    "assemblies": 7,
+    "parts": 528,
+    "manuals": 0,
+    "figures": 35,
+    "callouts": 0
+  },
+  "files": [
+    {
+      "path": "archetypes.json",
+      "bytes": 4094,
+      "sha256": "2727591155a87d96538233430c38f74e6ad93f501133ce2517768324ec9c880b"
+    },
+    {
+      "path": "assets/bay/mt_battery_hazmat_iter-1.obj",
+      "bytes": 81339,
+      "sha256": "ee9cfdae64435c8e4a1ac30ad3f38a16c56c1f6b711f10a8a4e1048c5e46f660"
+    },
+    {
+      "path": "assets/bay/mt_battery_hazmat_ortho_iter-1.svg",
+      "bytes": 8855,
+      "sha256": "abd1723b2f62e8b8f51b7cb8fc9926e1333ef6e8c7bde94b6ed7d2a46bb9ffa5"
+    },
+    {
+      "path": "assets/bay/mt_bay_lift_pit_iter-1.obj",
+      "bytes": 60759,
+      "sha256": "024d07debc5b3d666e3a1f714fd15c6e1d1f3e00abb5e0cbd90f3fcf242f3668"
+    },
+    {
+      "path": "assets/bay/mt_bay_lift_pit_ortho_iter-1.svg",
+      "bytes": 10305,
+      "sha256": "4871b480f7dc9aa3f653bb11599ac1c253b336c9c5bfef62ae7659fbc74a379f"
+    },
+    {
+      "path": "assets/bay/mt_dispatch_desk_iter-1.obj",
+      "bytes": 43324,
+      "sha256": "e679fe6b6e9ce30d7ba52f48da359d72ce78be30385238e912063dcac380d3c6"
+    },
+    {
+      "path": "assets/bay/mt_dispatch_desk_ortho_iter-1.svg",
+      "bytes": 7030,
+      "sha256": "c01b751820bc8eb7211bb9c6753a93b99d336372da5580cdd413321bc01ed3fa"
+    },
+    {
+      "path": "assets/bay/mt_garage_elevation_iter-1.svg",
+      "bytes": 1006,
+      "sha256": "44d575eee2598217d2df2480873befcdcdd007321f350ffad145e4bdd083d1c1"
+    },
+    {
+      "path": "assets/bay/mt_garage_floorplan_iter-1.svg",
+      "bytes": 5852,
+      "sha256": "b85c0b49aa39d9fb5a64aedabeeb6577cc9a58d57f1714d91638cbd94e4bbeeb"
+    },
+    {
+      "path": "assets/bay/mt_garage_shell_iter-1.obj",
+      "bytes": 51368,
+      "sha256": "73ddd571fdb31aa5c11df6a44627865e4a9fcac9ad2163a24cd490d2cfe0e183"
+    },
+    {
+      "path": "assets/bay/mt_parts_cage_iter-1.obj",
+      "bytes": 77034,
+      "sha256": "9e1497e64b61e2be296f7a6b1e0c8cea20755567e9f263c56e504fdc865f4e33"
+    },
+    {
+      "path": "assets/bay/mt_parts_cage_ortho_iter-1.svg",
+      "bytes": 12042,
+      "sha256": "8d361a39049e098feafb5f687fe873a70480c45951c284c348ab67ab55b28d86"
+    },
+    {
+      "path": "assets/bay/mt_pol_berm_rack_iter-1.obj",
+      "bytes": 105042,
+      "sha256": "958cfe3a78d7eac25b7c56461f8f0a69b23ed23df4c4eefd719ba314210fe852"
+    },
+    {
+      "path": "assets/bay/mt_pol_berm_rack_ortho_iter-1.svg",
+      "bytes": 7605,
+      "sha256": "a5d56dc936d62997ffa0b1af28d6331a643247df22abcbb192753185aee87f6e"
+    },
+    {
+      "path": "assets/bay/mt_tool_crib_iter-1.obj",
+      "bytes": 63979,
+      "sha256": "8641d09d067496c68017119d7610e6d512e3bfd7c4cacc3a022eca2eb50c1705"
+    },
+    {
+      "path": "assets/bay/mt_tool_crib_ortho_iter-1.svg",
+      "bytes": 8634,
+      "sha256": "46dc062e6c8af058a75170f0ab22d5cb65685103761a50bc3265da76bc42251b"
+    },
+    {
+      "path": "assets/obj/hmmwv/hmmwv_m1151_front_iter-1.svg",
+      "bytes": 4380,
+      "sha256": "46fc9415128daa44324d12601f1bd9a9dbb9b0a8ac3164a570e7fdb7ee2c9139"
+    },
+    {
+      "path": "assets/obj/hmmwv/hmmwv_m1151_iter-1.obj",
+      "bytes": 142202,
+      "sha256": "1c5213cbed05593e8ffad8bf7285a0ee793bac35f4d38b9acf1dd98847b7fd5b"
+    },
+    {
+      "path": "assets/obj/hmmwv/hmmwv_m1151_side_iter-1.svg",
+      "bytes": 4257,
+      "sha256": "0cd3200060abd4046bd60c3afdecc55cd36abbce763a7a20da774d49c50eb3ae"
+    },
+    {
+      "path": "assets/obj/hmmwv/hmmwv_m1151_top_iter-1.svg",
+      "bytes": 4484,
+      "sha256": "13e725725da81f59a2614ace6187668fe08bf9571da5587ff51c220d18d60bb1"
+    },
+    {
+      "path": "assets/obj/hmmwv/hmmwv_m1152_front_iter-1.svg",
+      "bytes": 4205,
+      "sha256": "f0a090bbd778c76aac9ae114e7b0e4208bdfb1d894b316facfd25dc7eaf9aecb"
+    },
+    {
+      "path": "assets/obj/hmmwv/hmmwv_m1152_iter-1.obj",
+      "bytes": 139408,
+      "sha256": "e269b8f1f7f7e725fc2a51d4590619aacb262ca4f38bf4153793dfabdd3ddd23"
+    },
+    {
+      "path": "assets/obj/hmmwv/hmmwv_m1152_side_iter-1.svg",
+      "bytes": 4084,
+      "sha256": "ac92eade8df8712489a65616c3712a4833a0b32dc54c5ef998c765a607ff5f25"
+    },
+    {
+      "path": "assets/obj/hmmwv/hmmwv_m1152_top_iter-1.svg",
+      "bytes": 4138,
+      "sha256": "18d616ad93a8570a32c717825038251af1684433d668c7b723fed801d38e8f29"
+    },
+    {
+      "path": "assets/obj/hmmwv/hmmwv_m1165_front_iter-1.svg",
+      "bytes": 4366,
+      "sha256": "99fa2f684a189526d48e5de1d3fa167c589166d9693f40d8afc12973626fd2eb"
+    },
+    {
+      "path": "assets/obj/hmmwv/hmmwv_m1165_iter-1.obj",
+      "bytes": 140591,
+      "sha256": "af65ec95f193c910e11fd24b12501996ca10fab869d342b0572ab388b48c5bee"
+    },
+    {
+      "path": "assets/obj/hmmwv/hmmwv_m1165_side_iter-1.svg",
+      "bytes": 4243,
+      "sha256": "65e4372a27bc1ba4d40ef89fea8b54e4a073deabb617ed273eab394605c3c07b"
+    },
+    {
+      "path": "assets/obj/hmmwv/hmmwv_m1165_top_iter-1.svg",
+      "bytes": 4339,
+      "sha256": "b319fc6ebeecdbf1bce98050eab1faf5a5043e3e2ab508dbdb2c24b3ec1f8d72"
+    },
+    {
+      "path": "assets/obj/mtvr-jltv/jltv_m1279_front_iter-1.svg",
+      "bytes": 4392,
+      "sha256": "09b4dab806ff697559232718f64be8f039985ea06401f1af3b98d8473de5ced6"
+    },
+    {
+      "path": "assets/obj/mtvr-jltv/jltv_m1279_iter-1.obj",
+      "bytes": 55678,
+      "sha256": "9bcf566a9cc470bd7cac81a165124a40b5de978473665def58d4fb3aedcf2564"
+    },
+    {
+      "path": "assets/obj/mtvr-jltv/jltv_m1279_side_iter-1.svg",
+      "bytes": 4114,
+      "sha256": "1fdeeb1bb0bde212c1ea16365e4da22d47484ba7f72dba891f1536b0f677767e"
+    },
+    {
+      "path": "assets/obj/mtvr-jltv/jltv_m1279_top_iter-1.svg",
+      "bytes": 4331,
+      "sha256": "4beb26662f3c800dde457b55e897a56be7ba74124371c9c5dd7fef57cc3a5bbe"
+    },
+    {
+      "path": "assets/obj/mtvr-jltv/mtvr_mk23_front_iter-1.svg",
+      "bytes": 2192,
+      "sha256": "855cc5a442dc1c5a4213527e56fcef713b2858e5547180d6b282f1a60b0f7c53"
+    },
+    {
+      "path": "assets/obj/mtvr-jltv/mtvr_mk23_iter-1.obj",
+      "bytes": 77031,
+      "sha256": "577da0a95497d41a455d3f04b228ac022fe5b2f8260802f18df456479ffd2c6c"
+    },
+    {
+      "path": "assets/obj/mtvr-jltv/mtvr_mk23_side_iter-1.svg",
+      "bytes": 2190,
+      "sha256": "2ec92903c2d630f9af2f8d6d091ddebcf148330db6cb7887d020291c33a84fa5"
+    },
+    {
+      "path": "assets/obj/mtvr-jltv/mtvr_mk23_top_iter-1.svg",
+      "bytes": 2970,
+      "sha256": "8be7c4adc07f76350b07d38e7876312f852a2000bf4cc28fbd6123799e365aca"
+    },
+    {
+      "path": "assets/obj/mtvr-jltv/mtvr_mk36_wrecker_front_iter-1.svg",
+      "bytes": 2794,
+      "sha256": "911cd8006a8c39f35015912113f18d42aaa2f9fb4b072069e5276f2fc5f935f5"
+    },
+    {
+      "path": "assets/obj/mtvr-jltv/mtvr_mk36_wrecker_iter-1.obj",
+      "bytes": 63544,
+      "sha256": "96e459107660435e1bb6d01fcdf03cef45d288e3688bf5313585f287bc8860e9"
+    },
+    {
+      "path": "assets/obj/mtvr-jltv/mtvr_mk36_wrecker_side_iter-1.svg",
+      "bytes": 2811,
+      "sha256": "72de51f846dcea527f3c414c984897d7e98a4d58566eb972031525c4dc0cb960"
+    },
+    {
+      "path": "assets/obj/mtvr-jltv/mtvr_mk36_wrecker_top_iter-1.svg",
+      "bytes": 3602,
+      "sha256": "8e643059d329721e972e41446ce68acbf7dcf53cff8ee79ca8712dbfad3ca6a0"
+    },
+    {
+      "path": "assets/obj/trailers/m1102_trailer_front_iter-1.svg",
+      "bytes": 3575,
+      "sha256": "d77458b31d9ecd237ba8fad16341531daae41e1bad3b953384a2addbfbbbdc8a"
+    },
+    {
+      "path": "assets/obj/trailers/m1102_trailer_iter-1.obj",
+      "bytes": 55415,
+      "sha256": "b43081469e707fda0c1815ae438909964f20fe0525e5d24fddb4625f8ed91a57"
+    },
+    {
+      "path": "assets/obj/trailers/m1102_trailer_side_iter-1.svg",
+      "bytes": 3036,
+      "sha256": "ffd392e93e0213077b6dc514a25722258418aaa8ee1a153f298ad19f2a404447"
+    },
+    {
+      "path": "assets/obj/trailers/m1102_trailer_top_iter-1.svg",
+      "bytes": 3455,
+      "sha256": "13b2d5796d5ad7149d4600d284b09511ef53462f9f52306e90539a9638058c2e"
+    },
+    {
+      "path": "assets/yard/mt_lot_deadline_detail_iter-1.svg",
+      "bytes": 1342,
+      "sha256": "a494fb1c36d8b428fa85614fe0c111ffb32c7393bf101fcbbaaa56dd9cb878f8"
+    },
+    {
+      "path": "assets/yard/mt_lot_ready_detail_iter-1.svg",
+      "bytes": 1565,
+      "sha256": "8fa851f5def5d0bf9197c3e0f1668838805aea850559faee2e28679289d4674e"
+    },
+    {
+      "path": "assets/yard/mt_wash_fuel_island_iter-1.obj",
+      "bytes": 107617,
+      "sha256": "3b84eda7c29893a87b6f5e204c41284a71ab0910425c4061a007dd724b7ae54f"
+    },
+    {
+      "path": "assets/yard/mt_yard_frame_iter-1.obj",
+      "bytes": 74902,
+      "sha256": "9cb6aebe9e81935eb72962ebd91b217b53008f4c1f33ca23fdf02d18da6680e6"
+    },
+    {
+      "path": "assets/yard/mt_yard_layout_top_iter-1.svg",
+      "bytes": 3273,
+      "sha256": "16b6fe2ab7a2980fdf7728b866523347d361af5940de904bc59596296ee0ea78"
+    },
+    {
+      "path": "assets/yard/mt_yard_wash_fuel_detail_iter-1.svg",
+      "bytes": 11560,
+      "sha256": "5fcd52aa7e1d5aab31043ffd3ea11453132130947003dac7be73e005a019ff7d"
+    },
+    {
+      "path": "assets/yard/mt_yd_stage_detail_iter-1.svg",
+      "bytes": 1478,
+      "sha256": "84f3cbf762190a6bf4e145379f1e4af2124bc1e7f78cadd88af22991e7d46a4a"
+    },
+    {
+      "path": "assets/yard/mt_yd_trailer_detail_iter-1.svg",
+      "bytes": 1288,
+      "sha256": "5d5aa071e92542515954beb7568e0ce502de2383f532fa56406fa46126044cae"
+    },
+    {
+      "path": "bay_yard_scene_contract.json",
+      "bytes": 904,
+      "sha256": "238e45d4a3adb03c2ed0ef03ab90083076578909bd722eb00fdd291fa6f492ff"
+    },
+    {
+      "path": "embedded-meshes-mt.json",
+      "bytes": 580,
+      "sha256": "45697f5de272f890dc05708c5d5539556e94e0c1df271bb66683a78dd4f4dace"
+    },
+    {
+      "path": "inventory_seed.json",
+      "bytes": 338879,
+      "sha256": "c9ce9b44ace238dfbddea0e06f81eb81793357d70c9ee2614600e5ed3ee5352f"
+    },
+    {
+      "path": "mmp_tasks.json",
+      "bytes": 2644,
+      "sha256": "26e4f9c7b4ef7fe3f4e252b029782e54dc980ca57a78e8bcb81628064d69d2d2"
+    },
+    {
+      "path": "triage_holds.json",
+      "bytes": 4943,
+      "sha256": "202ac7525e6dedde45d7a35bc0904af4a5a4ab53db0e54a927203b89f45757ff"
+    },
+    {
+      "path": "work_packages.json",
+      "bytes": 80186,
+      "sha256": "39973603a1fcd3ec95dfd4c7c0f862ae6554ab3ef82ae061e9002f6d61fb36ad"
+    }
+  ],
+  "source_manuals": [],
+  "created_at": "2026-12-24T20:50:17Z",
+  "extensions": {
+    "archetype_count": 7,
+    "commercial_brands_grounded": [
+      "ACDelco / GEP",
+      "AM General",
+      "AM General / Bosch",
+      "AM General / Donaldson",
+      "Amerex",
+      "Ames / Fiskars",
+      "Ancra",
+      "Armstrong",
+      "Baldwin / Fleetguard",
+      "CDI Torque",
+      "CRC",
+      "Checkers",
+      "Chevron / Mobil",
+      "Crosby",
+      "Crosby / McKissick",
+      "Delco Remy",
+      "Delco Remy / Niehoff",
+      "Demco / OEM",
+      "ESCO",
+      "EnerSys / Hawker",
+      "Exide / Mil-Spec",
+      "First Aid Only",
+      "Fluke",
+      "GEP / OEM",
+      "GM / Allison",
+      "Gates",
+      "Gates / AM General",
+      "GearWrench",
+      "Goodyear",
+      "Hein-Werner",
+      "Hutchinson",
+      "Ingersoll Rand",
+      "Justrite",
+      "Knipex",
+      "Lincoln Electric",
+      "Loctite / Permatex",
+      "Milwaukee",
+      "Mitutoyo",
+      "Mobil",
+      "Moog",
+      "NOCO",
+      "New Pig",
+      "Nexiq",
+      "Oshkosh Defense",
+      "Pelican / Hardigg",
+      "Permatex",
+      "Permatex / OEM",
+      "Peterson",
+      "Plews / Edelmann",
+      "Pollak",
+      "Proto / Stanley",
+      "Scepter / Midwest",
+      "Schutt / Silver Eagle",
+      "Shell Rotella",
+      "Snap-on",
+      "Spicer",
+      "Stertil-Koni",
+      "Timken / Spicer",
+      "Truck-Lite",
+      "Vidmar / Stanley",
+      "WIX",
+      "WIX / Baldwin / ACDelco"
+    ],
+    "default_owner_role": "MT_MAINT_CHIEF",
+    "entry_count": 58,
+    "entry_count_convention": "assets_only_excluding_manifest",
+    "format_counts": {
+      "obj": 16,
+      "svg": 35,
+      "json": 7
+    },
+    "honest_absence_notes": {
+      "GAP-A": "Exact line-item NSNs inside TM 9-2320-387-10-HR table B-1 and ECV serpentine belt NSN were not extracted verbatim; flagged for owner PDF verification.",
+      "GAP-B": "Exact GCSS-MC ECOD/LD hold code definitions and any Motor T-specific 60-day PMCS rule require direct GCSS-MC GPN / MCO 4790.2 lookup.",
+      "GAP-C": "Exact quart fill capacities for 4L80E/GTP trans, NV242 t-case, hypoid diffs, and portal hubs are secondary-guide estimates pending raw TM LO verification.",
+      "GAP-D": "53.0 x 22.5 m Motor T garage bay dimensions are aerial-calibrated proxies (dimensional_claim: false) pending physical tape-measure verification."
+    },
+    "inventory_row_count": 528,
+    "lod_fastener_ban": true,
+    "nsn_breakdown": {
+      "total_rows": 612,
+      "rows_with_nsn": 374,
+      "military_nsn_verified": 134,
+      "nsn_proxy_verified": 240,
+      "rows_without_nsn": 238,
+      "commercial_verified": 160,
+      "oem_verified": 60,
+      "commercial_proxy": 18,
+      "distinct_from_unit_register": "MT-00001..MT-00080 (80-row unit register)"
+    },
+    "par12_obj_count": 0,
+    "population_note": "612-row commercial/OEM showcase pack (374 rows with NSN: 134 military_nsn_verified, 240 nsn_proxy_verified; 238 rows without NSN: 160 commercial_verified, 60 oem_verified, 18 commercial_proxy). Distinct from any 80-row unit register (MT-00001..MT-00080).",
+    "privacy_attestation": {
+      "exclusions_enforced": [
+        "#18",
+        "#33",
+        "#36"
+      ],
+      "par12_obj_count": 0,
+      "zero_gps": true,
+      "zero_pii": true,
+      "zero_edipi": true
+    },
+    "privacy_exclusions_enforced": [
+      "#18",
+      "#33",
+      "#36",
+      "zero-gps",
+      "zero-addresses",
+      "zero-maps-labels",
+      "zero-edipi"
+    ],
+    "proxy_references": {
+      "basis": "proxy",
+      "us_army_equivalents": [
+        "TM 9-2320-280 (M998/A1 HMMWV Operator/Unit baseline)",
+        "TM 9-2320-387-10 / -24-1 (ECV M1151/M1152/M1165)",
+        "LO 9-2320-387 (Lubrication/fill intervals - proxy pending raw table check)",
+        "SC 5180-99-CL-B16 (GMTK NSN 5180-01-548-7634 proxy)",
+        "DA Form 5988-E / 2404 PMCS workflow (proxy for USMC NAVMC 10560 / GCSS-MC SR)",
+        "DA Pam 750-8 / AR 750-1 maintenance intervals"
+      ],
+      "cots_commercial_proxy_note": "62 verified commercial/OEM manufacturers modeled as realistic proxy catalog references; zero fabricated NSNs (unverified NSNs left blank).",
+      "dimensional_claim": false
+    },
+    "source_archive": "motor-t-spatial-assets-v3.1.0.zip",
+    "sync_mode": "offline-only"
+  }
+}

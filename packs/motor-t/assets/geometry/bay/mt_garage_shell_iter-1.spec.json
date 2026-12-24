@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "MT_GARAGE_SHELL_ITER-1",
+  "display_name": "Mt Garage Shell Iter 1",
+  "source_rel_path": "packs/motor-t/assets/bay/mt_garage_shell_iter-1.obj",
+  "asset_class": "structure",
+  "lod": 0,
+  "fidelity_tier": "provisional_proxy",
+  "dimensional_claim": false,
+  "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 53.2,
+    "y": 8.05,
+    "z": 22.7,
+    "tolerance_pct": 1.0,
+    "basis": "proxy",
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REF-WAVE4-MT_GARAGE_SHELL_ITER-1",
+      "tier": "proxy",
+      "type": "in_repo_procedural_geometry",
+      "locator": "packs/motor-t/assets/bay/mt_garage_shell_iter-1.obj",
+      "status": "supported",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "bay_door_frames",
+      "part_name": "Bay Door Frames",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "east_wall",
+      "part_name": "East Wall",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "floor_slab",
+      "part_name": "Floor Slab",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "north_wall",
+      "part_name": "North Wall",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "roof_parapet",
+      "part_name": "Roof Parapet",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "roof_trusses",
+      "part_name": "Roof Trusses",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "south_lintel",
+      "part_name": "South Lintel",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "structural_columns",
+      "part_name": "Structural Columns",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "west_wall",
+      "part_name": "West Wall",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Provisional proxy geometry audited under Wave 4; external dimensional claim is false until reference imagery or manual table is supplied."
+  ],
+  "required_verification_views": [
+    "ortho_front_-X",
+    "ortho_side_+Z",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "wireframe_overlay",
+    "polarity_day_dusk_nvg"
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  }
+}

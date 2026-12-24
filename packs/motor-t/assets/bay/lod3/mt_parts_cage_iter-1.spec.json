@@ -1,0 +1,633 @@
+{
+    "schema_version": "1.0.0",
+    "asset_id": "MT_PARTS_CAGE_ITER-1",
+    "scope": {
+        "asset": "packs/motor-t/assets/bay/mt_parts_cage_iter-1.obj",
+        "rendition": "lod3",
+        "home_spec": "packs/motor-t/assets/geometry/bay/mt_parts_cage_iter-1.spec.json"
+    },
+    "lod": 3,
+    "source_rel_path": "packs/motor-t/assets/bay/lod3/mt_parts_cage_iter-1.obj",
+    "reference_sources": [
+        {
+            "id": "REF-WAVE4-MT_PARTS_CAGE_ITER-1",
+            "tier": "proxy",
+            "type": "in_repo_procedural_geometry",
+            "locator": "packs/motor-t/assets/bay/lod3/mt_parts_cage_iter-1.obj",
+            "status": "supported",
+            "privacy_excluded": false
+        }
+    ],
+    "required_subassemblies": [
+        {
+            "group_id": "bin_row_0",
+            "part_name": "Bin Row 0",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "bin_row_1",
+            "part_name": "Bin Row 1",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "bin_row_2",
+            "part_name": "Bin Row 2",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "bin_row_3",
+            "part_name": "Bin Row 3",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "cage_bar_b_0",
+            "part_name": "Cage Bar B 0",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "cage_bar_b_1",
+            "part_name": "Cage Bar B 1",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "cage_bar_b_2",
+            "part_name": "Cage Bar B 2",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "cage_bar_b_3",
+            "part_name": "Cage Bar B 3",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "cage_bar_b_4",
+            "part_name": "Cage Bar B 4",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "cage_bar_f_0",
+            "part_name": "Cage Bar F 0",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "cage_bar_f_1",
+            "part_name": "Cage Bar F 1",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "cage_bar_f_3",
+            "part_name": "Cage Bar F 3",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "cage_bar_f_4",
+            "part_name": "Cage Bar F 4",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "cage_post_0_-2.4",
+            "part_name": "Cage Post 0 -2.4",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "cage_post_0_2.4",
+            "part_name": "Cage Post 0 2.4",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "cage_post_1_-2.4",
+            "part_name": "Cage Post 1 -2.4",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "cage_post_1_2.4",
+            "part_name": "Cage Post 1 2.4",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "cage_post_2_-2.4",
+            "part_name": "Cage Post 2 -2.4",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "cage_post_2_2.4",
+            "part_name": "Cage Post 2 2.4",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "cage_post_3_-2.4",
+            "part_name": "Cage Post 3 -2.4",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "cage_post_3_2.4",
+            "part_name": "Cage Post 3 2.4",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "cage_rail_-2.4_0.1",
+            "part_name": "Cage Rail -2.4 0.1",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "cage_rail_-2.4_1.1",
+            "part_name": "Cage Rail -2.4 1.1",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "cage_rail_-2.4_2.1",
+            "part_name": "Cage Rail -2.4 2.1",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "cage_rail_2.4_0.1",
+            "part_name": "Cage Rail 2.4 0.1",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "cage_rail_2.4_1.1",
+            "part_name": "Cage Rail 2.4 1.1",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "cage_rail_2.4_2.1",
+            "part_name": "Cage Rail 2.4 2.1",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "shelf_frame_l",
+            "part_name": "Shelf Frame L",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_body_0",
+            "part_name": "Vidmar Body 0",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_body_1",
+            "part_name": "Vidmar Body 1",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_body_2",
+            "part_name": "Vidmar Body 2",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_drw_0_0",
+            "part_name": "Vidmar Drw 0 0",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_drw_0_1",
+            "part_name": "Vidmar Drw 0 1",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_drw_0_2",
+            "part_name": "Vidmar Drw 0 2",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_drw_0_3",
+            "part_name": "Vidmar Drw 0 3",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_drw_0_4",
+            "part_name": "Vidmar Drw 0 4",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_drw_1_0",
+            "part_name": "Vidmar Drw 1 0",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_drw_1_1",
+            "part_name": "Vidmar Drw 1 1",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_drw_1_2",
+            "part_name": "Vidmar Drw 1 2",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_drw_1_3",
+            "part_name": "Vidmar Drw 1 3",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_drw_1_4",
+            "part_name": "Vidmar Drw 1 4",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_drw_2_0",
+            "part_name": "Vidmar Drw 2 0",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_drw_2_1",
+            "part_name": "Vidmar Drw 2 1",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_drw_2_2",
+            "part_name": "Vidmar Drw 2 2",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_drw_2_3",
+            "part_name": "Vidmar Drw 2 3",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_drw_2_4",
+            "part_name": "Vidmar Drw 2 4",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_pull_0_0",
+            "part_name": "Vidmar Pull 0 0",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_pull_0_1",
+            "part_name": "Vidmar Pull 0 1",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_pull_0_2",
+            "part_name": "Vidmar Pull 0 2",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_pull_0_3",
+            "part_name": "Vidmar Pull 0 3",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_pull_0_4",
+            "part_name": "Vidmar Pull 0 4",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_pull_1_0",
+            "part_name": "Vidmar Pull 1 0",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_pull_1_1",
+            "part_name": "Vidmar Pull 1 1",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_pull_1_2",
+            "part_name": "Vidmar Pull 1 2",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_pull_1_3",
+            "part_name": "Vidmar Pull 1 3",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_pull_1_4",
+            "part_name": "Vidmar Pull 1 4",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_pull_2_0",
+            "part_name": "Vidmar Pull 2 0",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_pull_2_1",
+            "part_name": "Vidmar Pull 2 1",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_pull_2_2",
+            "part_name": "Vidmar Pull 2 2",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_pull_2_3",
+            "part_name": "Vidmar Pull 2 3",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "vidmar_pull_2_4",
+            "part_name": "Vidmar Pull 2 4",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        }
+    ]
+}

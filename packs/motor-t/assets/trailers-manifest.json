@@ -1,0 +1,61 @@
+{
+ "schema": "trailers-assets-manifest",
+ "pack_id": "motor-t",
+ "class": "trailers",
+ "summary": {
+  "families": 1,
+  "obj_files": 1,
+  "lod_obj_files": 0,
+  "spec_json_files": 1,
+  "total_vertices": 1256,
+  "total_faces": 1082,
+  "total_obj_bytes": 55415
+ },
+ "families": [
+  {
+   "family_id": "M1102_TRAILER_ITER-1",
+   "group": "trailers",
+   "label": "M1102 Trailer Iter 1",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 4.16,
+    "y": 1.74,
+    "z": 2.43,
+    "tolerance_pct": 1.0,
+    "basis": "proxy",
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "obj": {
+     "path": "obj/trailers/m1102_trailer_iter-1.obj",
+     "bytes": 55415,
+     "sha256": "b43081469e707fda0c1815ae438909964f20fe0525e5d24fddb4625f8ed91a57"
+    },
+    "spec_json": {
+     "path": "geometry/trailers/m1102_trailer_iter-1.spec.json",
+     "bytes": 6182,
+     "sha256": "b2e7a38e8dc1947ad724af808dfb715ef1e1a163346487c21134c8f07a682db3"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 1256,
+    "faces": 1082,
+    "groups": 18,
+    "bbox_m": {
+     "x": 4.16,
+     "y": 1.74,
+     "z": 2.43
+    },
+    "y_min": 0.0
+   }
+  }
+ ],
+ "source": {
+  "zip": "wave4-specs-and-remediated-objs.zip",
+  "staged_roots": [
+   "remediated_objs/",
+   "specs/"
+  ],
+  "intake": "pack-intake-motor-t-2026-12-24"
+ }
+}
