@@ -8,16 +8,21 @@ import { join, relative } from "node:path";
 
 const JS_FAMILIES = {
   "tools/gate/scanners/adapter-runtime-sniff.mjs": "adapters",
+  "tools/gate/scanners/ported/anti-slop-static.mjs": "anti-slop",
   "tools/gate/scanners/asset-detail-gate.mjs": "assets",
   "tools/gate/scanners/contrast-pairs.mjs": "anti-slop",
+  "tools/gate/scanners/ported/cp016-gate.mjs": "cp016",
   "tools/gate/scanners/css-aggregate.mjs": "css-aggregate",
   "tools/gate/scanners/folder-density.mjs": "directory-density",
+  "tools/gate/scanners/ported/line-cap.mjs": "line-cap",
   "tools/gate/scanners/no-hardcoded-pack-names.mjs": "pack-leakage",
   "tools/gate/scanners/no-raw-native-ui.mjs": "shell-apparatus",
   "tools/gate/scanners/oh01-import-boundary-gate.mjs": "import-boundary",
   "tools/gate/scanners/pack-completeness.mjs": "pack-suite",
+  "tools/gate/scanners/ported/pack-constraints.mjs": "pack-suite",
   "tools/gate/scanners/pack-isolation.mjs": "pack-suite",
   "tools/gate/scanners/parametric-duplication.mjs": "pack-suite",
+  "tools/gate/scanners/ported/policy-static.mjs": "policy",
   "tools/gate/scanners/release-manifest-freshness.mjs": "release",
   "tools/gate/scanners/repo-portability-denylist.mjs": "portability",
   "tools/gate/scanners/typographic-separators.mjs": "typographic-separators",
@@ -43,6 +48,7 @@ function listMjsRecursive(dir) {
 
 function jsArgForm(rel) {
   if (rel.endsWith("typographic-separators.mjs")) return "positional";
+  if (rel.endsWith("anti-slop-static.mjs")) return "positional";
   if (rel.endsWith("repo-portability-denylist.mjs")) return "denylist";
   return "target-flag";
 }
@@ -57,12 +63,17 @@ export function discoverJsLegs(target) {
 }
 
 export const CARRIED_PY_LEGS = [
-  { id: "line-cap", family: "line-cap", kind: "py-carried", module: "scripts/gates/line_cap_scanner.py", argForm: "target-flag", port_todo: "port-line-cap", counts: "cap 800 / creep 700, constants in tools/gate/scanners/data/line-cap.json" },
-  { id: "anti-slop-static", family: "anti-slop", kind: "py-carried", module: "scripts/gates/anti_slop_static_scan.py", argForm: "positional", port_todo: "port-anti-slop", counts: "10 static gates over the shared tokens.contract.json" },
   { id: "sds-bundle", family: "sds-bundle", kind: "py-carried", module: "scripts/gates/run_sds_scanners.py", argForm: "target-flag", port_todo: "port-sds-bundle", counts: "30 vendored scanners; replaced by a JS sync on the end state, never ported line-by-line" },
-  { id: "policy-static", family: "policy", kind: "py-carried", module: "scripts/gates/policy_static_scanner.py", argForm: "target-flag", port_todo: "port-policy-static", counts: "1 suite (version-suffix, pack-name vendor checks)" },
-  { id: "cp016-trio", family: "cp016", kind: "py-carried", module: "scripts/gates/scanner/cp016_gate_scanner.py", argForm: "target-flag", port_todo: "port-cp016-trio", counts: "8 checks" },
-  { id: "pack-constraints", family: "pack-suite", kind: "py-carried", module: "scripts/gates/scan_pack_constraints.py", argForm: "target-flag", port_todo: "port-pack-constraints", counts: "19 checks (the one standing CB-0 copy; scripts/scanner/ dropped)" },
+];
+
+// Ported families: JS scanner discovered; Python modules retired on
+// the ports' combined proof, deletion by the heritage act at the union.
+export const RETIRED_PY_PORTS = [
+  { family: "line-cap", port_todo: "port-line-cap", js: "tools/gate/scanners/ported/line-cap.mjs", retired: ["scripts/gates/line_cap_scanner.py"], proof: "standing tree and seeded tree: summary, violations, creep_notices, excluded_immutable_fixtures equal" },
+  { family: "anti-slop", port_todo: "port-anti-slop", js: "tools/gate/scanners/ported/anti-slop-static.mjs", retired: ["scripts/gates/anti_slop_static_scan.py"], proof: "standing tree and seeded tree: verdict, 10 gates, metrics, hot files, findings equal" },
+  { family: "policy", port_todo: "port-policy-static", js: "tools/gate/scanners/ported/policy-static.mjs", retired: ["scripts/gates/policy_static_scanner.py"], proof: "standing tree and seeded tree: verdict, files_scanned, summary, rules equal" },
+  { family: "cp016", port_todo: "port-cp016-trio", js: "tools/gate/scanners/ported/cp016-gate.mjs", retired: ["scripts/gates/scanner/cp016_gate_scanner.py", "scripts/gates/scanner/scanner_extensions.py", "scripts/gates/scanner/release_integrity_checks.py"], proof: "standing tree: overall, summary, 8 checks with metrics, findings equal; self-check behavior identical" },
+  { family: "pack-suite", port_todo: "port-pack-constraints", js: "tools/gate/scanners/ported/pack-constraints.mjs", retired: ["scripts/gates/scan_pack_constraints.py", "scripts/gates/scan_pack_common.py"], proof: "standing tree and seeded tree: overall, summary, 19 checks with metrics, findings equal (svg parse message text differs, ElementTree wording has no JS form)" },
 ];
 
 // The blocking scanner, decomposed per gate (--gate <name>,
