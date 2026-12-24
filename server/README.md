@@ -1,4 +1,4 @@
-# EAF Tracker G-C4 v2.5 - Node/TypeScript Reference Backend
+# Inventory Tracker G-C4 v2.5 - Node/TypeScript Reference Backend
 
 Lightweight zero-ORM backend sharing core TypeScript domain modules directly from `../src/core/domain/` (`workPackageSchema.ts`, `workPackageRollup.ts`, `mmpSchema.ts`, `xlsxTemplates.ts`, `xlsxWriter.ts`).
 

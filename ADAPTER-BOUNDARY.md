@@ -1,4 +1,4 @@
-# EAF / M31 Ports & Adapters Build-Time Boundary (`checkpoint-037`, G-C4 v3.28.0-cp037-rc1)
+# Inventory Tracker Ports & Adapters Build-Time Boundary (`checkpoint-037`, G-C4 v3.28.0-cp037-rc1)
 
 - **Status:** Locked contract for `checkpoint-037` (`UNIFIED-KIT-CP037-RC1-2026-12-23`).
 - **Core Rule:** Gov-PC `file://` limitations live behind one compile-time adapter implementation (`offline-file`). Hosted/Vercel deployments swap in `hosted-web` at build time without changing domain logic, UI themes, or MOS asset packs.
@@ -10,8 +10,8 @@
 | --- | --- | --- | --- |
 | **Storage (`StorageAdapter`)** | IndexedDB + user-selected `.zip`/`.xlsx` snapshots | HTTP `/api/state` over `StateStore` (`FileStateStore` dev / pluggable DB prod) | Same snapshot bytes, canonical SHA-256 hash (`canonicalizeValue()`), and `mosId` tagging |
 | **Assets (`AssetsAdapter`)** | In-memory `.zip` loader (`src/core/packio.ts` (`fflate`) + `src/core/hash.ts`) | HTTP asset fetch scoped by pack manifest | Same `manifest.json` + `.obj`/`.svg` paths |
-| **Sync & Auth (`SyncAuthAdapter`)** | Single-user manual staging diff | SSO + server sync (`PUT /api/state` with `ETag`/`base_hash` `409` diff) | Both feed the exact same `eaf-staging-diff-v1` contract |
-| **AI Assist (`AiAssistAdapter`)** | Copyable external-chat prompt (`eaf-refpack-*.zip`) | Optional BYOK proxy (`POST /api/ai`, `503` disabled unless `ENABLE_BYOK_AI=true`) | `enabledByDefault: false` in both modes |
+| **Sync & Auth (`SyncAuthAdapter`)** | Single-user manual staging diff | SSO + server sync (`PUT /api/state` with `ETag`/`base_hash` `409` diff) | Both feed the exact same `tracker-staging-diff-v1` contract |
+| **AI Assist (`AiAssistAdapter`)** | Copyable external-chat prompt (exported snapshot/refpack `.zip`) | Optional BYOK proxy (`POST /api/ai`, `503` disabled unless `ENABLE_BYOK_AI=true`) | `enabledByDefault: false` in both modes |
 
 ## Repository Boundary Map
 

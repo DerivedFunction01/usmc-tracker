@@ -30,7 +30,7 @@ Dry-run check on a candidate worktree (leaves the manifest untouched):
 ```bash
 node scripts/promote-release.mjs \
   --repo . \
-  --release-id EAF-RELEASE-YYYYMMDD-RXX-checkpoint-XXX \
+  --release-id RELEASE-YYYYMMDD-RXX-checkpoint-XXX \
   --critic-ref "DEVILS-ADVOCATE-CRITIC-CPXXX.md (<drive_id>)" \
   --critic-verdict PASS_WITH_P2_NOTES \
   --critic-report-id <drive_id> \
@@ -44,23 +44,23 @@ Promote and repackage cleanly (omitting `node_modules`, `.git`, `__pycache__`, `
 ```bash
 node scripts/promote-release.mjs \
   --repo . \
-  --release-id EAF-RELEASE-YYYYMMDD-RXX-checkpoint-XXX \
+  --release-id RELEASE-YYYYMMDD-RXX-checkpoint-XXX \
   --critic-ref "DEVILS-ADVOCATE-CRITIC-CPXXX.md (<drive_id>)" \
   --critic-verdict PASS_WITH_P2_NOTES \
   --critic-report-id <drive_id> \
   --screenshots-dir ./screenshots \
   --gate-report ./evidence/unified_gate_report.json \
-  --package-tarball ./out/eaf-checkpoint-XXX-repo-layout.tar.gz
+  --package-tarball ./out/checkpoint-XXX-repo-layout.tar.gz
 ```
 
 Standalone immutability and tarball parity inspection (no promotion flags), the descent check, and the release-index entry derivation:
 
 ```bash
-node scripts/promote-release.mjs --repo . --check --package-tarball ./out/eaf-checkpoint-XXX-repo-layout.tar.gz
+node scripts/promote-release.mjs --repo . --check --package-tarball ./out/checkpoint-XXX-repo-layout.tar.gz
 node scripts/promote-release.mjs --repo . --verify-descent
 node scripts/promote-release.mjs --repo . --emit-index-entry \
-  --package-tarball ./out/eaf-checkpoint-XXX-repo-layout.tar.gz \
-  --seq <next> --checkpoint-id EAF-RELEASE-YYYYMMDD-HHMM-<lineage>-NNN \
+  --package-tarball ./out/checkpoint-XXX-repo-layout.tar.gz \
+  --seq <next> --checkpoint-id RELEASE-YYYYMMDD-HHMM-<lineage>-NNN \
   --drive-folder-id <drive_id> --lineage adopted --disposition-note "<authored note>"
 ```
 

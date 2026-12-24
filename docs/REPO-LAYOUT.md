@@ -1,4 +1,4 @@
-# EAF / M31 Repository Layout (`checkpoint-037`, G-C4 v3.28.0-cp037-rc1)
+# Inventory Tracker Repository Layout (`checkpoint-037`, G-C4 v3.28.0-cp037-rc1)
 
 ## Tracked in Git (IN)
 

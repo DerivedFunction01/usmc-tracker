@@ -1,4 +1,4 @@
--- 001_init.sql - EAF Tracker multi-pack schema (Postgres 15+ / Neon / Supabase)
+-- 001_init.sql - Inventory Tracker multi-pack schema (Postgres 15+ / Neon / Supabase)
 -- Enforce strict pack_id isolation across all domain tables.
 -- Run via `DATABASE_URL_UNPOOLED=... npm run migrate` (never inside serverless handlers).
 

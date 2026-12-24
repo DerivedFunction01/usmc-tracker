@@ -1,4 +1,4 @@
-# EAF / M31 Inventory Tracker (`checkpoint-037`, G-C4 v3.28.0-cp037-rc1)
+# Inventory Tracker (`checkpoint-037`, G-C4 v3.28.0-cp037-rc1)
 
 Self-contained dual-target inventory, readiness, Work Packages DAG, MMP Kanban/Calendar, spatial 3D/2D viewer, and zero-VBA `.xlsx` round-trip application built on a compile-time **Ports & Adapters** boundary.
 
@@ -56,7 +56,7 @@ npm run start:server
 - Rewrites `/api/(.*)` -> `/api/index` (`api/index.ts`, wrapping `server/src/router.ts`)
 - SPA fallback `/(.*)` -> `/index.html`
 
-> For multi-instance production hosting, replace `FileStateStore(path.join(os.tmpdir(), "eaf-state-store.json"))` in `api/index.ts` with a persistent `StateStore` implementation (Postgres / KV / S3).
+> For multi-instance production hosting, replace `FileStateStore(join(tmpdir(), "gc4-state-store.json"))` in `api/index.ts` with a persistent `StateStore` implementation (Postgres / KV / S3).
 
 ## Full Verification Suite
 
