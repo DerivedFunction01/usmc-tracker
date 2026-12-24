@@ -2,7 +2,7 @@
 // Asset detail quality gate.
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { basename, extname, join, relative, resolve } from "node:path";
-import { createHash } from "node:crypto";
+import { sha256Bytes, sha256File } from "../../../scripts/derive-manifest-evidence.mjs";
 
 const SKIP_DIRS = new Set([
   "node_modules",
@@ -152,7 +152,7 @@ function parseObjFile(filePath) {
   const maxDim = dims[0] > 0 ? dims[0] : 1;
   const ratios = dims.map((d) => Number((d / maxDim).toFixed(2)));
   const groupCount = groups.size > 0 ? groups.size : faceCount > 0 ? 1 : 0;
-  const sha256 = createHash("sha256").update(raw).digest("hex");
+  const sha256 = sha256Bytes(raw);
 
   return {
     vertexCount,
@@ -549,7 +549,7 @@ function main() {
             detail: "Missing byte-for-byte mirror in dist-hosted/packs/",
           });
         } else {
-          const mHash = createHash("sha256").update(readFileSync(mirrorPath)).digest("hex").slice(0, 12);
+          const mHash = sha256File(mirrorPath).slice(0, 12);
           if (mHash !== rec.sha256) {
             mirrorMismatches.push({ path: rec.path, reason: "sha256_mismatch" });
             violations.push({

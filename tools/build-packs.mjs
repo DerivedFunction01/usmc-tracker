@@ -1,13 +1,12 @@
 /* JS bundle builders (STATIC-DEPLOYMENT.md): assemble the records */
-import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import initSqlJs from "sql.js";
 import { zipSync } from "fflate";
+import { sha256Bytes as sha256 } from "../scripts/derive-manifest-evidence.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 function arg(name, fallback = null) {
   const i = process.argv.indexOf("--" + name);
