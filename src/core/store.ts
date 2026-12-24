@@ -133,10 +133,17 @@ export class TrackerStore {
       }
       // Fresh load with no ?pack= param and no surviving working
       // state. The hosted face opens on the served default (the
-      // registry rule the server states its default by). The
-      // standalone face opens unloaded: its first face is the
-      // no-pack form, and a population stands only by an act.
-      if (typeof __BUILD_TARGET__ !== "undefined" && __BUILD_TARGET__ === "hosted-web") {
+      // registry rule the server states its default by), unless a
+      // deliberate unload stands on this origin: the unload marker
+      // outlives the open that follows it, and only a mount act
+      // clears it. The standalone face opens unloaded: its first
+      // face is the no-pack form, and a population stands only by
+      // an act.
+      let unloadStands = false;
+      try {
+        unloadStands = localStorage.getItem("tracker-unloaded") === "1";
+      } catch { /* localStorage may not stand on this origin */ }
+      if (!unloadStands && typeof __BUILD_TARGET__ !== "undefined" && __BUILD_TARGET__ === "hosted-web") {
         const defaultId = getDefaultStarterPackId();
         const b64 = defaultId ? (starterRecordsByPack ?? {})[defaultId] : undefined;
         if (defaultId && b64) {
@@ -321,6 +328,7 @@ export class TrackerStore {
    * so every surface renders the population its served record
    * states (an asset library, no register rows). */
   private async mountLibraryPack(desc: RegisteredStarterPack): Promise<ImportReport> {
+    this.clearUnloadMarker();
     const key = normalizePackKey(desc.pack_id);
     this.missingPackId = null;
     this.db?.close();
@@ -380,9 +388,17 @@ export class TrackerStore {
     }
     try {
       localStorage.removeItem("tracker-sentinel");
+      localStorage.setItem("tracker-unloaded", "1");
     } catch { /* localStorage may not stand on this origin */ }
     this.report.restoredFromStorage = false;
     this.emit();
+  }
+
+  /** A population stands by an act: the unload marker clears. */
+  private clearUnloadMarker(): void {
+    try {
+      localStorage.removeItem("tracker-unloaded");
+    } catch { /* localStorage may not stand on this origin */ }
   }
 
   async loadRecordsPack(bytes: Uint8Array): Promise<ImportReport> {
@@ -395,6 +411,7 @@ export class TrackerStore {
   }
 
   private async loadRecordsPackInternal(bytes: Uint8Array): Promise<ImportReport> {
+    this.clearUnloadMarker();
     const files = readPack(bytes);
     const manifest = readManifest<RecordsManifest>(files, "pack-manifest.json", "records-manifest.json");
     const dbBytes = files[manifest.db_file];
