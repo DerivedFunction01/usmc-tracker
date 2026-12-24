@@ -68,6 +68,15 @@
 .ui-session-cell { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); font: inherit; font-size: 12px; cursor: pointer; text-align: left; min-height: var(--row-h-touch); box-sizing: border-box; }
 .ui-session-cell.is-selected { border-color: var(--active-border); background: var(--accent-soft); }
 .ui-session-cell .ui-session-cell-state { font-size: 11px; color: var(--muted); }
+.ui-print-check { display: inline-block; width: 14px; height: 14px; border: 1.5px dashed var(--border-strong); border-radius: 2px; }
+.ui-print-qr svg { width: 44px; height: 44px; display: block; }
+.ui-print-qr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.ui-print-qr-card { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px; background: var(--surface); }
+.ui-print-qr-box svg { width: 72px; height: 72px; display: block; }
+@media print {
+  .ui-app-rail, .ui-app-bar, .ui-app-topbar { display: none; }
+  .ui-app-main { overflow: visible; padding: 0; }
+}
 @media (max-width: 1279px) { .ui-app-rail { display: none; } }
 @media (max-width: 719px) {
   .ui-app-main { padding: 8px; }

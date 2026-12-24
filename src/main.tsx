@@ -3,10 +3,13 @@ import { createRoot } from "react-dom/client";
 import { createAdapters, type AdapterBundle } from "./adapters/index";
 import { api } from "./api";
 import { registerWaveABundleFactory } from "./core/ports/waveABundle";
-import { UnifiedApp } from "./shell/UnifiedApp";
-import tokensCss from "./shell/tokens.css";
-import uiCss from "./ui/ui.css";
-import gc4Css from "./shell/gc4.css";
+import { App } from "./shell/App";
+import tokensCss from "./ui/tokens.css";
+import primitivesCss from "./ui/primitives.css";
+import layoutCss from "./ui/layout.css";
+import overlaysCss from "./ui/overlays.css";
+import mediaCss from "./ui/media.css";
+import viewsCss from "./views/views.css";
 
 declare global {
   interface Window {
@@ -27,14 +30,17 @@ function injectStyle(id: string, css: string) {
   document.head.appendChild(el);
 }
 
-injectStyle("gc4-tokens-css", tokensCss);
-injectStyle("gc4-ui-kit-css", uiCss);
-injectStyle("gc4-unified-css", gc4Css);
+injectStyle("kit-tokens-css", tokensCss);
+injectStyle("kit-primitives-css", primitivesCss);
+injectStyle("kit-layout-css", layoutCss);
+injectStyle("kit-overlays-css", overlaysCss);
+injectStyle("kit-media-css", mediaCss);
+injectStyle("views-css", viewsCss);
 
 const rootEl = document.getElementById("root") ?? document.body.appendChild(document.createElement("div"));
 rootEl.id = "root";
 createRoot(rootEl).render(
   <StrictMode>
-    <UnifiedApp />
-  </StrictMode>
+    <App />
+  </StrictMode>,
 );

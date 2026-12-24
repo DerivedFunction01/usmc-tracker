@@ -1,0 +1,77 @@
+import { useState } from "react";
+import { SectionTabs, StatCard } from "../../../ui";
+import { buildNodeExceptionMap, type MmpStatus, type MmpTask } from "../../../core/ports/facades/mmp";
+import { MmpKanbanBoard } from "./mmp/MmpKanbanBoard";
+import { MmpCalendarView } from "./mmp/MmpCalendarView";
+import type { ViewKey } from "../../../core/ports";
+
+export interface MmpProps {
+  tasks: MmpTask[];
+  refDate: string;
+  onTasksChange: (tasks: MmpTask[]) => void;
+  onNavigate: (view: ViewKey, param?: string | null) => void;
+}
+
+type MmpSubView = "kanban" | "calendar";
+
+/** MMP: the Board and Calendar forms under SectionTabs, over the
+ * shell-owned task record. */
+export function Mmp({ tasks, refDate, onTasksChange, onNavigate }: MmpProps) {
+  const [subView, setSubView] = useState<MmpSubView>("kanban");
+  const exceptions = buildNodeExceptionMap(tasks, refDate);
+  const overdue = [...exceptions.values()].reduce((a, b) => a + b.overdue, 0);
+  const hold = [...exceptions.values()].reduce((a, b) => a + b.hold, 0);
+  const zoom = (nodeId: string) => onNavigate("place", nodeId);
+
+  return (
+    <div className="ui-view">
+      <div className="ui-view-head">
+        <h2 className="ui-view-title">MMP - Master Maintenance Plan</h2>
+      </div>
+      <div className="ui-stat-strip">
+        <StatCard label="Tasks" value={tasks.length.toLocaleString()} />
+        <StatCard label="Overdue links" value={overdue.toLocaleString()} tone={overdue > 0 ? "crit" : "ok"} />
+        <StatCard label="Hold links" value={hold.toLocaleString()} tone={hold > 0 ? "warn" : "neutral"} />
+      </div>
+      <SectionTabs
+        ariaLabel="MMP views"
+        tabs={[
+          { id: "kanban", label: "Board", testId: "mmp-tab-kanban" },
+          { id: "calendar", label: "Calendar", testId: "mmp-tab-calendar" },
+        ]}
+        activeId={subView}
+        onSelect={(id) => setSubView(id as MmpSubView)}
+      />
+      {subView === "kanban" ? (
+        <MmpKanbanBoard
+          tasks={tasks}
+          refDate={refDate}
+          onMoveTask={(uid: string, nextStatus: MmpStatus, signOffInitials?: string) => {
+            onTasksChange(
+              tasks.map((t) =>
+                t.task_uid === uid
+                  ? {
+                      ...t,
+                      status: nextStatus,
+                      notes: signOffInitials
+                        ? `${t.notes ? `${t.notes}; ` : ""}Verified ${signOffInitials}`
+                        : t.notes,
+                    }
+                  : t,
+              ),
+            );
+          }}
+          onAddTask={(task) => onTasksChange([...tasks, task])}
+          onZoomToNode={zoom}
+        />
+      ) : (
+        <MmpCalendarView
+          tasks={tasks}
+          refDate={refDate}
+          onImportTasks={onTasksChange}
+          onZoomToNode={zoom}
+        />
+      )}
+    </div>
+  );
+}
