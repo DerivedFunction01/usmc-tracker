@@ -8,8 +8,9 @@ import primaryMeshesRaw from "virtual:embedded-meshes-primary";
 import mtMeshesRaw from "virtual:embedded-meshes-mt";
 import { CadOutliner } from "./CadOutliner";
 import { ViewCube } from "./ViewCube";
-import { HelpPopover, Kbd } from "../HelpPopover";
-import { Button, FileTrigger, Input, Select } from "../../ui";
+import { HelpPopover } from "../overlays/Overlay";
+import { Kbd } from "../primitives/Kbd";
+import { Button, FileTrigger, Input, Select } from "../index";
 import { hydrateSpatialZip, type Q5FamilyRecord } from "./zipHydrator";
 import {
   buildOrthoSvgPaths, computeExplodeVectors, computeGroupBounds,
@@ -27,7 +28,7 @@ export const EMBEDDED_MODEL_LIST: EmbeddedMesh[] = Object.values(PRIMARY_MESH_PA
 export const EMBEDDED_MODEL_COUNT: number = PRIMARY_MESH_PACK.model_count;
 export const MT_EMBEDDED_MODEL_COUNT: number = SECONDARY_MESH_PACK.model_count;
 
-export interface AssetModelViewerProps {
+export interface ModelViewerProps {
   selectedModelId: string;
   onSelectModel: (id: string) => void;
   requestedPartName?: string | null;
@@ -100,9 +101,9 @@ function getSemanticVehicleFill(groupName: string, theme: string, fallback: stri
   return fallback;
 }
 
-export function AssetModelViewer({
+export function ModelViewer({
   selectedModelId, onSelectModel, requestedPartName, onClearRequestedPart, onQ5FamiliesLoaded, polarity, population = "",
-}: AssetModelViewerProps) {
+}: ModelViewerProps) {
   const isSecondaryPack = population.toLowerCase().includes("motor") || population.toLowerCase() === "mt";
   const activeMeshPack: EmbeddedMeshPack = isSecondaryPack ? SECONDARY_MESH_PACK : PRIMARY_MESH_PACK;
 

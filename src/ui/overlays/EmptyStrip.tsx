@@ -7,10 +7,10 @@ export interface EmptyStripProps {
 }
 
 export function EmptyStrip({ message, action, className }: EmptyStripProps) {
-  const cls = className ? `bi-empty-strip ${className}` : "bi-empty-strip";
+  const cls = className ? `ui-empty-strip ${className}` : "ui-empty-strip";
   return (
     <div className={cls} role="status">
-      <span className="bi-empty-strip-msg">{message}</span>
+      <span className="ui-empty-strip-msg">{message}</span>
       {action}
     </div>
   );

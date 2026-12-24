@@ -225,8 +225,10 @@
     /* Semantic layout, touch, focus, and stacking tokens (Wave 1) */
     --header-h: 56px;
     --row-h-compact: 28px;
+    --row-h: 36px;
     --row-h-default: 36px;
     --row-h-touch: 44px;
+    --toolbar-h: 40px;
     --ui-focus-ring: 2px solid var(--bi-accent);
     --z-base: 0;
     --z-panel: 1;
@@ -272,22 +274,37 @@
   --amv-body-dark: #666e54;
   --amv-body-nvg: #33613c;
 }
-.amv-sub-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+/* Kit alias scale: the short names the family sheets author against,
+   bound to the polarity values above. */
+:root {
+  --bg: var(--bi-bg);
+  --surface: var(--bi-surface);
+  --surface-alt: var(--bi-surface-alt);
+  --surface-raised: var(--bi-surface);
+  --surface-2: var(--bi-surface-alt);
+  --text: var(--bi-ink);
+  --text-muted: var(--bi-ink-muted);
+  --muted: var(--bi-ink-muted);
+  --fg: var(--bi-ink);
+  --fg-muted: var(--bi-ink-muted);
+  --accent: var(--bi-accent);
+  --accent-soft: var(--bi-accent-soft);
+  --accent-ink: var(--bi-accent-ink);
+  --active-bg: var(--bi-active-bg);
+  --active-ink: var(--bi-active-ink);
+  --active-border: var(--bi-active-border);
+  --border: var(--bi-border);
+  --border-strong: var(--bi-border-strong);
+  --ok: var(--bi-ok);
+  --ok-soft: var(--bi-ok-soft);
+  --warn: var(--bi-warn);
+  --warn-soft: var(--bi-warn-soft);
+  --bad: var(--bi-bad);
+  --bad-soft: var(--bi-bad-soft);
+  --bi-muted: var(--bi-ink-muted);
+  --bi-panel: var(--bi-surface);
+  --bi-surface-2: var(--bi-surface-alt);
+  --bi-hover: var(--bi-accent-soft);
+  --z-hide: -1;
+  --z-dropdown: 100;
 }
-.amv-proxy-badge {
-  font-size: 10px;
-  padding: 1px 6px;
-  border-radius: 3px;
-  border: 1px solid var(--border);
-  background: var(--surface-raised, var(--surface-2));
-  color: var(--text-muted);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.ui-dot-6 { width: 6px; height: 6px; }
-.ui-dot-8 { width: 8px; height: 8px; }
