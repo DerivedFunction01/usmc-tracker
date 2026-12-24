@@ -3193,6 +3193,43 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): partially cured —
   and checkpoint-044 is cut. The row stands
   implemented-unverified with the naming census
   discharged and the Union 1 dependency named.
+- Census over the promoted checkpoint-044
+  (2026-12-24, the Union 1 act; checkpoint-044 at
+  5bcc156 on branch checkpoint-044-2026-12-24,
+  built from e9c7a92, published as release index
+  seq 55): discharged in part, not in full; the
+  row stands implemented-unverified. Standing: the
+  naming limb reads clean whole over the promoted
+  tree — the governing documents name
+  checkpoint-044 and 3.33.0-cp044-rc1 in their
+  titles and identity fields (README.md, SPEC.md,
+  specs/invariants.md, ADAPTER-BOUNDARY.md,
+  docs/REPO-LAYOUT.md, specs/contract.json), the
+  stale-form grep set over the governing set reads
+  zero superseded self-naming forms, and the
+  ax-evidence doubt the row carried stands cured:
+  the recapture landed on the checkpoint branch
+  and version-parity and closure_and_ax_integrity
+  read PASS at the candidate gate (preflight
+  69/69, runners 59/62, checks 75/78). The layer
+  limb stands clean: scripts/gates/sds_bundle
+  stands nowhere in the tree, and the candidate
+  gate's import-boundary and adapter legs read
+  PASS over it. Failing, the claims limb, on one
+  contradiction this census caught inside the
+  candidate: specs/contract.json's
+  base_checkpoint reads checkpoint-042 while the
+  candidate's own RELEASE-MANIFEST.json reads
+  base_checkpoint checkpoint-043 — the candidate
+  prep's restatement set did not carry the
+  contract's base field. The cure is of the prep
+  form, not of any standing tree: on dev the same
+  field correctly names the standing documents'
+  own base and is not restated there; the next
+  candidate prep's restatement set carries
+  base_checkpoint, and this row's closure waits
+  on a promoted checkpoint whose census reads
+  clean whole.
 
 ## DV-041. The candidate tree's server source stands empty
 
@@ -4831,4 +4868,40 @@ closed-verified 7, closed-other 6,
 implemented-unverified 2), closed residue lines 15,
 all-time total 51; standing whole plus residues
 equals the all-time total, with the DV-026 exception
+standing as named on the face above.
+
+Maintenance (2026-12-24, the Union 1 act):
+DV-040's closing census stood executed over
+the promoted checkpoint-044 tree (branch
+checkpoint-044-2026-12-24 at 5bcc156,
+published as release index seq 55) and is
+recorded on the row: the naming limb reads
+clean whole (the governing documents name
+the checkpoint they stand in; the
+ax-evidence doubt stands cured, version-parity
+and closure_and_ax_integrity reading PASS at
+the candidate gate on the recaptured
+evidence), and the layer limb stands clean
+(no instrument scoped to a tree that does
+not exist in this one; the import-boundary
+and adapter legs PASS). The claims limb
+carries one contradiction the census caught
+inside the candidate: specs/contract.json's
+base_checkpoint (checkpoint-042) against
+the candidate manifest's base_checkpoint
+(checkpoint-043), a candidate-prep
+restatement miss whose cure belongs to the
+next candidate prep's restatement set; on
+dev the same field correctly names the
+standing documents' own base and stands
+unrestated. The row does not close: it
+stands implemented-unverified, its closure
+waiting on a promoted checkpoint whose
+census reads clean whole. No other row
+moves in this act. Settled face: standing
+whole 36 (open 21, closed-verified 7,
+closed-other 6, implemented-unverified 2),
+closed residue lines 15, all-time total 51;
+standing whole plus residues equals the
+all-time total, with the DV-026 exception
 standing as named on the face above.
