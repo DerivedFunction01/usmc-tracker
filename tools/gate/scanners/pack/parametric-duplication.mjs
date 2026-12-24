@@ -7,7 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
-import { formatResult, makeFinding, printResult, readJsonSafe, walkFiles, withTempDir, writeFile } from "../common.mjs";
+import { formatResult, makeFinding, printResult, readJsonSafe, walkFiles, withTempDir, writeFile } from "../../common.mjs";
 
 export const META = { name: "parametric-duplication", rule: "PARAMETRIC-DUPLICATION" };
 const MESH_EXTS = [".obj", ".glb", ".gltf"];

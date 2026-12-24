@@ -2,7 +2,7 @@
 /**
  * Scanner: pack-layout
  * Rule: PACK-LAYOUT: the pack-asset layout specification
- * (specs/pack-asset-layout.md, adopted 2026-12-24) enforced over
+ * (specs/pack-asset-layout.md, adopted) enforced over
  * packs/: class-home placement (section 2), the naming grammar
  * (section 3), the LOD form (section 5), rendition-in-manifest
  * (section 4), reference-not-copy (section 8), the archetype
@@ -25,8 +25,8 @@ import assert from "node:assert/strict";
 import {
   SKIP_DIRS, discoverPackDirs, formatResult, makeFinding, printResult,
   readJsonSafe, sha256Hex, walkFiles, withTempDir, writeFile,
-} from "../common.mjs";
-import { FOLDER_CREEP_FILES, FOLDER_MAX_FILES } from "../pack-common.mjs";
+} from "../../common.mjs";
+import { FOLDER_CREEP_FILES, FOLDER_MAX_FILES } from "../../pack-common.mjs";
 
 export const META = { name: "pack-layout", rule: "PACK-LAYOUT" };
 const MESH_EXTS = [".obj", ".glb", ".gltf"];
@@ -267,14 +267,26 @@ export function scan(root) {
   }
 
   // Section 7: the archetype binding form. The leg is inert until
-  // the Humvee exteriors stand in the common pack (the move's
+  // the Humvee exteriors stand in the shared-substrate pack (the move's
   // precondition state, read from the tree); once they stand, an
   // archetype record binding a mesh homed in another pack by a
   // pack-local path field is a finding.
-  const commonAssets = allFiles.filter((f) => f.startsWith("packs/common/assets/"));
+  // The shared-substrate pack (the pack the other packs mount) is
+  // discovered from the manifests' mounts graph, never named: the
+  // unique pack that stands in another pack's mounts and mounts
+  // nothing itself. No unique substrate, no precondition.
+  const mountsOf = new Map();
+  for (const pack of packs) {
+    const mf = readJsonSafe(path.join(root, "packs", pack, "pack-manifest.json"));
+    mountsOf.set(pack, mf.ok && Array.isArray(mf.data?.mounts) ? mf.data.mounts.map(String) : []);
+  }
+  const mountedByOthers = new Set([...mountsOf.values()].flat());
+  const substrates = packs.filter((p) => mountedByOthers.has(p) && (mountsOf.get(p) || []).length === 0);
+  const substrate = substrates.length === 1 ? substrates[0] : null;
+  const commonAssets = substrate ? allFiles.filter((f) => f.startsWith(`packs/${substrate}/assets/`)) : [];
   let humveeStands = commonAssets.some((f) => path.basename(f).startsWith("veh-hmmwv"));
-  if (!humveeStands) {
-    const vm = readJsonSafe(path.join(root, "packs", "common", "assets", "vehicle-manifest.json"));
+  if (!humveeStands && substrate) {
+    const vm = readJsonSafe(path.join(root, "packs", substrate, "assets", "vehicle-manifest.json"));
     if (vm.ok && Array.isArray(vm.data?.families)) {
       humveeStands = vm.data.families.some((fam) => String(fam?.family_id || "").startsWith("VEH-HMMWV"));
     }
@@ -376,30 +388,30 @@ export function selfTest() {
   return withTempDir("gate_pack_layout_", (dir) => {
     // Conforming tree: the annex's conforming forms and named
     // exceptions, which must pass whole.
-    writeFile(dir, "packs/common/pack-manifest.json", JSON.stringify({ id: "common", mounts: [] }));
-    writeFile(dir, "packs/common/assets/fastener-manifest.json", JSON.stringify({ schema: "fastener-assets-manifest", families: [{ family_id: "FST-HEX-BOLT", files: {} }] }));
-    writeFile(dir, "packs/common/assets/geometry/fst-hex-bolt.param.json", JSON.stringify({
+    writeFile(dir, "packs/shared/pack-manifest.json", JSON.stringify({ id: "shared", mounts: [] }));
+    writeFile(dir, "packs/shared/assets/fastener-manifest.json", JSON.stringify({ schema: "fastener-assets-manifest", families: [{ family_id: "FST-HEX-BOLT", files: {} }] }));
+    writeFile(dir, "packs/shared/assets/geometry/fst-hex-bolt.param.json", JSON.stringify({
       family_id: "FST-HEX-BOLT",
       geometry_ref: { obj_path: "obj/fst-hex-bolt.obj" },
       svg_refs: { top_down: "svg/plan/fst-hex-bolt-top.svg", front_elevation: "svg/elev/fst-hex-bolt-elev.svg" },
     }));
-    writeFile(dir, "packs/common/assets/obj/fst-hex-bolt.obj", "o bolt\n");
-    writeFile(dir, "packs/common/assets/svg/plan/fst-hex-bolt-top.svg", "<svg/>\n");
-    writeFile(dir, "packs/common/assets/svg/elev/fst-hex-bolt-elev.svg", "<svg/>\n");
+    writeFile(dir, "packs/shared/assets/obj/fst-hex-bolt.obj", "o bolt\n");
+    writeFile(dir, "packs/shared/assets/svg/plan/fst-hex-bolt-top.svg", "<svg/>\n");
+    writeFile(dir, "packs/shared/assets/svg/elev/fst-hex-bolt-elev.svg", "<svg/>\n");
     // The section 3 standing exception: register-identity tool
     // filenames under the tool-set homes.
-    writeFile(dir, "packs/common/assets/tools/set-01-07/MT-TOOL-01-GMTK-v1.obj", "o tool\n");
+    writeFile(dir, "packs/shared/assets/tools/set-01-07/MT-TOOL-01-GMTK-v1.obj", "o tool\n");
     // Plates in the grammar, an area home with its LOD chain, and
     // a generated distribution zip at the pack root (section 1).
-    writeFile(dir, "packs/common/assets/plates/plt-mt-f144-plate.svg", "<svg/>\n");
-    writeFile(dir, "packs/common/assets/yard/str-crane-pad.obj", "o pad\n");
-    writeFile(dir, "packs/common/assets/yard/lod1/str-crane-pad.obj", "o pad lod1\n");
-    writeFile(dir, "packs/common/asset-pack-common.zip", "generated\n");
-    writeFile(dir, "packs/eaf/pack-manifest.json", JSON.stringify({ id: "eaf", mounts: ["common"] }));
-    writeFile(dir, "packs/eaf/archetypes.json", JSON.stringify([{ archetype_uid: "ARCH-1", archetype_ref: "common:FST-HEX-BOLT" }]));
-    writeFile(dir, "packs/motor-t/pack-manifest.json", JSON.stringify({ id: "motor-t", mounts: ["common"] }));
-    writeFile(dir, "packs/motor-t/archetypes.json", JSON.stringify([{ archetype_uid: "ARCH-HMMWV-CARGO", mesh_path: "assets/obj/hmmwv/str-hmmwv-shell.obj" }]));
-    writeFile(dir, "packs/motor-t/assets/obj/hmmwv/str-hmmwv-shell.obj", "o shell\n");
+    writeFile(dir, "packs/shared/assets/plates/plt-mt-f144-plate.svg", "<svg/>\n");
+    writeFile(dir, "packs/shared/assets/yard/str-crane-pad.obj", "o pad\n");
+    writeFile(dir, "packs/shared/assets/yard/lod1/str-crane-pad.obj", "o pad lod1\n");
+    writeFile(dir, "packs/shared/asset-pack-shared.zip", "generated\n");
+    writeFile(dir, "packs/alpha/pack-manifest.json", JSON.stringify({ id: "alpha", mounts: ["shared"] }));
+    writeFile(dir, "packs/alpha/archetypes.json", JSON.stringify([{ archetype_uid: "ARCH-1", archetype_ref: "shared:FST-HEX-BOLT" }]));
+    writeFile(dir, "packs/beta/pack-manifest.json", JSON.stringify({ id: "beta", mounts: ["shared"] }));
+    writeFile(dir, "packs/beta/archetypes.json", JSON.stringify([{ archetype_uid: "ARCH-HMMWV-CARGO", mesh_path: "assets/obj/hmmwv/str-hmmwv-shell.obj" }]));
+    writeFile(dir, "packs/beta/assets/obj/hmmwv/str-hmmwv-shell.obj", "o shell\n");
     writeFile(dir, "skills/asset_modeling_qa/SKILL.md", "x\n");
     let res = scan(dir);
     assert.equal(res.verdict, "PASS", JSON.stringify(res.findings, null, 2));
@@ -408,32 +420,32 @@ export function selfTest() {
     // Violating tree: the annex's recorded nonconformance forms,
     // one specimen per leg, which must convict by category.
     const bad = withTempDir("gate_pack_layout_bad_", (d2) => {
-      writeFile(d2, "packs/common/pack-manifest.json", JSON.stringify({ id: "common", mounts: [] }));
-      writeFile(d2, "packs/common/assets/fastener-manifest.json", JSON.stringify({ schema: "fastener-assets-manifest", families: [{ family_id: "FST-HEX-BOLT", files: {} }] }));
-      writeFile(d2, "packs/common/assets/vehicle-manifest.json", JSON.stringify({ schema: "vehicle-assets-manifest", families: [{ family_id: "VEH-HMMWV-M1151", files: {} }] }));
-      writeFile(d2, "packs/common/assets/obj/fst-dup-bolt.obj", "o dup\n");
-      writeFile(d2, "packs/common/assets/obj/vehicles/veh-hmmwv-m1151.obj", "o hmmwv\n");
-      for (let i = 1; i <= 21; i += 1) writeFile(d2, `packs/common/data/blob/blob-${String(i).padStart(2, "0")}.txt`, "x\n");
-      for (let i = 1; i <= 19; i += 1) writeFile(d2, `packs/common/data/creep/creep-${String(i).padStart(2, "0")}.txt`, "x\n");
-      writeFile(d2, "packs/eaf/pack-manifest.json", JSON.stringify({ id: "eaf", mounts: ["common"] }));
-      writeFile(d2, "packs/eaf/assets/obj/fst-dup-bolt.obj", "o dup\n");
-      writeFile(d2, "packs/eaf/assets/q4/par-01/PAR-01-v1.obj", "o par\n");
-      writeFile(d2, "packs/eaf/str-stray.obj", "o stray\n");
-      writeFile(d2, "packs/eaf/assets/lod1/str-lod-home.obj", "o lod\n");
-      writeFile(d2, "packs/eaf/assets/q4/lod0/str-lod-level.obj", "o lod0\n");
-      writeFile(d2, "packs/motor-t/pack-manifest.json", JSON.stringify({ id: "motor-t", mounts: ["common"] }));
-      writeFile(d2, "packs/motor-t/assets/obj/hmmwv/hmmwv_m1151_iter-1.obj", "o iter\n");
-      writeFile(d2, "packs/motor-t/meshes/arch-hmmwv-arm.json", "{}\n");
-      writeFile(d2, "packs/motor-t/archetypes.json", JSON.stringify([{ archetype_uid: "ARCH-HMMWV-ARMT", mesh_path: "assets/obj/hmmwv/veh-hmmwv-m1151.obj" }]));
-      writeFile(d2, "packs/generic-structures/pack-manifest.json", JSON.stringify({ id: "generic-structures", mounts: [] }));
-      writeFile(d2, "packs/generic-structures/assets/geometry/str-x.param.json", JSON.stringify({
+      writeFile(d2, "packs/shared/pack-manifest.json", JSON.stringify({ id: "shared", mounts: [] }));
+      writeFile(d2, "packs/shared/assets/fastener-manifest.json", JSON.stringify({ schema: "fastener-assets-manifest", families: [{ family_id: "FST-HEX-BOLT", files: {} }] }));
+      writeFile(d2, "packs/shared/assets/vehicle-manifest.json", JSON.stringify({ schema: "vehicle-assets-manifest", families: [{ family_id: "VEH-HMMWV-M1151", files: {} }] }));
+      writeFile(d2, "packs/shared/assets/obj/fst-dup-bolt.obj", "o dup\n");
+      writeFile(d2, "packs/shared/assets/obj/vehicles/veh-hmmwv-m1151.obj", "o hmmwv\n");
+      for (let i = 1; i <= 21; i += 1) writeFile(d2, `packs/shared/data/blob/blob-${String(i).padStart(2, "0")}.txt`, "x\n");
+      for (let i = 1; i <= 19; i += 1) writeFile(d2, `packs/shared/data/creep/creep-${String(i).padStart(2, "0")}.txt`, "x\n");
+      writeFile(d2, "packs/alpha/pack-manifest.json", JSON.stringify({ id: "alpha", mounts: ["shared"] }));
+      writeFile(d2, "packs/alpha/assets/obj/fst-dup-bolt.obj", "o dup\n");
+      writeFile(d2, "packs/alpha/assets/q4/par-01/PAR-01-v1.obj", "o par\n");
+      writeFile(d2, "packs/alpha/str-stray.obj", "o stray\n");
+      writeFile(d2, "packs/alpha/assets/lod1/str-lod-home.obj", "o lod\n");
+      writeFile(d2, "packs/alpha/assets/q4/lod0/str-lod-level.obj", "o lod0\n");
+      writeFile(d2, "packs/beta/pack-manifest.json", JSON.stringify({ id: "beta", mounts: ["shared"] }));
+      writeFile(d2, "packs/beta/assets/obj/hmmwv/hmmwv_m1151_iter-1.obj", "o iter\n");
+      writeFile(d2, "packs/beta/meshes/arch-hmmwv-arm.json", "{}\n");
+      writeFile(d2, "packs/beta/archetypes.json", JSON.stringify([{ archetype_uid: "ARCH-HMMWV-ARMT", mesh_path: "assets/obj/hmmwv/veh-hmmwv-m1151.obj" }]));
+      writeFile(d2, "packs/structures/pack-manifest.json", JSON.stringify({ id: "structures", mounts: [] }));
+      writeFile(d2, "packs/structures/assets/geometry/str-x.param.json", JSON.stringify({
         family_id: "STR-X",
         geometry_ref: { obj_path: "obj/str-x.obj" },
         svg_refs: { top_down: "svg/str-x-top.svg", front_elevation: "svg/str-x-elev.svg" },
       }));
-      writeFile(d2, "packs/generic-structures/assets/obj/str-x.obj", "o x\n");
-      writeFile(d2, "packs/generic-structures/assets/svg/plan/str-x-top.svg", "<svg/>\n");
-      writeFile(d2, "packs/generic-structures/assets/svg/elev/str-x-elev.svg", "<svg/>\n");
+      writeFile(d2, "packs/structures/assets/obj/str-x.obj", "o x\n");
+      writeFile(d2, "packs/structures/assets/svg/plan/str-x-top.svg", "<svg/>\n");
+      writeFile(d2, "packs/structures/assets/svg/elev/str-x-elev.svg", "<svg/>\n");
       writeFile(d2, "scripts/gates/sds_bundle/leftover.txt", "x\n");
       return scan(d2);
     });

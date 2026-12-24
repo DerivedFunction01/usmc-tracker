@@ -1,8 +1,8 @@
-# Generic Structures and Props Parametric Catalog (2026-12-22)
+# Generic Structures and Props Parametric Catalog
 
-Document Date: 2026-12-22 (Revision 3: Parametric Sizing Variants and Color/Finish Tokens)
+Revision 3: Parametric Sizing Variants and Color/Finish Tokens
 Track: Track A (parallel-safe, standalone specification; zero edits to frozen checkpoint-001..022 or active cp023 r3/r4)
-Target Folder: `USMC/EAF & M31/Docs & Specs/` (`1yB_faGrTmhrVmcIOJhBqAEflNakl8rME`)
+Target Folder: the Docs & Specs folder of the programme Drive
 Source Audit: `MEDIA-NAV-AND-BASEBUILD-AUDIT-2026-12-22.md` (`1d0bXkXXcmoPQaVafw0mhpPexjSYf2Upx`)
 
 ## 1. Scope and Modeling Rules
@@ -311,7 +311,7 @@ Unit Convention: Commercial SKU dimensions are given in inches (`dims_in`, W x D
 
 ### Group E: Admin and Operations (3 Families)
 
-16. `STR-DESK-OPS` (Desk / Workstation / Dispatch Counter)
+16. `STR-DESK-OPS` (Desk / Dispatch Counter)
     - Status: `new_missing` / Basis: `proxy`
     - Containment: `surface`
     - Default nominal dimensions (m): `w: 1.52`, `d: 0.76`, `h: 0.76`

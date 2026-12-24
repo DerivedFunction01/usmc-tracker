@@ -149,7 +149,7 @@ export function getItemContainment(
   const item = getItemById(db, itemId);
   const locationName =
     item && item.location_id ? getLocationName(db, String(item.location_id)) : null;
-  let kits: string[] = [];
+  let kits: string[];
   try {
     kits = db
       .query("SELECT kit_id FROM kit_members WHERE item_id = ? ORDER BY kit_id", [itemId])
@@ -163,8 +163,8 @@ export function getItemContainment(
 export function listItemHistory(
   db: TrackerDb, itemId: string
 ): { adjustments: Row[]; shortfalls: Row[] } {
-  let adjustments: Row[] = [];
-  let shortfalls: Row[] = [];
+  let adjustments: Row[];
+  let shortfalls: Row[];
   try {
     adjustments = db.query(
       "SELECT * FROM count_adjustments WHERE item_id = ? ORDER BY adjusted_on, id",
