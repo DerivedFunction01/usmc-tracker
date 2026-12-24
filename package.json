@@ -17,6 +17,8 @@
     "verify": "node tools/gate/check.mjs --target .",
     "migrate": "node scripts/migrate.mjs",
     "seed": "node scripts/seed.mjs",
+    "promote": "node scripts/promote-release.mjs",
+    "derive-manifest": "node scripts/derive-manifest-evidence.mjs",
     "scan:separators": "node tools/gate/scanners/typographic-separators.mjs --target .",
     "test:separators": "node tools/gate/scanners/typographic-separators.mjs --self-check",
     "scan:boundaries": "node tools/gate/scanners/oh01-import-boundary-gate.mjs --target .",
