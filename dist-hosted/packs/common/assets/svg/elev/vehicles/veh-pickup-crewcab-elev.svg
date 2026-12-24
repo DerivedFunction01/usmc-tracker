@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140">
-  <title>Generic Crew-Cab Fleet Pickup Truck Side Profile</title>
-  <line x1="8" y1="104" x2="232" y2="104" stroke="#8a94a0" stroke-width="1" stroke-dasharray="4 3"/>
-  <path d="M18,82 L20,56 L58,52 L74,28 L138,28 L138,54 L218,54 L222,82 Z" fill="#ebedf0" stroke="#1f2933" stroke-width="2" stroke-linejoin="round"/><rect x="76" y="33" width="28" height="20" rx="2" fill="#3a526c" stroke="#1f2933" stroke-width="1.2"/><rect x="108" y="33" width="24" height="20" rx="2" fill="#3a526c" stroke="#1f2933" stroke-width="1.2"/><rect x="142" y="54" width="72" height="10" fill="#23282e"/><rect x="14" y="70" width="12" height="12" rx="2" fill="#bfc5cc" stroke="#1f2933" stroke-width="1.2"/><rect x="212" y="72" width="12" height="10" rx="2" fill="#bfc5cc" stroke="#1f2933" stroke-width="1.2"/><circle cx="58" cy="88" r="16" fill="#1e2226" stroke="#111" stroke-width="2"/><circle cx="58" cy="88" r="8.5" fill="#bfc5cc"/><circle cx="182" cy="88" r="16" fill="#1e2226" stroke="#111" stroke-width="2"/><circle cx="182" cy="88" r="8.5" fill="#bfc5cc"/>
-  <text x="120" y="130" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#2b3328">Generic Crew-Cab Fleet Pickup Truck (5.89x2.02x1.92m)</text>
-</svg>

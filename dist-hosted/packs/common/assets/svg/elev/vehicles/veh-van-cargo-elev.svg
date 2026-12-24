@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140">
-  <title>Generic Full-Size Medium-Roof Fleet Van Side Profile</title>
-  <line x1="8" y1="104" x2="232" y2="104" stroke="#8a94a0" stroke-width="1" stroke-dasharray="4 3"/>
-  <path d="M22,84 L24,60 L44,54 L66,24 L214,24 L218,84 Z" fill="#f0f2f4" stroke="#1f2933" stroke-width="2" stroke-linejoin="round"/><rect x="102" y="16" width="46" height="8" rx="2" fill="#f0f2f4" stroke="#1f2933" stroke-width="1.4"/><path d="M52,53 L69,29 L92,29 L92,53 Z" fill="#3a526c" stroke="#1f2933" stroke-width="1.2"/><rect x="98" y="29" width="32" height="24" rx="2" fill="#3a526c" stroke="#1f2933" stroke-width="1.2"/><rect x="136" y="29" width="32" height="24" rx="2" fill="#3a526c" stroke="#1f2933" stroke-width="1.2"/><rect x="174" y="29" width="34" height="24" rx="2" fill="#3a526c" stroke="#1f2933" stroke-width="1.2"/><rect x="24" y="72" width="192" height="8" fill="#2d343b"/><circle cx="62" cy="89" r="15" fill="#1e2226" stroke="#111" stroke-width="2"/><circle cx="62" cy="89" r="8" fill="#bfc5cc"/><circle cx="178" cy="89" r="15" fill="#1e2226" stroke="#111" stroke-width="2"/><circle cx="178" cy="89" r="8" fill="#bfc5cc"/>
-  <text x="120" y="130" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#2b3328">Generic Full-Size Medium-Roof Fleet Van (5.53x2.07x2.48m)</text>
-</svg>
