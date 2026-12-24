@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Download, PackageOpen, TriangleAlert } from "lucide-react";
 import {
   Button,
@@ -13,6 +13,7 @@ import {
   type DataTableColumn,
 } from "../ui";
 import { usePacks } from "../core/ports";
+import { loadOperatorWriteToken, saveOperatorWriteToken } from "./servedState";
 
 export interface PacksDrawerProps {
   open: boolean;
@@ -34,6 +35,12 @@ export function PacksDrawer({ open, onClose, operator, onOperator }: PacksDrawer
   const packs = usePacks();
   const recordsRef = useRef<HTMLInputElement>(null);
   const assetsRef = useRef<HTMLInputElement>(null);
+  const [writeToken, setWriteToken] = useState(() => loadOperatorWriteToken());
+
+  const onWriteToken = (value: string) => {
+    setWriteToken(value);
+    saveOperatorWriteToken(value);
+  };
 
   const pick = async (event: React.ChangeEvent<HTMLInputElement>, kind: "records" | "assets") => {
     const file = event.target.files?.[0];
@@ -89,6 +96,18 @@ export function PacksDrawer({ open, onClose, operator, onOperator }: PacksDrawer
             value={operator}
             onChange={(e) => onOperator(e.target.value)}
             placeholder="Operator initials or role"
+          />
+        </Field>
+        <Field
+          label="Operator write token"
+          hint="Presented only on board writes. A guarded deployment refuses a write without it."
+        >
+          <Input
+            type="password"
+            value={writeToken}
+            onChange={(e) => onWriteToken(e.target.value)}
+            placeholder="Write token for this deployment"
+            autoComplete="off"
           />
         </Field>
         {packs.availablePacks.length > 0 && (

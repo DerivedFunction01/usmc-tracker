@@ -1,7 +1,7 @@
 import { forwardRef, type InputHTMLAttributes } from "react";
 
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
-  type?: "text" | "search" | "number" | "date" | "range";
+  type?: "text" | "search" | "number" | "date" | "range" | "password";
   mono?: boolean;
   invalid?: boolean;
   compact?: boolean;

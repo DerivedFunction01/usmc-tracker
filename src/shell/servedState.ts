@@ -9,6 +9,29 @@
 import type { MmpTask } from "../core/domain/mmpSchema";
 
 const STATE_KEY = "mmp-tasks";
+const WRITE_TOKEN_KEY = "tracker-write-token";
+
+/** The operator write token a guarded deployment requires
+ * before a state write stands: it stands in the browser's
+ * local store alone, is entered on the packs and workspace
+ * settings surface, and is presented only on state writes;
+ * reads never carry it. Empty when none stands, and a
+ * tokenless write on a guarded deployment is refused, the
+ * local store keeping the board. */
+export function loadOperatorWriteToken(): string {
+  try {
+    return window.localStorage.getItem(WRITE_TOKEN_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+export function saveOperatorWriteToken(token: string): void {
+  try {
+    if (token) window.localStorage.setItem(WRITE_TOKEN_KEY, token);
+    else window.localStorage.removeItem(WRITE_TOKEN_KEY);
+  } catch { /* localStorage may not stand on this origin */ }
+}
 
 interface ServedStateRecord {
   base_hash: string;
@@ -76,9 +99,12 @@ export async function saveServedMmpTasks(
   let standing = doc;
   for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      const token = loadOperatorWriteToken();
+      if (token) headers.Authorization = `Bearer ${token}`;
       const res = await fetch("api/state", {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({
           pack_id: packId,
           key: STATE_KEY,
