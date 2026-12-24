@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { SegmentedControl } from "../layout/SegmentedControl";
+import { MAP_MODE_LABELS } from "../../core/ports/facades/labels";
 
 export type MapViewMode = "board" | "walk" | "picture";
 
@@ -26,12 +27,6 @@ export interface MapViewProps {
   ariaLabel?: string;
 }
 
-const MODE_LABELS: Record<MapViewMode, string> = {
-  board: "Board",
-  walk: "Walk",
-  picture: "Picture",
-};
-
 /**
  * A place rendered three ways under one member: tile board, spatial
  * walk, pictures. The mode control is the kit SegmentedControl; the
@@ -52,7 +47,7 @@ export function MapView({
       {modes.length > 1 && onModeChange && (
         <SegmentedControl
           ariaLabel="Place mode"
-          options={modes.map((m) => ({ value: m, label: MODE_LABELS[m] }))}
+          options={modes.map((m) => ({ value: m, label: MAP_MODE_LABELS[m] }))}
           value={mode}
           onChange={onModeChange}
         />
