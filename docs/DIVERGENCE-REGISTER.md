@@ -2876,15 +2876,23 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): the WRAPUP candidat
 
 ## DV-036. The ports seam bypassed in its letter
 
-- State: implemented-unverified (cure landed on
-  main at 405be15f766efcca461bf2bfd75b603c5baeb298,
+- State: closed-verified (2026-12-23, the Step 7
+  challenge-gates act: the verifier's census over
+  the promoted checkpoint-039 tree (adopted line,
+  commit 18110e5, descending from the backend act's
+  landing) reads the boundary gate PASS, 162 files
+  scanned, violation_count 0, the core importing
+  nothing outside its zone and the shell and view
+  consumers reading through the port facades; the
+  row's closing-evidence form stands met. Cure
+  landed on main at
+  405be15f766efcca461bf2bfd75b603c5baeb298,
   backend act three-cure landing, 2026-12-23:
   eight port facades under src/core/ports/facades/,
   shell and view consumers repointed, the boundary
   gate's ui allowlist zone at zero violations on
-  the landed tree's gate run; closure awaits the
-  verifier's census in the row's closing-evidence
-  form). Filed by the layout and separation
+  the landed tree's gate run). Filed by the layout
+  and separation
   audit, 2026-12-22, layout-separation-audit.md,
   verdict 3.
 - This side's position: ADAPTER-BOUNDARY.md's
@@ -2930,14 +2938,19 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): the WRAPUP candidat
 
 ## DV-037. The core imports the adapter layer
 
-- State: implemented-unverified (cure landed on
-  main at 405be15f766efcca461bf2bfd75b603c5baeb298,
+- State: closed-verified (2026-12-23, the Step 7
+  challenge-gates act: the verifier's census over
+  the promoted checkpoint-039 tree reads no import
+  of the adapters from src/core/ (0 matches), the
+  core depending on ports alone, on the promoted
+  tree the row's closing evidence names. Cure
+  landed on main at
+  405be15f766efcca461bf2bfd75b603c5baeb298,
   backend act three-cure landing, 2026-12-23:
   waveAStateAdapter repointed to the new
   src/core/ports/waveABundle port, the boundary
-  gate at violation_count 0 on the landed tree;
-  closure awaits the verifier's census in the
-  row's closing-evidence form). Filed by the
+  gate at violation_count 0 on the landed tree).
+  Filed by the
   layout and separation audit, 2026-12-22,
   layout-separation-audit.md, verdict 1.
 - This side's position: src/core/waveA/
@@ -2968,13 +2981,20 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): the WRAPUP candidat
 
 ## DV-038. No single home for the domain model
 
-- State: implemented-unverified (cure landed on
-  main at 405be15f766efcca461bf2bfd75b603c5baeb298,
+- State: closed-verified (2026-12-23, the Step 7
+  challenge-gates act: the verifier's census over
+  the promoted checkpoint-039 tree reads
+  src/models/ absent, the record shapes defined
+  under src/core/domain/ as the single home, and
+  the two mixed shims (src/shell/types.ts,
+  src/shell/io/ioTypes.ts) deleted from the tree;
+  the row's closing-evidence form stands met.
+  Cure landed on main at
+  405be15f766efcca461bf2bfd75b603c5baeb298,
   backend act three-cure landing, 2026-12-23:
   the model home consolidated under
   src/core/domain, ports' projections derived
-  from that home; closure awaits the verifier's
-  census in the row's closing-evidence form).
+  from that home).
   Filed by the layout and separation audit,
   2026-12-22, layout-separation-audit.md,
   verdict 2.
@@ -3045,9 +3065,27 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): partially cured —
 
 ## DV-040. The layout documents describe a tree that is not this one
 
-- State: OPEN (filed by the layout and separation
-  audit, 2026-12-22, layout-separation-audit.md,
-  verdict 7).
+- State: implemented-unverified (2026-12-23, the
+  Step 7 challenge-gates act: the governing repair
+  landed on main at f65cdca (Step 1 of the master
+  plan) restating SPEC.md, specs/contract.json,
+  specs/invariants.md, ADAPTER-BOUNDARY.md,
+  README.md, docs/REPO-LAYOUT.md, and AGENTS.md to
+  the tree they govern, counts re-derived from the
+  packs' own manifests as their owner, 95 of 96
+  named paths resolving on its verification. The
+  row does not close in this act: its closing
+  evidence is a census over a promoted checkpoint,
+  and the checkpoint-039 tree's documents name
+  checkpoint-037, the tree that checkpoint was cut
+  from, so the naming limb of the closing form
+  stands contestable and the census is recorded as
+  not yet discharged in full rather than carried
+  on the repair's word; closure is the verifier's
+  census act over a promoted checkpoint whose
+  documents name it). Filed by the layout and
+  separation audit, 2026-12-22,
+  layout-separation-audit.md, verdict 7.
 - This side's position: ADAPTER-BOUNDARY.md and
   AGENTS.md are checkpoint-007 texts (G-C4 v3.0.0)
   standing unrevised over the promoted checkpoint-017
@@ -4645,3 +4683,31 @@ is cited by the gap register's FL-04 and EAFG-008
 rows and by the master plan's Step 6 trigger class,
 so it is not eligible, and no row moves to the
 archive in this act.
+
+Maintenance 2026-12-23 (the Step 7 challenge-gates
+act of the adopted reconcile-and-frontend-rework
+plan): 3 rows close (DV-036, DV-037, DV-038) on the
+verifier's census over the promoted checkpoint-039
+tree (adopted line, commit 18110e5, descending from
+the backend act's landing at 405be15): the boundary
+gate PASS over 162 files with violation_count 0
+(DV-036); no import of the adapters from src/core/
+(DV-037); src/models/ absent, the record shapes
+standing under src/core/domain/ as the single home,
+the two mixed shims deleted (DV-038). 1 row moves
+(DV-040 to implemented-unverified on the governing
+repair's landing evidence at f65cdca, its closing
+census over a promoted checkpoint recorded as not
+yet discharged in full on the row). No row is filed.
+Settled face: standing whole 36 (open 22,
+closed-verified 7, closed-other 6,
+implemented-unverified 1), closed residue lines 15,
+all-time total 51; standing whole plus residues
+equals the all-time total, with the DV-026 exception
+standing as named on the face above. Pruning (the V3
+form): the eligibility test ran over the standing
+closed set; DV-036, DV-037, and DV-038, closed in
+this act, are cited by the consolidation plan's
+claim ledger and the backend act's records, so they
+are not eligible, and no row moves to the archive in
+this act.
