@@ -15,12 +15,9 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   /**
-   * Two-step destructive confirm, per the kit corpus entry: arming is a
-   * state, never a variant. The first act arms the button in place (the
-   * armed face repeats the destructive verb via `armLabel`); the second
-   * act fires. The arm lapses on timeout, on blur, or when another
-   * button arms. Where an Undo exists for the act, do not arm: fire and
-   * offer Undo instead.
+   * Two-step destructive confirm: arming is a state, never a variant.
+   * First act arms in place (armed face repeats the verb via `armLabel`);
+   * second fires; the arm lapses on timeout, blur, or another arm.
    */
   armable?: boolean;
   /** Face shown while armed; must repeat the destructive verb. */

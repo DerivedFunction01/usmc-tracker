@@ -21,9 +21,8 @@ interface Props {
 type SessionsTab = "count" | "sessions" | "receipts";
 
 /** Sessions: the SectionTabs count workspace. The count tab renders
- * the session's lines as the kit session grid with staged close; the
- * sessions tab is the record of sessions with the open form; receipts
- * post against requisitions. */
+ * the session grid with staged close; the sessions tab is the record
+ * with the open form; receipts post against requisitions. */
 export function Sessions({ operator, selectedSessionId, onSelectSession }: Props) {
   const [tab, setTab] = useState<SessionsTab>("count");
   const [scopeKind, setScopeKind] = useState<"location" | "kit">("location");

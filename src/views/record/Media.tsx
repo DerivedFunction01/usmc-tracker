@@ -24,10 +24,9 @@ interface Props {
   population: string;
 }
 
-/** Media: the corpus mappings surface. The viewer renders the assets
- * with their stand-in and provisional flags carried on the page
- * record; mappings and coverage gaps are the kit tables; the asset
- * pack load is the surface's own act. */
+/** Media: the corpus mappings surface. Stand-in and provisional
+ * flags ride the page record; mappings and coverage gaps are the
+ * kit tables; the asset pack load is the surface's own act. */
 export function Media({ population }: Props) {
   const port = useMediaMappings(population);
   const [search, setSearch] = useState("");

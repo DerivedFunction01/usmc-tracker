@@ -229,6 +229,7 @@
     --row-h-default: 36px;
     --row-h-touch: 44px;
     --toolbar-h: 40px;
+    --scrim: rgba(10, 14, 20, 0.45);
     --ui-focus-ring: 2px solid var(--bi-accent);
     --z-base: 0;
     --z-panel: 1;

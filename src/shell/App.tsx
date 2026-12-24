@@ -169,10 +169,9 @@ const CHORD_ROUTES: Record<string, ViewKey> = {
   d: "readiness",
 };
 
-/** The composition root: hash route, pack and polarity wiring, the
- * destination model rendered by DestinationNav in its rail, bar and
- * drawer forms, the packs drawer, the palette providers, and the
- * view switch. Wiring only; surfaces live in src/views. */
+/** The composition root: route, pack and polarity wiring, the nav
+ * forms, the packs drawer, the palette providers, the view switch.
+ * Wiring only; surfaces live in src/views. */
 export function App() {
   const { view, param, navigate } = useHashRoute();
   const packs = usePacks();
@@ -437,6 +436,29 @@ export function App() {
           <DestinationNav groups={groups} activeKey={view} onNavigate={navTo} ariaLabel="Destinations" />
         </aside>
         <main className="ui-app-main">
+          {packs.missingPackId ? (
+            <section role="alert" data-testid="missing-pack-state">
+              <h2 className="ui-view-title">Requested pack not available</h2>
+              <p className="ui-muted">
+                Pack <code>{packs.missingPackId}</code> is not registered or mounted. Cross-pack
+                fallback is disabled by policy.
+              </p>
+              {packs.availablePacks.length > 0 && (
+                <div className="ui-form-row" data-testid="missing-pack-switcher">
+                  {packs.availablePacks.map((p) => (
+                    <Button
+                      key={p.pack_id}
+                      variant="primary"
+                      data-testid={`switch-pack-${p.pack_id}`}
+                      onClick={() => void packs.switchPack(p.pack_id)}
+                    >
+                      Open {p.display_name}
+                    </Button>
+                  ))}
+                </div>
+              )}
+            </section>
+          ) : (
           <RouteErrorBoundary routeKey={view} onRecover={() => navigate("home")}>
             {view === "home" && <Home packName={shellTitle} groups={groups} onNavigate={navigate} />}
             {view === "register" && (
@@ -492,6 +514,7 @@ export function App() {
               />
             )}
           </RouteErrorBoundary>
+          )}
         </main>
       </div>
 

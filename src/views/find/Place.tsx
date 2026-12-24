@@ -38,11 +38,9 @@ function tierFor(count: number, max: number, shortfalls: number): MapTile["tier"
   return "t1";
 }
 
-/** Place: MapView's own destination. Board renders the place tiles
- * and the location tree with the selected place's contents; Walk
- * renders the spatial graph; Picture renders the place's media in
- * the viewer. The unlocated tray is a tile and a table of its own,
- * never merged into a place. */
+/** Place: MapView's own destination. Board renders tiles, tree and
+ * contents; Walk renders the spatial graph; Picture renders the
+ * place's media. The unlocated tray is never merged into a place. */
 export function Place({ selectedNodeId, onSelectNode }: Props) {
   const tree = useLocationTree(selectedNodeId);
   const analytics = useAnalytics();
@@ -162,7 +160,7 @@ export function Place({ selectedNodeId, onSelectNode }: Props) {
   const contentColumns: DataTableColumn<Row>[] = [
     { key: "name", header: "Item", priority: true, cell: (r) => String(r.canonical_name || r.name_as_written) },
     { key: "id", header: "ID", priority: true, cell: (r) => <span className="ui-mono">{String(r.id)}</span> },
-    { key: "oh", header: "On hand", numeric: true, cell: (r) => String(r.qty_on_hand_raw ?? "") },
+    { key: "oh", header: "On hand", numeric: true, cell: (row) => String(row.qty_on_hand_raw ?? "") },
   ];
 
   const walkColumns: DataTableColumn<SpatialEntity>[] = [

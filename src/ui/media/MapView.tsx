@@ -33,11 +33,9 @@ const MODE_LABELS: Record<MapViewMode, string> = {
 };
 
 /**
- * A place rendered three ways under one member: the board of its
- * tiles, the walk over its spatial graph, and its pictures. The mode
- * control is the kit SegmentedControl; tile density tiers come from
- * the token scale, and the unlocated tray is a tile of its own, never
- * merged into a place.
+ * A place rendered three ways under one member: tile board, spatial
+ * walk, pictures. The mode control is the kit SegmentedControl; the
+ * unlocated tray is a tile of its own, never merged into a place.
  */
 export function MapView({
   mode,

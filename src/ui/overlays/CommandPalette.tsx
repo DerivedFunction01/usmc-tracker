@@ -43,10 +43,9 @@ function fuzzyScore(haystack: string, needle: string): number {
 }
 
 /**
- * The kit palette: providers register the destinations, the records,
- * the locations, and the invoking surface's acts; the palette renders
- * one ranked list with arrow-key navigation, Enter as the act, and Esc
- * as dismissal. No build codes, no mode commands, no hard-coded sets.
+ * The kit palette: providers register destinations, records, locations
+ * and the invoking surface's acts; one ranked list, arrow-key
+ * navigation, Enter as the act, Esc as dismissal.
  */
 export function CommandPalette({
   open,

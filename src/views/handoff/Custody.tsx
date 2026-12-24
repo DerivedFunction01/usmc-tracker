@@ -42,9 +42,8 @@ function speakReadback(text: string) {
 }
 
 /** Custody: SectionTabs over loaners and turnover. The checkout form
- * carries the calibration lockout from the served item record; the
- * loaner table carries Return and Flag Broken; turnover carries the
- * snapshot form, the snapshot record, and the latest diff. */
+ * carries the calibration lockout; the loaner table carries Return
+ * and Flag Broken; turnover carries snapshots and the latest diff. */
 export function Custody() {
   const port = useCustodyAndTurnover();
   const [tab, setTab] = useState<CustodyTab>("loaners");

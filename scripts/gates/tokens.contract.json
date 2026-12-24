@@ -38,7 +38,7 @@
     "mobile_390_horizontal_overflow_px_max": 0
   },
   "token_files": [
-    "src/shell/tokens.css"
+    "src/ui/tokens.css"
   ],
   "forbidden_static_badge_labels": [
     "Clean",

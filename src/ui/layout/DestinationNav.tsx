@@ -25,9 +25,8 @@ export interface DestinationNavProps {
 
 /**
  * The flow-navigation model rendered by one kit member: grouped
- * destinations, the current destination named, no chips, no horizontal
- * scroll. The shell's rail, the phone drawer, and Home's index are
- * this member in its forms.
+ * destinations, no chips, no horizontal scroll. The rail, the phone
+ * drawer, and Home's index are this member in its forms.
  */
 export function DestinationNav({
   groups,

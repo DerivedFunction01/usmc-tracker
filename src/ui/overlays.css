@@ -6,7 +6,7 @@ dialog.ui-modal::backdrop { background: var(--gc4-c-069); }
 [data-theme="nvg"] dialog.ui-modal::backdrop { background: var(--gc4-c-028); }
 .ui-toast-host { position: fixed; right: 12px; bottom: 12px; z-index: var(--z-toast, 600); display: flex; flex-direction: column; gap: 6px; max-width: min(360px, calc(100vw - 24px)); }
 .ui-toast { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border: 1px solid var(--bi-border-strong); border-left: 3px solid var(--bi-accent); border-radius: var(--radius-sm, 4px); background: var(--bi-surface); color: var(--bi-ink); font-size: 12px; font-weight: 600; }
-.ui-toast-error { border-left-color: var(--bi-bad); background: var(--bi-bad-soft); }.ui-overlay { position: fixed; inset: 0; background: rgba(10, 14, 20, 0.45); z-index: var(--z-modal); display: flex; align-items: flex-start; justify-content: center; padding: 24px 12px; box-sizing: border-box; }
+.ui-toast-error { border-left-color: var(--bi-bad); background: var(--bi-bad-soft); }.ui-overlay { position: fixed; inset: 0; background: var(--scrim); z-index: var(--z-modal); display: flex; align-items: flex-start; justify-content: center; padding: 24px 12px; box-sizing: border-box; }
 .ui-overlay-panel { background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); border-radius: var(--radius-md); padding: 14px 16px; width: min(560px, 100%); max-height: calc(100dvh - 48px); overflow-y: auto; box-sizing: border-box; }
 .ui-overlay-drawer { justify-content: flex-end; padding: 0; }
 .ui-overlay-drawer .ui-overlay-panel { width: min(480px, 100vw); height: 100dvh; max-height: 100dvh; border-radius: 0; border-top: 0; border-bottom: 0; border-right: 0; }

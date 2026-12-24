@@ -12,10 +12,9 @@ export interface HomeProps {
   onNavigate: (view: ViewKey, param?: string | null) => void;
 }
 
-/** Home, the model home: the pack's hero line with its population
- * flag, the stat strip over the served records, the three queue
- * cards with their true destination acts, and the destination index
- * rendered from the same model as the navigation. */
+/** Home, the model home: the pack's hero line, the stat strip, the
+ * three queue cards, and the destination index rendered from the
+ * same model as the navigation. */
 export function Home({ packName, groups, onNavigate }: HomeProps) {
   const analytics = useAnalytics();
   const triage = useTriageInbox();

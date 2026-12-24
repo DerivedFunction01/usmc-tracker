@@ -45,9 +45,8 @@ function useBelowDesktop(): boolean {
 }
 
 /** Triage: the unlocated queue as the one DataTable, the decision
- * form in the Inspector, Undo standing in place of any confirm arm.
- * The keyboard model (j/k move, b/u/d/x/s decide, z undo) is the
- * surface's own. */
+ * form in the Inspector, Undo in place of any confirm arm. Keyboard:
+ * j/k move, b/u/d/x/s decide, z undo. */
 export function Triage({ onNavigate }: Props) {
   const inbox = useTriageInbox();
   const [filterMode, setFilterMode] = useState<"all" | "pending" | "triaged">("all");

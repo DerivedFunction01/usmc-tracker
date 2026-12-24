@@ -10,10 +10,9 @@ import { Button } from "../primitives/Button";
 import { IconButton } from "../primitives/IconButton";
 
 /**
- * The kit's one overlay primitive. Modal, Drawer, Popover, Menu, Toast
- * and the palette are role configurations of this base: one scrim and
- * focus discipline, one dismissal law (Esc, scrim act, outside act),
- * one z-order from the token scale.
+ * The kit's one overlay primitive: Modal, Drawer, Popover, Menu, Toast
+ * and the palette are role configurations of this base, under one
+ * dismissal law (Esc, scrim act, outside act).
  */
 export type OverlayRole = "modal" | "drawer" | "palette";
 

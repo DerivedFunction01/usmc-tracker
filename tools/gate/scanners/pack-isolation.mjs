@@ -105,8 +105,8 @@ export function scanPackIsolation(repoRoot) {
     findings.push({ rule_id: "ISO-006", file: "src/core/packIsolation.ts", text: "Missing required packIsolation exports." });
   }
 
-  // Check UnifiedApp drill board persistence & fail-closed missing-pack UI.
-  const appPath = join(root, "src/shell/UnifiedApp.tsx");
+  // Check App drill board persistence & fail-closed missing-pack UI.
+  const appPath = join(root, "src/shell/App.tsx");
   const appSrc = existsSync(appPath) ? readFileSync(appPath, "utf8") : "";
   checks.drill_board_persisted_by_pack =
     appSrc.includes("writePersistedMmpTasks") &&
@@ -114,10 +114,10 @@ export function scanPackIsolation(repoRoot) {
     appSrc.includes("packStorageKey");
   checks.missing_pack_fail_closed_ui = appSrc.includes('data-testid="missing-pack-state"');
   if (!checks.drill_board_persisted_by_pack) {
-    findings.push({ rule_id: "ISO-007", file: "src/shell/UnifiedApp.tsx", text: "MMP / drill board must persist scoped by pack_id." });
+    findings.push({ rule_id: "ISO-007", file: "src/shell/App.tsx", text: "MMP / drill board must persist scoped by pack_id." });
   }
   if (!checks.missing_pack_fail_closed_ui) {
-    findings.push({ rule_id: "ISO-008", file: "src/shell/UnifiedApp.tsx", text: "Missing fail-closed data-testid='missing-pack-state' UI." });
+    findings.push({ rule_id: "ISO-008", file: "src/shell/App.tsx", text: "Missing fail-closed data-testid='missing-pack-state' UI." });
   }
 
   return {

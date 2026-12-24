@@ -5,6 +5,7 @@ import {
   EmptyStrip,
   Field,
   Input,
+  MapView,
   SectionTabs,
   Select,
   StatCard,
@@ -42,10 +43,9 @@ function shortBayLabel(raw: string): string {
   return s;
 }
 
-/** Readiness, its own destination in Plan: stat cards over the
- * priority record, the Pareto as a sorted table drilling to Register,
- * the pivot as a matrix table, the bay density as the map picture
- * form, and the horizon as tables over custody time. No charts. */
+/** Readiness, its own destination in Plan: stat cards, the Pareto
+ * and pivot as tables, bay density as the map form, the horizon as
+ * tables over custody time. No charts. */
 export function Readiness({ onNavigate }: Props) {
   const analytics = useAnalytics();
   const custody = useCustodyAndTurnover();
@@ -197,24 +197,17 @@ export function Readiness({ onNavigate }: Props) {
           </div>
           <section aria-label="Bay density">
             <h3 className="ui-section-title">Bay density</h3>
-            <div className="ui-mapview-board">
-              {heatCells.map((cell) => (
-                <button
-                  key={cell.id}
-                  type="button"
-                  className={`ui-map-tile ${cell.tier}`}
-                  onClick={() => onNavigate("place")}
-                  title={`${cell.name}: ${cell.count} items, ${cell.shortfalls} shortfalls`}
-                >
-                  <span className="ui-map-tile-name">{shortBayLabel(cell.name)}</span>
-                  <span className="ui-map-tile-count ui-tnum">{cell.count.toLocaleString()}</span>
-                  <span className="ui-map-tile-meta">
-                    {cell.shortfalls > 0 ? `${cell.shortfalls} shortfalls` : "nominal"}
-                  </span>
-                </button>
-              ))}
-              {heatCells.length === 0 && <EmptyStrip message="No located bays in this pack." />}
-            </div>
+            <MapView
+              tiles={heatCells.map((cell) => ({
+                id: cell.id,
+                name: shortBayLabel(cell.name),
+                count: cell.count,
+                shortfalls: cell.shortfalls,
+                tier: cell.tier,
+              }))}
+              onTileSelect={() => onNavigate("place")}
+            />
+            {heatCells.length === 0 && <EmptyStrip message="No located bays in this pack." />}
           </section>
         </>
       )}

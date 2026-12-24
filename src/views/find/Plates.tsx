@@ -13,10 +13,9 @@ interface Props {
   onSelectPlate: (id: string | null) => void;
 }
 
-/** Plates: the plate index as the one DataTable; a plate renders on
- * the shared ZoomStage with its callouts and parts in two-way
- * selection sync. Callout rows carry no anchor geometry in the served
- * record, so no positional highlight is simulated. */
+/** Plates: the index as the one DataTable; a plate renders on the
+ * shared ZoomStage with callouts and parts in two-way selection sync.
+ * No anchor geometry is served, so none is simulated. */
 export function Plates({ selectedPlateId, onSelectPlate }: Props) {
   const detail = usePlateDetail(selectedPlateId);
   const [selectedPartId, setSelectedPartId] = useState<string | null>(null);

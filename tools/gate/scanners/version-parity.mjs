@@ -42,8 +42,8 @@ function runCheck(root) {
   const routerJs = readReq(root, "server/dist/server/src/router.js", errors);
   const apiTs = readReq(root, "api/index.ts", errors);
   const apiJs = readReq(root, "server/dist/api/index.js", errors);
-  const unifiedTsx = readReq(root, "src/shell/UnifiedApp.tsx", errors);
-  const viewCubeTsx = readReq(root, "src/shell/ops/ViewCube.tsx", errors);
+  const unifiedTsx = readReq(root, "src/shell/App.tsx", errors);
+  const viewCubeTsx = readReq(root, "src/ui/media/ViewCube.tsx", errors);
   const axText = readReq(root, "evidence/ax_skeleton.json", errors);
 
   let expected = null;
@@ -76,7 +76,7 @@ function runCheck(root) {
   }
   if (unifiedTsx) {
     const matches = [...unifiedTsx.matchAll(/v(\d+\.\d+\.\d+\s*\([^)]+\))/g)].map((m) => `v${m[1]}`);
-    surfaces["UnifiedApp.tsx"] = matches.length ? [...new Set(matches)].join(", ") : "<unmatched>";
+    surfaces["App.tsx"] = matches.length ? [...new Set(matches)].join(", ") : "<unmatched>";
   }
   if (viewCubeTsx) {
     const m = viewCubeTsx.match(/G-C4\s+(v\d+\.\d+\.\d+\s*\([^)]+\))/);
@@ -85,7 +85,7 @@ function runCheck(root) {
 
   for (const [k, v] of Object.entries(surfaces)) {
     if (!expected) continue;
-    const isLabel = k === "UnifiedApp.tsx" || k === "ViewCube.tsx";
+    const isLabel = k === "App.tsx" || k === "ViewCube.tsx";
     const want = isLabel ? expectedLabel : expected;
     if (v !== want) {
       errors.push(`MISMATCH: ${k} has '${v}', expected '${want}'`);

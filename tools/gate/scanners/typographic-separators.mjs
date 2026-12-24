@@ -58,7 +58,7 @@ const GLYPH_HACK_PATTERNS = [
 ];
 
 const IGNORE_PIPE_FILES = new Set([
-  "src/shell/io/ioMatcher.ts", // parses user-pasted pipe-delimited TSV
+  "src/views/handoff/io/ioMatcher.ts", // parses user-pasted pipe-delimited TSV
 ]);
 
 const IGNORE_PIPE_PATTERNS = [

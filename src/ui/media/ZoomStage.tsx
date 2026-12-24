@@ -18,8 +18,7 @@ function clamp(v: number, min: number, max: number): number {
 /**
  * The shared zoom stage: one scale and pan state, button and drag
  * forms, a percentage readout, and a reset act. Plates render their
- * raster on it; the media and model viewers carry the same law in
- * their own stages.
+ * raster on it.
  */
 export function ZoomStage({
   children,

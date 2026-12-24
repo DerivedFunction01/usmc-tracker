@@ -45,10 +45,8 @@ function usePhoneForm(): boolean {
 
 /**
  * The kit's one table: selection model (row select plus optional
- * checkbox multi-select with a header toggle), served paging, and the
- * three viewport forms. Phone keeps priority columns only; tablet and
- * desktop render the full table (the Inspector, not the table, changes
- * form at tablet width).
+ * checkbox multi-select), served paging, three viewport forms. Phone
+ * keeps priority columns only.
  */
 export function DataTable<T>({
   columns,

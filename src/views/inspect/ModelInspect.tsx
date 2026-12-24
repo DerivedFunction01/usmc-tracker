@@ -10,9 +10,8 @@ export interface ModelInspectProps {
 }
 
 /** Inspect: the model viewer's full-screen route under the item's
- * route. The viewer stands with the model bound to the item where
- * one stands in the embedded list; where none stands, the absence
- * is the surface. */
+ * route. Where no model stands bound to the item, the absence is
+ * the surface. */
 export function ModelInspect({ itemId, population, polarity, onNavigate }: ModelInspectProps) {
   const bound = useMemo(
     () => (itemId ? EMBEDDED_MODEL_LIST.find((m) => m.id === itemId) ?? null : null),
