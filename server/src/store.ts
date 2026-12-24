@@ -97,22 +97,34 @@ export interface StateStore {
   ): Promise<StoredStateRecord>;
 }
 
-function canonicalizeValue(value: unknown): unknown {
+/* The canonical JSON form, restated to the semantics owned by
+ * src/core/hash.ts (canonicalJson): object keys sorted recursively,
+ * undefined-valued object entries dropped, arrays in order, Date
+ * values as their ISO string, primitives in their JSON.stringify
+ * form. The server cannot import the client module, so the form
+ * stands here as a string serializer (never a sorted object, whose
+ * key order JavaScript would not preserve for integer-like keys) and
+ * is pinned to the owner's form by the fixture-parity suite
+ * (tests/unit/suites/canonical-hash.test.mjs). */
+function canonicalJsonString(value: unknown): string {
+  if (value === null || typeof value !== "object") {
+    return JSON.stringify(value) ?? "null";
+  }
+  if (value instanceof Date) {
+    return JSON.stringify(value.toISOString());
+  }
   if (Array.isArray(value)) {
-    return value.map((item) => canonicalizeValue(item));
+    return "[" + value.map((item) => canonicalJsonString(item)).join(",") + "]";
   }
-  if (value !== null && typeof value === "object") {
-    const sorted: Record<string, unknown> = {};
-    for (const key of Object.keys(value as Record<string, unknown>).sort()) {
-      sorted[key] = canonicalizeValue((value as Record<string, unknown>)[key]);
-    }
-    return sorted;
-  }
-  return value;
+  const record = value as Record<string, unknown>;
+  const keys = Object.keys(record)
+    .filter((k) => record[k] !== undefined)
+    .sort();
+  return "{" + keys.map((k) => JSON.stringify(k) + ":" + canonicalJsonString(record[k])).join(",") + "}";
 }
 
 export function computeStateHash(state: Record<string, unknown>): string {
-  const canonical = JSON.stringify(canonicalizeValue(state));
+  const canonical = canonicalJsonString(state);
   const hex = createHash("sha256").update(canonical).digest("hex");
   return `sha256:${hex.slice(0, 16)}`;
 }

@@ -42,7 +42,7 @@ acts; the suite is the per-function form, not a replacement.
 
 - One suite file per area, named for it: `utils`, `domain-labels`,
   `domain-work`, `domain-records`, `pack`, `db`, `wavea`,
-  `server`, `spatial-placement`, each as
+  `server`, `spatial-placement`, `canonical-hash`, each as
   `tests/unit/suites/<area>.test.mjs`.
 - Suites are plain `.mjs` over `node:test` and `node:assert/strict`,
   the tree's own stack; no new dependency stands for the suite.
@@ -61,7 +61,11 @@ acts; the suite is the per-function form, not a replacement.
 Standing coverage, by surface, at the suite's landing:
 
 - `src/core/utils` (csv, dates, naturalCompare), `src/core/hash`,
-  and `src/core/routing`: whole, in `utils`.
+  and `src/core/routing`: whole, in `utils`. The canonical JSON and
+  hashing forms of `src/core/hash` (canonicalJson, sha256HexSync)
+  stand pinned against the server store's and the seed script's
+  restated forms in `canonical-hash`, over the shared fixture set
+  `tests/unit/fixtures/canonical-hash-cases.json`.
 - `src/core/domain`: humanLabels, locateRoute, mediaHotspot, and
   structureFamily in `domain-labels`; workPackageRollup,
   workPackageSchema, and mmpSchema in `domain-work`; recordGovernance,

@@ -1,0 +1,117 @@
+[
+  {
+    "name": "flat key order",
+    "value": {
+      "b": 2,
+      "a": 1
+    },
+    "canonical": "{\"a\":1,\"b\":2}",
+    "sha256": "43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777",
+    "stateHash": "sha256:43258cff783fe703"
+  },
+  {
+    "name": "nested objects and arrays",
+    "value": {
+      "z": [
+        {
+          "d": 4,
+          "c": 3
+        },
+        3,
+        "x"
+      ],
+      "a": {
+        "y": true,
+        "b": null
+      }
+    },
+    "canonical": "{\"a\":{\"b\":null,\"y\":true},\"z\":[{\"c\":3,\"d\":4},3,\"x\"]}",
+    "sha256": "67a50428703fef88e749c201efe25ae7a7e696ac0b33089b181f579eeea324d1",
+    "stateHash": "sha256:67a50428703fef88"
+  },
+  {
+    "name": "integer-like keys sort as strings",
+    "value": {
+      "1": "one",
+      "2": "two",
+      "10": "ten",
+      "a": 0
+    },
+    "canonical": "{\"1\":\"one\",\"10\":\"ten\",\"2\":\"two\",\"a\":0}",
+    "sha256": "e796753b65ee59d09b848c062e779ef5c276ad3bb5b588da81e697e50ed7167e",
+    "stateHash": "sha256:e796753b65ee59d0"
+  },
+  {
+    "name": "unicode and astral text",
+    "value": {
+      "label": "café Δelta 😀",
+      "id": "u-1"
+    },
+    "canonical": "{\"id\":\"u-1\",\"label\":\"café Δelta 😀\"}",
+    "sha256": "f8474dc6ad03cbca979dae98ff2a73657d85a79df85756b477a2cdcf44be83c9",
+    "stateHash": "sha256:f8474dc6ad03cbca"
+  },
+  {
+    "name": "number forms",
+    "value": {
+      "int": 42,
+      "float": 1.5,
+      "neg": -3,
+      "exp": 1e+21,
+      "zero": 0
+    },
+    "canonical": "{\"exp\":1e+21,\"float\":1.5,\"int\":42,\"neg\":-3,\"zero\":0}",
+    "sha256": "366b108f3f28719fc026de30cf5e9cb28f5a22554998212e8a9ccb6fbb100077",
+    "stateHash": "sha256:366b108f3f28719f"
+  },
+  {
+    "name": "empty forms",
+    "value": {
+      "obj": {},
+      "arr": [],
+      "s": ""
+    },
+    "canonical": "{\"arr\":[],\"obj\":{},\"s\":\"\"}",
+    "sha256": "cb21fb26e9762b2ad84481ae53d34c4d8082d0a756ee9f7afcd22d0617430a31",
+    "stateHash": "sha256:cb21fb26e9762b2a"
+  },
+  {
+    "name": "array order preserved",
+    "value": {
+      "items": [
+        3,
+        1,
+        2
+      ],
+      "nested": [
+        [
+          2,
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    "canonical": "{\"items\":[3,1,2],\"nested\":[[2,1],[1]]}",
+    "sha256": "1e3bbb01cfc74273862b70e5625aa13e3bcc2a12bfc61292dbca526c3051fec3",
+    "stateHash": "sha256:1e3bbb01cfc74273"
+  },
+  {
+    "name": "chain payload",
+    "value": {
+      "eventId": "evt-1",
+      "recordId": "rec-1",
+      "action": "check_out",
+      "actor": "op",
+      "actorRole": "lead",
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "holder": "op"
+    },
+    "canonical": "{\"action\":\"check_out\",\"actor\":\"op\",\"actorRole\":\"lead\",\"eventId\":\"evt-1\",\"holder\":\"op\",\"prevHash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"recordId\":\"rec-1\",\"timestamp\":\"2026-01-01T00:00:00.000Z\"}",
+    "sha256": "5acf346dd321240d16e6771fba9758cb92503557fa893cecd0e7fe12de042392",
+    "stateHash": "sha256:5acf346dd321240d",
+    "chainHash": "62919c65ba6d9027fe57bbb9aa3d2cd5f3c120d9d270d885ee91c2366fe6f626"
+  }
+]

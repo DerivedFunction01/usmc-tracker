@@ -13,6 +13,7 @@
  * frozen records, in the workflowContracts form. */
 import { deepFreeze } from "../governance/recordGovernance";
 import { isValidIsoTimestamp } from "../../utils/dates";
+import { canonicalJson } from "../../hash";
 
 export type ChecklistStepKind = "check" | "measurement" | "choice" | "note";
 export type ChecklistGateType = "hold" | "witness" | "review";
@@ -162,24 +163,15 @@ function requireIso(value: string | undefined, fieldName: string): string {
   return v;
 }
 
-/** Canonical content form: the template minus its content hash, keys
- * sorted recursively, arrays in order. The stored content hash is
+/** Canonical content form: the template minus its content hash, in
+ * the owner's canonical form (src/core/hash.ts canonicalJson: keys
+ * sorted recursively, arrays in order). The stored content hash is
  * sha256 over this string; the converter and the gate recompute it
  * from this form, so a template whose content drifts from its hash
  * fails validation at issue. */
 export function canonicalChecklistContent(template: ChecklistTemplate): string {
   const { content_hash: _hash, ...rest } = template;
-  const canon = (value: unknown): string => {
-    if (Array.isArray(value)) return `[${value.map(canon).join(",")}]`;
-    if (value && typeof value === "object") {
-      const entries = Object.entries(value as Record<string, unknown>)
-        .filter(([, v]) => v !== undefined)
-        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
-      return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${canon(v)}`).join(",")}}`;
-    }
-    return JSON.stringify(value) ?? "null";
-  };
-  return canon(rest);
+  return canonicalJson(rest);
 }
 
 export interface ChecklistTemplateCheck {
