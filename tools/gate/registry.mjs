@@ -61,18 +61,30 @@ const BLOCKING_MODULE = "tools/gate/scanners/blocking/blocking-gate.mjs";
 
 export function discoverJsLegs(target) {
   const scannersDir = join(target, "tools", "gate", "scanners");
-  return listMjsRecursive(scannersDir)
+  const legs = listMjsRecursive(scannersDir)
     .map((full) => {
       const rel = relative(target, full).replace(/\\/g, "/");
       const family = JS_FAMILIES[rel] || (rel.includes("/rendered/") ? "rendered-dom" : "scanner");
       return { id: rel, family, kind: "js", module: rel, argForm: jsArgForm(rel) };
     })
     .filter((leg) => leg.module !== BLOCKING_MODULE);
+  // The SDS bundle's end state: the starter's scanner set synced
+  // byte-identical under tools/gate/sds/ by tools/gate/sync-sds.mjs
+  // (provenance in tools/gate/sds/SYNC.json), discovered here as
+  // the sds-bundle family. Support modules stand beside the
+  // scanners, outside this discovery root, and are never legs.
+  const sdsDir = join(target, "tools", "gate", "sds", "scanners");
+  for (const full of listMjsRecursive(sdsDir)) {
+    const rel = relative(target, full).replace(/\\/g, "/");
+    legs.push({ id: `sds:${rel.split("/").pop()}`, family: "sds-bundle", kind: "js", module: rel, argForm: "target-flag" });
+  }
+  return legs;
 }
 
-export const CARRIED_PY_LEGS = [
-  { id: "sds-bundle", family: "sds-bundle", kind: "py-carried", module: "scripts/gates/run_sds_scanners.py", argForm: "target-flag", port_todo: "port-sds-bundle", counts: "30 vendored scanners; replaced by a JS sync on the end state, never ported line-by-line" },
-];
+// No carried Python legs remain: every family stands discovered
+// as JS (the five ported scanner families, the blocking scanner,
+// and the sds-bundle as the synced set under tools/gate/sds/).
+export const CARRIED_PY_LEGS = [];
 
 // Ported families: JS scanner discovered; Python modules retired on
 // the ports' combined proof, deletion by the heritage act at the union.
