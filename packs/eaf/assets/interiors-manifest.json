@@ -1,0 +1,43 @@
+{
+  "schema": "class-assets-manifest",
+  "pack_id": "eaf",
+  "class": "interiors",
+  "generator": "",
+  "summary": {
+    "families": 1
+  },
+  "families": [
+    {
+      "family_id": "INT-TOILET-URINAL-SUITE",
+      "group": "interiors",
+      "label": "INT-TOILET-URINAL-SUITE",
+      "prefix": "int-",
+      "dimensions_m": {
+        "x": 1.72,
+        "y": 1.48,
+        "z": 0.674,
+        "tolerance_pct": 1.0,
+        "basis": "proxy",
+        "tolerance_abs_m": 0.005,
+        "dimensional_claim": false
+      },
+      "files": {
+        "obj": {
+          "path": "obj/interiors/int-toilet-urinal-suite.obj",
+          "bytes": 39717,
+          "sha256": "80d9fe92a1f4f04c7473663bafaecef7a547f24435a84f0f720c8f80771026e0"
+        },
+        "spec_json": {
+          "path": "geometry/interiors/int-toilet-urinal-suite.spec.json",
+          "bytes": 4051,
+          "sha256": "475814ef3c2224ee522e859c96266fcdfcdd1c41690bcb84eff0720588b6a0fb"
+        }
+      }
+    }
+  ],
+  "basis": "proxy",
+  "dimensional_claim": false,
+  "source": {
+    "staged_set": "wave2a/wave2b remade assets (pack-contract-audit)"
+  }
+}

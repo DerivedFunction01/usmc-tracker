@@ -20,6 +20,8 @@ import {
   type TurnoverSnapshotRecord,
   type ViewKey,
 } from "../../core/ports";
+import { formatDisplayDateTime } from "../../core/ports/facades/dates";
+import { READINESS_COL_LABELS } from "../../core/ports/facades/labels";
 
 interface Props {
   onNavigate: (view: ViewKey, param?: string | null, options?: RegisterOptions | null) => void;
@@ -29,14 +31,6 @@ type ReadinessTab = "overview" | "pareto" | "pivot" | "horizon";
 
 const PIVOT_COLS = ["nominal", "missing_status", "awaiting_order", "count_vs_design", "shipped_zero"] as const;
 type PivotCol = (typeof PIVOT_COLS)[number];
-const COL_LABELS: Record<PivotCol, string> = {
-  nominal: "Nominal",
-  missing_status: "Missing Status",
-  awaiting_order: "Awaiting Order",
-  count_vs_design: "Count vs Design",
-  shipped_zero: "Shipped Zero",
-};
-
 function shortBayLabel(raw: string): string {
   const s = raw.trim();
   if (s.length > 22) return `${s.slice(0, 20).trim()}…`;
@@ -159,7 +153,7 @@ export function Readiness({ onNavigate }: Props) {
       key: "at",
       header: "Taken",
       priority: true,
-      cell: (s) => s.createdAtIso.slice(0, 16).replace("T", " "),
+      cell: (s) => formatDisplayDateTime(s.createdAtIso),
     },
     { key: "items", header: "Items", numeric: true, cell: (s) => s.itemCountSnapshot.toLocaleString() },
     { key: "loaners", header: "Loaners", numeric: true, cell: (s) => String(s.openLoanerIds.length) },
@@ -251,10 +245,10 @@ export function Readiness({ onNavigate }: Props) {
                   {PIVOT_COLS.map((c) => (
                     <th key={c} className="ui-ta-right">
                       {c === "nominal" ? (
-                        COL_LABELS[c]
+                        READINESS_COL_LABELS[c]
                       ) : (
                         <Button variant="ghost" size="compact" onClick={() => drillClass(c)}>
-                          {COL_LABELS[c]}
+                          {READINESS_COL_LABELS[c]}
                         </Button>
                       )}
                     </th>

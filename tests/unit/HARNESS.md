@@ -72,7 +72,10 @@ Standing coverage, by surface, at the suite's landing:
   the typecheck. xlsxTemplates, the writer's cell and sanitizer
   helpers, stands in `domain-records` beside xlsxWriter.
 - `src/core/packio` and `src/core/packIsolation`: whole, in `pack`,
-  against the runner's fictional registry.
+  against the runner's fictional registry. The pack suite also
+  carries the pack-key parity leg: one fixture set read by both
+  the client's `normalizePackKey` and the server store's pinned
+  second implementation of the rule.
 - `src/core/db`, `src/core/queries`, and `src/core/sessions`:
   whole, in `db`, over a fixture database on the records schema.
 - `src/core/waveA` (waveAStateAdapter, deltaIo, qrSvg): whole, in

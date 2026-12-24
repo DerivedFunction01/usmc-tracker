@@ -1,0 +1,61 @@
+{
+  "schema": "class-assets-manifest",
+  "pack_id": "eaf",
+  "class": "gm-1-gm-2",
+  "generator": "",
+  "summary": {
+    "families": 2
+  },
+  "families": [
+    {
+      "family_id": "CLUSTERS_GM-1-GM-2_GM-1-STATION-CABINET_ITER-1",
+      "group": "gm-1-gm-2",
+      "label": "gm-1-station-cabinet_iter-1",
+      "dimensions_m": {
+        "x": 1.159,
+        "y": 1.1,
+        "z": 0.647,
+        "tolerance_pct": 2.0,
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "spec_json": {
+          "path": "geometry/gm-1-gm-2/gm-1-station-cabinet_iter-1.spec.json",
+          "bytes": 844,
+          "sha256": "3d97dc11747118c9418a966e36f5bce9ef8453b9fd18e109d869738dcef53920"
+        },
+        "obj": {
+          "path": "clusters/gm-1-gm-2/gm-1-station-cabinet_iter-1.obj",
+          "bytes": 79454,
+          "sha256": "3161a1c3fe2661a296c71dbfea6347fb742db70ffbfbde9bf171778c1bf409e3"
+        }
+      }
+    },
+    {
+      "family_id": "CLUSTERS_GM-1-GM-2_GM-2-STATION-CABINET_ITER-1",
+      "group": "gm-1-gm-2",
+      "label": "gm-2-station-cabinet_iter-1",
+      "dimensions_m": {
+        "x": 1.27,
+        "y": 1.95,
+        "z": 0.706,
+        "tolerance_pct": 2.0,
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "spec_json": {
+          "path": "geometry/gm-1-gm-2/gm-2-station-cabinet_iter-1.spec.json",
+          "bytes": 848,
+          "sha256": "77f9fe7f580c69820403a8c748225e3ca9346eedf3131aab77d993fcff2c999c"
+        },
+        "obj": {
+          "path": "clusters/gm-1-gm-2/gm-2-station-cabinet_iter-1.obj",
+          "bytes": 41131,
+          "sha256": "7a0bc9f0338ccf33fbfdcc4f02f9d5b904cd40cd5cb9ab803476d0be15dcb0c7"
+        }
+      }
+    }
+  ],
+  "basis": "proxy",
+  "dimensional_claim": false
+}

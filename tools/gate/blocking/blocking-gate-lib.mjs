@@ -1,6 +1,5 @@
 // Shared helpers and detectors for the blocking gate port.
 // Mirrors the Python scanner package's common surface; pure stdlib.
-import { createHash } from "node:crypto";
 import { gunzipSync } from "node:zlib";
 import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from "node:fs";
 import { basename, extname, join, relative } from "node:path";
@@ -46,15 +45,7 @@ export const UI_SEPARATOR_SUFFIXES = new Set([
 ]);
 const TEST_PATH_HINTS = ["__tests__", ".test.", ".spec.", "/tests/", "scripts/gates/", "scanner/"];
 
-export function sha256File(path) {
-  const h = createHash("sha256");
-  h.update(readFileSync(path));
-  return h.digest("hex");
-}
-
-export function sha256Buffer(buf) {
-  return createHash("sha256").update(buf).digest("hex");
-}
+export { sha256Bytes as sha256Buffer, sha256File } from "../../../scripts/derive-manifest-evidence.mjs";
 
 const utf8Decoder = new TextDecoder("utf-8");
 

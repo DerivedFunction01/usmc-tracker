@@ -1,0 +1,61 @@
+{
+  "schema": "class-assets-manifest",
+  "pack_id": "eaf",
+  "class": "support-b",
+  "generator": "",
+  "summary": {
+    "families": 2
+  },
+  "families": [
+    {
+      "family_id": "Q3C_SUPPORT-B_SUP-04-ROTARY-HAMMER_ITER-1",
+      "group": "support-b",
+      "label": "sup-04-rotary-hammer_iter-1",
+      "dimensions_m": {
+        "x": 0.815,
+        "y": 0.195,
+        "z": 0.245,
+        "tolerance_pct": 2.0,
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "spec_json": {
+          "path": "geometry/support-b/sup-04-rotary-hammer_iter-1.spec.json",
+          "bytes": 895,
+          "sha256": "0d0fdca1650e719607f318f600146a9b5b65620dccd3b1b979506b08d77b36fe"
+        },
+        "obj": {
+          "path": "q3c/support-b/sup-04-rotary-hammer_iter-1.obj",
+          "bytes": 65957,
+          "sha256": "5a350f7b9862aee1665f59fd32b3066ffa5a4cc652fde9d4536b9ba00374df13"
+        }
+      }
+    },
+    {
+      "family_id": "Q3C_SUPPORT-B_SUP-05-PULL-TEST-KIT_ITER-1",
+      "group": "support-b",
+      "label": "sup-05-pull-test-kit_iter-1",
+      "dimensions_m": {
+        "x": 0.775,
+        "y": 0.51,
+        "z": 0.18,
+        "tolerance_pct": 2.0,
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "spec_json": {
+          "path": "geometry/support-b/sup-05-pull-test-kit_iter-1.spec.json",
+          "bytes": 887,
+          "sha256": "ac2830a4c23b7d58ee92110a78e55920f09cf0398e55375a9e38c984f2211f25"
+        },
+        "obj": {
+          "path": "q3c/support-b/sup-05-pull-test-kit_iter-1.obj",
+          "bytes": 63340,
+          "sha256": "470e8cd6b0056007714701341d94aa69387447ef3993661ecdcd393813537b1e"
+        }
+      }
+    }
+  ],
+  "basis": "proxy",
+  "dimensional_claim": false
+}

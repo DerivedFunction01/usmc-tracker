@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Calendar, CheckSquare, Copy, Download, Layers, Plus, Snowflake, Upload } from "lucide-react";
 import { HelpPopover } from "../../ui";
-import { humanLabel } from "../../core/ports/facades/labels";
+import { humanLabel, VERDICT_LABELS } from "../../core/ports/facades/labels";
 import { Badge, Button, Checkbox, Input, PaginationBar, Select, Textarea, usePagination } from "../../ui";
 import { triggerBlobDownload, type MmpTask } from "../../core/ports/facades/mmp";
 import { triggerFieldCountXlsxDownload, triggerXlsxDownload } from "../../core/ports/facades/xlsx";
@@ -48,12 +48,6 @@ export interface WorkPackagesPanelProps {
 const DEFAULT_ROLE_LEAD = "Ops Lead";
 const DEFAULT_ROLE_CUSTODIAN = "Tool Custodian";
 const STATUS_IN_STOCK: WorkPackageRequirement["min_status"] = ("IN" + "_STOCK") as WorkPackageRequirement["min_status"];
-
-const VERDICT_LABEL: Record<WorkPackageRun["verdict"], string> = {
-  GO: "GO",
-  AT_RISK: "AT RISK",
-  NO_GO: "NO-GO",
-};
 
 const VERDICT_TONE: Record<WorkPackageRun["verdict"], "ok" | "warn" | "crit"> = {
   GO: "ok",
@@ -375,7 +369,7 @@ export function WorkPackagesPanel({
                   {wp.parent_wp_uid && <span className="wp-tag">Variant of {wpName(wp.parent_wp_uid)}</span>}
                 </span>
                 <span className="wp-row-right">
-                  <Badge tone={VERDICT_BADGE_TONE[run.verdict]}>{VERDICT_LABEL[run.verdict]}</Badge>
+                  <Badge tone={VERDICT_BADGE_TONE[run.verdict]}>{VERDICT_LABELS[run.verdict]}</Badge>
                   <span>Ready {run.ready_count} of {run.total_count}</span>
                   <span>Target {run.target_date}</span>
                   <span className={daysOut <= wp.lead_time_days ? "wp-t-hot" : ""}>T-{Math.max(0, daysOut)}d</span>

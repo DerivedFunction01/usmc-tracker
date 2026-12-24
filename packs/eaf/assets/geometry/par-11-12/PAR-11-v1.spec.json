@@ -1,0 +1,38 @@
+{
+  "schema": "eaf-asset-spec-v1",
+  "asset_id": "q4_par-11-12_PAR-11-v1",
+  "source_path": "packs/eaf/assets/q4/par-11-12/PAR-11-v1.obj",
+  "asset_class": "hand_tool",
+  "lod": 0,
+  "basis": "provisional_proxy",
+  "dimensional_claim": false,
+  "fastener_policy": {
+    "par_12_excluded": true,
+    "lod_0_3_fastener_ban_enforced": true
+  },
+  "dimensions_m": {
+    "x": 0.39,
+    "y": 0.1504,
+    "z": 0.0591,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "tolerance_m": 0.02
+  },
+  "required_subassemblies": [
+    {
+      "group_id": "barrel_cylinder"
+    },
+    {
+      "group_id": "delivery_nozzle"
+    },
+    {
+      "group_id": "pistol_grip"
+    },
+    {
+      "group_id": "pump_head"
+    }
+  ]
+}

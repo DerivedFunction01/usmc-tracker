@@ -6,6 +6,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
+import { sha256Bytes } from "../../scripts/derive-manifest-evidence.mjs";
 
 export const SCHEMA_VERSION = "pack-constraint-scan";
 export const BUNDLE_MAX_BYTES = 10 * 1024 * 1024;
@@ -74,7 +75,7 @@ export function fileHashes(path) {
   const buf = readFileSync(path);
   return {
     size_bytes: statSync(path).size,
-    sha256: createHash("sha256").update(buf).digest("hex"),
+    sha256: sha256Bytes(buf),
     md5: createHash("md5").update(buf).digest("hex"),
   };
 }

@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { readConfiguredDefaultPackId } from "./packEnv";
 import { join, resolve } from "node:path";
+import type { PackManifest } from "../../src/core/packio";
 import { INITIAL_MMP_TASKS, type MmpTask } from "../../src/core/domain/plan/mmpSchema";
 import {
   INITIAL_WORK_PACKAGES,
@@ -93,21 +94,79 @@ export interface PackBundle {
   }>;
 }
 
-interface RawPackManifest {
-  pack_id?: string;
-  mos_id?: string;
-  display_name?: string;
-  short_label?: string;
-  register_ver?: string;
-  labeling_ver?: string;
-  assets_ver?: string;
-  dimensional_claim?: boolean;
-  aliases?: string[];
-  system_prefix?: string;
-  default_parent_sys?: string;
-  default_support_sys?: string;
-  extends?: string[];
-  mounts?: string[];
+/** The server's reading form of the pack manifest schema of record
+ * (src/core/packio.ts, pack-asset contract section 6.1). The server
+ * keeps its process boundary and cannot import the client module, so
+ * its projection restates the schema's form here: core fields stand
+ * as declared, every other top-level field folds into extensions.
+ * tools/test-manifest-parity.mjs pins this projection to packio's
+ * parsePackManifest over the standing pack manifests, field for
+ * field. The legacy manifest.json dual read stands as the one
+ * declared exception named in packio, under the same retirement
+ * condition. */
+const PACK_MANIFEST_CORE_FIELD_SET: ReadonlySet<string> = new Set([
+  "schema",
+  "schema_name",
+  "pack_id",
+  "mos_id",
+  "display_name",
+  "short_label",
+  "pack_namespace",
+  "register_ver",
+  "labeling_ver",
+  "assets_ver",
+  "dimensional_claim",
+  "basis",
+  "mounts",
+  "capabilities",
+  "counts",
+  "files",
+  "source_manuals",
+  "created_at",
+  "extensions",
+]);
+
+export function projectPackManifest(raw: unknown): PackManifest | null {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return null;
+  const record = raw as Record<string, unknown>;
+  if (typeof record.pack_id !== "string" || record.pack_id.length === 0) return null;
+  const extensions: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(record)) {
+    if (!PACK_MANIFEST_CORE_FIELD_SET.has(key)) extensions[key] = value;
+  }
+  const declared = record.extensions;
+  if (typeof declared === "object" && declared !== null && !Array.isArray(declared)) {
+    Object.assign(extensions, declared as Record<string, unknown>);
+  }
+  const manifest = {
+    schema: typeof record.schema === "string" ? record.schema : "",
+    pack_id: record.pack_id,
+    extensions,
+  } as PackManifest;
+  const writable = manifest as unknown as Record<string, unknown>;
+  for (const key of PACK_MANIFEST_CORE_FIELD_SET) {
+    if (key === "schema" || key === "pack_id" || key === "extensions") continue;
+    const value = record[key];
+    if (value !== undefined) writable[key] = value;
+  }
+  return manifest;
+}
+
+function extString(manifest: PackManifest, key: string): string | undefined {
+  const value = manifest.extensions[key];
+  return typeof value === "string" && value.length > 0 ? value : undefined;
+}
+
+function extStringArray(manifest: PackManifest, key: string): string[] {
+  const value = manifest.extensions[key];
+  if (!Array.isArray(value)) return [];
+  return value.filter((v): v is string => typeof v === "string");
+}
+
+/** The pack's declared composition references: mounts from the
+ * schema's core field, extends from its extensions home. */
+function compositionRefs(manifest: PackManifest): string[] {
+  return [...extStringArray(manifest, "extends"), ...(manifest.mounts ?? [])];
 }
 
 /** Which bundle slices a pack actually declares on disk. Composition
@@ -123,7 +182,7 @@ interface DiscoveredPackEntry {
   packId: SupportedPackId;
   dirName: string;
   dirPath: string;
-  manifest: RawPackManifest;
+  manifest: PackManifest;
   aliases: Set<string>;
 }
 
@@ -174,8 +233,8 @@ function discoverPacks(): Map<SupportedPackId, DiscoveredPackEntry> {
     const manifestPath = join(dirPath, "pack-manifest.json");
     const legacyManifestPath = join(dirPath, "manifest.json");
     const raw =
-      readJsonFile<RawPackManifest>(manifestPath) ??
-      readJsonFile<RawPackManifest>(legacyManifestPath);
+      projectPackManifest(readJsonFile<unknown>(manifestPath)) ??
+      projectPackManifest(readJsonFile<unknown>(legacyManifestPath));
     if (!raw) continue;
 
     const packId = (raw.pack_id || dirName).trim().toLowerCase();
@@ -189,10 +248,8 @@ function discoverPacks(): Map<SupportedPackId, DiscoveredPackEntry> {
     if (raw.short_label) {
       aliases.add(raw.short_label.trim().toLowerCase());
     }
-    if (Array.isArray(raw.aliases)) {
-      for (const a of raw.aliases) {
-        if (typeof a === "string" && a.trim()) aliases.add(a.trim().toLowerCase());
-      }
+    for (const a of extStringArray(raw, "aliases")) {
+      if (a.trim()) aliases.add(a.trim().toLowerCase());
     }
 
     map.set(packId, { packId, dirName, dirPath, manifest: raw, aliases });
@@ -222,7 +279,7 @@ export function getDefaultPackId(): SupportedPackId {
   // composed into a working pack; it is never the default population.
   const mountTargets = new Set<string>();
   for (const entry of entries.values()) {
-    for (const ref of [...(entry.manifest.extends ?? []), ...(entry.manifest.mounts ?? [])]) {
+    for (const ref of compositionRefs(entry.manifest)) {
       const matched = matchSupportedPack(ref);
       if (matched) mountTargets.add(matched);
     }
@@ -270,7 +327,7 @@ export function getPackSummaryIfExists(packId: string): PackSummary | null {
 
 function loadOwnPack(entry: DiscoveredPackEntry): { bundle: PackBundle; declared: DeclaredSlices } {
   const { packId, dirName, dirPath, manifest } = entry;
-  const legacy = readJsonFile<RawPackManifest>(join(dirPath, "manifest.json"));
+  const legacy = projectPackManifest(readJsonFile<unknown>(join(dirPath, "manifest.json")));
   const wpFile = readJsonFile<{
     work_packages: WorkPackage[];
     requirements: WorkPackageRequirement[];
@@ -284,8 +341,8 @@ function loadOwnPack(entry: DiscoveredPackEntry): { bundle: PackBundle; declared
 
   const mosId = (manifest.mos_id || legacy?.mos_id || packId.toUpperCase()).trim();
   const shortPrefix = (manifest.short_label || mosId).trim().toUpperCase().replace(/[^A-Z0-9]+/g, "-");
-  const defaultEquipParent = manifest.default_parent_sys || `${shortPrefix}-SYS-01`;
-  const defaultSupParent = manifest.default_support_sys || `${shortPrefix}-SUP-01`;
+  const defaultEquipParent = extString(manifest, "default_parent_sys") || `${shortPrefix}-SYS-01`;
+  const defaultSupParent = extString(manifest, "default_support_sys") || `${shortPrefix}-SUP-01`;
 
   const wps = wpFile?.work_packages ?? INITIAL_WORK_PACKAGES;
   const reqs = wpFile?.requirements ?? INITIAL_WP_REQUIREMENTS;
@@ -381,7 +438,7 @@ function resolveComposedEntries(entry: DiscoveredPackEntry): DiscoveredPackEntry
     seen.add(e.packId);
     out.push(e);
     if (depth >= 4) return;
-    for (const ref of [...(e.manifest.extends ?? []), ...(e.manifest.mounts ?? [])]) {
+    for (const ref of compositionRefs(e.manifest)) {
       const matched = matchSupportedPack(ref);
       if (matched && entries.has(matched)) visit(entries.get(matched)!, depth + 1);
     }

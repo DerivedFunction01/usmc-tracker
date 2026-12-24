@@ -1,4 +1,10 @@
 import { unzipSync } from "fflate";
+import {
+  LEGACY_PACK_MANIFEST_NAME,
+  PACK_MANIFEST_NAME,
+  readManifest,
+  type AssetManifest as PackAssetManifest,
+} from "../../core/packio";
 import type { AssetManifest, AssetsAdapter } from "../types";
 
 export class OfflineZipAssetsAdapter implements AssetsAdapter {
@@ -30,16 +36,17 @@ export class OfflineZipAssetsAdapter implements AssetsAdapter {
       paths.push(norm);
     }
     paths.sort();
-    const manifestBytes = this.entries.get("pack-manifest.json") ?? this.entries.get("manifest.json");
-    if (manifestBytes) {
-      try {
-        const parsed = JSON.parse(new TextDecoder().decode(manifestBytes)) as { assets_ver?: string };
-        if (typeof parsed.assets_ver === "string" && parsed.assets_ver.length > 0) {
-          this.ver = parsed.assets_ver;
-        }
-      } catch {
-        // Keep default version label if manifest JSON is non-standard.
+    try {
+      const manifest = readManifest<PackAssetManifest>(
+        Object.fromEntries(this.entries),
+        PACK_MANIFEST_NAME,
+        LEGACY_PACK_MANIFEST_NAME
+      );
+      if (typeof manifest.assets_ver === "string" && manifest.assets_ver.length > 0) {
+        this.ver = manifest.assets_ver;
       }
+    } catch {
+      // Keep default version label if the pack carries no readable manifest.
     }
     return { assetsVer: this.ver, entryCount: paths.length, paths };
   }

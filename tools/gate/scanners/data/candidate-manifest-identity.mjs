@@ -11,8 +11,8 @@
 // conviction: its identity rests on the hash leg alone. A finalized
 // manifest is sealed at promotion and stands outside this leg.
 import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { sha256Bytes, sha256File } from "../../../../scripts/derive-manifest-evidence.mjs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -28,10 +28,6 @@ function parseArgs(argv) {
     else if (!a.startsWith("-")) target = resolve(a);
   }
   return { target, selfCheck };
-}
-
-function sha256File(p) {
-  return createHash("sha256").update(readFileSync(p)).digest("hex");
 }
 
 function readArtifacts(manifest) {
@@ -97,7 +93,7 @@ function checkCandidate(root) {
     }
     const buf = readFileSync(full);
     if (buf.length !== a.bytes) findings.push({ rule: "MANIFEST-BYTES-STALE", path: a.path, expected: a.bytes, actual: buf.length });
-    const actualSha = createHash("sha256").update(buf).digest("hex");
+    const actualSha = sha256Bytes(buf);
     if (actualSha !== a.sha256) findings.push({ rule: "MANIFEST-SHA256-STALE", path: a.path, expected: a.sha256, actual: actualSha });
   }
   if (typeof manifest.built_from_commit === "string" && manifest.built_from_commit !== "") {

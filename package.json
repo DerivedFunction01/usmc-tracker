@@ -13,6 +13,7 @@
     "check": "node tools/gate/check.mjs --target .",
     "test:workstate": "node tools/test-workstate.mjs",
     "test:checklists": "node tools/test-checklists.mjs",
+    "test:manifest-parity": "node tools/test-manifest-parity.mjs",
     "test:db": "node tools/test-db-inline.mjs",
     "test:roundtrip": "node tools/roundtrip.mjs",
     "test:unit": "node tests/unit/run.mjs",

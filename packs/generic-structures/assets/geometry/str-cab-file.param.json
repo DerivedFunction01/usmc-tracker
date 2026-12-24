@@ -77,14 +77,14 @@
   "overlay_default": "last_verified",
   "geometry_ref": {
     "obj_path": "obj/str-cab-file.obj",
-    "obj_sha256": "505b3c8fb7a19a97fd9072522cbecb61a4589ad6e8b2b3bfa416fcd85aea0719",
+    "obj_sha256": "1cd0329eb1881cafda56118b7b4e40a7ec22429c62186a556c0900c211259e34",
     "reusable_single_mesh": true,
     "mesh_verification": {
-      "vertices": 190,
-      "faces": 308,
-      "groups": 5,
-      "bytes": 21905,
-      "edges": 462,
+      "vertices": 770,
+      "faces": 772,
+      "groups": 6,
+      "bytes": 33902,
+      "edges": 1506,
       "degenerate_faces": 0,
       "non_manifold_edges": 0,
       "inconsistent_winding_edges": 0,
@@ -103,7 +103,7 @@
     }
   },
   "svg_refs": {
-    "top_down": "svg/str-cab-file-top.svg",
-    "front_elevation": "svg/str-cab-file-elev.svg"
+    "top_down": "svg/plan/str-cab-file-top.svg",
+    "front_elevation": "svg/elev/str-cab-file-elev.svg"
   }
 }

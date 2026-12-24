@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "MT-TOOL-34-CAB-v2",
+  "display_name": "GMTK Common Tool Archetype MT-TOOL-34-CAB-v2",
+  "asset_class": "hand_tool",
+  "fidelity_tier": "provisional_proxy",
+  "basis": "proxy",
+  "dimensional_claim": false,
+  "owner_determination_notes": "Minimal canonical Wave 3B proxy spec; dimensions derived from existing repo mesh bbox as non-binding proxy envelope.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 1.1692,
+    "y": 0.4901,
+    "z": 1.65,
+    "tolerance_pct": 5.0,
+    "basis": "proxy",
+    "tolerance_abs_m": 0.01
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REF-GMTK-PROXY-01",
+      "tier": "proxy",
+      "type": "catalog_seed",
+      "locator": "packs/common/assets/tools/set-29-35/MT-TOOL-34-CAB-v2.svg",
+      "status": "proxy",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [],
+  "unverified_or_proxy_notes": [
+    "GMTK SC 5180-99-CL-B16 proxy tool archetype from dev branch commit 1c6770a."
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  }
+}

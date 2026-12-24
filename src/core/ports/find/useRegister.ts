@@ -16,6 +16,7 @@ import {
   setItemCondition,
 } from "../../queries";
 import { attachPhoto as actAttachPhoto } from "../../sessions";
+import { fscOfNsn } from "../../domain/identifiers";
 import { useStoreVersion } from "../store/useStoreSubscription";
 
 export interface RegisterOptions {
@@ -43,11 +44,6 @@ export interface RegisterPort {
   photoUrls: Record<string, string>;
   attachPhoto: (itemId: string, file: File, caption?: string) => Promise<string>;
   updateCondition: (itemId: string, conditionCode: string, conditionNote: string) => void;
-}
-
-function fscOf(nsn: unknown): string {
-  const s = String(nsn ?? "").replace(/[^0-9]/g, "");
-  return s.length >= 4 ? s.slice(0, 4) : "Unassigned";
 }
 
 function hasActiveFilter(options?: RegisterOptions): boolean {
@@ -112,7 +108,7 @@ export function useRegister(
           const itemClass = sfByItem.get(String(row.id)) ?? String(row.status ?? "");
           if (itemClass !== options.shortfallClass) return false;
         }
-        if (options?.fscGroup && fscOf(row.nsn) !== options.fscGroup) {
+        if (options?.fscGroup && fscOfNsn(row.nsn) !== options.fscGroup) {
           return false;
         }
         if (options?.locationId) {

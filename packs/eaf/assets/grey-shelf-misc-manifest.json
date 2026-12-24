@@ -1,0 +1,85 @@
+{
+  "schema": "class-assets-manifest",
+  "pack_id": "eaf",
+  "class": "grey-shelf-misc",
+  "generator": "",
+  "summary": {
+    "families": 3
+  },
+  "families": [
+    {
+      "family_id": "CLUSTERS_GREY-SHELF-MISC_GREY-SHELF-GENERIC-BIN_ITER-1",
+      "group": "grey-shelf-misc",
+      "label": "grey-shelf-generic-bin_iter-1",
+      "dimensions_m": {
+        "x": 0.464,
+        "y": 0.232,
+        "z": 0.327,
+        "tolerance_pct": 2.0,
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "spec_json": {
+          "path": "geometry/grey-shelf-misc/grey-shelf-generic-bin_iter-1.spec.json",
+          "bytes": 833,
+          "sha256": "0b8972eefd1248bea89520e1033c2b9bd8cc6df517d3a47a29c82f9e41154618"
+        },
+        "obj": {
+          "path": "clusters/grey-shelf-misc/grey-shelf-generic-bin_iter-1.obj",
+          "bytes": 20677,
+          "sha256": "4b833b5b78fafe79dd598fc4d64f78dfbf482f82f4a5e8b3b339bf943d83f166"
+        }
+      }
+    },
+    {
+      "family_id": "CLUSTERS_GREY-SHELF-MISC_GREY-SHELF-RACK-UNIT_ITER-1",
+      "group": "grey-shelf-misc",
+      "label": "grey-shelf-rack-unit_iter-1",
+      "dimensions_m": {
+        "x": 1.244,
+        "y": 1.96,
+        "z": 0.624,
+        "tolerance_pct": 2.0,
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "spec_json": {
+          "path": "geometry/grey-shelf-misc/grey-shelf-rack-unit_iter-1.spec.json",
+          "bytes": 817,
+          "sha256": "3d32d3d450c29fe974b0a722e1aff8cdd30b02529420432e06953b329cd2bcfc"
+        },
+        "obj": {
+          "path": "clusters/grey-shelf-misc/grey-shelf-rack-unit_iter-1.obj",
+          "bytes": 47532,
+          "sha256": "de1c07db7158a9e5437204a34a4550c0fcd899d50ed908078a84f7011e0fd4a8"
+        }
+      }
+    },
+    {
+      "family_id": "CLUSTERS_GREY-SHELF-MISC_ITM-01200-SNAPON-MULTIMETER_ITER-1",
+      "group": "grey-shelf-misc",
+      "label": "itm-01200-snapon-multimeter_iter-1",
+      "dimensions_m": {
+        "x": 0.106,
+        "y": 0.198,
+        "z": 0.074,
+        "tolerance_pct": 2.0,
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "spec_json": {
+          "path": "geometry/grey-shelf-misc/itm-01200-snapon-multimeter_iter-1.spec.json",
+          "bytes": 1010,
+          "sha256": "24709b07ff9f42785d0513ca7cc2b73ee850eee51c66b7aa7c849aad07e8e14d"
+        },
+        "obj": {
+          "path": "clusters/grey-shelf-misc/itm-01200-snapon-multimeter_iter-1.obj",
+          "bytes": 53274,
+          "sha256": "ee239ba8953e36ec4c1b4e8087b89472ba67dce89f392fc6e19594b2a322e74c"
+        }
+      }
+    }
+  ],
+  "basis": "proxy",
+  "dimensional_claim": false
+}

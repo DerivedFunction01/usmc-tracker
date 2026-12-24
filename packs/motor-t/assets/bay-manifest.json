@@ -1,0 +1,393 @@
+{
+ "schema": "bay-assets-manifest",
+ "pack_id": "motor-t",
+ "class": "bay",
+ "summary": {
+  "families": 7,
+  "obj_files": 7,
+  "lod_obj_files": 18,
+  "spec_json_files": 11,
+  "total_vertices": 10616,
+  "total_faces": 9464,
+  "total_obj_bytes": 482845
+ },
+ "families": [
+  {
+   "family_id": "MT_BATTERY_HAZMAT_ITER-1",
+   "group": "bay",
+   "label": "Mt Battery Hazmat Iter 1",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 7.65,
+    "y": 1.875,
+    "z": 5.524,
+    "tolerance_pct": 1.0,
+    "basis": "proxy",
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "obj": {
+     "path": "bay/mt_battery_hazmat_iter-1.obj",
+     "bytes": 81339,
+     "sha256": "ee9cfdae64435c8e4a1ac30ad3f38a16c56c1f6b711f10a8a4e1048c5e46f660"
+    },
+    "spec_json": {
+     "path": "geometry/bay/mt_battery_hazmat_iter-1.spec.json",
+     "bytes": 14364,
+     "sha256": "1629774a84cb97dd14e2f73b1c0d575e8e0e16372b74539048408ff52298eebc"
+    },
+    "obj_lod1": {
+     "path": "bay/lod1/mt_battery_hazmat_iter-1.obj",
+     "bytes": 81339,
+     "sha256": "d7e93aab72cd197d3bf3b34368676e903ec3ea0b3b6ea0b04ec2574b73234493"
+    },
+    "obj_lod2": {
+     "path": "bay/lod2/mt_battery_hazmat_iter-1.obj",
+     "bytes": 79187,
+     "sha256": "57cbe31f5159a3b7809836f2b2a102ec01585c93aee75feaf1856c66cae0aeff"
+    },
+    "obj_lod3": {
+     "path": "bay/lod3/mt_battery_hazmat_iter-1.obj",
+     "bytes": 85399,
+     "sha256": "4a35e5af6b5d33bbf147ac8e6147bac6edb50e67514c5bdf3b583088232411e3"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 1782,
+    "faces": 1586,
+    "groups": 49,
+    "bbox_m": {
+     "x": 7.65,
+     "y": 1.875,
+     "z": 5.524
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT_BAY_LIFT_PIT_ITER-1",
+   "group": "bay",
+   "label": "Mt Bay Lift Pit Iter 1",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 5.3902,
+    "y": 2.77,
+    "z": 8.1612,
+    "tolerance_pct": 1.0,
+    "basis": "proxy",
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "obj": {
+     "path": "bay/mt_bay_lift_pit_iter-1.obj",
+     "bytes": 60759,
+     "sha256": "024d07debc5b3d666e3a1f714fd15c6e1d1f3e00abb5e0cbd90f3fcf242f3668"
+    },
+    "spec_json": {
+     "path": "geometry/bay/mt_bay_lift_pit_iter-1.spec.json",
+     "bytes": 15848,
+     "sha256": "97b2d2a66b89da722de71eea5cc729ada3071c5e240616762f29132bbcbb0449"
+    },
+    "obj_lod1": {
+     "path": "bay/lod1/mt_bay_lift_pit_iter-1.obj",
+     "bytes": 60759,
+     "sha256": "c9d96516ce5920ebb8fb87dcb1e995851cb31c99e38ee79e1e48e66df16a0fbd"
+    },
+    "obj_lod2": {
+     "path": "bay/lod2/mt_bay_lift_pit_iter-1.obj",
+     "bytes": 50683,
+     "sha256": "51fc02916eb6273ce5ce9f28d4a78f0936dd25f701cfb2aa2cbfe5c319221852"
+    },
+    "obj_lod3": {
+     "path": "bay/lod3/mt_bay_lift_pit_iter-1.obj",
+     "bytes": 55395,
+     "sha256": "0c7c51873b3fab38910299fb76d6433380015b93118b1ed466843198a9a6b25d"
+    },
+    "spec_rendition_lod2": {
+     "path": "bay/lod2/mt_bay_lift_pit_iter-1.spec.json",
+     "bytes": 16426,
+     "sha256": "4d305731aeb7ac3070522ecb6097ae01a8bb145bf4c4e49d0ddb4829ee3427fd"
+    },
+    "spec_rendition_lod3": {
+     "path": "bay/lod3/mt_bay_lift_pit_iter-1.spec.json",
+     "bytes": 16426,
+     "sha256": "d9381f09a73c760b7016a12661afdc7d7ffc2ee80bd5780775641465fdf60211"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 1382,
+    "faces": 1102,
+    "groups": 53,
+    "bbox_m": {
+     "x": 5.3902,
+     "y": 2.77,
+     "z": 8.1612
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT_DISPATCH_DESK_ITER-1",
+   "group": "bay",
+   "label": "Mt Dispatch Desk Iter 1",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 7.344,
+    "y": 2.27,
+    "z": 4.4592,
+    "tolerance_pct": 1.0,
+    "basis": "proxy",
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "obj": {
+     "path": "bay/mt_dispatch_desk_iter-1.obj",
+     "bytes": 43324,
+     "sha256": "e679fe6b6e9ce30d7ba52f48da359d72ce78be30385238e912063dcac380d3c6"
+    },
+    "spec_json": {
+     "path": "geometry/bay/mt_dispatch_desk_iter-1.spec.json",
+     "bytes": 11788,
+     "sha256": "c0ec3e5cbf7cd7fdcffcf78a1eb9a0a4c8703b06bdd8ba31bc96a773ecf8d307"
+    },
+    "obj_lod1": {
+     "path": "bay/lod1/mt_dispatch_desk_iter-1.obj",
+     "bytes": 48923,
+     "sha256": "bbc3d4e7b375be7807b3cf44ee5d62520180aaf810b5c3272cae4f9b5df2e528"
+    },
+    "obj_lod2": {
+     "path": "bay/lod2/mt_dispatch_desk_iter-1.obj",
+     "bytes": 43008,
+     "sha256": "b7c44ce816df7e6cb7c02184a76cd50359ba73d46dfe3d7cd7ce44233597d158"
+    },
+    "obj_lod3": {
+     "path": "bay/lod3/mt_dispatch_desk_iter-1.obj",
+     "bytes": 48750,
+     "sha256": "0db2693cc26ff7a57e2a6303ba9c706dbb475673ace6e648eeb5ea6a692019d1"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 992,
+    "faces": 846,
+    "groups": 40,
+    "bbox_m": {
+     "x": 7.344,
+     "y": 2.27,
+     "z": 4.4592
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT_GARAGE_SHELL_ITER-1",
+   "group": "bay",
+   "label": "Mt Garage Shell Iter 1",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 53.2,
+    "y": 8.05,
+    "z": 22.7,
+    "tolerance_pct": 1.0,
+    "basis": "proxy",
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "obj": {
+     "path": "bay/mt_garage_shell_iter-1.obj",
+     "bytes": 51368,
+     "sha256": "73ddd571fdb31aa5c11df6a44627865e4a9fcac9ad2163a24cd490d2cfe0e183"
+    },
+    "spec_json": {
+     "path": "geometry/bay/mt_garage_shell_iter-1.spec.json",
+     "bytes": 4044,
+     "sha256": "425a591eb461e77a15fd6c670c01863c32703800e5b0b8a4dfdc2c64c86f9cc6"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 1126,
+    "faces": 1038,
+    "groups": 10,
+    "bbox_m": {
+     "x": 53.2,
+     "y": 8.05,
+     "z": 22.7
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT_PARTS_CAGE_ITER-1",
+   "group": "bay",
+   "label": "Mt Parts Cage Iter 1",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 9.163,
+    "y": 2.25,
+    "z": 4.9712,
+    "tolerance_pct": 1.0,
+    "basis": "proxy",
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "obj": {
+     "path": "bay/mt_parts_cage_iter-1.obj",
+     "bytes": 77034,
+     "sha256": "9e1497e64b61e2be296f7a6b1e0c8cea20755567e9f263c56e504fdc865f4e33"
+    },
+    "spec_json": {
+     "path": "geometry/bay/mt_parts_cage_iter-1.spec.json",
+     "bytes": 20869,
+     "sha256": "587531f6156b249a8c37f29e37080e28e9fc1a09115476e0283fa554b9758b88"
+    },
+    "obj_lod1": {
+     "path": "bay/lod1/mt_parts_cage_iter-1.obj",
+     "bytes": 77034,
+     "sha256": "3bf21e67410df034b74dbb6c6e7f9515e5c6cba4c4c08ae48fdbfb8a696a7d0c"
+    },
+    "obj_lod2": {
+     "path": "bay/lod2/mt_parts_cage_iter-1.obj",
+     "bytes": 65740,
+     "sha256": "bf43284d34987be77dcdc7744f439c5e9b10ec8f60cca7e7b329ddd3e4077b23"
+    },
+    "obj_lod3": {
+     "path": "bay/lod3/mt_parts_cage_iter-1.obj",
+     "bytes": 65740,
+     "sha256": "bbd21e4618bcab757043afae1432a860bcbe945df0888fc76542ed6606c29182"
+    },
+    "spec_rendition_lod2": {
+     "path": "bay/lod2/mt_parts_cage_iter-1.spec.json",
+     "bytes": 20532,
+     "sha256": "f42e4f3f7ac3bfeacb9e8407be3939fcd401ad6833059d4c56e082c18a5e6d1b"
+    },
+    "spec_rendition_lod3": {
+     "path": "bay/lod3/mt_parts_cage_iter-1.spec.json",
+     "bytes": 20532,
+     "sha256": "3c229acbb75475b82124b77039a00b0ad96be933781344c749a961c8027cd56f"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 1676,
+    "faces": 1524,
+    "groups": 71,
+    "bbox_m": {
+     "x": 9.163,
+     "y": 2.25,
+     "z": 4.9712
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT_POL_BERM_RACK_ITER-1",
+   "group": "bay",
+   "label": "Mt Pol Berm Rack Iter 1",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 4.25,
+    "y": 2.345,
+    "z": 5.524,
+    "tolerance_pct": 1.0,
+    "basis": "proxy",
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "obj": {
+     "path": "bay/mt_pol_berm_rack_iter-1.obj",
+     "bytes": 105042,
+     "sha256": "958cfe3a78d7eac25b7c56461f8f0a69b23ed23df4c4eefd719ba314210fe852"
+    },
+    "spec_json": {
+     "path": "geometry/bay/mt_pol_berm_rack_iter-1.spec.json",
+     "bytes": 10553,
+     "sha256": "369221b9f1a09b33eefb091c110b85a41a05e2a87a74152fedf9e48f827eb46a"
+    },
+    "obj_lod1": {
+     "path": "bay/lod1/mt_pol_berm_rack_iter-1.obj",
+     "bytes": 94986,
+     "sha256": "839010c60bf9bb92b6305853982d6627c73e2f02d1e7d5d53d5aa5555594035c"
+    },
+    "obj_lod2": {
+     "path": "bay/lod2/mt_pol_berm_rack_iter-1.obj",
+     "bytes": 64682,
+     "sha256": "504233432beb07c4d1ac72e46999074512736fe2c6bca91f850ed191e2adc9aa"
+    },
+    "obj_lod3": {
+     "path": "bay/lod3/mt_pol_berm_rack_iter-1.obj",
+     "bytes": 61420,
+     "sha256": "95200aeab605a65fe92cf79120140e7960951d0ba48639c60cb337f1488cfed2"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 2240,
+    "faces": 2150,
+    "groups": 34,
+    "bbox_m": {
+     "x": 4.25,
+     "y": 2.345,
+     "z": 5.524
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT_TOOL_CRIB_ITER-1",
+   "group": "bay",
+   "label": "Mt Tool Crib Iter 1",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 7.31,
+    "y": 2.26,
+    "z": 4.7788,
+    "tolerance_pct": 1.0,
+    "basis": "proxy",
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "obj": {
+     "path": "bay/mt_tool_crib_iter-1.obj",
+     "bytes": 63979,
+     "sha256": "8641d09d067496c68017119d7610e6d512e3bfd7c4cacc3a022eca2eb50c1705"
+    },
+    "spec_json": {
+     "path": "geometry/bay/mt_tool_crib_iter-1.spec.json",
+     "bytes": 13987,
+     "sha256": "1d53ebe8d82402d5730d229cd4e03fc8e0be5b33bab0a55f88a358dfa44b913a"
+    },
+    "obj_lod1": {
+     "path": "bay/lod1/mt_tool_crib_iter-1.obj",
+     "bytes": 63979,
+     "sha256": "34987e1f0e72a8c1c4cd54d9129f596dbfb4cdb560ec9731e8158cdc6784388d"
+    },
+    "obj_lod2": {
+     "path": "bay/lod2/mt_tool_crib_iter-1.obj",
+     "bytes": 59707,
+     "sha256": "d4fc6ba9e6704aa88d15ea54b98289f481a9d94f7ab096fe5b4d17eb71402bae"
+    },
+    "obj_lod3": {
+     "path": "bay/lod3/mt_tool_crib_iter-1.obj",
+     "bytes": 58283,
+     "sha256": "eb5b694f88a61dfb4bf6fc1db58097b7943983a78b5ba745569dfec0fd3b6e32"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 1418,
+    "faces": 1218,
+    "groups": 47,
+    "bbox_m": {
+     "x": 7.31,
+     "y": 2.26,
+     "z": 4.7788
+    },
+    "y_min": 0.0
+   }
+  }
+ ],
+ "source": {
+  "zip": "wave4-specs-and-remediated-objs.zip",
+  "staged_roots": [
+   "remediated_objs/",
+   "specs/"
+  ],
+  "intake": "pack-intake-motor-t-2026-12-24"
+ }
+}

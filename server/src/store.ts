@@ -121,9 +121,17 @@ export function makeEtag(baseHash: string): string {
   return `"${baseHash.replace(/^sha256:/, "")}"`;
 }
 
-function normalizePackKey(id: string): string {
-  const lower = (id || "").trim().toLowerCase();
-  return lower.replace(/[^a-z0-9_-]/g, "") || "default";
+/** The pack-key rule, restated to the client's governing form
+ * (src/core/packIsolation.ts normalizePackKey): trim, lowercase,
+ * underscores fold to hyphens, every other character stands, and
+ * the empty key stays empty. The server cannot import the client
+ * module, so the rule stands here as a second pinned
+ * implementation: the unit suite's parity leg
+ * (tests/unit/suites/pack.test.mjs) holds both implementations to
+ * one fixture set. The empty key's "default" pack is a call-site
+ * decision, stated at each call site below, not part of the rule. */
+export function normalizePackKey(id: string | null | undefined): string {
+  return String(id ?? "").trim().toLowerCase().replace(/_/g, "-");
 }
 
 interface FileStorePayload {
@@ -144,7 +152,7 @@ export class FileStateStore implements StateStore {
   }
 
   private compositeKey(packId: string, key: string): string {
-    return `${normalizePackKey(packId)}:${key}`;
+    return `${normalizePackKey(packId) || "default"}:${key}`;
   }
 
   private load(): void {
@@ -194,7 +202,7 @@ export class FileStateStore implements StateStore {
   }
 
   async getState(packId: string, key = "default"): Promise<StoredStateRecord> {
-    const pid = normalizePackKey(packId);
+    const pid = normalizePackKey(packId) || "default";
     const ck = this.compositeKey(pid, key);
     const existing = this.data.states[ck];
     if (existing) return existing;
@@ -256,7 +264,7 @@ export class FileStateStore implements StateStore {
       throw new MissingPreconditionError();
     }
 
-    const pid = normalizePackKey(packId);
+    const pid = normalizePackKey(packId) || "default";
     const current = await this.getState(pid, key);
     const hashMismatch = hasHash && opts.expectedHash !== current.base_hash;
     const versionMismatch = hasVersion && opts.expectedVersion !== current.version;
@@ -297,12 +305,12 @@ export class FileStateStore implements StateStore {
   }
 
   async listAudit(packId: string, limit = 50): Promise<AuditLogEntry[]> {
-    const pid = normalizePackKey(packId);
+    const pid = normalizePackKey(packId) || "default";
     return this.data.audit.filter((a) => a.pack_id === pid).slice(0, Math.max(1, Math.min(200, limit)));
   }
 
   async listTriageHolds(packId: string): Promise<TriageHoldRecord[]> {
-    const pid = normalizePackKey(packId);
+    const pid = normalizePackKey(packId) || "default";
     return this.data.triage.filter((t) => t.pack_id === pid);
   }
 
@@ -310,7 +318,7 @@ export class FileStateStore implements StateStore {
     packId: string,
     hold: Omit<TriageHoldRecord, "hold_id" | "pack_id" | "version" | "created_at" | "resolved_at"> & { hold_id?: string },
   ): Promise<TriageHoldRecord> {
-    const pid = normalizePackKey(packId);
+    const pid = normalizePackKey(packId) || "default";
     const created: TriageHoldRecord = {
       hold_id: hold.hold_id ?? `HOLD-${pid.toUpperCase()}-${Date.now()}`,
       pack_id: pid,
@@ -337,7 +345,7 @@ export class FileStateStore implements StateStore {
     initialState: Record<string, unknown>,
     actor = "demo-reset",
   ): Promise<StoredStateRecord> {
-    const pid = normalizePackKey(packId);
+    const pid = normalizePackKey(packId) || "default";
     const current = await this.getState(pid, "default");
     const newHash = computeStateHash(initialState);
     const now = new Date().toISOString();

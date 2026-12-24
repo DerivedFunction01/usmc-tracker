@@ -77,14 +77,14 @@
   "overlay_default": "count_state",
   "geometry_ref": {
     "obj_path": "obj/str-jack-floor.obj",
-    "obj_sha256": "16af011e223b8ab55c2d4af46d236f74510c00af02cb4caf1837358589840dda",
+    "obj_sha256": "63c0885a451c0484b532318e9114ff864cc645496cb347984550d958dbccd2bd",
     "reusable_single_mesh": true,
     "mesh_verification": {
-      "vertices": 344,
-      "faces": 624,
-      "groups": 5,
-      "bytes": 44098,
-      "edges": 936,
+      "vertices": 624,
+      "faces": 848,
+      "groups": 6,
+      "bytes": 29820,
+      "edges": 1440,
       "degenerate_faces": 0,
       "non_manifold_edges": 0,
       "inconsistent_winding_edges": 0,
@@ -103,7 +103,7 @@
     }
   },
   "svg_refs": {
-    "top_down": "svg/str-jack-floor-top.svg",
-    "front_elevation": "svg/str-jack-floor-elev.svg"
+    "top_down": "svg/plan/str-jack-floor-top.svg",
+    "front_elevation": "svg/elev/str-jack-floor-elev.svg"
   }
 }

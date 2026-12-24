@@ -89,14 +89,14 @@
   "overlay_default": "last_verified",
   "geometry_ref": {
     "obj_path": "obj/str-spill-kit.obj",
-    "obj_sha256": "4b1a393df3946c67586512726f201caf00fef85dade629aa0f2db4d73901c2c7",
+    "obj_sha256": "6e8a1ee07ff6e0b675157fab36b853f93dbe0dd653381e9fa1f6da040d6fdcfd",
     "reusable_single_mesh": true,
     "mesh_verification": {
-      "vertices": 382,
-      "faces": 744,
-      "groups": 3,
-      "bytes": 52207,
-      "edges": 1116,
+      "vertices": 442,
+      "faces": 792,
+      "groups": 4,
+      "bytes": 22965,
+      "edges": 1224,
       "degenerate_faces": 0,
       "non_manifold_edges": 0,
       "inconsistent_winding_edges": 0,
@@ -115,7 +115,7 @@
     }
   },
   "svg_refs": {
-    "top_down": "svg/str-spill-kit-top.svg",
-    "front_elevation": "svg/str-spill-kit-elev.svg"
+    "top_down": "svg/plan/str-spill-kit-top.svg",
+    "front_elevation": "svg/elev/str-spill-kit-elev.svg"
   }
 }

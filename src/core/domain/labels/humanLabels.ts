@@ -134,6 +134,38 @@ export const CONDITION_CODE_OPTIONS: ReadonlyArray<{ value: string; label: strin
   ...Object.entries(CONDITION_LABELS).map(([value, label]) => ({ value, label })),
 ];
 
+/** Work-package run verdicts (the Work Packages panel's badge labels). */
+export const VERDICT_LABELS: Record<string, string> = {
+  GO: "GO",
+  AT_RISK: "AT RISK",
+  NO_GO: "NO-GO",
+};
+
+/** Triage decision statuses (the Triage queue's decision labels). */
+export const TRIAGE_STATUS_LABELS: Record<string, string> = {
+  assigned: "Bay Assigned",
+  unverified: "Unverified",
+  duplicate: "Duplicate",
+  deferred: "Deferred",
+  damaged: "Damaged",
+};
+
+/** Readiness pivot columns (the Readiness pivot's column labels). */
+export const READINESS_COL_LABELS: Record<string, string> = {
+  nominal: "Nominal",
+  missing_status: "Missing Status",
+  awaiting_order: "Awaiting Order",
+  count_vs_design: "Count vs Design",
+  shipped_zero: "Shipped Zero",
+};
+
+/** Map view modes (the MapView mode control's labels). */
+export const MAP_MODE_LABELS: Record<string, string> = {
+  board: "Board",
+  walk: "Walk",
+  picture: "Picture",
+};
+
 export function hasDisplayValue(raw: unknown): boolean {
   if (raw === null || raw === undefined) return false;
   const s = String(raw).trim();

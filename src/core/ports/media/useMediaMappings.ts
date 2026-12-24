@@ -193,6 +193,10 @@ export interface MediaMappingsPort {
    * delivery path for plate assets that carry no rendition key of
    * their own in the corpus overlay. */
   resolvePlateImageUrl: (plateId: string) => Promise<string | null>;
+  /** The plate-page storage key for an asset's held page image,
+   * derived from its content hash: the one derivation of the asset
+   * path form, served here so no view writes it out. */
+  platePageStorageKey: (sha256: string) => string;
   uniqueEntities: Array<{ entity_kind: string; entity_id: string; count: number; relations: MediaRelation[] }>;
   resolveAssetUrl: (storageKey: string, mediaType: string) => Promise<string | null>;
   resolveTextLayer: (textLayerKey: string) => Promise<{ spans: PdfTextSpan[]; fullText: string } | null>;
@@ -291,6 +295,7 @@ export function useMediaMappings(population: string): MediaMappingsPort {
       mappingsForAsset: (id) => byAsset.get(id) ?? [],
       mappingsForEntity: (id) => byEntity.get(id) ?? [],
       labelForEntity,
+      platePageStorageKey: (sha256: string) => `pages/${sha256.slice(0, 2)}/${sha256}.webp`,
       resolvePlateImageUrl: async (plateId: string) => {
         for (const img of store.plateImages(plateId)) {
           const key = String(img.rendition_key || img.storage_key);

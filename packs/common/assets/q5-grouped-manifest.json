@@ -1,0 +1,451 @@
+{
+ "schema": "q5-grouped-assets-manifest",
+ "pack_id": "common",
+ "class": "q5-grouped",
+ "prefix": "q5-",
+ "summary": {
+  "families": 11,
+  "obj_files": 11,
+  "spec_json_files": 11,
+  "svg_files": 11,
+  "total_vertices": 1286,
+  "total_faces": 1430,
+  "total_obj_bytes": 61592
+ },
+ "families": [
+  {
+   "family_id": "Q5-FAM-01",
+   "group": "q5-grouped",
+   "label": "Socket & Drive Bit Archetype",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.042,
+    "y": 0.025,
+    "z": 0.025
+   },
+   "files": {
+    "obj": {
+     "path": "tools/q5-grouped/fam-01-06/q5-fam-01.obj",
+     "bytes": 3913,
+     "sha256": "35712fa38e50cc5bc65d973d8d0920c9b0af960582f3bd0980437a2b6b5fae19"
+    },
+    "svg": {
+     "path": "tools/q5-grouped/fam-01-06/q5-fam-01.svg",
+     "bytes": 2122,
+     "sha256": "45acbcabd1a0166f2575aa516a49b1a10a447e011062cb98f60cb6a34c495406"
+    },
+    "spec_json": {
+     "path": "geometry/q5-grouped/q5-fam-01.spec.json",
+     "bytes": 1337,
+     "sha256": "be626b3baea30d4e2cdbbd99c05afc0ce631a1625cc84aa896535cf9a6aa9168"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 78,
+    "faces": 108,
+    "groups": 3,
+    "bbox_m": {
+     "x": 0.042,
+     "y": 0.025,
+     "z": 0.025
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "Q5-FAM-02",
+   "group": "q5-grouped",
+   "label": "Open / Box / Combination Wrench Archetype",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.2155,
+    "y": 0.043,
+    "z": 0.0095
+   },
+   "files": {
+    "obj": {
+     "path": "tools/q5-grouped/fam-01-06/q5-fam-02.obj",
+     "bytes": 5591,
+     "sha256": "de3fb55441e9037199147ebef5beec25f00c7aaeb66573129157420c0bfb9de9"
+    },
+    "svg": {
+     "path": "tools/q5-grouped/fam-01-06/q5-fam-02.svg",
+     "bytes": 1847,
+     "sha256": "4b33703a402d29f954364929668db829aaba814c34117606a4a350de271c8a95"
+    },
+    "spec_json": {
+     "path": "geometry/q5-grouped/q5-fam-02.spec.json",
+     "bytes": 1352,
+     "sha256": "d575c13308813f6d9795507b3abe29932f73fcf8c48c3a5acc634d82a4803d3e"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 122,
+    "faces": 114,
+    "groups": 3,
+    "bbox_m": {
+     "x": 0.2155,
+     "y": 0.043,
+     "z": 0.0095
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "Q5-FAM-03",
+   "group": "q5-grouped",
+   "label": "Ratchet / Extension / Breaker Bar Archetype",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.249,
+    "y": 0.038,
+    "z": 0.0385
+   },
+   "files": {
+    "obj": {
+     "path": "tools/q5-grouped/fam-01-06/q5-fam-03.obj",
+     "bytes": 4055,
+     "sha256": "523c7c961f448295a519160cded6abc0c2c3f67a5203c17f8254451f0c59837f"
+    },
+    "svg": {
+     "path": "tools/q5-grouped/fam-01-06/q5-fam-03.svg",
+     "bytes": 1887,
+     "sha256": "2704667452c88011fea13725d4a7c9bfb073ceb78e56674e91731c46e752e8c3"
+    },
+    "spec_json": {
+     "path": "geometry/q5-grouped/q5-fam-03.spec.json",
+     "bytes": 1352,
+     "sha256": "eab21a29e2bef3e1b11ba79ff6c124caf7a86c150fa348dfe5b3947e7a77fe6d"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 82,
+    "faces": 108,
+    "groups": 4,
+    "bbox_m": {
+     "x": 0.249,
+     "y": 0.038,
+     "z": 0.0385
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "Q5-FAM-04",
+   "group": "q5-grouped",
+   "label": "Screwdriver / Nut Driver / Bit Driver Archetype",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.24,
+    "y": 0.03,
+    "z": 0.03
+   },
+   "files": {
+    "obj": {
+     "path": "tools/q5-grouped/fam-01-06/q5-fam-04.obj",
+     "bytes": 3470,
+     "sha256": "67e38dfb355cd26202b222a84d0c0ebec17bfc663512797ebe6dbebedfc3a834"
+    },
+    "svg": {
+     "path": "tools/q5-grouped/fam-01-06/q5-fam-04.svg",
+     "bytes": 2066,
+     "sha256": "7eb1274de89164eb0bc679cd806906aad9cf01e58424a8982e138954cb491259"
+    },
+    "spec_json": {
+     "path": "geometry/q5-grouped/q5-fam-04.spec.json",
+     "bytes": 1352,
+     "sha256": "4041eeefd501b76e16d90eaf957c6db4e446cfc70b583cb0002cf371513316c5"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 70,
+    "faces": 90,
+    "groups": 4,
+    "bbox_m": {
+     "x": 0.24,
+     "y": 0.03,
+     "z": 0.03
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "Q5-FAM-05",
+   "group": "q5-grouped",
+   "label": "Pliers / Cutter / Snips / Utility Blade Archetype",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.195,
+    "y": 0.043,
+    "z": 0.014
+   },
+   "files": {
+    "obj": {
+     "path": "tools/q5-grouped/fam-01-06/q5-fam-05.obj",
+     "bytes": 4411,
+     "sha256": "cad5361b51a4b33fedf2d86c0decc0700dafc9d37c079617853362653c2776d8"
+    },
+    "svg": {
+     "path": "tools/q5-grouped/fam-01-06/q5-fam-05.svg",
+     "bytes": 1849,
+     "sha256": "4bf0409be4e8376a6a46d6a733a1a1e8243facda6686e5f5782a17c11859b770"
+    },
+    "spec_json": {
+     "path": "geometry/q5-grouped/q5-fam-05.spec.json",
+     "bytes": 1357,
+     "sha256": "529aba3a4f400e1962f0d5d28878e921fdd41a23205c551b147fb1f6c1bbc733"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 94,
+    "faces": 96,
+    "groups": 5,
+    "bbox_m": {
+     "x": 0.195,
+     "y": 0.043,
+     "z": 0.014
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "Q5-FAM-06",
+   "group": "q5-grouped",
+   "label": "Hammer / Mallet / Punch / Chisel / Pry Archetype",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.307,
+    "y": 0.0323,
+    "z": 0.104
+   },
+   "files": {
+    "obj": {
+     "path": "tools/q5-grouped/fam-01-06/q5-fam-06.obj",
+     "bytes": 3291,
+     "sha256": "2f25fab31b7811d533d9fa56b499d460d70ca56b491bb9e57115ed20f52a70f3"
+    },
+    "svg": {
+     "path": "tools/q5-grouped/fam-01-06/q5-fam-06.svg",
+     "bytes": 1741,
+     "sha256": "d96894f0eb6cf19690c756a22a27db94787369633da3321a38ace94a3ee58e72"
+    },
+    "spec_json": {
+     "path": "geometry/q5-grouped/q5-fam-06.spec.json",
+     "bytes": 1357,
+     "sha256": "11bfcaf844bb2afd7eaeb5a37002f0a81e7da293ae491749e444740aa92b7af0"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 66,
+    "faces": 90,
+    "groups": 3,
+    "bbox_m": {
+     "x": 0.307,
+     "y": 0.0323,
+     "z": 0.104
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "Q5-FAM-07",
+   "group": "q5-grouped",
+   "label": "Hex / Torx L-Key & Folding Key Archetype",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.1045,
+    "y": 0.009,
+    "z": 0.0405
+   },
+   "files": {
+    "obj": {
+     "path": "tools/q5-grouped/fam-07-11/q5-fam-07.obj",
+     "bytes": 6165,
+     "sha256": "7f24e3949a2b27e355c33b420f7393414fef37fc19b8c0236a762cc16eabbc7e"
+    },
+    "svg": {
+     "path": "tools/q5-grouped/fam-07-11/q5-fam-07.svg",
+     "bytes": 1595,
+     "sha256": "879e052f2782c22012423853be5c9f5417fef648bb15e3e4558eec39572700c0"
+    },
+    "spec_json": {
+     "path": "geometry/q5-grouped/q5-fam-07.spec.json",
+     "bytes": 1350,
+     "sha256": "814880cb14967892fd51090b8cc95d812645d4cd1d2b14bff522942306a13d29"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 126,
+    "faces": 168,
+    "groups": 3,
+    "bbox_m": {
+     "x": 0.1045,
+     "y": 0.009,
+     "z": 0.0405
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "Q5-FAM-08",
+   "group": "q5-grouped",
+   "label": "Gauge / Caliper / Measuring / Inspection Archetype",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.15,
+    "y": 0.0665,
+    "z": 0.013
+   },
+   "files": {
+    "obj": {
+     "path": "tools/q5-grouped/fam-07-11/q5-fam-08.obj",
+     "bytes": 3460,
+     "sha256": "7f53675d603b5749d5dbda82501d9a1ba1d68a07c121c7086df831f4528ad009"
+    },
+    "svg": {
+     "path": "tools/q5-grouped/fam-07-11/q5-fam-08.svg",
+     "bytes": 1972,
+     "sha256": "4ab635d84341d6d4f91cbebe45b6c72862338b9c443663f6d2b2cf081936259a"
+    },
+    "spec_json": {
+     "path": "geometry/q5-grouped/q5-fam-08.spec.json",
+     "bytes": 1358,
+     "sha256": "a94183c908b0d0c3292303ba5a1d8709bfddaced161f1a4717af2bd0968900ae"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 72,
+    "faces": 78,
+    "groups": 4,
+    "bbox_m": {
+     "x": 0.15,
+     "y": 0.0665,
+     "z": 0.013
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "Q5-FAM-09",
+   "group": "q5-grouped",
+   "label": "File / Saw / Abrasive / Reamer / Tap & Die Archetype",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.25,
+    "y": 0.026,
+    "z": 0.0247
+   },
+   "files": {
+    "obj": {
+     "path": "tools/q5-grouped/fam-07-11/q5-fam-09.obj",
+     "bytes": 2645,
+     "sha256": "29a753168060f85e41f71cbfa4bbd5ff87a9186d1f89b99dc32dfb0d7a010172"
+    },
+    "svg": {
+     "path": "tools/q5-grouped/fam-07-11/q5-fam-09.svg",
+     "bytes": 2216,
+     "sha256": "f454d0e0e9f1b0741e8fc1afdbec9d576e18fe13ff90fc718792dc2fb1261f7b"
+    },
+    "spec_json": {
+     "path": "geometry/q5-grouped/q5-fam-09.spec.json",
+     "bytes": 1360,
+     "sha256": "c4632742be3ec0b0be652f3196dfcb097ff2447200c92f4a7dbcd5d51a55771a"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 52,
+    "faces": 66,
+    "groups": 3,
+    "bbox_m": {
+     "x": 0.25,
+     "y": 0.026,
+     "z": 0.0247
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "Q5-FAM-10",
+   "group": "q5-grouped",
+   "label": "Kit Storage Case / Drawer / Tray / Pouch Archetype",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.42,
+    "y": 0.307,
+    "z": 0.136
+   },
+   "files": {
+    "obj": {
+     "path": "tools/q5-grouped/fam-07-11/q5-fam-10.obj",
+     "bytes": 12826,
+     "sha256": "2089e726c32e36edee56ca28307d748f4e54f949159bf9271a75d64abbcde856"
+    },
+    "svg": {
+     "path": "tools/q5-grouped/fam-07-11/q5-fam-10.svg",
+     "bytes": 2037,
+     "sha256": "c3edcde3d219b075f530fef350d547faa49f137fd3f203064e6d3bd65db30cb8"
+    },
+    "spec_json": {
+     "path": "geometry/q5-grouped/q5-fam-10.spec.json",
+     "bytes": 1357,
+     "sha256": "4ee8265591f6ee62cec922f553e57ee1f0d7fc182108fb7e6b839a656f69c65f"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 274,
+    "faces": 264,
+    "groups": 5,
+    "bbox_m": {
+     "x": 0.42,
+     "y": 0.307,
+     "z": 0.136
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "Q5-FAM-11",
+   "group": "q5-grouped",
+   "label": "Shop Support / Tubing / Misc Small Hand Tool Archetype",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.135,
+    "y": 0.1228,
+    "z": 0.032
+   },
+   "files": {
+    "obj": {
+     "path": "tools/q5-grouped/fam-07-11/q5-fam-11.obj",
+     "bytes": 11765,
+     "sha256": "b2e66648c0c764edb302befff60acb806755ffc7255c3d960c1f1e314d348c1a"
+    },
+    "svg": {
+     "path": "tools/q5-grouped/fam-07-11/q5-fam-11.svg",
+     "bytes": 1821,
+     "sha256": "9290271aa557be70b863a40d3959b2f1228c2f7725e3c968aa51ad0a48f8b6f1"
+    },
+    "spec_json": {
+     "path": "geometry/q5-grouped/q5-fam-11.spec.json",
+     "bytes": 1363,
+     "sha256": "e26a9e633c6f4188e8ebf0d735ba2b464d34ff115bfb3a6e59a9786afa9db7d4"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 250,
+    "faces": 248,
+    "groups": 3,
+    "bbox_m": {
+     "x": 0.135,
+     "y": 0.1228,
+     "z": 0.032
+    },
+    "y_min": 0.0
+   }
+  }
+ ],
+ "source": {
+  "addition": "WAVE3B-Q5-INTAKE-2026-12-24",
+  "zip": "wave3b-fixed-assets-and-specs.zip",
+  "zip_bytes": 5171110
+ }
+}

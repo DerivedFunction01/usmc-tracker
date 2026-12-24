@@ -74,14 +74,14 @@
   "overlay_default": "last_verified",
   "geometry_ref": {
     "obj_path": "obj/str-batt-rack.obj",
-    "obj_sha256": "c43c4785e5a3a48a0506457bdac5a03c366bb35882263262bc0c94f4693dec41",
+    "obj_sha256": "f876e2414aa4c8a8d874bb8b070cc23e1ad82a31eb55b43a87cb0e3ff5c507c1",
     "reusable_single_mesh": true,
     "mesh_verification": {
-      "vertices": 636,
-      "faces": 1036,
-      "groups": 6,
-      "bytes": 75434,
-      "edges": 1554,
+      "vertices": 2146,
+      "faces": 2244,
+      "groups": 7,
+      "bytes": 100330,
+      "edges": 4272,
       "degenerate_faces": 0,
       "non_manifold_edges": 0,
       "inconsistent_winding_edges": 0,
@@ -100,7 +100,7 @@
     }
   },
   "svg_refs": {
-    "top_down": "svg/str-batt-rack-top.svg",
-    "front_elevation": "svg/str-batt-rack-elev.svg"
+    "top_down": "svg/plan/str-batt-rack-top.svg",
+    "front_elevation": "svg/elev/str-batt-rack-elev.svg"
   }
 }

@@ -38,14 +38,11 @@ import {
   hasDisplayValue,
   humanLabel,
 } from "../../core/ports/facades/labels";
+import { fscOfNsn } from "../../core/ports/facades/identifiers";
+import { formatDisplayDateTime } from "../../core/ports/facades/dates";
 
 function label(item: Row): string {
   return String(item.canonical_name || item.name_as_written || item.id);
-}
-
-function fscOf(nsn: unknown): string {
-  const digits = String(nsn ?? "").replace(/[^0-9]/g, "");
-  return digits.length >= 4 ? digits.slice(0, 4) : "";
 }
 
 function statusTone(raw: unknown): StatusTone {
@@ -321,7 +318,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
       header: "System / Location",
       cell: (r) => {
         const sysName = cleanText(r.system_or_kit) || "Unassigned";
-        const fsc = fscOf(r.nsn);
+        const fsc = fscOfNsn(r.nsn, "");
         return (
           <span>
             <div>{sysName}</div>
@@ -389,8 +386,8 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
               ...(buildIdentityLine(inspectedRow)
                 ? [{ label: "Identity", value: buildIdentityLine(inspectedRow) }]
                 : []),
-              ...(fscOf(inspectedRow.nsn)
-                ? [{ label: "FSC", value: fscOf(inspectedRow.nsn) }]
+              ...(fscOfNsn(inspectedRow.nsn, "")
+                ? [{ label: "FSC", value: fscOfNsn(inspectedRow.nsn, "") }]
                 : []),
               ...(cleanText(inspectedRow.system_or_kit)
                 ? [{ label: "System", value: cleanText(inspectedRow.system_or_kit) }]
@@ -665,7 +662,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
             <div role="list" aria-label="Performed lifecycle acts">
               {lifecycleActs.acts.map((a) => (
                 <div role="listitem" key={a.actId}>
-                  {humanLabel(a.kind) || a.kind} {a.recordedAtIso.slice(0, 16).replace("T", " ")}: {a.note} ({a.author})
+                  {humanLabel(a.kind) || a.kind} {formatDisplayDateTime(a.recordedAtIso)}: {a.note} ({a.author})
                 </div>
               ))}
               {lifecycleActs.acts.length === 0 && (
@@ -691,7 +688,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
           ))}
           {itemMovements.movements.map((m) => (
             <div role="listitem" key={m.movementId}>
-              Moved {m.recordedAtIso.slice(0, 16).replace("T", " ")}: {m.fromLocationId ?? "unlocated"} to{" "}
+              Moved {formatDisplayDateTime(m.recordedAtIso)}: {m.fromLocationId ?? "unlocated"} to{" "}
               {m.toLocationId} ({m.reason}, {m.author})
             </div>
           ))}

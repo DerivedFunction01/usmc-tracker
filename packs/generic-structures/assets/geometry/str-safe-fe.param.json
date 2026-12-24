@@ -56,14 +56,14 @@
   "overlay_default": "last_verified",
   "geometry_ref": {
     "obj_path": "obj/str-safe-fe.obj",
-    "obj_sha256": "d3115fdb1a4f128646f15fbc13b4720cafce53b371552af91a0f5cbc69833d01",
+    "obj_sha256": "2902f7067ce7917cba61acaf662fa28c47de3e7dcf30d6457b1dfdee959bf68a",
     "reusable_single_mesh": true,
     "mesh_verification": {
-      "vertices": 332,
-      "faces": 620,
-      "groups": 4,
-      "bytes": 43531,
-      "edges": 930,
+      "vertices": 512,
+      "faces": 764,
+      "groups": 5,
+      "bytes": 24976,
+      "edges": 1254,
       "degenerate_faces": 0,
       "non_manifold_edges": 0,
       "inconsistent_winding_edges": 0,
@@ -82,7 +82,7 @@
     }
   },
   "svg_refs": {
-    "top_down": "svg/str-safe-fe-top.svg",
-    "front_elevation": "svg/str-safe-fe-elev.svg"
+    "top_down": "svg/plan/str-safe-fe-top.svg",
+    "front_elevation": "svg/elev/str-safe-fe-elev.svg"
   }
 }

@@ -18,14 +18,7 @@ import {
   type TriageStatus,
   type ViewKey,
 } from "../../core/ports";
-
-const STATUS_LABEL: Record<TriageStatus, string> = {
-  assigned: "Bay Assigned",
-  unverified: "Unverified",
-  duplicate: "Duplicate",
-  deferred: "Deferred",
-  damaged: "Damaged",
-};
+import { TRIAGE_STATUS_LABELS } from "../../core/ports/facades/labels";
 
 interface Props {
   onNavigate: (view: ViewKey, param?: string | null) => void;
@@ -72,7 +65,7 @@ export function Triage({ onNavigate }: Props) {
   const act = async (status: TriageStatus, locId: string | null) => {
     if (!current) return;
     await inbox.recordDecision(current, status, locId, noteDraft);
-    setLastAction(`${current.itemId} to ${STATUS_LABEL[status]}${locId ? ` (${locId})` : ""}`);
+    setLastAction(`${current.itemId} to ${TRIAGE_STATUS_LABELS[status]}${locId ? ` (${locId})` : ""}`);
     const idx = visible.findIndex((i) => i.itemId === current.itemId);
     const next = visible[idx + 1] ?? visible[idx - 1] ?? null;
     if (next) setSelectedId(next.itemId);
@@ -137,7 +130,7 @@ export function Triage({ onNavigate }: Props) {
       key: "status",
       header: "Status",
       priority: true,
-      cell: (i) => (i.decision ? STATUS_LABEL[i.decision.status] : "Pending"),
+      cell: (i) => (i.decision ? TRIAGE_STATUS_LABELS[i.decision.status] : "Pending"),
     },
   ];
 
@@ -156,7 +149,7 @@ export function Triage({ onNavigate }: Props) {
           { label: "System / Kit", value: current.systemLabel ?? "-" },
           {
             label: "Decision",
-            value: current.decision ? STATUS_LABEL[current.decision.status] : "Pending",
+            value: current.decision ? TRIAGE_STATUS_LABELS[current.decision.status] : "Pending",
           },
         ]}
       />
@@ -228,9 +221,9 @@ export function Triage({ onNavigate }: Props) {
         </span>
       </div>
       <div className="ui-form-row">
-        {(Object.keys(STATUS_LABEL) as TriageStatus[]).map((st) => (
+        {(Object.keys(TRIAGE_STATUS_LABELS) as TriageStatus[]).map((st) => (
           <Badge key={st} tone="neutral">
-            {STATUS_LABEL[st]}: {inbox.summary.countsByStatus[st]}
+            {TRIAGE_STATUS_LABELS[st]}: {inbox.summary.countsByStatus[st]}
           </Badge>
         ))}
         {lastAction && <Badge tone="ok">{lastAction}</Badge>}

@@ -1,0 +1,85 @@
+{
+  "schema": "class-assets-manifest",
+  "pack_id": "eaf",
+  "class": "support-a",
+  "generator": "",
+  "summary": {
+    "families": 3
+  },
+  "families": [
+    {
+      "family_id": "Q3C_SUPPORT-A_SUP-01-GENERATOR_ITER-1",
+      "group": "support-a",
+      "label": "sup-01-generator_iter-1",
+      "dimensions_m": {
+        "x": 0.72,
+        "y": 0.64,
+        "z": 0.66,
+        "tolerance_pct": 2.0,
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "spec_json": {
+          "path": "geometry/support-a/sup-01-generator_iter-1.spec.json",
+          "bytes": 919,
+          "sha256": "9461aee561ed30892a4e281800dffbbf53e2301fe249ece274774d264cd2e939"
+        },
+        "obj": {
+          "path": "q3c/support-a/sup-01-generator_iter-1.obj",
+          "bytes": 30013,
+          "sha256": "f9353d5e6d1c014a21e39253943363b4dd3ae0a60b38d8d0e35a84ed74070a65"
+        }
+      }
+    },
+    {
+      "family_id": "Q3C_SUPPORT-A_SUP-02-FLUID-HAZMAT_ITER-1",
+      "group": "support-a",
+      "label": "sup-02-fluid-hazmat_iter-1",
+      "dimensions_m": {
+        "x": 1.71,
+        "y": 1.34,
+        "z": 0.912,
+        "tolerance_pct": 2.0,
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "spec_json": {
+          "path": "geometry/support-a/sup-02-fluid-hazmat_iter-1.spec.json",
+          "bytes": 837,
+          "sha256": "82bf42b545a58124b598eaf399929fb2f4b43fe9a355b3376fe3f837330e3c98"
+        },
+        "obj": {
+          "path": "q3c/support-a/sup-02-fluid-hazmat_iter-1.obj",
+          "bytes": 16887,
+          "sha256": "d2bbfb565f37804e2f1031e3c6b99d491b8981474ff26d2885bb1d09a353c78b"
+        }
+      }
+    },
+    {
+      "family_id": "Q3C_SUPPORT-A_SUP-03-BOTTLE-JACK_ITER-1",
+      "group": "support-a",
+      "label": "sup-03-bottle-jack_iter-1",
+      "dimensions_m": {
+        "x": 0.512,
+        "y": 0.366,
+        "z": 0.133,
+        "tolerance_pct": 2.0,
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "spec_json": {
+          "path": "geometry/support-a/sup-03-bottle-jack_iter-1.spec.json",
+          "bytes": 878,
+          "sha256": "60b6add0af939ce877be92042252322328bdb8264c72fabf39a1044e22227ade"
+        },
+        "obj": {
+          "path": "q3c/support-a/sup-03-bottle-jack_iter-1.obj",
+          "bytes": 35879,
+          "sha256": "31afd1383ae937889aba9cbf3054b6d048879fd174179b7792754e8e46cd2c89"
+        }
+      }
+    }
+  ],
+  "basis": "proxy",
+  "dimensional_claim": false
+}

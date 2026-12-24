@@ -1,0 +1,133 @@
+{
+  "schema": "class-assets-manifest",
+  "pack_id": "eaf",
+  "class": "par-01",
+  "generator": "",
+  "summary": {
+    "families": 5
+  },
+  "families": [
+    {
+      "family_id": "Q4_PAR-01_PAR-01-V1",
+      "group": "par-01",
+      "label": "PAR-01-v1",
+      "dimensions_m": {
+        "x": 0.044,
+        "y": 0.027,
+        "z": 0.0266,
+        "tolerance_pct": 2.0,
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "spec_json": {
+          "path": "geometry/par-01/PAR-01-v1.spec.json",
+          "bytes": 715,
+          "sha256": "e005d10c25b0f8933ec2de12f010a59ebdfd18ddb2ff3ab309a75de3cc1a872f"
+        },
+        "obj": {
+          "path": "q4/par-01/PAR-01-v1.obj",
+          "bytes": 8244,
+          "sha256": "760ab5e28455d9887e75a812dd2dc3e1bd54130476024e2ff8dbb837d362efd7"
+        }
+      }
+    },
+    {
+      "family_id": "Q4_PAR-01_PAR-01-V2",
+      "group": "par-01",
+      "label": "PAR-01-v2",
+      "dimensions_m": {
+        "x": 0.064,
+        "y": 0.019,
+        "z": 0.0188,
+        "tolerance_pct": 2.0,
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "spec_json": {
+          "path": "geometry/par-01/PAR-01-v2.spec.json",
+          "bytes": 717,
+          "sha256": "cab1c6e9d095874623db79c5a286a0aba3745efe433e6eb23bdd3646c58acacf"
+        },
+        "obj": {
+          "path": "q4/par-01/PAR-01-v2.obj",
+          "bytes": 10559,
+          "sha256": "59902943622a76a707308dd54d19b3f7eda6f7f872a148186fa651b190e02e06"
+        }
+      }
+    },
+    {
+      "family_id": "Q4_PAR-01_PAR-01-V3",
+      "group": "par-01",
+      "label": "PAR-01-v3",
+      "dimensions_m": {
+        "x": 0.255,
+        "y": 0.0354,
+        "z": 0.044,
+        "tolerance_pct": 2.0,
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "spec_json": {
+          "path": "geometry/par-01/PAR-01-v3.spec.json",
+          "bytes": 809,
+          "sha256": "ed213dd1fbdb62cb90ffb561ee21bdc7749f6beb651cd996d3c0d0d8e262a560"
+        },
+        "obj": {
+          "path": "q4/par-01/PAR-01-v3.obj",
+          "bytes": 18051,
+          "sha256": "0610ddbd4bfa3c863201d5bd8a52cabbeaa7d416baaf176d76adde41babebc1b"
+        }
+      }
+    },
+    {
+      "family_id": "Q4_PAR-01_PAR-01-V4",
+      "group": "par-01",
+      "label": "PAR-01-v4",
+      "dimensions_m": {
+        "x": 0.305,
+        "y": 0.0322,
+        "z": 0.04,
+        "tolerance_pct": 2.0,
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "spec_json": {
+          "path": "geometry/par-01/PAR-01-v4.spec.json",
+          "bytes": 808,
+          "sha256": "b1752832f469acef7e384ca1cac1e7060c73a2ded7f47107932e380f0f6df003"
+        },
+        "obj": {
+          "path": "q4/par-01/PAR-01-v4.obj",
+          "bytes": 15997,
+          "sha256": "82db91b3673e35489454103e9d9a57da67afa9bfeae73f4c5e85e68081671eb8"
+        }
+      }
+    },
+    {
+      "family_id": "Q4_PAR-01_PAR-01-V5",
+      "group": "par-01",
+      "label": "PAR-01-v5",
+      "dimensions_m": {
+        "x": 0.282,
+        "y": 0.0348,
+        "z": 0.0281,
+        "tolerance_pct": 2.0,
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "spec_json": {
+          "path": "geometry/par-01/PAR-01-v5.spec.json",
+          "bytes": 796,
+          "sha256": "9b8824c22b6501d7d7671f3401d81daa2616637ad8da7386ea6809fa8a26c9de"
+        },
+        "obj": {
+          "path": "q4/par-01/PAR-01-v5.obj",
+          "bytes": 10042,
+          "sha256": "e424d836f6e79d526f3d8ef51ac72ba7c43fd08f75a0065b6fd75a199a19385c"
+        }
+      }
+    }
+  ],
+  "basis": "proxy",
+  "dimensional_claim": false
+}

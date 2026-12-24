@@ -5,6 +5,7 @@
  * to the session's capture events before the surface confirms. */
 import { useCallback, useMemo } from "react";
 import { store } from "../../instance";
+import { todayIso } from "../../utils/dates";
 import type { Row } from "../../db";
 import {
   countAdjustmentsForSession,
@@ -112,7 +113,6 @@ export function useCountSession(sessionId: string | null): CountSessionPort {
     const session = sessionId ? getCountSessionById(db, sessionId) : null;
     const sessionOpen = session?.state === "open";
     const policy = getCountPolicy(db);
-    const todayIso = new Date().toISOString().slice(0, 10);
     const locationNames = new Map(
       listLocationScopes(db).map((l) => [String(l.id), String(l.name ?? l.id)]));
     const kitNames = new Map(
@@ -153,7 +153,7 @@ export function useCountSession(sessionId: string | null): CountSessionPort {
         ? countAdjustmentsForSession(db, String(session.id))
         : 0,
       policy,
-      cycleProgramme: deriveCycleProgramme(db, policy, todayIso),
+      cycleProgramme: deriveCycleProgramme(db, policy, todayIso()),
       closePacket: session && !sessionOpen && sessionId
         ? deriveSessionClosePacket(db, sessionId)
         : null,

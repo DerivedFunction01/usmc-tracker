@@ -1,0 +1,65 @@
+{
+  "schema": "eaf-asset-spec-v1",
+  "asset_id": "q3c_major_maj-08-mtvr-mk23_iter-1",
+  "source_path": "packs/eaf/assets/q3c/major/maj-08-mtvr-mk23_iter-1.obj",
+  "asset_class": "major_equipment",
+  "lod": 0,
+  "basis": "provisional_proxy",
+  "dimensional_claim": false,
+  "fastener_policy": {
+    "par_12_excluded": true,
+    "lod_0_3_fastener_ban_enforced": true
+  },
+  "dimensions_m": {
+    "x": 8.05,
+    "y": 3.49,
+    "z": 2.82,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "tolerance_m": 0.02
+  },
+  "required_subassemblies": [
+    {
+      "group_id": "cab_body"
+    },
+    {
+      "group_id": "cab_glass"
+    },
+    {
+      "group_id": "cargo_bed"
+    },
+    {
+      "group_id": "cargo_bows"
+    },
+    {
+      "group_id": "chassis_frame"
+    },
+    {
+      "group_id": "details"
+    },
+    {
+      "group_id": "hood_bumper"
+    },
+    {
+      "group_id": "wheel_fl"
+    },
+    {
+      "group_id": "wheel_fr"
+    },
+    {
+      "group_id": "wheel_ml"
+    },
+    {
+      "group_id": "wheel_mr"
+    },
+    {
+      "group_id": "wheel_rl"
+    },
+    {
+      "group_id": "wheel_rr"
+    }
+  ]
+}

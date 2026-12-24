@@ -1,0 +1,311 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "STR-RACK-PALLET",
+  "display_name": "Pallet Rack, Selective Heavy-Duty",
+  "source_rel_path": "packs/generic-structures/assets/obj/str-rack-pallet.obj",
+  "asset_class": "structure",
+  "lod": 0,
+  "fidelity_tier": "provisional_proxy",
+  "dimensional_claim": false,
+  "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 2.44,
+    "y": 3.66,
+    "z": 1.07,
+    "tolerance_pct": 1.0,
+    "basis": "proxy",
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REF-WAVE4-STR-RACK-PALLET",
+      "tier": "proxy",
+      "type": "in_repo_procedural_geometry",
+      "locator": "packs/generic-structures/assets/obj/str-rack-pallet.obj",
+      "status": "supported",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "bracing",
+      "part_name": "Bracing",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "step_beams",
+      "part_name": "Step Beams",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "upright_frame",
+      "part_name": "Upright Frame",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "wire_decking",
+      "part_name": "Wire Decking",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Provisional proxy geometry audited under Wave 4; external dimensional claim is false until reference imagery or manual table is supplied."
+  ],
+  "required_verification_views": [
+    "ortho_front_-X",
+    "ortho_side_+Z",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "wireframe_overlay",
+    "polarity_day_dusk_nvg"
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  },
+  "param_metadata": {
+    "family_id": "STR-RACK-PALLET",
+    "group": "Racking & Storage",
+    "label": "Pallet Rack, Selective Heavy-Duty",
+    "status": "new_missing",
+    "containment_class": "bulk",
+    "clearance_m": {
+      "front": 3.05,
+      "rear": 0.15,
+      "left": 0.1,
+      "right": 0.1,
+      "overhead": 0.6
+    },
+    "parameters": {
+      "W": {
+        "unit": "in",
+        "enum": [
+          96,
+          108,
+          120,
+          144
+        ],
+        "default": 96
+      },
+      "D": {
+        "unit": "in",
+        "enum": [
+          36,
+          42,
+          48
+        ],
+        "default": 42
+      },
+      "H": {
+        "unit": "in",
+        "enum": [
+          96,
+          120,
+          144,
+          192,
+          240
+        ],
+        "default": 144
+      },
+      "bays": {
+        "unit": "count",
+        "min": 1,
+        "max": 6,
+        "step": 1,
+        "default": 1
+      },
+      "tiers": {
+        "unit": "count",
+        "min": 2,
+        "max": 5,
+        "step": 1,
+        "default": 3
+      },
+      "load_rating_lb": {
+        "unit": "lb",
+        "min": 2000,
+        "max": 8000,
+        "step": 500,
+        "default": 4000
+      }
+    },
+    "sizing_variants": [
+      {
+        "variant_id": "VAR-PRACK-9642144-2T",
+        "label": "96x42x144 in, 2-tier beam bay",
+        "dims_in": {
+          "w": 96,
+          "d": 42,
+          "h": 144
+        },
+        "dims_m": {
+          "w": 2.44,
+          "d": 1.07,
+          "h": 3.66
+        },
+        "clearance_m": {
+          "front": 3.05,
+          "rear": 0.15,
+          "left": 0.1,
+          "right": 0.1,
+          "overhead": 0.6
+        },
+        "load_rating_lb": 4000,
+        "config": {
+          "tiers": 2
+        }
+      },
+      {
+        "variant_id": "VAR-PRACK-9642144-3T",
+        "label": "96x42x144 in, 3-tier beam bay",
+        "dims_in": {
+          "w": 96,
+          "d": 42,
+          "h": 144
+        },
+        "dims_m": {
+          "w": 2.44,
+          "d": 1.07,
+          "h": 3.66
+        },
+        "clearance_m": {
+          "front": 3.05,
+          "rear": 0.15,
+          "left": 0.1,
+          "right": 0.1,
+          "overhead": 0.6
+        },
+        "load_rating_lb": 3500,
+        "config": {
+          "tiers": 3
+        }
+      },
+      {
+        "variant_id": "VAR-PRACK-9648192-4T",
+        "label": "96x48x192 in, 4-tier deep bay",
+        "dims_in": {
+          "w": 96,
+          "d": 48,
+          "h": 192
+        },
+        "dims_m": {
+          "w": 2.44,
+          "d": 1.22,
+          "h": 4.88
+        },
+        "clearance_m": {
+          "front": 3.2,
+          "rear": 0.15,
+          "left": 0.1,
+          "right": 0.1,
+          "overhead": 0.6
+        },
+        "load_rating_lb": 5000,
+        "config": {
+          "tiers": 4
+        }
+      },
+      {
+        "variant_id": "VAR-PRACK-14448192-4T",
+        "label": "144x48x192 in, 4-tier wide heavy bay",
+        "dims_in": {
+          "w": 144,
+          "d": 48,
+          "h": 192
+        },
+        "dims_m": {
+          "w": 3.66,
+          "d": 1.22,
+          "h": 4.88
+        },
+        "clearance_m": {
+          "front": 3.35,
+          "rear": 0.15,
+          "left": 0.1,
+          "right": 0.1,
+          "overhead": 0.6
+        },
+        "load_rating_lb": 6500,
+        "config": {
+          "tiers": 4
+        }
+      }
+    ],
+    "finish_variants": [
+      {
+        "finish_id": "FIN-GREY-MATTE",
+        "label": "Industrial Grey Matte Powder Coat",
+        "category": "functional_safety",
+        "material": "matte_powder_coat",
+        "standard_ref": "General storage default",
+        "color_tokens": {
+          "primary": "#6B7280",
+          "secondary": "#4B5563",
+          "accent": "#9CA3AF",
+          "dusk_primary": "#8B95A5",
+          "stroke": "#1F2937"
+        }
+      },
+      {
+        "finish_id": "FIN-SHOP-BLUE",
+        "label": "Industrial Blue",
+        "category": "functional_safety",
+        "material": "matte_powder_coat",
+        "standard_ref": "Shop air/utility and picking",
+        "color_tokens": {
+          "primary": "#1D4ED8",
+          "secondary": "#1E3A8A",
+          "accent": "#93C5FD",
+          "dusk_primary": "#4B7EF2",
+          "stroke": "#0F172A"
+        }
+      },
+      {
+        "finish_id": "FIN-SAFETY-ORANGE",
+        "label": "Safety Orange",
+        "category": "functional_safety",
+        "material": "matte_powder_coat",
+        "standard_ref": "ANSI Z535",
+        "color_tokens": {
+          "primary": "#C2410C",
+          "secondary": "#9A3412",
+          "accent": "#FED7AA",
+          "dusk_primary": "#EA6C2F",
+          "stroke": "#431407"
+        }
+      }
+    ]
+  }
+}

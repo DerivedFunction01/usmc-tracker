@@ -1,0 +1,38 @@
+{
+  "schema": "eaf-asset-spec-v1",
+  "asset_id": "q4_par-03-04_PAR-04-v3",
+  "source_path": "packs/eaf/assets/q4/par-03-04/PAR-04-v3.obj",
+  "asset_class": "hand_tool",
+  "lod": 0,
+  "basis": "provisional_proxy",
+  "dimensional_claim": false,
+  "fastener_policy": {
+    "par_12_excluded": true,
+    "lod_0_3_fastener_ban_enforced": true
+  },
+  "dimensions_m": {
+    "x": 0.23,
+    "y": 0.0315,
+    "z": 0.0299,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "tolerance_m": 0.02
+  },
+  "required_subassemblies": [
+    {
+      "group_id": "bolster_collar"
+    },
+    {
+      "group_id": "chrome_shank"
+    },
+    {
+      "group_id": "ergo_handle"
+    },
+    {
+      "group_id": "tip_nut"
+    }
+  ]
+}

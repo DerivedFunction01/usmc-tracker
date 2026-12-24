@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "STR-AIR-COMP",
+  "display_name": "Air Compressor / Hose Reel Station",
+  "source_rel_path": "packs/generic-structures/assets/obj/str-air-comp.obj",
+  "asset_class": "structure",
+  "lod": 0,
+  "fidelity_tier": "provisional_proxy",
+  "dimensional_claim": false,
+  "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 0.76,
+    "y": 1.83,
+    "z": 0.66,
+    "tolerance_pct": 1.0,
+    "basis": "proxy",
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REF-WAVE4-STR-AIR-COMP",
+      "tier": "proxy",
+      "type": "in_repo_procedural_geometry",
+      "locator": "packs/generic-structures/assets/obj/str-air-comp.obj",
+      "status": "supported",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "base_skid",
+      "part_name": "Base Skid",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "belt_guard",
+      "part_name": "Belt Guard",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "gauge_manifold",
+      "part_name": "Gauge Manifold",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "hose_reel",
+      "part_name": "Hose Reel",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "pump_motor",
+      "part_name": "Pump Motor",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "tank_receiver",
+      "part_name": "Tank Receiver",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Provisional proxy geometry audited under Wave 4; external dimensional claim is false until reference imagery or manual table is supplied."
+  ],
+  "required_verification_views": [
+    "ortho_front_-X",
+    "ortho_side_+Z",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "wireframe_overlay",
+    "polarity_day_dusk_nvg"
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  },
+  "param_metadata": {
+    "family_id": "STR-AIR-COMP",
+    "group": "Shop Support",
+    "label": "Air Compressor / Hose Reel Station",
+    "status": "new_missing",
+    "containment_class": "none",
+    "clearance_m": {
+      "front": 0.91,
+      "rear": 0.3,
+      "left": 0.3,
+      "right": 0.3,
+      "overhead": 0.3
+    },
+    "parameters": {
+      "tank_gal": {
+        "unit": "gal",
+        "enum": [
+          30,
+          60,
+          80,
+          120
+        ],
+        "default": 80
+      },
+      "orientation": {
+        "unit": "option",
+        "enum": [
+          "vertical",
+          "horizontal"
+        ],
+        "default": "vertical"
+      }
+    },
+    "sizing_variants": [],
+    "finish_variants": [
+      {
+        "finish_id": "FIN-SHOP-BLUE",
+        "label": "Industrial Blue",
+        "category": "functional_safety",
+        "material": "matte_powder_coat",
+        "standard_ref": "Shop air/utility and picking",
+        "color_tokens": {
+          "primary": "#1D4ED8",
+          "secondary": "#1E3A8A",
+          "accent": "#93C5FD",
+          "dusk_primary": "#4B7EF2",
+          "stroke": "#0F172A"
+        }
+      }
+    ]
+  }
+}

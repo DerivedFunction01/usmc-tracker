@@ -3,14 +3,19 @@
  * isolation half runs against the runner's fictional registry
  * (pack-a standalone and seeded, pack-b extending pack-a, pack-c a
  * records-less library): no real pack id appears in this suite.
+ * The pack-key parity leg also covers the server's pinned second
+ * implementation of the rule (server/src/store.ts normalizePackKey):
+ * the server cannot import the client module, so one fixture set
+ * here holds both implementations to the client's governing form.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { strFromU8, strToU8, zipSync } from "fflate";
-import { loadCore } from "../harness.mjs";
+import { loadCore, loadServer } from "../harness.mjs";
 
 const { packio, packIsolation, assets } = await loadCore();
 const iso = packIsolation;
+const { store: serverStore } = loadServer();
 
 const RECORDS_MANIFEST = {
   pack_kind: "records",
@@ -54,6 +59,55 @@ test("packio: readManifest falls back to the legacy name and convicts absence", 
   );
 });
 
+test("packio: parsePackManifest projects the schema of record and folds the rest into extensions", () => {
+  const parsed = packio.parsePackManifest({
+    schema: "mos-pack-manifest-v1",
+    schema_name: "pack-manifest",
+    pack_id: "pack-z",
+    mos_id: "MOS-Z",
+    display_name: "Pack Z",
+    assets_ver: "z-assets-1",
+    dimensional_claim: false,
+    mounts: ["pack-a"],
+    counts: { assets: 3, parts: 2 },
+    files: [{ path: "assets/z.obj", bytes: 4, sha256: "e".repeat(64) }],
+    pack_specific_note: "folded",
+    entry_count: 3,
+    extensions: { declared_home: "kept", entry_count: 99 },
+  });
+  assert.equal(parsed.pack_id, "pack-z");
+  assert.equal(parsed.assets_ver, "z-assets-1");
+  assert.deepEqual(parsed.mounts, ["pack-a"]);
+  assert.deepEqual(parsed.counts, { assets: 3, parts: 2 });
+  assert.equal(parsed.files.length, 1);
+  assert.equal("pack_specific_note" in parsed, false);
+  assert.equal("entry_count" in parsed, false);
+  assert.equal(parsed.extensions.pack_specific_note, "folded");
+  assert.equal(parsed.extensions.declared_home, "kept");
+  // A key declared under extensions wins over the folded top-level copy.
+  assert.equal(parsed.extensions.entry_count, 99);
+});
+
+test("packio: parsePackManifest convicts a foreign schema and a missing pack_id", () => {
+  assert.throws(() => packio.parsePackManifest({ schema: "other-v9", pack_id: "pack-z" }), /schema is not/);
+  assert.throws(() => packio.parsePackManifest({ schema: "mos-pack-manifest-v1" }), /no pack_id/);
+  assert.throws(() => packio.parsePackManifest("not-an-object"), /not a JSON object/);
+});
+
+test("packio: readPackManifest reads the pack name and falls back to the legacy name", () => {
+  const body = JSON.stringify({ schema: "mos-pack-manifest-v1", pack_id: "pack-z", mos_id: "MOS-Z" });
+  assert.equal(packio.readPackManifest({ "pack-manifest.json": strToU8(body) }).pack_id, "pack-z");
+  assert.equal(packio.readPackManifest({ "manifest.json": strToU8(body) }).mos_id, "MOS-Z");
+  assert.throws(() => packio.readPackManifest({}), /carries no pack-manifest\.json/);
+});
+
+test("packio: isPackManifestEntryName recognizes manifest entries at any depth", () => {
+  assert.equal(packio.isPackManifestEntryName("pack-manifest.json"), true);
+  assert.equal(packio.isPackManifestEntryName("folder/manifest.json"), true);
+  assert.equal(packio.isPackManifestEntryName("folder/other.json"), false);
+  assert.equal(packio.isPackManifestEntryName("pack-manifest.json.bak"), false);
+});
+
 test("packio: writeAssetPack places payloads under assets and carries the manifest", () => {
   const bytes = packio.writeAssetPack(
     [{ storage_key: "img/plate-1.bin", bytes: new Uint8Array([7, 8]) }],
@@ -74,6 +128,37 @@ test("isolation: normalizePackKey trims, lowers, and folds underscores", () => {
   assert.equal(iso.normalizePackKey("PACK-A"), "pack-a");
   assert.equal(iso.normalizePackKey(null), "");
   assert.equal(iso.normalizePackKey(undefined), "");
+});
+
+/* One fixture set for the pack-key rule, read by both
+ * implementations. The cases are the census set (MO-02): the
+ * underscore fold, characters the server's former copy stripped
+ * (punctuation, internal spaces, symbols), case folding beyond
+ * ASCII, and the empty key, which stays empty in the rule itself;
+ * the server's "default" pack is a call-site fallback, proven in
+ * the server suite, and appears here only as a plain input. */
+const PACK_KEY_FIXTURES = [
+  ["pack-a", "pack-a"],
+  [" Pack_B ", "pack-b"],
+  ["PACK-A", "pack-a"],
+  ["a_b_c", "a-b-c"],
+  ["Pack.B", "pack.b"],
+  ["pack b", "pack b"],
+  ["p@ck#1", "p@ck#1"],
+  ["PÄCK_X", "päck-x"],
+  ["-_A_-", "--a--"],
+  ["default", "default"],
+  ["", ""],
+  ["   ", ""],
+  [null, ""],
+  [undefined, ""],
+];
+
+test("pack-key parity: the client and server implementations read one fixture set identically", () => {
+  for (const [raw, expected] of PACK_KEY_FIXTURES) {
+    assert.equal(iso.normalizePackKey(raw), expected, `client normalizePackKey(${String(raw)})`);
+    assert.equal(serverStore.normalizePackKey(raw), expected, `server normalizePackKey(${String(raw)})`);
+  }
 });
 
 test("isolation: the registry reads through descriptors by id and by mos id", () => {

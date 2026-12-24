@@ -19,6 +19,7 @@ import {
   type TurnoverSnapshotRecord,
 } from "../../core/ports";
 import type { JobRefKind } from "../../core/domain/waveATypes";
+import { formatDisplayDateTime, todayIso } from "../../core/ports/facades/dates";
 
 const DUE_HOUR_OPTIONS = [
   { value: "1", label: "1 hour" },
@@ -76,24 +77,27 @@ export function Custody() {
     () => port.itemOptions.find((o) => o.itemId === activeItemId) ?? null,
     [port.itemOptions, activeItemId],
   );
-  const todayIso = new Date().toISOString().slice(0, 10);
-  const isCalOverdue = Boolean(selectedOpt?.calDueDate && selectedOpt.calDueDate < todayIso);
+  const isCalOverdue = Boolean(selectedOpt?.calDueDate && selectedOpt.calDueDate < todayIso());
   const calBlocked = isCalOverdue && !calOverrideRef.trim();
 
   const displayedEvents: ActiveLoanerRow[] = useMemo(() => {
     if (unreturnedOnly) return port.activeLoaners;
-    return port.events.map((e) => ({
-      eventId: e.eventId,
-      itemId: e.itemId,
-      nomenclature: port.itemOptions.find((o) => o.itemId === e.itemId)?.nomenclature ?? e.itemId,
-      toPerson: e.toPerson || e.kind,
-      locationId: e.locationId,
-      recordedAtIso: e.recordedAtIso,
-      dueBackAtIso: e.dueBackAtIso,
-      elapsedMinutes: Math.max(0, Math.round((Date.now() - Date.parse(e.recordedAtIso)) / 60000)),
-      urgencyBand: e.resolvedByEventId || e.kind === "return" ? "nominal" : "amber_4h",
-      note: e.kind === "return" ? `RETURNED${e.note ? `: ${e.note}` : ""}` : e.note,
-    }));
+    const servedLoaners = new Map(port.activeLoaners.map((r) => [r.eventId, r]));
+    return port.events.map((e) => {
+      const served = servedLoaners.get(e.eventId);
+      return {
+        eventId: e.eventId,
+        itemId: e.itemId,
+        nomenclature: port.itemOptions.find((o) => o.itemId === e.itemId)?.nomenclature ?? e.itemId,
+        toPerson: e.toPerson || e.kind,
+        locationId: e.locationId,
+        recordedAtIso: e.recordedAtIso,
+        dueBackAtIso: e.dueBackAtIso,
+        elapsedMinutes: served?.elapsedMinutes ?? 0,
+        urgencyBand: served?.urgencyBand ?? (e.resolvedByEventId || e.kind === "return" ? "nominal" : "amber_4h"),
+        note: e.kind === "return" ? `RETURNED${e.note ? `: ${e.note}` : ""}` : e.note,
+      };
+    });
   }, [unreturnedOnly, port.activeLoaners, port.events, port.itemOptions]);
 
   if (!port.ready) {
@@ -168,7 +172,7 @@ export function Custody() {
   const snapshotColumns: DataTableColumn<TurnoverSnapshotRecord>[] = [
     { key: "id", header: "Snapshot", priority: true, cell: (s) => s.snapshotId },
     { key: "shift", header: "Shift", priority: true, cell: (s) => `${s.shiftFrom} to ${s.shiftTo}` },
-    { key: "at", header: "Taken", cell: (s) => s.createdAtIso.slice(0, 16).replace("T", " ") },
+    { key: "at", header: "Taken", cell: (s) => formatDisplayDateTime(s.createdAtIso) },
     { key: "items", header: "Items", numeric: true, cell: (s) => s.itemCountSnapshot.toLocaleString() },
     { key: "signed", header: "Signed", cell: (s) => (s.signedAtIso ? s.signedAtIso.slice(0, 10) : "Unsigned draft") },
   ];

@@ -117,7 +117,7 @@ export function Place({ selectedNodeId, onSelectNode, operator, onOpenSession }:
         sectionRef: a.system,
         mimeType: a.mime_type ?? "image/webp",
         docStyle: a.doc_style ?? (a.asset_kind === "photo" ? "photo" : "scan"),
-        storageKey: a.view_key ?? `pages/${a.sha256.slice(0, 2)}/${a.sha256}.webp`,
+        storageKey: a.view_key ?? media.platePageStorageKey(a.sha256),
         thumbKey: a.thumb_key,
         textLayerKey: a.text_layer_key ?? undefined,
         pdfKey: a.pdf_key ?? null,

@@ -1,0 +1,174 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "STR-JACK-FLOOR",
+  "display_name": "Floor Jack / Transmission Jack",
+  "source_rel_path": "packs/generic-structures/assets/obj/str-jack-floor.obj",
+  "asset_class": "structure",
+  "lod": 0,
+  "fidelity_tier": "provisional_proxy",
+  "dimensional_claim": false,
+  "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 0.4,
+    "y": 1.22,
+    "z": 0.9,
+    "tolerance_pct": 1.0,
+    "basis": "proxy",
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REF-WAVE4-STR-JACK-FLOOR",
+      "tier": "proxy",
+      "type": "in_repo_procedural_geometry",
+      "locator": "packs/generic-structures/assets/obj/str-jack-floor.obj",
+      "status": "supported",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "chassis_frame",
+      "part_name": "Chassis Frame",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "hydraulic_ram",
+      "part_name": "Hydraulic Ram",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "lift_arm",
+      "part_name": "Lift Arm",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "pump_handle",
+      "part_name": "Pump Handle",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "wheels",
+      "part_name": "Wheels",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Provisional proxy geometry audited under Wave 4; external dimensional claim is false until reference imagery or manual table is supplied."
+  ],
+  "required_verification_views": [
+    "ortho_front_-X",
+    "ortho_side_+Z",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "wireframe_overlay",
+    "polarity_day_dusk_nvg"
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  },
+  "param_metadata": {
+    "family_id": "STR-JACK-FLOOR",
+    "group": "Shop Support",
+    "label": "Floor Jack / Transmission Jack",
+    "status": "new_missing",
+    "containment_class": "none",
+    "clearance_m": {
+      "front": 1.2,
+      "rear": 0.6,
+      "left": 0.3,
+      "right": 0.3,
+      "overhead": 0.4
+    },
+    "parameters": {
+      "jack_type": {
+        "unit": "option",
+        "enum": [
+          "floor_service",
+          "transmission_high_lift",
+          "pallet_jack"
+        ],
+        "default": "floor_service"
+      },
+      "rating_ton": {
+        "unit": "ton",
+        "enum": [
+          2,
+          3,
+          5,
+          10
+        ],
+        "default": 3
+      }
+    },
+    "sizing_variants": [],
+    "finish_variants": [
+      {
+        "finish_id": "FIN-SAFETY-RED",
+        "label": "Safety Red",
+        "category": "functional_safety",
+        "material": "gloss_enamel_coat",
+        "standard_ref": "OSHA/NFPA",
+        "color_tokens": {
+          "primary": "#B91C1C",
+          "secondary": "#7F1D1D",
+          "accent": "#E5E7EB",
+          "dusk_primary": "#E04F4F",
+          "stroke": "#450A0A"
+        }
+      },
+      {
+        "finish_id": "FIN-CHARCOAL-SLATE",
+        "label": "Charcoal Slate",
+        "category": "functional_safety",
+        "material": "matte_powder_coat",
+        "standard_ref": "Heavy workshop frame",
+        "color_tokens": {
+          "primary": "#374151",
+          "secondary": "#1F2937",
+          "accent": "#9CA3AF",
+          "dusk_primary": "#64748B",
+          "stroke": "#111827"
+        }
+      }
+    ]
+  }
+}
