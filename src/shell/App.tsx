@@ -533,7 +533,13 @@ export function App() {
               />
             )}
             {view === "place" && <Place selectedNodeId={param} onSelectNode={(id) => navigate("place", id)} />}
-            {view === "plates" && <Plates selectedPlateId={param} onSelectPlate={(id) => navigate("plates", id)} />}
+            {view === "plates" && (
+              <Plates
+                selectedPlateId={param}
+                onSelectPlate={(id) => navigate("plates", id)}
+                onOpenSource={(assetId) => navigate("media", assetId)}
+              />
+            )}
             {view === "sessions" && (
               <Sessions
                 operator={operator}

@@ -16,6 +16,9 @@ interface Props {
    * ":" when a landing surface names the callout to stand selected. */
   selectedPlateId: string | null;
   onSelectPlate: (id: string | null) => void;
+  /** The citation act: open the plate's source document asset in
+   * the media viewer at its cited page and figure. */
+  onOpenSource?: (assetId: string) => void;
 }
 
 const ABSENT = "N/A";
@@ -24,7 +27,7 @@ const ABSENT = "N/A";
  * shared ZoomStage with its named points standing on the image in
  * the one overlay component, and the callout list in two-way
  * selection sync with the points. */
-export function Plates({ selectedPlateId, onSelectPlate }: Props) {
+export function Plates({ selectedPlateId, onSelectPlate, onOpenSource }: Props) {
   const sep = (selectedPlateId ?? "").indexOf(":");
   const plateId = !selectedPlateId ? null : sep < 0 ? selectedPlateId : selectedPlateId.slice(0, sep);
   const landingItemId = !selectedPlateId || sep < 0 ? null : selectedPlateId.slice(sep + 1) || null;
@@ -145,6 +148,16 @@ export function Plates({ selectedPlateId, onSelectPlate }: Props) {
         <Badge>Rendition: {renditionGrade}</Badge>
         {detail.plate?.source_description ? <span>{String(detail.plate.source_description)}</span> : null}
       </div>
+      {detail.sourceAssetId && onOpenSource && (
+        <div>
+          <Button size="compact" onClick={() => onOpenSource(detail.sourceAssetId!)}>
+            Open the source page
+            {detail.sourceFigureRef
+              ? ` (Fig. ${detail.sourceFigureRef}${detail.sourcePageNum ? `, p. ${detail.sourcePageNum}` : ""})`
+              : ""}
+          </Button>
+        </div>
+      )}
       {detail.imageUrl ? (
         <>
           <div ref={stageRef}>

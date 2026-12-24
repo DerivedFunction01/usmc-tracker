@@ -35,6 +35,12 @@ export interface PlateDetailPort {
   imageUrl: string | null;
   imagePlateIds: string[];
   defaultPlateId: string | null;
+  /** The plate's source document as a corpus asset, where one
+   * stands: the citation target (asset, page, figure) the resolver
+   * opens in the media viewer. */
+  sourceAssetId: string | null;
+  sourceFigureRef: string | null;
+  sourcePageNum: number | null;
 }
 
 export function usePlateDetail(plateId: string | null): PlateDetailPort {
@@ -85,6 +91,9 @@ export function usePlateDetail(plateId: string | null): PlateDetailPort {
       imageUrl: null,
       imagePlateIds: [],
       defaultPlateId: null,
+      sourceAssetId: null,
+      sourceFigureRef: null,
+      sourcePageNum: null,
     };
   }
 
@@ -125,5 +134,8 @@ export function usePlateDetail(plateId: string | null): PlateDetailPort {
     imageUrl,
     imagePlateIds,
     defaultPlateId,
+    sourceAssetId: plateAssetId,
+    sourceFigureRef: plateAsset?.manual?.figure_ref ?? null,
+    sourcePageNum: plateAsset?.manual?.page_num ?? null,
   };
 }
