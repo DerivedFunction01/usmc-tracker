@@ -5,6 +5,10 @@ const ENUM_LABELS: Record<string, string> = {
   // Basis / provenance classes
   military_nsn_verified: "Verified NSN",
   nsn_proxy_verified: "Verified Proxy NSN",
+  commercial_verified: "Verified Commercial",
+  oem_verified: "Verified OEM",
+  unit_serial: "Unit Serial",
+  nsn_not_carried: "NSN Not Carried",
   commercial_proxy: "Commercial Equivalent",
   commercial_equivalent: "Commercial Equivalent",
   part_number_verified: "Verified Part Number",

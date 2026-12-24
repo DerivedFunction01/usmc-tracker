@@ -1,4 +1,4 @@
-# ARCH-JLTV JLTV (M1278/M1279/M1280)
+# ARCH-JLTV JLTV (M1278/M1279/M1280) (LOD 0 proxy)
 # basis: proxy, dimensional_claim: false
 # RC2: added exhaust_stack, rear_pintle_shackles, roof_antenna
 # RC3: fixed outward winding (positive signed volume) on cab_windshield, turret_ring

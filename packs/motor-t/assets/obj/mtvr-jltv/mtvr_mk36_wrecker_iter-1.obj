@@ -1,4 +1,4 @@
-# ARCH-WRECKER (MTVR MK36 7-Ton Wrecker)
+# ARCH-WRECKER (MTVR MK36 7-Ton Wrecker) (LOD 0 proxy)
 # basis: proxy | dimensional_claim: false
 # RC3: moved wrecker superstructure to rear +X chassis replacing open cargo_bed, removed MAJ-08-MTVR-MK23
 # wheel_count: 6 | RC2: split grouped wheel clusters into wheel_fl/fr/ml/mr/rl/rr

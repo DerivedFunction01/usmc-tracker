@@ -33,7 +33,7 @@ export function xmlEsc(s) {
 
 export class ObjBuilder {
   constructor(header) {
-    this.lines = [`# ${header}`, "# LOD 0-1 proxy silhouette (fastener-free, dimensional_claim: false)"];
+    this.lines = [`# ${header}`, "# basis: proxy, dimensional_claim: false"];
     this.vCount = 0;
   }
 
@@ -130,7 +130,7 @@ export function generateVehicleAssets() {
     ["mtvr_mk36_wrecker_iter-1", "Oshkosh MK36 Wrecker", 9.40, 2.49, 3.65, 0.65, "#444d38"],
   ];
   for (const [slug, label, length, width, height, wr, color] of vehicles) {
-    const ob = new ObjBuilder(`${label} (LOD 0 reference proxy)`);
+    const ob = new ObjBuilder(`${label} (LOD 0 proxy)`);
     ob.addBox("chassis", 0, 0, wr + 0.25, width, length * 0.92, 0.38);
     ob.addBox("cab", 0, length * 0.14, wr + 0.78, width * 0.90, length * 0.42, height - wr - 0.35);
     if (!slug.includes("trailer")) {
@@ -312,7 +312,7 @@ export function generateToolAssets() {
     for (let v = 1; v <= 4; v++) {
       idx += 1;
       const slug = `MT-TOOL-${String(idx).padStart(2, "0")}-${code}-v${v}`;
-      const ob = new ObjBuilder(`${label} Variant ${v} (parametric LOD 0)`);
+      const ob = new ObjBuilder(`${label} Variant ${v} (LOD 0 proxy)`);
       ob.addBox(slug, 0, 0, sz / 2, sx * (0.95 + 0.04 * v), sy, sz);
       ob.write(join(toolDir, `${slug}.obj`));
       writeSvg(join(toolDir, `${slug}.svg`), 96, 96,

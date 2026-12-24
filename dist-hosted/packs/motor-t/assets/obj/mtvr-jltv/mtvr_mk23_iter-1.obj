@@ -1,4 +1,4 @@
-# ARCH-MTVR (MTVR 7-Ton Cargo (MK23/MK25/MK27))
+# ARCH-MTVR (MTVR 7-Ton Cargo (MK23/MK25/MK27)) (LOD 0 proxy)
 # basis: proxy | dimensional_claim: false
 # RC3: removed zero-face wrapper group MAJ-08-MTVR-MK23
 # wheel_count: 6 | RC2: split grouped wheel clusters into wheel_fl/fr/ml/mr/rl/rr

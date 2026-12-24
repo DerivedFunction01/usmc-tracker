@@ -12,7 +12,8 @@
       "parts_eta": null,
       "owner_role": "MT_MAINT_CHIEF",
       "summary": "AM General M1152A1 Cargo #13 NMCM - ERO-2101",
-      "evidence_note": "Scheduled corrective maintenance hold logged 2026-12-20."
+      "evidence_note": "Scheduled corrective maintenance hold logged 2026-12-20.",
+      "basis": "proxy"
     },
     {
       "hold_id": "HOLD-MT-HV-C-014",
@@ -24,7 +25,8 @@
       "parts_eta": "2027-01-08",
       "owner_role": "MT_SUPPLY_REP",
       "summary": "AM General M1152A1 Cargo #14 NMCS - ERO-2102 (ETA 2027-01-08)",
-      "evidence_note": "Scheduled corrective maintenance hold logged 2026-12-20."
+      "evidence_note": "Scheduled corrective maintenance hold logged 2026-12-20.",
+      "basis": "proxy"
     },
     {
       "hold_id": "HOLD-MT-HV-A-008",
@@ -36,7 +38,8 @@
       "parts_eta": null,
       "owner_role": "MT_MAINT_CHIEF",
       "summary": "AM General M1151A1 Armament B1 #08 HOLD - ERO-2103",
-      "evidence_note": "Scheduled corrective maintenance hold logged 2026-12-20. Waiver: MLSR-008"
+      "evidence_note": "Scheduled corrective maintenance hold logged 2026-12-20. Waiver: MLSR-008",
+      "basis": "proxy"
     },
     {
       "hold_id": "HOLD-MT-HV-K-006",
@@ -48,7 +51,8 @@
       "parts_eta": null,
       "owner_role": "MT_MAINT_CHIEF",
       "summary": "AM General M1165A1 Command #06 NMCM - ERO-2104",
-      "evidence_note": "Scheduled corrective maintenance hold logged 2026-12-20."
+      "evidence_note": "Scheduled corrective maintenance hold logged 2026-12-20.",
+      "basis": "proxy"
     },
     {
       "hold_id": "HOLD-MT-MV-014",
@@ -60,7 +64,8 @@
       "parts_eta": null,
       "owner_role": "MT_MAINT_CHIEF",
       "summary": "Oshkosh MTVR 7-Ton #14 NMCM - ERO-2201",
-      "evidence_note": "Scheduled corrective maintenance hold logged 2026-12-20."
+      "evidence_note": "Scheduled corrective maintenance hold logged 2026-12-20.",
+      "basis": "proxy"
     },
     {
       "hold_id": "HOLD-MT-MV-015",
@@ -72,7 +77,8 @@
       "parts_eta": "2027-01-12",
       "owner_role": "MT_SUPPLY_REP",
       "summary": "Oshkosh MTVR 7-Ton #15 NMCS - ERO-2202 (ETA 2027-01-12)",
-      "evidence_note": "Scheduled corrective maintenance hold logged 2026-12-20."
+      "evidence_note": "Scheduled corrective maintenance hold logged 2026-12-20.",
+      "basis": "proxy"
     },
     {
       "hold_id": "HOLD-MT-MV-016",
@@ -84,7 +90,8 @@
       "parts_eta": null,
       "owner_role": "MT_MAINT_CHIEF",
       "summary": "Oshkosh MTVR 7-Ton #16 HOLD - ERO-2203",
-      "evidence_note": "Scheduled corrective maintenance hold logged 2026-12-20. Waiver: MLSR-016"
+      "evidence_note": "Scheduled corrective maintenance hold logged 2026-12-20. Waiver: MLSR-016",
+      "basis": "proxy"
     },
     {
       "hold_id": "HOLD-MT-JL-008",
@@ -96,7 +103,8 @@
       "parts_eta": null,
       "owner_role": "MT_MAINT_CHIEF",
       "summary": "Oshkosh JLTV #08 NMCM - ERO-2204",
-      "evidence_note": "Scheduled corrective maintenance hold logged 2026-12-20."
+      "evidence_note": "Scheduled corrective maintenance hold logged 2026-12-20.",
+      "basis": "proxy"
     },
     {
       "hold_id": "HOLD-MT-WK-002",
@@ -108,7 +116,8 @@
       "parts_eta": null,
       "owner_role": "MT_MAINT_CHIEF",
       "summary": "Oshkosh MTVR MK36 Wrecker #02 NMCM - ERO-2302",
-      "evidence_note": "Scheduled corrective maintenance hold logged 2026-12-20."
+      "evidence_note": "Scheduled corrective maintenance hold logged 2026-12-20.",
+      "basis": "proxy"
     },
     {
       "hold_id": "HOLD-TOOL-TW-050",
@@ -120,7 +129,8 @@
       "parts_eta": null,
       "owner_role": "MT_TOOL_ROOM",
       "summary": "Snap-on TechAngle 1/2\" Flex-Head 12.5-250 ft-lb #01 past due 2026-11-28 (>15-day MCO 4733.1 evacuation limit)",
-      "evidence_note": "Blocked from GO rollup until calibrated or swapped."
+      "evidence_note": "Blocked from GO rollup until calibrated or swapped.",
+      "basis": "proxy"
     },
     {
       "hold_id": "HOLD-TOOL-TW-038",
@@ -132,7 +142,8 @@
       "parts_eta": null,
       "owner_role": "MT_TOOL_ROOM",
       "summary": "Snap-on TechAngle 3/8\" Flex-Head 5-100 ft-lb #01 past due 2026-12-01 (>15-day MCO 4733.1 evacuation limit)",
-      "evidence_note": "Blocked from GO rollup until calibrated or swapped."
+      "evidence_note": "Blocked from GO rollup until calibrated or swapped.",
+      "basis": "proxy"
     }
   ]
 }
