@@ -22,6 +22,7 @@ import {
   type ViewKey,
 } from "../core/ports";
 import { normalizePackKey, packStorageKey, selectPackScopedData } from "../core/ports/facades/packScope";
+import { loadServedMmpTasks, saveServedMmpTasks, servedStateReachable } from "../core/servedState";
 import type { ThemePolarity } from "../core/domain/themeTypes";
 import type { MmpTask } from "../core/ports/facades/mmp";
 import starterMmpByPack from "virtual:pack-mmp-tasks";
@@ -202,6 +203,17 @@ export function App() {
   const [mmpTasks, setMmpTasks] = useState<MmpTask[]>([]);
   const chordTimerRef = useRef<number>(0);
   const mmpLoadedForRef = useRef<string | null>(null);
+  /** The board's standing in the deployment's served state: the
+   * doc hash pushes ride, the doc they preserve, and the task
+   * JSON last known to stand served (an unchanged set is not
+   * pushed again). Null where the served state does not stand
+   * for this pack: the local store alone carries the board. */
+  const mmpServedRef = useRef<{
+    packId: string;
+    baseHash: string;
+    doc: Record<string, unknown>;
+    json: string;
+  } | null>(null);
 
   const shellTitle = formatShellTitle(packs.ready, packs.population, packs.manifest?.display_name);
   const groups = useMemo(() => servedGroups(), []);
@@ -240,18 +252,56 @@ export function App() {
     setDrillItemId(null);
     if (!activePackStorageId) {
       mmpLoadedForRef.current = null;
+      mmpServedRef.current = null;
       setMmpTasks([]);
       return;
     }
     const restored = readPersistedMmpTasks(activePackStorageId);
     mmpLoadedForRef.current = activePackStorageId;
+    mmpServedRef.current = null;
     setMmpTasks(restored);
+    if (servedStateReachable()) {
+      const packId = activePackStorageId;
+      void loadServedMmpTasks(packId).then((served) => {
+        // A pack switch mid-flight retires this load: only the
+        // standing pack's served doc is adopted.
+        if (mmpLoadedForRef.current !== packId) return;
+        if (!served) return;
+        mmpServedRef.current = {
+          packId,
+          baseHash: served.baseHash,
+          doc: served.doc,
+          json: served.tasks ? JSON.stringify(served.tasks) : "",
+        };
+        if (served.tasks) setMmpTasks(served.tasks);
+      });
+    }
   }, [activePackStorageId]);
 
   useEffect(() => {
     if (!activePackStorageId) return;
     if (mmpLoadedForRef.current !== activePackStorageId) return;
     writePersistedMmpTasks(activePackStorageId, mmpTasks);
+    const served = mmpServedRef.current;
+    if (served && served.packId === activePackStorageId) {
+      const json = JSON.stringify(mmpTasks);
+      if (json !== served.json) {
+        served.json = json;
+        void saveServedMmpTasks(activePackStorageId, mmpTasks, served.baseHash, served.doc).then(
+          (hash) => {
+            if (mmpServedRef.current !== served) return;
+            if (hash) {
+              served.baseHash = hash;
+            } else {
+              // The write did not stand (a read-only deployment
+              // or a lost race): the local store keeps the
+              // board, and the next edit retries the push.
+              served.json = "";
+            }
+          }
+        );
+      }
+    }
   }, [activePackStorageId, mmpTasks]);
 
   useEffect(() => {
