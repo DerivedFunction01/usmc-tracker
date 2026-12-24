@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { SectionTabs, StatCard } from "../../../ui";
-import { buildNodeExceptionMap, type MmpStatus, type MmpTask } from "../../../core/ports/facades/mmp";
+import { SectionTabs, StatCard } from "../../ui";
+import { buildNodeExceptionMap, type MmpStatus, type MmpTask } from "../../core/ports/facades/mmp";
 import { MmpKanbanBoard } from "./mmp/MmpKanbanBoard";
 import { MmpCalendarView } from "./mmp/MmpCalendarView";
-import type { ViewKey } from "../../../core/ports";
+import type { ViewKey } from "../../core/ports";
 
 export interface MmpProps {
   tasks: MmpTask[];

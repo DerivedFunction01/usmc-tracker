@@ -313,7 +313,7 @@ export function App() {
       },
       {
         id: "records",
-        entries: (query) => {
+        entries: (query: string) => {
           if (!query.trim()) return [];
           return analytics.items.slice(0, 120).map((it) => ({
             id: it.id,
@@ -331,7 +331,7 @@ export function App() {
       },
       {
         id: "locations",
-        entries: (query) => {
+        entries: (query: string) => {
           if (!query.trim()) return [];
           return flatLocations.map((loc) => ({
             id: loc.id,

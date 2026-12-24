@@ -21,7 +21,7 @@ import { Input } from "../primitives/Input";
 import { Kbd } from "../primitives/Kbd";
 import { Select } from "../primitives/Select";
 import { EmptyStrip } from "../overlays/EmptyStrip";
-import { Modal } from "../overlays/Modal";
+import { Modal } from "../overlays/Overlay";
 
 export interface MediaRegionBox {
   id: string;

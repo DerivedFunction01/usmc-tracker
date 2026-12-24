@@ -15,6 +15,7 @@ import {
   SplitPane,
   StatusDot,
   type DataTableColumn,
+  type StatusTone,
 } from "../../ui";
 import { useRegister, type RegisterOptions, type Row, type ViewKey } from "../../core/ports";
 import {
@@ -35,13 +36,13 @@ function fscOf(nsn: unknown): string {
   return digits.length >= 4 ? digits.slice(0, 4) : "";
 }
 
-function statusTone(raw: unknown): "ok" | "warn" | "bad" | "neutral" {
+function statusTone(raw: unknown): StatusTone {
   const s = String(raw ?? "").toLowerCase();
-  if (!s) return "neutral";
+  if (!s) return "muted";
   if (s.includes("verified") || s.includes("ok") || s.includes("nominal") || s === "settled") return "ok";
   if (s.includes("missing") || s.includes("short") || s.includes("zero") || s.includes("damaged")) return "bad";
   if (s.includes("await") || s.includes("pending") || s.includes("unverif") || s.includes("discrep")) return "warn";
-  return "neutral";
+  return "muted";
 }
 
 function buildIdentityLine(item: Row): string {
@@ -377,7 +378,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
       priority: true,
       cell: (r) => (
         <span>
-          <StatusDot tone={statusTone(r.verification_status) === "neutral" ? "muted" : statusTone(r.verification_status)} />{" "}
+          <StatusDot tone={statusTone(r.verification_status)} />{" "}
           {humanLabel(r.verification_status) || "Unverified"}
         </span>
       ),

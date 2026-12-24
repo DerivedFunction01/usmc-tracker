@@ -9,7 +9,7 @@ import primitivesCss from "./ui/primitives.css";
 import layoutCss from "./ui/layout.css";
 import overlaysCss from "./ui/overlays.css";
 import mediaCss from "./ui/media.css";
-import viewsCss from "./views/views.css";
+import viewsCss from "./ui/views.css";
 
 declare global {
   interface Window {

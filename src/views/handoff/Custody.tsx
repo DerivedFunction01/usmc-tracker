@@ -16,9 +16,9 @@ import {
 import {
   useCustodyAndTurnover,
   type ActiveLoanerRow,
-  type JobRefKind,
   type TurnoverSnapshotRecord,
 } from "../../core/ports";
+import type { JobRefKind } from "../../core/domain/waveATypes";
 
 const DUE_HOUR_OPTIONS = [
   { value: "1", label: "1 hour" },
