@@ -646,7 +646,7 @@ function main() {
     schema: "mos-pack-manifest-v1", pack_id: "motor-t", mos_id: "MOTOR-T",
     display_name: "Motor Transport / HMMWV Fleet Showcase",
     pack_namespace: "packs/motor-t/", source_archive: "motor-t-spatial-assets-v3.1.0.zip",
-    register_ver: "mt-reg-2026.12.20-cots", labeling_ver: "mt-lbl-v3.1",
+    register_ver: "mt-reg-2026.12.24-mtd02", labeling_ver: "mt-lbl-v3.1",
     assets_ver: `mt-assets-${allFiles.length + 1}-v3.1.0`,
     dimensional_claim: false, basis: "proxy", lod_fastener_ban: true,
     inventory_row_count: invRows.length, archetype_count: ARCHETYPES.length,
