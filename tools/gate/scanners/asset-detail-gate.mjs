@@ -16,8 +16,11 @@ const SKIP_DIRS = new Set([
 
 const FLOORS = {
   vehicle: { minV: 400, minF: 350, minG: 8, minBytes: 18000 },
+  heavy_vehicle: { minV: 400, minF: 350, minG: 8, minBytes: 18000 },
   equipment: { minV: 300, minF: 250, minG: 6, minBytes: 12000 },
   structure: { minV: 120, minF: 120, minG: 3, minBytes: 5120 },
+  barrier: { minV: 120, minF: 120, minG: 3, minBytes: 5120 },
+  vegetation: { minV: 120, minF: 120, minG: 3, minBytes: 5120 },
   tool_case: { minV: 100, minF: 90, minG: 3, minBytes: 4000 },
   hand_tool: { minV: 48, minF: 40, minG: 2, minBytes: 1800 },
   fastener: { minV: 48, minF: 40, minG: 2, minBytes: 1800 },
@@ -176,14 +179,12 @@ function classifyLod(relPath, headerMeta) {
   return 0;
 }
 
-// Fastener identity is declared, not inferred: a fastener-assets-manifest names
-// each family's OBJ in families[].files.obj.path, resolved against the manifest's
-// own directory; an OBJ in that set carries the fastener class over filename heuristics.
-function discoverFastenerObjPaths(scanTarget) {
-  const paths = new Set();
-  const manifests = walkFiles(scanTarget, new Set([".json"])).filter(
-    (p) => basename(p) === "fastener-manifest.json"
-  );
+// Declared identity outranks inference: a class manifest (schema "<class>-assets-manifest")
+// names each family's OBJ in families[].files.obj.path, resolved against the manifest's
+// own directory; the class key is the schema prefix, hyphens as underscores.
+function discoverDeclaredClasses(scanTarget) {
+  const declared = new Map();
+  const manifests = walkFiles(scanTarget, new Set([".json"])).sort();
   for (const mPath of manifests) {
     let data;
     try {
@@ -191,20 +192,26 @@ function discoverFastenerObjPaths(scanTarget) {
     } catch {
       continue;
     }
-    if (!data || data.schema !== "fastener-assets-manifest") continue;
+    if (!data || typeof data.schema !== "string") continue;
+    const m = data.schema.match(/^([a-z0-9]+(?:-[a-z0-9]+)*)-assets-manifest$/);
+    if (!m) continue;
+    const classKey = m[1].replace(/-/g, "_");
     const dir = resolve(mPath, "..");
     const families = Array.isArray(data.families) ? data.families : [];
     for (const fam of families) {
       const objPath = fam && fam.files && fam.files.obj && fam.files.obj.path;
-      if (typeof objPath === "string" && objPath) paths.add(resolve(dir, objPath));
+      if (typeof objPath === "string" && objPath) {
+        const resolved = resolve(dir, objPath);
+        if (!declared.has(resolved)) declared.set(resolved, classKey);
+      }
     }
   }
-  return paths;
+  return declared;
 }
 
-function classifyAsset(relPath, stats, fullPath, fastenerObjPaths) {
-  if (fullPath && fastenerObjPaths && fastenerObjPaths.has(fullPath)) {
-    return "fastener";
+function classifyAsset(relPath, stats, fullPath, declaredClasses) {
+  if (fullPath && declaredClasses && declaredClasses.has(fullPath)) {
+    return declaredClasses.get(fullPath);
   }
   const lp = relPath.toLowerCase();
   const fn = basename(lp);
@@ -334,7 +341,7 @@ function main() {
 
   const extManifest = loadExternalManifest(opts.manifest);
   const manifestIndex = indexManifestAssets(extManifest);
-  const fastenerObjPaths = discoverFastenerObjPaths(scanTarget);
+  const declaredClasses = discoverDeclaredClasses(scanTarget);
 
   const violations = [];
   const warnings = [];
@@ -360,8 +367,8 @@ function main() {
 
     const stats = parseObjFile(fullPath);
     const lod = classifyLod(relPath, stats.headerMeta);
-    const assetClass = classifyAsset(relPath, stats, fullPath, fastenerObjPaths);
-    const floor = FLOORS[assetClass];
+    const assetClass = classifyAsset(relPath, stats, fullPath, declaredClasses);
+    const floor = FLOORS[assetClass] || FLOORS.equipment;
     const typeKey = normalizeAssetTypeKey(relPath);
     const mEntry =
       manifestIndex.get(fnLower) ||
