@@ -4813,3 +4813,53 @@ implemented-unverified 170, closed-verified
 36, closed-other 4), closed residue lines
 21, all-time total 522; standing whole plus
 residues equals the all-time total.
+Maintenance 2026-12-24 (correction to the
+MTD-08 carriage's standing-items record;
+act record motor-t-mtd06-state-columns-
+carriage-2026-12-24.md in webapp-loop): the
+second standing item recorded in the
+preceding entry, the MTD-06 carriage item,
+is corrected in state. It does not stand
+unexecuted. The register-side restatement
+of the two end-item rows' state columns
+(MT-00001 and MT-00002: status and
+other_qty_records restated to name the
+joined served population and its state
+counts) stands executed whole at the
+MTD-06 landing, commit 6848cef on dev, in
+dev's ancestry at the census's own basis
+tip; the census's section 5 text
+mis-described the state its own section
+1.1 reading measured (status 2 of 80, the
+two populated rows being the two end
+items). The verification account stands on
+the act record: the join recomputed
+independently from dev at 23d1966, the
+readiness counts per joined vehicle from
+packs/motor-t/vehicle_state.json matching
+both rows' status strings exactly
+(MT-00001: 28 vehicles, FMC 24, NMCM 2,
+NMCS 1, HOLD 1, its archetypes ARCH-HMMWV-
+CARGO 14, ARCH-HMMWV-ARM 8, ARCH-HMMWV-CMD
+6; MT-00002: 18 vehicles, FMC 14, NMCM 2,
+NMCS 1, HOLD 1, its archetypes ARCH-MTVR
+16, ARCH-WRECKER 2), the unjoined sets
+standing as the census states them
+(ARCH-JLTV 8, ARCH-TRAILER 6); the rebuilt
+register snapshot hash-true to the dev
+register lock, the loose items.csv
+byte-identical to the snapshot's, the
+lock and pack manifest restated
+(register_ver mt-reg-2026.12.24-mtd06),
+and the snapshot branch register-
+snapshots/motor-t-3521-3531 at 11b200c
+carrying the identical rebuilt snapshot
+with its two rows restated identically.
+No row's state moves in this act and no
+other standing item is touched. Settled
+face unchanged: standing whole 501 unique
+(open 291, implemented-unverified 170,
+closed-verified 36, closed-other 4),
+closed residue lines 21, all-time total
+522; standing whole plus residues equals
+the all-time total.
