@@ -252,12 +252,12 @@ register's vocabulary.
 | CB-0 | The named scanner absent from the published tree (the scanner as a contract) | B | archived (act V3) | Closed residue: the row stands whole and unedited in webapp-loop/gap-register-archive.md (batch 1, 2026-12-21), consumed by gemini-critic-3.md (Gemini’s instrument at 19/19 at checkpoint-012, graded at the third pass) |
 | CB-SF2 | The decision act and the requisition leg | B | open | R18 wall; consolidated at CP-17 |
 | CB-SF5 | The single-item count-session scope | B | open | R18 wall; per-item scope at code and fixture level on G, the pack round-trip leg standing (CP-12) |
-| CB-SF6 | The lifecycle acts | B | open | CP-18 |
-| CB-SF7 | The resolution acts | B | open | CP-10 |
-| CB-SF8 | Custody kinds and expected return | B | open | CP-19 |
-| CB-SF9 | The kit-split derivation | B | open | CP-21 |
-| CB-SF10 | The location movement record | B | open | CP-24 |
-| CB-SF11 | The programme-to-record linkage | B | open | Carried open on G's own face at cp011 and cp012; CP-22 |
+| CB-SF6 | The lifecycle acts | B | implemented-unverified | CP-18. Execution (2026-12-24, OH-03, landed on dev at 4dded58): the performing port stands (useLifecycleActs, every act built through buildLifecycleActRecord) with the Inspector's act form and performed-acts list; closure awaits Union 1's gate account and critic at checkpoint-044 |
+| CB-SF7 | The resolution acts | B | implemented-unverified | CP-10. Execution (2026-12-24, OH-03, dev 4dded58): buildQueueResolutionAct stands in the domain contracts and useQueueResolutions performs it; a location-assigning triage decision writes its queue-resolution act in the same performance; closure at Union 1 |
+| CB-SF8 | Custody kinds and expected return | B | implemented-unverified | CP-19. Execution (2026-12-24, OH-03, dev 4dded58): every performed custody record is built through buildCustodyEventRecord, and transfer, loan, and subcustody stand performable on the Custody surface with directing authority and expected return; closure at Union 1 |
+| CB-SF9 | The kit-split derivation | B | implemented-unverified | CP-21. Execution (2026-12-24, OH-03, dev 4dded58): useKitSplits serves deriveKitSplits and the Inspector's Containment segment consumes it; closure at Union 1 |
+| CB-SF10 | The location movement record | B | implemented-unverified | CP-24. Execution (2026-12-24, OH-03, dev 4dded58): useItemMovements performs movements through buildLocationMovementRecord, a location-assigning triage decision writes the append-only movement record in the same performance, and History lists an item's movements; closure at Union 1 |
+| CB-SF11 | The programme-to-record linkage | B | implemented-unverified | Carried open on G's own face at cp011 and cp012; CP-22. Execution (2026-12-24, OH-03, dev 4dded58): useProgrammeExposure serves getProgrammeExposureSummary on the Audit packet's Programme Linkage section in both its forms; closure at Union 1 |
 
 ## 5. From the standing findings (SF)
 
@@ -273,14 +273,14 @@ front matter records.
 | SF3 | The shared base's ports misstate two served shapes | R | closed-other | legacy-retired-base: corrected inside a round-1 lane of its era; carried at CP-45 for the analogue check |
 | SF4 | The design language does not state where the storage-status surface lives in a themed build | R | closed-other | legacy-retired-base: a question of the retired locked language; CP-45 |
 | SF5 | The served count-session scopes cannot name a single item | B | open | R18 wall; CP-12 |
-| SF6 | The lifecycle acts have schema and no act | B | open | CP-18 |
-| SF7 | The resolution queues have no resolution act | B | open | CP-10 |
-| SF8 | Custody kinds and expected return have no writing surface | B | open | CP-19 |
-| SF9 | Kit split state is not derivable | B | open | CP-21 |
-| SF10 | Location is a field, not a movement record | B | open | CP-24 |
-| SF11 | No served field links item rows to programmes | B | open | CP-22 |
+| SF6 | The lifecycle acts have schema and no act | B | implemented-unverified | CP-18; executed under OH-03 (dev 4dded58), stands whole at CP-18's movement |
+| SF7 | The resolution queues have no resolution act | B | implemented-unverified | CP-10; executed under OH-03 (dev 4dded58), stands whole at CP-10's movement |
+| SF8 | Custody kinds and expected return have no writing surface | B | implemented-unverified | CP-19; executed under OH-03 (dev 4dded58), stands whole at CP-19's movement |
+| SF9 | Kit split state is not derivable | B | implemented-unverified | CP-21; executed under OH-03 (dev 4dded58), stands whole at CP-21's movement |
+| SF10 | Location is a field, not a movement record | B | implemented-unverified | CP-24; executed under OH-03 (dev 4dded58), stands whole at CP-24's movement |
+| SF11 | No served field links item rows to programmes | B | implemented-unverified | CP-22; executed under OH-03 (dev 4dded58), stands whole at CP-22's movement |
 | SF12 | No governed token or component system governs the surfaces | F | open | Filed by the specimen fold against the fold line; CP-06 |
-| SF13 | Per-location levels stand nowhere in the register | B | open | CP-11 |
+| SF13 | Per-location levels stand nowhere in the register | B | implemented-unverified | CP-11; executed under OH-03 (dev 4dded58) on the derivation's basis restated at CP-11: no per-location min/max setting stands in pack data, and levels derive from standing quantities and shortfall weight; the min/max limb stands open at IO-33 |
 
 ## 6. From the I/O register (IO)
 
@@ -307,11 +307,11 @@ these items for correction. Owner unclaimed throughout.
 | IO-11 | Spatial asset zip intake in the viewer | B | open | Class (ii) |
 | IO-12 | Workbook intake as diff, not overwrite | B | open | CP-16 |
 | IO-13 | Back-entry with dual timestamps | B | open | CP-15 |
-| IO-14 | The lifecycle acts have schema and no act (SF6 filing) | B | open | Stands whole at SF6 / CP-18 |
+| IO-14 | The lifecycle acts have schema and no act (SF6 filing) | B | implemented-unverified | Stands whole at SF6 / CP-18; executed under OH-03 (dev 4dded58) on CP-18's movement |
 | IO-15 | Standalone broken-tool report (SF6 member) | B | open | CP-18 |
 | IO-16 | FOD walk-down collection and trending (SF6 member) | B | open | CP-18 |
 | IO-17 | The resolution queues have no resolution act (SF7 filing) | B | open | Stands whole at SF7 / CP-10 |
-| IO-18 | Custody kinds and expected return (SF8 filing) | B | open | Stands whole at SF8 / CP-19 |
+| IO-18 | Custody kinds and expected return (SF8 filing) | B | implemented-unverified | Stands whole at SF8 / CP-19; executed under OH-03 (dev 4dded58) on CP-19's movement |
 | IO-19 | Kit split state is not derivable (SF9 filing) | B | open | Stands whole at SF9 / CP-21 |
 | IO-20 | Location is a field, not a movement record (SF10 filing) | B | open | Stands whole at SF10 / CP-24 |
 | IO-21 | Direct register record creation and edit | B | open | CP-09 |
@@ -352,21 +352,21 @@ at seeding.
 | CP-07 | First run, empty states, and data-basis honesty | B | open | Cured (F). Partial (G): the face boots at no pack loaded with an import instruction |
 | CP-08 | Home analytics, readiness reporting, and events density | B | open | Density cured (F). Open (G): no pack-loaded density run stands in a successor checkpoint's QA |
 | CP-09 | Register record creation and edit | B | open | Open (B): no act creates or edits a register record on either line |
-| CP-10 | Resolution queues: destinations, work lists, and settlement acts | B | open | Open (B): queue evidence served read-only; no settlement act stands |
-| CP-11 | Per-location levels and the low-stock derivation | B | open | Open (B): no per-location min/max, no served low-stock derivation |
+| CP-10 | Resolution queues: destinations, work lists, and settlement acts | B | implemented-unverified | Implemented (B): the settlement act stands — buildQueueResolutionAct in the domain contracts (a queue settles only with its settled value and its settler named), performed through useQueueResolutions, and a location-assigning triage decision settles its queue in the same performance. Executed under OH-03 (dev 4dded58); closure awaits Union 1's gate account and critic at checkpoint-044 |
+| CP-11 | Per-location levels and the low-stock derivation | B | implemented-unverified | Implemented (B) on the derivation's basis: deriveLocationLevels serves each location's levels (items standing, summed on-hand, shortfall items and units short, low-stock item ids named) from the register's standing quantities, consumed at Place's selected location; no per-location min/max setting stands in pack data, so no threshold leg stands and the min/max limb stands open at IO-33. Executed under OH-03 (dev 4dded58); closure at Union 1 |
 | CP-12 | Count-session scopes, including the per-item scope | B | open | Open (F): kit and location scopes only. Partial (G): per-item scope at code and fixture level, round-trip leg standing |
 | CP-13 | Count close programme: blind entry, comparator, recount, sign-off, coded reasons, cadence | B | open | Partial (B): surface forms stand; the programme elements stand open or unproven in served form |
 | CP-14 | Capture at the act: phone capture surface and barcode or code capture | B | open | Partial (B): code-entry form stands on F; no camera or scanner leg stands |
 | CP-15 | Transcription intake and back-entry | B | open | Partial (B): the intake surface stands on F; the served propose-and-confirm loop stands open |
 | CP-16 | Workbook intake and import error forms | B | open | Open (B): import succeeds whole or refuses whole on both lines |
 | CP-17 | Decision acts and the requisition leg | B | open | Open (B): no served decision act, no requisition state change |
-| CP-18 | Lifecycle acts and lifecycle records | B | open | Open (B): tables and forms stand, no act writes them, held rows at zero |
-| CP-19 | Custody kinds, directing authority, records travel, expected return | B | open | Open (B): served custody is issue and return only |
+| CP-18 | Lifecycle acts and lifecycle records | B | implemented-unverified | Implemented (B): the acts write — useLifecycleActs performs every kind through buildLifecycleActRecord, the Register Inspector carries the act form and the item's performed-acts list, and the storage round trip stands in the node suite for every act kind. Executed under OH-03 (dev 4dded58); closure at Union 1 |
+| CP-19 | Custody kinds, directing authority, records travel, expected return | B | implemented-unverified | Implemented (B): every performed custody record is built through buildCustodyEventRecord, so directing authority binds at performance on the kinds that require it and expected return is carried; transfer, loan, and subcustody stand performable on the Custody surface beside checkout, return, and flag-broken. Executed under OH-03 (dev 4dded58); closure at Union 1 |
 | CP-20 | Shift turnover and the External Custody Holder shell | B | open | Open (B): no served signed turnover object, no second shell |
-| CP-21 | Kit-split derivation and surface consumption | B | open | Open (F). Partial (G): derivation stands, the consumption leg ungraded |
-| CP-22 | Programme-to-record linkage and the audit partition | B | open | Open (B): no served linkage field; G's unlinked-weight disclosure stands as the honest interim form |
+| CP-21 | Kit-split derivation and surface consumption | B | implemented-unverified | Implemented (B): the derivation is served through useKitSplits and consumed in the Register Inspector's Containment segment, each kit's split standing read there. Executed under OH-03 (dev 4dded58); the consumption reading grades at Union 1 |
+| CP-22 | Programme-to-record linkage and the audit partition | B | implemented-unverified | Implemented (B): getProgrammeExposureSummary is served through useProgrammeExposure on the Audit packet's Programme Linkage section, the linked partition and the unlinked disclosure both standing in served form. Executed under OH-03 (dev 4dded58); closure at Union 1 |
 | CP-23 | Evidence-to-slot attachment derivation | B | open | Legacy-only in its source (SF1): the pass first establishes whether an analogue stands on the current lines |
-| CP-24 | Location movement record | B | open | Open (B): location is a field set at import; no published run performs a move and reads the trail |
+| CP-24 | Location movement record | B | implemented-unverified | Implemented (B): movements perform through useItemMovements under buildLocationMovementRecord; a location-assigning triage decision writes its append-only movement record in the same performance, and the Inspector's History lists the item's trail. Executed under OH-03 (dev 4dded58); closure at Union 1 |
 | CP-25 | Spatial and place surfaces: proxy models, anchored callouts, fidelity presentation | B | open | Stand-in presentation open (B): proxy existence is not a flag (the stand-in rule); zero anchored regions in held data on F |
 | CP-26 | Media mappings and the asset delivery path | B | open | Partial (F): the interface swaps cleanly, media flows through the store's own cache, not the port |
 | CP-27 | Asset removal and tombstone records | B | open | Open (F): content addressing stands, no tombstone record exists. Uncensused (G) |
@@ -4267,3 +4267,44 @@ implemented-unverified 19, closed-verified 33,
 closed-other 3), closed residue lines 21,
 all-time total 520; standing whole plus
 residues equals the all-time total.
+
+Maintenance 2026-12-24 (the OH-03 landing: the
+served act layer, an overhaul remainder step):
+OH-03 stands landed on dev at 4dded58, rebased
+over the folder-density cure, the pack-layout
+enforcement act, and the test spine, the
+rebase's import restatements carried in the
+landing commit; on the landed tree typecheck
+stands clean, test-db-inline reads 8 of 8,
+the record-governance suite reads all-pass,
+test:workstate reads all-pass, and the offline
+build and roundtrip close, the full gate
+standing as Union 1's over the union tree.
+On this evidence CB-SF6, CB-SF7, CB-SF8,
+CB-SF9, CB-SF10, and CB-SF11 move open to
+implemented-unverified, and with them their
+cross-referenced rows CP-18, CP-10, CP-24,
+CP-19, CP-21, CP-22, SF6, SF7, SF8, SF9, SF10,
+SF11, IO-14, and IO-18; CP-11 and SF13 move on
+the same evidence with their notes restated to
+the derivation's basis (no per-location min/max
+setting stands in pack data; levels derive
+from standing quantities and shortfall weight;
+the min/max limb stands open at IO-33).
+CB-SF2, CP-17, and SF2 do not move: the clause
+stands in its standing form as re-measured by
+the act. One exception stands against the
+act's proposal: DV-005, in the divergence
+register, does not move — its face names a
+published FOD trending derivation for the
+IO-16 member among CB-SF6's closing evidence,
+and the act built no trending derivation, so
+the row does not stand as the proposal
+describes; the divergence register is
+untouched by this act and its face stands.
+Settled face after this act: standing whole
+499 unique (open 422, implemented-unverified
+41, closed-verified 33, closed-other 3),
+closed residue lines 21, all-time total 520;
+standing whole plus residues equals the
+all-time total.
