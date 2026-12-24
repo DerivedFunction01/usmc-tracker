@@ -5,7 +5,8 @@
       "src/ui/layout": 11,
       "src/ui/primitives": 15,
       "tools/gate/scanners": 15,
-      "tools/gate/scanners/rendered": 13
+      "tools/gate/scanners/rendered": 13,
+      "tools/gate/sds/scanners": 14
     },
     "cap": 15,
     "creep": 10,

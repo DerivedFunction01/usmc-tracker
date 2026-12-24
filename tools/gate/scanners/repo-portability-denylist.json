@@ -29,13 +29,14 @@
     ".wasm"
   ],
   "scanner_rule_files": [
-    "scripts/gates/scanner/blocking_gate_checks.py",
-    "scripts/gates/scanner/blocking_gate_scanner.py",
-    "scripts/gates/scanner/release_integrity_checks.py",
-    "scripts/gates/scanner/scanner_extensions.py",
-    "scripts/gates/sds_bundle/backend/foundation/scanners/content/portability.py",
-    "scripts/gates/sds_bundle/backend/foundation/scanners/content/skill_form.py",
-    "scripts/gates/sds_bundle/backend/foundation/scanners/runtime/port_boundary.py"
+    "tools/gate/scanners/blocking/blocking-gate.mjs",
+    "tools/gate/blocking/blocking-gate-checks.mjs",
+    "tools/gate/blocking/blocking-gate-packs.mjs",
+    "tools/gate/blocking/blocking-gate-lib.mjs",
+    "tools/gate/scanners/ported/cp016-gate.mjs",
+    "tools/gate/cp016-extensions.mjs",
+    "tools/gate/sds/scanners/portability.mjs",
+    "tools/gate/sds/scanners/import-boundary.mjs"
   ],
   "rules": [
     {

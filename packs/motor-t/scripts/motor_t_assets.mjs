@@ -224,7 +224,7 @@ export function generateBayAssets() {
       `<line x1="${pyFixed(x + 8, 0)}" y1="250" x2="${pyFixed(x + pw - 8, 0)}" y2="250" stroke="#c87d1a" stroke-width="3"/></g>`);
     x += pw;
   }
-  elems.push('  <text x="290" y="272" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#33414e">MOTOR T GARAGE BAY - 53.0 x 22.5 m (1,192.5 m²) · basis: proxy · dimensional_claim: false · Zero Real Addresses/GPS</text>');
+  elems.push('  <text x="290" y="272" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#33414e">MOTOR T GARAGE BAY - 53.0 x 22.5 m (1,192.5 m²), basis: proxy, dimensional_claim: false, Zero Real Addresses/GPS</text>');
   writeSvg(join(bayDir, "mt_garage_floorplan_iter-1.svg"), 580, 285, elems.join("\n"), "Motor T Garage Bay Floorplan", 'data-basis="proxy" data-dimensional-claim="false"');
   writeSvg(join(bayDir, "mt_garage_elevation_iter-1.svg"), 580, 180,
     '  <rect x="25" y="40" width="530" height="90" fill="#eef2f5" stroke="#22303c" stroke-width="2"/>\n' +
@@ -235,7 +235,7 @@ export function generateBayAssets() {
     '  <rect x="285" y="55" width="54" height="75" fill="#cbd5df" stroke="#475569"/>\n' +
     '  <rect x="355" y="55" width="54" height="75" fill="#cbd5df" stroke="#475569"/>\n' +
     '  <rect x="425" y="50" width="64" height="80" fill="#cbd5df" stroke="#475569"/>\n' +
-    '  <text x="290" y="156" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#33414e">SOUTH ELEVATION - 7 OH Doors + Weld/Tire Bay · Clear H=7.5 m Proxy</text>',
+    '  <text x="290" y="156" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#33414e">SOUTH ELEVATION - 7 OH Doors + Weld/Tire Bay, Clear H=7.5 m Proxy</text>',
     "Motor T Garage Elevation");
   for (const [slug, title, w, d, h] of bayItems) {
     const base = slug.replace("_iter-1", "");
@@ -280,7 +280,7 @@ export function generateYardAssets() {
     '  <g data-zone="MT-YD-TRAILER"><rect x="460" y="210" width="100" height="90" fill="#e9e4ef" stroke="#5b4573" stroke-width="1.5"/>' +
     '<text x="510" y="255" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="600" fill="#3d2b52">MT-YD-TRAILER</text>' +
     '<text x="510" y="270" text-anchor="middle" font-family="sans-serif" font-size="8.5" fill="#5b4573">M1102 / M105</text></g>',
-    '  <text x="300" y="346" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#33414e">OUTSIDE MOTOR POOL SCHEMATIC (95x55 m proxy · Zero Satellite / Zero GPS / Zero Street Labels)</text>',
+    '  <text x="300" y="346" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#33414e">OUTSIDE MOTOR POOL SCHEMATIC (95x55 m proxy, Zero Satellite / Zero GPS / Zero Street Labels)</text>',
   ].join("\n");
   writeSvg(join(yardDir, "mt_yard_layout_top_iter-1.svg"), 600, 355, yardSvg, "Outside Motor Pool Layout", 'data-privacy="clean" data-dimensional-claim="false"');
   for (const [fn, title, fill] of [
@@ -293,7 +293,7 @@ export function generateYardAssets() {
     writeSvg(join(yardDir, fn), 240, 120,
       `  <rect x="16" y="16" width="208" height="76" rx="4" fill="${fill}" stroke="#33414e" stroke-width="1.5"/>\n` +
       `  <text x="120" y="58" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="600" fill="#1e2a34">${xmlEsc(title)}</text>\n` +
-      `  <text x="120" y="108" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#516170">basis: proxy · privacy-clean</text>`, title);
+      `  <text x="120" y="108" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#516170">basis: proxy, privacy-clean</text>`, title);
   }
 }
 
