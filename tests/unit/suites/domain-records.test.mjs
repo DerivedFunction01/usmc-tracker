@@ -1,6 +1,6 @@
 /* Unit suite: record governance, workflow contracts, and the xlsx
- * writer. Covers src/core/domain/recordGovernance.ts,
- * workflowContracts.ts, and xlsxWriter.ts over fictional fixtures.
+ * writer. Covers src/core/domain/governance/recordGovernance.ts,
+ * governance/workflowContracts.ts, and xlsx/xlsxWriter.ts over fictional fixtures.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";

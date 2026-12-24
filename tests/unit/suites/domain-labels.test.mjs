@@ -1,5 +1,5 @@
 /* Unit suite: domain labels, locate routes, and substrate guards.
- * Covers src/core/domain/humanLabels.ts, locateRoute.ts,
+ * Covers src/core/domain/labels/humanLabels.ts, locateRoute.ts,
  * mediaHotspot.ts, and structureFamily.ts.
  */
 import assert from "node:assert/strict";

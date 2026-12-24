@@ -1,6 +1,6 @@
 /* Unit suite: work-package rollup engine and MMP schema.
- * Covers src/core/domain/workPackageRollup.ts,
- * workPackageSchema.ts, and mmpSchema.ts over fictional fixtures.
+ * Covers src/core/domain/plan/workPackageRollup.ts,
+ * plan/workPackageSchema.ts, and plan/mmpSchema.ts over fictional fixtures.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
