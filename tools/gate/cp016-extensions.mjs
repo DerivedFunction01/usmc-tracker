@@ -4,7 +4,6 @@
  * Helper module for tools/gate/scanners/cp016-gate.mjs; lives outside
  * scanners/ so the registry does not discover it as a leg.
  */
-import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { readZipMembers } from "./zip-members.mjs";
@@ -665,6 +664,4 @@ export function scanXlsxForCrossPackLeaks(xlsxPath, repoRoot, xlsxTokens = null)
   return [findings.length === 0 ? "PASS" : "FAIL", findings];
 }
 
-export function sha256File(path) {
-  return createHash("sha256").update(readFileSync(path)).digest("hex");
-}
+export { sha256File } from "../../scripts/derive-manifest-evidence.mjs";

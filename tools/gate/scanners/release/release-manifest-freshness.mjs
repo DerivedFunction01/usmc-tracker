@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Fail-closed in-tree RELEASE-MANIFEST.json artifact hash-freshness gate (DV-050 cure).
-import { createHash } from "node:crypto";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { sha256Bytes, sha256File } from "../../../../scripts/derive-manifest-evidence.mjs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -15,10 +15,6 @@ function parseArgs(argv) {
     else if (!a.startsWith("-")) target = resolve(a);
   }
   return { target, selfCheck };
-}
-
-function sha256File(p) {
-  return createHash("sha256").update(readFileSync(p)).digest("hex");
 }
 
 function checkManifest(root) {
@@ -57,7 +53,7 @@ function checkManifest(root) {
     }
     const buf = readFileSync(full);
     const actualBytes = buf.length;
-    const actualSha = createHash("sha256").update(buf).digest("hex");
+    const actualSha = sha256Bytes(buf);
     if (actualBytes !== entry.bytes) {
       findings.push({ rule: "MANIFEST-BYTES-STALE", key, path: entry.path, expected: entry.bytes, actual: actualBytes });
     }
