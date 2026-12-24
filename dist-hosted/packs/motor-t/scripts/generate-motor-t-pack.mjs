@@ -14,6 +14,8 @@ import {
   writeJson,
 } from "./motor_t_assets.mjs";
 import { F } from "./pyformat.mjs";
+import { buildWorkPackages } from "./motor_t_packages.mjs";
+import { applySeedCures, countsByField, writeComposedPair } from "./seed_compose.mjs";
 
 const ARCHETYPES = [
   {
@@ -117,6 +119,10 @@ function buildInventoryAndTriage() {
     if (!("nsn" in kw)) kw.nsn = "";
     if (!("nsn_pn" in kw)) kw.nsn_pn = kw.nsn || kw.part_number || "";
     if (!("catalog_ref_type" in kw)) kw.catalog_ref_type = "unit_serial";
+    if (!("figure" in kw)) kw.figure = null;
+    if (!("item" in kw)) kw.item = null;
+    if (!("cage" in kw)) kw.cage = null;
+    if (!("configuration" in kw)) kw.configuration = null;
     rows.push(kw);
   }
 
@@ -170,7 +176,7 @@ function buildInventoryAndTriage() {
       addRow({
         uid, parent_sys: "BN-MT-HQ", archetype_uid: arch,
         item_kind: isTrailer ? "trailer" : "vehicle",
-        manufacturer: mfr, model, part_number: pnRef, nsn: "",
+        manufacturer: mfr, model, part_number: "", configuration: pnRef, nsn: "",
         nsn_pn: `${mfr} ${model}`,
         catalog_ref_type: "oem_verified",
         label: fmtI(lblFmt, i), category: isTrailer ? "Trailer" : "Vehicle",
@@ -190,6 +196,7 @@ function buildInventoryAndTriage() {
           owner_role: status === "NMCS" ? "MT_SUPPLY_REP" : "MT_MAINT_CHIEF",
           summary: `${fmtI(lblFmt, i)} ${status} - ${eroSr || "pending SR"}` + (nmcsEta ? ` (ETA ${nmcsEta})` : ""),
           evidence_note: sl3Waiver ? `Scheduled corrective maintenance hold logged ${REF_DATE}. Waiver: ${sl3Waiver}` : `Scheduled corrective maintenance hold logged ${REF_DATE}.`,
+          basis: "proxy",
         });
       }
     }
@@ -197,17 +204,17 @@ function buildInventoryAndTriage() {
 
   // --- 378 SL-3 / BII nested child rows (real commercial proxy brands where unverified NSN) ---
   const biiTemplatesVeh = [
-    ["JACK", "Bottle Jack & Lug Wrench Kit", "Hein-Werner", "HW93652-ref", ""],
-    ["CHOCK", "Heavy-Duty Wheel Chock Pair", "Checkers", "UC1500-ref", ""],
-    ["EXT", "ABC 5-lb Fire Extinguisher", "Amerex", "B500T-ref", ""],
-    ["TRI", "DOT Warning Triangle Kit (3-pc)", "Peterson", "B105-ref", ""],
-    ["FAID", "Vehicle First-Aid Trauma Kit", "First Aid Only", "90580-ref", ""],
+    ["JACK", "Bottle Jack & Lug Wrench Kit", "Hein-Werner", "HW93652", ""],
+    ["CHOCK", "Heavy-Duty Wheel Chock Pair", "Checkers", "UC1500", ""],
+    ["EXT", "ABC 5-lb Fire Extinguisher", "Amerex", "B500T", ""],
+    ["TRI", "DOT Warning Triangle Kit (3-pc)", "Peterson", "", ""],
+    ["FAID", "Vehicle First-Aid Trauma Kit", "First Aid Only", "90580", ""],
     ["SLAVE", "NATO 24V Slave Cable", "AM General", "TM-9-2320-387-10-BII", ""],
   ];
   const biiTemplatesTrl = [
-    ["CHOCK", "Trailer Wheel Chock Pair", "Checkers", "UC1500-ref", ""],
-    ["STRAP", "Cargo Tie-Down Ratchet Strap Set", "Ancra", "49246-ref", ""],
-    ["LIGHT", "7-Pin Inter-Vehicle Cable", "Pollak", "12-710-ref", ""],
+    ["CHOCK", "Trailer Wheel Chock Pair", "Checkers", "UC1500", ""],
+    ["STRAP", "Cargo Tie-Down Ratchet Strap Set", "Ancra", "", ""],
+    ["LIGHT", "7-Pin Inter-Vehicle Cable", "Pollak", "", ""],
   ];
   let sl3Count = 0;
   for (const [uid, arch] of vehUids) {
@@ -231,12 +238,12 @@ function buildInventoryAndTriage() {
   }
 
   const extraBii = [
-    ["TOW", "Heavy Tow Bar Assembly", "Demco / OEM", "TOW-BAR-HD-ref", ""],
-    ["CHAIN", "Grade 100 Recovery Chain & Clevis Set", "Crosby", "G100-ref", ""],
-    ["SNATCH", "16T Heavy Recovery Snatch Block", "Crosby / McKissick", "418-ref", ""],
-    ["PIONEER", "Pioneer Tool Rack (Axe/Shovel/Pick)", "Ames / Fiskars", "BII-PIO-ref", ""],
-    ["JERRY", "5-Gal NATO Steel Fuel Can", "Scepter / Midwest", "MFC-20L-ref", ""],
-    ["DRIP", "Galvanized PMCS Drip Pan", "Plews / Edelmann", "DRIP-GALV-ref", ""],
+    ["TOW", "Heavy Tow Bar Assembly", "Demco / OEM", "", ""],
+    ["CHAIN", "Grade 100 Recovery Chain & Clevis Set", "Crosby", "", ""],
+    ["SNATCH", "16T Heavy Recovery Snatch Block", "Crosby / McKissick", "418", ""],
+    ["PIONEER", "Pioneer Tool Rack (Axe/Shovel/Pick)", "Ames / Fiskars", "12340288", ""],
+    ["JERRY", "5-Gal NATO Steel Fuel Can", "Scepter / Midwest", "05482", ""],
+    ["DRIP", "Galvanized PMCS Drip Pan", "Plews / Edelmann", "", ""],
   ];
   for (let g = 1; g <= 6; g++) {
     for (const [code, name, mfr, pn, nsn] of extraBii) {
@@ -277,6 +284,7 @@ function buildInventoryAndTriage() {
         owner_role: "MT_TOOL_ROOM",
         summary: `${label} past due ${cdue} (>15-day MCO 4733.1 evacuation limit)`,
         evidence_note: "Blocked from GO rollup until calibrated or swapped.",
+        basis: "proxy",
       });
     }
   }
@@ -286,7 +294,7 @@ function buildInventoryAndTriage() {
     ["Fluke", "87V Industrial TRMS", "87V", "Fluke 87V Industrial TRMS Multimeter"],
     ["Nexiq", "USB-Link 3 Wireless", "121052", "Nexiq USB-Link 3 Wireless J1939 VCI"],
     ["Nexiq", "USB-Link 3 Wired", "121054", "Nexiq USB-Link 3 Wired J1939 VCI"],
-    ["Mitutoyo", "Digimatic Caliper 6\"", "500-196-30-ref", "Mitutoyo 6\" Digital Caliper"],
+    ["Mitutoyo", "Digimatic Caliper 6\"", "500-196-30", "Mitutoyo 6\" Digital Caliper"],
   ];
   for (let i = 5; i <= 24; i++) {
     const [mfr, model, pn, desc] = tmdePool[i % tmdePool.length];
@@ -329,8 +337,8 @@ function buildInventoryAndTriage() {
     ["Lincoln Electric", "POWER MIG 210 MP", "K4195-2", "Lincoln Electric POWER MIG 210 MP Welder", "MT-BAY-08W"],
     ["Hein-Werner", "HW93718 1-Ton Trans Jack", "HW93718", "Hein-Werner HW93718 1-Ton Transmission Jack", "MT-BAY-01"],
     ["New Pig", "20-Gal Overpack Spill Kit", "KIT211", "New Pig KIT211 Universal Spill Kit", "MT-BAY-06"],
-    ["Vidmar / Stanley", "Heavy-Duty Parts Cabinet", "VSC-REF", "Vidmar Modular Class IX Drawer Cabinet", "MT-BAY-07"],
-    ["Pelican / Hardigg", "Ruggedized Tool/TMDE Case", "1650-REF", "Pelican Protector Rugged Case", "MT-BAY-08"],
+    ["Vidmar / Stanley", "Heavy-Duty Parts Cabinet", "", "Vidmar Modular Class IX Drawer Cabinet", "MT-BAY-07"],
+    ["Pelican / Hardigg", "Ruggedized Tool/TMDE Case", "1650", "Pelican Protector Rugged Case", "MT-BAY-08"],
   ];
   for (let i = 1; i <= 56; i++) {
     const [mfr, model, pn, sname, zone] = shopCatalog[(i - 1) % shopCatalog.length];
@@ -368,43 +376,78 @@ function buildInventoryAndTriage() {
     });
   }
 
+  // Optional 6th element: the provenance class where it is not the
+  // nsn-driven default. Optional 7th: the RPSTL locator
+  // [figure, item, cage] of the book line carrying the row's NSN.
   const cl9Extra = [
     ["Delco Remy", "50MT 24V Reman", "10461744", "", "Starter Motor 24V (50MT Reman)"],
-    ["Delco Remy / Niehoff", "200A 24V Dual-Volt", "ALT-200A-ref", "", "Alternator 200A 24V"],
-    ["ACDelco / GEP", "24V Dual-Coil", "GLOW-24V-ref", "", "Glow Plug 24V Set"],
-    ["Timken / Spicer", "Portal Hub Seal", "HUB-SEAL-ref", "", "Geared Hub Seal Kit"],
-    ["Spicer", "1350/1410 HD", "UJOINT-ref", "", "U-Joint Heavy Duty"],
-    ["Moog", "Tie Rod / Ball Joint", "TIE-ROD-ref", "", "Steering Tie Rod End"],
-    ["Gates", "Molded Coolant Hose", "HOSE-RAD-ref", "", "Upper/Lower Radiator Hose"],
-    ["Hutchinson", "Beadlock / Run-Flat", "RUNFLAT-ref", "", "Hutchinson Run-Flat Insert"],
-    ["WIX", "33449 Fuel Vent", "33449", "", "Fuel Tank Vent Filter (12339208)"],
-    ["AM General / Bosch", "Inboard Disc Caliper", "CALIPER-ref", "", "Brake Caliper & Pad Kit"],
-    ["Truck-Lite", "24V Blackout LED", "LED-BO-ref", "", "Headlamp / Blackout LED"],
-    ["Baldwin / Fleetguard", "Heavy-Duty Filter", "FF-HD-ref", "", "MTVR Secondary Fuel Filter"],
+    ["Delco Remy / Niehoff", "200A 24V Dual-Volt", "", "", "Alternator 200A 24V"],
+    ["ACDelco / GEP", "24V Dual-Coil", "5614017", "2920-01-188-3863", "Glow Plug 24V Set", null, [20, 1, "70040"]],
+    ["Timken / Spicer", "Portal Hub Seal", "", "", "Geared Hub Seal Kit"],
+    ["Spicer", "1350/1410 HD", "", "", "U-Joint Heavy Duty"],
+    ["Moog", "Tie Rod / Ball Joint", "", "", "Steering Tie Rod End"],
+    ["Gates", "Molded Coolant Hose", "", "", "Upper/Lower Radiator Hose"],
+    ["Hutchinson", "Beadlock / Run-Flat", "VF0010", "2640-01-419-6202", "Hutchinson Run-Flat Insert", null, [167, 17, "62161"]],
+    ["WIX", "33449 Fuel Vent", "33449", "2910-01-210-5872", "Fuel Tank Vent Filter (12339208)", "commercial_verified", [18, 1, "19207"]],
+    ["AM General / Bosch", "Inboard Disc Caliper", "", "", "Brake Caliper & Pad Kit"],
+    ["Truck-Lite", "24V Blackout LED", "", "", "Headlamp / Blackout LED"],
+    ["Baldwin / Fleetguard", "Heavy-Duty Filter", "", "", "MTVR Secondary Fuel Filter"],
   ];
-  for (let i = 1; i <= 44; i++) {
-    const [mfr, model, pn, nsn, nm] = cl9Extra[(i - 1) % cl9Extra.length];
+  for (let i = 1; i <= 30; i++) {
+    const [mfr, model, pn, nsn, nm, refClass, loc] = cl9Extra[(i - 1) % cl9Extra.length];
     const oh = [3, 19].includes(i) ? 2 : 8 + (i % 6);
     const st = i === 3 ? "NMCS" : "IN_STOCK";
     addRow({
       uid: `CL9-SPARE-${pad2(i)}`, parent_sys: "MT-BAY-07", archetype_uid: null, item_kind: "part",
       manufacturer: mfr, model, part_number: pn, nsn,
-      catalog_ref_type: nsn ? "military_nsn_verified" : "commercial_verified",
+      catalog_ref_type: refClass || (nsn ? "military_nsn_verified" : "commercial_verified"),
       label: `${mfr} ${nm} #${pad2(i)}`, category: "Class IX Parts",
       location_zone: "MT-BAY-07", auth_qty: 12, on_hand_qty: oh, status: st,
       cal_due_date: null, meter_type: "none", meter_current: null, meter_due: null,
       ero_sr: i === 3 ? "ERO-2102" : null,
       nmcs_eta: i === 3 ? "2027-01-08" : null,
       sl3_waiver: null,
+      figure: loc ? loc[0] : null, item: loc ? loc[1] : null, cage: loc ? loc[2] : null,
     });
   }
+
+  // --- Figure 144 worked population (TM 9-2320-280-24P, Fig. 144) ---
+  // [label, part_number, nsn, cage, item, auth_qty, manufacturer]
+  const f144 = [
+    ["Screw, Cap, Hexagon Head", "B1821BH075C475N", "5305-00-947-4361", "80204", 1, 6, ""],
+    ["Washer, Flat", "2436168", "5310-01-147-4052", "23862", 2, 16, ""],
+    ["Nut, Self-Locking, Hexagon", "MS51943-45", "5310-00-409-3333", "96906", 3, 8, ""],
+    ["Nut, Self-Locking, Hexagon", "MS51943-33", "5310-00-814-0673", "96906", 4, 8, ""],
+    ["Nut, Self-Locking, Hexagon", "MS51943-36", "5310-00-814-0672", "96906", 4, 8, ""],
+    ["Washer, Flat", "2436162", "5310-01-119-1024", "24617", 5, 16, ""],
+    ["Washer, Flat", "2436163", "5310-01-412-4013", "24617", 5, 16, ""],
+    ["Arm, Control, Vehicular Front L.H.", "5584769", "2530-01-175-7211", "34623", 6, 1, "AM General"],
+    ["Arm, Control, Vehicular Front R.H.", "12338268-2", "2530-01-176-4650", "34623", 6, 1, "AM General"],
+    ["Bushing, Sleeve", "12338270", "3120-01-186-5527", "19207", 7, 2, ""],
+    ["Parts Kit, Ball Joint", "C-205-TEZ-35", "2530-01-188-3685", "98349", 8, 2, ""],
+    ["Fitting, Lubrication", "MS15001-1", "4730-00-050-4203", "96906", 9, 1, ""],
+    ["Nut, Plain, Slotted, Hexagon", "MS35692-54", "5310-00-850-7004", "96906", 10, 1, ""],
+    ["Retainer, Ball Joint", "12338320", "2530-01-210-1324", "19207", 11, 2, ""],
+  ];
+  f144.forEach(([lbl, pn, nsn, cage, item, qty, mfr], idx) => {
+    addRow({
+      uid: `CL9-F144-${pad2(idx + 1)}`, parent_sys: "MT-BAY-07", archetype_uid: null, item_kind: "part",
+      manufacturer: mfr, model: "", part_number: pn, nsn,
+      catalog_ref_type: "military_nsn_verified",
+      label: lbl, category: "Class IX Parts",
+      location_zone: "MT-BAY-07", auth_qty: qty, on_hand_qty: qty, status: "IN_STOCK",
+      cal_due_date: null, meter_type: "none", meter_current: null, meter_due: null,
+      ero_sr: null, nmcs_eta: null, sl3_waiver: null,
+      figure: 144, item, cage,
+    });
+  });
 
   // --- 36 Class III POL & Shop Chemicals (real verified brands & PNs!) ---
   const polTypes = [
     ["15W40", "Shell Rotella", "T4 Triple Protection 15W-40", "550045148", "", "55-Gal Drum Engine Oil 15W-40"],
-    ["DELVAC", "Mobil", "Delvac 1300 Super 15W-40", "DELVAC-15W40-ref", "", "Heavy-Duty Diesel Oil 15W-40"],
-    ["80W90", "Chevron / Mobil", "Delo Gear EP-5 80W-90", "GL5-80W90-ref", "", "Gear Oil 80W-90 GL-5"],
-    ["DOT5", "Permatex / OEM", "DOT 5 Silicone MIL-PRF-46176", "DOT5-SIL-ref", "", "Brake Fluid DOT 5 Silicone"],
+    ["DELVAC", "Mobil", "Delvac 1300 Super 15W-40", "", "", "Heavy-Duty Diesel Oil 15W-40"],
+    ["80W90", "Chevron / Mobil", "Delo Gear EP-5 80W-90", "", "", "Gear Oil 80W-90 GL-5"],
+    ["DOT5", "Permatex / OEM", "DOT 5 Silicone MIL-PRF-46176", "", "", "Brake Fluid DOT 5 Silicone"],
     ["BRAKLEEN", "CRC", "Brakleen 05089", "05089", "", "CRC Brakleen Brake Parts Cleaner"],
     ["LOC242", "Loctite / Permatex", "242 / 24200 Medium Blue", "37418", "", "Loctite 242 Threadlocker Blue"],
     ["LOC271", "Loctite / Permatex", "271 / 27100 High-Strength Red", "37421", "", "Loctite 271 Threadlocker Red"],
@@ -428,151 +471,6 @@ function buildInventoryAndTriage() {
   return [rows, triage];
 }
 
-function buildWorkPackages(invRows) {
-  const workPackages = [
-    {
-      wp_uid: "WP-MT-CONVOY-SEMIANNUAL",
-      name: "Convoy Readiness & Semi-Annual PMCS Service",
-      wp_type: "annual_exercise", cadence: "SEMIANNUAL", lead_time_days: 21,
-      owner_role: "MT_OPS_CHIEF", target_dates: ["2027-01-18"],
-      default_scale: { sites: 1, lanes: 2, teams: 2, days: 4 },
-      notes: "Root Motor T convoy package (max depth 2, 0 cycles). Op A (2027-01-18) collides intentionally with Op B (2027-01-20) on ARCH-HMMWV-CARGO pool, MT-WK-001 wrecker, MT-BAY-05 Stertil-Koni lift, and TOOL-TW-050 Snap-on torque wrench.",
-    },
-    {
-      wp_uid: "WP-MT-CONVOY-BRAVO",
-      name: "Field Support Bravo Convoy (Contention Demo)",
-      wp_type: "training_mission", cadence: "ONCE", lead_time_days: 14,
-      owner_role: "MT_OPS_CHIEF", target_dates: ["2027-01-20"],
-      default_scale: { sites: 1, lanes: 1, teams: 1, days: 2 },
-      notes: "Concurrent Op B intentionally colliding with WP-MT-CONVOY-SEMIANNUAL.",
-    },
-    {
-      wp_uid: "WP-MT-PMCS-BEFORE-ANNUAL",
-      name: "TM 9-2320-387-10 Before/During/After + Semi-Annual PMCS",
-      wp_type: "monthly_pmcs", cadence: "SEMIANNUAL", lead_time_days: 10,
-      owner_role: "MT_MAINT_CHIEF",
-      target_dates: ["2027-01-18"],
-      default_scale: { sites: 1, lanes: 1, teams: 1, days: 2 },
-      notes: "GAP-B honest-absence note: exact GCSS-MC ECOD/LD hold definitions require live policy lookup.",
-    },
-    {
-      wp_uid: "WP-MT-FLUID-FILTER-SVC",
-      name: "6.5L Oil/Fuel/Air/Trans Filter & DOT 5 Brake Check",
-      wp_type: "monthly_pmcs", cadence: "SEMIANNUAL", lead_time_days: 5,
-      owner_role: "MT_MAINT_CHIEF",
-      target_dates: ["2027-01-18"],
-      default_scale: { sites: 1, lanes: 1, teams: 1, days: 1 },
-      notes: "WIX 51060 / Baldwin B1428 / ACDelco PF1218 / Shell Rotella T4 15W-40 (550045148). GAP-C: confirm exact quart fill volumes in TM LO.",
-    },
-    {
-      wp_uid: "WP-MT-TMDE-CAL-GATE",
-      name: "MCO 4733.1 TMDE Calibration Gate",
-      wp_type: "monthly_pmcs", cadence: "MONTHLY", lead_time_days: 3,
-      owner_role: "MT_TOOL_ROOM",
-      target_dates: ["2027-01-18"],
-      default_scale: { sites: 1, lanes: 1, teams: 1, days: 1 },
-      notes: "Blocks GO if Snap-on ATECH3FR250B / Fluke 88V / Nexiq USB-Link 3 is >15 days overdue per MCO 4733.1.",
-    },
-    {
-      wp_uid: "WP-MT-SL3-HMMWV",
-      name: "BII / COEI / Pioneer Rack Layout (HMMWV)",
-      wp_type: "pack_out", cadence: "SEMIANNUAL", lead_time_days: 7,
-      owner_role: "MT_VEH_CDR",
-      target_dates: ["2027-01-18"],
-      default_scale: { sites: 1, lanes: 1, teams: 1, days: 1 },
-      notes: "GAP-A: verify individual BII NSNs from TM 9-2320-387-10-HR table B-1.",
-    },
-    {
-      wp_uid: "WP-MT-SL3-MTVR",
-      name: "BII / Winch & Heavy Tow Layout (MTVR)",
-      wp_type: "pack_out", cadence: "SEMIANNUAL", lead_time_days: 7,
-      owner_role: "MT_VEH_CDR", parent_wp_uid: "WP-MT-SL3-HMMWV",
-      target_dates: ["2027-01-18"],
-      default_scale: { sites: 1, lanes: 1, teams: 1, days: 1 },
-      variant_overrides: [
-        { action: "remove", ref_uid: "ARCH-HMMWV-CARGO" },
-        { action: "add", ref_uid: "ARCH-MTVR", qty_req: 4 },
-      ],
-      notes: "Delta-only clone of WP-MT-SL3-HMMWV swapped to ARCH-MTVR.",
-    },
-    {
-      wp_uid: "WP-MT-RECOV-MOD",
-      name: "Recovery & Tow Readiness (MK36 Wrecker)",
-      wp_type: "pack_out", cadence: "SEMIANNUAL", lead_time_days: 10,
-      owner_role: "MT_RECOV_LEAD",
-      target_dates: ["2027-01-18"],
-      default_scale: { sites: 1, lanes: 1, teams: 1, days: 1 },
-      notes: "Serializes MT-WK-001 (FMC); MT-WK-002 is NMCM on ERO-2302.",
-    },
-    {
-      wp_uid: "WP-MT-LOAD-SAFETY",
-      name: "Convoy Weight / Tow-Limit & Deadline Safety Check",
-      wp_type: "training_mission", cadence: "SEMIANNUAL", lead_time_days: 5,
-      owner_role: "MT_MMO_REP",
-      target_dates: ["2027-01-18"],
-      default_scale: { sites: 1, lanes: 1, teams: 1, days: 1 },
-      notes: "Validates trailer <= 4,200 lb tow limit for HMMWV & zero unwaived >24h deadline holds.",
-    },
-  ];
-
-  const requirements = [
-    { req_uid: "MTR-001", wp_uid: "WP-MT-CONVOY-SEMIANNUAL", kind: "sub_package", ref_uid: "WP-MT-PMCS-BEFORE-ANNUAL", qty_req: 1, min_status: "FMC", criticality: "go_no_go", notes: "Semi-annual PMCS tree" },
-    { req_uid: "MTR-002", wp_uid: "WP-MT-CONVOY-SEMIANNUAL", kind: "sub_package", ref_uid: "WP-MT-SL3-HMMWV", qty_req: 1, min_status: "FMC", criticality: "go_no_go", notes: "HMMWV BII layout" },
-    { req_uid: "MTR-003", wp_uid: "WP-MT-CONVOY-SEMIANNUAL", kind: "sub_package", ref_uid: "WP-MT-RECOV-MOD", qty_req: 1, min_status: "FMC", criticality: "go_no_go", notes: "MK36 recovery readiness" },
-    { req_uid: "MTR-004", wp_uid: "WP-MT-CONVOY-SEMIANNUAL", kind: "sub_package", ref_uid: "WP-MT-LOAD-SAFETY", qty_req: 1, min_status: "FMC", criticality: "go_no_go", notes: "Tow/payload & deadline check" },
-    { req_uid: "MTR-005", wp_uid: "WP-MT-CONVOY-SEMIANNUAL", kind: "pool_archetype", ref_uid: "ARCH-HMMWV-CARGO", qty_req: 8, min_status: "FMC", criticality: "go_no_go", selection_policy: "lowest_usage_furthest_pm", meter_type: "miles", notes: "Op A requests 8 of 12 FMC AM General M1152A1" },
-    { req_uid: "MTR-006", wp_uid: "WP-MT-CONVOY-SEMIANNUAL", kind: "pool_archetype", ref_uid: "ARCH-MTVR", qty_req: 4, min_status: "FMC", criticality: "go_no_go", selection_policy: "lowest_usage_furthest_pm", meter_type: "miles", notes: "Oshkosh MTVR bulk cargo haulers" },
-    { req_uid: "MTR-007", wp_uid: "WP-MT-CONVOY-BRAVO", kind: "pool_archetype", ref_uid: "ARCH-HMMWV-CARGO", qty_req: 6, min_status: "FMC", criticality: "go_no_go", selection_policy: "lowest_usage_furthest_pm", meter_type: "miles", notes: "8+6=14 > 12 FMC -> intentional contention" },
-    { req_uid: "MTR-008", wp_uid: "WP-MT-CONVOY-BRAVO", kind: "equipment", ref_uid: "MT-WK-001", qty_req: 1, min_status: "FMC", criticality: "go_no_go", notes: "Double-booked MK36 wrecker" },
-    { req_uid: "MTR-009", wp_uid: "WP-MT-CONVOY-BRAVO", kind: "tool_family", ref_uid: "TOOL-TW-050", qty_req: 1, min_status: "CALIBRATED", criticality: "go_no_go", notes: "Shared Snap-on ATECH3FR250B (overdue cal!)" },
-    { req_uid: "MTR-010", wp_uid: "WP-MT-PMCS-BEFORE-ANNUAL", kind: "sub_package", ref_uid: "WP-MT-FLUID-FILTER-SVC", qty_req: 1, min_status: "IN_STOCK", criticality: "go_no_go", notes: "Depth 2 fluid/filter svc" },
-    { req_uid: "MTR-011", wp_uid: "WP-MT-PMCS-BEFORE-ANNUAL", kind: "sub_package", ref_uid: "WP-MT-TMDE-CAL-GATE", qty_req: 1, min_status: "CALIBRATED", criticality: "go_no_go", notes: "Depth 2 MCO 4733.1 cal gate" },
-    { req_uid: "MTR-012", wp_uid: "WP-MT-FLUID-FILTER-SVC", kind: "part", ref_uid: "CL9-OIL-FLT", qty_req: 12, min_status: "IN_STOCK", criticality: "go_no_go", scale_rule: { scale_basis: "per_site", multiplier: 12, min_qty: 12, round_mode: "ceil" }, notes: "NSN 4330-01-398-8484 (WIX 51060 / Baldwin B1428)" },
-    { req_uid: "MTR-013", wp_uid: "WP-MT-FLUID-FILTER-SVC", kind: "part", ref_uid: "CL9-FUEL-PRI", qty_req: 12, min_status: "IN_STOCK", criticality: "go_no_go", notes: "NSN 4330-01-190-3579" },
-    { req_uid: "MTR-014", wp_uid: "WP-MT-FLUID-FILTER-SVC", kind: "part", ref_uid: "CL9-AIR-FLT", qty_req: 8, min_status: "IN_STOCK", criticality: "degraded", notes: "NSN 2940-01-188-3776" },
-    { req_uid: "MTR-015", wp_uid: "WP-MT-FLUID-FILTER-SVC", kind: "consumable", ref_uid: "POL-15W40-01", qty_req: 12, min_status: "IN_STOCK", criticality: "go_no_go", notes: "Shell Rotella T4 15W-40 (550045148)" },
-    { req_uid: "MTR-016", wp_uid: "WP-MT-FLUID-FILTER-SVC", kind: "consumable", ref_uid: "POL-DOT5-04", qty_req: 6, min_status: "IN_STOCK", criticality: "degraded", notes: "DOT 5 silicone brake fluid" },
-    { req_uid: "MTR-017", wp_uid: "WP-MT-TMDE-CAL-GATE", kind: "tool_family", ref_uid: "TOOL-TW-050", qty_req: 1, min_status: "CALIBRATED", criticality: "go_no_go", notes: "Snap-on ATECH3FR250B overdue cal blocks GO" },
-    { req_uid: "MTR-018", wp_uid: "WP-MT-TMDE-CAL-GATE", kind: "tool_family", ref_uid: "TOOL-GMTK-01", qty_req: 1, min_status: "FMC", criticality: "go_no_go", notes: "NSN 5180-01-548-7634" },
-    { req_uid: "MTR-019", wp_uid: "WP-MT-SL3-HMMWV", kind: "pool_archetype", ref_uid: "ARCH-HMMWV-ARM", qty_req: 4, min_status: "FMC", criticality: "degraded", selection_policy: "lowest_usage_furthest_pm", notes: "AM General M1151A1 BII" },
-    { req_uid: "MTR-020", wp_uid: "WP-MT-RECOV-MOD", kind: "equipment", ref_uid: "MT-WK-001", qty_req: 1, min_status: "FMC", criticality: "go_no_go", notes: "Primary Oshkosh MK36 wrecker" },
-    { req_uid: "MTR-021", wp_uid: "WP-MT-RECOV-MOD", kind: "equipment", ref_uid: "MT-BAY-05", qty_req: 1, min_status: "FMC", criticality: "degraded", notes: "Stertil-Koni ST 1075 heavy lift bay" },
-    { req_uid: "MTR-022", wp_uid: "WP-MT-LOAD-SAFETY", kind: "pool_archetype", ref_uid: "ARCH-TRAILER", qty_req: 4, min_status: "FMC", criticality: "degraded", selection_policy: "alphabetical", notes: "M1102 trailers <= 4,200 lb limit" },
-  ];
-
-  const catalog = [];
-  for (const r of invRows) {
-    if (["vehicle", "trailer", "part", "tool_family", "consumable"].includes(r.item_kind)) {
-      const mappedKind = ["vehicle", "trailer"].includes(r.item_kind) ? "equipment" : r.item_kind;
-      const mappedStatus = ["FMC", "CALIBRATED", "IN_STOCK", "OK"].includes(r.status) ? "FMC" : (
-        r.status === "NMCM" ? "NMCM" : (r.status === "NMCS" ? "NMCS" : "Out")
-      );
-      catalog.push({
-        uid: r.uid, kind: mappedKind, label: r.label,
-        status: mappedStatus, on_hand: r.on_hand_qty !== null && r.on_hand_qty !== undefined ? r.on_hand_qty : 0,
-        location: r.location_zone, archetype_uid: r.archetype_uid,
-        cal_due_date: r.cal_due_date, meter_type: r.meter_type,
-        meter_current: r.meter_current, meter_due: r.meter_due,
-        ero_sr: r.ero_sr, nmcs_eta: r.nmcs_eta, sl3_waiver: r.sl3_waiver,
-      });
-    }
-  }
-  catalog.push({
-    uid: "MT-BAY-05", kind: "equipment", label: "Stertil-Koni ST 1075 Lift Bay 05 (Proxy)",
-    status: "FMC", on_hand: 1, location: "MT-BAY-05", meter_type: "none",
-  });
-
-  const mmpTasks = [
-    { task_uid: "MT-MMP-001", title: "Semi-annual PMCS & 500-mi post-fording portal hub inspection", category: "PMCS", cadence: "SEMIANNUAL", status: "THIS_DRILL", priority: "P1_CRIT", owner_role: "MT_MAINT_CHIEF", due_date: "2027-01-12", asset_uid: "MT-HV-C-013", location_zone: "MT-BAY-03", dedupe_key: "mt-pmcs-semiannual-2027q1" },
-    { task_uid: "MT-MMP-002", title: "MCO 4733.1 Snap-on ATECH3FR250B / Fluke 88V cal evacuation (<=15d past due)", category: "CAL", cadence: "MONTHLY", status: "THIS_DRILL", priority: "P1_CRIT", owner_role: "MT_TOOL_ROOM", due_date: "2026-12-22", asset_uid: "TOOL-TW-050", location_zone: "MT-BAY-08", dedupe_key: "mt-cal-evac-tw050" },
-    { task_uid: "MT-MMP-003", title: "NMCS Class IX parts backorder reconciliation & ETA update", category: "INVENTORY", cadence: "WEEKLY", status: "HOLD_PARTS", priority: "P2_HIGH", owner_role: "MT_SUPPLY_REP", due_date: "2027-01-08", asset_uid: "MT-HV-C-014", location_zone: "MT-BAY-07", dedupe_key: "mt-nmcs-reconcile-202701" },
-    { task_uid: "MT-MMP-004", title: "Full SL-3 / BII / fire-extinguisher layout & MLSR waiver review", category: "FSMAO", cadence: "QUARTERLY", status: "BACKLOG", priority: "P2_HIGH", owner_role: "MT_VEH_CDR", due_date: "2027-01-25", asset_uid: "MT-HV-A-008", location_zone: "MT-LOT-DEADLINE", dedupe_key: "mt-sl3-layout-2027q1" },
-    { task_uid: "MT-MMP-005", title: "Oshkosh MK36 Wrecker annual boom load-test verification", category: "SAFETY", cadence: "ANNUAL", status: "DONE_VERIFIED", priority: "P1_CRIT", owner_role: "MT_RECOV_LEAD", due_date: "2026-12-10", asset_uid: "MT-WK-001", location_zone: "MT-BAY-07", dedupe_key: "mt-mk36-boomtest-2026" },
-    { task_uid: "MT-MMP-006", title: "Administrative Deadline monthly visual / quarterly exercise log", category: "FACILITY", cadence: "MONTHLY", status: "BACKLOG", priority: "P3_NORM", owner_role: "MT_MMO_REP", due_date: "2027-01-31", asset_uid: "MT-MV-016", location_zone: "MT-LOT-DEADLINE", dedupe_key: "mt-admin-dl-202701" },
-  ];
-  return [{ schema: "eaf-wp-v1.0", pack_id: "motor-t", mos_id: "MOTOR-T", work_packages: workPackages, requirements, archetypes: ARCHETYPES, catalog }, mmpTasks];
-}
-
 function listFilesRecursive(dir) {
   const out = [];
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -583,20 +481,27 @@ function listFilesRecursive(dir) {
   return out;
 }
 
-function countsByField(rows, field) {
-  const counts = {};
-  for (const k of [...new Set(rows.map((r) => r[field]))].sort()) {
-    counts[k] = rows.filter((r) => r[field] === k).length;
-  }
-  return counts;
-}
-
 function main() {
-  rmSync(OUT, { recursive: true, force: true });
-  ensureDir(OUT);
+  const seedsOnly = process.argv.includes("--seeds-only");
+  if (!seedsOnly) {
+    rmSync(OUT, { recursive: true, force: true });
+    ensureDir(OUT);
+  }
 
   const [invRows, triage] = buildInventoryAndTriage();
-  const [wpPack, mmpTasks] = buildWorkPackages(invRows);
+  applySeedCures(invRows);
+
+  if (seedsOnly) {
+    // The composed pair: tool_family rows stand in packs/common under
+    // the mounts composition; the rest in packs/motor-t. No asset or
+    // pack-file regeneration in this mode.
+    const [mtRows, cmRows] = writeComposedPair(invRows, OUT);
+    writeJson(join(OUT, "triage_holds.json"), { schema: "eaf-triage-holds-v1", pack_id: "motor-t", holds: triage });
+    console.log(`Regenerated composed seed pair: motor-t ${mtRows.length} rows, common ${cmRows.length} rows, ${triage.length} holds`);
+    return;
+  }
+
+  const [wpPack, mmpTasks] = buildWorkPackages(invRows, ARCHETYPES);
 
   writeJson(join(OUT, "archetypes.json"), ARCHETYPES);
   const distinctManufacturers = [...new Set(invRows.filter((r) => r.manufacturer).map((r) => r.manufacturer))].sort();
@@ -608,6 +513,7 @@ function main() {
     verified_nsn_lines: invRows.filter((r) => r.nsn).length,
     distinct_manufacturers: distinctManufacturers,
     rows: invRows,
+    nsn_backfill_checkpoint: "checkpoint-010 (G-C4 v3.3.0)",
   });
   writeJson(join(OUT, "work_packages.json"), wpPack);
   writeJson(join(OUT, "mmp_tasks.json"), { schema: "eaf-mmp-tasks-v1", pack_id: "motor-t", mos_id: "MOTOR-T", tasks: mmpTasks });
@@ -646,7 +552,7 @@ function main() {
     schema: "mos-pack-manifest-v1", pack_id: "motor-t", mos_id: "MOTOR-T",
     display_name: "Motor Transport / HMMWV Fleet Showcase",
     pack_namespace: "packs/motor-t/", source_archive: "motor-t-spatial-assets-v3.1.0.zip",
-    register_ver: "mt-reg-2026.12.20-cots", labeling_ver: "mt-lbl-v3.1",
+    register_ver: "mt-reg-2026.12.24-mtd02", labeling_ver: "mt-lbl-v3.1",
     assets_ver: `mt-assets-${allFiles.length + 1}-v3.1.0`,
     dimensional_claim: false, basis: "proxy", lod_fastener_ban: true,
     inventory_row_count: invRows.length, archetype_count: ARCHETYPES.length,
