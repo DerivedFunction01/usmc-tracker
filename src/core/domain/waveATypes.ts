@@ -309,12 +309,13 @@ export interface TurnoverDiff {
 
 export interface FsmaoPacketData {
   generatedAtIso: string;
+  generatedAtLabel: string;
   populationLabel: string;
   packSha256: string;
   workingStateBackend: string;
   totalItems: number;
   shortfallCount: number;
-  shortfallsByClass: Array<{ className: string; computed: number; imported: number }>;
+  shortfallsByClass: Array<{ className: string; label: string; computed: number; imported: number }>;
   unlocatedTotal: number;
   triagedCount: number;
   activeLoanersCount: number;
@@ -336,6 +337,73 @@ export interface PrintableLabelSpec {
   payload: string;
 }
 
+// CP-44 / downtime plan D-1 to D-5: the downtime period as one served
+// record. The period record carries its reserved identifier block (D-3),
+// its append-only register lines, its back-fit proposals (D-4), and its
+// closing reconciliation standing (D-5); the packet (D-2) is generated
+// from served records over this record and the register, never stored.
+export type DowntimeSeverity = "under_threshold" | "over_threshold" | "single_capability";
+
+export interface DowntimeReservedRange {
+  workCenter: string;
+  fromSeq: number;
+  toSeq: number;
+}
+
+export interface DowntimeRegisterLine {
+  lineId: string; // period-born: `${prefix}-${seq}` inside the reserved block
+  seq: number;
+  subjectRef: string;
+  action: string;
+  initiator: string;
+  recordedAtIso: string;
+}
+
+export type DowntimeProposalState = "proposed" | "confirmed" | "held" | "conflict";
+
+export interface DowntimeBackfitProposal {
+  proposalId: string;
+  registerLineId: string;
+  itemId: string;
+  countedQty: number | null; // null with state "illegible" carried in note (DC-6)
+  illegible: boolean;
+  originator: string;
+  provenance: string;
+  state: DowntimeProposalState;
+  decidedBy: string | null;
+  decidedAtIso: string | null;
+  heldReason: string | null; // the filing the held leg waits on (D-4), or the conflict ground (DC-2)
+}
+
+export interface DowntimeClosingStanding {
+  closedBy: string;
+  closedAtIso: string;
+  matchedCount: number;
+  conflictCount: number;
+  held: Array<{ proposalId: string; heldReason: string }>;
+  orphanLineIds: string[]; // register lines with no proposal and no disposition (DC-7 gaps)
+  attestation: string;
+}
+
+export interface DowntimePeriodRecord {
+  periodId: string;
+  packSha256: PackKey;
+  openedBy: string;
+  openedAtIso: string;
+  scopeKind: "location" | "kit" | "population";
+  scopeRef: string;
+  severity: DowntimeSeverity;
+  reason: string;
+  state: "open" | "closed";
+  identifierPrefix: string;
+  reservedRanges: DowntimeReservedRange[];
+  retention: string;
+  registerLines: DowntimeRegisterLine[];
+  proposals: DowntimeBackfitProposal[];
+  closing: DowntimeClosingStanding | null;
+  backfitSessionId?: string | null; // the period's back-fit count session (D-4), opened at its first confirmed proposal
+}
+
 export interface WaveAState {
   schema: "tracker-wave-a-state-v2";
   packSha256: PackKey;
@@ -350,6 +418,7 @@ export interface WaveAState {
   missingToolReports?: MissingToolReportRecord[];
   assetStopWorkLocks?: AssetStopWorkLockRecord[];
   brokenToolReports?: BrokenToolReportRecord[];
+  downtimePeriods?: DowntimePeriodRecord[];
 }
 
 export interface WaveADeltaBundle {
@@ -367,4 +436,5 @@ export interface WaveADeltaBundle {
   missingToolReports?: MissingToolReportRecord[];
   assetStopWorkLocks?: AssetStopWorkLockRecord[];
   brokenToolReports?: BrokenToolReportRecord[];
+  downtimePeriods?: DowntimePeriodRecord[];
 }

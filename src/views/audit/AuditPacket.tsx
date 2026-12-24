@@ -12,17 +12,6 @@ interface Props {
   onNavigate: (view: ViewKey, param?: string | null) => void;
 }
 
-const SHORTFALL_CLASS_LABELS: Record<string, string> = {
-  nominal: "Nominal",
-  missing_status: "Missing Status",
-  awaiting_order: "Awaiting Order",
-  count_vs_design: "Count vs Design",
-  shipped_zero: "Shipped Zero",
-};
-
-const formatShortfallClass = (cls: string): string =>
-  SHORTFALL_CLASS_LABELS[cls] ?? cls.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-
 interface DamagedRow {
   itemId: string;
   nomenclature: string;
@@ -44,15 +33,15 @@ export function AuditPacket({ onNavigate }: Props) {
     );
   }
 
-  const shortfallColumns: DataTableColumn<{ className: string; computed: number; imported: number }>[] = [
-    { key: "class", header: "Shortfall Class", priority: true, cell: (r) => formatShortfallClass(r.className) },
+  const shortfallColumns: DataTableColumn<{ className: string; label: string; computed: number; imported: number }>[] = [
+    { key: "class", header: "Shortfall Class", priority: true, cell: (r) => r.label },
     { key: "computed", header: "Computed", numeric: true, priority: true, cell: (r) => String(r.computed) },
     { key: "imported", header: "Imported", numeric: true, cell: (r) => String(r.imported) },
   ];
   const damagedColumns: DataTableColumn<DamagedRow>[] = [
     { key: "id", header: "Item ID", priority: true, cell: (d) => <span className="ui-mono">{d.itemId}</span> },
     { key: "name", header: "Nomenclature", priority: true, cell: (d) => d.nomenclature },
-    { key: "note", header: "Inspection Note", cell: (d) => d.conditionNote ?? "-" },
+    { key: "note", header: "Inspection Note", cell: (d) => d.conditionNote ?? "" },
   ];
 
   return (
@@ -75,7 +64,7 @@ export function AuditPacket({ onNavigate }: Props) {
         <Badge tone={data.shortfallCount === 0 ? "ok" : "warn"} mono>
           {data.shortfallCount === 0 ? "NOMINAL (0 SHORTFALLS)" : `${data.shortfallCount} OPEN SHORTFALLS`}
         </Badge>
-        <span className="ui-muted">Generated: {data.generatedAtIso}. Storage: Local browser (offline).</span>
+        <span className="ui-muted">Generated {data.generatedAtLabel}</span>
       </div>
 
       <section aria-label="Pack integrity">
@@ -83,17 +72,18 @@ export function AuditPacket({ onNavigate }: Props) {
         <KeyValueTable
           rows={[
             { label: "Population", value: data.populationLabel },
-            { label: "Pack ID", value: <span className="ui-mono">{data.packSha256.slice(0, 12)}</span> },
             { label: "NAVSUP P-485 Closed Sessions", value: String(data.closedSessionsCount) },
             {
-              label: "Lineage Validated",
-              value: data.latestP485LineageOk ? "Yes (manifest lineage chain intact)" : "No",
+              label: "Lineage",
+              value: (
+                <Badge tone={data.latestP485LineageOk ? "ok" : "warn"} mono>
+                  {data.latestP485LineageOk ? "Valid" : "Invalid"}
+                </Badge>
+              ),
             },
             { label: "Total Tracked Items", value: data.totalItems.toLocaleString() },
-            {
-              label: "Unlocated Overflow Tray",
-              value: `${data.unlocatedTotal.toLocaleString()} (${data.triagedCount} triaged in inbox)`,
-            },
+            { label: "Unlocated Overflow Tray", value: data.unlocatedTotal.toLocaleString() },
+            { label: "Triaged in Inbox", value: data.triagedCount.toLocaleString() },
             { label: "Active Tool Loaners", value: String(data.activeLoanersCount) },
           ]}
         />
@@ -113,8 +103,8 @@ export function AuditPacket({ onNavigate }: Props) {
         )}
       </section>
 
-      <section aria-label="KSD gaps">
-        <h3 className="ui-section-title">3. KSD Gaps</h3>
+      <section aria-label="Coverage">
+        <h3 className="ui-section-title">3. Coverage</h3>
         <KeyValueTable
           rows={[
             { label: "Items missing NSN", value: data.ksdGaps.missingNsnCount.toLocaleString() },

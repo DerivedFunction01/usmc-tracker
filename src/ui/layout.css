@@ -77,6 +77,13 @@
 @media print {
   .ui-app-rail, .ui-app-bar, .ui-app-topbar { display: none; }
   .ui-app-main { overflow: visible; padding: 0; }
+  /* EAFG-B08: produced documents print as documents: table headers
+   * repeat on every page, rows never slice across a page break, and
+   * the print face is black on white regardless of the screen theme. */
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  .io-print-surface, .ui-print-qr-card { background: #fff; color: #000; }
+  .io-print-table th, .io-print-table td { color: #000; border-color: #000; }
 }
 @media (max-width: 1279px) { .ui-app-rail { display: none; } }
 @media (max-width: 719px) {

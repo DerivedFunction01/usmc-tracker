@@ -22,10 +22,13 @@ export {
   type CountLineStanding,
   type CycleScopeStanding,
   type LineActResult,
+  type CloseSummary,
+  type SessionClosePacket,
   type SessionScope,
   type VarianceReasonCode,
 } from "./sessions/useCountSession";
 export { useIdentify, type IdentifyPort } from "./find/useIdentify";
+export { useRecordsExport, type RecordsExportPort } from "./find/useRecordsExport";
 export { usePacks, type PacksPort } from "./packs/usePacks";
 export {
   useRegister,
@@ -92,6 +95,8 @@ export {
   useKitSplits,
   useLifecycleActs,
   useLocationLevels,
+  useDowntime,
+  DOWNTIME_SEVERITY_LABELS,
   usePrintStudio,
   useProgrammeExposure,
   useQueueResolutions,
@@ -107,12 +112,19 @@ export {
   type QueueResolutionsPort,
   type ChecklistExecutionsPort,
   type ChecklistTemplateStanding,
+  type DowntimePort,
   type PrintStudioPort,
   type PrintLocationOption,
   type ShadowBoardItem,
   type ActiveLoanerRow,
   type CustodyEventKind,
   type CustodyEventRecord,
+  type DowntimeBackfitProposal,
+  type DowntimeClosingStanding,
+  type DowntimePeriodRecord,
+  type DowntimeRegisterLine,
+  type DowntimeReservedRange,
+  type DowntimeSeverity,
   type LifecycleActKind,
   type LifecycleActRecord,
   type LocationMovementRecord,
@@ -129,7 +141,7 @@ export {
 } from "./waveA/waveAPort";
 export { naturalCompare } from "../utils/naturalCompare";
 export type { Row } from "../db";
-export type { KitSplitSummary, LocationLevel } from "../queries";
+export type { DowntimePacket, KitSplitSummary, LocationLevel, RecordsExportRow } from "../queries";
 export type { ViewKey, ParsedRoute } from "../routing";
 export { locateLanding, type LocateLanding } from "../routing";
 export { buildLocateRoute, type LocateRoute } from "../domain/locateRoute";

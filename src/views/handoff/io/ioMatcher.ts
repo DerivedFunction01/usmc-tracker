@@ -382,6 +382,41 @@ export function buildDeltaCsvBom(
   return `\uFEFF${lines.join("\n")}`;
 }
 
+/** CP-43 / IO-28: the records-only scoped export file. Register records
+ * alone, in the export's column order, formula-guarded and escaped in
+ * the standing export form. */
+export function buildRecordsExportCsv(
+  rows: Array<{
+    itemId: string;
+    nomenclature: string;
+    partNumber: string | null;
+    nsn: string | null;
+    locationId: string | null;
+    qtyOnHand: number | null;
+    qtyRequired: string | null;
+  }>,
+  guardLeadingZeros: boolean
+): string {
+  const header = ["ITEM_ID", "NOMENCLATURE", "PART_NUMBER", "NSN", "LOCATION_ID", "QTY_ON_HAND", "QTY_REQUIRED"];
+  const lines = [header.join(",")];
+  for (const r of rows) {
+    lines.push(
+      [
+        sanitizeExportCell(r.itemId, guardLeadingZeros, true),
+        sanitizeExportCell(r.nomenclature, guardLeadingZeros),
+        sanitizeExportCell(r.partNumber, guardLeadingZeros),
+        sanitizeExportCell(r.nsn, guardLeadingZeros),
+        sanitizeExportCell(r.locationId, guardLeadingZeros, true),
+        sanitizeExportCell(r.qtyOnHand, guardLeadingZeros),
+        sanitizeExportCell(r.qtyRequired, guardLeadingZeros),
+      ]
+        .map(csvEscape)
+        .join(",")
+    );
+  }
+  return `\uFEFF${lines.join("\n")}`;
+}
+
 export function buildRejectedRowsCsv(rows: StagedImportRow[]): string {
   const header = ["ROW", "SOURCE_TEXT", "FLAGS", "REJECT_REASON"];
   const lines = [header.join(",")];

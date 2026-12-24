@@ -23,9 +23,11 @@ import { SmartPasteImporter } from "./SmartPasteImporter";
 import {
   buildDeltaCsvBom,
   buildDeltaJsonPack,
+  buildRecordsExportCsv,
   buildTabMappedTsv,
   triggerTextDownload,
 } from "./ioMatcher";
+import { useRecordsExport } from "../../../core/ports";
 import {
   EXPORT_PROFILES,
   buildInitialCatalog,
@@ -44,6 +46,8 @@ export interface IoWorkspacePanelProps {
 }
 
 export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
+  const recordsExport = useRecordsExport();
+  const [recordsScope, setRecordsScope] = useState<string>("");
   const catalog = useMemo(() => buildInitialCatalog(), []);
   const [counts, setCounts] = useState<Record<string, IoCountEntry>>(() => buildInitialCounts(catalog));
   const [activeTab, setActiveTab] = useState<IoSubTab>("paste");
@@ -357,6 +361,41 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
               <Printer size={12} aria-hidden="true" /> Field Count .xlsx
             </Button>
           </div>
+
+          {recordsExport.ready && (
+            <div className="io-actions">
+              <Select
+                className="amv-select"
+                testId="io-records-scope-select"
+                label="Records-only export scope"
+                value={recordsScope}
+                onChange={setRecordsScope}
+                options={[
+                  { value: "", label: "Whole register" },
+                  ...recordsExport.locations.map((l) => ({
+                    value: String(l.id),
+                    label: String(l.name ?? l.id),
+                  })),
+                ]}
+              />
+              <Button
+                size="compact"
+                className="amv-mini-btn"
+                data-testid="io-download-records-btn"
+                onClick={() => {
+                  const rows = recordsExport.recordsFor(recordsScope || null);
+                  triggerTextDownload(
+                    `records-export-${recordsScope || "all"}.csv`,
+                    buildRecordsExportCsv(rows, guardLeadingZeros),
+                    "text/csv;charset=utf-8"
+                  );
+                  setExportMsg(`Downloaded records-only export (${rows.length} records, scope ${recordsScope || "whole register"}).`);
+                }}
+              >
+                <Download size={12} aria-hidden="true" /> Records-only .csv
+              </Button>
+            </div>
+          )}
 
           <StatusBanner tone="ok" compact icon={<Check size={13} aria-hidden="true" />} className="io-status-bar ok" testId="io-xlsx-ready-note">
             Seed C+A+B OOXML .xlsx ready (Summary, Inventory, Staging_Diff, Lists, _META; zero SheetJS, zero VBA)

@@ -19,6 +19,7 @@ import {
   type Row,
   type VarianceReasonCode,
 } from "../../core/ports";
+import { DowntimePanel } from "./DowntimePanel";
 
 interface Props {
   operator: string;
@@ -26,7 +27,7 @@ interface Props {
   onSelectSession: (id: string | null) => void;
 }
 
-type SessionsTab = "count" | "sessions" | "receipts";
+type SessionsTab = "count" | "sessions" | "receipts" | "downtime";
 type ScopeKind = "location" | "kit" | "item";
 
 function itemLabel(r: Row): string {
@@ -225,6 +226,7 @@ export function Sessions({ operator, selectedSessionId, onSelectSession }: Props
           { id: "count", label: "Count" },
           { id: "sessions", label: "Sessions" },
           { id: "receipts", label: "Receipts" },
+          { id: "downtime", label: "Downtime" },
         ]}
         activeId={tab}
         onSelect={(id) => setTab(id as SessionsTab)}
@@ -319,6 +321,8 @@ export function Sessions({ operator, selectedSessionId, onSelectSession }: Props
           </section>
         </>
       )}
+
+      {tab === "downtime" && <DowntimePanel operator={operator} />}
 
       {tab === "receipts" && (
         <section aria-label="Record a receipt">
@@ -760,6 +764,61 @@ export function Sessions({ operator, selectedSessionId, onSelectSession }: Props
                     emptyMessage="No adjustments stand on this session."
                     ariaLabel="Adjustments posted at close"
                   />
+                </section>
+              )}
+              {!cs.sessionOpen && <p className="ui-muted">Adjustments on record: {cs.adjustmentsCount}</p>}
+              {!cs.sessionOpen && cs.closePacket && (
+                <section aria-label="Session closing packet">
+                  <div className="ui-form-row">
+                    <h3 className="ui-section-title">Closing Packet</h3>
+                    <Button size="compact" variant="primary" onClick={() => window.print()}>
+                      Print packet
+                    </Button>
+                  </div>
+                  <h4 className="ui-section-title">Exception Report</h4>
+                  <DataTable
+                    columns={[
+                      { key: "item", header: "Item", priority: true, cell: (l) => <span className="ui-mono">{l.itemId}</span> },
+                      { key: "name", header: "Nomenclature", priority: true, cell: (l) => l.name },
+                      { key: "kind", header: "Exception", cell: (l) => l.kind },
+                      { key: "expected", header: "Book", numeric: true, cell: (l) => (l.expectedQty === null ? "" : String(l.expectedQty)) },
+                      { key: "counted", header: "Counted", numeric: true, cell: (l) => (l.countedQty === null ? "" : String(l.countedQty)) },
+                    ]}
+                    rows={[
+                      ...cs.closePacket.varianceLines.map((l) => ({ ...l, kind: "Variance" })),
+                      ...cs.closePacket.unexpectedLines.map((l) => ({ ...l, kind: "Unexpected" })),
+                      ...cs.closePacket.notScannedLines.map((l) => ({ ...l, kind: "Not scanned" })),
+                    ]}
+                    rowKey={(l) => `${l.kind}-${l.itemId}`}
+                    emptyMessage="No exceptions stand on this session."
+                    ariaLabel="Session exception report"
+                  />
+                  <h4 className="ui-section-title">Closing Accounting</h4>
+                  <DataTable
+                    columns={[
+                      { key: "id", header: "Adjustment", priority: true, cell: (a) => <span className="ui-mono">{a.id}</span> },
+                      { key: "item", header: "Item", priority: true, cell: (a) => <span className="ui-mono">{a.itemId}</span> },
+                      { key: "qty", header: "Recount", numeric: true, cell: (a) => (a.recountQty === null ? "" : String(a.recountQty)) },
+                      { key: "reason", header: "Reason", cell: (a) => a.reason },
+                      { key: "author", header: "Author", cell: (a) => a.author },
+                    ]}
+                    rows={cs.closePacket.adjustments}
+                    rowKey={(a) => a.id}
+                    emptyMessage="No variance adjustments stand on this session."
+                    ariaLabel="Session closing accounting"
+                  />
+                  <p className="ui-muted">
+                    {cs.closePacket.accounting.lines} lines, {cs.closePacket.accounting.found} found,{" "}
+                    {cs.closePacket.accounting.notScanned} not scanned, {cs.closePacket.accounting.unexpected}{" "}
+                    unexpected, {cs.closePacket.accounting.variances} variances.
+                  </p>
+                  <h4 className="ui-section-title">Disposition Certificate</h4>
+                  <p>
+                    Session {cs.closePacket.sessionId}, scope {cs.closePacket.scopeRef}, counted by{" "}
+                    {cs.closePacket.counter}, opened {cs.closePacket.openedOn}, closed{" "}
+                    {cs.closePacket.closedOn ?? ""} by {cs.closePacket.certificate.closedBy ?? "the closing act"}.{" "}
+                    {cs.closePacket.certificate.attestation}
+                  </p>
                 </section>
               )}
             </section>

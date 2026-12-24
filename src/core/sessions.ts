@@ -478,6 +478,111 @@ export function closeCountSession(
   };
 }
 
+export interface SessionClosePacketLine {
+  itemId: string;
+  name: string;
+  expectedQty: number | null;
+  countedQty: number | null;
+}
+
+export interface SessionClosePacket {
+  sessionId: string;
+  scopeRef: string;
+  mode: string;
+  counter: string;
+  openedOn: string;
+  closedOn: string | null;
+  accounting: CloseSummary;
+  varianceLines: SessionClosePacketLine[];
+  unexpectedLines: SessionClosePacketLine[];
+  notScannedLines: SessionClosePacketLine[];
+  adjustments: Array<{
+    id: string;
+    itemId: string;
+    recountQty: number | null;
+    reason: string;
+    author: string;
+    adjustedOn: string;
+  }>;
+  certificate: {
+    closedBy: string | null; // the close author stands on the adjustments only; absent there, absent here
+    closedOn: string | null;
+    attestation: string;
+  };
+}
+
+/**
+ * CP-42 / IO-26: The session's produced closing documents, derived whole
+ * from served records: the exception report (variance, unexpected, and
+ * not-scanned lines), the closing accounting (the close summary with the
+ * adjustments on record), and the disposition certificate. A session
+ * that has not closed produces no packet.
+ */
+export function deriveSessionClosePacket(
+  db: TrackerDb, sessionId: string
+): SessionClosePacket | null {
+  const session = db.queryOne(
+    "SELECT * FROM count_sessions WHERE id = ?", [sessionId]
+  );
+  if (!session || session.state !== "closed") return null;
+  const lines = db.query(
+    `SELECT cl.item_id, COALESCE(i.canonical_name, i.name_as_written, cl.item_id) AS nm,
+            cl.expected_qty, cl.counted_qty, cl.scan_state
+       FROM count_lines cl LEFT JOIN items i ON i.id = cl.item_id
+      WHERE cl.session_id = ? ORDER BY cl.position`,
+    [sessionId]
+  );
+  const toLine = (l: Row): SessionClosePacketLine => ({
+    itemId: String(l.item_id),
+    name: String(l.nm ?? l.item_id),
+    expectedQty: l.expected_qty === null || l.expected_qty === undefined ? null : Number(l.expected_qty),
+    countedQty: l.counted_qty === null || l.counted_qty === undefined ? null : Number(l.counted_qty),
+  });
+  const varianceLines = lines
+    .filter((l) => l.counted_qty !== null && l.expected_qty !== null && Number(l.counted_qty) !== Number(l.expected_qty))
+    .map(toLine);
+  const unexpectedLines = lines.filter((l) => l.scan_state === "unexpected").map(toLine);
+  const notScannedLines = lines.filter((l) => l.scan_state === "not_scanned").map(toLine);
+  const adjustments = db.query(
+    `SELECT id, item_id, recount_qty, reason, author, adjusted_on
+       FROM count_adjustments WHERE session_id = ? ORDER BY adjusted_on, id`,
+    [sessionId]
+  ).map((a) => ({
+    id: String(a.id),
+    itemId: String(a.item_id),
+    recountQty: a.recount_qty === null || a.recount_qty === undefined ? null : Number(a.recount_qty),
+    reason: String(a.reason ?? ""),
+    author: String(a.author ?? ""),
+    adjustedOn: String(a.adjusted_on ?? ""),
+  }));
+  const closedOn = session.closed_on ? String(session.closed_on) : null;
+  return {
+    sessionId,
+    scopeRef: String(session.scope_ref ?? ""),
+    mode: String(session.mode ?? ""),
+    counter: String(session.counter ?? ""),
+    openedOn: String(session.opened_on ?? ""),
+    closedOn,
+    accounting: {
+      lines: lines.length,
+      found: lines.filter((l) => l.scan_state === "found").length,
+      notScanned: notScannedLines.length,
+      unexpected: unexpectedLines.length,
+      variances: varianceLines.length,
+    },
+    varianceLines,
+    unexpectedLines,
+    notScannedLines,
+    adjustments,
+    certificate: {
+      closedBy: adjustments.length > 0 ? adjustments[0].author : null,
+      closedOn,
+      attestation:
+        "Count closed on the records above; variance adjustments stand as recorded, each with its reason and author.",
+    },
+  };
+}
+
 export function recordReceipt(
   db: TrackerDb, requisitionId: string, qty: number, receiver: string,
   locationId: string | null

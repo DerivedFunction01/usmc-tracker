@@ -24,8 +24,8 @@ const { writeFileSync } = await import("node:fs");
 writeFileSync(
   coreEntry,
   `export { TrackerDb } from ${JSON.stringify(join(ROOT, "src/core/db.ts"))};
-export { openCountSession, closeCountSession, recordLineAct, addProvisionalLine } from ${JSON.stringify(join(ROOT, "src/core/sessions.ts"))};
-export { deriveKitSplits, deriveLocationLevels, getProgrammeExposureSummary, listAssetMappings, listCountLines, listPlatesForItem, deriveCountLineStates, getCountPolicy } from ${JSON.stringify(join(ROOT, "src/core/queries.ts"))};
+export { openCountSession, closeCountSession, recordLineAct, addProvisionalLine, setCountLine, deriveSessionClosePacket } from ${JSON.stringify(join(ROOT, "src/core/sessions.ts"))};
+export { deriveKitSplits, deriveLocationLevels, deriveDowntimePacket, listRecordsForExport, getProgrammeExposureSummary, listAssetMappings, listCountLines, listPlatesForItem, deriveCountLineStates, getCountPolicy } from ${JSON.stringify(join(ROOT, "src/core/queries.ts"))};
 export * as waveA from ${JSON.stringify(join(ROOT, "src/core/waveA/waveAStateAdapter.ts"))};
 import { createAdapters as __createAdapters } from ${JSON.stringify(join(ROOT, "src/adapters/index.ts"))};
 import { registerWaveABundleFactory as __registerWaveABundleFactory } from ${JSON.stringify(join(ROOT, "src/core/ports/waveA/waveABundle.ts"))};
@@ -49,7 +49,7 @@ await build({
 });
 
 const mod = await import(pathToFileURL(coreOut).href);
-const { TrackerDb, openCountSession, closeCountSession, recordLineAct, addProvisionalLine, deriveKitSplits, deriveLocationLevels, getProgrammeExposureSummary, listAssetMappings, listCountLines, listPlatesForItem, deriveCountLineStates, getCountPolicy, waveA } = mod;
+const { TrackerDb, openCountSession, closeCountSession, recordLineAct, addProvisionalLine, setCountLine, deriveSessionClosePacket, deriveDowntimePacket, listRecordsForExport, deriveKitSplits, deriveLocationLevels, getProgrammeExposureSummary, listAssetMappings, listCountLines, listPlatesForItem, deriveCountLineStates, getCountPolicy, waveA } = mod;
 
 // 1. Inline SQLite round-trip
 const db = await TrackerDb.empty();
@@ -81,6 +81,75 @@ const lines = listCountLines(reopened, sessId);
 const sessRow = reopened.queryOne("SELECT scope_ref FROM count_sessions WHERE id = ?", [sessId]);
 check("cb_sf5_per_item_scope", sessRow?.scope_ref === "item:ITM-SOLO" && lines.length === 1 && lines[0].item_id === "ITM-SOLO", JSON.stringify({ scope: sessRow?.scope_ref, lineCount: lines.length }));
 
+// 2b. CP-42 / IO-26: the session close packet (exception report, closing
+// accounting, disposition certificate) derived from served records. The
+// packet fixture carries its own item: the close posts the counted
+// quantity to on-hand, and ITM-SOLO's book quantity is the C9 missing
+// check's ground later in this suite.
+reopened.run("INSERT INTO items VALUES ('ITM-PKT', NULL, 3, 'Packet Wrench', 'WRENCH, PACKET')");
+const pktId = openCountSession(reopened, { itemId: "ITM-PKT" }, "Sgt Tester", "spot");
+setCountLine(reopened, pktId, "ITM-PKT", 2, "found");
+const closeSummary = closeCountSession(reopened, pktId, "Lt Reviewer", {});
+const packet = deriveSessionClosePacket(reopened, pktId);
+check(
+  "cp42_session_close_packet",
+  closeSummary.variances === 1 &&
+    packet?.accounting.variances === 1 &&
+    packet?.varianceLines.length === 1 &&
+    packet?.varianceLines[0]?.itemId === "ITM-PKT" &&
+    packet?.varianceLines[0]?.expectedQty === 3 &&
+    packet?.varianceLines[0]?.countedQty === 2 &&
+    packet?.adjustments.length === 1 &&
+    packet?.adjustments[0]?.author === "Lt Reviewer" &&
+    packet?.certificate.closedBy === "Lt Reviewer" &&
+    packet?.certificate.closedOn !== null,
+  JSON.stringify(packet)
+);
+check(
+  "cp42_open_session_produces_no_packet",
+  deriveSessionClosePacket(reopened, "CS-NONE") === null
+);
+
+// 2c. CP-43 / IO-28: records-only scoped export over the fixture register
+reopened.run("INSERT INTO locations VALUES ('LOC-A', NULL, 'Bay A')");
+reopened.run("INSERT INTO locations VALUES ('LOC-B', NULL, 'Bay B')");
+const exportAll = listRecordsForExport(reopened, null);
+const exportLocA = listRecordsForExport(reopened, "LOC-A");
+check(
+  "cp43_records_only_export",
+  exportAll.length === 5 &&
+    exportLocA.length === 2 &&
+    exportLocA.every((r) => r.locationId === "LOC-A") &&
+    exportAll[0]?.partNumber === null,
+  JSON.stringify({ all: exportAll.length, locA: exportLocA.length })
+);
+
+// 2d. CP-44 / D-2: the downtime packet generated from served records
+const dtPacket = deriveDowntimePacket(reopened, {
+  periodId: "DTP-T",
+  openedBy: "Supervisor",
+  openedAtIso: "2026-12-24T12:00:00.000Z",
+  scopeKind: "location",
+  scopeRef: "LOC-A",
+  severity: "over_threshold",
+  reason: "System down",
+  state: "open",
+  retention: "Conditional-inspection paper 6 months",
+  identifierPrefix: "DT",
+  reservedRanges: [{ workCenter: "WC-1", fromSeq: 1, toSeq: 50 }],
+  registerLines: [{ lineId: "DT-7", seq: 7, subjectRef: "ITM-K1", action: "Counted on paper", initiator: "Tech A" }],
+});
+check(
+  "cp44_downtime_packet",
+  dtPacket.countItems.length === 2 &&
+    dtPacket.registerLines.length === 1 &&
+    dtPacket.registerLines[0]?.lineId === "DT-7" &&
+    dtPacket.reservedBlock[0]?.includes("DT-1 to DT-50") &&
+    dtPacket.openedAtLabel.length > 0 &&
+    !dtPacket.openedAtLabel.includes("T12:00"),
+  JSON.stringify(dtPacket)
+);
+
 // 3. CB-SF9: deriveKitSplits
 const splits = deriveKitSplits(reopened);
 const splitKit = splits.find((k) => k.kitId === "KIT-SPLIT");
@@ -95,7 +164,7 @@ check(
 const progUnlinked = getProgrammeExposureSummary(reopened);
 check(
   "cb_sf11_unlinked_disclosure",
-  progUnlinked.linkageStatus === "unlinked_register_weight" && progUnlinked.unlinkedCount === 4,
+  progUnlinked.linkageStatus === "unlinked_register_weight" && progUnlinked.unlinkedCount === 5,
   JSON.stringify(progUnlinked)
 );
 
@@ -105,7 +174,7 @@ reopened.run("UPDATE items SET programme_id = 'PRG-ALPHA' WHERE id = 'ITM-SOLO'"
 const progLinked = getProgrammeExposureSummary(reopened);
 check(
   "cb_sf11_linked_partition",
-  progLinked.linkageStatus === "linked" && progLinked.programmes[0]?.programmeId === "PRG-ALPHA" && progLinked.unlinkedCount === 3,
+  progLinked.linkageStatus === "linked" && progLinked.programmes[0]?.programmeId === "PRG-ALPHA" && progLinked.unlinkedCount === 4,
   JSON.stringify(progLinked)
 );
 
@@ -215,6 +284,23 @@ await waveA.putSavedView({
   author: "Clerk",
   recordedAtIso: new Date().toISOString(),
 });
+await waveA.putDowntimePeriod({
+  periodId: "DTP-RT",
+  packSha256: packId,
+  openedBy: "Supervisor",
+  openedAtIso: new Date().toISOString(),
+  scopeKind: "location",
+  scopeRef: "LOC-A",
+  severity: "over_threshold",
+  reason: "round trip",
+  state: "open",
+  identifierPrefix: "DT",
+  reservedRanges: [{ workCenter: "WC-1", fromSeq: 1, toSeq: 50 }],
+  retention: "Conditional-inspection paper 6 months",
+  registerLines: [{ lineId: "DT-7", seq: 7, subjectRef: "ITM-SOLO", action: "Counted on paper", initiator: "Tech A", recordedAtIso: new Date().toISOString() }],
+  proposals: [],
+  closing: null,
+});
 
 const loaded = await waveA.loadWaveAState(packId);
 check(
@@ -231,7 +317,9 @@ check(
     loaded.placements.length === 1 &&
     loaded.placements[0].state === "placed" &&
     loaded.savedViews.length === 1 &&
-    loaded.savedViews[0].layer === "count_state",
+    loaded.savedViews[0].layer === "count_state" &&
+    loaded.downtimePeriods.length === 1 &&
+    loaded.downtimePeriods[0].registerLines[0].lineId === "DT-7",
   JSON.stringify({
     triage: loaded.triageDecisions.length,
     custody: loaded.custodyEvents.length,
@@ -240,6 +328,7 @@ check(
     movements: loaded.locationMovements.length,
     placements: loaded.placements.length,
     savedViews: loaded.savedViews.length,
+    downtimePeriods: loaded.downtimePeriods.length,
   })
 );
 

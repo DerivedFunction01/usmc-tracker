@@ -33,3 +33,17 @@ export function icsEscape(s: string): string {
 export function formatIcsDtStamp(stampIso: string): string {
   return stampIso.replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
 }
+
+/** Display-ready form of an ISO timestamp for served faces and produced
+ * documents: a raw ISO string never stands on a face (RP-179). */
+export function formatDisplayDateTime(iso: string): string {
+  const dt = new Date(iso);
+  if (Number.isNaN(dt.getTime())) return iso;
+  return dt.toLocaleString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
+}

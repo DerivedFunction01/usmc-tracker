@@ -61,6 +61,12 @@ try {
     buildBrokenToolReport,
     buildLocationMovementRecord,
     buildQueueResolutionAct,
+    buildDowntimePeriodRecord,
+    buildDowntimeRegisterLine,
+    buildDowntimeBackfitProposal,
+    decideDowntimeBackfitProposal,
+    deriveDowntimeReconciliation,
+    buildDowntimeClosing,
   } = wf;
 
   let failures = 0;
@@ -547,6 +553,145 @@ try {
       classifyVariance(10, 5, DEFAULT_COUNT_POLICY) === "variance" &&
       classifyVariance(10, 10, DEFAULT_COUNT_POLICY) === "exact" &&
       classifyVariance(null, 3, DEFAULT_COUNT_POLICY) === "variance"
+  );
+
+  // CP-44 downtime arc (D-1 to D-5): period record, reserved block,
+  // register minting, back-fit segregation, closing reconciliation.
+  const dtInput = {
+    periodId: "DTP-1",
+    packSha256: "abc123",
+    openedBy: "Supervisor",
+    scopeKind: "location",
+    scopeRef: "LOC-A",
+    severity: "over_threshold",
+    reason: "System down for upgrade",
+    identifierPrefix: "DT",
+    reservedRanges: [
+      { workCenter: "WC-1", fromSeq: 1, toSeq: 50 },
+      { workCenter: "WC-2", fromSeq: 51, toSeq: 100 },
+    ],
+    retention: "Conditional-inspection paper 6 months",
+  };
+  const period = buildDowntimePeriodRecord(dtInput);
+  check(
+    "CP-44 D-1 period opens frozen with its block reserved",
+    period.state === "open" && period.reservedRanges.length === 2 && Object.isFrozen(period)
+  );
+  throwsWith(
+    "CP-44 D-3 overlapping reserved ranges refused",
+    () =>
+      buildDowntimePeriodRecord({
+        ...dtInput,
+        periodId: "DTP-2",
+        reservedRanges: [
+          { workCenter: "WC-1", fromSeq: 1, toSeq: 60 },
+          { workCenter: "WC-2", fromSeq: 51, toSeq: 100 },
+        ],
+      }),
+    "pairwise disjoint"
+  );
+  throwsWith(
+    "CP-44 D-1 period requires a stated reason",
+    () => buildDowntimePeriodRecord({ ...dtInput, periodId: "DTP-3", reason: "  " }),
+    "reason is required"
+  );
+  const line = buildDowntimeRegisterLine(period, {
+    workCenter: "WC-1",
+    seq: 7,
+    subjectRef: "ITM-4",
+    action: "Counted on paper",
+    initiator: "Tech A",
+  });
+  check(
+    "CP-44 D-3 register line mints its identifier from the block",
+    line.lineId === "DT-7" && Object.isFrozen(line)
+  );
+  const periodWithLine = { ...period, registerLines: [line] };
+  throwsWith(
+    "CP-44 D-3 duplicate identifier refused (DC-1)",
+    () =>
+      buildDowntimeRegisterLine(periodWithLine, {
+        workCenter: "WC-1",
+        seq: 7,
+        subjectRef: "ITM-5",
+        action: "Second mint",
+        initiator: "Tech B",
+      }),
+    "already stands on the period register"
+  );
+  throwsWith(
+    "CP-44 D-3 sequence outside the center range refused",
+    () =>
+      buildDowntimeRegisterLine(period, {
+        workCenter: "WC-1",
+        seq: 75,
+        subjectRef: "ITM-5",
+        action: "Out of block",
+        initiator: "Tech B",
+      }),
+    "outside the reserved range"
+  );
+  const proposal = buildDowntimeBackfitProposal(periodWithLine, {
+    proposalId: "DBP-1",
+    registerLineId: "DT-7",
+    itemId: "ITM-4",
+    countedQty: 3,
+    originator: "Tech A",
+    provenance: "Period register sheet, form copy 1",
+  });
+  check(
+    "CP-44 D-4 proposal carries its register line and provenance",
+    proposal.state === "proposed" && proposal.registerLineId === "DT-7" && Object.isFrozen(proposal)
+  );
+  throwsWith(
+    "CP-44 D-4 confirmer is never the originator (OC-D2)",
+    () => decideDowntimeBackfitProposal(proposal, "confirmed", "Tech A"),
+    "never the action's originator"
+  );
+  throwsWith(
+    "CP-44 D-4 held decision names the filing it waits on",
+    () => decideDowntimeBackfitProposal(proposal, "held", "Supervisor"),
+    "heldReason"
+  );
+  const confirmed = decideDowntimeBackfitProposal(proposal, "confirmed", "Supervisor");
+  check(
+    "CP-44 D-4 confirmation lands under a second name",
+    confirmed.state === "confirmed" && confirmed.decidedBy === "Supervisor"
+  );
+  const illegible = buildDowntimeBackfitProposal(periodWithLine, {
+    proposalId: "DBP-2",
+    registerLineId: "DT-7",
+    itemId: "ITM-9",
+    countedQty: null,
+    illegible: true,
+    originator: "Tech A",
+    provenance: "Period register sheet, form copy 2",
+  });
+  check(
+    "CP-44 D-4 illegible is a carried value, not a quantity (DC-6)",
+    illegible.illegible === true && illegible.countedQty === null
+  );
+  const periodStanding = {
+    ...periodWithLine,
+    proposals: [confirmed, { ...illegible, state: "held", decidedBy: "Supervisor", heldReason: "SF6 lifecycle act" }],
+  };
+  const rec = deriveDowntimeReconciliation(periodStanding);
+  check(
+    "CP-44 D-5 reconciliation counts matched, held, and gaps from the register",
+    rec.matchedCount === 1 && rec.held.length === 1 && rec.held[0].heldReason === "SF6 lifecycle act" && rec.orphanLineIds.length === 0
+  );
+  throwsWith(
+    "CP-44 D-5 closing refuses an undispositioned proposal",
+    () => buildDowntimeClosing({ ...periodWithLine, proposals: [proposal] }, { closedBy: "Supervisor", attestation: "Reconciled" }),
+    "undispositioned"
+  );
+  const closing = buildDowntimeClosing(periodStanding, {
+    closedBy: "Supervisor",
+    attestation: "Register reconciled against the period file",
+  });
+  check(
+    "CP-44 D-5 closing standing is computed and frozen",
+    closing.matchedCount === 1 && closing.conflictCount === 0 && Object.isFrozen(closing)
   );
 
   if (failures > 0) process.exit(1);

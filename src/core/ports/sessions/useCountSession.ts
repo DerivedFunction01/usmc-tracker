@@ -31,17 +31,20 @@ import {
   addUnexpectedLine as actAddUnexpectedLine,
   attachPhoto as actAttachPhoto,
   closeCountSession as actCloseCountSession,
+  deriveSessionClosePacket,
   openCountSession as actOpenCountSession,
   recordLineAct as actRecordLineAct,
   recordReceipt as actRecordReceipt,
   type CloseAccounting,
   type LineActInput,
   type LineActResult,
+  type CloseSummary,
+  type SessionClosePacket,
   type SessionScope,
 } from "../../sessions";
 import { useStoreVersion } from "../store/useStoreSubscription";
 
-export type { CloseAccounting, LineActResult, SessionScope };
+export type { CloseAccounting, CloseSummary, LineActResult, SessionClosePacket, SessionScope };
 export type { CountLineStanding, CycleScopeStanding };
 export {
   VARIANCE_REASON_CODES,
@@ -64,6 +67,7 @@ export interface CountSessionPort {
   adjustmentsCount: number;
   policy: CountPolicy;
   cycleProgramme: CycleScopeStanding[];
+  closePacket: SessionClosePacket | null;
   openSession: (scope: SessionScope, counter: string, mode: string) => string;
   recordAct: (sessionId: string, itemId: string, input: LineActInput) => LineActResult;
   addUnexpected: (sessionId: string, itemId: string) => void;
@@ -101,6 +105,7 @@ export function useCountSession(sessionId: string | null): CountSessionPort {
         adjustmentsCount: 0,
         policy: null as unknown as CountPolicy,
         cycleProgramme: [] as CycleScopeStanding[],
+        closePacket: null as SessionClosePacket | null,
       };
     }
 
@@ -149,6 +154,9 @@ export function useCountSession(sessionId: string | null): CountSessionPort {
         : 0,
       policy,
       cycleProgramme: deriveCycleProgramme(db, policy, todayIso),
+      closePacket: session && !sessionOpen && sessionId
+        ? deriveSessionClosePacket(db, sessionId)
+        : null,
     };
   }, [version, sessionId]);
 

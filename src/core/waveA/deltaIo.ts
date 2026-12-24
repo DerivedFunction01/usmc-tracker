@@ -5,6 +5,7 @@ import {
   appendLocationMovement,
   loadWaveAState,
   putCustodyEvent,
+  putDowntimePeriod,
   putLifecycleAct,
   putPlacement,
   putQueueResolution,
@@ -27,6 +28,7 @@ export async function exportWaveADeltasJson(packSha256: string): Promise<string>
     locationMovements: state.locationMovements,
     placements: state.placements,
     savedViews: state.savedViews,
+    downtimePeriods: state.downtimePeriods ?? [],
   };
   return JSON.stringify(bundle, null, 2);
 }
@@ -64,6 +66,10 @@ export async function importWaveADeltasJson(raw: string): Promise<{ imported: nu
   }
   for (const v of parsed.savedViews ?? []) {
     await putSavedView(v);
+    imported += 1;
+  }
+  for (const p of parsed.downtimePeriods ?? []) {
+    await putDowntimePeriod(p);
     imported += 1;
   }
   return { imported };

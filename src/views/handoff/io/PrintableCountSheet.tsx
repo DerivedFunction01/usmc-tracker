@@ -1,9 +1,10 @@
-/** IO-S02 - AI-Friendly Printable Count Sheet (@media print) (G-C4 v2.1).
- * Grouped by pick-path/room/Q5-FAM-*, short anchor IDs (A01...), blind vs book toggle,
- * separate [ ] 0 box vs blank write-in line, and 1-line AI-read header. */
+/** IO-S02 - Printable Count Sheet (@media print) (G-C4 v2.1).
+ * Grouped by pick path, room, or family, short anchor IDs (A01...), blind vs
+ * book toggle, separate [ ] 0 box vs blank write-in line. The packet header
+ * carries batch, mode, grouping, and row count only (RP-226). */
 import { useMemo, useState } from "react";
 import { Eye, EyeOff, Printer } from "lucide-react";
-import { CANONICAL_TSV_COLUMNS, type IoCatalogItem } from "../../../core/ports/facades/io";
+import { type IoCatalogItem } from "../../../core/ports/facades/io";
 import { HelpPopover } from "../../../ui";
 import { Button } from "../../../ui";
 
@@ -54,9 +55,9 @@ export function PrintableCountSheet({
         <div className="io-actions">
           <div className="amv-seg" role="group" aria-label="Group count sheet by">
             {([
-              ["pick", "Pick-Path 1→4"],
+              ["pick", "Pick Path"],
               ["room", "Room / Bay"],
-              ["family", "Q5-FAM-*"],
+              ["family", "Family"],
             ] as const).map(([k, lbl]) => (
               <Button
                 key={k}
@@ -88,10 +89,6 @@ export function PrintableCountSheet({
       </div>
 
       <div className="io-print-surface" data-testid="io-print-surface" data-blind={blindMode ? "true" : "false"}>
-        <div className="io-ai-header" data-testid="io-ai-read-header">
-          AI-TSV: {CANONICAL_TSV_COLUMNS.join(", ")} (blank=skip, ?=unclear)
-        </div>
-
         <div className="io-print-meta">
           <span><strong>BATCH:</strong> <code>{batchId}</code></span>
           <span><strong>MODE:</strong> {blindMode ? "BLIND" : "BOOK"}</span>
@@ -136,7 +133,6 @@ export function PrintableCountSheet({
           <span><strong>COUNTER:</strong> {operatorLabel || "______________"}</span>
           <span><strong>VERIFIER:</strong> ______________</span>
           <span><strong>DATE/TIME:</strong> ______________</span>
-          <span><strong>PAGE:</strong> 1 OF 1</span>
         </div>
       </div>
     </div>

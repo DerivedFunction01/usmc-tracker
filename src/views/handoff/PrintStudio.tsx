@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   Button,
   DataTable,
+  EmptyStrip,
   SegmentedControl,
   Select,
   type DataTableColumn,
@@ -38,7 +39,7 @@ export function PrintStudio({ onNavigate }: Props) {
     return (
       <div className="ui-view">
         <h2 className="ui-view-title">Print Studio</h2>
-        <p>Import a records pack to open Print Studio.</p>
+        <EmptyStrip message="No records pack stands loaded." />
       </div>
     );
   }
@@ -55,14 +56,15 @@ export function PrintStudio({ onNavigate }: Props) {
     { key: "name", header: "Nomenclature", priority: true, cell: (it) => it.nomenclature },
     {
       key: "pn",
-      header: "PN / NSN",
-      cell: (it) => (
-        <span className="ui-mono">
-          {it.partNumber ?? "-"} / {it.nsn ?? "-"}
-        </span>
-      ),
+      header: "PN",
+      cell: (it) => <span className="ui-mono">{it.partNumber ?? ""}</span>,
     },
-    { key: "req", header: "Req", numeric: true, cell: (it) => it.qtyRequired ?? "-" },
+    {
+      key: "nsn",
+      header: "NSN",
+      cell: (it) => <span className="ui-mono">{it.nsn ?? ""}</span>,
+    },
+    { key: "req", header: "Req", numeric: true, cell: (it) => it.qtyRequired ?? "" },
   ];
 
   return (
@@ -73,7 +75,6 @@ export function PrintStudio({ onNavigate }: Props) {
         </Button>
         <div className="ui-view-head">
           <h2 className="ui-view-title">Print Studio - QR and Shadow Board</h2>
-          <span className="ui-view-sub">Offline SVG QR</span>
         </div>
         <Button variant="primary" onClick={() => window.print()}>
           Print Sheet
@@ -98,7 +99,7 @@ export function PrintStudio({ onNavigate }: Props) {
             onChange={(val) => setSelectedLoc(val)}
             options={studio.locations.map((loc) => ({
               value: loc.id,
-              label: `${loc.id} - ${loc.name} (${loc.itemCount} items)`,
+              label: loc.name,
             }))}
           />
         )}
@@ -106,12 +107,11 @@ export function PrintStudio({ onNavigate }: Props) {
 
       {layout === "shadow" ? (
         <section aria-label="Shadow board checklist">
-          <h3 className="ui-section-title">
-            Shadow Board Checklist - {activeLocMeta?.name ?? selectedLoc} ({selectedLoc})
-          </h3>
-          <p className="ui-muted">
-            {boardItems.length} items. {studio.populationPrefix}:{selectedLoc}
-          </p>
+          <h3 className="ui-section-title">Shadow Board Checklist</h3>
+          <div className="ui-form-row">
+            <span>{activeLocMeta?.name ?? selectedLoc}</span>
+            <span>{boardItems.length} items</span>
+          </div>
           <DataTable
             columns={boardColumns}
             rows={boardItems}
@@ -119,7 +119,6 @@ export function PrintStudio({ onNavigate }: Props) {
             emptyMessage="No items stand at this container."
             ariaLabel="Shadow board checklist"
           />
-          <p className="ui-muted">- = qty omitted in source</p>
         </section>
       ) : (
         <section className="ui-print-qr-grid" aria-label="Printable QR label grid">
@@ -129,8 +128,6 @@ export function PrintStudio({ onNavigate }: Props) {
               <div>
                 <div className="ui-mono">{lbl.id}</div>
                 <div>{lbl.title}</div>
-                <div className="ui-muted">{lbl.subtitle ?? "-"}</div>
-                <div className="ui-mono">{lbl.payload}</div>
               </div>
             </article>
           ))}

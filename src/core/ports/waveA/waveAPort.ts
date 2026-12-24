@@ -2,6 +2,21 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { store } from "../../instance";
 import { countNoLocationTray, listLocations } from "../../queries";
+import { formatDisplayDateTime } from "../../utils/dates";
+
+/** RP-181: shortfall class labels are served display-ready from this
+ * layer; no surface maps a class name to its label. */
+const SHORTFALL_CLASS_LABELS: Record<string, string> = {
+  nominal: "Nominal",
+  missing_status: "Missing Status",
+  awaiting_order: "Awaiting Order",
+  count_vs_design: "Count vs Design",
+  shipped_zero: "Shipped Zero",
+};
+
+function shortfallClassLabel(cls: string): string {
+  return SHORTFALL_CLASS_LABELS[cls] ?? cls.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+}
 import type {
   FsmaoPacketData,
   RequisitionState,
@@ -32,6 +47,12 @@ export type {
   ActiveLoanerRow,
   CustodyEventKind,
   CustodyEventRecord,
+  DowntimeBackfitProposal,
+  DowntimeClosingStanding,
+  DowntimePeriodRecord,
+  DowntimeRegisterLine,
+  DowntimeReservedRange,
+  DowntimeSeverity,
   FsmaoPacketData,
   LoanerUrgencyBand,
   TurnoverDiff,
@@ -417,6 +438,7 @@ export function useFsmaoPacket(): FsmaoPacketPort {
       .filter((r) => Number(r.n ?? 0) > 0)
       .map((r) => ({
         className: String(r.cls),
+        label: shortfallClassLabel(String(r.cls)),
         computed: Number(r.n ?? 0),
         imported: Number(r.n ?? 0),
       }));
@@ -468,8 +490,10 @@ export function useFsmaoPacket(): FsmaoPacketPort {
       return true;
     });
 
+    const generatedAtIso = new Date().toISOString();
     return {
-      generatedAtIso: new Date().toISOString(),
+      generatedAtIso,
+      generatedAtLabel: formatDisplayDateTime(generatedAtIso),
       populationLabel: population || "Active Pack",
       packSha256: packId || "UNLOADED",
       workingStateBackend: /securityerror/i.test(waveABackend)
@@ -527,4 +551,5 @@ export {
   type ChecklistExecutionsPort,
   type ChecklistTemplateStanding,
 } from "./useChecklists";
+export { useDowntime, DOWNTIME_SEVERITY_LABELS, type DowntimePort } from "./useDowntime";
 export { exportWaveADeltasJson, importWaveADeltasJson } from "../../waveA/deltaIo";

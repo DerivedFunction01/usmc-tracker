@@ -6,6 +6,7 @@ import { sha256Hex } from "../hash";
 import { getWaveABundle } from "../ports/waveA/waveABundle";
 import type {
   CustodyEventRecord,
+  DowntimePeriodRecord,
   LifecycleActRecord,
   LocationMovementRecord,
   PlacementRecord,
@@ -46,6 +47,7 @@ function emptyState(packSha256: string): WaveAState {
     locationMovements: [],
     placements: [],
     savedViews: [],
+    downtimePeriods: [],
   };
 }
 
@@ -63,6 +65,7 @@ function normalizeState(packSha256: string, raw: Partial<WaveAState> | null | un
     locationMovements: Array.isArray(raw.locationMovements) ? raw.locationMovements : [],
     placements: Array.isArray(raw.placements) ? raw.placements : [],
     savedViews: Array.isArray(raw.savedViews) ? raw.savedViews : [],
+    downtimePeriods: Array.isArray(raw.downtimePeriods) ? raw.downtimePeriods : [],
   };
 }
 
@@ -223,4 +226,14 @@ export async function deleteSavedView(packSha256: string, viewId: string): Promi
   const { state, etag } = await loadEnvelope(packSha256);
   const next = state.savedViews.filter((r) => r.viewId !== viewId);
   await saveState(packSha256, { ...state, savedViews: next }, etag);
+}
+
+export async function listDowntimePeriods(packSha256: string): Promise<DowntimePeriodRecord[]> {
+  return (await loadWaveAState(packSha256)).downtimePeriods ?? [];
+}
+
+export async function putDowntimePeriod(rec: DowntimePeriodRecord): Promise<void> {
+  const { state, etag } = await loadEnvelope(rec.packSha256);
+  const rest = (state.downtimePeriods ?? []).filter((r) => r.periodId !== rec.periodId);
+  await saveState(rec.packSha256, { ...state, downtimePeriods: [...rest, rec] }, etag);
 }
