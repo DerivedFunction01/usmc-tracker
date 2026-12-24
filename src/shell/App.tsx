@@ -432,7 +432,7 @@ export function App() {
           aria-expanded={navOpen}
           onClick={() => setNavOpen((v) => !v)}
         >
-          <Menu size={16} aria-hidden="true" /> {destinationLabel(view)}
+          <Menu size={16} aria-hidden="true" />
         </Button>
         <span className="ui-app-pack">{shellTitle}</span>
         <span className="ui-muted" data-testid="pack-status-pill">

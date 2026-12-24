@@ -82,15 +82,12 @@ header.ui-app-header.bi-header .gc4-header-polarity .ui-btn.bi-polarity-btn.acti
 header.bi-header button:not(.ui-toolbar-btn), .bi-header .gc4-util-btn:not(.ui-toolbar-btn), .bi-header .gc4-mobile-nav-toggle:not(.ui-toolbar-btn), .bi-header .bi-polarity-btn, .bi-header-top button:not(.ui-toolbar-btn), .bi-controls button:not(.ui-toolbar-btn), .bi-nav-btn, .bi-search-btn:not(.ui-toolbar-btn) { min-height: 44px; height: 44px; }
 .gc4-util-btn.active { background: var(--bi-active-bg); color: var(--bi-active-ink); border-color: transparent; }
 .gc4-nav-item.active { color: var(--bi-active-ink); background: var(--bi-active-bg); border-color: var(--bi-active-border); font-weight: 600; }
-.bi-bookmark-row .bi-bookmark-btn.active, button.bi-bookmark-btn.active, .ui-btn.bi-bookmark-btn.active { border-color: transparent; border-bottom-color: var(--bi-accent); background: var(--bi-active-bg); color: var(--bi-active-ink); font-weight: 600; box-shadow: none; }
-.bi-bookmark-menu-item.active { background: var(--bi-active-bg); color: var(--bi-active-ink); font-weight: 600; }
 .bi-polarity-btn, .gc4-header-polarity .bi-polarity-btn, .gc4-nav-item, .bi-nav-btn, .gc4-util-btn, .bi-header .gc4-util-btn, .gc4-mobile-nav-toggle, .bi-header .gc4-mobile-nav-toggle { border: 0; border-bottom: 2px solid transparent; border-color: transparent; box-shadow: none; background: transparent; }
 .bi-polarity-btn:hover, .gc4-header-polarity .bi-polarity-btn:hover, .gc4-nav-item:hover, .bi-nav-btn:hover, .gc4-util-btn:hover, .bi-header .gc4-util-btn:hover, .gc4-mobile-nav-toggle:hover, .bi-header .gc4-mobile-nav-toggle:hover { border-color: transparent; background: var(--bi-surface-2, var(--bi-surface-alt)); box-shadow: none; }
 .bi-polarity-btn.active, .gc4-header-polarity .bi-polarity-btn.active, .gc4-nav-item.active, .bi-nav-btn.active, .gc4-util-btn.active, .bi-header .gc4-util-btn.active { border-color: transparent; border-bottom-color: var(--bi-accent); background: var(--bi-active-bg); color: var(--bi-active-ink); box-shadow: none; }
 .bi-polarity-btn:focus-visible, .gc4-nav-item:focus-visible, .bi-nav-btn:focus-visible, .gc4-util-btn:focus-visible, .gc4-mobile-nav-toggle:focus-visible { outline: 2px solid var(--bi-accent); outline-offset: -2px; }
 .ui-btn-primary.bi-nav-btn.active { background: var(--bi-accent); color: var(--bi-surface); border-bottom-color: transparent; }
 .bi-header .gc4-util-btn:not(.active), .gc4-util-btn { border: 0; border-color: transparent; background: transparent; box-shadow: none; }
-.bi-bookmark-row .ui-btn.bi-bookmark-btn.active, .bi-bookmark-row .ui-btn-ghost.bi-bookmark-btn.active, header .gc4-header-polarity .ui-btn.bi-polarity-btn.active, header .gc4-nav-item.active { background: var(--bi-active-bg); color: var(--bi-active-ink); border: 0; border-bottom: 2px solid var(--bi-accent); border-radius: 2px; box-shadow: none; }
 .ui-toolbar-btn.active, .ui-toolbar-btn[aria-pressed="true"] { background: var(--bi-active-bg); color: var(--bi-active-ink); border: 0; }
 [role="tablist"] .bi-nav-btn:hover, .gc4-subtab-bar .bi-nav-btn:hover, .mmp-sub-tabs .bi-nav-btn:hover { color: var(--bi-ink); }
 [role="tablist"] .bi-nav-btn.active, [role="tablist"] .bi-nav-btn[aria-selected="true"], .gc4-subtab-bar .bi-nav-btn.active, .mmp-sub-tabs .bi-nav-btn.active { border-bottom-color: var(--bi-accent); color: var(--bi-accent); background: transparent; font-weight: 600; }
@@ -99,7 +96,6 @@ header.bi-header button:not(.ui-toolbar-btn), .bi-header .gc4-util-btn:not(.ui-t
 .reg-sys-tab.active { color: var(--bi-accent); border-bottom-color: var(--bi-accent); font-weight: 600; }
 .bi-polarity-btn.active { background: var(--bi-active-bg); color: var(--bi-active-ink); box-shadow: none; border-bottom: 2px solid var(--bi-accent); }
 .bi-nav-btn.active { background: var(--bi-active-bg); border-color: var(--bi-active-border); color: var(--bi-active-ink); }
-.bi-bookmark-btn.active { background: transparent; border-bottom-color: var(--bi-accent); color: var(--bi-accent); font-weight: 600; }
 .bi-badge.ok { background: var(--bi-ok-soft); color: var(--bi-ok); }
 .cad-strip-item { display: inline-flex; align-items: center; gap: 5px; padding: 2px 7px; border: 1px solid var(--bi-border-strong); border-radius: var(--radius-xs); background: var(--bi-surface); color: var(--bi-ink); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; font-weight: 600; line-height: 1.3; }
 .mmp-dot-crit { background: var(--gc4-c-017); }
