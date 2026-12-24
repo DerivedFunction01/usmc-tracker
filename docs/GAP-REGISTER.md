@@ -3694,3 +3694,46 @@ prices. Settled face after this act: standing whole
 closed-verified 15, closed-other 3), closed residue
 lines 21, all-time total 506; standing whole plus
 residues equals the all-time total.
+
+Maintenance 2026-12-23 (the Step 7 adoption act:
+the owner's ruling of 2026-12-23 22:48 EST adopting
+the three challenge-gate dispositions as
+recommended): the dispositions recorded in the
+maintenance entry above as conditional on adoption
+stand effected. The consolidation plan is not
+adopted as a standalone plan: CS-04, CS-05, CS-06,
+and CS-07 stand executed elsewhere, CS-02 and CS-03
+superseded in form and executed in substance by the
+adopted rework build, and the plan's one standing
+remainder — RP-238, open and unexecuted, with
+CS-08's test-completion scope — stands claimed as a
+named class, the test spine, by the rework plan's
+Step 10 register rounds: the rounds take the class
+up at their triage, and RP-238's closing leg (this
+side's census over a promoted tree reading a unit
+suite standing over src/core and server with its
+run green in the tree's check chain) is read there,
+not under any standalone consolidation adoption.
+The Motor T full-detail plan stands adopted with
+its challenge's four amendments folded into its
+ledger in the same act (its plan record on this
+branch): OH-09 is superseded in whole on that
+adoption, its 11 claims standing re-claimed by the
+Motor T plan as its ledger accounts, and OH-04's
+Motor T legs (MA-03, MA-07) stand taken over by
+that plan, the split standing on both ledgers; the
+plan's execution stands armed in the workbench,
+sequenced behind the frontend rework build. The
+overhaul plan's remainder stands adopted as a scope
+record at the erratum's restated prices (remainder
+76.75: OH-03 8, OH-04 22, OH-05 5, OH-06 19.75,
+OH-07 9, OH-08 7, OH-10 6; totals 113.75 all-in and
+99.5 on the F-3 reading), the crossover build
+expressly not adopted; its rows stay claimed under
+the overhaul's annex as rescoped in the entry
+above. No row's state moves in this act; the
+settled face stands as the entry above left it:
+standing whole 485 unique (open 457,
+implemented-unverified 10, closed-verified 15,
+closed-other 3), closed residue lines 21, all-time
+total 506.
