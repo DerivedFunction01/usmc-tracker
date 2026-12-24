@@ -1385,7 +1385,16 @@ no row moves to the archive.
   Motor T delivery, its counts and provenance as
   reported. Claim pointer: checkpoint-008 manifest and
   CHECKPOINT-008-MOTOR-T-VERCEL-REPORT.
-- State: open.
+- State: implemented-unverified (2026-12-24, the
+  MTD-06 landing act: the register of record's two
+  end items stand joined to their served records,
+  their status and other_qty_records columns
+  restated from the served vehicle-state derivation
+  on the register's provenance spine, landed on main
+  at 6848cef with the snapshot rebuilt and its locks
+  restated and verified. The row does not close in
+  this act: its closing evidence is graded by
+  MTD-08's closure census over the built pack.)
 - Closing evidence: the register-grounded Motor T pack
   (the 80 rows, as this side's step 3 built on the
   rebased base) standing beside the 612-row showcase
@@ -4746,3 +4755,27 @@ this act, are cited by the consolidation plan's
 claim ledger and the backend act's records, so they
 are not eligible, and no row moves to the archive in
 this act.
+
+Maintenance 2026-12-24 (the MTD-06 vehicle-state
+landing): DV-014 moves to implemented-unverified on
+the landing of the Motor T full-detail plan's step
+MTD-06 on main at 6848cef and the register-side
+carriage executed with it: the register of record's
+two end items (MT-00001, MT-00002) now carry their
+joined served populations and state counts on the
+register's provenance spine, restated from the served
+vehicle-state derivation
+(packs/motor-t/vehicle_state.json), the snapshot
+rebuilt in the standing form and its locks restated
+and verified, register_ver mt-reg-2026.12.24-mtd06,
+the snapshot branch rotated at 11b200c. The row does
+not close in this act: its closing evidence is graded
+by MTD-08's closure census. CP-37, the gap register's
+consolidated row for the same ground, moves with it in
+that register, whose maintenance entry of the same date
+carries the full landing account. Settled face:
+standing whole 36 (open 21, closed-verified 7,
+closed-other 6, implemented-unverified 2), closed
+residue lines 15, all-time total 51; standing whole
+plus residues equals the all-time total, with the
+DV-026 exception standing as named on the face above.

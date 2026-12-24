@@ -207,7 +207,7 @@ the published verdicts.
 | DV-011 | MANIFEST-SHA-PLACEHOLDER: literal values in the EAF pack manifest | G | archived (act V3) | Closed residue: the row stands whole and unedited in webapp-loop/gap-register-archive.md (batch 1, 2026-12-21), consumed by gemini-critic-3.md (DV-024’s closure over the same pack-manifest ground) |
 | DV-012 | Checkpoint-009 blind critic PASS against its own live QA | G | archived (act V3) | Closed residue: the row stands whole and unedited in webapp-loop/gap-register-archive.md (batch 1, 2026-12-21), consumed by gemini-critic-3.md (checkpoint-012’s bill and live QA graded over the successor line) |
 | DV-013 | Test harness: the round-trip verdict | G | closed-verified | Closed-verified by the twenty-ninth pass (gemini-critic-29.md, finding 1): the named evidence act executed over the promoted checkpoint-038 tree in a clean npm ci environment on this side's harness (npm ci exit 0, 132 packages; fflate declared ^0.8.2, installed 0.8.4, resolving to node_modules/fflate/esm/index.mjs and importing cleanly), the sequential roundtrip runs closing for both populations (eaf exit 0, Phase 1 13/13 and Phase 2 10/10, session CS-MY0N7RBHVL5; motor-t exit 0, Phase 1 13/13 and Phase 2 10/10, session CS-MY0N8Q0GRA7), and the in-tree roundtrip summary's html_sha256 (809c24de...) verified against the shipped dist by direct hash; the environment difference (Node v24.22.1 here, Node 18 on the candidate's runs) is recorded on the closure's face in the verdict |
-| DV-014 | Checkpoint-008 Motor T pack as the register's population of record | G | open | The flag stands on the claim, not the content (stand-in rule); consolidated at CP-37 |
+| DV-014 | Checkpoint-008 Motor T pack as the register's population of record | G | implemented-unverified | The flag stands on the claim, not the content (stand-in rule); consolidated at CP-37 |
 | DV-015 | Checkpoint-008 Vercel/Postgres backend as the served face | G | open | This side's deployment of a patched cp009 tree is deployment evidence, not a G published-set cure (CP-34) |
 | DV-016 | Checkpoint-009 in-tree manifest identity | G | archived (act V3) | Closed residue: the row stands whole and unedited in webapp-loop/gap-register-archive.md (batch 1, 2026-12-21), consumed by gemini-critic-7.md (the in-tree manifest identity graded over the promoted checkpoint-016 in DV-034’s legs) |
 | DV-017 | Checkpoint-009 events density: the live QA's PASS row | G | open | Moved at the third pass: the fix stands merged, no pack-loaded re-run stands (CP-08). Candidate pass (gemini-critic-cp016-candidate.md): moved at candidate grade, register-scale loaded captures standing for Home and Register on both packs; the priced events check still unstood. Candidate pass 2 (gemini-critic-cp016-r5.md): no movement; the r5 candidate's capture set broadens to thirty with four more faces standing, the priced events face probed in none of them |
@@ -379,7 +379,7 @@ at seeding.
 | CP-34 | Server half and the served face | B | open | Absent (F): build names stand against a missing server directory. Code form stands (G); no reachable deployed endpoint in G's published set |
 | CP-35 | Scanner, gates, and instrument trust | B | open | Cured (F) as an instrument standing at 0 errors. Divergent (G): 16/19 on its instrument at cp011, 19/19 at cp012; this side's scanner reads 3 errors on cp011's tree |
 | CP-36 | Round-trip harness and published-artifact completeness | B | open | Standing (F) on the local record. Blocked (G): the harness cannot run from the published tarball |
-| CP-37 | Populations of record: the Motor T register pack and the showcase | B | open | Claim open (G): no 80-row pack stands in G's tree. Standing (F): the 80-row register pack stands built, distinct from any showcase |
+| CP-37 | Populations of record: the Motor T register pack and the showcase | B | implemented-unverified | Claim open (G): no 80-row pack stands in G's tree. Standing (F): the 80-row register pack stands built, distinct from any showcase |
 | CP-38 | Pack manifest conventions and release identity | B | open | Open (G): entry counting, source_archive, and version face items (DV-021, DV-024 closed, DV-025, DV-028) |
 | CP-39 | Publication transport and checkpoint form | B | open | Programme machinery, not an app defect: the checkpoint form's divergence stands as an observation, adopted by neither side |
 | CP-40 | Printable count packet and the downtime period packet | B | open | Open (B) in full form: an ancestor count sheet stands on F, the priced packet on neither line |
@@ -4099,6 +4099,67 @@ two's named residue for a ruling. No row
 changes state in this act. Settled face
 after this act: standing whole 499 unique
 (open 447, implemented-unverified 29,
+closed-verified 20, closed-other 3), closed
+residue lines 21, all-time total 520;
+standing whole plus residues equals the
+all-time total.
+
+Maintenance 2026-12-24 (the MTD-05 gate
+cure and MTD-06 vehicle-state landings):
+CP-37 and DV-014 moved to
+implemented-unverified on two landings on
+main. The MTD-05 gate cure landed by
+fast-forward at d1e58c5 (the lane delta on
+branch mtd05-gate-cure-2026-12-24, one
+commit over b65d21d): the served-state
+client re-homed to src/shell, its only core
+tie the type-only MmpTask import the DV-036
+seam admits, and the MmpServedStanding alias
+carrying the App served ref union; the two
+convictions the MTD-05 landing carried
+(oh01-import-boundary-gate and
+typographic-separators) read PASS on the
+gate over a clean clone of the landed tip
+(preflight 68 of 68, runners 56 of 61,
+checks 72 of 77, the failing set the
+standing baseline entire), and the specimen
+drive re-proves the served-state behavior
+at 15 of 15. MTD-06's vehicle-state
+derivation then landed at 6848cef: the lane
+delta (branch mtd06-vehicle-state-2026-12-24
+at 895898a, two commits over f146332)
+rebased over the cure with no conflict, the
+derivation's test script passing whole on
+the landed tree and the census re-read (60
+records; FMC 51, NMCM 5, NMCS 2, HOLD 2),
+and the register-side carriage the lane
+named executed in the same act:
+MT-00001 and MT-00002's status and
+other_qty_records columns restated on the
+register's provenance spine to name their
+joined served populations and state counts
+(MT-00001 over 28 HMMWV vehicles, FMC 24,
+NMCM 2, NMCS 1, HOLD 1; MT-00002 over 18
+MTVR-family vehicles, FMC 14, NMCM 2, NMCS
+1, HOLD 1), the snapshot rebuilt in the
+standing form (7,699 bytes, sha256
+f8757d37...), the locks restated and
+verified against it (all four content
+hashes), register_ver advanced to
+mt-reg-2026.12.24-mtd06 in both pack
+manifests and at the generator, and the
+snapshot branch rotated in its standing
+form (register-snapshots/motor-t-3521-3531
+at 11b200c over b24e9c6, the MTD-02 snapshot
+preserved on the prior commit). The landing
+record stands at
+webapp-loop/mtd05-mtd06-landings-2026-12-24.md
+beside the lanes' records. The two rows'
+closing leg stands unchanged: MTD-08's
+closure census, reading the completion and
+landing records, closes them. Settled face
+after this act: standing whole 499 unique
+(open 446, implemented-unverified 30,
 closed-verified 20, closed-other 3), closed
 residue lines 21, all-time total 520;
 standing whole plus residues equals the
