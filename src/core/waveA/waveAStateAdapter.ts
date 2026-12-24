@@ -8,7 +8,9 @@ import type {
   CustodyEventRecord,
   LifecycleActRecord,
   LocationMovementRecord,
+  PlacementRecord,
   QueueResolutionAct,
+  SavedViewRecord,
   TriageDecisionRecord,
   TurnoverSnapshotRecord,
   WaveAState,
@@ -30,6 +32,8 @@ function emptyState(packSha256: string): WaveAState {
     lifecycleActs: [],
     queueResolutions: [],
     locationMovements: [],
+    placements: [],
+    savedViews: [],
   };
 }
 
@@ -45,6 +49,8 @@ function normalizeState(packSha256: string, raw: Partial<WaveAState> | null | un
     lifecycleActs: Array.isArray(raw.lifecycleActs) ? raw.lifecycleActs : [],
     queueResolutions: Array.isArray(raw.queueResolutions) ? raw.queueResolutions : [],
     locationMovements: Array.isArray(raw.locationMovements) ? raw.locationMovements : [],
+    placements: Array.isArray(raw.placements) ? raw.placements : [],
+    savedViews: Array.isArray(raw.savedViews) ? raw.savedViews : [],
   };
 }
 
@@ -161,4 +167,36 @@ export async function appendLocationMovement(rec: LocationMovementRecord): Promi
     { ...state, locationMovements: [...state.locationMovements, rec] },
     etag,
   );
+}
+
+export async function listPlacements(packSha256: string): Promise<PlacementRecord[]> {
+  return (await loadWaveAState(packSha256)).placements;
+}
+
+export async function putPlacement(rec: PlacementRecord): Promise<void> {
+  const { state, etag } = await loadEnvelope(rec.packSha256);
+  const rest = state.placements.filter((r) => r.placementId !== rec.placementId);
+  await saveState(rec.packSha256, { ...state, placements: [...rest, rec] }, etag);
+}
+
+export async function deletePlacement(packSha256: string, placementId: string): Promise<void> {
+  const { state, etag } = await loadEnvelope(packSha256);
+  const next = state.placements.filter((r) => r.placementId !== placementId);
+  await saveState(packSha256, { ...state, placements: next }, etag);
+}
+
+export async function listSavedViews(packSha256: string): Promise<SavedViewRecord[]> {
+  return (await loadWaveAState(packSha256)).savedViews;
+}
+
+export async function putSavedView(rec: SavedViewRecord): Promise<void> {
+  const { state, etag } = await loadEnvelope(rec.packSha256);
+  const rest = state.savedViews.filter((r) => r.viewId !== rec.viewId);
+  await saveState(rec.packSha256, { ...state, savedViews: [...rest, rec] }, etag);
+}
+
+export async function deleteSavedView(packSha256: string, viewId: string): Promise<void> {
+  const { state, etag } = await loadEnvelope(packSha256);
+  const next = state.savedViews.filter((r) => r.viewId !== viewId);
+  await saveState(packSha256, { ...state, savedViews: next }, etag);
 }

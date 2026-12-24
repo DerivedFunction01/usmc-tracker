@@ -28,6 +28,14 @@ export const EMBEDDED_MODEL_LIST: EmbeddedMesh[] = Object.values(PRIMARY_MESH_PA
 export const EMBEDDED_MODEL_COUNT: number = PRIMARY_MESH_PACK.model_count;
 export const MT_EMBEDDED_MODEL_COUNT: number = SECONDARY_MESH_PACK.model_count;
 
+export interface ModelViewerGroupIdentity {
+  itemId: string;
+  partNumber: string | null;
+  nsn: string | null;
+  name: string;
+  locationId: string | null;
+}
+
 export interface ModelViewerProps {
   selectedModelId: string;
   onSelectModel: (id: string) => void;
@@ -36,6 +44,12 @@ export interface ModelViewerProps {
   onQ5FamiliesLoaded?: (families: Q5FamilyRecord[]) => void;
   polarity?: "light" | "dark" | "nvg";
   population?: string;
+  /** OH-06 (MA-10): the register identity a mesh group carries, served
+   * by the calling surface's port; a group the resolver does not know
+   * reads as unbound on the face. */
+  groupIdentity?: (groupName: string) => ModelViewerGroupIdentity | null;
+  /** The record one act from a bound group's selection. */
+  onGroupRecord?: (itemId: string) => void;
 }
 
 function amvToken(name: string): string {
@@ -103,6 +117,7 @@ function getSemanticVehicleFill(groupName: string, theme: string, fallback: stri
 
 export function ModelViewer({
   selectedModelId, onSelectModel, requestedPartName, onClearRequestedPart, onQ5FamiliesLoaded, polarity, population = "",
+  groupIdentity, onGroupRecord,
 }: ModelViewerProps) {
   const isSecondaryPack = population.toLowerCase().includes("motor") || population.toLowerCase() === "mt";
   const activeMeshPack: EmbeddedMeshPack = isSecondaryPack ? SECONDARY_MESH_PACK : PRIMARY_MESH_PACK;
@@ -714,6 +729,27 @@ export function ModelViewer({
                 <span className="amv-hud-detail">, {mesh.vert_count.toLocaleString()}v / {mesh.face_count.toLocaleString()}f / {mesh.group_count}g</span>
                 {(hoveredGroupIdx !== null || activeGroupIdx !== null) ? `, focus: ${mesh.groups[hoveredGroupIdx ?? activeGroupIdx ?? 0]}` : ""}
                 {isolated ? " (ISOLATED)" : ""}
+                {(() => {
+                  if (!groupIdentity || (hoveredGroupIdx === null && activeGroupIdx === null)) return null;
+                  const groupName = mesh.groups[hoveredGroupIdx ?? activeGroupIdx ?? 0];
+                  const identity = groupIdentity(groupName);
+                  if (!identity) return <span className="amv-hud-detail">, group unbound</span>;
+                  return (
+                    <span className="amv-hud-detail">
+                      {`, record: ${identity.partNumber ?? identity.name} (${identity.itemId})`}
+                      {identity.nsn ? `, NSN ${identity.nsn}` : ""}
+                      {identity.locationId ? `, at ${identity.locationId}` : ""}
+                      {onGroupRecord ? (
+                        <>
+                          {" "}
+                          <Button size="compact" className="amv-mini-btn" onClick={() => onGroupRecord(identity.itemId)}>
+                            Open record
+                          </Button>
+                        </>
+                      ) : null}
+                    </span>
+                  );
+                })()}
               </div>
               <div className="amv-hud-bottom" data-testid="viewer-hud-bottom">
                 basis: {mesh.basis}. Drag orbit, shift+drag pan, wheel/pinch zoom.

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { EMBEDDED_MODEL_LIST, EmptyState, ModelViewerRoute } from "../../ui";
-import type { ViewKey } from "../../core/ports";
+import { useModelIdentity, type ViewKey } from "../../core/ports";
 
 export interface ModelInspectProps {
   itemId: string | null;
@@ -19,6 +19,7 @@ export function ModelInspect({ itemId, population, polarity, onNavigate }: Model
     () => (itemId ? EMBEDDED_MODEL_LIST.find((m) => m.id === itemId) ?? null : null),
     [itemId],
   );
+  const identity = useModelIdentity();
   const [selectedModelId, setSelectedModelId] = useState<string>(
     () => bound?.id ?? EMBEDDED_MODEL_LIST[0]?.id ?? "",
   );
@@ -32,10 +33,10 @@ export function ModelInspect({ itemId, population, polarity, onNavigate }: Model
   }
   return (
     <ModelViewerRoute
-        title={`Inspect ${itemId ?? ""}`}
-        notice={!bound ? (
+        title={itemId ? `Inspect ${itemId}` : "Models"}
+        notice={itemId && !bound ? (
           <EmptyState
-            message={`No embedded model stands bound to ${itemId ?? "this item"}. The viewer stands on the pack's model list.`}
+            message={`No embedded model stands bound to ${itemId}. The viewer stands on the pack's model list.`}
           />
         ) : undefined}
         onClose={() => onNavigate("register", itemId)}
@@ -43,6 +44,8 @@ export function ModelInspect({ itemId, population, polarity, onNavigate }: Model
         onSelectModel={setSelectedModelId}
         polarity={polarity}
         population={population}
+        groupIdentity={(groupName) => identity.resolve(groupName)}
+        onGroupRecord={(recordItemId) => onNavigate("register", recordItemId)}
     />
   );
 }

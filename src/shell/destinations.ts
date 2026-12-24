@@ -31,6 +31,7 @@ export const DESTINATION_MODEL: readonly DestinationModelGroup[] = [
     entries: [
       { key: "register", label: "Register", served: true, view: "register" },
       { key: "place", label: "Place", served: true, view: "place" },
+      { key: "models", label: "Models", served: true, view: "inspect" },
       { key: "plates", label: "Plates", served: true, view: "plates" },
       { key: "identify", label: "Identify", served: true, view: "identify" },
       { key: "media", label: "Media", served: true, view: "media" },

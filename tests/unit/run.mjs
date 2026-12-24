@@ -70,6 +70,8 @@ writeFileSync(
     `export * as workPackageRollup from ${JSON.stringify(join(ROOT, "src/core/domain/plan/workPackageRollup.ts"))};`,
     `export * as recordGovernance from ${JSON.stringify(join(ROOT, "src/core/domain/governance/recordGovernance.ts"))};`,
     `export * as workflowContracts from ${JSON.stringify(join(ROOT, "src/core/domain/governance/workflowContracts.ts"))};`,
+    `export * as spatialPlacement from ${JSON.stringify(join(ROOT, "src/core/domain/spatial/spatialPlacement.ts"))};`,
+    `export * as modelIdentity from ${JSON.stringify(join(ROOT, "src/core/domain/spatial/modelIdentity.ts"))};`,
     `export * as itemProjections from ${JSON.stringify(join(ROOT, "src/core/domain/itemProjections.ts"))};`,
     `export * as xlsxWriter from ${JSON.stringify(join(ROOT, "src/core/domain/xlsx/xlsxWriter.ts"))};`,
     `export * as xlsxTemplates from ${JSON.stringify(join(ROOT, "src/core/domain/xlsx/xlsxTemplates.ts"))};`,

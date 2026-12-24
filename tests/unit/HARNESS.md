@@ -42,7 +42,8 @@ acts; the suite is the per-function form, not a replacement.
 
 - One suite file per area, named for it: `utils`, `domain-labels`,
   `domain-work`, `domain-records`, `pack`, `db`, `wavea`,
-  `server`, each as `tests/unit/suites/<area>.test.mjs`.
+  `server`, `spatial-placement`, each as
+  `tests/unit/suites/<area>.test.mjs`.
 - Suites are plain `.mjs` over `node:test` and `node:assert/strict`,
   the tree's own stack; no new dependency stands for the suite.
 - Test names state the behavior and the module area, in the form
@@ -76,6 +77,12 @@ Standing coverage, by surface, at the suite's landing:
   whole, in `db`, over a fixture database on the records schema.
 - `src/core/waveA` (waveAStateAdapter, deltaIo, qrSvg): whole, in
   `wavea`, over the offline adapter bundle.
+- `src/core/domain/spatial` (spatialPlacement, modelIdentity): the
+  placement contract's builders, tri-state validity, pipette, saved
+  views, and layer derivations, and the mesh-group identity binding,
+  in `spatial-placement`; the placements and saved views storage
+  round trip stands in the same suite over the offline adapter
+  bundle.
 - `src/core/workstate`: covered by the standing script
   `tools/test-workstate.mjs`, which keeps its act; the suite does
   not duplicate it.

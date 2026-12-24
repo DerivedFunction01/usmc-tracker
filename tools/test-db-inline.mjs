@@ -190,6 +190,32 @@ await waveA.appendLocationMovement({
   reason: "initial placement",
 });
 
+await waveA.putPlacement({
+  placementId: "PLC-1",
+  packSha256: packId,
+  familyId: "STR-SHELF",
+  state: "placed",
+  locationId: "LOC-A",
+  snapTargetId: "grid-north",
+  positionLabel: "Bay 1",
+  assetRef: null,
+  verifiedBy: "Chief",
+  author: "Clerk",
+  recordedAtIso: new Date().toISOString(),
+  note: "placement test",
+  sourcePlacementId: null,
+});
+await waveA.putSavedView({
+  viewId: "VIEW-1",
+  packSha256: packId,
+  name: "Bay view",
+  locationId: "LOC-A",
+  layer: "count_state",
+  followFamilyId: null,
+  author: "Clerk",
+  recordedAtIso: new Date().toISOString(),
+});
+
 const loaded = await waveA.loadWaveAState(packId);
 check(
   "wave_a_storage_adapter_roundtrip",
@@ -201,13 +227,19 @@ check(
     loaded.custodyEvents[0].recordsTravel === true &&
     loaded.lifecycleActs.length === 1 &&
     loaded.queueResolutions.length === 1 &&
-    loaded.locationMovements.length === 1,
+    loaded.locationMovements.length === 1 &&
+    loaded.placements.length === 1 &&
+    loaded.placements[0].state === "placed" &&
+    loaded.savedViews.length === 1 &&
+    loaded.savedViews[0].layer === "count_state",
   JSON.stringify({
     triage: loaded.triageDecisions.length,
     custody: loaded.custodyEvents.length,
     lifecycle: loaded.lifecycleActs.length,
     resolutions: loaded.queueResolutions.length,
     movements: loaded.locationMovements.length,
+    placements: loaded.placements.length,
+    savedViews: loaded.savedViews.length,
   })
 );
 

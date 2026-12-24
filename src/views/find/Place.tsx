@@ -5,24 +5,32 @@ import {
   DataTable,
   EmptyState,
   EmptyStrip,
+  Field,
+  Input,
   KeyValueTable,
   MapView,
   MediaViewer,
+  Select,
   type DataTableColumn,
   type MapTile,
   type MapViewMode,
   type MediaViewerPage,
 } from "../../ui";
 import {
+  PLACE_LAYERS,
+  snapTargetsForFamily,
   useAnalytics,
   useLocationLevels,
   useLocationTree,
   useMediaMappings,
   useSpatialOverlay,
+  useSpatialPlacement,
   type LocationTreeNode,
+  type PlacementWithValidity,
   type Row,
   type SpatialEntity,
 } from "../../core/ports";
+import type { PlacementState } from "../../core/domain/waveATypes";
 import { humanLabel } from "../../core/ports/facades/labels";
 
 interface Props {
@@ -48,9 +56,22 @@ export function Place({ selectedNodeId, onSelectNode }: Props) {
   const analytics = useAnalytics();
   const overlay = useSpatialOverlay(analytics.population);
   const media = useMediaMappings(analytics.population);
+  const spatial = useSpatialPlacement(analytics.population);
   const [mode, setMode] = useState<MapViewMode>("board");
   const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set());
   const [walkEntityKey, setWalkEntityKey] = useState<string | null>(null);
+  const [familyId, setFamilyId] = useState("");
+  const [placementState, setPlacementState] = useState<PlacementState>("ghost");
+  const [placementLocationId, setPlacementLocationId] = useState("");
+  const [snapTargetId, setSnapTargetId] = useState("");
+  const [positionLabel, setPositionLabel] = useState("");
+  const [assetRef, setAssetRef] = useState("");
+  const [verifiedBy, setVerifiedBy] = useState("");
+  const [placementNote, setPlacementNote] = useState("");
+  const [placementError, setPlacementError] = useState<string | null>(null);
+  const [activeLayer, setActiveLayer] = useState<string>("locatedness");
+  const [viewName, setViewName] = useState("");
+  const [followFamilyId, setFollowFamilyId] = useState("");
 
   const tiles = useMemo<MapTile[]>(() => {
     const byBay = new Map<string, { name: string; count: number; shortfalls: number }>();
@@ -170,6 +191,54 @@ export function Place({ selectedNodeId, onSelectNode }: Props) {
     { key: "kind", header: "Kind", priority: true, cell: (e) => humanLabel(e.entity_kind) || e.entity_kind },
     { key: "id", header: "ID", cell: (e) => <span className="ui-mono">{e.entity_id}</span> },
   ];
+  const selectedFamily = spatial.placeableFamilies.find((f) => f.family_id === familyId) ?? null;
+  const snapOptions = selectedFamily ? snapTargetsForFamily(selectedFamily) : [];
+  const locationName = (id: string) => spatial.locations.find((l) => l.id === id)?.name ?? id;
+  const placementColumns: DataTableColumn<PlacementWithValidity>[] = [
+    {
+      key: "family",
+      header: "Structure",
+      priority: true,
+      cell: (p) => p.family?.label ?? p.record.familyId,
+    },
+    { key: "state", header: "State", priority: true, cell: (p) => humanLabel(p.record.state) || p.record.state },
+    { key: "location", header: "Location", cell: (p) => locationName(p.record.locationId) },
+    {
+      key: "validity",
+      header: "Validity",
+      cell: (p) =>
+        p.validity.state === "valid"
+          ? "Valid"
+          : `${humanLabel(p.validity.state) || p.validity.state}: ${p.validity.disqualifiers.join("; ")}`,
+    },
+    {
+      key: "contents",
+      header: "Contents",
+      numeric: true,
+      cell: (p) => (p.structure ? p.structure.itemCount.toLocaleString() : ""),
+    },
+    {
+      key: "count",
+      header: "Counted",
+      numeric: true,
+      cell: (p) => (p.structure ? String(p.structure.countContribution) : ""),
+    },
+    {
+      key: "acts",
+      header: "Acts",
+      cell: (p) => (
+        <>
+          <Button size="compact" onClick={() => void spatial.pipette(p.record)}>
+            Pipette
+          </Button>{" "}
+          <Button size="compact" variant="ghost" onClick={() => void spatial.remove(p.record.placementId)}>
+            Remove
+          </Button>
+        </>
+      ),
+    },
+  ];
+
   const walkEntity = walkEntityKey ? overlay.entityMap.get(walkEntityKey) ?? null : null;
   const walkEdges = walkEntity
     ? [
@@ -275,6 +344,227 @@ export function Place({ selectedNodeId, onSelectNode }: Props) {
               />
             </section>
           )}
+          <section aria-label="Structures and placement">
+            <h3 className="ui-section-title">Structures</h3>
+            {spatial.catalog ? (
+              <>
+                <p className="ui-muted">
+                  {spatial.catalog.summary.families_total} families in the vocabulary,{" "}
+                  {spatial.placeableFamilies.length} standing placeable,{" "}
+                  {spatial.structures.length} structures placed,{" "}
+                  {spatial.uncoveredLocationIds.length} locations with no structure and no contents.
+                </p>
+                {spatial.familyGroups.map((group) => (
+                  <div key={group.group}>
+                    <h4 className="ui-section-title">{group.group}</h4>
+                    <KeyValueTable
+                      rows={group.families.map((f) => ({
+                        label: f.label,
+                        value: `${f.containment_class} containment, ${f.snap_class} snap, ${
+                          f.status === "tracked_oh06"
+                            ? "tracked"
+                            : f.status === "context_only"
+                              ? "context only"
+                              : "not built yet"
+                        }`,
+                      }))}
+                    />
+                  </div>
+                ))}
+                <h4 className="ui-section-title">Place a structure</h4>
+                <div className="ui-form-grid">
+                  <Field label="Family">
+                    <Select
+                      value={familyId}
+                      onChange={(v) => {
+                        setFamilyId(v);
+                        setSnapTargetId("");
+                      }}
+                      options={[
+                        { value: "", label: "Choose a family" },
+                        ...spatial.placeableFamilies.map((f) => ({ value: f.family_id, label: f.label })),
+                      ]}
+                    />
+                  </Field>
+                  <Field label="State">
+                    <Select
+                      value={placementState}
+                      onChange={(v) => setPlacementState(v as PlacementState)}
+                      options={[
+                        { value: "plan_mark", label: "Plan mark" },
+                        { value: "ghost", label: "Ghost" },
+                        { value: "placed", label: "Placed" },
+                      ]}
+                    />
+                  </Field>
+                  <Field label="Location">
+                    <Select
+                      value={placementLocationId}
+                      onChange={setPlacementLocationId}
+                      options={[
+                        { value: "", label: "Choose a location" },
+                        ...spatial.locations.map((l) => ({ value: l.id, label: l.name })),
+                      ]}
+                    />
+                  </Field>
+                  <Field label="Snap target">
+                    <Select
+                      value={snapTargetId}
+                      onChange={setSnapTargetId}
+                      options={[
+                        { value: "", label: "Unsnapped" },
+                        ...snapOptions.map((t) => ({ value: t.id, label: t.label })),
+                      ]}
+                    />
+                  </Field>
+                  <Field label="Position">
+                    <Input value={positionLabel} onChange={(e) => setPositionLabel(e.target.value)} />
+                  </Field>
+                  <Field label="Asset reference">
+                    <Input value={assetRef} onChange={(e) => setAssetRef(e.target.value)} />
+                  </Field>
+                  <Field label="Verified by">
+                    <Input value={verifiedBy} onChange={(e) => setVerifiedBy(e.target.value)} />
+                  </Field>
+                  <Field label="Note">
+                    <Input value={placementNote} onChange={(e) => setPlacementNote(e.target.value)} />
+                  </Field>
+                </div>
+                {placementError && <p className="ui-error">{placementError}</p>}
+                <Button
+                  variant="primary"
+                  onClick={() => {
+                    void (async () => {
+                      try {
+                        setPlacementError(null);
+                        await spatial.perform({
+                          familyId,
+                          state: placementState,
+                          locationId: placementLocationId || selectedNodeId || "",
+                          snapTargetId: snapTargetId || null,
+                          positionLabel,
+                          assetRef: assetRef || null,
+                          verifiedBy: verifiedBy || null,
+                          note: placementNote,
+                        });
+                        setPositionLabel("");
+                        setAssetRef("");
+                        setPlacementNote("");
+                      } catch (err) {
+                        setPlacementError(err instanceof Error ? err.message : String(err));
+                      }
+                    })();
+                  }}
+                >
+                  Perform placement
+                </Button>
+                <DataTable
+                  columns={placementColumns}
+                  rows={spatial.placements}
+                  rowKey={(p) => p.record.placementId}
+                  emptyMessage="No structures stand placed in this population."
+                  ariaLabel="Placed structures"
+                />
+              </>
+            ) : (
+              <EmptyStrip message="The structure catalogue does not stand served in this population." />
+            )}
+          </section>
+          <section aria-label="Layers and saved views">
+            <h3 className="ui-section-title">Layers</h3>
+            <div className="ui-form-grid">
+              <Field label="Layer">
+                <Select
+                  value={activeLayer}
+                  onChange={setActiveLayer}
+                  options={PLACE_LAYERS.map((l) => ({ value: l.id, label: l.label }))}
+                />
+              </Field>
+            </div>
+            {(() => {
+              const reading = spatial.layerReadings.find((r) => r.locationId === selectedNodeId);
+              if (!reading) return <EmptyStrip message="Select a location to read its layers." />;
+              const layer = PLACE_LAYERS.find((l) => l.id === activeLayer);
+              return (
+                <KeyValueTable
+                  rows={[
+                    { label: "Question", value: layer?.question ?? "" },
+                    { label: "Located items", value: reading.locatedItemCount.toLocaleString() },
+                    { label: "On hand", value: reading.onHandTotal.toLocaleString() },
+                    {
+                      label: "Last verified",
+                      value: reading.lastVerifiedAtIso ? reading.lastVerifiedAtIso.slice(0, 10) : "Never",
+                    },
+                    { label: "Shortfall stands", value: reading.shortfallPresent ? "Yes" : "No" },
+                    {
+                      label: "Count state",
+                      value: `${reading.placedCount} placed, ${reading.ghostCount} ghost, ${reading.planMarkCount} plan marks`,
+                    },
+                  ]}
+                />
+              );
+            })()}
+            <h4 className="ui-section-title">Saved views</h4>
+            <div className="ui-form-grid">
+              <Field label="View name">
+                <Input value={viewName} onChange={(e) => setViewName(e.target.value)} />
+              </Field>
+              <Field label="Follows family">
+                <Select
+                  value={followFamilyId}
+                  onChange={setFollowFamilyId}
+                  options={[
+                    { value: "", label: "None" },
+                    ...(spatial.catalog?.families ?? []).map((f) => ({ value: f.family_id, label: f.label })),
+                  ]}
+                />
+              </Field>
+            </div>
+            <Button
+              onClick={() => {
+                void (async () => {
+                  try {
+                    setPlacementError(null);
+                    await spatial.saveView({
+                      name: viewName,
+                      locationId: selectedNodeId,
+                      layer: activeLayer,
+                      followFamilyId: followFamilyId || null,
+                    });
+                    setViewName("");
+                  } catch (err) {
+                    setPlacementError(err instanceof Error ? err.message : String(err));
+                  }
+                })();
+              }}
+            >
+              Save current view
+            </Button>
+            <KeyValueTable
+              rows={spatial.savedViews.map((v) => ({
+                label: v.name,
+                value: (
+                  <>
+                    {`${v.locationId ?? "Whole site"}${v.layer ? `, layer ${v.layer}` : ""}${
+                      v.followFamilyId ? `, follows ${v.followFamilyId}` : ""
+                    }`}{" "}
+                    <Button
+                      size="compact"
+                      onClick={() => {
+                        onSelectNode(v.locationId);
+                        if (v.layer) setActiveLayer(v.layer);
+                      }}
+                    >
+                      Jump
+                    </Button>{" "}
+                    <Button size="compact" variant="ghost" onClick={() => void spatial.removeView(v.viewId)}>
+                      Remove
+                    </Button>
+                  </>
+                ),
+              }))}
+            />
+          </section>
           <section aria-label="No-location tray">
             <h3 className="ui-section-title">Unlocated tray ({tree.trayTotal.toLocaleString()})</h3>
             <DataTable

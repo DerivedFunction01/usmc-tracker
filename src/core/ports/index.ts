@@ -52,6 +52,16 @@ export {
   type LayoutAssertion,
 } from "./spatial/useSpatialModels";
 export {
+  useSpatialPlacement,
+  PLACE_LAYERS,
+  snapTargetsForFamily,
+  type SpatialPlacementPort,
+  type PlacementWithValidity,
+  type PlaceLayer,
+  type SnapTarget,
+} from "./spatial/useSpatialPlacement";
+export { useModelIdentity, type ModelIdentityPort } from "./spatial/useModelIdentity";
+export {
   useMediaMappings,
   type MediaMappingsPort,
   type MediaAssetKind,

@@ -6,7 +6,9 @@ import {
   loadWaveAState,
   putCustodyEvent,
   putLifecycleAct,
+  putPlacement,
   putQueueResolution,
+  putSavedView,
   putTriageDecision,
   putTurnoverSnapshot,
 } from "./waveAStateAdapter";
@@ -23,6 +25,8 @@ export async function exportWaveADeltasJson(packSha256: string): Promise<string>
     lifecycleActs: state.lifecycleActs,
     queueResolutions: state.queueResolutions,
     locationMovements: state.locationMovements,
+    placements: state.placements,
+    savedViews: state.savedViews,
   };
   return JSON.stringify(bundle, null, 2);
 }
@@ -52,6 +56,14 @@ export async function importWaveADeltasJson(raw: string): Promise<{ imported: nu
   }
   for (const m of parsed.locationMovements ?? []) {
     await appendLocationMovement(m);
+    imported += 1;
+  }
+  for (const p of parsed.placements ?? []) {
+    await putPlacement(p);
+    imported += 1;
+  }
+  for (const v of parsed.savedViews ?? []) {
+    await putSavedView(v);
     imported += 1;
   }
   return { imported };

@@ -149,6 +149,50 @@ export interface LocationMovementRecord {
   reason: string;
 }
 
+// OH-06 (C7): the placement act. A placement is a structure instance
+// standing at a location in one of three states: plan_mark (annotation,
+// no asset, no count), ghost (typed and configured, awaiting
+// verification, zero count contribution), placed (verified, counted).
+export type PlacementState = "plan_mark" | "ghost" | "placed";
+
+export interface PlacementRecord {
+  placementId: string;
+  packSha256: PackKey;
+  familyId: string;
+  state: PlacementState;
+  locationId: string;
+  /** The enumerated snap target the placement binds, from the family's
+   * snap class set; null where the placement stands unsnapped. */
+  snapTargetId: string | null;
+  /** Position inside the structure or location, as labelled data. */
+  positionLabel: string;
+  /** The standing asset the placement carries, where one stands;
+   * a plan mark carries none by contract. */
+  assetRef: string | null;
+  /** The operator who verified the placement; required by the
+   * builder wherever the state is placed. */
+  verifiedBy: string | null;
+  author: string;
+  recordedAtIso: string;
+  note: string;
+  /** The placement a pipette copy was taken from, where it was. */
+  sourcePlacementId: string | null;
+}
+
+// OH-06 (C7): a bookmark is a named saved view: an extent (the location
+// it stands on) plus layer state, set from the current view in one act.
+// followFamilyId names an asset class the view follows, where it does.
+export interface SavedViewRecord {
+  viewId: string;
+  packSha256: PackKey;
+  name: string;
+  locationId: string | null;
+  layer: string | null;
+  followFamilyId: string | null;
+  author: string;
+  recordedAtIso: string;
+}
+
 // CB-SF11: explicit programme-to-record linkage contract
 export type ProgrammeLinkageStatus = "linked" | "unlinked_register_weight";
 
@@ -301,6 +345,8 @@ export interface WaveAState {
   lifecycleActs: LifecycleActRecord[];
   queueResolutions: QueueResolutionAct[];
   locationMovements: LocationMovementRecord[];
+  placements: PlacementRecord[];
+  savedViews: SavedViewRecord[];
   missingToolReports?: MissingToolReportRecord[];
   assetStopWorkLocks?: AssetStopWorkLockRecord[];
   brokenToolReports?: BrokenToolReportRecord[];
@@ -316,6 +362,8 @@ export interface WaveADeltaBundle {
   lifecycleActs?: LifecycleActRecord[];
   queueResolutions?: QueueResolutionAct[];
   locationMovements?: LocationMovementRecord[];
+  placements?: PlacementRecord[];
+  savedViews?: SavedViewRecord[];
   missingToolReports?: MissingToolReportRecord[];
   assetStopWorkLocks?: AssetStopWorkLockRecord[];
   brokenToolReports?: BrokenToolReportRecord[];
