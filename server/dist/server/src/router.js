@@ -369,6 +369,13 @@ async function handleApiRequest(req, res, store) {
             });
             return;
         }
+        // 5b. Vehicle state: the pack's served derivation, computed by
+        // the pack's own build and served ready; null where the pack
+        // declares none. Read-only: derived state is never written here.
+        if (method === "GET" && pathname === "/api/vehicle-state") {
+            sendJson(res, 200, { pack_id: packId, vehicle_state: pack.vehicle_state });
+            return;
+        }
         // 6. Triage holds (never resurrect deleted seed holds when live.length === 0)
         if (method === "GET" && pathname === "/api/triage") {
             const live = await store.listTriageHolds(packId);

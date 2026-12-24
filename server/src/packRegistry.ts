@@ -73,6 +73,12 @@ export interface PackBundle {
   archetypes: ArchetypeMeta[];
   mmp_tasks: MmpTask[];
   inventory_rows: InventorySeedRow[];
+  /** The pack's served vehicle-state derivation (vehicle_state.json),
+   * where the pack declares one: per-vehicle state with its
+   * derivations standing, computed by the pack's own build. Null
+   * where the pack carries none; the working pack's own slice stands
+   * under composition, never a mounted pack's. */
+  vehicle_state: Record<string, unknown> | null;
   seed_triage_holds: Array<{
     hold_id: string;
     asset_uid: string | null;
@@ -274,6 +280,7 @@ function loadOwnPack(entry: DiscoveredPackEntry): { bundle: PackBundle; declared
   const invFile = readJsonFile<{ rows: InventorySeedRow[] }>(join(dirPath, "inventory_seed.json"));
   const mmpFile = readJsonFile<{ tasks: MmpTask[] }>(join(dirPath, "mmp_tasks.json"));
   const triageFile = readJsonFile<{ holds: PackBundle["seed_triage_holds"] }>(join(dirPath, "triage_holds.json"));
+  const vehicleStateFile = readJsonFile<Record<string, unknown>>(join(dirPath, "vehicle_state.json"));
 
   const mosId = (manifest.mos_id || legacy?.mos_id || packId.toUpperCase()).trim();
   const shortPrefix = (manifest.short_label || mosId).trim().toUpperCase().replace(/[^A-Z0-9]+/g, "-");
@@ -327,6 +334,7 @@ function loadOwnPack(entry: DiscoveredPackEntry): { bundle: PackBundle; declared
     archetypes: wpFile?.archetypes ?? [],
     mmp_tasks: tasks,
     inventory_rows: invRows,
+    vehicle_state: vehicleStateFile ?? null,
     seed_triage_holds: triageFile?.holds ?? [],
   };
   return {

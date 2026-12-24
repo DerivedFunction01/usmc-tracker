@@ -164,6 +164,7 @@ function loadOwnPack(entry) {
     const invFile = readJsonFile((0, node_path_1.join)(dirPath, "inventory_seed.json"));
     const mmpFile = readJsonFile((0, node_path_1.join)(dirPath, "mmp_tasks.json"));
     const triageFile = readJsonFile((0, node_path_1.join)(dirPath, "triage_holds.json"));
+    const vehicleStateFile = readJsonFile((0, node_path_1.join)(dirPath, "vehicle_state.json"));
     const mosId = (manifest.mos_id || legacy?.mos_id || packId.toUpperCase()).trim();
     const shortPrefix = (manifest.short_label || mosId).trim().toUpperCase().replace(/[^A-Z0-9]+/g, "-");
     const defaultEquipParent = manifest.default_parent_sys || `${shortPrefix}-SYS-01`;
@@ -213,6 +214,7 @@ function loadOwnPack(entry) {
         archetypes: wpFile?.archetypes ?? [],
         mmp_tasks: tasks,
         inventory_rows: invRows,
+        vehicle_state: vehicleStateFile ?? null,
         seed_triage_holds: triageFile?.holds ?? [],
     };
     return {
