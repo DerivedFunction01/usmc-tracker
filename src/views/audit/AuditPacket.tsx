@@ -6,7 +6,7 @@ import {
   KeyValueTable,
   type DataTableColumn,
 } from "../../ui";
-import { useFsmaoPacket, type ViewKey } from "../../core/ports";
+import { useFsmaoPacket, useProgrammeExposure, type ViewKey } from "../../core/ports";
 
 interface Props {
   onNavigate: (view: ViewKey, param?: string | null) => void;
@@ -33,6 +33,7 @@ interface DamagedRow {
  * packet record, with the print act on the surface. */
 export function AuditPacket({ onNavigate }: Props) {
   const { ready, packet: data } = useFsmaoPacket();
+  const exposure = useProgrammeExposure();
 
   if (!ready || !data) {
     return (
@@ -123,9 +124,29 @@ export function AuditPacket({ onNavigate }: Props) {
         />
       </section>
 
+      {exposure && (
+        <section aria-label="Programme linkage">
+          <h3 className="ui-section-title">4. Programme Linkage</h3>
+          <KeyValueTable
+            rows={[
+              {
+                label: "Linkage",
+                value: exposure.linkageStatus === "linked" ? "Linked by served programme" : "Unlinked register weight",
+              },
+              { label: "Basis", value: exposure.disclosure },
+              ...exposure.programmes.map((p) => ({
+                label: p.programmeId,
+                value: `${p.itemCount.toLocaleString()} items`,
+              })),
+              { label: "Unlinked items", value: exposure.unlinkedCount.toLocaleString() },
+            ]}
+          />
+        </section>
+      )}
+
       <section aria-label="Damaged log">
         <h3 className="ui-section-title">
-          4. DAMAGED / Unserviceable and Broken Log ({data.damagedItems.length})
+          5. DAMAGED / Unserviceable and Broken Log ({data.damagedItems.length})
         </h3>
         <DataTable
           columns={damagedColumns}

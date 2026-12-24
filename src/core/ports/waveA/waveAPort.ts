@@ -12,13 +12,19 @@ import type {
   TriageStatus,
 } from "../../waveA/types";
 import {
+  appendLocationMovement,
   deleteTriageDecision,
   getActiveOperatorId,
   listCustodyEvents,
   listTriageDecisions,
   probeWaveABackend,
+  putQueueResolution,
   putTriageDecision,
 } from "../../waveA/waveAStateAdapter";
+import {
+  buildLocationMovementRecord,
+  buildQueueResolutionAct,
+} from "../../domain/governance/workflowContracts";
 import { useStoreVersion } from "../store/useStoreSubscription";
 
 export { generateQrSvg } from "../../waveA/qrSvg";
@@ -246,6 +252,36 @@ export function useTriageInbox(): TriageInboxPort {
         servedBy: resolvedOperator,
       };
       await putTriageDecision(rec);
+      // OH-03 (CB-SF7 / CB-SF10): a decision that assigns a location is
+      // the standing location-changing act; it settles the location
+      // queue and writes the append-only movement record in the same
+      // performance, each built through its domain contract.
+      if (status === "assigned" && assignedLocationId) {
+        const stamp = Date.now().toString(36).toUpperCase();
+        const rand = Math.random().toString(36).slice(2, 8).toUpperCase();
+        await putQueueResolution(
+          buildQueueResolutionAct({
+            resolutionId: `QRA-${stamp}-${rand}`,
+            packSha256: packId,
+            itemId: item.itemId,
+            queue: "location",
+            settledValue: assignedLocationId,
+            settledBy: resolvedOperator,
+            note,
+          })
+        );
+        await appendLocationMovement(
+          buildLocationMovementRecord({
+            movementId: `MOV-${stamp}-${rand}`,
+            packSha256: packId,
+            itemId: item.itemId,
+            fromLocationId: null,
+            toLocationId: assignedLocationId,
+            author: resolvedOperator,
+            reason: "Triage assignment",
+          })
+        );
+      }
       setUndoStack((prev) => [...prev.slice(-24), rec.id]);
       setDecisions((prev) => {
         const rest = prev.filter((x) => x.id !== rec.id);
@@ -465,6 +501,18 @@ export {
   type CustodyAndTurnoverPort,
   type CustodyItemOption,
 } from "./useCustodyAndTurnover";
+
+export {
+  useItemMovements,
+  useKitSplits,
+  useLifecycleActs,
+  useLocationLevels,
+  useProgrammeExposure,
+  useQueueResolutions,
+  type ItemMovementsPort,
+  type LifecycleActsPort,
+  type QueueResolutionsPort,
+} from "./useActLayer";
 
 export {
   usePrintStudio,

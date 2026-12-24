@@ -60,6 +60,13 @@ export function Custody() {
   const [shiftTo, setShiftTo] = useState("Incoming RO");
   const [turnNote, setTurnNote] = useState("");
   const [unreturnedOnly, setUnreturnedOnly] = useState(true);
+  const [extKind, setExtKind] = useState<"transfer" | "loan" | "subcustody">("transfer");
+  const [extFrom, setExtFrom] = useState("");
+  const [extTo, setExtTo] = useState("");
+  const [extAuthority, setExtAuthority] = useState("");
+  const [extTravel, setExtTravel] = useState(false);
+  const [extDueHours, setExtDueHours] = useState(24);
+  const [extNote, setExtNote] = useState("");
 
   const activeItemId = useMemo(() => {
     if (selectedItemId && port.itemOptions.some((o) => o.itemId === selectedItemId)) return selectedItemId;
@@ -273,6 +280,86 @@ export function Custody() {
                   }}
                 >
                   Flag Broken
+                </Button>
+              </div>
+            </div>
+          </section>
+          <section aria-label="Extended custody act">
+            <h3 className="ui-section-title">Transfer, Loan, Subcustody</h3>
+            <div className="ui-form-grid">
+              <Field label="Act kind">
+                <Select
+                  compact
+                  label="Extended custody act kind"
+                  value={extKind}
+                  options={[
+                    { value: "transfer", label: "Transfer" },
+                    { value: "loan", label: "Loan" },
+                    { value: "subcustody", label: "Subcustody" },
+                  ]}
+                  onChange={(v) => setExtKind(v as "transfer" | "loan" | "subcustody")}
+                />
+              </Field>
+              <Field label="From (Person / Billet)">
+                <Input value={extFrom} onChange={(e) => setExtFrom(e.target.value)} placeholder="Current holder" />
+              </Field>
+              <Field label="To (Person / Billet)">
+                <Input value={extTo} onChange={(e) => setExtTo(e.target.value)} placeholder="Receiving holder" />
+              </Field>
+              <Field label="Directing Authority (required)">
+                <Input
+                  value={extAuthority}
+                  onChange={(e) => setExtAuthority(e.target.value)}
+                  placeholder="Authority directing this act"
+                  aria-label="Directing authority for the custody act"
+                />
+              </Field>
+              {extKind !== "transfer" && (
+                <Field label="Expected Return">
+                  <Select
+                    compact
+                    label="Expected return window"
+                    value={String(extDueHours)}
+                    options={DUE_HOUR_OPTIONS}
+                    onChange={(v) => setExtDueHours(Number(v))}
+                  />
+                </Field>
+              )}
+              <Field label="Note">
+                <Input value={extNote} onChange={(e) => setExtNote(e.target.value)} placeholder="Act note" />
+              </Field>
+              <div className="ui-form-row">
+                <Checkbox label="Records travel with the item" checked={extTravel} onChange={setExtTravel} />
+                <Button
+                  variant="primary"
+                  size="compact"
+                  disabled={!activeItemId || !extTo.trim()}
+                  onClick={async () => {
+                    try {
+                      await port.recordCustodyAct(
+                        extKind,
+                        activeItemId,
+                        extFrom.trim() || null,
+                        extTo.trim(),
+                        selectedOpt?.locationId ?? null,
+                        extNote,
+                        {
+                          directingAuthority: extAuthority.trim() || null,
+                          recordsTravel: extTravel,
+                          dueHours: extKind === "transfer" ? undefined : extDueHours,
+                        }
+                      );
+                      setBanner(`Recorded ${extKind} of ${activeItemId} to ${extTo.trim()}`);
+                      setExtFrom("");
+                      setExtTo("");
+                      setExtAuthority("");
+                      setExtNote("");
+                    } catch (err) {
+                      setBanner(err instanceof Error ? err.message : String(err));
+                    }
+                  }}
+                >
+                  Record Act
                 </Button>
               </div>
             </div>

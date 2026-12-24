@@ -48,6 +48,7 @@ try {
     buildLifecycleActRecord,
     buildBrokenToolReport,
     buildLocationMovementRecord,
+    buildQueueResolutionAct,
   } = wf;
 
   let failures = 0;
@@ -442,6 +443,45 @@ try {
     reason: "Shelf consolidation",
   });
   check("CP-24 location movement creates frozen record", mv.toLocationId === "LOC-B" && Object.isFrozen(mv));
+  throwsWith(
+    "CB-SF7 queue resolution rejects empty settled value",
+    () =>
+      buildQueueResolutionAct({
+        resolutionId: "qr-1",
+        packSha256: "abc123",
+        itemId: "ITM-4",
+        queue: "location",
+        settledValue: "  ",
+        settledBy: "Clerk",
+      }),
+    "settledValue is required"
+  );
+  throwsWith(
+    "CB-SF7 queue resolution rejects unknown queue",
+    () =>
+      buildQueueResolutionAct({
+        resolutionId: "qr-2",
+        packSha256: "abc123",
+        itemId: "ITM-4",
+        queue: "other",
+        settledValue: "LOC-A",
+        settledBy: "Clerk",
+      }),
+    "queue must be nomenclature or location"
+  );
+  const qr = buildQueueResolutionAct({
+    resolutionId: "qr-3",
+    packSha256: "abc123",
+    itemId: "ITM-4",
+    queue: "nomenclature",
+    settledValue: "WRENCH, TORQUE",
+    settledBy: "Clerk",
+    note: "verified against the plate",
+  });
+  check(
+    "CB-SF7 queue resolution creates frozen record",
+    qr.settledValue === "WRENCH, TORQUE" && qr.queue === "nomenclature" && Object.isFrozen(qr)
+  );
 
   if (failures > 0) process.exit(1);
   console.log("ALL recordGovernance and workflowContracts tests PASSED");

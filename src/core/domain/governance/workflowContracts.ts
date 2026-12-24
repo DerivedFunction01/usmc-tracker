@@ -6,6 +6,7 @@ import type {
   LifecycleActKind,
   LifecycleActRecord,
   LocationMovementRecord,
+  QueueResolutionAct,
 } from "../waveATypes";
 import { deepFreeze } from "./recordGovernance";
 
@@ -235,6 +236,51 @@ export function buildBrokenToolReport(
     reviewedBy: null,
     reviewedAtIso: null,
     retentionUntil,
+  };
+  return deepFreeze(record);
+}
+
+export interface QueueResolutionInput {
+  readonly resolutionId: string;
+  readonly packSha256: string;
+  readonly itemId: string;
+  readonly queue: QueueResolutionAct["queue"];
+  readonly settledValue: string;
+  readonly settledBy: string;
+  readonly note?: string;
+  readonly settledAtIso?: string;
+}
+
+/**
+ * CB-SF7 / CP-10: Validate and build a deep-frozen QueueResolutionAct, the
+ * performed settlement record for the nomenclature and location queues.
+ * A queue settles only with the value it settled to and the settler named.
+ */
+export function buildQueueResolutionAct(
+  input: QueueResolutionInput
+): Readonly<QueueResolutionAct> {
+  const resolutionId = requireText(input.resolutionId, "resolutionId");
+  const packSha256 = requireText(input.packSha256, "packSha256");
+  const itemId = requireText(input.itemId, "itemId");
+  const settledValue = requireText(input.settledValue, "settledValue");
+  const settledBy = requireText(input.settledBy, "settledBy");
+  const settledAtIso = requireIso(input.settledAtIso, "settledAtIso");
+
+  if (input.queue !== "nomenclature" && input.queue !== "location") {
+    throw new Error(
+      `Workflow validation failed: queue must be nomenclature or location.`
+    );
+  }
+
+  const record: QueueResolutionAct = {
+    resolutionId,
+    packSha256,
+    itemId,
+    queue: input.queue,
+    settledValue,
+    settledBy,
+    settledAtIso,
+    note: (input.note ?? "").trim(),
   };
   return deepFreeze(record);
 }

@@ -70,7 +70,13 @@ export {
   useTriageInbox,
   useFsmaoPacket,
   useCustodyAndTurnover,
+  useItemMovements,
+  useKitSplits,
+  useLifecycleActs,
+  useLocationLevels,
   usePrintStudio,
+  useProgrammeExposure,
+  useQueueResolutions,
   generateQrSvg,
   exportWaveADeltasJson,
   importWaveADeltasJson,
@@ -78,12 +84,18 @@ export {
   type FsmaoPacketPort,
   type CustodyAndTurnoverPort,
   type CustodyItemOption,
+  type ItemMovementsPort,
+  type LifecycleActsPort,
+  type QueueResolutionsPort,
   type PrintStudioPort,
   type PrintLocationOption,
   type ShadowBoardItem,
   type ActiveLoanerRow,
   type CustodyEventKind,
   type CustodyEventRecord,
+  type LifecycleActKind,
+  type LifecycleActRecord,
+  type LocationMovementRecord,
   type FsmaoPacketData,
   type LoanerUrgencyBand,
   type PrintableLabelSpec,
@@ -97,5 +109,6 @@ export {
 } from "./waveA/waveAPort";
 export { naturalCompare } from "../utils/naturalCompare";
 export type { Row } from "../db";
+export type { KitSplitSummary, LocationLevel } from "../queries";
 export type { ViewKey, ParsedRoute } from "../routing";
 export { readAndHashZip, type VerifiedZipPack } from "./packs/useZipPack";

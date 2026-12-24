@@ -17,7 +17,16 @@ import {
   type DataTableColumn,
   type StatusTone,
 } from "../../ui";
-import { useRegister, type RegisterOptions, type Row, type ViewKey } from "../../core/ports";
+import {
+  useItemMovements,
+  useKitSplits,
+  useLifecycleActs,
+  useRegister,
+  type LifecycleActKind,
+  type RegisterOptions,
+  type Row,
+  type ViewKey,
+} from "../../core/ports";
 import {
   CONDITION_CODE_OPTIONS,
   cleanText,
@@ -103,6 +112,18 @@ interface Props {
 
 type DetailSegment = "record" | "containment" | "lifecycle" | "history";
 
+const LIFECYCLE_ACT_KINDS: LifecycleActKind[] = [
+  "turn_in",
+  "cannibalization",
+  "installation",
+  "consumption",
+  "survey",
+  "disposition",
+  "calibration_open",
+  "calibration_close",
+  "fod_walkdown",
+];
+
 interface RegisterJournal {
   search: string;
   statusFilter: string;
@@ -131,6 +152,14 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
   const [condMsg, setCondMsg] = useState("");
   const [inspectedId, setInspectedId] = useState<string | null>(initialItemId ?? null);
   const [segment, setSegment] = useState<DetailSegment>("record");
+  const [lcKind, setLcKind] = useState<LifecycleActKind>("turn_in");
+  const [lcNote, setLcNote] = useState("");
+  const [lcTarget, setLcTarget] = useState("");
+  const [lcCalDue, setLcCalDue] = useState("");
+  const [lcMsg, setLcMsg] = useState("");
+  const lifecycleActs = useLifecycleActs(inspectedId);
+  const itemMovements = useItemMovements(inspectedId);
+  const kitSplits = useKitSplits();
   const belowDesktop = useBelowDesktop();
   const fileRef = useRef<HTMLInputElement>(null);
   const restoredForRef = useRef<string | null>(null);
@@ -426,6 +455,17 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
             ...(reg.containment.kits.length > 0
               ? [{ label: "Kit membership", value: reg.containment.kits.join(", ") }]
               : []),
+            ...reg.containment.kits.flatMap((kitId) => {
+              const split = kitSplits.find((s) => s.kitId === kitId);
+              if (!split) return [];
+              const standing =
+                split.splitStanding === "intact"
+                  ? `intact, ${split.memberCount} members at one location`
+                  : split.splitStanding === "unlocated"
+                    ? `unlocated, ${split.memberCount} members standing nowhere`
+                    : `split across ${split.distinctLocations} locations, ${split.memberCount} members`;
+              return [{ label: `Kit split (${kitId})`, value: standing }];
+            }),
           ]}
         />
       )}
@@ -499,6 +539,82 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
               {condMsg && <p className="ui-muted">{condMsg}</p>}
             </div>
           </section>
+          <section aria-label="Lifecycle acts">
+            <h3 className="ui-section-title">Lifecycle Acts</h3>
+            <div className="ui-form-grid">
+              <Field label="Act kind">
+                <Select
+                  label="Lifecycle act kind"
+                  compact
+                  value={lcKind}
+                  onChange={(val) => setLcKind(val as LifecycleActKind)}
+                  options={LIFECYCLE_ACT_KINDS.map((k) => ({
+                    value: k,
+                    label: humanLabel(k) || k,
+                  }))}
+                />
+              </Field>
+              <Field label="Note">
+                <Input
+                  value={lcNote}
+                  onChange={(e) => setLcNote(e.target.value)}
+                  placeholder="Act note (required)"
+                />
+              </Field>
+              {(lcKind === "cannibalization" || lcKind === "installation") && (
+                <Field label="Target item">
+                  <Input
+                    value={lcTarget}
+                    onChange={(e) => setLcTarget(e.target.value)}
+                    placeholder="Receiving item ID (required)"
+                  />
+                </Field>
+              )}
+              {lcKind === "calibration_close" && (
+                <Field label="Calibration due">
+                  <Input
+                    value={lcCalDue}
+                    onChange={(e) => setLcCalDue(e.target.value)}
+                    placeholder="ISO date (required)"
+                  />
+                </Field>
+              )}
+              <div>
+                <Button
+                  size="compact"
+                  variant="primary"
+                  onClick={async () => {
+                    if (!inspectedId) return;
+                    try {
+                      await lifecycleActs.perform(lcKind, lcNote, {
+                        targetItemId: lcTarget.trim() || null,
+                        calibrationDueIso: lcCalDue.trim() || null,
+                      });
+                      setLcMsg("Act recorded.");
+                      setLcNote("");
+                      setLcTarget("");
+                      setLcCalDue("");
+                    } catch (err) {
+                      setLcMsg(`Act failed: ${err instanceof Error ? err.message : String(err)}`);
+                    }
+                  }}
+                >
+                  Record Act
+                </Button>
+              </div>
+              {lcMsg && <p className="ui-muted">{lcMsg}</p>}
+            </div>
+            <div role="list" aria-label="Performed lifecycle acts">
+              {lifecycleActs.acts.map((a) => (
+                <div role="listitem" key={a.actId}>
+                  {humanLabel(a.kind) || a.kind} {a.recordedAtIso.slice(0, 16).replace("T", " ")}: {a.note} ({a.author})
+                </div>
+              ))}
+              {lifecycleActs.acts.length === 0 && (
+                <EmptyStrip message="No lifecycle acts stand performed on this record." />
+              )}
+            </div>
+          </section>
         </>
       )}
       {segment === "history" && (
@@ -515,9 +631,17 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
               {s.note ? `: ${String(s.note)}` : ""}
             </div>
           ))}
-          {reg.history.adjustments.length === 0 && reg.history.shortfalls.length === 0 && (
-            <EmptyStrip message="No adjustments or shortfalls stand on this record." />
-          )}
+          {itemMovements.movements.map((m) => (
+            <div role="listitem" key={m.movementId}>
+              Moved {m.recordedAtIso.slice(0, 16).replace("T", " ")}: {m.fromLocationId ?? "unlocated"} to{" "}
+              {m.toLocationId} ({m.reason}, {m.author})
+            </div>
+          ))}
+          {reg.history.adjustments.length === 0 &&
+            reg.history.shortfalls.length === 0 &&
+            itemMovements.movements.length === 0 && (
+              <EmptyStrip message="No adjustments, shortfalls, or movements stand on this record." />
+            )}
         </div>
       )}
       {onNavigate && (

@@ -422,3 +422,76 @@ export function getProgrammeExposureSummary(db: TrackerDb): {
     unlinkedCount,
   };
 }
+
+/* ---- CP-11 / SF13: Per-location levels as a served derivation ----
+ * Levels derive from the quantities the register itself stands on:
+ * per location, the items standing there, their summed on-hand, and
+ * the shortfall weight standing against them (shortfall rows joined
+ * through their items). No per-location min/max setting stands in any
+ * pack's data; the level basis is stated on the derivation's face so
+ * no surface presents it as a configured par. */
+
+export interface LocationLevel {
+  locationId: string;
+  locationName: string | null;
+  itemCount: number;
+  onHandTotal: number;
+  shortfallItemCount: number;
+  shortQtyTotal: number;
+  lowStockItemIds: string[];
+}
+
+export function deriveLocationLevels(db: TrackerDb): LocationLevel[] {
+  let itemRows: Row[];
+  try {
+    itemRows = db.query(
+      `SELECT location_id, COUNT(*) AS n, COALESCE(SUM(qty_on_hand_num), 0) AS oh
+         FROM items
+        WHERE location_id IS NOT NULL
+        GROUP BY location_id
+        ORDER BY location_id`
+    );
+  } catch {
+    return [];
+  }
+  const nameById = new Map<string, string>();
+  try {
+    for (const r of db.query("SELECT id, name FROM locations")) {
+      nameById.set(String(r.id), String(r.name ?? r.id));
+    }
+  } catch {
+    /* names are a courtesy; ids carry the level */
+  }
+  const shortByLoc = new Map<string, { items: Set<string>; qty: number }>();
+  try {
+    const shortRows = db.query(
+      `SELECT i.location_id AS location_id, s.item_id AS item_id,
+              COALESCE(s.qty_short, 0) AS qty_short
+         FROM shortfalls s
+         JOIN items i ON i.id = s.item_id
+        WHERE i.location_id IS NOT NULL`
+    );
+    for (const r of shortRows) {
+      const loc = String(r.location_id);
+      const entry = shortByLoc.get(loc) ?? { items: new Set<string>(), qty: 0 };
+      entry.items.add(String(r.item_id));
+      entry.qty += Number(r.qty_short ?? 0);
+      shortByLoc.set(loc, entry);
+    }
+  } catch {
+    /* a pack without shortfalls carries levels without shortfall weight */
+  }
+  return itemRows.map((r) => {
+    const locationId = String(r.location_id);
+    const short = shortByLoc.get(locationId);
+    return {
+      locationId,
+      locationName: nameById.get(locationId) ?? null,
+      itemCount: Number(r.n ?? 0),
+      onHandTotal: Number(r.oh ?? 0),
+      shortfallItemCount: short ? short.items.size : 0,
+      shortQtyTotal: short ? short.qty : 0,
+      lowStockItemIds: short ? [...short.items].sort() : [],
+    };
+  });
+}

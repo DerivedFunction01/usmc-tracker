@@ -25,7 +25,7 @@ writeFileSync(
   coreEntry,
   `export { TrackerDb } from ${JSON.stringify(join(ROOT, "src/core/db.ts"))};
 export { openCountSession, closeCountSession } from ${JSON.stringify(join(ROOT, "src/core/sessions.ts"))};
-export { deriveKitSplits, getProgrammeExposureSummary, listCountLines } from ${JSON.stringify(join(ROOT, "src/core/queries.ts"))};
+export { deriveKitSplits, deriveLocationLevels, getProgrammeExposureSummary, listCountLines } from ${JSON.stringify(join(ROOT, "src/core/queries.ts"))};
 export * as waveA from ${JSON.stringify(join(ROOT, "src/core/waveA/waveAStateAdapter.ts"))};
 import { createAdapters as __createAdapters } from ${JSON.stringify(join(ROOT, "src/adapters/index.ts"))};
 import { registerWaveABundleFactory as __registerWaveABundleFactory } from ${JSON.stringify(join(ROOT, "src/core/ports/waveA/waveABundle.ts"))};
@@ -49,7 +49,7 @@ await build({
 });
 
 const mod = await import(pathToFileURL(coreOut).href);
-const { TrackerDb, openCountSession, deriveKitSplits, getProgrammeExposureSummary, listCountLines, waveA } = mod;
+const { TrackerDb, openCountSession, deriveKitSplits, deriveLocationLevels, getProgrammeExposureSummary, listCountLines, waveA } = mod;
 
 // 1. Inline SQLite round-trip
 const db = await TrackerDb.empty();
@@ -107,6 +107,25 @@ check(
   "cb_sf11_linked_partition",
   progLinked.linkageStatus === "linked" && progLinked.programmes[0]?.programmeId === "PRG-ALPHA" && progLinked.unlinkedCount === 3,
   JSON.stringify(progLinked)
+);
+
+// 5b. CP-11 / SF13: deriveLocationLevels (per-location levels, shortfall weight)
+reopened.run("CREATE TABLE shortfalls (id TEXT PRIMARY KEY, item_id TEXT, shortfall_class TEXT, qty_short REAL, note TEXT)");
+reopened.run("INSERT INTO shortfalls VALUES ('SF-1', 'ITM-K1', 'count_vs_design', 2, 'short at LOC-A')");
+const levels = deriveLocationLevels(reopened);
+const lvlA = levels.find((l) => l.locationId === "LOC-A");
+const lvlB = levels.find((l) => l.locationId === "LOC-B");
+check(
+  "cp11_derive_location_levels",
+  lvlA?.itemCount === 2 &&
+    lvlA?.onHandTotal === 2 &&
+    lvlA?.shortfallItemCount === 1 &&
+    lvlA?.shortQtyTotal === 2 &&
+    JSON.stringify(lvlA?.lowStockItemIds) === JSON.stringify(["ITM-K1"]) &&
+    lvlB?.itemCount === 1 &&
+    lvlB?.onHandTotal === 2 &&
+    lvlB?.shortfallItemCount === 0,
+  JSON.stringify(levels)
 );
 
 // 6. PERSIST-SIDESTORE + CB-SF2/6/7/8/10 round-trip via StorageAdapter

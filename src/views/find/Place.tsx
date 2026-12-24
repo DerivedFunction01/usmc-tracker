@@ -15,6 +15,7 @@ import {
 } from "../../ui";
 import {
   useAnalytics,
+  useLocationLevels,
   useLocationTree,
   useMediaMappings,
   useSpatialOverlay,
@@ -43,6 +44,7 @@ function tierFor(count: number, max: number, shortfalls: number): MapTile["tier"
  * place's media. The unlocated tray is never merged into a place. */
 export function Place({ selectedNodeId, onSelectNode }: Props) {
   const tree = useLocationTree(selectedNodeId);
+  const levels = useLocationLevels();
   const analytics = useAnalytics();
   const overlay = useSpatialOverlay(analytics.population);
   const media = useMediaMappings(analytics.population);
@@ -245,6 +247,25 @@ export function Place({ selectedNodeId, onSelectNode }: Props) {
               <h3 className="ui-section-title">
                 {String(tree.selectedNode.name)} ({tree.selectedContents.length.toLocaleString()})
               </h3>
+              {(() => {
+                const level = levels.find((l) => l.locationId === tree.selectedNode?.id);
+                if (!level) return null;
+                return (
+                  <KeyValueTable
+                    rows={[
+                      { label: "Items at this location", value: level.itemCount.toLocaleString() },
+                      { label: "On hand at this location", value: level.onHandTotal.toLocaleString() },
+                      {
+                        label: "Low stock at this location",
+                        value:
+                          level.shortfallItemCount > 0
+                            ? `${level.shortfallItemCount} items short, ${level.shortQtyTotal.toLocaleString()} units short`
+                            : "None",
+                      },
+                    ]}
+                  />
+                );
+              })()}
               <DataTable
                 columns={contentColumns}
                 rows={tree.selectedContents}

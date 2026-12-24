@@ -18,6 +18,7 @@ import {
   putCustodyEvent,
   putTurnoverSnapshot,
 } from "../../waveA/waveAStateAdapter";
+import { buildCustodyEventRecord } from "../../domain/governance/workflowContracts";
 import { useStoreVersion } from "../store/useStoreSubscription";
 
 function makeEventId(prefix: string): string {
@@ -204,19 +205,20 @@ export function useCustodyAndTurnover(): CustodyAndTurnoverPort {
       const now = new Date();
       const due = new Date(now.getTime() + Math.max(1, dueHours) * 3600000);
       const rec: CustodyEventRecord = {
-        eventId: makeEventId("CHK"),
-        packSha256: packId,
-        itemId: itemId.trim(),
-        kind: "checkout",
-        fromPerson: null,
-        toPerson: toPerson.trim(),
-        locationId,
-        dueBackAtIso: due.toISOString(),
-        note: note.trim(),
-        recordedAtIso: now.toISOString(),
-        resolvedByEventId: null,
-        directingAuthority: meta?.directingAuthority ?? null,
-        recordsTravel: meta?.recordsTravel ?? false,
+        ...buildCustodyEventRecord({
+          eventId: makeEventId("CHK"),
+          packSha256: packId,
+          itemId: itemId.trim(),
+          kind: "checkout",
+          fromPerson: null,
+          toPerson: toPerson.trim(),
+          locationId,
+          dueBackAtIso: due.toISOString(),
+          note: note.trim(),
+          recordedAtIso: now.toISOString(),
+          directingAuthority: meta?.directingAuthority ?? null,
+          recordsTravel: meta?.recordsTravel ?? false,
+        }),
         jobRef: meta?.jobRef ?? null,
         jobRefKind: meta?.jobRefKind ?? null,
         containerId: meta?.containerId ?? null,
@@ -248,19 +250,20 @@ export function useCustodyAndTurnover(): CustodyAndTurnoverPort {
           : null;
       const prefix = kind === "transfer" ? "TRF" : kind === "loan" ? "LON" : "SUB";
       const rec: CustodyEventRecord = {
-        eventId: makeEventId(prefix),
-        packSha256: packId,
-        itemId: itemId.trim(),
-        kind,
-        fromPerson: fromPerson?.trim() || null,
-        toPerson: toPerson.trim(),
-        locationId,
-        dueBackAtIso: due,
-        note: note.trim(),
-        recordedAtIso: now.toISOString(),
-        resolvedByEventId: null,
-        directingAuthority: meta?.directingAuthority ?? null,
-        recordsTravel: meta?.recordsTravel ?? false,
+        ...buildCustodyEventRecord({
+          eventId: makeEventId(prefix),
+          packSha256: packId,
+          itemId: itemId.trim(),
+          kind,
+          fromPerson: fromPerson?.trim() || null,
+          toPerson: toPerson.trim(),
+          locationId,
+          dueBackAtIso: due,
+          note: note.trim(),
+          recordedAtIso: now.toISOString(),
+          directingAuthority: meta?.directingAuthority ?? null,
+          recordsTravel: meta?.recordsTravel ?? false,
+        }),
         jobRef: meta?.jobRef ?? null,
         jobRefKind: meta?.jobRefKind ?? null,
         containerId: meta?.containerId ?? null,
@@ -281,17 +284,18 @@ export function useCustodyAndTurnover(): CustodyAndTurnoverPort {
       if (!orig) return;
       const retId = makeEventId("RET");
       const retEv: CustodyEventRecord = {
-        eventId: retId,
-        packSha256: packId,
-        itemId: orig.itemId,
-        kind: "return",
-        fromPerson: orig.toPerson,
-        toPerson: null,
-        locationId: orig.locationId,
-        dueBackAtIso: null,
-        note: note.trim() || "Returned to crib",
-        recordedAtIso: new Date().toISOString(),
-        resolvedByEventId: null,
+        ...buildCustodyEventRecord({
+          eventId: retId,
+          packSha256: packId,
+          itemId: orig.itemId,
+          kind: "return",
+          fromPerson: orig.toPerson,
+          toPerson: null,
+          locationId: orig.locationId,
+          dueBackAtIso: null,
+          note: note.trim() || "Returned to crib",
+          recordedAtIso: new Date().toISOString(),
+        }),
       };
       const updatedOrig: CustodyEventRecord = {
         ...orig,
@@ -309,17 +313,18 @@ export function useCustodyAndTurnover(): CustodyAndTurnoverPort {
       if (!packId || !itemId.trim()) return;
       const brkId = makeEventId("BRK");
       const brkEv: CustodyEventRecord = {
-        eventId: brkId,
-        packSha256: packId,
-        itemId: itemId.trim(),
-        kind: "flag_broken",
-        fromPerson: null,
-        toPerson: null,
-        locationId: null,
-        dueBackAtIso: null,
-        note: note.trim() || "Flagged broken / unserviceable",
-        recordedAtIso: new Date().toISOString(),
-        resolvedByEventId: null,
+        ...buildCustodyEventRecord({
+          eventId: brkId,
+          packSha256: packId,
+          itemId: itemId.trim(),
+          kind: "flag_broken",
+          fromPerson: null,
+          toPerson: null,
+          locationId: null,
+          dueBackAtIso: null,
+          note: note.trim() || "Flagged broken / unserviceable",
+          recordedAtIso: new Date().toISOString(),
+        }),
       };
       await putCustodyEvent(brkEv);
       if (checkoutEventId) {
