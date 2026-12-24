@@ -19,6 +19,7 @@ const JS_FAMILIES = {
   "tools/gate/scanners/pack-isolation.mjs": "pack-suite",
   "tools/gate/scanners/parametric-duplication.mjs": "pack-suite",
   "tools/gate/scanners/release-manifest-freshness.mjs": "release",
+  "tools/gate/scanners/candidate-manifest-identity.mjs": "release",
   "tools/gate/scanners/repo-portability-denylist.mjs": "portability",
   "tools/gate/scanners/typographic-separators.mjs": "typographic-separators",
   "tools/gate/scanners/version-parity.mjs": "release",
