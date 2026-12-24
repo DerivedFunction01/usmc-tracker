@@ -3,7 +3,7 @@
   "checkpoint": "checkpoint-043",
   "release_id": "UNIFIED-KIT-CP043-2026-12-24",
   "package_version": "3.32.0-cp043-rc1",
-  "base_checkpoint": "checkpoint-043",
+  "base_checkpoint": "checkpoint-042",
   "domain": {
     "mos_agnostic": true,
     "modules": [
