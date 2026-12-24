@@ -335,6 +335,22 @@ here and at the lines they restate, in the open:
   MTD-05's staffing: the step is not staffed until
   the row stands filed. The filing is priced
   inside that register act, not inside this plan.
+  Filing recorded (2026-12-23, that register act):
+  the row stands filed as RP-282 in the gap
+  register (§9, open), claimed whole by this plan
+  at MTD-05, its closing leg this step's closing
+  census. The filing is an addition to this
+  ledger, not a row inside its adopted count:
+  §6 as adopted reads MTD-05 claiming no row
+  within the plan's 16 gap rows (14 whole, MA-03
+  and MA-07 by leg); on the filing the count
+  restates to 17 gap rows (15 whole, MA-03 and
+  MA-07 by leg) and 1 divergence row, and the
+  register's exact-once reconciliation restates
+  with it in the same act. MTD-05's staffing
+  condition stands discharged; the step's
+  remaining staffing grounds are its stated
+  requires (MTD-02, MTD-04).
 - **F-4 (MTD-04's file list).** The common-pack
   migration split the served seed after this
   plan's basis census: the 84 tool_family rows
