@@ -55,28 +55,22 @@ export function usePlateDetail(plateId: string | null): PlateDetailPort {
     setImageUrl(null);
     if (!store.db || !plateId) return;
     (async () => {
+      // Both delivery legs ride the media port: the corpus asset's
+      // rendition key first, then the plate's held records image.
       if (plateViewKey) {
-        const url = await store.assetUrl(plateViewKey, plateMime);
+        const url = await media.resolveAssetUrl(plateViewKey, plateMime);
         if (url) {
           if (live) setImageUrl(url);
           return;
         }
       }
-      const images = store.plateImages(plateId);
-      for (const img of images) {
-        const key = String(img.rendition_key || img.storage_key);
-        const type = String(img.rendition_key ? img.rendition_type : img.media_type);
-        const url = await store.assetUrl(key, type);
-        if (url) {
-          if (live) setImageUrl(url);
-          return;
-        }
-      }
+      const url = await media.resolvePlateImageUrl(plateId);
+      if (url && live) setImageUrl(url);
     })();
     return () => {
       live = false;
     };
-  }, [plateId, manifestPackId, version, plateViewKey, plateMime]);
+  }, [plateId, manifestPackId, version, plateViewKey, plateMime, media]);
 
   const db = store.db;
   if (!db) {

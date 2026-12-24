@@ -347,6 +347,16 @@ export function App() {
     navigate("register");
   };
 
+  const openPlateAtItem = (plateId: string, itemId?: string) => {
+    navigate("plates", itemId ? `${plateId}:${itemId}` : plateId);
+  };
+
+  const openMediaEntity = (entityKind: string, entityId: string, plateItemId?: string) => {
+    if (entityKind === "item") drillToRegister({}, entityId);
+    else if (entityKind === "plate") openPlateAtItem(entityId, plateItemId);
+    else if (entityKind === "location") navigate("place", entityId);
+  };
+
   const paletteProviders: PaletteProvider[] = useMemo(() => {
     const flatLocations = flattenLocations(locationTree.roots);
     return [
@@ -535,13 +545,16 @@ export function App() {
               <Identify
                 onOpenPlace={(locationId) => navigate("place", locationId)}
                 onJoinSession={(sessionId) => navigate("sessions", sessionId)}
+                onOpenPlate={openPlateAtItem}
               />
             )}
             {view === "triage" && <Triage onNavigate={navigate} />}
             {view === "audit" && <AuditPacket onNavigate={navigate} />}
             {view === "custody" && <Custody />}
             {view === "print-studio" && <PrintStudio onNavigate={navigate} />}
-            {view === "media" && <Media population={analytics.population} />}
+            {view === "media" && (
+              <Media population={analytics.population} initialAssetId={param} onOpenEntity={openMediaEntity} />
+            )}
             {view === "io" && <IoWorkspace operator={operator} />}
             {view === "mmp" && (
               <Mmp tasks={mmpTasks} refDate={MMP_REF_DATE} onTasksChange={setMmpTasks} onNavigate={navigate} />
@@ -614,6 +627,7 @@ export function App() {
         onClose={() => setIdentifyOpen(false)}
         onOpenPlace={(locationId) => navigate("place", locationId)}
         onJoinSession={(sessionId) => navigate("sessions", sessionId)}
+        onOpenPlate={openPlateAtItem}
       />
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} providers={paletteProviders} />
     </div>

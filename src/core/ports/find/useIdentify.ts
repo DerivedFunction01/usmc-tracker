@@ -2,7 +2,12 @@
 import { useCallback, useState } from "react";
 import { store } from "../../instance";
 import type { Row } from "../../db";
-import { findOpenSessionForLocation, getLocationName, searchIdentifyCandidates } from "../../queries";
+import {
+  findOpenSessionForLocation,
+  getLocationName,
+  listPlatesForItem,
+  searchIdentifyCandidates,
+} from "../../queries";
 import { useStoreVersion } from "../store/useStoreSubscription";
 
 export interface IdentifyPort {
@@ -14,6 +19,10 @@ export interface IdentifyPort {
   chosenLocationName: string | null;
   chosenLocationId: string | null;
   chosenOpenSessionId: string | null;
+  /** The first plate the chosen item stands on, with its callout
+   * there: the identify act's plate landing. */
+  chosenPlateId: string | null;
+  chosenPlateCallout: string | null;
   search: () => void;
   selectCandidate: (candidate: Row) => void;
 }
@@ -48,6 +57,8 @@ export function useIdentify(): IdentifyPort {
   const chosenLocationId = chosen && chosen.location_id ? String(chosen.location_id) : null;
   const chosenOpenSession =
     db && chosenLocationId ? findOpenSessionForLocation(db, chosenLocationId) : null;
+  const chosenPlates = db && chosen ? listPlatesForItem(db, String(chosen.id)) : [];
+  const chosenPlate = chosenPlates[0] ?? null;
 
   return {
     ready: Boolean(db),
@@ -58,6 +69,8 @@ export function useIdentify(): IdentifyPort {
     chosenLocationName,
     chosenLocationId,
     chosenOpenSessionId: chosenOpenSession ? String(chosenOpenSession.id) : null,
+    chosenPlateId: chosenPlate ? String(chosenPlate.plate_id) : null,
+    chosenPlateCallout: chosenPlate ? String(chosenPlate.callout_no ?? "") || null : null,
     search,
     selectCandidate,
   };

@@ -72,6 +72,7 @@ export {
   type PdfEngineAdapter,
 } from "./media/MediaViewer";
 export { createHostedPdfEngine } from "./media/pdfEngine";
+export { NamedPointOverlay, type NamedPoint } from "./media/NamedPointOverlay";
 export { ZoomStage, type ZoomStageProps } from "./media/ZoomStage";
 export { MapView, type MapViewProps, type MapTile, type MapViewMode } from "./media/MapView";
 export {

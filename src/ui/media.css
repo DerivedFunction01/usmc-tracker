@@ -216,6 +216,20 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
 .ui-plate-stage img { max-width: 100%; height: auto; display: block; }
 .ui-plate-marker { position: absolute; transform: translate(-50%, -50%); min-width: 44px; min-height: 44px; padding: 2px 6px; border-radius: 999px; border: 2px solid var(--accent); background: var(--surface); color: var(--text); font: inherit; font-size: 12px; font-weight: 700; line-height: 1; cursor: pointer; box-sizing: border-box; }
 .ui-plate-marker.is-active { background: var(--accent); color: var(--accent-ink); }
+.ui-np-layer { position: absolute; inset: 0; pointer-events: none; }
+.ui-np-leaders { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ui-np-leader { stroke: var(--accent); stroke-width: 1.5; opacity: 0.75; }
+.ui-np-leader.is-active { stroke-width: 2.5; opacity: 1; }
+.ui-np-ring { position: absolute; transform: translate(-50%, -50%); border: 2px solid var(--accent); border-radius: 50%; background: transparent; box-sizing: border-box; }
+.ui-np-ring.is-active { border-width: 3px; }
+.ui-np-badge { position: absolute; transform: translate(-50%, -50%); pointer-events: auto; min-width: 26px; min-height: 26px; padding: 2px 6px; border-radius: 999px; border: 2px solid var(--accent); background: var(--surface); color: var(--text); font: inherit; font-size: 12px; font-weight: 700; line-height: 1; cursor: pointer; box-sizing: border-box; }
+.ui-np-badge.is-active { background: var(--accent); color: var(--accent-ink); }
+.ui-reg-photos { display: flex; flex-wrap: wrap; gap: 10px; }
+.ui-reg-photo { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; padding: 0; border: none; background: none; font: inherit; cursor: pointer; text-align: left; }
+.ui-reg-photo img { width: 132px; height: 99px; object-fit: cover; border: 1px solid var(--border); border-radius: var(--radius-sm); display: block; }
+.ui-reg-photo span { font-size: 12px; color: var(--muted); max-width: 132px; overflow-wrap: anywhere; }
+.ui-reg-photo-static { display: flex; flex-direction: column; gap: 4px; }
+.ui-reg-photo-static span { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
 .ui-mv-route { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; background: var(--bg); padding: 10px; box-sizing: border-box; }
 .ui-mv-route-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; }
 .ui-mv-route-title { font-weight: 700; font-size: 14px; }

@@ -6,6 +6,7 @@ import { useMemo } from "react";
 import mediaRawByPack from "virtual:pack-data/media-mappings";
 import { getAllowedPackIds, normalizePackKey } from "../../packIsolation";
 import { store } from "../../instance";
+import { getItemById, getLocationById, getPlateById } from "../../queries";
 import { useStoreVersion } from "../store/useStoreSubscription";
 import type {
   MediaEntityKind,
@@ -184,6 +185,14 @@ export interface MediaMappingsPort {
   assetById: (assetId: string) => MediaAssetRecord | undefined;
   mappingsForAsset: (assetId: string) => MediaMappingRecord[];
   mappingsForEntity: (entityId: string) => MediaMappingRecord[];
+  /** The depicted entity's served label from the records store (an
+   * item's name, a plate's title or system, a location's name); the
+   * entity ID itself where no record stands under that ID. */
+  labelForEntity: (entityKind: string, entityId: string) => string;
+  /** A plate's held image resolved through the records store: the
+   * delivery path for plate assets that carry no rendition key of
+   * their own in the corpus overlay. */
+  resolvePlateImageUrl: (plateId: string) => Promise<string | null>;
   uniqueEntities: Array<{ entity_kind: string; entity_id: string; count: number; relations: MediaRelation[] }>;
   resolveAssetUrl: (storageKey: string, mediaType: string) => Promise<string | null>;
   resolveTextLayer: (textLayerKey: string) => Promise<{ spans: PdfTextSpan[]; fullText: string } | null>;
@@ -244,6 +253,28 @@ export function useMediaMappings(population: string): MediaMappingsPort {
     const standInCount = assets.filter((a) => a.photo_stand_in).length;
     const provisionalCount = assets.filter((a) => a.provisional_proxy).length;
 
+    const labelCache = new Map<string, string>();
+    const labelForEntity = (entityKind: string, entityId: string): string => {
+      const cacheKey = `${entityKind}:${entityId}`;
+      const cached = labelCache.get(cacheKey);
+      if (cached !== undefined) return cached;
+      let label = entityId;
+      if (db) {
+        if (entityKind === "item") {
+          const row = getItemById(db, entityId);
+          if (row) label = String(row.canonical_name || row.name_as_written || entityId);
+        } else if (entityKind === "plate") {
+          const row = getPlateById(db, entityId);
+          if (row) label = String(row.title || row.system || entityId);
+        } else if (entityKind === "location") {
+          const row = getLocationById(db, entityId);
+          if (row) label = String(row.name || entityId);
+        }
+      }
+      labelCache.set(cacheKey, label);
+      return label;
+    };
+
     return {
       schema: PAYLOAD.schema,
       populationKey,
@@ -259,6 +290,16 @@ export function useMediaMappings(population: string): MediaMappingsPort {
       assetById: (id) => assetMap.get(id),
       mappingsForAsset: (id) => byAsset.get(id) ?? [],
       mappingsForEntity: (id) => byEntity.get(id) ?? [],
+      labelForEntity,
+      resolvePlateImageUrl: async (plateId: string) => {
+        for (const img of store.plateImages(plateId)) {
+          const key = String(img.rendition_key || img.storage_key);
+          const type = String(img.rendition_key ? img.rendition_type : img.media_type);
+          const url = await store.assetUrl(key, type);
+          if (url) return url;
+        }
+        return null;
+      },
       uniqueEntities,
       resolveAssetUrl: (storageKey: string, mediaType: string) => store.assetUrl(storageKey, mediaType),
       resolveTextLayer: async (textLayerKey: string) => {

@@ -25,7 +25,7 @@ writeFileSync(
   coreEntry,
   `export { TrackerDb } from ${JSON.stringify(join(ROOT, "src/core/db.ts"))};
 export { openCountSession, closeCountSession } from ${JSON.stringify(join(ROOT, "src/core/sessions.ts"))};
-export { deriveKitSplits, deriveLocationLevels, getProgrammeExposureSummary, listCountLines } from ${JSON.stringify(join(ROOT, "src/core/queries.ts"))};
+export { deriveKitSplits, deriveLocationLevels, getProgrammeExposureSummary, listAssetMappings, listCountLines, listPlatesForItem } from ${JSON.stringify(join(ROOT, "src/core/queries.ts"))};
 export * as waveA from ${JSON.stringify(join(ROOT, "src/core/waveA/waveAStateAdapter.ts"))};
 import { createAdapters as __createAdapters } from ${JSON.stringify(join(ROOT, "src/adapters/index.ts"))};
 import { registerWaveABundleFactory as __registerWaveABundleFactory } from ${JSON.stringify(join(ROOT, "src/core/ports/waveA/waveABundle.ts"))};
@@ -49,7 +49,7 @@ await build({
 });
 
 const mod = await import(pathToFileURL(coreOut).href);
-const { TrackerDb, openCountSession, deriveKitSplits, deriveLocationLevels, getProgrammeExposureSummary, listCountLines, waveA } = mod;
+const { TrackerDb, openCountSession, deriveKitSplits, deriveLocationLevels, getProgrammeExposureSummary, listAssetMappings, listCountLines, listPlatesForItem, waveA } = mod;
 
 // 1. Inline SQLite round-trip
 const db = await TrackerDb.empty();
@@ -211,6 +211,28 @@ check(
   })
 );
 
+// 7. OH-04: media reverse keying (item -> its plates at their
+// callouts; asset -> its depiction mappings)
+reopened.run("CREATE TABLE plate_callouts (plate_id TEXT, callout_no TEXT, item_id TEXT)");
+reopened.run("INSERT INTO plate_callouts VALUES ('PLT-1', '4', 'ITM-SOLO')");
+reopened.run("INSERT INTO plate_callouts VALUES ('PLT-1', '9', 'ITM-K1')");
+reopened.run("INSERT INTO plate_callouts VALUES ('PLT-2', '1', 'ITM-SOLO')");
+reopened.run("CREATE TABLE media_mappings (asset_id TEXT, entity_kind TEXT, entity_id TEXT, coverage_kind TEXT, region_kind TEXT, region_value TEXT)");
+reopened.run("INSERT INTO media_mappings VALUES ('AST-PHOTO-1', 'item', 'ITM-SOLO', 'depicts', 'subject', 'ITM-SOLO')");
+const platesForItem = listPlatesForItem(reopened, "ITM-SOLO");
+const assetMappings = listAssetMappings(reopened, "AST-PHOTO-1");
+check(
+  "oh04_media_reverse_keying",
+  platesForItem.length === 2 &&
+    platesForItem[0].plate_id === "PLT-1" &&
+    platesForItem[0].callout_no === "4" &&
+    platesForItem[1].plate_id === "PLT-2" &&
+    assetMappings.length === 1 &&
+    assetMappings[0].entity_id === "ITM-SOLO" &&
+    assetMappings[0].region_kind === "subject",
+  JSON.stringify({ platesForItem, assetMappings })
+);
+
 reopened.close();
 db.close();
 
@@ -218,4 +240,4 @@ if (failures > 0) {
   console.error(`\n${failures} test(s) FAILED`);
   process.exit(1);
 }
-console.log("\nAll test:db checks PASS (7/7)");
+console.log("\nAll test:db checks PASS (9/9)");

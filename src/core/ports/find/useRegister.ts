@@ -1,5 +1,5 @@
 /** Headless port for Register (Systems + Item Detail + Photo Attach + Condition) view. */
-import { useCallback, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { store } from "../../instance";
 import type { Row } from "../../db";
 import {
@@ -37,6 +37,10 @@ export interface RegisterPort {
   containment: { locationName: string | null; kits: string[] };
   history: { adjustments: Row[]; shortfalls: Row[] };
   photos: Row[];
+  /** Resolved display URLs for the item's photographs, by photo row
+   * ID: the rendition each photograph renders and opens with. A photo
+   * with no entry holds no resolvable rendition. */
+  photoUrls: Record<string, string>;
   attachPhoto: (itemId: string, file: File, caption?: string) => Promise<string>;
   updateCondition: (itemId: string, conditionCode: string, conditionNote: string) => void;
 }
@@ -162,6 +166,27 @@ export function useRegister(
     };
   }, [version, selectedSystem, selectedItemId, options]);
 
+  const [photoUrls, setPhotoUrls] = useState<Record<string, string>>({});
+  const photoKey = data.photos.map((p) => String(p.id)).join("|");
+  useEffect(() => {
+    let live = true;
+    setPhotoUrls({});
+    if (data.photos.length === 0) return;
+    (async () => {
+      const resolved: Record<string, string> = {};
+      for (const p of data.photos) {
+        const key = String(p.storage_key ?? "");
+        if (!key) continue;
+        const url = await store.assetUrl(key, String(p.media_type ?? "image/jpeg"));
+        if (url) resolved[String(p.id)] = url;
+      }
+      if (live) setPhotoUrls(resolved);
+    })();
+    return () => {
+      live = false;
+    };
+  }, [photoKey, version]);
+
   const attachPhoto = useCallback(
     async (itemId: string, file: File, caption = ""): Promise<string> => {
       const bytes = new Uint8Array(await file.arrayBuffer());
@@ -183,6 +208,7 @@ export function useRegister(
 
   return {
     ...data,
+    photoUrls,
     attachPhoto,
     updateCondition,
   };

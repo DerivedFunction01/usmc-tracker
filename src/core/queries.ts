@@ -270,6 +270,27 @@ export function getItemById(db: TrackerDb, itemId: string): Row | null {
   return db.queryOne("SELECT * FROM items WHERE id = ?", [itemId]);
 }
 
+/** The plates an item stands on, with its callout number on each:
+ * the reverse of listPlateCallouts, for the identify and media
+ * landings that open an item on its plate at its callout. */
+export function listPlatesForItem(db: TrackerDb, itemId: string): Row[] {
+  return db.query(
+    "SELECT plate_id, callout_no, item_id FROM plate_callouts WHERE item_id = ? ORDER BY plate_id, CAST(callout_no AS INTEGER)",
+    [itemId]
+  );
+}
+
+/** A held asset's depiction mappings in the records store: the
+ * named-subject bindings a photograph carries (region_kind 'subject'
+ * names the depicted item; coordinate regions stand in the corpus
+ * overlay, not in this table). */
+export function listAssetMappings(db: TrackerDb, assetId: string): Row[] {
+  return db.query(
+    "SELECT asset_id, entity_kind, entity_id, coverage_kind, region_kind, region_value FROM media_mappings WHERE asset_id = ? ORDER BY entity_kind, entity_id",
+    [assetId]
+  );
+}
+
 export function listItemPhotos(db: TrackerDb, itemId: string): Row[] {
   return db.query(
     `SELECT a.id, a.storage_key, a.media_type, a.caption FROM media_mappings m

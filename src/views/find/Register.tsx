@@ -10,10 +10,12 @@ import {
   FilterBar,
   Input,
   KeyValueTable,
+  Modal,
   SectionTabs,
   Select,
   SplitPane,
   StatusDot,
+  ZoomStage,
   type DataTableColumn,
   type StatusTone,
 } from "../../ui";
@@ -151,6 +153,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
   const [condNote, setCondNote] = useState("");
   const [condMsg, setCondMsg] = useState("");
   const [inspectedId, setInspectedId] = useState<string | null>(initialItemId ?? null);
+  const [openPhotoId, setOpenPhotoId] = useState<string | null>(null);
   const [segment, setSegment] = useState<DetailSegment>("record");
   const [lcKind, setLcKind] = useState<LifecycleActKind>("turn_in");
   const [lcNote, setLcNote] = useState("");
@@ -398,14 +401,51 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
           />
           <section aria-label="Item media">
             <h4 className="ui-section-title">Media ({reg.photos.length})</h4>
-            <div role="list">
-              {reg.photos.map((p) => (
-                <div role="listitem" key={String(p.id)}>
-                  {String(p.id)} {String(p.caption ?? "")}
-                </div>
-              ))}
+            <div role="list" className="ui-reg-photos">
+              {reg.photos.map((p) => {
+                const url = reg.photoUrls[String(p.id)];
+                const caption = String(p.caption ?? "");
+                return url ? (
+                  <button
+                    type="button"
+                    role="listitem"
+                    key={String(p.id)}
+                    className="ui-reg-photo"
+                    onClick={() => setOpenPhotoId(String(p.id))}
+                    aria-label={caption ? `Open photograph: ${caption}` : "Open photograph"}
+                  >
+                    <img src={url} alt={caption} />
+                    {caption ? <span>{caption}</span> : null}
+                  </button>
+                ) : (
+                  <div role="listitem" key={String(p.id)} className="ui-reg-photo-static">
+                    {caption ? <span>{caption}</span> : null}
+                    <span>No rendition held for this photograph.</span>
+                  </div>
+                );
+              })}
               {reg.photos.length === 0 && <EmptyStrip message="No photographs held against this item." />}
             </div>
+            {(() => {
+              const openPhoto = reg.photos.find((p) => String(p.id) === openPhotoId) ?? null;
+              const openUrl = openPhoto ? reg.photoUrls[String(openPhoto.id)] : undefined;
+              if (!openPhoto || !openUrl) return null;
+              return (
+                <Modal
+                  open={openPhotoId !== null}
+                  title={String(openPhoto.caption ?? "") || "Photograph"}
+                  onClose={() => setOpenPhotoId(null)}
+                >
+                  <ZoomStage ariaLabel="Photograph">
+                    <img
+                      src={openUrl}
+                      alt={String(openPhoto.caption ?? "")}
+                      style={{ maxWidth: "100%", height: "auto", display: "block" }}
+                    />
+                  </ZoomStage>
+                </Modal>
+              );
+            })()}
             <div className="ui-form-row">
               <FileTrigger
                 ref={fileRef}

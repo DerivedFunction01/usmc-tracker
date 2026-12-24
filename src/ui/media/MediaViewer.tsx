@@ -22,6 +22,7 @@ import { Kbd } from "../primitives/Kbd";
 import { Select } from "../primitives/Select";
 import { EmptyStrip } from "../overlays/EmptyStrip";
 import { Modal } from "../overlays/Overlay";
+import { NamedPointOverlay, type NamedPoint } from "./NamedPointOverlay";
 
 export interface MediaRegionBox {
   id: string;
@@ -30,6 +31,10 @@ export interface MediaRegionBox {
   y: number;
   w: number;
   h: number;
+  /** The depicted entity, where the region is a named point on one:
+   * the region's act lands on this entity on the consuming surface. */
+  entityKind?: string;
+  entityId?: string;
 }
 
 export interface MediaTextSpan {
@@ -84,6 +89,9 @@ export interface MediaViewerProps {
   pdfEngine?: PdfEngineAdapter | null;
   /** Triggered when user clicks Load Media Pack on the empty/unloaded frame. */
   onRequestLoadPack?: () => void;
+  /** A region's act: the named point was selected on the image or in
+   * its legend; the consuming surface lands on the depicted entity. */
+  onRegionSelect?: (region: MediaRegionBox) => void;
   /** Override visual polarity for manual pages; otherwise follows document data-theme/data-polarity. */
   polarityOverride?: "day" | "dusk" | "nvg";
   className?: string;
@@ -111,6 +119,7 @@ export function MediaViewer({
   resolveTextLayer,
   pdfEngine = null,
   onRequestLoadPack,
+  onRegionSelect,
   polarityOverride,
   className = "",
 }: MediaViewerProps) {
@@ -508,31 +517,30 @@ export function MediaViewer({
                   </div>
                 )}
               </div>
-              <div className="ui-mv-empty-banner">
-                <span>Pointer-only, SHA-256 <code>{activePage.sha256.slice(0, 12)}...</code></span>
-              </div>
             </div>
           )}
 
-          {/* Region callout overlays on top of real rendered PDF/image */}
+          {/* Named points over a real rendered page or image: the one
+              overlay component, each point an act landing on the
+              entity it depicts. */}
           {(hasRealCanvas || hasRealImage) && showOverlay && (activePage.regions ?? []).length > 0 && (
-            <div className="ui-mv-hotspot-layer" aria-hidden="true">
-              {(activePage.regions ?? []).map((reg, idx) => (
-                <div
-                  key={reg.id}
-                  className={`ui-mv-region-box${activeRegionId === reg.id ? " is-active" : ""}`}
-                  style={{
-                    left: `${reg.x * 100}%`,
-                    top: `${reg.y * 100}%`,
-                    width: `${reg.w * 100}%`,
-                    height: `${reg.h * 100}%`,
-                  }}
-                  title={reg.label}
-                >
-                  <span className="ui-mv-region-idx ui-tnum">{idx + 1}</span>
-                </div>
-              ))}
-            </div>
+            <NamedPointOverlay
+              points={(activePage.regions ?? []).map((reg, idx): NamedPoint => ({
+                id: reg.id,
+                badge: String(idx + 1),
+                label: reg.label,
+                x: reg.x + reg.w / 2,
+                y: reg.y + reg.h / 2,
+                w: reg.w,
+                h: reg.h,
+                active: activeRegionId === reg.id,
+              }))}
+              onSelect={(id) => {
+                const reg = (activePage.regions ?? []).find((r) => r.id === id);
+                setActiveRegionId((cur) => (cur === id ? null : id));
+                if (reg) onRegionSelect?.(reg);
+              }}
+            />
           )}
 
           {/* Transparent selectable DOM text layer aligned 1:1 over canvas/image */}
@@ -574,9 +582,9 @@ export function MediaViewer({
         <div className="ui-mv-meta-badges" ref={metaBadgesRef}>
           {(() => {
             const label = activePage.photoStandIn
-              ? "Stand-In"
+              ? "Stand-in photo"
               : activePage.provisionalProxy
-                ? "provisional_proxy"
+                ? "Provisional proxy"
                 : (activePage.renditionGrade ?? "pointer");
             if (!label || label.trim().toLowerCase() === "none") return null;
             return (
@@ -592,9 +600,6 @@ export function MediaViewer({
             <span className="ui-mv-nvg-note">
               NVG: color cues suppressed
             </span>
-          )}
-          {loadedTextSpans.length > 0 && (
-            <Badge tone="ok">{loadedTextSpans.length} selectable tokens</Badge>
           )}
         </div>
 
@@ -737,7 +742,10 @@ export function MediaViewer({
                     onMouseLeave={() => setActiveRegionId((cur) => (cur === reg.id ? null : cur))}
                     onFocus={() => setActiveRegionId(reg.id)}
                     onBlur={() => setActiveRegionId((cur) => (cur === reg.id ? null : cur))}
-                    onClick={() => setActiveRegionId((cur) => (cur === reg.id ? null : reg.id))}
+                    onClick={() => {
+                      setActiveRegionId((cur) => (cur === reg.id ? null : reg.id));
+                      onRegionSelect?.(reg);
+                    }}
                   >
                     <span className="ui-mv-legend-num ui-tnum">{idx + 1}</span>
                     <span>{reg.label}</span>
@@ -786,7 +794,7 @@ export function MediaViewer({
       >
         <div className="ui-mv-lightbox">
           <div className="ui-toolbar">
-            <strong>{activePage.id} - {activePage.title}</strong>
+            <strong>{activePage.title}</strong>
             <Button size="compact" onClick={() => setLightboxOpen(false)}>Close</Button>
           </div>
           {renderCanvasBody()}
