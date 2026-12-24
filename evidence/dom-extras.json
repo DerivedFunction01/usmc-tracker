@@ -1,6 +1,6 @@
 {
   "schema": "tracker-rendered-evidence-v1",
-  "captured_at": "2026-12-24T06:41:03.008Z",
+  "captured_at": "2026-12-24T06:59:39.520Z",
   "browser": "HeadlessChrome (playwright)",
   "artifact": "dist-hosted/tracker-app.html",
   "scanner": "dom-extras",
