@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "semi_trailer_flatbed_48ft",
+  "display_name": "Generic 48-ft Tandem-Axle Flatbed Equipment Trailer",
+  "asset_class": "vehicle",
+  "fidelity_tier": "provisional_proxy",
+  "owner_determination_notes": "Generic non-trademarked Class 8 highway fleet specification. Tolerances follow grounded form max(5 mm, 1.0 percent). Class sanity floors are owner determinations.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 14.63,
+    "y": 2.82,
+    "z": 2.59,
+    "tolerance_pct": 1.0,
+    "basis": "generic_dot_class8_envelope",
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REF-DOT-CLASS8-01",
+      "tier": "secondary",
+      "type": "generic_highway_standard",
+      "locator": "US DOT / FHWA 23 CFR 658 standard 102 in (2.59 m) width and 13 ft 6 in (4.11 m) clearance envelope",
+      "status": "provisional_proxy",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "FLATBED_IBEAM_FRAME",
+      "part_name": "Twin tapered steel I-beam main rails and crossmembers",
+      "side": "centerline",
+      "station_x": "full_length",
+      "height_band_y": "lower",
+      "facing_normal": "symmetric",
+      "parent_mount": "FLATBED_AXLES_BUMPER",
+      "evidence_tier": "provisional_proxy"
+    },
+    {
+      "group_id": "FLATBED_DECK_PLANKS",
+      "part_name": "Planked wood/steel cargo deck at 1.52 m height",
+      "side": "centerline",
+      "station_x": "full_length",
+      "height_band_y": "mid",
+      "facing_normal": "+Y",
+      "parent_mount": "FLATBED_IBEAM_FRAME",
+      "evidence_tier": "provisional_proxy"
+    },
+    {
+      "group_id": "FLATBED_RUB_RAILS",
+      "part_name": "Side steel rub rails with spaced stake pockets",
+      "side": "bilateral",
+      "station_x": "full_length",
+      "height_band_y": "mid",
+      "facing_normal": "symmetric",
+      "parent_mount": "FLATBED_IBEAM_FRAME",
+      "evidence_tier": "provisional_proxy"
+    },
+    {
+      "group_id": "FLATBED_HEADACHE_RACK",
+      "part_name": "Front protective bulkhead/headache rack with slats (2.82 m H)",
+      "side": "centerline",
+      "station_x": "fore",
+      "height_band_y": "upper",
+      "facing_normal": "-X",
+      "parent_mount": "FLATBED_DECK_PLANKS",
+      "evidence_tier": "provisional_proxy"
+    },
+    {
+      "group_id": "FLATBED_KINGPIN_PLATE",
+      "part_name": "Upper coupler plate (1.22 m) and kingpin under nose",
+      "side": "centerline",
+      "station_x": "fore",
+      "height_band_y": "lower",
+      "facing_normal": "-Y",
+      "parent_mount": "FLATBED_IBEAM_FRAME",
+      "evidence_tier": "provisional_proxy"
+    },
+    {
+      "group_id": "FLATBED_LANDING_GEAR",
+      "part_name": "Retractable dual landing gear legs with sand pads",
+      "side": "bilateral",
+      "station_x": "fore",
+      "height_band_y": "lower",
+      "facing_normal": "-Y",
+      "parent_mount": "FLATBED_IBEAM_FRAME",
+      "evidence_tier": "provisional_proxy"
+    },
+    {
+      "group_id": "FLATBED_TOOLBOX_WINCHES",
+      "part_name": "Under-deck storage toolboxes and side tie-down winch drums",
+      "side": "bilateral",
+      "station_x": "mid",
+      "height_band_y": "lower",
+      "facing_normal": "symmetric",
+      "parent_mount": "FLATBED_IBEAM_FRAME",
+      "evidence_tier": "provisional_proxy"
+    },
+    {
+      "group_id": "FLATBED_AXLES_BUMPER",
+      "part_name": "Tandem axles, rear DOT underride guard, mudflaps, and lights",
+      "side": "centerline",
+      "station_x": "aft",
+      "height_band_y": "lower",
+      "facing_normal": "symmetric",
+      "parent_mount": "FLATBED_WHEELS_TIRES",
+      "evidence_tier": "provisional_proxy"
+    },
+    {
+      "group_id": "FLATBED_WHEELS_TIRES",
+      "part_name": "Eight dual rear tandem tires seated at Y=0.0",
+      "side": "bilateral",
+      "station_x": "aft",
+      "height_band_y": "ground",
+      "facing_normal": "symmetric",
+      "parent_mount": "ground",
+      "evidence_tier": "provisional_proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Cargo tie-down straps, chains, and load binders omitted; winch drums represented as cylindrical proxies.",
+    "Deck surface seated at exact 1.52 m height; front headache rack rises to 2.82 m overall height."
+  ],
+  "required_verification_views": [
+    "ortho_front_-X",
+    "ortho_rear_+X",
+    "ortho_left_-Z",
+    "ortho_right_+Z",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "persp_3q_rear_left",
+    "closeup_key_subassemblies",
+    "clay_neutral",
+    "wireframe_overlay",
+    "combined_coupled_lineup"
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  }
+}
