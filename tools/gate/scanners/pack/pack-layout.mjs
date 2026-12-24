@@ -7,7 +7,9 @@
  * (section 3), the LOD form (section 5), rendition-in-manifest
  * (section 4), reference-not-copy (section 8), the archetype
  * binding form (section 7), built-in placement (section 11), and
- * the directory cap inside packs/.
+ * the directory cap inside packs/ (section 2: class manifests at
+ * a pack's assets/ root are that subtree's index, not its
+ * content, and stand outside the cap's count at any class count).
  *
  * Stated boundaries: the rendition leg reads parametric class
  * sources (section 13's letter); class-manifest file bindings are
@@ -362,11 +364,21 @@ export function scan(root) {
   }
 
   // The directory cap inside packs/: the pack suite's standing
-  // constants (cap over, creep band as a notice).
+  // constants (cap over, creep band as a notice). Section 2's
+  // index exclusion: class manifests at a pack's assets/ root
+  // (the *-manifest.json records the class homes stand under)
+  // are that subtree's index, not its content, and stand outside
+  // the count at any class count; content files at the same root
+  // count in full.
   for (const dirAbs of listDirs(packsRoot)) {
     const dirRel = rel(root, dirAbs);
     if (dirRel === "packs") continue;
-    const count = fs.readdirSync(dirAbs, { withFileTypes: true }).filter((e) => e.isFile()).length;
+    const dirParts = dirRel.split("/");
+    const isAssetsRoot = dirParts.length === 3 && dirParts[2] === "assets";
+    const count = fs.readdirSync(dirAbs, { withFileTypes: true })
+      .filter((e) => e.isFile())
+      .filter((e) => !(isAssetsRoot && e.name.endsWith("-manifest.json")))
+      .length;
     population.directories_judged += 1;
     if (count > FOLDER_MAX_FILES) {
       findings.push(makeFinding({
@@ -412,6 +424,15 @@ export function selfTest() {
     writeFile(dir, "packs/beta/pack-manifest.json", JSON.stringify({ id: "beta", mounts: ["shared"] }));
     writeFile(dir, "packs/beta/archetypes.json", JSON.stringify([{ archetype_uid: "ARCH-HMMWV-CARGO", mesh_path: "assets/obj/hmmwv/str-hmmwv-shell.obj" }]));
     writeFile(dir, "packs/beta/assets/obj/hmmwv/str-hmmwv-shell.obj", "o shell\n");
+    // Section 2's index exclusion: a many-classed pack whose
+    // assets/ root carries more class manifests than the cap,
+    // its content standing under the cap, passes whole.
+    writeFile(dir, "packs/many/pack-manifest.json", JSON.stringify({ id: "many", mounts: [] }));
+    for (let i = 1; i <= 22; i += 1) {
+      writeFile(dir, `packs/many/assets/class-${String(i).padStart(2, "0")}-manifest.json`, JSON.stringify({ families: [] }));
+    }
+    writeFile(dir, "packs/many/assets/notes-a.txt", "x\n");
+    writeFile(dir, "packs/many/assets/notes-b.txt", "x\n");
     writeFile(dir, "skills/asset_modeling_qa/SKILL.md", "x\n");
     let res = scan(dir);
     assert.equal(res.verdict, "PASS", JSON.stringify(res.findings, null, 2));
@@ -436,6 +457,11 @@ export function selfTest() {
       writeFile(d2, "packs/beta/pack-manifest.json", JSON.stringify({ id: "beta", mounts: ["shared"] }));
       writeFile(d2, "packs/beta/assets/obj/hmmwv/hmmwv_m1151_iter-1.obj", "o iter\n");
       writeFile(d2, "packs/beta/meshes/arch-hmmwv-arm.json", "{}\n");
+      // The exclusion shields the index only: an assets/ root
+      // whose content files alone breach the cap still convicts,
+      // however many class manifests stand beside them.
+      for (let i = 1; i <= 21; i += 1) writeFile(d2, `packs/beta/assets/blob-${String(i).padStart(2, "0")}.txt`, "x\n");
+      for (let i = 1; i <= 3; i += 1) writeFile(d2, `packs/beta/assets/class-${String(i).padStart(2, "0")}-manifest.json`, JSON.stringify({ families: [] }));
       writeFile(d2, "packs/beta/archetypes.json", JSON.stringify([{ archetype_uid: "ARCH-HMMWV-ARMT", mesh_path: "assets/obj/hmmwv/veh-hmmwv-m1151.obj" }]));
       writeFile(d2, "packs/structures/pack-manifest.json", JSON.stringify({ id: "structures", mounts: [] }));
       writeFile(d2, "packs/structures/assets/geometry/str-x.param.json", JSON.stringify({
