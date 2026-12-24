@@ -106,10 +106,9 @@ export function Plates({ selectedPlateId, onSelectPlate }: Props) {
           <div className="ui-plate-stage">
             <img src={detail.imageUrl} alt={String(detail.plate?.id ?? selectedPlateId)} />
             {detail.hotspots.map((h) => (
-              <button
+              <Button
                 key={h.itemId}
-                type="button"
-                ref={(el) => {
+                ref={(el: HTMLButtonElement | null) => {
                   markerRefs.current.set(h.itemId, el);
                 }}
                 className={`ui-plate-marker${selectedItemId === h.itemId ? " is-active" : ""}`}
@@ -122,7 +121,7 @@ export function Plates({ selectedPlateId, onSelectPlate }: Props) {
                 onClick={() => selectItem(h.itemId, false)}
               >
                 {h.calloutNo}
-              </button>
+              </Button>
             ))}
           </div>
         </ZoomStage>

@@ -3,6 +3,7 @@
     "band_register": {
       "src/core": 11,
       "src/ui/layout": 11,
+      "src/ui/media": 10,
       "src/ui/primitives": 15,
       "tools/gate/scanners": 15,
       "tools/gate/scanners/rendered": 13,
