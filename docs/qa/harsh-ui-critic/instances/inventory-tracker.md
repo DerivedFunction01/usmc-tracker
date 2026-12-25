@@ -1,4 +1,4 @@
-# Project instance — Inventory Tracker
+# Project instance: Inventory Tracker
 
 Instance of the harsh_ui_critic skill for the Inventory Tracker: a unified, pack-agnostic operations tracker (standing packs: common, eaf, generic-structures, motor-t) with dual-target builds, an offline single-file build and a hosted API-backed build over the same served state. Load this file before the contract step on any critic run against this project; it adds project checks and hard rules and relaxes nothing in the generic core. Authored under gap register MT-08 by the Motor T full-detail plan's closure step (MTD-08); this file is the instance's first standing form, and its first counted drive is the challenger re-run the same step names.
 

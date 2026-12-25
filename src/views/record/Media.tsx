@@ -230,8 +230,8 @@ export function Media({ population, initialAssetId, onOpenEntity }: Props) {
       <div className="ui-view-head">
         <h2 className="ui-view-title">Media</h2>
         <span className="ui-view-sub">
-          {port.assets.length} assets · {port.entityCountWithMedia} linked entities ·{" "}
-          {port.coverageGaps.length} without media · {docs.manuals.length} documents
+          {port.assets.length} assets, {port.entityCountWithMedia} linked entities,{" "}
+          {port.coverageGaps.length} without media, {docs.manuals.length} documents
         </span>
       </div>
       <FilterBar
@@ -270,7 +270,7 @@ export function Media({ population, initialAssetId, onOpenEntity }: Props) {
       </FilterBar>
       {loadState &&
         (loadState.ok ? (
-          <Badge tone="ok">Pack loaded — {port.assets.length} assets</Badge>
+          <Badge tone="ok">Pack loaded: {port.assets.length} assets</Badge>
         ) : (
           <Badge tone="warn">{loadState.detail}</Badge>
         ))}

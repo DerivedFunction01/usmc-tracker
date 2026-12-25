@@ -1,4 +1,4 @@
-/** MT-06 (Motor T full-detail plan, MTD-07): the parts-request packet.
+/** MT-06 (full-detail plan, MTD-07): the parts-request packet.
  * An item row produces the packet that ends the re-entry into the
  * supply system: the row's own identity (NSN, part number, CAGE),
  * the quantity requested, and the discrepancy the request answers,
@@ -35,9 +35,17 @@ export interface PartsRequestPacket {
   discrepancy: string;
 }
 
-export type PartsRequestPacketResult =
-  | { ok: true; packet: PartsRequestPacket }
-  | { ok: false; missing: string[] };
+export interface PartsRequestPacketSuccess {
+  ok: true;
+  packet: PartsRequestPacket;
+}
+
+export interface PartsRequestPacketRefusal {
+  ok: false;
+  missing: string[];
+}
+
+export type PartsRequestPacketResult = PartsRequestPacketSuccess | PartsRequestPacketRefusal;
 
 function clean(value: string | undefined): string {
   return String(value ?? "").trim();
