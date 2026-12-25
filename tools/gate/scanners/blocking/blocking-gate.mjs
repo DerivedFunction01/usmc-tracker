@@ -19,10 +19,66 @@ import {
   checkAutodiscoveredScanners, checkNoHardcodedPackNames,
 } from "../../blocking/blocking-gate-packs.mjs";
 
+// FAKE-004 source-of-record reading, in the family of the FAKE-003
+// historical-reference reading above: a fake-list term that stands as
+// carried source text is not the programme labeling its own fixtures.
+// Coverage is mechanical and narrow, two surfaces, each with its form:
+//   (a) a pack's figure decomposition data (packs/<pack>/data/
+//       figure-decomposition.json, and its dist-hosted mirror): the term
+//       stands inside the quoted value of a "description" or "title"
+//       entry, and the term is the word "dummy" in the printed books'
+//       part nomenclature for a blanking plug, i.e. followed by the
+//       connector name in full ("DUMMY CONNECTOR", comma or space
+//       separated, any case) or by its fixed-width truncation ("DUMMY
+//       CON" as a whole token). Any other fake-list term in that file,
+//       and "dummy" in any other form there, still convicts.
+//   (b) the checklist template corpus (src/**/checklistTemplates.ts):
+//       the term stands inside the quoted value of a "body" entry, and
+//       the term is the word "synthetic" as the prohibited-material
+//       adjective of the flammable-solvent warning, i.e. followed by
+//       "wiping cloths". "Synthetic" in any other form there, and any
+//       other fake-list term, still convicts.
+// The reading never applies to authored prose anywhere else, never to
+// the SYN- prefix forms, and only when every fake-list match on the
+// line is covered; a line carrying any uncovered match convicts whole.
+const FAKE_WORDS_GLOBAL_RE = new RegExp(FAKE_WORDS_RE.source, "gi");
+const SOR_DECOMPOSITION_PATH_RE = /(?:^|\/)packs\/[^/]+\/data\/figure-decomposition\.json$/;
+const SOR_DECOMPOSITION_ENTRY_RE = /^\s*"(?:description|title)"\s*:/;
+const SOR_DUMMY_NOMENCLATURE_RE = /^[,\s]+con(?:nector)?\b/i;
+const SOR_CHECKLIST_PATH_RE = /^src\/(?:.+\/)?checklistTemplates\.ts$/;
+const SOR_CHECKLIST_ENTRY_RE = /^\s*"body"\s*:/;
+const SOR_SYNTHETIC_WARNING_RE = /^\s+wiping cloths\b/i;
+
+function sorMatchCovered(rel, line, match) {
+  const word = match[0].toLowerCase();
+  const after = line.slice(match.index + match[0].length);
+  const colon = line.indexOf(":");
+  const valueQuote = colon < 0 ? -1 : line.indexOf('"', colon);
+  const inQuotedValue = valueQuote >= 0 && match.index > valueQuote;
+  if (!inQuotedValue) return false;
+  if (SOR_DECOMPOSITION_PATH_RE.test(rel)) {
+    return word === "dummy"
+      && SOR_DECOMPOSITION_ENTRY_RE.test(line)
+      && SOR_DUMMY_NOMENCLATURE_RE.test(after);
+  }
+  if (SOR_CHECKLIST_PATH_RE.test(rel)) {
+    return word === "synthetic"
+      && SOR_CHECKLIST_ENTRY_RE.test(line)
+      && SOR_SYNTHETIC_WARNING_RE.test(after);
+  }
+  return false;
+}
+
+function fakeWordsReadAsSourceText(rel, line) {
+  const matches = [...line.matchAll(FAKE_WORDS_GLOBAL_RE)];
+  return matches.length > 0 && matches.every((m) => sorMatchCovered(rel, line, m));
+}
+
 function checkFakeFixtures(root) {
   const blocking = [];
   const comments = [];
   let synPrefixHits = 0;
+  let sourceTextHits = 0;
   const scanDirs = [
     ["src", new Set([...UI_TEXT_SUFFIXES, ".md"])],
     ["packs", new Set([...UI_TEXT_SUFFIXES, ".md"])],
@@ -72,6 +128,15 @@ function checkFakeFixtures(root) {
           ));
           hasSeq = false;
         }
+        if (hasWord && !hasSyn && !hasSeq && fakeWordsReadAsSourceText(rel, line)) {
+          sourceTextHits += 1;
+          comments.push(makeFinding(
+            "FAKE-004", "INFO",
+            "Fake-list term standing as source-of-record text (publication part nomenclature or carried warning text), not a fixture self-label",
+            rel, idx, stripped,
+          ));
+          continue;
+        }
         if (!(hasWord || hasSyn || hasSeq)) continue;
         if (hasSeq && !isCommentLine(line, suffix) && !rel.includes("blocking_gate_scanner")) {
           blocking.push(makeFinding(
@@ -102,6 +167,7 @@ function checkFakeFixtures(root) {
     blocking_hits: blocking.length,
     syn_prefix_hits: synPrefixHits,
     comment_or_test_hits: comments.length,
+    source_text_hits: sourceTextHits,
   }];
 }
 
@@ -495,6 +561,65 @@ function runSelfCheck() {
     mkdirSync(join(emptyAd, "tools", "gate", "scanners"), { recursive: true });
     const [stAd, flAd] = checkAutodiscoveredScanners(emptyAd);
     checks.push(["AUTO_SCAN_FAIL_CLOSED_EMPTY_DIR", stAd === "FAIL" && flAd.some((f) => f.rule_id === "AUTO-SCAN-000")]);
+
+    const sorClean = join(td, "sor_clean");
+    mkdirSync(join(sorClean, "packs", "zz", "data"), { recursive: true });
+    mkdirSync(join(sorClean, "src", "core", "domain", "plan"), { recursive: true });
+    writeFileSync(join(sorClean, "packs", "zz", "data", "figure-decomposition.json"), [
+      '     "description": "DUMMY CONNECTOR,PLU PART OF KIT P/N     1 5705698",',
+      '     "description": ".BACKSHELL,DUMMY CON",',
+      '   "title": "Figure 479. Dipstick and Dummy Connector Plug-400 AMP Alternator Kit.",',
+      "",
+    ].join("\n"), "utf8");
+    writeFileSync(join(sorClean, "src", "core", "domain", "plan", "checklistTemplates.ts"), [
+      '        "body": "Do not use synthetic wiping cloths, as static discharge could ignite vapors."',
+      '        "body": "Synthetic wiping cloths are strictly prohibited due to electrostatic discharge risks."',
+      "",
+    ].join("\n"), "utf8");
+    const [stSor, flSor, statsSor] = checkFakeFixtures(sorClean);
+    checks.push(["FAKE_SOR_CLEAN_READS_SOURCE_TEXT", stSor === "PASS"
+      && statsSor.source_text_hits === 5
+      && flSor.filter((f) => f.rule_id === "FAKE-004").length === 5]);
+
+    const sorSeedData = join(td, "sor_seed_data");
+    mkdirSync(join(sorSeedData, "packs", "zz", "data"), { recursive: true });
+    writeFileSync(join(sorSeedData, "packs", "zz", "data", "figure-decomposition.json"),
+      '     "description": "synthetic fixture row",\n', "utf8");
+    const [stSeedData, flSeedData] = checkFakeFixtures(sorSeedData);
+    checks.push(["FAKE_SOR_SEED_IN_DECOMPOSITION_CONVICTED", stSeedData === "FAIL"
+      && flSeedData.some((f) => f.rule_id === "FAKE-001" && f.severity === "ERROR")]);
+
+    const sorSeedDummy = join(td, "sor_seed_dummy");
+    mkdirSync(join(sorSeedDummy, "packs", "zz", "data"), { recursive: true });
+    writeFileSync(join(sorSeedDummy, "packs", "zz", "data", "figure-decomposition.json"),
+      '     "description": "dummy placeholder row",\n', "utf8");
+    const [stSeedDummy, flSeedDummy] = checkFakeFixtures(sorSeedDummy);
+    checks.push(["FAKE_SOR_DUMMY_OUTSIDE_NOMENCLATURE_CONVICTED", stSeedDummy === "FAIL"
+      && flSeedDummy.some((f) => f.rule_id === "FAKE-001" && f.severity === "ERROR")]);
+
+    const sorSeedChecklist = join(td, "sor_seed_checklist");
+    mkdirSync(join(sorSeedChecklist, "src", "core", "domain", "plan"), { recursive: true });
+    writeFileSync(join(sorSeedChecklist, "src", "core", "domain", "plan", "checklistTemplates.ts"),
+      '        "body": "Synthetic entry written for demonstration."\n', "utf8");
+    const [stSeedCl, flSeedCl] = checkFakeFixtures(sorSeedChecklist);
+    checks.push(["FAKE_SOR_SEED_IN_CHECKLIST_CONVICTED", stSeedCl === "FAIL"
+      && flSeedCl.some((f) => f.rule_id === "FAKE-001" && f.severity === "ERROR")]);
+
+    const sorSeedOtherFile = join(td, "sor_seed_other_file");
+    mkdirSync(join(sorSeedOtherFile, "packs", "zz", "data"), { recursive: true });
+    writeFileSync(join(sorSeedOtherFile, "packs", "zz", "data", "other-data.json"),
+      '     "description": "DUMMY CONNECTOR,PLU",\n', "utf8");
+    const [stSeedOther, flSeedOther] = checkFakeFixtures(sorSeedOtherFile);
+    checks.push(["FAKE_SOR_NOMENCLATURE_OUTSIDE_SURFACE_CONVICTED", stSeedOther === "FAIL"
+      && flSeedOther.some((f) => f.rule_id === "FAKE-001" && f.severity === "ERROR")]);
+
+    const sorSeedProse = join(td, "sor_seed_prose");
+    mkdirSync(join(sorSeedProse, "src"), { recursive: true });
+    writeFileSync(join(sorSeedProse, "src", "labels.ts"),
+      'export const note = "mock data for the demo";\n', "utf8");
+    const [stSeedProse, flSeedProse] = checkFakeFixtures(sorSeedProse);
+    checks.push(["FAKE_SOR_AUTHORED_PROSE_STILL_CONVICTED", stSeedProse === "FAIL"
+      && flSeedProse.some((f) => f.rule_id === "FAKE-001" && f.severity === "ERROR")]);
   } finally {
     rmSync(td, { recursive: true, force: true });
   }
