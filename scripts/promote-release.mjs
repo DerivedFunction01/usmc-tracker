@@ -24,6 +24,7 @@ import {
 import { join, resolve } from "node:path";
 import { gzipSync, gunzipSync } from "node:zlib";
 import { manifestEntryForPath, sha256Bytes, sha256File } from "./derive-manifest-evidence.mjs";
+import { loadDeclaredPackTerms } from "../tools/gate/scanners/no-hardcoded-pack-names.mjs";
 
 const EXCLUDE_DIRS = new Set([".git", "node_modules", "__pycache__", ".pytest_cache"]);
 const EXCLUDE_EXTS = new Set([".pyc", ".pyo"]);
@@ -293,6 +294,50 @@ export function verifyDescent(repo, data) {
   return { applicable: true, ok: failures.length === 0, failures, notices: [] };
 }
 
+// ------------------------------------------------------------- de-naming
+// The text family's de-naming restatement, applied at the candidate
+// manifest write. A candidate manifest is generated prose standing
+// outside packs/, and the pack-leak legs read it as core content:
+// the descent account and the claim identifiers the prep emits must
+// therefore carry no pack-declared name variant. The write restates
+// every variant the leak derivation of record carries
+// (loadDeclaredPackTerms in tools/gate/scanners/
+// no-hardcoded-pack-names.mjs; its excluded terms - shared substrate
+// and pre-existing machinery vocabulary - are not variants and stand
+// as authored) to the owning pack's declared short label, the form
+// the standing candidate manifests already use for pack references.
+// Applied in closeCandidate to the descent prose and every claim id
+// it emits, so every future candidate generates clean by
+// construction.
+export function denameManifestText(repo, text) {
+  if (typeof text !== "string" || text === "") return text;
+  const { termEntries } = loadDeclaredPackTerms(repo);
+  const labels = new Map();
+  const labelFor = (packId) => {
+    if (!labels.has(packId)) {
+      let label = null;
+      try {
+        const mf = JSON.parse(readFileSync(join(repo, "packs", packId, "pack-manifest.json"), "utf8"));
+        if (typeof mf?.short_label === "string" && mf.short_label.trim()) {
+          label = mf.short_label.trim();
+        }
+      } catch {
+        label = null;
+      }
+      labels.set(packId, label);
+    }
+    return labels.get(packId);
+  };
+  const entries = [...termEntries].sort((a, b) => b.variant.length - a.variant.length);
+  let out = text;
+  for (const entry of entries) {
+    const label = labelFor(entry.packId);
+    if (!label) continue;
+    out = out.replace(new RegExp(entry.rx.source, "gi"), label);
+  }
+  return out;
+}
+
 // ---------------------------------------------------------- candidate close
 // The DV-050 class cure's machinery half: the artifact table is generated
 // from the candidate's own build, in the candidate's own tree, at close.
@@ -335,6 +380,14 @@ export function closeCandidate(repo, data, { now, candidateRevision, claims }) {
     data.descent_claims = normalized;
   } else if (!Array.isArray(data.descent_claims)) {
     data.descent_claims = [];
+  }
+  if (typeof data.descent === "string") {
+    data.descent = denameManifestText(repo, data.descent);
+  }
+  for (const claim of data.descent_claims) {
+    if (claim && typeof claim.id === "string") {
+      claim.id = denameManifestText(repo, claim.id);
+    }
   }
   data.built_at = now;
   data.generated_at = now;

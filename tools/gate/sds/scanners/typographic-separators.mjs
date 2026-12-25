@@ -89,6 +89,28 @@ const IGNORE_PIPE_PATTERNS = [
 const BUNDLE_ATTR_REGEX_SNIPPET =
   "\\-.0-9\\u00B7\\u0300-\\u036F\\u203F-\\u2040";
 
+// SEP-004 source-of-record reading, carried from the typographic
+// scanner's SEP-004 (tools/gate/scanners/typographic-separators.mjs)
+// and the blocking gate's reading of the same name: a banned
+// separator glyph that stands as carried source text is not an
+// authored separator. Coverage is mechanical and narrow, one
+// surface with its form:
+//   a pack's plate text layer (packs/<pack>/assets/plates/text/
+//   <name>.text_layer.json, and its dist-hosted mirror): the file
+//   parses as a pdf-text-layer-v1 record, and the glyph stands
+//   inside the record's carried page text, i.e. a string value
+//   under the "full_text" key or a span's "str" key. Those strings
+//   are the source page's own text as extracted from its native
+//   layer or read by OCR: a printed arrow reads as an em dash, a
+//   printed table rule as a pipe. A banned glyph anywhere else in
+//   that file (any other key), in a text-layer path whose record
+//   declares any other schema, or in any other file still convicts,
+//   and the SEP-002 escape-detection leg is never covered by the
+//   reading: an escape sequence is an authored encoding, never
+//   source text.
+const SOR_TEXT_LAYER_PATH_RE = /^(?:dist-hosted\/)?packs\/[^/]+\/assets\/plates\/text\/[^/]+\.text_layer\.json$/;
+const SOR_TEXT_KEYS = new Set(["full_text", "str"]);
+
 function loadConfig(root) {
   const p = path.join(root, "tools", "gate", "data", `${META.name}.json`);
   if (!fs.existsSync(p)) return { config: {}, error: null };
@@ -141,21 +163,24 @@ function checkGlyphHacks(line, rel, lineNo, cfg, hits) {
   }
 }
 
-function scanJsonValue(val, rel, cfg, hits) {
+function scanJsonValue(val, rel, cfg, hits, sorHits = null, keyName = null) {
   if (typeof val === "string") {
+    const asSourceText = sorHits !== null && keyName !== null && SOR_TEXT_KEYS.has(keyName);
+    const sink = asSourceText ? sorHits : hits;
+    const rule = asSourceText ? "SEP-004" : "SEP-001";
     for (const b of BANNED_CHARS) {
       if (val.includes(b.ch)) {
-        hits.push({ file: rel, line: 1, type: b.name, rule: "SEP-001", text: val.slice(0, 120) });
+        sink.push({ file: rel, line: 1, type: b.name, rule, text: val.slice(0, 120) });
       }
     }
     if (val.includes(" | ")) {
-      hits.push({ file: rel, line: 1, type: "pipe", rule: "SEP-001", text: val.slice(0, 120) });
+      sink.push({ file: rel, line: 1, type: "pipe", rule, text: val.slice(0, 120) });
     }
     checkGlyphHacks(val, rel, 1, cfg, hits);
   } else if (Array.isArray(val)) {
-    for (const v of val) scanJsonValue(v, rel, cfg, hits);
+    for (const v of val) scanJsonValue(v, rel, cfg, hits, sorHits, keyName);
   } else if (val && typeof val === "object") {
-    for (const v of Object.values(val)) scanJsonValue(v, rel, cfg, hits);
+    for (const [k, v] of Object.entries(val)) scanJsonValue(v, rel, cfg, hits, sorHits, k);
   }
 }
 
@@ -207,6 +232,7 @@ export function scan(root) {
   }
   const ignoreFiles = new Set(Array.isArray(cfg.ignoreFiles) ? cfg.ignoreFiles : []);
   const hits = [];
+  const sorHits = [];
 
   if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) {
     findings.push(makeFinding({
@@ -236,7 +262,11 @@ export function scan(root) {
     const ext = path.extname(file).toLowerCase();
     if (ext === ".json") {
       try {
-        scanJsonValue(JSON.parse(fs.readFileSync(file, "utf8")), rel, cfg, hits);
+        const parsed = JSON.parse(fs.readFileSync(file, "utf8"));
+        const sorActive = SOR_TEXT_LAYER_PATH_RE.test(rel)
+          && parsed !== null && typeof parsed === "object"
+          && parsed.schema === "pdf-text-layer-v1";
+        scanJsonValue(parsed, rel, cfg, hits, sorActive ? sorHits : null);
       } catch {
         const rawLines = fs.readFileSync(file, "utf8").split(/\r?\n/);
         for (let i = 0; i < rawLines.length; i++) {
@@ -303,10 +333,19 @@ export function scan(root) {
       detail: h.text,
     }));
   }
+  const sorCounts = {};
+  for (const h of sorHits) {
+    sorCounts[h.type] = (sorCounts[h.type] || 0) + 1;
+  }
+  const population = { files: files.length, ...counts };
+  for (const [type, n] of Object.entries(sorCounts)) {
+    population[`sor_${type}`] = n;
+  }
   return formatResult({
     name: META.name,
-    population: { files: files.length, ...counts },
+    population,
     findings,
+    extra: { sor_counts: sorCounts, sor_hits: sorHits },
   });
 }
 
@@ -363,6 +402,62 @@ export function selfTest() {
     const colocRes = scan(colocDir);
     assert.equal(colocRes.verdict, "FAIL");
     assert.ok(colocRes.findings.some((f) => f.rule === "SEP-002"));
+
+    // SEP-004: a plate text layer's carried page text reads as
+    // source text, in the dist-hosted mirror path form this leg
+    // scans on a built tree.
+    const sorDir = path.join(td, "sor");
+    writeFile(
+      sorDir,
+      "dist-hosted/packs/any-pack/assets/plates/text/pl.text_layer.json",
+      JSON.stringify({
+        schema: "pdf-text-layer-v1",
+        full_text: "Section II — item 20 | 21",
+        spans: [{ str: "leader — item" }, { str: "a | b" }],
+      }) + "\n",
+    );
+    const sorRes = scan(sorDir);
+    assert.equal(sorRes.verdict, "PASS");
+    assert.equal(sorRes.errors, 0);
+    assert.equal(sorRes.sor_counts.em_dash, 2);
+    assert.equal(sorRes.sor_counts.pipe, 2);
+    assert.ok(sorRes.sor_hits.every((h) => h.rule === "SEP-004"));
+
+    // The same glyph under any other key of the same record still
+    // convicts: the reading covers carried page text only.
+    const sorKeyDir = path.join(td, "sor-key");
+    writeFile(
+      sorKeyDir,
+      "dist-hosted/packs/any-pack/assets/plates/text/pl.text_layer.json",
+      JSON.stringify({ schema: "pdf-text-layer-v1", notes: "authored — note", spans: [{ str: "clean" }] }) + "\n",
+    );
+    const sorKeyRes = scan(sorKeyDir);
+    assert.equal(sorKeyRes.verdict, "FAIL");
+    assert.ok(sorKeyRes.findings.some((f) => f.rule === "SEP-001" && f.category === "em_dash"));
+
+    // A text-layer path whose record declares any other schema
+    // still convicts.
+    const sorSchemaDir = path.join(td, "sor-schema");
+    writeFile(
+      sorSchemaDir,
+      "dist-hosted/packs/any-pack/assets/plates/text/pl.text_layer.json",
+      JSON.stringify({ schema: "other-v9", full_text: "leader — item" }) + "\n",
+    );
+    const sorSchemaRes = scan(sorSchemaDir);
+    assert.equal(sorSchemaRes.verdict, "FAIL");
+    assert.ok(sorSchemaRes.findings.some((f) => f.rule === "SEP-001"));
+
+    // Carried-text keys at any other path still convict: the
+    // reading is scoped to the text-layer path form.
+    const sorPathDir = path.join(td, "sor-path");
+    writeFile(
+      sorPathDir,
+      "dist-hosted/other.json",
+      JSON.stringify({ schema: "pdf-text-layer-v1", full_text: "leader — item" }) + "\n",
+    );
+    const sorPathRes = scan(sorPathDir);
+    assert.equal(sorPathRes.verdict, "FAIL");
+    assert.ok(sorPathRes.findings.some((f) => f.rule === "SEP-001"));
     return true;
   });
 }
