@@ -168,6 +168,35 @@ test("contracts: buildLifecycleActRecord requires a target for cannibalization",
   assert.equal(withTarget.targetItemId, "ITM-2");
 });
 
+test("contracts: a service act requires and carries its meter reading", () => {
+  const base = {
+    actId: "LA-2",
+    packSha256: "b".repeat(64),
+    itemId: "ITM-1",
+    author: "Operator One",
+    note: "Semi-annual service completed",
+    recordedAtIso: "2026-07-01T09:00:00Z",
+  };
+  assert.throws(
+    () => workflowContracts.buildLifecycleActRecord({ ...base, kind: "service" }),
+    /meterReading/i
+  );
+  assert.throws(
+    () =>
+      workflowContracts.buildLifecycleActRecord({ ...base, kind: "service", meterReading: -1 }),
+    /meterReading/i
+  );
+  const serviced = workflowContracts.buildLifecycleActRecord({
+    ...base,
+    kind: "service",
+    meterReading: 4720,
+  });
+  assert.equal(serviced.kind, "service");
+  assert.equal(serviced.meterReading, 4720);
+  const plain = workflowContracts.buildLifecycleActRecord({ ...base, kind: "survey" });
+  assert.equal(plain.meterReading, null);
+});
+
 test("contracts: buildBrokenToolReport requires the report fields", () => {
   const record = workflowContracts.buildBrokenToolReport({
     btrId: "BTR-1",

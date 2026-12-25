@@ -135,6 +135,7 @@ export interface LifecycleActInput {
   readonly targetItemId?: string | null;
   readonly calibrationDueIso?: string | null;
   readonly fodCount?: number | null;
+  readonly meterReading?: number | null;
 }
 
 /**
@@ -174,6 +175,21 @@ export function buildLifecycleActRecord(input: LifecycleActInput): Readonly<Life
     }
   }
 
+  let meterReading: number | null = null;
+  if (input.kind === "service") {
+    if (input.meterReading === undefined || input.meterReading === null) {
+      throw new Error(
+        "Workflow validation failed: meterReading is required for a service act."
+      );
+    }
+    meterReading = input.meterReading;
+  } else if (input.meterReading !== undefined && input.meterReading !== null) {
+    meterReading = input.meterReading;
+  }
+  if (meterReading !== null && (!Number.isFinite(meterReading) || meterReading < 0)) {
+    throw new Error("Workflow validation failed: meterReading must be a non-negative number.");
+  }
+
   const record: LifecycleActRecord = {
     actId,
     packSha256,
@@ -185,6 +201,7 @@ export function buildLifecycleActRecord(input: LifecycleActInput): Readonly<Life
     targetItemId,
     calibrationDueIso,
     fodCount: input.fodCount ?? null,
+    meterReading,
   };
   return deepFreeze(record);
 }

@@ -102,6 +102,23 @@ test("wavea: custody events, lifecycle acts, and movements accumulate", async ()
   assert.equal(state.locationMovements[0].toLocationId, "LOC-A");
 });
 
+test("wavea: a service act's meter reading persists and reads back", async () => {
+  await waveA.putLifecycleAct({
+    actId: "LA-SVC-1",
+    packSha256: PACK_X,
+    itemId: "ITM-1",
+    kind: "service",
+    author: "Operator One",
+    note: "Semi-annual service completed",
+    recordedAtIso: STAMP,
+    meterReading: 4720,
+  });
+  const acts = (await waveA.listLifecycleActs(PACK_X)).filter((a) => a.actId === "LA-SVC-1");
+  assert.equal(acts.length, 1);
+  assert.equal(acts[0].kind, "service");
+  assert.equal(acts[0].meterReading, 4720);
+});
+
 test("wavea: delta export and import move records between packs", async () => {
   const raw = await deltaIo.exportWaveADeltasJson(PACK_X);
   const bundle = JSON.parse(raw);

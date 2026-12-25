@@ -64,6 +64,7 @@ const ENUM_LABELS: Record<string, string> = {
   p3_norm: "P3 Normal",
   p4_low: "P4 Low",
   turn_in: "Turn-In",
+  service: "Service",
   fsmao: "FSMAO",
   pmcs: "PMCS",
   cal: "Calibration",
