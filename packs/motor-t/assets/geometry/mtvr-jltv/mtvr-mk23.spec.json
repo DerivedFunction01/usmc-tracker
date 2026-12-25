@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "asset_id": "MTVR-MK23",
   "display_name": "Mtvr Mk23 Iter 1",
-  "source_rel_path": "packs/motor-t/assets/obj/mtvr-jltv/mtvr_mk23_iter-1.obj",
+  "source_rel_path": "packs/motor-t/assets/obj/mtvr-jltv/mtvr-mk23.obj",
   "asset_class": "vehicle",
   "lod": 0,
   "fidelity_tier": "provisional_proxy",
@@ -33,7 +33,7 @@
       "id": "REF-WAVE4-MTVR-MK23",
       "tier": "proxy",
       "type": "in_repo_procedural_geometry",
-      "locator": "packs/motor-t/assets/obj/mtvr-jltv/mtvr_mk23_iter-1.obj",
+      "locator": "packs/motor-t/assets/obj/mtvr-jltv/mtvr-mk23.obj",
       "status": "supported",
       "privacy_excluded": false
     }

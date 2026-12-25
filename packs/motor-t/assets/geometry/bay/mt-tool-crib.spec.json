@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "asset_id": "MT-TOOL-CRIB",
   "display_name": "Mt Tool Crib Iter 1",
-  "source_rel_path": "packs/motor-t/assets/bay/mt_tool_crib_iter-1.obj",
+  "source_rel_path": "packs/motor-t/assets/bay/mt-tool-crib.obj",
   "asset_class": "structure",
   "lod": 0,
   "fidelity_tier": "provisional_proxy",
@@ -33,7 +33,7 @@
       "id": "REF-WAVE4-MT-TOOL-CRIB",
       "tier": "proxy",
       "type": "in_repo_procedural_geometry",
-      "locator": "packs/motor-t/assets/bay/mt_tool_crib_iter-1.obj",
+      "locator": "packs/motor-t/assets/bay/mt-tool-crib.obj",
       "status": "supported",
       "privacy_excluded": false
     }

@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "asset_id": "MT-PARTS-CAGE",
   "display_name": "Mt Parts Cage Iter 1",
-  "source_rel_path": "packs/motor-t/assets/bay/mt_parts_cage_iter-1.obj",
+  "source_rel_path": "packs/motor-t/assets/bay/mt-parts-cage.obj",
   "asset_class": "structure",
   "lod": 0,
   "fidelity_tier": "provisional_proxy",
@@ -33,7 +33,7 @@
       "id": "REF-WAVE4-MT-PARTS-CAGE",
       "tier": "proxy",
       "type": "in_repo_procedural_geometry",
-      "locator": "packs/motor-t/assets/bay/mt_parts_cage_iter-1.obj",
+      "locator": "packs/motor-t/assets/bay/mt-parts-cage.obj",
       "status": "supported",
       "privacy_excluded": false
     }
@@ -758,13 +758,13 @@
     "rendition_spec_records": {
         "lod2": {
             "path": "assets/bay/lod2/mt-parts-cage.spec.json",
-            "bytes": 20511,
-            "sha256": "ff40b03d02516d0975ddc9a2b40da5c941fa4ad6eb38d1210d3d75f524ef2b8c"
+            "bytes": 20490,
+            "sha256": "1ba58ace35be6da11f060e6f314fad0551a96f664083b5f6b2bef458b72dd5c4"
         },
         "lod3": {
             "path": "assets/bay/lod3/mt-parts-cage.spec.json",
-            "bytes": 20511,
-            "sha256": "f6d098915fca9e3d2deec017ae086696c83fa74156f5a389d827c4bcc18ede96"
+            "bytes": 20490,
+            "sha256": "6e63a2adcf57dc32569ea098ed717404d9603ba6cdb60684d974ee75e512190b"
         }
     }
 }

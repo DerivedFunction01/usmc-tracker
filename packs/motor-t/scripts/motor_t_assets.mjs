@@ -124,10 +124,10 @@ export function generateVehicleAssets() {
     ["hmmwv_m1152_iter-1", "AM General M1152A1 Cargo", 4.93, 2.31, 1.91, 0.47, "#5c6b4d"],
     ["hmmwv_m1151_iter-1", "AM General M1151A1 B1", 4.93, 2.31, 1.99, 0.47, "#4f5e42"],
     ["hmmwv_m1165_iter-1", "AM General M1165A1 Cmd", 4.93, 2.21, 1.91, 0.47, "#647254"],
-    ["mtvr_mk23_iter-1", "Oshkosh MTVR MK23", 7.99, 2.49, 3.59, 0.65, "#4a563d"],
-    ["jltv_m1279_iter-1", "Oshkosh JLTV M1279", 6.22, 2.49, 2.60, 0.56, "#6b6e52"],
-    ["m1102_trailer_iter-1", "M1102 Trailer", 3.35, 2.13, 1.32, 0.44, "#58624b"],
-    ["mtvr_mk36_wrecker_iter-1", "Oshkosh MK36 Wrecker", 9.40, 2.49, 3.65, 0.65, "#444d38"],
+    ["mtvr-mk23", "Oshkosh MTVR MK23", 7.99, 2.49, 3.59, 0.65, "#4a563d"],
+    ["jltv-m1279", "Oshkosh JLTV M1279", 6.22, 2.49, 2.60, 0.56, "#6b6e52"],
+    ["m1102-trailer", "M1102 Trailer", 3.35, 2.13, 1.32, 0.44, "#58624b"],
+    ["mtvr-mk36-wrecker", "Oshkosh MK36 Wrecker", 9.40, 2.49, 3.65, 0.65, "#444d38"],
   ];
   for (const [slug, label, length, width, height, wr, color] of vehicles) {
     const ob = new ObjBuilder(`${label} (LOD 0 proxy)`);
@@ -145,20 +145,20 @@ export function generateVehicleAssets() {
       }
     }
     ob.write(join(objDir, `${slug}.obj`));
-    const baseName = slug.replace("_iter-1", "");
-    writeSvg(join(objDir, `${baseName}_top_iter-1.svg`), 240, 140,
+    const baseName = slug.replace("_iter-1", "").replaceAll("_", "-");
+    writeSvg(join(objDir, `${baseName}-top.svg`), 240, 140,
       `  <rect x="20" y="25" width="200" height="90" rx="6" fill="${color}" stroke="#1f2920" stroke-width="2"/>\n` +
       `  <rect x="130" y="34" width="62" height="72" rx="4" fill="#3a4533" stroke="#1f2920" stroke-width="1.5"/>\n` +
       `  <text x="120" y="132" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">${xmlEsc(label)} TOP (${pyFixed(length, 2)}x${pyFixed(width, 2)}m)</text>`,
       `${label} Top Ortho`);
-    writeSvg(join(objDir, `${baseName}_side_iter-1.svg`), 240, 140,
+    writeSvg(join(objDir, `${baseName}-side.svg`), 240, 140,
       `  <rect x="22" y="42" width="196" height="56" rx="4" fill="${color}" stroke="#1f2920" stroke-width="2"/>\n` +
       `  <rect x="122" y="26" width="64" height="32" rx="3" fill="#3a4533" stroke="#1f2920" stroke-width="1.5"/>\n` +
       `  <circle cx="66" cy="98" r="18" fill="#22252a" stroke="#111" stroke-width="2"/>\n` +
       `  <circle cx="176" cy="98" r="18" fill="#22252a" stroke="#111" stroke-width="2"/>\n` +
       `  <text x="120" y="132" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">${xmlEsc(label)} SIDE (H=${pyFixed(height, 2)}m)</text>`,
       `${label} Side Ortho`);
-    writeSvg(join(objDir, `${baseName}_front_iter-1.svg`), 160, 140,
+    writeSvg(join(objDir, `${baseName}-front.svg`), 160, 140,
       `  <rect x="30" y="28" width="100" height="68" rx="5" fill="${color}" stroke="#1f2920" stroke-width="2"/>\n` +
       `  <rect x="42" y="38" width="76" height="24" rx="2" fill="#89a3b2" stroke="#1f2920" stroke-width="1.5"/>\n` +
       `  <rect x="28" y="88" width="22" height="26" rx="3" fill="#22252a"/>\n` +
@@ -176,15 +176,15 @@ export function generateBayAssets() {
   shell.addBox("west_wall", -26.375, 0, 3.75, 0.25, 22.5, 7.50);
   shell.addBox("east_wall", 26.375, 0, 3.75, 0.25, 22.5, 7.50);
   shell.addBox("south_lintel", 0, -11.15, 6.20, 53.0, 0.25, 2.60);
-  shell.write(join(bayDir, "mt_garage_shell_iter-1.obj"));
+  shell.write(join(bayDir, "mt-garage-shell.obj"));
 
   const bayItems = [
-    ["mt_bay_lift_pit_iter-1", "Stertil-Koni ST 1075 Lift & Pit", 6.5, 12.2, 4.2],
-    ["mt_pol_berm_rack_iter-1", "New Pig Berm & Shell Drum Rack", 5.0, 6.5, 2.2],
-    ["mt_parts_cage_iter-1", "Vidmar Class IX Parts Cage", 11.0, 6.5, 3.0],
-    ["mt_tool_crib_iter-1", "Snap-on / Fluke Tool Crib", 10.0, 6.5, 2.6],
-    ["mt_battery_hazmat_iter-1", "Justrite 894500 & NOCO Charging", 9.0, 6.5, 2.4],
-    ["mt_dispatch_desk_iter-1", "Admin / MMO / Dispatch Desk", 12.0, 6.5, 2.4],
+    ["mt-bay-lift-pit", "Stertil-Koni ST 1075 Lift & Pit", 6.5, 12.2, 4.2],
+    ["mt-pol-berm-rack", "New Pig Berm & Shell Drum Rack", 5.0, 6.5, 2.2],
+    ["mt-parts-cage", "Vidmar Class IX Parts Cage", 11.0, 6.5, 3.0],
+    ["mt-tool-crib", "Snap-on / Fluke Tool Crib", 10.0, 6.5, 2.6],
+    ["mt-battery-hazmat", "Justrite 894500 & NOCO Charging", 9.0, 6.5, 2.4],
+    ["mt-dispatch-desk", "Admin / MMO / Dispatch Desk", 12.0, 6.5, 2.4],
   ];
   for (const [slug, title, w, d, h] of bayItems) {
     const ob = new ObjBuilder(`${title} (proxy, fastener-free)`);
@@ -225,8 +225,8 @@ export function generateBayAssets() {
     x += pw;
   }
   elems.push('  <text x="290" y="272" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#33414e">MOTOR T GARAGE BAY - 53.0 x 22.5 m (1,192.5 m²), basis: proxy, dimensional_claim: false, Zero Real Addresses/GPS</text>');
-  writeSvg(join(bayDir, "mt_garage_floorplan_iter-1.svg"), 580, 285, elems.join("\n"), "Motor T Garage Bay Floorplan", 'data-basis="proxy" data-dimensional-claim="false"');
-  writeSvg(join(bayDir, "mt_garage_elevation_iter-1.svg"), 580, 180,
+  writeSvg(join(bayDir, "mt-garage-shell-top.svg"), 580, 285, elems.join("\n"), "Motor T Garage Bay Floorplan", 'data-basis="proxy" data-dimensional-claim="false"');
+  writeSvg(join(bayDir, "mt-garage-shell-elev.svg"), 580, 180,
     '  <rect x="25" y="40" width="530" height="90" fill="#eef2f5" stroke="#22303c" stroke-width="2"/>\n' +
     '  <rect x="45" y="62" width="44" height="68" fill="#cbd5df" stroke="#475569"/>\n' +
     '  <rect x="105" y="62" width="44" height="68" fill="#cbd5df" stroke="#475569"/>\n' +
@@ -238,8 +238,7 @@ export function generateBayAssets() {
     '  <text x="290" y="156" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#33414e">SOUTH ELEVATION - 7 OH Doors + Weld/Tire Bay, Clear H=7.5 m Proxy</text>',
     "Motor T Garage Elevation");
   for (const [slug, title, w, d, h] of bayItems) {
-    const base = slug.replace("_iter-1", "");
-    writeSvg(join(bayDir, `${base}_ortho_iter-1.svg`), 180, 120,
+    writeSvg(join(bayDir, `${slug}-top.svg`), 180, 120,
       `  <rect x="20" y="20" width="140" height="72" rx="4" fill="#dfe7ee" stroke="#2f4050" stroke-width="2"/>\n` +
       `  <text x="90" y="60" text-anchor="middle" font-family="sans-serif" font-size="8.2" font-weight="600" fill="#1e2a34">${xmlEsc(title.slice(0, 28))}</text>\n` +
       `  <text x="90" y="108" text-anchor="middle" font-family="sans-serif" font-size="8.5" fill="#516170">${pyFixed(w, 1)} x ${pyFixed(d, 1)} x ${pyFixed(h, 1)} m</text>`,
@@ -252,10 +251,10 @@ export function generateYardAssets() {
   const yf = new ObjBuilder("Motor Pool Yard Frame 95 x 55 m (privacy-clean schematic)");
   yf.addBox("yard_apron", 0, 0, -0.10, 95.0, 55.0, 0.20);
   yf.addBox("wash_pad", -32.0, -18.0, 0.15, 16.0, 10.0, 0.30);
-  yf.write(join(yardDir, "mt_yard_frame_iter-1.obj"));
+  yf.write(join(yardDir, "mt-yard-frame.obj"));
   const wf = new ObjBuilder("Wash Rack & Fuel Dispensing Island (proxy)");
   wf.addBox("fuel_island", 0, 0, 0.6, 8.0, 3.0, 1.2);
-  wf.write(join(yardDir, "mt_wash_fuel_island_iter-1.obj"));
+  wf.write(join(yardDir, "mt-wash-fuel-island.obj"));
 
   const yardSvg = [
     '  <rect x="20" y="20" width="560" height="310" fill="#f3f4f2" stroke="#2f3a32" stroke-width="2"/>',
@@ -282,13 +281,13 @@ export function generateYardAssets() {
     '<text x="510" y="270" text-anchor="middle" font-family="sans-serif" font-size="8.5" fill="#5b4573">M1102 / M105</text></g>',
     '  <text x="300" y="346" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#33414e">OUTSIDE MOTOR POOL SCHEMATIC (95x55 m proxy, Zero Satellite / Zero GPS / Zero Street Labels)</text>',
   ].join("\n");
-  writeSvg(join(yardDir, "mt_yard_layout_top_iter-1.svg"), 600, 355, yardSvg, "Outside Motor Pool Layout", 'data-privacy="clean" data-dimensional-claim="false"');
+  writeSvg(join(yardDir, "mt-yard-layout-top.svg"), 600, 355, yardSvg, "Outside Motor Pool Layout", 'data-privacy="clean" data-dimensional-claim="false"');
   for (const [fn, title, fill] of [
-    ["mt_yard_wash_fuel_detail_iter-1.svg", "Wash Rack & Fuel Point Detail", "#dfecf5"],
-    ["mt_lot_ready_detail_iter-1.svg", "MT-LOT-READY Stall Spacing (3ft side / 2ft end)", "#e1eee0"],
-    ["mt_lot_deadline_detail_iter-1.svg", "MT-LOT-DEADLINE 12x30ft Stalls", "#fae5e3"],
-    ["mt_yd_stage_detail_iter-1.svg", "Convoy Staging Lane Detail", "#eaeef2"],
-    ["mt_yd_trailer_detail_iter-1.svg", "Trailer Row Back-In Detail", "#e9e4ef"],
+    ["mt-yard-wash-fuel.svg", "Wash Rack & Fuel Point Detail", "#dfecf5"],
+    ["mt-lot-ready.svg", "MT-LOT-READY Stall Spacing (3ft side / 2ft end)", "#e1eee0"],
+    ["mt-lot-deadline.svg", "MT-LOT-DEADLINE 12x30ft Stalls", "#fae5e3"],
+    ["mt-yd-stage.svg", "Convoy Staging Lane Detail", "#eaeef2"],
+    ["mt-yd-trailer.svg", "Trailer Row Back-In Detail", "#e9e4ef"],
   ]) {
     writeSvg(join(yardDir, fn), 240, 120,
       `  <rect x="16" y="16" width="208" height="76" rx="4" fill="${fill}" stroke="#33414e" stroke-width="1.5"/>\n` +

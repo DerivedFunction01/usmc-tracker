@@ -27,14 +27,14 @@
    },
    "files": {
     "obj": {
-     "path": "obj/mtvr-jltv/jltv_m1279_iter-1.obj",
+     "path": "obj/mtvr-jltv/jltv-m1279.obj",
      "bytes": 55678,
      "sha256": "9bcf566a9cc470bd7cac81a165124a40b5de978473665def58d4fb3aedcf2564"
     },
     "spec_json": {
      "path": "geometry/mtvr-jltv/jltv-m1279.spec.json",
-     "bytes": 7681,
-     "sha256": "2d1a15f44cc368da5f9fc414321e600ae3d96aefde1092a4785915226d5d6f89"
+     "bytes": 7667,
+     "sha256": "416cc8a0fdfb11dda7b65b6663fd459cb2065e019ce0a888ba21fc7a24814550"
     }
    },
    "mesh_verification": {
@@ -64,14 +64,14 @@
    },
    "files": {
     "obj": {
-     "path": "obj/mtvr-jltv/mtvr_mk23_iter-1.obj",
+     "path": "obj/mtvr-jltv/mtvr-mk23.obj",
      "bytes": 77031,
      "sha256": "577da0a95497d41a455d3f04b228ac022fe5b2f8260802f18df456479ffd2c6c"
     },
     "spec_json": {
      "path": "geometry/mtvr-jltv/mtvr-mk23.spec.json",
-     "bytes": 5272,
-     "sha256": "2f3b4fca4c21d6f0ef1044a11c3ad702f342587e0e161294be6791a808835718"
+     "bytes": 5258,
+     "sha256": "c87eb422c406bb5fc59479ef9a5c82a6cdb6ae3fda42cf2abd97a5f59c9c7bac"
     }
    },
    "mesh_verification": {
@@ -101,14 +101,14 @@
    },
    "files": {
     "obj": {
-     "path": "obj/mtvr-jltv/mtvr_mk36_wrecker_iter-1.obj",
+     "path": "obj/mtvr-jltv/mtvr-mk36-wrecker.obj",
      "bytes": 63544,
      "sha256": "96e459107660435e1bb6d01fcdf03cef45d288e3688bf5313585f287bc8860e9"
     },
     "spec_json": {
      "path": "geometry/mtvr-jltv/mtvr-mk36-wrecker.spec.json",
-     "bytes": 6360,
-     "sha256": "fcc65cc280893cc339f3e9e19019eb5f0f3c9b0e87190b64261d2de03370dd7e"
+     "bytes": 6346,
+     "sha256": "274f729f7d45ec72f621f128ef512c6f2ee9455b9b5b91ca0fdd860daddc996a"
     }
    },
    "mesh_verification": {

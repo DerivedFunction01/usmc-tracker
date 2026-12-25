@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "asset_id": "MT-YARD-FRAME",
   "display_name": "Mt Yard Frame Iter 1",
-  "source_rel_path": "packs/motor-t/assets/yard/mt_yard_frame_iter-1.obj",
+  "source_rel_path": "packs/motor-t/assets/yard/mt-yard-frame.obj",
   "asset_class": "structure",
   "lod": 0,
   "fidelity_tier": "provisional_proxy",
@@ -33,7 +33,7 @@
       "id": "REF-WAVE4-MT-YARD-FRAME",
       "tier": "proxy",
       "type": "in_repo_procedural_geometry",
-      "locator": "packs/motor-t/assets/yard/mt_yard_frame_iter-1.obj",
+      "locator": "packs/motor-t/assets/yard/mt-yard-frame.obj",
       "status": "supported",
       "privacy_excluded": false
     }

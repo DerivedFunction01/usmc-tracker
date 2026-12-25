@@ -8,8 +8,8 @@
  * it names at any time by re-running this script.
  *
  * Usage: node project_svg_views.mjs [repoRoot]
- * Targets: packs/motor-t vehicle views (front/side/top), bay orthos,
- * the wash/fuel yard detail (projected), the remaining yard details
+ * Targets: packs/motor-t vehicle views (front/side/top), bay top views,
+ * the wash/fuel yard sheet (projected), the remaining yard sheets
  * (drawn from their stated stall/lane facts), and packs/common tool icons.
  */
 import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
@@ -149,10 +149,10 @@ for (const fam of readdirSync(join(MT, "obj"))) {
   const dir = join(MT, "obj", fam);
   if (!statSync(dir).isDirectory()) continue;
   for (const fn of readdirSync(dir)) {
-    if (!fn.endsWith("_iter-1.obj")) continue;
-    const base = fn.replace("_iter-1.obj", "");
+    if (!fn.endsWith(".obj")) continue;
+    const base = fn.replace(".obj", "");
     for (const view of ["side", "front", "top"]) {
-      const svgPath = join(dir, `${base}_${view}_iter-1.svg`);
+      const svgPath = join(dir, `${base}-${view}.svg`);
       const { title, caption } = readTitleCaption(svgPath);
       const w = view === "front" ? 160 : 240, h = 140;
       const body = project(join(dir, fn), view, w, h, { captionH: 16 });
@@ -162,10 +162,10 @@ for (const fam of readdirSync(join(MT, "obj"))) {
   }
 }
 
-// Bays: ortho = top projection of the bay OBJ
+// Bays: the bay view is the top projection of the bay OBJ
 for (const fn of readdirSync(join(MT, "bay"))) {
-  if (!fn.endsWith("_iter-1.obj") || fn.includes("garage_shell")) continue;
-  const svgPath = join(MT, "bay", fn.replace("_iter-1.obj", "_ortho_iter-1.svg"));
+  if (!fn.endsWith(".obj") || fn.includes("mt-garage-shell")) continue;
+  const svgPath = join(MT, "bay", fn.replace(".obj", "-top.svg"));
   const { title, caption } = readTitleCaption(svgPath);
   const body = project(join(MT, "bay", fn), "top", 180, 120, { captionH: 14, palette: ["#dfe7ee", "#cdd9e4", "#bccfdb", "#aebfd0", "#9db1c4", "#8ca3b8"] });
   writeSvg(svgPath, 180, 120, body, title, caption, 112);
@@ -192,9 +192,9 @@ walkTools(TOOLS);
 // from their stated facts (stall size and spacing as titled).
 const yardDir = join(MT, "yard");
 {
-  const svgPath = join(yardDir, "mt_yard_wash_fuel_detail_iter-1.svg");
+  const svgPath = join(yardDir, "mt-yard-wash-fuel.svg");
   const { title, caption } = readTitleCaption(svgPath);
-  const body = project(join(yardDir, "mt_wash_fuel_island_iter-1.obj"), "top", 240, 120, { captionH: 14, palette: ["#dfecf5", "#cbdfef", "#b7d2e8", "#a3c5e0"] });
+  const body = project(join(yardDir, "mt-wash-fuel-island.obj"), "top", 240, 120, { captionH: 14, palette: ["#dfecf5", "#cbdfef", "#b7d2e8", "#a3c5e0"] });
   writeSvg(svgPath, 240, 120, body, title, caption, 112);
   written++;
 }
@@ -208,11 +208,11 @@ function stallGrid(svgName, cols, rowsN, stallW, stallD, gapX, gapY, fill) {
   writeSvg(svgPath, 240, 120, parts.join("\n"), title, caption, 112);
   written++;
 }
-stallGrid("mt_lot_ready_detail_iter-1.svg", 6, 2, 30, 38, 4.5, 3, "#e1eee0");       // 3 ft side / 2 ft end spacing
-stallGrid("mt_lot_deadline_detail_iter-1.svg", 5, 2, 36, 40, 6, 4, "#fae5e3");        // 12x30 ft stalls, wider deadline bays
+stallGrid("mt-lot-ready.svg", 6, 2, 30, 38, 4.5, 3, "#e1eee0");       // 3 ft side / 2 ft end spacing
+stallGrid("mt-lot-deadline.svg", 5, 2, 36, 40, 6, 4, "#fae5e3");        // 12x30 ft stalls, wider deadline bays
 {
   // staging lanes: three lanes with vehicle blocks in file
-  const svgPath = join(yardDir, "mt_yd_stage_detail_iter-1.svg");
+  const svgPath = join(yardDir, "mt-yd-stage.svg");
   const { title, caption } = readTitleCaption(svgPath);
   const parts = [];
   for (let l = 0; l < 3; l++) {
@@ -225,7 +225,7 @@ stallGrid("mt_lot_deadline_detail_iter-1.svg", 5, 2, 36, 40, 6, 4, "#fae5e3");  
 }
 {
   // trailer row: back-in stalls at an angle with trailer rectangles
-  const svgPath = join(yardDir, "mt_yd_trailer_detail_iter-1.svg");
+  const svgPath = join(yardDir, "mt-yd-trailer.svg");
   const { title, caption } = readTitleCaption(svgPath);
   const parts = [];
   for (let i = 0; i < 5; i++) {

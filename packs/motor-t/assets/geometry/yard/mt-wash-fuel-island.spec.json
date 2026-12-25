@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "asset_id": "MT-WASH-FUEL-ISLAND",
   "display_name": "Mt Wash Fuel Island Iter 1",
-  "source_rel_path": "packs/motor-t/assets/yard/mt_wash_fuel_island_iter-1.obj",
+  "source_rel_path": "packs/motor-t/assets/yard/mt-wash-fuel-island.obj",
   "asset_class": "structure",
   "lod": 0,
   "fidelity_tier": "provisional_proxy",
@@ -33,7 +33,7 @@
       "id": "REF-WAVE4-MT-WASH-FUEL-ISLAND",
       "tier": "proxy",
       "type": "in_repo_procedural_geometry",
-      "locator": "packs/motor-t/assets/yard/mt_wash_fuel_island_iter-1.obj",
+      "locator": "packs/motor-t/assets/yard/mt-wash-fuel-island.obj",
       "status": "supported",
       "privacy_excluded": false
     }
@@ -668,13 +668,13 @@
     "rendition_spec_records": {
         "lod2": {
             "path": "assets/yard/lod2/mt-wash-fuel-island.spec.json",
-            "bytes": 18523,
-            "sha256": "23d4fbfb675dfa42ffec9be5d0e936514b8917f290edef227c2f9e8e9b0a5c1d"
+            "bytes": 18502,
+            "sha256": "2455634afb807a98c64b603e9c9bc08c39f4a3c3e115019802044a46185747ca"
         },
         "lod3": {
             "path": "assets/yard/lod3/mt-wash-fuel-island.spec.json",
-            "bytes": 18523,
-            "sha256": "6ae80be540ac83d96bb669f1d91949e2e8ae91bfc67f28bc6e4af837661b73ed"
+            "bytes": 18502,
+            "sha256": "2273379b2ebc4d2816ab7a7db4530a1e155504ff23a7d7f4239533f1a4194fa9"
         }
     }
 }

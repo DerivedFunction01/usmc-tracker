@@ -28,14 +28,14 @@
    },
    "files": {
     "obj": {
-     "path": "obj/trailers/m1102_trailer_iter-1.obj",
+     "path": "obj/trailers/m1102-trailer.obj",
      "bytes": 55415,
      "sha256": "b43081469e707fda0c1815ae438909964f20fe0525e5d24fddb4625f8ed91a57"
     },
     "spec_json": {
      "path": "geometry/trailers/m1102-trailer.spec.json",
-     "bytes": 6168,
-     "sha256": "b58a2930f6011a687247dc07d19ecc565b233dacdac1b3a474bf4a666f2fd876"
+     "bytes": 6154,
+     "sha256": "30ff9fade8a26c8666b0cc2157533c626cb965e67705566ddd92b00f62803252"
     }
    },
    "mesh_verification": {

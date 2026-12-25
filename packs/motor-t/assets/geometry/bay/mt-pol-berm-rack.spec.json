@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "asset_id": "MT-POL-BERM-RACK",
   "display_name": "Mt Pol Berm Rack Iter 1",
-  "source_rel_path": "packs/motor-t/assets/bay/mt_pol_berm_rack_iter-1.obj",
+  "source_rel_path": "packs/motor-t/assets/bay/mt-pol-berm-rack.obj",
   "asset_class": "structure",
   "lod": 0,
   "fidelity_tier": "provisional_proxy",
@@ -33,7 +33,7 @@
       "id": "REF-WAVE4-MT-POL-BERM-RACK",
       "tier": "proxy",
       "type": "in_repo_procedural_geometry",
-      "locator": "packs/motor-t/assets/bay/mt_pol_berm_rack_iter-1.obj",
+      "locator": "packs/motor-t/assets/bay/mt-pol-berm-rack.obj",
       "status": "supported",
       "privacy_excluded": false
     }

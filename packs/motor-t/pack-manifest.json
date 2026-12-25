@@ -33,201 +33,201 @@
   "files": [
     {
       "path": "archetypes.json",
-      "bytes": 4145,
-      "sha256": "4071538a0ec1a413159addd82f817212b2b3244fdb885a44e31c19cde241ee26"
+      "bytes": 4089,
+      "sha256": "c56ef0823d4bee158461730db5c44a286ef3672f41fa9d7a397e0c9a5df80826"
     },
     {
-      "path": "assets/bay/mt_battery_hazmat_iter-1.obj",
+      "path": "assets/bay/mt-battery-hazmat.obj",
       "bytes": 81339,
       "sha256": "ee9cfdae64435c8e4a1ac30ad3f38a16c56c1f6b711f10a8a4e1048c5e46f660"
     },
     {
-      "path": "assets/bay/mt_battery_hazmat_ortho_iter-1.svg",
+      "path": "assets/bay/mt-battery-hazmat-top.svg",
       "bytes": 8855,
       "sha256": "abd1723b2f62e8b8f51b7cb8fc9926e1333ef6e8c7bde94b6ed7d2a46bb9ffa5"
     },
     {
-      "path": "assets/bay/mt_bay_lift_pit_iter-1.obj",
+      "path": "assets/bay/mt-bay-lift-pit.obj",
       "bytes": 60759,
       "sha256": "024d07debc5b3d666e3a1f714fd15c6e1d1f3e00abb5e0cbd90f3fcf242f3668"
     },
     {
-      "path": "assets/bay/mt_bay_lift_pit_ortho_iter-1.svg",
+      "path": "assets/bay/mt-bay-lift-pit-top.svg",
       "bytes": 10305,
       "sha256": "4871b480f7dc9aa3f653bb11599ac1c253b336c9c5bfef62ae7659fbc74a379f"
     },
     {
-      "path": "assets/bay/mt_dispatch_desk_iter-1.obj",
+      "path": "assets/bay/mt-dispatch-desk.obj",
       "bytes": 43324,
       "sha256": "e679fe6b6e9ce30d7ba52f48da359d72ce78be30385238e912063dcac380d3c6"
     },
     {
-      "path": "assets/bay/mt_dispatch_desk_ortho_iter-1.svg",
+      "path": "assets/bay/mt-dispatch-desk-top.svg",
       "bytes": 7030,
       "sha256": "c01b751820bc8eb7211bb9c6753a93b99d336372da5580cdd413321bc01ed3fa"
     },
     {
-      "path": "assets/bay/mt_garage_elevation_iter-1.svg",
+      "path": "assets/bay/mt-garage-shell-elev.svg",
       "bytes": 1006,
       "sha256": "44d575eee2598217d2df2480873befcdcdd007321f350ffad145e4bdd083d1c1"
     },
     {
-      "path": "assets/bay/mt_garage_floorplan_iter-1.svg",
+      "path": "assets/bay/mt-garage-shell-top.svg",
       "bytes": 5852,
       "sha256": "b85c0b49aa39d9fb5a64aedabeeb6577cc9a58d57f1714d91638cbd94e4bbeeb"
     },
     {
-      "path": "assets/bay/mt_garage_shell_iter-1.obj",
+      "path": "assets/bay/mt-garage-shell.obj",
       "bytes": 51368,
       "sha256": "73ddd571fdb31aa5c11df6a44627865e4a9fcac9ad2163a24cd490d2cfe0e183"
     },
     {
-      "path": "assets/bay/mt_parts_cage_iter-1.obj",
+      "path": "assets/bay/mt-parts-cage.obj",
       "bytes": 77034,
       "sha256": "9e1497e64b61e2be296f7a6b1e0c8cea20755567e9f263c56e504fdc865f4e33"
     },
     {
-      "path": "assets/bay/mt_parts_cage_ortho_iter-1.svg",
+      "path": "assets/bay/mt-parts-cage-top.svg",
       "bytes": 12042,
       "sha256": "8d361a39049e098feafb5f687fe873a70480c45951c284c348ab67ab55b28d86"
     },
     {
-      "path": "assets/bay/mt_pol_berm_rack_iter-1.obj",
+      "path": "assets/bay/mt-pol-berm-rack.obj",
       "bytes": 105042,
       "sha256": "958cfe3a78d7eac25b7c56461f8f0a69b23ed23df4c4eefd719ba314210fe852"
     },
     {
-      "path": "assets/bay/mt_pol_berm_rack_ortho_iter-1.svg",
+      "path": "assets/bay/mt-pol-berm-rack-top.svg",
       "bytes": 7605,
       "sha256": "a5d56dc936d62997ffa0b1af28d6331a643247df22abcbb192753185aee87f6e"
     },
     {
-      "path": "assets/bay/mt_tool_crib_iter-1.obj",
+      "path": "assets/bay/mt-tool-crib.obj",
       "bytes": 63979,
       "sha256": "8641d09d067496c68017119d7610e6d512e3bfd7c4cacc3a022eca2eb50c1705"
     },
     {
-      "path": "assets/bay/mt_tool_crib_ortho_iter-1.svg",
+      "path": "assets/bay/mt-tool-crib-top.svg",
       "bytes": 8634,
       "sha256": "46dc062e6c8af058a75170f0ab22d5cb65685103761a50bc3265da76bc42251b"
     },
     {
-      "path": "assets/obj/mtvr-jltv/jltv_m1279_front_iter-1.svg",
+      "path": "assets/obj/mtvr-jltv/jltv-m1279-front.svg",
       "bytes": 4392,
       "sha256": "09b4dab806ff697559232718f64be8f039985ea06401f1af3b98d8473de5ced6"
     },
     {
-      "path": "assets/obj/mtvr-jltv/jltv_m1279_iter-1.obj",
+      "path": "assets/obj/mtvr-jltv/jltv-m1279.obj",
       "bytes": 55678,
       "sha256": "9bcf566a9cc470bd7cac81a165124a40b5de978473665def58d4fb3aedcf2564"
     },
     {
-      "path": "assets/obj/mtvr-jltv/jltv_m1279_side_iter-1.svg",
+      "path": "assets/obj/mtvr-jltv/jltv-m1279-side.svg",
       "bytes": 4114,
       "sha256": "1fdeeb1bb0bde212c1ea16365e4da22d47484ba7f72dba891f1536b0f677767e"
     },
     {
-      "path": "assets/obj/mtvr-jltv/jltv_m1279_top_iter-1.svg",
+      "path": "assets/obj/mtvr-jltv/jltv-m1279-top.svg",
       "bytes": 4331,
       "sha256": "4beb26662f3c800dde457b55e897a56be7ba74124371c9c5dd7fef57cc3a5bbe"
     },
     {
-      "path": "assets/obj/mtvr-jltv/mtvr_mk23_front_iter-1.svg",
+      "path": "assets/obj/mtvr-jltv/mtvr-mk23-front.svg",
       "bytes": 2192,
       "sha256": "855cc5a442dc1c5a4213527e56fcef713b2858e5547180d6b282f1a60b0f7c53"
     },
     {
-      "path": "assets/obj/mtvr-jltv/mtvr_mk23_iter-1.obj",
+      "path": "assets/obj/mtvr-jltv/mtvr-mk23.obj",
       "bytes": 77031,
       "sha256": "577da0a95497d41a455d3f04b228ac022fe5b2f8260802f18df456479ffd2c6c"
     },
     {
-      "path": "assets/obj/mtvr-jltv/mtvr_mk23_side_iter-1.svg",
+      "path": "assets/obj/mtvr-jltv/mtvr-mk23-side.svg",
       "bytes": 2190,
       "sha256": "2ec92903c2d630f9af2f8d6d091ddebcf148330db6cb7887d020291c33a84fa5"
     },
     {
-      "path": "assets/obj/mtvr-jltv/mtvr_mk23_top_iter-1.svg",
+      "path": "assets/obj/mtvr-jltv/mtvr-mk23-top.svg",
       "bytes": 2970,
       "sha256": "8be7c4adc07f76350b07d38e7876312f852a2000bf4cc28fbd6123799e365aca"
     },
     {
-      "path": "assets/obj/mtvr-jltv/mtvr_mk36_wrecker_front_iter-1.svg",
+      "path": "assets/obj/mtvr-jltv/mtvr-mk36-wrecker-front.svg",
       "bytes": 2794,
       "sha256": "911cd8006a8c39f35015912113f18d42aaa2f9fb4b072069e5276f2fc5f935f5"
     },
     {
-      "path": "assets/obj/mtvr-jltv/mtvr_mk36_wrecker_iter-1.obj",
+      "path": "assets/obj/mtvr-jltv/mtvr-mk36-wrecker.obj",
       "bytes": 63544,
       "sha256": "96e459107660435e1bb6d01fcdf03cef45d288e3688bf5313585f287bc8860e9"
     },
     {
-      "path": "assets/obj/mtvr-jltv/mtvr_mk36_wrecker_side_iter-1.svg",
+      "path": "assets/obj/mtvr-jltv/mtvr-mk36-wrecker-side.svg",
       "bytes": 2811,
       "sha256": "72de51f846dcea527f3c414c984897d7e98a4d58566eb972031525c4dc0cb960"
     },
     {
-      "path": "assets/obj/mtvr-jltv/mtvr_mk36_wrecker_top_iter-1.svg",
+      "path": "assets/obj/mtvr-jltv/mtvr-mk36-wrecker-top.svg",
       "bytes": 3602,
       "sha256": "8e643059d329721e972e41446ce68acbf7dcf53cff8ee79ca8712dbfad3ca6a0"
     },
     {
-      "path": "assets/obj/trailers/m1102_trailer_front_iter-1.svg",
+      "path": "assets/obj/trailers/m1102-trailer-front.svg",
       "bytes": 3575,
       "sha256": "d77458b31d9ecd237ba8fad16341531daae41e1bad3b953384a2addbfbbbdc8a"
     },
     {
-      "path": "assets/obj/trailers/m1102_trailer_iter-1.obj",
+      "path": "assets/obj/trailers/m1102-trailer.obj",
       "bytes": 55415,
       "sha256": "b43081469e707fda0c1815ae438909964f20fe0525e5d24fddb4625f8ed91a57"
     },
     {
-      "path": "assets/obj/trailers/m1102_trailer_side_iter-1.svg",
+      "path": "assets/obj/trailers/m1102-trailer-side.svg",
       "bytes": 3036,
       "sha256": "ffd392e93e0213077b6dc514a25722258418aaa8ee1a153f298ad19f2a404447"
     },
     {
-      "path": "assets/obj/trailers/m1102_trailer_top_iter-1.svg",
+      "path": "assets/obj/trailers/m1102-trailer-top.svg",
       "bytes": 3455,
       "sha256": "13b2d5796d5ad7149d4600d284b09511ef53462f9f52306e90539a9638058c2e"
     },
     {
-      "path": "assets/yard/mt_lot_deadline_detail_iter-1.svg",
+      "path": "assets/yard/mt-lot-deadline.svg",
       "bytes": 1342,
       "sha256": "a494fb1c36d8b428fa85614fe0c111ffb32c7393bf101fcbbaaa56dd9cb878f8"
     },
     {
-      "path": "assets/yard/mt_lot_ready_detail_iter-1.svg",
+      "path": "assets/yard/mt-lot-ready.svg",
       "bytes": 1565,
       "sha256": "8fa851f5def5d0bf9197c3e0f1668838805aea850559faee2e28679289d4674e"
     },
     {
-      "path": "assets/yard/mt_wash_fuel_island_iter-1.obj",
+      "path": "assets/yard/mt-wash-fuel-island.obj",
       "bytes": 107617,
       "sha256": "3b84eda7c29893a87b6f5e204c41284a71ab0910425c4061a007dd724b7ae54f"
     },
     {
-      "path": "assets/yard/mt_yard_frame_iter-1.obj",
+      "path": "assets/yard/mt-yard-frame.obj",
       "bytes": 74902,
       "sha256": "9cb6aebe9e81935eb72962ebd91b217b53008f4c1f33ca23fdf02d18da6680e6"
     },
     {
-      "path": "assets/yard/mt_yard_layout_top_iter-1.svg",
+      "path": "assets/yard/mt-yard-layout-top.svg",
       "bytes": 3273,
       "sha256": "16b6fe2ab7a2980fdf7728b866523347d361af5940de904bc59596296ee0ea78"
     },
     {
-      "path": "assets/yard/mt_yard_wash_fuel_detail_iter-1.svg",
+      "path": "assets/yard/mt-yard-wash-fuel.svg",
       "bytes": 11560,
       "sha256": "5fcd52aa7e1d5aab31043ffd3ea11453132130947003dac7be73e005a019ff7d"
     },
     {
-      "path": "assets/yard/mt_yd_stage_detail_iter-1.svg",
+      "path": "assets/yard/mt-yd-stage.svg",
       "bytes": 1478,
       "sha256": "84f3cbf762190a6bf4e145379f1e4af2124bc1e7f78cadd88af22991e7d46a4a"
     },
     {
-      "path": "assets/yard/mt_yd_trailer_detail_iter-1.svg",
+      "path": "assets/yard/mt-yd-trailer.svg",
       "bytes": 1288,
       "sha256": "5d5aa071e92542515954beb7568e0ce502de2383f532fa56406fa46126044cae"
     },
@@ -313,8 +313,8 @@
     },
     {
       "path": "work_packages.json",
-      "bytes": 80237,
-      "sha256": "791e10c3c20f1e99f2a7a9c4f0c41e7cbf884d57c096d351a4f03aff6a90f72f"
+      "bytes": 80181,
+      "sha256": "936eca1680dc317ebf5ef5944da677e02e516be84db42b0cb0250d55868906aa"
     }
   ],
   "source_manuals": [

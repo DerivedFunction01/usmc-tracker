@@ -27,39 +27,39 @@
    },
    "files": {
     "obj": {
-     "path": "yard/mt_wash_fuel_island_iter-1.obj",
+     "path": "yard/mt-wash-fuel-island.obj",
      "bytes": 107617,
      "sha256": "3b84eda7c29893a87b6f5e204c41284a71ab0910425c4061a007dd724b7ae54f"
     },
     "spec_json": {
      "path": "geometry/yard/mt-wash-fuel-island.spec.json",
-     "bytes": 18391,
-     "sha256": "fbe0fc5298a1dcc94c2dedc897fd32e4ed3780bbd9564e6a9af57160dcdb7685"
+     "bytes": 18377,
+     "sha256": "84311350e577ada3b1faabab8d9b66788da77f3186ee2f5dbbd4a26488a5826d"
     },
     "obj_lod1": {
-     "path": "yard/lod1/mt_wash_fuel_island_iter-1.obj",
+     "path": "yard/lod1/mt-wash-fuel-island.obj",
      "bytes": 107617,
      "sha256": "0e384090e44fb25b44f496e79ea3dafe5cb262299efbe25d58bb386d1ed69cef"
     },
     "obj_lod2": {
-     "path": "yard/lod2/mt_wash_fuel_island_iter-1.obj",
+     "path": "yard/lod2/mt-wash-fuel-island.obj",
      "bytes": 68411,
      "sha256": "f41b27b893b125703078e907896df22693ed337d1ab58d6df204349fd0967b45"
     },
     "obj_lod3": {
-     "path": "yard/lod3/mt_wash_fuel_island_iter-1.obj",
+     "path": "yard/lod3/mt-wash-fuel-island.obj",
      "bytes": 98711,
      "sha256": "2e52b6fd8f502f01de3757e15191e9f5c0518a63eecb9da81fc09f77e38f8ea0"
     },
     "spec_rendition_lod2": {
      "path": "yard/lod2/mt-wash-fuel-island.spec.json",
-     "bytes": 18523,
-     "sha256": "23d4fbfb675dfa42ffec9be5d0e936514b8917f290edef227c2f9e8e9b0a5c1d"
+     "bytes": 18502,
+     "sha256": "2455634afb807a98c64b603e9c9bc08c39f4a3c3e115019802044a46185747ca"
     },
     "spec_rendition_lod3": {
      "path": "yard/lod3/mt-wash-fuel-island.spec.json",
-     "bytes": 18523,
-     "sha256": "6ae80be540ac83d96bb669f1d91949e2e8ae91bfc67f28bc6e4af837661b73ed"
+     "bytes": 18502,
+     "sha256": "2273379b2ebc4d2816ab7a7db4530a1e155504ff23a7d7f4239533f1a4194fa9"
     }
    },
    "mesh_verification": {
@@ -89,14 +89,14 @@
    },
    "files": {
     "obj": {
-     "path": "yard/mt_yard_frame_iter-1.obj",
+     "path": "yard/mt-yard-frame.obj",
      "bytes": 74902,
      "sha256": "9cb6aebe9e81935eb72962ebd91b217b53008f4c1f33ca23fdf02d18da6680e6"
     },
     "spec_json": {
      "path": "geometry/yard/mt-yard-frame.spec.json",
-     "bytes": 3546,
-     "sha256": "9e06f01c2c3ce84db71a1920adaf829e3818392a0aaad429bcf771ccf9a907ad"
+     "bytes": 3532,
+     "sha256": "30ae4049aee406ef149585d48d2c49fceece9effc17da70843420b4a6ae1eb9d"
     }
    },
    "mesh_verification": {

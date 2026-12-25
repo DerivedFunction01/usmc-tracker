@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "asset_id": "MT-BAY-LIFT-PIT",
   "display_name": "Mt Bay Lift Pit Iter 1",
-  "source_rel_path": "packs/motor-t/assets/bay/mt_bay_lift_pit_iter-1.obj",
+  "source_rel_path": "packs/motor-t/assets/bay/mt-bay-lift-pit.obj",
   "asset_class": "structure",
   "lod": 0,
   "fidelity_tier": "provisional_proxy",
@@ -33,7 +33,7 @@
       "id": "REF-WAVE4-MT-BAY-LIFT-PIT",
       "tier": "proxy",
       "type": "in_repo_procedural_geometry",
-      "locator": "packs/motor-t/assets/bay/mt_bay_lift_pit_iter-1.obj",
+      "locator": "packs/motor-t/assets/bay/mt-bay-lift-pit.obj",
       "status": "supported",
       "privacy_excluded": false
     }
@@ -578,13 +578,13 @@
     "rendition_spec_records": {
         "lod2": {
             "path": "assets/bay/lod2/mt-bay-lift-pit.spec.json",
-            "bytes": 16405,
-            "sha256": "8a0c7fb545e42a11248aa17a36aa4e1714deaf0da87412b399aeda9bc4961558"
+            "bytes": 16384,
+            "sha256": "77d14e2701882d96bf0badc06d5cfdca54ea314e53b05e7a810b690632eeac08"
         },
         "lod3": {
             "path": "assets/bay/lod3/mt-bay-lift-pit.spec.json",
-            "bytes": 16405,
-            "sha256": "9b6a415e6cd6571cad8744ed7a24d7d43ec72920276c44c5c8a9c9c328eef06c"
+            "bytes": 16384,
+            "sha256": "17d6ae58b9c77443951f155b6cf2aacea559edaac8a7b5778f31eab912645b55"
         }
     }
 }

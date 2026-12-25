@@ -2,18 +2,18 @@
     "schema_version": "1.0.0",
     "asset_id": "MT-BAY-LIFT-PIT",
     "scope": {
-        "asset": "packs/motor-t/assets/bay/mt_bay_lift_pit_iter-1.obj",
+        "asset": "packs/motor-t/assets/bay/mt-bay-lift-pit.obj",
         "rendition": "lod2",
         "home_spec": "packs/motor-t/assets/geometry/bay/mt-bay-lift-pit.spec.json"
     },
     "lod": 2,
-    "source_rel_path": "packs/motor-t/assets/bay/lod2/mt_bay_lift_pit_iter-1.obj",
+    "source_rel_path": "packs/motor-t/assets/bay/lod2/mt-bay-lift-pit.obj",
     "reference_sources": [
         {
             "id": "REF-WAVE4-MT-BAY-LIFT-PIT",
             "tier": "proxy",
             "type": "in_repo_procedural_geometry",
-            "locator": "packs/motor-t/assets/bay/lod2/mt_bay_lift_pit_iter-1.obj",
+            "locator": "packs/motor-t/assets/bay/lod2/mt-bay-lift-pit.obj",
             "status": "supported",
             "privacy_excluded": false
         }

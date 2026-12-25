@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "asset_id": "M1102-TRAILER",
   "display_name": "M1102 Trailer Iter 1",
-  "source_rel_path": "packs/motor-t/assets/obj/trailers/m1102_trailer_iter-1.obj",
+  "source_rel_path": "packs/motor-t/assets/obj/trailers/m1102-trailer.obj",
   "asset_class": "major_equipment",
   "lod": 0,
   "fidelity_tier": "provisional_proxy",
@@ -33,7 +33,7 @@
       "id": "REF-WAVE4-M1102-TRAILER",
       "tier": "proxy",
       "type": "in_repo_procedural_geometry",
-      "locator": "packs/motor-t/assets/obj/trailers/m1102_trailer_iter-1.obj",
+      "locator": "packs/motor-t/assets/obj/trailers/m1102-trailer.obj",
       "status": "supported",
       "privacy_excluded": false
     }
