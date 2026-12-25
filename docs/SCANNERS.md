@@ -112,23 +112,29 @@ Wave 1 stands up the runner, registry, denylist backstop (`S1`), and all 17 deco
 | `adapter-call-census` | Notice-only census of callers per boundary interface | new | queued (S4) |
 | `staging-diff-form` | C4: single conflict envelope form | new | queued (S4) |
 
-### Shell & Apparatus Scanners (13 legs: 5 mechanized + 8 rendered - S7, `queued`)
+### Shell & Apparatus Scanners (13 legs: 5 mechanized + 8 rendered - S7, `implemented`)
+
+Every leg below stands as a running gate leg by discovery (see the
+repo AGENTS.md); the Status column states the form each leg actually
+runs in. The rendered legs read snapshots under `evidence/` produced
+by `scripts/gates/e2e/capture_rendered_evidence.mjs` over the built
+artifact and fail closed when their snapshot is missing.
 
 | Scanner | Class Convicted | Origin | Status |
 | --- | --- | --- | --- |
-| `nav-form` | One primary nav region, zero horizontal scroll, count bars | adapted (critic) | queued (S7) |
-| `chrome-membership` | Fixed global chrome set, identical across sections/modes | adapted (critic) | queued (S7) |
-| `component-roles` | DOM-checkable chip/tab/badge/pill role rules (partial) | adapted (critic) | queued (S7) |
-| `duplicate-labels` | Duplicate accessible names for distinct actions | adapted (critic) | queued (S7) |
-| `header-actions` | No full-size button sharing a line with header | adapted (critic) | queued (S7) |
-| `axe` | WCAG 2.2 AA zero critical/serious across widths/themes | adapted (starter) | queued (S7) |
-| `geometry` | No overflow, no obscured elements, target floors | adapted (starter) | queued (S7) |
-| `truncation` | Ellipsis/clip/line-clamp check per viewport class | adapted (starter) | queued (S7) |
-| `block-separation` | Sibling block gaps vs section-gap token | adapted (starter) | queued (S7) |
-| `page-growth` | Document height delta on covered overlay controls | adapted (starter) | queued (S7) |
-| `dead-click` | Observable effect required on enabled landmark controls | adapted (starter) | queued (S7) |
-| `parity` | Pixel diff against approved design reference | adapted (starter) | queued (S7) |
-| `css-coverage` | Class a shipped component carries standing as no rest rule in any loaded stylesheet (the undefined-class class, RP-300) | new | implemented |
+| `nav-form` | One primary nav region per rendered state, zero horizontal scroll in the nav container at the contract widths (390, 768, 1440), item sets equal across the forms in use | adapted (critic) | implemented (rendered snapshot, `evidence/nav-form.json`) |
+| `chrome-membership` | Chrome inventory classified against the fixed global set (identity, primary navigation, search, one create act, utility); a settings control in chrome before a settings surface opens; chrome differing across sections beyond the active indicator and the title | adapted (critic) | implemented (rendered snapshot, `evidence/chrome-membership.json`) |
+| `component-roles` | DOM-checkable chip/tab/badge/pill role rules (partial) | adapted (critic) | implemented (source-form subset: clickable element without an explicit role in `src/shell/` and `src/surfaces/`; the role classification of chips inside content stays manual, per MAKING-PLAN §2.4) |
+| `duplicate-labels` | Duplicate accessible names for distinct actions | adapted (critic) | implemented (source-form subset: duplicate literal `aria-label` values within one shell file, notice severity; the rendered same-name-different-destination form stands unmechanized) |
+| `header-actions` | No full-size button (rendered height at the kit's 36px full-size floor, text-bearing) sharing a line with a section or page header, measured geometrically at the contract widths | adapted (critic) | implemented (rendered snapshot, `evidence/header-actions.json`) |
+| `axe` | WCAG 2.2 AA zero critical/serious across widths/themes | adapted (starter) | implemented (rendered snapshot, `evidence/axe.json`) |
+| `geometry` | No overflow, no obscured elements, target floors | adapted (starter) | implemented (rendered snapshot, `evidence/geometry.json`) |
+| `truncation` | Ellipsis/clip/line-clamp check per viewport class | adapted (starter) | implemented (rendered snapshot, `evidence/truncation.json`) |
+| `block-separation` | Sibling block gaps vs section-gap token | adapted (starter) | implemented (rendered snapshot, `evidence/block-separation.json`) |
+| `page-growth` | Document height delta on covered overlay controls | adapted (starter) | implemented (rendered snapshot, `evidence/page-growth.json`) |
+| `dead-click` | Observable effect required on enabled landmark controls | adapted (starter) | implemented (rendered snapshot, `evidence/dead-click.json`) |
+| `parity` | Pixel diff against approved design reference | adapted (starter) | implemented (rendered snapshot, `evidence/parity.json`; token and render-presence form, no pixel diff stands) |
+| `css-coverage` | Class a shipped component carries standing as no rest rule in any loaded stylesheet (the undefined-class class, RP-300) | new | implemented (source and import-graph form: carried classes from component sources against the loaded stylesheet set derived from the entry import graph) |
 
 ### Data & Provenance Scanners (5 scanners - S6, `queued`)
 

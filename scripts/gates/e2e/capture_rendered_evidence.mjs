@@ -330,6 +330,109 @@ try {
   }
   const domExtrasResult = { counts: extrasCounts, violations: extrasViolations, warnings: extrasWarnings };
 
+  // 9. shell family (chrome-membership, nav-form, header-actions): raw
+  // rendered measurements at the contract widths; the legs classify.
+  const shellMeasure = () => {
+    const visible = (el) => {
+      const cs = getComputedStyle(el);
+      if (cs.display === "none" || cs.visibility === "hidden") return false;
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    };
+    const nameOf = (el) => (el.getAttribute("aria-label") || el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 120);
+    const rectOf = (el) => {
+      const r = el.getBoundingClientRect();
+      const round = (n) => Math.round(n * 10) / 10;
+      return { top: round(r.top), left: round(r.left), width: round(r.width), height: round(r.height), bottom: round(r.bottom), right: round(r.right) };
+    };
+    const topbar = document.querySelector("header.ui-app-topbar") || document.querySelector("header");
+    const chromeMembers = [];
+    if (topbar) {
+      const segRoots = [...topbar.querySelectorAll("[role='tablist'], [role='radiogroup'], .ui-segmented")].filter(visible);
+      const segInner = new Set();
+      for (const root of segRoots) {
+        const options = [...root.querySelectorAll("button")].filter(visible);
+        options.forEach((b) => segInner.add(b));
+        chromeMembers.push({
+          tag: root.tagName.toLowerCase(), form: "segmented", control: true,
+          classes: typeof root.className === "string" ? root.className : "",
+          name: nameOf(root), options: options.map(nameOf), testid: root.getAttribute("data-testid") || "",
+        });
+      }
+      const controls = [...topbar.querySelectorAll("button, input, select, textarea, [role='switch']")].filter(visible).filter((el) => !segInner.has(el));
+      for (const el of controls) {
+        const form = el.getAttribute("role") === "switch" ? "switch"
+          : el.tagName === "INPUT" ? "input"
+          : el.tagName === "SELECT" ? "select"
+          : el.tagName === "TEXTAREA" ? "input" : "button";
+        chromeMembers.push({
+          tag: el.tagName.toLowerCase(), form, control: true,
+          classes: typeof el.className === "string" ? el.className : "",
+          name: nameOf(el), text: (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 120),
+          testid: el.getAttribute("data-testid") || "",
+        });
+      }
+      for (const el of [...topbar.querySelectorAll(".ui-app-pack, [data-testid='pack-status-pill']")].filter(visible)) {
+        chromeMembers.push({
+          tag: el.tagName.toLowerCase(), form: "static", control: false,
+          classes: typeof el.className === "string" ? el.className : "",
+          name: nameOf(el), testid: el.getAttribute("data-testid") || "",
+        });
+      }
+    }
+    const navs = [...document.querySelectorAll("nav")].map((n) => ({
+      label: n.getAttribute("aria-label") || "",
+      classes: typeof n.className === "string" ? n.className : "",
+      inMain: Boolean(n.closest("main")),
+      visible: visible(n),
+      scrollWidth: n.scrollWidth,
+      clientWidth: n.clientWidth,
+      itemNames: [...n.querySelectorAll("button, a")].filter(visible).map(nameOf),
+    }));
+    const headings = [...document.querySelectorAll("h1, h2, .ui-view-title")].filter(visible)
+      .map((h) => ({ text: nameOf(h), rect: rectOf(h) }));
+    const buttons = [...document.querySelectorAll("button")].filter(visible)
+      .map((b) => ({ name: nameOf(b), text: (b.textContent || "").replace(/\s+/g, " ").trim(), classes: typeof b.className === "string" ? b.className : "", rect: rectOf(b) }));
+    return { chromeMembers, navs, headings, buttons };
+  };
+  const shellWidths = [
+    { width: 1440, height: 900 },
+    { width: 768, height: 1024 },
+    { width: 390, height: 844 },
+  ];
+  const chromeReadings = [];
+  const navReadings = [];
+  const headerReadings = [];
+  for (const w of shellWidths) {
+    const p = await context.newPage();
+    await p.setViewportSize({ width: w.width, height: w.height });
+    await p.goto(pathToFileURL(htmlPath).href, { waitUntil: "domcontentloaded", timeout: 90000 });
+    await p.waitForTimeout(700);
+    const m = await p.evaluate(shellMeasure);
+    navReadings.push({ width: w.width, state: "closed", navs: m.navs });
+    headerReadings.push({ width: w.width, headings: m.headings, buttons: m.buttons });
+    if (w.width === 1440 || w.width === 390) chromeReadings.push({ width: w.width, section: "home", members: m.chromeMembers });
+    const toggled = await p.evaluate(() => {
+      const b = [...document.querySelectorAll("header button")].find((x) => (x.getAttribute("aria-label") || "").startsWith("Menu"));
+      if (b) { b.click(); return true; }
+      return false;
+    });
+    if (toggled) {
+      await p.waitForTimeout(400);
+      const mOpen = await p.evaluate(shellMeasure);
+      navReadings.push({ width: w.width, state: "nav-open", navs: mOpen.navs });
+      await p.keyboard.press("Escape");
+      await p.waitForTimeout(200);
+    }
+    if (w.width === 1440 || w.width === 390) {
+      await p.evaluate(() => { window.location.hash = "#/register"; });
+      await p.waitForTimeout(700);
+      const mReg = await p.evaluate(shellMeasure);
+      chromeReadings.push({ width: w.width, section: "register", members: mReg.chromeMembers });
+    }
+    await p.close();
+  }
+
   const base = { schema: "tracker-rendered-evidence-v1", captured_at: capturedAt, browser: `HeadlessChrome/${browserVersion}`, artifact: "dist/tracker-app.html" };
   const files = {
     "axe.json": { ...base, scanner: "axe", ...axeResult },
@@ -340,10 +443,18 @@ try {
     "page-growth.json": { ...base, scanner: "page-growth", height_1440x900: h1440, height_1280x720: h1280, overflow_1280x720: overflow1280, violations: growthViolations },
     "parity.json": { ...base, scanner: "parity", ...parityData },
     "truncation.json": { ...base, scanner: "truncation", ...truncResult },
+    "chrome-membership.json": { ...base, scanner: "chrome-membership", readings: chromeReadings },
+    "nav-form.json": { ...base, scanner: "nav-form", readings: navReadings },
+    "header-actions.json": { ...base, scanner: "header-actions", readings: headerReadings },
   };
+  const compactFiles = new Set(["chrome-membership.json", "nav-form.json", "header-actions.json"]);
   for (const [name, data] of Object.entries(files)) {
-    writeFileSync(join(outDir, name), JSON.stringify(data, null, 2) + "\n");
-    console.log(`[CAPTURED] evidence/${name}: violations=${data.violations.length}`);
+    // The shell snapshots carry full rendered geometry and stand in the
+    // repo's compact data form, like the other large carried JSON files.
+    const body = compactFiles.has(name) ? JSON.stringify(data) : JSON.stringify(data, null, 2);
+    writeFileSync(join(outDir, name), body + "\n");
+    const measure = Array.isArray(data.violations) ? `violations=${data.violations.length}` : `readings=${(data.readings || []).length}`;
+    console.log(`[CAPTURED] evidence/${name}: ${measure}`);
   }
   console.log(`Total pageErrors=${pageErrors.length} consoleErrors=${consoleErrors.length}`);
 } finally {
