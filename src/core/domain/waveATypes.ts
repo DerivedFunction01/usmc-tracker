@@ -110,7 +110,8 @@ export type LifecycleActKind =
   | "disposition"
   | "calibration_open"
   | "calibration_close"
-  | "fod_walkdown";
+  | "fod_walkdown"
+  | "service";
 
 export interface LifecycleActRecord {
   actId: string;
@@ -123,6 +124,7 @@ export interface LifecycleActRecord {
   targetItemId?: string | null;
   calibrationDueIso?: string | null;
   fodCount?: number | null;
+  meterReading?: number | null;
 }
 
 // CB-SF7: queue resolution acts (nomenclature / location)

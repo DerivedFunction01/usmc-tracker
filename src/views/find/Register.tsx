@@ -129,6 +129,7 @@ const LIFECYCLE_ACT_KINDS: LifecycleActKind[] = [
   "calibration_open",
   "calibration_close",
   "fod_walkdown",
+  "service",
 ];
 
 interface RegisterJournal {
@@ -165,6 +166,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
   const [lcNote, setLcNote] = useState("");
   const [lcTarget, setLcTarget] = useState("");
   const [lcCalDue, setLcCalDue] = useState("");
+  const [lcMeter, setLcMeter] = useState("");
   const [lcMsg, setLcMsg] = useState("");
   const [prQty, setPrQty] = useState("");
   const [prDisc, setPrDisc] = useState("");
@@ -643,6 +645,15 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
                   />
                 </Field>
               )}
+              {lcKind === "service" && (
+                <Field label="Meter reading">
+                  <Input
+                    value={lcMeter}
+                    onChange={(e) => setLcMeter(e.target.value)}
+                    placeholder="Meter reading at service (required)"
+                  />
+                </Field>
+              )}
               <div>
                 <Button
                   size="compact"
@@ -653,11 +664,13 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
                       await lifecycleActs.perform(lcKind, lcNote, {
                         targetItemId: lcTarget.trim() || null,
                         calibrationDueIso: lcCalDue.trim() || null,
+                        meterReading: lcMeter.trim() ? Number(lcMeter) : null,
                       });
                       setLcMsg("Act recorded.");
                       setLcNote("");
                       setLcTarget("");
                       setLcCalDue("");
+                      setLcMeter("");
                     } catch (err) {
                       setLcMsg(`Act failed: ${err instanceof Error ? err.message : String(err)}`);
                     }
@@ -672,6 +685,9 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
               {lifecycleActs.acts.map((a) => (
                 <div role="listitem" key={a.actId}>
                   {humanLabel(a.kind) || a.kind} {formatDisplayDateTime(a.recordedAtIso)}: {a.note} ({a.author})
+                  {a.meterReading !== null && a.meterReading !== undefined
+                    ? `, meter reading ${a.meterReading}`
+                    : ""}
                 </div>
               ))}
               {lifecycleActs.acts.length === 0 && (

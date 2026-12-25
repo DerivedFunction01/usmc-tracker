@@ -22,7 +22,13 @@
  * makes the hosted adapter's If-Match and body base_hash disagree
  * by construction, and the server refuses every save. Only a first
  * save with no loaded envelope behind it (the offline form) hashes
- * the state being saved. */
+ * the state being saved.
+ *
+ * A save stands only on the store's acceptance: the storage
+ * adapter reports acceptance in its save result (a hosted refusal,
+ * a conflict, an HTTP error all return ok:false rather than
+ * throwing), and this pair throws on any non-accepted save, so no
+ * caller above it can confirm an act the store did not take. */
 import type { StateSnapshotEnvelope } from "../domain/adapterTypes";
 import { sha256Hex } from "../hash";
 import { getWaveABundle } from "../ports/waveA/waveABundle";
@@ -78,5 +84,11 @@ export async function saveSnapshotEnvelope<TState>(
     updatedAt: new Date().toISOString(),
     state,
   };
-  await bundle.storage.saveSnapshot(envelope, snapshotKey(baseKey, packSha256));
+  const result = await bundle.storage.saveSnapshot(
+    envelope,
+    snapshotKey(baseKey, packSha256),
+  );
+  if (!result.ok) {
+    throw new Error(`State save refused: ${result.message}`);
+  }
 }

@@ -52,6 +52,7 @@ export interface LifecycleActsPort {
       targetItemId?: string | null;
       calibrationDueIso?: string | null;
       fodCount?: number | null;
+      meterReading?: number | null;
     }
   ) => Promise<LifecycleActRecord>;
   reload: () => Promise<void>;
@@ -87,6 +88,7 @@ export function useLifecycleActs(itemId: string | null): LifecycleActsPort {
         targetItemId?: string | null;
         calibrationDueIso?: string | null;
         fodCount?: number | null;
+        meterReading?: number | null;
       }
     ) => {
       if (!packId || !itemId) {
@@ -102,6 +104,7 @@ export function useLifecycleActs(itemId: string | null): LifecycleActsPort {
         targetItemId: opts?.targetItemId ?? null,
         calibrationDueIso: opts?.calibrationDueIso ?? null,
         fodCount: opts?.fodCount ?? null,
+        meterReading: opts?.meterReading ?? null,
       });
       await putLifecycleAct(rec);
       await reload();

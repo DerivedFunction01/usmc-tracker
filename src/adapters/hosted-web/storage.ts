@@ -94,10 +94,19 @@ export class HostedWebStorageAdapter implements StorageAdapter {
       };
     }
     if (!res.ok) {
+      let detail = "";
+      try {
+        const body = (await res.json()) as { error?: string; code?: string };
+        if (body.error) {
+          detail = `: ${body.error}${body.code ? ` (${body.code})` : ""}`;
+        }
+      } catch {
+        // A refusal with no readable body still reports its status.
+      }
       return {
         ok: false,
         baseHash: snapshot.baseHash,
-        message: `HTTP ${res.status} saving state.`,
+        message: `HTTP ${res.status} saving state${detail}.`,
       };
     }
     const saved = (await res.json()) as ApiStateResponse<TState>;
