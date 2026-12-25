@@ -5,6 +5,7 @@ import {
   Checkbox,
   DataTable,
   EmptyState,
+  EmptyStrip,
   FileInput,
   FilterBar,
   MediaViewer,
@@ -276,18 +277,32 @@ export function Media({ population, initialAssetId, onOpenEntity }: Props) {
         ))}
       {search.trim() && (
         <section aria-label="Document results">
-          <h3 className="ui-section-title">
-            Documents: {docHits.length} passages in {docs.manuals.length} publications
-          </h3>
-          <DataTable
-            columns={docColumns}
-            rows={docHits}
-            rowKey={(h) => `${h.tm}:${h.para ?? "front"}`}
-            selectedKey={null}
-            onSelect={(h) => setOpenDoc(h)}
-            emptyMessage="No document passages match the active search."
-            ariaLabel="Document results"
-          />
+          {docs.status === "loading" ? (
+            <>
+              <h3 className="ui-section-title">Documents</h3>
+              <EmptyStrip message="Publications are loading." />
+            </>
+          ) : docs.status === "unavailable" ? (
+            <>
+              <h3 className="ui-section-title">Documents</h3>
+              <EmptyStrip message="Publications did not load." />
+            </>
+          ) : (
+            <>
+              <h3 className="ui-section-title">
+                Documents: {docHits.length} passages in {docs.manuals.length} publications
+              </h3>
+              <DataTable
+                columns={docColumns}
+                rows={docHits}
+                rowKey={(h) => `${h.tm}:${h.para ?? "front"}`}
+                selectedKey={null}
+                onSelect={(h) => setOpenDoc(h)}
+                emptyMessage="No document passages match the active search."
+                ariaLabel="Document results"
+              />
+            </>
+          )}
         </section>
       )}
       {pages.length > 0 ? (

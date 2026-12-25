@@ -24,6 +24,6 @@
   ],
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index" },
-    { "source": "/((?!api/|packs/).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|packs/|favicon.ico).*)", "destination": "/index.html" }
   ]
 }

@@ -236,6 +236,57 @@ const virtualPackMmpTasksPlugin = {
  * paths. The documents corpus the ports segment and search at
  * runtime; a pack whose manifest carries no catalogue contributes
  * no entry. */
+function collectPackDocuments() {
+  const packsRoot = join(HERE, "packs");
+  const packDirs = existsSync(packsRoot)
+    ? readdirSync(packsRoot).filter((d) => statSync(join(packsRoot, d)).isDirectory()).sort()
+    : [];
+  const byPack = {};
+  for (const d of packDirs) {
+    const pmPath = join(packsRoot, d, "pack-manifest.json");
+    if (!existsSync(pmPath)) continue;
+    let pm;
+    try {
+      pm = JSON.parse(readFileSync(pmPath, "utf8"));
+    } catch {
+      continue;
+    }
+    const manuals = Array.isArray(pm.source_manuals) ? pm.source_manuals : [];
+    if (manuals.length === 0) continue;
+    const texts = {};
+    for (const entry of manuals) {
+      const rel = entry && entry.file && typeof entry.file.path === "string" ? entry.file.path : null;
+      if (!rel) continue;
+      const full = join(packsRoot, d, rel);
+      if (existsSync(full)) texts[rel] = readFileSync(full, "utf8");
+    }
+    const key = d.trim().toLowerCase().replace(/_/g, "-");
+    byPack[key] = { manuals, texts };
+  }
+  return byPack;
+}
+
+/** The documents payload the bundle carries, by target. The
+ * offline single-file target embeds the corpus whole, by its own
+ * design. The hosted target carries the catalogue only and marks
+ * each pack lazy: the texts stand as files in the pack's own
+ * served tree (the hosted build copies every pack beside the
+ * document), and the documents port fetches them on first use, so
+ * no load of the document pays the corpus's decode and parse. */
+function packDocumentsModuleSource() {
+  const byPack = collectPackDocuments();
+  if (TARGET === "hosted-web") {
+    const lazyByPack = {};
+    for (const [key, payload] of Object.entries(byPack)) {
+      lazyByPack[key] = { manuals: payload.manuals, texts: {}, lazy: true };
+    }
+    const b64 = Buffer.from(JSON.stringify(lazyByPack), "utf8").toString("base64");
+    return `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`;
+  }
+  const b64 = Buffer.from(JSON.stringify(byPack), "utf8").toString("base64");
+  return `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`;
+}
+
 const virtualPackDocumentsPlugin = {
   name: "virtual-pack-documents",
   setup(buildApi) {
@@ -243,39 +294,10 @@ const virtualPackDocumentsPlugin = {
       path: args.path,
       namespace: "pack-documents",
     }));
-    buildApi.onLoad({ filter: /.*/, namespace: "pack-documents" }, () => {
-      const packsRoot = join(HERE, "packs");
-      const packDirs = existsSync(packsRoot)
-        ? readdirSync(packsRoot).filter((d) => statSync(join(packsRoot, d)).isDirectory()).sort()
-        : [];
-      const byPack = {};
-      for (const d of packDirs) {
-        const pmPath = join(packsRoot, d, "pack-manifest.json");
-        if (!existsSync(pmPath)) continue;
-        let pm;
-        try {
-          pm = JSON.parse(readFileSync(pmPath, "utf8"));
-        } catch {
-          continue;
-        }
-        const manuals = Array.isArray(pm.source_manuals) ? pm.source_manuals : [];
-        if (manuals.length === 0) continue;
-        const texts = {};
-        for (const entry of manuals) {
-          const rel = entry && entry.file && typeof entry.file.path === "string" ? entry.file.path : null;
-          if (!rel) continue;
-          const full = join(packsRoot, d, rel);
-          if (existsSync(full)) texts[rel] = readFileSync(full, "utf8");
-        }
-        const key = d.trim().toLowerCase().replace(/_/g, "-");
-        byPack[key] = { manuals, texts };
-      }
-      const b64 = Buffer.from(JSON.stringify(byPack), "utf8").toString("base64");
-      return {
-        contents: `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`,
-        loader: "js",
-      };
-    });
+    buildApi.onLoad({ filter: /.*/, namespace: "pack-documents" }, () => ({
+      contents: packDocumentsModuleSource(),
+      loader: "js",
+    }));
   },
 };
 
@@ -359,6 +381,7 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico">
 <title>Inventory Tracker</title>
 </head>
 <body>
@@ -371,6 +394,13 @@ ${js}
 `;
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, html);
+
+/* The icon stands as its own asset at the icon path, so the host's
+ * fallback never answers an icon request with the document. */
+const FAVICON_SRC = join(HERE, "assets", "favicon.ico");
+if (existsSync(FAVICON_SRC)) {
+  cpSync(FAVICON_SRC, join(OUT_DIR, "favicon.ico"), { force: true });
+}
 
 /** The served payload index for the hosted face, derived per pack
  * from its asset pack: every payload the pack's asset manifest

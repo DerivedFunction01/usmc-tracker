@@ -296,6 +296,8 @@ export function RegisterInspector({
                     <div className="ui-doc-text">
                       {openProc.text}
                     </div>
+                  ) : docs.status === "loading" ? (
+                    <p className="ui-muted">The carried publications are loading.</p>
                   ) : null}
                 </>
               )}
