@@ -1,7 +1,7 @@
 /* Build-time Ports & Adapters static app build. */
 import { build } from "esbuild";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join, relative, sep } from "node:path";
+import { dirname, join } from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { strFromU8, unzipSync } from "fflate";
@@ -443,41 +443,47 @@ if (existsSync(FAVICON_SRC)) {
   cpSync(FAVICON_SRC, join(OUT_DIR, "favicon.ico"), { force: true });
 }
 
-/** The served payload index for the hosted face, derived per pack
- * from its asset pack: every payload the pack's asset manifest
- * carries (and every member standing in the archive beside the
- * carried set) is indexed by storage key with the path it is served
- * at and the hash its manifest declares, so the client fetches
- * payloads per file on use and verifies the hash on use, and no
- * face ever ingests the whole archive at mount. A payload's served
- * path is the tree file its content hash names (payloads stand
- * extracted in the pack trees); a payload no tree file carries is
- * extracted from the archive into the hosted tree at its member
- * path. The asset pack itself is fetched state: it stands in the
- * tree as a build input, not as a tracked file the build may
- * assume; where it does not stand, no index is derived for the
- * pack and its payloads stand by the import act alone. */
-function deriveServedPayloadIndexes(outDir) {
-  const byHash = new Map();
-  const hashWalk = (dir) => {
-    for (const name of readdirSync(dir).sort()) {
-      const p = join(dir, name);
-      if (statSync(p).isDirectory()) {
-        hashWalk(p);
-        continue;
-      }
-      if (name.endsWith(".zip")) continue;
-      const hash = createHash("sha256").update(readFileSync(p)).digest("hex");
-      if (!byHash.has(hash)) {
-        byHash.set(hash, relative(outDir, p).split(sep).join("/"));
-      }
-    }
-  };
-  for (const entry of PACK_REGISTRY) {
-    const dir = join(outDir, "packs", entry.pack_id);
-    if (existsSync(dir)) hashWalk(dir);
+/** The deployment's payload-carriage scope (payload carriage
+ * design, adoption refinement 1): the pack ids whose payloads
+ * the hosted carriage publishes, named by the deployment's own
+ * configuration (the same CARRIAGE_PACK_IDS the API reads in
+ * server/src/packEnv.ts' form), never by a pack name in code.
+ * Unset names no packs. */
+function readCarriagePackIds() {
+  return (process.env.CARRIAGE_PACK_IDS || "")
+    .split(",")
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+}
+
+/** The hash-addressed static bridge (payload carriage design
+ * act M2): for each pack in the carriage scope, the build emits
+ * the pack's payloads at their content-addressed object paths
+ * (packs/<pack-id>/<2-hex>/<sha256>.<ext>, design D-1) from the
+ * pack's asset pack, so the carriage index's object URLs
+ * resolve against the deployment's static tree in exactly the
+ * form the object store serves from act M3. The population is
+ * the asset manifest's carried set plus every archive member
+ * standing beside it, the same population the API's carriage
+ * index derives. Every emitted object is hash-verified against
+ * its declaration at emission; a payload whose bytes do not
+ * match its declared hash, or one the archive names but does
+ * not carry, fails the build closed. The pack trees themselves
+ * are not copied into the deployment: their served role ended
+ * with the path-addressed index (act M1), and the bridge is
+ * their only payload presence. The asset pack is fetched
+ * state standing in the tree as a build input, not a tracked
+ * file the build may assume; where it does not stand, no
+ * bridge is emitted for the pack and its payloads stand by
+ * the import act alone. */
+function emitCarriageBridge(outDir) {
+  const scope = new Set(readCarriagePackIds());
+  if (scope.size === 0) {
+    console.log("carriage bridge: CARRIAGE_PACK_IDS names no packs; no payload objects emitted");
+    return;
   }
   for (const entry of PACK_REGISTRY) {
+    if (!scope.has(entry.pack_id)) continue;
     if (!entry.has_asset_pack || !entry.asset_pack_file) continue;
     const zipPath = join(HERE, "packs", entry.pack_id, entry.asset_pack_file);
     if (!existsSync(zipPath)) continue;
@@ -485,63 +491,53 @@ function deriveServedPayloadIndexes(outDir) {
     const manifestRaw = files["pack-manifest.json"] ?? files["assets-manifest.json"];
     if (!manifestRaw) continue;
     const manifest = JSON.parse(strFromU8(manifestRaw));
-    const entries = {};
-    const extractMember = (memberName) => {
-      const served = `packs/${entry.pack_id}/${memberName}`;
-      const target = join(outDir, served);
+    const written = new Set();
+    let objects = 0;
+    const emit = (storageKey, bytes, declaredSha) => {
+      const sha256 = createHash("sha256").update(bytes).digest("hex");
+      if (declaredSha && sha256 !== declaredSha) {
+        throw new Error(
+          `carriage bridge [${entry.pack_id}]: payload ${storageKey} hashes to ${sha256}, not its declared ${declaredSha}`
+        );
+      }
+      const dot = storageKey.lastIndexOf(".");
+      const rawExt = dot >= 0 ? storageKey.slice(dot + 1).toLowerCase() : "";
+      const ext = /^[a-z0-9]{1,8}$/.test(rawExt) ? `.${rawExt}` : "";
+      const rel = `packs/${entry.pack_id}/${sha256.slice(0, 2)}/${sha256}${ext}`;
+      if (written.has(rel)) return;
+      written.add(rel);
+      const target = join(outDir, rel);
       mkdirSync(dirname(target), { recursive: true });
-      writeFileSync(target, files[memberName]);
-      return served;
+      writeFileSync(target, bytes);
+      objects += 1;
     };
-    const carried = Array.isArray(manifest.carried) ? manifest.carried : [];
     const carriedKeys = new Set();
-    for (const e of carried) {
+    for (const e of Array.isArray(manifest.carried) ? manifest.carried : []) {
       const key = String(e?.storage_key || "");
       if (!key) continue;
       carriedKeys.add(key);
-      const memberName = `assets/${key}`;
-      let path = byHash.get(String(e.sha256));
-      if (!path) {
-        if (!files[memberName]) continue;
-        path = extractMember(memberName);
+      const member = files[`assets/${key}`];
+      if (!member) {
+        throw new Error(
+          `carriage bridge [${entry.pack_id}]: the asset pack names ${key} but does not carry it`
+        );
       }
-      entries[key] = {
-        path,
-        sha256: String(e.sha256),
-        byte_size: Number(e.byte_size ?? files[memberName]?.length ?? 0),
-        kind: String(e.kind ?? ""),
-      };
+      emit(key, member, String(e.sha256 || ""));
     }
     for (const [name, bytes] of Object.entries(files)) {
       if (!name.startsWith("assets/")) continue;
       const key = name.slice("assets/".length);
-      if (carriedKeys.has(key) || entries[key]) continue;
-      const hash = createHash("sha256").update(bytes).digest("hex");
-      const path = byHash.get(hash) ?? extractMember(name);
-      entries[key] = {
-        path,
-        sha256: hash,
-        byte_size: bytes.length,
-        kind: key.includes(".") ? key.slice(key.lastIndexOf(".") + 1) : "",
-      };
+      if (!key || carriedKeys.has(key)) continue;
+      emit(key, bytes, null);
     }
-    writeFileSync(
-      join(outDir, "packs", entry.pack_id, "asset-payloads.json"),
-      JSON.stringify({ pack_id: entry.pack_id, entries }) + "\n"
-    );
-    console.log(`served payload index [${entry.pack_id}]: ${Object.keys(entries).length} payloads`);
+    console.log(`carriage bridge [${entry.pack_id}]: ${objects} payload objects at content-addressed paths`);
   }
 }
 
 if (TARGET === "hosted-web") {
   writeFileSync(join(OUT_DIR, "index.html"), html);
-  for (const entry of PACK_REGISTRY) {
-    const srcPack = join(HERE, "packs", entry.pack_id);
-    if (existsSync(srcPack)) {
-      cpSync(srcPack, join(OUT_DIR, "packs", entry.pack_id), { recursive: true, force: true });
-    }
-  }
+  mkdirSync(join(OUT_DIR, "packs"), { recursive: true });
   writeFileSync(join(OUT_DIR, "packs", "registry.json"), JSON.stringify({ packs: PACK_REGISTRY }, null, 2) + "\n");
-  deriveServedPayloadIndexes(OUT_DIR);
+  emitCarriageBridge(OUT_DIR);
 }
 console.log(`artifact [${TARGET}]: ${OUT} (${html.length} bytes, ${PACK_REGISTRY.length} starter packs registered)`);
