@@ -1,11 +1,1 @@
-{
-  "ceiling_lines": 1600,
-  "ceiling_basis": "the frontend rework design of record (2026-12-23-frontend-rework-design.md): the rebuilt kit stands in five family sheets plus the view-surface sheet under a 1600-line aggregate budget; the shell stack is deleted whole by the discard",
-  "baseline": {
-    "measured_on": "RP-315 count grid restoration tree (over dev 5895ebe): 6 CSS files, 1080 total lines, 0 duplicated selectors, 0 unowned loaded sheets, 0 unloaded sheets; restated at the measured count - the growth over the 1077 css-coverage cures baseline is this act's 3 authored rule lines in views.css, the io-grid-input rest rule and its is-zero/is-qty state rules for the restored count grid's cell input, re-expressing the pre-makeover form at 77eba2a through the kit Input, standing landed with the restoration",
-    "duplicate_selectors": [],
-    "total_lines": 1080,
-    "unowned_loaded": [],
-    "unloaded": []
-  }
-}
+{"baseline":{"duplicate_selectors":[],"measured_on":"RP-315 and RP-316 restoration composition (dev 945c926 plus the RP-316 delta): 6 CSS files, 1083 total lines, 0 duplicated selectors, 0 unowned loaded sheets, 0 unloaded sheets; restated at the measured count - the growth over the 1077 css-coverage cures baseline is 6 authored rule lines across two restoration acts: RP-315's 3 lines in views.css (the io-grid-input rest rule and its is-zero/is-qty state rules for the restored count grid's cell input) and RP-316's 3 lines in layout.css (the ui-sig-grid and ui-sig-line rest rules and the 719px single-column collapse for the restored sub-custody hand-receipt signature block), each re-expressing its pre-makeover form at 77eba2a in the kit's standing form, standing landed with its restoration","total_lines":1083,"unloaded":[],"unowned_loaded":[]},"ceiling_basis":"the frontend rework design of record (2026-12-23-frontend-rework-design.md): the rebuilt kit stands in five family sheets plus the view-surface sheet under a 1600-line aggregate budget; the shell stack is deleted whole by the discard","ceiling_lines":1600}

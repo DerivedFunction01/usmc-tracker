@@ -44,7 +44,8 @@ function speakReadback(text: string) {
 
 /** Custody: SectionTabs over loaners and turnover. The checkout form
  * carries the calibration lockout; the loaner table carries Return
- * and Flag Broken; turnover carries snapshots and the latest diff. */
+ * and Flag Broken; turnover carries the unsigned-draft banner,
+ * snapshots, the latest diff, and the hand-receipt signature block. */
 export function Custody() {
   const port = useCustodyAndTurnover();
   const [tab, setTab] = useState<CustodyTab>("loaners");
@@ -394,6 +395,9 @@ export function Custody() {
 
       {tab === "turnover" && (
         <>
+          <StatusBanner tone="accent" role="alert">
+            <strong>UNSIGNED DRAFT - NOT LEGALLY BINDING</strong> until signed on paper.
+          </StatusBanner>
           <section aria-label="Shift snapshot">
             <h3 className="ui-section-title">Shift snapshot</h3>
             <div className="ui-form-row">
@@ -438,6 +442,20 @@ export function Custody() {
             emptyMessage="No turnover snapshots recorded yet."
             ariaLabel="Turnover snapshots"
           />
+          <section aria-label="Sub-custody hand receipt">
+            <h3 className="ui-section-title">Sub-Custody Hand-Receipt Wet-Signature Block</h3>
+            <KeyValueTable
+              rows={[
+                { label: "Population", value: port.population || "Active Pack" },
+                { label: "Status", value: "Unsigned draft" },
+              ]}
+            />
+            <div className="ui-sig-grid">
+              <div className="ui-sig-line">Outgoing RO Signature &amp; Rank</div>
+              <div className="ui-sig-line">Incoming RO Signature &amp; Rank</div>
+              <div className="ui-sig-line">Date / Time (UTC/Local)</div>
+            </div>
+          </section>
         </>
       )}
     </div>
