@@ -19,6 +19,7 @@ import {
   type ViewKey,
 } from "../../core/ports";
 import { TRIAGE_STATUS_LABELS } from "../../core/ports/facades/labels";
+import { MroPickPath } from "./MroPickPath";
 
 interface Props {
   onNavigate: (view: ViewKey, param?: string | null) => void;
@@ -265,6 +266,7 @@ export function Triage({ onNavigate }: Props) {
       ) : (
         table
       )}
+      <MroPickPath population={inbox.population} onNavigate={onNavigate} />
     </div>
   );
 }

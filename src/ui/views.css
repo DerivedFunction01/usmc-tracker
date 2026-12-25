@@ -242,6 +242,42 @@ header.bi-header button:not(.ui-toolbar-btn), .bi-header .gc4-util-btn:not(.ui-t
 .mmp-priority-item { font-size: 12px; color: var(--bi-ink-muted); }
 .mmp-blocks { font-size: 12px; font-weight: 600; }
 
+/* MRO pick-path (RP-318): the directed pick-path sequence, instant peek, quick scan, and P-485 inline diff on the Triage surface. */
+.mro-wrap { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--bi-border); padding-top: 12px; }
+.mro-head { display: flex; flex-direction: column; gap: 8px; }
+.mro-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.mro-title { font-size: 15px; font-weight: 700; margin: 0; }
+.mro-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mro-scan-box { display: flex; align-items: center; gap: 6px; }
+.mro-scan-field { min-width: 150px; }
+.mro-pick-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 6px 10px; border: 1px solid var(--bi-border); background: var(--bi-surface); }
+.mro-pick-label { font-size: 12px; font-weight: 700; }
+.mro-pick-stop-wrap { display: inline-flex; align-items: center; gap: 6px; }
+.mro-pick-arrow { color: var(--bi-ink-muted); }
+.mro-step-num { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; border-radius: 50%; background: var(--bi-accent); color: var(--bi-surface); font-size: 11px; font-weight: 700; }
+.mro-step-num-sm { min-width: 16px; height: 16px; font-size: 10px; }
+.mro-status-msg { font-size: 12px; color: var(--bi-ink-muted); margin-left: auto; }
+.mro-split { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 10px; min-width: 0; }
+.mro-master { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.mro-row { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--bi-border); background: var(--bi-surface); cursor: pointer; }
+.mro-row.selected { border-color: var(--bi-accent); border-left: 2px solid var(--bi-accent); }
+.mro-row-main { flex: 1 1 auto; min-width: 0; }
+.mro-row-title { font-size: 13px; }
+.mro-row-sub { font-size: 12px; color: var(--bi-ink-muted); }
+.mro-row-actions { display: flex; gap: 6px; }
+.mro-detail { min-width: 0; }
+.mro-detail-kicker { font-size: 11px; font-weight: 700; color: var(--bi-ink-muted); }
+.mro-p485 { display: flex; flex-direction: column; gap: 8px; padding: 8px 10px; border: 1px solid var(--bi-border); background: var(--bi-surface); }
+.mro-p485-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.mro-p485-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.mro-p485-col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mro-p485-label { font-size: 11px; font-weight: 700; color: var(--bi-ink-muted); }
+.mro-p485-val { font-size: 12.5px; overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .mro-split { grid-template-columns: minmax(0, 1fr); }
+  .mro-p485-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* Checklists (OH-08): template rows, the run task list, hold gates. */
 .chk-wrap { display: flex; flex-direction: column; gap: 12px; }
 .chk-templates { display: flex; flex-direction: column; gap: 6px; }

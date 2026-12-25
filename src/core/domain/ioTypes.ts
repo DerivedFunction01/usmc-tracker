@@ -4,6 +4,20 @@
 /** Round 2 I/O Round-Trip Types, Catalog Builder & Export Profiles (G-C4 v2.1).
  * Pure offline file:// TypeScript - zero SQL, zero CDN, zero SheetJS 0.18.5. */
 import groupedRawByPack from "virtual:pack-data/grouped-families-v2.1";
+import type {
+  CalibrationState,
+  MroQueueItem,
+  PickZoneId,
+  TriageItemStatus,
+} from "./itemProjections";
+import { MRO_STATUS_LABELS } from "./labels/humanLabels";
+
+export type {
+  CalibrationState,
+  MroQueueItem,
+  PickZoneId,
+  TriageItemStatus,
+} from "./itemProjections";
 function selectPackScoped<T>(byPack: Record<string, T> | null | undefined, id: string | null | undefined): T | null {
   if (!byPack || !id) return null;
   const k = id.trim().toLowerCase().replace(/_/g, "-");
@@ -255,6 +269,69 @@ export function buildInitialCatalog(activePackId?: string | null): IoCatalogItem
       if (out.length >= 28) return out;
     }
   }
+  return out;
+}
+
+/** MRO pick-path queue: the catalog population projected into the
+ * pick-path form's item shape, in walking order. The zone of a room is
+ * the pick stop the room stands at; the status carries over in the
+ * queue's own terms. Calibration speaks only where the catalog does:
+ * an item on calibration hold reads overdue, every other item current.
+ * The P-485 BEFORE statement is the item's standing location and
+ * status statement, in the form the queue's own acts write for AFTER;
+ * the disposition is the status's standing disposition statement. An
+ * item standing in its zone reads that zone as its holder; an issued
+ * or missing item's holder is unrecorded. */
+const MRO_ZONE_BY_ROOM: Record<string, PickZoneId> = {
+  "Tool Room": "tool",
+  "CPTL Trio": "cptl",
+  "Bay 1": "m31_1",
+  "YARD-06": "yard06",
+};
+
+const MRO_STATUS_BY_CATALOG_STATUS: Record<IoCatalogItem["status"], TriageItemStatus> = {
+  present: "in_crib",
+  issued: "issued",
+  missing: "missing",
+  cal_hold: "cal_hold",
+};
+
+const MRO_DISPOSITION_BY_STATUS: Record<TriageItemStatus, string> = {
+  in_crib: "Retain in crib",
+  issued: "Issue out",
+  missing: "Report missing",
+  cal_hold: "Hold for calibration",
+};
+
+export function mroP485Standing(zoneLabel: string, status: TriageItemStatus): string {
+  return `LOC: ${zoneLabel.toUpperCase()}, STAT: ${MRO_STATUS_LABELS[status].toUpperCase()}`;
+}
+
+export function buildMroQueue(activePackId?: string | null): MroQueueItem[] {
+  const out: MroQueueItem[] = [];
+  for (const row of buildInitialCatalog(activePackId)) {
+    const zone = MRO_ZONE_BY_ROOM[row.room];
+    if (!zone) continue;
+    const status = MRO_STATUS_BY_CATALOG_STATUS[row.status];
+    const calibration: CalibrationState = status === "cal_hold" ? "overdue" : "ok";
+    const standing = mroP485Standing(row.room, status);
+    out.push({
+      id: row.id,
+      etchedId: row.etchedId,
+      name: row.name,
+      zone,
+      zoneLabel: row.room,
+      pickOrder: row.pickOrder,
+      status,
+      calibration,
+      calNote: status === "cal_hold" ? "Calibration overdue, on hold" : "Calibration current",
+      p485Before: standing,
+      p485After: standing,
+      p485Disposition: MRO_DISPOSITION_BY_STATUS[status],
+      lastHolder: status === "in_crib" || status === "cal_hold" ? row.room : "Unrecorded",
+    });
+  }
+  out.sort((a, b) => a.pickOrder - b.pickOrder || a.name.localeCompare(b.name));
   return out;
 }
 

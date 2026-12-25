@@ -160,6 +160,14 @@ export const TRIAGE_STATUS_LABELS: Record<string, string> = {
   damaged: "Damaged",
 };
 
+/** MRO pick-path queue item statuses (the pick-path form's row and peek labels). */
+export const MRO_STATUS_LABELS: Record<string, string> = {
+  in_crib: "In Crib",
+  issued: "Issued",
+  missing: "Missing",
+  cal_hold: "Cal Hold",
+};
+
 /** Readiness pivot columns (the Readiness pivot's column labels). */
 export const READINESS_COL_LABELS: Record<string, string> = {
   nominal: "Nominal",
