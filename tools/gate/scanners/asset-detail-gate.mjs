@@ -24,6 +24,7 @@ const FLOORS = {
   tool_case: { minV: 100, minF: 90, minG: 3, minBytes: 4000 },
   hand_tool: { minV: 48, minF: 40, minG: 2, minBytes: 1800 },
   fastener: { minV: 48, minF: 40, minG: 2, minBytes: 1800 },
+  major_equipment: { minV: 300, minF: 250, minG: 6, minBytes: 12000 },
 };
 
 const VALID_BASIS_VALUES = new Set(["proxy", "held", "documented", "nominal", "unverified"]);
@@ -181,7 +182,11 @@ function classifyLod(relPath, headerMeta) {
 
 // Declared identity outranks inference: a class manifest (schema "<class>-assets-manifest")
 // names each family's OBJ in families[].files.obj.path, resolved against the manifest's
-// own directory; the class key is the schema prefix, hyphens as underscores.
+// own directory; the class key is the schema prefix, hyphens as underscores. The schema
+// prefix names the organizational class group, which is a detail class only where the two
+// coincide; the asset's own QA spec record (bound in the same family entry as
+// files.spec_json.path) declares the asset's detail class as asset_class, and that
+// declaration outranks the schema-derived key wherever it names a floor class.
 function discoverDeclaredClasses(scanTarget) {
   const declared = new Map();
   const manifests = walkFiles(scanTarget, new Set([".json"])).sort();
@@ -203,6 +208,22 @@ function discoverDeclaredClasses(scanTarget) {
       if (typeof objPath === "string" && objPath) {
         const resolved = resolve(dir, objPath);
         if (!declared.has(resolved)) declared.set(resolved, classKey);
+      }
+    }
+    for (const fam of families) {
+      const objPath = fam && fam.files && fam.files.obj && fam.files.obj.path;
+      const specPath = fam && fam.files && fam.files.spec_json && fam.files.spec_json.path;
+      if (typeof objPath !== "string" || !objPath) continue;
+      if (typeof specPath !== "string" || !specPath) continue;
+      let spec;
+      try {
+        spec = JSON.parse(readFileSync(resolve(dir, specPath), "utf8"));
+      } catch {
+        continue;
+      }
+      const assetClass = spec && typeof spec.asset_class === "string" ? spec.asset_class : null;
+      if (assetClass && Object.prototype.hasOwnProperty.call(FLOORS, assetClass)) {
+        declared.set(resolve(dir, objPath), assetClass);
       }
     }
   }

@@ -31,7 +31,7 @@ Counted task drives are this project's grading currency for the lookup and its k
 - A claim passes only on evidence the run itself read: a closure, a count, or a state asserted in a record is a claim to attack, not a reading. Unexercised legs are recorded unexercised with their ground; an absent grading is a breach, never a silent pass.
 - Data representation is graded only from the loaded state; source readings file separately as source-grade observations and never carry a surface verdict.
 - Fixture populations keep their standing: every count drawn from a pack population is a fixture-quality fact, and no verdict in a run states or implies a claim about a live register.
-- No cure, mock, or grading surface adds explanatory prose to the tracker UI; provenance and population distinctions are carried by served labels, states, and elements.
+- No cure, stand-in, or grading surface adds explanatory prose to the tracker UI; provenance and population distinctions are carried by served labels, states, and elements.
 - Cadence: a standing census is taken at each checkpoint promotion; a face whose standing census is older than its last promotion carries that on its face.
 
 ## Mode defaults
