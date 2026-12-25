@@ -14,11 +14,12 @@ const WRITE_TOKEN_KEY = WRITE_TOKEN_STORAGE_KEY;
 
 /** The operator write token a guarded deployment requires
  * before a state write stands: it stands in the browser's
- * local store alone, is entered on the packs and workspace
- * settings surface, and is presented only on state writes;
- * reads never carry it. Empty when none stands, and a
- * tokenless write on a guarded deployment is refused, the
- * local store keeping the board. */
+ * local store alone, is solicited on the board surface at
+ * the write act a guarded deployment refuses for it, and
+ * is presented only on state writes; reads never carry
+ * it. Empty when none stands, and a tokenless write on a
+ * guarded deployment is refused, the local store keeping
+ * the board. */
 export function loadOperatorWriteToken(): string {
   try {
     return window.localStorage.getItem(WRITE_TOKEN_KEY) ?? "";
@@ -84,18 +85,29 @@ export async function loadServedMmpTasks(packId: string): Promise<ServedMmpTasks
   };
 }
 
+export interface ServedWriteOutcome {
+  /** The standing hash after the write, or null when the
+   * write did not stand. */
+  hash: string | null;
+  /** The deployment refused the write for the operator
+   * write token (a guarded deployment's 403): the board
+   * surface solicits the token at this act. */
+  refused: boolean;
+}
+
 /** Write the board's tasks into the served doc, preserving the
  * doc's standing fields, under the API's optimistic-concurrency
  * precondition. A conflict re-reads the doc and retries once
- * against its fresh hash. Returns the standing hash after the
- * write, or null when the write did not stand (a read-only
- * deployment, a second conflict, an unreachable API). */
+ * against its fresh hash. The outcome names the standing hash
+ * after the write, or null when the write did not stand (a
+ * second conflict, an unreachable API), and whether the
+ * refusal was the guarded deployment's token refusal. */
 export async function saveServedMmpTasks(
   packId: string,
   tasks: MmpTask[],
   baseHash: string,
   doc: Record<string, unknown>
-): Promise<string | null> {
+): Promise<ServedWriteOutcome> {
   let hash = baseHash;
   let standing = doc;
   for (let attempt = 0; attempt < 2; attempt += 1) {
@@ -116,16 +128,20 @@ export async function saveServedMmpTasks(
       });
       if (res.ok) {
         const record = (await res.json()) as ServedStateRecord;
-        return typeof record?.base_hash === "string" ? record.base_hash : null;
+        return {
+          hash: typeof record?.base_hash === "string" ? record.base_hash : null,
+          refused: false,
+        };
       }
-      if (res.status !== 409) return null;
+      if (res.status === 403) return { hash: null, refused: true };
+      if (res.status !== 409) return { hash: null, refused: false };
       const fresh = await getServedDoc(packId);
-      if (!fresh) return null;
+      if (!fresh) return { hash: null, refused: false };
       hash = fresh.base_hash;
       standing = fresh.state;
     } catch {
-      return null;
+      return { hash: null, refused: false };
     }
   }
-  return null;
+  return { hash: null, refused: false };
 }

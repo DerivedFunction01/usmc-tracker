@@ -1,6 +1,6 @@
 /* Kit primitives: buttons, inputs, badges, dots, banners. One definition per selector. */
 .ui-tnum { font-variant-numeric: tabular-nums; }
-.ui-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: var(--row-h-default, 36px); padding: 0 10px; border: 1px solid var(--bi-border-strong); border-radius: var(--radius-sm, 4px); background: var(--bi-surface); color: var(--bi-ink); font: 600 12px/1 inherit; cursor: pointer; }
+.ui-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; min-height: var(--row-h-default, 36px); padding: 0 10px; border: 1px solid var(--bi-border-strong); border-radius: var(--radius-sm, 4px); background: var(--bi-surface); color: var(--bi-ink); font: 600 12px/1 inherit; cursor: pointer; }
 .ui-btn:hover:not(:disabled) { border-color: var(--bi-accent); }
 .ui-btn:active:not(:disabled) { transform: translateY(1px); }
 .ui-btn:disabled { opacity: 0.5; cursor: not-allowed; }

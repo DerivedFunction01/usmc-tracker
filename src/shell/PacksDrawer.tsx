@@ -1,18 +1,15 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { Download, PackageOpen, TriangleAlert } from "lucide-react";
 import {
   Button,
   DataTable,
   Drawer,
-  Field,
   FileInput,
-  Input,
   KeyValueTable,
   StatusBanner,
   type DataTableColumn,
 } from "../ui";
 import { usePacks } from "../core/ports";
-import { loadOperatorWriteToken, saveOperatorWriteToken } from "./servedState";
 
 export interface PacksDrawerProps {
   open: boolean;
@@ -28,17 +25,16 @@ interface PackRow {
 
 /** Packs: the intentional-open drawer. The pack list is the kit
  * DataTable with the switch as its row act; storage lines are the
- * KeyValueTable; import and export are the drawer's acts. */
+ * KeyValueTable; import and export are the drawer's acts. In the
+ * no-pack state the panel takes the first-run form: the import
+ * acts alone, with no management apparatus standing ahead of a
+ * pack existing. The operator write token is not solicited
+ * here; it is solicited on the board surface at the write act a
+ * guarded deployment refuses for it. */
 export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
   const packs = usePacks();
   const recordsRef = useRef<HTMLInputElement>(null);
   const assetsRef = useRef<HTMLInputElement>(null);
-  const [writeToken, setWriteToken] = useState(() => loadOperatorWriteToken());
-
-  const onWriteToken = (value: string) => {
-    setWriteToken(value);
-    saveOperatorWriteToken(value);
-  };
 
   const pick = async (event: React.ChangeEvent<HTMLInputElement>, kind: "records" | "assets") => {
     const file = event.target.files?.[0];
@@ -71,6 +67,7 @@ export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
       key: "state",
       header: "",
       priority: true,
+      width: "88px",
       cell: (p) =>
         packs.activePackKey === p.pack_id ? (
           <span className="ui-muted">Active</span>
@@ -89,16 +86,7 @@ export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
           <PackageOpen size={16} aria-hidden="true" />
           <h3 className="ui-section-title">Packs</h3>
         </div>
-        <Field label="Operator write token">
-          <Input
-            type="password"
-            value={writeToken}
-            onChange={(e) => onWriteToken(e.target.value)}
-            placeholder="Write token for this deployment"
-            autoComplete="off"
-          />
-        </Field>
-        {packs.availablePacks.length > 0 && (
+        {packs.ready && packs.availablePacks.length > 0 && (
           <DataTable
             columns={packColumns}
             rows={packs.availablePacks.map((p) => ({
@@ -123,6 +111,7 @@ export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
             {packs.population} ({packs.itemCount.toLocaleString()} items)
           </p>
         )}
+        {packs.ready && (
         <div data-testid="storage-status-details">
           <p data-testid="storage-status-line">Storage: {storageStatusLabel}</p>
           <KeyValueTable
@@ -177,12 +166,13 @@ export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
             <p className="ui-muted">Unsaved changes - export pack to keep changes.</p>
           )}
         </div>
-        {packs.divergence && (
+        )}
+        {packs.ready && packs.divergence && (
           <StatusBanner tone="warn" compact icon={<TriangleAlert size={14} />}>
             {packs.divergence}
           </StatusBanner>
         )}
-        {packs.missing.length > 0 && (
+        {packs.ready && packs.missing.length > 0 && (
           <details>
             <summary>
               {packs.missing.length} optional asset payload{packs.missing.length === 1 ? "" : "s"} not
@@ -198,6 +188,7 @@ export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
             </div>
           </details>
         )}
+        {packs.ready && (
         <div className="ui-form-row">
           <Button onClick={() => void packs.exportRecordsPack(operator)} disabled={!packs.ready}>
             <Download size={14} aria-hidden="true" /> Export records pack
@@ -215,6 +206,7 @@ export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
             Unload pack
           </Button>
         </div>
+        )}
         {packs.messages.length > 0 && (
           <div role="list">
             {packs.messages.map((m, i) => (

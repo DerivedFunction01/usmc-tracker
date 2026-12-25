@@ -33,7 +33,12 @@ import {
   type PaletteHomeState,
 } from "./paletteHome";
 import { normalizePackKey } from "../core/ports/facades/packScope";
-import { loadServedMmpTasks, saveServedMmpTasks, servedStateReachable } from "./servedState";
+import {
+  loadServedMmpTasks,
+  saveOperatorWriteToken,
+  saveServedMmpTasks,
+  servedStateReachable,
+} from "./servedState";
 import type { ThemePolarity } from "../core/domain/themeTypes";
 import type { MmpTask } from "../core/ports/facades/mmp";
 import { destinationLabel, servedGroups } from "./destinations";
@@ -124,6 +129,11 @@ export function App() {
     return !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   });
   const [packsOpen, setPacksOpen] = useState(false);
+  // A board write refused for the operator write token (a guarded
+  // deployment's 403) raises the solicitation on the board surface
+  // itself, at the act that needs the token; it clears when a
+  // write stands.
+  const [boardWriteGate, setBoardWriteGate] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
   // The nav forms follow the design's split (flow-navigation
   // design §3.3): the rail stands at desktop widths and the
@@ -201,6 +211,7 @@ export function App() {
   useEffect(() => {
     setDrillOptions(null);
     setDrillItemId(null);
+    setBoardWriteGate(false);
     if (!activePackStorageId) {
       mmpLoadedForRef.current = null;
       mmpServedRef.current = null;
@@ -239,21 +250,46 @@ export function App() {
       if (json !== served.json) {
         served.json = json;
         void saveServedMmpTasks(activePackStorageId, mmpTasks, served.baseHash, served.doc).then(
-          (hash) => {
+          (outcome) => {
             if (mmpServedRef.current !== served) return;
-            if (hash) {
-              served.baseHash = hash;
+            if (outcome.hash) {
+              served.baseHash = outcome.hash;
+              setBoardWriteGate(false);
             } else {
-              // The write did not stand (a read-only deployment
-              // or a lost race): the local store keeps the
-              // board, and the next edit retries the push.
+              // The write did not stand: the local store keeps
+              // the board, and the next edit retries the push. A
+              // guarded deployment's token refusal also raises
+              // the board's write-token solicitation.
               served.json = "";
+              if (outcome.refused) setBoardWriteGate(true);
             }
           }
         );
       }
     }
   }, [activePackStorageId, mmpTasks]);
+
+  // The board's write-token act: the token entered on the board
+  // surface is stored, and the standing board is pushed again at
+  // once under it.
+  const submitBoardWriteToken = (token: string) => {
+    saveOperatorWriteToken(token);
+    const served = mmpServedRef.current;
+    if (!served || served.packId !== activePackStorageId) return;
+    served.json = JSON.stringify(mmpTasks);
+    void saveServedMmpTasks(served.packId, mmpTasks, served.baseHash, served.doc).then(
+      (outcome) => {
+        if (mmpServedRef.current !== served) return;
+        if (outcome.hash) {
+          served.baseHash = outcome.hash;
+          setBoardWriteGate(false);
+        } else {
+          served.json = "";
+          if (outcome.refused) setBoardWriteGate(true);
+        }
+      }
+    );
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -407,6 +443,11 @@ export function App() {
           </Button>
         )}
         <span className="ui-app-pack">{shellTitle}</span>
+        {belowDesktop && (
+          <span className="ui-app-destname" data-testid="compact-destination-name">
+            {destinationLabel(view)}
+          </span>
+        )}
         <span className="ui-muted" data-testid="pack-status-pill">
           {packs.missingPackId
             ? `Missing pack: ${packs.missingPackId}`
@@ -524,7 +565,14 @@ export function App() {
             )}
             {view === "io" && <IoWorkspace operator={operator} />}
             {view === "mmp" && (
-              <Mmp tasks={mmpTasks} refDate={MMP_REF_DATE} onTasksChange={setMmpTasks} onNavigate={navigate} />
+              <Mmp
+                tasks={mmpTasks}
+                refDate={MMP_REF_DATE}
+                onTasksChange={setMmpTasks}
+                onNavigate={navigate}
+                writeGateOpen={boardWriteGate}
+                onWriteToken={submitBoardWriteToken}
+              />
             )}
             {view === "wp" && (
               <WorkPackages

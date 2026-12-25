@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { SectionTabs, StatCard } from "../../ui";
+import { Button, Field, Input, SectionTabs, StatCard } from "../../ui";
 import {
   buildNodeExceptionMap,
   MMP_PRIORITY_RECORD,
@@ -16,14 +16,20 @@ export interface MmpProps {
   refDate: string;
   onTasksChange: (tasks: MmpTask[]) => void;
   onNavigate: (view: ViewKey, param?: string | null) => void;
+  /** A served board write stands refused for the operator
+   * write token: the token is solicited here, at the write
+   * act that needs it, and submitting it retries the write. */
+  writeGateOpen?: boolean;
+  onWriteToken?: (token: string) => void;
 }
 
 type MmpSubView = "kanban" | "calendar";
 
 /** MMP: the Board and Calendar forms under SectionTabs, over the
  * shell-owned task record. */
-export function Mmp({ tasks, refDate, onTasksChange, onNavigate }: MmpProps) {
+export function Mmp({ tasks, refDate, onTasksChange, onNavigate, writeGateOpen, onWriteToken }: MmpProps) {
   const [subView, setSubView] = useState<MmpSubView>("kanban");
+  const [tokenDraft, setTokenDraft] = useState("");
   const exceptions = buildNodeExceptionMap(tasks, refDate);
   const overdue = [...exceptions.values()].reduce((a, b) => a + b.overdue, 0);
   const hold = [...exceptions.values()].reduce((a, b) => a + b.hold, 0);
@@ -34,6 +40,32 @@ export function Mmp({ tasks, refDate, onTasksChange, onNavigate }: MmpProps) {
       <div className="ui-view-head">
         <h2 className="ui-view-title">MMP - Master Maintenance Plan</h2>
       </div>
+      {writeGateOpen && (
+        <form
+          className="ui-form-row"
+          data-testid="board-write-token-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            onWriteToken?.(tokenDraft);
+          }}
+        >
+          <Field
+            label="Operator write token"
+            hint="Presented only on board writes. A guarded deployment refuses a write without it."
+          >
+            <Input
+              type="password"
+              value={tokenDraft}
+              onChange={(e) => setTokenDraft(e.target.value)}
+              placeholder="Write token for this deployment"
+              autoComplete="off"
+            />
+          </Field>
+          <Button type="submit" variant="primary">
+            Save board write
+          </Button>
+        </form>
+      )}
       <div className="ui-stat-strip">
         <StatCard label="Tasks" value={tasks.length.toLocaleString()} />
         {overdue > 0 && (
