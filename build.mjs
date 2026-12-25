@@ -99,7 +99,7 @@ const virtualEmbeddedMeshesPlugin = {
       const candidates = [];
       if (isSecondary) {
         for (const d of packDirs) {
-          candidates.push(join(packsRoot, d, "embedded-meshes-mt.json"));
+          candidates.push(join(packsRoot, d, "assets", "embedded", "embedded-meshes-mt.json"));
         }
       } else {
         for (const d of packDirs) {

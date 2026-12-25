@@ -1,0 +1,19 @@
+{
+  "schema": "embedded-meshes-v2.1",
+  "zero_runtime_cdn": true,
+  "dimensional_claim": false,
+  "lod_0_3_fastener_ban_enforced": true,
+  "par12_obj_count": 0,
+  "model_count": 7,
+  "sharded": true,
+  "shard_files": {
+    "ARCH-HMMWV-CARGO": "arch-hmmwv-cargo.json",
+    "ARCH-HMMWV-ARM": "arch-hmmwv-arm.json",
+    "ARCH-HMMWV-CMD": "arch-hmmwv-cmd.json",
+    "ARCH-MTVR": "arch-mtvr.json",
+    "ARCH-JLTV": "arch-jltv.json",
+    "ARCH-TRAILER": "arch-trailer.json",
+    "ARCH-WRECKER": "arch-wrecker.json"
+  },
+  "models": {}
+}

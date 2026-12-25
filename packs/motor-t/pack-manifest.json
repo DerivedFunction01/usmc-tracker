@@ -112,6 +112,11 @@
       "sha256": "46dc062e6c8af058a75170f0ab22d5cb65685103761a50bc3265da76bc42251b"
     },
     {
+      "path": "assets/embedded/embedded-meshes-mt.json",
+      "bytes": 531,
+      "sha256": "b13f58ed0e0a46ef00e1b42ec9b943595b85ff724ae3ab7be0ff459b94d74579"
+    },
+    {
       "path": "assets/obj/mtvr-jltv/jltv-m1279-front.svg",
       "bytes": 4392,
       "sha256": "09b4dab806ff697559232718f64be8f039985ea06401f1af3b98d8473de5ced6"
@@ -290,11 +295,6 @@
       "path": "documents/tm-9-2330-392-14p.txt",
       "bytes": 386105,
       "sha256": "84491d5159ff755d119a8aa5378a1a1d014643c85ab875a2ec50ee84aba0cc3f"
-    },
-    {
-      "path": "embedded-meshes-mt.json",
-      "bytes": 580,
-      "sha256": "45697f5de272f890dc05708c5d5539556e94e0c1df271bb66683a78dd4f4dace"
     },
     {
       "path": "inventory_seed.json",
