@@ -1,41 +1,53 @@
 {
-  "schema": "eaf-asset-spec-v1",
-  "asset_id": "PAR-01-5",
-  "source_path": "packs/eaf/assets/q4/par-01/par-01-5.obj",
-  "asset_class": "hand_tool",
-  "lod": 0,
-  "basis": "provisional_proxy",
-  "dimensional_claim": false,
-  "fastener_policy": {
-    "par_12_excluded": true,
-    "lod_0_3_fastener_ban_enforced": true
+ "schema": "eaf-asset-spec-v1",
+ "asset_id": "PAR-01-5",
+ "source_path": "packs/eaf/assets/q4/par-01/par-01-5.obj",
+ "asset_class": "hand_tool",
+ "lod": 0,
+ "basis": "provisional_proxy",
+ "dimensional_claim": false,
+ "fastener_policy": {
+  "par_12_excluded": true,
+  "lod_0_3_fastener_ban_enforced": true
+ },
+ "dimensions_m": {
+  "x": 0.282,
+  "y": 0.0348,
+  "z": 0.0281,
+  "tolerance_pct": 2.0,
+  "tolerance_abs_m": 0.005
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "tolerance_m": 0.02
+ },
+ "required_subassemblies": [
+  {
+   "group_id": "drive_collar"
   },
-  "dimensions_m": {
-    "x": 0.282,
-    "y": 0.0348,
-    "z": 0.0281,
-    "tolerance_pct": 2.0,
-    "tolerance_abs_m": 0.005
+  {
+   "group_id": "socket_body"
   },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "tolerance_m": 0.02
+  {
+   "group_id": "recess_ring"
   },
-  "required_subassemblies": [
-    {
-      "group_id": "drive_lug"
-    },
-    {
-      "group_id": "hinge_head"
-    },
-    {
-      "group_id": "knurled_grip"
-    },
-    {
-      "group_id": "pivot_yoke"
-    },
-    {
-      "group_id": "shaft"
-    }
-  ]
+  {
+   "group_id": "hex_broach"
+  }
+ ],
+ "display_name": "Drive Socket (Variant 5)",
+ "fidelity_tier": "provisional_proxy",
+ "reference_sources": [
+  {
+   "id": "REF-MSC-HAND-TOOL-LINE",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "MSC Direct hand-tool lines (family): the drive socket form follows the published MSC hand-tool line construction at the record's own dimensions; the record's own subassemblies name the parts",
+   "status": "provisional_proxy",
+   "privacy_excluded": false
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-MSC-HAND-TOOL-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ]
 }

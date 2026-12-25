@@ -1,167 +1,167 @@
 {
-  "schema": "class-assets-manifest",
-  "pack_id": "eaf",
-  "class": "par-07-08",
-  "generator": "",
-  "summary": {
-    "families": 6
-  },
-  "families": [
-    {
-      "family_id": "PAR-07-1",
-      "group": "par-07-08",
-      "label": "PAR-07-1",
-      "prefix": "par-",
-      "dimensions_m": {
-        "x": 0.4555,
-        "y": 0.0351,
-        "z": 0.022,
-        "tolerance_pct": 2.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/par-07-08/par-07-1.spec.json",
-          "bytes": 701,
-          "sha256": "fa88383843c46b11140610595f69d940a953d82fdb4e40e3624e527f79f2b41d"
-        },
-        "obj": {
-          "path": "q4/par-07-08/par-07-1.obj",
-          "bytes": 7178,
-          "sha256": "8db1e3c81b9f197d9b7663666ff255b02bd4a790d761caccc565ad72d354cd6b"
-        }
-      }
+ "schema": "class-assets-manifest",
+ "pack_id": "eaf",
+ "class": "par-07-08",
+ "generator": "",
+ "summary": {
+  "families": 6
+ },
+ "families": [
+  {
+   "family_id": "PAR-07-1",
+   "group": "par-07-08",
+   "label": "PAR-07-1",
+   "prefix": "par-",
+   "dimensions_m": {
+    "x": 0.4555,
+    "y": 0.0351,
+    "z": 0.022,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/par-07-08/par-07-1.spec.json",
+     "bytes": 701,
+     "sha256": "fa88383843c46b11140610595f69d940a953d82fdb4e40e3624e527f79f2b41d"
     },
-    {
-      "family_id": "PAR-07-2",
-      "group": "par-07-08",
-      "label": "PAR-07-2",
-      "prefix": "par-",
-      "dimensions_m": {
-        "x": 0.6049,
-        "y": 0.0524,
-        "z": 0.0242,
-        "tolerance_pct": 2.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/par-07-08/par-07-2.spec.json",
-          "bytes": 702,
-          "sha256": "5b5569cc901b0818b30b3129f06d34165d0b03bd306e917512a0b234ee52546b"
-        },
-        "obj": {
-          "path": "q4/par-07-08/par-07-2.obj",
-          "bytes": 8542,
-          "sha256": "4255a4e5dc2492525486cce1029dfece9cd4c671b56429dcc4d3333838a5a7cb"
-        }
-      }
-    },
-    {
-      "family_id": "PAR-07-3",
-      "group": "par-07-08",
-      "label": "PAR-07-3",
-      "prefix": "par-",
-      "dimensions_m": {
-        "x": 0.5265,
-        "y": 0.0528,
-        "z": 0.0242,
-        "tolerance_pct": 2.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/par-07-08/par-07-3.spec.json",
-          "bytes": 702,
-          "sha256": "dc976f2cee3337908f50f82656efb5abe4290ead7134a35d944204147a7c883c"
-        },
-        "obj": {
-          "path": "q4/par-07-08/par-07-3.obj",
-          "bytes": 9227,
-          "sha256": "620cc861130141308222b516782e6bece301ec8288db836c136a4f985e208739"
-        }
-      }
-    },
-    {
-      "family_id": "PAR-08-1",
-      "group": "par-07-08",
-      "label": "PAR-08-1",
-      "prefix": "par-",
-      "dimensions_m": {
-        "x": 0.149,
-        "y": 0.1594,
-        "z": 0.0341,
-        "tolerance_pct": 2.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/par-07-08/par-08-1.spec.json",
-          "bytes": 741,
-          "sha256": "789f3b53e0e5da753b42e2f75eee6ba7fb91190a051c3568130fede810368075"
-        },
-        "obj": {
-          "path": "q4/par-07-08/par-08-1.obj",
-          "bytes": 11996,
-          "sha256": "7016938d93945812f2304a400c013484622dee66e436fde94351733a8c7a1e9d"
-        }
-      }
-    },
-    {
-      "family_id": "PAR-08-2",
-      "group": "par-07-08",
-      "label": "PAR-08-2",
-      "prefix": "par-",
-      "dimensions_m": {
-        "x": 0.1982,
-        "y": 0.0699,
-        "z": 0.052,
-        "tolerance_pct": 2.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/par-07-08/par-08-2.spec.json",
-          "bytes": 708,
-          "sha256": "fedcb5c73352bbf9c0050ea9e127966a79b3d2d36648f9a7c52161dfb237a541"
-        },
-        "obj": {
-          "path": "q4/par-07-08/par-08-2.obj",
-          "bytes": 4211,
-          "sha256": "c0aeb6e1a42177bd4bec9bf83255887758861286d78853a66a3b65113b72dc8e"
-        }
-      },
-      "superseded_by": {
-        "family_id": "BND-FEEDWHEEL-TENSIONER",
-        "class": "banding-tools"
-      }
-    },
-    {
-      "family_id": "PAR-08-3",
-      "group": "par-07-08",
-      "label": "PAR-08-3",
-      "prefix": "par-",
-      "dimensions_m": {
-        "x": 0.0456,
-        "y": 0.0393,
-        "z": 0.013,
-        "tolerance_pct": 2.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/par-07-08/par-08-3.spec.json",
-          "bytes": 661,
-          "sha256": "47a0da04340631cf3c3ff50fa22908c516edc57f7917d8828ebb57b745e5c94d"
-        },
-        "obj": {
-          "path": "q4/par-07-08/par-08-3.obj",
-          "bytes": 15863,
-          "sha256": "9c0bd9e168a46a542b782be06c8c5b9a20dcedac6c0a75a2dd20f1c54a46d11a"
-        }
-      }
+    "obj": {
+     "path": "q4/par-07-08/par-07-1.obj",
+     "bytes": 7178,
+     "sha256": "8db1e3c81b9f197d9b7663666ff255b02bd4a790d761caccc565ad72d354cd6b"
     }
-  ],
-  "basis": "proxy",
-  "dimensional_claim": false
+   }
+  },
+  {
+   "family_id": "PAR-07-2",
+   "group": "par-07-08",
+   "label": "PAR-07-2",
+   "prefix": "par-",
+   "dimensions_m": {
+    "x": 0.6049,
+    "y": 0.0524,
+    "z": 0.0242,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/par-07-08/par-07-2.spec.json",
+     "bytes": 702,
+     "sha256": "5b5569cc901b0818b30b3129f06d34165d0b03bd306e917512a0b234ee52546b"
+    },
+    "obj": {
+     "path": "q4/par-07-08/par-07-2.obj",
+     "bytes": 8542,
+     "sha256": "4255a4e5dc2492525486cce1029dfece9cd4c671b56429dcc4d3333838a5a7cb"
+    }
+   }
+  },
+  {
+   "family_id": "PAR-07-3",
+   "group": "par-07-08",
+   "label": "PAR-07-3",
+   "prefix": "par-",
+   "dimensions_m": {
+    "x": 0.5265,
+    "y": 0.0528,
+    "z": 0.0242,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/par-07-08/par-07-3.spec.json",
+     "bytes": 702,
+     "sha256": "dc976f2cee3337908f50f82656efb5abe4290ead7134a35d944204147a7c883c"
+    },
+    "obj": {
+     "path": "q4/par-07-08/par-07-3.obj",
+     "bytes": 9227,
+     "sha256": "620cc861130141308222b516782e6bece301ec8288db836c136a4f985e208739"
+    }
+   }
+  },
+  {
+   "family_id": "PAR-08-1",
+   "group": "par-07-08",
+   "label": "PAR-08-1",
+   "prefix": "par-",
+   "dimensions_m": {
+    "x": 0.149,
+    "y": 0.1594,
+    "z": 0.0341,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/par-07-08/par-08-1.spec.json",
+     "bytes": 741,
+     "sha256": "789f3b53e0e5da753b42e2f75eee6ba7fb91190a051c3568130fede810368075"
+    },
+    "obj": {
+     "path": "q4/par-07-08/par-08-1.obj",
+     "bytes": 11996,
+     "sha256": "7016938d93945812f2304a400c013484622dee66e436fde94351733a8c7a1e9d"
+    }
+   }
+  },
+  {
+   "family_id": "PAR-08-2",
+   "group": "par-07-08",
+   "label": "PAR-08-2",
+   "prefix": "par-",
+   "dimensions_m": {
+    "x": 0.1982,
+    "y": 0.0699,
+    "z": 0.052,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/par-07-08/par-08-2.spec.json",
+     "bytes": 708,
+     "sha256": "fedcb5c73352bbf9c0050ea9e127966a79b3d2d36648f9a7c52161dfb237a541"
+    },
+    "obj": {
+     "path": "q4/par-07-08/par-08-2.obj",
+     "bytes": 4211,
+     "sha256": "c0aeb6e1a42177bd4bec9bf83255887758861286d78853a66a3b65113b72dc8e"
+    }
+   },
+   "superseded_by": {
+    "family_id": "BND-FEEDWHEEL-TENSIONER",
+    "class": "banding-tools"
+   }
+  },
+  {
+   "family_id": "PAR-08-3",
+   "group": "par-07-08",
+   "label": "PAR-08-3",
+   "prefix": "par-",
+   "dimensions_m": {
+    "x": 0.0456,
+    "y": 0.0393,
+    "z": 0.013,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/par-07-08/par-08-3.spec.json",
+     "bytes": 661,
+     "sha256": "47a0da04340631cf3c3ff50fa22908c516edc57f7917d8828ebb57b745e5c94d"
+    },
+    "obj": {
+     "path": "q4/par-07-08/par-08-3.obj",
+     "bytes": 15863,
+     "sha256": "9c0bd9e168a46a542b782be06c8c5b9a20dcedac6c0a75a2dd20f1c54a46d11a"
+    }
+   }
+  }
+ ],
+ "basis": "proxy",
+ "dimensional_claim": false
 }

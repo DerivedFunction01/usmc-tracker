@@ -1,44 +1,59 @@
 {
-  "schema": "eaf-asset-spec-v1",
-  "asset_id": "SUP-03-BOTTLE-JACK",
-  "source_path": "packs/eaf/assets/q3c/support-a/sup-03-bottle-jack.obj",
-  "asset_class": "hand_tool",
-  "lod": 0,
-  "basis": "provisional_proxy",
-  "dimensional_claim": false,
-  "fastener_policy": {
-    "par_12_excluded": true,
-    "lod_0_3_fastener_ban_enforced": true
+ "schema": "eaf-asset-spec-v1",
+ "asset_id": "SUP-03-BOTTLE-JACK",
+ "source_path": "packs/eaf/assets/q3c/support-a/sup-03-bottle-jack.obj",
+ "asset_class": "hand_tool",
+ "lod": 0,
+ "basis": "provisional_proxy",
+ "dimensional_claim": false,
+ "fastener_policy": {
+  "par_12_excluded": true,
+  "lod_0_3_fastener_ban_enforced": true
+ },
+ "dimensions_m": {
+  "x": 0.512,
+  "y": 0.366,
+  "z": 0.133,
+  "tolerance_pct": 2.0,
+  "tolerance_abs_m": 0.005
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "tolerance_m": 0.02
+ },
+ "required_subassemblies": [
+  {
+   "group_id": "iron_base"
   },
-  "dimensions_m": {
-    "x": 0.512,
-    "y": 0.366,
-    "z": 0.133,
-    "tolerance_pct": 2.0,
-    "tolerance_abs_m": 0.005
+  {
+   "group_id": "cylinder"
   },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "tolerance_m": 0.02
+  {
+   "group_id": "ram_steel"
   },
-  "required_subassemblies": [
-    {
-      "group_id": "cylinder"
-    },
-    {
-      "group_id": "handle"
-    },
-    {
-      "group_id": "iron_base"
-    },
-    {
-      "group_id": "lifting_saddle"
-    },
-    {
-      "group_id": "pump_valve"
-    },
-    {
-      "group_id": "ram_steel"
-    }
-  ]
+  {
+   "group_id": "lifting_saddle"
+  },
+  {
+   "group_id": "pump_valve"
+  },
+  {
+   "group_id": "handle"
+  }
+ ],
+ "display_name": "Bottle Jack",
+ "fidelity_tier": "provisional_proxy",
+ "reference_sources": [
+  {
+   "id": "REF-ULINE-BOTTLE-JACK-LINE",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Uline bottle jack line (family): iron base, cylindrical reservoir body, steel ram with grooved saddle, pump valve and handle; form follows the published line construction",
+   "status": "provisional_proxy",
+   "privacy_excluded": false
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-ULINE-BOTTLE-JACK-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ]
 }

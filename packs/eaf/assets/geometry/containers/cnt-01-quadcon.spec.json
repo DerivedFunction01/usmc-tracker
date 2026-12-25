@@ -1,41 +1,56 @@
 {
-  "schema": "eaf-asset-spec-v1",
-  "asset_id": "CNT-01-QUADCON",
-  "source_path": "packs/eaf/assets/q3c/containers/cnt-01-quadcon.obj",
-  "asset_class": "tool_case",
-  "lod": 0,
-  "basis": "provisional_proxy",
-  "dimensional_claim": false,
-  "fastener_policy": {
-    "par_12_excluded": true,
-    "lod_0_3_fastener_ban_enforced": true
+ "schema": "eaf-asset-spec-v1",
+ "asset_id": "CNT-01-QUADCON",
+ "source_path": "packs/eaf/assets/q3c/containers/cnt-01-quadcon.obj",
+ "asset_class": "tool_case",
+ "lod": 0,
+ "basis": "provisional_proxy",
+ "dimensional_claim": false,
+ "fastener_policy": {
+  "par_12_excluded": true,
+  "lod_0_3_fastener_ban_enforced": true
+ },
+ "dimensions_m": {
+  "x": 2.528,
+  "y": 2.083,
+  "z": 1.467,
+  "tolerance_pct": 2.0,
+  "tolerance_abs_m": 0.005
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "tolerance_m": 0.02
+ },
+ "required_subassemblies": [
+  {
+   "group_id": "corner_posts"
   },
-  "dimensions_m": {
-    "x": 2.528,
-    "y": 2.083,
-    "z": 1.467,
-    "tolerance_pct": 2.0,
-    "tolerance_abs_m": 0.005
+  {
+   "group_id": "corner_castings"
   },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "tolerance_m": 0.02
+  {
+   "group_id": "corrugated_shell"
   },
-  "required_subassemblies": [
-    {
-      "group_id": "corner_castings"
-    },
-    {
-      "group_id": "corner_posts"
-    },
-    {
-      "group_id": "corrugated_shell"
-    },
-    {
-      "group_id": "doors"
-    },
-    {
-      "group_id": "lock_bars"
-    }
-  ]
+  {
+   "group_id": "doors"
+  },
+  {
+   "group_id": "lock_bars"
+  }
+ ],
+ "display_name": "Quadcon Container",
+ "fidelity_tier": "provisional_proxy",
+ "reference_sources": [
+  {
+   "id": "REF-GI-CONTAINER-LINE",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Global Industrial / Uline shipping container line (family): corrugated-steel quadcon with corner posts and castings, end doors and vertical lock bars; form follows the published line construction at the standing envelope",
+   "status": "provisional_proxy",
+   "privacy_excluded": false
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GI-CONTAINER-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ]
 }

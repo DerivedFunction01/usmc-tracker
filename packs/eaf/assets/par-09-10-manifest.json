@@ -1,163 +1,163 @@
 {
-  "schema": "class-assets-manifest",
-  "pack_id": "eaf",
-  "class": "par-09-10",
-  "generator": "",
-  "summary": {
-    "families": 6
-  },
-  "families": [
-    {
-      "family_id": "PAR-09-1",
-      "group": "par-09-10",
-      "label": "PAR-09-1",
-      "prefix": "par-",
-      "dimensions_m": {
-        "x": 0.25,
-        "y": 0.036,
-        "z": 0.036,
-        "tolerance_pct": 2.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/par-09-10/par-09-1.spec.json",
-          "bytes": 703,
-          "sha256": "92c210b9d1f95793b5bc6b9c03093c0def8bd1410bb6c1f91eec75d9d09cec36"
-        },
-        "obj": {
-          "path": "q4/par-09-10/par-09-1.obj",
-          "bytes": 5530,
-          "sha256": "eea8d63b20c3c7b1ede1da4c422e219409d4d45814bc39be66bed4992f3e4226"
-        }
-      }
+ "schema": "class-assets-manifest",
+ "pack_id": "eaf",
+ "class": "par-09-10",
+ "generator": "",
+ "summary": {
+  "families": 6
+ },
+ "families": [
+  {
+   "family_id": "PAR-09-1",
+   "group": "par-09-10",
+   "label": "PAR-09-1",
+   "prefix": "par-",
+   "dimensions_m": {
+    "x": 0.25,
+    "y": 0.036,
+    "z": 0.036,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/par-09-10/par-09-1.spec.json",
+     "bytes": 703,
+     "sha256": "92c210b9d1f95793b5bc6b9c03093c0def8bd1410bb6c1f91eec75d9d09cec36"
     },
-    {
-      "family_id": "PAR-09-2",
-      "group": "par-09-10",
-      "label": "PAR-09-2",
-      "prefix": "par-",
-      "dimensions_m": {
-        "x": 0.2857,
-        "y": 0.0998,
-        "z": 0.03,
-        "tolerance_pct": 2.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/par-09-10/par-09-2.spec.json",
-          "bytes": 701,
-          "sha256": "42e2cf7a9026fd6c353dd8f41cda078789ff435ea723a8c538c538e2241aefc4"
-        },
-        "obj": {
-          "path": "q4/par-09-10/par-09-2.obj",
-          "bytes": 5587,
-          "sha256": "50939baa641ce1d80c08b0bf12cf55e1327688bb05e44f496e22e5f5f8f80af4"
-        }
-      }
-    },
-    {
-      "family_id": "PAR-09-3",
-      "group": "par-09-10",
-      "label": "PAR-09-3",
-      "prefix": "par-",
-      "dimensions_m": {
-        "x": 0.133,
-        "y": 0.01,
-        "z": 0.01,
-        "tolerance_pct": 2.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/par-09-10/par-09-3.spec.json",
-          "bytes": 700,
-          "sha256": "219aacf43c53673bd3aa2e35bf7747e72cdf69263bd63680f72842cd21ffa0d5"
-        },
-        "obj": {
-          "path": "q4/par-09-10/par-09-3.obj",
-          "bytes": 15937,
-          "sha256": "63e8d4c4695b82557322b624f4e178dfca7b31b4c6ee359acdbcdd2fa062a91c"
-        }
-      }
-    },
-    {
-      "family_id": "PAR-10-1",
-      "group": "par-09-10",
-      "label": "PAR-10-1",
-      "prefix": "par-",
-      "dimensions_m": {
-        "x": 0.063,
-        "y": 0.0778,
-        "z": 0.0296,
-        "tolerance_pct": 2.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/par-09-10/par-10-1.spec.json",
-          "bytes": 751,
-          "sha256": "d74bb920e7df10abcbaa4f2c363c7e55b96468790b9d513a1fdd13164d93a055"
-        },
-        "obj": {
-          "path": "q4/par-09-10/par-10-1.obj",
-          "bytes": 10858,
-          "sha256": "c86e276779cabb2a164d05034c3e5bc0e4d5ee3dff836bb2763432bbc82a92c1"
-        }
-      }
-    },
-    {
-      "family_id": "PAR-10-2",
-      "group": "par-09-10",
-      "label": "PAR-10-2",
-      "prefix": "par-",
-      "dimensions_m": {
-        "x": 0.155,
-        "y": 0.08,
-        "z": 0.007,
-        "tolerance_pct": 2.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/par-09-10/par-10-2.spec.json",
-          "bytes": 703,
-          "sha256": "5a4e2f17a2ee1c85bdd940a362d5d8f1c01ced1c6e49c9220ec2b8ff7782ea13"
-        },
-        "obj": {
-          "path": "q4/par-09-10/par-10-2.obj",
-          "bytes": 10951,
-          "sha256": "112848d52a65a8b21976082e574d4386e0b3830fd5788f111314c9a511b31bc6"
-        }
-      }
-    },
-    {
-      "family_id": "PAR-10-3",
-      "group": "par-09-10",
-      "label": "PAR-10-3",
-      "prefix": "par-",
-      "dimensions_m": {
-        "x": 0.085,
-        "y": 0.18,
-        "z": 0.0483,
-        "tolerance_pct": 2.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/par-09-10/par-10-3.spec.json",
-          "bytes": 751,
-          "sha256": "3617f67d7b5a98ac349df8c9dc250a6a674fb1aefef1b216c35ac55338d5363c"
-        },
-        "obj": {
-          "path": "q4/par-09-10/par-10-3.obj",
-          "bytes": 13204,
-          "sha256": "b62c0e312073f3cdccb557a691f356e6a7316a3c229205562b6485cb3ccf485d"
-        }
-      }
+    "obj": {
+     "path": "q4/par-09-10/par-09-1.obj",
+     "bytes": 5530,
+     "sha256": "eea8d63b20c3c7b1ede1da4c422e219409d4d45814bc39be66bed4992f3e4226"
     }
-  ],
-  "basis": "proxy",
-  "dimensional_claim": false
+   }
+  },
+  {
+   "family_id": "PAR-09-2",
+   "group": "par-09-10",
+   "label": "PAR-09-2",
+   "prefix": "par-",
+   "dimensions_m": {
+    "x": 0.2857,
+    "y": 0.0998,
+    "z": 0.03,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/par-09-10/par-09-2.spec.json",
+     "bytes": 701,
+     "sha256": "42e2cf7a9026fd6c353dd8f41cda078789ff435ea723a8c538c538e2241aefc4"
+    },
+    "obj": {
+     "path": "q4/par-09-10/par-09-2.obj",
+     "bytes": 5587,
+     "sha256": "50939baa641ce1d80c08b0bf12cf55e1327688bb05e44f496e22e5f5f8f80af4"
+    }
+   }
+  },
+  {
+   "family_id": "PAR-09-3",
+   "group": "par-09-10",
+   "label": "PAR-09-3",
+   "prefix": "par-",
+   "dimensions_m": {
+    "x": 0.133,
+    "y": 0.01,
+    "z": 0.01,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/par-09-10/par-09-3.spec.json",
+     "bytes": 700,
+     "sha256": "219aacf43c53673bd3aa2e35bf7747e72cdf69263bd63680f72842cd21ffa0d5"
+    },
+    "obj": {
+     "path": "q4/par-09-10/par-09-3.obj",
+     "bytes": 15937,
+     "sha256": "63e8d4c4695b82557322b624f4e178dfca7b31b4c6ee359acdbcdd2fa062a91c"
+    }
+   }
+  },
+  {
+   "family_id": "PAR-10-1",
+   "group": "par-09-10",
+   "label": "PAR-10-1",
+   "prefix": "par-",
+   "dimensions_m": {
+    "x": 0.063,
+    "y": 0.0778,
+    "z": 0.0296,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/par-09-10/par-10-1.spec.json",
+     "bytes": 751,
+     "sha256": "d74bb920e7df10abcbaa4f2c363c7e55b96468790b9d513a1fdd13164d93a055"
+    },
+    "obj": {
+     "path": "q4/par-09-10/par-10-1.obj",
+     "bytes": 10858,
+     "sha256": "c86e276779cabb2a164d05034c3e5bc0e4d5ee3dff836bb2763432bbc82a92c1"
+    }
+   }
+  },
+  {
+   "family_id": "PAR-10-2",
+   "group": "par-09-10",
+   "label": "PAR-10-2",
+   "prefix": "par-",
+   "dimensions_m": {
+    "x": 0.155,
+    "y": 0.08,
+    "z": 0.007,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/par-09-10/par-10-2.spec.json",
+     "bytes": 703,
+     "sha256": "5a4e2f17a2ee1c85bdd940a362d5d8f1c01ced1c6e49c9220ec2b8ff7782ea13"
+    },
+    "obj": {
+     "path": "q4/par-09-10/par-10-2.obj",
+     "bytes": 10951,
+     "sha256": "112848d52a65a8b21976082e574d4386e0b3830fd5788f111314c9a511b31bc6"
+    }
+   }
+  },
+  {
+   "family_id": "PAR-10-3",
+   "group": "par-09-10",
+   "label": "PAR-10-3",
+   "prefix": "par-",
+   "dimensions_m": {
+    "x": 0.085,
+    "y": 0.18,
+    "z": 0.0483,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/par-09-10/par-10-3.spec.json",
+     "bytes": 751,
+     "sha256": "3617f67d7b5a98ac349df8c9dc250a6a674fb1aefef1b216c35ac55338d5363c"
+    },
+    "obj": {
+     "path": "q4/par-09-10/par-10-3.obj",
+     "bytes": 13204,
+     "sha256": "b62c0e312073f3cdccb557a691f356e6a7316a3c229205562b6485cb3ccf485d"
+    }
+   }
+  }
+ ],
+ "basis": "proxy",
+ "dimensional_claim": false
 }

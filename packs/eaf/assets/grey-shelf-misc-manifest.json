@@ -1,88 +1,88 @@
 {
-  "schema": "class-assets-manifest",
-  "pack_id": "eaf",
-  "class": "grey-shelf-misc",
-  "generator": "",
-  "summary": {
-    "families": 3
-  },
-  "families": [
-    {
-      "family_id": "GREY-SHELF-GENERIC-BIN",
-      "group": "grey-shelf-misc",
-      "label": "GREY-SHELF-GENERIC-BIN",
-      "prefix": "grey-",
-      "dimensions_m": {
-        "x": 0.464,
-        "y": 0.232,
-        "z": 0.327,
-        "tolerance_pct": 2.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/grey-shelf-misc/grey-shelf-generic-bin.spec.json",
-          "bytes": 794,
-          "sha256": "0eec62dc41d4a292723a27b5a43e5b1fc5146004021e8787be914810606a94b0"
-        },
-        "obj": {
-          "path": "clusters/grey-shelf-misc/grey-shelf-generic-bin.obj",
-          "bytes": 20677,
-          "sha256": "4b833b5b78fafe79dd598fc4d64f78dfbf482f82f4a5e8b3b339bf943d83f166"
-        }
-      }
+ "schema": "class-assets-manifest",
+ "pack_id": "eaf",
+ "class": "grey-shelf-misc",
+ "generator": "",
+ "summary": {
+  "families": 3
+ },
+ "families": [
+  {
+   "family_id": "GREY-SHELF-GENERIC-BIN",
+   "group": "grey-shelf-misc",
+   "label": "GREY-SHELF-GENERIC-BIN",
+   "prefix": "grey-",
+   "dimensions_m": {
+    "x": 0.464,
+    "y": 0.232,
+    "z": 0.327,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/grey-shelf-misc/grey-shelf-generic-bin.spec.json",
+     "bytes": 794,
+     "sha256": "0eec62dc41d4a292723a27b5a43e5b1fc5146004021e8787be914810606a94b0"
     },
-    {
-      "family_id": "GREY-SHELF-RACK-UNIT",
-      "group": "grey-shelf-misc",
-      "label": "GREY-SHELF-RACK-UNIT",
-      "prefix": "grey-",
-      "dimensions_m": {
-        "x": 1.244,
-        "y": 1.96,
-        "z": 0.624,
-        "tolerance_pct": 2.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/grey-shelf-misc/grey-shelf-rack-unit.spec.json",
-          "bytes": 778,
-          "sha256": "eee40aa94e0f68e1a32f87ca3ddbb20fd8c5e259a1b489f4b6463e0196787384"
-        },
-        "obj": {
-          "path": "clusters/grey-shelf-misc/grey-shelf-rack-unit.obj",
-          "bytes": 47532,
-          "sha256": "de1c07db7158a9e5437204a34a4550c0fcd899d50ed908078a84f7011e0fd4a8"
-        }
-      }
-    },
-    {
-      "family_id": "ITM-01200-SNAPON-MULTIMETER",
-      "group": "grey-shelf-misc",
-      "label": "ITM-01200-SNAPON-MULTIMETER",
-      "prefix": "itm-",
-      "dimensions_m": {
-        "x": 0.106,
-        "y": 0.198,
-        "z": 0.074,
-        "tolerance_pct": 2.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/grey-shelf-misc/itm-01200-snapon-multimeter.spec.json",
-          "bytes": 971,
-          "sha256": "b55999ed00b671cbb440e9941c27e22af3fb56fae5e6af629a63b2bb67361db1"
-        },
-        "obj": {
-          "path": "clusters/grey-shelf-misc/itm-01200-snapon-multimeter.obj",
-          "bytes": 53274,
-          "sha256": "ee239ba8953e36ec4c1b4e8087b89472ba67dce89f392fc6e19594b2a322e74c"
-        }
-      }
+    "obj": {
+     "path": "clusters/grey-shelf-misc/grey-shelf-generic-bin.obj",
+     "bytes": 20677,
+     "sha256": "4b833b5b78fafe79dd598fc4d64f78dfbf482f82f4a5e8b3b339bf943d83f166"
     }
-  ],
-  "basis": "proxy",
-  "dimensional_claim": false
+   }
+  },
+  {
+   "family_id": "GREY-SHELF-RACK-UNIT",
+   "group": "grey-shelf-misc",
+   "label": "GREY-SHELF-RACK-UNIT",
+   "prefix": "grey-",
+   "dimensions_m": {
+    "x": 1.244,
+    "y": 1.96,
+    "z": 0.624,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/grey-shelf-misc/grey-shelf-rack-unit.spec.json",
+     "bytes": 778,
+     "sha256": "eee40aa94e0f68e1a32f87ca3ddbb20fd8c5e259a1b489f4b6463e0196787384"
+    },
+    "obj": {
+     "path": "clusters/grey-shelf-misc/grey-shelf-rack-unit.obj",
+     "bytes": 47532,
+     "sha256": "de1c07db7158a9e5437204a34a4550c0fcd899d50ed908078a84f7011e0fd4a8"
+    }
+   }
+  },
+  {
+   "family_id": "ITM-01200-SNAPON-MULTIMETER",
+   "group": "grey-shelf-misc",
+   "label": "ITM-01200-SNAPON-MULTIMETER",
+   "prefix": "itm-",
+   "dimensions_m": {
+    "x": 0.106,
+    "y": 0.198,
+    "z": 0.074,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/grey-shelf-misc/itm-01200-snapon-multimeter.spec.json",
+     "bytes": 971,
+     "sha256": "b55999ed00b671cbb440e9941c27e22af3fb56fae5e6af629a63b2bb67361db1"
+    },
+    "obj": {
+     "path": "clusters/grey-shelf-misc/itm-01200-snapon-multimeter.obj",
+     "bytes": 53274,
+     "sha256": "ee239ba8953e36ec4c1b4e8087b89472ba67dce89f392fc6e19594b2a322e74c"
+    }
+   }
+  }
+ ],
+ "basis": "proxy",
+ "dimensional_claim": false
 }

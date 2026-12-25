@@ -1,38 +1,56 @@
 {
-  "schema": "eaf-asset-spec-v1",
-  "asset_id": "PAR-11-1",
-  "source_path": "packs/eaf/assets/q4/par-11-12/par-11-1.obj",
-  "asset_class": "hand_tool",
-  "lod": 0,
-  "basis": "provisional_proxy",
-  "dimensional_claim": false,
-  "fastener_policy": {
-    "par_12_excluded": true,
-    "lod_0_3_fastener_ban_enforced": true
+ "schema": "eaf-asset-spec-v1",
+ "asset_id": "PAR-11-1",
+ "source_path": "packs/eaf/assets/q4/par-11-12/par-11-1.obj",
+ "asset_class": "hand_tool",
+ "lod": 0,
+ "basis": "provisional_proxy",
+ "dimensional_claim": false,
+ "fastener_policy": {
+  "par_12_excluded": true,
+  "lod_0_3_fastener_ban_enforced": true
+ },
+ "dimensions_m": {
+  "x": 0.39,
+  "y": 0.1504,
+  "z": 0.0591,
+  "tolerance_pct": 2.0,
+  "tolerance_abs_m": 0.005
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "tolerance_m": 0.02
+ },
+ "required_subassemblies": [
+  {
+   "group_id": "barrel_cylinder"
   },
-  "dimensions_m": {
-    "x": 0.39,
-    "y": 0.1504,
-    "z": 0.0591,
-    "tolerance_pct": 2.0,
-    "tolerance_abs_m": 0.005
+  {
+   "group_id": "pump_head"
   },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "tolerance_m": 0.02
+  {
+   "group_id": "delivery_nozzle"
   },
-  "required_subassemblies": [
-    {
-      "group_id": "barrel_cylinder"
-    },
-    {
-      "group_id": "delivery_nozzle"
-    },
-    {
-      "group_id": "pistol_grip"
-    },
-    {
-      "group_id": "pump_head"
-    }
-  ]
+  {
+   "group_id": "pistol_grip"
+  },
+  {
+   "group_id": "lever_arm"
+  }
+ ],
+ "display_name": "Grease Gun (Variant 1)",
+ "fidelity_tier": "provisional_proxy",
+ "reference_sources": [
+  {
+   "id": "REF-MSC-HAND-TOOL-LINE",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "MSC Direct hand-tool lines (family): the grease gun form follows the published MSC hand-tool line construction at the record's own dimensions; the record's own subassemblies name the parts",
+   "status": "provisional_proxy",
+   "privacy_excluded": false
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-MSC-HAND-TOOL-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ]
 }

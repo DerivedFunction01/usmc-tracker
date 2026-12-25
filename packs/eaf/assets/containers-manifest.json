@@ -1,88 +1,88 @@
 {
-  "schema": "class-assets-manifest",
-  "pack_id": "eaf",
-  "class": "containers",
-  "generator": "",
-  "summary": {
-    "families": 3
-  },
-  "families": [
-    {
-      "family_id": "CNT-01-QUADCON",
-      "group": "containers",
-      "label": "CNT-01-QUADCON",
-      "prefix": "cnt-",
-      "dimensions_m": {
-        "x": 2.528,
-        "y": 2.083,
-        "z": 1.467,
-        "tolerance_pct": 2.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/containers/cnt-01-quadcon.spec.json",
-          "bytes": 810,
-          "sha256": "3d04723b6d9f99c8a68401baaa21ff4179ceda895ce4ba51f4f5626faeeca1fd"
-        },
-        "obj": {
-          "path": "q3c/containers/cnt-01-quadcon.obj",
-          "bytes": 49205,
-          "sha256": "3d317dca488ca32b28e40c3811ae9bd174f29b92417ac053f71311b86d49e927"
-        }
-      }
+ "schema": "class-assets-manifest",
+ "pack_id": "eaf",
+ "class": "containers",
+ "generator": "",
+ "summary": {
+  "families": 3
+ },
+ "families": [
+  {
+   "family_id": "CNT-01-QUADCON",
+   "group": "containers",
+   "label": "CNT-01-QUADCON",
+   "prefix": "cnt-",
+   "dimensions_m": {
+    "x": 2.528,
+    "y": 2.083,
+    "z": 1.467,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/containers/cnt-01-quadcon.spec.json",
+     "bytes": 810,
+     "sha256": "3d04723b6d9f99c8a68401baaa21ff4179ceda895ce4ba51f4f5626faeeca1fd"
     },
-    {
-      "family_id": "CNT-02-PALLET-BOX",
-      "group": "containers",
-      "label": "CNT-02-PALLET-BOX",
-      "prefix": "cnt-",
-      "dimensions_m": {
-        "x": 2.816,
-        "y": 1.16,
-        "z": 1.057,
-        "tolerance_pct": 2.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/containers/cnt-02-pallet-box.spec.json",
-          "bytes": 857,
-          "sha256": "c3819222aa9a0991fe8b9ea66602499936ac35934675cded1e05f59b279f4370"
-        },
-        "obj": {
-          "path": "q3c/containers/cnt-02-pallet-box.obj",
-          "bytes": 96203,
-          "sha256": "34d4cbdeeabd2c71a8d9959ec953033c8bf3949c4bb2ff39b2f420a9a18bb952"
-        }
-      }
-    },
-    {
-      "family_id": "CNT-03-TOOLBOX-CRATE",
-      "group": "containers",
-      "label": "CNT-03-TOOLBOX-CRATE",
-      "prefix": "cnt-",
-      "dimensions_m": {
-        "x": 2.933,
-        "y": 0.99,
-        "z": 0.557,
-        "tolerance_pct": 2.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/containers/cnt-03-toolbox-crate.spec.json",
-          "bytes": 945,
-          "sha256": "4e4b633c001d0777da93a67113ef3ad21ea11b459dbd84daf3603d0720535c81"
-        },
-        "obj": {
-          "path": "q3c/containers/cnt-03-toolbox-crate.obj",
-          "bytes": 107924,
-          "sha256": "8ee36a3c6c28b8a03909cfb810c78a262a3f4f6da61c7b50f08f1c3376ea3ed8"
-        }
-      }
+    "obj": {
+     "path": "q3c/containers/cnt-01-quadcon.obj",
+     "bytes": 49205,
+     "sha256": "3d317dca488ca32b28e40c3811ae9bd174f29b92417ac053f71311b86d49e927"
     }
-  ],
-  "basis": "proxy",
-  "dimensional_claim": false
+   }
+  },
+  {
+   "family_id": "CNT-02-PALLET-BOX",
+   "group": "containers",
+   "label": "CNT-02-PALLET-BOX",
+   "prefix": "cnt-",
+   "dimensions_m": {
+    "x": 2.816,
+    "y": 1.16,
+    "z": 1.057,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/containers/cnt-02-pallet-box.spec.json",
+     "bytes": 857,
+     "sha256": "c3819222aa9a0991fe8b9ea66602499936ac35934675cded1e05f59b279f4370"
+    },
+    "obj": {
+     "path": "q3c/containers/cnt-02-pallet-box.obj",
+     "bytes": 96203,
+     "sha256": "34d4cbdeeabd2c71a8d9959ec953033c8bf3949c4bb2ff39b2f420a9a18bb952"
+    }
+   }
+  },
+  {
+   "family_id": "CNT-03-TOOLBOX-CRATE",
+   "group": "containers",
+   "label": "CNT-03-TOOLBOX-CRATE",
+   "prefix": "cnt-",
+   "dimensions_m": {
+    "x": 2.933,
+    "y": 0.99,
+    "z": 0.557,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/containers/cnt-03-toolbox-crate.spec.json",
+     "bytes": 945,
+     "sha256": "4e4b633c001d0777da93a67113ef3ad21ea11b459dbd84daf3603d0720535c81"
+    },
+    "obj": {
+     "path": "q3c/containers/cnt-03-toolbox-crate.obj",
+     "bytes": 107924,
+     "sha256": "8ee36a3c6c28b8a03909cfb810c78a262a3f4f6da61c7b50f08f1c3376ea3ed8"
+    }
+   }
+  }
+ ],
+ "basis": "proxy",
+ "dimensional_claim": false
 }

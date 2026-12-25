@@ -1,44 +1,59 @@
 {
-  "schema": "eaf-asset-spec-v1",
-  "asset_id": "SUP-04-ROTARY-HAMMER",
-  "source_path": "packs/eaf/assets/q3c/support-b/sup-04-rotary-hammer.obj",
-  "asset_class": "hand_tool",
-  "lod": 0,
-  "basis": "provisional_proxy",
-  "dimensional_claim": false,
-  "fastener_policy": {
-    "par_12_excluded": true,
-    "lod_0_3_fastener_ban_enforced": true
+ "schema": "eaf-asset-spec-v1",
+ "asset_id": "SUP-04-ROTARY-HAMMER",
+ "source_path": "packs/eaf/assets/q3c/support-b/sup-04-rotary-hammer.obj",
+ "asset_class": "hand_tool",
+ "lod": 0,
+ "basis": "provisional_proxy",
+ "dimensional_claim": false,
+ "fastener_policy": {
+  "par_12_excluded": true,
+  "lod_0_3_fastener_ban_enforced": true
+ },
+ "dimensions_m": {
+  "x": 0.815,
+  "y": 0.195,
+  "z": 0.245,
+  "tolerance_pct": 2.0,
+  "tolerance_abs_m": 0.005
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "tolerance_m": 0.02
+ },
+ "required_subassemblies": [
+  {
+   "group_id": "body_teal"
   },
-  "dimensions_m": {
-    "x": 0.815,
-    "y": 0.195,
-    "z": 0.245,
-    "tolerance_pct": 2.0,
-    "tolerance_abs_m": 0.005
+  {
+   "group_id": "gear_metal"
   },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "tolerance_m": 0.02
+  {
+   "group_id": "bit_steel"
   },
-  "required_subassemblies": [
-    {
-      "group_id": "aux_side_handle"
-    },
-    {
-      "group_id": "bit_steel"
-    },
-    {
-      "group_id": "body_teal"
-    },
-    {
-      "group_id": "gear_metal"
-    },
-    {
-      "group_id": "grip_black"
-    },
-    {
-      "group_id": "trigger_controls"
-    }
-  ]
+  {
+   "group_id": "grip_black"
+  },
+  {
+   "group_id": "trigger_controls"
+  },
+  {
+   "group_id": "aux_side_handle"
+  }
+ ],
+ "display_name": "Rotary Hammer",
+ "fidelity_tier": "provisional_proxy",
+ "reference_sources": [
+  {
+   "id": "REF-GRAINGER-ROTARY-HAMMER-LINE",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Grainger rotary hammer line (family): SDS rotary hammer with teal body, gear housing, pistol grip, trigger controls, auxiliary side handle and bit; form follows the published line construction",
+   "status": "provisional_proxy",
+   "privacy_excluded": false
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-ROTARY-HAMMER-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ]
 }

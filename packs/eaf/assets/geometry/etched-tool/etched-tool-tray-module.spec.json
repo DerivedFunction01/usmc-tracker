@@ -1,47 +1,62 @@
 {
-  "schema": "eaf-asset-spec-v1",
-  "asset_id": "ETCHED-TOOL-TRAY-MODULE",
-  "source_path": "packs/eaf/assets/clusters/etched-tool/etched-tool-tray-module.obj",
-  "asset_class": "tool_case",
-  "lod": 0,
-  "basis": "provisional_proxy",
-  "dimensional_claim": false,
-  "fastener_policy": {
-    "par_12_excluded": true,
-    "lod_0_3_fastener_ban_enforced": true
+ "schema": "eaf-asset-spec-v1",
+ "asset_id": "ETCHED-TOOL-TRAY-MODULE",
+ "source_path": "packs/eaf/assets/clusters/etched-tool/etched-tool-tray-module.obj",
+ "asset_class": "tool_case",
+ "lod": 0,
+ "basis": "provisional_proxy",
+ "dimensional_claim": false,
+ "fastener_policy": {
+  "par_12_excluded": true,
+  "lod_0_3_fastener_ban_enforced": true
+ },
+ "dimensions_m": {
+  "x": 0.696,
+  "y": 0.095,
+  "z": 0.448,
+  "tolerance_pct": 2.0,
+  "tolerance_abs_m": 0.005
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "tolerance_m": 0.02
+ },
+ "required_subassemblies": [
+  {
+   "group_id": "tray_shell"
   },
-  "dimensions_m": {
-    "x": 0.696,
-    "y": 0.095,
-    "z": 0.448,
-    "tolerance_pct": 2.0,
-    "tolerance_abs_m": 0.005
+  {
+   "group_id": "foam_insert"
   },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "tolerance_m": 0.02
+  {
+   "group_id": "socket_row"
   },
-  "required_subassemblies": [
-    {
-      "group_id": "foam_insert"
-    },
-    {
-      "group_id": "handles"
-    },
-    {
-      "group_id": "label_plate"
-    },
-    {
-      "group_id": "ratchet_driver"
-    },
-    {
-      "group_id": "socket_row"
-    },
-    {
-      "group_id": "tray_shell"
-    },
-    {
-      "group_id": "wrench_row"
-    }
-  ]
+  {
+   "group_id": "wrench_row"
+  },
+  {
+   "group_id": "ratchet_driver"
+  },
+  {
+   "group_id": "handles"
+  },
+  {
+   "group_id": "label_plate"
+  }
+ ],
+ "display_name": "Tool Tray Module",
+ "fidelity_tier": "provisional_proxy",
+ "reference_sources": [
+  {
+   "id": "REF-GRAINGER-TOOL-TRAY-LINE",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Grainger tool tray / foam insert line (family): lipped tray with foam insert, socket row, wrench row and ratchet driver; form follows the published line construction at the standing envelope",
+   "status": "provisional_proxy",
+   "privacy_excluded": false
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-TOOL-TRAY-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ]
 }

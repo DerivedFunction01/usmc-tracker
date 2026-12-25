@@ -1,44 +1,59 @@
 {
-  "schema": "eaf-asset-spec-v1",
-  "asset_id": "BAY-06-ZONE-STATION",
-  "source_path": "packs/eaf/assets/clusters/bay-06/bay-06-zone-station.obj",
-  "asset_class": "structure",
-  "lod": 0,
-  "basis": "provisional_proxy",
-  "dimensional_claim": false,
-  "fastener_policy": {
-    "par_12_excluded": true,
-    "lod_0_3_fastener_ban_enforced": true
+ "schema": "eaf-asset-spec-v1",
+ "asset_id": "BAY-06-ZONE-STATION",
+ "source_path": "packs/eaf/assets/clusters/bay-06/bay-06-zone-station.obj",
+ "asset_class": "structure",
+ "lod": 0,
+ "basis": "provisional_proxy",
+ "dimensional_claim": false,
+ "fastener_policy": {
+  "par_12_excluded": true,
+  "lod_0_3_fastener_ban_enforced": true
+ },
+ "dimensions_m": {
+  "x": 4.24,
+  "y": 3.08,
+  "z": 3.24,
+  "tolerance_pct": 2.0,
+  "tolerance_abs_m": 0.005
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "tolerance_m": 0.02
+ },
+ "required_subassemblies": [
+  {
+   "group_id": "floor_perimeter"
   },
-  "dimensions_m": {
-    "x": 4.24,
-    "y": 3.08,
-    "z": 3.24,
-    "tolerance_pct": 2.0,
-    "tolerance_abs_m": 0.005
+  {
+   "group_id": "frame_columns"
   },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "tolerance_m": 0.02
+  {
+   "group_id": "rear_wall"
   },
-  "required_subassemblies": [
-    {
-      "group_id": "canopy_roof"
-    },
-    {
-      "group_id": "floor_perimeter"
-    },
-    {
-      "group_id": "frame_columns"
-    },
-    {
-      "group_id": "light_fixtures"
-    },
-    {
-      "group_id": "rear_wall"
-    },
-    {
-      "group_id": "workbench"
-    }
-  ]
+  {
+   "group_id": "canopy_roof"
+  },
+  {
+   "group_id": "workbench"
+  },
+  {
+   "group_id": "light_fixtures"
+  }
+ ],
+ "display_name": "Zone Station",
+ "fidelity_tier": "provisional_proxy",
+ "reference_sources": [
+  {
+   "id": "REF-GRAINGER-WORKSTATION-LINE",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Grainger workstation canopy line (family): column-framed work station with canopy roof, rear wall, workbench and overhead light fixtures; the standing installation envelope governs size, the line governs construction",
+   "status": "provisional_proxy",
+   "privacy_excluded": false
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-WORKSTATION-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ]
 }

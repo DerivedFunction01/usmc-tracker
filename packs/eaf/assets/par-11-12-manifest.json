@@ -1,88 +1,88 @@
 {
-  "schema": "class-assets-manifest",
-  "pack_id": "eaf",
-  "class": "par-11-12",
-  "generator": "",
-  "summary": {
-    "families": 3
-  },
-  "families": [
-    {
-      "family_id": "PAR-11-1",
-      "group": "par-11-12",
-      "label": "PAR-11-1",
-      "prefix": "par-",
-      "dimensions_m": {
-        "x": 0.39,
-        "y": 0.1504,
-        "z": 0.0591,
-        "tolerance_pct": 2.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/par-11-12/par-11-1.spec.json",
-          "bytes": 756,
-          "sha256": "983d0b4358fb46f7c26b819091cb60db297b358cfdba1a8604867b79c579c471"
-        },
-        "obj": {
-          "path": "q4/par-11-12/par-11-1.obj",
-          "bytes": 11614,
-          "sha256": "4ee3e375adf9580369ba95cad0552e470a866133f350f31c44b7e31cd682cb21"
-        }
-      }
+ "schema": "class-assets-manifest",
+ "pack_id": "eaf",
+ "class": "par-11-12",
+ "generator": "",
+ "summary": {
+  "families": 3
+ },
+ "families": [
+  {
+   "family_id": "PAR-11-1",
+   "group": "par-11-12",
+   "label": "PAR-11-1",
+   "prefix": "par-",
+   "dimensions_m": {
+    "x": 0.39,
+    "y": 0.1504,
+    "z": 0.0591,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/par-11-12/par-11-1.spec.json",
+     "bytes": 756,
+     "sha256": "983d0b4358fb46f7c26b819091cb60db297b358cfdba1a8604867b79c579c471"
     },
-    {
-      "family_id": "PAR-11-2",
-      "group": "par-11-12",
-      "label": "PAR-11-2",
-      "prefix": "par-",
-      "dimensions_m": {
-        "x": 0.1442,
-        "y": 0.18,
-        "z": 0.1427,
-        "tolerance_pct": 2.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/par-11-12/par-11-2.spec.json",
-          "bytes": 703,
-          "sha256": "787a74344e6b15a006cd6224f38967a4b679bf37363ad2d10b4bf83a068b8301"
-        },
-        "obj": {
-          "path": "q4/par-11-12/par-11-2.obj",
-          "bytes": 8329,
-          "sha256": "d6d5c3ba4c58f11cca12097e1df8db8f7ce196ccb6960fa9ce3e95c11bfae70a"
-        }
-      }
-    },
-    {
-      "family_id": "PAR-11-3",
-      "group": "par-11-12",
-      "label": "PAR-11-3",
-      "prefix": "par-",
-      "dimensions_m": {
-        "x": 0.3797,
-        "y": 0.0569,
-        "z": 0.252,
-        "tolerance_pct": 2.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/par-11-12/par-11-3.spec.json",
-          "bytes": 699,
-          "sha256": "e439f292143dce198f4b18fa6fa71ee447970411547bee2ea4eb5ced0b892db0"
-        },
-        "obj": {
-          "path": "q4/par-11-12/par-11-3.obj",
-          "bytes": 7040,
-          "sha256": "2dc0093c6e65b3cba2820d0dd6d666dc952d602858cb81e71254a24dde9e3511"
-        }
-      }
+    "obj": {
+     "path": "q4/par-11-12/par-11-1.obj",
+     "bytes": 11614,
+     "sha256": "4ee3e375adf9580369ba95cad0552e470a866133f350f31c44b7e31cd682cb21"
     }
-  ],
-  "basis": "proxy",
-  "dimensional_claim": false
+   }
+  },
+  {
+   "family_id": "PAR-11-2",
+   "group": "par-11-12",
+   "label": "PAR-11-2",
+   "prefix": "par-",
+   "dimensions_m": {
+    "x": 0.1442,
+    "y": 0.18,
+    "z": 0.1427,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/par-11-12/par-11-2.spec.json",
+     "bytes": 703,
+     "sha256": "787a74344e6b15a006cd6224f38967a4b679bf37363ad2d10b4bf83a068b8301"
+    },
+    "obj": {
+     "path": "q4/par-11-12/par-11-2.obj",
+     "bytes": 8329,
+     "sha256": "d6d5c3ba4c58f11cca12097e1df8db8f7ce196ccb6960fa9ce3e95c11bfae70a"
+    }
+   }
+  },
+  {
+   "family_id": "PAR-11-3",
+   "group": "par-11-12",
+   "label": "PAR-11-3",
+   "prefix": "par-",
+   "dimensions_m": {
+    "x": 0.3797,
+    "y": 0.0569,
+    "z": 0.252,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/par-11-12/par-11-3.spec.json",
+     "bytes": 699,
+     "sha256": "e439f292143dce198f4b18fa6fa71ee447970411547bee2ea4eb5ced0b892db0"
+    },
+    "obj": {
+     "path": "q4/par-11-12/par-11-3.obj",
+     "bytes": 7040,
+     "sha256": "2dc0093c6e65b3cba2820d0dd6d666dc952d602858cb81e71254a24dde9e3511"
+    }
+   }
+  }
+ ],
+ "basis": "proxy",
+ "dimensional_claim": false
 }

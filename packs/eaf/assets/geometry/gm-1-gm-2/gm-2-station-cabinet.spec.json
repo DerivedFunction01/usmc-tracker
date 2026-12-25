@@ -1,41 +1,56 @@
 {
-  "schema": "eaf-asset-spec-v1",
-  "asset_id": "GM-2-STATION-CABINET",
-  "source_path": "packs/eaf/assets/clusters/gm-1-gm-2/gm-2-station-cabinet.obj",
-  "asset_class": "structure",
-  "lod": 0,
-  "basis": "provisional_proxy",
-  "dimensional_claim": false,
-  "fastener_policy": {
-    "par_12_excluded": true,
-    "lod_0_3_fastener_ban_enforced": true
+ "schema": "eaf-asset-spec-v1",
+ "asset_id": "GM-2-STATION-CABINET",
+ "source_path": "packs/eaf/assets/clusters/gm-1-gm-2/gm-2-station-cabinet.obj",
+ "asset_class": "structure",
+ "lod": 0,
+ "basis": "provisional_proxy",
+ "dimensional_claim": false,
+ "fastener_policy": {
+  "par_12_excluded": true,
+  "lod_0_3_fastener_ban_enforced": true
+ },
+ "dimensions_m": {
+  "x": 1.27,
+  "y": 1.95,
+  "z": 0.706,
+  "tolerance_pct": 2.0,
+  "tolerance_abs_m": 0.005
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "tolerance_m": 0.02
+ },
+ "required_subassemblies": [
+  {
+   "group_id": "cabinet_base"
   },
-  "dimensions_m": {
-    "x": 1.27,
-    "y": 1.95,
-    "z": 0.706,
-    "tolerance_pct": 2.0,
-    "tolerance_abs_m": 0.005
+  {
+   "group_id": "cabinet_body"
   },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "tolerance_m": 0.02
+  {
+   "group_id": "doors"
   },
-  "required_subassemblies": [
-    {
-      "group_id": "cabinet_base"
-    },
-    {
-      "group_id": "cabinet_body"
-    },
-    {
-      "group_id": "doors"
-    },
-    {
-      "group_id": "hinges_handles"
-    },
-    {
-      "group_id": "vents"
-    }
-  ]
+  {
+   "group_id": "hinges_handles"
+  },
+  {
+   "group_id": "vents"
+  }
+ ],
+ "display_name": "Station Cabinet GM-2",
+ "fidelity_tier": "provisional_proxy",
+ "reference_sources": [
+  {
+   "id": "REF-ULINE-H-8421",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Uline modular drawer cabinet line, H-8421 anchor (Lyon-built): 30 in W x 28-1/4 in D x 59-1/4 in H frame class; this station form carries bins on both louvered doors of a tall cabinet at the standing envelope",
+   "status": "provisional_proxy",
+   "privacy_excluded": false
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-ULINE-H-8421); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ]
 }

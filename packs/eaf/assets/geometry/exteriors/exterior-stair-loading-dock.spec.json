@@ -1,159 +1,94 @@
 {
-  "schema_version": "1.0.0",
-  "asset_id": "EXTERIOR-STAIR-LOADING-DOCK",
-  "display_name": "Exterior Stair & Loading Dock",
-  "asset_class": "structure",
-  "fidelity_tier": "provisional_proxy",
-  "dimensional_claim": false,
-  "owner_determination_notes": "Tolerances follow the grounded form (max of tolerance_abs_m and tolerance_pct) per Dec 24 canonical spec_template.json; class floors in mesh_quality_gate.py are sanity floors declared as owner determinations.",
-  "coordinate_convention": {
-    "units": "meters",
-    "up_axis": "+Y",
-    "forward_axis": "+Z",
-    "right_operator_side": "+X",
-    "left_farside": "-X"
-  },
-  "dimensions_m": {
-    "x": 5.4,
-    "y": 2.29,
-    "z": 3.2,
-    "tolerance_pct": 1.0,
-    "basis": "proxy",
-    "tolerance_abs_m": 0.005
-  },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "ground_y_m": 0.0,
-    "tolerance_m": 0.02
-  },
-  "anchor_contract": {
-    "anchor_type": "slab_shell",
-    "base_level_id": "L1",
-    "top_level_id": null,
-    "cutout_polygons": [],
-    "basis": "proxy",
-    "dimensional_claim": false
-  },
-  "reference_sources": [
-    {
-      "id": "REF-PLAN-BATCH6",
-      "tier": "primary",
-      "type": "composition_plan",
-      "locator": "EAF-GENERIC-MAP-COMPOSITION-PLAN.md (11dXYC33ITzm4NCgUnfsOrtyxTB2XC3UK) Step 6 Batch 6",
-      "status": "provisional_proxy",
-      "privacy_excluded": false
-    },
-    {
-      "id": "REF-STD-BASIS",
-      "tier": "secondary",
-      "type": "standards_note",
-      "locator": "OSHA 29 CFR 1910.25/28/29 stair, guardrail (1.07 m), and 1.22 m dock height",
-      "status": "supported",
-      "privacy_excluded": false
-    }
-  ],
-  "required_subassemblies": [
-    {
-      "group_id": "DOCK-CONCRETE-PLATFORM",
-      "part_name": "Dock Concrete Platform",
-      "side": "centerline",
-      "station_x": "full_length",
-      "height_band_y": "mid_to_upper",
-      "facing_normal": "symmetric",
-      "parent_mount": "ground_plane_Y0",
-      "evidence_tier": "provisional_proxy"
-    },
-    {
-      "group_id": "DOCK-GUARDRAILS",
-      "part_name": "Dock Guardrails",
-      "side": "centerline",
-      "station_x": "full_length",
-      "height_band_y": "mid_to_upper",
-      "facing_normal": "symmetric",
-      "parent_mount": "ground_plane_Y0",
-      "evidence_tier": "provisional_proxy"
-    },
-    {
-      "group_id": "DOCK-HANDRAILS",
-      "part_name": "Dock Handrails",
-      "side": "centerline",
-      "station_x": "full_length",
-      "height_band_y": "mid_to_upper",
-      "facing_normal": "symmetric",
-      "parent_mount": "ground_plane_Y0",
-      "evidence_tier": "provisional_proxy"
-    },
-    {
-      "group_id": "DOCK-LEVELER-PLATE",
-      "part_name": "Dock Leveler Plate",
-      "side": "centerline",
-      "station_x": "full_length",
-      "height_band_y": "mid_to_upper",
-      "facing_normal": "symmetric",
-      "parent_mount": "ground_plane_Y0",
-      "evidence_tier": "provisional_proxy"
-    },
-    {
-      "group_id": "DOCK-RUBBER-BUMPERS",
-      "part_name": "Dock Rubber Bumpers",
-      "side": "centerline",
-      "station_x": "full_length",
-      "height_band_y": "mid_to_upper",
-      "facing_normal": "symmetric",
-      "parent_mount": "ground_plane_Y0",
-      "evidence_tier": "provisional_proxy"
-    },
-    {
-      "group_id": "DOCK-STAIR-STRINGERS",
-      "part_name": "Dock Stair Stringers",
-      "side": "centerline",
-      "station_x": "full_length",
-      "height_band_y": "mid_to_upper",
-      "facing_normal": "symmetric",
-      "parent_mount": "ground_plane_Y0",
-      "evidence_tier": "provisional_proxy"
-    },
-    {
-      "group_id": "DOCK-STAIR-TREADS",
-      "part_name": "Dock Stair Treads",
-      "side": "centerline",
-      "station_x": "full_length",
-      "height_band_y": "mid_to_upper",
-      "facing_normal": "symmetric",
-      "parent_mount": "ground_plane_Y0",
-      "evidence_tier": "provisional_proxy"
-    },
-    {
-      "group_id": "DOCK-YARD-RAMP",
-      "part_name": "Dock Yard Ramp",
-      "side": "centerline",
-      "station_x": "full_length",
-      "height_band_y": "mid_to_upper",
-      "facing_normal": "symmetric",
-      "parent_mount": "ground_plane_Y0",
-      "evidence_tier": "provisional_proxy"
-    }
-  ],
-  "unverified_or_proxy_notes": [
-    "Generic dock/stair/ramp assembly; exact bay dock count unverified.",
-    "Wave 2B fix: DOCK-CONCRETE-PLATFORM seated flush at Y=0.000 m, deck height normalized to 1.220 m, and DOCK-GUARDRAILS top rail normalized to 1.070 m above deck (2.290 m total, OSHA 1910.29(b)(1) compliant)."
-  ],
-  "required_verification_views": [
-    "ortho_front_-X",
-    "ortho_rear_+X",
-    "ortho_left_-Z",
-    "ortho_right_+Z",
-    "ortho_top_+Y",
-    "persp_3q_front_right",
-    "persp_3q_rear_left",
-    "closeup_key_subassemblies",
-    "clay_neutral",
-    "wireframe_overlay",
-    "reference_side_by_side_contact_sheet"
-  ],
-  "reuse_check": {
-    "existing_repo_candidates_checked": true,
-    "canonical_alias": null,
-    "notes": "No exterior loading dock/stair/ramp in prior staged folders."
+ "schema_version": "1.0.0",
+ "asset_id": "EXTERIOR-STAIR-LOADING-DOCK",
+ "display_name": "Exterior Stair & Loading Dock",
+ "asset_class": "structure",
+ "fidelity_tier": "provisional_proxy",
+ "dimensional_claim": false,
+ "owner_determination_notes": "Tolerances follow the grounded form (max of tolerance_abs_m and tolerance_pct) per Dec 24 canonical spec_template.json; class floors in mesh_quality_gate.py are sanity floors declared as owner determinations.",
+ "coordinate_convention": {
+  "units": "meters",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "right_operator_side": "+X",
+  "left_farside": "-X"
+ },
+ "dimensions_m": {
+  "x": 5.4,
+  "y": 2.29,
+  "z": 3.2,
+  "tolerance_pct": 1.0,
+  "basis": "proxy",
+  "tolerance_abs_m": 0.005
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "ground_y_m": 0.0,
+  "tolerance_m": 0.02
+ },
+ "anchor_contract": {
+  "anchor_type": "slab_shell",
+  "base_level_id": "L1",
+  "top_level_id": null,
+  "cutout_polygons": [],
+  "basis": "proxy",
+  "dimensional_claim": false
+ },
+ "reference_sources": [
+  {
+   "id": "REF-GRAINGER-DOCK-LINE",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Grainger loading dock equipment line (family): concrete platform with dock leveler plate, rubber bumpers, steel stair with stringers, treads and handrails, guardrails and yard ramp; the standing installation envelope governs size, the line governs construction",
+   "status": "provisional_proxy",
+   "privacy_excluded": false
   }
+ ],
+ "required_subassemblies": [
+  {
+   "group_id": "DOCK-CONCRETE-PLATFORM"
+  },
+  {
+   "group_id": "DOCK-LEVELER-PLATE"
+  },
+  {
+   "group_id": "DOCK-RUBBER-BUMPERS"
+  },
+  {
+   "group_id": "DOCK-STAIR-TREADS"
+  },
+  {
+   "group_id": "DOCK-STAIR-STRINGERS"
+  },
+  {
+   "group_id": "DOCK-HANDRAILS"
+  },
+  {
+   "group_id": "DOCK-GUARDRAILS"
+  },
+  {
+   "group_id": "DOCK-YARD-RAMP"
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-DOCK-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ],
+ "required_verification_views": [
+  "ortho_front_-X",
+  "ortho_rear_+X",
+  "ortho_left_-Z",
+  "ortho_right_+Z",
+  "ortho_top_+Y",
+  "persp_3q_front_right",
+  "persp_3q_rear_left",
+  "closeup_key_subassemblies",
+  "clay_neutral",
+  "wireframe_overlay",
+  "reference_side_by_side_contact_sheet"
+ ],
+ "reuse_check": {
+  "existing_repo_candidates_checked": true,
+  "canonical_alias": null,
+  "notes": "No exterior loading dock/stair/ramp in prior staged folders."
+ }
 }

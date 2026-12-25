@@ -1,41 +1,56 @@
 {
-  "schema": "eaf-asset-spec-v1",
-  "asset_id": "SUP-02-FLUID-HAZMAT",
-  "source_path": "packs/eaf/assets/q3c/support-a/sup-02-fluid-hazmat.obj",
-  "asset_class": "structure",
-  "lod": 0,
-  "basis": "provisional_proxy",
-  "dimensional_claim": false,
-  "fastener_policy": {
-    "par_12_excluded": true,
-    "lod_0_3_fastener_ban_enforced": true
+ "schema": "eaf-asset-spec-v1",
+ "asset_id": "SUP-02-FLUID-HAZMAT",
+ "source_path": "packs/eaf/assets/q3c/support-a/sup-02-fluid-hazmat.obj",
+ "asset_class": "structure",
+ "lod": 0,
+ "basis": "provisional_proxy",
+ "dimensional_claim": false,
+ "fastener_policy": {
+  "par_12_excluded": true,
+  "lod_0_3_fastener_ban_enforced": true
+ },
+ "dimensions_m": {
+  "x": 1.71,
+  "y": 1.34,
+  "z": 0.912,
+  "tolerance_pct": 2.0,
+  "tolerance_abs_m": 0.005
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "tolerance_m": 0.02
+ },
+ "required_subassemblies": [
+  {
+   "group_id": "drip_pan"
   },
-  "dimensions_m": {
-    "x": 1.71,
-    "y": 1.34,
-    "z": 0.912,
-    "tolerance_pct": 2.0,
-    "tolerance_abs_m": 0.005
+  {
+   "group_id": "drum_55gal"
   },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "tolerance_m": 0.02
+  {
+   "group_id": "jerry_can"
   },
-  "required_subassemblies": [
-    {
-      "group_id": "brass_valve"
-    },
-    {
-      "group_id": "drip_pan"
-    },
-    {
-      "group_id": "drum_55gal"
-    },
-    {
-      "group_id": "jerry_can"
-    },
-    {
-      "group_id": "n2_cylinder"
-    }
-  ]
+  {
+   "group_id": "n2_cylinder"
+  },
+  {
+   "group_id": "brass_valve"
+  }
+ ],
+ "display_name": "Fluid Hazmat Cluster",
+ "fidelity_tier": "provisional_proxy",
+ "reference_sources": [
+  {
+   "id": "REF-GRAINGER-FLUID-HANDLING-LINE",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Grainger fluid handling line (family): 55-gal drum, jerry can and nitrogen cylinder with brass valve carried on a drip pan; forms follow the published line constructions at the standing envelope",
+   "status": "provisional_proxy",
+   "privacy_excluded": false
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-FLUID-HANDLING-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ]
 }

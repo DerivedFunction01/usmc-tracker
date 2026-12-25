@@ -1,1667 +1,1667 @@
 {
-  "schema": "mos-pack-manifest-v1",
-  "schema_name": "pack-manifest",
-  "pack_id": "eaf",
-  "mos_id": "EAF-7011",
-  "display_name": "EAF Tracker",
-  "short_label": "EAF",
-  "pack_namespace": "packs/eaf/",
-  "assets_ver": "assets-314-v3.3.1",
-  "dimensional_claim": false,
-  "basis": "proxy",
-  "mounts": [
-    "common",
-    "generic-structures"
-  ],
-  "capabilities": {
-    "bom_hierarchy": false,
-    "media_assets": true,
-    "spatial_models": true,
-    "triage_holds": false,
-    "work_packages": false
+ "schema": "mos-pack-manifest-v1",
+ "schema_name": "pack-manifest",
+ "pack_id": "eaf",
+ "mos_id": "EAF-7011",
+ "display_name": "EAF Tracker",
+ "short_label": "EAF",
+ "pack_namespace": "packs/eaf/",
+ "assets_ver": "assets-314-v3.3.2",
+ "dimensional_claim": false,
+ "basis": "proxy",
+ "mounts": [
+  "common",
+  "generic-structures"
+ ],
+ "capabilities": {
+  "bom_hierarchy": false,
+  "media_assets": true,
+  "spatial_models": true,
+  "triage_holds": false,
+  "work_packages": false
+ },
+ "counts": {
+  "assets": 314,
+  "assemblies": 0,
+  "parts": 0,
+  "manuals": 0,
+  "figures": 89,
+  "callouts": 0
+ },
+ "files": [
+  {
+   "path": "assets/bay-06-manifest.json",
+   "bytes": 1482,
+   "sha256": "9a4048a9306c38da3363d6e754ad73c5d0320382576089ef3316be71eea95bdb"
   },
-  "counts": {
-    "assets": 314,
-    "assemblies": 0,
-    "parts": 0,
-    "manuals": 0,
-    "figures": 89,
-    "callouts": 0
+  {
+   "path": "assets/clusters/bay-06/bay-06-worktable-cart.obj",
+   "bytes": 7733,
+   "sha256": "dc6e5536b8a6a8d8fdaa20ebe1a763d5ce38ca2d5b77bc521c3d2a5a4ab3c322"
   },
-  "files": [
-    {
-      "path": "assets/bay-06-manifest.json",
-      "bytes": 1682,
-      "sha256": "94a50d84c1ee242cabadbfa6eee642725570e8eaf8bab1e5ac10e0201c81a537"
-    },
-    {
-      "path": "assets/clusters/bay-06/bay-06-worktable-cart.obj",
-      "bytes": 70062,
-      "sha256": "011f27645432d47a3e661c6ad24cbf17546be3f5adebc39dd080ee7034b255ae"
-    },
-    {
-      "path": "assets/clusters/bay-06/bay-06-zone-station-front.svg",
-      "bytes": 3390,
-      "sha256": "3470c1b9368792a3f4d433c8e70c0b1aa7038cf8c665fe1a84bdc3285c1ca6b2"
-    },
-    {
-      "path": "assets/clusters/bay-06/bay-06-zone-station.obj",
-      "bytes": 32301,
-      "sha256": "7bd8047123569f66e6365d4bd736f300320583d4323c148b20446a9872b933c3"
-    },
-    {
-      "path": "assets/clusters/bay-06/bay-06-zone-station-top.svg",
-      "bytes": 3283,
-      "sha256": "52a77af46d8737f07ed313eb42efe7a47b128c216a93ce6605c28c0d960cc0a2"
-    },
-    {
-      "path": "assets/clusters/bay-06/lod1/bay-06-worktable-cart.obj",
-      "bytes": 62666,
-      "sha256": "3a8dc976df34db3feb6100ceeb876e552b02880e7773a36b63d9101cbc80f003"
-    },
-    {
-      "path": "assets/clusters/bay-06/lod1/bay-06-zone-station.obj",
-      "bytes": 32306,
-      "sha256": "58ea457db3fdc8b39c86f7e7abc50eccc643820617e2c33df31e53ff0560ace6"
-    },
-    {
-      "path": "assets/clusters/bay-06/lod2/bay-06-worktable-cart.obj",
-      "bytes": 55254,
-      "sha256": "a14a0e57c159e8efa646cd7d6ae383a5a861a5110ab86b97d4d1bb4da7475f11"
-    },
-    {
-      "path": "assets/clusters/bay-06/lod2/bay-06-zone-station.obj",
-      "bytes": 32306,
-      "sha256": "9310db0af788ef6c11768ee42084c8e9c20b38488b21072f0e582dca8fbee86f"
-    },
-    {
-      "path": "assets/clusters/bay-06/lod3/bay-06-worktable-cart.obj",
-      "bytes": 47563,
-      "sha256": "181543b2a67e258ce68926404543611ca22da150ee2942f753ce78340af45035"
-    },
-    {
-      "path": "assets/clusters/bay-06/lod3/bay-06-zone-station.obj",
-      "bytes": 26132,
-      "sha256": "54d59a8e8cb4d814c0ef4e5e70e9b0e9595ad44e2fda8ff685a915f9ac844ed8"
-    },
-    {
-      "path": "assets/clusters/etched-tool/etched-shadowboard-rack-front.svg",
-      "bytes": 3767,
-      "sha256": "464d20105fcd800e0ad470ee40a1f6cdca2b2a197cfb432eb7f43134da989eaf"
-    },
-    {
-      "path": "assets/clusters/etched-tool/etched-shadowboard-rack.obj",
-      "bytes": 61589,
-      "sha256": "35d79bb8b715b386658b2f215d91d5f345d708bc3d1e76302f4cb83f14127d4e"
-    },
-    {
-      "path": "assets/clusters/etched-tool/etched-tool-tray-module.obj",
-      "bytes": 59064,
-      "sha256": "80e0d39d5927d3f00025d2d28c978e449119aed9c8eb0cb8a9227264e538d459"
-    },
-    {
-      "path": "assets/clusters/etched-tool/etched-tool-tray-module-top.svg",
-      "bytes": 3190,
-      "sha256": "3f68ea803c719f83bd518f3bcacef0872d01b04c426342b3f4611d2dc84d18d9"
-    },
-    {
-      "path": "assets/clusters/etched-tool/lod1/etched-shadowboard-rack.obj",
-      "bytes": 52954,
-      "sha256": "616f6e04eabc277d6c6149990eb7feff8b4396beea975f18c3735a8f42aace1d"
-    },
-    {
-      "path": "assets/clusters/etched-tool/lod1/etched-tool-tray-module.obj",
-      "bytes": 49713,
-      "sha256": "e37c70920325b6cfa1fb8d48ff9df14841ce1bddbf3f3cb2d230d4bdcdad1e28"
-    },
-    {
-      "path": "assets/clusters/etched-tool/lod2/etched-shadowboard-rack.obj",
-      "bytes": 44606,
-      "sha256": "786630dd621166a27ea927a27bda552d6672e3a5c74d8f39356d3baf9904a865"
-    },
-    {
-      "path": "assets/clusters/etched-tool/lod2/etched-tool-tray-module.obj",
-      "bytes": 41025,
-      "sha256": "64a8675e793adde2549ead0183e7bb7ce6b7ff631d750546dd32f3562cb246e1"
-    },
-    {
-      "path": "assets/clusters/etched-tool/lod3/etched-shadowboard-rack.obj",
-      "bytes": 33711,
-      "sha256": "c7ec0a641ececc695c53e0a5b1f2c233364b6e8cda50f8796d13093ec94c4f1a"
-    },
-    {
-      "path": "assets/clusters/etched-tool/lod3/etched-tool-tray-module.obj",
-      "bytes": 30263,
-      "sha256": "a9d79e3ae759d68cf722e9f2741d0d00a82b8884a1749f816a8cb84d4bc139f8"
-    },
-    {
-      "path": "assets/clusters/gm-1-gm-2/gm-1-station-cabinet-front.svg",
-      "bytes": 3830,
-      "sha256": "fb088e08bfcfbaa6d462ace57ec993fb0c0c49196f2004d1a907b4683807d2b9"
-    },
-    {
-      "path": "assets/clusters/gm-1-gm-2/gm-1-station-cabinet.obj",
-      "bytes": 79454,
-      "sha256": "3161a1c3fe2661a296c71dbfea6347fb742db70ffbfbde9bf171778c1bf409e3"
-    },
-    {
-      "path": "assets/clusters/gm-1-gm-2/gm-1-station-cabinet-top.svg",
-      "bytes": 3113,
-      "sha256": "b3ec14dbaa667387517cc1c9b52499288afa34f0e41fcc480f04c24143980c62"
-    },
-    {
-      "path": "assets/clusters/gm-1-gm-2/gm-2-station-cabinet-front.svg",
-      "bytes": 3412,
-      "sha256": "fce50ee7d129b0009d2dfe5e7fdc19a3d87902b1edafd87c72a0299f27d7bfb4"
-    },
-    {
-      "path": "assets/clusters/gm-1-gm-2/gm-2-station-cabinet.obj",
-      "bytes": 41131,
-      "sha256": "7a0bc9f0338ccf33fbfdcc4f02f9d5b904cd40cd5cb9ab803476d0be15dcb0c7"
-    },
-    {
-      "path": "assets/clusters/gm-1-gm-2/lod1/gm-1-station-cabinet.obj",
-      "bytes": 70223,
-      "sha256": "da70d3cc0baf610a2f70e24bbfff28d7234f7df888ab50cfa08f87384d349cbe"
-    },
-    {
-      "path": "assets/clusters/gm-1-gm-2/lod1/gm-2-station-cabinet.obj",
-      "bytes": 37776,
-      "sha256": "23fd3c3c6dce74f9fa7fad67b5047d2b2c094b8da8d2b89ce198b2000bfe4e36"
-    },
-    {
-      "path": "assets/clusters/gm-1-gm-2/lod2/gm-1-station-cabinet.obj",
-      "bytes": 61003,
-      "sha256": "e102df65096c0d5e50f7be8c60761081ca295d16d9de02f3659077fe2e2384d8"
-    },
-    {
-      "path": "assets/clusters/gm-1-gm-2/lod2/gm-2-station-cabinet.obj",
-      "bytes": 34416,
-      "sha256": "c861e30525af4bebe5f2c401605f3a28942c29a642bb1af7f65685d8ad4cf89c"
-    },
-    {
-      "path": "assets/clusters/gm-1-gm-2/lod3/gm-1-station-cabinet.obj",
-      "bytes": 49841,
-      "sha256": "c12c8f6d3ea3210afb1e2a25a552a684ef10a5958f0c13c47d7eb5efde6ed937"
-    },
-    {
-      "path": "assets/clusters/gm-1-gm-2/lod3/gm-2-station-cabinet.obj",
-      "bytes": 28924,
-      "sha256": "d5d4bb89b2266398f57b02048831b81130a446700cd3a6e9cb455d0edc74fe92"
-    },
-    {
-      "path": "assets/clusters/grey-shelf-misc/grey-shelf-generic-bin.obj",
-      "bytes": 20677,
-      "sha256": "4b833b5b78fafe79dd598fc4d64f78dfbf482f82f4a5e8b3b339bf943d83f166"
-    },
-    {
-      "path": "assets/clusters/grey-shelf-misc/grey-shelf-generic-bin-side.svg",
-      "bytes": 2937,
-      "sha256": "4c282d6ddd8527ba1ec4297b2b593c3bb1f7a69d2e7336a4e88569e94cf249ec"
-    },
-    {
-      "path": "assets/clusters/grey-shelf-misc/grey-shelf-rack-unit-front.svg",
-      "bytes": 3441,
-      "sha256": "7264849ab87e22b83526f99fce42dc71291aa300a9e0c923a89490290ab215a4"
-    },
-    {
-      "path": "assets/clusters/grey-shelf-misc/grey-shelf-rack-unit.obj",
-      "bytes": 47532,
-      "sha256": "de1c07db7158a9e5437204a34a4550c0fcd899d50ed908078a84f7011e0fd4a8"
-    },
-    {
-      "path": "assets/clusters/grey-shelf-misc/itm-01200-snapon-multimeter-front.svg",
-      "bytes": 5632,
-      "sha256": "058b0c6afd17d051fb88646677079c492c034eb24fcbc2883f23162cd67b3091"
-    },
-    {
-      "path": "assets/clusters/grey-shelf-misc/itm-01200-snapon-multimeter.obj",
-      "bytes": 53274,
-      "sha256": "ee239ba8953e36ec4c1b4e8087b89472ba67dce89f392fc6e19594b2a322e74c"
-    },
-    {
-      "path": "assets/clusters/grey-shelf-misc/lod1/grey-shelf-generic-bin.obj",
-      "bytes": 20682,
-      "sha256": "6e85df89a375d26b42e019522fe44c2bf6e319f3f76a6a406afa3bfccce8fb4a"
-    },
-    {
-      "path": "assets/clusters/grey-shelf-misc/lod1/grey-shelf-rack-unit.obj",
-      "bytes": 47537,
-      "sha256": "67cd35cdb11f8436a2c903b5000a061c398d2f7f57cb62a20cafe5cfcd743a07"
-    },
-    {
-      "path": "assets/clusters/grey-shelf-misc/lod1/itm-01200-snapon-multimeter.obj",
-      "bytes": 47607,
-      "sha256": "e361c664c3559b6f68c2af20c8838438515277c4a5d7d832f5bd3569fff1a7cf"
-    },
-    {
-      "path": "assets/clusters/grey-shelf-misc/lod2/grey-shelf-generic-bin.obj",
-      "bytes": 20682,
-      "sha256": "2df7cce5cae8bf3b923e4f2a785ed25d337c766933272cbc3fbb76440bd485bf"
-    },
-    {
-      "path": "assets/clusters/grey-shelf-misc/lod2/grey-shelf-rack-unit.obj",
-      "bytes": 47537,
-      "sha256": "e49188ade4a104061d2ff690fcdf8cfea35154b8ac87aab7ee7b53030747c182"
-    },
-    {
-      "path": "assets/clusters/grey-shelf-misc/lod2/itm-01200-snapon-multimeter.obj",
-      "bytes": 42353,
-      "sha256": "4d28fd03c31d515e8e77a397f07d87118933ad4f7b3ffaed2a8ad34cbf2ffdcb"
-    },
-    {
-      "path": "assets/clusters/grey-shelf-misc/lod3/grey-shelf-generic-bin.obj",
-      "bytes": 18362,
-      "sha256": "7441d52667bf8ed14e588e91e2f377d1e20140917de6b8704629704fedbcfe30"
-    },
-    {
-      "path": "assets/clusters/grey-shelf-misc/lod3/grey-shelf-rack-unit.obj",
-      "bytes": 44869,
-      "sha256": "8b3c91d2264b9aa2edbd8f6da6f2c949ea3e97a14d2710e3b5f412c2da65582e"
-    },
-    {
-      "path": "assets/clusters/grey-shelf-misc/lod3/itm-01200-snapon-multimeter.obj",
-      "bytes": 34344,
-      "sha256": "4a013ab0e8a76a51c9364b76a9c0dcb3aa94ba9d67ecbd81c3a599cc8eeb06ba"
-    },
-    {
-      "path": "assets/containers-manifest.json",
-      "bytes": 2416,
-      "sha256": "568eadb8f05959edd1d97f1752b3659cee07317ca04b78933f5bd196613b3afc"
-    },
-    {
-      "path": "assets/etched-tool-manifest.json",
-      "bytes": 1750,
-      "sha256": "3e767bb49e12612ef809c28dd3d4bacb175a2e48b878a6d77bb9ff4322373bc4"
-    },
-    {
-      "path": "assets/exteriors-manifest.json",
-      "bytes": 1099,
-      "sha256": "8f70e27bab4a1904ca78ad5a90bf45b5a21ecd8104f564a9a9f590b71618605f"
-    },
-    {
-      "path": "assets/geometry/bay-06/bay-06-worktable-cart.spec.json",
-      "bytes": 852,
-      "sha256": "61e7138cca82cc2b6a2696f314ab361fd64cdc8ba6c5a6006cf11741732da1b8"
-    },
-    {
-      "path": "assets/geometry/bay-06/bay-06-zone-station.spec.json",
-      "bytes": 866,
-      "sha256": "8a98bd7f555c280ace7252d7f570fbca54ea7a2f5ffc7b3060a50cc6a05ce856"
-    },
-    {
-      "path": "assets/geometry/containers/cnt-01-quadcon.spec.json",
-      "bytes": 810,
-      "sha256": "3d04723b6d9f99c8a68401baaa21ff4179ceda895ce4ba51f4f5626faeeca1fd"
-    },
-    {
-      "path": "assets/geometry/containers/cnt-02-pallet-box.spec.json",
-      "bytes": 857,
-      "sha256": "c3819222aa9a0991fe8b9ea66602499936ac35934675cded1e05f59b279f4370"
-    },
-    {
-      "path": "assets/geometry/containers/cnt-03-toolbox-crate.spec.json",
-      "bytes": 945,
-      "sha256": "4e4b633c001d0777da93a67113ef3ad21ea11b459dbd84daf3603d0720535c81"
-    },
-    {
-      "path": "assets/geometry/etched-tool/etched-shadowboard-rack.spec.json",
-      "bytes": 829,
-      "sha256": "d1711d2280ba302a2c0e607fad258d7b280ec08a6f9f616ac73a74e424f85bd8"
-    },
-    {
-      "path": "assets/geometry/etched-tool/etched-tool-tray-module.spec.json",
-      "bytes": 918,
-      "sha256": "bf8590fe931a29f77cb7012501e9a4621ae9f84c739e67ca23ce15561b2a3ebf"
-    },
-    {
-      "path": "assets/geometry/exteriors/exterior-stair-loading-dock.spec.json",
-      "bytes": 5004,
-      "sha256": "309c7cd35298014f13dce4c8b1c027e80c00bf089e4e8ec25ce567ddc7e8c455"
-    },
-    {
-      "path": "assets/geometry/gm-1-gm-2/gm-1-station-cabinet.spec.json",
-      "bytes": 811,
-      "sha256": "7639c324ffc251a4c79bdd098d21b9544ea745a88922b0e2511402d1e3712160"
-    },
-    {
-      "path": "assets/geometry/gm-1-gm-2/gm-2-station-cabinet.spec.json",
-      "bytes": 815,
-      "sha256": "bc858eaa2a589d1816a07eba2785123bd3f372935af234f2a703c638000353da"
-    },
-    {
-      "path": "assets/geometry/grey-shelf-misc/grey-shelf-generic-bin.spec.json",
-      "bytes": 794,
-      "sha256": "0eec62dc41d4a292723a27b5a43e5b1fc5146004021e8787be914810606a94b0"
-    },
-    {
-      "path": "assets/geometry/grey-shelf-misc/grey-shelf-rack-unit.spec.json",
-      "bytes": 778,
-      "sha256": "eee40aa94e0f68e1a32f87ca3ddbb20fd8c5e259a1b489f4b6463e0196787384"
-    },
-    {
-      "path": "assets/geometry/grey-shelf-misc/itm-01200-snapon-multimeter.spec.json",
-      "bytes": 971,
-      "sha256": "b55999ed00b671cbb440e9941c27e22af3fb56fae5e6af629a63b2bb67361db1"
-    },
-    {
-      "path": "assets/geometry/interiors/int-toilet-urinal-suite.spec.json",
-      "bytes": 4051,
-      "sha256": "475814ef3c2224ee522e859c96266fcdfcdd1c41690bcb84eff0720588b6a0fb"
-    },
-    {
-      "path": "assets/geometry/major/maj-06-vipir-l204.spec.json",
-      "bytes": 889,
-      "sha256": "ec84bf7bd4b6a0dd93c988076ffd639091a99a68bda1b47edcda61866012d42c"
-    },
-    {
-      "path": "assets/geometry/major/maj-08-mtvr-mk23.spec.json",
-      "bytes": 1142,
-      "sha256": "f8ebe6f6bf3b4d4b758db04c721636453419a9c8864b37911638a2f0d675e13a"
-    },
-    {
-      "path": "assets/geometry/mep/mep-exit-sign-illuminated.spec.json",
-      "bytes": 4134,
-      "sha256": "63691926a1ac8928a9f21f3350aaa3a50d0ad6a32673fea380f74d787aa85891"
-    },
-    {
-      "path": "assets/geometry/obj/dcp-f83.spec.json",
-      "bytes": 1235,
-      "sha256": "bdf03b11029da8671879a2f86f4374b28cbeec656e882b1a5789f12bc287ae29"
-    },
-    {
-      "path": "assets/geometry/obj/geoprobe-outer-shell.spec.json",
-      "bytes": 1024,
-      "sha256": "4bbeb32aabce907fe67a1567855da5e433b21e5b74c8ba3f554ee5f5117edf4c"
-    },
-    {
-      "path": "assets/geometry/obj/hmmwv-m998.spec.json",
-      "bytes": 1332,
-      "sha256": "760f0c0382df551cde84ab4dd294d3a61de70b2cb91538a056df4df62b8b5323"
-    },
-    {
-      "path": "assets/geometry/obj/m31-outer-shell.spec.json",
-      "bytes": 2442,
-      "sha256": "2c7abff58a899716feac8d4c55c8312978a02773eb0b7653b146e94a1cda3048"
-    },
-    {
-      "path": "assets/geometry/par-01/par-01-1.spec.json",
-      "bytes": 703,
-      "sha256": "3a1f2baaef1369abca08523bdb1437952c3ea59248abfb16e58196fea5c137f1"
-    },
-    {
-      "path": "assets/geometry/par-01/par-01-2.spec.json",
-      "bytes": 705,
-      "sha256": "d17a0bc5d6ff9981c4c0b0c3a6e9252f52f6a6f0fd56540ece8a57380815d376"
-    },
-    {
-      "path": "assets/geometry/par-01/par-01-3.spec.json",
-      "bytes": 797,
-      "sha256": "51949237e964001ef2ac3a84b1cd20c35a325e7f1b7397987f17b3eb57ec4421"
-    },
-    {
-      "path": "assets/geometry/par-01/par-01-4.spec.json",
-      "bytes": 796,
-      "sha256": "5480c14974e20b979263368e3f11fac1f0ad82dc9ae84c83b4ec38a34c7aed15"
-    },
-    {
-      "path": "assets/geometry/par-01/par-01-5.spec.json",
-      "bytes": 784,
-      "sha256": "898f7c8eba3595223816b738b271e9dd72eb0fc57e6c25c43b509dda1d82368e"
-    },
-    {
-      "path": "assets/geometry/par-02/par-02-1.spec.json",
-      "bytes": 706,
-      "sha256": "e63df523ffc01b074ae1ce534ee41cde5e31c327684773b3db59907d931b6d74"
-    },
-    {
-      "path": "assets/geometry/par-02/par-02-2.spec.json",
-      "bytes": 705,
-      "sha256": "e3766753dcd81dc94759c279e3615f399b823c59f570adb44ff250dff516699f"
-    },
-    {
-      "path": "assets/geometry/par-02/par-02-3.spec.json",
-      "bytes": 705,
-      "sha256": "3aaf7fd0dd7e76789b346e2ba42387bbdde66f3f50e79e6a9950a9d2e44b8531"
-    },
-    {
-      "path": "assets/geometry/par-02/par-02-4.spec.json",
-      "bytes": 796,
-      "sha256": "7ab0e704aa8e19c278b94c2a1f27194c037395efb03bb5a8f4895a8e6d96847c"
-    },
-    {
-      "path": "assets/geometry/par-02/par-02-5.spec.json",
-      "bytes": 697,
-      "sha256": "bf00848c4687c00ccaa085fcf63012a09fd79e101b40202a1447eb3837a2e62a"
-    },
-    {
-      "path": "assets/geometry/par-03-04/par-03-1.spec.json",
-      "bytes": 752,
-      "sha256": "b0da1487b60676798f843849f03a5f4bc8e63e6560dc558bf3fc0832fd3e490d"
-    },
-    {
-      "path": "assets/geometry/par-03-04/par-03-2.spec.json",
-      "bytes": 751,
-      "sha256": "f2bd9400a8ac9855bf178d3af413806289f470b7394c485cf52cb9b6cc1e7108"
-    },
-    {
-      "path": "assets/geometry/par-03-04/par-03-3.spec.json",
-      "bytes": 785,
-      "sha256": "6ce0159192df9d85fb5f0a7a8b997d22c90c6fd8cfe77618c0f88b221267cc81"
-    },
-    {
-      "path": "assets/geometry/par-03-04/par-04-1.spec.json",
-      "bytes": 753,
-      "sha256": "a728aa4925763d5fc94b0804f50648e825d5a3b39498480c1c44e1de2c3d5eaf"
-    },
-    {
-      "path": "assets/geometry/par-03-04/par-04-2.spec.json",
-      "bytes": 756,
-      "sha256": "65a260e6c88da17915e939647e3858c498298f7f849c41b8ae0572bf0518dd9b"
-    },
-    {
-      "path": "assets/geometry/par-03-04/par-04-3.spec.json",
-      "bytes": 750,
-      "sha256": "d21eeba84e1b6143fc7d8756e3f3932ad03968892e4eaf4bc6c83407981268f2"
-    },
-    {
-      "path": "assets/geometry/par-03-04/par-04-4.spec.json",
-      "bytes": 752,
-      "sha256": "19a81209b31542282a7cf696c55fd811a5f368029d3514fc5163d10620b8d0fb"
-    },
-    {
-      "path": "assets/geometry/par-05-06/par-05-1.spec.json",
-      "bytes": 789,
-      "sha256": "c90a8b9dbe9cf890530984d36cf9bb44f89e5cb2ae181b6c7a95b03aae95da04"
-    },
-    {
-      "path": "assets/geometry/par-05-06/par-05-2.spec.json",
-      "bytes": 790,
-      "sha256": "d74e7786419aa0b0b9a0deb9c2f5564cf838969a9862f1d3b813ee8cccdaaad4"
-    },
-    {
-      "path": "assets/geometry/par-05-06/par-05-3.spec.json",
-      "bytes": 789,
-      "sha256": "7487635e3e0253869d45a4194f8c7149152da583851ff83c57491cfbd0f5f6f3"
-    },
-    {
-      "path": "assets/geometry/par-05-06/par-06-1.spec.json",
-      "bytes": 707,
-      "sha256": "baaa71371e252331f8d9366a79148bca109b6f49936d81cb24e10a7c4437fded"
-    },
-    {
-      "path": "assets/geometry/par-05-06/par-06-2.spec.json",
-      "bytes": 705,
-      "sha256": "ac63494289607dd990d94dfe9a9603df821e407846b8585a32699010153ca8e5"
-    },
-    {
-      "path": "assets/geometry/par-05-06/par-06-3.spec.json",
-      "bytes": 701,
-      "sha256": "fca89ac428f3100d0bc7c1380e0332aeb58c21501c86b56aecfc981b6c0ceea4"
-    },
-    {
-      "path": "assets/geometry/par-05-06/par-06-4.spec.json",
-      "bytes": 701,
-      "sha256": "5f76c8893d3201e681a168dc61498dffdba8b969393cd4305e729020932a3a86"
-    },
-    {
-      "path": "assets/geometry/par-07-08/par-07-1.spec.json",
-      "bytes": 701,
-      "sha256": "fa88383843c46b11140610595f69d940a953d82fdb4e40e3624e527f79f2b41d"
-    },
-    {
-      "path": "assets/geometry/par-07-08/par-07-2.spec.json",
-      "bytes": 702,
-      "sha256": "5b5569cc901b0818b30b3129f06d34165d0b03bd306e917512a0b234ee52546b"
-    },
-    {
-      "path": "assets/geometry/par-07-08/par-07-3.spec.json",
-      "bytes": 702,
-      "sha256": "dc976f2cee3337908f50f82656efb5abe4290ead7134a35d944204147a7c883c"
-    },
-    {
-      "path": "assets/geometry/par-07-08/par-08-1.spec.json",
-      "bytes": 741,
-      "sha256": "789f3b53e0e5da753b42e2f75eee6ba7fb91190a051c3568130fede810368075"
-    },
-    {
-      "path": "assets/geometry/par-07-08/par-08-2.spec.json",
-      "bytes": 708,
-      "sha256": "fedcb5c73352bbf9c0050ea9e127966a79b3d2d36648f9a7c52161dfb237a541"
-    },
-    {
-      "path": "assets/geometry/par-07-08/par-08-3.spec.json",
-      "bytes": 661,
-      "sha256": "47a0da04340631cf3c3ff50fa22908c516edc57f7917d8828ebb57b745e5c94d"
-    },
-    {
-      "path": "assets/geometry/par-09-10/par-09-1.spec.json",
-      "bytes": 703,
-      "sha256": "92c210b9d1f95793b5bc6b9c03093c0def8bd1410bb6c1f91eec75d9d09cec36"
-    },
-    {
-      "path": "assets/geometry/par-09-10/par-09-2.spec.json",
-      "bytes": 701,
-      "sha256": "42e2cf7a9026fd6c353dd8f41cda078789ff435ea723a8c538c538e2241aefc4"
-    },
-    {
-      "path": "assets/geometry/par-09-10/par-09-3.spec.json",
-      "bytes": 700,
-      "sha256": "219aacf43c53673bd3aa2e35bf7747e72cdf69263bd63680f72842cd21ffa0d5"
-    },
-    {
-      "path": "assets/geometry/par-09-10/par-10-1.spec.json",
-      "bytes": 751,
-      "sha256": "d74bb920e7df10abcbaa4f2c363c7e55b96468790b9d513a1fdd13164d93a055"
-    },
-    {
-      "path": "assets/geometry/par-09-10/par-10-2.spec.json",
-      "bytes": 703,
-      "sha256": "5a4e2f17a2ee1c85bdd940a362d5d8f1c01ced1c6e49c9220ec2b8ff7782ea13"
-    },
-    {
-      "path": "assets/geometry/par-09-10/par-10-3.spec.json",
-      "bytes": 751,
-      "sha256": "3617f67d7b5a98ac349df8c9dc250a6a674fb1aefef1b216c35ac55338d5363c"
-    },
-    {
-      "path": "assets/geometry/par-11-12/par-11-1.spec.json",
-      "bytes": 756,
-      "sha256": "983d0b4358fb46f7c26b819091cb60db297b358cfdba1a8604867b79c579c471"
-    },
-    {
-      "path": "assets/geometry/par-11-12/par-11-2.spec.json",
-      "bytes": 703,
-      "sha256": "787a74344e6b15a006cd6224f38967a4b679bf37363ad2d10b4bf83a068b8301"
-    },
-    {
-      "path": "assets/geometry/par-11-12/par-11-3.spec.json",
-      "bytes": 699,
-      "sha256": "e439f292143dce198f4b18fa6fa71ee447970411547bee2ea4eb5ced0b892db0"
-    },
-    {
-      "path": "assets/geometry/par-13-14/par-13-1.spec.json",
-      "bytes": 749,
-      "sha256": "fb7e05efccd4b04a3a74a56bf535ce5945eca72b224a26e5a61b6c8a5e1ed1f1"
-    },
-    {
-      "path": "assets/geometry/par-13-14/par-13-2.spec.json",
-      "bytes": 703,
-      "sha256": "7766aba0f163f3f2e0ac25b28969e6e4c436e579577525d22b6cc47ff8a814bd"
-    },
-    {
-      "path": "assets/geometry/par-13-14/par-13-3.spec.json",
-      "bytes": 701,
-      "sha256": "e35865fb076867a2c75487e1334dcc53c7d6dfe9fe8063f9b1e98351947d1107"
-    },
-    {
-      "path": "assets/geometry/par-13-14/par-14-1.spec.json",
-      "bytes": 706,
-      "sha256": "f8a04d480d675335d1aeba9a0a0404d3442ae1d41f15e2cdef754fb9e9cecd38"
-    },
-    {
-      "path": "assets/geometry/par-13-14/par-14-2.spec.json",
-      "bytes": 705,
-      "sha256": "e9d4baf365861c51c18de4c3b3ce4409d440ffa8633a1431b69fd7cd69f28684"
-    },
-    {
-      "path": "assets/geometry/par-15-16/par-15-1.spec.json",
-      "bytes": 787,
-      "sha256": "bc887b0d3b0263fc2c784be4906cb95b46824be90fe7434808f81d988931d583"
-    },
-    {
-      "path": "assets/geometry/par-15-16/par-15-2.spec.json",
-      "bytes": 700,
-      "sha256": "218778a2bdd7881abd0552d3bfdd2484b1a2ad882fb589bfd361fd687a75e942"
-    },
-    {
-      "path": "assets/geometry/par-15-16/par-16-1.spec.json",
-      "bytes": 712,
-      "sha256": "ff39a0cf4db3756ba66122688a22a10dab8938933d26b1fd67f8c1b76c4da733"
-    },
-    {
-      "path": "assets/geometry/par-15-16/par-16-2.spec.json",
-      "bytes": 707,
-      "sha256": "dc3f83ea6fb322dfea52ae7244714e475a14d38fb08fe52798eab202151af976"
-    },
-    {
-      "path": "assets/geometry/support-a/sup-01-generator.spec.json",
-      "bytes": 891,
-      "sha256": "70a7c2736c8bbb764411b53b524e350147ec9e6bcaddc90166b2c95adb391c9c"
-    },
-    {
-      "path": "assets/geometry/support-a/sup-02-fluid-hazmat.spec.json",
-      "bytes": 809,
-      "sha256": "2fe930bd53c9160dd47e9ab59c70f2c2c44379ca93f8b89de2f682c565bb15e0"
-    },
-    {
-      "path": "assets/geometry/support-a/sup-03-bottle-jack.spec.json",
-      "bytes": 850,
-      "sha256": "794c9e6fa690d0d21dbac0eb715e4cd2399b067d9decb50c5ed03ba4a529fe5e"
-    },
-    {
-      "path": "assets/geometry/support-b/sup-04-rotary-hammer.spec.json",
-      "bytes": 867,
-      "sha256": "b53da95c3f37f2da07d29791ca43bba92b3a013d1e7b996eef4372cce4d73bed"
-    },
-    {
-      "path": "assets/geometry/support-b/sup-05-pull-test-kit.spec.json",
-      "bytes": 859,
-      "sha256": "6d9ff3934220d94ec2445862b3b659450ff94356ee57f39595055f27c095d7f8"
-    },
-    {
-      "path": "assets/gm-1-gm-2-manifest.json",
-      "bytes": 1703,
-      "sha256": "1b303aba2fc107268a392c57b70fa3c02e0fae0d35ea965c3e6565da0159b602"
-    },
-    {
-      "path": "assets/grey-shelf-misc-manifest.json",
-      "bytes": 2555,
-      "sha256": "96fb77d8238b64d0c182367868c05bebc9c92e99f22297917128383cdf70f6cb"
-    },
-    {
-      "path": "assets/interiors-manifest.json",
-      "bytes": 1117,
-      "sha256": "84b046703dd883263dd61a1c7b007e8ba75f39c112d6cae5ca116ed02cbd346b"
-    },
-    {
-      "path": "assets/major-manifest.json",
-      "bytes": 1641,
-      "sha256": "f769fe6e92b351da95d94772cc0669364c4f09a653e788ca8700fddf08ef7d0b"
-    },
-    {
-      "path": "assets/mep-manifest.json",
-      "bytes": 1050,
-      "sha256": "c937d284a742bdd39107435d110d1c3f946a576fd2e4bb2dfae1eeac14fcf546"
-    },
-    {
-      "path": "assets/obj/Q1/m31-outer-shell.obj",
-      "bytes": 410236,
-      "sha256": "5e2f0b66ca5988cc8b80fef1375702e8974e953375d6bea382d127156f25df85"
-    },
-    {
-      "path": "assets/obj/Q3A/hmmwv-m998.obj",
-      "bytes": 141935,
-      "sha256": "e9843804e8314ce1c036d56ed894f636a92b57edeea2ab79fa846f7448b96cfd"
-    },
-    {
-      "path": "assets/obj/Q3B/dcp-f83.obj",
-      "bytes": 35266,
-      "sha256": "caa2e9c02b0bd10805c093f026be9c8e0124998f6557ac65ee0b74c9eee9f3f9"
-    },
-    {
-      "path": "assets/obj/Q3B/geoprobe-outer-shell.obj",
-      "bytes": 183020,
-      "sha256": "ba589ee700411506c9e7f49cb5f9c3e145b1043104fee0ac454206e8b2913329"
-    },
-    {
-      "path": "assets/obj/exteriors/exterior-stair-loading-dock.obj",
-      "bytes": 31394,
-      "sha256": "1ea14eb04d995f8a4c53ade1703fedd664a27d41615b8d4a705f156ee13ddd6c"
-    },
-    {
-      "path": "assets/obj/interiors/int-toilet-urinal-suite.obj",
-      "bytes": 39717,
-      "sha256": "80d9fe92a1f4f04c7473663bafaecef7a547f24435a84f0f720c8f80771026e0"
-    },
-    {
-      "path": "assets/obj/mep/mep-exit-sign-illuminated.obj",
-      "bytes": 34202,
-      "sha256": "232917adc5e645be8f874c04a1834daaa801bc7db2c390dab6e2c5cc7807e3ea"
-    },
-    {
-      "path": "assets/obj-manifest.json",
-      "bytes": 3011,
-      "sha256": "71cdac00417e4229a54762ee02d2496aeb7957a93cd77e5d33b1d660ad974f4e"
-    },
-    {
-      "path": "assets/packs/embedded-meshes-v2.1.json",
-      "bytes": 417767,
-      "sha256": "5f2fe75d76c63703ef068f686a5752ccaecf02ab91112924b50f24ff92e9bc1f"
-    },
-    {
-      "path": "assets/par-01-manifest.json",
-      "bytes": 3642,
-      "sha256": "62bd095d3cc55f4e24a6035cf26dcc634c34d7c67d1ab7a2bf9d2db5515fb2c4"
-    },
-    {
-      "path": "assets/par-02-manifest.json",
-      "bytes": 3648,
-      "sha256": "ac4cc91491f5b7a32de19a259e6f90306793a64af84ae9d4592d57a52548f9dd"
-    },
-    {
-      "path": "assets/par-03-04-manifest.json",
-      "bytes": 5081,
-      "sha256": "be4b8b5760aa3d86a785aae964ef0a7dbe43bdf101e274a39d7a783bf02255d5"
-    },
-    {
-      "path": "assets/par-05-06-manifest.json",
-      "bytes": 5083,
-      "sha256": "6a2a94bb597f67a96c6dbe0b1de991e6971e59afce4e96edad6875f40871fe18"
-    },
-    {
-      "path": "assets/par-07-08-manifest.json",
-      "bytes": 4506,
-      "sha256": "918f6036552625577198d2e00f4234e1675589f879edb84626b8dd569e731f3c"
-    },
-    {
-      "path": "assets/par-09-10-manifest.json",
-      "bytes": 4378,
-      "sha256": "81bc8a2d6bfce0db1e2ef196c370803cc40304e94d1155f8c1bc9756768fe152"
-    },
-    {
-      "path": "assets/par-11-12-manifest.json",
-      "bytes": 2298,
-      "sha256": "4db7cb61ce7bf0c613e06b365fbd0d220c1306bef7ba94706915eb1d79f50531"
-    },
-    {
-      "path": "assets/par-13-14-manifest.json",
-      "bytes": 3687,
-      "sha256": "d68dff43808dc377a291282a8f341ddad565f7f28eecde75ae5fb814eaedc824"
-    },
-    {
-      "path": "assets/par-15-16-manifest.json",
-      "bytes": 2995,
-      "sha256": "b082394617ef7970cfa6a5747dbb5dbc9886e3597172234d7ef341fd67fc5e25"
-    },
-    {
-      "path": "assets/q3c/containers/cnt-01-quadcon-front.svg",
-      "bytes": 45941,
-      "sha256": "cde4e4ff2fda631a93e1958be7744e75b674941e3c3f070648a0d8a32eadd24d"
-    },
-    {
-      "path": "assets/q3c/containers/cnt-01-quadcon.obj",
-      "bytes": 49205,
-      "sha256": "3d317dca488ca32b28e40c3811ae9bd174f29b92417ac053f71311b86d49e927"
-    },
-    {
-      "path": "assets/q3c/containers/cnt-01-quadcon-side.svg",
-      "bytes": 45439,
-      "sha256": "42dbbced7ca9ac627dc7416f22d77c6be4c47d05f3cd1d8ee75cce71feee87e2"
-    },
-    {
-      "path": "assets/q3c/containers/cnt-01-quadcon-top.svg",
-      "bytes": 45317,
-      "sha256": "6b6674e2ec14b5476dbeaead99dd391608c2419d699a6dd9b3ccffc5f2776507"
-    },
-    {
-      "path": "assets/q3c/containers/cnt-02-pallet-box-front.svg",
-      "bytes": 10327,
-      "sha256": "eaa7d8dab34f3d2cc46fdfa132a713acb793ef7d89e4b8a00940bb2a854fd9d0"
-    },
-    {
-      "path": "assets/q3c/containers/cnt-02-pallet-box.obj",
-      "bytes": 96203,
-      "sha256": "34d4cbdeeabd2c71a8d9959ec953033c8bf3949c4bb2ff39b2f420a9a18bb952"
-    },
-    {
-      "path": "assets/q3c/containers/cnt-02-pallet-box-side.svg",
-      "bytes": 10241,
-      "sha256": "2c26dd7966f0d0027d30f02e930d6be9770dd48d905f9e7d17df3a874e80ecb7"
-    },
-    {
-      "path": "assets/q3c/containers/cnt-02-pallet-box-top.svg",
-      "bytes": 10167,
-      "sha256": "6095c2ae22a01f0246eead2ce8f8e024df39c5874ecf93a25be045c09c1f449b"
-    },
-    {
-      "path": "assets/q3c/containers/cnt-03-toolbox-crate-front.svg",
-      "bytes": 21575,
-      "sha256": "e4d58558a4a38ac112f22c24f6b5136803574096e3f3ca0e0b879367ec428810"
-    },
-    {
-      "path": "assets/q3c/containers/cnt-03-toolbox-crate.obj",
-      "bytes": 107924,
-      "sha256": "8ee36a3c6c28b8a03909cfb810c78a262a3f4f6da61c7b50f08f1c3376ea3ed8"
-    },
-    {
-      "path": "assets/q3c/containers/cnt-03-toolbox-crate-side.svg",
-      "bytes": 21301,
-      "sha256": "52efd2b90f5334e2a481fb394b7b3a777de44a5a2523609b4d6fc78621cda117"
-    },
-    {
-      "path": "assets/q3c/containers/cnt-03-toolbox-crate-top.svg",
-      "bytes": 21111,
-      "sha256": "ee7ed977f8a2b40f99e1f76afe054369eeb88113fd082901f5a823cdae70d80f"
-    },
-    {
-      "path": "assets/q3c/containers/lod1/cnt-02-pallet-box.obj",
-      "bytes": 94368,
-      "sha256": "5ecd6c53cf2990b2bd13c6f7d61ffce3654ea1d1d52c41a047d543395b2e8f1e"
-    },
-    {
-      "path": "assets/q3c/containers/lod1/cnt-03-toolbox-crate.obj",
-      "bytes": 98620,
-      "sha256": "f4d0def2882a237e75cc61b777a3b77c154edbd2ed3b1770912ed32cc1a97ff9"
-    },
-    {
-      "path": "assets/q3c/containers/lod2/cnt-02-pallet-box.obj",
-      "bytes": 81968,
-      "sha256": "134cae5984c7ff2481517a10bb69e74d9cdd07a2a21c5552f61c211e0801327f"
-    },
-    {
-      "path": "assets/q3c/containers/lod2/cnt-03-toolbox-crate.obj",
-      "bytes": 89353,
-      "sha256": "c1b30742962c693951e5c2fad17f663b656b17f87edeef91901a077d76597777"
-    },
-    {
-      "path": "assets/q3c/containers/lod3/cnt-02-pallet-box.obj",
-      "bytes": 76864,
-      "sha256": "5be0b12e1cf43e7bed103b11f226e2ef491aff059986c6319e11dc1f3f5ff9dd"
-    },
-    {
-      "path": "assets/q3c/containers/lod3/cnt-03-toolbox-crate.obj",
-      "bytes": 76439,
-      "sha256": "95874fab2b893fcd37ee7a12e17aa93e9f1a83b488524c3e930fa1c8097db7a6"
-    },
-    {
-      "path": "assets/q3c/major/maj-06-vipir-l204-front.svg",
-      "bytes": 39355,
-      "sha256": "c6a7412d3a486ed9d989b023e73da6fc3438ac8c19f5d257a64afd029b2afdf4"
-    },
-    {
-      "path": "assets/q3c/major/maj-06-vipir-l204.obj",
-      "bytes": 21421,
-      "sha256": "7f8b566c7ff06ba1e3e57e0ca2e2c5d13047f6ef78386a0e48c662990a660136"
-    },
-    {
-      "path": "assets/q3c/major/maj-06-vipir-l204-side.svg",
-      "bytes": 39293,
-      "sha256": "db1c4642f409f57a0d17c354339be4eab276da20d848e951d5827ccfad3369cf"
-    },
-    {
-      "path": "assets/q3c/major/maj-06-vipir-l204-top.svg",
-      "bytes": 39235,
-      "sha256": "7d24573db7883d24bf1d64acad0e9c15e31edae32c8b26596dd8e048f75fb324"
-    },
-    {
-      "path": "assets/q3c/major/maj-08-mtvr-mk23-front.svg",
-      "bytes": 89011,
-      "sha256": "da0ab9714406b2bc8c2b4ec6a1a2d250b4708cf9c5053c50f0bda59b64b34b56"
-    },
-    {
-      "path": "assets/q3c/major/maj-08-mtvr-mk23.obj",
-      "bytes": 76407,
-      "sha256": "266f15c7e072709b065b037dc205e05002250ffb2cab144121a4b4bdf0ce4b54"
-    },
-    {
-      "path": "assets/q3c/major/maj-08-mtvr-mk23-side.svg",
-      "bytes": 88313,
-      "sha256": "c39c16e74721112b45fb20ae8506d9f37d77fbb5cf803fda34e1a8be845b7874"
-    },
-    {
-      "path": "assets/q3c/major/maj-08-mtvr-mk23-top.svg",
-      "bytes": 87377,
-      "sha256": "69173406784279ad88efd4e1aa0330e5a302af087a7c7c1819ec9eeb2c715ccb"
-    },
-    {
-      "path": "assets/q3c/support-a/lod1/sup-03-bottle-jack.obj",
-      "bytes": 29500,
-      "sha256": "f0a810bf2f05c45d57fef7ff68e3d47f28c11869b0218311c1c30bcdcd26a546"
-    },
-    {
-      "path": "assets/q3c/support-a/lod2/sup-03-bottle-jack.obj",
-      "bytes": 23242,
-      "sha256": "ca1506294de3d3431c064b6864e2ff88a39026146371c79791fbe5a57fd34169"
-    },
-    {
-      "path": "assets/q3c/support-a/lod3/sup-03-bottle-jack.obj",
-      "bytes": 17051,
-      "sha256": "1398933d5995d3ac1b5a9a3d11d76634f5777f73855b09bb984a82d4d563e3b9"
-    },
-    {
-      "path": "assets/q3c/support-a/sup-01-generator-front.svg",
-      "bytes": 34229,
-      "sha256": "8b391be955a615363fbb62a307d6b06991594012eef6ebc033f367c459e62c93"
-    },
-    {
-      "path": "assets/q3c/support-a/sup-01-generator.obj",
-      "bytes": 30013,
-      "sha256": "f9353d5e6d1c014a21e39253943363b4dd3ae0a60b38d8d0e35a84ed74070a65"
-    },
-    {
-      "path": "assets/q3c/support-a/sup-01-generator-side.svg",
-      "bytes": 34081,
-      "sha256": "9fa15e21499cba6c06f183557139d986e49c4fa1a6851dda4ef373e77590a837"
-    },
-    {
-      "path": "assets/q3c/support-a/sup-01-generator-top.svg",
-      "bytes": 34035,
-      "sha256": "7fc9920f97c1f08862c14ef58f298a8b4f2cc94d638a49e504836ba89de40461"
-    },
-    {
-      "path": "assets/q3c/support-a/sup-02-fluid-hazmat-front.svg",
-      "bytes": 44333,
-      "sha256": "7d0aff8983dcd091dd4de6d45df1a4679c40ae1cbb57fe648b1a567b436cc90d"
-    },
-    {
-      "path": "assets/q3c/support-a/sup-02-fluid-hazmat.obj",
-      "bytes": 16887,
-      "sha256": "d2bbfb565f37804e2f1031e3c6b99d491b8981474ff26d2885bb1d09a353c78b"
-    },
-    {
-      "path": "assets/q3c/support-a/sup-02-fluid-hazmat-side.svg",
-      "bytes": 44295,
-      "sha256": "4a7362de5b42e7e16e537f1c801399fd38819bf1d75ed99ebf0d7c0d98414a93"
-    },
-    {
-      "path": "assets/q3c/support-a/sup-02-fluid-hazmat-top.svg",
-      "bytes": 43809,
-      "sha256": "a3c78187b98766ffb490c0326154b9c847fdc30c9292c661bdb2a7bbea17af41"
-    },
-    {
-      "path": "assets/q3c/support-a/sup-03-bottle-jack-front.svg",
-      "bytes": 23664,
-      "sha256": "48757dd78c2850cba5593492e67243e483a8f5cf68f9bc8da0072edb50322db0"
-    },
-    {
-      "path": "assets/q3c/support-a/sup-03-bottle-jack.obj",
-      "bytes": 35879,
-      "sha256": "31afd1383ae937889aba9cbf3054b6d048879fd174179b7792754e8e46cd2c89"
-    },
-    {
-      "path": "assets/q3c/support-a/sup-03-bottle-jack-side.svg",
-      "bytes": 23490,
-      "sha256": "84772901ff6d15d1060a5026215c00231f9ccda5d98237efebb74c03554c919e"
-    },
-    {
-      "path": "assets/q3c/support-a/sup-03-bottle-jack-top.svg",
-      "bytes": 23398,
-      "sha256": "3571ce0bb463f7c1768594b76b4021c1af0af17cf2db3c244323738a6adb62d9"
-    },
-    {
-      "path": "assets/q3c/support-b/lod1/sup-04-rotary-hammer.obj",
-      "bytes": 55966,
-      "sha256": "1902486465e2af9a7e4cc38f30ad15e725c1f0325744ed4c04b6e13b537b7cd5"
-    },
-    {
-      "path": "assets/q3c/support-b/lod1/sup-05-pull-test-kit.obj",
-      "bytes": 52504,
-      "sha256": "bd495e7bdf3b7ecce082ed53a453a7704d60959cda38b0e9b50c904bac6f1e26"
-    },
-    {
-      "path": "assets/q3c/support-b/lod2/sup-04-rotary-hammer.obj",
-      "bytes": 46077,
-      "sha256": "9b95e1c2cb705c34c463d8af545559ba2bd14c27f9d81de59dd08f656e034135"
-    },
-    {
-      "path": "assets/q3c/support-b/lod2/sup-05-pull-test-kit.obj",
-      "bytes": 42239,
-      "sha256": "8aa2451954da17476549d4fefa61df5b5bc6d09358535ba129852da13b4462ef"
-    },
-    {
-      "path": "assets/q3c/support-b/lod3/sup-04-rotary-hammer.obj",
-      "bytes": 35719,
-      "sha256": "bcbf9b9677fbe59108a2eda145df558dd5d634cea7b67aa59804303a29362bb8"
-    },
-    {
-      "path": "assets/q3c/support-b/lod3/sup-05-pull-test-kit.obj",
-      "bytes": 30729,
-      "sha256": "9b90e5fa31d4f25966ada0df8a401f52cac5b1f26d8693a880cface62fe8f7a1"
-    },
-    {
-      "path": "assets/q3c/support-b/sup-04-rotary-hammer-front.svg",
-      "bytes": 16515,
-      "sha256": "06311f4ecf23b47bbdb4c70c0257546193a3a216a5370e7c8429b914bec1939e"
-    },
-    {
-      "path": "assets/q3c/support-b/sup-04-rotary-hammer.obj",
-      "bytes": 65957,
-      "sha256": "5a350f7b9862aee1665f59fd32b3066ffa5a4cc652fde9d4536b9ba00374df13"
-    },
-    {
-      "path": "assets/q3c/support-b/sup-04-rotary-hammer-side.svg",
-      "bytes": 16545,
-      "sha256": "371e51074dfccd748a09ef9a1c55deb9af4ce6ae6a9dc8b93ef1b0b19ea73fb8"
-    },
-    {
-      "path": "assets/q3c/support-b/sup-04-rotary-hammer-top.svg",
-      "bytes": 16587,
-      "sha256": "623c412168034625a236ac1d0f6dd9973f0d7e6cb6548f005c369421ef19cbd0"
-    },
-    {
-      "path": "assets/q3c/support-b/sup-05-pull-test-kit-front.svg",
-      "bytes": 15564,
-      "sha256": "5d510c250531d22d3a2f0585cd9d3e7b77a43cb47edf85384af9534e14046b7c"
-    },
-    {
-      "path": "assets/q3c/support-b/sup-05-pull-test-kit.obj",
-      "bytes": 63340,
-      "sha256": "470e8cd6b0056007714701341d94aa69387447ef3993661ecdcd393813537b1e"
-    },
-    {
-      "path": "assets/q3c/support-b/sup-05-pull-test-kit-side.svg",
-      "bytes": 15514,
-      "sha256": "04d4893741864e15ea41b19306af13fbfd75419f7896de6c4a31aa861dbc0e6f"
-    },
-    {
-      "path": "assets/q3c/support-b/sup-05-pull-test-kit-top.svg",
-      "bytes": 15798,
-      "sha256": "b8d01713fb96194e287c2681ace44dfda498694a180b0e6d9994898faf513218"
-    },
-    {
-      "path": "assets/q4/par-01/par-01-1.obj",
-      "bytes": 8244,
-      "sha256": "760ab5e28455d9887e75a812dd2dc3e1bd54130476024e2ff8dbb837d362efd7"
-    },
-    {
-      "path": "assets/q4/par-01/par-01-1.svg",
-      "bytes": 3913,
-      "sha256": "44e431d1c2de1399f51e1c17e53e8dcd9b74aa4095cce8f5213dfe7b6e04bc8f"
-    },
-    {
-      "path": "assets/q4/par-01/par-01-2.obj",
-      "bytes": 10559,
-      "sha256": "59902943622a76a707308dd54d19b3f7eda6f7f872a148186fa651b190e02e06"
-    },
-    {
-      "path": "assets/q4/par-01/par-01-2.svg",
-      "bytes": 3981,
-      "sha256": "fe79bd358aa0147eae443f0f5b9dfcf5adeec385149ac9edccf0438fea2c1c30"
-    },
-    {
-      "path": "assets/q4/par-01/par-01-3.obj",
-      "bytes": 18051,
-      "sha256": "0610ddbd4bfa3c863201d5bd8a52cabbeaa7d416baaf176d76adde41babebc1b"
-    },
-    {
-      "path": "assets/q4/par-01/par-01-3.svg",
-      "bytes": 3552,
-      "sha256": "fab7db73c80ea34c7d63c1acda3d8e92385ba2a2fa82df2364d07033cb900db0"
-    },
-    {
-      "path": "assets/q4/par-01/par-01-4.obj",
-      "bytes": 15997,
-      "sha256": "82db91b3673e35489454103e9d9a57da67afa9bfeae73f4c5e85e68081671eb8"
-    },
-    {
-      "path": "assets/q4/par-01/par-01-4.svg",
-      "bytes": 3935,
-      "sha256": "5e1989ae6fb0c744136ab90f286a7a37f249892c756e71d5bad106f8c47189ab"
-    },
-    {
-      "path": "assets/q4/par-01/par-01-5.obj",
-      "bytes": 10042,
-      "sha256": "e424d836f6e79d526f3d8ef51ac72ba7c43fd08f75a0065b6fd75a199a19385c"
-    },
-    {
-      "path": "assets/q4/par-01/par-01-5.svg",
-      "bytes": 3481,
-      "sha256": "1c3de26b0b06b16dcd04065254a9210294f07513b00ad9701ba1efdda17c48ca"
-    },
-    {
-      "path": "assets/q4/par-02/par-02-1.obj",
-      "bytes": 17848,
-      "sha256": "93289f7fc1cfa39746af47e31994dd368adc5b4721fa9d86ab0c190d657359b0"
-    },
-    {
-      "path": "assets/q4/par-02/par-02-1.svg",
-      "bytes": 3104,
-      "sha256": "3ec1bc0c7398d22a9da635c3e5646fb4d55730219d8edfcc99fb7c9a3eef8895"
-    },
-    {
-      "path": "assets/q4/par-02/par-02-2.obj",
-      "bytes": 19349,
-      "sha256": "a81dd07dcaec32462a2c0829f610e2177ba512f24661bc0ae0e34558214bc732"
-    },
-    {
-      "path": "assets/q4/par-02/par-02-2.svg",
-      "bytes": 3104,
-      "sha256": "2a65ef3bfb9e6f7bfcab56e2130a623cd31374b7bb20f8996692723e20de9110"
-    },
-    {
-      "path": "assets/q4/par-02/par-02-3.obj",
-      "bytes": 14737,
-      "sha256": "575c1620b175b29b2ecbff35cf9672989ad70055300f738796c666d00aca20bd"
-    },
-    {
-      "path": "assets/q4/par-02/par-02-3.svg",
-      "bytes": 3073,
-      "sha256": "8990e554802e632bda5b993e96890daefdfbfc4fdfd7bfe15d140f2c73e66051"
-    },
-    {
-      "path": "assets/q4/par-02/par-02-4.obj",
-      "bytes": 7798,
-      "sha256": "43ff33405d040583da1d0447a42119e7c18249377cb33e5b0618f12a375d10c6"
-    },
-    {
-      "path": "assets/q4/par-02/par-02-4.svg",
-      "bytes": 2802,
-      "sha256": "41aa4351d282e91c5eed0d8e1cac919d1f9f90735130004db0a66661ba02cf7e"
-    },
-    {
-      "path": "assets/q4/par-02/par-02-5.obj",
-      "bytes": 4851,
-      "sha256": "1057515d1ae163ba464f2460355a04448170061921f0338b0ac40089cc286792"
-    },
-    {
-      "path": "assets/q4/par-02/par-02-5.svg",
-      "bytes": 2681,
-      "sha256": "1deb11af6662377906c123117bf32a5a49af0ff83597a3bb2e37d683479b897d"
-    },
-    {
-      "path": "assets/q4/par-03-04/par-03-1.obj",
-      "bytes": 13833,
-      "sha256": "3113f06bfbe2a093b7ee23b650cb2c8f6ed4ae1ed79771182994a9b93a8732b1"
-    },
-    {
-      "path": "assets/q4/par-03-04/par-03-1.svg",
-      "bytes": 3854,
-      "sha256": "52c87ae3ec9057ddfb250e4c697b8e4470bd6812424914bef938ff750c60ba89"
-    },
-    {
-      "path": "assets/q4/par-03-04/par-03-2.obj",
-      "bytes": 11215,
-      "sha256": "90cb7c2a0b0ec9a0d6c9d5f1f1848c16d44ddd375fd60bcee98ee81468ad11c7"
-    },
-    {
-      "path": "assets/q4/par-03-04/par-03-2.svg",
-      "bytes": 3374,
-      "sha256": "8769e58b29966c1de8cbf372f04877f3f07b6b15ac04123e8a38d0b11f12a37f"
-    },
-    {
-      "path": "assets/q4/par-03-04/par-03-3.obj",
-      "bytes": 10906,
-      "sha256": "a2b03a0d5d570073da400c91f4af8307f20bee0b05fdb9822e0890d2fa03cb05"
-    },
-    {
-      "path": "assets/q4/par-03-04/par-03-3.svg",
-      "bytes": 3297,
-      "sha256": "2d7741c841bceefd585be5c1394dfd7bf11c658ff6c4f1b9774675fe1ef399a4"
-    },
-    {
-      "path": "assets/q4/par-03-04/par-04-1.obj",
-      "bytes": 10167,
-      "sha256": "fcd1c5ba2bf80710c4fe4e5d9a94170846196efa02719ebcdf5377d96463a05d"
-    },
-    {
-      "path": "assets/q4/par-03-04/par-04-1.svg",
-      "bytes": 3007,
-      "sha256": "d79ffe620a805ed249456a60b25a31f5aaa61b0d590fa8d26e035a32e6556454"
-    },
-    {
-      "path": "assets/q4/par-03-04/par-04-2.obj",
-      "bytes": 10042,
-      "sha256": "3b2da6a9b207f9f0a34d4ed077f71d4f428408b10d3aeae70812a6f54ba6f782"
-    },
-    {
-      "path": "assets/q4/par-03-04/par-04-2.svg",
-      "bytes": 2988,
-      "sha256": "530235ac60e753fc68e0b922efb31613ad82384c94e3e4648ab837ea614fe06a"
-    },
-    {
-      "path": "assets/q4/par-03-04/par-04-3.obj",
-      "bytes": 11018,
-      "sha256": "5a6983d1fe2afa9269f712748e22c98e6921298818fcf621564ca73f86c4d355"
-    },
-    {
-      "path": "assets/q4/par-03-04/par-04-3.svg",
-      "bytes": 3016,
-      "sha256": "f54d7699ee94e67f1d7173d16514bb9ea5155add1a26ea7fd45b0f04af2fddd7"
-    },
-    {
-      "path": "assets/q4/par-03-04/par-04-4.obj",
-      "bytes": 10703,
-      "sha256": "e8277b95f3e2dff5a14ea50cdd9227c51bc65baae17d0e70df99842b021c10d7"
-    },
-    {
-      "path": "assets/q4/par-03-04/par-04-4.svg",
-      "bytes": 3030,
-      "sha256": "9e9b74595192eca42f145c393b74449b9b513a0060a04dbe1a4f1de353ffa6bd"
-    },
-    {
-      "path": "assets/q4/par-05-06/par-05-1.obj",
-      "bytes": 10103,
-      "sha256": "82d5e1f4b8733b9750e783c6300802a9a4c11b00854b5d9565624057836c7b84"
-    },
-    {
-      "path": "assets/q4/par-05-06/par-05-1.svg",
-      "bytes": 3153,
-      "sha256": "f7311e6746edfe2c990e8c1e8984d6fbed93d5f55dae523baf9a8e8d4191755f"
-    },
-    {
-      "path": "assets/q4/par-05-06/par-05-2.obj",
-      "bytes": 8960,
-      "sha256": "bed13d80cfb35270e1c9f5a70e9200e5679443893f6bf61cd0c0486682dab25e"
-    },
-    {
-      "path": "assets/q4/par-05-06/par-05-2.svg",
-      "bytes": 3160,
-      "sha256": "a2ff52f522fcbf73960784ae4d1be2b06fc530514d634564c7024932257443c5"
-    },
-    {
-      "path": "assets/q4/par-05-06/par-05-3.obj",
-      "bytes": 9833,
-      "sha256": "01fbd2258a28332a03db2648fd0ffddacc673ff5721e8b666eea2d4de0eeeb3c"
-    },
-    {
-      "path": "assets/q4/par-05-06/par-05-3.svg",
-      "bytes": 3154,
-      "sha256": "860c237cd1812508de2a11e030f9b136e273a08c5dfc83b993b836c7a04db35d"
-    },
-    {
-      "path": "assets/q4/par-05-06/par-06-1.obj",
-      "bytes": 13135,
-      "sha256": "b19eaf597a3107f125b315082c1c6c9456b5a68c36f5f93b56581d84990591b7"
-    },
-    {
-      "path": "assets/q4/par-05-06/par-06-1.svg",
-      "bytes": 2700,
-      "sha256": "1c2913af703c84f8c1f3889485537590918c46056235618ca221b054b5b81f7d"
-    },
-    {
-      "path": "assets/q4/par-05-06/par-06-2.obj",
-      "bytes": 12285,
-      "sha256": "d5f027c0563cd78b0c8c5e7445034d77865d22e5293bc939e70f0721b9a84016"
-    },
-    {
-      "path": "assets/q4/par-05-06/par-06-2.svg",
-      "bytes": 2586,
-      "sha256": "70224ee544069835a2494237cc4699367656e10e21224fa274f35a0c0f1fe9a5"
-    },
-    {
-      "path": "assets/q4/par-05-06/par-06-3.obj",
-      "bytes": 3033,
-      "sha256": "262ccd260ef1516bbb91f16af80835d97c5275f74436f0a989f226b5af12ece4"
-    },
-    {
-      "path": "assets/q4/par-05-06/par-06-3.svg",
-      "bytes": 2703,
-      "sha256": "6d00b738db9baf76c51b1cc39227bf79aa02cb94228ca253785be5f9897a77d2"
-    },
-    {
-      "path": "assets/q4/par-05-06/par-06-4.obj",
-      "bytes": 4094,
-      "sha256": "866688ffad61f8b9685e81810c39038a68a6c87d40370e3f58c567ca70bcfd48"
-    },
-    {
-      "path": "assets/q4/par-05-06/par-06-4.svg",
-      "bytes": 2710,
-      "sha256": "547d098cd86920988ae006b4ba3d480934041549a787e7058ff3666f9a295358"
-    },
-    {
-      "path": "assets/q4/par-07-08/par-07-1.obj",
-      "bytes": 7178,
-      "sha256": "8db1e3c81b9f197d9b7663666ff255b02bd4a790d761caccc565ad72d354cd6b"
-    },
-    {
-      "path": "assets/q4/par-07-08/par-07-1.svg",
-      "bytes": 2632,
-      "sha256": "28a752bccd29dcbd791924c554dccb3fa3cc6fc058399eab0338d787479e0b31"
-    },
-    {
-      "path": "assets/q4/par-07-08/par-07-2.obj",
-      "bytes": 8542,
-      "sha256": "4255a4e5dc2492525486cce1029dfece9cd4c671b56429dcc4d3333838a5a7cb"
-    },
-    {
-      "path": "assets/q4/par-07-08/par-07-2.svg",
-      "bytes": 2682,
-      "sha256": "d86c80af4931677e9b94cbbac3e248bb8ba68df827d76ac8f604ec7faa52cbee"
-    },
-    {
-      "path": "assets/q4/par-07-08/par-07-3.obj",
-      "bytes": 9227,
-      "sha256": "620cc861130141308222b516782e6bece301ec8288db836c136a4f985e208739"
-    },
-    {
-      "path": "assets/q4/par-07-08/par-07-3.svg",
-      "bytes": 2694,
-      "sha256": "ef35be1c6675cf0686fae418bb7c5639ce843b7fe58f4dcdaa11aae45ab606cc"
-    },
-    {
-      "path": "assets/q4/par-07-08/par-08-1.obj",
-      "bytes": 11996,
-      "sha256": "7016938d93945812f2304a400c013484622dee66e436fde94351733a8c7a1e9d"
-    },
-    {
-      "path": "assets/q4/par-07-08/par-08-1.svg",
-      "bytes": 2801,
-      "sha256": "97d5d50775a4e4e24cca5fa6d55cb55b7b9ffc3c3cc0ad930260319a0da3da12"
-    },
-    {
-      "path": "assets/q4/par-07-08/par-08-2.obj",
-      "bytes": 4211,
-      "sha256": "c0aeb6e1a42177bd4bec9bf83255887758861286d78853a66a3b65113b72dc8e"
-    },
-    {
-      "path": "assets/q4/par-07-08/par-08-2.svg",
-      "bytes": 2698,
-      "sha256": "ea140a37548ae3237d84c2f9b7116e81eba0830dabf017ea44db63d3b66ec943"
-    },
-    {
-      "path": "assets/q4/par-07-08/par-08-3.obj",
-      "bytes": 15863,
-      "sha256": "9c0bd9e168a46a542b782be06c8c5b9a20dcedac6c0a75a2dd20f1c54a46d11a"
-    },
-    {
-      "path": "assets/q4/par-07-08/par-08-3.svg",
-      "bytes": 2667,
-      "sha256": "e3f6ceb36bbbf9ff659fbe1827868ce57f7fec992ee1253f06eb45b964520a9f"
-    },
-    {
-      "path": "assets/q4/par-09-10/par-09-1.obj",
-      "bytes": 5530,
-      "sha256": "eea8d63b20c3c7b1ede1da4c422e219409d4d45814bc39be66bed4992f3e4226"
-    },
-    {
-      "path": "assets/q4/par-09-10/par-09-1.svg",
-      "bytes": 2790,
-      "sha256": "aba3291d9e32412897dba4e481e10398ad691dcb70a77da4fa91a02ddbc4f4c9"
-    },
-    {
-      "path": "assets/q4/par-09-10/par-09-2.obj",
-      "bytes": 5587,
-      "sha256": "50939baa641ce1d80c08b0bf12cf55e1327688bb05e44f496e22e5f5f8f80af4"
-    },
-    {
-      "path": "assets/q4/par-09-10/par-09-2.svg",
-      "bytes": 2724,
-      "sha256": "cd8218bfa5d994f10d94087dff7a25fc07d26f3952af48748a38c0c71c704fe1"
-    },
-    {
-      "path": "assets/q4/par-09-10/par-09-3.obj",
-      "bytes": 15937,
-      "sha256": "63e8d4c4695b82557322b624f4e178dfca7b31b4c6ee359acdbcdd2fa062a91c"
-    },
-    {
-      "path": "assets/q4/par-09-10/par-09-3.svg",
-      "bytes": 2707,
-      "sha256": "d86cf59c6f9cc53cfeb05d767e50b5c6651027b700fbc7e192ba2b32b48c6ff7"
-    },
-    {
-      "path": "assets/q4/par-09-10/par-10-1.obj",
-      "bytes": 10858,
-      "sha256": "c86e276779cabb2a164d05034c3e5bc0e4d5ee3dff836bb2763432bbc82a92c1"
-    },
-    {
-      "path": "assets/q4/par-09-10/par-10-1.svg",
-      "bytes": 2910,
-      "sha256": "067021fc3ed533283ec0502d80ed96129c90e1b51bddb5d543be7bcf065c173b"
-    },
-    {
-      "path": "assets/q4/par-09-10/par-10-2.obj",
-      "bytes": 10951,
-      "sha256": "112848d52a65a8b21976082e574d4386e0b3830fd5788f111314c9a511b31bc6"
-    },
-    {
-      "path": "assets/q4/par-09-10/par-10-2.svg",
-      "bytes": 2868,
-      "sha256": "2e7f9e696f814db84778a24aa9e62efaf8e364fa4f1a1c2eec8deeeffe5775ea"
-    },
-    {
-      "path": "assets/q4/par-09-10/par-10-3.obj",
-      "bytes": 13204,
-      "sha256": "b62c0e312073f3cdccb557a691f356e6a7316a3c229205562b6485cb3ccf485d"
-    },
-    {
-      "path": "assets/q4/par-09-10/par-10-3.svg",
-      "bytes": 2882,
-      "sha256": "e4b88b9c38061c7545762143d63d1fb7bb3f722da04191fcaf2cc666d6e506f2"
-    },
-    {
-      "path": "assets/q4/par-11-12/par-11-1.obj",
-      "bytes": 11614,
-      "sha256": "4ee3e375adf9580369ba95cad0552e470a866133f350f31c44b7e31cd682cb21"
-    },
-    {
-      "path": "assets/q4/par-11-12/par-11-1.svg",
-      "bytes": 2706,
-      "sha256": "e19e147ed8af2d7bf3f5fa64c31a58281b146c7071d103aea76f428e0dbd3018"
-    },
-    {
-      "path": "assets/q4/par-11-12/par-11-2.obj",
-      "bytes": 8329,
-      "sha256": "d6d5c3ba4c58f11cca12097e1df8db8f7ce196ccb6960fa9ce3e95c11bfae70a"
-    },
-    {
-      "path": "assets/q4/par-11-12/par-11-2.svg",
-      "bytes": 2700,
-      "sha256": "a4db63687c47cb3c064069cbcaa0d15403868792a64c4013321dd0be81ca05ca"
-    },
-    {
-      "path": "assets/q4/par-11-12/par-11-3.obj",
-      "bytes": 7040,
-      "sha256": "2dc0093c6e65b3cba2820d0dd6d666dc952d602858cb81e71254a24dde9e3511"
-    },
-    {
-      "path": "assets/q4/par-11-12/par-11-3.svg",
-      "bytes": 2571,
-      "sha256": "8ccacf379f7a0cf3c222317bc93915cc9acb85a7e91ecef4356eb31a9f7f6d48"
-    },
-    {
-      "path": "assets/q4/par-11-12/par-12-sym.svg",
-      "bytes": 3029,
-      "sha256": "86ce957a5b161b8fe5f8a03fd1c38067c456eba55e9afa16b984f252f0e4aadb"
-    },
-    {
-      "path": "assets/q4/par-13-14/par-13-1.obj",
-      "bytes": 13133,
-      "sha256": "6468a25918f18ea65a6380233b8960939599d64a8ab46345d7fcf3c8bfea550f"
-    },
-    {
-      "path": "assets/q4/par-13-14/par-13-1.svg",
-      "bytes": 2901,
-      "sha256": "8bded51d0df3ffba10c5b25bea1ec07f36fcd681369372e3f204847358108595"
-    },
-    {
-      "path": "assets/q4/par-13-14/par-13-2.obj",
-      "bytes": 5678,
-      "sha256": "a4ebf46de477f113539a5ab084d9647d4b3be1def16dd5ee5fd841105ef7ee27"
-    },
-    {
-      "path": "assets/q4/par-13-14/par-13-2.svg",
-      "bytes": 2881,
-      "sha256": "60261ec66c5b45ba884806050f2775587a210ac952b218282c481c8167f9bc47"
-    },
-    {
-      "path": "assets/q4/par-13-14/par-13-3.obj",
-      "bytes": 5158,
-      "sha256": "883b1c67e054c24a5b4ea494b2d0f86760e0943d38fe90f5216a6e9b7a5f6685"
-    },
-    {
-      "path": "assets/q4/par-13-14/par-13-3.svg",
-      "bytes": 2915,
-      "sha256": "82ada458cb39a6d0687cc8b2241e9d2575bde462d15f60e2d2b22de682fb7fa3"
-    },
-    {
-      "path": "assets/q4/par-13-14/par-14-1.obj",
-      "bytes": 8663,
-      "sha256": "465eee7fe52a5ce8488179e150ee30d37c68d6061b3992aafe14c0a8c7f39739"
-    },
-    {
-      "path": "assets/q4/par-13-14/par-14-1.svg",
-      "bytes": 2916,
-      "sha256": "0200a3fe23fdae74ddeef1bd1aaf7a56f398335d203a1a37e5b7307e22247ae2"
-    },
-    {
-      "path": "assets/q4/par-13-14/par-14-2.obj",
-      "bytes": 14443,
-      "sha256": "023628758251b1a92020ffba3480d222cbf0d9a302a33a3621a5421353ae2011"
-    },
-    {
-      "path": "assets/q4/par-13-14/par-14-2.svg",
-      "bytes": 2827,
-      "sha256": "3b21a5df453f00f47fc911d92cdc6324e61d4dadeecbf439da77da079ecefc4b"
-    },
-    {
-      "path": "assets/q4/par-15-16/par-15-1.obj",
-      "bytes": 20341,
-      "sha256": "1fea2f870f52a511797a6a928e4627987215a15c72a20ed4f0623a203115be9a"
-    },
-    {
-      "path": "assets/q4/par-15-16/par-15-1.svg",
-      "bytes": 2984,
-      "sha256": "bd7bfec60f4a4cbac83b01782fc6f07cfc240d8315988e66e9929b46d708fada"
-    },
-    {
-      "path": "assets/q4/par-15-16/par-15-2.obj",
-      "bytes": 13412,
-      "sha256": "2d906d4ac6c1d47982b217616fe64a3696f4f47f787fb04628e82c5d818aaca6"
-    },
-    {
-      "path": "assets/q4/par-15-16/par-15-2.svg",
-      "bytes": 2568,
-      "sha256": "0b02d41847ba939b3211ae24e9aa6376ba4c0c7276cc1c685ad4e792c1bdbc77"
-    },
-    {
-      "path": "assets/q4/par-15-16/par-16-1.obj",
-      "bytes": 10952,
-      "sha256": "405cc78f9556020c0c8844a4b72003f72ec175472201116e4a6b682c8e2a2af3"
-    },
-    {
-      "path": "assets/q4/par-15-16/par-16-1.svg",
-      "bytes": 2671,
-      "sha256": "a243dc5da3f4cc563add671b64f260ff8140f615b61d06f2183b109b348c2742"
-    },
-    {
-      "path": "assets/q4/par-15-16/par-16-2.obj",
-      "bytes": 5254,
-      "sha256": "3b806e175d24c0a421fcec50470d02febde9d6d4d64a72edcdfc1335f1baaa1d"
-    },
-    {
-      "path": "assets/q4/par-15-16/par-16-2.svg",
-      "bytes": 2630,
-      "sha256": "b22f21a4fe2722969f70aad5d53638eae14155b0284f15a47c61232b6db1958a"
-    },
-    {
-      "path": "assets/support-a-manifest.json",
-      "bytes": 2410,
-      "sha256": "58c14540af6981b24b4e60ecff0a43723ba3a14ef8193e68e249c68c753481a4"
-    },
-    {
-      "path": "assets/support-b-manifest.json",
-      "bytes": 1697,
-      "sha256": "7c56dd6dbf23c4aadf9375550e88ae2f330dd466dddb24e58bc452aea9d110cb"
-    },
-    {
-      "path": "assets/geometry/banding-tools/bnd-feedwheel-tensioner.spec.json",
-      "bytes": 1935,
-      "sha256": "3d7224b13c5356c6c2b97da61630f6620ef40ef86eb15a481c2c5fe68dff686f"
-    },
-    {
-      "path": "assets/clusters/banding-tools/bnd-feedwheel-tensioner.obj",
-      "bytes": 6829,
-      "sha256": "dadf28c3d3a9263146aeb982b78f1648ceef6e664f64d75e5e67ab4bf1288c19"
-    },
-    {
-      "path": "assets/clusters/banding-tools/bnd-feedwheel-tensioner.svg",
-      "bytes": 2591,
-      "sha256": "e15d53b4831146908804777ff2c7a95357d461dcf9dc3797322826a284fd54e3"
-    },
-    {
-      "path": "assets/geometry/banding-tools/bnd-double-notch-sealer.spec.json",
-      "bytes": 1913,
-      "sha256": "7271ef202f00893b1f8db43e9270679248a8df1a04b8551ec9ed3f4a5bed25eb"
-    },
-    {
-      "path": "assets/clusters/banding-tools/bnd-double-notch-sealer.obj",
-      "bytes": 2431,
-      "sha256": "3942543534e16bd9e7efe9d06d2933f31d503db4da1feb344e63c365ea04e791"
-    },
-    {
-      "path": "assets/clusters/banding-tools/bnd-double-notch-sealer.svg",
-      "bytes": 2520,
-      "sha256": "d557d086c34bf1768e486b0f586b6b73095cc99df9cb60e0696354690fef94d7"
-    },
-    {
-      "path": "assets/geometry/banding-tools/bnd-strap-cutter.spec.json",
-      "bytes": 2288,
-      "sha256": "2d1713d9e8022a40dff26b9d9c25efa873e1602adcf27e34f528ba1522fee94a"
-    },
-    {
-      "path": "assets/clusters/banding-tools/bnd-strap-cutter.obj",
-      "bytes": 4988,
-      "sha256": "86dc96e804ca73560d76bc14f3d3255228563ba0cd78948beb8b780cf7b3cd9c"
-    },
-    {
-      "path": "assets/clusters/banding-tools/bnd-strap-cutter.svg",
-      "bytes": 2714,
-      "sha256": "9439bd4a4752b7ac3fc34f769bea7f279929b2a02e4140ceacf386c9f69bd9ee"
-    },
-    {
-      "path": "assets/geometry/banding-tools/bnd-coil-cart.spec.json",
-      "bytes": 2175,
-      "sha256": "d3ab8e4b5508ba33f84f9fc0a7bdb646a749cb7ba014b9675098eea2bbc675b6"
-    },
-    {
-      "path": "assets/clusters/banding-tools/bnd-coil-cart.obj",
-      "bytes": 32808,
-      "sha256": "2f2715cbfed51733e4f97dd7b4261cda850ab7005d867f9da1ece6d8dd65b59b"
-    },
-    {
-      "path": "assets/clusters/banding-tools/bnd-coil-cart.svg",
-      "bytes": 3123,
-      "sha256": "9b0ce365991a42a0a27263815f2af696e24c4e1603a81981dd400b794f473943"
-    },
-    {
-      "path": "assets/banding-tools-manifest.json",
-      "bytes": 3335,
-      "sha256": "0423bbe95d6b3c750a5c456f344982a092393068da0a41482cd3db98579efb86"
-    }
-  ],
-  "source_manuals": [],
-  "created_at": "2026-12-25T22:50:56Z",
-  "register_ver": "reg-2026.12.20",
-  "labeling_ver": "lbl-v2.4",
-  "extensions": {
-    "source_archive": "eaf-spatial-assets-v3.3.0.zip",
-    "source_archive_sha256": "abcfa894822701dd356f456e40f75d4d4efb1f63f9b11201e5fbecae918fa472",
-    "source_archive_bytes": 410086,
-    "par12_obj_count": 0,
-    "entry_count": 161,
-    "format_counts": {
-      "obj": 71,
-      "svg": 89,
-      "json": 1
-    },
-    "privacy_exclusions_enforced": [
-      "#18",
-      "#33",
-      "#36"
-    ],
-    "starved_clusters_v11_included": true,
-    "itm_01200_proxy_basis": "proxy",
-    "subdirectory_layout_version": "checkpoint-012",
-    "entry_count_convention": "assets_only_excluding_manifest",
-    "privacy_attestation": {
-      "exclusions_enforced": [
-        "#18",
-        "#33",
-        "#36"
-      ],
-      "par12_obj_count": 0,
-      "zero_gps": true,
-      "zero_pii": true,
-      "zero_edipi": true
-    },
-    "sync_mode": "offline-only",
-    "default_owner_role": "MAINT_CHIEF",
-    "wave_intake_2026_12_24": {
-      "map": "webapp-loop/pack-intake-maps-2026-12-24/eaf.md",
-      "replaced_in_place": 85,
-      "new_assets_placed": 3,
-      "qa_spec_records_placed": 74,
-      "per_rendition_spec_copies_declined": 42,
-      "owed_renditions": [
-        {
-          "class": "mep",
-          "family_id": "MEP-EXT-001",
-          "owed": "no rendition staged; rendition owed per contract section 4"
-        },
-        {
-          "class": "exteriors",
-          "family_id": "EXTERIOR-STAIR-LOADING-DOCK",
-          "owed": "no rendition staged; rendition owed per contract section 4"
-        }
-      ],
-      "exceptions": [
-        {
-          "id": "E-7",
-          "file": "toilet_urinal_suite.svg",
-          "ground": "240x140 title sheet, not a rendition in any declared role; not placed (exceptions file)"
-        }
-      ]
-    }
+  {
+   "path": "assets/clusters/bay-06/bay-06-zone-station-front.svg",
+   "bytes": 26926,
+   "sha256": "d194fb9bbf640d1f842a1334be014a30c3ed945e96cbb467d6bbbdc83eeaae44"
+  },
+  {
+   "path": "assets/clusters/bay-06/bay-06-zone-station.obj",
+   "bytes": 8593,
+   "sha256": "4523d01fbb49404431e410493c543691b7994da2be2b08836b64c3c62123186f"
+  },
+  {
+   "path": "assets/clusters/bay-06/bay-06-zone-station-top.svg",
+   "bytes": 27154,
+   "sha256": "9792b3dd85b8f9b63ac17a6d0bed0625a4e43e8c68dc55064958ddbe729125b5"
+  },
+  {
+   "path": "assets/clusters/bay-06/lod1/bay-06-worktable-cart.obj",
+   "bytes": 10024,
+   "sha256": "d3d3e658102a143d63903183fb679fbe03adbf343b0e6e168d44a368e4bdc1f3"
+  },
+  {
+   "path": "assets/clusters/bay-06/lod1/bay-06-zone-station.obj",
+   "bytes": 11882,
+   "sha256": "a0ad729e3dd62f561e3a9007fedb74190d90b580a220852d89b2e9a2b043caaa"
+  },
+  {
+   "path": "assets/clusters/bay-06/lod2/bay-06-worktable-cart.obj",
+   "bytes": 8734,
+   "sha256": "718514083fad0aa7b88e9167de3e02c474f46b1af6c08ceab2a24a06652e8ae1"
+  },
+  {
+   "path": "assets/clusters/bay-06/lod2/bay-06-zone-station.obj",
+   "bytes": 8593,
+   "sha256": "4523d01fbb49404431e410493c543691b7994da2be2b08836b64c3c62123186f"
+  },
+  {
+   "path": "assets/clusters/bay-06/lod3/bay-06-worktable-cart.obj",
+   "bytes": 9529,
+   "sha256": "6cb82f0012e25cf65e4a42606c3fa73ee7fdd7bd39a469b5639cb08b19d88e7b"
+  },
+  {
+   "path": "assets/clusters/bay-06/lod3/bay-06-zone-station.obj",
+   "bytes": 11882,
+   "sha256": "a0ad729e3dd62f561e3a9007fedb74190d90b580a220852d89b2e9a2b043caaa"
+  },
+  {
+   "path": "assets/clusters/etched-tool/etched-shadowboard-rack-front.svg",
+   "bytes": 39360,
+   "sha256": "b9ec5fb62d220dd29d1065e5ebc17e5d0a863d106b98186661a53dc7a5d93a5a"
+  },
+  {
+   "path": "assets/clusters/etched-tool/etched-shadowboard-rack.obj",
+   "bytes": 14251,
+   "sha256": "b05d8e617c891a0dcb605fb470dc6c84d48f59b9fcec401905ac42dfd5c4d0b4"
+  },
+  {
+   "path": "assets/clusters/etched-tool/etched-tool-tray-module.obj",
+   "bytes": 12180,
+   "sha256": "f2da9b8393bbdda3b97edeb216ac8534a4d068c6fbea8f3fae6d27e979f63a3e"
+  },
+  {
+   "path": "assets/clusters/etched-tool/etched-tool-tray-module-top.svg",
+   "bytes": 40686,
+   "sha256": "8a23d8ec092dc422517f68572b9d85e64e3aeaf17e20d04dc64f68f8bfae2fcb"
+  },
+  {
+   "path": "assets/clusters/etched-tool/lod1/etched-shadowboard-rack.obj",
+   "bytes": 12130,
+   "sha256": "7ec1b5793fdd33637852ec4c8b2c4ad6872c0a97e95b47d84220675679c4dc4b"
+  },
+  {
+   "path": "assets/clusters/etched-tool/lod1/etched-tool-tray-module.obj",
+   "bytes": 10823,
+   "sha256": "f00c13dfffc268f9112bd8bda117b725aca5d10e206a961eef7c6e71f122f4bb"
+  },
+  {
+   "path": "assets/clusters/etched-tool/lod2/etched-shadowboard-rack.obj",
+   "bytes": 14251,
+   "sha256": "b05d8e617c891a0dcb605fb470dc6c84d48f59b9fcec401905ac42dfd5c4d0b4"
+  },
+  {
+   "path": "assets/clusters/etched-tool/lod2/etched-tool-tray-module.obj",
+   "bytes": 12385,
+   "sha256": "0f1856d8d3cf4226c92f41216144ec1003d594b3af9a6e647f181b9daec6cbe0"
+  },
+  {
+   "path": "assets/clusters/etched-tool/lod3/etched-shadowboard-rack.obj",
+   "bytes": 12130,
+   "sha256": "7ec1b5793fdd33637852ec4c8b2c4ad6872c0a97e95b47d84220675679c4dc4b"
+  },
+  {
+   "path": "assets/clusters/etched-tool/lod3/etched-tool-tray-module.obj",
+   "bytes": 10719,
+   "sha256": "362b9f55ce5dc27ddf73d2e5532f0ff640de9fbd815593a57d244224741fc801"
+  },
+  {
+   "path": "assets/clusters/gm-1-gm-2/gm-1-station-cabinet-front.svg",
+   "bytes": 31815,
+   "sha256": "e1ce9be686078d5a03be6825606ec6898ddb5df55fc5af0db05016bacc6d1ae6"
+  },
+  {
+   "path": "assets/clusters/gm-1-gm-2/gm-1-station-cabinet.obj",
+   "bytes": 8960,
+   "sha256": "1e5cf17d924e182fd515236b590b4b8b53dd7f60a2172f19f3a81a8569839ef2"
+  },
+  {
+   "path": "assets/clusters/gm-1-gm-2/gm-1-station-cabinet-top.svg",
+   "bytes": 31373,
+   "sha256": "69679c415d70acd6c9043964fb444ae3f04edc3e855737d1251e723827c7bd4c"
+  },
+  {
+   "path": "assets/clusters/gm-1-gm-2/gm-2-station-cabinet-front.svg",
+   "bytes": 27105,
+   "sha256": "bc4b71bc8a918a37379e56bbe81977caf45a5e15ed368baedec4cb8f905171e3"
+  },
+  {
+   "path": "assets/clusters/gm-1-gm-2/gm-2-station-cabinet.obj",
+   "bytes": 8342,
+   "sha256": "babc48569f352d4edfbdcc36e7886ba86fd6ff8f51b69bd10ba84b4d998820b6"
+  },
+  {
+   "path": "assets/clusters/gm-1-gm-2/lod1/gm-1-station-cabinet.obj",
+   "bytes": 11410,
+   "sha256": "d3484cb1005e4b6e0eecd752e96b00edd6feadb6d0efe60d7d6ca56fcb6fe674"
+  },
+  {
+   "path": "assets/clusters/gm-1-gm-2/lod1/gm-2-station-cabinet.obj",
+   "bytes": 11088,
+   "sha256": "4f943772b44b82c76120fd7cd0ac25f6a4081dc6c05f439cd5e69a3c0e8a1fb4"
+  },
+  {
+   "path": "assets/clusters/gm-1-gm-2/lod2/gm-1-station-cabinet.obj",
+   "bytes": 10362,
+   "sha256": "de5c8d3aa389b558472860ff72e48f756452bb2c3374c17dec9b05297fbc8486"
+  },
+  {
+   "path": "assets/clusters/gm-1-gm-2/lod2/gm-2-station-cabinet.obj",
+   "bytes": 8342,
+   "sha256": "babc48569f352d4edfbdcc36e7886ba86fd6ff8f51b69bd10ba84b4d998820b6"
+  },
+  {
+   "path": "assets/clusters/gm-1-gm-2/lod3/gm-1-station-cabinet.obj",
+   "bytes": 10707,
+   "sha256": "6ad269d19e4dfe427495e764968deff40f366a1e8edd3fabe235a8c04e55677a"
+  },
+  {
+   "path": "assets/clusters/gm-1-gm-2/lod3/gm-2-station-cabinet.obj",
+   "bytes": 11088,
+   "sha256": "4f943772b44b82c76120fd7cd0ac25f6a4081dc6c05f439cd5e69a3c0e8a1fb4"
+  },
+  {
+   "path": "assets/clusters/grey-shelf-misc/grey-shelf-generic-bin.obj",
+   "bytes": 3355,
+   "sha256": "1dfa239638ef014aade8b2d03028fe2f779d0c2ebc07eaa36b7e4c2be14bba3d"
+  },
+  {
+   "path": "assets/clusters/grey-shelf-misc/grey-shelf-generic-bin-side.svg",
+   "bytes": 10257,
+   "sha256": "25dc8631a1b2c47187e54e67c4989ca7d8c26c8e824da149017e66dccc755d8a"
+  },
+  {
+   "path": "assets/clusters/grey-shelf-misc/grey-shelf-rack-unit-front.svg",
+   "bytes": 40126,
+   "sha256": "89c9d74e2f6714b99fb60ab9e0c15de99c623d710402a3d0b66f83982ba1b9e3"
+  },
+  {
+   "path": "assets/clusters/grey-shelf-misc/grey-shelf-rack-unit.obj",
+   "bytes": 12285,
+   "sha256": "f52537bba4afee056f60f2bb62eb67d15b6d6ad2e8e578bbb84f3787fece6461"
+  },
+  {
+   "path": "assets/clusters/grey-shelf-misc/itm-01200-snapon-multimeter-front.svg",
+   "bytes": 5632,
+   "sha256": "058b0c6afd17d051fb88646677079c492c034eb24fcbc2883f23162cd67b3091"
+  },
+  {
+   "path": "assets/clusters/grey-shelf-misc/itm-01200-snapon-multimeter.obj",
+   "bytes": 53274,
+   "sha256": "ee239ba8953e36ec4c1b4e8087b89472ba67dce89f392fc6e19594b2a322e74c"
+  },
+  {
+   "path": "assets/clusters/grey-shelf-misc/lod1/grey-shelf-generic-bin.obj",
+   "bytes": 2465,
+   "sha256": "57928d4b7ea2e7283a9c72ce58abd2789d99b41554fc1f05ad16aaaf26eae6e0"
+  },
+  {
+   "path": "assets/clusters/grey-shelf-misc/lod1/grey-shelf-rack-unit.obj",
+   "bytes": 16239,
+   "sha256": "279feb0ab065a84090583b42393ec743614c8526990c54cc09f80a474a2dc6bd"
+  },
+  {
+   "path": "assets/clusters/grey-shelf-misc/lod1/itm-01200-snapon-multimeter.obj",
+   "bytes": 47607,
+   "sha256": "e361c664c3559b6f68c2af20c8838438515277c4a5d7d832f5bd3569fff1a7cf"
+  },
+  {
+   "path": "assets/clusters/grey-shelf-misc/lod2/grey-shelf-generic-bin.obj",
+   "bytes": 3355,
+   "sha256": "1dfa239638ef014aade8b2d03028fe2f779d0c2ebc07eaa36b7e4c2be14bba3d"
+  },
+  {
+   "path": "assets/clusters/grey-shelf-misc/lod2/grey-shelf-rack-unit.obj",
+   "bytes": 12086,
+   "sha256": "4c7703540797a1759b171fc8fc7b5da162299b2c51f4004ecfdfecbafc006aee"
+  },
+  {
+   "path": "assets/clusters/grey-shelf-misc/lod2/itm-01200-snapon-multimeter.obj",
+   "bytes": 42353,
+   "sha256": "4d28fd03c31d515e8e77a397f07d87118933ad4f7b3ffaed2a8ad34cbf2ffdcb"
+  },
+  {
+   "path": "assets/clusters/grey-shelf-misc/lod3/grey-shelf-generic-bin.obj",
+   "bytes": 2465,
+   "sha256": "57928d4b7ea2e7283a9c72ce58abd2789d99b41554fc1f05ad16aaaf26eae6e0"
+  },
+  {
+   "path": "assets/clusters/grey-shelf-misc/lod3/grey-shelf-rack-unit.obj",
+   "bytes": 16630,
+   "sha256": "0b52eddefd69d3a733d51771a17086cf2188464bac36d05f8771ecf882110410"
+  },
+  {
+   "path": "assets/clusters/grey-shelf-misc/lod3/itm-01200-snapon-multimeter.obj",
+   "bytes": 34344,
+   "sha256": "4a013ab0e8a76a51c9364b76a9c0dcb3aa94ba9d67ecbd81c3a599cc8eeb06ba"
+  },
+  {
+   "path": "assets/containers-manifest.json",
+   "bytes": 2122,
+   "sha256": "97c7e9d251b72e0f8c39d3d7e9a671eb0786aef68f86dcc6e40c2eba747d862d"
+  },
+  {
+   "path": "assets/etched-tool-manifest.json",
+   "bytes": 1550,
+   "sha256": "3b76b69c66312d061bb99a065ca1b5b2e03af806690c914cc6226ced9bb88f54"
+  },
+  {
+   "path": "assets/exteriors-manifest.json",
+   "bytes": 985,
+   "sha256": "6d7aa3c55f2bf4180e9fad90a04e34a52ab64904b4184104da29cace631a89e3"
+  },
+  {
+   "path": "assets/geometry/bay-06/bay-06-worktable-cart.spec.json",
+   "bytes": 1560,
+   "sha256": "e3a682887867c317cd18d79ae9697736b7d0dc89d1234048e7c4f54c67306326"
+  },
+  {
+   "path": "assets/geometry/bay-06/bay-06-zone-station.spec.json",
+   "bytes": 1611,
+   "sha256": "870a99e9f3439fc1a332f8d22185f0dca0195cef388ff80b585020cc70e2c9c9"
+  },
+  {
+   "path": "assets/geometry/containers/cnt-01-quadcon.spec.json",
+   "bytes": 1555,
+   "sha256": "fb2b790465bd22260c845c90dd58e3f132219e0fe5ba0ad86f1716ac528731fa"
+  },
+  {
+   "path": "assets/geometry/containers/cnt-02-pallet-box.spec.json",
+   "bytes": 1553,
+   "sha256": "2c408db0f8dd03c639f97718c54f007d9778def4ff4cfb1bd035c8b8b27d5a1d"
+  },
+  {
+   "path": "assets/geometry/containers/cnt-03-toolbox-crate.spec.json",
+   "bytes": 1683,
+   "sha256": "c975b0fa34a38f90376df6f79e51bce74bb3068fcc5746e937e924756e6057da"
+  },
+  {
+   "path": "assets/geometry/etched-tool/etched-shadowboard-rack.spec.json",
+   "bytes": 1546,
+   "sha256": "866897e373f8dbf5e62f8ee0aed0d22611028617d96a3322f4d53becdd7454fe"
+  },
+  {
+   "path": "assets/geometry/etched-tool/etched-tool-tray-module.spec.json",
+   "bytes": 1630,
+   "sha256": "f65cd436abe6a77044daa90d2662c52bf9b5d8210b34a2949ca4b776bc9f9973"
+  },
+  {
+   "path": "assets/geometry/exteriors/exterior-stair-loading-dock.spec.json",
+   "bytes": 2648,
+   "sha256": "d920cac1ca8531d45cf4d4960bee1e82f7cad90f8ea5c8f3f6e4476fe534627a"
+  },
+  {
+   "path": "assets/geometry/gm-1-gm-2/gm-1-station-cabinet.spec.json",
+   "bytes": 1554,
+   "sha256": "08b48795f336c84a20f275237614e6a55ac537dd002c3228fcd0df6688cb395f"
+  },
+  {
+   "path": "assets/geometry/gm-1-gm-2/gm-2-station-cabinet.spec.json",
+   "bytes": 1541,
+   "sha256": "f168bd64e05c99f885b2d733523a8d3b870e83b034c0cbb88a9f939c21408daf"
+  },
+  {
+   "path": "assets/geometry/grey-shelf-misc/grey-shelf-generic-bin.spec.json",
+   "bytes": 1478,
+   "sha256": "d0cb1b0f5c8bd92ae424d4fb950b5fb9cfbcaaf512bc1075213a6e86770ec8e3"
+  },
+  {
+   "path": "assets/geometry/grey-shelf-misc/grey-shelf-rack-unit.spec.json",
+   "bytes": 1489,
+   "sha256": "40859341e585fd7ca445d0bf79b3eaa03449527e03c460e003a7539314a57aff"
+  },
+  {
+   "path": "assets/geometry/grey-shelf-misc/itm-01200-snapon-multimeter.spec.json",
+   "bytes": 971,
+   "sha256": "b55999ed00b671cbb440e9941c27e22af3fb56fae5e6af629a63b2bb67361db1"
+  },
+  {
+   "path": "assets/geometry/interiors/int-toilet-urinal-suite.spec.json",
+   "bytes": 2296,
+   "sha256": "64157713c3aa995822ca94c21e047644e7978a506c2788b3f2270b2cddc2014f"
+  },
+  {
+   "path": "assets/geometry/major/maj-06-vipir-l204.spec.json",
+   "bytes": 889,
+   "sha256": "ec84bf7bd4b6a0dd93c988076ffd639091a99a68bda1b47edcda61866012d42c"
+  },
+  {
+   "path": "assets/geometry/major/maj-08-mtvr-mk23.spec.json",
+   "bytes": 1142,
+   "sha256": "f8ebe6f6bf3b4d4b758db04c721636453419a9c8864b37911638a2f0d675e13a"
+  },
+  {
+   "path": "assets/geometry/mep/mep-exit-sign-illuminated.spec.json",
+   "bytes": 2175,
+   "sha256": "1d92c5941e5176d818f058b8fe28320aa241681ccbb469638e7d5ed866bdabf8"
+  },
+  {
+   "path": "assets/geometry/obj/dcp-f83.spec.json",
+   "bytes": 1235,
+   "sha256": "bdf03b11029da8671879a2f86f4374b28cbeec656e882b1a5789f12bc287ae29"
+  },
+  {
+   "path": "assets/geometry/obj/geoprobe-outer-shell.spec.json",
+   "bytes": 1024,
+   "sha256": "4bbeb32aabce907fe67a1567855da5e433b21e5b74c8ba3f554ee5f5117edf4c"
+  },
+  {
+   "path": "assets/geometry/obj/hmmwv-m998.spec.json",
+   "bytes": 1332,
+   "sha256": "760f0c0382df551cde84ab4dd294d3a61de70b2cb91538a056df4df62b8b5323"
+  },
+  {
+   "path": "assets/geometry/obj/m31-outer-shell.spec.json",
+   "bytes": 2442,
+   "sha256": "2c7abff58a899716feac8d4c55c8312978a02773eb0b7653b146e94a1cda3048"
+  },
+  {
+   "path": "assets/geometry/par-01/par-01-1.spec.json",
+   "bytes": 1478,
+   "sha256": "cdfb190e6220fe1a8707c4894e9fa628bd9093a3b915ed45cd85b4dabd1eec2b"
+  },
+  {
+   "path": "assets/geometry/par-01/par-01-2.spec.json",
+   "bytes": 1478,
+   "sha256": "fb9e6a2649ca47e2667e4f8efd77ee167c77ddeae7850271485d3e82aa9baaaa"
+  },
+  {
+   "path": "assets/geometry/par-01/par-01-3.spec.json",
+   "bytes": 1478,
+   "sha256": "a434d722a7f2bff2521bdb29bb140d49797d921185e73d9c0ac127057d152cd4"
+  },
+  {
+   "path": "assets/geometry/par-01/par-01-4.spec.json",
+   "bytes": 1477,
+   "sha256": "7f356cce8dc8cbe955bb17da4f71d80bba5c0d86609f1f7ff3e8a02f52756587"
+  },
+  {
+   "path": "assets/geometry/par-01/par-01-5.spec.json",
+   "bytes": 1479,
+   "sha256": "6bbfed9cd53c5452623fe19204da3a8d03040ef2844d8c97f5b53b8c7c0a2826"
+  },
+  {
+   "path": "assets/geometry/par-02/par-02-1.spec.json",
+   "bytes": 1456,
+   "sha256": "31e87e78d4aa597e8ff362a057a5c43b7314be98b4068a3cebfefb38ac287130"
+  },
+  {
+   "path": "assets/geometry/par-02/par-02-2.spec.json",
+   "bytes": 1455,
+   "sha256": "25604447ef90a5ca3eff840b45485b044d12b942f44ab4dbc0573854d40158fb"
+  },
+  {
+   "path": "assets/geometry/par-02/par-02-3.spec.json",
+   "bytes": 1455,
+   "sha256": "b95850192a503ef755bbf661daf47905777a095677188f63e4da5d9d2532d581"
+  },
+  {
+   "path": "assets/geometry/par-02/par-02-4.spec.json",
+   "bytes": 1455,
+   "sha256": "c5d41d1d1136b859ccee540e7f2bbfd6d5e730cff1b7453bb696ba88bf751c1b"
+  },
+  {
+   "path": "assets/geometry/par-02/par-02-5.spec.json",
+   "bytes": 1456,
+   "sha256": "eef71c3ada21ff7b74b771a8f32c7619fb0b3ae58e21c8c760db7cd70f54ed99"
+  },
+  {
+   "path": "assets/geometry/par-03-04/par-03-1.spec.json",
+   "bytes": 1485,
+   "sha256": "2098346608b14254409106fc24ed5b17bf39b8b0ff02c1bcaed8cc3042350415"
+  },
+  {
+   "path": "assets/geometry/par-03-04/par-03-2.spec.json",
+   "bytes": 1484,
+   "sha256": "b5e41d3adfab0812e24097e68594bdb4a364489c0a399965eb63a1d19a8f340e"
+  },
+  {
+   "path": "assets/geometry/par-03-04/par-03-3.spec.json",
+   "bytes": 1484,
+   "sha256": "cbf66452da9c04d9037b565944cb15f29873011bde368d4a2499aef835a32fde"
+  },
+  {
+   "path": "assets/geometry/par-03-04/par-04-1.spec.json",
+   "bytes": 1482,
+   "sha256": "7be39fcd30be3db497090550ea7aa40c83cecfc4db56dbab93342c5f537cb77f"
+  },
+  {
+   "path": "assets/geometry/par-03-04/par-04-2.spec.json",
+   "bytes": 1484,
+   "sha256": "a009847e1e63cf3241e8cd0cc4af486df9fb3cc247a671fc2ef48b641da43700"
+  },
+  {
+   "path": "assets/geometry/par-03-04/par-04-3.spec.json",
+   "bytes": 1483,
+   "sha256": "78aab3ccbec85d03b4dc66546d52652322e7e244fd5390e49c45b6d767400a21"
+  },
+  {
+   "path": "assets/geometry/par-03-04/par-04-4.spec.json",
+   "bytes": 1483,
+   "sha256": "87e138f45c578a6c25bb95619222f62674b23e1d14a96b91c23249e13871c9a3"
+  },
+  {
+   "path": "assets/geometry/par-05-06/par-05-1.spec.json",
+   "bytes": 1501,
+   "sha256": "f97a06c78c3e6b991d97a1e6bb5a685749c337496eb52fa3186587f1a55457fa"
+  },
+  {
+   "path": "assets/geometry/par-05-06/par-05-2.spec.json",
+   "bytes": 1502,
+   "sha256": "bb3083d98d9c98f7d8f6ed65a8f1842e93eb6922408d271ff55e1fbb93113d3d"
+  },
+  {
+   "path": "assets/geometry/par-05-06/par-05-3.spec.json",
+   "bytes": 1501,
+   "sha256": "ae8e765b6d46b5513ffe715435fd0369c6e58e4adf0f723fc13c06a7ee90b101"
+  },
+  {
+   "path": "assets/geometry/par-05-06/par-06-1.spec.json",
+   "bytes": 1433,
+   "sha256": "fdd87cfc2c1a8f410eb726a9d9c3c53f5fa9ce7f9c95ffa741e552a4fcc06151"
+  },
+  {
+   "path": "assets/geometry/par-05-06/par-06-2.spec.json",
+   "bytes": 1431,
+   "sha256": "0848aae72d32f3fde21407322493ab4e7d01e3d672736b5429cbcb0341d5a95a"
+  },
+  {
+   "path": "assets/geometry/par-05-06/par-06-3.spec.json",
+   "bytes": 1431,
+   "sha256": "1c6af72a208a4804f43a6d9e6fa1afb56e4d443d875a79b810340a28ee982889"
+  },
+  {
+   "path": "assets/geometry/par-05-06/par-06-4.spec.json",
+   "bytes": 1433,
+   "sha256": "d7319807b3e2e44e6912514e414e882358b76ddf9249a3de7619616279525e6b"
+  },
+  {
+   "path": "assets/geometry/par-07-08/par-07-1.spec.json",
+   "bytes": 1429,
+   "sha256": "954fddfad1ea279bc204c37af69f2624f440eb0dbb6ca77416695ae0c2d3979c"
+  },
+  {
+   "path": "assets/geometry/par-07-08/par-07-2.spec.json",
+   "bytes": 1430,
+   "sha256": "82fbb2759b83b32bd23e90a33fb0be65af495ecaf6b87734c5b0190e061597ae"
+  },
+  {
+   "path": "assets/geometry/par-07-08/par-07-3.spec.json",
+   "bytes": 1430,
+   "sha256": "ee9a2d1e2958cb550e119a4d257210c09943c372fbe63e03185eb2a99b432223"
+  },
+  {
+   "path": "assets/geometry/par-07-08/par-08-1.spec.json",
+   "bytes": 1450,
+   "sha256": "d92a3fb4e5353e122798ca7b766315f41c4c70d11334f81791668c11cba10b93"
+  },
+  {
+   "path": "assets/geometry/par-07-08/par-08-2.spec.json",
+   "bytes": 708,
+   "sha256": "fedcb5c73352bbf9c0050ea9e127966a79b3d2d36648f9a7c52161dfb237a541"
+  },
+  {
+   "path": "assets/geometry/par-07-08/par-08-3.spec.json",
+   "bytes": 1406,
+   "sha256": "a3b6b74577df66a486604b45becc48bf3611b16691fbfa9aac9b9306c3ec8627"
+  },
+  {
+   "path": "assets/geometry/par-09-10/par-09-1.spec.json",
+   "bytes": 1435,
+   "sha256": "c882b6d65a40135405db8918bf17083e83bbca8ce105b173dde8fa091d4c7225"
+  },
+  {
+   "path": "assets/geometry/par-09-10/par-09-2.spec.json",
+   "bytes": 1437,
+   "sha256": "af861ccad60435b39420715c434180f7e211f19f06c3bee4c517f99d9042aa3b"
+  },
+  {
+   "path": "assets/geometry/par-09-10/par-09-3.spec.json",
+   "bytes": 1434,
+   "sha256": "e6a31b78c754475a47924f1a5594cce5e2ffa29add1d1191f06844620cb825c8"
+  },
+  {
+   "path": "assets/geometry/par-09-10/par-10-1.spec.json",
+   "bytes": 1486,
+   "sha256": "5a04fdaead050916207b342e2e1966a45d2effbdf55f7276278a19b9b038e33b"
+  },
+  {
+   "path": "assets/geometry/par-09-10/par-10-2.spec.json",
+   "bytes": 1483,
+   "sha256": "fa38a19714796c04b48ec9447b75228678031793b73d412622de24d47ac3128d"
+  },
+  {
+   "path": "assets/geometry/par-09-10/par-10-3.spec.json",
+   "bytes": 1484,
+   "sha256": "883fcb32771bbeb7d98ae807bb87944a7255363b8a612c75e900f1bd3a12c266"
+  },
+  {
+   "path": "assets/geometry/par-11-12/par-11-1.spec.json",
+   "bytes": 1519,
+   "sha256": "79bcdfab882920055d3ade08cfc51049617357d2975abfe22bcc4592cc1cb0e0"
+  },
+  {
+   "path": "assets/geometry/par-11-12/par-11-2.spec.json",
+   "bytes": 1519,
+   "sha256": "6a2fece7835fa76e63649ec8f8eb4bc85a8897eb65d83b5af5fb51995f05cc54"
+  },
+  {
+   "path": "assets/geometry/par-11-12/par-11-3.spec.json",
+   "bytes": 1520,
+   "sha256": "d02792c9c1e89d3159403bfbf4243c1433d94327ced09cecec41366598bf57b1"
+  },
+  {
+   "path": "assets/geometry/par-13-14/par-13-1.spec.json",
+   "bytes": 1474,
+   "sha256": "02728b740029913f65aba3146799222f6643074b39aa0fbde38a1f79c90fad0e"
+  },
+  {
+   "path": "assets/geometry/par-13-14/par-13-2.spec.json",
+   "bytes": 1471,
+   "sha256": "c4050c514654d49eded6be457f7e8c456c099eb6fbd028e2d2ebed1401f54f3a"
+  },
+  {
+   "path": "assets/geometry/par-13-14/par-13-3.spec.json",
+   "bytes": 1472,
+   "sha256": "a62ff9835f3f73578585e005dc3e82d6f51a76c6b976f7275b09a9226d6ea8d3"
+  },
+  {
+   "path": "assets/geometry/par-13-14/par-14-1.spec.json",
+   "bytes": 1464,
+   "sha256": "e31bfc1e62c9e06585645b3690465dca56e077a8250b31e069ad78a206fb64f5"
+  },
+  {
+   "path": "assets/geometry/par-13-14/par-14-2.spec.json",
+   "bytes": 1466,
+   "sha256": "309f054b6ac72aa18034f8033071e3f096105f8c0c6a479a85f4ce11b7ddd610"
+  },
+  {
+   "path": "assets/geometry/par-15-16/par-15-1.spec.json",
+   "bytes": 1507,
+   "sha256": "f0d45ca07010ddddf2d2fbe518839a201d66eb7e419c0d855c97be3322cd5507"
+  },
+  {
+   "path": "assets/geometry/par-15-16/par-15-2.spec.json",
+   "bytes": 1502,
+   "sha256": "90816e49e611cf65ece983e8969aa5c29981f862197ea1164a19821a632879fa"
+  },
+  {
+   "path": "assets/geometry/par-15-16/par-16-1.spec.json",
+   "bytes": 1478,
+   "sha256": "643512b3bc7e2e0a416d01f3077442ca53282812573d8c9ec292b6a1db5d9210"
+  },
+  {
+   "path": "assets/geometry/par-15-16/par-16-2.spec.json",
+   "bytes": 1478,
+   "sha256": "e1fd46da20e0536d3bca844dc1a6ed2878e439b6733eea96f7fefb0cc04a42ae"
+  },
+  {
+   "path": "assets/geometry/support-a/sup-01-generator.spec.json",
+   "bytes": 1612,
+   "sha256": "edb6af7ba7391826b831b1e410d3640ec14ac8d00709c0b23bca9babcbc4f263"
+  },
+  {
+   "path": "assets/geometry/support-a/sup-02-fluid-hazmat.spec.json",
+   "bytes": 1553,
+   "sha256": "fdcc712ab65ed0929b8b8d9c2845f0f306b4638f9d89dc37ec44a072e5692ac7"
+  },
+  {
+   "path": "assets/geometry/support-a/sup-03-bottle-jack.spec.json",
+   "bytes": 1542,
+   "sha256": "34ec87d65d7b03faffc47e79b1223777c29bde8f06d5d0d9c31ddb4d37c6120f"
+  },
+  {
+   "path": "assets/geometry/support-b/sup-04-rotary-hammer.spec.json",
+   "bytes": 1593,
+   "sha256": "3ad99acc8ab49447ab3357879da845bd0938950a91ef70afbaf02488d21d6470"
+  },
+  {
+   "path": "assets/geometry/support-b/sup-05-pull-test-kit.spec.json",
+   "bytes": 859,
+   "sha256": "6d9ff3934220d94ec2445862b3b659450ff94356ee57f39595055f27c095d7f8"
+  },
+  {
+   "path": "assets/gm-1-gm-2-manifest.json",
+   "bytes": 1503,
+   "sha256": "f2bfdafbd9d5d22a69016660312ebed713b6bfa081073722d8f3e68a6922ee06"
+  },
+  {
+   "path": "assets/grey-shelf-misc-manifest.json",
+   "bytes": 2261,
+   "sha256": "ee7a2d5aa3f7f1a39917b587dfcc3ca2b1cdb169b5c7170930e6240ca8b38e30"
+  },
+  {
+   "path": "assets/interiors-manifest.json",
+   "bytes": 1117,
+   "sha256": "84b046703dd883263dd61a1c7b007e8ba75f39c112d6cae5ca116ed02cbd346b"
+  },
+  {
+   "path": "assets/major-manifest.json",
+   "bytes": 1641,
+   "sha256": "f769fe6e92b351da95d94772cc0669364c4f09a653e788ca8700fddf08ef7d0b"
+  },
+  {
+   "path": "assets/mep-manifest.json",
+   "bytes": 936,
+   "sha256": "bb5861235c38cd2c5dae87766bf44ee209f8e368cd2d7b4255d36e3d4c398a4a"
+  },
+  {
+   "path": "assets/obj/Q1/m31-outer-shell.obj",
+   "bytes": 410236,
+   "sha256": "5e2f0b66ca5988cc8b80fef1375702e8974e953375d6bea382d127156f25df85"
+  },
+  {
+   "path": "assets/obj/Q3A/hmmwv-m998.obj",
+   "bytes": 141935,
+   "sha256": "e9843804e8314ce1c036d56ed894f636a92b57edeea2ab79fa846f7448b96cfd"
+  },
+  {
+   "path": "assets/obj/Q3B/dcp-f83.obj",
+   "bytes": 35266,
+   "sha256": "caa2e9c02b0bd10805c093f026be9c8e0124998f6557ac65ee0b74c9eee9f3f9"
+  },
+  {
+   "path": "assets/obj/Q3B/geoprobe-outer-shell.obj",
+   "bytes": 183020,
+   "sha256": "ba589ee700411506c9e7f49cb5f9c3e145b1043104fee0ac454206e8b2913329"
+  },
+  {
+   "path": "assets/obj/exteriors/exterior-stair-loading-dock.obj",
+   "bytes": 17626,
+   "sha256": "187b98183523aa2ae4da02b9f5b4451968342b4a8c8e967456229589444ae01b"
+  },
+  {
+   "path": "assets/obj/interiors/int-toilet-urinal-suite.obj",
+   "bytes": 12674,
+   "sha256": "a16fe988ab038e4804206db70eb44b097e04ab4bda4fc3727e5ebd8a3fbdf0ea"
+  },
+  {
+   "path": "assets/obj/mep/mep-exit-sign-illuminated.obj",
+   "bytes": 9736,
+   "sha256": "5bae2f1fa961b912523fa45aa18aac32a014f23ddd08cc077cad5bc18815a97c"
+  },
+  {
+   "path": "assets/obj-manifest.json",
+   "bytes": 3011,
+   "sha256": "71cdac00417e4229a54762ee02d2496aeb7957a93cd77e5d33b1d660ad974f4e"
+  },
+  {
+   "path": "assets/packs/embedded-meshes-v2.1.json",
+   "bytes": 417767,
+   "sha256": "5f2fe75d76c63703ef068f686a5752ccaecf02ab91112924b50f24ff92e9bc1f"
+  },
+  {
+   "path": "assets/par-01-manifest.json",
+   "bytes": 3160,
+   "sha256": "ad0b04a93bec43081802c733f0bd78419c52b7c8f5701a0a69d818ab71c24e98"
+  },
+  {
+   "path": "assets/par-02-manifest.json",
+   "bytes": 3166,
+   "sha256": "32dbaafcc59d0a75eb50fd8de10dc5355d41f56100944df9fbec101f2d7827a9"
+  },
+  {
+   "path": "assets/par-03-04-manifest.json",
+   "bytes": 4411,
+   "sha256": "88bac190dfdc4135212fbd77f47fcdf858864045f8d4a3734a18ed9cb26f8b2d"
+  },
+  {
+   "path": "assets/par-05-06-manifest.json",
+   "bytes": 4413,
+   "sha256": "3d7d383655e006371087193142849393d3220e677f92b99ffff801a068005f11"
+  },
+  {
+   "path": "assets/par-07-08-manifest.json",
+   "bytes": 3916,
+   "sha256": "d40628a9d36e7f74f564284a1761fc0e6d49c807be98fb7b4e065b2096ec0449"
+  },
+  {
+   "path": "assets/par-09-10-manifest.json",
+   "bytes": 3802,
+   "sha256": "cd7670807644355348595a07b1d5a165f1eba2af053d2f6246f29b6c89b6aa68"
+  },
+  {
+   "path": "assets/par-11-12-manifest.json",
+   "bytes": 2004,
+   "sha256": "131a3678729effecd5b490cc1b8d7d4a1c53153ab14fb9596d07f648a8ec3969"
+  },
+  {
+   "path": "assets/par-13-14-manifest.json",
+   "bytes": 3205,
+   "sha256": "2d0d471927adf89f01320567d6d246d0eefe52953e3282ba7706929876e2b453"
+  },
+  {
+   "path": "assets/par-15-16-manifest.json",
+   "bytes": 2607,
+   "sha256": "c4ee170a8d606561396196aea929935f40d49517ab6311342a7057c503f3c68c"
+  },
+  {
+   "path": "assets/q3c/containers/cnt-01-quadcon-front.svg",
+   "bytes": 73611,
+   "sha256": "b0b1425bba443150aef6a66d562a1328284fdf79956eabd618f7be0c7dab6727"
+  },
+  {
+   "path": "assets/q3c/containers/cnt-01-quadcon.obj",
+   "bytes": 24770,
+   "sha256": "0e769fa01cc8719b716d6f0bc6f03aeba241f2f5749e2ca129e10135070c73b9"
+  },
+  {
+   "path": "assets/q3c/containers/cnt-01-quadcon-side.svg",
+   "bytes": 73115,
+   "sha256": "9068f235be55b3d436c6426ab8111d35a4964f78326396bcb2c4d12208e28933"
+  },
+  {
+   "path": "assets/q3c/containers/cnt-01-quadcon-top.svg",
+   "bytes": 73733,
+   "sha256": "e17452a0807293bddb61e318f8de1027ea5ecad2372d9bff2066f1a9c723c5fe"
+  },
+  {
+   "path": "assets/q3c/containers/cnt-02-pallet-box-front.svg",
+   "bytes": 14192,
+   "sha256": "8082fda96d51b3a4e3cf0050fbc255acaa78bdd35281b5501913819d8fdc7e64"
+  },
+  {
+   "path": "assets/q3c/containers/cnt-02-pallet-box.obj",
+   "bytes": 5166,
+   "sha256": "0c4dfc49fb9b376327953859e5110446910331c496a3ae2c4be04731ada9832a"
+  },
+  {
+   "path": "assets/q3c/containers/cnt-02-pallet-box-side.svg",
+   "bytes": 14144,
+   "sha256": "9dc0c92a12c18770997638d413a32f479c0af142b0c12b026fbf561e648b844f"
+  },
+  {
+   "path": "assets/q3c/containers/cnt-02-pallet-box-top.svg",
+   "bytes": 14072,
+   "sha256": "cfd32fc167bf9a1f8ced9d3d11242b1f5b752bfcdb738d0012090a04d0cf9840"
+  },
+  {
+   "path": "assets/q3c/containers/cnt-03-toolbox-crate-front.svg",
+   "bytes": 39647,
+   "sha256": "f331bfe1591586346a94b87da1ef686b6a9605c7d1952daabbfb00740fe6fc6e"
+  },
+  {
+   "path": "assets/q3c/containers/cnt-03-toolbox-crate.obj",
+   "bytes": 11720,
+   "sha256": "792e2c8e0bb421509c198f44dd7020e397b3642607c69afaf3dac7ab0f73cd5b"
+  },
+  {
+   "path": "assets/q3c/containers/cnt-03-toolbox-crate-side.svg",
+   "bytes": 39635,
+   "sha256": "8b55e3e5e24a41be1f24ef3fbccc0c87106ede3efe2cf57f840c8bc7ab68864c"
+  },
+  {
+   "path": "assets/q3c/containers/cnt-03-toolbox-crate-top.svg",
+   "bytes": 39527,
+   "sha256": "9dd2c87e314e17d06a2c10ac05319b83a13d6a8861b0c9cca971562b2959960d"
+  },
+  {
+   "path": "assets/q3c/containers/lod1/cnt-02-pallet-box.obj",
+   "bytes": 8999,
+   "sha256": "3b382b8b178b5fe2f6c15b0824e9b7866a65f0a7d16e6da64154256bd7fc547c"
+  },
+  {
+   "path": "assets/q3c/containers/lod1/cnt-03-toolbox-crate.obj",
+   "bytes": 16637,
+   "sha256": "6c3f0cf4a46b9b9afba81a50bf315a5f6c457529e9dcbabefae6916cd0d7e42d"
+  },
+  {
+   "path": "assets/q3c/containers/lod2/cnt-02-pallet-box.obj",
+   "bytes": 5166,
+   "sha256": "0c4dfc49fb9b376327953859e5110446910331c496a3ae2c4be04731ada9832a"
+  },
+  {
+   "path": "assets/q3c/containers/lod2/cnt-03-toolbox-crate.obj",
+   "bytes": 13114,
+   "sha256": "e9ae374d1965edde5078ed72ea08a3da345a7133df792ef4d09312de5bbe4afb"
+  },
+  {
+   "path": "assets/q3c/containers/lod3/cnt-02-pallet-box.obj",
+   "bytes": 8999,
+   "sha256": "3b382b8b178b5fe2f6c15b0824e9b7866a65f0a7d16e6da64154256bd7fc547c"
+  },
+  {
+   "path": "assets/q3c/containers/lod3/cnt-03-toolbox-crate.obj",
+   "bytes": 15940,
+   "sha256": "5a9879fba302ca996efabecd5c3b8c32bdfd512b24448655cd61d7be50b1e0d3"
+  },
+  {
+   "path": "assets/q3c/major/maj-06-vipir-l204-front.svg",
+   "bytes": 39355,
+   "sha256": "c6a7412d3a486ed9d989b023e73da6fc3438ac8c19f5d257a64afd029b2afdf4"
+  },
+  {
+   "path": "assets/q3c/major/maj-06-vipir-l204.obj",
+   "bytes": 21421,
+   "sha256": "7f8b566c7ff06ba1e3e57e0ca2e2c5d13047f6ef78386a0e48c662990a660136"
+  },
+  {
+   "path": "assets/q3c/major/maj-06-vipir-l204-side.svg",
+   "bytes": 39293,
+   "sha256": "db1c4642f409f57a0d17c354339be4eab276da20d848e951d5827ccfad3369cf"
+  },
+  {
+   "path": "assets/q3c/major/maj-06-vipir-l204-top.svg",
+   "bytes": 39235,
+   "sha256": "7d24573db7883d24bf1d64acad0e9c15e31edae32c8b26596dd8e048f75fb324"
+  },
+  {
+   "path": "assets/q3c/major/maj-08-mtvr-mk23-front.svg",
+   "bytes": 89011,
+   "sha256": "da0ab9714406b2bc8c2b4ec6a1a2d250b4708cf9c5053c50f0bda59b64b34b56"
+  },
+  {
+   "path": "assets/q3c/major/maj-08-mtvr-mk23.obj",
+   "bytes": 76407,
+   "sha256": "266f15c7e072709b065b037dc205e05002250ffb2cab144121a4b4bdf0ce4b54"
+  },
+  {
+   "path": "assets/q3c/major/maj-08-mtvr-mk23-side.svg",
+   "bytes": 88313,
+   "sha256": "c39c16e74721112b45fb20ae8506d9f37d77fbb5cf803fda34e1a8be845b7874"
+  },
+  {
+   "path": "assets/q3c/major/maj-08-mtvr-mk23-top.svg",
+   "bytes": 87377,
+   "sha256": "69173406784279ad88efd4e1aa0330e5a302af087a7c7c1819ec9eeb2c715ccb"
+  },
+  {
+   "path": "assets/q3c/support-a/lod1/sup-03-bottle-jack.obj",
+   "bytes": 9141,
+   "sha256": "23ed6bc69fd819478cbc74684240af4b467fc2cf8c26d396a532e1ef29eaa262"
+  },
+  {
+   "path": "assets/q3c/support-a/lod2/sup-03-bottle-jack.obj",
+   "bytes": 10399,
+   "sha256": "3536819f17532e8d61a18e60f45b2c0f0747119de01834c5547a211a5ebc05a4"
+  },
+  {
+   "path": "assets/q3c/support-a/lod3/sup-03-bottle-jack.obj",
+   "bytes": 8275,
+   "sha256": "8a781edcc1a65a9f81bf1bbacd4b7e1075ebd180c44b1cd9dbb44c2108132346"
+  },
+  {
+   "path": "assets/q3c/support-a/sup-01-generator-front.svg",
+   "bytes": 63581,
+   "sha256": "20d3ef1ca6b748301f4166b3191a16a7192e2c964b39fd7164bdd2a31793ac80"
+  },
+  {
+   "path": "assets/q3c/support-a/sup-01-generator.obj",
+   "bytes": 16096,
+   "sha256": "fc555ded1623197402fcb650235a47efcb3c7f78a88c266fe1582da3d72b8c4c"
+  },
+  {
+   "path": "assets/q3c/support-a/sup-01-generator-side.svg",
+   "bytes": 63593,
+   "sha256": "0f101969fc59077a2ebe816c93ad0b016e50f3fceb24d96255674648744627b2"
+  },
+  {
+   "path": "assets/q3c/support-a/sup-01-generator-top.svg",
+   "bytes": 63565,
+   "sha256": "7a1530163d5907fd7ab7eb4e39e4d82d43a4af67fcc2668402456f5343c758f4"
+  },
+  {
+   "path": "assets/q3c/support-a/sup-02-fluid-hazmat-front.svg",
+   "bytes": 52630,
+   "sha256": "8e9c95526ac2261f9f6fbd8be42619683343a20ddfe2dbee225c571b2f282620"
+  },
+  {
+   "path": "assets/q3c/support-a/sup-02-fluid-hazmat.obj",
+   "bytes": 14276,
+   "sha256": "f5a64dd06e9cd9122f977c865db1e0aebaa3e80b4334b6e866f42edae6e4e710"
+  },
+  {
+   "path": "assets/q3c/support-a/sup-02-fluid-hazmat-side.svg",
+   "bytes": 52630,
+   "sha256": "61c1a9ed0e364b75a35205c8fe2f8647676579fdbaac169d4e4a24d8054ac6b6"
+  },
+  {
+   "path": "assets/q3c/support-a/sup-02-fluid-hazmat-top.svg",
+   "bytes": 52926,
+   "sha256": "86089252fc461bf6824e41f28e68b163d988489939017258f0c89a9609fe3f3d"
+  },
+  {
+   "path": "assets/q3c/support-a/sup-03-bottle-jack-front.svg",
+   "bytes": 32381,
+   "sha256": "a9d729a0b5ef381a356bdc36a3ae704a1ada55fa8310a4a371e24fc8ef431c58"
+  },
+  {
+   "path": "assets/q3c/support-a/sup-03-bottle-jack.obj",
+   "bytes": 8671,
+   "sha256": "515c2131cfe5cc0eb6013ce4a0e71ff1ae85c40ded29f5282e99291fa34a9a9f"
+  },
+  {
+   "path": "assets/q3c/support-a/sup-03-bottle-jack-side.svg",
+   "bytes": 32381,
+   "sha256": "059bac0b88c0ea599aba1d6bdc08ec52523c4096e7bb105128921696b4f852fb"
+  },
+  {
+   "path": "assets/q3c/support-a/sup-03-bottle-jack-top.svg",
+   "bytes": 32371,
+   "sha256": "ff86a7c9c28554edb926b214de62f22bb05922326d322bea99c38bdbd1eed75d"
+  },
+  {
+   "path": "assets/q3c/support-b/lod1/sup-04-rotary-hammer.obj",
+   "bytes": 6732,
+   "sha256": "9ea3074b4d52c80c04b867b54045fc56b71c98a6e26067c5fa7398f016fc3c41"
+  },
+  {
+   "path": "assets/q3c/support-b/lod1/sup-05-pull-test-kit.obj",
+   "bytes": 52504,
+   "sha256": "bd495e7bdf3b7ecce082ed53a453a7704d60959cda38b0e9b50c904bac6f1e26"
+  },
+  {
+   "path": "assets/q3c/support-b/lod2/sup-04-rotary-hammer.obj",
+   "bytes": 8065,
+   "sha256": "cb16ee6be493ce4071543f1df92faf65c8865fb86942f227addb51fc47d151d2"
+  },
+  {
+   "path": "assets/q3c/support-b/lod2/sup-05-pull-test-kit.obj",
+   "bytes": 42239,
+   "sha256": "8aa2451954da17476549d4fefa61df5b5bc6d09358535ba129852da13b4462ef"
+  },
+  {
+   "path": "assets/q3c/support-b/lod3/sup-04-rotary-hammer.obj",
+   "bytes": 8330,
+   "sha256": "4e217a20a7cae4647c614f92e14585b4964436b0b9a546132dff5a11332e1fbb"
+  },
+  {
+   "path": "assets/q3c/support-b/lod3/sup-05-pull-test-kit.obj",
+   "bytes": 30729,
+   "sha256": "9b90e5fa31d4f25966ada0df8a401f52cac5b1f26d8693a880cface62fe8f7a1"
+  },
+  {
+   "path": "assets/q3c/support-b/sup-04-rotary-hammer-front.svg",
+   "bytes": 33417,
+   "sha256": "fb7bd734d6a3dc68becd16215cb4056e6842a8f22d88727f201753a910cb6746"
+  },
+  {
+   "path": "assets/q3c/support-b/sup-04-rotary-hammer.obj",
+   "bytes": 8861,
+   "sha256": "91eeccece97b22465ffb255e50c939e67e83b38f195d2f52bf3184e70e337df7"
+  },
+  {
+   "path": "assets/q3c/support-b/sup-04-rotary-hammer-side.svg",
+   "bytes": 33277,
+   "sha256": "ff54bdd198e19065b1b9cfdb734e99c64f37d4d199aec6219a9aeafecd2682fb"
+  },
+  {
+   "path": "assets/q3c/support-b/sup-04-rotary-hammer-top.svg",
+   "bytes": 33113,
+   "sha256": "199797a01c7aeefdab6266fa9fcd95be4cd47ec1a7a1fcd9fb9ec5491ccf51e7"
+  },
+  {
+   "path": "assets/q3c/support-b/sup-05-pull-test-kit-front.svg",
+   "bytes": 15564,
+   "sha256": "5d510c250531d22d3a2f0585cd9d3e7b77a43cb47edf85384af9534e14046b7c"
+  },
+  {
+   "path": "assets/q3c/support-b/sup-05-pull-test-kit.obj",
+   "bytes": 63340,
+   "sha256": "470e8cd6b0056007714701341d94aa69387447ef3993661ecdcd393813537b1e"
+  },
+  {
+   "path": "assets/q3c/support-b/sup-05-pull-test-kit-side.svg",
+   "bytes": 15514,
+   "sha256": "04d4893741864e15ea41b19306af13fbfd75419f7896de6c4a31aa861dbc0e6f"
+  },
+  {
+   "path": "assets/q3c/support-b/sup-05-pull-test-kit-top.svg",
+   "bytes": 15798,
+   "sha256": "b8d01713fb96194e287c2681ace44dfda498694a180b0e6d9994898faf513218"
+  },
+  {
+   "path": "assets/q4/par-01/par-01-1.obj",
+   "bytes": 4241,
+   "sha256": "f30c68bcfdaa79982131bcd4d94721058f60b6a518bea85b37e2321f9a772b8d"
+  },
+  {
+   "path": "assets/q4/par-01/par-01-1.svg",
+   "bytes": 16729,
+   "sha256": "1adfa8ef0d0eaa40c79b0cb5dd08abffb1261bffbeae7615bdbf1cabbf266ebd"
+  },
+  {
+   "path": "assets/q4/par-01/par-01-2.obj",
+   "bytes": 3681,
+   "sha256": "fa8f60df60e94d297f9058ac89d1913b6e4f56e685fc0c03fe2794a33cd11df8"
+  },
+  {
+   "path": "assets/q4/par-01/par-01-2.svg",
+   "bytes": 13973,
+   "sha256": "428f88e940833322c5eae26dec7f8c69ddd85190d33e20ae3d7874e27e873529"
+  },
+  {
+   "path": "assets/q4/par-01/par-01-3.obj",
+   "bytes": 3517,
+   "sha256": "ce0175204d705343a348dacce50700e7ae40bea7c8d99b26cdefbf9ab9a3eb0e"
+  },
+  {
+   "path": "assets/q4/par-01/par-01-3.svg",
+   "bytes": 13373,
+   "sha256": "c93a40e161484f6f35b8006ba86cf08102308ab3e359d67b27b23dad24de7315"
+  },
+  {
+   "path": "assets/q4/par-01/par-01-4.obj",
+   "bytes": 4210,
+   "sha256": "eaaf5dbe477d650823910ae84cb3a5a5a400b9baeb77cf97a0d18cdd7f2a304f"
+  },
+  {
+   "path": "assets/q4/par-01/par-01-4.svg",
+   "bytes": 16031,
+   "sha256": "b5b4a5185b0728bc51e7e20bf8430cf296fadbaad3b58b3c3029745ba558dca6"
+  },
+  {
+   "path": "assets/q4/par-01/par-01-5.obj",
+   "bytes": 4742,
+   "sha256": "25ba7e9edd009a5d83e44f181113183b07abb7200a9199ef754bad3da8b11f89"
+  },
+  {
+   "path": "assets/q4/par-01/par-01-5.svg",
+   "bytes": 18173,
+   "sha256": "1160f67ebe389cf4bca8d006ecd74eeab142e74713921950903e9b2edd6f939e"
+  },
+  {
+   "path": "assets/q4/par-02/par-02-1.obj",
+   "bytes": 3552,
+   "sha256": "532929509632712b28d3e01387ee09cc27018ab4737fb6962fc55b9f8a936d3b"
+  },
+  {
+   "path": "assets/q4/par-02/par-02-1.svg",
+   "bytes": 12705,
+   "sha256": "d3cc671150f7a851a0f977783fb1c263e211034470ec3e6e8bd0444b3a3b9628"
+  },
+  {
+   "path": "assets/q4/par-02/par-02-2.obj",
+   "bytes": 3368,
+   "sha256": "aa24e5707a2647c49723ef6cb41a85579d53e43d32958c81e5e6dea9122abe92"
+  },
+  {
+   "path": "assets/q4/par-02/par-02-2.svg",
+   "bytes": 11871,
+   "sha256": "2ff40ed8941408530bbd3740bdca3a921e6063196f65e791d74975d43366c858"
+  },
+  {
+   "path": "assets/q4/par-02/par-02-3.obj",
+   "bytes": 3736,
+   "sha256": "f5ab2b30b8b05a5c7c0b699fe0def2cb3dfc99c34c8a3ec3a43c165fcae8cc18"
+  },
+  {
+   "path": "assets/q4/par-02/par-02-3.svg",
+   "bytes": 13539,
+   "sha256": "27cfed2b40b9088f09efddf9ded069b4a9c9a8dc09286762f6541308b0566c4b"
+  },
+  {
+   "path": "assets/q4/par-02/par-02-4.obj",
+   "bytes": 3608,
+   "sha256": "ca28ada70b0fe3c5672a795c22d2f63fb1a0fd6fe1ee36af72579bd4412309d9"
+  },
+  {
+   "path": "assets/q4/par-02/par-02-4.svg",
+   "bytes": 12705,
+   "sha256": "cbc14c916b71736b9ed5baa270e53ed331c0cde8300f9ae42f481a462971892a"
+  },
+  {
+   "path": "assets/q4/par-02/par-02-5.obj",
+   "bytes": 3477,
+   "sha256": "e5e5cde731ea53a4b36d1f23ca043d909c3c0ca473cb8c6e9152e1b8b3ef49d5"
+  },
+  {
+   "path": "assets/q4/par-02/par-02-5.svg",
+   "bytes": 11851,
+   "sha256": "b11338b44b097ee26be31224cae54bec30a0db4aab6ab7a1a2c03627c705d553"
+  },
+  {
+   "path": "assets/q4/par-03-04/par-03-1.obj",
+   "bytes": 12803,
+   "sha256": "6f4b61a588552f404eff8e6ef5836e18537d56489ef634b21287c7369c34a086"
+  },
+  {
+   "path": "assets/q4/par-03-04/par-03-1.svg",
+   "bytes": 48367,
+   "sha256": "12ed29f0eeb34d56a676f6b5338f9be7cc1e5845dbf793d7b6658955c558b162"
+  },
+  {
+   "path": "assets/q4/par-03-04/par-03-2.obj",
+   "bytes": 10605,
+   "sha256": "09f2235158a29978c6db23605b9250543b8334380ef5fa1d4f0b737c939e01d6"
+  },
+  {
+   "path": "assets/q4/par-03-04/par-03-2.svg",
+   "bytes": 39819,
+   "sha256": "1e5736ec56793a03e07ad07b4e0c8c79de2dd2a43bba036492a23d955848a619"
+  },
+  {
+   "path": "assets/q4/par-03-04/par-03-3.obj",
+   "bytes": 11902,
+   "sha256": "8111a2f3f5b79b42e01ffc6b7ab4a78bd7710d6fe47af6a6012842a416158b7f"
+  },
+  {
+   "path": "assets/q4/par-03-04/par-03-3.svg",
+   "bytes": 44641,
+   "sha256": "cb9da0af0b1fb37463085817b13b1c0bb5e55cd71aba9345d793a18726b9f940"
+  },
+  {
+   "path": "assets/q4/par-03-04/par-04-1.obj",
+   "bytes": 5540,
+   "sha256": "781f0bfcda7c86ccf9763a347d491ddd39f29406c1860d6834b23e3f7e1ea1ff"
+  },
+  {
+   "path": "assets/q4/par-03-04/par-04-1.svg",
+   "bytes": 22169,
+   "sha256": "e0118e9501b1594cb25ae589b5508f2ac68327d08c72f004694eb274c725b68b"
+  },
+  {
+   "path": "assets/q4/par-03-04/par-04-2.obj",
+   "bytes": 4856,
+   "sha256": "94878d798b4c8f628df497c388c7dd96fc7e41078dc93ae5d24c3c8510201357"
+  },
+  {
+   "path": "assets/q4/par-03-04/par-04-2.svg",
+   "bytes": 19407,
+   "sha256": "c6925412f1b10545dd3b9105db60191d62af02e5b26fd8250278e5c9f2d8b43b"
+  },
+  {
+   "path": "assets/q4/par-03-04/par-04-3.obj",
+   "bytes": 4218,
+   "sha256": "470ec05429c25de998b7773bffcdd1a81c8b5c348272637e6b2c0d4d2341055e"
+  },
+  {
+   "path": "assets/q4/par-03-04/par-04-3.svg",
+   "bytes": 16581,
+   "sha256": "f10f57d7cb48042707bdba65494a7b6c92a6cb3ce34db298f68657e09cfd091e"
+  },
+  {
+   "path": "assets/q4/par-03-04/par-04-4.obj",
+   "bytes": 5037,
+   "sha256": "bbfd143916f2cdb6ed56fed4ec0b75b24e172913469d913de83e60fcb411a065"
+  },
+  {
+   "path": "assets/q4/par-03-04/par-04-4.svg",
+   "bytes": 19899,
+   "sha256": "4a5e507b37512a2a76b524d06902fd5d4b298c33844fcf1d08ea8f3a147335e3"
+  },
+  {
+   "path": "assets/q4/par-05-06/par-05-1.obj",
+   "bytes": 3881,
+   "sha256": "d04c5aca29762f8bae93121790109a05f66ff137da9e24f87c92443e6045023c"
+  },
+  {
+   "path": "assets/q4/par-05-06/par-05-1.svg",
+   "bytes": 14351,
+   "sha256": "7c6e7da340546491bedc874994df1060ae1709116c1c3fa3685e62f934eaf0f0"
+  },
+  {
+   "path": "assets/q4/par-05-06/par-05-2.obj",
+   "bytes": 4799,
+   "sha256": "e5f57ca171e2ddefc34e3dfebd4fa1d521d77875bd94ff60785b0c0bdb7260b2"
+  },
+  {
+   "path": "assets/q4/par-05-06/par-05-2.svg",
+   "bytes": 17885,
+   "sha256": "4d7bb15a2e5153d5e79ab91ebfac48bf5a9153c9b66d48f227e5973b3012f158"
+  },
+  {
+   "path": "assets/q4/par-05-06/par-05-3.obj",
+   "bytes": 5764,
+   "sha256": "03287af02888cd88fb89438cb8a7947a66eb7f711eb0d58ed3bb15520ee9632f"
+  },
+  {
+   "path": "assets/q4/par-05-06/par-05-3.svg",
+   "bytes": 21419,
+   "sha256": "035fd9d581cd8e303b03e303c888b507a46f135e00aaa3f9038e9fad33d11873"
+  },
+  {
+   "path": "assets/q4/par-05-06/par-06-1.obj",
+   "bytes": 3902,
+   "sha256": "78b91273d1727264f35cd4ca5021aed58cdcf6d38e64b0bae8ebcd5f1144153a"
+  },
+  {
+   "path": "assets/q4/par-05-06/par-06-1.svg",
+   "bytes": 14061,
+   "sha256": "d669a055668f1d50a920e021d1afaa5ac886d3de924085b3116306998fbed6ec"
+  },
+  {
+   "path": "assets/q4/par-05-06/par-06-2.obj",
+   "bytes": 3540,
+   "sha256": "257eb8bdb523c9547d9591d0fbc8fc64bd3d71f3d29925b425576187fec9fccb"
+  },
+  {
+   "path": "assets/q4/par-05-06/par-06-2.svg",
+   "bytes": 12471,
+   "sha256": "839509171442f67ccf70ffc52a48b5f44a9d4041e5b183fdaf8a936da55306d9"
+  },
+  {
+   "path": "assets/q4/par-05-06/par-06-3.obj",
+   "bytes": 3678,
+   "sha256": "62961e2e7b8feee89e6f10a0c1fc019e127027ed534a3d44f6be63ee38f87ca6"
+  },
+  {
+   "path": "assets/q4/par-05-06/par-06-3.svg",
+   "bytes": 12493,
+   "sha256": "54c5b879da328015a068127656840e7d9c896d1c208c503c1776ab17007fd016"
+  },
+  {
+   "path": "assets/q4/par-05-06/par-06-4.obj",
+   "bytes": 4402,
+   "sha256": "feab04d4fc1d94d0edf5bb277b7dad342275bc6bf1546c89a103b5dc07d53ad7"
+  },
+  {
+   "path": "assets/q4/par-05-06/par-06-4.svg",
+   "bytes": 15641,
+   "sha256": "2eaf52aab8443dd0bf948e781c18d23389bc6b4deef6e2591ff574536ca3ab3e"
+  },
+  {
+   "path": "assets/q4/par-07-08/par-07-1.obj",
+   "bytes": 1763,
+   "sha256": "5885f5445e19169730482068ef55a7b92ded7f833e9242b8c46876dd4fff192c"
+  },
+  {
+   "path": "assets/q4/par-07-08/par-07-1.svg",
+   "bytes": 4973,
+   "sha256": "b7c7287c0a32b2eabb19623bcf67146451428e86ea3bc1da525dd0e568cbfe47"
+  },
+  {
+   "path": "assets/q4/par-07-08/par-07-2.obj",
+   "bytes": 2413,
+   "sha256": "cf377103a36e3a9091f9b30bbf7e1c41e1024e3888932588ffd8d41eeb86cd93"
+  },
+  {
+   "path": "assets/q4/par-07-08/par-07-2.svg",
+   "bytes": 7213,
+   "sha256": "5ab2c12edf823450af9125dec38cf287cc1574b60aa983e4b2c299d63435ce09"
+  },
+  {
+   "path": "assets/q4/par-07-08/par-07-3.obj",
+   "bytes": 2469,
+   "sha256": "f7e427524ff9d4cbe924c29d4d40031a79e347496b4b5354de17e0140ae63527"
+  },
+  {
+   "path": "assets/q4/par-07-08/par-07-3.svg",
+   "bytes": 7213,
+   "sha256": "6c577d9aebf2088427cc9a26f3bdc50e09250ff3b8cacf83229ede4822a61168"
+  },
+  {
+   "path": "assets/q4/par-07-08/par-08-1.obj",
+   "bytes": 4373,
+   "sha256": "515fc5c50b1a87aebc24239833c0cca2723e9e8dd3872d06a5960888d7fbebe2"
+  },
+  {
+   "path": "assets/q4/par-07-08/par-08-1.svg",
+   "bytes": 17673,
+   "sha256": "e96c000792e897710d49d4b2d524692e08ae5b358fee43cc1d06b5e354ec7f86"
+  },
+  {
+   "path": "assets/q4/par-07-08/par-08-2.obj",
+   "bytes": 4211,
+   "sha256": "c0aeb6e1a42177bd4bec9bf83255887758861286d78853a66a3b65113b72dc8e"
+  },
+  {
+   "path": "assets/q4/par-07-08/par-08-2.svg",
+   "bytes": 2698,
+   "sha256": "ea140a37548ae3237d84c2f9b7116e81eba0830dabf017ea44db63d3b66ec943"
+  },
+  {
+   "path": "assets/q4/par-07-08/par-08-3.obj",
+   "bytes": 1539,
+   "sha256": "627f187fc5a32d7e5894b6459e843a9e892948ea62955ce2a5ca898214120233"
+  },
+  {
+   "path": "assets/q4/par-07-08/par-08-3.svg",
+   "bytes": 3901,
+   "sha256": "3e48711d5dc43f11040562cd32eda455e1152440608813f9d8a08a49b873c5b0"
+  },
+  {
+   "path": "assets/q4/par-09-10/par-09-1.obj",
+   "bytes": 5436,
+   "sha256": "d480c9edb5e304b1ac9f91cbfa983be10271293c5f23caaf1f9f5f27bad8312c"
+  },
+  {
+   "path": "assets/q4/par-09-10/par-09-1.svg",
+   "bytes": 19099,
+   "sha256": "2bf74619503c3304c59495ad1a7514ca360bccaa6e0b2bf367115fa5f6b739dc"
+  },
+  {
+   "path": "assets/q4/par-09-10/par-09-2.obj",
+   "bytes": 5770,
+   "sha256": "8ca1f45ad39d8bf63f5ff195a155142a0cc41e767ed5b63fc672d205726e9c93"
+  },
+  {
+   "path": "assets/q4/par-09-10/par-09-2.svg",
+   "bytes": 19283,
+   "sha256": "7fd07489a81bd6a66a341d9eb0a58675ab6ef602ea69ba89c0dc73443dd47d08"
+  },
+  {
+   "path": "assets/q4/par-09-10/par-09-3.obj",
+   "bytes": 5046,
+   "sha256": "1ef1710a859698dcf57f45f1525d681471271cbb2dfe33cbd537d13f55f03b5a"
+  },
+  {
+   "path": "assets/q4/par-09-10/par-09-3.svg",
+   "bytes": 17495,
+   "sha256": "ee75eec0f086c330b90c5fe1dd8fe3d17235c7d8ca01bb6f587a48d0cfdfb401"
+  },
+  {
+   "path": "assets/q4/par-09-10/par-10-1.obj",
+   "bytes": 5995,
+   "sha256": "44111468dde0552c98539d740b95758034f71067edeb82db1e8ae1c35c48249f"
+  },
+  {
+   "path": "assets/q4/par-09-10/par-10-1.svg",
+   "bytes": 21721,
+   "sha256": "91f1125fbb8fa4fe5f9302fbc03873198f852f6ad889c85fc05c9c28c61d4e48"
+  },
+  {
+   "path": "assets/q4/par-09-10/par-10-2.obj",
+   "bytes": 6475,
+   "sha256": "e00eaf2859aedf7091750eb4c3476ed25b8b9ac8fc585bb1c2f8b4f0d5562a2c"
+  },
+  {
+   "path": "assets/q4/par-09-10/par-10-2.svg",
+   "bytes": 23723,
+   "sha256": "4cfe4df878ac8208b8ac67b5b927a3a9739bb23c52fea5e617a50b0f3d1187df"
+  },
+  {
+   "path": "assets/q4/par-09-10/par-10-3.obj",
+   "bytes": 8036,
+   "sha256": "f05619095c8699639653b2e3eac4d46b44837b939e68ba49e5e10b8a112d936d"
+  },
+  {
+   "path": "assets/q4/par-09-10/par-10-3.svg",
+   "bytes": 29125,
+   "sha256": "37f87890a94b1ec61155a5b382aa0e117223070ae144feb68acc35d69dae5a12"
+  },
+  {
+   "path": "assets/q4/par-11-12/par-11-1.obj",
+   "bytes": 7664,
+   "sha256": "3b64cb7d3330359cbcea7f80a63af9bd8c5e55eeb41812eeaa50a8c5e3ce342f"
+  },
+  {
+   "path": "assets/q4/par-11-12/par-11-1.svg",
+   "bytes": 30134,
+   "sha256": "e8dcbc081fc494aaa36fa7a0ecf792402ca6a16604d7cbae259d0b33d13fb9af"
+  },
+  {
+   "path": "assets/q4/par-11-12/par-11-2.obj",
+   "bytes": 8651,
+   "sha256": "658476c805098d0757154d747aa133fa8e33c48408ed9fe0fcc4f10893d0ac91"
+  },
+  {
+   "path": "assets/q4/par-11-12/par-11-2.svg",
+   "bytes": 34409,
+   "sha256": "623a744931e05a53d04a5f4308a2437cdfc2e4e578d2960367cccd1636219e73"
+  },
+  {
+   "path": "assets/q4/par-11-12/par-11-3.obj",
+   "bytes": 6859,
+   "sha256": "db42624a5bd2e73f6a1a13e5ca63d8af77485b4492e7b05e796d96128fc737bd"
+  },
+  {
+   "path": "assets/q4/par-11-12/par-11-3.svg",
+   "bytes": 26711,
+   "sha256": "31897be28b700f080d4d49deb5703a2247f02efbaf8c484ed6a6d9bc5f4a2dbd"
+  },
+  {
+   "path": "assets/q4/par-11-12/par-12-sym.svg",
+   "bytes": 3029,
+   "sha256": "86ce957a5b161b8fe5f8a03fd1c38067c456eba55e9afa16b984f252f0e4aadb"
+  },
+  {
+   "path": "assets/q4/par-13-14/par-13-1.obj",
+   "bytes": 3782,
+   "sha256": "f8b1c7ce0d872bb0fe57a6d40640320e454a9744c992c815c7c1d11e9a3d2211"
+  },
+  {
+   "path": "assets/q4/par-13-14/par-13-1.svg",
+   "bytes": 12763,
+   "sha256": "5ba23d2719d30b887a2ad73d3d98f365f9a3284a4be6df0cf9b84dc523e82085"
+  },
+  {
+   "path": "assets/q4/par-13-14/par-13-2.obj",
+   "bytes": 4051,
+   "sha256": "2336befc5dd972c1c5c121f8ea1a189814693d581e28002bd6b14c5f502de6fb"
+  },
+  {
+   "path": "assets/q4/par-13-14/par-13-2.svg",
+   "bytes": 13978,
+   "sha256": "a133e3f4892eea888c8a391dd08d2d5294e1a75159ee476b83cd61cf3533b989"
+  },
+  {
+   "path": "assets/q4/par-13-14/par-13-3.obj",
+   "bytes": 5981,
+   "sha256": "dd4a16c43a3aeba707ac7404a097ce1ec201b41b02eb4fbeca0c529ca16608fa"
+  },
+  {
+   "path": "assets/q4/par-13-14/par-13-3.svg",
+   "bytes": 21119,
+   "sha256": "2c6c5f04b7d455ad71420fae96a1eb575893ca36e5b4fa90436951d4d80a6740"
+  },
+  {
+   "path": "assets/q4/par-13-14/par-14-1.obj",
+   "bytes": 9203,
+   "sha256": "d1b330895abdde368ad95d3bacf8904a6bfc8b55684160e75649eca0d2e763f7"
+  },
+  {
+   "path": "assets/q4/par-13-14/par-14-1.svg",
+   "bytes": 33725,
+   "sha256": "6e97cc9e52547a50d3ae7039753bc67bedf9b0d9c35ee099d5cd2c7de6d6bef5"
+  },
+  {
+   "path": "assets/q4/par-13-14/par-14-2.obj",
+   "bytes": 10391,
+   "sha256": "bcda4a3ba95819db850bdf8347f19205897415ee6b616ef8e20f2db7ccb773a8"
+  },
+  {
+   "path": "assets/q4/par-13-14/par-14-2.svg",
+   "bytes": 37871,
+   "sha256": "a5978ac4fcca42e9720109cf22ed2ab0c3bc07312abf3f2d75a9beef222d4427"
+  },
+  {
+   "path": "assets/q4/par-15-16/par-15-1.obj",
+   "bytes": 12352,
+   "sha256": "de0a0d25331b2fe230cbf7b32f60808ee2dbc96a556cc21c4aba3b0148ae4f0b"
+  },
+  {
+   "path": "assets/q4/par-15-16/par-15-1.svg",
+   "bytes": 46747,
+   "sha256": "26827fe648a93432584f3637612a083072a549fba98ec4335748e4e8e4229c25"
+  },
+  {
+   "path": "assets/q4/par-15-16/par-15-2.obj",
+   "bytes": 12711,
+   "sha256": "de94a80b587819bde9aa96e9cf4b2d66a49ab561aa033533819224bc25ed1103"
+  },
+  {
+   "path": "assets/q4/par-15-16/par-15-2.svg",
+   "bytes": 47907,
+   "sha256": "ea1eb2d4401dc139976c87c6f0be1212bf5f4ccf8d28115eb462e3700a1b730b"
+  },
+  {
+   "path": "assets/q4/par-15-16/par-16-1.obj",
+   "bytes": 11582,
+   "sha256": "d6eec7c02efb4347c02f90eca55814f4a5be670c7cf192e197fe48d14a0021c3"
+  },
+  {
+   "path": "assets/q4/par-15-16/par-16-1.svg",
+   "bytes": 46927,
+   "sha256": "bf450f44070e3d43d1c8e67d5acbccb7de73510b00bbd5214cbe79736b7e7f1c"
+  },
+  {
+   "path": "assets/q4/par-15-16/par-16-2.obj",
+   "bytes": 8806,
+   "sha256": "bc46bbd7cfd7989f88e1140fddc8683b6738a3b8ae73596a3a67b7c73a58176c"
+  },
+  {
+   "path": "assets/q4/par-15-16/par-16-2.svg",
+   "bytes": 35013,
+   "sha256": "e684d53666ee3fc5bd080832ec67a10202a961156c89bf058dc8ccafcb614ccd"
+  },
+  {
+   "path": "assets/support-a-manifest.json",
+   "bytes": 2116,
+   "sha256": "689385fcbc4f698e1922a8debaf45aaf91c900ee26b9f9047caf6884ab216c36"
+  },
+  {
+   "path": "assets/support-b-manifest.json",
+   "bytes": 1497,
+   "sha256": "acb35e1ab9e81a3aa2d7877305a2e2ab3bc609a7556dd61cfba2587b52085268"
+  },
+  {
+   "path": "assets/geometry/banding-tools/bnd-feedwheel-tensioner.spec.json",
+   "bytes": 1935,
+   "sha256": "3d7224b13c5356c6c2b97da61630f6620ef40ef86eb15a481c2c5fe68dff686f"
+  },
+  {
+   "path": "assets/clusters/banding-tools/bnd-feedwheel-tensioner.obj",
+   "bytes": 6829,
+   "sha256": "dadf28c3d3a9263146aeb982b78f1648ceef6e664f64d75e5e67ab4bf1288c19"
+  },
+  {
+   "path": "assets/clusters/banding-tools/bnd-feedwheel-tensioner.svg",
+   "bytes": 2591,
+   "sha256": "e15d53b4831146908804777ff2c7a95357d461dcf9dc3797322826a284fd54e3"
+  },
+  {
+   "path": "assets/geometry/banding-tools/bnd-double-notch-sealer.spec.json",
+   "bytes": 1913,
+   "sha256": "7271ef202f00893b1f8db43e9270679248a8df1a04b8551ec9ed3f4a5bed25eb"
+  },
+  {
+   "path": "assets/clusters/banding-tools/bnd-double-notch-sealer.obj",
+   "bytes": 2431,
+   "sha256": "3942543534e16bd9e7efe9d06d2933f31d503db4da1feb344e63c365ea04e791"
+  },
+  {
+   "path": "assets/clusters/banding-tools/bnd-double-notch-sealer.svg",
+   "bytes": 2520,
+   "sha256": "d557d086c34bf1768e486b0f586b6b73095cc99df9cb60e0696354690fef94d7"
+  },
+  {
+   "path": "assets/geometry/banding-tools/bnd-strap-cutter.spec.json",
+   "bytes": 2288,
+   "sha256": "2d1713d9e8022a40dff26b9d9c25efa873e1602adcf27e34f528ba1522fee94a"
+  },
+  {
+   "path": "assets/clusters/banding-tools/bnd-strap-cutter.obj",
+   "bytes": 4988,
+   "sha256": "86dc96e804ca73560d76bc14f3d3255228563ba0cd78948beb8b780cf7b3cd9c"
+  },
+  {
+   "path": "assets/clusters/banding-tools/bnd-strap-cutter.svg",
+   "bytes": 2714,
+   "sha256": "9439bd4a4752b7ac3fc34f769bea7f279929b2a02e4140ceacf386c9f69bd9ee"
+  },
+  {
+   "path": "assets/geometry/banding-tools/bnd-coil-cart.spec.json",
+   "bytes": 2175,
+   "sha256": "d3ab8e4b5508ba33f84f9fc0a7bdb646a749cb7ba014b9675098eea2bbc675b6"
+  },
+  {
+   "path": "assets/clusters/banding-tools/bnd-coil-cart.obj",
+   "bytes": 32808,
+   "sha256": "2f2715cbfed51733e4f97dd7b4261cda850ab7005d867f9da1ece6d8dd65b59b"
+  },
+  {
+   "path": "assets/clusters/banding-tools/bnd-coil-cart.svg",
+   "bytes": 3123,
+   "sha256": "9b0ce365991a42a0a27263815f2af696e24c4e1603a81981dd400b794f473943"
+  },
+  {
+   "path": "assets/banding-tools-manifest.json",
+   "bytes": 3335,
+   "sha256": "0423bbe95d6b3c750a5c456f344982a092393068da0a41482cd3db98579efb86"
   }
+ ],
+ "source_manuals": [],
+ "created_at": "2026-12-25T22:50:56Z",
+ "register_ver": "reg-2026.12.20",
+ "labeling_ver": "lbl-v2.4",
+ "extensions": {
+  "source_archive": "eaf-spatial-assets-v3.3.0.zip",
+  "source_archive_sha256": "abcfa894822701dd356f456e40f75d4d4efb1f63f9b11201e5fbecae918fa472",
+  "source_archive_bytes": 410086,
+  "par12_obj_count": 0,
+  "entry_count": 161,
+  "format_counts": {
+   "obj": 71,
+   "svg": 89,
+   "json": 1
+  },
+  "privacy_exclusions_enforced": [
+   "#18",
+   "#33",
+   "#36"
+  ],
+  "starved_clusters_v11_included": true,
+  "itm_01200_proxy_basis": "proxy",
+  "subdirectory_layout_version": "checkpoint-012",
+  "entry_count_convention": "assets_only_excluding_manifest",
+  "privacy_attestation": {
+   "exclusions_enforced": [
+    "#18",
+    "#33",
+    "#36"
+   ],
+   "par12_obj_count": 0,
+   "zero_gps": true,
+   "zero_pii": true,
+   "zero_edipi": true
+  },
+  "sync_mode": "offline-only",
+  "default_owner_role": "MAINT_CHIEF",
+  "wave_intake_2026_12_24": {
+   "map": "webapp-loop/pack-intake-maps-2026-12-24/eaf.md",
+   "replaced_in_place": 85,
+   "new_assets_placed": 3,
+   "qa_spec_records_placed": 74,
+   "per_rendition_spec_copies_declined": 42,
+   "owed_renditions": [
+    {
+     "class": "mep",
+     "family_id": "MEP-EXT-001",
+     "owed": "no rendition staged; rendition owed per contract section 4"
+    },
+    {
+     "class": "exteriors",
+     "family_id": "EXTERIOR-STAIR-LOADING-DOCK",
+     "owed": "no rendition staged; rendition owed per contract section 4"
+    }
+   ],
+   "exceptions": [
+    {
+     "id": "E-7",
+     "file": "toilet_urinal_suite.svg",
+     "ground": "240x140 title sheet, not a rendition in any declared role; not placed (exceptions file)"
+    }
+   ]
+  }
+ }
 }

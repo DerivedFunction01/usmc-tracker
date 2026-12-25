@@ -1,127 +1,75 @@
 {
-  "schema_version": "1.0.0",
-  "asset_id": "MEP-EXT-001",
-  "display_name": "Illuminated Double Face EXIT Sign",
-  "asset_class": "structure",
-  "fidelity_tier": "provisional_proxy",
-  "owner_determination_notes": "Tolerances follow the grounded form (max of tolerance_abs_m and tolerance_pct) unless cited to a technical manual; class floors in the gate are sanity floors declared as owner determinations. Batch 5 indoor MEP/safety asset built to Dec 24 canonical spec_template.json.",
-  "coordinate_convention": {
-    "units": "meters",
-    "up_axis": "+Y",
-    "forward_axis": "+Z",
-    "right_operator_side": "+X",
-    "left_farside": "-X"
-  },
-  "dimensions_m": {
-    "x": 0.496,
-    "y": 0.32,
-    "z": 0.156,
-    "tolerance_pct": 1.0,
-    "basis": "provisional_proxy",
-    "tolerance_abs_m": 0.005
-  },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "ground_y_m": 0.0,
-    "tolerance_m": 0.02,
-    "mount_type": "ceiling_wall_mount",
-    "recommended_world_mount_y_m": 2.35
-  },
-  "reference_sources": [
-    {
-      "id": "REF-PLAN-BATCH5",
-      "tier": "primary",
-      "type": "composition_plan",
-      "locator": "EAF-GENERIC-MAP-COMPOSITION-PLAN.md (11dXYC33ITzm4NCgUnfsOrtyxTB2XC3UK) Step 5 Batch 5",
-      "status": "supported",
-      "privacy_excluded": false
-    },
-    {
-      "id": "REF-TEMF-UFC",
-      "tier": "secondary",
-      "type": "facility_standard",
-      "locator": "UFC 4-214-01 / TEMF Standard Design Rev 6.0 generic shop MEP reference",
-      "status": "provisional_proxy",
-      "privacy_excluded": false
-    }
-  ],
-  "required_subassemblies": [
-    {
-      "group_id": "SIGN-HOUSING",
-      "part_name": "Sign Housing",
-      "side": "centerline",
-      "station_x": "full_length",
-      "height_band_y": "mid",
-      "facing_normal": "+Z",
-      "parent_mount": "ASSEMBLY-ROOT",
-      "evidence_tier": "provisional_proxy"
-    },
-    {
-      "group_id": "EXIT-FACE-FRONT",
-      "part_name": "Exit Face Front",
-      "side": "centerline",
-      "station_x": "full_length",
-      "height_band_y": "mid",
-      "facing_normal": "+Z",
-      "parent_mount": "ASSEMBLY-ROOT",
-      "evidence_tier": "provisional_proxy"
-    },
-    {
-      "group_id": "EXIT-FACE-REAR",
-      "part_name": "Exit Face Rear",
-      "side": "centerline",
-      "station_x": "full_length",
-      "height_band_y": "mid",
-      "facing_normal": "+Z",
-      "parent_mount": "ASSEMBLY-ROOT",
-      "evidence_tier": "provisional_proxy"
-    },
-    {
-      "group_id": "EXIT-GLYPHS",
-      "part_name": "Exit Glyphs",
-      "side": "centerline",
-      "station_x": "full_length",
-      "height_band_y": "mid",
-      "facing_normal": "+Z",
-      "parent_mount": "ASSEMBLY-ROOT",
-      "evidence_tier": "provisional_proxy"
-    },
-    {
-      "group_id": "EMERGENCY-HEADS",
-      "part_name": "Emergency Heads",
-      "side": "centerline",
-      "station_x": "full_length",
-      "height_band_y": "mid",
-      "facing_normal": "+Z",
-      "parent_mount": "ASSEMBLY-ROOT",
-      "evidence_tier": "provisional_proxy"
-    },
-    {
-      "group_id": "CANOPY-MOUNT",
-      "part_name": "Canopy Mount",
-      "side": "centerline",
-      "station_x": "full_length",
-      "height_band_y": "mid",
-      "facing_normal": "+Z",
-      "parent_mount": "ASSEMBLY-ROOT",
-      "evidence_tier": "provisional_proxy"
-    }
-  ],
-  "unverified_or_proxy_notes": [
-    "Double-face green illuminated EXIT sign with twin emergency buggy-eye LED heads and canopy mount.",
-    "dimensional_claim: false; local origin seated at y_min = 0.0000 m for deterministic modular placement and gate verification.",
-    "Wave 2B fix: EXIT-GLYPHS Z-span remapped to +/-0.070..0.078 m (4 mm proud of face panels at +/-0.066 m, zero X-bar interpenetration); rear (-Z) glyphs mirrored around X centerline so both faces read EXIT left-to-right; dimensions_m.z updated to 0.156 m."
-  ],
-  "required_verification_views": [
-    "ortho_front_+Z",
-    "ortho_right_+X",
-    "ortho_top_+Y",
-    "persp_3q_front_right",
-    "wireframe_overlay",
-    "polarity_day_dusk_nvg"
-  ],
-  "reuse_check": {
-    "existing_repo_candidates_checked": true,
-    "canonical_alias": null
+ "schema_version": "1.0.0",
+ "asset_id": "MEP-EXT-001",
+ "display_name": "Illuminated Double Face EXIT Sign",
+ "asset_class": "structure",
+ "fidelity_tier": "provisional_proxy",
+ "owner_determination_notes": "Tolerances follow the grounded form (max of tolerance_abs_m and tolerance_pct) unless cited to a technical manual; class floors in the gate are sanity floors declared as owner determinations. Batch 5 indoor MEP/safety asset built to Dec 24 canonical spec_template.json.",
+ "coordinate_convention": {
+  "units": "meters",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "right_operator_side": "+X",
+  "left_farside": "-X"
+ },
+ "dimensions_m": {
+  "x": 0.496,
+  "y": 0.32,
+  "z": 0.156,
+  "tolerance_pct": 1.0,
+  "basis": "provisional_proxy",
+  "tolerance_abs_m": 0.005
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "ground_y_m": 0.0,
+  "tolerance_m": 0.02,
+  "mount_type": "ceiling_wall_mount",
+  "recommended_world_mount_y_m": 2.35
+ },
+ "reference_sources": [
+  {
+   "id": "REF-GRAINGER-EXIT-SIGN-LINE",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Grainger exit sign line (family): double-face illuminated EXIT housing with canopy mount and twin emergency heads; form follows the published line construction",
+   "status": "provisional_proxy",
+   "privacy_excluded": false
   }
+ ],
+ "required_subassemblies": [
+  {
+   "group_id": "SIGN-HOUSING"
+  },
+  {
+   "group_id": "EXIT-FACE-FRONT"
+  },
+  {
+   "group_id": "EXIT-FACE-REAR"
+  },
+  {
+   "group_id": "EXIT-GLYPHS"
+  },
+  {
+   "group_id": "EMERGENCY-HEADS"
+  },
+  {
+   "group_id": "CANOPY-MOUNT"
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-EXIT-SIGN-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ],
+ "required_verification_views": [
+  "ortho_front_+Z",
+  "ortho_right_+X",
+  "ortho_top_+Y",
+  "persp_3q_front_right",
+  "wireframe_overlay",
+  "polarity_day_dusk_nvg"
+ ],
+ "reuse_check": {
+  "existing_repo_candidates_checked": true,
+  "canonical_alias": null
+ }
 }

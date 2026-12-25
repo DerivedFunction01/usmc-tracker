@@ -1,42 +1,42 @@
 {
-  "schema": "class-assets-manifest",
-  "pack_id": "eaf",
-  "class": "mep",
-  "generator": "",
-  "summary": {
-    "families": 1
-  },
-  "families": [
-    {
-      "family_id": "MEP-EXT-001",
-      "group": "mep",
-      "label": "MEP-EXT-001",
-      "prefix": "mep-",
-      "dimensions_m": {
-        "x": 0.496,
-        "y": 0.32,
-        "z": 0.156,
-        "tolerance_pct": 1.0,
-        "basis": "provisional_proxy",
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "obj": {
-          "path": "obj/mep/mep-exit-sign-illuminated.obj",
-          "bytes": 34202,
-          "sha256": "232917adc5e645be8f874c04a1834daaa801bc7db2c390dab6e2c5cc7807e3ea"
-        },
-        "spec_json": {
-          "path": "geometry/mep/mep-exit-sign-illuminated.spec.json",
-          "bytes": 4134,
-          "sha256": "63691926a1ac8928a9f21f3350aaa3a50d0ad6a32673fea380f74d787aa85891"
-        }
-      }
+ "schema": "class-assets-manifest",
+ "pack_id": "eaf",
+ "class": "mep",
+ "generator": "",
+ "summary": {
+  "families": 1
+ },
+ "families": [
+  {
+   "family_id": "MEP-EXT-001",
+   "group": "mep",
+   "label": "MEP-EXT-001",
+   "prefix": "mep-",
+   "dimensions_m": {
+    "x": 0.496,
+    "y": 0.32,
+    "z": 0.156,
+    "tolerance_pct": 1.0,
+    "basis": "provisional_proxy",
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "obj": {
+     "path": "obj/mep/mep-exit-sign-illuminated.obj",
+     "bytes": 34202,
+     "sha256": "232917adc5e645be8f874c04a1834daaa801bc7db2c390dab6e2c5cc7807e3ea"
+    },
+    "spec_json": {
+     "path": "geometry/mep/mep-exit-sign-illuminated.spec.json",
+     "bytes": 4134,
+     "sha256": "63691926a1ac8928a9f21f3350aaa3a50d0ad6a32673fea380f74d787aa85891"
     }
-  ],
-  "basis": "proxy",
-  "dimensional_claim": false,
-  "source": {
-    "staged_set": "wave2a/wave2b remade assets (pack-contract-audit)"
+   }
   }
+ ],
+ "basis": "proxy",
+ "dimensional_claim": false,
+ "source": {
+  "staged_set": "wave2a/wave2b remade assets (pack-contract-audit)"
+ }
 }

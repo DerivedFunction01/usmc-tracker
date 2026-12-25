@@ -1,38 +1,53 @@
 {
-  "schema": "eaf-asset-spec-v1",
-  "asset_id": "GREY-SHELF-RACK-UNIT",
-  "source_path": "packs/eaf/assets/clusters/grey-shelf-misc/grey-shelf-rack-unit.obj",
-  "asset_class": "structure",
-  "lod": 0,
-  "basis": "provisional_proxy",
-  "dimensional_claim": false,
-  "fastener_policy": {
-    "par_12_excluded": true,
-    "lod_0_3_fastener_ban_enforced": true
+ "schema": "eaf-asset-spec-v1",
+ "asset_id": "GREY-SHELF-RACK-UNIT",
+ "source_path": "packs/eaf/assets/clusters/grey-shelf-misc/grey-shelf-rack-unit.obj",
+ "asset_class": "structure",
+ "lod": 0,
+ "basis": "provisional_proxy",
+ "dimensional_claim": false,
+ "fastener_policy": {
+  "par_12_excluded": true,
+  "lod_0_3_fastener_ban_enforced": true
+ },
+ "dimensions_m": {
+  "x": 1.244,
+  "y": 1.96,
+  "z": 0.624,
+  "tolerance_pct": 2.0,
+  "tolerance_abs_m": 0.005
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "tolerance_m": 0.02
+ },
+ "required_subassemblies": [
+  {
+   "group_id": "uprights"
   },
-  "dimensions_m": {
-    "x": 1.244,
-    "y": 1.96,
-    "z": 0.624,
-    "tolerance_pct": 2.0,
-    "tolerance_abs_m": 0.005
+  {
+   "group_id": "cross_braces"
   },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "tolerance_m": 0.02
+  {
+   "group_id": "shelves"
   },
-  "required_subassemblies": [
-    {
-      "group_id": "cross_braces"
-    },
-    {
-      "group_id": "shelf_totes"
-    },
-    {
-      "group_id": "shelves"
-    },
-    {
-      "group_id": "uprights"
-    }
-  ]
+  {
+   "group_id": "shelf_totes"
+  }
+ ],
+ "display_name": "Grey Shelf Rack Unit",
+ "fidelity_tier": "provisional_proxy",
+ "reference_sources": [
+  {
+   "id": "REF-ULINE-H-5444",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Uline heavy-duty steel shelving, H-5444 (read 2026-12-25): 14-ga posts, boltless double-rivet beams, five shelf levels; this unit stands at its recorded envelope with bins on the shelves",
+   "status": "provisional_proxy",
+   "privacy_excluded": false
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-ULINE-H-5444); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ]
 }

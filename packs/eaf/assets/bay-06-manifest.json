@@ -1,63 +1,63 @@
 {
-  "schema": "class-assets-manifest",
-  "pack_id": "eaf",
-  "class": "bay-06",
-  "generator": "",
-  "summary": {
-    "families": 2
-  },
-  "families": [
-    {
-      "family_id": "BAY-06-WORKTABLE-CART",
-      "group": "bay-06",
-      "label": "BAY-06-WORKTABLE-CART",
-      "prefix": "bay-",
-      "dimensions_m": {
-        "x": 1.665,
-        "y": 0.96,
-        "z": 0.8,
-        "tolerance_pct": 2.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/bay-06/bay-06-worktable-cart.spec.json",
-          "bytes": 852,
-          "sha256": "61e7138cca82cc2b6a2696f314ab361fd64cdc8ba6c5a6006cf11741732da1b8"
-        },
-        "obj": {
-          "path": "clusters/bay-06/bay-06-worktable-cart.obj",
-          "bytes": 70062,
-          "sha256": "011f27645432d47a3e661c6ad24cbf17546be3f5adebc39dd080ee7034b255ae"
-        }
-      }
+ "schema": "class-assets-manifest",
+ "pack_id": "eaf",
+ "class": "bay-06",
+ "generator": "",
+ "summary": {
+  "families": 2
+ },
+ "families": [
+  {
+   "family_id": "BAY-06-WORKTABLE-CART",
+   "group": "bay-06",
+   "label": "BAY-06-WORKTABLE-CART",
+   "prefix": "bay-",
+   "dimensions_m": {
+    "x": 1.665,
+    "y": 0.96,
+    "z": 0.8,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/bay-06/bay-06-worktable-cart.spec.json",
+     "bytes": 852,
+     "sha256": "61e7138cca82cc2b6a2696f314ab361fd64cdc8ba6c5a6006cf11741732da1b8"
     },
-    {
-      "family_id": "BAY-06-ZONE-STATION",
-      "group": "bay-06",
-      "label": "BAY-06-ZONE-STATION",
-      "prefix": "bay-",
-      "dimensions_m": {
-        "x": 4.24,
-        "y": 3.08,
-        "z": 3.24,
-        "tolerance_pct": 2.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/bay-06/bay-06-zone-station.spec.json",
-          "bytes": 866,
-          "sha256": "8a98bd7f555c280ace7252d7f570fbca54ea7a2f5ffc7b3060a50cc6a05ce856"
-        },
-        "obj": {
-          "path": "clusters/bay-06/bay-06-zone-station.obj",
-          "bytes": 32301,
-          "sha256": "7bd8047123569f66e6365d4bd736f300320583d4323c148b20446a9872b933c3"
-        }
-      }
+    "obj": {
+     "path": "clusters/bay-06/bay-06-worktable-cart.obj",
+     "bytes": 70062,
+     "sha256": "011f27645432d47a3e661c6ad24cbf17546be3f5adebc39dd080ee7034b255ae"
     }
-  ],
-  "basis": "proxy",
-  "dimensional_claim": false
+   }
+  },
+  {
+   "family_id": "BAY-06-ZONE-STATION",
+   "group": "bay-06",
+   "label": "BAY-06-ZONE-STATION",
+   "prefix": "bay-",
+   "dimensions_m": {
+    "x": 4.24,
+    "y": 3.08,
+    "z": 3.24,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/bay-06/bay-06-zone-station.spec.json",
+     "bytes": 866,
+     "sha256": "8a98bd7f555c280ace7252d7f570fbca54ea7a2f5ffc7b3060a50cc6a05ce856"
+    },
+    "obj": {
+     "path": "clusters/bay-06/bay-06-zone-station.obj",
+     "bytes": 32301,
+     "sha256": "7bd8047123569f66e6365d4bd736f300320583d4323c148b20446a9872b933c3"
+    }
+   }
+  }
+ ],
+ "basis": "proxy",
+ "dimensional_claim": false
 }

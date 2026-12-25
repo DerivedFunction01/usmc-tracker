@@ -1,38 +1,53 @@
 {
-  "schema": "eaf-asset-spec-v1",
-  "asset_id": "GREY-SHELF-GENERIC-BIN",
-  "source_path": "packs/eaf/assets/clusters/grey-shelf-misc/grey-shelf-generic-bin.obj",
-  "asset_class": "tool_case",
-  "lod": 0,
-  "basis": "provisional_proxy",
-  "dimensional_claim": false,
-  "fastener_policy": {
-    "par_12_excluded": true,
-    "lod_0_3_fastener_ban_enforced": true
+ "schema": "eaf-asset-spec-v1",
+ "asset_id": "GREY-SHELF-GENERIC-BIN",
+ "source_path": "packs/eaf/assets/clusters/grey-shelf-misc/grey-shelf-generic-bin.obj",
+ "asset_class": "tool_case",
+ "lod": 0,
+ "basis": "provisional_proxy",
+ "dimensional_claim": false,
+ "fastener_policy": {
+  "par_12_excluded": true,
+  "lod_0_3_fastener_ban_enforced": true
+ },
+ "dimensions_m": {
+  "x": 0.464,
+  "y": 0.232,
+  "z": 0.327,
+  "tolerance_pct": 2.0,
+  "tolerance_abs_m": 0.005
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "tolerance_m": 0.02
+ },
+ "required_subassemblies": [
+  {
+   "group_id": "bin_shell"
   },
-  "dimensions_m": {
-    "x": 0.464,
-    "y": 0.232,
-    "z": 0.327,
-    "tolerance_pct": 2.0,
-    "tolerance_abs_m": 0.005
+  {
+   "group_id": "stacking_rim"
   },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "tolerance_m": 0.02
+  {
+   "group_id": "label_holder"
   },
-  "required_subassemblies": [
-    {
-      "group_id": "bin_shell"
-    },
-    {
-      "group_id": "label_holder"
-    },
-    {
-      "group_id": "reinforcing_ribs"
-    },
-    {
-      "group_id": "stacking_rim"
-    }
-  ]
+  {
+   "group_id": "reinforcing_ribs"
+  }
+ ],
+ "display_name": "Stackable Parts Bin",
+ "fidelity_tier": "provisional_proxy",
+ "reference_sources": [
+  {
+   "id": "REF-ULINE-BIN-LINE",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Uline stackable parts bin line (family): hopper-front bin with stacking rim, label holder and reinforcing ribs; form follows the published line construction",
+   "status": "provisional_proxy",
+   "privacy_excluded": false
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-ULINE-BIN-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ]
 }

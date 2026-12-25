@@ -1,138 +1,82 @@
 {
-  "schema_version": "1.0.0",
-  "asset_id": "INT-B3-TOILET-URINAL-01",
-  "display_name": "Commercial Flush-Valve Toilet and Urinal Suite with Screen",
-  "asset_class": "major_equipment",
-  "fidelity_tier": "provisional_proxy",
-  "owner_determination_notes": "Tolerances follow the grounded form (max of tolerance_abs_m 0.005 m and tolerance_pct 1.0%) per Dec 24 lod-and-budgets.md; class floors in mesh_quality_gate.py are sanity floors declared as owner determinations.",
-  "coordinate_convention": {
-    "units": "meters",
-    "up_axis": "+Y",
-    "forward_axis": "+Z",
-    "right_operator_side": "+X",
-    "left_farside": "-X"
-  },
-  "dimensions_m": {
-    "x": 1.72,
-    "y": 1.48,
-    "z": 0.674,
-    "tolerance_pct": 1.0,
-    "basis": "proxy",
-    "tolerance_abs_m": 0.005,
-    "dimensional_claim": false
-  },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "ground_y_m": 0.0,
-    "tolerance_m": 0.02
-  },
-  "reference_sources": [
-    {
-      "id": "REF-PLAN-BATCH3",
-      "tier": "primary",
-      "type": "composition_plan",
-      "locator": "EAF-GENERIC-MAP-COMPOSITION-PLAN.md (11dXYC33ITzm4NCgUnfsOrtyxTB2XC3UK) Step 3 Batch 3",
-      "status": "provisional_proxy",
-      "privacy_excluded": false
-    }
-  ],
-  "required_subassemblies": [
-    {
-      "group_id": "SUITE-TOILET-BASE",
-      "part_name": "Porcelain commercial bowl and base",
-      "side": "-Z",
-      "station_x": "center",
-      "height_band_y": "lower",
-      "facing_normal": "+Z",
-      "parent_mount": "ground",
-      "evidence_tier": "secondary"
-    },
-    {
-      "group_id": "SUITE-TOILET-SEAT",
-      "part_name": "Contoured seat ring",
-      "side": "-Z",
-      "station_x": "center",
-      "height_band_y": "mid",
-      "facing_normal": "+Z",
-      "parent_mount": "SUITE-TOILET-BASE",
-      "evidence_tier": "secondary"
-    },
-    {
-      "group_id": "SUITE-TOILET-FLUSH",
-      "part_name": "Exposed chrome flushometer valve and pipe",
-      "side": "-Z",
-      "station_x": "aft",
-      "height_band_y": "upper",
-      "facing_normal": "+Z",
-      "parent_mount": "SUITE-TOILET-BASE",
-      "evidence_tier": "secondary"
-    },
-    {
-      "group_id": "SUITE-PRIVACY-SCREEN",
-      "part_name": "Modesty partition screen",
-      "side": "centerline",
-      "station_x": "center",
-      "height_band_y": "mid",
-      "facing_normal": "symmetric",
-      "parent_mount": "SUITE-SCREEN-BRACKETS",
-      "evidence_tier": "secondary"
-    },
-    {
-      "group_id": "SUITE-SCREEN-BRACKETS",
-      "part_name": "Wall brackets and floor support leg",
-      "side": "centerline",
-      "station_x": "aft",
-      "height_band_y": "lower",
-      "facing_normal": "+Z",
-      "parent_mount": "ground",
-      "evidence_tier": "secondary"
-    },
-    {
-      "group_id": "SUITE-URINAL-BASIN",
-      "part_name": "Wall-hung porcelain urinal",
-      "side": "+Z",
-      "station_x": "center",
-      "height_band_y": "mid",
-      "facing_normal": "+Z",
-      "parent_mount": "ground",
-      "evidence_tier": "secondary"
-    },
-    {
-      "group_id": "SUITE-URINAL-FLUSH",
-      "part_name": "Urinal flush valve and drain strainer",
-      "side": "+Z",
-      "station_x": "aft",
-      "height_band_y": "upper",
-      "facing_normal": "+Z",
-      "parent_mount": "SUITE-URINAL-BASIN",
-      "evidence_tier": "secondary"
-    },
-    {
-      "group_id": "SUITE-TP-DISPENSER",
-      "part_name": "Stainless toilet paper dispenser",
-      "side": "-Z",
-      "station_x": "aft",
-      "height_band_y": "mid",
-      "facing_normal": "+Z",
-      "parent_mount": "ground",
-      "evidence_tier": "secondary"
-    }
-  ],
-  "unverified_or_proxy_notes": [
-    "Generic commercial restroom fixture suite; provisional proxy pending interior walkthrough verification."
-  ],
-  "required_verification_views": [
-    "ortho_front_+Z",
-    "ortho_rear_-Z",
-    "ortho_left_-X",
-    "ortho_right_+X",
-    "ortho_top_+Y",
-    "persp_3q_front_right",
-    "clay_neutral",
-    "wireframe_overlay"
-  ],
-  "reuse_check": {
-    "existing_repo_candidates_checked": true,
-    "canonical_alias": null
+ "schema_version": "1.0.0",
+ "asset_id": "INT-B3-TOILET-URINAL-01",
+ "display_name": "Commercial Flush-Valve Toilet and Urinal Suite",
+ "asset_class": "major_equipment",
+ "fidelity_tier": "provisional_proxy",
+ "owner_determination_notes": "Tolerances follow the grounded form (max of tolerance_abs_m 0.005 m and tolerance_pct 1.0%) per Dec 24 lod-and-budgets.md; class floors in mesh_quality_gate.py are sanity floors declared as owner determinations.",
+ "coordinate_convention": {
+  "units": "meters",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "right_operator_side": "+X",
+  "left_farside": "-X"
+ },
+ "dimensions_m": {
+  "x": 1.72,
+  "y": 1.48,
+  "z": 0.674,
+  "tolerance_pct": 1.0,
+  "basis": "proxy",
+  "tolerance_abs_m": 0.005,
+  "dimensional_claim": false
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "ground_y_m": 0.0,
+  "tolerance_m": 0.02
+ },
+ "reference_sources": [
+  {
+   "id": "REF-GRAINGER-SLOAN-SUITE",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Grainger commercial plumbing line (family): wall-hung flush-valve toilet and urinal with Sloan-form flush valves, privacy screen and dispenser; the standing installation envelope governs size, the line governs construction",
+   "status": "provisional_proxy",
+   "privacy_excluded": false
   }
+ ],
+ "required_subassemblies": [
+  {
+   "group_id": "SUITE-TOILET-BASE"
+  },
+  {
+   "group_id": "SUITE-TOILET-SEAT"
+  },
+  {
+   "group_id": "SUITE-TOILET-FLUSH"
+  },
+  {
+   "group_id": "SUITE-URINAL-BASIN"
+  },
+  {
+   "group_id": "SUITE-URINAL-FLUSH"
+  },
+  {
+   "group_id": "SUITE-PRIVACY-SCREEN"
+  },
+  {
+   "group_id": "SUITE-SCREEN-BRACKETS"
+  },
+  {
+   "group_id": "SUITE-TP-DISPENSER"
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-SLOAN-SUITE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ],
+ "required_verification_views": [
+  "ortho_front_+Z",
+  "ortho_rear_-Z",
+  "ortho_left_-X",
+  "ortho_right_+X",
+  "ortho_top_+Y",
+  "persp_3q_front_right",
+  "clay_neutral",
+  "wireframe_overlay"
+ ],
+ "reuse_check": {
+  "existing_repo_candidates_checked": true,
+  "canonical_alias": null
+ }
 }
