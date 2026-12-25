@@ -3413,6 +3413,35 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): partially cured —
   No separate row is filed for the
   residue: it stands as this row's
   remaining limb.
+- Census over the checkpoint-046
+  re-cut candidate (2026-12-25, the
+  Union 3 re-cut two-state critic;
+  candidate at 20099b2, version
+  3.35.0-cp046-rc1, release
+  UNIFIED-KIT-CP046-2026-12-25): the
+  document limb reads clean whole on
+  this tree. specs/contract.json
+  (checkpoint-046, base_checkpoint
+  checkpoint-045), RELEASE-MANIFEST.json
+  (UNIFIED-KIT-CP046-2026-12-25,
+  3.35.0-cp046-rc1, cp046-adopted1,
+  built_from_commit 9091cc5), and
+  package.json (3.35.0-cp046-rc1)
+  agree; the artifacts the pass
+  rebuilt match the manifest's
+  identity table byte for byte;
+  --verify-descent PASS over 44 claims
+  stands on the re-cut act's
+  verification over this same tip.
+  The residue stands unchanged in
+  form: evidence/ax_skeleton.json at
+  its checkpoint-037 capture state
+  (UNIFIED-KIT-CP037-RC1-2026-12-23,
+  3.28.0-cp037-rc1), the recapture
+  standing owed and venue-bound, its
+  re-fire armed separately. The row
+  stands implemented-unverified on
+  that residue; no state moves.
 
 ## DV-041. The candidate tree's server source stands empty
 
