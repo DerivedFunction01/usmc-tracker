@@ -33,8 +33,8 @@
   "files": [
     {
       "path": "archetypes.json",
-      "bytes": 4094,
-      "sha256": "2727591155a87d96538233430c38f74e6ad93f501133ce2517768324ec9c880b"
+      "bytes": 4145,
+      "sha256": "4071538a0ec1a413159addd82f817212b2b3244fdb885a44e31c19cde241ee26"
     },
     {
       "path": "assets/bay/mt_battery_hazmat_iter-1.obj",
@@ -313,8 +313,8 @@
     },
     {
       "path": "work_packages.json",
-      "bytes": 80186,
-      "sha256": "39973603a1fcd3ec95dfd4c7c0f862ae6554ab3ef82ae061e9002f6d61fb36ad"
+      "bytes": 80237,
+      "sha256": "791e10c3c20f1e99f2a7a9c4f0c41e7cbf884d57c096d351a4f03aff6a90f72f"
     }
   ],
   "source_manuals": [
