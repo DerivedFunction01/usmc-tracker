@@ -1,18 +1,18 @@
 {
   "schema": "eaf-asset-spec-v1",
   "asset_id": "BND-DOUBLE-NOTCH-SEALER",
-  "source_path": "packs/eaf/assets/clusters/banding-tools/bnd-double-notch-sealer.obj",
+  "source_path": "assets/clusters/banding-tools/bnd-double-notch-sealer.obj",
   "asset_class": "hand_tool",
   "lod": 0,
-  "basis": "provisional_proxy",
+  "basis": "proxy",
   "dimensional_claim": false,
   "fastener_policy": {
     "par_12_excluded": true,
     "lod_0_3_fastener_ban_enforced": true
   },
   "dimensions_m": {
-    "x": 0.4523,
-    "y": 0.1303,
+    "x": 0.4878,
+    "y": 0.1561,
     "z": 0.046,
     "tolerance_pct": 2.0,
     "tolerance_abs_m": 0.005
@@ -40,5 +40,29 @@
     {
       "group_id": "lower_grip"
     }
+  ],
+  "display_name": "Double-Notch Sealer",
+  "fidelity_tier": "provisional_proxy",
+  "reference_sources": [
+    {
+      "id": "REF-ULINE-IH-350",
+      "tier": "primary",
+      "type": "operating_guide",
+      "locator": "Uline IH-350 Industrial Steel Strapping Sealer quick start guide (H-350 through H-353), ManualsLib copy read 2026-12-25: double-notch joint, four indentations, sealer held vertical, handles squeezed together",
+      "status": "provisional_proxy",
+      "privacy_excluded": false
+    },
+    {
+      "id": "REF-ULINE-CATALOG-P283",
+      "tier": "secondary",
+      "type": "catalogue_page",
+      "locator": "Uline catalogue pages 280-283, owner-held photographs (standard manual strapping tools spread)",
+      "status": "provisional_proxy",
+      "privacy_excluded": false
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Manufacturer model not stated by the seller and not established; the proxy follows the double-notch sealer class form.",
+    "Handle proportions follow the catalogue photograph; no dimension is claimed measured."
   ]
 }

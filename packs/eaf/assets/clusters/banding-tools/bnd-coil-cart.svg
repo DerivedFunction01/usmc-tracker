@@ -1,43 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160" role="img" aria-label="Strapping Coil Cart" data-entity-id="BND-COIL-CART" data-basis="provisional_proxy">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" role="img" aria-label="Coil cart dispenser, provisional proxy rendition" data-entity-id="BND-COIL-CART" data-variant-id="" data-basis="provisional_proxy">
+  <title>Coil Cart Dispenser</title>
   <defs>
-    <linearGradient id="metal-bnd-coil-cart" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#e5eaf0"/>
-      <stop offset="48%" stop-color="#a8b4c2"/>
-      <stop offset="100%" stop-color="#5d6a79"/>
-    </linearGradient>
-    <linearGradient id="impact-bnd-coil-cart" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#565e68"/>
-      <stop offset="50%" stop-color="#2d343d"/>
-      <stop offset="100%" stop-color="#191e24"/>
-    </linearGradient>
-    <linearGradient id="grip-bnd-coil-cart" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#d45547"/>
-      <stop offset="60%" stop-color="#a63125"/>
-      <stop offset="100%" stop-color="#6e1e16"/>
-    </linearGradient>
+    <linearGradient id="metal-bnd-coil-cart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7d0d9"/><stop offset="0.55" stop-color="#8d99a6"/><stop offset="1" stop-color="#5d6874"/></linearGradient>
+    <linearGradient id="impact-bnd-coil-cart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a545f"/><stop offset="1" stop-color="#232a31"/></linearGradient>
+    <linearGradient id="grip-bnd-coil-cart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c0452f"/><stop offset="1" stop-color="#8e2f1f"/></linearGradient>
   </defs>
   <g id="layer-bg">
-    <rect class="svg-bg" x="0" y="0" width="320" height="160" rx="6" fill="#f4f6f8"/>
-    <path class="svg-grid" d="M 16 122 L 304 122" stroke="#cbd4de" stroke-width="1" stroke-dasharray="4 4"/>
-    <path class="svg-grid" d="M 16 80 L 304 80" stroke="#e1e6ec" stroke-width="0.75"/>
+    <rect class="svg-bg" x="0" y="0" width="320" height="160" fill="#f4f6f8"/>
+    <path class="svg-grid" d="M0 128H320" stroke="#cbd4de" stroke-width="1"/>
+    <path class="svg-grid" d="M0 84H320" stroke="#dde3e9" stroke-width="1"/>
   </g>
   <g id="layer-hero">
-    <rect x="36" y="118.7" width="52" height="3.3" fill="url(#impact-bnd-coil-cart)" stroke="#1c2530" stroke-width="1.6"/>
-    <rect x="56.9" y="31.6" width="7.2" height="87.2" fill="url(#impact-bnd-coil-cart)" stroke="#1c2530" stroke-width="1.6"/>
-    <circle cx="60.4" cy="68.3" r="36.4" fill="url(#metal-bnd-coil-cart)" stroke="#1c2530" stroke-width="1.6"/>
-    <circle cx="60.4" cy="68.3" r="34.2" fill="url(#impact-bnd-coil-cart)" stroke="#1c2530" stroke-width="1.6"/>
-    <circle cx="60.4" cy="68.3" r="12.2" fill="url(#metal-bnd-coil-cart)" stroke="#1c2530" stroke-width="1.4"/>
-    <rect x="37.7" y="30.6" width="27.6" height="2.3" fill="url(#metal-bnd-coil-cart)" stroke="#1c2530" stroke-width="1.6"/>
-    <circle cx="40.1" cy="113.5" r="8.5" fill="url(#impact-bnd-coil-cart)" stroke="#1c2530" stroke-width="1.6"/>
-    <circle cx="40.1" cy="113.5" r="2.9" fill="url(#grip-bnd-coil-cart)" stroke="#1c2530" stroke-width="1.2"/>
-    <polygon points="91.5,83.3 88.6,84.3 98.8,113.6 101.7,112.5" fill="url(#metal-bnd-coil-cart)" stroke="#1c2530" stroke-width="1.2" stroke-linejoin="round"/>
+<rect class="svg-shape" x="25.4" y="124.6" width="64.5" height="3.4" fill="url(#impact-bnd-coil-cart)"/>
+<polygon class="svg-shape" points="28.6,90.4 72.4,121.4 70.8,123.6 27.0,92.6" fill="url(#impact-bnd-coil-cart)"/>
+<rect class="svg-shape" x="26.4" y="14.9" width="2.9" height="101.0" fill="url(#impact-bnd-coil-cart)"/>
+<rect class="svg-shape" x="25.6" y="13.4" width="4.4" height="2.9" fill="url(#impact-bnd-coil-cart)"/>
+<circle class="svg-shape" cx="27.2" cy="115.7" r="12.3" fill="url(#impact-bnd-coil-cart)"/>
+<circle class="svg-shape" cx="27.2" cy="115.7" r="5.1" fill="url(#grip-bnd-coil-cart)"/>
+<circle class="svg-shape" cx="53.4" cy="64.7" r="31.9" fill="url(#metal-bnd-coil-cart)"/>
+<circle class="svg-shape" cx="53.4" cy="64.7" r="30.4" fill="url(#impact-bnd-coil-cart)"/>
+<circle class="svg-shape" cx="53.4" cy="64.7" r="24.7" fill="#f4f6f8"/>
+<circle class="svg-shape" cx="53.4" cy="64.7" r="8.5" fill="url(#metal-bnd-coil-cart)"/>
+<rect class="svg-shape" x="40.6" y="12.6" width="40.1" height="20.1" fill="url(#metal-bnd-coil-cart)"/>
+<rect class="svg-shape" x="40.6" y="30.7" width="40.1" height="1.9" fill="url(#impact-bnd-coil-cart)"/>
+<polygon class="svg-shape" points="34.9,31.9 50.7,30.1 51.1,33.7 35.3,35.5" fill="url(#impact-bnd-coil-cart)"/>
+<polygon class="svg-shape" points="71.6,86.6 75.0,87.9 90.5,119.5 87.4,120.9" fill="url(#metal-bnd-coil-cart)"/>
   </g>
-  <g id="layer-callout" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#1e2a38">
-    <text class="svg-label" x="14" y="18" font-weight="700">BND-COIL-CART</text>
-    <text class="svg-muted" x="306" y="18" text-anchor="end" fill="#46586b">PROVISIONAL PROXY</text>
-    <path class="svg-dim-line" d="M 24 134 L 101.7 134" stroke="#46586b" stroke-width="1"/>
-    <path class="svg-dim-line" d="M 24 129 L 24 139 M 101.7 129 L 101.7 139" stroke="#46586b" stroke-width="1"/>
-    <text class="svg-label" x="160" y="137" text-anchor="middle" font-weight="600">478mm L</text>
-    <text class="svg-muted" x="160" y="152" text-anchor="middle" font-size="8.5" fill="#46586b">Strapping Coil Cart</text>
+  <g id="layer-callout">
+    <text class="svg-callout" x="10" y="146" font-family="Verdana, sans-serif" font-size="8" fill="#40506a">BND-COIL-CART</text>
+    <text class="svg-callout" x="10" y="156" font-family="Verdana, sans-serif" font-size="7" fill="#71809a">PROVISIONAL PROXY</text>
+    <text class="svg-dim" x="310" y="146" text-anchor="end" font-family="Verdana, sans-serif" font-size="8" fill="#40506a">632mm L</text>
+    <text class="svg-dim" x="310" y="156" text-anchor="end" font-family="Verdana, sans-serif" font-size="7" fill="#71809a">Coil Cart Dispenser</text>
   </g>
 </svg>

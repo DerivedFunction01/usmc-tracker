@@ -1,19 +1,19 @@
 {
   "schema": "eaf-asset-spec-v1",
   "asset_id": "BND-COIL-CART",
-  "source_path": "packs/eaf/assets/clusters/banding-tools/bnd-coil-cart.obj",
+  "source_path": "assets/clusters/banding-tools/bnd-coil-cart.obj",
   "asset_class": "structure",
   "lod": 0,
-  "basis": "provisional_proxy",
+  "basis": "proxy",
   "dimensional_claim": false,
   "fastener_policy": {
     "par_12_excluded": true,
     "lod_0_3_fastener_ban_enforced": true
   },
   "dimensions_m": {
-    "x": 0.478,
-    "y": 0.578,
-    "z": 0.2,
+    "x": 0.6215,
+    "y": 0.949,
+    "z": 0.464,
     "tolerance_pct": 2.0,
     "tolerance_abs_m": 0.005
   },
@@ -47,7 +47,34 @@
       "group_id": "wheel_right"
     },
     {
+      "group_id": "brake"
+    },
+    {
       "group_id": "strap_tail"
     }
+  ],
+  "display_name": "Coil Cart Dispenser",
+  "fidelity_tier": "provisional_proxy",
+  "reference_sources": [
+    {
+      "id": "REF-ULINE-H-279",
+      "tier": "primary",
+      "type": "product_page",
+      "locator": "Uline Deluxe Steel Strapping Cart H-279 product page, https://www.uline.com/Product/ProductDetail?modelnumber=H-279 (read 2026-12-25): overall 24-7/8 x 18-1/4 x 37-3/8 in, tray 13 x 9 x 6-1/2 in, wheels 1-3/4 x 8 in, core 16 x 3 in, heavy-duty brake on the right side viewed from behind, 54 lb",
+      "status": "provisional_proxy",
+      "privacy_excluded": false
+    },
+    {
+      "id": "REF-ULINE-CATALOG-P283",
+      "tier": "secondary",
+      "type": "catalogue_page",
+      "locator": "Uline catalogue pages 280-283, owner-held photographs (standard manual strapping tools spread)",
+      "status": "provisional_proxy",
+      "privacy_excluded": false
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Manufacturer model not stated by the seller and not established; the proxy follows the published H-279 dimensions and form.",
+    "Overall, tray, wheel, and coil-core dimensions follow the published specifications; no dimension is claimed measured."
   ]
 }

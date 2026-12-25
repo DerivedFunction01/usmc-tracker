@@ -1,19 +1,19 @@
 {
   "schema": "eaf-asset-spec-v1",
   "asset_id": "BND-STRAP-CUTTER",
-  "source_path": "packs/eaf/assets/clusters/banding-tools/bnd-strap-cutter.obj",
+  "source_path": "assets/clusters/banding-tools/bnd-strap-cutter.obj",
   "asset_class": "hand_tool",
   "lod": 0,
-  "basis": "provisional_proxy",
+  "basis": "proxy",
   "dimensional_claim": false,
   "fastener_policy": {
     "par_12_excluded": true,
     "lod_0_3_fastener_ban_enforced": true
   },
   "dimensions_m": {
-    "x": 0.6269,
-    "y": 0.101,
-    "z": 0.05,
+    "x": 0.6226,
+    "y": 0.154,
+    "z": 0.068,
     "tolerance_pct": 2.0,
     "tolerance_abs_m": 0.005
   },
@@ -23,13 +23,13 @@
   },
   "required_subassemblies": [
     {
-      "group_id": "cutter_head"
-    },
-    {
       "group_id": "blade_upper"
     },
     {
       "group_id": "blade_lower"
+    },
+    {
+      "group_id": "cutter_head"
     },
     {
       "group_id": "pivot_bolt"
@@ -46,5 +46,29 @@
     {
       "group_id": "grip_lower"
     }
+  ],
+  "display_name": "Steel Strap Cutter",
+  "fidelity_tier": "provisional_proxy",
+  "reference_sources": [
+    {
+      "id": "REF-CRESCENT-2690GP",
+      "tier": "primary",
+      "type": "manufacturer_product_page",
+      "locator": "Crescent H.K. Porter 2690GP-02 manufacturer product page, https://www.crescenttool.com/all-tools/cutting-material-removal/cutting/heavy-duty-cutters/2690gp-02-2-x-24-heavy-duty-steel-strap-cutter (read 2026-12-25): overall length 24.5 in, width 2.4 in, height 7.0 in closed, handle length 21.2 in, blade length 2.5 in, capacity 2 x .050 in, goose neck, compound action, black oxide head, red handles, 5.93 lb",
+      "status": "provisional_proxy",
+      "privacy_excluded": false
+    },
+    {
+      "id": "REF-EAF-REGISTER-LABEL",
+      "tier": "secondary",
+      "type": "register_record",
+      "locator": "Register entity ITM-01242's own label in packs/eaf/data/spatial-overlay.json, naming the Crescent H.K. Porter 2690GP",
+      "status": "provisional_proxy",
+      "privacy_excluded": false
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "The register item's own model, named in its register label; proportions follow the manufacturer's published specifications.",
+    "The manufacturer's catalogue number stands in the reference provenance only; no NSN, part number, or CAGE is carried for the register item."
   ]
 }
