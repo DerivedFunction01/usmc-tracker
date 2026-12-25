@@ -1,0 +1,513 @@
+{
+  "family_id": "STR-SHELF-LIGHT",
+  "group": "Racking & Storage",
+  "label": "Shelving, Light Post and Deck",
+  "status": "new_missing",
+  "containment_class": "surface",
+  "dimensions_m": {
+    "w": 1.2192,
+    "d": 0.4572,
+    "h": 1.8288
+  },
+  "clearance_m": {
+    "front": 0.91,
+    "rear": 0.05,
+    "left": 0.05,
+    "right": 0.05,
+    "overhead": 0.15
+  },
+  "generator": {
+    "form": "parametric, promoted from STR-RACK-PALLET",
+    "parent_family": "STR-RACK-PALLET",
+    "transfers": "the pallet rack generator machinery and this parameter schema form (W, D, H, bays, tiers, load rating, sizing variants, finish variants)",
+    "does_not_transfer": "the pallet rack heavy upright and step beam geometry; this family carries a light post frame profile",
+    "script": "generate_shelving.py (staged with this batch)"
+  },
+  "frame_profile": {
+    "profile_id": "light_post",
+    "post": "round tube, 25.4 mm diameter",
+    "deck_support": "deck corners rest on post clips at the tier plane",
+    "clip_increment_in": 1,
+    "foot": "levelling glide disc per post",
+    "caster_option": "stem caster fork with 76 mm wheel, raises the unit by 102 mm and derates the load value to the caster rating"
+  },
+  "parameters": {
+    "W": {
+      "unit": "in",
+      "enum": [
+        36,
+        48,
+        60
+      ],
+      "default": 48
+    },
+    "D": {
+      "unit": "in",
+      "enum": [
+        14,
+        18,
+        24
+      ],
+      "default": 18
+    },
+    "H": {
+      "unit": "in",
+      "enum": [
+        54,
+        72
+      ],
+      "default": 72
+    },
+    "bays": {
+      "unit": "count",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 1,
+      "note": "run composition: adjacent bays share posts; a run may mix bay widths, recorded per bay in the instance record"
+    },
+    "tiers": {
+      "unit": "count",
+      "min": 4,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    "casters": {
+      "unit": "bool",
+      "enum": [
+        false,
+        true
+      ],
+      "default": false
+    },
+    "deck_material": {
+      "unit": "enum",
+      "enum": [
+        "wire",
+        "metal",
+        "wood",
+        "plastic"
+      ],
+      "default": "wire",
+      "note": "the variant axis of this family; a composed instance whose deck material is unphotographed records the value unrecorded in its instance record, never a silent default"
+    }
+  },
+  "deck_materials": {
+    "wire": {
+      "builder": "deck_wire",
+      "deck_geometry": "welded rod grid: longitudinal and transverse rods on a perimeter truss wire, open area, no solid surface",
+      "rod_spacing_rule": "longitudinal rods at a maximum gap of 50 mm, transverse rods at a maximum gap of 100 mm, rods 4 mm square in two stacked levels",
+      "deck_build_mm": 8,
+      "load_rating_lb_per_tier": {
+        "basis": "sourced",
+        "source": "InterMetro Super Erecta wire shelving, spec sheet 10.14",
+        "values": {
+          "W_up_to_48_in": 800,
+          "W_54_in_and_over": 600
+        },
+        "unit_capacity_lb_stationary": 2000
+      },
+      "finishes": [
+        {
+          "finish_name": "chrome wire",
+          "material": "chrome_plated_steel_wire"
+        },
+        {
+          "finish_name": "zinc wire",
+          "material": "zinc_plated_steel_wire"
+        },
+        {
+          "finish_name": "stainless wire",
+          "material": "stainless_steel_wire",
+          "finish_ref": "FIN-BRUSHED-SS"
+        },
+        {
+          "finish_name": "black epoxy coated wire",
+          "material": "epoxy_coated_steel_wire"
+        }
+      ]
+    },
+    "metal": {
+      "builder": "deck_metal",
+      "deck_geometry": "solid formed steel sheet with a folded edge rib and two pressed stiffening beads",
+      "sheet_mm": 1.6,
+      "deck_build_mm": 24,
+      "load_rating_lb_per_tier": {
+        "basis": "provisional class value, sourcing owed",
+        "range": [
+          400,
+          600
+        ]
+      },
+      "finishes": [
+        {
+          "finish_name": "powder coat grey",
+          "finish_ref": "FIN-GREY-MATTE"
+        },
+        {
+          "finish_name": "powder coat blue",
+          "finish_ref": "FIN-SHOP-BLUE"
+        },
+        {
+          "finish_name": "galvanized sheet",
+          "finish_ref": "FIN-GALV-STEEL"
+        }
+      ]
+    },
+    "wood": {
+      "builder": "deck_wood",
+      "deck_geometry": "solid board deck of four planks side by side across the depth, square edges",
+      "deck_build_mm": 18,
+      "load_rating_lb_per_tier": {
+        "basis": "provisional class value, span sensitive, sourcing owed",
+        "range": [
+          200,
+          350
+        ]
+      },
+      "finishes": [
+        {
+          "finish_name": "natural plywood",
+          "material": "plywood"
+        },
+        {
+          "finish_name": "laminated board",
+          "material": "laminated_particle_board",
+          "finish_ref": "FIN-WOOD-DUNNAGE"
+        }
+      ]
+    },
+    "plastic": {
+      "builder": "deck_plastic",
+      "deck_geometry": "moulded resin panel, solid top on a ribbed underside of five ribs; the chemical resistant value of the set",
+      "deck_build_mm": 32,
+      "load_rating_lb_per_tier": {
+        "basis": "provisional class value, sourcing owed",
+        "range": [
+          150,
+          300
+        ]
+      },
+      "finishes": [
+        {
+          "finish_name": "grey resin",
+          "material": "moulded_resin"
+        },
+        {
+          "finish_name": "black resin",
+          "material": "moulded_resin",
+          "finish_ref": "FIN-HDPE-BLACK"
+        }
+      ]
+    }
+  },
+  "sizing_variants": [
+    {
+      "variant_id": "VAR-SHELF-481872-4T-WIRE",
+      "label": "48x18x72 in, 4-tier, wire deck",
+      "dims_in": {
+        "w": 48,
+        "d": 18,
+        "h": 72
+      },
+      "dims_m": {
+        "w": 1.2192,
+        "d": 0.4572,
+        "h": 1.8288
+      },
+      "clearance_m": {
+        "front": 0.91,
+        "rear": 0.05,
+        "left": 0.05,
+        "right": 0.05,
+        "overhead": 0.15
+      },
+      "load_rating_lb": 800,
+      "config": {
+        "tiers": 4,
+        "deck_material": "wire",
+        "casters": false
+      }
+    },
+    {
+      "variant_id": "VAR-SHELF-361454-4T-WIRE-MOB",
+      "label": "36x14x54 in, 4-tier, wire deck, casters",
+      "dims_in": {
+        "w": 36,
+        "d": 14,
+        "h": 54
+      },
+      "dims_m": {
+        "w": 0.9144,
+        "d": 0.3556,
+        "h": 1.3716
+      },
+      "clearance_m": {
+        "front": 0.91,
+        "rear": 0.05,
+        "left": 0.05,
+        "right": 0.05,
+        "overhead": 0.15
+      },
+      "load_rating_lb": 800,
+      "config": {
+        "tiers": 4,
+        "deck_material": "wire",
+        "casters": true
+      }
+    },
+    {
+      "variant_id": "VAR-SHELF-481872-4T-METAL",
+      "label": "48x18x72 in, 4-tier, metal deck",
+      "dims_in": {
+        "w": 48,
+        "d": 18,
+        "h": 72
+      },
+      "dims_m": {
+        "w": 1.2192,
+        "d": 0.4572,
+        "h": 1.8288
+      },
+      "clearance_m": {
+        "front": 0.91,
+        "rear": 0.05,
+        "left": 0.05,
+        "right": 0.05,
+        "overhead": 0.15
+      },
+      "load_rating_lb": 500,
+      "config": {
+        "tiers": 4,
+        "deck_material": "metal",
+        "casters": false
+      }
+    },
+    {
+      "variant_id": "VAR-SHELF-481872-4T-WOOD",
+      "label": "48x18x72 in, 4-tier, wood deck",
+      "dims_in": {
+        "w": 48,
+        "d": 18,
+        "h": 72
+      },
+      "dims_m": {
+        "w": 1.2192,
+        "d": 0.4572,
+        "h": 1.8288
+      },
+      "clearance_m": {
+        "front": 0.91,
+        "rear": 0.05,
+        "left": 0.05,
+        "right": 0.05,
+        "overhead": 0.15
+      },
+      "load_rating_lb": 275,
+      "config": {
+        "tiers": 4,
+        "deck_material": "wood",
+        "casters": false
+      }
+    },
+    {
+      "variant_id": "VAR-SHELF-481872-4T-PLASTIC",
+      "label": "48x18x72 in, 4-tier, plastic deck",
+      "dims_in": {
+        "w": 48,
+        "d": 18,
+        "h": 72
+      },
+      "dims_m": {
+        "w": 1.2192,
+        "d": 0.4572,
+        "h": 1.8288
+      },
+      "clearance_m": {
+        "front": 0.91,
+        "rear": 0.05,
+        "left": 0.05,
+        "right": 0.05,
+        "overhead": 0.15
+      },
+      "load_rating_lb": 225,
+      "config": {
+        "tiers": 4,
+        "deck_material": "plastic",
+        "casters": false
+      }
+    }
+  ],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-GREY-MATTE",
+      "label": "Industrial Grey Matte Powder Coat",
+      "category": "functional_safety",
+      "material": "matte_powder_coat",
+      "standard_ref": "General storage default",
+      "color_tokens": {
+        "primary": "#6B7280",
+        "secondary": "#4B5563",
+        "accent": "#9CA3AF",
+        "dusk_primary": "#8B95A5",
+        "stroke": "#1F2937"
+      }
+    },
+    {
+      "finish_id": "FIN-GALV-STEEL",
+      "label": "Galvanized Steel",
+      "category": "shop_finish",
+      "material": "galvanized_steel",
+      "color_tokens": {
+        "primary": "#94A3B8",
+        "secondary": "#64748B",
+        "accent": "#CBD5E1",
+        "dusk_primary": "#A8B5C7",
+        "stroke": "#334155"
+      }
+    }
+  ],
+  "personas": [
+    "P1",
+    "P2",
+    "P4",
+    "P7",
+    "P8"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "floor_grid",
+  "overlay_default": "fullness",
+  "geometry_ref": {
+    "obj_path": "obj/str-shelf-light-wire.obj",
+    "obj_sha256": "13ca3198bfcbbd2a760a40458eff4ab1f13826b97f36a3ea2f4911a3ffd5e587",
+    "reusable_single_mesh": true,
+    "mesh_verification": {
+      "vertices": 1792,
+      "faces": 1944,
+      "groups": 3,
+      "edges": 3920,
+      "degenerate_faces": 0,
+      "non_manifold_edges": 0,
+      "inconsistent_winding_edges": 0,
+      "bbox_m": {
+        "w": 1.2543,
+        "h": 1.8288,
+        "d": 0.4669,
+        "y_min": 0.0,
+        "y_max": 1.8288
+      }
+    }
+  },
+  "deck_variant_refs": {
+    "wire": {
+      "path": "obj/str-shelf-light-wire.obj",
+      "bytes": 87005,
+      "sha256": "13ca3198bfcbbd2a760a40458eff4ab1f13826b97f36a3ea2f4911a3ffd5e587",
+      "mesh_verification": {
+        "vertices": 1792,
+        "faces": 1944,
+        "groups": 3,
+        "edges": 3920,
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "inconsistent_winding_edges": 0,
+        "bbox_m": {
+          "w": 1.2543,
+          "h": 1.8288,
+          "d": 0.4669,
+          "y_min": 0.0,
+          "y_max": 1.8288
+        }
+      }
+    },
+    "metal": {
+      "path": "obj/str-shelf-light-metal.obj",
+      "bytes": 15844,
+      "sha256": "66e309866eefec8ab7fead2a6d0e54eef24a5d3c7a2bffc02264c0ca5e2a644b",
+      "mesh_verification": {
+        "vertices": 384,
+        "faces": 280,
+        "groups": 3,
+        "edges": 640,
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "inconsistent_winding_edges": 0,
+        "bbox_m": {
+          "w": 1.2543,
+          "h": 1.8288,
+          "d": 0.4669,
+          "y_min": 0.0,
+          "y_max": 1.8288
+        }
+      }
+    },
+    "wood": {
+      "path": "obj/str-shelf-light-wood.obj",
+      "bytes": 14153,
+      "sha256": "06d4b5f1e86d31740d13e92b2ccab2acefc4607ba84b787357ac40ef72c35e35",
+      "mesh_verification": {
+        "vertices": 336,
+        "faces": 280,
+        "groups": 3,
+        "edges": 592,
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "inconsistent_winding_edges": 0,
+        "bbox_m": {
+          "w": 1.2543,
+          "h": 1.8288,
+          "d": 0.4669,
+          "y_min": 0.0,
+          "y_max": 1.8288
+        }
+      }
+    },
+    "plastic": {
+      "path": "obj/str-shelf-light-plastic.obj",
+      "bytes": 18410,
+      "sha256": "f0b81a87e01f77c6c543c596924746ef0fce475d1fab804072ecba7893e97d58",
+      "mesh_verification": {
+        "vertices": 448,
+        "faces": 312,
+        "groups": 3,
+        "edges": 736,
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "inconsistent_winding_edges": 0,
+        "bbox_m": {
+          "w": 1.2543,
+          "h": 1.8354,
+          "d": 0.4669,
+          "y_min": 0.0,
+          "y_max": 1.8354
+        }
+      }
+    },
+    "wire_mobile": {
+      "path": "obj/str-shelf-light-wire-mobile.obj",
+      "bytes": 73336,
+      "sha256": "e1bf6fe98be7f32854d281fdbd0f3cbe52c1ba6992ef46d45223667ee9fac90d",
+      "mesh_verification": {
+        "vertices": 1536,
+        "faces": 1624,
+        "groups": 3,
+        "edges": 3296,
+        "degenerate_faces": 0,
+        "non_manifold_edges": 0,
+        "inconsistent_winding_edges": 0,
+        "bbox_m": {
+          "w": 0.9904,
+          "h": 1.4736,
+          "d": 0.3556,
+          "y_min": 0.0,
+          "y_max": 1.4736
+        }
+      }
+    }
+  },
+  "svg_refs": {
+    "top_down": "svg/plan/str-shelf-light-top.svg",
+    "front_elevation": "svg/elev/str-shelf-light-elev.svg"
+  }
+}

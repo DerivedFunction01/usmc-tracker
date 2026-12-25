@@ -19,7 +19,7 @@
     "work_packages": false
   },
   "counts": {
-    "assets": 96,
+    "assets": 101,
     "assemblies": 0,
     "parts": 0,
     "manuals": 0,
@@ -111,6 +111,11 @@
       "path": "assets/geometry/str-safe-fe.param.json",
       "bytes": 1898,
       "sha256": "2c15dbae1f460e6b76780032b5fb2ad482e4d022a5816fc38d0f09e78d727a59"
+    },
+    {
+      "path": "assets/geometry/str-shelf-light.param.json",
+      "bytes": 12882,
+      "sha256": "e0bb56566b1baf42af578f73cd6ab54823089475c982cf7debe5eb8f5b968adf"
     },
     {
       "path": "assets/geometry/str-spill-kit.param.json",
@@ -208,6 +213,11 @@
       "sha256": "2902f7067ce7917cba61acaf662fa28c47de3e7dcf30d6457b1dfdee959bf68a"
     },
     {
+      "path": "assets/obj/str-shelf-light-wire.obj",
+      "bytes": 87005,
+      "sha256": "13ca3198bfcbbd2a760a40458eff4ab1f13826b97f36a3ea2f4911a3ffd5e587"
+    },
+    {
       "path": "assets/obj/str-spill-kit.obj",
       "bytes": 22965,
       "sha256": "6e8a1ee07ff6e0b675157fab36b853f93dbe0dd653381e9fa1f6da040d6fdcfd"
@@ -219,8 +229,8 @@
     },
     {
       "path": "assets/structure-manifest.json",
-      "bytes": 29422,
-      "sha256": "64e73fade2e4d106b9f588d76155a1dc2f8c55c0c337447e27d78e2d916a1547"
+      "bytes": 30823,
+      "sha256": "af8a1f0a2b3de21a9489857f39545c56b4b2eb54523253b7b0973d568732d379"
     },
     {
       "path": "assets/svg/elev/str-air-comp-elev.svg",
@@ -306,6 +316,11 @@
       "path": "assets/svg/elev/str-safe-fe-elev.svg",
       "bytes": 2567,
       "sha256": "f30739d4ed2bb53e3c5a5dbc828765be42870cbe580f41c4aa332bbe822533e8"
+    },
+    {
+      "path": "assets/svg/elev/str-shelf-light-elev.svg",
+      "bytes": 6880,
+      "sha256": "01b40a9d12d1a73823413da611540d91b83536f899b487c8fdf030b211337478"
     },
     {
       "path": "assets/svg/elev/str-spill-kit-elev.svg",
@@ -403,6 +418,11 @@
       "sha256": "523cffff4631cf23a97dac1615c66182955b20ae274945d1d37c75d3334e474e"
     },
     {
+      "path": "assets/svg/plan/str-shelf-light-top.svg",
+      "bytes": 4269,
+      "sha256": "c4ca6298e27ab3515eba65abfc6c0623081ee90271c989e31eeb871d2ee24d8a"
+    },
+    {
       "path": "assets/svg/plan/str-spill-kit-top.svg",
       "bytes": 2816,
       "sha256": "52021fa2ea4c4033848d4da0b8e7cbd3642b91f6c5296a88e9ed48bafbf590b5"
@@ -488,6 +508,11 @@
       "sha256": "8608aa0f8697dd5fd7cbee15c5b9fbb5943512a95d33663b4aa47dcccba53ca1"
     },
     {
+      "path": "assets/geometry/structures/racking-storage/str-shelf-light.spec.json",
+      "bytes": 5104,
+      "sha256": "1dd6f5c6f8c80bc3cea2b71f98cfbd1cc3740ac96135ba0c44523bf77e04820b"
+    },
+    {
       "path": "assets/geometry/structures/utilities-power/str-reel-cable.spec.json",
       "bytes": 4216,
       "sha256": "e7552b9cfbe8ffa0716002322a8a18f4fd063c8dd13e160f955fcae5d756c645"
@@ -522,12 +547,12 @@
   "created_at": "2026-12-24T20:30:00Z",
   "extensions": {
     "sync_mode": "offline-only",
-    "entry_count": 98,
+    "entry_count": 103,
     "entry_count_convention": "files[] whole: asset entries plus the named data and root records, excluding the pack manifest itself",
     "format_counts": {
-      "obj": 19,
-      "svg": 38,
-      "json": 41
+      "obj": 20,
+      "svg": 40,
+      "json": 43
     },
     "hardcoded_pack_leaks": 0,
     "par12_obj_count": 0
