@@ -105,6 +105,15 @@ export function Plates({ selectedPlateId, onSelectPlate, onOpenSource, operator,
       { key: "anchored", header: "Callouts anchored", numeric: true, cell: (p) => String(p.anchored ?? 0) },
     ];
     const hasFilter = Boolean(search.trim() || calloutFilter || systemFilter);
+    const activeFilterLabels = [
+      search.trim() ? `"${search.trim()}"` : null,
+      systemFilter || null,
+      calloutFilter === "anchored"
+        ? "With anchored callouts"
+        : calloutFilter === "unanchored"
+          ? "Without anchored callouts"
+          : null,
+    ].filter((label): label is string => label !== null);
     return (
       <div className="ui-view">
         <div className="ui-view-head">
@@ -116,6 +125,7 @@ export function Plates({ selectedPlateId, onSelectPlate, onOpenSource, operator,
           </span>
         </div>
         <FilterBar
+          activeFilterLabels={activeFilterLabels}
           search={{
             value: search,
             onChange: setSearch,

@@ -290,6 +290,13 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
   );
 
   const hasLocalFilter = Boolean(localSearch.trim() || statusFilter || system);
+  const activeFilterLabels = [
+    localSearch.trim() ? `"${localSearch.trim()}"` : null,
+    system ? (system.v === null ? "Unassigned" : system.v) : null,
+    statusFilter
+      ? (statusOptions.find((o) => o.value === statusFilter)?.label ?? statusFilter)
+      : null,
+  ].filter((label): label is string => label !== null);
   const inspectedRow = inspectedId
     ? filteredItems.find((r) => String(r.id) === inspectedId) ?? reg.item
     : null;
@@ -835,6 +842,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
       )}
 
       <FilterBar
+        activeFilterLabels={activeFilterLabels}
         search={{
           value: localSearch,
           onChange: setLocalSearch,

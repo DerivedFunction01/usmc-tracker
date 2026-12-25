@@ -26,6 +26,11 @@
 .ui-filterbar-search .ui-input { flex: 1 1 auto; }
 .ui-filterbar-search-icon { color: var(--muted); flex: 0 0 auto; }
 .ui-filterbar-actions { display: inline-flex; gap: 6px; margin-left: auto; }
+.ui-filterbar-facets { display: contents; }
+.ui-filterbar-facets.is-collapsed { display: none; }
+.ui-filterbar-facets.is-probing > * { visibility: hidden; }
+.ui-filterbar-toggle { flex: 0 0 auto; }
+.ui-filterbar-active-reading { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; }
 .ui-data-table-root { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .ui-data-table-scroll { overflow-x: auto; max-width: 100%; }
 .ui-data-table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
