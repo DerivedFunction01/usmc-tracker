@@ -9,6 +9,7 @@
       "src/ui/primitives": 15,
       "tests/unit/suites": 15,
       "tools": 10,
+      "tools/gate/scanners": 10,
       "tools/gate/scanners/rendered": 14,
       "tools/gate/sds/scanners": 14
     },
