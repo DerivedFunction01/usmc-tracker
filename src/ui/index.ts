@@ -16,7 +16,9 @@ export { Tooltip, type TooltipProps } from "./primitives/Tooltip";
 
 export {
   DataTable,
+  DataTableSessionGrid,
   type DataTableProps,
+  type DataTableSessionGridProps,
   type DataTableColumn,
 } from "./layout/DataTable";
 export { KeyValueTable, type KeyValueTableProps, type KeyValueRow } from "./layout/KeyValueTable";

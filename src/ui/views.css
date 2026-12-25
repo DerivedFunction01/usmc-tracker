@@ -201,6 +201,9 @@ header.bi-header button:not(.ui-toolbar-btn), .bi-header .gc4-util-btn:not(.ui-t
 .io-inline-select { max-width: 185px; font-size: 10.5px; padding: 2px 4px; }
 .io-mini-group { display: inline-flex; gap: 4px; }
 .io-cell-ctrl { display: inline-flex; align-items: center; gap: 4px; }
+.io-grid-input { width: 66px; text-align: right; }
+.io-grid-input.is-zero { border-color: var(--bi-warn); color: var(--bi-warn); }
+.io-grid-input.is-qty { border-color: var(--bi-accent); }
 .io-tally-btn { display: inline-flex; align-items: center; gap: 1px; padding: 2px 4px; }
 .io-note-input { width: 120px; padding: 3px 5px; border: 1px solid var(--bi-border); border-radius: var(--radius-xs); background: var(--bi-surface-alt); color: var(--bi-ink); font-size: 11px; }
 .io-state-tag { font: 700 9.5px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 1px 4px; border-radius: var(--radius-xs); border: 1px solid var(--bi-border); white-space: nowrap; }

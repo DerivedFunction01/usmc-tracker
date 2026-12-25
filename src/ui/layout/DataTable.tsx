@@ -11,6 +11,8 @@ export interface DataTableColumn<T> {
   /** Priority columns survive the phone form; the rest fold away. */
   priority?: boolean;
   width?: string;
+  /** Class carried by the column's body cells in every rendering. */
+  cellClassName?: string;
 }
 
 export interface DataTableProps<T> {
@@ -137,7 +139,10 @@ export function DataTable<T>({
                     </td>
                   )}
                   {visibleColumns.map((c) => (
-                    <td key={c.key} className={c.numeric ? "ui-ta-right ui-tnum" : undefined}>
+                    <td
+                      key={c.key}
+                      className={`${c.numeric ? "ui-ta-right ui-tnum" : ""} ${c.cellClassName ?? ""}`.trim() || undefined}
+                    >
                       {c.cell(row)}
                     </td>
                   ))}
@@ -160,6 +165,74 @@ export function DataTable<T>({
           label={ariaLabel ? `${ariaLabel} pagination` : "Table pagination"}
         />
       )}
+      {footer}
+    </div>
+  );
+}
+
+export interface DataTableSessionGridProps<T> {
+  columns: readonly DataTableColumn<T>[];
+  rows: readonly T[];
+  rowKey: (row: T) => string;
+  emptyMessage?: string;
+  ariaLabel?: string;
+  className?: string;
+  footer?: ReactNode;
+}
+
+/**
+ * The session-grid rendering of the same member (RD SS2.2): the
+ * session's lines stand whole, unpaged, in one table, advancing line
+ * by line; the column model, table form, and phone priority form are
+ * the DataTable's own. Sessions' advance form and the I/O count grid
+ * share this rendering (RD SS4, one form).
+ */
+export function DataTableSessionGrid<T>({
+  columns,
+  rows,
+  rowKey,
+  emptyMessage = "No rows.",
+  ariaLabel,
+  className = "",
+  footer,
+}: DataTableSessionGridProps<T>) {
+  const phone = usePhoneForm();
+  const visibleColumns = phone ? columns.filter((c) => c.priority) : columns;
+
+  return (
+    <div className={`ui-data-table-root ${className}`.trim()}>
+      <div className="ui-data-table-scroll">
+        <table className="ui-data-table" aria-label={ariaLabel}>
+          <thead>
+            <tr>
+              {visibleColumns.map((c) => (
+                <th
+                  key={c.key}
+                  className={c.numeric ? "ui-ta-right" : undefined}
+                  style={c.width ? { width: c.width } : undefined}
+                >
+                  {c.header}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={rowKey(row)}>
+                {visibleColumns.map((c) => (
+                  <td
+                    key={c.key}
+                    className={`${c.numeric ? "ui-ta-right ui-tnum" : ""} ${c.cellClassName ?? ""}`.trim() || undefined}
+                  >
+                    {c.cell(row)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {rows.length === 0 && <EmptyStrip message={emptyMessage} />}
+      </div>
       {footer}
     </div>
   );
