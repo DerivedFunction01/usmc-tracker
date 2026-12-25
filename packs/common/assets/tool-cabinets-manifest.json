@@ -1,0 +1,167 @@
+{
+ "schema": "tool-cabinets-assets-manifest",
+ "pack_id": "common",
+ "class": "tool-cabinets",
+ "source": {
+  "addition": "CATALOG-CURES-TRANCHE-C-2026-12-25"
+ },
+ "summary": {
+  "families": 3,
+  "obj_files": 3,
+  "spec_json_files": 3,
+  "svg_files": 3,
+  "mtl_files": 3,
+  "total_vertices": 520,
+  "total_faces": 780,
+  "total_obj_bytes": 24088
+ },
+ "families": [
+  {
+   "family_id": "TCAB-DRAWER-BANK",
+   "group": "Tool Cabinets",
+   "label": "Modular Drawer Cabinet, 29 in, 10-Drawer Mixed-Height Bank",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.7366,
+    "y": 1.5748,
+    "z": 0.7366
+   },
+   "files": {
+    "obj": {
+     "path": "obj/tool-cabinets/tcab-drawer-bank.obj",
+     "bytes": 13045,
+     "sha256": "820c6c82fd7c981a14ee8524d6932b848891c86b147397c9fbf0aa34c0b26de2"
+    },
+    "spec_json": {
+     "path": "geometry/tool-cabinets/tcab-drawer-bank.spec.json",
+     "bytes": 2883,
+     "sha256": "f22de950f5715f94ce00fa40a46fadf8465675f3fe246e75852d43ecb3309d5f"
+    },
+    "svg_elev": {
+     "path": "svg/elev/tool-cabinets/tcab-drawer-bank-elev.svg",
+     "bytes": 3807,
+     "sha256": "4ab7e6f5955262f6a9213676c64283d88f5119e0fb7b2de5c5e6e767e804f605"
+    },
+    "mtl": {
+     "path": "materials/tool-cabinets/tcab-drawer-bank.mtl",
+     "bytes": 357,
+     "sha256": "5edcdba7f8edd487445b2bd2bd94a1cb4a1d0fd41ed80d6a33c33b05e7ab97b2"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 280,
+    "faces": 420,
+    "groups": 3,
+    "bbox_m": {
+     "x": 0.7486,
+     "y": 1.5748,
+     "z": 0.7626
+    },
+    "y_min": 0.0,
+    "bbox_delta_m": {
+     "dx": 0.012,
+     "dy": 0.0,
+     "dz": 0.026
+    }
+   }
+  },
+  {
+   "family_id": "TCAB-RED-950",
+   "group": "Tool Cabinets",
+   "label": "Heritage Tool Cabinet, 40 in, 7 Full-Width Drawers, No Wheels",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 1.016,
+    "y": 1.05,
+    "z": 0.61
+   },
+   "files": {
+    "obj": {
+     "path": "obj/tool-cabinets/tcab-red-950.obj",
+     "bytes": 7371,
+     "sha256": "4bff474a21a0de8461fa4b0a04e9f380cc5ad0c915b15bdbecdcffcd8978d158"
+    },
+    "spec_json": {
+     "path": "geometry/tool-cabinets/tcab-red-950.spec.json",
+     "bytes": 3291,
+     "sha256": "5f0f7e83f6af8c0d061e2b5059b1a69481a8ee246af4b3a8f35164114961a25f"
+    },
+    "svg_elev": {
+     "path": "svg/elev/tool-cabinets/tcab-red-950-elev.svg",
+     "bytes": 3142,
+     "sha256": "afd6ac527afdacbb847a4f54947c8f1660316346c4e2b794ac631779010aa5a9"
+    },
+    "mtl": {
+     "path": "materials/tool-cabinets/tcab-red-950.mtl",
+     "bytes": 358,
+     "sha256": "a3a712bdd07b662bf3b1f9126dfc1caaf4f8ca169a61ed89a3cad2f23d9bce41"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 160,
+    "faces": 240,
+    "groups": 4,
+    "bbox_m": {
+     "x": 1.024,
+     "y": 1.05,
+     "z": 0.636
+    },
+    "y_min": 0.0,
+    "bbox_delta_m": {
+     "dx": 0.008,
+     "dy": 0.0,
+     "dz": 0.026
+    }
+   }
+  },
+  {
+   "family_id": "TCAB-PORTABLE-TOOLBOX",
+   "group": "Tool Cabinets",
+   "label": "Portable Steel Tool Box, 21 in, Lift-Out Tray Form",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.53,
+    "y": 0.26,
+    "z": 0.24
+   },
+   "files": {
+    "obj": {
+     "path": "obj/tool-cabinets/tcab-portable-toolbox.obj",
+     "bytes": 3672,
+     "sha256": "d5e73c604e8faa406a700f8d522451806ddbcde71309751199c6d7592c42c70a"
+    },
+    "spec_json": {
+     "path": "geometry/tool-cabinets/tcab-portable-toolbox.spec.json",
+     "bytes": 3049,
+     "sha256": "f1cf093961a48ae44cf249e98e7ac4b7f31603571b2296c152574e9796cf22fb"
+    },
+    "svg_elev": {
+     "path": "svg/elev/tool-cabinets/tcab-portable-toolbox-elev.svg",
+     "bytes": 1960,
+     "sha256": "a12c666ccd6320445865eb1b63d468646cd9156e3290b67e6cdacff0b67f99ad"
+    },
+    "mtl": {
+     "path": "materials/tool-cabinets/tcab-portable-toolbox.mtl",
+     "bytes": 255,
+     "sha256": "0e680cc40bfabb716f6db0178f9904fd41ba55d63126818ebfed227ed43993ce"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 80,
+    "faces": 120,
+    "groups": 4,
+    "bbox_m": {
+     "x": 0.538,
+     "y": 0.26,
+     "z": 0.27
+    },
+    "y_min": 0,
+    "bbox_delta_m": {
+     "dx": 0.008,
+     "dy": 0.0,
+     "dz": 0.03
+    }
+   }
+  }
+ ]
+}

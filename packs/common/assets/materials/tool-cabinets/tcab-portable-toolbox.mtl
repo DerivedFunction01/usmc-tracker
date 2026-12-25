@@ -1,0 +1,17 @@
+# Material library for tcab-portable-toolbox
+
+newmtl mat_steel_red
+Ka 0.100 0.012 0.008
+Kd 0.550 0.050 0.030
+Ks 0.300 0.200 0.160
+Ns 36.0
+d 1.0
+illum 2
+
+newmtl mat_steel
+Ka 0.100 0.100 0.110
+Kd 0.420 0.430 0.460
+Ks 0.300 0.300 0.300
+Ns 24.0
+d 1.0
+illum 2

@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "tcab_drawer_bank",
+  "display_name": "Modular Drawer Cabinet, 29 in, 10-Drawer Mixed-Height Bank",
+  "asset_class": "structure",
+  "fidelity_tier": "provisional_proxy",
+  "owner_determination_notes": "First model authored in the supplier-catalog cures tranche C (2026-12-25) from the family's catalog anchor under the owner's rule that non-military items with a civilian equivalent come from Grainger or Uline. Tolerances follow the grounded form (max of tolerance_abs_m=0.005 and tolerance_pct=1.0).",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "+Z",
+    "right_operator_side": "+X",
+    "left_farside": "-X"
+  },
+  "dimensions_m": {
+    "x": 0.7366,
+    "y": 1.5748,
+    "z": 0.7366,
+    "tolerance_pct": 1.0,
+    "tolerance_abs_m": 0.005,
+    "basis": "Uline H-8421 family published form: 29 x 29 in footprint, 62 in overall height, ten drawers of mixed heights."
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.005
+  },
+  "reference_sources": [
+    {
+      "id": "REF-ULINE-H-8421",
+      "tier": "primary",
+      "type": "supplier_product_page",
+      "locator": "Uline H-8421 modular drawer cabinet family (read via the supplier-catalog census, 2026-12-25): 29 x 29 in footprint, mixed drawer heights to 62 in overall, black; the form the owner photographed and the CPTL black tool banks TB1-TB3 read against.",
+      "status": "provisional_proxy",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "CARCASS",
+      "part_name": "Cabinet Carcass and Base",
+      "side": "centerline",
+      "station_x": "full_span",
+      "height_band_y": "nominal",
+      "facing_normal": "+Z",
+      "parent_mount": "ground_or_frame",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "DRAWERS",
+      "part_name": "Drawer Fronts, Mixed Heights",
+      "side": "centerline",
+      "station_x": "full_span",
+      "height_band_y": "full",
+      "facing_normal": "+Z",
+      "parent_mount": "ground_or_frame",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "PULLS",
+      "part_name": "Drawer Pulls and Label Holders",
+      "side": "centerline",
+      "station_x": "full_span",
+      "height_band_y": "full",
+      "facing_normal": "+Z",
+      "parent_mount": "ground_or_frame",
+      "evidence_tier": "proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Provisional proxy authored from the catalog anchor's published form; dimensional_claim false until measured reference is supplied."
+  ],
+  "required_verification_views": [
+    "ortho_front_+Z",
+    "ortho_rear_-Z",
+    "ortho_side_+X",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "lineup_comparison"
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "tcab_portable_toolbox",
+  "display_name": "Portable Steel Tool Box, 21 in, Lift-Out Tray Form",
+  "asset_class": "structure",
+  "fidelity_tier": "provisional_proxy",
+  "owner_determination_notes": "First model authored in the supplier-catalog cures tranche C (2026-12-25) from the family's catalog anchor under the owner's rule that non-military items with a civilian equivalent come from Grainger or Uline. Tolerances follow the grounded form (max of tolerance_abs_m=0.005 and tolerance_pct=1.0).",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "+Z",
+    "right_operator_side": "+X",
+    "left_farside": "-X"
+  },
+  "dimensions_m": {
+    "x": 0.53,
+    "y": 0.26,
+    "z": 0.24,
+    "tolerance_pct": 1.0,
+    "tolerance_abs_m": 0.005,
+    "basis": "Catalog portable tool box form: 21 x 9.5 x 10 in steel box with hip-roof lid and two draw latches."
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.005
+  },
+  "reference_sources": [
+    {
+      "id": "REF-ULINE-TOOLBOX",
+      "tier": "primary",
+      "type": "supplier_product_page",
+      "locator": "Uline/Grainger portable steel tool box form (21 in hip-roof box: lidded body, two front draw latches, centre carry handle); the form the register's loose toolboxes (ITM-00552, ITM-01223) read against.",
+      "status": "provisional_proxy",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "BODY",
+      "part_name": "Box Body",
+      "side": "centerline",
+      "station_x": "full_span",
+      "height_band_y": "nominal",
+      "facing_normal": "+Z",
+      "parent_mount": "ground_or_frame",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "LID",
+      "part_name": "Hip-Roof Lid",
+      "side": "centerline",
+      "station_x": "full_span",
+      "height_band_y": "nominal",
+      "facing_normal": "+Z",
+      "parent_mount": "ground_or_frame",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "LATCHES",
+      "part_name": "Draw Latches and Hinges",
+      "side": "centerline",
+      "station_x": "full_span",
+      "height_band_y": "upper",
+      "facing_normal": "+Z",
+      "parent_mount": "ground_or_frame",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "HANDLE",
+      "part_name": "Carry Handle",
+      "side": "centerline",
+      "station_x": "full_span",
+      "height_band_y": "nominal",
+      "facing_normal": "+Z",
+      "parent_mount": "ground_or_frame",
+      "evidence_tier": "proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Provisional proxy authored from the catalog anchor's published form; dimensional_claim false until measured reference is supplied."
+  ],
+  "required_verification_views": [
+    "ortho_front_+Z",
+    "ortho_rear_-Z",
+    "ortho_side_+X",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "lineup_comparison"
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  }
+}

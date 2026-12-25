@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "tcab_red_950",
+  "display_name": "Heritage Tool Cabinet, 40 in, 7 Full-Width Drawers, No Wheels",
+  "asset_class": "structure",
+  "fidelity_tier": "provisional_proxy",
+  "owner_determination_notes": "First model authored in the supplier-catalog cures tranche C (2026-12-25) from the family's catalog anchor under the owner's rule that non-military items with a civilian equivalent come from Grainger or Uline. Tolerances follow the grounded form (max of tolerance_abs_m=0.005 and tolerance_pct=1.0).",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "+Z",
+    "right_operator_side": "+X",
+    "left_farside": "-X"
+  },
+  "dimensions_m": {
+    "x": 1.016,
+    "y": 1.05,
+    "z": 0.61,
+    "tolerance_pct": 1.0,
+    "tolerance_abs_m": 0.005,
+    "basis": "Settled pick's published footprint (40 x 24 in) with the composition record's stated height band (1.0 to 1.1 m) taken at 1.05 m; seven full-width drawers; no casters, per the owner's without-wheels ruling."
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.005
+  },
+  "reference_sources": [
+    {
+      "id": "REF-SNAPON-KRA4107FPBO",
+      "tier": "primary",
+      "type": "supplier_product_page",
+      "locator": "Snap-on KRA4107FPBO Heritage Series roll cab, the owner's settled pick for the red 950 (cabinet rulings, 2026-12-25): 40 x 24 in footprint, seven full-width drawers, red; built in the without-wheels variant, standing on its own base per the ruling, at the composition record's stated 1.0 to 1.1 m height.",
+      "status": "provisional_proxy",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "CARCASS",
+      "part_name": "Cabinet Carcass and Standing Base",
+      "side": "centerline",
+      "station_x": "full_span",
+      "height_band_y": "nominal",
+      "facing_normal": "+Z",
+      "parent_mount": "ground_or_frame",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "TOP_MAT",
+      "part_name": "Top Mat",
+      "side": "centerline",
+      "station_x": "full_span",
+      "height_band_y": "nominal",
+      "facing_normal": "+Z",
+      "parent_mount": "ground_or_frame",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "DRAWERS",
+      "part_name": "Full-Width Drawer Fronts",
+      "side": "centerline",
+      "station_x": "full_span",
+      "height_band_y": "full",
+      "facing_normal": "+Z",
+      "parent_mount": "ground_or_frame",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "PULLS",
+      "part_name": "Drawer Pulls",
+      "side": "centerline",
+      "station_x": "full_span",
+      "height_band_y": "full",
+      "facing_normal": "+Z",
+      "parent_mount": "ground_or_frame",
+      "evidence_tier": "proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Provisional proxy authored from the catalog anchor's published form; dimensional_claim false until measured reference is supplied."
+  ],
+  "required_verification_views": [
+    "ortho_front_+Z",
+    "ortho_rear_-Z",
+    "ortho_side_+X",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "lineup_comparison"
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  }
+}
