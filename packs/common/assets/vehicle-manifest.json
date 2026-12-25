@@ -9,14 +9,14 @@
     "zip_bytes": 922787
   },
   "summary": {
-    "families": 5,
-    "obj_files": 5,
-    "spec_json_files": 5,
-    "svg_files": 5,
+    "families": 8,
+    "obj_files": 8,
+    "spec_json_files": 8,
+    "svg_files": 14,
     "mtl_files": 5,
-    "total_vertices": 12777,
-    "total_faces": 9234,
-    "total_obj_bytes": 562673
+    "total_vertices": 22097,
+    "total_faces": 17102,
+    "total_obj_bytes": 984874
   },
   "families": [
     {
@@ -295,6 +295,183 @@
           "note": "Canonical variant attested by the owner (2026-12-23); generated from the class parametric source when authored, never copied from the shuttle mesh."
         }
       ]
+    },
+    {
+      "family_id": "VEH-HMMWV-M1151",
+      "group": "Vehicles",
+      "label": "HMMWV M1151A1 Armament",
+      "fidelity_tier": "provisional_proxy",
+      "dimensions_m": {
+        "x": 5.09,
+        "y": 2.8991,
+        "z": 2.48,
+        "tolerance_pct": 1.0,
+        "basis": "proxy",
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "obj": {
+          "path": "obj/vehicles/veh-hmmwv-m1151.obj",
+          "bytes": 142202,
+          "sha256": "1c5213cbed05593e8ffad8bf7285a0ee793bac35f4d38b9acf1dd98847b7fd5b"
+        },
+        "spec_json": {
+          "path": "geometry/vehicles/veh-hmmwv-m1151.spec.json",
+          "bytes": 6820,
+          "sha256": "263ef365ca66cd79860b78de21f1ea1cfa0c91ef94fd9ea93b437617bcf1f707"
+        },
+        "svg_elev": {
+          "path": "svg/elev/vehicles/veh-hmmwv-m1151-elev.svg",
+          "bytes": 4257,
+          "sha256": "0cd3200060abd4046bd60c3afdecc55cd36abbce763a7a20da774d49c50eb3ae"
+        },
+        "svg_plan": {
+          "path": "svg/plan/vehicles/veh-hmmwv-m1151-top.svg",
+          "bytes": 4484,
+          "sha256": "13e725725da81f59a2614ace6187668fe08bf9571da5587ff51c220d18d60bb1"
+        },
+        "svg_front": {
+          "path": "svg/front/vehicles/veh-hmmwv-m1151-front.svg",
+          "bytes": 4380,
+          "sha256": "46fc9415128daa44324d12601f1bd9a9dbb9b0a8ac3164a570e7fdb7ee2c9139"
+        }
+      },
+      "mesh_verification": {
+        "vertices": 3140,
+        "faces": 2644,
+        "groups": 20,
+        "bbox_m": {
+          "x": 5.09,
+          "y": 2.8991,
+          "z": 2.48
+        },
+        "y_min": 0.0
+      },
+      "acceptance": "single form accepted per variant (layout specification OQ-1, as answered on adoption); no finish variants declared, the meshes carry no material library; instance colour is data at the record layer",
+      "source": {
+        "addition": "HUMVEE-HOME-MOVE-2026-12-24",
+        "from_pack": "motor-t",
+        "from_class": "hmmwv",
+        "note": "the three Humvee exteriors homed in the common pack under layout specification section 7; Motor T binds them by mesh_ref"
+      }
+    },
+    {
+      "family_id": "VEH-HMMWV-M1152",
+      "group": "Vehicles",
+      "label": "HMMWV M1152A1 Cargo",
+      "fidelity_tier": "provisional_proxy",
+      "dimensions_m": {
+        "x": 5.09,
+        "y": 2.8991,
+        "z": 2.48,
+        "tolerance_pct": 1.0,
+        "basis": "proxy",
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "obj": {
+          "path": "obj/vehicles/veh-hmmwv-m1152.obj",
+          "bytes": 139408,
+          "sha256": "e269b8f1f7f7e725fc2a51d4590619aacb262ca4f38bf4153793dfabdd3ddd23"
+        },
+        "spec_json": {
+          "path": "geometry/vehicles/veh-hmmwv-m1152.spec.json",
+          "bytes": 6558,
+          "sha256": "07c15170d4ceaa0f8e19b480e9f82b54ddf6eeb293d3e6367506de6bf15ed182"
+        },
+        "svg_elev": {
+          "path": "svg/elev/vehicles/veh-hmmwv-m1152-elev.svg",
+          "bytes": 4084,
+          "sha256": "ac92eade8df8712489a65616c3712a4833a0b32dc54c5ef998c765a607ff5f25"
+        },
+        "svg_plan": {
+          "path": "svg/plan/vehicles/veh-hmmwv-m1152-top.svg",
+          "bytes": 4138,
+          "sha256": "18d616ad93a8570a32c717825038251af1684433d668c7b723fed801d38e8f29"
+        },
+        "svg_front": {
+          "path": "svg/front/vehicles/veh-hmmwv-m1152-front.svg",
+          "bytes": 4205,
+          "sha256": "f0a090bbd778c76aac9ae114e7b0e4208bdfb1d894b316facfd25dc7eaf9aecb"
+        }
+      },
+      "mesh_verification": {
+        "vertices": 3078,
+        "faces": 2600,
+        "groups": 19,
+        "bbox_m": {
+          "x": 5.09,
+          "y": 2.8991,
+          "z": 2.48
+        },
+        "y_min": 0.0
+      },
+      "acceptance": "single form accepted per variant (layout specification OQ-1, as answered on adoption); no finish variants declared, the meshes carry no material library; instance colour is data at the record layer",
+      "source": {
+        "addition": "HUMVEE-HOME-MOVE-2026-12-24",
+        "from_pack": "motor-t",
+        "from_class": "hmmwv",
+        "note": "the three Humvee exteriors homed in the common pack under layout specification section 7; Motor T binds them by mesh_ref"
+      }
+    },
+    {
+      "family_id": "VEH-HMMWV-M1165",
+      "group": "Vehicles",
+      "label": "HMMWV M1165A1 Command/Utility",
+      "fidelity_tier": "provisional_proxy",
+      "dimensions_m": {
+        "x": 5.09,
+        "y": 3.0431,
+        "z": 2.48,
+        "tolerance_pct": 1.0,
+        "basis": "proxy",
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "obj": {
+          "path": "obj/vehicles/veh-hmmwv-m1165.obj",
+          "bytes": 140591,
+          "sha256": "af65ec95f193c910e11fd24b12501996ca10fab869d342b0572ab388b48c5bee"
+        },
+        "spec_json": {
+          "path": "geometry/vehicles/veh-hmmwv-m1165.spec.json",
+          "bytes": 6824,
+          "sha256": "28cdb0664ad9d7fc2770ef428150082fc8ae01c6629b41727948938ec47f68f1"
+        },
+        "svg_elev": {
+          "path": "svg/elev/vehicles/veh-hmmwv-m1165-elev.svg",
+          "bytes": 4243,
+          "sha256": "65e4372a27bc1ba4d40ef89fea8b54e4a073deabb617ed273eab394605c3c07b"
+        },
+        "svg_plan": {
+          "path": "svg/plan/vehicles/veh-hmmwv-m1165-top.svg",
+          "bytes": 4339,
+          "sha256": "b319fc6ebeecdbf1bce98050eab1faf5a5043e3e2ab508dbdb2c24b3ec1f8d72"
+        },
+        "svg_front": {
+          "path": "svg/front/vehicles/veh-hmmwv-m1165-front.svg",
+          "bytes": 4366,
+          "sha256": "99fa2f684a189526d48e5de1d3fa167c589166d9693f40d8afc12973626fd2eb"
+        }
+      },
+      "mesh_verification": {
+        "vertices": 3102,
+        "faces": 2624,
+        "groups": 20,
+        "bbox_m": {
+          "x": 5.09,
+          "y": 3.0431,
+          "z": 2.48
+        },
+        "y_min": 0.0
+      },
+      "acceptance": "single form accepted per variant (layout specification OQ-1, as answered on adoption); no finish variants declared, the meshes carry no material library; instance colour is data at the record layer",
+      "source": {
+        "addition": "HUMVEE-HOME-MOVE-2026-12-24",
+        "from_pack": "motor-t",
+        "from_class": "hmmwv",
+        "note": "the three Humvee exteriors homed in the common pack under layout specification section 7; Motor T binds them by mesh_ref"
+      }
     }
   ]
 }

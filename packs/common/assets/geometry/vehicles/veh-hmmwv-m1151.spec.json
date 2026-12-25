@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "asset_id": "HMMWV_M1165_ITER-1",
-  "display_name": "Hmmwv M1165 Iter 1",
-  "source_rel_path": "packs/motor-t/assets/obj/hmmwv/hmmwv_m1165_iter-1.obj",
+  "asset_id": "veh-hmmwv-m1151",
+  "display_name": "Hmmwv M1151",
+  "source_rel_path": "packs/common/assets/obj/vehicles/veh-hmmwv-m1151.obj",
   "asset_class": "vehicle",
   "lod": 0,
   "fidelity_tier": "provisional_proxy",
@@ -17,7 +17,7 @@
   },
   "dimensions_m": {
     "x": 5.09,
-    "y": 3.0431,
+    "y": 2.8991,
     "z": 2.48,
     "tolerance_pct": 1.0,
     "basis": "proxy",
@@ -30,10 +30,10 @@
   },
   "reference_sources": [
     {
-      "id": "REF-WAVE4-HMMWV_M1165_ITER-1",
+      "id": "REF-WAVE4-HMMWV_M1151_ITER-1",
       "tier": "proxy",
       "type": "in_repo_procedural_geometry",
-      "locator": "packs/motor-t/assets/obj/hmmwv/hmmwv_m1165_iter-1.obj",
+      "locator": "packs/common/assets/obj/vehicles/veh-hmmwv-m1151.obj",
       "status": "supported",
       "privacy_excluded": false
     }
@@ -190,8 +190,8 @@
       "evidence_tier": "proxy"
     },
     {
-      "group_id": "command_shelter",
-      "part_name": "Command Shelter",
+      "group_id": "armored_roof",
+      "part_name": "Armored Roof",
       "side": "centerline",
       "station_x": "mid",
       "height_band_y": "full",
@@ -200,18 +200,8 @@
       "evidence_tier": "proxy"
     },
     {
-      "group_id": "comms_mast",
-      "part_name": "Comms Mast",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "roof_hvac_pod",
-      "part_name": "Roof Hvac Pod",
+      "group_id": "gunner_shield",
+      "part_name": "Gunner Shield",
       "side": "centerline",
       "station_x": "mid",
       "height_band_y": "full",
@@ -222,6 +212,16 @@
     {
       "group_id": "side_mirrors",
       "part_name": "Side Mirrors",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "turret_ring",
+      "part_name": "Turret Ring",
       "side": "centerline",
       "station_x": "mid",
       "height_band_y": "full",

@@ -23,7 +23,7 @@
     "work_packages": true
   },
   "counts": {
-    "assets": 58,
+    "assets": 46,
     "assemblies": 7,
     "parts": 528,
     "manuals": 11,
@@ -110,66 +110,6 @@
       "path": "assets/bay/mt_tool_crib_ortho_iter-1.svg",
       "bytes": 8634,
       "sha256": "46dc062e6c8af058a75170f0ab22d5cb65685103761a50bc3265da76bc42251b"
-    },
-    {
-      "path": "assets/obj/hmmwv/hmmwv_m1151_front_iter-1.svg",
-      "bytes": 4380,
-      "sha256": "46fc9415128daa44324d12601f1bd9a9dbb9b0a8ac3164a570e7fdb7ee2c9139"
-    },
-    {
-      "path": "assets/obj/hmmwv/hmmwv_m1151_iter-1.obj",
-      "bytes": 142202,
-      "sha256": "1c5213cbed05593e8ffad8bf7285a0ee793bac35f4d38b9acf1dd98847b7fd5b"
-    },
-    {
-      "path": "assets/obj/hmmwv/hmmwv_m1151_side_iter-1.svg",
-      "bytes": 4257,
-      "sha256": "0cd3200060abd4046bd60c3afdecc55cd36abbce763a7a20da774d49c50eb3ae"
-    },
-    {
-      "path": "assets/obj/hmmwv/hmmwv_m1151_top_iter-1.svg",
-      "bytes": 4484,
-      "sha256": "13e725725da81f59a2614ace6187668fe08bf9571da5587ff51c220d18d60bb1"
-    },
-    {
-      "path": "assets/obj/hmmwv/hmmwv_m1152_front_iter-1.svg",
-      "bytes": 4205,
-      "sha256": "f0a090bbd778c76aac9ae114e7b0e4208bdfb1d894b316facfd25dc7eaf9aecb"
-    },
-    {
-      "path": "assets/obj/hmmwv/hmmwv_m1152_iter-1.obj",
-      "bytes": 139408,
-      "sha256": "e269b8f1f7f7e725fc2a51d4590619aacb262ca4f38bf4153793dfabdd3ddd23"
-    },
-    {
-      "path": "assets/obj/hmmwv/hmmwv_m1152_side_iter-1.svg",
-      "bytes": 4084,
-      "sha256": "ac92eade8df8712489a65616c3712a4833a0b32dc54c5ef998c765a607ff5f25"
-    },
-    {
-      "path": "assets/obj/hmmwv/hmmwv_m1152_top_iter-1.svg",
-      "bytes": 4138,
-      "sha256": "18d616ad93a8570a32c717825038251af1684433d668c7b723fed801d38e8f29"
-    },
-    {
-      "path": "assets/obj/hmmwv/hmmwv_m1165_front_iter-1.svg",
-      "bytes": 4366,
-      "sha256": "99fa2f684a189526d48e5de1d3fa167c589166d9693f40d8afc12973626fd2eb"
-    },
-    {
-      "path": "assets/obj/hmmwv/hmmwv_m1165_iter-1.obj",
-      "bytes": 140591,
-      "sha256": "af65ec95f193c910e11fd24b12501996ca10fab869d342b0572ab388b48c5bee"
-    },
-    {
-      "path": "assets/obj/hmmwv/hmmwv_m1165_side_iter-1.svg",
-      "bytes": 4243,
-      "sha256": "65e4372a27bc1ba4d40ef89fea8b54e4a073deabb617ed273eab394605c3c07b"
-    },
-    {
-      "path": "assets/obj/hmmwv/hmmwv_m1165_top_iter-1.svg",
-      "bytes": 4339,
-      "sha256": "b319fc6ebeecdbf1bce98050eab1faf5a5043e3e2ab508dbdb2c24b3ec1f8d72"
     },
     {
       "path": "assets/obj/mtvr-jltv/jltv_m1279_front_iter-1.svg",

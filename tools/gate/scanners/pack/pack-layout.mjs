@@ -277,14 +277,16 @@ export function scan(root) {
   }
 
   // Section 7: the archetype binding form. The leg is inert until
-  // the Humvee exteriors stand in the shared-substrate pack (the move's
+  // the Humvee exteriors stand in a shared-substrate pack (the move's
   // precondition state, read from the tree); once they stand, an
   // archetype record binding a mesh homed in another pack by a
   // pack-local path field is a finding.
-  // The shared-substrate pack (the pack the other packs mount) is
-  // discovered from the manifests' mounts graph, never named: the
-  // unique pack that stands in another pack's mounts and mounts
-  // nothing itself. No unique substrate, no precondition.
+  // The shared-substrate packs (the packs the other packs mount) are
+  // discovered from the manifests' mounts graph, never named: every
+  // pack that stands in another pack's mounts and mounts nothing
+  // itself. The standing fleet mounts two such packs, so the state
+  // is read across all of them; no substrate standing, no
+  // precondition.
   const mountsOf = new Map();
   for (const pack of packs) {
     const mf = readJsonSafe(path.join(root, "packs", pack, "pack-manifest.json"));
@@ -292,14 +294,15 @@ export function scan(root) {
   }
   const mountedByOthers = new Set([...mountsOf.values()].flat());
   const substrates = packs.filter((p) => mountedByOthers.has(p) && (mountsOf.get(p) || []).length === 0);
-  const substrate = substrates.length === 1 ? substrates[0] : null;
-  const commonAssets = substrate ? allFiles.filter((f) => f.startsWith(`packs/${substrate}/assets/`)) : [];
-  let humveeStands = commonAssets.some((f) => path.basename(f).startsWith("veh-hmmwv"));
-  if (!humveeStands && substrate) {
-    const vm = readJsonSafe(path.join(root, "packs", substrate, "assets", "vehicle-manifest.json"));
+  let humveeStands = false;
+  for (const sub of substrates) {
+    const subAssets = allFiles.filter((f) => f.startsWith(`packs/${sub}/assets/`));
+    if (subAssets.some((f) => path.basename(f).startsWith("veh-hmmwv"))) { humveeStands = true; break; }
+    const vm = readJsonSafe(path.join(root, "packs", sub, "assets", "vehicle-manifest.json"));
     if (vm.ok && Array.isArray(vm.data?.families)) {
       humveeStands = vm.data.families.some((fam) => String(fam?.family_id || "").startsWith("VEH-HMMWV"));
     }
+    if (humveeStands) break;
   }
   if (humveeStands) {
     population.archetype_binding = "active";
@@ -433,9 +436,22 @@ export function selfTest() {
     writeFile(dir, "packs/shared/assets/yard/str-crane-pad.obj", "o pad\n");
     writeFile(dir, "packs/shared/assets/yard/lod1/str-crane-pad.obj", "o pad lod1\n");
     writeFile(dir, "packs/shared/asset-pack-shared.zip", "generated\n");
-    writeFile(dir, "packs/alpha/pack-manifest.json", JSON.stringify({ id: "alpha", mounts: ["shared"] }));
+    // A second shared-substrate pack stands beside the first
+    // (mounted by the working packs, mounting nothing, carrying
+    // no Humvee state): the section 7 precondition reads across
+    // every substrate, so the leg stays inert here whole.
+    writeFile(dir, "packs/extra/pack-manifest.json", JSON.stringify({ id: "extra", mounts: [] }));
+    writeFile(dir, "packs/extra/assets/geometry/str-x.param.json", JSON.stringify({
+      family_id: "STR-X",
+      geometry_ref: { obj_path: "obj/str-x.obj" },
+      svg_refs: { top_down: "svg/plan/str-x-top.svg", front_elevation: "svg/elev/str-x-elev.svg" },
+    }));
+    writeFile(dir, "packs/extra/assets/obj/str-x.obj", "o x\n");
+    writeFile(dir, "packs/extra/assets/svg/plan/str-x-top.svg", "<svg/>\n");
+    writeFile(dir, "packs/extra/assets/svg/elev/str-x-elev.svg", "<svg/>\n");
+    writeFile(dir, "packs/alpha/pack-manifest.json", JSON.stringify({ id: "alpha", mounts: ["shared", "extra"] }));
     writeFile(dir, "packs/alpha/archetypes.json", JSON.stringify([{ archetype_uid: "ARCH-1", archetype_ref: "shared:FST-HEX-BOLT" }]));
-    writeFile(dir, "packs/beta/pack-manifest.json", JSON.stringify({ id: "beta", mounts: ["shared"] }));
+    writeFile(dir, "packs/beta/pack-manifest.json", JSON.stringify({ id: "beta", mounts: ["shared", "extra"] }));
     writeFile(dir, "packs/beta/archetypes.json", JSON.stringify([{ archetype_uid: "ARCH-HMMWV-CARGO", mesh_path: "assets/obj/hmmwv/str-hmmwv-shell.obj" }]));
     writeFile(dir, "packs/beta/assets/obj/hmmwv/str-hmmwv-shell.obj", "o shell\n");
     // Section 2's index exclusion: a many-classed pack whose
@@ -462,7 +478,11 @@ export function selfTest() {
       writeFile(d2, "packs/shared/assets/obj/vehicles/veh-hmmwv-m1151.obj", "o hmmwv\n");
       for (let i = 1; i <= 21; i += 1) writeFile(d2, `packs/shared/data/blob/blob-${String(i).padStart(2, "0")}.txt`, "x\n");
       for (let i = 1; i <= 19; i += 1) writeFile(d2, `packs/shared/data/creep/creep-${String(i).padStart(2, "0")}.txt`, "x\n");
-      writeFile(d2, "packs/alpha/pack-manifest.json", JSON.stringify({ id: "alpha", mounts: ["shared"] }));
+      // The Humvee state stands in shared while a second
+      // substrate (structures, mounted here, mounting nothing)
+      // stands beside it: the section 7 leg reads across every
+      // substrate and still activates.
+      writeFile(d2, "packs/alpha/pack-manifest.json", JSON.stringify({ id: "alpha", mounts: ["shared", "structures"] }));
       writeFile(d2, "packs/alpha/assets/obj/fst-dup-bolt.obj", "o dup\n");
       writeFile(d2, "packs/alpha/assets/q4/par-01/PAR-01-v1.obj", "o par\n");
       writeFile(d2, "packs/alpha/str-stray.obj", "o stray\n");

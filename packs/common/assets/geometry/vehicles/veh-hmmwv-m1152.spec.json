@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "asset_id": "HMMWV_M1152_ITER-1",
-  "display_name": "Hmmwv M1152 Iter 1",
-  "source_rel_path": "packs/motor-t/assets/obj/hmmwv/hmmwv_m1152_iter-1.obj",
+  "asset_id": "veh-hmmwv-m1152",
+  "display_name": "Hmmwv M1152",
+  "source_rel_path": "packs/common/assets/obj/vehicles/veh-hmmwv-m1152.obj",
   "asset_class": "vehicle",
   "lod": 0,
   "fidelity_tier": "provisional_proxy",
@@ -33,7 +33,7 @@
       "id": "REF-WAVE4-HMMWV_M1152_ITER-1",
       "tier": "proxy",
       "type": "in_repo_procedural_geometry",
-      "locator": "packs/motor-t/assets/obj/hmmwv/hmmwv_m1152_iter-1.obj",
+      "locator": "packs/common/assets/obj/vehicles/veh-hmmwv-m1152.obj",
       "status": "supported",
       "privacy_excluded": false
     }
