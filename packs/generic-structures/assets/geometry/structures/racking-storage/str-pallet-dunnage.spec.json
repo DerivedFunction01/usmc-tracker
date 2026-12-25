@@ -1,174 +1,174 @@
 {
-  "schema_version": "1.0.0",
-  "asset_id": "STR-PALLET-DUNNAGE",
-  "display_name": "Dunnage Pallet / Skid",
-  "source_rel_path": "packs/generic-structures/assets/obj/str-pallet-dunnage.obj",
-  "asset_class": "structure",
-  "lod": 0,
-  "fidelity_tier": "provisional_proxy",
-  "dimensional_claim": false,
-  "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
-  "coordinate_convention": {
-    "units": "meters",
-    "up_axis": "+Y",
-    "forward_axis": "-X",
-    "right_operator_side": "+Z",
-    "left_farside": "-Z"
-  },
-  "dimensions_m": {
-    "x": 1.22,
-    "y": 0.15,
-    "z": 1.02,
-    "tolerance_pct": 1.0,
-    "basis": "proxy",
-    "tolerance_abs_m": 0.005
-  },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "ground_y_m": 0.0,
-    "tolerance_m": 0.02
-  },
-  "reference_sources": [
-    {
-      "id": "REF-WAVE4-STR-PALLET-DUNNAGE",
-      "tier": "proxy",
-      "type": "in_repo_procedural_geometry",
-      "locator": "packs/generic-structures/assets/obj/str-pallet-dunnage.obj",
-      "status": "supported",
-      "privacy_excluded": false
-    }
-  ],
-  "required_subassemblies": [
-    {
-      "group_id": "bottom_boards",
-      "part_name": "Bottom Boards",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "runner_blocks",
-      "part_name": "Runner Blocks",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "top_deckboards",
-      "part_name": "Top Deckboards",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    }
-  ],
-  "unverified_or_proxy_notes": [
-    "Provisional proxy geometry audited under Wave 4; external dimensional claim is false until reference imagery or manual table is supplied."
-  ],
-  "required_verification_views": [
-    "ortho_front_-X",
-    "ortho_side_+Z",
-    "ortho_top_+Y",
-    "persp_3q_front_right",
-    "wireframe_overlay",
-    "polarity_day_dusk_nvg"
-  ],
-  "reuse_check": {
-    "existing_repo_candidates_checked": true,
-    "canonical_alias": null
-  },
-  "param_metadata": {
-    "family_id": "STR-PALLET-DUNNAGE",
-    "group": "Racking & Storage",
-    "label": "Dunnage Pallet / Skid",
-    "status": "new_missing",
-    "containment_class": "surface",
-    "clearance_m": {
-      "front": 1.5,
-      "rear": 0.1,
-      "left": 0.1,
-      "right": 0.1,
-      "overhead": 1.5
-    },
-    "parameters": {
-      "W": {
-        "unit": "in",
-        "enum": [
-          40,
-          42,
-          48
-        ],
-        "default": 48
-      },
-      "D": {
-        "unit": "in",
-        "enum": [
-          36,
-          40,
-          48
-        ],
-        "default": 40
-      },
-      "H": {
-        "unit": "in",
-        "enum": [
-          5.5,
-          6
-        ],
-        "default": 6
-      },
-      "load_rating_lb": {
-        "unit": "lb",
-        "min": 1500,
-        "max": 4600,
-        "step": 100,
-        "default": 3000
-      },
-      "material": {
-        "unit": "option",
-        "enum": [
-          "wood_4way",
-          "hdpe_4way"
-        ],
-        "default": "wood_4way"
-      }
-    },
-    "sizing_variants": [],
-    "finish_variants": [
-      {
-        "finish_id": "FIN-WOOD-DUNNAGE",
-        "label": "Unpainted Wood Dunnage / Pine Crate",
-        "category": "shop_finish",
-        "material": "unpainted_wood",
-        "color_tokens": {
-          "primary": "#B08968",
-          "secondary": "#7F5539",
-          "accent": "#DDB892",
-          "dusk_primary": "#C69F7E",
-          "stroke": "#4E3422"
-        }
-      },
-      {
-        "finish_id": "FIN-HDPE-BLACK",
-        "label": "Textured Black Polymer / HDPE",
-        "category": "shop_finish",
-        "material": "rotomolded_hdpe",
-        "color_tokens": {
-          "primary": "#2E3440",
-          "secondary": "#1C2128",
-          "accent": "#5E6776",
-          "dusk_primary": "#4C566A",
-          "stroke": "#111318"
-        }
-      }
-    ]
+ "schema_version": "1.0.0",
+ "asset_id": "STR-PALLET-DUNNAGE",
+ "display_name": "Dunnage Pallet / Skid",
+ "source_rel_path": "packs/generic-structures/assets/obj/str-pallet-dunnage.obj",
+ "asset_class": "structure",
+ "lod": 0,
+ "fidelity_tier": "provisional_proxy",
+ "dimensional_claim": false,
+ "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
+ "coordinate_convention": {
+  "units": "meters",
+  "up_axis": "+Y",
+  "forward_axis": "-X",
+  "right_operator_side": "+Z",
+  "left_farside": "-Z"
+ },
+ "dimensions_m": {
+  "x": 1.22,
+  "y": 0.15,
+  "z": 1.02,
+  "tolerance_pct": 1.0,
+  "basis": "proxy",
+  "tolerance_abs_m": 0.005
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "ground_y_m": 0.0,
+  "tolerance_m": 0.02
+ },
+ "reference_sources": [
+  {
+   "id": "REF-ULINE-H-1222",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Uline wood pallet line (H-1222 anchor): 48 x 40 in nine-block wood pallet with five top deckboards and three bottom boards; form follows the published line construction",
+   "status": "supported",
+   "privacy_excluded": false
   }
+ ],
+ "required_subassemblies": [
+  {
+   "group_id": "top_deckboards",
+   "part_name": "Top Deckboards",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "runner_blocks",
+   "part_name": "Runner Blocks",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "bottom_boards",
+   "part_name": "Bottom Boards",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-ULINE-H-1222); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ],
+ "required_verification_views": [
+  "ortho_front_-X",
+  "ortho_side_+Z",
+  "ortho_top_+Y",
+  "persp_3q_front_right",
+  "wireframe_overlay",
+  "polarity_day_dusk_nvg"
+ ],
+ "reuse_check": {
+  "existing_repo_candidates_checked": true,
+  "canonical_alias": null
+ },
+ "param_metadata": {
+  "family_id": "STR-PALLET-DUNNAGE",
+  "group": "Racking & Storage",
+  "label": "Dunnage Pallet / Skid",
+  "status": "new_missing",
+  "containment_class": "surface",
+  "clearance_m": {
+   "front": 1.5,
+   "rear": 0.1,
+   "left": 0.1,
+   "right": 0.1,
+   "overhead": 1.5
+  },
+  "parameters": {
+   "W": {
+    "unit": "in",
+    "enum": [
+     40,
+     42,
+     48
+    ],
+    "default": 48
+   },
+   "D": {
+    "unit": "in",
+    "enum": [
+     36,
+     40,
+     48
+    ],
+    "default": 40
+   },
+   "H": {
+    "unit": "in",
+    "enum": [
+     5.5,
+     6
+    ],
+    "default": 6
+   },
+   "load_rating_lb": {
+    "unit": "lb",
+    "min": 1500,
+    "max": 4600,
+    "step": 100,
+    "default": 3000
+   },
+   "material": {
+    "unit": "option",
+    "enum": [
+     "wood_4way",
+     "hdpe_4way"
+    ],
+    "default": "wood_4way"
+   }
+  },
+  "sizing_variants": [],
+  "finish_variants": [
+   {
+    "finish_id": "FIN-WOOD-DUNNAGE",
+    "label": "Unpainted Wood Dunnage / Pine Crate",
+    "category": "shop_finish",
+    "material": "unpainted_wood",
+    "color_tokens": {
+     "primary": "#B08968",
+     "secondary": "#7F5539",
+     "accent": "#DDB892",
+     "dusk_primary": "#C69F7E",
+     "stroke": "#4E3422"
+    }
+   },
+   {
+    "finish_id": "FIN-HDPE-BLACK",
+    "label": "Textured Black Polymer / HDPE",
+    "category": "shop_finish",
+    "material": "rotomolded_hdpe",
+    "color_tokens": {
+     "primary": "#2E3440",
+     "secondary": "#1C2128",
+     "accent": "#5E6776",
+     "dusk_primary": "#4C566A",
+     "stroke": "#111318"
+    }
+   }
+  ]
+ }
 }

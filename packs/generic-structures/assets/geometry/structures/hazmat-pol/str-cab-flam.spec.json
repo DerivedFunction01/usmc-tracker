@@ -1,264 +1,304 @@
 {
-  "schema_version": "1.0.0",
-  "asset_id": "STR-CAB-FLAM",
-  "display_name": "Flammable Storage Cabinet",
-  "source_rel_path": "packs/generic-structures/assets/obj/str-cab-flam.obj",
-  "asset_class": "structure",
-  "lod": 0,
-  "fidelity_tier": "provisional_proxy",
-  "dimensional_claim": false,
-  "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
-  "coordinate_convention": {
-    "units": "meters",
-    "up_axis": "+Y",
-    "forward_axis": "-X",
-    "right_operator_side": "+Z",
-    "left_farside": "-Z"
-  },
-  "dimensions_m": {
-    "x": 1.09,
-    "y": 1.65,
-    "z": 0.46,
-    "tolerance_pct": 1.0,
-    "basis": "proxy",
-    "tolerance_abs_m": 0.005
-  },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "ground_y_m": 0.0,
-    "tolerance_m": 0.02
-  },
-  "reference_sources": [
-    {
-      "id": "REF-WAVE4-STR-CAB-FLAM",
-      "tier": "proxy",
-      "type": "in_repo_procedural_geometry",
-      "locator": "packs/generic-structures/assets/obj/str-cab-flam.obj",
-      "status": "supported",
-      "privacy_excluded": false
-    }
-  ],
-  "required_subassemblies": [
-    {
-      "group_id": "cabinet_shell_base",
-      "part_name": "Cabinet Shell Base",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "doors",
-      "part_name": "Doors",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "hardware_vents",
-      "part_name": "Hardware Vents",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    }
-  ],
-  "unverified_or_proxy_notes": [
-    "Provisional proxy geometry audited under Wave 4; external dimensional claim is false until reference imagery or manual table is supplied."
-  ],
-  "required_verification_views": [
-    "ortho_front_-X",
-    "ortho_side_+Z",
-    "ortho_top_+Y",
-    "persp_3q_front_right",
-    "wireframe_overlay",
-    "polarity_day_dusk_nvg"
-  ],
-  "reuse_check": {
-    "existing_repo_candidates_checked": true,
-    "canonical_alias": null
-  },
-  "param_metadata": {
-    "family_id": "STR-CAB-FLAM",
-    "group": "HAZMAT & POL",
-    "label": "Flammable Storage Cabinet",
-    "status": "new_missing",
-    "containment_class": "liquid",
-    "clearance_m": {
-      "front": 1.15,
-      "rear": 0.05,
-      "left": 0.05,
-      "right": 0.05,
-      "overhead": 0.15
-    },
-    "parameters": {
-      "W": {
-        "unit": "in",
-        "enum": [
-          34,
-          43
-        ],
-        "default": 43
-      },
-      "D": {
-        "unit": "in",
-        "enum": [
-          18,
-          34
-        ],
-        "default": 18
-      },
-      "H": {
-        "unit": "in",
-        "enum": [
-          44,
-          65
-        ],
-        "default": 65
-      },
-      "tiers": {
-        "unit": "count",
-        "min": 1,
-        "max": 3,
-        "step": 1,
-        "default": 2
-      },
-      "load_rating_lb": {
-        "unit": "lb",
-        "min": 350,
-        "max": 1050,
-        "step": 50,
-        "default": 350
-      }
-    },
-    "sizing_variants": [
-      {
-        "variant_id": "VAR-FLAM-30G",
-        "label": "43x18x44 in, 30-gal low double-door",
-        "dims_in": {
-          "w": 43,
-          "d": 18,
-          "h": 44
-        },
-        "dims_m": {
-          "w": 1.09,
-          "d": 0.46,
-          "h": 1.12
-        },
-        "clearance_m": {
-          "front": 1.15,
-          "rear": 0.05,
-          "left": 0.05,
-          "right": 0.05,
-          "overhead": 0.15
-        },
-        "load_rating_lb": 350,
-        "config": {
-          "capacity_gal": 30,
-          "shelves": 1
-        }
-      },
-      {
-        "variant_id": "VAR-FLAM-45G",
-        "label": "43x18x65 in, 45-gal standard double-door",
-        "dims_in": {
-          "w": 43,
-          "d": 18,
-          "h": 65
-        },
-        "dims_m": {
-          "w": 1.09,
-          "d": 0.46,
-          "h": 1.65
-        },
-        "clearance_m": {
-          "front": 1.15,
-          "rear": 0.05,
-          "left": 0.05,
-          "right": 0.05,
-          "overhead": 0.15
-        },
-        "load_rating_lb": 350,
-        "config": {
-          "capacity_gal": 45,
-          "shelves": 2
-        }
-      },
-      {
-        "variant_id": "VAR-FLAM-60G",
-        "label": "34x34x65 in, 60-gal deep double-door",
-        "dims_in": {
-          "w": 34,
-          "d": 34,
-          "h": 65
-        },
-        "dims_m": {
-          "w": 0.86,
-          "d": 0.86,
-          "h": 1.65
-        },
-        "clearance_m": {
-          "front": 1.15,
-          "rear": 0.05,
-          "left": 0.05,
-          "right": 0.05,
-          "overhead": 0.15
-        },
-        "load_rating_lb": 350,
-        "config": {
-          "capacity_gal": 60,
-          "shelves": 2
-        }
-      },
-      {
-        "variant_id": "VAR-FLAM-90G",
-        "label": "43x34x65 in, 90-gal wide deep double-door",
-        "dims_in": {
-          "w": 43,
-          "d": 34,
-          "h": 65
-        },
-        "dims_m": {
-          "w": 1.09,
-          "d": 0.86,
-          "h": 1.65
-        },
-        "clearance_m": {
-          "front": 1.22,
-          "rear": 0.05,
-          "left": 0.05,
-          "right": 0.05,
-          "overhead": 0.15
-        },
-        "load_rating_lb": 350,
-        "config": {
-          "capacity_gal": 90,
-          "shelves": 2
-        }
-      }
-    ],
-    "finish_variants": [
-      {
-        "finish_id": "FIN-SAFETY-YELLOW",
-        "label": "Safety Yellow",
-        "category": "functional_safety",
-        "material": "matte_powder_coat",
-        "standard_ref": "OSHA/ANSI Z535",
-        "color_tokens": {
-          "primary": "#D9A404",
-          "secondary": "#9A7200",
-          "accent": "#1F2937",
-          "dusk_primary": "#F2C12E",
-          "stroke": "#4A3700"
-        }
-      }
-    ]
+ "schema_version": "1.0.0",
+ "asset_id": "STR-CAB-FLAM",
+ "display_name": "Flammable Storage Cabinet",
+ "source_rel_path": "packs/generic-structures/assets/obj/str-cab-flam.obj",
+ "asset_class": "structure",
+ "lod": 0,
+ "fidelity_tier": "provisional_proxy",
+ "dimensional_claim": false,
+ "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
+ "coordinate_convention": {
+  "units": "meters",
+  "up_axis": "+Y",
+  "forward_axis": "-X",
+  "right_operator_side": "+Z",
+  "left_farside": "-Z"
+ },
+ "dimensions_m": {
+  "x": 1.09,
+  "y": 1.65,
+  "z": 0.46,
+  "tolerance_pct": 1.0,
+  "basis": "proxy",
+  "tolerance_abs_m": 0.005
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "ground_y_m": 0.0,
+  "tolerance_m": 0.02
+ },
+ "reference_sources": [
+  {
+   "id": "REF-ULINE-H-1564M-Y",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Uline H-1564M-Y flammable storage cabinet, 45 gal: outside 43 x 18 x 65 in, double-wall 18-ga steel, two adjustable shelves, recessed paddle handle, three-point locking, dual vents with flame arresters, leveling feet, yellow (read 2026-12-25); actual model form Justrite Sure-Grip EX 894500, same outside dimensions",
+   "status": "supported",
+   "privacy_excluded": false
   }
+ ],
+ "required_subassemblies": [
+  {
+   "group_id": "leveling_feet",
+   "part_name": "Leveling Feet",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "sump_base",
+   "part_name": "Sump Base",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "cabinet_shell",
+   "part_name": "Cabinet Shell",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "door_left",
+   "part_name": "Door Left",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "door_right",
+   "part_name": "Door Right",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "paddle_handle",
+   "part_name": "Paddle Handle",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "vent_louvers",
+   "part_name": "Vent Louvers",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-ULINE-H-1564M-Y); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ],
+ "required_verification_views": [
+  "ortho_front_-X",
+  "ortho_side_+Z",
+  "ortho_top_+Y",
+  "persp_3q_front_right",
+  "wireframe_overlay",
+  "polarity_day_dusk_nvg"
+ ],
+ "reuse_check": {
+  "existing_repo_candidates_checked": true,
+  "canonical_alias": null
+ },
+ "param_metadata": {
+  "family_id": "STR-CAB-FLAM",
+  "group": "HAZMAT & POL",
+  "label": "Flammable Storage Cabinet",
+  "status": "new_missing",
+  "containment_class": "liquid",
+  "clearance_m": {
+   "front": 1.15,
+   "rear": 0.05,
+   "left": 0.05,
+   "right": 0.05,
+   "overhead": 0.15
+  },
+  "parameters": {
+   "W": {
+    "unit": "in",
+    "enum": [
+     34,
+     43
+    ],
+    "default": 43
+   },
+   "D": {
+    "unit": "in",
+    "enum": [
+     18,
+     34
+    ],
+    "default": 18
+   },
+   "H": {
+    "unit": "in",
+    "enum": [
+     44,
+     65
+    ],
+    "default": 65
+   },
+   "tiers": {
+    "unit": "count",
+    "min": 1,
+    "max": 3,
+    "step": 1,
+    "default": 2
+   },
+   "load_rating_lb": {
+    "unit": "lb",
+    "min": 350,
+    "max": 1050,
+    "step": 50,
+    "default": 350
+   }
+  },
+  "sizing_variants": [
+   {
+    "variant_id": "VAR-FLAM-30G",
+    "label": "43x18x44 in, 30-gal low double-door",
+    "dims_in": {
+     "w": 43,
+     "d": 18,
+     "h": 44
+    },
+    "dims_m": {
+     "w": 1.09,
+     "d": 0.46,
+     "h": 1.12
+    },
+    "clearance_m": {
+     "front": 1.15,
+     "rear": 0.05,
+     "left": 0.05,
+     "right": 0.05,
+     "overhead": 0.15
+    },
+    "load_rating_lb": 350,
+    "config": {
+     "capacity_gal": 30,
+     "shelves": 1
+    }
+   },
+   {
+    "variant_id": "VAR-FLAM-45G",
+    "label": "43x18x65 in, 45-gal standard double-door",
+    "dims_in": {
+     "w": 43,
+     "d": 18,
+     "h": 65
+    },
+    "dims_m": {
+     "w": 1.09,
+     "d": 0.46,
+     "h": 1.65
+    },
+    "clearance_m": {
+     "front": 1.15,
+     "rear": 0.05,
+     "left": 0.05,
+     "right": 0.05,
+     "overhead": 0.15
+    },
+    "load_rating_lb": 350,
+    "config": {
+     "capacity_gal": 45,
+     "shelves": 2
+    }
+   },
+   {
+    "variant_id": "VAR-FLAM-60G",
+    "label": "34x34x65 in, 60-gal deep double-door",
+    "dims_in": {
+     "w": 34,
+     "d": 34,
+     "h": 65
+    },
+    "dims_m": {
+     "w": 0.86,
+     "d": 0.86,
+     "h": 1.65
+    },
+    "clearance_m": {
+     "front": 1.15,
+     "rear": 0.05,
+     "left": 0.05,
+     "right": 0.05,
+     "overhead": 0.15
+    },
+    "load_rating_lb": 350,
+    "config": {
+     "capacity_gal": 60,
+     "shelves": 2
+    }
+   },
+   {
+    "variant_id": "VAR-FLAM-90G",
+    "label": "43x34x65 in, 90-gal wide deep double-door",
+    "dims_in": {
+     "w": 43,
+     "d": 34,
+     "h": 65
+    },
+    "dims_m": {
+     "w": 1.09,
+     "d": 0.86,
+     "h": 1.65
+    },
+    "clearance_m": {
+     "front": 1.22,
+     "rear": 0.05,
+     "left": 0.05,
+     "right": 0.05,
+     "overhead": 0.15
+    },
+    "load_rating_lb": 350,
+    "config": {
+     "capacity_gal": 90,
+     "shelves": 2
+    }
+   }
+  ],
+  "finish_variants": [
+   {
+    "finish_id": "FIN-SAFETY-YELLOW",
+    "label": "Safety Yellow",
+    "category": "functional_safety",
+    "material": "matte_powder_coat",
+    "standard_ref": "OSHA/ANSI Z535",
+    "color_tokens": {
+     "primary": "#D9A404",
+     "secondary": "#9A7200",
+     "accent": "#1F2937",
+     "dusk_primary": "#F2C12E",
+     "stroke": "#4A3700"
+    }
+   }
+  ]
+ }
 }

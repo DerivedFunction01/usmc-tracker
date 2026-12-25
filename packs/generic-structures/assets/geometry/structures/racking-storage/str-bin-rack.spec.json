@@ -1,267 +1,267 @@
 {
-  "schema_version": "1.0.0",
-  "asset_id": "STR-BIN-RACK",
-  "display_name": "Small-Parts Bin Rack / Louver Panel",
-  "source_rel_path": "packs/generic-structures/assets/obj/str-bin-rack.obj",
-  "asset_class": "structure",
-  "lod": 0,
-  "fidelity_tier": "provisional_proxy",
-  "dimensional_claim": false,
-  "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
-  "coordinate_convention": {
-    "units": "meters",
-    "up_axis": "+Y",
-    "forward_axis": "-X",
-    "right_operator_side": "+Z",
-    "left_farside": "-Z"
-  },
-  "dimensions_m": {
-    "x": 0.91,
-    "y": 1.83,
-    "z": 0.3,
-    "tolerance_pct": 1.0,
-    "basis": "proxy",
-    "tolerance_abs_m": 0.005
-  },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "ground_y_m": 0.0,
-    "tolerance_m": 0.02
-  },
-  "reference_sources": [
-    {
-      "id": "REF-WAVE4-STR-BIN-RACK",
-      "tier": "proxy",
-      "type": "in_repo_procedural_geometry",
-      "locator": "packs/generic-structures/assets/obj/str-bin-rack.obj",
-      "status": "supported",
-      "privacy_excluded": false
-    }
-  ],
-  "required_subassemblies": [
-    {
-      "group_id": "hanging_bins",
-      "part_name": "Hanging Bins",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "louver_panel",
-      "part_name": "Louver Panel",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "shelf_rails",
-      "part_name": "Shelf Rails",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "structural_frame",
-      "part_name": "Structural Frame",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    }
-  ],
-  "unverified_or_proxy_notes": [
-    "Provisional proxy geometry audited under Wave 4; external dimensional claim is false until reference imagery or manual table is supplied."
-  ],
-  "required_verification_views": [
-    "ortho_front_-X",
-    "ortho_side_+Z",
-    "ortho_top_+Y",
-    "persp_3q_front_right",
-    "wireframe_overlay",
-    "polarity_day_dusk_nvg"
-  ],
-  "reuse_check": {
-    "existing_repo_candidates_checked": true,
-    "canonical_alias": null
-  },
-  "param_metadata": {
-    "family_id": "STR-BIN-RACK",
-    "group": "Racking & Storage",
-    "label": "Small-Parts Bin Rack / Louver Panel",
-    "status": "new_missing",
-    "containment_class": "slot",
-    "clearance_m": {
-      "front": 0.91,
-      "rear": 0.05,
-      "left": 0.05,
-      "right": 0.05,
-      "overhead": 0.15
-    },
-    "parameters": {
-      "W": {
-        "unit": "in",
-        "enum": [
-          36,
-          48
-        ],
-        "default": 36
-      },
-      "D": {
-        "unit": "in",
-        "enum": [
-          12,
-          18
-        ],
-        "default": 12
-      },
-      "H": {
-        "unit": "in",
-        "enum": [
-          60,
-          72,
-          84
-        ],
-        "default": 72
-      },
-      "tiers": {
-        "unit": "count",
-        "min": 4,
-        "max": 12,
-        "step": 1,
-        "default": 8
-      },
-      "bays": {
-        "unit": "count",
-        "min": 3,
-        "max": 8,
-        "step": 1,
-        "default": 8
-      },
-      "load_rating_lb": {
-        "unit": "lb",
-        "min": 400,
-        "max": 2000,
-        "step": 100,
-        "default": 1000
-      }
-    },
-    "sizing_variants": [
-      {
-        "variant_id": "VAR-BIN-361260-48B",
-        "label": "36x12x60 in, 48-bin louver panel",
-        "dims_in": {
-          "w": 36,
-          "d": 12,
-          "h": 60
-        },
-        "dims_m": {
-          "w": 0.91,
-          "d": 0.3,
-          "h": 1.52
-        },
-        "clearance_m": {
-          "front": 0.91,
-          "rear": 0.05,
-          "left": 0.05,
-          "right": 0.05,
-          "overhead": 0.15
-        },
-        "load_rating_lb": 400,
-        "config": {
-          "bins": 48
-        }
-      },
-      {
-        "variant_id": "VAR-BIN-361272-64B",
-        "label": "36x12x72 in, 64-bin freestanding rack",
-        "dims_in": {
-          "w": 36,
-          "d": 12,
-          "h": 72
-        },
-        "dims_m": {
-          "w": 0.91,
-          "d": 0.3,
-          "h": 1.83
-        },
-        "clearance_m": {
-          "front": 0.91,
-          "rear": 0.05,
-          "left": 0.05,
-          "right": 0.05,
-          "overhead": 0.15
-        },
-        "load_rating_lb": 1000,
-        "config": {
-          "bins": 64
-        }
-      },
-      {
-        "variant_id": "VAR-BIN-481284-96B",
-        "label": "48x12x84 in, 96-bin high-density matrix",
-        "dims_in": {
-          "w": 48,
-          "d": 12,
-          "h": 84
-        },
-        "dims_m": {
-          "w": 1.22,
-          "d": 0.3,
-          "h": 2.13
-        },
-        "clearance_m": {
-          "front": 1.07,
-          "rear": 0.05,
-          "left": 0.05,
-          "right": 0.05,
-          "overhead": 0.15
-        },
-        "load_rating_lb": 2000,
-        "config": {
-          "bins": 96
-        }
-      }
-    ],
-    "finish_variants": [
-      {
-        "finish_id": "FIN-SHOP-BLUE",
-        "label": "Industrial Blue",
-        "category": "functional_safety",
-        "material": "matte_powder_coat",
-        "standard_ref": "Shop air/utility and picking",
-        "color_tokens": {
-          "primary": "#1D4ED8",
-          "secondary": "#1E3A8A",
-          "accent": "#93C5FD",
-          "dusk_primary": "#4B7EF2",
-          "stroke": "#0F172A"
-        }
-      },
-      {
-        "finish_id": "FIN-GREY-MATTE",
-        "label": "Industrial Grey Matte Powder Coat",
-        "category": "functional_safety",
-        "material": "matte_powder_coat",
-        "standard_ref": "General storage default",
-        "color_tokens": {
-          "primary": "#6B7280",
-          "secondary": "#4B5563",
-          "accent": "#9CA3AF",
-          "dusk_primary": "#8B95A5",
-          "stroke": "#1F2937"
-        }
-      }
-    ]
+ "schema_version": "1.0.0",
+ "asset_id": "STR-BIN-RACK",
+ "display_name": "Small-Parts Bin Rack / Louver Panel",
+ "source_rel_path": "packs/generic-structures/assets/obj/str-bin-rack.obj",
+ "asset_class": "structure",
+ "lod": 0,
+ "fidelity_tier": "provisional_proxy",
+ "dimensional_claim": false,
+ "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
+ "coordinate_convention": {
+  "units": "meters",
+  "up_axis": "+Y",
+  "forward_axis": "-X",
+  "right_operator_side": "+Z",
+  "left_farside": "-Z"
+ },
+ "dimensions_m": {
+  "x": 0.91,
+  "y": 1.83,
+  "z": 0.3,
+  "tolerance_pct": 1.0,
+  "basis": "proxy",
+  "tolerance_abs_m": 0.005
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "ground_y_m": 0.0,
+  "tolerance_m": 0.02
+ },
+ "reference_sources": [
+  {
+   "id": "REF-ULINE-H-1771",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Uline louvered panel bin rack line (H-1771 anchor): steel louvered panel on a floor frame with hopper-front stackable bins hung in rows; form follows the published line construction",
+   "status": "supported",
+   "privacy_excluded": false
   }
+ ],
+ "required_subassemblies": [
+  {
+   "group_id": "structural_frame",
+   "part_name": "Structural Frame",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "louver_panel",
+   "part_name": "Louver Panel",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "shelf_rails",
+   "part_name": "Shelf Rails",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "hanging_bins",
+   "part_name": "Hanging Bins",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-ULINE-H-1771); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ],
+ "required_verification_views": [
+  "ortho_front_-X",
+  "ortho_side_+Z",
+  "ortho_top_+Y",
+  "persp_3q_front_right",
+  "wireframe_overlay",
+  "polarity_day_dusk_nvg"
+ ],
+ "reuse_check": {
+  "existing_repo_candidates_checked": true,
+  "canonical_alias": null
+ },
+ "param_metadata": {
+  "family_id": "STR-BIN-RACK",
+  "group": "Racking & Storage",
+  "label": "Small-Parts Bin Rack / Louver Panel",
+  "status": "new_missing",
+  "containment_class": "slot",
+  "clearance_m": {
+   "front": 0.91,
+   "rear": 0.05,
+   "left": 0.05,
+   "right": 0.05,
+   "overhead": 0.15
+  },
+  "parameters": {
+   "W": {
+    "unit": "in",
+    "enum": [
+     36,
+     48
+    ],
+    "default": 36
+   },
+   "D": {
+    "unit": "in",
+    "enum": [
+     12,
+     18
+    ],
+    "default": 12
+   },
+   "H": {
+    "unit": "in",
+    "enum": [
+     60,
+     72,
+     84
+    ],
+    "default": 72
+   },
+   "tiers": {
+    "unit": "count",
+    "min": 4,
+    "max": 12,
+    "step": 1,
+    "default": 8
+   },
+   "bays": {
+    "unit": "count",
+    "min": 3,
+    "max": 8,
+    "step": 1,
+    "default": 8
+   },
+   "load_rating_lb": {
+    "unit": "lb",
+    "min": 400,
+    "max": 2000,
+    "step": 100,
+    "default": 1000
+   }
+  },
+  "sizing_variants": [
+   {
+    "variant_id": "VAR-BIN-361260-48B",
+    "label": "36x12x60 in, 48-bin louver panel",
+    "dims_in": {
+     "w": 36,
+     "d": 12,
+     "h": 60
+    },
+    "dims_m": {
+     "w": 0.91,
+     "d": 0.3,
+     "h": 1.52
+    },
+    "clearance_m": {
+     "front": 0.91,
+     "rear": 0.05,
+     "left": 0.05,
+     "right": 0.05,
+     "overhead": 0.15
+    },
+    "load_rating_lb": 400,
+    "config": {
+     "bins": 48
+    }
+   },
+   {
+    "variant_id": "VAR-BIN-361272-64B",
+    "label": "36x12x72 in, 64-bin freestanding rack",
+    "dims_in": {
+     "w": 36,
+     "d": 12,
+     "h": 72
+    },
+    "dims_m": {
+     "w": 0.91,
+     "d": 0.3,
+     "h": 1.83
+    },
+    "clearance_m": {
+     "front": 0.91,
+     "rear": 0.05,
+     "left": 0.05,
+     "right": 0.05,
+     "overhead": 0.15
+    },
+    "load_rating_lb": 1000,
+    "config": {
+     "bins": 64
+    }
+   },
+   {
+    "variant_id": "VAR-BIN-481284-96B",
+    "label": "48x12x84 in, 96-bin high-density matrix",
+    "dims_in": {
+     "w": 48,
+     "d": 12,
+     "h": 84
+    },
+    "dims_m": {
+     "w": 1.22,
+     "d": 0.3,
+     "h": 2.13
+    },
+    "clearance_m": {
+     "front": 1.07,
+     "rear": 0.05,
+     "left": 0.05,
+     "right": 0.05,
+     "overhead": 0.15
+    },
+    "load_rating_lb": 2000,
+    "config": {
+     "bins": 96
+    }
+   }
+  ],
+  "finish_variants": [
+   {
+    "finish_id": "FIN-SHOP-BLUE",
+    "label": "Industrial Blue",
+    "category": "functional_safety",
+    "material": "matte_powder_coat",
+    "standard_ref": "Shop air/utility and picking",
+    "color_tokens": {
+     "primary": "#1D4ED8",
+     "secondary": "#1E3A8A",
+     "accent": "#93C5FD",
+     "dusk_primary": "#4B7EF2",
+     "stroke": "#0F172A"
+    }
+   },
+   {
+    "finish_id": "FIN-GREY-MATTE",
+    "label": "Industrial Grey Matte Powder Coat",
+    "category": "functional_safety",
+    "material": "matte_powder_coat",
+    "standard_ref": "General storage default",
+    "color_tokens": {
+     "primary": "#6B7280",
+     "secondary": "#4B5563",
+     "accent": "#9CA3AF",
+     "dusk_primary": "#8B95A5",
+     "stroke": "#1F2937"
+    }
+   }
+  ]
+ }
 }

@@ -1,173 +1,173 @@
 {
-  "schema_version": "1.0.0",
-  "asset_id": "STR-CAB-FILE",
-  "display_name": "File Cabinet / Lockable Record Safe",
-  "source_rel_path": "packs/generic-structures/assets/obj/str-cab-file.obj",
-  "asset_class": "structure",
-  "lod": 0,
-  "fidelity_tier": "provisional_proxy",
-  "dimensional_claim": false,
-  "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
-  "coordinate_convention": {
-    "units": "meters",
-    "up_axis": "+Y",
-    "forward_axis": "-X",
-    "right_operator_side": "+Z",
-    "left_farside": "-Z"
-  },
-  "dimensions_m": {
-    "x": 0.91,
-    "y": 1.32,
-    "z": 0.46,
-    "tolerance_pct": 1.0,
-    "basis": "proxy",
-    "tolerance_abs_m": 0.005
-  },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "ground_y_m": 0.0,
-    "tolerance_m": 0.02
-  },
-  "reference_sources": [
-    {
-      "id": "REF-WAVE4-STR-CAB-FILE",
-      "tier": "proxy",
-      "type": "in_repo_procedural_geometry",
-      "locator": "packs/generic-structures/assets/obj/str-cab-file.obj",
-      "status": "supported",
-      "privacy_excluded": false
-    }
-  ],
-  "required_subassemblies": [
-    {
-      "group_id": "cabinet_shell",
-      "part_name": "Cabinet Shell",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "drawers",
-      "part_name": "Drawers",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "handles_hardware",
-      "part_name": "Handles Hardware",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "kick_base",
-      "part_name": "Kick Base",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "locking_bar",
-      "part_name": "Locking Bar",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    }
-  ],
-  "unverified_or_proxy_notes": [
-    "Provisional proxy geometry audited under Wave 4; external dimensional claim is false until reference imagery or manual table is supplied."
-  ],
-  "required_verification_views": [
-    "ortho_front_-X",
-    "ortho_side_+Z",
-    "ortho_top_+Y",
-    "persp_3q_front_right",
-    "wireframe_overlay",
-    "polarity_day_dusk_nvg"
-  ],
-  "reuse_check": {
-    "existing_repo_candidates_checked": true,
-    "canonical_alias": null
-  },
-  "param_metadata": {
-    "family_id": "STR-CAB-FILE",
-    "group": "Admin & Ops",
-    "label": "File Cabinet / Lockable Record Safe",
-    "status": "new_missing",
-    "containment_class": "document",
-    "clearance_m": {
-      "front": 0.91,
-      "rear": 0.05,
-      "left": 0.05,
-      "right": 0.05,
-      "overhead": 0.1
-    },
-    "parameters": {
-      "drawers": {
-        "unit": "count",
-        "enum": [
-          2,
-          4,
-          5
-        ],
-        "default": 4
-      },
-      "lock_grade": {
-        "unit": "option",
-        "enum": [
-          "standard_cam",
-          "bar_lock",
-          "gsa_safe"
-        ],
-        "default": "bar_lock"
-      }
-    },
-    "sizing_variants": [],
-    "finish_variants": [
-      {
-        "finish_id": "FIN-GREY-MATTE",
-        "label": "Industrial Grey Matte Powder Coat",
-        "category": "functional_safety",
-        "material": "matte_powder_coat",
-        "standard_ref": "General storage default",
-        "color_tokens": {
-          "primary": "#6B7280",
-          "secondary": "#4B5563",
-          "accent": "#9CA3AF",
-          "dusk_primary": "#8B95A5",
-          "stroke": "#1F2937"
-        }
-      },
-      {
-        "finish_id": "FIN-CHARCOAL-SLATE",
-        "label": "Charcoal Slate",
-        "category": "functional_safety",
-        "material": "matte_powder_coat",
-        "standard_ref": "Heavy workshop frame",
-        "color_tokens": {
-          "primary": "#374151",
-          "secondary": "#1F2937",
-          "accent": "#9CA3AF",
-          "dusk_primary": "#64748B",
-          "stroke": "#111827"
-        }
-      }
-    ]
+ "schema_version": "1.0.0",
+ "asset_id": "STR-CAB-FILE",
+ "display_name": "File Cabinet / Lockable Record Safe",
+ "source_rel_path": "packs/generic-structures/assets/obj/str-cab-file.obj",
+ "asset_class": "structure",
+ "lod": 0,
+ "fidelity_tier": "provisional_proxy",
+ "dimensional_claim": false,
+ "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
+ "coordinate_convention": {
+  "units": "meters",
+  "up_axis": "+Y",
+  "forward_axis": "-X",
+  "right_operator_side": "+Z",
+  "left_farside": "-Z"
+ },
+ "dimensions_m": {
+  "x": 0.91,
+  "y": 1.32,
+  "z": 0.46,
+  "tolerance_pct": 1.0,
+  "basis": "proxy",
+  "tolerance_abs_m": 0.005
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "ground_y_m": 0.0,
+  "tolerance_m": 0.02
+ },
+ "reference_sources": [
+  {
+   "id": "REF-ULINE-H-6396",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Uline lateral file cabinet line (H-6396 anchor): five-drawer 42 x 18 x 65-1/4 in class steel lateral file with recessed drawer pulls, interlock and plinth base; the standing 36 in four-drawer envelope keeps the line construction",
+   "status": "supported",
+   "privacy_excluded": false
   }
+ ],
+ "required_subassemblies": [
+  {
+   "group_id": "cabinet_shell",
+   "part_name": "Cabinet Shell",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "kick_base",
+   "part_name": "Kick Base",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "drawers",
+   "part_name": "Drawers",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "handles_hardware",
+   "part_name": "Handles Hardware",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "locking_bar",
+   "part_name": "Locking Bar",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-ULINE-H-6396); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ],
+ "required_verification_views": [
+  "ortho_front_-X",
+  "ortho_side_+Z",
+  "ortho_top_+Y",
+  "persp_3q_front_right",
+  "wireframe_overlay",
+  "polarity_day_dusk_nvg"
+ ],
+ "reuse_check": {
+  "existing_repo_candidates_checked": true,
+  "canonical_alias": null
+ },
+ "param_metadata": {
+  "family_id": "STR-CAB-FILE",
+  "group": "Admin & Ops",
+  "label": "File Cabinet / Lockable Record Safe",
+  "status": "new_missing",
+  "containment_class": "document",
+  "clearance_m": {
+   "front": 0.91,
+   "rear": 0.05,
+   "left": 0.05,
+   "right": 0.05,
+   "overhead": 0.1
+  },
+  "parameters": {
+   "drawers": {
+    "unit": "count",
+    "enum": [
+     2,
+     4,
+     5
+    ],
+    "default": 4
+   },
+   "lock_grade": {
+    "unit": "option",
+    "enum": [
+     "standard_cam",
+     "bar_lock",
+     "gsa_safe"
+    ],
+    "default": "bar_lock"
+   }
+  },
+  "sizing_variants": [],
+  "finish_variants": [
+   {
+    "finish_id": "FIN-GREY-MATTE",
+    "label": "Industrial Grey Matte Powder Coat",
+    "category": "functional_safety",
+    "material": "matte_powder_coat",
+    "standard_ref": "General storage default",
+    "color_tokens": {
+     "primary": "#6B7280",
+     "secondary": "#4B5563",
+     "accent": "#9CA3AF",
+     "dusk_primary": "#8B95A5",
+     "stroke": "#1F2937"
+    }
+   },
+   {
+    "finish_id": "FIN-CHARCOAL-SLATE",
+    "label": "Charcoal Slate",
+    "category": "functional_safety",
+    "material": "matte_powder_coat",
+    "standard_ref": "Heavy workshop frame",
+    "color_tokens": {
+     "primary": "#374151",
+     "secondary": "#1F2937",
+     "accent": "#9CA3AF",
+     "dusk_primary": "#64748B",
+     "stroke": "#111827"
+    }
+   }
+  ]
+ }
 }

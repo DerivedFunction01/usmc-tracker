@@ -1,150 +1,150 @@
 {
-  "schema_version": "1.0.0",
-  "asset_id": "STR-SPILL-PALLET",
-  "display_name": "Secondary Spill Containment Pallet",
-  "source_rel_path": "packs/generic-structures/assets/obj/str-spill-pallet.obj",
-  "asset_class": "structure",
-  "lod": 0,
-  "fidelity_tier": "provisional_proxy",
-  "dimensional_claim": false,
-  "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
-  "coordinate_convention": {
-    "units": "meters",
-    "up_axis": "+Y",
-    "forward_axis": "-X",
-    "right_operator_side": "+Z",
-    "left_farside": "-Z"
-  },
-  "dimensions_m": {
-    "x": 1.32,
-    "y": 0.3,
-    "z": 1.32,
-    "tolerance_pct": 1.0,
-    "basis": "proxy",
-    "tolerance_abs_m": 0.005
-  },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "ground_y_m": 0.0,
-    "tolerance_m": 0.02
-  },
-  "reference_sources": [
-    {
-      "id": "REF-WAVE4-STR-SPILL-PALLET",
-      "tier": "proxy",
-      "type": "in_repo_procedural_geometry",
-      "locator": "packs/generic-structures/assets/obj/str-spill-pallet.obj",
-      "status": "supported",
-      "privacy_excluded": false
-    }
-  ],
-  "required_subassemblies": [
-    {
-      "group_id": "drain_plug",
-      "part_name": "Drain Plug",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "grating_deck",
-      "part_name": "Grating Deck",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "sump_basin",
-      "part_name": "Sump Basin",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    }
-  ],
-  "unverified_or_proxy_notes": [
-    "Provisional proxy geometry audited under Wave 4; external dimensional claim is false until reference imagery or manual table is supplied."
-  ],
-  "required_verification_views": [
-    "ortho_front_-X",
-    "ortho_side_+Z",
-    "ortho_top_+Y",
-    "persp_3q_front_right",
-    "wireframe_overlay",
-    "polarity_day_dusk_nvg"
-  ],
-  "reuse_check": {
-    "existing_repo_candidates_checked": true,
-    "canonical_alias": null
-  },
-  "param_metadata": {
-    "family_id": "STR-SPILL-PALLET",
-    "group": "HAZMAT & POL",
-    "label": "Secondary Spill Containment Pallet",
-    "status": "new_missing",
-    "containment_class": "liquid",
-    "clearance_m": {
-      "front": 1.5,
-      "rear": 0.15,
-      "left": 0.15,
-      "right": 0.15,
-      "overhead": 1.2
-    },
-    "parameters": {
-      "drum_capacity": {
-        "unit": "count",
-        "enum": [
-          2,
-          4
-        ],
-        "default": 4
-      },
-      "load_rating_lb": {
-        "unit": "lb",
-        "enum": [
-          2000,
-          6000
-        ],
-        "default": 6000
-      }
-    },
-    "sizing_variants": [],
-    "finish_variants": [
-      {
-        "finish_id": "FIN-SAFETY-YELLOW",
-        "label": "Safety Yellow",
-        "category": "functional_safety",
-        "material": "matte_powder_coat",
-        "standard_ref": "OSHA/ANSI Z535",
-        "color_tokens": {
-          "primary": "#D9A404",
-          "secondary": "#9A7200",
-          "accent": "#1F2937",
-          "dusk_primary": "#F2C12E",
-          "stroke": "#4A3700"
-        }
-      },
-      {
-        "finish_id": "FIN-HDPE-BLACK",
-        "label": "Textured Black Polymer / HDPE",
-        "category": "shop_finish",
-        "material": "rotomolded_hdpe",
-        "color_tokens": {
-          "primary": "#2E3440",
-          "secondary": "#1C2128",
-          "accent": "#5E6776",
-          "dusk_primary": "#4C566A",
-          "stroke": "#111318"
-        }
-      }
-    ]
+ "schema_version": "1.0.0",
+ "asset_id": "STR-SPILL-PALLET",
+ "display_name": "Secondary Spill Containment Pallet",
+ "source_rel_path": "packs/generic-structures/assets/obj/str-spill-pallet.obj",
+ "asset_class": "structure",
+ "lod": 0,
+ "fidelity_tier": "provisional_proxy",
+ "dimensional_claim": false,
+ "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
+ "coordinate_convention": {
+  "units": "meters",
+  "up_axis": "+Y",
+  "forward_axis": "-X",
+  "right_operator_side": "+Z",
+  "left_farside": "-Z"
+ },
+ "dimensions_m": {
+  "x": 1.245,
+  "y": 0.279,
+  "z": 1.245,
+  "tolerance_pct": 1.0,
+  "basis": "proxy",
+  "tolerance_abs_m": 0.005
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "ground_y_m": 0.0,
+  "tolerance_m": 0.02
+ },
+ "reference_sources": [
+  {
+   "id": "REF-ULINE-H-4034",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Uline H-4034 four-drum spill containment pallet (instruction sheet RH-4034, read 2026-12-25): 49 x 49 x 11 in, fork pocket height 2-3/4 in, pocket width 8-1/2 in, between pockets 15-1/4 in, sump 73 gal, load 6,000 lb, black polyethylene with removable grid deck; published dimensions govern and supersede the standing envelope",
+   "status": "supported",
+   "privacy_excluded": false
   }
+ ],
+ "required_subassemblies": [
+  {
+   "group_id": "sump_basin",
+   "part_name": "Sump Basin",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "grating_deck",
+   "part_name": "Grating Deck",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "drain_plug",
+   "part_name": "Drain Plug",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-ULINE-H-4034); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ],
+ "required_verification_views": [
+  "ortho_front_-X",
+  "ortho_side_+Z",
+  "ortho_top_+Y",
+  "persp_3q_front_right",
+  "wireframe_overlay",
+  "polarity_day_dusk_nvg"
+ ],
+ "reuse_check": {
+  "existing_repo_candidates_checked": true,
+  "canonical_alias": null
+ },
+ "param_metadata": {
+  "family_id": "STR-SPILL-PALLET",
+  "group": "HAZMAT & POL",
+  "label": "Secondary Spill Containment Pallet",
+  "status": "new_missing",
+  "containment_class": "liquid",
+  "clearance_m": {
+   "front": 1.5,
+   "rear": 0.15,
+   "left": 0.15,
+   "right": 0.15,
+   "overhead": 1.2
+  },
+  "parameters": {
+   "drum_capacity": {
+    "unit": "count",
+    "enum": [
+     2,
+     4
+    ],
+    "default": 4
+   },
+   "load_rating_lb": {
+    "unit": "lb",
+    "enum": [
+     2000,
+     6000
+    ],
+    "default": 6000
+   }
+  },
+  "sizing_variants": [],
+  "finish_variants": [
+   {
+    "finish_id": "FIN-SAFETY-YELLOW",
+    "label": "Safety Yellow",
+    "category": "functional_safety",
+    "material": "matte_powder_coat",
+    "standard_ref": "OSHA/ANSI Z535",
+    "color_tokens": {
+     "primary": "#D9A404",
+     "secondary": "#9A7200",
+     "accent": "#1F2937",
+     "dusk_primary": "#F2C12E",
+     "stroke": "#4A3700"
+    }
+   },
+   {
+    "finish_id": "FIN-HDPE-BLACK",
+    "label": "Textured Black Polymer / HDPE",
+    "category": "shop_finish",
+    "material": "rotomolded_hdpe",
+    "color_tokens": {
+     "primary": "#2E3440",
+     "secondary": "#1C2128",
+     "accent": "#5E6776",
+     "dusk_primary": "#4C566A",
+     "stroke": "#111318"
+    }
+   }
+  ]
+ }
 }

@@ -1,535 +1,535 @@
 {
-  "schema": "mos-pack-manifest-v1",
-  "schema_name": "pack-manifest",
-  "pack_id": "generic-structures",
-  "mos_id": "SHARED-STRUCTURES",
-  "display_name": "Generic Facility Structures",
-  "short_label": "StructLib",
-  "pack_namespace": "packs/generic-structures/",
-  "labeling_ver": "gs-lbl-v1",
-  "assets_ver": "gs-assets-96-v2",
-  "dimensional_claim": false,
-  "basis": "proxy",
-  "mounts": [],
-  "capabilities": {
-    "bom_hierarchy": false,
-    "media_assets": true,
-    "spatial_models": true,
-    "triage_holds": false,
-    "work_packages": false
+ "schema": "mos-pack-manifest-v1",
+ "schema_name": "pack-manifest",
+ "pack_id": "generic-structures",
+ "mos_id": "SHARED-STRUCTURES",
+ "display_name": "Generic Facility Structures",
+ "short_label": "StructLib",
+ "pack_namespace": "packs/generic-structures/",
+ "labeling_ver": "gs-lbl-v1",
+ "assets_ver": "gs-assets-96-v3",
+ "dimensional_claim": false,
+ "basis": "proxy",
+ "mounts": [],
+ "capabilities": {
+  "bom_hierarchy": false,
+  "media_assets": true,
+  "spatial_models": true,
+  "triage_holds": false,
+  "work_packages": false
+ },
+ "counts": {
+  "assets": 96,
+  "assemblies": 0,
+  "parts": 0,
+  "manuals": 0,
+  "figures": 0,
+  "callouts": 0
+ },
+ "files": [
+  {
+   "path": "assets/geometry/str-air-comp.param.json",
+   "bytes": 2008,
+   "sha256": "cba868a2c38c8f6bf3c9e775a437f3e1e70a62103940c6d381c582d2de273770"
   },
-  "counts": {
-    "assets": 96,
-    "assemblies": 0,
-    "parts": 0,
-    "manuals": 0,
-    "figures": 0,
-    "callouts": 0
+  {
+   "path": "assets/geometry/str-batt-rack.param.json",
+   "bytes": 2366,
+   "sha256": "7353a508b5906db84dbc2a52f492dc93f82611a8659cab6adcfca7c60734bb56"
   },
-  "files": [
-    {
-      "path": "assets/geometry/str-air-comp.param.json",
-      "bytes": 2008,
-      "sha256": "cba868a2c38c8f6bf3c9e775a437f3e1e70a62103940c6d381c582d2de273770"
-    },
-    {
-      "path": "assets/geometry/str-batt-rack.param.json",
-      "bytes": 2366,
-      "sha256": "7353a508b5906db84dbc2a52f492dc93f82611a8659cab6adcfca7c60734bb56"
-    },
-    {
-      "path": "assets/geometry/str-bin-rack.param.json",
-      "bytes": 4326,
-      "sha256": "a37fed7faadf671017b8c4f504c3e2228489d700fab213c4f2c2970f5dc92215"
-    },
-    {
-      "path": "assets/geometry/str-board-mmp.param.json",
-      "bytes": 1971,
-      "sha256": "ec77b74e83b81aefba5ee6ecfa3c32b558b1f9a36b7fa69bd63947b5119c194e"
-    },
-    {
-      "path": "assets/geometry/str-cab-file.param.json",
-      "bytes": 2440,
-      "sha256": "ba4fbd3e8dedfcd90a0c9839e768ef71fbd777b4990b175254afa65b5734a56b"
-    },
-    {
-      "path": "assets/geometry/str-cab-flam.param.json",
-      "bytes": 4350,
-      "sha256": "64172866b1577ce3d7647dca774d068b86447cf06091e16ba42a34030ec8531e"
-    },
-    {
-      "path": "assets/geometry/str-cart-rolling.param.json",
-      "bytes": 4315,
-      "sha256": "e165c033c45677e6a25963fbf6e77ad9e751ab31870f0eb517d2869f337c6e14"
-    },
-    {
-      "path": "assets/geometry/str-cyl-cage.param.json",
-      "bytes": 2397,
-      "sha256": "8abf628eb1d890162d15cd66786d31e7ef00c87782b09dbd6528af9549bb03f5"
-    },
-    {
-      "path": "assets/geometry/str-desk-ops.param.json",
-      "bytes": 2590,
-      "sha256": "f11a38084a7fddcbef2895a83aed9e28a45b7f82e3fdc9c2f4695d31ff8d5f69"
-    },
-    {
-      "path": "assets/geometry/str-hazmat-locker.param.json",
-      "bytes": 2377,
-      "sha256": "cc0d7b44c39c8e4dd4d24f6b0aa395b1c9408d7485dec03e0bbe64ea30b72c89"
-    },
-    {
-      "path": "assets/geometry/str-jack-floor.param.json",
-      "bytes": 2421,
-      "sha256": "9671af800642fb9bf37204a9d22705b2e2ce21a65a3731b698809bdc6cc03f78"
-    },
-    {
-      "path": "assets/geometry/str-jack-stand.param.json",
-      "bytes": 2348,
-      "sha256": "dc4203137f82d7be28827d15d84ec772b1e9e4389f8dcf17d742fd1f84468f2b"
-    },
-    {
-      "path": "assets/geometry/str-pallet-dunnage.param.json",
-      "bytes": 2688,
-      "sha256": "476a0db7635b8f21fc6a5c59072a58a47fdc54c6e1466be65a43057ad1e96384"
-    },
-    {
-      "path": "assets/geometry/str-rack-pallet.param.json",
-      "bytes": 5274,
-      "sha256": "549a0be09977edc92e257f305284c89c4e685b60fc476eb2331b6a5bdfe0c7f2"
-    },
-    {
-      "path": "assets/geometry/str-rack-tire.param.json",
-      "bytes": 2339,
-      "sha256": "af81a1001012968a99a6a4bd1f024590870be84d40784abf468fe1f65046c1ca"
-    },
-    {
-      "path": "assets/geometry/str-reel-cable.param.json",
-      "bytes": 2339,
-      "sha256": "a998a0b2187f139b160d0af6b4045bbdb7ea52e59efd5181a006df4b91e45373"
-    },
-    {
-      "path": "assets/geometry/str-safe-fe.param.json",
-      "bytes": 1898,
-      "sha256": "2c15dbae1f460e6b76780032b5fb2ad482e4d022a5816fc38d0f09e78d727a59"
-    },
-    {
-      "path": "assets/geometry/str-spill-kit.param.json",
-      "bytes": 2552,
-      "sha256": "6b8bcd88dbfb68a72ae5ab64f21649885bfa83cedc3b5601d71fb91875a7eda7"
-    },
-    {
-      "path": "assets/geometry/str-spill-pallet.param.json",
-      "bytes": 2325,
-      "sha256": "7026d4a3d84f13296f8fe61b5541530314c0777089205ace6d9653f2b5a15bde"
-    },
-    {
-      "path": "assets/obj/str-air-comp.obj",
-      "bytes": 64102,
-      "sha256": "93734fa411e34d23f6cf2725a0d8507d9f25d250cd09c4147294d9ad05a6b3ad"
-    },
-    {
-      "path": "assets/obj/str-batt-rack.obj",
-      "bytes": 100330,
-      "sha256": "f876e2414aa4c8a8d874bb8b070cc23e1ad82a31eb55b43a87cb0e3ff5c507c1"
-    },
-    {
-      "path": "assets/obj/str-bin-rack.obj",
-      "bytes": 155828,
-      "sha256": "8abcef25e1865561c84e0d0bfda82450710fa8f21a6b5c4a3540486f8ec6e7d7"
-    },
-    {
-      "path": "assets/obj/str-board-mmp.obj",
-      "bytes": 48872,
-      "sha256": "6aad0c5fc4259060b7219829dce162c07f980e91805836326a4d888f41939202"
-    },
-    {
-      "path": "assets/obj/str-cab-file.obj",
-      "bytes": 33902,
-      "sha256": "1cd0329eb1881cafda56118b7b4e40a7ec22429c62186a556c0900c211259e34"
-    },
-    {
-      "path": "assets/obj/str-cab-flam.obj",
-      "bytes": 36560,
-      "sha256": "3cd71ab812787ef52c18cc6493903121bb310c896026c251a52bea7446f9f06f"
-    },
-    {
-      "path": "assets/obj/str-cart-rolling.obj",
-      "bytes": 58800,
-      "sha256": "e88c3c66d016fa89d229ac6a806e2a19e345721830bd76f2efd3dfb9b38575a3"
-    },
-    {
-      "path": "assets/obj/str-cyl-cage.obj",
-      "bytes": 84342,
-      "sha256": "dc979c306f3e9bac3a8dc8a5f3721547401d8d01f5875bc9e51c599d8d1c15b2"
-    },
-    {
-      "path": "assets/obj/str-desk-ops.obj",
-      "bytes": 23912,
-      "sha256": "d6595237b5c24361cb5a7843d84d3920ac6969f97c195198bc1321e126d02422"
-    },
-    {
-      "path": "assets/obj/str-hazmat-locker.obj",
-      "bytes": 57141,
-      "sha256": "a5cd067c06154ab8d6fdc145208430ec8da8935d96222b5963fc3f65c112df8b"
-    },
-    {
-      "path": "assets/obj/str-jack-floor.obj",
-      "bytes": 29820,
-      "sha256": "63c0885a451c0484b532318e9114ff864cc645496cb347984550d958dbccd2bd"
-    },
-    {
-      "path": "assets/obj/str-jack-stand.obj",
-      "bytes": 27268,
-      "sha256": "5af57e704131ed1ed30c7e74ae34dc7f0231b0dcfe4b28b46afacce4c85e5147"
-    },
-    {
-      "path": "assets/obj/str-pallet-dunnage.obj",
-      "bytes": 42395,
-      "sha256": "f44c3f8f7a1e887efd5d4f50ae786e03f5cd4feed13b1b9ac421fefe9a222d77"
-    },
-    {
-      "path": "assets/obj/str-rack-pallet.obj",
-      "bytes": 102906,
-      "sha256": "6065aa384b05fb1a12711fe707a66bd6b6caba1ed8bd15612bbb9d5a26aaa071"
-    },
-    {
-      "path": "assets/obj/str-rack-tire.obj",
-      "bytes": 66655,
-      "sha256": "41f3cc95b8385194d33c576c6030c3b2eb768211d858060f5830e2ab303b4b78"
-    },
-    {
-      "path": "assets/obj/str-reel-cable.obj",
-      "bytes": 39769,
-      "sha256": "5cd88f60d2afc09cf0754f598957505c9837f6d0e92bb12f5cff2c55f6151be9"
-    },
-    {
-      "path": "assets/obj/str-safe-fe.obj",
-      "bytes": 24976,
-      "sha256": "2902f7067ce7917cba61acaf662fa28c47de3e7dcf30d6457b1dfdee959bf68a"
-    },
-    {
-      "path": "assets/obj/str-spill-kit.obj",
-      "bytes": 22965,
-      "sha256": "6e8a1ee07ff6e0b675157fab36b853f93dbe0dd653381e9fa1f6da040d6fdcfd"
-    },
-    {
-      "path": "assets/obj/str-spill-pallet.obj",
-      "bytes": 38530,
-      "sha256": "5cafca2884ba51edeafa189527bc07259479be4cbebf69dc35969c6273dc8aa6"
-    },
-    {
-      "path": "assets/structure-manifest.json",
-      "bytes": 29422,
-      "sha256": "64e73fade2e4d106b9f588d76155a1dc2f8c55c0c337447e27d78e2d916a1547"
-    },
-    {
-      "path": "assets/svg/elev/str-air-comp-elev.svg",
-      "bytes": 2592,
-      "sha256": "0a7d4f4d14e9005a1005e16bc9e13902ce6a704b80c357a7bc6d161f52e9d060"
-    },
-    {
-      "path": "assets/svg/elev/str-batt-rack-elev.svg",
-      "bytes": 3144,
-      "sha256": "0454a815307cf9429bf0c1f1c474406b66a997fb93bc870b23114f8629d8bbb7"
-    },
-    {
-      "path": "assets/svg/elev/str-bin-rack-elev.svg",
-      "bytes": 6283,
-      "sha256": "ed564993b18cb3b5620348e989878f8292772abbb2cb3d7a79e60753dcfa80bf"
-    },
-    {
-      "path": "assets/svg/elev/str-board-mmp-elev.svg",
-      "bytes": 2652,
-      "sha256": "8a935ba830f8943b9228aa76f8764511bc8b60c9852c818858896799243f4667"
-    },
-    {
-      "path": "assets/svg/elev/str-cab-file-elev.svg",
-      "bytes": 3484,
-      "sha256": "7824b70ecc20f7159be5e0251d6fc5e12401558167de8da8c9d278a31f2558d7"
-    },
-    {
-      "path": "assets/svg/elev/str-cab-flam-elev.svg",
-      "bytes": 2769,
-      "sha256": "e62e31b0a42c75508832d7a2731cada7c4e06ccec1f3404af700a607e377d7a5"
-    },
-    {
-      "path": "assets/svg/elev/str-cart-rolling-elev.svg",
-      "bytes": 3264,
-      "sha256": "10425581a1edfdc71e3d75fbf37e79376487aa1c600c2d272085f1e29f9cbb92"
-    },
-    {
-      "path": "assets/svg/elev/str-cyl-cage-elev.svg",
-      "bytes": 3288,
-      "sha256": "fde9687bc75e0935f026c0187b0c9a521e7310312f51d75badf7d8c358402c68"
-    },
-    {
-      "path": "assets/svg/elev/str-desk-ops-elev.svg",
-      "bytes": 2609,
-      "sha256": "3a5c9e914154599016f3a4bd0b3528de39760a2f5b811d46c3fd36f63d983bc0"
-    },
-    {
-      "path": "assets/svg/elev/str-hazmat-locker-elev.svg",
-      "bytes": 2792,
-      "sha256": "e23b7d6d5454645400e16c79b8e53c5838c08db9d27f4118777b57fa145d26db"
-    },
-    {
-      "path": "assets/svg/elev/str-jack-floor-elev.svg",
-      "bytes": 2592,
-      "sha256": "38a00ecb02d0678c04c915aca47e83400d42f63e6a57fe45763b3f19cb86fa01"
-    },
-    {
-      "path": "assets/svg/elev/str-jack-stand-elev.svg",
-      "bytes": 2600,
-      "sha256": "146322be5a4c1f487e712bcfb2a4c92ddc277cb15cb4e865e5234e9147d68f49"
-    },
-    {
-      "path": "assets/svg/elev/str-pallet-dunnage-elev.svg",
-      "bytes": 2599,
-      "sha256": "9e661d0418b34c17d837f440fc9a133764ed57ff0e736162748c658e4ce55c13"
-    },
-    {
-      "path": "assets/svg/elev/str-rack-pallet-elev.svg",
-      "bytes": 3131,
-      "sha256": "80e61d9045be948d3411beb7fd2d753d85512446da8c1a79210906e5454afd4a"
-    },
-    {
-      "path": "assets/svg/elev/str-rack-tire-elev.svg",
-      "bytes": 2948,
-      "sha256": "ff66bcaf23acbb7a29b94718dfe120462409c52a9b17d115d356527bffdee98d"
-    },
-    {
-      "path": "assets/svg/elev/str-reel-cable-elev.svg",
-      "bytes": 2593,
-      "sha256": "13ce2f9390ca6f7770a5594535c9f04e4da21576c5359e916d1538b8f2ebbf1b"
-    },
-    {
-      "path": "assets/svg/elev/str-safe-fe-elev.svg",
-      "bytes": 2567,
-      "sha256": "f30739d4ed2bb53e3c5a5dbc828765be42870cbe580f41c4aa332bbe822533e8"
-    },
-    {
-      "path": "assets/svg/elev/str-spill-kit-elev.svg",
-      "bytes": 2676,
-      "sha256": "f093c0f08a658e37cd150507fac78f4fd15ea0254f839c9b84af5599563f1d9b"
-    },
-    {
-      "path": "assets/svg/elev/str-spill-pallet-elev.svg",
-      "bytes": 2615,
-      "sha256": "b13beb3899f5fbb85fbc54538a49c2a65b10e1a1110e9cd8b592e164f85ce548"
-    },
-    {
-      "path": "assets/svg/plan/str-air-comp-top.svg",
-      "bytes": 2799,
-      "sha256": "31dee71f574c8265eaea98fe75b92f621168a58df482ea4013638e8f8cadef40"
-    },
-    {
-      "path": "assets/svg/plan/str-batt-rack-top.svg",
-      "bytes": 2993,
-      "sha256": "653ef02d01900fec1b52a9d122ca57af130f2067cd4d13199cd8308dcf348784"
-    },
-    {
-      "path": "assets/svg/plan/str-bin-rack-top.svg",
-      "bytes": 2634,
-      "sha256": "af4aedc3417b90f40354a984db1d765e65f83351ca6427d416ea7a281ab90483"
-    },
-    {
-      "path": "assets/svg/plan/str-board-mmp-top.svg",
-      "bytes": 2647,
-      "sha256": "80ea77dc85f98a84302c3c4bbe68ba1190349e731ef91b0af8e1966f1607f4b2"
-    },
-    {
-      "path": "assets/svg/plan/str-cab-file-top.svg",
-      "bytes": 2613,
-      "sha256": "c8eac11ac53a772f3f32906c4863b9aec727b26e40c3f7c713caee84eabd3452"
-    },
-    {
-      "path": "assets/svg/plan/str-cab-flam-top.svg",
-      "bytes": 2713,
-      "sha256": "03729e681bf949717a9fe88eb0b88d5baaf5b73dd95fcc51f16ddc909f01b5ed"
-    },
-    {
-      "path": "assets/svg/plan/str-cart-rolling-top.svg",
-      "bytes": 2780,
-      "sha256": "3510907e49d1bf2d5b013ad7453c8b1298e071d3c2fac17225ede0f4c9df1c9f"
-    },
-    {
-      "path": "assets/svg/plan/str-cyl-cage-top.svg",
-      "bytes": 3798,
-      "sha256": "bf453460ee976d55d7b50c16c1a777623ad4acf58c818e3aca916fedc48ed66d"
-    },
-    {
-      "path": "assets/svg/plan/str-desk-ops-top.svg",
-      "bytes": 2648,
-      "sha256": "feffc15662e2652f199ffc6ba1bb2b6d79a78d7a9b96fda4f935feca24afc84f"
-    },
-    {
-      "path": "assets/svg/plan/str-hazmat-locker-top.svg",
-      "bytes": 2742,
-      "sha256": "bc843f3a1890e3c43b1d3396fa3ead84d7be726674985a820263983de6f63387"
-    },
-    {
-      "path": "assets/svg/plan/str-jack-floor-top.svg",
-      "bytes": 2636,
-      "sha256": "4dfcd421a428ea43e96f8bd550c254cd7b4dbc9fc4403e0e713ffdca7e824fb1"
-    },
-    {
-      "path": "assets/svg/plan/str-jack-stand-top.svg",
-      "bytes": 2644,
-      "sha256": "5fa1c0591fe1b4dd064573724ba2efe515ffef7ffb4a756c6f8eec4db678c313"
-    },
-    {
-      "path": "assets/svg/plan/str-pallet-dunnage-top.svg",
-      "bytes": 3602,
-      "sha256": "6f5455c1c8018abc7e80e4afe00e096425aac0cd38b6cd24effc340ef7f24b0b"
-    },
-    {
-      "path": "assets/svg/plan/str-rack-pallet-top.svg",
-      "bytes": 2975,
-      "sha256": "82246d9641bc9fa5786ade5a859a354751e83d1752c85eb003ad24a3ebec9a92"
-    },
-    {
-      "path": "assets/svg/plan/str-rack-tire-top.svg",
-      "bytes": 2949,
-      "sha256": "032646848d500c56bccff9881777ea312e62d5e4de9af1e8e72e36b1247973e3"
-    },
-    {
-      "path": "assets/svg/plan/str-reel-cable-top.svg",
-      "bytes": 2622,
-      "sha256": "5d57ef73f26fa8c5bb1f12d308a8f56fc33f1ff532c3cd8a3a8aecc3d7fece91"
-    },
-    {
-      "path": "assets/svg/plan/str-safe-fe-top.svg",
-      "bytes": 2771,
-      "sha256": "523cffff4631cf23a97dac1615c66182955b20ae274945d1d37c75d3334e474e"
-    },
-    {
-      "path": "assets/svg/plan/str-spill-kit-top.svg",
-      "bytes": 2816,
-      "sha256": "52021fa2ea4c4033848d4da0b8e7cbd3642b91f6c5296a88e9ed48bafbf590b5"
-    },
-    {
-      "path": "assets/svg/plan/str-spill-pallet-top.svg",
-      "bytes": 3262,
-      "sha256": "fbd8389b76a031fcff6bc357b4067acd197c9932176f20a65b6b6149e8d2e8ad"
-    },
-    {
-      "path": "assets/geometry/structures/shop-support/str-air-comp.spec.json",
-      "bytes": 4398,
-      "sha256": "0a961647ca583768f74fecf262be4cc6febf55fb0c79b6bcbc0d4df76e9d3e69"
-    },
-    {
-      "path": "assets/geometry/structures/utilities-power/str-batt-rack.spec.json",
-      "bytes": 4504,
-      "sha256": "8ff5a55605b239c7cdad996ab8535523c97fb75b2bd2e82190f11312a4b989d3"
-    },
-    {
-      "path": "assets/geometry/structures/racking-storage/str-bin-rack.spec.json",
-      "bytes": 6428,
-      "sha256": "fa5f27b7b4f8bdaa4fec21afc7b50860e1d58b159a64be9bdf802af649edf59b"
-    },
-    {
-      "path": "assets/geometry/structures/admin-ops/str-board-mmp.spec.json",
-      "bytes": 4388,
-      "sha256": "aa1ceb8bbe5db7ad7dbbe2ab5c05b69a9ecea907fa1f6db405040bbb929faed8"
-    },
-    {
-      "path": "assets/geometry/structures/admin-ops/str-cab-file.spec.json",
-      "bytes": 4592,
-      "sha256": "e7718c64b184ef384900bf21b03936f22d99cd81dee440ae1adf2952791df1c6"
-    },
-    {
-      "path": "assets/geometry/structures/hazmat-pol/str-cab-flam.spec.json",
-      "bytes": 6195,
-      "sha256": "151febe877a01627a3e15d5e4125462a40bbb8612aa97cc25ccf48bccb90c7ee"
-    },
-    {
-      "path": "assets/geometry/structures/shop-support/str-cart-rolling.spec.json",
-      "bytes": 6416,
-      "sha256": "e88a991154aa6c1412b45f44cd251418b5a9e133a9ee56bd8186029649b4ce97"
-    },
-    {
-      "path": "assets/geometry/structures/utilities-power/str-cyl-cage.spec.json",
-      "bytes": 4537,
-      "sha256": "bf320d9be0fe8dbd46f9d3f236d6ff2f0988deb4ae26fdae23af588879f0d5ea"
-    },
-    {
-      "path": "assets/geometry/structures/admin-ops/str-desk-ops.spec.json",
-      "bytes": 4504,
-      "sha256": "0eb2f36a9f8452609be03e908c5500e745970411425019f8babff8e8c0029dd0"
-    },
-    {
-      "path": "assets/geometry/structures/hazmat-pol/str-hazmat-locker.spec.json",
-      "bytes": 4268,
-      "sha256": "6a32ee6a41f5487ba7d84b81e0218862ee82f97a0e69d0bba3b6fdb63807c692"
-    },
-    {
-      "path": "assets/geometry/structures/shop-support/str-jack-floor.spec.json",
-      "bytes": 4573,
-      "sha256": "ee370078b779c72ed3eafe0feb667b31e17ef9b21e45a6f0b699b8361fd5278b"
-    },
-    {
-      "path": "assets/geometry/structures/shop-support/str-jack-stand.spec.json",
-      "bytes": 4251,
-      "sha256": "f0316ef316567cd97b879591aa29a17c583b9a33b69c3d2afa93c177f4c03a36"
-    },
-    {
-      "path": "assets/geometry/structures/racking-storage/str-pallet-dunnage.spec.json",
-      "bytes": 4353,
-      "sha256": "95b24df43ae15c7d046387154c717a23a628710538ae6e731aaddb43635aeb2a"
-    },
-    {
-      "path": "assets/geometry/structures/racking-storage/str-rack-pallet.spec.json",
-      "bytes": 7436,
-      "sha256": "b478ff766224a7638f6597ed8a0d44675023fb4c87825451ffe6713fab7f9099"
-    },
-    {
-      "path": "assets/geometry/structures/racking-storage/str-rack-tire.spec.json",
-      "bytes": 3967,
-      "sha256": "8608aa0f8697dd5fd7cbee15c5b9fbb5943512a95d33663b4aa47dcccba53ca1"
-    },
-    {
-      "path": "assets/geometry/structures/utilities-power/str-reel-cable.spec.json",
-      "bytes": 4216,
-      "sha256": "e7552b9cfbe8ffa0716002322a8a18f4fd063c8dd13e160f955fcae5d756c645"
-    },
-    {
-      "path": "assets/geometry/structures/safety/str-safe-fe.spec.json",
-      "bytes": 3733,
-      "sha256": "4a856a578f0e444dc8f4b3a07374a91da62c34480d03bd95a1b8ba8904a074a3"
-    },
-    {
-      "path": "assets/geometry/structures/hazmat-pol/str-spill-kit.spec.json",
-      "bytes": 4194,
-      "sha256": "d908b87aa077c7b1cdfbc630ff999d5e699146bb37659463dd0567b640fb4ff1"
-    },
-    {
-      "path": "assets/geometry/structures/hazmat-pol/str-spill-pallet.spec.json",
-      "bytes": 3957,
-      "sha256": "14108c42c79af265623ce698f51bed3d36cd5ca6a14c066a3a5fe89462291266"
-    },
-    {
-      "path": "data/structure-catalog.json",
-      "bytes": 46539,
-      "sha256": "36dd66208afd0462dc5b7d2b2fb123ee095fcbdfcbbeec9416352754a4f30101"
-    },
-    {
-      "path": "reference_manifest_wave_c.json",
-      "bytes": 16833,
-      "sha256": "059ca18bbcfcadd4a2ce27523d990c083473b043d38b89e8c3964200f3351441"
-    }
-  ],
-  "source_manuals": [],
-  "created_at": "2026-12-24T20:30:00Z",
-  "extensions": {
-    "sync_mode": "offline-only",
-    "entry_count": 98,
-    "entry_count_convention": "files[] whole: asset entries plus the named data and root records, excluding the pack manifest itself",
-    "format_counts": {
-      "obj": 19,
-      "svg": 38,
-      "json": 41
-    },
-    "hardcoded_pack_leaks": 0,
-    "par12_obj_count": 0
+  {
+   "path": "assets/geometry/str-bin-rack.param.json",
+   "bytes": 4326,
+   "sha256": "a37fed7faadf671017b8c4f504c3e2228489d700fab213c4f2c2970f5dc92215"
+  },
+  {
+   "path": "assets/geometry/str-board-mmp.param.json",
+   "bytes": 1971,
+   "sha256": "ec77b74e83b81aefba5ee6ecfa3c32b558b1f9a36b7fa69bd63947b5119c194e"
+  },
+  {
+   "path": "assets/geometry/str-cab-file.param.json",
+   "bytes": 2440,
+   "sha256": "ba4fbd3e8dedfcd90a0c9839e768ef71fbd777b4990b175254afa65b5734a56b"
+  },
+  {
+   "path": "assets/geometry/str-cab-flam.param.json",
+   "bytes": 4350,
+   "sha256": "64172866b1577ce3d7647dca774d068b86447cf06091e16ba42a34030ec8531e"
+  },
+  {
+   "path": "assets/geometry/str-cart-rolling.param.json",
+   "bytes": 4315,
+   "sha256": "e165c033c45677e6a25963fbf6e77ad9e751ab31870f0eb517d2869f337c6e14"
+  },
+  {
+   "path": "assets/geometry/str-cyl-cage.param.json",
+   "bytes": 2397,
+   "sha256": "8abf628eb1d890162d15cd66786d31e7ef00c87782b09dbd6528af9549bb03f5"
+  },
+  {
+   "path": "assets/geometry/str-desk-ops.param.json",
+   "bytes": 2590,
+   "sha256": "f11a38084a7fddcbef2895a83aed9e28a45b7f82e3fdc9c2f4695d31ff8d5f69"
+  },
+  {
+   "path": "assets/geometry/str-hazmat-locker.param.json",
+   "bytes": 2377,
+   "sha256": "cc0d7b44c39c8e4dd4d24f6b0aa395b1c9408d7485dec03e0bbe64ea30b72c89"
+  },
+  {
+   "path": "assets/geometry/str-jack-floor.param.json",
+   "bytes": 2421,
+   "sha256": "9671af800642fb9bf37204a9d22705b2e2ce21a65a3731b698809bdc6cc03f78"
+  },
+  {
+   "path": "assets/geometry/str-jack-stand.param.json",
+   "bytes": 2348,
+   "sha256": "dc4203137f82d7be28827d15d84ec772b1e9e4389f8dcf17d742fd1f84468f2b"
+  },
+  {
+   "path": "assets/geometry/str-pallet-dunnage.param.json",
+   "bytes": 2688,
+   "sha256": "476a0db7635b8f21fc6a5c59072a58a47fdc54c6e1466be65a43057ad1e96384"
+  },
+  {
+   "path": "assets/geometry/str-rack-pallet.param.json",
+   "bytes": 5274,
+   "sha256": "549a0be09977edc92e257f305284c89c4e685b60fc476eb2331b6a5bdfe0c7f2"
+  },
+  {
+   "path": "assets/geometry/str-rack-tire.param.json",
+   "bytes": 2339,
+   "sha256": "af81a1001012968a99a6a4bd1f024590870be84d40784abf468fe1f65046c1ca"
+  },
+  {
+   "path": "assets/geometry/str-reel-cable.param.json",
+   "bytes": 2339,
+   "sha256": "a998a0b2187f139b160d0af6b4045bbdb7ea52e59efd5181a006df4b91e45373"
+  },
+  {
+   "path": "assets/geometry/str-safe-fe.param.json",
+   "bytes": 1898,
+   "sha256": "2c15dbae1f460e6b76780032b5fb2ad482e4d022a5816fc38d0f09e78d727a59"
+  },
+  {
+   "path": "assets/geometry/str-spill-kit.param.json",
+   "bytes": 2552,
+   "sha256": "6b8bcd88dbfb68a72ae5ab64f21649885bfa83cedc3b5601d71fb91875a7eda7"
+  },
+  {
+   "path": "assets/geometry/str-spill-pallet.param.json",
+   "bytes": 2069,
+   "sha256": "097ece3ebb361fbab7f699051773e65283d33673b5ca5f2200066522360f4407"
+  },
+  {
+   "path": "assets/obj/str-air-comp.obj",
+   "bytes": 19077,
+   "sha256": "3b4dc43a7645e7cdcdad071e50ac3abe8611dcdf2c813895c1225f460275fa71"
+  },
+  {
+   "path": "assets/obj/str-batt-rack.obj",
+   "bytes": 13420,
+   "sha256": "1530b88ae518bc7fbd5eae145523dc0095a56a3295315610075864e3a827495c"
+  },
+  {
+   "path": "assets/obj/str-bin-rack.obj",
+   "bytes": 19945,
+   "sha256": "ad5a3457af584b4f328f2698c68ff3643927d1e5b3b6fd601a3394eda13bfb3c"
+  },
+  {
+   "path": "assets/obj/str-board-mmp.obj",
+   "bytes": 7412,
+   "sha256": "d216a91e2dc3a380a9e501bec83a757756701bb3d72450b3183a2d25dcabcc5c"
+  },
+  {
+   "path": "assets/obj/str-cab-file.obj",
+   "bytes": 3890,
+   "sha256": "3cda8aba55432e7defbd730e90656f4f4c1a7ce1e25ffb146e5da96edc201438"
+  },
+  {
+   "path": "assets/obj/str-cab-flam.obj",
+   "bytes": 13307,
+   "sha256": "6c15e955d27be4379af506f9731ef63c3a51927f6e2ad8cd815fcbe7989df78f"
+  },
+  {
+   "path": "assets/obj/str-cart-rolling.obj",
+   "bytes": 17373,
+   "sha256": "0b72e5d183bdfccc4f0273eb85f28ce7d21a401f06234f2ea01c427c6c0dda8c"
+  },
+  {
+   "path": "assets/obj/str-cyl-cage.obj",
+   "bytes": 44685,
+   "sha256": "096a51efd99636079f02f473ede7abc23a82548d386acd7d7bab8a773ced61b7"
+  },
+  {
+   "path": "assets/obj/str-desk-ops.obj",
+   "bytes": 5978,
+   "sha256": "0a2d13f6a95f2264f203caa1ac9f2f7bb4ce58b848d3a6bdf288ae25cb2a0afa"
+  },
+  {
+   "path": "assets/obj/str-hazmat-locker.obj",
+   "bytes": 9911,
+   "sha256": "3606d7fc0fd9effc360b985c0b96652495606702de147025e8d134db39377d64"
+  },
+  {
+   "path": "assets/obj/str-jack-floor.obj",
+   "bytes": 12463,
+   "sha256": "0065fdbbffee365766f9763e433a06e14a1d08eda00acc6e178a275b2eef83bc"
+  },
+  {
+   "path": "assets/obj/str-jack-stand.obj",
+   "bytes": 8489,
+   "sha256": "2842f2e3b05edd78d96bf8d36dddd29881e90e5fabd6d469b614662a35a70f79"
+  },
+  {
+   "path": "assets/obj/str-pallet-dunnage.obj",
+   "bytes": 5670,
+   "sha256": "ecc5f7d6beff85fcea3959c9c0c2199eddb91bce543f221f43b6f3107d6fac70"
+  },
+  {
+   "path": "assets/obj/str-rack-pallet.obj",
+   "bytes": 20746,
+   "sha256": "3a626a4b5491f9c15cb30b43f22cbc68819b670a336ec5c132fd9ff6602f732b"
+  },
+  {
+   "path": "assets/obj/str-rack-tire.obj",
+   "bytes": 29075,
+   "sha256": "761deba63b5b82c70db853e2621095c2310bd9609b862c6163c4823a362b8ed2"
+  },
+  {
+   "path": "assets/obj/str-reel-cable.obj",
+   "bytes": 18666,
+   "sha256": "59ab674e49fd412d3c285f81895a0ccd929befe5f7709c2aacfc6fb88d6a3c69"
+  },
+  {
+   "path": "assets/obj/str-safe-fe.obj",
+   "bytes": 15880,
+   "sha256": "65152bee06ea569e72ff91f5d55fa1ac8a28e0843b6863024cd13203cf68e740"
+  },
+  {
+   "path": "assets/obj/str-spill-kit.obj",
+   "bytes": 12839,
+   "sha256": "a15eaa7a8d963a6c7b87f535459192d2543739cac6a781e843687e4032df1947"
+  },
+  {
+   "path": "assets/obj/str-spill-pallet.obj",
+   "bytes": 8090,
+   "sha256": "815b885895cab8129a6510b3bbae816bd7a0907537fd84660093a5bd2b229795"
+  },
+  {
+   "path": "assets/structure-manifest.json",
+   "bytes": 29422,
+   "sha256": "64e73fade2e4d106b9f588d76155a1dc2f8c55c0c337447e27d78e2d916a1547"
+  },
+  {
+   "path": "assets/svg/elev/str-air-comp-elev.svg",
+   "bytes": 70814,
+   "sha256": "1a49ef6e6f7291ea4b9cc4f29e4540162448ba47975b0f621a965815037da5bd"
+  },
+  {
+   "path": "assets/svg/elev/str-batt-rack-elev.svg",
+   "bytes": 43739,
+   "sha256": "602d11962a848e138c3623025d27387334e99aef1ce69660946a2d0e199e6ad4"
+  },
+  {
+   "path": "assets/svg/elev/str-bin-rack-elev.svg",
+   "bytes": 61997,
+   "sha256": "bbf736fd7d3128464c41ac1655350ea81c6631c74c8b81116e99a4df70ba30a0"
+  },
+  {
+   "path": "assets/svg/elev/str-board-mmp-elev.svg",
+   "bytes": 20465,
+   "sha256": "ea5ac87b3509b44e1931bbbb01ce782c778dee28c9587575ff3ef13afe2f5193"
+  },
+  {
+   "path": "assets/svg/elev/str-cab-file-elev.svg",
+   "bytes": 10149,
+   "sha256": "18cbcc27be6fd3727a6f272cee16098c6918b4587f5af9d1751c5a5944074bdc"
+  },
+  {
+   "path": "assets/svg/elev/str-cab-flam-elev.svg",
+   "bytes": 42311,
+   "sha256": "8e0ca4b93b2ea5262daa1d5a0dac151234932834e32c326602cb588f9b185d3b"
+  },
+  {
+   "path": "assets/svg/elev/str-cart-rolling-elev.svg",
+   "bytes": 57057,
+   "sha256": "9ecfd757d5a90f72139f2656baa078bee46af5878662f2ec0e1e5511c475f89b"
+  },
+  {
+   "path": "assets/svg/elev/str-cyl-cage-elev.svg",
+   "bytes": 147187,
+   "sha256": "3834622091cc242c8e0591eaeae6209480649175e627fce0df1107dbce197110"
+  },
+  {
+   "path": "assets/svg/elev/str-desk-ops-elev.svg",
+   "bytes": 18139,
+   "sha256": "e287da83034c53016ccc231f13887cb3e62b1acc8c4201167a3850219858ef19"
+  },
+  {
+   "path": "assets/svg/elev/str-hazmat-locker-elev.svg",
+   "bytes": 26930,
+   "sha256": "a47afdb18df2a9b38053375041ab7e089c31eaf7cb88b6e65abe221a8756dec6"
+  },
+  {
+   "path": "assets/svg/elev/str-jack-floor-elev.svg",
+   "bytes": 45919,
+   "sha256": "e37be61e11dd03023924beed09b9952731407a72b39d1a4614412c1f03a42d95"
+  },
+  {
+   "path": "assets/svg/elev/str-jack-stand-elev.svg",
+   "bytes": 28333,
+   "sha256": "c8f5915f879abfa935320922e712a4e4a5314ce2eab24da05c40c01cef453e21"
+  },
+  {
+   "path": "assets/svg/elev/str-pallet-dunnage-elev.svg",
+   "bytes": 15301,
+   "sha256": "663e785eb6a3bb791285389fde8e262b55353585ed822774bbe0f73170d1d2bd"
+  },
+  {
+   "path": "assets/svg/elev/str-rack-pallet-elev.svg",
+   "bytes": 60464,
+   "sha256": "3087bd789432d8ee0fbd41c4df7118814197495850e5c54ef17398be58941a45"
+  },
+  {
+   "path": "assets/svg/elev/str-rack-tire-elev.svg",
+   "bytes": 105910,
+   "sha256": "c58df3cb6e0ba2ee562b6f2802c05ad586fa02a54551122215c99ff4f5903487"
+  },
+  {
+   "path": "assets/svg/elev/str-reel-cable-elev.svg",
+   "bytes": 72587,
+   "sha256": "dc5fb61d126d7ffb4fb6c49869ddca4c5f6395532d52df72fca70a082c67c0d8"
+  },
+  {
+   "path": "assets/svg/elev/str-safe-fe-elev.svg",
+   "bytes": 57998,
+   "sha256": "31b41d204efd1ea7bf0ca18359384744b0209c1aaa087e87c578229cafa77fa3"
+  },
+  {
+   "path": "assets/svg/elev/str-spill-kit-elev.svg",
+   "bytes": 44267,
+   "sha256": "d840a3727a8e43ad6fe5ebfd0e192166c7e38054da88c4d2dbe7e793b400e884"
+  },
+  {
+   "path": "assets/svg/elev/str-spill-pallet-elev.svg",
+   "bytes": 24676,
+   "sha256": "ea8050e6788d04beba78cb2d7ff8264ea640ce5ddcf827d835dad1dbea1847a0"
+  },
+  {
+   "path": "assets/svg/plan/str-air-comp-top.svg",
+   "bytes": 71055,
+   "sha256": "ca87cc2873d5a2d65610f6b1ec44da553dbf49af249f2aadf20fc38495e89f2d"
+  },
+  {
+   "path": "assets/svg/plan/str-batt-rack-top.svg",
+   "bytes": 43616,
+   "sha256": "9a858a007b298d347a0f4a961df44ca7779261e6cba79e2c3ebc656678754ef0"
+  },
+  {
+   "path": "assets/svg/plan/str-bin-rack-top.svg",
+   "bytes": 61713,
+   "sha256": "1c7a90f0fc6d83e342b465d904507b7ddb2cc2a56722054613575cbe363ddd20"
+  },
+  {
+   "path": "assets/svg/plan/str-board-mmp-top.svg",
+   "bytes": 20477,
+   "sha256": "bcf54f95e41309df332018c7f1fcb9e2a15b7191bc359c9a4c03c93b966c85c2"
+  },
+  {
+   "path": "assets/svg/plan/str-cab-file-top.svg",
+   "bytes": 10150,
+   "sha256": "202b73e0faf754cc74e5af544bea262f3d5180845c41f76df96b73f74126544a"
+  },
+  {
+   "path": "assets/svg/plan/str-cab-flam-top.svg",
+   "bytes": 41892,
+   "sha256": "79dac517e291ac21e7196755ca131327f4d11963a6fbf24e21bd11443f6d1b9d"
+  },
+  {
+   "path": "assets/svg/plan/str-cart-rolling-top.svg",
+   "bytes": 57220,
+   "sha256": "61f25d4702a4ee445fdd30794337841f803cf6344ffee953c85297337b36d945"
+  },
+  {
+   "path": "assets/svg/plan/str-cyl-cage-top.svg",
+   "bytes": 146698,
+   "sha256": "2729874467b0f70e0296b5244bf485623fe71fc1be38e465c6394124ba8f5618"
+  },
+  {
+   "path": "assets/svg/plan/str-desk-ops-top.svg",
+   "bytes": 18152,
+   "sha256": "c9bf027be6fe2b652336104898c910539e309846bcda814ec02aa0a25f62e8c7"
+  },
+  {
+   "path": "assets/svg/plan/str-hazmat-locker-top.svg",
+   "bytes": 26979,
+   "sha256": "6d33c93931af9343472e7902d5d18131df54bdc8c20efeb36ba846063c9d77ca"
+  },
+  {
+   "path": "assets/svg/plan/str-jack-floor-top.svg",
+   "bytes": 45855,
+   "sha256": "b229a8386c3a8172e4be0cf8799a4108c3188cc7af3a451a2720fc1a38254280"
+  },
+  {
+   "path": "assets/svg/plan/str-jack-stand-top.svg",
+   "bytes": 28301,
+   "sha256": "fa8d66b37c313321e761177a512c2d076b8be24480b149474c2935afa380ba30"
+  },
+  {
+   "path": "assets/svg/plan/str-pallet-dunnage-top.svg",
+   "bytes": 15206,
+   "sha256": "77af428f4c648f66761a01ee5449391fdfb0bef4c295beb5b9c1fc5c5be26c68"
+  },
+  {
+   "path": "assets/svg/plan/str-rack-pallet-top.svg",
+   "bytes": 60121,
+   "sha256": "81881864a9dbb0821b7dbd8f32cf350fd0006bb0026190e7be3880f366162976"
+  },
+  {
+   "path": "assets/svg/plan/str-rack-tire-top.svg",
+   "bytes": 106043,
+   "sha256": "b355003e02375d93ffc4a74a0a11b4ec8640d5f975fbb07615ccccc4224f40d6"
+  },
+  {
+   "path": "assets/svg/plan/str-reel-cable-top.svg",
+   "bytes": 72386,
+   "sha256": "add972b265069c0b9c23e7bbc2530a9935e9a5cd1a696483837e64e8808ebd2a"
+  },
+  {
+   "path": "assets/svg/plan/str-safe-fe-top.svg",
+   "bytes": 58182,
+   "sha256": "dfb582f043dac22297581e253035cf6167421801b9579f9a677bb4ff122f504f"
+  },
+  {
+   "path": "assets/svg/plan/str-spill-kit-top.svg",
+   "bytes": 44324,
+   "sha256": "34adc7f9c1cd6650ea724554447a97af6ca52431be53453e91f1af90e64ee4b0"
+  },
+  {
+   "path": "assets/svg/plan/str-spill-pallet-top.svg",
+   "bytes": 24533,
+   "sha256": "98afc29d8dc9351c5591ff1840cebf6112dffbc1e4b47a207958d0f798006ab7"
+  },
+  {
+   "path": "assets/geometry/structures/shop-support/str-air-comp.spec.json",
+   "bytes": 4248,
+   "sha256": "f698878052f5332d8ae64c3459a25953058a319a48dd796cff093e181ca29de5"
+  },
+  {
+   "path": "assets/geometry/structures/utilities-power/str-batt-rack.spec.json",
+   "bytes": 4280,
+   "sha256": "db3e45e46965e303b34ed1d2542f39b2de8d084aa9108a20ce1e784463562621"
+  },
+  {
+   "path": "assets/geometry/structures/racking-storage/str-bin-rack.spec.json",
+   "bytes": 5796,
+   "sha256": "64f19822617da6c62986c25663219ed90b54046698adcf5b310162c4e84533d4"
+  },
+  {
+   "path": "assets/geometry/structures/admin-ops/str-board-mmp.spec.json",
+   "bytes": 4217,
+   "sha256": "0a115b611e8ca8c68fa3daea88ca137ecb9d657cf17784c58f30e383d23b3010"
+  },
+  {
+   "path": "assets/geometry/structures/admin-ops/str-cab-file.spec.json",
+   "bytes": 4416,
+   "sha256": "980b8f136685499be8857475ecbed17383cdd9cd3966f0ecc8f3afd28ca858a2"
+  },
+  {
+   "path": "assets/geometry/structures/hazmat-pol/str-cab-flam.spec.json",
+   "bytes": 6623,
+   "sha256": "9fa213f5421ebbb5e413ea41f2c82a85d45dbb05315e5dc124b4ef46ad6dc5d8"
+  },
+  {
+   "path": "assets/geometry/structures/shop-support/str-cart-rolling.spec.json",
+   "bytes": 5730,
+   "sha256": "77169af9dfcc93e3085ca19701af04ef4ea18554f4fa3a1309037e641cda00fb"
+  },
+  {
+   "path": "assets/geometry/structures/utilities-power/str-cyl-cage.spec.json",
+   "bytes": 4305,
+   "sha256": "86de35ce61de9d64f0d8f3432f87b9c823924c7dddd229a09111423756e85f25"
+  },
+  {
+   "path": "assets/geometry/structures/admin-ops/str-desk-ops.spec.json",
+   "bytes": 4243,
+   "sha256": "3979793e68d2b6e7c33d108d3831e2467df4a43657706d2ebe579fc8e27f5548"
+  },
+  {
+   "path": "assets/geometry/structures/hazmat-pol/str-hazmat-locker.spec.json",
+   "bytes": 4146,
+   "sha256": "ce305f7f841c16cf09f4da716154de053cb0f254d5335d53017a53bce9c55373"
+  },
+  {
+   "path": "assets/geometry/structures/shop-support/str-jack-floor.spec.json",
+   "bytes": 4370,
+   "sha256": "73be174a1b6603b26c049dfbec922540c5a7a5d36e38977abcc2e6b1cb3a093e"
+  },
+  {
+   "path": "assets/geometry/structures/shop-support/str-jack-stand.spec.json",
+   "bytes": 4025,
+   "sha256": "8706ef1eee2de094e70666948a0f2f2cfa9170fee8830920a92042b075a5d31c"
+  },
+  {
+   "path": "assets/geometry/structures/racking-storage/str-pallet-dunnage.spec.json",
+   "bytes": 4079,
+   "sha256": "3f41c125220ee8db6542e6ba9506fc860d0a577e7b78ce40d1711d04bf53004f"
+  },
+  {
+   "path": "assets/geometry/structures/racking-storage/str-rack-pallet.spec.json",
+   "bytes": 6720,
+   "sha256": "825e9f5c814074bb6af880682b8e91dd55e6348acc278e93683bcc3d949b4cac"
+  },
+  {
+   "path": "assets/geometry/structures/racking-storage/str-rack-tire.spec.json",
+   "bytes": 3976,
+   "sha256": "002c7f07a019dc3ab341960275572b58f79207227d1f5500d127044003f0e75e"
+  },
+  {
+   "path": "assets/geometry/structures/utilities-power/str-reel-cable.spec.json",
+   "bytes": 3994,
+   "sha256": "da6b19826dac52a4471ffe38c48e4c7b6690fdad1af15d17797f534cd29a68ae"
+  },
+  {
+   "path": "assets/geometry/structures/safety/str-safe-fe.spec.json",
+   "bytes": 3642,
+   "sha256": "12efdd79566de560ccf581bf3b52b4a517d923f3fa3c7499d0902d420e77f6bc"
+  },
+  {
+   "path": "assets/geometry/structures/hazmat-pol/str-spill-kit.spec.json",
+   "bytes": 3989,
+   "sha256": "312bf4cfc515b756a2cb22712c0c4372a3cefa099c008dc87a8271b419b28784"
+  },
+  {
+   "path": "assets/geometry/structures/hazmat-pol/str-spill-pallet.spec.json",
+   "bytes": 3945,
+   "sha256": "402158f41c3359924d50b31e4e1c47e21c1c37da33aaa6e1b54924dc9594b526"
+  },
+  {
+   "path": "data/structure-catalog.json",
+   "bytes": 46539,
+   "sha256": "36dd66208afd0462dc5b7d2b2fb123ee095fcbdfcbbeec9416352754a4f30101"
+  },
+  {
+   "path": "reference_manifest_wave_c.json",
+   "bytes": 16833,
+   "sha256": "059ca18bbcfcadd4a2ce27523d990c083473b043d38b89e8c3964200f3351441"
   }
+ ],
+ "source_manuals": [],
+ "created_at": "2026-12-24T20:30:00Z",
+ "extensions": {
+  "sync_mode": "offline-only",
+  "entry_count": 98,
+  "entry_count_convention": "files[] whole: asset entries plus the named data and root records, excluding the pack manifest itself",
+  "format_counts": {
+   "obj": 19,
+   "svg": 38,
+   "json": 41
+  },
+  "hardcoded_pack_leaks": 0,
+  "par12_obj_count": 0
+ }
 }

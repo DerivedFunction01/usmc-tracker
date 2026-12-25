@@ -1,141 +1,141 @@
 {
-  "schema_version": "1.0.0",
-  "asset_id": "STR-SAFE-FE",
-  "display_name": "Fire Extinguisher Station",
-  "source_rel_path": "packs/generic-structures/assets/obj/str-safe-fe.obj",
-  "asset_class": "structure",
-  "lod": 0,
-  "fidelity_tier": "provisional_proxy",
-  "dimensional_claim": false,
-  "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
-  "coordinate_convention": {
-    "units": "meters",
-    "up_axis": "+Y",
-    "forward_axis": "-X",
-    "right_operator_side": "+Z",
-    "left_farside": "-Z"
-  },
-  "dimensions_m": {
-    "x": 0.36,
-    "y": 0.71,
-    "z": 0.3,
-    "tolerance_pct": 1.0,
-    "basis": "proxy",
-    "tolerance_abs_m": 0.005
-  },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "ground_y_m": 0.0,
-    "tolerance_m": 0.02
-  },
-  "reference_sources": [
-    {
-      "id": "REF-WAVE4-STR-SAFE-FE",
-      "tier": "proxy",
-      "type": "in_repo_procedural_geometry",
-      "locator": "packs/generic-structures/assets/obj/str-safe-fe.obj",
-      "status": "supported",
-      "privacy_excluded": false
-    }
-  ],
-  "required_subassemblies": [
-    {
-      "group_id": "cylinder_body",
-      "part_name": "Cylinder Body",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "hose_nozzle",
-      "part_name": "Hose Nozzle",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "stand_cradle",
-      "part_name": "Stand Cradle",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "valve_assembly",
-      "part_name": "Valve Assembly",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    }
-  ],
-  "unverified_or_proxy_notes": [
-    "Provisional proxy geometry audited under Wave 4; external dimensional claim is false until reference imagery or manual table is supplied."
-  ],
-  "required_verification_views": [
-    "ortho_front_-X",
-    "ortho_side_+Z",
-    "ortho_top_+Y",
-    "persp_3q_front_right",
-    "wireframe_overlay",
-    "polarity_day_dusk_nvg"
-  ],
-  "reuse_check": {
-    "existing_repo_candidates_checked": true,
-    "canonical_alias": null
-  },
-  "param_metadata": {
-    "family_id": "STR-SAFE-FE",
-    "group": "Safety",
-    "label": "Fire Extinguisher Station",
-    "status": "new_missing",
-    "containment_class": "none",
-    "clearance_m": {
-      "front": 0.91,
-      "rear": 0.05,
-      "left": 0.15,
-      "right": 0.15,
-      "overhead": 0.3
-    },
-    "parameters": {
-      "agent_class": {
-        "unit": "option",
-        "enum": [
-          "ABC_dry_chem",
-          "CO2",
-          "Class_D",
-          "flightline_wheeled"
-        ],
-        "default": "ABC_dry_chem"
-      }
-    },
-    "sizing_variants": [],
-    "finish_variants": [
-      {
-        "finish_id": "FIN-SAFETY-RED",
-        "label": "Safety Red",
-        "category": "functional_safety",
-        "material": "gloss_enamel_coat",
-        "standard_ref": "OSHA/NFPA",
-        "color_tokens": {
-          "primary": "#B91C1C",
-          "secondary": "#7F1D1D",
-          "accent": "#E5E7EB",
-          "dusk_primary": "#E04F4F",
-          "stroke": "#450A0A"
-        }
-      }
-    ]
+ "schema_version": "1.0.0",
+ "asset_id": "STR-SAFE-FE",
+ "display_name": "Fire Extinguisher Station",
+ "source_rel_path": "packs/generic-structures/assets/obj/str-safe-fe.obj",
+ "asset_class": "structure",
+ "lod": 0,
+ "fidelity_tier": "provisional_proxy",
+ "dimensional_claim": false,
+ "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
+ "coordinate_convention": {
+  "units": "meters",
+  "up_axis": "+Y",
+  "forward_axis": "-X",
+  "right_operator_side": "+Z",
+  "left_farside": "-Z"
+ },
+ "dimensions_m": {
+  "x": 0.36,
+  "y": 0.71,
+  "z": 0.3,
+  "tolerance_pct": 1.0,
+  "basis": "proxy",
+  "tolerance_abs_m": 0.005
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "ground_y_m": 0.0,
+  "tolerance_m": 0.02
+ },
+ "reference_sources": [
+  {
+   "id": "REF-GRAINGER-FE-STAND",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Grainger portable fire extinguisher and stand line: 20 lb class cylinder with valve assembly, hose and nozzle, carried in a cradle stand; form follows the published line construction",
+   "status": "supported",
+   "privacy_excluded": false
   }
+ ],
+ "required_subassemblies": [
+  {
+   "group_id": "stand_cradle",
+   "part_name": "Stand Cradle",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "cylinder_body",
+   "part_name": "Cylinder Body",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "valve_assembly",
+   "part_name": "Valve Assembly",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "hose_nozzle",
+   "part_name": "Hose Nozzle",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-FE-STAND); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ],
+ "required_verification_views": [
+  "ortho_front_-X",
+  "ortho_side_+Z",
+  "ortho_top_+Y",
+  "persp_3q_front_right",
+  "wireframe_overlay",
+  "polarity_day_dusk_nvg"
+ ],
+ "reuse_check": {
+  "existing_repo_candidates_checked": true,
+  "canonical_alias": null
+ },
+ "param_metadata": {
+  "family_id": "STR-SAFE-FE",
+  "group": "Safety",
+  "label": "Fire Extinguisher Station",
+  "status": "new_missing",
+  "containment_class": "none",
+  "clearance_m": {
+   "front": 0.91,
+   "rear": 0.05,
+   "left": 0.15,
+   "right": 0.15,
+   "overhead": 0.3
+  },
+  "parameters": {
+   "agent_class": {
+    "unit": "option",
+    "enum": [
+     "ABC_dry_chem",
+     "CO2",
+     "Class_D",
+     "flightline_wheeled"
+    ],
+    "default": "ABC_dry_chem"
+   }
+  },
+  "sizing_variants": [],
+  "finish_variants": [
+   {
+    "finish_id": "FIN-SAFETY-RED",
+    "label": "Safety Red",
+    "category": "functional_safety",
+    "material": "gloss_enamel_coat",
+    "standard_ref": "OSHA/NFPA",
+    "color_tokens": {
+     "primary": "#B91C1C",
+     "secondary": "#7F1D1D",
+     "accent": "#E5E7EB",
+     "dusk_primary": "#E04F4F",
+     "stroke": "#450A0A"
+    }
+   }
+  ]
+ }
 }

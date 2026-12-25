@@ -1,162 +1,162 @@
 {
-  "schema_version": "1.0.0",
-  "asset_id": "STR-HAZMAT-LOCKER",
-  "display_name": "HAZMAT Outdoor Storage Locker",
-  "source_rel_path": "packs/generic-structures/assets/obj/str-hazmat-locker.obj",
-  "asset_class": "structure",
-  "lod": 0,
-  "fidelity_tier": "provisional_proxy",
-  "dimensional_claim": false,
-  "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
-  "coordinate_convention": {
-    "units": "meters",
-    "up_axis": "+Y",
-    "forward_axis": "-X",
-    "right_operator_side": "+Z",
-    "left_farside": "-Z"
-  },
-  "dimensions_m": {
-    "x": 3.05,
-    "y": 2.59,
-    "z": 1.83,
-    "tolerance_pct": 1.0,
-    "basis": "proxy",
-    "tolerance_abs_m": 0.005
-  },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "ground_y_m": 0.0,
-    "tolerance_m": 0.02
-  },
-  "reference_sources": [
-    {
-      "id": "REF-WAVE4-STR-HAZMAT-LOCKER",
-      "tier": "proxy",
-      "type": "in_repo_procedural_geometry",
-      "locator": "packs/generic-structures/assets/obj/str-hazmat-locker.obj",
-      "status": "supported",
-      "privacy_excluded": false
-    }
-  ],
-  "required_subassemblies": [
-    {
-      "group_id": "doors_hardware",
-      "part_name": "Doors Hardware",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "locker_enclosure",
-      "part_name": "Locker Enclosure",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "roof_eaves",
-      "part_name": "Roof Eaves",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "wall_ribs",
-      "part_name": "Wall Ribs",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    }
-  ],
-  "unverified_or_proxy_notes": [
-    "Provisional proxy geometry audited under Wave 4; external dimensional claim is false until reference imagery or manual table is supplied."
-  ],
-  "required_verification_views": [
-    "ortho_front_-X",
-    "ortho_side_+Z",
-    "ortho_top_+Y",
-    "persp_3q_front_right",
-    "wireframe_overlay",
-    "polarity_day_dusk_nvg"
-  ],
-  "reuse_check": {
-    "existing_repo_candidates_checked": true,
-    "canonical_alias": null
-  },
-  "param_metadata": {
-    "family_id": "STR-HAZMAT-LOCKER",
-    "group": "HAZMAT & POL",
-    "label": "HAZMAT Outdoor Storage Locker",
-    "status": "new_missing",
-    "containment_class": "liquid",
-    "clearance_m": {
-      "front": 2.1,
-      "rear": 0.6,
-      "left": 0.6,
-      "right": 0.6,
-      "overhead": 0.6
-    },
-    "parameters": {
-      "drum_capacity": {
-        "unit": "count",
-        "enum": [
-          4,
-          8,
-          12,
-          16
-        ],
-        "default": 8
-      },
-      "fire_rating": {
-        "unit": "option",
-        "enum": [
-          "non_combustible",
-          "2hr"
-        ],
-        "default": "non_combustible"
-      }
-    },
-    "sizing_variants": [],
-    "finish_variants": [
-      {
-        "finish_id": "FIN-GALV-STEEL",
-        "label": "Galvanized Steel",
-        "category": "shop_finish",
-        "material": "galvanized_steel",
-        "color_tokens": {
-          "primary": "#94A3B8",
-          "secondary": "#64748B",
-          "accent": "#CBD5E1",
-          "dusk_primary": "#A8B5C7",
-          "stroke": "#334155"
-        }
-      },
-      {
-        "finish_id": "FIN-SAFETY-YELLOW",
-        "label": "Safety Yellow",
-        "category": "functional_safety",
-        "material": "matte_powder_coat",
-        "standard_ref": "OSHA/ANSI Z535",
-        "color_tokens": {
-          "primary": "#D9A404",
-          "secondary": "#9A7200",
-          "accent": "#1F2937",
-          "dusk_primary": "#F2C12E",
-          "stroke": "#4A3700"
-        }
-      }
-    ]
+ "schema_version": "1.0.0",
+ "asset_id": "STR-HAZMAT-LOCKER",
+ "display_name": "HAZMAT Outdoor Storage Locker",
+ "source_rel_path": "packs/generic-structures/assets/obj/str-hazmat-locker.obj",
+ "asset_class": "structure",
+ "lod": 0,
+ "fidelity_tier": "provisional_proxy",
+ "dimensional_claim": false,
+ "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
+ "coordinate_convention": {
+  "units": "meters",
+  "up_axis": "+Y",
+  "forward_axis": "-X",
+  "right_operator_side": "+Z",
+  "left_farside": "-Z"
+ },
+ "dimensions_m": {
+  "x": 3.05,
+  "y": 2.59,
+  "z": 1.83,
+  "tolerance_pct": 1.0,
+  "basis": "proxy",
+  "tolerance_abs_m": 0.005
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "ground_y_m": 0.0,
+  "tolerance_m": 0.02
+ },
+ "reference_sources": [
+  {
+   "id": "REF-GRAINGER-HAZMAT-LOCKER",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Grainger outdoor hazmat storage locker line: gabled steel locker enclosure with ribbed walls, double doors with louvers and lever handles, containment floor; form follows the published line construction at the standing installation envelope",
+   "status": "supported",
+   "privacy_excluded": false
   }
+ ],
+ "required_subassemblies": [
+  {
+   "group_id": "locker_enclosure",
+   "part_name": "Locker Enclosure",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "wall_ribs",
+   "part_name": "Wall Ribs",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "roof_eaves",
+   "part_name": "Roof Eaves",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "doors_hardware",
+   "part_name": "Doors Hardware",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-HAZMAT-LOCKER); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ],
+ "required_verification_views": [
+  "ortho_front_-X",
+  "ortho_side_+Z",
+  "ortho_top_+Y",
+  "persp_3q_front_right",
+  "wireframe_overlay",
+  "polarity_day_dusk_nvg"
+ ],
+ "reuse_check": {
+  "existing_repo_candidates_checked": true,
+  "canonical_alias": null
+ },
+ "param_metadata": {
+  "family_id": "STR-HAZMAT-LOCKER",
+  "group": "HAZMAT & POL",
+  "label": "HAZMAT Outdoor Storage Locker",
+  "status": "new_missing",
+  "containment_class": "liquid",
+  "clearance_m": {
+   "front": 2.1,
+   "rear": 0.6,
+   "left": 0.6,
+   "right": 0.6,
+   "overhead": 0.6
+  },
+  "parameters": {
+   "drum_capacity": {
+    "unit": "count",
+    "enum": [
+     4,
+     8,
+     12,
+     16
+    ],
+    "default": 8
+   },
+   "fire_rating": {
+    "unit": "option",
+    "enum": [
+     "non_combustible",
+     "2hr"
+    ],
+    "default": "non_combustible"
+   }
+  },
+  "sizing_variants": [],
+  "finish_variants": [
+   {
+    "finish_id": "FIN-GALV-STEEL",
+    "label": "Galvanized Steel",
+    "category": "shop_finish",
+    "material": "galvanized_steel",
+    "color_tokens": {
+     "primary": "#94A3B8",
+     "secondary": "#64748B",
+     "accent": "#CBD5E1",
+     "dusk_primary": "#A8B5C7",
+     "stroke": "#334155"
+    }
+   },
+   {
+    "finish_id": "FIN-SAFETY-YELLOW",
+    "label": "Safety Yellow",
+    "category": "functional_safety",
+    "material": "matte_powder_coat",
+    "standard_ref": "OSHA/ANSI Z535",
+    "color_tokens": {
+     "primary": "#D9A404",
+     "secondary": "#9A7200",
+     "accent": "#1F2937",
+     "dusk_primary": "#F2C12E",
+     "stroke": "#4A3700"
+    }
+   }
+  ]
+ }
 }

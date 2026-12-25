@@ -1,105 +1,105 @@
 {
-  "family_id": "STR-SPILL-PALLET",
-  "group": "HAZMAT & POL",
-  "label": "Secondary Spill Containment Pallet",
-  "status": "new_missing",
-  "containment_class": "liquid",
-  "dimensions_m": {
+ "family_id": "STR-SPILL-PALLET",
+ "group": "HAZMAT & POL",
+ "label": "Secondary Spill Containment Pallet",
+ "status": "new_missing",
+ "containment_class": "liquid",
+ "dimensions_m": {
+  "w": 1.245,
+  "d": 1.245,
+  "h": 0.279
+ },
+ "clearance_m": {
+  "front": 1.5,
+  "rear": 0.15,
+  "left": 0.15,
+  "right": 0.15,
+  "overhead": 1.2
+ },
+ "parameters": {
+  "drum_capacity": {
+   "unit": "count",
+   "enum": [
+    2,
+    4
+   ],
+   "default": 4
+  },
+  "load_rating_lb": {
+   "unit": "lb",
+   "enum": [
+    2000,
+    6000
+   ],
+   "default": 6000
+  }
+ },
+ "sizing_variants": [],
+ "finish_variants": [
+  {
+   "finish_id": "FIN-SAFETY-YELLOW",
+   "label": "Safety Yellow",
+   "category": "functional_safety",
+   "material": "matte_powder_coat",
+   "standard_ref": "OSHA/ANSI Z535",
+   "color_tokens": {
+    "primary": "#D9A404",
+    "secondary": "#9A7200",
+    "accent": "#1F2937",
+    "dusk_primary": "#F2C12E",
+    "stroke": "#4A3700"
+   }
+  },
+  {
+   "finish_id": "FIN-HDPE-BLACK",
+   "label": "Textured Black Polymer / HDPE",
+   "category": "shop_finish",
+   "material": "rotomolded_hdpe",
+   "color_tokens": {
+    "primary": "#2E3440",
+    "secondary": "#1C2128",
+    "accent": "#5E6776",
+    "dusk_primary": "#4C566A",
+    "stroke": "#111318"
+   }
+  }
+ ],
+ "personas": [
+  "P4",
+  "P8"
+ ],
+ "basis_tag": "proxy",
+ "snap_class": "floor_grid",
+ "overlay_default": "last_verified",
+ "geometry_ref": {
+  "obj_path": "obj/str-spill-pallet.obj",
+  "obj_sha256": "5cafca2884ba51edeafa189527bc07259479be4cbebf69dc35969c6273dc8aa6",
+  "reusable_single_mesh": true,
+  "mesh_verification": {
+   "vertices": 858,
+   "faces": 924,
+   "groups": 4,
+   "bytes": 38530,
+   "edges": 1710,
+   "degenerate_faces": 0,
+   "non_manifold_edges": 0,
+   "inconsistent_winding_edges": 0,
+   "bbox_m": {
     "w": 1.32,
     "d": 1.32,
-    "h": 0.3
-  },
-  "clearance_m": {
-    "front": 1.5,
-    "rear": 0.15,
-    "left": 0.15,
-    "right": 0.15,
-    "overhead": 1.2
-  },
-  "parameters": {
-    "drum_capacity": {
-      "unit": "count",
-      "enum": [
-        2,
-        4
-      ],
-      "default": 4
-    },
-    "load_rating_lb": {
-      "unit": "lb",
-      "enum": [
-        2000,
-        6000
-      ],
-      "default": 6000
-    }
-  },
-  "sizing_variants": [],
-  "finish_variants": [
-    {
-      "finish_id": "FIN-SAFETY-YELLOW",
-      "label": "Safety Yellow",
-      "category": "functional_safety",
-      "material": "matte_powder_coat",
-      "standard_ref": "OSHA/ANSI Z535",
-      "color_tokens": {
-        "primary": "#D9A404",
-        "secondary": "#9A7200",
-        "accent": "#1F2937",
-        "dusk_primary": "#F2C12E",
-        "stroke": "#4A3700"
-      }
-    },
-    {
-      "finish_id": "FIN-HDPE-BLACK",
-      "label": "Textured Black Polymer / HDPE",
-      "category": "shop_finish",
-      "material": "rotomolded_hdpe",
-      "color_tokens": {
-        "primary": "#2E3440",
-        "secondary": "#1C2128",
-        "accent": "#5E6776",
-        "dusk_primary": "#4C566A",
-        "stroke": "#111318"
-      }
-    }
-  ],
-  "personas": [
-    "P4",
-    "P8"
-  ],
-  "basis_tag": "proxy",
-  "snap_class": "floor_grid",
-  "overlay_default": "last_verified",
-  "geometry_ref": {
-    "obj_path": "obj/str-spill-pallet.obj",
-    "obj_sha256": "5cafca2884ba51edeafa189527bc07259479be4cbebf69dc35969c6273dc8aa6",
-    "reusable_single_mesh": true,
-    "mesh_verification": {
-      "vertices": 858,
-      "faces": 924,
-      "groups": 4,
-      "bytes": 38530,
-      "edges": 1710,
-      "degenerate_faces": 0,
-      "non_manifold_edges": 0,
-      "inconsistent_winding_edges": 0,
-      "bbox_m": {
-        "w": 1.32,
-        "d": 1.32,
-        "h": 0.3,
-        "y_min": 0.0,
-        "y_max": 0.3
-      },
-      "bbox_delta_m": {
-        "dw": 0.0,
-        "dd": 0.0,
-        "dh": 0.0
-      }
-    }
-  },
-  "svg_refs": {
-    "top_down": "svg/plan/str-spill-pallet-top.svg",
-    "front_elevation": "svg/elev/str-spill-pallet-elev.svg"
+    "h": 0.3,
+    "y_min": 0.0,
+    "y_max": 0.3
+   },
+   "bbox_delta_m": {
+    "dw": 0.0,
+    "dd": 0.0,
+    "dh": 0.0
+   }
   }
+ },
+ "svg_refs": {
+  "top_down": "svg/plan/str-spill-pallet-top.svg",
+  "front_elevation": "svg/elev/str-spill-pallet-elev.svg"
+ }
 }

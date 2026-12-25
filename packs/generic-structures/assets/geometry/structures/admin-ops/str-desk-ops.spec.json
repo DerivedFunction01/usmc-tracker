@@ -1,178 +1,178 @@
 {
-  "schema_version": "1.0.0",
-  "asset_id": "STR-DESK-OPS",
-  "display_name": "Desk / Ops Counter / Dispatch Counter",
-  "source_rel_path": "packs/generic-structures/assets/obj/str-desk-ops.obj",
-  "asset_class": "structure",
-  "lod": 0,
-  "fidelity_tier": "provisional_proxy",
-  "dimensional_claim": false,
-  "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
-  "coordinate_convention": {
-    "units": "meters",
-    "up_axis": "+Y",
-    "forward_axis": "-X",
-    "right_operator_side": "+Z",
-    "left_farside": "-Z"
-  },
-  "dimensions_m": {
-    "x": 1.52,
-    "y": 0.76,
-    "z": 0.76,
-    "tolerance_pct": 1.0,
-    "basis": "proxy",
-    "tolerance_abs_m": 0.005
-  },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "ground_y_m": 0.0,
-    "tolerance_m": 0.02
-  },
-  "reference_sources": [
-    {
-      "id": "REF-WAVE4-STR-DESK-OPS",
-      "tier": "proxy",
-      "type": "in_repo_procedural_geometry",
-      "locator": "packs/generic-structures/assets/obj/str-desk-ops.obj",
-      "status": "supported",
-      "privacy_excluded": false
-    }
-  ],
-  "required_subassemblies": [
-    {
-      "group_id": "drawer_pedestal",
-      "part_name": "Drawer Pedestal",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "frame_legs",
-      "part_name": "Frame Legs",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "hardware",
-      "part_name": "Hardware",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "worktop",
-      "part_name": "Worktop",
-      "side": "centerline",
-      "station_x": "mid",
-      "height_band_y": "full",
-      "facing_normal": "symmetric",
-      "parent_mount": "root",
-      "evidence_tier": "proxy"
-    }
-  ],
-  "unverified_or_proxy_notes": [
-    "Provisional proxy geometry audited under Wave 4; external dimensional claim is false until reference imagery or manual table is supplied."
-  ],
-  "required_verification_views": [
-    "ortho_front_-X",
-    "ortho_side_+Z",
-    "ortho_top_+Y",
-    "persp_3q_front_right",
-    "wireframe_overlay",
-    "polarity_day_dusk_nvg"
-  ],
-  "reuse_check": {
-    "existing_repo_candidates_checked": true,
-    "canonical_alias": null
-  },
-  "param_metadata": {
-    "family_id": "STR-DESK-OPS",
-    "group": "Admin & Ops",
-    "label": "Desk / Ops Counter / Dispatch Counter",
-    "status": "new_missing",
-    "containment_class": "surface",
-    "clearance_m": {
-      "front": 1.07,
-      "rear": 0.05,
-      "left": 0.1,
-      "right": 0.1,
-      "overhead": 0.6
-    },
-    "parameters": {
-      "W": {
-        "unit": "in",
-        "enum": [
-          48,
-          60,
-          72
-        ],
-        "default": 60
-      },
-      "D": {
-        "unit": "in",
-        "enum": [
-          24,
-          30
-        ],
-        "default": 30
-      },
-      "H": {
-        "unit": "in",
-        "enum": [
-          30,
-          36,
-          42
-        ],
-        "default": 30
-      },
-      "drawers": {
-        "unit": "count",
-        "min": 0,
-        "max": 4,
-        "step": 1,
-        "default": 2
-      }
-    },
-    "sizing_variants": [],
-    "finish_variants": [
-      {
-        "finish_id": "FIN-CHARCOAL-SLATE",
-        "label": "Charcoal Slate",
-        "category": "functional_safety",
-        "material": "matte_powder_coat",
-        "standard_ref": "Heavy workshop frame",
-        "color_tokens": {
-          "primary": "#374151",
-          "secondary": "#1F2937",
-          "accent": "#9CA3AF",
-          "dusk_primary": "#64748B",
-          "stroke": "#111827"
-        }
-      },
-      {
-        "finish_id": "FIN-SHOP-BLUE",
-        "label": "Industrial Blue",
-        "category": "functional_safety",
-        "material": "matte_powder_coat",
-        "standard_ref": "Shop air/utility and picking",
-        "color_tokens": {
-          "primary": "#1D4ED8",
-          "secondary": "#1E3A8A",
-          "accent": "#93C5FD",
-          "dusk_primary": "#4B7EF2",
-          "stroke": "#0F172A"
-        }
-      }
-    ]
+ "schema_version": "1.0.0",
+ "asset_id": "STR-DESK-OPS",
+ "display_name": "Desk / Ops Counter / Dispatch Counter",
+ "source_rel_path": "packs/generic-structures/assets/obj/str-desk-ops.obj",
+ "asset_class": "structure",
+ "lod": 0,
+ "fidelity_tier": "provisional_proxy",
+ "dimensional_claim": false,
+ "owner_determination_notes": "Wave 4 canonical spec adapted from in-repo geometry and .param.json metadata (basis: proxy). Class floors are owner determinations.",
+ "coordinate_convention": {
+  "units": "meters",
+  "up_axis": "+Y",
+  "forward_axis": "-X",
+  "right_operator_side": "+Z",
+  "left_farside": "-Z"
+ },
+ "dimensions_m": {
+  "x": 1.52,
+  "y": 0.76,
+  "z": 0.76,
+  "tolerance_pct": 1.0,
+  "basis": "proxy",
+  "tolerance_abs_m": 0.005
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "ground_y_m": 0.0,
+  "tolerance_m": 0.02
+ },
+ "reference_sources": [
+  {
+   "id": "REF-ULINE-DESK-LINE",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Uline laminate office desk line: rectangular worktop on panel legs with a three-drawer locking pedestal and cable grommet; form follows the published line construction",
+   "status": "supported",
+   "privacy_excluded": false
   }
+ ],
+ "required_subassemblies": [
+  {
+   "group_id": "worktop",
+   "part_name": "Worktop",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "frame_legs",
+   "part_name": "Frame Legs",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "drawer_pedestal",
+   "part_name": "Drawer Pedestal",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "hardware",
+   "part_name": "Hardware",
+   "side": "centerline",
+   "station_x": "mid",
+   "height_band_y": "full",
+   "facing_normal": "symmetric",
+   "parent_mount": "root",
+   "evidence_tier": "proxy"
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-ULINE-DESK-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ],
+ "required_verification_views": [
+  "ortho_front_-X",
+  "ortho_side_+Z",
+  "ortho_top_+Y",
+  "persp_3q_front_right",
+  "wireframe_overlay",
+  "polarity_day_dusk_nvg"
+ ],
+ "reuse_check": {
+  "existing_repo_candidates_checked": true,
+  "canonical_alias": null
+ },
+ "param_metadata": {
+  "family_id": "STR-DESK-OPS",
+  "group": "Admin & Ops",
+  "label": "Desk / Ops Counter / Dispatch Counter",
+  "status": "new_missing",
+  "containment_class": "surface",
+  "clearance_m": {
+   "front": 1.07,
+   "rear": 0.05,
+   "left": 0.1,
+   "right": 0.1,
+   "overhead": 0.6
+  },
+  "parameters": {
+   "W": {
+    "unit": "in",
+    "enum": [
+     48,
+     60,
+     72
+    ],
+    "default": 60
+   },
+   "D": {
+    "unit": "in",
+    "enum": [
+     24,
+     30
+    ],
+    "default": 30
+   },
+   "H": {
+    "unit": "in",
+    "enum": [
+     30,
+     36,
+     42
+    ],
+    "default": 30
+   },
+   "drawers": {
+    "unit": "count",
+    "min": 0,
+    "max": 4,
+    "step": 1,
+    "default": 2
+   }
+  },
+  "sizing_variants": [],
+  "finish_variants": [
+   {
+    "finish_id": "FIN-CHARCOAL-SLATE",
+    "label": "Charcoal Slate",
+    "category": "functional_safety",
+    "material": "matte_powder_coat",
+    "standard_ref": "Heavy workshop frame",
+    "color_tokens": {
+     "primary": "#374151",
+     "secondary": "#1F2937",
+     "accent": "#9CA3AF",
+     "dusk_primary": "#64748B",
+     "stroke": "#111827"
+    }
+   },
+   {
+    "finish_id": "FIN-SHOP-BLUE",
+    "label": "Industrial Blue",
+    "category": "functional_safety",
+    "material": "matte_powder_coat",
+    "standard_ref": "Shop air/utility and picking",
+    "color_tokens": {
+     "primary": "#1D4ED8",
+     "secondary": "#1E3A8A",
+     "accent": "#93C5FD",
+     "dusk_primary": "#4B7EF2",
+     "stroke": "#0F172A"
+    }
+   }
+  ]
+ }
 }
