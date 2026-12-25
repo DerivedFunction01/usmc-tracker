@@ -1,6 +1,5 @@
 /* Headless client-side .zip hydrator (G-C4 v2.7.0). */
-import { readAndHashZip } from "../../core/ports";
-import { isPackManifestEntryName, parsePackManifest } from "../../core/packio";
+import { isPackManifestEntryName, parsePackManifest, readAndHashZip } from "../../core/ports";
 import type { EmbeddedMesh } from "./viewerMath";
 import type { Q5FamilyRecord } from "../../core/domain/itemProjections";
 

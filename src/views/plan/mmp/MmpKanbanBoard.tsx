@@ -9,6 +9,7 @@ import { Button, Input, Select } from "../../../ui";
 import {
   ALLOWED_CATEGORIES,
   ALLOWED_PRIORITIES,
+  MMP_HOLD_STATUS,
   MMP_KANBAN_COLUMNS,
   isTaskOverdue,
   mmpDotTone,
@@ -284,7 +285,7 @@ export function MmpKanbanBoard({
                           <span className="mmp-role">{humanLabel(t.owner_role)}</span>
                           <span className="mmp-priority-item">{humanLabel(t.priority)}</span>
                         </div>
-                        {t.status === "HOLD_PARTS" && t.requirement_ref && (
+                        {t.status === MMP_HOLD_STATUS && t.requirement_ref && (
                           <div className="mmp-blocks">Blocks: {t.requirement_ref}</div>
                         )}
                         <div className="mmp-card-l3">

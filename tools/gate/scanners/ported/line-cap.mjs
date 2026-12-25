@@ -21,6 +21,21 @@ const EXPLICIT_IMMUTABLE_DATA_EXCLUSIONS = new Set([
   "packs/*/work_packages.json",
   "packs/*/data/spatial-overlay.json",
   "packs/*/data/media-mappings.json",
+  // The motor-t pack's carried publications (MTD-07): byte-fixed
+  // text extractions of record standing under documents/, named
+  // here one by one in this set's own form - immutable raw data,
+  // never authored lines.
+  "packs/motor-t/documents/tm-9-2320-280-10.txt",
+  "packs/motor-t/documents/tm-9-2320-280-20-1.txt",
+  "packs/motor-t/documents/tm-9-2320-280-20-2.txt",
+  "packs/motor-t/documents/tm-9-2320-280-20-3.txt",
+  "packs/motor-t/documents/tm-9-2320-280-24p-1.txt",
+  "packs/motor-t/documents/tm-9-2320-280-24p-2.txt",
+  "packs/motor-t/documents/tm-9-2320-280-34.txt",
+  "packs/motor-t/documents/tm-9-2320-387-10.txt",
+  "packs/motor-t/documents/tm-9-2320-387-24-1.txt",
+  "packs/motor-t/documents/tm-9-2320-387-24p.txt",
+  "packs/motor-t/documents/tm-9-2330-392-14p.txt",
 ]);
 
 // Python str.splitlines(): splits on \n, \r, \r\n, \v, \f, \x1c-\x1e,

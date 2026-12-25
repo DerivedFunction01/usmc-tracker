@@ -108,6 +108,10 @@ export const MMP_KANBAN_COLUMNS: readonly MmpColumnDef[] = [
 export const ALLOWED_CATEGORIES: readonly MmpCategory[] = ["PMCS", "CAL", "FSMAO", "INVENTORY", "TURN_IN", "SAFETY", "FACILITY"];
 export const ALLOWED_CADENCES: readonly MmpCadence[] = ["ONCE", "DAILY", "WEEKLY", "DRILL", "MONTHLY", "QUARTERLY", "SEMIANNUAL", "ANNUAL"];
 export const ALLOWED_STATUSES: readonly MmpStatus[] = ["BACKLOG", "THIS_DRILL", "IN_PROGRESS", "HOLD_PARTS", "DONE_VERIFIED"];
+
+/** The hold status by name: surfaces compare against this home
+ * rather than restating the stored literal. */
+export const MMP_HOLD_STATUS: MmpStatus = "HOLD_PARTS";
 export const ALLOWED_PRIORITIES: readonly MmpPriority[] = ["P1_CRIT", "P2_HIGH", "P3_NORM", "P4_LOW"];
 
 export { isValidIsoDate };

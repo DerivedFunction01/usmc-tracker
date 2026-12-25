@@ -14,88 +14,30 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
-import { Badge } from "../primitives/Badge";
-import { Button } from "../primitives/Button";
-import { ToolbarButton } from "../primitives/ToolbarButton";
-import { Input } from "../primitives/Input";
-import { Kbd } from "../primitives/Kbd";
-import { Select } from "../primitives/Select";
-import { EmptyStrip } from "../overlays/EmptyStrip";
-import { Modal } from "../overlays/Overlay";
-import { NamedPointOverlay, type NamedPoint } from "./NamedPointOverlay";
+import { Badge } from "../../primitives/Badge";
+import { Button } from "../../primitives/Button";
+import { ToolbarButton } from "../../primitives/ToolbarButton";
+import { Input } from "../../primitives/Input";
+import { Kbd } from "../../primitives/Kbd";
+import { Select } from "../../primitives/Select";
+import { EmptyStrip } from "../../overlays/EmptyStrip";
+import { Modal } from "../../overlays/Overlay";
+import { MediaStage } from "./MediaStage";
+import type {
+  MediaRegionBox,
+  MediaTextSpan,
+  MediaViewerPage,
+  MediaViewerProps,
+  PdfEngineAdapter,
+} from "./mediaViewerTypes";
 
-export interface MediaRegionBox {
-  id: string;
-  label: string;
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  /** The depicted entity, where the region is a named point on one:
-   * the region's act lands on this entity on the consuming surface. */
-  entityKind?: string;
-  entityId?: string;
-}
-
-export interface MediaTextSpan {
-  str: string;
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-}
-
-export interface MediaViewerPage {
-  id: string;
-  title: string;
-  sha256: string;
-  pageNum: number;
-  figureRef?: string | null;
-  sectionRef?: string | null;
-  mimeType?: string;
-  docStyle?: "scan" | "photo";
-  storageKey?: string;
-  thumbKey?: string;
-  textLayerKey?: string;
-  pdfKey?: string | null;
-  renditionGrade?: string;
-  sourceGrade?: string | null;
-  photoStandIn?: boolean;
-  provisionalProxy?: boolean;
-  regions?: MediaRegionBox[];
-  textSpans?: MediaTextSpan[];
-  fullText?: string;
-}
-
-export interface PdfEngineAdapter {
-  /** Optional lazy PDF.js renderer injected by hosted-web build only (never bundled in offline-file). */
-  renderPageToCanvas: (args: {
-    pdfUrl: string;
-    pageNum: number;
-    canvas: HTMLCanvasElement;
-    scale: number;
-  }) => Promise<{ width: number; height: number; spans: MediaTextSpan[]; fullText: string }>;
-}
-
-export interface MediaViewerProps {
-  pages: MediaViewerPage[];
-  activeIndex: number;
-  onPageChange: (index: number) => void;
-  /** Resolves a storageKey to an object URL or CDN URL. Return null when pack is not yet loaded. */
-  resolveAssetUrl?: (storageKey: string, mediaType: string) => Promise<string | null>;
-  /** Optional loader for normalized [0,1] offline text-layer JSON sidecar. */
-  resolveTextLayer?: (textLayerKey: string) => Promise<{ spans: MediaTextSpan[]; fullText: string } | null>;
-  /** Optional hosted-only lazy PDF.js renderer. */
-  pdfEngine?: PdfEngineAdapter | null;
-  /** Triggered when user clicks Load Media Pack on the empty/unloaded frame. */
-  onRequestLoadPack?: () => void;
-  /** A region's act: the named point was selected on the image or in
-   * its legend; the consuming surface lands on the depicted entity. */
-  onRegionSelect?: (region: MediaRegionBox) => void;
-  /** Override visual polarity for manual pages; otherwise follows document data-theme/data-polarity. */
-  polarityOverride?: "day" | "dusk" | "nvg";
-  className?: string;
-}
+export type {
+  MediaRegionBox,
+  MediaTextSpan,
+  MediaViewerPage,
+  MediaViewerProps,
+  PdfEngineAdapter,
+} from "./mediaViewerTypes";
 
 // Runtime privacy guard constructed dynamically so static bundle scans never see excluded ref literals.
 const EXCLUDED_SUFFIXES = [200, 217, 220];
@@ -435,140 +377,41 @@ export function MediaViewer({
   const docStyle = activePage.docStyle ?? (activePage.mimeType?.startsWith("image/jpeg") ? "photo" : "scan");
   const hasRealCanvas = Boolean(pdfRenderedSize && pdfEngine && pdfUrl);
   const hasRealImage = Boolean(imgUrl);
-
-  const renderCanvasBody = () => {
-    if (isExcluded) {
-      return (
-        <EmptyStrip message="Blocked by privacy exclusion policy (#18 / #33 / #36)." />
-      );
+  const handleWheelZoom = (e: React.WheelEvent<HTMLDivElement>) => {
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+      setZoom((z) => clampZoom(z + (e.deltaY < 0 ? 0.15 : -0.15)));
     }
-
-    return (
-      <div
-        className={`ui-mv-stage${docStyle === "scan" ? " ui-mv-stage-scan" : ""}`}
-        data-mv-polarity={polarityOverride}
-        data-original-paper={originalPaper ? "true" : "false"}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerLeave={handlePointerUp}
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-        onWheel={(e) => {
-          if (e.ctrlKey || e.metaKey) {
-            e.preventDefault();
-            setZoom((z) => clampZoom(z + (e.deltaY < 0 ? 0.15 : -0.15)));
-          }
-        }}
-      >
-        <div
-          className="ui-mv-transform"
-          style={{
-            transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
-          }}
-        >
-          {hasRealCanvas ? (
-            <canvas
-              ref={canvasRef}
-              className="ui-mv-page-img"
-              data-doc-style={docStyle}
-              aria-label={`${activePage.title} page ${activePage.pageNum}`}
-            />
-          ) : hasRealImage ? (
-            <img
-              src={imgUrl ?? ""}
-              alt={`${activePage.title} page ${activePage.pageNum}`}
-              className="ui-mv-page-img"
-              data-doc-style={docStyle}
-              draggable={false}
-            />
-          ) : (
-            <div className="ui-mv-wireframe" aria-label="Pointer-only plate reference frame">
-              <div className="ui-mv-wireframe-note">
-                <strong>No public plate image</strong>
-                <span>Pointer-only asset. Region outlines below show normalized reference bounds.</span>
-              </div>
-              <div className="ui-mv-wireframe-surface" role="img" aria-label="Normalized region reference frame">
-                {showOverlay && (activePage.regions ?? []).length > 0 && (
-                  <div className="ui-mv-hotspot-layer">
-                    {(activePage.regions ?? []).map((reg, idx) => {
-                      const isActive = activeRegionId === reg.id;
-                      const cornerClass = ["is-corner-tl", "is-corner-tr", "is-corner-br", "is-corner-bl"][idx % 4];
-                      return (
-                        <div
-                          key={reg.id}
-                          className={`ui-mv-region-box ${cornerClass}${isActive ? " is-active" : ""}`}
-                          style={{
-                            left: `${reg.x * 100}%`,
-                            top: `${reg.y * 100}%`,
-                            width: `${Math.max(10, reg.w * 100)}%`,
-                            height: `${Math.max(12, reg.h * 100)}%`,
-                          }}
-                          title={reg.label}
-                          onMouseEnter={() => setActiveRegionId(reg.id)}
-                          onMouseLeave={() => setActiveRegionId((cur) => (cur === reg.id ? null : cur))}
-                          onClick={() => setActiveRegionId((cur) => (cur === reg.id ? null : reg.id))}
-                        >
-                          <span className={`ui-mv-region-idx ${cornerClass} ui-tnum`}>{idx + 1}</span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            </div>
-          )}
-
-          {/* Named points over a real rendered page or image: the one
-              overlay component, each point an act landing on the
-              entity it depicts. */}
-          {(hasRealCanvas || hasRealImage) && showOverlay && (activePage.regions ?? []).length > 0 && (
-            <NamedPointOverlay
-              points={(activePage.regions ?? []).map((reg, idx): NamedPoint => ({
-                id: reg.id,
-                badge: String(idx + 1),
-                label: reg.label,
-                x: reg.x + reg.w / 2,
-                y: reg.y + reg.h / 2,
-                w: reg.w,
-                h: reg.h,
-                active: activeRegionId === reg.id,
-              }))}
-              onSelect={(id) => {
-                const reg = (activePage.regions ?? []).find((r) => r.id === id);
-                setActiveRegionId((cur) => (cur === id ? null : id));
-                if (reg) onRegionSelect?.(reg);
-              }}
-            />
-          )}
-
-          {/* Transparent selectable DOM text layer aligned 1:1 over canvas/image */}
-          {loadedTextSpans.length > 0 && (
-            <div className="ui-mv-text-layer" aria-label="Selectable PDF text layer">
-              {loadedTextSpans.map((span, idx) => {
-                const isHit = Boolean(normalizedQuery && span.str.toLowerCase().includes(normalizedQuery));
-                return (
-                  <span
-                    key={`${idx}-${span.x}-${span.y}`}
-                    className={`ui-mv-text-span${isHit ? " ui-mv-text-hit" : ""}`}
-                    style={{
-                      left: `${span.x * 100}%`,
-                      top: `${span.y * 100}%`,
-                      width: `${span.w * 100}%`,
-                      height: `${span.h * 100}%`,
-                    }}
-                  >
-                    {span.str}{" "}
-                  </span>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      </div>
-    );
   };
+
+  const stage = (
+    <MediaStage
+      activePage={activePage}
+      docStyle={docStyle}
+      isExcluded={isExcluded}
+      hasRealCanvas={hasRealCanvas}
+      hasRealImage={hasRealImage}
+      imgUrl={imgUrl}
+      canvasRef={canvasRef}
+      showOverlay={showOverlay}
+      activeRegionId={activeRegionId}
+      setActiveRegionId={setActiveRegionId}
+      onRegionSelect={onRegionSelect}
+      loadedTextSpans={loadedTextSpans}
+      normalizedQuery={normalizedQuery}
+      pan={pan}
+      zoom={zoom}
+      originalPaper={originalPaper}
+      polarityOverride={polarityOverride}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+      onWheelZoom={handleWheelZoom}
+    />
+  );
 
   return (
     <div
@@ -727,7 +570,7 @@ export function MediaViewer({
         )}
 
         <div className="ui-mv-canvas-wrap">
-          {renderCanvasBody()}
+          {stage}
           {showOverlay && (activePage.regions ?? []).length > 0 && (
             <div className="ui-mv-region-legend" role="list" aria-label="Region annotations">
               {(activePage.regions ?? []).map((reg, idx) => {
@@ -797,7 +640,7 @@ export function MediaViewer({
             <strong>{activePage.title}</strong>
             <Button size="compact" onClick={() => setLightboxOpen(false)}>Close</Button>
           </div>
-          {renderCanvasBody()}
+          {stage}
         </div>
       </Modal>
     </div>

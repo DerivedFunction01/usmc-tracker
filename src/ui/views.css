@@ -204,6 +204,10 @@ header.bi-header button:not(.ui-toolbar-btn), .bi-header .gc4-util-btn:not(.ui-t
 .io-audit-badge-gap { margin-left: 6px; display: inline-block; }
 .io-audit-note-cell { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .io-print-sheet-wrap { border: 0; padding: 0; }
+@media print {
+  .io-print-surface { background: var(--gc4-c-001); color: var(--gc4-c-022); }
+  .io-print-table th, .io-print-table td { color: var(--gc4-c-022); border-color: var(--gc4-c-022); }
+}
 [data-theme="dark"] .wa-qr-card, [data-polarity="dusk"] .wa-qr-card, [data-theme="dark"] .io-print-surface, [data-polarity="dusk"] .io-print-surface { background: var(--bi-surface-alt); color: var(--bi-ink); border-color: var(--bi-border-strong); }
 [data-theme="nvg"] .wa-qr-card, :root[data-polarity="nvg"] .wa-qr-card, [data-theme="nvg"] .io-print-surface, :root[data-polarity="nvg"] .io-print-surface { background: var(--bi-surface); color: var(--bi-ink); border-color: var(--bi-border-strong); }
 .bi-status-tag.warn { color: var(--bi-warn); }

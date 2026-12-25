@@ -154,4 +154,4 @@ export type { DowntimePacket, KitSplitSummary, LocationLevel, RecordsExportRow }
 export type { ViewKey, ParsedRoute } from "../routing";
 export { locateLanding, type LocateLanding } from "../routing";
 export { buildLocateRoute, type LocateRoute } from "../domain/locateRoute";
-export { readAndHashZip, type VerifiedZipPack } from "./packs/useZipPack";
+export { isPackManifestEntryName, parsePackManifest, readAndHashZip, type VerifiedZipPack } from "./packs/useZipPack";

@@ -1,4 +1,4 @@
-import { Component, useEffect, useMemo, useRef, useState, type ErrorInfo, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Menu, PackageOpen, Search } from "lucide-react";
 import {
   Badge,
@@ -33,12 +33,21 @@ import {
   saveSearch,
   type PaletteHomeState,
 } from "./paletteHome";
-import { normalizePackKey, packStorageKey, selectPackScopedData } from "../core/ports/facades/packScope";
+import { normalizePackKey } from "../core/ports/facades/packScope";
 import { loadServedMmpTasks, saveServedMmpTasks, servedStateReachable } from "./servedState";
 import type { ThemePolarity } from "../core/domain/themeTypes";
 import type { MmpTask } from "../core/ports/facades/mmp";
-import starterMmpByPack from "virtual:pack-mmp-tasks";
 import { destinationLabel, servedGroups } from "./destinations";
+import { buildPaletteHomeGroups, buildPaletteProviders } from "./paletteProviders";
+import { RouteErrorBoundary } from "./RouteErrorBoundary";
+import { formatShellTitle } from "./shellTitle";
+import {
+  flattenLocations,
+  readPersistedDrillOptions,
+  readPersistedMmpTasks,
+  writePersistedMmpTasks,
+  type MmpServedStanding,
+} from "./persistedState";
 import { PacksDrawer } from "./PacksDrawer";
 import { Home } from "../views/Home";
 import { Register } from "../views/find/Register";
@@ -60,113 +69,6 @@ import { ModelInspect } from "../views/inspect/ModelInspect";
 
 const MMP_REF_DATE = "2026-12-20";
 
-function lookupRegisteredDisplayName(key: string): string | undefined {
-  const reg =
-    typeof __PACK_REGISTRY__ !== "undefined" && Array.isArray(__PACK_REGISTRY__) ? __PACK_REGISTRY__ : [];
-  const norm = key.trim().toLowerCase().replace(/_/g, "-");
-  const hit = reg.find((p) => p.pack_id.toLowerCase() === norm || p.mos_id.toLowerCase() === norm);
-  return hit?.display_name;
-}
-
-function formatShellTitle(ready: boolean, population: string, displayName?: string): string {
-  if (!ready) return "Inventory Tracker";
-  const explicit = displayName?.trim();
-  if (explicit) return explicit;
-  const key = population.trim().toLowerCase();
-  if (!key) return "Inventory Tracker";
-  return lookupRegisteredDisplayName(key) ?? `${population.trim()} Tracker`;
-}
-
-class RouteErrorBoundary extends Component<
-  { routeKey: string; children: ReactNode; onRecover: () => void },
-  { error: Error | null }
-> {
-  state: { error: Error | null } = { error: null };
-
-  static getDerivedStateFromError(error: Error) {
-    return { error };
-  }
-
-  componentDidCatch(error: Error, info: ErrorInfo) {
-    void error;
-    void info;
-  }
-
-  componentDidUpdate(prevProps: { routeKey: string }) {
-    if (prevProps.routeKey !== this.props.routeKey && this.state.error) {
-      this.setState({ error: null });
-    }
-  }
-
-  render() {
-    if (this.state.error) {
-      return (
-        <section role="alert" data-testid="route-error-boundary">
-          <h2 className="ui-view-title">View could not render</h2>
-          <p className="ui-muted">{this.state.error.message}</p>
-          <Button
-            variant="primary"
-            onClick={() => {
-              this.setState({ error: null });
-              this.props.onRecover();
-            }}
-          >
-            Return to Home
-          </Button>
-        </section>
-      );
-    }
-    return this.props.children;
-  }
-}
-
-function readPersistedDrillOptions(): RegisterOptions | null {
-  if (typeof window === "undefined") return null;
-  const st = window.history.state as { drillOptions?: RegisterOptions | null } | null;
-  return st?.drillOptions ?? null;
-}
-
-function flattenLocations(nodes: LocationTreeNode[]): Array<{ id: string; name: string }> {
-  const out: Array<{ id: string; name: string }> = [];
-  const walk = (arr: LocationTreeNode[]) => {
-    for (const n of arr) {
-      out.push({ id: n.id, name: n.name });
-      if (n.children.length > 0) walk(n.children);
-    }
-  };
-  walk(nodes);
-  return out;
-}
-
-function readPersistedMmpTasks(packKey: string | null | undefined): MmpTask[] {
-  const norm = normalizePackKey(packKey);
-  if (!norm || norm === "none" || norm === "unloaded") return [];
-  if (typeof window !== "undefined") {
-    try {
-      const raw = window.localStorage.getItem(packStorageKey(norm, "mmp-tasks-v1"));
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) return parsed as MmpTask[];
-      }
-    } catch {
-      // ignore storage errors on restricted file:// origins
-    }
-  }
-  const seeded = selectPackScopedData((starterMmpByPack ?? {}) as Record<string, unknown[]>, norm);
-  return Array.isArray(seeded) ? (seeded as MmpTask[]) : [];
-}
-
-function writePersistedMmpTasks(packKey: string | null | undefined, tasks: MmpTask[]): void {
-  const norm = normalizePackKey(packKey);
-  if (!norm || norm === "none" || norm === "unloaded") return;
-  if (typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(packStorageKey(norm, "mmp-tasks-v1"), JSON.stringify(tasks));
-  } catch {
-    // ignore storage errors on restricted file:// origins
-  }
-}
-
 const CHORD_ROUTES: Record<string, ViewKey> = {
   h: "home",
   r: "register",
@@ -182,19 +84,6 @@ const CHORD_ROUTES: Record<string, ViewKey> = {
   w: "wp",
   d: "readiness",
 };
-
-/** The board's standing in the deployment's served state: the
- * doc hash pushes ride, the doc they preserve, and the task
- * JSON last known to stand served (an unchanged set is not
- * pushed again). The ref carrying it stands null where the
- * served state does not stand for the pack: the local store
- * alone carries the board. */
-interface MmpServedStanding {
-  packId: string;
-  baseHash: string;
-  doc: Record<string, unknown>;
-  json: string;
-}
 
 /** The composition root: route, pack and polarity wiring, the nav
  * forms, the packs drawer, the palette providers, the view switch.
@@ -240,17 +129,22 @@ export function App() {
 
   // Served values standing on the nav rows, read from the ports the
   // shell already holds: a row with no served value stands bare.
+  const flatLocations = useMemo(
+    () => flattenLocations(locationTree.roots),
+    [locationTree.roots],
+  );
+
   const navValues = useMemo<Record<string, string>>(() => {
     const values: Record<string, string> = {};
     if (analytics.baseline.shortfalls > 0) values.home = String(analytics.baseline.shortfalls);
     if (analytics.baseline.totalItems > 0)
       values.register = analytics.baseline.totalItems.toLocaleString();
-    const flatCount = flattenLocations(locationTree.roots).length;
+    const flatCount = flatLocations.length;
     if (flatCount > 0) values.place = String(flatCount);
     if (plateDetail.plates.length > 0) values.plates = String(plateDetail.plates.length);
     if (countSession.sessions.length > 0) values.sessions = String(countSession.sessions.length);
     return values;
-  }, [analytics.baseline, locationTree.roots, plateDetail.plates, countSession.sessions]);
+  }, [analytics.baseline, flatLocations, plateDetail.plates, countSession.sessions]);
   const groups = useMemo(() => servedGroups(navValues), [navValues]);
 
   useEffect(() => {
@@ -444,155 +338,33 @@ export function App() {
     }
   }, [view, param]);
 
-  const paletteProviders: PaletteProvider[] = useMemo(() => {
-    const flatLocations = flattenLocations(locationTree.roots);
-    const routePack = activePackStorageId ?? packs.population;
-    const land = (kind: "item" | "plate" | "location", entityId: string) => () => {
-      window.location.hash = buildLocateRoute({ pack: routePack, kind, entityId });
-    };
-    return [
-      {
-        id: "destinations",
-        entries: () =>
-          groups.flatMap((g) =>
-            g.destinations.map((d) => ({
-              id: d.key,
-              name: d.label,
-              type: "Destination",
-              hint: g.label ?? undefined,
-              run: () => navigate(d.key as ViewKey),
-            })),
-          ),
-      },
-      {
-        // The whole standing population, uncapped: the palette's
-        // model matches over every record the pack serves.
-        id: "records",
-        entries: (query: string) => {
-          if (!query.trim()) return [];
-          return analytics.items.map((it) => ({
-            id: it.id,
-            name: it.label,
-            code: it.id,
-            type: "Record",
-            hint: it.partNumber || it.nsn || undefined,
-            run: land("item", it.id),
-          }));
-        },
-      },
-      {
-        id: "plates",
-        entries: (query: string) => {
-          if (!query.trim()) return [];
-          return plateDetail.plates.map((p) => ({
-            id: String(p.id),
-            name: String(p.system || p.title || p.id),
-            code: String(p.id),
-            type: "Plate",
-            hint: p.figure_no ? `Fig. ${String(p.figure_no)}` : undefined,
-            run: land("plate", String(p.id)),
-          }));
-        },
-      },
-      {
-        id: "locations",
-        entries: (query: string) => {
-          if (!query.trim()) return [];
-          return flatLocations.map((loc) => ({
-            id: loc.id,
-            name: loc.id === "__unlocated__" ? "Unlocated" : loc.name || loc.id,
-            code: loc.id === "__unlocated__" ? undefined : loc.id,
-            type: "Place",
-            hint: undefined,
-            run:
-              loc.id === "__unlocated__"
-                ? () => navigate("place", loc.id)
-                : land("location", loc.id),
-          }));
-        },
-      },
-      {
-        id: "sessions",
-        entries: (query: string) => {
-          if (!query.trim()) return [];
-          return countSession.sessions.map((s) => ({
-            id: String(s.id),
-            name: String(s.scope_ref || s.id),
-            code: String(s.id),
-            type: "Session",
-            hint: s.state ? String(s.state) : undefined,
-            run: () => navigate("sessions", String(s.id)),
-          }));
-        },
-      },
-      {
-        id: "acts",
-        entries: () => [
-          {
-            id: "act-packs",
-            name: "Open Packs and Storage Drawer",
-            type: "Act",
-            hint: "Drawer",
-            run: () => setPacksOpen(true),
-          },
-          {
-            id: "act-identify",
-            name: "Identify a Part",
-            type: "Act",
-            hint: "Sheet",
-            run: () => setIdentifyOpen(true),
-          },
-        ],
-      },
-    ];
-  }, [
-    groups,
-    analytics.items,
-    locationTree.roots,
-    plateDetail.plates,
-    countSession.sessions,
-    activePackStorageId,
-    packs.population,
-    navigate,
-  ]);
+  const paletteProviders: PaletteProvider[] = useMemo(
+    () =>
+      buildPaletteProviders({
+        groups,
+        items: analytics.items,
+        plates: plateDetail.plates,
+        sessions: countSession.sessions,
+        flatLocations,
+        routePack: activePackStorageId ?? packs.population,
+        navigate,
+        onOpenPacks: () => setPacksOpen(true),
+        onOpenIdentify: () => setIdentifyOpen(true),
+      }),
+    [
+      groups,
+      analytics.items,
+      flatLocations,
+      plateDetail.plates,
+      countSession.sessions,
+      activePackStorageId,
+      packs.population,
+      navigate,
+    ],
+  );
 
   const paletteHomeGroups: PaletteHomeGroup[] = useMemo(
-    () => [
-      {
-        id: "recent-searches",
-        label: "Recent searches",
-        entries: paletteHome.recentSearches.map((e) => ({
-          id: `recent-search:${e.text}`,
-          name: e.text,
-          type: "Search",
-          keepOpen: true,
-          run: () => setPaletteSeed(e.text),
-        })),
-      },
-      {
-        id: "saved-searches",
-        label: "Saved searches",
-        entries: paletteHome.savedSearches.map((e) => ({
-          id: `saved-search:${e.text}`,
-          name: e.name,
-          type: "Search",
-          keepOpen: true,
-          run: () => setPaletteSeed(e.text),
-        })),
-      },
-      {
-        id: "recently-viewed",
-        label: "Recently viewed",
-        entries: paletteHome.recentViews.map((v) => ({
-          id: `recent-view:${v.hash}`,
-          name: v.label,
-          type: v.type,
-          run: () => {
-            window.location.hash = v.hash;
-          },
-        })),
-      },
-    ],
+    () => buildPaletteHomeGroups(paletteHome, setPaletteSeed),
     [paletteHome],
   );
 

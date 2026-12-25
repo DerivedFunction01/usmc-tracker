@@ -1,5 +1,5 @@
 /* Optional lazy PDF.js renderer adapter (hosted-web build only). */
-import type { MediaTextSpan, PdfEngineAdapter } from "./MediaViewer";
+import type { MediaTextSpan, PdfEngineAdapter } from "./viewer/MediaViewer";
 
 interface PdfJsViewport {
   width: number;

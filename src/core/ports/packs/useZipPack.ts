@@ -4,6 +4,8 @@
 import { sha256Hex, subtleAvailable } from "../../hash";
 import { readPack, type PackFiles } from "../../packio";
 
+export { isPackManifestEntryName, parsePackManifest } from "../../packio";
+
 export interface VerifiedZipPack {
   files: PackFiles;
   sha256: string | null;
