@@ -5456,3 +5456,91 @@ closed-verified 49, closed-other 4),
 closed residue lines 21, all-time total
 536; standing whole plus residues
 equals the all-time total.
+Maintenance 2026-12-25 (the OH-04
+renderer-ingest and OCR landing
+carriage; the build's transport at
+3fff856 on branch
+oh04-renderer-ingest-ocr-2026-12-24,
+rebased over dev at 3e926b2 and landed
+on dev at d8657fa, verified by
+ls-remote): OH-04's two named residue
+legs stand built, exercised, and
+landed. The purpose-built renderer
+ingest (erratum price 4.5) stands as
+tools/media-ingest.mjs: a rendered
+source document enters the media
+mappings as a first-class carried
+asset, its pages as carried page
+assets bound to plates, every payload
+content-addressed in the pack's asset
+zip and self-verified after writing.
+The OCR leg (1.5) stands inside it:
+searchable text read from carried
+rendered material stands as a
+text-layer payload in the standing
+pdf-text-layer-v1 surface, its source
+recorded on the layer. Exercise on
+standing material (TM 9-2320-280-24P-1,
+the acquired source whose sha256
+stands in source_manuals): pages 104
+and 626 ingested with native layers,
+page 538 (Figure 144) with the OCR
+layer (127 spans, text_source ocr);
+media assets 910 to 914, media
+mappings 17,349 to 17,352 (the three
+documents mappings MAP-MT-058 to
+MAP-MT-060 binding the pages to
+PLT-MT-F20, PLT-MT-F169, PLT-MT-F144);
+all 10 new payload keys resolve in
+the asset zip with matching content
+hashes, and full-text search over the
+Figure 144 layer finds Figure 144,
+PART OF ITEM, Control Arms, and
+Mounting Hardware, none of which the
+page's caption-stub native layer
+carries. Verification on the landed
+tree: typecheck clean; test:unit
+187/187; test:db all PASS;
+pack-completeness PASS (4 packs, 0
+errors); pack-layout 0 errors and 7
+notices (the second-mesh-home
+baseline class the transport carried
+at its older base stands cured on
+the landed tree). The rebase's one
+conflict stood in
+packs/motor-t/pack-manifest.json and
+resolved as dev's form plus the
+delta's files[] entry for the carried
+document, proven by parsed-object
+comparison. No row moves in this act:
+the act record names the two legs,
+not rows, and every row OH-04 claims
+already stands at
+implemented-unverified on the OH-04
+carriage (RP-136 at closed-other);
+the legs' evidence is recorded here
+against that population, whose
+closure awaits the critic account as
+their faces state. Programme note,
+no row's state changing on it: the
+motor-t asset zip now stands at
+99.37 MiB, about 0.6 MiB under the
+host's 100 MB single-file limit,
+which rejected this act's first push
+at 100.04 MB; the deterministic
+lossless qpdf re-wrap is what keeps
+whole-document carriage possible in
+this pack today. Further
+whole-document carriage into motor-t
+will cross the ceiling; a
+programme-level carriage decision
+(split carriage, a larger-file host
+form, or LFS) is owed before the
+next document ingest into this pack.
+Settled face after this act: standing
+whole 515 unique (open 294,
+implemented-unverified 168,
+closed-verified 49, closed-other 4),
+closed residue lines 21, all-time total
+536; standing whole plus residues
+equals the all-time total.
