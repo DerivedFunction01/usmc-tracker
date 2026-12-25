@@ -49,5 +49,5 @@ None stands. The project has no client; the owner's rulings stand in the program
 
 ## Approved-design locations
 
-- Flow and navigation: the flow-navigation design of record stands as a single copy in this repository on the records branch (gap-register-2026-12-20) at docs/designs/FLOW-NAVIGATION-DESIGN-2026-12-21.md; the frontend rework design stands in the programme's plan home (eaf-inventory-research/.plans/2026-12-23-frontend-rework-design.md). The settings boundary a run grades against is the flow design's section 3.6 as the rework design restates it; a run that cannot reach the design at these locations records the apparatus legs unexercised, never passed.
+- Flow and navigation: the flow-navigation design of record stands as a single copy in this repository on the records branch, in that branch's designs directory (docs/designs), under the flow-navigation design name; the frontend rework design stands beside it in the programme's plan home, under the frontend rework design name. The settings boundary a run grades against is the flow design's section 3.6 as the rework design restates it; a run that cannot reach the design at these locations records the apparatus legs unexercised, never passed.
 - Component kit: the spec-driven-starter UI kit; surfaces render from the kit's components, and a look the kit does not carry is a defect regardless of quality.
