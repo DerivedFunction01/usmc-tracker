@@ -241,6 +241,14 @@ export function setItemCondition(
 /* ---- Register queries ---- */
 
 export function listSystems(db: TrackerDb): Row[] {
+  const itemCols = tableColumns(db, "items");
+  if (!itemCols.has("system_or_kit")) {
+    // A schema vintage with no system column: every row stands
+    // system-less, and the population reads as the one system-less
+    // group, the same form the GROUP BY returns for NULL systems.
+    const row = db.queryOne("SELECT COUNT(*) AS n FROM items");
+    return [{ system: null, n: Number(row?.n ?? 0) }];
+  }
   return db.query(
     `SELECT system_or_kit AS system, COUNT(*) AS n FROM items
       GROUP BY system_or_kit ORDER BY system_or_kit`

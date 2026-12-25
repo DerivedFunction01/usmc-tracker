@@ -30,6 +30,44 @@ export interface AnalyticsItemRow {
   sourceRef: string;
 }
 
+/** The fields of an item record the register search reads: the
+ * identity fields a row stands by, each read as standing text. A
+ * row with no system stated carries an empty system field here;
+ * the search reads the row's standing fields whole, so a
+ * system-less row is reachable by each of them in its own right. */
+export interface ItemSearchSource {
+  id?: unknown;
+  canonical_name?: unknown;
+  name_as_written?: unknown;
+  part_number?: unknown;
+  nsn?: unknown;
+  system_or_kit?: unknown;
+  location_id?: unknown;
+}
+
+const ITEM_SEARCH_FIELDS = [
+  "id",
+  "canonical_name",
+  "name_as_written",
+  "part_number",
+  "nsn",
+  "system_or_kit",
+  "location_id",
+] as const;
+
+/** The register search's one predicate, owned here so every
+ * surface that filters the register population reads a row the
+ * same way: the query, trimmed and lowered, must stand in the
+ * row's search text. An empty query matches every row. No field
+ * gates the match, so a row stands reachable under the whole
+ * population reading and by every field it carries. */
+export function itemMatchesSearch(item: ItemSearchSource, query: string): boolean {
+  const q = query.trim().toLowerCase();
+  if (!q) return true;
+  const hay = ITEM_SEARCH_FIELDS.map((f) => String(item[f] ?? "").toLowerCase()).join(" ");
+  return hay.includes(q);
+}
+
 export interface ShadowBoardItem {
   id: string;
   nomenclature: string;

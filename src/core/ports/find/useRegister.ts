@@ -17,6 +17,9 @@ import {
 } from "../../queries";
 import { attachPhoto as actAttachPhoto } from "../../sessions";
 import { fscOfNsn } from "../../domain/identifiers";
+import { itemMatchesSearch } from "../../domain/itemProjections";
+
+export { itemMatchesSearch } from "../../domain/itemProjections";
 import { useStoreVersion } from "../store/useStoreSubscription";
 
 export interface RegisterOptions {
@@ -102,7 +105,6 @@ export function useRegister(
           if (sf.item_id) sfByItem.set(String(sf.item_id), String(sf.class ?? ""));
         }
       }
-      const q = (options?.search ?? "").trim().toLowerCase();
       items = base.filter((row) => {
         if (options?.shortfallClass) {
           const itemClass = sfByItem.get(String(row.id)) ?? String(row.status ?? "");
@@ -126,17 +128,7 @@ export function useRegister(
           if (options.conditionStatus === "UNSET" && cond !== "") return false;
           if (options.conditionStatus !== "UNSET" && cond !== options.conditionStatus.toUpperCase()) return false;
         }
-        if (q) {
-          const hay = [
-            row.id,
-            row.canonical_name,
-            row.name_as_written,
-            row.part_number,
-            row.nsn,
-            row.system_or_kit,
-          ].map((x) => String(x ?? "").toLowerCase()).join(" ");
-          if (!hay.includes(q)) return false;
-        }
+        if (!itemMatchesSearch(row, options?.search ?? "")) return false;
         return true;
       });
     } else if (selectedSystem) {

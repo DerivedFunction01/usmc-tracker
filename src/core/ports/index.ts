@@ -31,6 +31,7 @@ export { useIdentify, type IdentifyPort } from "./find/useIdentify";
 export { useRecordsExport, type RecordsExportPort } from "./find/useRecordsExport";
 export { usePacks, type PacksPort } from "./packs/usePacks";
 export {
+  itemMatchesSearch,
   useRegister,
   type RegisterOptions,
   type RegisterPort,

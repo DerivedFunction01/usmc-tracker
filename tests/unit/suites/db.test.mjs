@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { loadCore } from "../harness.mjs";
 
-const { TrackerDb, queries, sessions } = await loadCore();
+const { TrackerDb, queries, sessions, itemProjections } = await loadCore();
 
 async function fixtureDb() {
   const db = await TrackerDb.emptyWithRecordsSchema();
@@ -118,6 +118,63 @@ test("queries: systems group the population", async () => {
   assert.deepEqual(queries.listSystems(db).map((r) => r.system), ["SYS-1", "SYS-2"]);
   assert.deepEqual(queries.listItemsBySystem(db, "SYS-2").map((r) => r.id), ["ITM-3", "ITM-4"]);
   assert.equal(queries.listAllItems(db).length, 4);
+  db.close();
+});
+
+/* A population carrying a system-less row: the row stands in the
+ * whole population, in its own system-less group, and in the
+ * identify candidate set, reachable by every field it carries. */
+async function systemlessDb() {
+  const db = await TrackerDb.emptyWithRecordsSchema();
+  db.run("INSERT INTO locations VALUES ('LOC-A', NULL, 'Bay A')");
+  db.run(
+    "INSERT INTO items (id, location_id, plate_id, callout_no, qty_on_hand_num, canonical_name, name_as_written, part_number, nsn, system_or_kit) VALUES ('KIT-ROW-5', 'LOC-A', 'PLT-9', '8', 2, 'Parts Kit, Test Joint', 'PARTS KIT, TEST JOINT', 'PN-KIT-5', '1000-00-000-0005', NULL)"
+  );
+  db.run(
+    "INSERT INTO items (id, location_id, plate_id, callout_no, qty_on_hand_num, canonical_name, name_as_written, part_number, nsn, system_or_kit) VALUES ('ITM-6', 'LOC-A', NULL, NULL, 1, 'Bracket', 'BRACKET', 'PN-6', '1000-00-000-0006', 'SYS-9')"
+  );
+  return db;
+}
+
+test("queries: a system-less row stands in the population whole and in its own group", async () => {
+  const db = await systemlessDb();
+  assert.deepEqual(queries.listAllItems(db).map((r) => r.id), ["ITM-6", "KIT-ROW-5"]);
+  assert.deepEqual(queries.listItemsBySystem(db, null).map((r) => r.id), ["KIT-ROW-5"]);
+  assert.deepEqual(queries.listItemsBySystem(db, "SYS-9").map((r) => r.id), ["ITM-6"]);
+  const groups = queries.listSystems(db).map((r) => [r.system, Number(r.n)]);
+  assert.deepEqual(groups, [[null, 1], ["SYS-9", 1]]);
+  db.close();
+});
+
+test("queries: a schema vintage with no system column reads as one system-less group", async () => {
+  const db = await TrackerDb.emptyWithRecordsSchema();
+  db.run("ALTER TABLE items DROP COLUMN system_or_kit");
+  db.run(
+    "INSERT INTO items (id, canonical_name, part_number, nsn) VALUES ('KIT-ROW-5', 'Parts Kit, Test Joint', 'PN-KIT-5', '1000-00-000-0005')"
+  );
+  assert.deepEqual(queries.listSystems(db), [{ system: null, n: 1 }]);
+  assert.deepEqual(queries.listItemsBySystem(db, null).map((r) => r.id), ["KIT-ROW-5"]);
+  assert.equal(queries.listAllItems(db).length, 1);
+  db.close();
+});
+
+test("search: the register predicate reaches a system-less row by every field it carries", async () => {
+  const db = await systemlessDb();
+  const row = queries.getItemById(db, "KIT-ROW-5");
+  assert.equal(itemProjections.itemMatchesSearch(row, "KIT-ROW-5"), true);
+  assert.equal(itemProjections.itemMatchesSearch(row, "test joint"), true);
+  assert.equal(itemProjections.itemMatchesSearch(row, "PN-KIT-5"), true);
+  assert.equal(itemProjections.itemMatchesSearch(row, "1000-00-000-0005"), true);
+  assert.equal(itemProjections.itemMatchesSearch(row, "LOC-A"), true);
+  assert.equal(itemProjections.itemMatchesSearch(row, ""), true);
+  assert.equal(itemProjections.itemMatchesSearch(row, "absent-term"), false);
+  db.close();
+});
+
+test("queries: identify candidates cover a system-less row by its part number", async () => {
+  const db = await systemlessDb();
+  assert.deepEqual(queries.searchIdentifyCandidates(db, "PN-KIT-5").map((r) => r.id), ["KIT-ROW-5"]);
+  assert.deepEqual(queries.searchIdentifyCandidates(db, "1000-00-000-0005").map((r) => r.id), ["KIT-ROW-5"]);
   db.close();
 });
 

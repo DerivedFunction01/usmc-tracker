@@ -20,6 +20,7 @@ import {
   type StatusTone,
 } from "../../ui";
 import {
+  itemMatchesSearch,
   useCountSession,
   useItemMovements,
   useKitSplits,
@@ -245,26 +246,12 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
   }, [reg.items]);
 
   const filteredItems = useMemo(() => {
-    const q = localSearch.trim().toLowerCase();
     return reg.items.filter((row) => {
       if (statusFilter) {
         const st = String(row.verification_status ?? "").trim() || "__unset__";
         if (st !== statusFilter) return false;
       }
-      if (q) {
-        const hay = [
-          row.id,
-          row.canonical_name,
-          row.name_as_written,
-          row.part_number,
-          row.nsn,
-          row.system_or_kit,
-          row.location_id,
-        ]
-          .map((x) => String(x ?? "").toLowerCase())
-          .join(" ");
-        if (!hay.includes(q)) return false;
-      }
+      if (!itemMatchesSearch(row, localSearch)) return false;
       return true;
     });
   }, [reg.items, localSearch, statusFilter]);
