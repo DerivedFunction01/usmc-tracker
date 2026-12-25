@@ -6,7 +6,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CARRIED_PY_LEGS, INTERNAL_LEGS, TARGET_LEGS, blockingLegs, discoverJsLegs } from "./registry.mjs";
+import { CARRIED_PY_LEGS, TARGET_LEGS, blockingLegs, discoverJsLegs } from "./registry.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(HERE, "..", "..");
@@ -208,8 +208,8 @@ function main() {
     const srvTsconfig = join(target, "server", "tsconfig.json");
     const compiledRouter = join(target, "server", "dist", "server", "src", "router.js");
     const compiledApi = join(target, "server", "dist", "api", "index.js");
-    let okSrv = false;
-    let srvSummary = "";
+    let okSrv;
+    let srvSummary;
     if (existsSync(tscBin) && existsSync(srvTsconfig)) {
       const r = runCmd(tscBin, ["-p", srvTsconfig, "--noEmit"], target);
       okSrv = r.rc === 0;

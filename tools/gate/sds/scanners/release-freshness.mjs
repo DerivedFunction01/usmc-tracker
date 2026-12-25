@@ -8,7 +8,6 @@ import {
   formatResult,
   makeFinding,
   readJsonSafe,
-  relPath,
   runScannerCli,
   sha256Hex,
   withTempDir,

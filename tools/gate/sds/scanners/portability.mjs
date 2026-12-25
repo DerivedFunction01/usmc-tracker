@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { formatResult, makeFinding, runScannerCli, withTempDir, writeFile } from "../common.mjs";
-import { CODE_SUFFIXES, readLinesStrict, relPosix, suffixOf, trackedPaths, walkTracked } from "../population.mjs";
+import { CODE_SUFFIXES, readLinesStrict, relPosix, trackedPaths, walkTracked } from "../population.mjs";
 
 const SCAN_SUFFIXES = [
   ".py", ".md", ".toml", ".yaml", ".yml", ".json", ".ts",

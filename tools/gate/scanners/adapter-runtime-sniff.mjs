@@ -15,7 +15,6 @@ function resolveTargetDir(argv) {
   return positional || ".";
 }
 const rootDir = path.resolve(resolveTargetDir(args));
-const adaptersDir = path.join(rootDir, "src", "adapters");
 
 const PATTERNS = [
   { id: "RUNTIME-SNIFF-WINDOW-LOC", re: /\bwindow\s*\.\s*location\b/g },

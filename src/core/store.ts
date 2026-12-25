@@ -12,7 +12,6 @@ import {
   getAllowedPackIds,
   getDefaultStarterPackId,
   getPackDescriptor,
-  getRegisteredPacks,
   SENTINEL_STORAGE_KEY,
   UNLOADED_STORAGE_KEY,
   normalizePackKey,

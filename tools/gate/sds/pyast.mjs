@@ -9,7 +9,7 @@ const MULTI_OPS = [
   "<<", ">>", "+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "...",
 ];
 
-function decodeString(raw, prefix, quote, triple) {
+function decodeString(raw, prefix, _quote, _triple) {
   let body = raw;
   const isRaw = prefix.toLowerCase().includes("r");
   if (!isRaw) {

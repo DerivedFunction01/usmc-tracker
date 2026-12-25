@@ -9,10 +9,8 @@ import { store } from "../../instance";
 import { getItemById, getLocationById, getPlateById } from "../../queries";
 import { useStoreVersion } from "../store/useStoreSubscription";
 import type {
-  MediaEntityKind,
   MediaMappingRecord,
   MediaMappingRelation as MediaRelation,
-  NormalizedRegion,
 } from "../../domain/itemProjections";
 
 export type {

@@ -14,7 +14,6 @@ import {
   checkUiCopyAndRawEnums,
   checkWildcardPostmessage,
   makeFinding,
-  pySplitlines,
   scanXlsxForCrossPackLeaks,
   sha256File,
 } from "../../cp016-extensions.mjs";

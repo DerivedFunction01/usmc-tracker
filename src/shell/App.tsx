@@ -545,7 +545,6 @@ export function App() {
         ],
       },
     ];
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     groups,
     analytics.items,

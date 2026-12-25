@@ -46,7 +46,7 @@ export const SHELL_CHAIN_RE = /\s&&\s/;
 export const SHELL_PIPE_RE = /\s\|\s/;
 export const NETWORK_CALL_RE = /\b(?:fetch|XMLHttpRequest)\s*\(\s*['"]https?:\/\//;
 export const EXT_TAG_RE = /<(?:script|link|img|iframe)\b[^>]*\b(?:src|href)\s*=\s*['"]https?:\/\/[^'"]+['"]/i;
-export const URL_RE = /https?:\/\/[^\s'"<>\\\)]+/g;
+export const URL_RE = /https?:\/\/[^\s'"<>\\)]+/g;
 export const SW_PATTERNS = [
   ["sw-register", /serviceWorker\.register\s*\(/],
   ["sw-navigator", /navigator\.serviceWorker\b/],

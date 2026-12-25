@@ -59,7 +59,6 @@ export function Triage({ onNavigate }: Props) {
 
   useEffect(() => {
     setNoteDraft(current?.decision?.note ?? "");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current?.itemId]);
 
   const act = async (status: TriageStatus, locId: string | null) => {

@@ -94,7 +94,7 @@ function population(root) {
   }
   const files = [];
   for (const p of candidates) {
-    let isFile = false;
+    let isFile;
     try {
       isFile = fs.statSync(p).isFile();
     } catch {

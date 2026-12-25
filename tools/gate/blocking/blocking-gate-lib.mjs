@@ -88,9 +88,11 @@ export function relPosix(root, p) {
   return relative(root, p).replace(/\\/g, "/");
 }
 
+const LINE_BOUNDARY_RE = new RegExp("\\r\\n|\\r|\\n|\\v|\\f|" + [0x1c, 0x1d, 0x1e, 0x85].map((c) => String.fromCharCode(c)).join("|") + "|\\u2028|\\u2029");
+
 export function splitLines(text) {
   if (text === "") return [];
-  const parts = text.split(/\r\n|\r|\n|\v|\f|\x1c|\x1d|\x1e|\x85|\u2028|\u2029/);
+  const parts = text.split(LINE_BOUNDARY_RE);
   if (parts.length > 1 && parts[parts.length - 1] === "") parts.pop();
   return parts;
 }
@@ -124,7 +126,7 @@ export function walkFiles(root, suffixes = null) {
     for (const ent of entries) {
       const full = join(dir, ent.name);
       if (ent.isSymbolicLink()) {
-        let st = null;
+        let st;
         try {
           st = statSync(full);
         } catch {

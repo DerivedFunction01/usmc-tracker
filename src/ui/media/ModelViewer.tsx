@@ -57,36 +57,6 @@ function amvToken(name: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "currentColor";
 }
 
-function normalizeZUpToYUp(m: EmbeddedMesh): EmbeddedMesh {
-  const srcV = m.v || [];
-  const nv = new Array<number>(srcV.length);
-  let minX = Infinity, minY = Infinity, minZ = Infinity;
-  let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
-  for (let i = 0; i + 2 < srcV.length; i += 3) {
-    const nx = srcV[i];
-    const ny = srcV[i + 2];
-    const nz = -srcV[i + 1];
-    nv[i] = nx;
-    nv[i + 1] = ny;
-    nv[i + 2] = nz;
-    if (nx < minX) minX = nx; if (nx > maxX) maxX = nx;
-    if (ny < minY) minY = ny; if (ny > maxY) maxY = ny;
-    if (nz < minZ) minZ = nz; if (nz > maxZ) maxZ = nz;
-  }
-  if (!Number.isFinite(minX)) return m;
-  const cx = (minX + maxX) / 2;
-  const cy = (minY + maxY) / 2;
-  const cz = (minZ + maxZ) / 2;
-  const span = Math.max(0.1, maxX - minX, maxY - minY, maxZ - minZ);
-  return {
-    ...m,
-    v: nv,
-    bbox: [minX, minY, minZ, maxX, maxY, maxZ],
-    center: [cx, cy, cz],
-    span,
-  };
-}
-
 function getSemanticVehicleFill(groupName: string, theme: string, fallback: string): string {
   const g = (groupName || "").toLowerCase();
   const isNvg = theme === "nvg";

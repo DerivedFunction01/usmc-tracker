@@ -80,7 +80,7 @@ const IGNORE_PIPE_PATTERNS = [
   /:\s*(?:readonly\s+)?["'\\.\w<>[\]]+\s*\|\s*["'\\.\w<>[\]]+/,
   /\bconst\s+\w+\s*:\s*["'\\.\w<>[\]]+\s*\|\s*["'\\.\w<>[\]]+/,
   /\s\|\s*(?:undefined|null)\s*;?$/,
-  /^\s*(?:readonly\s+)?\w+\??:\s*["'\./\w<>\[\]-]+\s*\|\s*["'\./\w<>\[\]-]+/,
+  /^\s*(?:readonly\s+)?\w+\??:\s*["'./\w<>[\]-]+\s*\|\s*["'./\w<>[\]-]+/,
 ];
 
 // Exact fragment of a framework bundle's attribute-name regex:

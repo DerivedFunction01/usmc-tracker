@@ -488,9 +488,7 @@ function main() {
   for (const [fp, items] of fpBuckets.entries()) {
     if (items.length < 2) continue;
     const distinctTypes = Array.from(new Set(items.map((x) => x.typeKey)));
-    const distinctClasses = Array.from(new Set(items.map((x) => x.assetClass)));
     if (distinctTypes.length > 1) {
-      const severity = items[0].v <= 100 || items[0].f <= 90 || distinctClasses.length > 1 ? "FAIL" : "FAIL";
       templateCollapses.push({
         fingerprint: fp,
         count: items.length,

@@ -11,8 +11,8 @@ export function xmlWellFormedError(txt) {
   const stack = [];
   let rootSeen = false;
   let rootClosed = false;
-  const NAME_START = /[A-Za-z_:]|[^\x00-\x7F]/;
-  const NAME_CHAR = /[A-Za-z0-9_.:-]|[^\x00-\x7F]/;
+  const NAME_START = new RegExp("[A-Za-z_:]|[^" + String.fromCharCode(0) + "-" + String.fromCharCode(0x7f) + "]");
+  const NAME_CHAR = new RegExp("[A-Za-z0-9_.:-]|[^" + String.fromCharCode(0) + "-" + String.fromCharCode(0x7f) + "]");
   const readName = (pos) => {
     if (pos >= n || !NAME_START.test(txt[pos])) return null;
     let j = pos + 1;

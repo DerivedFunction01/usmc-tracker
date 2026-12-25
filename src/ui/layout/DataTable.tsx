@@ -71,7 +71,6 @@ export function DataTable<T>({
   });
   useEffect(() => {
     pager.setPageSize(effectivePageSize);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [effectivePageSize]);
 
   const visibleColumns = phone ? columns.filter((c) => c.priority) : columns;

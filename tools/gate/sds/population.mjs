@@ -37,7 +37,7 @@ export function suffixOf(name) {
   return base.slice(idx);
 }
 
-const LINE_BOUNDARY = /\r\n|\r|\n|\v|\f|\x1c|\x1d|\x1e|\x85|\u2028|\u2029/;
+const LINE_BOUNDARY = new RegExp("\\r\\n|\\r|\\n|\\v|\\f|" + [0x1c, 0x1d, 0x1e, 0x85].map((c) => String.fromCharCode(c)).join("|") + "|\\u2028|\\u2029");
 
 // Python str.splitlines(): boundaries as Python draws them,
 // and no trailing empty piece after a final boundary.

@@ -29,7 +29,7 @@ const HARDCODE_SCOPE_PREFIXES = [
 
 // Python re.escape (3.7+): escapes ()[]{}?*+-|^$\\.&~# and whitespace.
 function pyReEscape(s) {
-  return s.replace(/[()\[\]{}?*+\-|^$\\.&~#\s]/g, (c) => "\\" + c);
+  return s.replace(/[()[\]{}?*+\-|^$\\.&~#\s]/g, (c) => "\\" + c);
 }
 
 // The Python form derives the pack-ID set from the repo root found

@@ -157,7 +157,7 @@ const virtualPackDataPlugin = {
             const key = d.trim().toLowerCase().replace(/_/g, "-");
             byPack[key] = JSON.parse(readFileSync(candidate, "utf8"));
           } catch (err) {
-            throw new Error(`Invalid JSON in ${candidate}: ${err instanceof Error ? err.message : String(err)}`);
+            throw new Error(`Invalid JSON in ${candidate}: ${err instanceof Error ? err.message : String(err)}`, { cause: err });
           }
         }
       }

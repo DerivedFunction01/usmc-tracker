@@ -75,7 +75,7 @@ function loadDenylistFile(filePath, label) {
   try {
     stat = statSync(filePath);
   } catch (err) {
-    throw new Error(`Cannot stat ${label} file: ${err.message}`);
+    throw new Error(`Cannot stat ${label} file: ${err.message}`, { cause: err });
   }
   if (!stat.isFile() || stat.size === 0) {
     throw new Error(`${label} file is empty or not a regular file: ${filePath}`);
@@ -84,7 +84,7 @@ function loadDenylistFile(filePath, label) {
   try {
     raw = readFileSync(filePath, "utf8");
   } catch (err) {
-    throw new Error(`Failed reading ${label} file: ${err.message}`);
+    throw new Error(`Failed reading ${label} file: ${err.message}`, { cause: err });
   }
   if (!raw.trim()) {
     throw new Error(`${label} file is blank: ${filePath}`);
@@ -93,7 +93,7 @@ function loadDenylistFile(filePath, label) {
   try {
     parsed = JSON.parse(raw);
   } catch (err) {
-    throw new Error(`Malformed JSON in ${label} file: ${err.message}`);
+    throw new Error(`Malformed JSON in ${label} file: ${err.message}`, { cause: err });
   }
   if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.rules)) {
     throw new Error(`${label} JSON must contain a non-empty 'rules' array`);
@@ -115,7 +115,7 @@ function loadDenylistFile(filePath, label) {
     try {
       re = new RegExp(r.pattern, flags);
     } catch (err) {
-      throw new Error(`Rule '${r.id}' in ${label} has invalid regex: ${err.message}`);
+      throw new Error(`Rule '${r.id}' in ${label} has invalid regex: ${err.message}`, { cause: err });
     }
     compiled.push({
       id: r.id,

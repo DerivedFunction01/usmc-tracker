@@ -3,7 +3,6 @@
 // the cap is an error; tracked files are the population,
 // and band growth past HEAD is an error.
 import { execFileSync } from "node:child_process";
-import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { formatResult, makeFinding, runScannerCli, withTempDir, writeFile } from "../common.mjs";
@@ -15,7 +14,6 @@ import {
   readTextStrict,
   relPosix,
   suffixOf,
-  trackedPaths,
   walkFilesPy,
 } from "../population.mjs";
 
