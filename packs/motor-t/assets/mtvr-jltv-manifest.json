@@ -13,7 +13,7 @@
  },
  "families": [
   {
-   "family_id": "JLTV_M1279_ITER-1",
+   "family_id": "JLTV-M1279",
    "group": "mtvr-jltv",
    "label": "Jltv M1279 Iter 1",
    "fidelity_tier": "provisional_proxy",
@@ -32,9 +32,9 @@
      "sha256": "9bcf566a9cc470bd7cac81a165124a40b5de978473665def58d4fb3aedcf2564"
     },
     "spec_json": {
-     "path": "geometry/mtvr-jltv/jltv_m1279_iter-1.spec.json",
-     "bytes": 7695,
-     "sha256": "344f169aada8e6f13d020dc0d9faa71fec6cda4a92e01331071095c263a4b334"
+     "path": "geometry/mtvr-jltv/jltv-m1279.spec.json",
+     "bytes": 7681,
+     "sha256": "2d1a15f44cc368da5f9fc414321e600ae3d96aefde1092a4785915226d5d6f89"
     }
    },
    "mesh_verification": {
@@ -50,7 +50,7 @@
    }
   },
   {
-   "family_id": "MTVR_MK23_ITER-1",
+   "family_id": "MTVR-MK23",
    "group": "mtvr-jltv",
    "label": "Mtvr Mk23 Iter 1",
    "fidelity_tier": "provisional_proxy",
@@ -69,9 +69,9 @@
      "sha256": "577da0a95497d41a455d3f04b228ac022fe5b2f8260802f18df456479ffd2c6c"
     },
     "spec_json": {
-     "path": "geometry/mtvr-jltv/mtvr_mk23_iter-1.spec.json",
-     "bytes": 5286,
-     "sha256": "7577e0e44eb8e15335104383f1a8d11dd0d5a529253752c35a54943980428e42"
+     "path": "geometry/mtvr-jltv/mtvr-mk23.spec.json",
+     "bytes": 5272,
+     "sha256": "2f3b4fca4c21d6f0ef1044a11c3ad702f342587e0e161294be6791a808835718"
     }
    },
    "mesh_verification": {
@@ -87,7 +87,7 @@
    }
   },
   {
-   "family_id": "MTVR_MK36_WRECKER_ITER-1",
+   "family_id": "MTVR-MK36-WRECKER",
    "group": "mtvr-jltv",
    "label": "Mtvr Mk36 Wrecker Iter 1",
    "fidelity_tier": "provisional_proxy",
@@ -106,9 +106,9 @@
      "sha256": "96e459107660435e1bb6d01fcdf03cef45d288e3688bf5313585f287bc8860e9"
     },
     "spec_json": {
-     "path": "geometry/mtvr-jltv/mtvr_mk36_wrecker_iter-1.spec.json",
-     "bytes": 6374,
-     "sha256": "2b5507ecac1820370ef8533317889038ac234f1ac00f1fadc01f1b765a698127"
+     "path": "geometry/mtvr-jltv/mtvr-mk36-wrecker.spec.json",
+     "bytes": 6360,
+     "sha256": "fcc65cc280893cc339f3e9e19019eb5f0f3c9b0e87190b64261d2de03370dd7e"
     }
    },
    "mesh_verification": {

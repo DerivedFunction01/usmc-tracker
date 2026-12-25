@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "asset_id": "MTVR_MK23_ITER-1",
-  "display_name": "Mtvr Mk23 Iter 1",
-  "source_rel_path": "packs/motor-t/assets/obj/mtvr-jltv/mtvr_mk23_iter-1.obj",
-  "asset_class": "vehicle",
+  "asset_id": "M1102-TRAILER",
+  "display_name": "M1102 Trailer Iter 1",
+  "source_rel_path": "packs/motor-t/assets/obj/trailers/m1102_trailer_iter-1.obj",
+  "asset_class": "major_equipment",
   "lod": 0,
   "fidelity_tier": "provisional_proxy",
   "dimensional_claim": false,
@@ -16,9 +16,9 @@
     "left_farside": "-Z"
   },
   "dimensions_m": {
-    "x": 8.06,
-    "y": 3.49,
-    "z": 2.74,
+    "x": 4.16,
+    "y": 1.74,
+    "z": 2.43,
     "tolerance_pct": 1.0,
     "basis": "proxy",
     "tolerance_abs_m": 0.005
@@ -30,18 +30,18 @@
   },
   "reference_sources": [
     {
-      "id": "REF-WAVE4-MTVR_MK23_ITER-1",
+      "id": "REF-WAVE4-M1102-TRAILER",
       "tier": "proxy",
       "type": "in_repo_procedural_geometry",
-      "locator": "packs/motor-t/assets/obj/mtvr-jltv/mtvr_mk23_iter-1.obj",
+      "locator": "packs/motor-t/assets/obj/trailers/m1102_trailer_iter-1.obj",
       "status": "supported",
       "privacy_excluded": false
     }
   ],
   "required_subassemblies": [
     {
-      "group_id": "cab_body",
-      "part_name": "Cab Body",
+      "group_id": "axle_suspension",
+      "part_name": "Axle Suspension",
       "side": "centerline",
       "station_x": "mid",
       "height_band_y": "full",
@@ -50,8 +50,8 @@
       "evidence_tier": "proxy"
     },
     {
-      "group_id": "cab_glass",
-      "part_name": "Cab Glass",
+      "group_id": "bumper_rear",
+      "part_name": "Bumper Rear",
       "side": "centerline",
       "station_x": "mid",
       "height_band_y": "full",
@@ -80,6 +80,36 @@
       "evidence_tier": "proxy"
     },
     {
+      "group_id": "cargo_bulkhead",
+      "part_name": "Cargo Bulkhead",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "cargo_rails",
+      "part_name": "Cargo Rails",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "cargo_tailgate",
+      "part_name": "Cargo Tailgate",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
       "group_id": "chassis_frame",
       "part_name": "Chassis Frame",
       "side": "centerline",
@@ -90,8 +120,8 @@
       "evidence_tier": "proxy"
     },
     {
-      "group_id": "details",
-      "part_name": "Details",
+      "group_id": "chocks_chain_brackets",
+      "part_name": "Chocks Chain Brackets",
       "side": "centerline",
       "station_x": "mid",
       "height_band_y": "full",
@@ -100,8 +130,8 @@
       "evidence_tier": "proxy"
     },
     {
-      "group_id": "hood_bumper",
-      "part_name": "Hood Bumper",
+      "group_id": "drawbar_tongue",
+      "part_name": "Drawbar Tongue",
       "side": "centerline",
       "station_x": "mid",
       "height_band_y": "full",
@@ -110,8 +140,8 @@
       "evidence_tier": "proxy"
     },
     {
-      "group_id": "rear_pintle_carrier",
-      "part_name": "Rear Pintle Carrier",
+      "group_id": "fenders",
+      "part_name": "Fenders",
       "side": "centerline",
       "station_x": "mid",
       "height_band_y": "full",
@@ -120,8 +150,8 @@
       "evidence_tier": "proxy"
     },
     {
-      "group_id": "wheel_fl",
-      "part_name": "Wheel Fl",
+      "group_id": "jack_leg",
+      "part_name": "Jack Leg",
       "side": "centerline",
       "station_x": "mid",
       "height_band_y": "full",
@@ -130,8 +160,8 @@
       "evidence_tier": "proxy"
     },
     {
-      "group_id": "wheel_fr",
-      "part_name": "Wheel Fr",
+      "group_id": "lunette_ring",
+      "part_name": "Lunette Ring",
       "side": "centerline",
       "station_x": "mid",
       "height_band_y": "full",
@@ -140,8 +170,8 @@
       "evidence_tier": "proxy"
     },
     {
-      "group_id": "wheel_ml",
-      "part_name": "Wheel Ml",
+      "group_id": "mudflaps_lights",
+      "part_name": "Mudflaps Lights",
       "side": "centerline",
       "station_x": "mid",
       "height_band_y": "full",
@@ -150,8 +180,8 @@
       "evidence_tier": "proxy"
     },
     {
-      "group_id": "wheel_mr",
-      "part_name": "Wheel Mr",
+      "group_id": "stake_pockets",
+      "part_name": "Stake Pockets",
       "side": "centerline",
       "station_x": "mid",
       "height_band_y": "full",
@@ -160,8 +190,8 @@
       "evidence_tier": "proxy"
     },
     {
-      "group_id": "wheel_rl",
-      "part_name": "Wheel Rl",
+      "group_id": "wheel_hubs",
+      "part_name": "Wheel Hubs",
       "side": "centerline",
       "station_x": "mid",
       "height_band_y": "full",
@@ -170,8 +200,8 @@
       "evidence_tier": "proxy"
     },
     {
-      "group_id": "wheel_rr",
-      "part_name": "Wheel Rr",
+      "group_id": "wheels_tires",
+      "part_name": "Wheels Tires",
       "side": "centerline",
       "station_x": "mid",
       "height_band_y": "full",

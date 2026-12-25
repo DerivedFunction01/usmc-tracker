@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "asset_id": "MT_YARD_FRAME_ITER-1",
-  "display_name": "Mt Yard Frame Iter 1",
-  "source_rel_path": "packs/motor-t/assets/yard/mt_yard_frame_iter-1.obj",
+  "asset_id": "MT-GARAGE-SHELL",
+  "display_name": "Mt Garage Shell Iter 1",
+  "source_rel_path": "packs/motor-t/assets/bay/mt_garage_shell_iter-1.obj",
   "asset_class": "structure",
   "lod": 0,
   "fidelity_tier": "provisional_proxy",
@@ -16,9 +16,9 @@
     "left_farside": "-Z"
   },
   "dimensions_m": {
-    "x": 95.0,
-    "y": 9.05,
-    "z": 55.0,
+    "x": 53.2,
+    "y": 8.05,
+    "z": 22.7,
     "tolerance_pct": 1.0,
     "basis": "proxy",
     "tolerance_abs_m": 0.005
@@ -30,18 +30,18 @@
   },
   "reference_sources": [
     {
-      "id": "REF-WAVE4-MT_YARD_FRAME_ITER-1",
+      "id": "REF-WAVE4-MT-GARAGE-SHELL",
       "tier": "proxy",
       "type": "in_repo_procedural_geometry",
-      "locator": "packs/motor-t/assets/yard/mt_yard_frame_iter-1.obj",
+      "locator": "packs/motor-t/assets/bay/mt_garage_shell_iter-1.obj",
       "status": "supported",
       "privacy_excluded": false
     }
   ],
   "required_subassemblies": [
     {
-      "group_id": "corner_bollards",
-      "part_name": "Corner Bollards",
+      "group_id": "bay_door_frames",
+      "part_name": "Bay Door Frames",
       "side": "centerline",
       "station_x": "mid",
       "height_band_y": "full",
@@ -50,8 +50,8 @@
       "evidence_tier": "proxy"
     },
     {
-      "group_id": "perimeter_fence_posts",
-      "part_name": "Perimeter Fence Posts",
+      "group_id": "east_wall",
+      "part_name": "East Wall",
       "side": "centerline",
       "station_x": "mid",
       "height_band_y": "full",
@@ -60,8 +60,8 @@
       "evidence_tier": "proxy"
     },
     {
-      "group_id": "staging_wheel_stops",
-      "part_name": "Staging Wheel Stops",
+      "group_id": "floor_slab",
+      "part_name": "Floor Slab",
       "side": "centerline",
       "station_x": "mid",
       "height_band_y": "full",
@@ -70,8 +70,8 @@
       "evidence_tier": "proxy"
     },
     {
-      "group_id": "wash_pad",
-      "part_name": "Wash Pad",
+      "group_id": "north_wall",
+      "part_name": "North Wall",
       "side": "centerline",
       "station_x": "mid",
       "height_band_y": "full",
@@ -80,8 +80,8 @@
       "evidence_tier": "proxy"
     },
     {
-      "group_id": "wash_pad_containment",
-      "part_name": "Wash Pad Containment",
+      "group_id": "roof_parapet",
+      "part_name": "Roof Parapet",
       "side": "centerline",
       "station_x": "mid",
       "height_band_y": "full",
@@ -90,8 +90,8 @@
       "evidence_tier": "proxy"
     },
     {
-      "group_id": "yard_apron",
-      "part_name": "Yard Apron",
+      "group_id": "roof_trusses",
+      "part_name": "Roof Trusses",
       "side": "centerline",
       "station_x": "mid",
       "height_band_y": "full",
@@ -100,8 +100,28 @@
       "evidence_tier": "proxy"
     },
     {
-      "group_id": "yard_light_poles",
-      "part_name": "Yard Light Poles",
+      "group_id": "south_lintel",
+      "part_name": "South Lintel",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "structural_columns",
+      "part_name": "Structural Columns",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "west_wall",
+      "part_name": "West Wall",
       "side": "centerline",
       "station_x": "mid",
       "height_band_y": "full",

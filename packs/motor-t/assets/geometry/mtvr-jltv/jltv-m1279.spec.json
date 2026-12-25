@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "asset_id": "JLTV_M1279_ITER-1",
+  "asset_id": "JLTV-M1279",
   "display_name": "Jltv M1279 Iter 1",
   "source_rel_path": "packs/motor-t/assets/obj/mtvr-jltv/jltv_m1279_iter-1.obj",
   "asset_class": "vehicle",
@@ -30,7 +30,7 @@
   },
   "reference_sources": [
     {
-      "id": "REF-WAVE4-JLTV_M1279_ITER-1",
+      "id": "REF-WAVE4-JLTV-M1279",
       "tier": "proxy",
       "type": "in_repo_procedural_geometry",
       "locator": "packs/motor-t/assets/obj/mtvr-jltv/jltv_m1279_iter-1.obj",

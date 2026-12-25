@@ -2,6 +2,7 @@
  "schema": "trailers-assets-manifest",
  "pack_id": "motor-t",
  "class": "trailers",
+ "prefix": "m1102-",
  "summary": {
   "families": 1,
   "obj_files": 1,
@@ -13,7 +14,7 @@
  },
  "families": [
   {
-   "family_id": "M1102_TRAILER_ITER-1",
+   "family_id": "M1102-TRAILER",
    "group": "trailers",
    "label": "M1102 Trailer Iter 1",
    "fidelity_tier": "provisional_proxy",
@@ -32,9 +33,9 @@
      "sha256": "b43081469e707fda0c1815ae438909964f20fe0525e5d24fddb4625f8ed91a57"
     },
     "spec_json": {
-     "path": "geometry/trailers/m1102_trailer_iter-1.spec.json",
-     "bytes": 6182,
-     "sha256": "b2e7a38e8dc1947ad724af808dfb715ef1e1a163346487c21134c8f07a682db3"
+     "path": "geometry/trailers/m1102-trailer.spec.json",
+     "bytes": 6168,
+     "sha256": "b58a2930f6011a687247dc07d19ecc565b233dacdac1b3a474bf4a666f2fd876"
     }
    },
    "mesh_verification": {

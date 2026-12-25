@@ -1,27 +1,27 @@
 {
     "schema_version": "1.0.0",
-    "asset_id": "MT_BAY_LIFT_PIT_ITER-1",
+    "asset_id": "MT-WASH-FUEL-ISLAND",
     "scope": {
-        "asset": "packs/motor-t/assets/bay/mt_bay_lift_pit_iter-1.obj",
-        "rendition": "lod2",
-        "home_spec": "packs/motor-t/assets/geometry/bay/mt_bay_lift_pit_iter-1.spec.json"
+        "asset": "packs/motor-t/assets/yard/mt_wash_fuel_island_iter-1.obj",
+        "rendition": "lod3",
+        "home_spec": "packs/motor-t/assets/geometry/yard/mt-wash-fuel-island.spec.json"
     },
-    "lod": 2,
-    "source_rel_path": "packs/motor-t/assets/bay/lod2/mt_bay_lift_pit_iter-1.obj",
+    "lod": 3,
+    "source_rel_path": "packs/motor-t/assets/yard/lod3/mt_wash_fuel_island_iter-1.obj",
     "reference_sources": [
         {
-            "id": "REF-WAVE4-MT_BAY_LIFT_PIT_ITER-1",
+            "id": "REF-WAVE4-MT-WASH-FUEL-ISLAND",
             "tier": "proxy",
             "type": "in_repo_procedural_geometry",
-            "locator": "packs/motor-t/assets/bay/lod2/mt_bay_lift_pit_iter-1.obj",
+            "locator": "packs/motor-t/assets/yard/lod3/mt_wash_fuel_island_iter-1.obj",
             "status": "supported",
             "privacy_excluded": false
         }
     ],
     "required_subassemblies": [
         {
-            "group_id": "lift_base_0",
-            "part_name": "Lift Base 0",
+            "group_id": "bollard_-1.4_-1.1",
+            "part_name": "Bollard -1.4 -1.1",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -30,8 +30,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_base_1",
-            "part_name": "Lift Base 1",
+            "group_id": "bollard_-3.6_-1.1",
+            "part_name": "Bollard -3.6 -1.1",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -40,8 +40,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_base_2",
-            "part_name": "Lift Base 2",
+            "group_id": "bollard_-3.6_1.1",
+            "part_name": "Bollard -3.6 1.1",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -50,8 +50,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_base_3",
-            "part_name": "Lift Base 3",
+            "group_id": "bollard_1.4_-1.1",
+            "part_name": "Bollard 1.4 -1.1",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -60,8 +60,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_carriage_0",
-            "part_name": "Lift Carriage 0",
+            "group_id": "bollard_3.6_-1.1",
+            "part_name": "Bollard 3.6 -1.1",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -70,8 +70,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_carriage_1",
-            "part_name": "Lift Carriage 1",
+            "group_id": "bollard_3.6_1.1",
+            "part_name": "Bollard 3.6 1.1",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -80,8 +80,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_carriage_2",
-            "part_name": "Lift Carriage 2",
+            "group_id": "bollard_cap_-1.4_-1.1",
+            "part_name": "Bollard Cap -1.4 -1.1",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -90,8 +90,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_carriage_3",
-            "part_name": "Lift Carriage 3",
+            "group_id": "bollard_cap_-3.6_-1.1",
+            "part_name": "Bollard Cap -3.6 -1.1",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -100,8 +100,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_cradle_0",
-            "part_name": "Lift Cradle 0",
+            "group_id": "bollard_cap_-3.6_1.1",
+            "part_name": "Bollard Cap -3.6 1.1",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -110,8 +110,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_cradle_1",
-            "part_name": "Lift Cradle 1",
+            "group_id": "bollard_cap_1.4_-1.1",
+            "part_name": "Bollard Cap 1.4 -1.1",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -120,8 +120,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_cradle_2",
-            "part_name": "Lift Cradle 2",
+            "group_id": "bollard_cap_3.6_-1.1",
+            "part_name": "Bollard Cap 3.6 -1.1",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -130,8 +130,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_cradle_3",
-            "part_name": "Lift Cradle 3",
+            "group_id": "bollard_cap_3.6_1.1",
+            "part_name": "Bollard Cap 3.6 1.1",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -140,8 +140,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_ctrl_0",
-            "part_name": "Lift Ctrl 0",
+            "group_id": "canopy_deck",
+            "part_name": "Canopy Deck",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -150,8 +150,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_ctrl_1",
-            "part_name": "Lift Ctrl 1",
+            "group_id": "canopy_fascia",
+            "part_name": "Canopy Fascia",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -160,8 +160,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_ctrl_2",
-            "part_name": "Lift Ctrl 2",
+            "group_id": "canopy_light_0",
+            "part_name": "Canopy Light 0",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -170,8 +170,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_ctrl_3",
-            "part_name": "Lift Ctrl 3",
+            "group_id": "canopy_light_1",
+            "part_name": "Canopy Light 1",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -180,8 +180,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_fork_a_0",
-            "part_name": "Lift Fork A 0",
+            "group_id": "canopy_light_2",
+            "part_name": "Canopy Light 2",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -190,8 +190,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_fork_a_1",
-            "part_name": "Lift Fork A 1",
+            "group_id": "col_flange_0",
+            "part_name": "Col Flange 0",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -200,8 +200,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_fork_a_2",
-            "part_name": "Lift Fork A 2",
+            "group_id": "col_flange_1",
+            "part_name": "Col Flange 1",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -210,8 +210,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_fork_a_3",
-            "part_name": "Lift Fork A 3",
+            "group_id": "col_flange_2",
+            "part_name": "Col Flange 2",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -220,8 +220,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_fork_b_0",
-            "part_name": "Lift Fork B 0",
+            "group_id": "col_flange_3",
+            "part_name": "Col Flange 3",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -230,8 +230,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_fork_b_1",
-            "part_name": "Lift Fork B 1",
+            "group_id": "col_post_0",
+            "part_name": "Col Post 0",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -240,8 +240,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_fork_b_2",
-            "part_name": "Lift Fork B 2",
+            "group_id": "col_post_1",
+            "part_name": "Col Post 1",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -250,8 +250,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_fork_b_3",
-            "part_name": "Lift Fork B 3",
+            "group_id": "col_post_2",
+            "part_name": "Col Post 2",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -260,8 +260,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_hyd_0",
-            "part_name": "Lift Hyd 0",
+            "group_id": "col_post_3",
+            "part_name": "Col Post 3",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -270,8 +270,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_hyd_1",
-            "part_name": "Lift Hyd 1",
+            "group_id": "curb_pad",
+            "part_name": "Curb Pad",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -280,8 +280,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_hyd_2",
-            "part_name": "Lift Hyd 2",
+            "group_id": "drain_trench",
+            "part_name": "Drain Trench",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -290,8 +290,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_hyd_3",
-            "part_name": "Lift Hyd 3",
+            "group_id": "grate_bar_0",
+            "part_name": "Grate Bar 0",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -300,8 +300,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_mast_0",
-            "part_name": "Lift Mast 0",
+            "group_id": "grate_bar_1",
+            "part_name": "Grate Bar 1",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -310,8 +310,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_mast_1",
-            "part_name": "Lift Mast 1",
+            "group_id": "grate_bar_2",
+            "part_name": "Grate Bar 2",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -320,8 +320,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_mast_2",
-            "part_name": "Lift Mast 2",
+            "group_id": "grate_bar_3",
+            "part_name": "Grate Bar 3",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -330,8 +330,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_mast_3",
-            "part_name": "Lift Mast 3",
+            "group_id": "grate_bar_4",
+            "part_name": "Grate Bar 4",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -340,8 +340,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_whl_a_0",
-            "part_name": "Lift Whl A 0",
+            "group_id": "grate_bar_5",
+            "part_name": "Grate Bar 5",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -350,8 +350,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_whl_a_1",
-            "part_name": "Lift Whl A 1",
+            "group_id": "hose_loop_0_s0",
+            "part_name": "Hose Loop 0 S0",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -360,8 +360,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_whl_a_2",
-            "part_name": "Lift Whl A 2",
+            "group_id": "hose_loop_0_s1",
+            "part_name": "Hose Loop 0 S1",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -370,8 +370,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_whl_a_3",
-            "part_name": "Lift Whl A 3",
+            "group_id": "hose_loop_0_s2",
+            "part_name": "Hose Loop 0 S2",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -380,8 +380,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_whl_b_0",
-            "part_name": "Lift Whl B 0",
+            "group_id": "hose_loop_0_s3",
+            "part_name": "Hose Loop 0 S3",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -390,8 +390,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_whl_b_1",
-            "part_name": "Lift Whl B 1",
+            "group_id": "hose_loop_0_s4",
+            "part_name": "Hose Loop 0 S4",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -400,8 +400,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_whl_b_2",
-            "part_name": "Lift Whl B 2",
+            "group_id": "hose_loop_1_s0",
+            "part_name": "Hose Loop 1 S0",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -410,8 +410,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "lift_whl_b_3",
-            "part_name": "Lift Whl B 3",
+            "group_id": "hose_loop_1_s1",
+            "part_name": "Hose Loop 1 S1",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -420,8 +420,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "pit_curb_b",
-            "part_name": "Pit Curb B",
+            "group_id": "hose_loop_1_s2",
+            "part_name": "Hose Loop 1 S2",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -430,8 +430,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "pit_curb_f",
-            "part_name": "Pit Curb F",
+            "group_id": "hose_loop_1_s3",
+            "part_name": "Hose Loop 1 S3",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -440,8 +440,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "pit_curb_l",
-            "part_name": "Pit Curb L",
+            "group_id": "hose_loop_1_s4",
+            "part_name": "Hose Loop 1 S4",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -450,8 +450,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "pit_curb_r",
-            "part_name": "Pit Curb R",
+            "group_id": "hose_reel_0",
+            "part_name": "Hose Reel 0",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -460,8 +460,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "pit_floor",
-            "part_name": "Pit Floor",
+            "group_id": "hose_reel_1",
+            "part_name": "Hose Reel 1",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -470,8 +470,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "pit_grate_0",
-            "part_name": "Pit Grate 0",
+            "group_id": "nozzle_0",
+            "part_name": "Nozzle 0",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -480,8 +480,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "pit_grate_1",
-            "part_name": "Pit Grate 1",
+            "group_id": "nozzle_1",
+            "part_name": "Nozzle 1",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -490,8 +490,8 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "pit_grate_2",
-            "part_name": "Pit Grate 2",
+            "group_id": "pump_base_0",
+            "part_name": "Pump Base 0",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",
@@ -500,8 +500,68 @@
             "evidence_tier": "proxy"
         },
         {
-            "group_id": "pit_grate_3",
-            "part_name": "Pit Grate 3",
+            "group_id": "pump_base_1",
+            "part_name": "Pump Base 1",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "pump_body_0",
+            "part_name": "Pump Body 0",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "pump_body_1",
+            "part_name": "Pump Body 1",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "pump_screen_0",
+            "part_name": "Pump Screen 0",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "pump_screen_1",
+            "part_name": "Pump Screen 1",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "pump_top_cap_0",
+            "part_name": "Pump Top Cap 0",
+            "side": "centerline",
+            "station_x": "mid",
+            "height_band_y": "full",
+            "facing_normal": "symmetric",
+            "parent_mount": "root",
+            "evidence_tier": "proxy"
+        },
+        {
+            "group_id": "pump_top_cap_1",
+            "part_name": "Pump Top Cap 1",
             "side": "centerline",
             "station_x": "mid",
             "height_band_y": "full",

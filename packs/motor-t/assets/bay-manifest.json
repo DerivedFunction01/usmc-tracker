@@ -13,7 +13,7 @@
  },
  "families": [
   {
-   "family_id": "MT_BATTERY_HAZMAT_ITER-1",
+   "family_id": "MT-BATTERY-HAZMAT",
    "group": "bay",
    "label": "Mt Battery Hazmat Iter 1",
    "fidelity_tier": "provisional_proxy",
@@ -32,9 +32,9 @@
      "sha256": "ee9cfdae64435c8e4a1ac30ad3f38a16c56c1f6b711f10a8a4e1048c5e46f660"
     },
     "spec_json": {
-     "path": "geometry/bay/mt_battery_hazmat_iter-1.spec.json",
-     "bytes": 14364,
-     "sha256": "1629774a84cb97dd14e2f73b1c0d575e8e0e16372b74539048408ff52298eebc"
+     "path": "geometry/bay/mt-battery-hazmat.spec.json",
+     "bytes": 14350,
+     "sha256": "ada3d8f589f19e3bef89951d1723f4674db2f7da7830226bcb3448b84ce77a27"
     },
     "obj_lod1": {
      "path": "bay/lod1/mt_battery_hazmat_iter-1.obj",
@@ -65,7 +65,7 @@
    }
   },
   {
-   "family_id": "MT_BAY_LIFT_PIT_ITER-1",
+   "family_id": "MT-BAY-LIFT-PIT",
    "group": "bay",
    "label": "Mt Bay Lift Pit Iter 1",
    "fidelity_tier": "provisional_proxy",
@@ -84,9 +84,9 @@
      "sha256": "024d07debc5b3d666e3a1f714fd15c6e1d1f3e00abb5e0cbd90f3fcf242f3668"
     },
     "spec_json": {
-     "path": "geometry/bay/mt_bay_lift_pit_iter-1.spec.json",
-     "bytes": 15848,
-     "sha256": "97b2d2a66b89da722de71eea5cc729ada3071c5e240616762f29132bbcbb0449"
+     "path": "geometry/bay/mt-bay-lift-pit.spec.json",
+     "bytes": 15820,
+     "sha256": "a575653dff94743ac1e63135d2f3890ed8c1f8e428604b494ef7c269c25a1665"
     },
     "obj_lod1": {
      "path": "bay/lod1/mt_bay_lift_pit_iter-1.obj",
@@ -104,14 +104,14 @@
      "sha256": "0c7c51873b3fab38910299fb76d6433380015b93118b1ed466843198a9a6b25d"
     },
     "spec_rendition_lod2": {
-     "path": "bay/lod2/mt_bay_lift_pit_iter-1.spec.json",
-     "bytes": 16426,
-     "sha256": "4d305731aeb7ac3070522ecb6097ae01a8bb145bf4c4e49d0ddb4829ee3427fd"
+     "path": "bay/lod2/mt-bay-lift-pit.spec.json",
+     "bytes": 16405,
+     "sha256": "8a0c7fb545e42a11248aa17a36aa4e1714deaf0da87412b399aeda9bc4961558"
     },
     "spec_rendition_lod3": {
-     "path": "bay/lod3/mt_bay_lift_pit_iter-1.spec.json",
-     "bytes": 16426,
-     "sha256": "d9381f09a73c760b7016a12661afdc7d7ffc2ee80bd5780775641465fdf60211"
+     "path": "bay/lod3/mt-bay-lift-pit.spec.json",
+     "bytes": 16405,
+     "sha256": "9b6a415e6cd6571cad8744ed7a24d7d43ec72920276c44c5c8a9c9c328eef06c"
     }
    },
    "mesh_verification": {
@@ -127,7 +127,7 @@
    }
   },
   {
-   "family_id": "MT_DISPATCH_DESK_ITER-1",
+   "family_id": "MT-DISPATCH-DESK",
    "group": "bay",
    "label": "Mt Dispatch Desk Iter 1",
    "fidelity_tier": "provisional_proxy",
@@ -146,9 +146,9 @@
      "sha256": "e679fe6b6e9ce30d7ba52f48da359d72ce78be30385238e912063dcac380d3c6"
     },
     "spec_json": {
-     "path": "geometry/bay/mt_dispatch_desk_iter-1.spec.json",
-     "bytes": 11788,
-     "sha256": "c0ec3e5cbf7cd7fdcffcf78a1eb9a0a4c8703b06bdd8ba31bc96a773ecf8d307"
+     "path": "geometry/bay/mt-dispatch-desk.spec.json",
+     "bytes": 11774,
+     "sha256": "4015b84c1239b6371002d121f5f675fc32ed40a7cf07ace431a0f9fe68b2a920"
     },
     "obj_lod1": {
      "path": "bay/lod1/mt_dispatch_desk_iter-1.obj",
@@ -179,7 +179,7 @@
    }
   },
   {
-   "family_id": "MT_GARAGE_SHELL_ITER-1",
+   "family_id": "MT-GARAGE-SHELL",
    "group": "bay",
    "label": "Mt Garage Shell Iter 1",
    "fidelity_tier": "provisional_proxy",
@@ -198,9 +198,9 @@
      "sha256": "73ddd571fdb31aa5c11df6a44627865e4a9fcac9ad2163a24cd490d2cfe0e183"
     },
     "spec_json": {
-     "path": "geometry/bay/mt_garage_shell_iter-1.spec.json",
-     "bytes": 4044,
-     "sha256": "425a591eb461e77a15fd6c670c01863c32703800e5b0b8a4dfdc2c64c86f9cc6"
+     "path": "geometry/bay/mt-garage-shell.spec.json",
+     "bytes": 4030,
+     "sha256": "658cacb9f71ef05b484f567f6791ea26efac7a30709f9501f564e1d0e6439b42"
     }
    },
    "mesh_verification": {
@@ -216,7 +216,7 @@
    }
   },
   {
-   "family_id": "MT_PARTS_CAGE_ITER-1",
+   "family_id": "MT-PARTS-CAGE",
    "group": "bay",
    "label": "Mt Parts Cage Iter 1",
    "fidelity_tier": "provisional_proxy",
@@ -235,9 +235,9 @@
      "sha256": "9e1497e64b61e2be296f7a6b1e0c8cea20755567e9f263c56e504fdc865f4e33"
     },
     "spec_json": {
-     "path": "geometry/bay/mt_parts_cage_iter-1.spec.json",
-     "bytes": 20869,
-     "sha256": "587531f6156b249a8c37f29e37080e28e9fc1a09115476e0283fa554b9758b88"
+     "path": "geometry/bay/mt-parts-cage.spec.json",
+     "bytes": 20841,
+     "sha256": "4df7ca220f3680029b6350190036cb2c7d3d043fab5e632359640f6960d2993a"
     },
     "obj_lod1": {
      "path": "bay/lod1/mt_parts_cage_iter-1.obj",
@@ -255,14 +255,14 @@
      "sha256": "bbd21e4618bcab757043afae1432a860bcbe945df0888fc76542ed6606c29182"
     },
     "spec_rendition_lod2": {
-     "path": "bay/lod2/mt_parts_cage_iter-1.spec.json",
-     "bytes": 20532,
-     "sha256": "f42e4f3f7ac3bfeacb9e8407be3939fcd401ad6833059d4c56e082c18a5e6d1b"
+     "path": "bay/lod2/mt-parts-cage.spec.json",
+     "bytes": 20511,
+     "sha256": "ff40b03d02516d0975ddc9a2b40da5c941fa4ad6eb38d1210d3d75f524ef2b8c"
     },
     "spec_rendition_lod3": {
-     "path": "bay/lod3/mt_parts_cage_iter-1.spec.json",
-     "bytes": 20532,
-     "sha256": "3c229acbb75475b82124b77039a00b0ad96be933781344c749a961c8027cd56f"
+     "path": "bay/lod3/mt-parts-cage.spec.json",
+     "bytes": 20511,
+     "sha256": "f6d098915fca9e3d2deec017ae086696c83fa74156f5a389d827c4bcc18ede96"
     }
    },
    "mesh_verification": {
@@ -278,7 +278,7 @@
    }
   },
   {
-   "family_id": "MT_POL_BERM_RACK_ITER-1",
+   "family_id": "MT-POL-BERM-RACK",
    "group": "bay",
    "label": "Mt Pol Berm Rack Iter 1",
    "fidelity_tier": "provisional_proxy",
@@ -297,9 +297,9 @@
      "sha256": "958cfe3a78d7eac25b7c56461f8f0a69b23ed23df4c4eefd719ba314210fe852"
     },
     "spec_json": {
-     "path": "geometry/bay/mt_pol_berm_rack_iter-1.spec.json",
-     "bytes": 10553,
-     "sha256": "369221b9f1a09b33eefb091c110b85a41a05e2a87a74152fedf9e48f827eb46a"
+     "path": "geometry/bay/mt-pol-berm-rack.spec.json",
+     "bytes": 10539,
+     "sha256": "901e4708a02b8d3dbe34a9b12715d13d87572f95f1e7ccc2b7efe14563fa98ad"
     },
     "obj_lod1": {
      "path": "bay/lod1/mt_pol_berm_rack_iter-1.obj",
@@ -330,7 +330,7 @@
    }
   },
   {
-   "family_id": "MT_TOOL_CRIB_ITER-1",
+   "family_id": "MT-TOOL-CRIB",
    "group": "bay",
    "label": "Mt Tool Crib Iter 1",
    "fidelity_tier": "provisional_proxy",
@@ -349,9 +349,9 @@
      "sha256": "8641d09d067496c68017119d7610e6d512e3bfd7c4cacc3a022eca2eb50c1705"
     },
     "spec_json": {
-     "path": "geometry/bay/mt_tool_crib_iter-1.spec.json",
-     "bytes": 13987,
-     "sha256": "1d53ebe8d82402d5730d229cd4e03fc8e0be5b33bab0a55f88a358dfa44b913a"
+     "path": "geometry/bay/mt-tool-crib.spec.json",
+     "bytes": 13973,
+     "sha256": "1356b2ddab8e72593d1875f8a459b39725976c6a47fb1066244637379ecf98c6"
     },
     "obj_lod1": {
      "path": "bay/lod1/mt_tool_crib_iter-1.obj",

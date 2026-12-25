@@ -1,19 +1,19 @@
 {
     "schema_version": "1.0.0",
-    "asset_id": "MT_PARTS_CAGE_ITER-1",
+    "asset_id": "MT-PARTS-CAGE",
     "scope": {
         "asset": "packs/motor-t/assets/bay/mt_parts_cage_iter-1.obj",
-        "rendition": "lod2",
-        "home_spec": "packs/motor-t/assets/geometry/bay/mt_parts_cage_iter-1.spec.json"
+        "rendition": "lod3",
+        "home_spec": "packs/motor-t/assets/geometry/bay/mt-parts-cage.spec.json"
     },
-    "lod": 2,
-    "source_rel_path": "packs/motor-t/assets/bay/lod2/mt_parts_cage_iter-1.obj",
+    "lod": 3,
+    "source_rel_path": "packs/motor-t/assets/bay/lod3/mt_parts_cage_iter-1.obj",
     "reference_sources": [
         {
-            "id": "REF-WAVE4-MT_PARTS_CAGE_ITER-1",
+            "id": "REF-WAVE4-MT-PARTS-CAGE",
             "tier": "proxy",
             "type": "in_repo_procedural_geometry",
-            "locator": "packs/motor-t/assets/bay/lod2/mt_parts_cage_iter-1.obj",
+            "locator": "packs/motor-t/assets/bay/lod3/mt_parts_cage_iter-1.obj",
             "status": "supported",
             "privacy_excluded": false
         }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "asset_id": "MTVR_MK36_WRECKER_ITER-1",
+  "asset_id": "MTVR-MK36-WRECKER",
   "display_name": "Mtvr Mk36 Wrecker Iter 1",
   "source_rel_path": "packs/motor-t/assets/obj/mtvr-jltv/mtvr_mk36_wrecker_iter-1.obj",
   "asset_class": "vehicle",
@@ -30,7 +30,7 @@
   },
   "reference_sources": [
     {
-      "id": "REF-WAVE4-MTVR_MK36_WRECKER_ITER-1",
+      "id": "REF-WAVE4-MTVR-MK36-WRECKER",
       "tier": "proxy",
       "type": "in_repo_procedural_geometry",
       "locator": "packs/motor-t/assets/obj/mtvr-jltv/mtvr_mk36_wrecker_iter-1.obj",

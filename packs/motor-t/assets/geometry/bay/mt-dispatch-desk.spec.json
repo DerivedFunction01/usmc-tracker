@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "asset_id": "MT_DISPATCH_DESK_ITER-1",
+  "asset_id": "MT-DISPATCH-DESK",
   "display_name": "Mt Dispatch Desk Iter 1",
   "source_rel_path": "packs/motor-t/assets/bay/mt_dispatch_desk_iter-1.obj",
   "asset_class": "structure",
@@ -30,7 +30,7 @@
   },
   "reference_sources": [
     {
-      "id": "REF-WAVE4-MT_DISPATCH_DESK_ITER-1",
+      "id": "REF-WAVE4-MT-DISPATCH-DESK",
       "tier": "proxy",
       "type": "in_repo_procedural_geometry",
       "locator": "packs/motor-t/assets/bay/mt_dispatch_desk_iter-1.obj",

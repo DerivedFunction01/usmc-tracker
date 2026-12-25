@@ -1,19 +1,19 @@
 {
     "schema_version": "1.0.0",
-    "asset_id": "MT_WASH_FUEL_ISLAND_ITER-1",
+    "asset_id": "MT-WASH-FUEL-ISLAND",
     "scope": {
         "asset": "packs/motor-t/assets/yard/mt_wash_fuel_island_iter-1.obj",
-        "rendition": "lod3",
-        "home_spec": "packs/motor-t/assets/geometry/yard/mt_wash_fuel_island_iter-1.spec.json"
+        "rendition": "lod2",
+        "home_spec": "packs/motor-t/assets/geometry/yard/mt-wash-fuel-island.spec.json"
     },
-    "lod": 3,
-    "source_rel_path": "packs/motor-t/assets/yard/lod3/mt_wash_fuel_island_iter-1.obj",
+    "lod": 2,
+    "source_rel_path": "packs/motor-t/assets/yard/lod2/mt_wash_fuel_island_iter-1.obj",
     "reference_sources": [
         {
-            "id": "REF-WAVE4-MT_WASH_FUEL_ISLAND_ITER-1",
+            "id": "REF-WAVE4-MT-WASH-FUEL-ISLAND",
             "tier": "proxy",
             "type": "in_repo_procedural_geometry",
-            "locator": "packs/motor-t/assets/yard/lod3/mt_wash_fuel_island_iter-1.obj",
+            "locator": "packs/motor-t/assets/yard/lod2/mt_wash_fuel_island_iter-1.obj",
             "status": "supported",
             "privacy_excluded": false
         }
