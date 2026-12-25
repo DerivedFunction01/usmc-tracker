@@ -16,7 +16,7 @@ export interface DestinationModelGroup {
   entries: readonly DestinationModelEntry[];
 }
 
-/** The flow-navigation model of record: 26 destinations in seven
+/** The flow-navigation model of record: 27 destinations in eight
  * groups. Served rows render through DestinationNav; the rest stand
  * in the model until their surfaces stand served. */
 export const DESTINATION_MODEL: readonly DestinationModelGroup[] = [
@@ -87,6 +87,11 @@ export const DESTINATION_MODEL: readonly DestinationModelGroup[] = [
       { key: "audit", label: "Audit Packet", served: true, view: "audit" },
       { key: "audit-programme", label: "Audit Programme", served: false },
     ],
+  },
+  {
+    id: "settings",
+    label: null,
+    entries: [{ key: "settings", label: "Settings", served: true, view: "settings" }],
   },
 ];
 

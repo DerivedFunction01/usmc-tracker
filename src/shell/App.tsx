@@ -7,7 +7,6 @@ import {
   DestinationNav,
   Drawer,
   Kbd,
-  SegmentedControl,
   ToolbarButton,
   type PaletteHomeGroup,
   type PaletteProvider,
@@ -50,6 +49,7 @@ import {
 } from "./persistedState";
 import { PacksDrawer } from "./PacksDrawer";
 import { Home } from "../views/Home";
+import { Settings } from "../views/Settings";
 import { Register } from "../views/find/Register";
 import { Place } from "../views/find/Place";
 import { Plates } from "../views/find/Plates";
@@ -404,16 +404,6 @@ export function App() {
           </span>
         )}
         <span className="ui-filterbar-actions">
-          <SegmentedControl<ThemePolarity>
-            ariaLabel="Theme polarity"
-            value={polarity}
-            onChange={setPolarity}
-            options={[
-              { value: "light", label: "DAY", dataAttrs: { "data-header-polarity": "light" } },
-              { value: "dark", label: "DUSK", dataAttrs: { "data-header-polarity": "dark" } },
-              { value: "nvg", label: "NVG", dataAttrs: { "data-header-polarity": "nvg" } },
-            ]}
-          />
           <ToolbarButton icon={Search} iconSize={16} onClick={() => setPaletteOpen(true)} label="Open command palette">
             <span>Search</span>
           </ToolbarButton>
@@ -541,6 +531,16 @@ export function App() {
                 onNavigate={navigate}
               />
             )}
+            {view === "settings" && (
+              <Settings
+                polarity={polarity}
+                onPolarity={setPolarity}
+                motionEnabled={motionEnabled}
+                onToggleMotion={() => setMotionEnabled((v) => !v)}
+                operator={operator}
+                onOperator={setOperator}
+              />
+            )}
           </RouteErrorBoundary>
           )}
         </main>
@@ -548,37 +548,9 @@ export function App() {
 
       <Drawer open={navOpen} onClose={() => setNavOpen(false)} title="Destinations">
         <DestinationNav groups={groups} activeKey={view} onNavigate={navTo} ariaLabel="Destinations" />
-        <div className="ui-form-grid">
-          <span className="ui-muted" data-testid="app-version">
-            G-C4 v3.32.0 (cp043-rc1)
-          </span>
-          <SegmentedControl<ThemePolarity>
-            ariaLabel="Color polarity"
-            value={polarity}
-            onChange={setPolarity}
-            options={[
-              { value: "light", label: "DAY" },
-              { value: "dark", label: "DUSK" },
-              { value: "nvg", label: "NVG" },
-            ]}
-          />
-          <Button
-            variant="ghost"
-            size="compact"
-            onClick={() => setMotionEnabled((v) => !v)}
-            aria-pressed={motionEnabled}
-          >
-            Motion {motionEnabled ? "on" : "off"}
-          </Button>
-        </div>
       </Drawer>
 
-      <PacksDrawer
-        open={packsOpen}
-        onClose={() => setPacksOpen(false)}
-        operator={operator}
-        onOperator={setOperator}
-      />
+      <PacksDrawer open={packsOpen} onClose={() => setPacksOpen(false)} operator={operator} />
       <IdentifySheet
         open={identifyOpen}
         onClose={() => setIdentifyOpen(false)}

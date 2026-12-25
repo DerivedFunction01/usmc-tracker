@@ -9,6 +9,11 @@
 .ui-btn-ghost { background: transparent; border-color: transparent; }
 .ui-btn-compact { min-height: var(--row-h-compact, 28px); padding: 0 8px; font-size: 11px; }
 .ui-btn-touch { min-height: var(--row-h-touch, 44px); padding: 0 14px; }
+.ui-toolbar-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: var(--row-h-compact, 28px); padding: 0 8px; border: 0; border-radius: var(--radius-sm, 4px); background: transparent; color: var(--bi-ink); font: 600 12px/1 inherit; cursor: pointer; }
+.ui-toolbar-btn:hover:not(:disabled) { background: var(--bi-hover-bg, color-mix(in srgb, var(--bi-ink) 10%, transparent)); }
+.ui-toolbar-btn:focus-visible { outline: 2px solid var(--bi-accent); outline-offset: -2px; }
+.ui-toolbar-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.ui-toolbar-btn-icon { min-width: var(--row-h-compact, 28px); padding: 0; }
 .ui-icon-btn { min-width: var(--row-h-default, 36px); padding: 0; }
 .ui-icon-btn.ui-btn-compact { min-width: var(--row-h-compact, 28px); }
 .ui-icon-btn.ui-btn-touch { min-width: var(--row-h-touch, 44px); }

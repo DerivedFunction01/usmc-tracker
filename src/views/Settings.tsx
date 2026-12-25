@@ -1,0 +1,61 @@
+import { Button, Field, Input, SegmentedControl } from "../ui";
+import type { ThemePolarity } from "../core/domain/themeTypes";
+
+export interface SettingsProps {
+  polarity: ThemePolarity;
+  onPolarity: (polarity: ThemePolarity) => void;
+  motionEnabled: boolean;
+  onToggleMotion: () => void;
+  operator: string;
+  onOperator: (name: string) => void;
+}
+
+/** Settings: the settings surface of the flow-navigation design
+ * (FND 3.6), behind its own destination. It carries appearance and
+ * polarity (the three-state direct selection), the motion control
+ * where it changes the OS derivation, and the operator stamp. Pack
+ * management stands behind the Packs open, never here. */
+export function Settings({
+  polarity,
+  onPolarity,
+  motionEnabled,
+  onToggleMotion,
+  operator,
+  onOperator,
+}: SettingsProps) {
+  return (
+    <div className="ui-view">
+      <div className="ui-view-head">
+        <h2 className="ui-view-title">Settings</h2>
+      </div>
+      <h3 className="ui-section-title">Appearance</h3>
+      <div className="ui-form-row">
+        <span className="ui-muted">Polarity</span>
+        <SegmentedControl<ThemePolarity>
+          ariaLabel="Polarity"
+          value={polarity}
+          onChange={onPolarity}
+          options={[
+            { value: "light", label: "DAY" },
+            { value: "dark", label: "DUSK" },
+            { value: "nvg", label: "NVG" },
+          ]}
+        />
+      </div>
+      <div className="ui-form-row">
+        <span className="ui-muted">Motion</span>
+        <Button variant="ghost" size="compact" onClick={onToggleMotion} aria-pressed={motionEnabled}>
+          Motion {motionEnabled ? "on" : "off"}
+        </Button>
+      </div>
+      <h3 className="ui-section-title">Operator</h3>
+      <Field label="Operator name">
+        <Input
+          value={operator}
+          onChange={(e) => onOperator(e.target.value)}
+          placeholder="Operator initials or role"
+        />
+      </Field>
+    </div>
+  );
+}

@@ -19,7 +19,6 @@ export interface PacksDrawerProps {
   open: boolean;
   onClose: () => void;
   operator: string;
-  onOperator: (name: string) => void;
 }
 
 interface PackRow {
@@ -31,7 +30,7 @@ interface PackRow {
 /** Packs: the intentional-open drawer. The pack list is the kit
  * DataTable with the switch as its row act; storage lines are the
  * KeyValueTable; import and export are the drawer's acts. */
-export function PacksDrawer({ open, onClose, operator, onOperator }: PacksDrawerProps) {
+export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
   const packs = usePacks();
   const recordsRef = useRef<HTMLInputElement>(null);
   const assetsRef = useRef<HTMLInputElement>(null);
@@ -85,19 +84,12 @@ export function PacksDrawer({ open, onClose, operator, onOperator }: PacksDrawer
   ];
 
   return (
-    <Drawer open={open} onClose={onClose} title="Packs and workspace settings">
+    <Drawer open={open} onClose={onClose} title="Packs">
       <div className="ui-view">
         <div className="ui-form-row">
           <PackageOpen size={16} aria-hidden="true" />
           <h3 className="ui-section-title">Packs</h3>
         </div>
-        <Field label="Operator name">
-          <Input
-            value={operator}
-            onChange={(e) => onOperator(e.target.value)}
-            placeholder="Operator initials or role"
-          />
-        </Field>
         <Field
           label="Operator write token"
           hint="Presented only on board writes. A guarded deployment refuses a write without it."
