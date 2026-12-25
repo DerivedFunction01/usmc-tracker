@@ -26,13 +26,17 @@ import {
 //   (a) a pack's figure decomposition data (packs/<pack>/data/
 //       figure-decomposition.json, and its dist-hosted mirror): the term
 //       stands inside the quoted value of a "description" or "title"
-//       entry, and the term is the word "dummy" in the printed books'
+//       entry, in the file's indented form at that entry's own line or
+//       in the compact single-line form inside that entry's value, and
+//       the term is the word "dummy" in the printed books'
 //       part nomenclature for a blanking plug, i.e. followed by the
 //       connector name in full ("DUMMY CONNECTOR", comma or space
 //       separated, any case) or by its fixed-width truncation ("DUMMY
 //       CON" as a whole token). Any other fake-list term in that file,
 //       and "dummy" in any other form there, still convicts.
-//   (b) the checklist template corpus (src/**/checklistTemplates.ts):
+//   (b) the checklist template corpus (src/**/checklistTemplates.ts
+//       and its decomposed per-template files under
+//       src/**/checklistTemplates/):
 //       the term stands inside the quoted value of a "body" entry, and
 //       the term is the word "synthetic" as the prohibited-material
 //       adjective of the flammable-solvent warning, i.e. followed by
@@ -44,8 +48,9 @@ import {
 const FAKE_WORDS_GLOBAL_RE = new RegExp(FAKE_WORDS_RE.source, "gi");
 const SOR_DECOMPOSITION_PATH_RE = /(?:^|\/)packs\/[^/]+\/data\/figure-decomposition\.json$/;
 const SOR_DECOMPOSITION_ENTRY_RE = /^\s*"(?:description|title)"\s*:/;
+const SOR_COMPACT_ENTRY_RE = /(?:^|[,{])"(?:description|title)":"(?:[^"\\]|\\.)*$/;
 const SOR_DUMMY_NOMENCLATURE_RE = /^[,\s]+con(?:nector)?\b/i;
-const SOR_CHECKLIST_PATH_RE = /^src\/(?:.+\/)?checklistTemplates\.ts$/;
+const SOR_CHECKLIST_PATH_RE = /^src\/(?:.+\/)?checklistTemplates(?:\.ts|\/[^/]+\.ts)$/;
 const SOR_CHECKLIST_ENTRY_RE = /^\s*"body"\s*:/;
 const SOR_SYNTHETIC_WARNING_RE = /^\s+wiping cloths\b/i;
 
@@ -58,7 +63,8 @@ function sorMatchCovered(rel, line, match) {
   if (!inQuotedValue) return false;
   if (SOR_DECOMPOSITION_PATH_RE.test(rel)) {
     return word === "dummy"
-      && SOR_DECOMPOSITION_ENTRY_RE.test(line)
+      && (SOR_DECOMPOSITION_ENTRY_RE.test(line)
+        || SOR_COMPACT_ENTRY_RE.test(line.slice(0, match.index)))
       && SOR_DUMMY_NOMENCLATURE_RE.test(after);
   }
   if (SOR_CHECKLIST_PATH_RE.test(rel)) {

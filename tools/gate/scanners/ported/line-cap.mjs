@@ -21,22 +21,33 @@ const EXPLICIT_IMMUTABLE_DATA_EXCLUSIONS = new Set([
   "packs/*/work_packages.json",
   "packs/*/data/spatial-overlay.json",
   "packs/*/data/media-mappings.json",
-  // The motor-t pack's carried publications (MTD-07): byte-fixed
-  // text extractions of record standing under documents/, named
-  // here one by one in this set's own form - immutable raw data,
-  // never authored lines.
-  "packs/motor-t/documents/tm-9-2320-280-10.txt",
-  "packs/motor-t/documents/tm-9-2320-280-20-1.txt",
-  "packs/motor-t/documents/tm-9-2320-280-20-2.txt",
-  "packs/motor-t/documents/tm-9-2320-280-20-3.txt",
-  "packs/motor-t/documents/tm-9-2320-280-24p-1.txt",
-  "packs/motor-t/documents/tm-9-2320-280-24p-2.txt",
-  "packs/motor-t/documents/tm-9-2320-280-34.txt",
-  "packs/motor-t/documents/tm-9-2320-387-10.txt",
-  "packs/motor-t/documents/tm-9-2320-387-24-1.txt",
-  "packs/motor-t/documents/tm-9-2320-387-24p.txt",
-  "packs/motor-t/documents/tm-9-2330-392-14p.txt",
 ]);
+
+// The carried publications (MTD-07): byte-fixed text extractions of
+// record standing under a pack's documents/ home - immutable raw
+// data, never authored lines. Named by file name, one by one; the
+// exclusion tests the name against the pack-documents path form, so
+// no pack stands named in this machinery.
+const IMMUTABLE_PUBLICATION_TEXT_NAMES = new Set([
+  "tm-9-2320-280-10.txt",
+  "tm-9-2320-280-20-1.txt",
+  "tm-9-2320-280-20-2.txt",
+  "tm-9-2320-280-20-3.txt",
+  "tm-9-2320-280-24p-1.txt",
+  "tm-9-2320-280-24p-2.txt",
+  "tm-9-2320-280-34.txt",
+  "tm-9-2320-387-10.txt",
+  "tm-9-2320-387-24-1.txt",
+  "tm-9-2320-387-24p.txt",
+  "tm-9-2330-392-14p.txt",
+]);
+const PACK_DOCUMENTS_PATH_RE = /^packs\/[^/]+\/documents\/[^/]+$/;
+
+function isExplicitlyExcluded(rel) {
+  if (EXPLICIT_IMMUTABLE_DATA_EXCLUSIONS.has(rel)) return true;
+  if (!PACK_DOCUMENTS_PATH_RE.test(rel)) return false;
+  return IMMUTABLE_PUBLICATION_TEXT_NAMES.has(rel.slice(rel.lastIndexOf("/") + 1));
+}
 
 // Python str.splitlines(): splits on \n, \r, \r\n, \v, \f, \x1c-\x1e,
 // \x85, \u2028, \u2029; a trailing boundary yields no empty final line.
@@ -130,7 +141,7 @@ export function scanLineCaps(repoRoot, label = "") {
       continue;
     }
 
-    if (EXPLICIT_IMMUTABLE_DATA_EXCLUSIONS.has(rel)) {
+    if (isExplicitlyExcluded(rel)) {
       excludedSeen.push({ path: rel, lines: nlines, reason: "explicitly named immutable raw data/lockfile fixture" });
       continue;
     }

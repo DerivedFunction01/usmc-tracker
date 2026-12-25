@@ -106,12 +106,19 @@ export function scanPackIsolation(repoRoot) {
   }
 
   // Check App drill board persistence & fail-closed missing-pack UI.
+  // The persistence functions stand homed in the shell's persisted-
+  // state module (src/shell/persistedState.ts) under the shell
+  // decomposition; the persistence reading covers App and that module
+  // together, the fail-closed UI reading stays on App itself.
   const appPath = join(root, "src/shell/App.tsx");
   const appSrc = existsSync(appPath) ? readFileSync(appPath, "utf8") : "";
+  const persistedPath = join(root, "src/shell/persistedState.ts");
+  const persistedSrc = existsSync(persistedPath) ? readFileSync(persistedPath, "utf8") : "";
+  const shellPersistenceSrc = `${appSrc}\n${persistedSrc}`;
   checks.drill_board_persisted_by_pack =
-    appSrc.includes("writePersistedMmpTasks") &&
-    appSrc.includes("readPersistedMmpTasks") &&
-    appSrc.includes("packStorageKey");
+    shellPersistenceSrc.includes("writePersistedMmpTasks") &&
+    shellPersistenceSrc.includes("readPersistedMmpTasks") &&
+    shellPersistenceSrc.includes("packStorageKey");
   checks.missing_pack_fail_closed_ui = appSrc.includes('data-testid="missing-pack-state"');
   if (!checks.drill_board_persisted_by_pack) {
     findings.push({ rule_id: "ISO-007", file: "src/shell/App.tsx", text: "MMP / drill board must persist scoped by pack_id." });
