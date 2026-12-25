@@ -506,16 +506,22 @@ export class TrackerStore {
     }
   }
 
-  /** The served payload index for the standing population: on the
-   * hosted face each pack's payloads are served per file beside
-   * the app, and the build derives an index (storage key to served
-   * path and the manifest's declared hash) from the pack's asset
-   * manifest. The index is read once, on first payload use, never
-   * at mount; a payload is fetched when a surface renders it and
-   * verified against its declared hash on use. Anywhere the fetch
-   * cannot reach, payloads stand by the import act alone. */
-  private servedIndex: Map<string, { path: string; sha256: string }> | null = null;
-  private servedIndexLoad: Promise<Map<string, { path: string; sha256: string }>> | null = null;
+  /** The carriage index for the standing population (payload
+   * carriage design D-2, act M1): on the hosted face the API
+   * serves each in-scope pack's carriage index (storage key to
+   * object URL in the content-addressed form, and the manifest's
+   * declared hash), derived server-side from the pack's asset
+   * manifest. The adapter resolution is cache-first: a payload
+   * the AssetCache holds is never fetched; a miss resolves
+   * through the index, is fetched per payload from its object
+   * URL, and is verified against its declared hash on use
+   * before it is cached or returned. The index is read once,
+   * on first payload use, never at mount. A pack outside the
+   * carriage scope has no index and contributes no served
+   * payloads; anywhere the API cannot be reached, payloads
+   * stand by the import act alone. */
+  private servedIndex: Map<string, { url: string; sha256: string }> | null = null;
+  private servedIndexLoad: Promise<Map<string, { url: string; sha256: string }>> | null = null;
   private payloadFetches = new Map<string, Promise<Uint8Array | null>>();
 
   private servedStanding(): boolean {
@@ -531,34 +537,40 @@ export class TrackerStore {
     this.servedIndexLoad = null;
   }
 
-  private async loadServedIndex(): Promise<Map<string, { path: string; sha256: string }>> {
+  private async loadServedIndex(): Promise<Map<string, { url: string; sha256: string }>> {
     if (this.servedIndex) return this.servedIndex;
     if (this.servedIndexLoad) return this.servedIndexLoad;
-    const index = new Map<string, { path: string; sha256: string }>();
+    const index = new Map<string, { url: string; sha256: string }>();
     this.servedIndexLoad = (async () => {
+      const hosted =
+        typeof __BUILD_TARGET__ !== "undefined" && __BUILD_TARGET__ === "hosted-web";
+      const apiBase = typeof __API_BASE_URL__ !== "undefined" ? __API_BASE_URL__ : "";
       const activeKey = normalizePackKey(this.population);
-      if (activeKey) {
+      if (hosted && activeKey) {
         for (const packId of getAllowedPackIds(activeKey)) {
           const desc = getPackDescriptor(packId);
           if (!desc?.has_asset_pack) continue;
           try {
-            const res = await fetch(`packs/${packId}/asset-payloads.json`);
+            const res = await fetch(
+              `${apiBase}/carriage?pack_id=${encodeURIComponent(packId)}`
+            );
             if (!res.ok) continue;
             const parsed = (await res.json()) as {
-              entries?: Record<string, { path?: unknown; sha256?: unknown }>;
+              entries?: Record<string, { url?: unknown; sha256?: unknown }>;
             };
             for (const [key, entry] of Object.entries(parsed.entries ?? {})) {
               if (
                 entry &&
-                typeof entry.path === "string" &&
+                typeof entry.url === "string" &&
                 typeof entry.sha256 === "string" &&
                 !index.has(key)
               ) {
-                index.set(key, { path: entry.path, sha256: entry.sha256 });
+                index.set(key, { url: entry.url, sha256: entry.sha256 });
               }
             }
           } catch {
-            // A pack whose index cannot be reached contributes no
+            // A pack whose index cannot be reached (or which
+            // stands outside the carriage scope) contributes no
             // served payloads; its payloads stand by import.
           }
         }
@@ -569,7 +581,7 @@ export class TrackerStore {
     return this.servedIndexLoad;
   }
 
-  /** Fetch one payload from its served path, on use: the bytes are
+  /** Fetch one payload from its object URL, on use: the bytes are
    * verified against the index's declared hash before they are
    * cached or returned; a payload that does not match its declared
    * hash is refused, never cached, and the surface states the
@@ -583,7 +595,7 @@ export class TrackerStore {
       const entry = index.get(storageKey);
       if (!entry) return null;
       try {
-        const res = await fetch(entry.path);
+        const res = await fetch(entry.url);
         if (!res.ok) return null;
         const bytes = new Uint8Array(await res.arrayBuffer());
         const digest = await sha256Hex(bytes);

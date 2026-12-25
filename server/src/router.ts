@@ -14,6 +14,7 @@ import {
   listPackSummaries,
   resolvePackId,
 } from "./packRegistry";
+import { getCarriageIndex } from "./carriage";
 import {
   MissingPreconditionError,
   computeStateHash,
@@ -271,6 +272,24 @@ export async function handleApiRequest(
         default_pack_id: getDefaultPackId(),
         packs: listPackSummaries(),
       });
+      return;
+    }
+
+    // 1b. Carriage index: the pack's payload carriage in the
+    // content-addressed form (payload carriage design D-2).
+    // Metadata rides the API; payload bytes ride their object
+    // URLs. A pack outside the deployment's carriage scope has
+    // no index: the absence is stated, never substituted.
+    if (method === "GET" && pathname === "/api/carriage") {
+      const index = getCarriageIndex(packId);
+      if (!index) {
+        sendJson(res, 404, {
+          error: `Pack is outside the carriage scope: ${packId}`,
+          code: "CARRIAGE_NOT_IN_SCOPE",
+        });
+        return;
+      }
+      sendJson(res, 200, index);
       return;
     }
 

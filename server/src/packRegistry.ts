@@ -319,6 +319,16 @@ export function resolvePackId(rawPackId?: string | null, rawMosId?: string | nul
   return getDefaultPackId();
 }
 
+/** The discovered pack's tree directory, for readers whose
+ * declarations stand in the pack tree beside the manifest (the
+ * carriage derivation reads the pack's asset pack there). Null
+ * where the pack is not discovered. */
+export function getPackDirPath(packId: string): string | null {
+  const matched = matchSupportedPack(packId);
+  if (!matched) return null;
+  return discoverPacks().get(matched)?.dirPath ?? null;
+}
+
 export function getPackSummaryIfExists(packId: string): PackSummary | null {
   const matched = matchSupportedPack(packId);
   if (!matched) return null;
