@@ -3,7 +3,7 @@ import { humanLabel } from "../../../core/ports/facades/labels";
  * Zero external calendar libraries, zero network calls, @media print walkdown stylesheet ready. */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Calendar, ChevronLeft, ChevronRight, Download, ListChecks, Printer, Upload } from "lucide-react";
-import { Badge, Button, Checkbox, FileTrigger } from "../../../ui";
+import { Badge, Button, Checkbox, FileTrigger, IconButton } from "../../../ui";
 import {
   buildMmpIcs,
   isTaskOverdue,
@@ -150,13 +150,9 @@ export function MmpCalendarView({
     <div className="mmp-cal-wrap" data-testid="mmp-calendar-view">
       <div className="mmp-cal-toolbar wa-no-print">
         <div className="mmp-cal-nav">
-          <Button size="compact" className="amv-mini-btn" onClick={() => stepMonth(-1)} aria-label="Previous month">
-            <ChevronLeft size={13} aria-hidden="true" />
-          </Button>
+          <IconButton size="compact" icon={ChevronLeft} iconSize={12} label="Previous month" onClick={() => stepMonth(-1)} />
           <span className="mmp-cal-title" data-testid="mmp-month-label">{MONTH_NAMES[month]} {year}</span>
-          <Button size="compact" className="amv-mini-btn" onClick={() => stepMonth(1)} aria-label="Next month">
-            <ChevronRight size={13} aria-hidden="true" />
-          </Button>
+          <IconButton size="compact" icon={ChevronRight} iconSize={12} label="Next month" onClick={() => stepMonth(1)} />
         </div>
 
         <div className="mmp-cal-modes">

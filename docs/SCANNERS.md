@@ -115,7 +115,7 @@ Wave 1 stands up the runner, registry, denylist backstop (`S1`), and all 17 deco
 | `adapter-call-census` | Notice-only census of callers per boundary interface | new | queued (S4) |
 | `staging-diff-form` | C4: single conflict envelope form | new | queued (S4) |
 
-### Shell & Apparatus Scanners (13 legs: 5 mechanized + 8 rendered - S7, `implemented`)
+### Shell & Apparatus Scanners (14 legs - S7, `implemented`)
 
 Every leg below stands as a running gate leg by discovery (see the
 repo AGENTS.md); the Status column states the form each leg actually
@@ -138,6 +138,7 @@ artifact and fail closed when their snapshot is missing.
 | `dead-click` | Observable effect required on enabled landmark controls | adapted (starter) | implemented (rendered snapshot, `evidence/dead-click.json`) |
 | `parity` | Pixel diff against approved design reference | adapted (starter) | implemented (rendered snapshot, `evidence/parity.json`; token and render-presence form, no pixel diff stands) |
 | `css-coverage` | Class a shipped component carries standing as no rest rule in any loaded stylesheet (the undefined-class class, RP-300) | new | implemented (source and import-graph form: carried classes from component sources against the loaded stylesheet set derived from the entry import graph) |
+| `icon-button-border` | Icon-only button carrying a visible border in its rest form (the bordered icon-button class; the overlay close button is the named specimen) | new | implemented (source and stylesheet form: icon-only elements from component sources, the member composition derived from the kit member's own definition, against the loaded stylesheet set's rest-border cascade with ancestor compounds matched against the element's JSX ancestors) |
 
 ### Data & Provenance Scanners (5 scanners - S6, `queued`)
 

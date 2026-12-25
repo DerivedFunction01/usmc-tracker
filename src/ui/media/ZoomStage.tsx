@@ -1,6 +1,6 @@
 import { useRef, useState, type ReactNode } from "react";
 import { Maximize, Minus, Plus } from "lucide-react";
-import { Button } from "../primitives/Button";
+import { IconButton } from "../primitives/IconButton";
 
 export interface ZoomStageProps {
   children: ReactNode;
@@ -65,16 +65,10 @@ export function ZoomStage({
         </div>
       </div>
       <div className="ui-zoomstage-bar">
-        <Button size="compact" onClick={() => setZoom((z) => clamp(z - step, min, max))} aria-label="Zoom out">
-          <Minus size={14} aria-hidden="true" />
-        </Button>
+        <IconButton size="compact" icon={Minus} label="Zoom out" onClick={() => setZoom((z) => clamp(z - step, min, max))} />
         <span className="ui-zoomstage-pct ui-tnum">{Math.round(zoom * 100)}%</span>
-        <Button size="compact" onClick={() => setZoom((z) => clamp(z + step, min, max))} aria-label="Zoom in">
-          <Plus size={14} aria-hidden="true" />
-        </Button>
-        <Button size="compact" onClick={reset} aria-label="Reset zoom">
-          <Maximize size={14} aria-hidden="true" />
-        </Button>
+        <IconButton size="compact" icon={Plus} label="Zoom in" onClick={() => setZoom((z) => clamp(z + step, min, max))} />
+        <IconButton size="compact" icon={Maximize} label="Reset zoom" onClick={reset} />
       </div>
     </div>
   );

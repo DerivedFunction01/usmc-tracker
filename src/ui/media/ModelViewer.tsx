@@ -10,7 +10,7 @@ import { CadOutliner } from "./CadOutliner";
 import { ViewCube } from "./ViewCube";
 import { HelpPopover } from "../overlays/Overlay";
 import { Kbd } from "../primitives/Kbd";
-import { Button, FileTrigger, Input, Select } from "../index";
+import { Button, FileTrigger, IconButton, Input, Select } from "../index";
 import { hydrateSpatialZip, type Q5FamilyRecord } from "./zipHydrator";
 import {
   buildOrthoSvgPaths, computeExplodeVectors, computeGroupBounds,
@@ -727,8 +727,8 @@ export function ModelViewer({
             </>
           )}
           <div className="amv-stage-zoom" role="group" aria-label="Zoom controls">
-            <Button size="compact" className="amv-mini-btn" data-testid="viewer-zoom-out" aria-label="Zoom out" onClick={() => setZoom((z) => Math.max(0.4, Number((z * 0.85).toFixed(2))))}><Minus size={13} aria-hidden="true" /></Button>
-            <Button size="compact" className="amv-mini-btn" data-testid="viewer-zoom-in" aria-label="Zoom in" onClick={() => setZoom((z) => Math.min(4.0, Number((z * 1.18).toFixed(2))))}><Plus size={13} aria-hidden="true" /></Button>
+            <IconButton size="compact" icon={Minus} iconSize={12} label="Zoom out" data-testid="viewer-zoom-out" onClick={() => setZoom((z) => Math.max(0.4, Number((z * 0.85).toFixed(2))))} />
+            <IconButton size="compact" icon={Plus} iconSize={12} label="Zoom in" data-testid="viewer-zoom-in" onClick={() => setZoom((z) => Math.min(4.0, Number((z * 1.18).toFixed(2))))} />
           </div>
         </div>
         <aside className="amv-vc-rail" aria-label="View orientation controls">

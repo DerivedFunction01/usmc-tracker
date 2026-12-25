@@ -18,6 +18,7 @@ const JS_FAMILIES = {
   "tools/gate/scanners/ported/line-cap.mjs": "line-cap",
   "tools/gate/scanners/no-hardcoded-pack-names.mjs": "pack-leakage",
   "tools/gate/scanners/no-raw-native-ui.mjs": "shell-apparatus",
+  "tools/gate/scanners/shell/icon-button-border.mjs": "shell-apparatus",
   "tools/gate/scanners/oh01-import-boundary-gate.mjs": "import-boundary",
   "tools/gate/scanners/pack/pack-completeness.mjs": "pack-suite",
   "tools/gate/scanners/ported/pack-constraints.mjs": "pack-suite",

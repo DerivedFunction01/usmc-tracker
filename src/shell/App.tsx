@@ -6,6 +6,7 @@ import {
   CommandPalette,
   DestinationNav,
   Drawer,
+  IconButton,
   Kbd,
   ToolbarButton,
   type PaletteHomeGroup,
@@ -432,15 +433,14 @@ export function App() {
     <div className="ui-shell">
       <header className="ui-app-topbar">
         {belowDesktop && (
-          <Button
-            variant="ghost"
+          <IconButton
+            icon={Menu}
+            iconSize={16}
             className="ui-app-navtoggle"
-            aria-label={`Menu, current destination ${destinationLabel(view)}`}
+            label={`Menu, current destination ${destinationLabel(view)}`}
             aria-expanded={navOpen}
             onClick={() => setNavOpen((v) => !v)}
-          >
-            <Menu size={16} aria-hidden="true" />
-          </Button>
+          />
         )}
         <span className="ui-app-pack">{shellTitle}</span>
         {belowDesktop && (

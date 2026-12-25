@@ -151,7 +151,6 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
 .amv-hud-top { max-width: calc(100% - 108px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .amv-hud-bottom { max-width: calc(100% - 140px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .amv-stage-zoom { position: absolute; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 6px; z-index: var(--z-dock); }
-.amv-stage-zoom .amv-mini-btn { min-width: 36px; min-height: 36px; justify-content: center; background: var(--bi-bg); border: 1px solid var(--bi-line); padding: 0 10px; }
 .amv-toolbar-compact { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 10px; border-bottom: 1px solid var(--bi-line); }
 .amv-tools-drawer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; background: var(--bi-bg); border-bottom: 1px solid var(--bi-line); }
 .amv-fullscreen-backdrop { position: fixed; inset: 0; z-index: var(--z-top); background: var(--bi-bg); display: flex; flex-direction: column; padding: 10px; gap: 8px; box-sizing: border-box; overflow-y: auto; }
@@ -161,7 +160,7 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
 .amv-portrait-hint button { min-height: 44px; min-width: 64px; padding: 0 12px; font-size: 12px; }
 .vc-wrap { display: none; }
 .mro-scan-input, .gfa-search, .sg-search, .sg-edge-btn, .sm-wrap select.amv-select, .amv-fullscreen-backdrop select.amv-select { min-height: 44px; height: 44px; box-sizing: border-box; font-size: 13px; }
-.amv-wrap .amv-mini-btn, .amv-wrap .amv-seg .bi-nav-btn, .amv-fullscreen-backdrop .amv-mini-btn, .amv-fullscreen-backdrop .amv-seg .bi-nav-btn, .sm-wrap .amv-mini-btn, .sm-wrap .mro-pick-step-btn, .sm-wrap .sm-crumb-btn, .sm-wrap .amv-inline-btn, .sm-wrap .amv-link-btn, .bi-subnav .bi-nav-btn, .bi-tab-row .bi-nav-btn, .gc4-subtab-bar .bi-nav-btn, .sm-sync-btn, .amv-stage-zoom .amv-mini-btn, .gc4-ops-subtabs .bi-nav-btn, .sm-wrap button, .sg-wrap button, .amv-fullscreen-backdrop button { min-width: 44px; min-height: 44px; padding-left: 10px; padding-right: 10px; display: inline-flex; align-items: center; justify-content: center; }
+.amv-wrap .amv-mini-btn, .amv-wrap .amv-seg .bi-nav-btn, .amv-fullscreen-backdrop .amv-mini-btn, .amv-fullscreen-backdrop .amv-seg .bi-nav-btn, .sm-wrap .amv-mini-btn, .sm-wrap .mro-pick-step-btn, .sm-wrap .sm-crumb-btn, .sm-wrap .amv-inline-btn, .sm-wrap .amv-link-btn, .bi-subnav .bi-nav-btn, .bi-tab-row .bi-nav-btn, .gc4-subtab-bar .bi-nav-btn, .sm-sync-btn, .gc4-ops-subtabs .bi-nav-btn, .sm-wrap button, .sg-wrap button, .amv-fullscreen-backdrop button { min-width: 44px; min-height: 44px; padding-left: 10px; padding-right: 10px; display: inline-flex; align-items: center; justify-content: center; }
 .sm-wrap button.help-pop-btn, .amv-wrap button.help-pop-btn, .amv-fullscreen-backdrop button.help-pop-btn { width: 22px; height: 22px; min-width: 22px; min-height: 22px; padding: 0; }
 .amv-stage { height: 260px; min-height: 260px; max-height: 260px; aspect-ratio: auto; }
 .amv-hud-top { max-width: calc(100% - 20px); font-size: 11px; }
