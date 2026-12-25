@@ -23,11 +23,13 @@ import {
   itemMatchesSearch,
   useCountSession,
   useDocuments,
+  useItemCustodyEvents,
   useItemMovements,
   useKitSplits,
   useLifecycleActs,
   useRegister,
   type AnchoredProcedure,
+  type CustodyEventRecord,
   type LifecycleActKind,
   type RegisterOptions,
   type Row,
@@ -52,6 +54,13 @@ import { downloadBlob } from "../../core/ports/facades/ioUtils";
 
 function label(item: Row): string {
   return String(item.canonical_name || item.name_as_written || item.id);
+}
+
+function custodyParties(e: CustodyEventRecord): string {
+  if (e.fromPerson && e.toPerson) return `${e.fromPerson} to ${e.toPerson}`;
+  if (e.toPerson) return `to ${e.toPerson}`;
+  if (e.fromPerson) return `from ${e.fromPerson}`;
+  return "";
 }
 
 function statusTone(raw: unknown): StatusTone {
@@ -178,6 +187,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
   const [openProc, setOpenProc] = useState<AnchoredProcedure | null>(null);
   const lifecycleActs = useLifecycleActs(inspectedId);
   const itemMovements = useItemMovements(inspectedId);
+  const itemCustodyEvents = useItemCustodyEvents(inspectedId);
   const kitSplits = useKitSplits();
   const belowDesktop = useBelowDesktop();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -821,9 +831,26 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
               {m.toLocationId} ({m.reason}, {m.author})
             </div>
           ))}
+          {lifecycleActs.acts.map((a) => (
+            <div role="listitem" key={a.actId}>
+              {humanLabel(a.kind) || a.kind} {formatDisplayDateTime(a.recordedAtIso)}: {a.note} ({a.author})
+              {a.meterReading !== null && a.meterReading !== undefined
+                ? `, meter reading ${a.meterReading}`
+                : ""}
+            </div>
+          ))}
+          {itemCustodyEvents.events.map((e) => (
+            <div role="listitem" key={e.eventId}>
+              Custody {humanLabel(e.kind) || e.kind} {formatDisplayDateTime(e.recordedAtIso)}
+              {custodyParties(e) ? `: ${custodyParties(e)}` : ""}
+              {e.note ? `, ${e.note}` : ""}
+            </div>
+          ))}
           {reg.history.adjustments.length === 0 &&
             reg.history.shortfalls.length === 0 &&
-            itemMovements.movements.length === 0 && (
+            itemMovements.movements.length === 0 &&
+            lifecycleActs.acts.length === 0 &&
+            itemCustodyEvents.events.length === 0 && (
               <EmptyStrip message="No adjustments, shortfalls, or movements stand on this record." />
             )}
         </div>

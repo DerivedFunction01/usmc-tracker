@@ -33,6 +33,41 @@ export interface CustodyItemOption {
   calDueDate: string | null;
 }
 
+export interface ItemCustodyEventsPort {
+  ready: boolean;
+  events: CustodyEventRecord[];
+  reload: () => Promise<void>;
+}
+
+/** The custody events standing on one item, in the per-item serving
+ * form useItemMovements sets for movements: every custody act
+ * performed on the record (checkout, return, transfer, loan,
+ * subcustody, flag_broken, replacement_issue) reads through here. */
+export function useItemCustodyEvents(itemId: string | null): ItemCustodyEventsPort {
+  const version = useStoreVersion();
+  const packId = store.manifest?.pack_id ?? "";
+  const [events, setEvents] = useState<CustodyEventRecord[]>([]);
+
+  const reload = useCallback(async () => {
+    if (!packId || !itemId) {
+      setEvents([]);
+      return;
+    }
+    const all = await listCustodyEvents(packId);
+    setEvents(
+      all
+        .filter((e) => e.itemId === itemId)
+        .sort((a, b) => b.recordedAtIso.localeCompare(a.recordedAtIso))
+    );
+  }, [packId, itemId]);
+
+  useEffect(() => {
+    void reload();
+  }, [reload, version]);
+
+  return { ready: Boolean(packId && itemId), events, reload };
+}
+
 export interface CustodyAndTurnoverPort {
   ready: boolean;
   packId: string;
