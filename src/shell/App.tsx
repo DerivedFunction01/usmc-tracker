@@ -85,6 +85,19 @@ const CHORD_ROUTES: Record<string, ViewKey> = {
   d: "readiness",
 };
 
+function useBelowDesktop(): boolean {
+  const [below, setBelow] = useState<boolean>(
+    () => typeof window !== "undefined" && window.innerWidth < 1280,
+  );
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1279px)");
+    const onChange = () => setBelow(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  return below;
+}
+
 /** The composition root: route, pack and polarity wiring, the nav
  * forms, the packs drawer, the palette providers, the view switch.
  * Wiring only; surfaces live in src/views. */
@@ -112,6 +125,12 @@ export function App() {
   });
   const [packsOpen, setPacksOpen] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
+  // The nav forms follow the design's split (flow-navigation
+  // design §3.3): the rail stands at desktop widths and the
+  // drawer form stands only below them, so the toggle and the
+  // drawer render only in the below-desktop mode the rail's own
+  // CSS boundary derives.
+  const belowDesktop = useBelowDesktop();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [paletteSeed, setPaletteSeed] = useState<string | undefined>(undefined);
   const [paletteHome, setPaletteHome] = useState<PaletteHomeState>(() => readPaletteHome(null));
@@ -376,15 +395,17 @@ export function App() {
   return (
     <div className="ui-shell">
       <header className="ui-app-topbar">
-        <Button
-          variant="ghost"
-          className="ui-app-navtoggle"
-          aria-label={`Menu, current destination ${destinationLabel(view)}`}
-          aria-expanded={navOpen}
-          onClick={() => setNavOpen((v) => !v)}
-        >
-          <Menu size={16} aria-hidden="true" />
-        </Button>
+        {belowDesktop && (
+          <Button
+            variant="ghost"
+            className="ui-app-navtoggle"
+            aria-label={`Menu, current destination ${destinationLabel(view)}`}
+            aria-expanded={navOpen}
+            onClick={() => setNavOpen((v) => !v)}
+          >
+            <Menu size={16} aria-hidden="true" />
+          </Button>
+        )}
         <span className="ui-app-pack">{shellTitle}</span>
         <span className="ui-muted" data-testid="pack-status-pill">
           {packs.missingPackId
@@ -546,9 +567,11 @@ export function App() {
         </main>
       </div>
 
-      <Drawer open={navOpen} onClose={() => setNavOpen(false)} title="Destinations">
-        <DestinationNav groups={groups} activeKey={view} onNavigate={navTo} ariaLabel="Destinations" />
-      </Drawer>
+      {belowDesktop && (
+        <Drawer open={navOpen} onClose={() => setNavOpen(false)} title="Destinations">
+          <DestinationNav groups={groups} activeKey={view} onNavigate={navTo} ariaLabel="Destinations" />
+        </Drawer>
+      )}
 
       <PacksDrawer open={packsOpen} onClose={() => setPacksOpen(false)} operator={operator} />
       <IdentifySheet
