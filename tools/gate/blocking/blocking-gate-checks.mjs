@@ -1,14 +1,17 @@
 // The blocking gate's checks-module legs, ported gate for gate.
-// Release hygiene, plan integrity, and persona fields stand here;
+// Release hygiene, plan integrity, persona fields, and the UI
+// typographic separator check stand here;
 // the pack-name leak and autodiscovery legs stand in the packs module.
 import {
   existsSync, lstatSync, readdirSync, readFileSync, statSync,
 } from "node:fs";
 import { extname, join } from "node:path";
 import {
-  ERO_MLSR_RE, GPS_RE, PAR12_OBJ_RE, RESTRICTED_ITEM_RE, SKIP_DIRS,
-  makeFinding, readTarMembers, readTextSafe, relPosix,
-  sha256Buffer, sha256File, splitLines, walkFiles,
+  BANNED_CHARS, ERO_MLSR_RE, GLYPH_HACK_PATTERNS, GPS_RE, PAR12_OBJ_RE,
+  RESTRICTED_ITEM_RE, SKIP_DIRS, UI_SEPARATOR_SUFFIXES,
+  countOccurrences, isCommentLine, isTestPath, makeFinding, readTarMembers,
+  readTextSafe, relPosix, resolvePath, sha256Buffer, sha256File, splitLines,
+  walkFiles,
 } from "./blocking-gate-lib.mjs";
 
 function loadManifest(root) {
@@ -478,5 +481,240 @@ export function checkPersonaDiscoveryFields(personasPath) {
     present,
     required: PERSONA_REQUIRED_CHECKS.length,
     persona_sections_checked: pChecked,
+  }];
+}
+
+// SEP-004 source-of-record reading, in the family of the FAKE-004
+// reading above and the typographic scanner's SEP-004: a banned
+// separator glyph that stands as carried source text is not an
+// authored separator. Coverage is mechanical and narrow, one surface
+// with its form:
+//   a pack's plate text layer (packs/<pack>/assets/plates/text/
+//   <name>.text_layer.json, and its dist-hosted mirror): the file
+//   parses as a pdf-text-layer-v1 record, and the glyph occurrence
+//   stands inside the raw span of a carried page-text value on its
+//   line, i.e. the value of a "full_text" or "str" entry. Those
+//   values are the source page's own text as extracted from its
+//   native layer or read by OCR: a printed arrow reads as an em
+//   dash, a printed table rule as a pipe. A glyph anywhere else in
+//   that file (any other entry's value), in a text-layer path whose
+//   record declares any other schema or does not parse, or in any
+//   other file still convicts, and the SEP-002 escape-detection leg
+//   is never covered by the reading: an escape sequence is an
+//   authored encoding, never source text.
+const SEP004_TEXT_LAYER_PATH_RE = /^(?:dist-hosted\/)?packs\/[^/]+\/assets\/plates\/text\/[^/]+\.text_layer\.json$/;
+const SEP004_ENTRY_RE = /"(?:full_text|str)"\s*:\s*"/g;
+
+function sep004Active(rel, txt) {
+  if (!SEP004_TEXT_LAYER_PATH_RE.test(rel)) return false;
+  try {
+    const rec = JSON.parse(txt);
+    return rec !== null && typeof rec === "object" && rec.schema === "pdf-text-layer-v1";
+  } catch {
+    return false;
+  }
+}
+
+// Raw [start, end) spans of the carried page-text values on one line.
+function sep004CoveredSpans(line) {
+  const spans = [];
+  SEP004_ENTRY_RE.lastIndex = 0;
+  let m;
+  while ((m = SEP004_ENTRY_RE.exec(line)) !== null) {
+    const start = m.index + m[0].length;
+    let i = start;
+    while (i < line.length) {
+      if (line[i] === "\\") { i += 2; continue; }
+      if (line[i] === "\"") break;
+      i += 1;
+    }
+    spans.push([start, i]);
+  }
+  return spans;
+}
+
+function sep004Covered(spans, idx, len) {
+  return spans.some(([a, b]) => idx >= a && idx + len <= b);
+}
+const UI_SEPARATOR_DIRS = [
+  "src", "packs", "public", "dist-hosted", "server", "shared", "router", "ui", "components",
+];
+
+export function checkUiSeparatorsAndHacks(root) {
+  const findings = [];
+  const counts = new Map();
+  const bump = (k, n) => counts.set(k, (counts.get(k) || 0) + n);
+  const sorCounts = new Map();
+  const bumpSor = (k, n) => sorCounts.set(k, (sorCounts.get(k) || 0) + n);
+  const seen = new Set();
+  const filesToScan = [];
+
+  if (!existsSync(root) || !statSync(root).isDirectory()) {
+    findings.push(makeFinding(
+      "SEP-000", "ERROR",
+      `FAIL_CLOSED: target directory does not exist: ${root}`,
+    ));
+    return ["FAIL", findings, { files_scanned: 0, separator_counts: {}, sor_counts: {}, total_hits: 1 }];
+  }
+
+  let foundSubdir = false;
+  for (const sub of UI_SEPARATOR_DIRS) {
+    const base = join(root, sub);
+    if (existsSync(base) && statSync(base).isDirectory()) {
+      foundSubdir = true;
+      for (const p of walkFiles(base, UI_SEPARATOR_SUFFIXES)) {
+        const rp = resolvePath(p);
+        if (!seen.has(rp)) {
+          seen.add(rp);
+          filesToScan.push(p);
+        }
+      }
+    }
+  }
+  const rootEntries = readdirSync(root, { withFileTypes: true })
+    .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  for (const ent of rootEntries) {
+    if (!ent.isFile()) continue;
+    const full = join(root, ent.name);
+    const suffix = extname(ent.name).toLowerCase();
+    if (!UI_SEPARATOR_SUFFIXES.has(suffix)) continue;
+    const rp = resolvePath(full);
+    if (!seen.has(rp)) {
+      seen.add(rp);
+      filesToScan.push(full);
+    }
+  }
+  if (!foundSubdir) {
+    for (const p of walkFiles(root, UI_SEPARATOR_SUFFIXES)) {
+      const rp = resolvePath(p);
+      if (!seen.has(rp)) {
+        seen.add(rp);
+        filesToScan.push(p);
+      }
+    }
+  }
+
+  const REACT_DOM_XML_ATTR = "\\-.0-9\\u00B7\\u0300-\\u036F\\u203F-\\u2040";
+  let filesScanned = 0;
+  for (const p of filesToScan) {
+    const rel = relPosix(root, p);
+    if (isTestPath(rel)) continue;
+    const txt = readTextSafe(p);
+    if (txt === null) continue;
+    filesScanned += 1;
+    const suffix = extname(p).toLowerCase();
+    const sorActive = suffix === ".json" && sep004Active(rel, txt);
+    const lines = splitLines(txt);
+    for (let i = 0; i < lines.length; i += 1) {
+      const line = lines[i];
+      const idx = i + 1;
+      if (isCommentLine(line, suffix)) continue;
+      const sorSpans = sorActive ? sep004CoveredSpans(line) : null;
+      for (const [ch, name] of BANNED_CHARS) {
+        if (!line.includes(ch)) continue;
+        let coveredCount = 0;
+        let uncoveredCount = 0;
+        if (sorSpans) {
+          let at = line.indexOf(ch);
+          while (at >= 0) {
+            if (sep004Covered(sorSpans, at, ch.length)) coveredCount += 1;
+            else uncoveredCount += 1;
+            at = line.indexOf(ch, at + ch.length);
+          }
+        } else {
+          uncoveredCount = countOccurrences(line, ch);
+        }
+        if (coveredCount > 0) bumpSor(name, coveredCount);
+        if (uncoveredCount > 0) {
+          bump(name, uncoveredCount);
+          findings.push(makeFinding(
+            "SEP-001", "ERROR",
+            `Banned UI typographic separator (${name}) found`,
+            rel, idx, line.trim(),
+          ));
+        }
+      }
+      if (suffix === ".json" && line.includes(" | ")) {
+        let coveredCount = 0;
+        let uncoveredCount = 0;
+        if (sorSpans) {
+          let at = line.indexOf(" | ");
+          while (at >= 0) {
+            if (sep004Covered(sorSpans, at, 3)) coveredCount += 1;
+            else uncoveredCount += 1;
+            at = line.indexOf(" | ", at + 3);
+          }
+        } else {
+          uncoveredCount = countOccurrences(line, " | ");
+        }
+        if (coveredCount > 0) bumpSor("pipe", coveredCount);
+        if (uncoveredCount > 0) {
+          bump("pipe", uncoveredCount);
+          findings.push(makeFinding(
+            "SEP-001", "ERROR",
+            "Banned pipe separator (' | ') found in JSON value",
+            rel, idx, line.trim(),
+          ));
+        }
+      } else if ([".svg", ".html"].includes(suffix) && (line.includes(" | ") || />\s*\|\s*</.test(line))) {
+        bump("pipe", 1);
+        findings.push(makeFinding(
+          "SEP-001", "ERROR",
+          `Banned pipe separator (' | ') found in ${suffix.toUpperCase()}`,
+          rel, idx, line.trim(),
+        ));
+      } else if (suffix === ".css" && /content\s*:\s*['"][^'"]*\|/.test(line)) {
+        bump("pipe", 1);
+        findings.push(makeFinding(
+          "SEP-001", "ERROR",
+          "Banned pipe separator (' | ') found in CSS content string",
+          rel, idx, line.trim(),
+        ));
+      } else if ([".tsx", ".jsx"].includes(suffix)) {
+        const jsxPipe = />[^<{]*\s\|\s[^<}]*</.exec(line);
+        const strPipe = /(?<![\w\s])"[^"]*\s\|\s[^"]*"|'[^']*\s\|\s[^']*'/.exec(line);
+        const isTypeUnion = /^\s*(?:export\s+)?(?:type|interface)\s+/.test(line)
+          || /useState<[^>]*\|[^>]*>/.test(line);
+        if ((jsxPipe || strPipe) && !isTypeUnion) {
+          if (jsxPipe || (strPipe && strPipe[0].includes(" | "))) {
+            if (jsxPipe || !/['"]\s*\|\s*['"]/.test(strPipe[0])) {
+              bump("pipe", 1);
+              findings.push(makeFinding(
+                "SEP-001", "ERROR",
+                "Banned pipe separator (' | ') found in TSX/JSX rendered string",
+                rel, idx, line.trim(),
+              ));
+            }
+          }
+        }
+      }
+      const scanLine = line.includes(REACT_DOM_XML_ATTR)
+        ? line.split(REACT_DOM_XML_ATTR).join("REACT_DOM_XML_ATTR")
+        : line;
+      for (const [pat, hackName] of GLYPH_HACK_PATTERNS) {
+        if (pat.test(scanLine)) {
+          bump(hackName, 1);
+          findings.push(makeFinding(
+            "SEP-002", "ERROR",
+            `Glyph substitution hack (${hackName}) violates UI-BAN-EMDASH-MIDDOT-PIPE`,
+            rel, idx, line.trim(),
+          ));
+        }
+      }
+    }
+  }
+
+  if (filesScanned === 0) {
+    findings.push(makeFinding(
+      "SEP-000", "ERROR",
+      "FAIL_CLOSED: 0 UI/source files scanned for typographic separators",
+    ));
+  }
+  const status = findings.length ? "FAIL" : "PASS";
+  return [status, findings, {
+    files_scanned: filesScanned,
+    separator_counts: Object.fromEntries(counts),
+    sor_counts: Object.fromEntries(sorCounts),
+    total_hits: findings.length,
   }];
 }

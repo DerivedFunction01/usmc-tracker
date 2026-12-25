@@ -1,19 +1,19 @@
 #!/usr/bin/env node
 // Blocking gate scanner: the decomposed per-gate form, one leg per
 // gate name, counts carried from the Python form it replaces.
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, extname, join, resolve } from "node:path";
 import {
   BANNED_CHARS, CODE_SUFFIXES, FAKE_PREFIX_RE, FAKE_WORDS_RE,
   GLYPH_HACK_PATTERNS, GPS_RE, PAR12_OBJ_RE, SEQUENTIAL_BOILERPLATE_RE,
-  STUB_PHRASES_RE, UI_SEPARATOR_SUFFIXES, UI_TEXT_SUFFIXES, countOccurrences, fileName,
+  STUB_PHRASES_RE, UI_TEXT_SUFFIXES, countOccurrences, fileName,
   isCommentLine, isTestPath, makeFinding, readTextSafe, relPosix,
-  resolvePath, splitLines, walkFiles,
+  splitLines, walkFiles,
 } from "../../blocking/blocking-gate-lib.mjs";
 import {
   checkPersonaDiscoveryFields, checkPlanAndRegisterIntegrity,
-  checkReleaseBundleHygiene,
+  checkReleaseBundleHygiene, checkUiSeparatorsAndHacks,
 } from "../../blocking/blocking-gate-checks.mjs";
 import {
   checkAutodiscoveredScanners, checkNoHardcodedPackNames,
@@ -174,155 +174,6 @@ function checkFakeFixtures(root) {
     syn_prefix_hits: synPrefixHits,
     comment_or_test_hits: comments.length,
     source_text_hits: sourceTextHits,
-  }];
-}
-
-const UI_SEPARATOR_DIRS = [
-  "src", "packs", "public", "dist-hosted", "server", "shared", "router", "ui", "components",
-];
-
-function checkUiSeparatorsAndHacks(root) {
-  const findings = [];
-  const counts = new Map();
-  const bump = (k, n) => counts.set(k, (counts.get(k) || 0) + n);
-  const seen = new Set();
-  const filesToScan = [];
-
-  if (!existsSync(root) || !statSync(root).isDirectory()) {
-    findings.push(makeFinding(
-      "SEP-000", "ERROR",
-      `FAIL_CLOSED: target directory does not exist: ${root}`,
-    ));
-    return ["FAIL", findings, { files_scanned: 0, separator_counts: {}, total_hits: 1 }];
-  }
-
-  let foundSubdir = false;
-  for (const sub of UI_SEPARATOR_DIRS) {
-    const base = join(root, sub);
-    if (existsSync(base) && statSync(base).isDirectory()) {
-      foundSubdir = true;
-      for (const p of walkFiles(base, UI_SEPARATOR_SUFFIXES)) {
-        const rp = resolvePath(p);
-        if (!seen.has(rp)) {
-          seen.add(rp);
-          filesToScan.push(p);
-        }
-      }
-    }
-  }
-  const rootEntries = readdirSync(root, { withFileTypes: true })
-    .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
-  for (const ent of rootEntries) {
-    if (!ent.isFile()) continue;
-    const full = join(root, ent.name);
-    const suffix = extname(ent.name).toLowerCase();
-    if (!UI_SEPARATOR_SUFFIXES.has(suffix)) continue;
-    const rp = resolvePath(full);
-    if (!seen.has(rp)) {
-      seen.add(rp);
-      filesToScan.push(full);
-    }
-  }
-  if (!foundSubdir) {
-    for (const p of walkFiles(root, UI_SEPARATOR_SUFFIXES)) {
-      const rp = resolvePath(p);
-      if (!seen.has(rp)) {
-        seen.add(rp);
-        filesToScan.push(p);
-      }
-    }
-  }
-
-  const REACT_DOM_XML_ATTR = "\\-.0-9\\u00B7\\u0300-\\u036F\\u203F-\\u2040";
-  let filesScanned = 0;
-  for (const p of filesToScan) {
-    const rel = relPosix(root, p);
-    if (isTestPath(rel)) continue;
-    const txt = readTextSafe(p);
-    if (txt === null) continue;
-    filesScanned += 1;
-    const suffix = extname(p).toLowerCase();
-    const lines = splitLines(txt);
-    for (let i = 0; i < lines.length; i += 1) {
-      const line = lines[i];
-      const idx = i + 1;
-      if (isCommentLine(line, suffix)) continue;
-      for (const [ch, name] of BANNED_CHARS) {
-        if (line.includes(ch)) {
-          bump(name, countOccurrences(line, ch));
-          findings.push(makeFinding(
-            "SEP-001", "ERROR",
-            `Banned UI typographic separator (${name}) found`,
-            rel, idx, line.trim(),
-          ));
-        }
-      }
-      if (suffix === ".json" && line.includes(" | ")) {
-        bump("pipe", countOccurrences(line, " | "));
-        findings.push(makeFinding(
-          "SEP-001", "ERROR",
-          "Banned pipe separator (' | ') found in JSON value",
-          rel, idx, line.trim(),
-        ));
-      } else if ([".svg", ".html"].includes(suffix) && (line.includes(" | ") || />\s*\|\s*</.test(line))) {
-        bump("pipe", 1);
-        findings.push(makeFinding(
-          "SEP-001", "ERROR",
-          `Banned pipe separator (' | ') found in ${suffix.toUpperCase()}`,
-          rel, idx, line.trim(),
-        ));
-      } else if (suffix === ".css" && /content\s*:\s*['"][^'"]*\|/.test(line)) {
-        bump("pipe", 1);
-        findings.push(makeFinding(
-          "SEP-001", "ERROR",
-          "Banned pipe separator (' | ') found in CSS content string",
-          rel, idx, line.trim(),
-        ));
-      } else if ([".tsx", ".jsx"].includes(suffix)) {
-        const jsxPipe = />[^<{]*\s\|\s[^<}]*</.exec(line);
-        const strPipe = /(?<![\w\s])"[^"]*\s\|\s[^"]*"|'[^']*\s\|\s[^']*'/.exec(line);
-        const isTypeUnion = /^\s*(?:export\s+)?(?:type|interface)\s+/.test(line)
-          || /useState<[^>]*\|[^>]*>/.test(line);
-        if ((jsxPipe || strPipe) && !isTypeUnion) {
-          if (jsxPipe || (strPipe && strPipe[0].includes(" | "))) {
-            if (jsxPipe || !/['"]\s*\|\s*['"]/.test(strPipe[0])) {
-              bump("pipe", 1);
-              findings.push(makeFinding(
-                "SEP-001", "ERROR",
-                "Banned pipe separator (' | ') found in TSX/JSX rendered string",
-                rel, idx, line.trim(),
-              ));
-            }
-          }
-        }
-      }
-      const scanLine = line.includes(REACT_DOM_XML_ATTR)
-        ? line.split(REACT_DOM_XML_ATTR).join("REACT_DOM_XML_ATTR")
-        : line;
-      for (const [pat, hackName] of GLYPH_HACK_PATTERNS) {
-        if (pat.test(scanLine)) {
-          bump(hackName, 1);
-          findings.push(makeFinding(
-            "SEP-002", "ERROR",
-            `Glyph substitution hack (${hackName}) violates UI-BAN-EMDASH-MIDDOT-PIPE`,
-            rel, idx, line.trim(),
-          ));
-        }
-      }
-    }
-  }
-
-  if (filesScanned === 0) {
-    findings.push(makeFinding(
-      "SEP-000", "ERROR",
-      "FAIL_CLOSED: 0 UI/source files scanned for typographic separators",
-    ));
-  }
-  const status = findings.length ? "FAIL" : "PASS";
-  return [status, findings, {
-    files_scanned: filesScanned,
-    separator_counts: Object.fromEntries(counts),
-    total_hits: findings.length,
   }];
 }
 
@@ -532,6 +383,47 @@ function runSelfCheck() {
     writeFileSync(join(dirtySep, "dist-hosted", "diagram.svg"), "<svg><text>X | Y</text></svg>\n", "utf8");
     const [stDs, flDs] = checkUiSeparatorsAndHacks(dirtySep);
     checks.push(["SEP_CATCHES_ENDASH_SVG_DIST", stDs === "FAIL" && flDs.length >= 3]);
+
+    const sorSep = join(td, "sor_sep");
+    mkdirSync(join(sorSep, "packs", "any-pack", "assets", "plates", "text"), { recursive: true });
+    writeFileSync(
+      join(sorSep, "packs", "any-pack", "assets", "plates", "text", "pl.text_layer.json"),
+      JSON.stringify({ schema: "pdf-text-layer-v1", full_text: "leader \u2014 item | rule | end", spans: [{ str: "<\u2014" }] }) + "\n",
+      "utf8",
+    );
+    const [stSep4, flSep4, exSep4] = checkUiSeparatorsAndHacks(sorSep);
+    checks.push(["SEP004_TEXT_LAYER_READS", stSep4 === "PASS" && flSep4.length === 0
+      && exSep4.sor_counts && exSep4.sor_counts.em_dash === 2 && exSep4.sor_counts.pipe === 2]);
+
+    const sorBadKey = join(td, "sor_bad_key");
+    mkdirSync(join(sorBadKey, "packs", "any-pack", "assets", "plates", "text"), { recursive: true });
+    writeFileSync(
+      join(sorBadKey, "packs", "any-pack", "assets", "plates", "text", "pl.text_layer.json"),
+      JSON.stringify({ schema: "pdf-text-layer-v1", doc_id: "TM \u2014 1", full_text: "clean" }) + "\n",
+      "utf8",
+    );
+    const [stSbk, flSbk] = checkUiSeparatorsAndHacks(sorBadKey);
+    checks.push(["SEP004_BLOCKS_NON_TEXT_KEY", stSbk === "FAIL" && flSbk.some((f) => f.rule_id === "SEP-001")]);
+
+    const sorBadSchema = join(td, "sor_bad_schema");
+    mkdirSync(join(sorBadSchema, "packs", "any-pack", "assets", "plates", "text"), { recursive: true });
+    writeFileSync(
+      join(sorBadSchema, "packs", "any-pack", "assets", "plates", "text", "pl.text_layer.json"),
+      JSON.stringify({ schema: "some-other-record", full_text: "leader \u2014 item" }) + "\n",
+      "utf8",
+    );
+    const [stSbs, flSbs] = checkUiSeparatorsAndHacks(sorBadSchema);
+    checks.push(["SEP004_BLOCKS_OTHER_SCHEMA", stSbs === "FAIL" && flSbs.some((f) => f.rule_id === "SEP-001")]);
+
+    const sorOutside = join(td, "sor_outside");
+    mkdirSync(join(sorOutside, "packs", "any-pack", "data"), { recursive: true });
+    writeFileSync(
+      join(sorOutside, "packs", "any-pack", "data", "notes.json"),
+      JSON.stringify({ schema: "pdf-text-layer-v1", full_text: "leader \u2014 item" }) + "\n",
+      "utf8",
+    );
+    const [stSout, flSout] = checkUiSeparatorsAndHacks(sorOutside);
+    checks.push(["SEP004_BLOCKS_OTHER_JSON", stSout === "FAIL" && flSout.some((f) => f.rule_id === "SEP-001")]);
 
     const pA = "e" + "af";
     const pB = "mo" + "tor-t";

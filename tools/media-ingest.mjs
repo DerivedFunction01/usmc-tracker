@@ -223,6 +223,12 @@ function main() {
   const pageHpt = sizeM ? Number(sizeM[2]) : 792;
   if (!pageCount) fail("pdfinfo read no page count");
 
+  /* The asset-id prefix is the pack's own declaration: the pack
+   * manifest's short_label, uppercased (the form the standing asset
+   * ids in every pack's media mappings carry). No pack is named here. */
+  const packManifestDoc = JSON.parse(readFileSync(packManifestPath, "utf-8"));
+  const assetPrefix = String(packManifestDoc.short_label || packId).toUpperCase();
+
   const mappingsDoc = JSON.parse(readFileSync(mappingsPath, "utf-8"));
   const plateAssetByPlate = new Map();
   for (const a of mappingsDoc.assets) {
@@ -231,9 +237,9 @@ function main() {
     if (!prior || (!prior.title && a.title)) plateAssetByPlate.set(a.plate_id, a);
   }
   const docToken = docSlug.toUpperCase();
-  const docAssetId = `AST-${packId === "motor-t" ? "MT" : packId.toUpperCase()}-${docToken}-PDF`;
+  const docAssetId = `AST-${assetPrefix}-${docToken}-PDF`;
   const pageAssetId = (page) =>
-    `AST-${packId === "motor-t" ? "MT" : packId.toUpperCase()}-${docToken}-P${String(page).padStart(4, "0")}`;
+    `AST-${assetPrefix}-${docToken}-P${String(page).padStart(4, "0")}`;
 
   /* Phase 1: render and extract everything before any write. */
   const tmp = mkdtempSync(join(tmpdir(), "media-ingest-"));
@@ -469,7 +475,10 @@ function main() {
     );
     packManifest.files.splice(lastDoc + 1, 0, docEntry);
   }
-  writeFileSync(packManifestPath, JSON.stringify(packManifest, null, 2) + "\n");
+  /* The pack manifest stands in its compact single-line form (the
+   * form the packs' manifests carry); write it back in that form so
+   * an ingest never re-expands it past the line cap. */
+  writeFileSync(packManifestPath, JSON.stringify(packManifest));
 
   /* Asset zip: restate the manifest, add the new payloads, carry the
    * rest byte-for-byte. */

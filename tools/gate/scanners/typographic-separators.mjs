@@ -163,33 +163,55 @@ function checkGlyphHacks(line, rel, lineNo, hits) {
   }
 }
 
-function scanJsonValue(val, rel, hits) {
+// SEP-004 source-of-record reading, in the family of the blocking
+// gate's FAKE-004 reading: a banned separator glyph that stands as
+// carried source text is not an authored separator. Coverage is
+// mechanical and narrow, one surface with its form:
+//   a pack's plate text layer (packs/<pack>/assets/plates/text/
+//   <name>.text_layer.json, and its dist-hosted mirror): the file
+//   parses as a pdf-text-layer-v1 record, and the glyph stands inside
+//   the record's carried page text, i.e. a string value under the
+//   "full_text" key or a span's "str" key. Those strings are the
+//   source page's own text as extracted from its native layer or read
+//   by OCR: a printed arrow reads as an em dash, a printed table rule
+//   as a pipe. A banned glyph anywhere else in that file (any other
+//   key), in a text-layer path whose record declares any other
+//   schema, or in any other file still convicts, and the SEP-002
+//   escape-detection leg is never covered by the reading: an escape
+//   sequence is an authored encoding, never source text.
+const SOR_TEXT_LAYER_PATH_RE = /^(?:dist-hosted\/)?packs\/[^/]+\/assets\/plates\/text\/[^/]+\.text_layer\.json$/;
+const SOR_TEXT_KEYS = new Set(["full_text", "str"]);
+
+function scanJsonValue(val, rel, hits, sorHits = null, keyName = null) {
   if (typeof val === "string") {
+    const asSourceText = sorHits !== null && keyName !== null && SOR_TEXT_KEYS.has(keyName);
+    const sink = asSourceText ? sorHits : hits;
+    const ruleId = asSourceText ? "SEP-004" : "SEP-001";
     for (const b of BANNED_CHARS) {
       if (val.includes(b.ch)) {
-        hits.push({
+        sink.push({
           file: rel,
           line: 1,
           type: b.name,
-          rule_id: "SEP-001",
+          rule_id: ruleId,
           text: val.slice(0, 120),
         });
       }
     }
     if (val.includes(" | ")) {
-      hits.push({
+      sink.push({
         file: rel,
         line: 1,
         type: "pipe",
-        rule_id: "SEP-001",
+        rule_id: ruleId,
         text: val.slice(0, 120),
       });
     }
     checkGlyphHacks(val, rel, 1, hits);
   } else if (Array.isArray(val)) {
-    for (const v of val) scanJsonValue(v, rel, hits);
+    for (const v of val) scanJsonValue(v, rel, hits, sorHits, keyName);
   } else if (val && typeof val === "object") {
-    for (const v of Object.values(val)) scanJsonValue(v, rel, hits);
+    for (const [k, v] of Object.entries(val)) scanJsonValue(v, rel, hits, sorHits, k);
   }
 }
 
@@ -283,6 +305,7 @@ export function scanMarkdown(repoRoot) {
 export function scanSrc(repoRoot) {
   const root = resolve(repoRoot);
   const hits = [];
+  const sorHits = [];
   const counts = {
     em_dash: 0,
     en_dash: 0,
@@ -334,7 +357,11 @@ export function scanSrc(repoRoot) {
 
     if (ext === ".json") {
       try {
-        scanJsonValue(JSON.parse(readFileSync(file, "utf8")), rel, hits);
+        const parsed = JSON.parse(readFileSync(file, "utf8"));
+        const sorActive = SOR_TEXT_LAYER_PATH_RE.test(rel)
+          && parsed !== null && typeof parsed === "object"
+          && parsed.schema === "pdf-text-layer-v1";
+        scanJsonValue(parsed, rel, hits, sorActive ? sorHits : null);
       } catch {
         // Fallback line scan for unparseable JSON
         const rawLines = readFileSync(file, "utf8").split(/\r?\n/);
@@ -405,12 +432,19 @@ export function scanSrc(repoRoot) {
     counts[h.type] = (counts[h.type] || 0) + 1;
   }
 
+  const sorCounts = {};
+  for (const h of sorHits) {
+    sorCounts[h.type] = (sorCounts[h.type] || 0) + 1;
+  }
+
   return {
     verdict: hits.length === 0 ? "PASS" : "FAIL",
     files_scanned: files.length,
     md_files_scanned: md.files_scanned,
     counts,
     hits,
+    sor_counts: sorCounts,
+    sor_hits: sorHits,
   };
 }
 
@@ -527,6 +561,62 @@ export function runSelfCheck() {
     checks.markdown_leg_convicts_prose = mdRes.verdict === "FAIL" && mdHits.length === 2
       && mdHits.some((h) => h.type === "em_dash") && mdHits.some((h) => h.type === "pipe_prose");
     checks.markdown_leg_scans_docs = mdRes.md_files_scanned === 2;
+
+    // 7. SEP-004 source-of-record reading: the printed page's own
+    // glyphs standing in a pack's plate text layer (a pdf-text-layer-v1
+    // record, under the full_text and span str keys) read as carried
+    // source text, not as authored separators.
+    const sorDir = join(td, "text-layer");
+    mkdirSync(join(sorDir, "packs", "any-pack", "assets", "plates", "text"), { recursive: true });
+    writeFileSync(
+      join(sorDir, "packs", "any-pack", "assets", "plates", "text", "pl.text_layer.json"),
+      JSON.stringify({
+        schema: "pdf-text-layer-v1",
+        full_text: "leader \u2014 item | rule",
+        spans: [{ str: "<\u2014" }, { str: "clean" }],
+      }) + "\n"
+    );
+    const sorRes = scanSrc(sorDir);
+    checks.text_layer_source_text_reads =
+      sorRes.verdict === "PASS" && sorRes.hits.length === 0 && sorRes.sor_hits.length === 3
+      && sorRes.sor_hits.every((h) => h.rule_id === "SEP-004");
+
+    // 8. Seeded convictions: the same glyphs still convict outside the
+    // reading's narrow form - in another JSON home (even one declaring
+    // the text-layer schema), under a non-text key of a text layer, and
+    // in a text-layer path whose record declares any other schema.
+    const sorOutsideDir = join(td, "text-layer-outside");
+    mkdirSync(join(sorOutsideDir, "packs", "any-pack", "data"), { recursive: true });
+    writeFileSync(
+      join(sorOutsideDir, "packs", "any-pack", "data", "notes.json"),
+      JSON.stringify({ schema: "pdf-text-layer-v1", full_text: "leader \u2014 item" }) + "\n"
+    );
+    const sorOutsideRes = scanSrc(sorOutsideDir);
+    checks.text_layer_reading_blocks_other_json =
+      sorOutsideRes.verdict === "FAIL"
+      && sorOutsideRes.hits.some((h) => h.rule_id === "SEP-001" && h.type === "em_dash");
+
+    const sorKeyDir = join(td, "text-layer-key");
+    mkdirSync(join(sorKeyDir, "packs", "any-pack", "assets", "plates", "text"), { recursive: true });
+    writeFileSync(
+      join(sorKeyDir, "packs", "any-pack", "assets", "plates", "text", "pl.text_layer.json"),
+      JSON.stringify({ schema: "pdf-text-layer-v1", notes: "authored \u2014 note", spans: [{ str: "clean" }] }) + "\n"
+    );
+    const sorKeyRes = scanSrc(sorKeyDir);
+    checks.text_layer_reading_blocks_non_text_key =
+      sorKeyRes.verdict === "FAIL"
+      && sorKeyRes.hits.some((h) => h.rule_id === "SEP-001" && h.type === "em_dash");
+
+    const sorSchemaDir = join(td, "text-layer-schema");
+    mkdirSync(join(sorSchemaDir, "packs", "any-pack", "assets", "plates", "text"), { recursive: true });
+    writeFileSync(
+      join(sorSchemaDir, "packs", "any-pack", "assets", "plates", "text", "pl.text_layer.json"),
+      JSON.stringify({ schema: "some-other-record", full_text: "leader \u2014 item" }) + "\n"
+    );
+    const sorSchemaRes = scanSrc(sorSchemaDir);
+    checks.text_layer_reading_blocks_other_schema =
+      sorSchemaRes.verdict === "FAIL"
+      && sorSchemaRes.hits.some((h) => h.rule_id === "SEP-001" && h.type === "em_dash");
 
     const allOk = Object.values(checks).every(Boolean);
     return {

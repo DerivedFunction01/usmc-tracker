@@ -290,14 +290,7 @@ export function RegisterInspector({
                     {openProc.manualTitle}: {openProc.title}
                   </p>
                   {openProc.text ? (
-                    <div
-                      style={{
-                        whiteSpace: "pre-wrap",
-                        overflowY: "auto",
-                        maxHeight: "60vh",
-                        fontFamily: "inherit",
-                      }}
-                    >
+                    <div className="ui-doc-text">
                       {openProc.text}
                     </div>
                   ) : (

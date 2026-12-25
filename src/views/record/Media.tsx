@@ -374,14 +374,7 @@ export function Media({ population, initialAssetId, onOpenEntity }: Props) {
             <p className="ui-muted">
               {openDoc.manualTitle}: {openDoc.title}
             </p>
-            <div
-              style={{
-                whiteSpace: "pre-wrap",
-                overflowY: "auto",
-                maxHeight: "60vh",
-                fontFamily: "inherit",
-              }}
-            >
+            <div className="ui-doc-text">
               {openDoc.text}
             </div>
           </>
