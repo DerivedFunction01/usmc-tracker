@@ -1582,6 +1582,38 @@ no row moves to the archive.
   in none of them. The row stands open; the closing
   evidence below is unchanged.
 
+- Union 2 critic pass (the checkpoint-045
+  candidate drive, 2026-12-24; Challenge mode,
+  candidate at 7f24aaf): movement credited, the
+  row stands open. The events face stands
+  identified as the Readiness face's Horizon
+  timeline (HorizonTimelineTab, per this
+  register's second-pass entry), and for the
+  first time in six passes the face stands
+  probed with a pack loaded at register scale:
+  motor-t at 612, the timeline standing with
+  its item lanes, "Active loaners: 0", no page
+  errors; the density question is answered in
+  the loaded state (the face's bill is its
+  lane list; zero events). The priced-event
+  limb stands unexercised, with its ground:
+  the population carries no loaner events, so
+  no priced event stands on the face to open,
+  and the attempt to manufacture one through
+  the face's own Log loaner act (the item
+  select and Borrower name form) did not stand
+  on two attempts, the borrower never standing
+  on the face and the server state store
+  confirming no loaner landed. The limb is
+  recorded unexercised on that ground, not
+  passed and not convicted. Two earlier
+  readings stand superseded on this row's
+  ground: the Audit Packet readings (15 rows)
+  were aimed at the wrong face for this leg,
+  and the fourth-pass-line "priced event
+  opened" PASS was a lane-selection artifact.
+  The closing evidence is unchanged.
+
 ## DV-018. VERDICT-VALIDATION-CP007: its eight "already closed" items in their cp007 form
 
 - Closed residue (act V3, 2026-12-21): state closed; archived
@@ -3230,6 +3262,44 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): partially cured —
   base_checkpoint, and this row's closure waits
   on a promoted checkpoint whose census reads
   clean whole.
+
+- Census over the checkpoint-045 candidate
+  (2026-12-24, the Union 2 two-state critic;
+  candidate at 7f24aaf, version
+  3.34.0-cp045-rc1, release
+  UNIFIED-KIT-CP045-2026-12-24): the document
+  limb reads clean whole over the candidate.
+  specs/contract.json agrees whole with
+  RELEASE-MANIFEST.json and package.json
+  (checkpoint-045, base_checkpoint
+  checkpoint-044, 3.34.0-cp045-rc1), the
+  contradiction the checkpoint-044 census
+  caught cured in this candidate's prep
+  restatement set; --verify-descent reads PASS
+  over 18 claims; the governing set's title
+  lines stand at checkpoint-045 and
+  3.34.0-cp045-rc1, with zero checkpoint-037
+  or checkpoint-042 forms, zero
+  checkpoint-043-as-current claims, and zero
+  removed src/shell homes; every check.py hit
+  names the standing delegator form; the
+  sds_bundle passages in docs/SCANNERS.md
+  stand as the retirement record and the
+  bundle directory stands absent, the passages
+  reading true. One residue stands, named:
+  evidence/ax_skeleton.json stands at its
+  checkpoint-037 capture state
+  (UNIFIED-KIT-CP037-RC1-2026-12-23,
+  3.28.0-cp037-rc1, 36 cp037-form fields), the
+  recapture the candidate-prep record carried
+  as owed and no document act cures. The row
+  stands implemented-unverified on that
+  residue; its closure waits on a promoted
+  checkpoint whose census reads clean whole,
+  the evidence set included, the recapture
+  standing as the residue's cure. No separate
+  row is filed for the residue: it stands as
+  this row's remaining limb.
 
 ## DV-041. The candidate tree's server source stands empty
 
@@ -4983,3 +5053,35 @@ implemented-unverified 2), closed residue lines
 residues equals the all-time total, with the
 DV-026 exception standing as named on the face
 above.
+
+Maintenance 2026-12-24 (the Union 2 critic
+carriage; lane record on workbench todo
+union2-critic-carriage): the Union 2
+two-state critic's account over the
+checkpoint-045 candidate at 7f24aaf is
+carried on two rows. DV-017 stands open,
+restated on its face: the loaded re-run
+stands performed and movement is credited
+(the events face probed with a pack loaded
+at register scale for the first time in six
+passes), and the priced-event limb stands
+unexercised with its ground (the population
+carries no loaner events, and the
+manufactured loaner did not stand), neither
+passed nor convicted. DV-040 stands
+implemented-unverified, restated on its face:
+the document limb reads clean whole over
+the candidate, and the one residue is the
+ax_skeleton evidence set at its
+checkpoint-037 capture state, whose cure is
+the owed recapture; no separate row is filed
+for the residue. No other row moves in this
+act; the gap register's carriage of the same
+account stands in its own maintenance entry.
+Settled face: standing whole 36 (open 20,
+closed-verified 7, closed-other 7,
+implemented-unverified 2), closed residue
+lines 15, all-time total 51; standing whole
+plus residues equals the all-time total, with
+the DV-026 exception standing as named on the
+face above.
