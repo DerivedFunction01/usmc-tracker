@@ -22,10 +22,12 @@ import {
 import {
   itemMatchesSearch,
   useCountSession,
+  useDocuments,
   useItemMovements,
   useKitSplits,
   useLifecycleActs,
   useRegister,
+  type AnchoredProcedure,
   type LifecycleActKind,
   type RegisterOptions,
   type Row,
@@ -173,6 +175,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
   const [prQty, setPrQty] = useState("");
   const [prDisc, setPrDisc] = useState("");
   const [prMsg, setPrMsg] = useState("");
+  const [openProc, setOpenProc] = useState<AnchoredProcedure | null>(null);
   const lifecycleActs = useLifecycleActs(inspectedId);
   const itemMovements = useItemMovements(inspectedId);
   const kitSplits = useKitSplits();
@@ -288,6 +291,18 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
   const inspectedRow = inspectedId
     ? filteredItems.find((r) => String(r.id) === inspectedId) ?? reg.item
     : null;
+
+  const docs = useDocuments(population);
+  const itemProcedures: AnchoredProcedure[] = useMemo(() => {
+    if (!inspectedId) return [];
+    const byKey = new Map<string, AnchoredProcedure>();
+    for (const proc of docs.proceduresForItem(inspectedId)) byKey.set(`${proc.tm}:${proc.para}`, proc);
+    const plateId = inspectedRow ? cleanText(inspectedRow.plate_id) : "";
+    if (plateId) {
+      for (const proc of docs.proceduresForFigure(plateId)) byKey.set(`${proc.tm}:${proc.para}`, proc);
+    }
+    return [...byKey.values()];
+  }, [docs, inspectedId, inspectedRow]);
 
   const columns: DataTableColumn<Row>[] = [
     { key: "id", header: "ID", priority: true, cell: (r) => <span className="ui-mono">{String(r.id)}</span> },
@@ -489,6 +504,49 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
               {note && <span className="ui-muted">{note}</span>}
             </div>
           </section>
+          {itemProcedures.length > 0 && (
+            <section aria-label="Item procedures">
+              <h4 className="ui-section-title">Procedures ({itemProcedures.length})</h4>
+              <div className="ui-form-row">
+                {itemProcedures.map((proc) => (
+                  <Button
+                    key={`${proc.tm}:${proc.para}`}
+                    size="compact"
+                    onClick={() => setOpenProc(proc)}
+                  >
+                    {`${proc.tm}, para ${proc.para}: ${proc.title}`}
+                  </Button>
+                ))}
+              </div>
+              <Modal
+                open={openProc !== null}
+                title={openProc ? `${openProc.tm}, para ${openProc.para}` : ""}
+                onClose={() => setOpenProc(null)}
+              >
+                {openProc && (
+                  <>
+                    <p className="ui-muted">
+                      {openProc.manualTitle}: {openProc.title}
+                    </p>
+                    {openProc.text ? (
+                      <div
+                        style={{
+                          whiteSpace: "pre-wrap",
+                          overflowY: "auto",
+                          maxHeight: "60vh",
+                          fontFamily: "inherit",
+                        }}
+                      >
+                        {openProc.text}
+                      </div>
+                    ) : (
+                      <p>The catalogue anchors this task; its text does not stand in the carried corpus.</p>
+                    )}
+                  </>
+                )}
+              </Modal>
+            </section>
+          )}
         </>
       )}
       {segment === "containment" && (

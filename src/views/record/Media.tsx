@@ -8,14 +8,17 @@ import {
   FileInput,
   FilterBar,
   MediaViewer,
+  Modal,
   Select,
   createHostedPdfEngine,
   type DataTableColumn,
   type MediaViewerPage,
 } from "../../ui";
 import {
+  useDocuments,
   useMediaMappings,
   type CoverageGapRow,
+  type DocumentSearchHit,
   type MediaAssetRecord,
   type MediaMappingRecord,
 } from "../../core/ports";
@@ -43,7 +46,9 @@ interface EntityAssetRow {
  * document's own metadata, never derived from list position. */
 export function Media({ population, initialAssetId, onOpenEntity }: Props) {
   const port = useMediaMappings(population);
+  const docs = useDocuments(population);
   const [search, setSearch] = useState("");
+  const [openDoc, setOpenDoc] = useState<DocumentSearchHit | null>(null);
   const [kind, setKind] = useState("");
   const [standInOnly, setStandInOnly] = useState(false);
   const [activeIdx, setActiveIdx] = useState(0);
@@ -74,6 +79,18 @@ export function Media({ population, initialAssetId, onOpenEntity }: Props) {
       return true;
     });
   }, [port.assets, search, kind, standInOnly]);
+
+  const docHits: DocumentSearchHit[] = useMemo(
+    () => (search.trim() ? docs.search(search) : []),
+    [docs, search],
+  );
+
+  const docColumns: DataTableColumn<DocumentSearchHit>[] = [
+    { key: "tm", header: "Publication", priority: true, cell: (h) => h.tm },
+    { key: "para", header: "Para", cell: (h) => h.para ?? "Front matter" },
+    { key: "task", header: "Passage", priority: true, cell: (h) => h.title },
+    { key: "matches", header: "Matches", numeric: true, cell: (h) => String(h.matches) },
+  ];
 
   const resolveAssetUrl = useCallback(
     async (key: string, mediaType: string): Promise<string | null> => {
@@ -214,7 +231,7 @@ export function Media({ population, initialAssetId, onOpenEntity }: Props) {
         <h2 className="ui-view-title">Media</h2>
         <span className="ui-view-sub">
           {port.assets.length} assets · {port.entityCountWithMedia} linked entities ·{" "}
-          {port.coverageGaps.length} without media
+          {port.coverageGaps.length} without media · {docs.manuals.length} documents
         </span>
       </div>
       <FilterBar
@@ -257,6 +274,22 @@ export function Media({ population, initialAssetId, onOpenEntity }: Props) {
         ) : (
           <Badge tone="warn">{loadState.detail}</Badge>
         ))}
+      {search.trim() && (
+        <section aria-label="Document results">
+          <h3 className="ui-section-title">
+            Documents: {docHits.length} passages in {docs.manuals.length} publications
+          </h3>
+          <DataTable
+            columns={docColumns}
+            rows={docHits}
+            rowKey={(h) => `${h.tm}:${h.para ?? "front"}`}
+            selectedKey={null}
+            onSelect={(h) => setOpenDoc(h)}
+            emptyMessage="No document passages match the active search."
+            ariaLabel="Document results"
+          />
+        </section>
+      )}
       {pages.length > 0 ? (
         <MediaViewer
           pages={pages}
@@ -331,6 +364,29 @@ export function Media({ population, initialAssetId, onOpenEntity }: Props) {
           ariaLabel="Coverage gaps"
         />
       </section>
+      <Modal
+        open={openDoc !== null}
+        title={openDoc ? `${openDoc.tm}${openDoc.para ? `, para ${openDoc.para}` : ""}` : ""}
+        onClose={() => setOpenDoc(null)}
+      >
+        {openDoc && (
+          <>
+            <p className="ui-muted">
+              {openDoc.manualTitle}: {openDoc.title}
+            </p>
+            <div
+              style={{
+                whiteSpace: "pre-wrap",
+                overflowY: "auto",
+                maxHeight: "60vh",
+                fontFamily: "inherit",
+              }}
+            >
+              {openDoc.text}
+            </div>
+          </>
+        )}
+      </Modal>
     </div>
   );
 }

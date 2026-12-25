@@ -228,6 +228,55 @@ const virtualPackMmpTasksPlugin = {
   },
 };
 
+/** Pack-keyed carried publications (`{ [pack_id]: { manuals, texts } }`):
+ * each pack's source_manuals catalogue as its manifest declares it,
+ * with the carried document texts keyed by their catalogue file
+ * paths. The documents corpus the ports segment and search at
+ * runtime; a pack whose manifest carries no catalogue contributes
+ * no entry. */
+const virtualPackDocumentsPlugin = {
+  name: "virtual-pack-documents",
+  setup(buildApi) {
+    buildApi.onResolve({ filter: /^virtual:pack-documents$/ }, (args) => ({
+      path: args.path,
+      namespace: "pack-documents",
+    }));
+    buildApi.onLoad({ filter: /.*/, namespace: "pack-documents" }, () => {
+      const packsRoot = join(HERE, "packs");
+      const packDirs = existsSync(packsRoot)
+        ? readdirSync(packsRoot).filter((d) => statSync(join(packsRoot, d)).isDirectory()).sort()
+        : [];
+      const byPack = {};
+      for (const d of packDirs) {
+        const pmPath = join(packsRoot, d, "pack-manifest.json");
+        if (!existsSync(pmPath)) continue;
+        let pm;
+        try {
+          pm = JSON.parse(readFileSync(pmPath, "utf8"));
+        } catch {
+          continue;
+        }
+        const manuals = Array.isArray(pm.source_manuals) ? pm.source_manuals : [];
+        if (manuals.length === 0) continue;
+        const texts = {};
+        for (const entry of manuals) {
+          const rel = entry && entry.file && typeof entry.file.path === "string" ? entry.file.path : null;
+          if (!rel) continue;
+          const full = join(packsRoot, d, rel);
+          if (existsSync(full)) texts[rel] = readFileSync(full, "utf8");
+        }
+        const key = d.trim().toLowerCase().replace(/_/g, "-");
+        byPack[key] = { manuals, texts };
+      }
+      const b64 = Buffer.from(JSON.stringify(byPack), "utf8").toString("base64");
+      return {
+        contents: `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`,
+        loader: "js",
+      };
+    });
+  },
+};
+
 const inlineCssImportsPlugin = {
   name: "inline-css-imports",
   setup(buildApi) {
@@ -261,6 +310,7 @@ const result = await build({
     virtualPackDataPlugin,
     virtualStarterRecordsPlugin,
     virtualPackMmpTasksPlugin,
+    virtualPackDocumentsPlugin,
   ],
   loader: { ".css": "text" },
   write: false,

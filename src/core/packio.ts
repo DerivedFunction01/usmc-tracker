@@ -122,6 +122,141 @@ export interface PackManifestCounts {
   callouts?: number;
 }
 
+/** One maintenance task's anchor in a source manual's catalogue
+ * entry: the task's paragraph and title as the book prints them, and
+ * the register figures and items the task services, as the catalogue
+ * records them. */
+export interface SourceManualTaskAnchor {
+  para: string;
+  title: string;
+  register_figures?: string[];
+  register_items?: string[];
+}
+
+/** A source manual's catalogue anchoring: the figures the book's
+ * content decomposes into, the register items and figures and work
+ * packages it stands behind, and its maintenance tasks' own anchors.
+ * Every field is optional; a book the catalogue does not anchor
+ * carries the empty record. */
+export interface SourceManualAnchors {
+  figures_decomposed?: number;
+  figures_in_book?: number;
+  register_items?: string[];
+  register_figures?: string[];
+  work_packages?: string[];
+  appendix?: string;
+  tasks?: SourceManualTaskAnchor[];
+}
+
+export interface SourceManualFileRef {
+  path: string;
+  bytes: number;
+  sha256: string;
+}
+
+/** One carried publication in the pack manifest's source_manuals
+ * catalogue (MTD-07's carriage form): the manual's own citation
+ * fields, its carried text file, and its anchoring. This is the
+ * consumable form of the catalogue: parseSourceManuals projects a
+ * raw record onto it, and every documents consumer reads it. */
+export interface SourceManual {
+  tm: string;
+  title: string;
+  kind: string;
+  edition?: string;
+  distribution?: string;
+  file: SourceManualFileRef;
+  source_pdf_sha256?: string;
+  anchors?: SourceManualAnchors;
+}
+
+function stringList(value: unknown): string[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+  return value.filter((v): v is string => typeof v === "string" && v.length > 0);
+}
+
+function parseSourceManualTaskAnchor(raw: unknown): SourceManualTaskAnchor | null {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return null;
+  const record = raw as Record<string, unknown>;
+  if (typeof record.para !== "string" || typeof record.title !== "string") return null;
+  const anchor: SourceManualTaskAnchor = { para: record.para, title: record.title };
+  const figures = stringList(record.register_figures);
+  if (figures) anchor.register_figures = figures;
+  const items = stringList(record.register_items);
+  if (items) anchor.register_items = items;
+  return anchor;
+}
+
+function parseSourceManualAnchors(raw: unknown): SourceManualAnchors | undefined {
+  if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return undefined;
+  const record = raw as Record<string, unknown>;
+  const anchors: SourceManualAnchors = {};
+  if (typeof record.figures_decomposed === "number") anchors.figures_decomposed = record.figures_decomposed;
+  if (typeof record.figures_in_book === "number") anchors.figures_in_book = record.figures_in_book;
+  const items = stringList(record.register_items);
+  if (items) anchors.register_items = items;
+  const figures = stringList(record.register_figures);
+  if (figures) anchors.register_figures = figures;
+  const packages = stringList(record.work_packages);
+  if (packages) anchors.work_packages = packages;
+  if (typeof record.appendix === "string") anchors.appendix = record.appendix;
+  if (Array.isArray(record.tasks)) {
+    anchors.tasks = record.tasks
+      .map(parseSourceManualTaskAnchor)
+      .filter((t): t is SourceManualTaskAnchor => t !== null);
+  }
+  return anchors;
+}
+
+/** Project a raw source_manuals catalogue onto its consumable form.
+ * An entry stands only with its citation (tm, title, kind) and its
+ * carried file reference whole; an entry missing any of them is not
+ * a catalogue entry and does not stand. Optional fields stand where
+ * the record declares them, in the record's own values, empty
+ * collections included: the projection is the schema of record the
+ * server reader's restated projection is pinned to, field for
+ * field, so a value the record declares is never dropped here. */
+export function parseSourceManuals(raw: unknown): SourceManual[] {
+  if (!Array.isArray(raw)) return [];
+  const manuals: SourceManual[] = [];
+  for (const entry of raw) {
+    if (typeof entry !== "object" || entry === null || Array.isArray(entry)) continue;
+    const record = entry as Record<string, unknown>;
+    const file = record.file;
+    if (
+      typeof record.tm !== "string" ||
+      typeof record.title !== "string" ||
+      typeof record.kind !== "string" ||
+      typeof file !== "object" ||
+      file === null ||
+      Array.isArray(file)
+    ) {
+      continue;
+    }
+    const fileRecord = file as Record<string, unknown>;
+    if (
+      typeof fileRecord.path !== "string" ||
+      typeof fileRecord.bytes !== "number" ||
+      typeof fileRecord.sha256 !== "string"
+    ) {
+      continue;
+    }
+    const manual: SourceManual = {
+      tm: record.tm,
+      title: record.title,
+      kind: record.kind,
+      file: { path: fileRecord.path, bytes: fileRecord.bytes, sha256: fileRecord.sha256 },
+    };
+    if (typeof record.edition === "string") manual.edition = record.edition;
+    if (typeof record.distribution === "string") manual.distribution = record.distribution;
+    if (typeof record.source_pdf_sha256 === "string") manual.source_pdf_sha256 = record.source_pdf_sha256;
+    const anchors = parseSourceManualAnchors(record.anchors);
+    if (anchors) manual.anchors = anchors;
+    manuals.push(manual);
+  }
+  return manuals;
+}
+
 export interface PackManifest {
   schema: string;
   schema_name?: string;
@@ -139,7 +274,7 @@ export interface PackManifest {
   capabilities?: PackManifestCapabilities;
   counts?: PackManifestCounts;
   files?: PackManifestFileEntry[];
-  source_manuals?: unknown[];
+  source_manuals?: SourceManual[];
   created_at?: string;
   extensions: Record<string, unknown>;
 }
@@ -196,7 +331,8 @@ export function parsePackManifest(raw: unknown): PackManifest {
     if (key === "schema" || key === "pack_id" || key === "extensions") continue;
     const value = record[key];
     if (value !== undefined) {
-      (manifest as unknown as Record<string, unknown>)[key] = value;
+      (manifest as unknown as Record<string, unknown>)[key] =
+        key === "source_manuals" ? parseSourceManuals(value) : value;
     }
   }
   return manifest;

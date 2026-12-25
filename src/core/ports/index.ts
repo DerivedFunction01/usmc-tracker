@@ -14,6 +14,12 @@ export {
 } from "./find/useLocationTree";
 export { usePlateDetail, type PlateDetailPort } from "./media/usePlateDetail";
 export {
+  useDocuments,
+  type DocumentsPort,
+  type AnchoredProcedure,
+  type DocumentSearchHit,
+} from "./documents/useDocuments";
+export {
   useCountSession,
   VARIANCE_REASON_CODES,
   VARIANCE_REASON_LABELS,

@@ -77,7 +77,10 @@ Standing coverage, by surface, at the suite's landing:
   exercise, and their contracts are enforced by the typecheck.
   itemProjections stands in the same form but for one runtime
   behavior, the media served-title derivation (mediaAssetTitle),
-  which stands in `media-title`. xlsxTemplates, the writer's cell and sanitizer
+  which stands in `media-title`. The documents corpus
+  (src/core/domain/documents: segmentation, search, anchored
+  procedures) and the source_manuals catalogue projection
+  (parseSourceManuals in src/core/packio) stand in `documents`. xlsxTemplates, the writer's cell and sanitizer
   helpers, stands in `domain-records` beside xlsxWriter.
 - `src/core/packio` and `src/core/packIsolation`: whole, in `pack`,
   against the runner's fictional registry. The pack suite also

@@ -74,6 +74,7 @@ writeFileSync(
     `export * as spatialPlacement from ${JSON.stringify(join(ROOT, "src/core/domain/spatial/spatialPlacement.ts"))};`,
     `export * as modelIdentity from ${JSON.stringify(join(ROOT, "src/core/domain/spatial/modelIdentity.ts"))};`,
     `export * as itemProjections from ${JSON.stringify(join(ROOT, "src/core/domain/itemProjections.ts"))};`,
+    `export * as documents from ${JSON.stringify(join(ROOT, "src/core/domain/documents.ts"))};`,
     `export * as xlsxWriter from ${JSON.stringify(join(ROOT, "src/core/domain/xlsx/xlsxWriter.ts"))};`,
     `export * as xlsxTemplates from ${JSON.stringify(join(ROOT, "src/core/domain/xlsx/xlsxTemplates.ts"))};`,
     `export * as assets from ${JSON.stringify(join(ROOT, "src/core/assets.ts"))};`,

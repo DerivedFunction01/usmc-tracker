@@ -509,7 +509,1014 @@
         "sha256": "0ebda81f6f82db7ec04f416ed7591cecc59b5320229273c54d55b2d920837e2e"
       },
       "source_pdf_sha256": "0a6f8089a861aa901b4b70f931045457dded87f6c619a5129189898cc6dd0d74",
-      "anchors": {}
+      "anchors": {
+        "register_figures": [
+          "PLT-MT-F3",
+          "PLT-MT-F4",
+          "PLT-MT-F104",
+          "PLT-MT-F12",
+          "PLT-MT-F372",
+          "PLT-MT-F32",
+          "PLT-MT-F37",
+          "PLT-MT-F490",
+          "PLT-MT-F9",
+          "PLT-MT-F10",
+          "PLT-MT-F334",
+          "PLT-MT-F364",
+          "PLT-MT-F366",
+          "PLT-MT-F384",
+          "PLT-MT-F385",
+          "PLT-MT-F397",
+          "PLT-MT-F397A",
+          "PLT-MT-F397E",
+          "PLT-MT-F13",
+          "PLT-MT-F14",
+          "PLT-MT-F18",
+          "PLT-MT-F17",
+          "PLT-MT-F19",
+          "PLT-MT-F335",
+          "PLT-MT-F336",
+          "PLT-MT-F368",
+          "PLT-MT-F267",
+          "PLT-MT-F400",
+          "PLT-MT-F26",
+          "PLT-MT-F410",
+          "PLT-MT-F414",
+          "PLT-MT-F428",
+          "PLT-MT-F27",
+          "PLT-MT-F356",
+          "PLT-MT-F30",
+          "PLT-MT-F55",
+          "PLT-MT-F66",
+          "PLT-MT-F345",
+          "PLT-MT-F348",
+          "PLT-MT-F380",
+          "PLT-MT-F381",
+          "PLT-MT-F33",
+          "PLT-MT-F475",
+          "PLT-MT-F481",
+          "PLT-MT-F38A",
+          "PLT-MT-F49",
+          "PLT-MT-F46",
+          "PLT-MT-F51",
+          "PLT-MT-F327",
+          "PLT-MT-F44",
+          "PLT-MT-F45",
+          "PLT-MT-F98",
+          "PLT-MT-F99",
+          "PLT-MT-F354",
+          "PLT-MT-F48",
+          "PLT-MT-F50",
+          "PLT-MT-F367",
+          "PLT-MT-F397B",
+          "PLT-MT-F469",
+          "PLT-MT-F471",
+          "PLT-MT-F471H",
+          "PLT-MT-F47",
+          "PLT-MT-F68",
+          "PLT-MT-F67",
+          "PLT-MT-F64",
+          "PLT-MT-F41",
+          "PLT-MT-F355",
+          "PLT-MT-F70",
+          "PLT-MT-F71",
+          "PLT-MT-F198",
+          "PLT-MT-F72",
+          "PLT-MT-F73",
+          "PLT-MT-F435",
+          "PLT-MT-F69",
+          "PLT-MT-F80",
+          "PLT-MT-F294",
+          "PLT-MT-F52",
+          "PLT-MT-F53",
+          "PLT-MT-F92",
+          "PLT-MT-F94",
+          "PLT-MT-F339",
+          "PLT-MT-F59",
+          "PLT-MT-F56",
+          "PLT-MT-F5",
+          "PLT-MT-F123",
+          "PLT-MT-F103",
+          "PLT-MT-F179",
+          "PLT-MT-F180",
+          "PLT-MT-F130",
+          "PLT-MT-F135",
+          "PLT-MT-F137",
+          "PLT-MT-F128",
+          "PLT-MT-F129",
+          "PLT-MT-F138",
+          "PLT-MT-F139",
+          "PLT-MT-F145",
+          "PLT-MT-F146",
+          "PLT-MT-F178",
+          "PLT-MT-F268",
+          "PLT-MT-F311",
+          "PLT-MT-F312",
+          "PLT-MT-F504",
+          "PLT-MT-F505",
+          "PLT-MT-F143",
+          "PLT-MT-F141",
+          "PLT-MT-F142",
+          "PLT-MT-F149",
+          "PLT-MT-F150",
+          "PLT-MT-F151",
+          "PLT-MT-F503",
+          "PLT-MT-F181",
+          "PLT-MT-F148",
+          "PLT-MT-F194",
+          "PLT-MT-F195",
+          "PLT-MT-F144",
+          "PLT-MT-F152",
+          "PLT-MT-F184",
+          "PLT-MT-F193",
+          "PLT-MT-F156",
+          "PLT-MT-F153",
+          "PLT-MT-F155",
+          "PLT-MT-F154",
+          "PLT-MT-F158",
+          "PLT-MT-F163",
+          "PLT-MT-F164",
+          "PLT-MT-F177",
+          "PLT-MT-F159",
+          "PLT-MT-F160",
+          "PLT-MT-F161",
+          "PLT-MT-F162",
+          "PLT-MT-F487A",
+          "PLT-MT-F487B",
+          "PLT-MT-F487C",
+          "PLT-MT-F487D",
+          "PLT-MT-F169",
+          "PLT-MT-F167",
+          "PLT-MT-F208",
+          "PLT-MT-F286",
+          "PLT-MT-F295",
+          "PLT-MT-F170",
+          "PLT-MT-F172",
+          "PLT-MT-F171",
+          "PLT-MT-F436",
+          "PLT-MT-F188",
+          "PLT-MT-F442",
+          "PLT-MT-F191",
+          "PLT-MT-F183",
+          "PLT-MT-F185",
+          "PLT-MT-F186",
+          "PLT-MT-F187",
+          "PLT-MT-F182",
+          "PLT-MT-F291"
+        ],
+        "register_items": [
+          "CL9-F144-11",
+          "CL9-F144-14",
+          "CL9-F144-09"
+        ],
+        "tasks": [
+          {
+            "para": "3-2",
+            "title": "ENGINE OIL DIPSTICK TUBE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F3"
+            ]
+          },
+          {
+            "para": "3-3",
+            "title": "ENGINE OIL FILLER TUBE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F4"
+            ]
+          },
+          {
+            "para": "3-6",
+            "title": "OIL PAN REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F4",
+              "PLT-MT-F104"
+            ]
+          },
+          {
+            "para": "3-14",
+            "title": "AIR HORN REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F12",
+              "PLT-MT-F372"
+            ]
+          },
+          {
+            "para": "3-18",
+            "title": "WEATHERCAP REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F32",
+              "PLT-MT-F37",
+              "PLT-MT-F490"
+            ]
+          },
+          {
+            "para": "3-21",
+            "title": "DRAINAGE BRACKET REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F12"
+            ]
+          },
+          {
+            "para": "3-23",
+            "title": "FUEL PUMP REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F9",
+              "PLT-MT-F10",
+              "PLT-MT-F334",
+              "PLT-MT-F364",
+              "PLT-MT-F366",
+              "PLT-MT-F372",
+              "PLT-MT-F384",
+              "PLT-MT-F385",
+              "PLT-MT-F397",
+              "PLT-MT-F397A",
+              "PLT-MT-F397E"
+            ]
+          },
+          {
+            "para": "3-25",
+            "title": "FUEL TANK SUPPLY AND RETURN LINES REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F13",
+              "PLT-MT-F14"
+            ]
+          },
+          {
+            "para": "3-27",
+            "title": "FUEL TANK VENT LINE AND FILTER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F18"
+            ]
+          },
+          {
+            "para": "3-32",
+            "title": "FUEL FILTER MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F10",
+              "PLT-MT-F17",
+              "PLT-MT-F18",
+              "PLT-MT-F19",
+              "PLT-MT-F334",
+              "PLT-MT-F335",
+              "PLT-MT-F336",
+              "PLT-MT-F368",
+              "PLT-MT-F372",
+              "PLT-MT-F397"
+            ]
+          },
+          {
+            "para": "3-33",
+            "title": "FUEL FILTER ELEMENT MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F397"
+            ]
+          },
+          {
+            "para": "3-47",
+            "title": "TAILPIPE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F267"
+            ]
+          },
+          {
+            "para": "3-50",
+            "title": "CROSSOVER PIPE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F400"
+            ]
+          },
+          {
+            "para": "3-63",
+            "title": "RADIATOR SUPPORT REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F26",
+              "PLT-MT-F410",
+              "PLT-MT-F414",
+              "PLT-MT-F428"
+            ]
+          },
+          {
+            "para": "3-64",
+            "title": "SURGE TANK REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F27",
+              "PLT-MT-F356"
+            ]
+          },
+          {
+            "para": "3-75",
+            "title": "THERMOSTAT REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F30",
+              "PLT-MT-F55",
+              "PLT-MT-F66",
+              "PLT-MT-F345",
+              "PLT-MT-F348",
+              "PLT-MT-F380",
+              "PLT-MT-F381"
+            ]
+          },
+          {
+            "para": "3-77",
+            "title": "WATER CROSSOVER MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F30"
+            ]
+          },
+          {
+            "para": "3-84",
+            "title": "TENSIONER, IDLER PULLEYS, AND MOUNTING HARDWARE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F33"
+            ]
+          },
+          {
+            "para": "4-3",
+            "title": "ALTERNATOR PULLEY REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F37",
+              "PLT-MT-F475",
+              "PLT-MT-F481"
+            ]
+          },
+          {
+            "para": "4-4",
+            "title": "ALTERNATOR MOUNTING BRACKETS REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F38A",
+              "PLT-MT-F475",
+              "PLT-MT-F481"
+            ]
+          },
+          {
+            "para": "4-5",
+            "title": "PROTECTIVE CONTROL BOX MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F49",
+              "PLT-MT-F372",
+              "PLT-MT-F397"
+            ]
+          },
+          {
+            "para": "4-7",
+            "title": "ROTARY SWITCH REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F46",
+              "PLT-MT-F51",
+              "PLT-MT-F327"
+            ]
+          },
+          {
+            "para": "4-8",
+            "title": "STARTER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F44",
+              "PLT-MT-F45",
+              "PLT-MT-F98",
+              "PLT-MT-F99",
+              "PLT-MT-F354"
+            ]
+          },
+          {
+            "para": "4-9",
+            "title": "CIRCUIT BREAKER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F48",
+              "PLT-MT-F50",
+              "PLT-MT-F367",
+              "PLT-MT-F380",
+              "PLT-MT-F381",
+              "PLT-MT-F385",
+              "PLT-MT-F397",
+              "PLT-MT-F397B",
+              "PLT-MT-F397E",
+              "PLT-MT-F469",
+              "PLT-MT-F471",
+              "PLT-MT-F471H"
+            ]
+          },
+          {
+            "para": "4-11",
+            "title": "INSTRUMENT CLUSTER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F47"
+            ]
+          },
+          {
+            "para": "4-12",
+            "title": "INSTRUMENT PANEL REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F46"
+            ]
+          },
+          {
+            "para": "4-16",
+            "title": "INSTRUMENT CLUSTER LIGHT REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F47"
+            ]
+          },
+          {
+            "para": "4-22",
+            "title": "HORN REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F12",
+              "PLT-MT-F68",
+              "PLT-MT-F372"
+            ]
+          },
+          {
+            "para": "4-26",
+            "title": "FUEL PRESSURE TRANSDUCER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F67"
+            ]
+          },
+          {
+            "para": "4-31",
+            "title": "TIME DELAY MODULE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F51"
+            ]
+          },
+          {
+            "para": "4-34",
+            "title": "BACKUP LIGHT SWITCH REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F67",
+              "PLT-MT-F397"
+            ]
+          },
+          {
+            "para": "4-69",
+            "title": "BACKUP LIGHT ASSEMBLY REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F64",
+              "PLT-MT-F397"
+            ]
+          },
+          {
+            "para": "4-70",
+            "title": "BACKUP LIGHT BRACKET REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F397"
+            ]
+          },
+          {
+            "para": "4-73",
+            "title": "BATTERY CABLE MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F41",
+              "PLT-MT-F355",
+              "PLT-MT-F372"
+            ]
+          },
+          {
+            "para": "4-75",
+            "title": "12 VOLT ALTERNATOR CABLE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F41",
+              "PLT-MT-F475"
+            ]
+          },
+          {
+            "para": "4-76",
+            "title": "BUSS BAR REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F70"
+            ]
+          },
+          {
+            "para": "4-80",
+            "title": "BATTERY TRAY MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F71",
+              "PLT-MT-F198"
+            ]
+          },
+          {
+            "para": "4-81",
+            "title": "SLAVE RECEPTACLE AND CABLE MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F72",
+              "PLT-MT-F73",
+              "PLT-MT-F355",
+              "PLT-MT-F435"
+            ]
+          },
+          {
+            "para": "4-83",
+            "title": "SHUNT REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F69"
+            ]
+          },
+          {
+            "para": "4-84",
+            "title": "HOOD WIRING HARNESS REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F80"
+            ]
+          },
+          {
+            "para": "4-91",
+            "title": "REAR STEPS BLACKOUT SWITCH BRACKET REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F294"
+            ]
+          },
+          {
+            "para": "4-92",
+            "title": "REAR STEPS BLACKOUT SWITCH REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F294"
+            ]
+          },
+          {
+            "para": "4-96",
+            "title": "CONTROL BOX ASSEMBLY REPLACEMENT (M997, M997A1, M997A2)",
+            "register_figures": [
+              "PLT-MT-F52",
+              "PLT-MT-F53"
+            ]
+          },
+          {
+            "para": "4-97",
+            "title": "CONTROL BOX ASSEMBLY REPLACEMENT (M996, M996A1)",
+            "register_figures": [
+              "PLT-MT-F52",
+              "PLT-MT-F53"
+            ]
+          },
+          {
+            "para": "4-101",
+            "title": "INTERIOR LIGHTING HARNESS ASSEMBLY REPLACEMENT (M997, M997A1, M997A2)",
+            "register_figures": [
+              "PLT-MT-F92"
+            ]
+          },
+          {
+            "para": "4-102",
+            "title": "INTERIOR LIGHTING HARNESS ASSEMBLY REPLACEMENT (M996, M996A1)",
+            "register_figures": [
+              "PLT-MT-F92"
+            ]
+          },
+          {
+            "para": "4-104",
+            "title": "RESUSCITATOR/ASPIRATOR CABLE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F94"
+            ]
+          },
+          {
+            "para": "4-105",
+            "title": "ANTENNA CABLES REPLACEMENT (M996, M996A1)",
+            "register_figures": [
+              "PLT-MT-F339"
+            ]
+          },
+          {
+            "para": "4-107",
+            "title": "INTERCOM CABLE REPLACEMENT (M996, M996A1)",
+            "register_figures": [
+              "PLT-MT-F339"
+            ]
+          },
+          {
+            "para": "4-118",
+            "title": "CONTROL BOX LIGHT SWITCH REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F397"
+            ]
+          },
+          {
+            "para": "4-124",
+            "title": "NBC CONTROL PANEL REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F59"
+            ]
+          },
+          {
+            "para": "4-125",
+            "title": "HEAT/VENT CONTROL PANEL REMOVAL (M996, M996A1)",
+            "register_figures": [
+              "PLT-MT-F56"
+            ]
+          },
+          {
+            "para": "5-3",
+            "title": "TRANSMISSION OIL COOLER LINES REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F5"
+            ]
+          },
+          {
+            "para": "5-6",
+            "title": "NEUTRAL START SWITCH REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F98",
+              "PLT-MT-F99"
+            ]
+          },
+          {
+            "para": "5-16",
+            "title": "TRANSMISSION VENT LINE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F123"
+            ]
+          },
+          {
+            "para": "5-20",
+            "title": "TRANSMISSION MOUNT REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F103",
+              "PLT-MT-F179",
+              "PLT-MT-F180"
+            ]
+          },
+          {
+            "para": "5-24",
+            "title": "SPEEDOMETER DRIVEN GEAR MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F130"
+            ]
+          },
+          {
+            "para": "5-25",
+            "title": "TRANSFER CASE VENT LINE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F135"
+            ]
+          },
+          {
+            "para": "6-4",
+            "title": "REAR PROPELLER SHAFT MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F137"
+            ]
+          },
+          {
+            "para": "6-9",
+            "title": "HALFSHAFT MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F128",
+              "PLT-MT-F129",
+              "PLT-MT-F130",
+              "PLT-MT-F138",
+              "PLT-MT-F139",
+              "PLT-MT-F145",
+              "PLT-MT-F146",
+              "PLT-MT-F178",
+              "PLT-MT-F268",
+              "PLT-MT-F311",
+              "PLT-MT-F312",
+              "PLT-MT-F504",
+              "PLT-MT-F505"
+            ]
+          },
+          {
+            "para": "6-11",
+            "title": "GEARED HUB REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F143",
+              "PLT-MT-F141",
+              "PLT-MT-F142",
+              "PLT-MT-F149",
+              "PLT-MT-F150",
+              "PLT-MT-F151",
+              "PLT-MT-F503"
+            ]
+          },
+          {
+            "para": "6-12",
+            "title": "GEARED HUB INPUT SEAL REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F503"
+            ]
+          },
+          {
+            "para": "6-16",
+            "title": "DIFFERENTIAL VENT LINE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F141",
+              "PLT-MT-F149"
+            ]
+          },
+          {
+            "para": "6-17",
+            "title": "REAR GEARED HUB VENT LINE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F149"
+            ]
+          },
+          {
+            "para": "6-18",
+            "title": "FRONT GEARED HUB VENT LINE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F141"
+            ]
+          },
+          {
+            "para": "6-20",
+            "title": "AIR LIFTING BRACKET REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F181",
+              "PLT-MT-F397"
+            ]
+          },
+          {
+            "para": "6-21",
+            "title": "DIFFERENTIAL COVER MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F148"
+            ]
+          },
+          {
+            "para": "6-23",
+            "title": "STABILIZER BAR REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F194",
+              "PLT-MT-F195"
+            ]
+          },
+          {
+            "para": "6-24",
+            "title": "STABILIZER BAR LINK REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F194"
+            ]
+          },
+          {
+            "para": "6-26",
+            "title": "UPPER BALL JOINT REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F144",
+              "PLT-MT-F152"
+            ],
+            "register_items": [
+              "CL9-F144-11",
+              "CL9-F144-14"
+            ]
+          },
+          {
+            "para": "6-27",
+            "title": "LOWER BALL JOINT REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F144",
+              "PLT-MT-F152"
+            ],
+            "register_items": [
+              "CL9-F144-11",
+              "CL9-F144-14"
+            ]
+          },
+          {
+            "para": "6-28",
+            "title": "UPPER CONTROL ARM REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F152",
+              "PLT-MT-F181",
+              "PLT-MT-F184"
+            ]
+          },
+          {
+            "para": "6-29",
+            "title": "LOWER CONTROL ARM REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F144",
+              "PLT-MT-F152"
+            ],
+            "register_items": [
+              "CL9-F144-09"
+            ]
+          },
+          {
+            "para": "6-31",
+            "title": "SHOCK ABSORBER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F193"
+            ]
+          },
+          {
+            "para": "7-3",
+            "title": "PARKING BRAKE CALIPER AND ROTOR MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F156"
+            ]
+          },
+          {
+            "para": "7-4",
+            "title": "PARKING BRAKE LEVER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F153"
+            ]
+          },
+          {
+            "para": "7-5",
+            "title": "PARKING BRAKE CABLE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F153",
+              "PLT-MT-F155"
+            ]
+          },
+          {
+            "para": "7-6",
+            "title": "PARKING BRAKE ROD REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F154"
+            ]
+          },
+          {
+            "para": "7-12",
+            "title": "SERVICE BRAKE CALIPER MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F158"
+            ]
+          },
+          {
+            "para": "7-13",
+            "title": "MASTER CYLINDER MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F163"
+            ]
+          },
+          {
+            "para": "7-14",
+            "title": "HYDRO-BOOST REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F164",
+              "PLT-MT-F177",
+              "PLT-MT-F178",
+              "PLT-MT-F400"
+            ]
+          },
+          {
+            "para": "7-15",
+            "title": "BRAKE LINES REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F159",
+              "PLT-MT-F160",
+              "PLT-MT-F161",
+              "PLT-MT-F162",
+              "PLT-MT-F487A",
+              "PLT-MT-F487B",
+              "PLT-MT-F487C",
+              "PLT-MT-F487D"
+            ]
+          },
+          {
+            "para": "7-18",
+            "title": "PROPORTIONING VALVE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F159",
+              "PLT-MT-F160"
+            ]
+          },
+          {
+            "para": "7-19",
+            "title": "SERVICE BRAKE ROTOR REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F158"
+            ]
+          },
+          {
+            "para": "8-3",
+            "title": "WHEEL REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F143",
+              "PLT-MT-F169",
+              "PLT-MT-F128",
+              "PLT-MT-F129",
+              "PLT-MT-F130",
+              "PLT-MT-F142",
+              "PLT-MT-F150",
+              "PLT-MT-F151",
+              "PLT-MT-F167",
+              "PLT-MT-F208",
+              "PLT-MT-F286",
+              "PLT-MT-F295",
+              "PLT-MT-F354"
+            ]
+          },
+          {
+            "para": "8-13",
+            "title": "STEERING WHEEL REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F169",
+              "PLT-MT-F208",
+              "PLT-MT-F354"
+            ]
+          },
+          {
+            "para": "8-16",
+            "title": "TIE ROD MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F170",
+              "PLT-MT-F195"
+            ]
+          },
+          {
+            "para": "8-17",
+            "title": "TIE ROD END REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F170",
+              "PLT-MT-F195"
+            ]
+          },
+          {
+            "para": "8-18",
+            "title": "IDLER ARM MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F170"
+            ]
+          },
+          {
+            "para": "8-19",
+            "title": "STEERING COLUMN REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F172"
+            ]
+          },
+          {
+            "para": "8-21",
+            "title": "STEERING GEAR REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F169",
+              "PLT-MT-F170",
+              "PLT-MT-F171",
+              "PLT-MT-F172",
+              "PLT-MT-F503"
+            ]
+          },
+          {
+            "para": "8-27",
+            "title": "POWER STEERING COOLER HOSE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F436"
+            ]
+          },
+          {
+            "para": "8-28",
+            "title": "POWER STEERING COOLER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F178",
+              "PLT-MT-F436"
+            ]
+          },
+          {
+            "para": "9-10",
+            "title": "REAR BUMPER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F184",
+              "PLT-MT-F188",
+              "PLT-MT-F442"
+            ]
+          },
+          {
+            "para": "9-11",
+            "title": "REAR BUMPER INNER MOUNTING BRACKET REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F442"
+            ]
+          },
+          {
+            "para": "9-12",
+            "title": "TOWING PINTLE MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F191"
+            ]
+          },
+          {
+            "para": "9-13",
+            "title": "LIFTING SHACKLE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F183",
+              "PLT-MT-F185",
+              "PLT-MT-F186",
+              "PLT-MT-F187",
+              "PLT-MT-F188"
+            ]
+          },
+          {
+            "para": "9-15",
+            "title": "TRANSMISSION MOUNT CROSSMEMBER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F179",
+              "PLT-MT-F180"
+            ]
+          },
+          {
+            "para": "9-16",
+            "title": "REAR CROSSMEMBER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F182",
+              "PLT-MT-F183",
+              "PLT-MT-F291"
+            ]
+          }
+        ]
+      }
     },
     {
       "tm": "TM 9-2320-280-20-3",
@@ -523,7 +1530,1012 @@
         "sha256": "900c9a373ac2cc6830a257e6513e25717e14821e17b38f9fa79fae1fb184349c"
       },
       "source_pdf_sha256": "90d11ebb3df0daa718faa23ea8b404da684af6fd26d80ce45cb0545de475f467",
-      "anchors": {}
+      "anchors": {
+        "register_figures": [
+          "PLT-MT-F372",
+          "PLT-MT-F451",
+          "PLT-MT-F317",
+          "PLT-MT-F321",
+          "PLT-MT-F375",
+          "PLT-MT-F397",
+          "PLT-MT-F207",
+          "PLT-MT-F208",
+          "PLT-MT-F225",
+          "PLT-MT-F226",
+          "PLT-MT-F327",
+          "PLT-MT-F240",
+          "PLT-MT-F209",
+          "PLT-MT-F210",
+          "PLT-MT-F433",
+          "PLT-MT-F199",
+          "PLT-MT-F241",
+          "PLT-MT-F266",
+          "PLT-MT-F267",
+          "PLT-MT-F284",
+          "PLT-MT-F439",
+          "PLT-MT-F198",
+          "PLT-MT-F232",
+          "PLT-MT-F233",
+          "PLT-MT-F277",
+          "PLT-MT-F352",
+          "PLT-MT-F459",
+          "PLT-MT-F328",
+          "PLT-MT-F329",
+          "PLT-MT-F432",
+          "PLT-MT-F461",
+          "PLT-MT-F504",
+          "PLT-MT-F333",
+          "PLT-MT-F298",
+          "PLT-MT-F300",
+          "PLT-MT-F331",
+          "PLT-MT-F332",
+          "PLT-MT-F368",
+          "PLT-MT-F370",
+          "PLT-MT-F371",
+          "PLT-MT-F387",
+          "PLT-MT-F388",
+          "PLT-MT-F376",
+          "PLT-MT-F280",
+          "PLT-MT-F281",
+          "PLT-MT-F268",
+          "PLT-MT-F269",
+          "PLT-MT-F272",
+          "PLT-MT-F279",
+          "PLT-MT-F248",
+          "PLT-MT-F250",
+          "PLT-MT-F246",
+          "PLT-MT-F253",
+          "PLT-MT-F254",
+          "PLT-MT-F255",
+          "PLT-MT-F283",
+          "PLT-MT-F438",
+          "PLT-MT-F211",
+          "PLT-MT-F212",
+          "PLT-MT-F223",
+          "PLT-MT-F270",
+          "PLT-MT-F291",
+          "PLT-MT-F294",
+          "PLT-MT-F316",
+          "PLT-MT-F320",
+          "PLT-MT-F324",
+          "PLT-MT-F325",
+          "PLT-MT-F378",
+          "PLT-MT-F292",
+          "PLT-MT-F293",
+          "PLT-MT-F286",
+          "PLT-MT-F258",
+          "PLT-MT-F217",
+          "PLT-MT-F224",
+          "PLT-MT-F296",
+          "PLT-MT-F227",
+          "PLT-MT-F228",
+          "PLT-MT-F213",
+          "PLT-MT-F214",
+          "PLT-MT-F238",
+          "PLT-MT-F264",
+          "PLT-MT-F265",
+          "PLT-MT-F71",
+          "PLT-MT-F417",
+          "PLT-MT-F428",
+          "PLT-MT-F216",
+          "PLT-MT-F334",
+          "PLT-MT-F335",
+          "PLT-MT-F336",
+          "PLT-MT-F397C",
+          "PLT-MT-F397E",
+          "PLT-MT-F344",
+          "PLT-MT-F346",
+          "PLT-MT-F56",
+          "PLT-MT-F221",
+          "PLT-MT-F303",
+          "PLT-MT-F304",
+          "PLT-MT-F312",
+          "PLT-MT-F337",
+          "PLT-MT-F342",
+          "PLT-MT-F345",
+          "PLT-MT-F301",
+          "PLT-MT-F348",
+          "PLT-MT-F497",
+          "PLT-MT-F498",
+          "PLT-MT-F200",
+          "PLT-MT-F201",
+          "PLT-MT-F399",
+          "PLT-MT-F400",
+          "PLT-MT-F197",
+          "PLT-MT-F231",
+          "PLT-MT-F235",
+          "PLT-MT-F237",
+          "PLT-MT-F389",
+          "PLT-MT-F402",
+          "PLT-MT-F403",
+          "PLT-MT-F381",
+          "PLT-MT-F413",
+          "PLT-MT-F414",
+          "PLT-MT-F430",
+          "PLT-MT-F431",
+          "PLT-MT-F442",
+          "PLT-MT-F446",
+          "PLT-MT-F440",
+          "PLT-MT-F452",
+          "PLT-MT-F463",
+          "PLT-MT-F464",
+          "PLT-MT-F379",
+          "PLT-MT-F437",
+          "PLT-MT-F462"
+        ],
+        "tasks": [
+          {
+            "para": "10-2",
+            "title": "FUEL FILLER HOUSING REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F372"
+            ]
+          },
+          {
+            "para": "10-9",
+            "title": "FOOTMAN LOOP AND STRAP REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F451"
+            ]
+          },
+          {
+            "para": "10-13",
+            "title": "DOOR HANDLE ASSEMBLY MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F317",
+              "PLT-MT-F321",
+              "PLT-MT-F375",
+              "PLT-MT-F397"
+            ]
+          },
+          {
+            "para": "10-14",
+            "title": "FIXED REAR DOOR REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F207"
+            ]
+          },
+          {
+            "para": "10-15",
+            "title": "ENGINE ACCESS COVER MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F208"
+            ]
+          },
+          {
+            "para": "10-23",
+            "title": "WINDSHIELD ASSEMBLY MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F225",
+              "PLT-MT-F226",
+              "PLT-MT-F327"
+            ]
+          },
+          {
+            "para": "10-50",
+            "title": "PIONEER TOOL STOWAGE TRAY MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F240",
+              "PLT-MT-F451"
+            ]
+          },
+          {
+            "para": "10-53",
+            "title": "CARGO BULKHEAD REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F209",
+              "PLT-MT-F210"
+            ]
+          },
+          {
+            "para": "10-55",
+            "title": "CARGO BARRIER EXTENSION MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F433"
+            ]
+          },
+          {
+            "para": "10-56",
+            "title": "CARGO TIEDOWN REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F199"
+            ]
+          },
+          {
+            "para": "10-57",
+            "title": "FIRE EXTINGUISHER BRACKET REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F241"
+            ]
+          },
+          {
+            "para": "10-61",
+            "title": "TAILGATE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F266",
+              "PLT-MT-F267",
+              "PLT-MT-F284",
+              "PLT-MT-F439"
+            ]
+          },
+          {
+            "para": "10-66",
+            "title": "BODY REPAIR",
+            "register_figures": [
+              "PLT-MT-F198"
+            ]
+          },
+          {
+            "para": "10-67",
+            "title": "“B” PILLAR REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F199",
+              "PLT-MT-F232",
+              "PLT-MT-F233",
+              "PLT-MT-F277"
+            ]
+          },
+          {
+            "para": "10-77",
+            "title": "SUN VISOR REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F352",
+              "PLT-MT-F459"
+            ]
+          },
+          {
+            "para": "10-79",
+            "title": "MIRROR REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F328",
+              "PLT-MT-F329",
+              "PLT-MT-F432",
+              "PLT-MT-F461",
+              "PLT-MT-F504"
+            ]
+          },
+          {
+            "para": "10-82",
+            "title": "REARVIEW MIRROR MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F328",
+              "PLT-MT-F329",
+              "PLT-MT-F432",
+              "PLT-MT-F461"
+            ]
+          },
+          {
+            "para": "10-88",
+            "title": "DEFROST CONTROL REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F333"
+            ]
+          },
+          {
+            "para": "10-91",
+            "title": "HEATER DUCTING REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F298",
+              "PLT-MT-F300",
+              "PLT-MT-F331",
+              "PLT-MT-F332",
+              "PLT-MT-F368",
+              "PLT-MT-F370",
+              "PLT-MT-F371",
+              "PLT-MT-F372",
+              "PLT-MT-F387",
+              "PLT-MT-F388",
+              "PLT-MT-F397"
+            ]
+          },
+          {
+            "para": "10-99",
+            "title": "“C” PILLAR REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F198",
+              "PLT-MT-F376"
+            ]
+          },
+          {
+            "para": "10-103",
+            "title": "SOFT TOP DOOR STRIKER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F321"
+            ]
+          },
+          {
+            "para": "11-2",
+            "title": "BALLISTIC CREW DOOR MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F280",
+              "PLT-MT-F281"
+            ]
+          },
+          {
+            "para": "11-13",
+            "title": "CARGO SHELL DOOR MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F268",
+              "PLT-MT-F269"
+            ]
+          },
+          {
+            "para": "11-21",
+            "title": "CARGO SHELL DOOR GAS SPRING MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F268"
+            ]
+          },
+          {
+            "para": "11-42",
+            "title": "WEAPON STATION HATCH REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F272"
+            ]
+          },
+          {
+            "para": "11-50",
+            "title": "WEAPON STATION HATCH LATCH REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F272"
+            ]
+          },
+          {
+            "para": "11-56",
+            "title": "TURRET LOCK REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F277"
+            ]
+          },
+          {
+            "para": "11-63",
+            "title": "GUNNER’S PLATFORM REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F279"
+            ]
+          },
+          {
+            "para": "11-64",
+            "title": "GUNNER'S PLATFORM ASSEMBLY MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F279"
+            ]
+          },
+          {
+            "para": "11-65",
+            "title": "GUNNER’S PLATFORM ASSEMBLY REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F279"
+            ]
+          },
+          {
+            "para": "11-68",
+            "title": "CABLE STOWAGE CLEAT REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F277"
+            ]
+          },
+          {
+            "para": "11-70",
+            "title": "STOWAGE MOUNT BRACKET REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F210"
+            ]
+          },
+          {
+            "para": "11-82",
+            "title": "NIGHT SIGHT SUPPORT REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F248"
+            ]
+          },
+          {
+            "para": "11-90",
+            "title": "RIFLE SUPPORT REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F250"
+            ]
+          },
+          {
+            "para": "11-102",
+            "title": "TRIPOD BRACKET REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F246"
+            ]
+          },
+          {
+            "para": "11-108",
+            "title": "WATER CAN TRAY REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F253",
+              "PLT-MT-F254",
+              "PLT-MT-F255"
+            ]
+          },
+          {
+            "para": "11-111",
+            "title": "CARGO BULKHEAD REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F209",
+              "PLT-MT-F210"
+            ]
+          },
+          {
+            "para": "11-115",
+            "title": "SHELTER SUPPORT REINFORCEMENT REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F439"
+            ]
+          },
+          {
+            "para": "11-116",
+            "title": "SHELTER MOUNTING BRACKET REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F439"
+            ]
+          },
+          {
+            "para": "11-120",
+            "title": "SHELTER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F283",
+              "PLT-MT-F284",
+              "PLT-MT-F438",
+              "PLT-MT-F439"
+            ]
+          },
+          {
+            "para": "11-121",
+            "title": "SHELTER SUPPORT ASSEMBLY REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F439"
+            ]
+          },
+          {
+            "para": "11-125",
+            "title": "REAR DOOR MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F198",
+              "PLT-MT-F207",
+              "PLT-MT-F211",
+              "PLT-MT-F212",
+              "PLT-MT-F223",
+              "PLT-MT-F269",
+              "PLT-MT-F270",
+              "PLT-MT-F281",
+              "PLT-MT-F291",
+              "PLT-MT-F294",
+              "PLT-MT-F316",
+              "PLT-MT-F320",
+              "PLT-MT-F324",
+              "PLT-MT-F325",
+              "PLT-MT-F375",
+              "PLT-MT-F376",
+              "PLT-MT-F378"
+            ]
+          },
+          {
+            "para": "11-126",
+            "title": "REAR DOOR HINGE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F198"
+            ]
+          },
+          {
+            "para": "11-127",
+            "title": "REAR DOOR HANDLES REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F320"
+            ]
+          },
+          {
+            "para": "11-130",
+            "title": "REAR DOOR SEALS REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F223"
+            ]
+          },
+          {
+            "para": "11-138",
+            "title": "REAR STEPS MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F292",
+              "PLT-MT-F293",
+              "PLT-MT-F294"
+            ]
+          },
+          {
+            "para": "11-140",
+            "title": "UPPER LITTER RACK REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F286"
+            ]
+          },
+          {
+            "para": "11-147",
+            "title": "LITTER HANDLE BUMPER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F258"
+            ]
+          },
+          {
+            "para": "11-152",
+            "title": "STOWAGE DOOR REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F217",
+              "PLT-MT-F224",
+              "PLT-MT-F296"
+            ]
+          },
+          {
+            "para": "11-154",
+            "title": "FRONT FLOORBOARD REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F227",
+              "PLT-MT-F228"
+            ]
+          },
+          {
+            "para": "11-155",
+            "title": "BULKHEAD DOOR REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F213",
+              "PLT-MT-F214"
+            ]
+          },
+          {
+            "para": "11-157",
+            "title": "ATTENDANT SEAT MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F238",
+              "PLT-MT-F264",
+              "PLT-MT-F265"
+            ]
+          },
+          {
+            "para": "11-159",
+            "title": "LITTER STOWAGE DOOR REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F217"
+            ]
+          },
+          {
+            "para": "11-180",
+            "title": "EDGE PROTECTOR REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F71",
+              "PLT-MT-F280",
+              "PLT-MT-F281",
+              "PLT-MT-F417",
+              "PLT-MT-F428"
+            ]
+          },
+          {
+            "para": "11-183",
+            "title": "NBC DOOR REPLACEMENT (M996, M996A1)",
+            "register_figures": [
+              "PLT-MT-F216"
+            ]
+          },
+          {
+            "para": "11-192",
+            "title": "HEATER FUEL FILTER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F334",
+              "PLT-MT-F335",
+              "PLT-MT-F336",
+              "PLT-MT-F372",
+              "PLT-MT-F397"
+            ]
+          },
+          {
+            "para": "11-193",
+            "title": "HEATER FUEL LINES REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F334",
+              "PLT-MT-F335",
+              "PLT-MT-F336",
+              "PLT-MT-F397C",
+              "PLT-MT-F397E"
+            ]
+          },
+          {
+            "para": "11-194",
+            "title": "HEATER FUEL PUMP REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F372",
+              "PLT-MT-F397",
+              "PLT-MT-F397E"
+            ]
+          },
+          {
+            "para": "11-199",
+            "title": "DUCT DOOR CONTROL CABLES MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F372",
+              "PLT-MT-F397"
+            ]
+          },
+          {
+            "para": "11-205",
+            "title": "AIR INTAKE FILTER MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F344"
+            ]
+          },
+          {
+            "para": "11-207",
+            "title": "HEATER EXHAUST PIPE REPLACEMENT (M996, M996A1)",
+            "register_figures": [
+              "PLT-MT-F346"
+            ]
+          },
+          {
+            "para": "11-209",
+            "title": "HEATER REPLACEMENT (M996, M996A1)",
+            "register_figures": [
+              "PLT-MT-F56",
+              "PLT-MT-F221",
+              "PLT-MT-F298",
+              "PLT-MT-F303",
+              "PLT-MT-F304",
+              "PLT-MT-F312",
+              "PLT-MT-F334",
+              "PLT-MT-F335",
+              "PLT-MT-F337",
+              "PLT-MT-F342",
+              "PLT-MT-F345",
+              "PLT-MT-F346"
+            ]
+          },
+          {
+            "para": "11-211",
+            "title": "HEAT/AIR-CONDITIONING DUCT MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F397"
+            ]
+          },
+          {
+            "para": "11-212",
+            "title": "BLOWER ASSEMBLY REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F301",
+              "PLT-MT-F342",
+              "PLT-MT-F345",
+              "PLT-MT-F348",
+              "PLT-MT-F497",
+              "PLT-MT-F498"
+            ]
+          },
+          {
+            "para": "11-214",
+            "title": "PANEL INSULATION REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F200",
+              "PLT-MT-F201",
+              "PLT-MT-F227",
+              "PLT-MT-F228",
+              "PLT-MT-F268"
+            ]
+          },
+          {
+            "para": "12-9",
+            "title": "SELECTOR VALVE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F399"
+            ]
+          },
+          {
+            "para": "12-11",
+            "title": "HYDRO-BOOST VENT LINE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F400"
+            ]
+          },
+          {
+            "para": "12-12",
+            "title": "DEEP WATER FORDING SENSOR CUP REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F399"
+            ]
+          },
+          {
+            "para": "12-13",
+            "title": "SENSOR CUP VENT LINE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F399",
+              "PLT-MT-F400"
+            ]
+          },
+          {
+            "para": "12-17",
+            "title": "SEAT SUPPORT REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F197",
+              "PLT-MT-F224",
+              "PLT-MT-F231",
+              "PLT-MT-F235",
+              "PLT-MT-F237",
+              "PLT-MT-F238",
+              "PLT-MT-F389",
+              "PLT-MT-F397",
+              "PLT-MT-F402",
+              "PLT-MT-F403"
+            ]
+          },
+          {
+            "para": "12-18",
+            "title": "TROOP SEAT KIT REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F402"
+            ]
+          },
+          {
+            "para": "12-26",
+            "title": "ARCTIC HEATER FUEL PUMP REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F372"
+            ]
+          },
+          {
+            "para": "12-27",
+            "title": "ARCTIC HEATER FUEL FILTER ASSEMBLY REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F372"
+            ]
+          },
+          {
+            "para": "12-37",
+            "title": "ARCTIC HEATER PLENUM ASSEMBLY REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F368"
+            ]
+          },
+          {
+            "para": "12-40",
+            "title": "ARCTIC HEATER REGULATOR REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F372"
+            ]
+          },
+          {
+            "para": "12-41",
+            "title": "ARCTIC HEATER ASSEMBLY REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F368",
+              "PLT-MT-F371",
+              "PLT-MT-F372"
+            ]
+          },
+          {
+            "para": "12-42",
+            "title": "ARCTIC HEATER CONTROL BOX ASSEMBLY REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F372"
+            ]
+          },
+          {
+            "para": "12-43",
+            "title": "ARCTIC HEATER CONTROL BOX ASSEMBLY MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F372"
+            ]
+          },
+          {
+            "para": "12-44",
+            "title": "ARCTIC HEATER BRACKET ASSEMBLY REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F372"
+            ]
+          },
+          {
+            "para": "12-45",
+            "title": "ARCTIC HEATER BATTERY BOX PLUGS REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F372"
+            ]
+          },
+          {
+            "para": "12-47",
+            "title": "ARCTIC HEATER DIVERTER BOX COVER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F372"
+            ]
+          },
+          {
+            "para": "12-48",
+            "title": "ARCTIC HEATER EXHAUST DIVERTER CABLE ASSEMBLY MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F372"
+            ]
+          },
+          {
+            "para": "12-49",
+            "title": "ARCTIC DIVERTER BOX MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F370",
+              "PLT-MT-F372"
+            ]
+          },
+          {
+            "para": "12-50",
+            "title": "ARCTIC DEFROSTER DUCTING REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F370"
+            ]
+          },
+          {
+            "para": "12-54",
+            "title": "ARCTIC HEATER HOSE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F372"
+            ]
+          },
+          {
+            "para": "12-55",
+            "title": "ARCTIC DIVERTER BOX COVER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F372"
+            ]
+          },
+          {
+            "para": "12-56",
+            "title": "ARCTIC DIVERTER DUCTING REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F370",
+              "PLT-MT-F372"
+            ]
+          },
+          {
+            "para": "12-57",
+            "title": "SWINGFIRE HEATER WATER JACKET REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F381"
+            ]
+          },
+          {
+            "para": "12-60",
+            "title": "SWINGFIRE HEATER EXHAUST PIPE ASSEMBLY REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F381"
+            ]
+          },
+          {
+            "para": "12-67",
+            "title": "SWINGFIRE RELAY AND HARNESS ASSEMBLY REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F381"
+            ]
+          },
+          {
+            "para": "12-68",
+            "title": "SWINGFIRE HEATER HARNESS ASSEMBLY REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F381"
+            ]
+          },
+          {
+            "para": "12-72",
+            "title": "ARCTIC TOP COVER ASSEMBLY REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F375"
+            ]
+          },
+          {
+            "para": "12-73",
+            "title": "ARCTIC CURTAIN ASSEMBLY REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F375"
+            ]
+          },
+          {
+            "para": "12-74",
+            "title": "ARCTIC CURTAIN ANGLE ASSEMBLY REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F375"
+            ]
+          },
+          {
+            "para": "12-78",
+            "title": "ARCTIC CURTAIN FASTENER TAPE HOOK REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F375"
+            ]
+          },
+          {
+            "para": "12-131",
+            "title": "AUXILIARY SHELF REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F413",
+              "PLT-MT-F414"
+            ]
+          },
+          {
+            "para": "12-150",
+            "title": "BASE PLATE STRAP REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F397"
+            ]
+          },
+          {
+            "para": "12-152",
+            "title": "BIPOD STOWAGE TRAY MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F430"
+            ]
+          },
+          {
+            "para": "12-156",
+            "title": "EQUIPMENT RACK REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F430"
+            ]
+          },
+          {
+            "para": "12-159",
+            "title": "MORTAR BARREL STOWAGE BRACKET REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F430"
+            ]
+          },
+          {
+            "para": "12-161",
+            "title": "TRAVERSING BAR KIT MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F431"
+            ]
+          },
+          {
+            "para": "12-164",
+            "title": "REAR BUMPER REPLACEMENT (L119)",
+            "register_figures": [
+              "PLT-MT-F442"
+            ]
+          },
+          {
+            "para": "12-173",
+            "title": "AMMO TIEDOWN STRAP REPLACEMENT (L119)",
+            "register_figures": [
+              "PLT-MT-F451"
+            ]
+          },
+          {
+            "para": "12-181",
+            "title": "AMMO RACK MAINTENANCE (L119)",
+            "register_figures": [
+              "PLT-MT-F446",
+              "PLT-MT-F451"
+            ]
+          },
+          {
+            "para": "12-183",
+            "title": "CAMOUFLAGE RACK MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F440",
+              "PLT-MT-F452"
+            ]
+          },
+          {
+            "para": "12-186",
+            "title": "UNDERBODY PROTECTION KIT REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F463",
+              "PLT-MT-F464"
+            ]
+          },
+          {
+            "para": "12-187",
+            "title": "BRUSHGUARD ASSEMBLY REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F379",
+              "PLT-MT-F381",
+              "PLT-MT-F437",
+              "PLT-MT-F462",
+              "PLT-MT-F464"
+            ]
+          }
+        ]
+      }
     },
     {
       "tm": "TM 9-2320-280-34",
@@ -537,7 +2549,252 @@
         "sha256": "a9a5eb24b69f5eb74ae101dc71624711e96349fdaf5f721bec51d7d7f3d3bf1c"
       },
       "source_pdf_sha256": "ce8ff97177406a11f6996567a1c35f25856115d183f90bac93ef4f6ec9ef1c4a",
-      "anchors": {}
+      "anchors": {
+        "register_figures": [
+          "PLT-MT-F481",
+          "PLT-MT-F8",
+          "PLT-MT-F11",
+          "PLT-MT-F10",
+          "PLT-MT-F364",
+          "PLT-MT-F75",
+          "PLT-MT-F76",
+          "PLT-MT-F77",
+          "PLT-MT-F381",
+          "PLT-MT-F81",
+          "PLT-MT-F82",
+          "PLT-MT-F83",
+          "PLT-MT-F84",
+          "PLT-MT-F85",
+          "PLT-MT-F86",
+          "PLT-MT-F87",
+          "PLT-MT-F88",
+          "PLT-MT-F181",
+          "PLT-MT-F184",
+          "PLT-MT-F397",
+          "PLT-MT-F182",
+          "PLT-MT-F183",
+          "PLT-MT-F291",
+          "PLT-MT-F277",
+          "PLT-MT-F278",
+          "PLT-MT-F198",
+          "PLT-MT-F225",
+          "PLT-MT-F226",
+          "PLT-MT-F295",
+          "PLT-MT-F327",
+          "PLT-MT-F460",
+          "PLT-MT-F268",
+          "PLT-MT-F269",
+          "PLT-MT-F270",
+          "PLT-MT-F271",
+          "PLT-MT-F55",
+          "PLT-MT-F66",
+          "PLT-MT-F345",
+          "PLT-MT-F348",
+          "PLT-MT-F380",
+          "PLT-MT-F67",
+          "PLT-MT-F120",
+          "PLT-MT-F494",
+          "PLT-MT-F496",
+          "PLT-MT-F490A",
+          "PLT-MT-F372"
+        ],
+        "tasks": [
+          {
+            "para": "3-3",
+            "title": "ENGINE MOUNT AND INSULATOR MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F481"
+            ]
+          },
+          {
+            "para": "3-17",
+            "title": "INTAKE MANIFOLD MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F8"
+            ]
+          },
+          {
+            "para": "3-22",
+            "title": "ENGINE REMOVAL (6.2 L)",
+            "register_figures": [
+              "PLT-MT-F11"
+            ]
+          },
+          {
+            "para": "3-23",
+            "title": "ENGINE INSTALLATION (6.2 L)",
+            "register_figures": [
+              "PLT-MT-F11"
+            ]
+          },
+          {
+            "para": "4-4",
+            "title": "FUEL INJECTION LINES MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F10",
+              "PLT-MT-F11"
+            ]
+          },
+          {
+            "para": "4-6",
+            "title": "FUEL INJECTION PUMP MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F10",
+              "PLT-MT-F364"
+            ]
+          },
+          {
+            "para": "6-8",
+            "title": "ENGINE WIRING HARNESS REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F75",
+              "PLT-MT-F76",
+              "PLT-MT-F77",
+              "PLT-MT-F381"
+            ]
+          },
+          {
+            "para": "6-9",
+            "title": "BODY WIRING HARNESS REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F81",
+              "PLT-MT-F82",
+              "PLT-MT-F83",
+              "PLT-MT-F84",
+              "PLT-MT-F85",
+              "PLT-MT-F86",
+              "PLT-MT-F87",
+              "PLT-MT-F88"
+            ]
+          },
+          {
+            "para": "12-5",
+            "title": "SPRING SEAT REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F181",
+              "PLT-MT-F184",
+              "PLT-MT-F397"
+            ]
+          },
+          {
+            "para": "12-17",
+            "title": "FRONT SUSPENSION FRONT CROSSMEMBER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F182"
+            ]
+          },
+          {
+            "para": "12-18",
+            "title": "FRONT SUSPENSION FRONT CROSSMEMBER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F182"
+            ]
+          },
+          {
+            "para": "12-22",
+            "title": "REAR CROSSMEMBER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F182",
+              "PLT-MT-F183",
+              "PLT-MT-F291"
+            ]
+          },
+          {
+            "para": "14-3",
+            "title": "ROOF REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F277",
+              "PLT-MT-F278"
+            ]
+          },
+          {
+            "para": "14-5",
+            "title": "WINDSHIELD MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F198",
+              "PLT-MT-F225",
+              "PLT-MT-F226",
+              "PLT-MT-F295",
+              "PLT-MT-F327",
+              "PLT-MT-F460"
+            ]
+          },
+          {
+            "para": "14-6",
+            "title": "CARGO SHELL REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F268",
+              "PLT-MT-F269",
+              "PLT-MT-F270",
+              "PLT-MT-F271"
+            ]
+          },
+          {
+            "para": "14-14",
+            "title": "HEATER/AIR-CONDITIONING CONTROL BOX REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F397"
+            ]
+          },
+          {
+            "para": "14-15",
+            "title": "THERMOSTAT SWITCH REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F55",
+              "PLT-MT-F66",
+              "PLT-MT-F345",
+              "PLT-MT-F348",
+              "PLT-MT-F380",
+              "PLT-MT-F381"
+            ]
+          },
+          {
+            "para": "14-16",
+            "title": "PRESSURE SWITCH REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F67",
+              "PLT-MT-F120",
+              "PLT-MT-F494",
+              "PLT-MT-F496"
+            ]
+          },
+          {
+            "para": "14-20",
+            "title": "AIR-CONDITIONING EVAPORATOR MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-F496"
+            ]
+          },
+          {
+            "para": "14-21",
+            "title": "EXPANSION VALVE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F496"
+            ]
+          },
+          {
+            "para": "14-24",
+            "title": "AIR-CONDITIONING COMPRESSOR REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F490A"
+            ]
+          },
+          {
+            "para": "16-3",
+            "title": "ARTIC HEATER COWL COVER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F372"
+            ]
+          },
+          {
+            "para": "16-12",
+            "title": "AIR VENTILATOR AND LIGHT DIVERTER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-F397"
+            ]
+          }
+        ]
+      }
     },
     {
       "tm": "TM 9-2320-387-10",
@@ -570,7 +2827,485 @@
         "sha256": "0a22b7bad75e5e4471dcdf12cce11d2521448a30fb72bb708a88817c4ee7fc06"
       },
       "source_pdf_sha256": "96e20a2a94143d2fb12a726669d38f4da9b93de570424e968e4a0bbb66e18ef4",
-      "anchors": {}
+      "anchors": {
+        "register_figures": [
+          "PLT-MT-387-F11",
+          "PLT-MT-387-F25",
+          "PLT-MT-387-F19",
+          "PLT-MT-387-F20",
+          "PLT-MT-387-F22",
+          "PLT-MT-387-F23",
+          "PLT-MT-387-F24",
+          "PLT-MT-387-F241",
+          "PLT-MT-387-F249A",
+          "PLT-MT-387-F249C",
+          "PLT-MT-387-F249E",
+          "PLT-MT-387-F291",
+          "PLT-MT-387-F27",
+          "PLT-MT-387-F30",
+          "PLT-MT-387-F31",
+          "PLT-MT-387-F32",
+          "PLT-MT-387-F62",
+          "PLT-MT-387-F26",
+          "PLT-MT-387-F35",
+          "PLT-MT-387-F250",
+          "PLT-MT-387-F252",
+          "PLT-MT-387-F36",
+          "PLT-MT-387-F37",
+          "PLT-MT-387-F240",
+          "PLT-MT-387-F42",
+          "PLT-MT-387-F273",
+          "PLT-MT-387-F45A",
+          "PLT-MT-387-F51",
+          "PLT-MT-387-F228",
+          "PLT-MT-387-F48",
+          "PLT-MT-387-F49",
+          "PLT-MT-387-F50",
+          "PLT-MT-387-F84",
+          "PLT-MT-387-F238",
+          "PLT-MT-387-F64",
+          "PLT-MT-387-F63",
+          "PLT-MT-387-F56",
+          "PLT-MT-387-F55",
+          "PLT-MT-387-F242",
+          "PLT-MT-387-F67",
+          "PLT-MT-387-F69",
+          "PLT-MT-387-F66",
+          "PLT-MT-387-F12",
+          "PLT-MT-387-F99",
+          "PLT-MT-387-F109",
+          "PLT-MT-387-F6",
+          "PLT-MT-387-F102",
+          "PLT-MT-387-F103",
+          "PLT-MT-387-F110",
+          "PLT-MT-387-F115",
+          "PLT-MT-387-F140",
+          "PLT-MT-387-F204",
+          "PLT-MT-387-F298",
+          "PLT-MT-387-F299",
+          "PLT-MT-387-F112",
+          "PLT-MT-387-F113",
+          "PLT-MT-387-F118",
+          "PLT-MT-387-F119",
+          "PLT-MT-387-F297",
+          "PLT-MT-387-F153",
+          "PLT-MT-387-F154",
+          "PLT-MT-387-F114",
+          "PLT-MT-387-F120",
+          "PLT-MT-F144",
+          "PLT-MT-387-F125",
+          "PLT-MT-387-F128",
+          "PLT-MT-387-F129",
+          "PLT-MT-387-F139",
+          "PLT-MT-387-F225D",
+          "PLT-MT-387-F126",
+          "PLT-MT-387-F127",
+          "PLT-MT-387-F134",
+          "PLT-MT-387-F133",
+          "PLT-MT-387-F135",
+          "PLT-MT-387-F136",
+          "PLT-MT-387-F137",
+          "PLT-MT-387-F138B",
+          "PLT-MT-387-F150"
+        ],
+        "register_items": [
+          "CL9-F144-11",
+          "CL9-F144-14"
+        ],
+        "tasks": [
+          {
+            "para": "3-6",
+            "title": "OIL PAN REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F11"
+            ]
+          },
+          {
+            "para": "3-14",
+            "title": "AIR HORN REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F25"
+            ]
+          },
+          {
+            "para": "3-22",
+            "title": "DRAINAGE BRACKET REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F25"
+            ]
+          },
+          {
+            "para": "3-24",
+            "title": "FUEL PUMP REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F19",
+              "PLT-MT-387-F20",
+              "PLT-MT-387-F22",
+              "PLT-MT-387-F23",
+              "PLT-MT-387-F24",
+              "PLT-MT-387-F241",
+              "PLT-MT-387-F249A",
+              "PLT-MT-387-F249C",
+              "PLT-MT-387-F249E",
+              "PLT-MT-387-F291"
+            ]
+          },
+          {
+            "para": "3-26",
+            "title": "FUEL TANK SUPPLY AND RETURN LINES REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F27"
+            ]
+          },
+          {
+            "para": "3-28",
+            "title": "FUEL TANK VENT LINE AND FILTER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F30",
+              "PLT-MT-387-F31"
+            ]
+          },
+          {
+            "para": "3-33",
+            "title": "FUEL FILTER MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-387-F20",
+              "PLT-MT-387-F30",
+              "PLT-MT-387-F31"
+            ]
+          },
+          {
+            "para": "3-39",
+            "title": "GLOW PLUG REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F32",
+              "PLT-MT-387-F62"
+            ]
+          },
+          {
+            "para": "3-50",
+            "title": "EXHAUST PIPE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F26",
+              "PLT-MT-387-F35",
+              "PLT-MT-387-F249A",
+              "PLT-MT-387-F250",
+              "PLT-MT-387-F252"
+            ]
+          },
+          {
+            "para": "3-64",
+            "title": "RADIATOR SUPPORTS REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F36"
+            ]
+          },
+          {
+            "para": "3-65",
+            "title": "SURGE TANK REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F37",
+              "PLT-MT-387-F240"
+            ]
+          },
+          {
+            "para": "3-82",
+            "title": "TENSIONER, IDLER PULLEYS, AND MOUNTING HARDWARE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F42",
+              "PLT-MT-387-F273"
+            ]
+          },
+          {
+            "para": "4-3",
+            "title": "ALTERNATOR/POWER STEERING MOUNTING BRACKET REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F45A"
+            ]
+          },
+          {
+            "para": "4-10",
+            "title": "ROTARY SWITCH REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F51",
+              "PLT-MT-387-F228"
+            ]
+          },
+          {
+            "para": "4-11",
+            "title": "STARTER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F48",
+              "PLT-MT-387-F49",
+              "PLT-MT-387-F50",
+              "PLT-MT-387-F84",
+              "PLT-MT-387-F238"
+            ]
+          },
+          {
+            "para": "4-15",
+            "title": "INSTRUMENT PANEL REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F51"
+            ]
+          },
+          {
+            "para": "4-30",
+            "title": "FUEL PRESSURE TRANSDUCER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F64"
+            ]
+          },
+          {
+            "para": "4-33",
+            "title": "GLOW PLUG CONTROLLER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F62"
+            ]
+          },
+          {
+            "para": "4-42",
+            "title": "FAN CUT-OFF SWITCH REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F63"
+            ]
+          },
+          {
+            "para": "4-43",
+            "title": "TRANSMISSION CIRCUIT BREAKERS REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F56"
+            ]
+          },
+          {
+            "para": "4-60",
+            "title": "STOPLIGHT/TORQUE CONVERTER CLUTCH BRAKE SWITCH MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-387-F55"
+            ]
+          },
+          {
+            "para": "4-68",
+            "title": "BATTERY CABLE MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-387-F242"
+            ]
+          },
+          {
+            "para": "4-71",
+            "title": "BUSS BAR REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F67"
+            ]
+          },
+          {
+            "para": "4-76",
+            "title": "SLAVE RECEPTACLE AND CABLE MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-387-F69"
+            ]
+          },
+          {
+            "para": "4-78",
+            "title": "SHUNT REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F66"
+            ]
+          },
+          {
+            "para": "5-3",
+            "title": "TRANSMISSION OIL COOLER LINES REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F12"
+            ]
+          },
+          {
+            "para": "5-10",
+            "title": "TRANSMISSION VENT LINE REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F99"
+            ]
+          },
+          {
+            "para": "6-4",
+            "title": "REAR PROPELLER SHAFT MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-387-F109"
+            ]
+          },
+          {
+            "para": "6-7",
+            "title": "HALFSHAFT MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-387-F6",
+              "PLT-MT-387-F102",
+              "PLT-MT-387-F103",
+              "PLT-MT-387-F110",
+              "PLT-MT-387-F115",
+              "PLT-MT-387-F140",
+              "PLT-MT-387-F204",
+              "PLT-MT-387-F298",
+              "PLT-MT-387-F299"
+            ]
+          },
+          {
+            "para": "6-9",
+            "title": "GEARED HUB REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F112",
+              "PLT-MT-387-F113",
+              "PLT-MT-387-F118",
+              "PLT-MT-387-F119",
+              "PLT-MT-387-F297"
+            ]
+          },
+          {
+            "para": "6-20",
+            "title": "STABILIZER BAR REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F153",
+              "PLT-MT-387-F154"
+            ]
+          },
+          {
+            "para": "6-21",
+            "title": "STABILIZER BAR LINK REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F153"
+            ]
+          },
+          {
+            "para": "6-23",
+            "title": "UPPER BALL JOINT MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-387-F114",
+              "PLT-MT-387-F120",
+              "PLT-MT-F144"
+            ],
+            "register_items": [
+              "CL9-F144-11",
+              "CL9-F144-14"
+            ]
+          },
+          {
+            "para": "6-24",
+            "title": "LOWER BALL JOINT MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-387-F114",
+              "PLT-MT-387-F120",
+              "PLT-MT-F144"
+            ],
+            "register_items": [
+              "CL9-F144-11",
+              "CL9-F144-14"
+            ]
+          },
+          {
+            "para": "6-26",
+            "title": "LOWER CONTROL ARM REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F114",
+              "PLT-MT-387-F120"
+            ]
+          },
+          {
+            "para": "7-4",
+            "title": "SERVICE BRAKE CALIPER MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-387-F125"
+            ]
+          },
+          {
+            "para": "7-5",
+            "title": "MASTER CYLINDER MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-387-F128"
+            ]
+          },
+          {
+            "para": "7-6",
+            "title": "HYDRO-BOOSTER REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F129",
+              "PLT-MT-387-F139",
+              "PLT-MT-387-F140",
+              "PLT-MT-387-F225D",
+              "PLT-MT-387-F252"
+            ]
+          },
+          {
+            "para": "7-7",
+            "title": "BRAKE LINES REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F126",
+              "PLT-MT-387-F127"
+            ]
+          },
+          {
+            "para": "7-12",
+            "title": "SERVICE BRAKE ROTOR REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F125"
+            ]
+          },
+          {
+            "para": "8-13",
+            "title": "TIE ROD MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-387-F134",
+              "PLT-MT-387-F154"
+            ]
+          },
+          {
+            "para": "8-16",
+            "title": "TIE ROD END REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F134",
+              "PLT-MT-387-F154"
+            ]
+          },
+          {
+            "para": "8-17",
+            "title": "IDLER ARM MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-387-F134"
+            ]
+          },
+          {
+            "para": "8-19",
+            "title": "INTERMEDIATE STEERING SHAFT REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F133"
+            ]
+          },
+          {
+            "para": "8-20",
+            "title": "STEERING GEAR REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F134",
+              "PLT-MT-387-F135",
+              "PLT-MT-387-F136",
+              "PLT-MT-387-F297",
+              "PLT-MT-387-F298"
+            ]
+          },
+          {
+            "para": "8-23",
+            "title": "POWER STEERING PUMP AND PULLEY REPLACEMENT",
+            "register_figures": [
+              "PLT-MT-387-F137",
+              "PLT-MT-387-F138B"
+            ]
+          },
+          {
+            "para": "9-9",
+            "title": "TOWING PINTLE MAINTENANCE",
+            "register_figures": [
+              "PLT-MT-387-F150"
+            ]
+          }
+        ]
+      }
     }
   ],
   "created_at": "2026-12-24T23:09:14Z",
