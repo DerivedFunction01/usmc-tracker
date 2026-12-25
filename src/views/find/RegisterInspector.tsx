@@ -178,6 +178,9 @@ export function RegisterInspector({
             ...(cleanText(inspectedRow.part_number)
               ? [{ label: "Part No.", value: cleanText(inspectedRow.part_number) }]
               : []),
+            ...(cleanText(inspectedRow.configuration)
+              ? [{ label: "Configuration", value: cleanText(inspectedRow.configuration) }]
+              : []),
             ...(cleanText(inspectedRow.nsn)
               ? [{ label: "NSN", value: cleanText(inspectedRow.nsn) }]
               : []),

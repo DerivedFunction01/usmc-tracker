@@ -10,7 +10,7 @@ CREATE TABLE plates (id TEXT PRIMARY KEY, title TEXT, figure_no TEXT);
 CREATE TABLE items (
   id TEXT PRIMARY KEY, location_id TEXT, plate_id TEXT, callout_no TEXT,
   qty_on_hand_num REAL, canonical_name TEXT, name_as_written TEXT,
-  part_number TEXT, nsn TEXT, cage TEXT, system_or_kit TEXT,
+  part_number TEXT, nsn TEXT, cage TEXT, configuration TEXT, system_or_kit TEXT,
   condition_code TEXT, condition_note TEXT
 );
 CREATE TABLE kit_members (kit_id TEXT, item_id TEXT);
