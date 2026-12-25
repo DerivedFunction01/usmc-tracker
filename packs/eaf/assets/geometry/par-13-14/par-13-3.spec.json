@@ -1,0 +1,35 @@
+{
+  "schema": "eaf-asset-spec-v1",
+  "asset_id": "PAR-13-3",
+  "source_path": "packs/eaf/assets/q4/par-13-14/par-13-3.obj",
+  "asset_class": "hand_tool",
+  "lod": 0,
+  "basis": "provisional_proxy",
+  "dimensional_claim": false,
+  "fastener_policy": {
+    "par_12_excluded": true,
+    "lod_0_3_fastener_ban_enforced": true
+  },
+  "dimensions_m": {
+    "x": 0.1632,
+    "y": 0.1224,
+    "z": 0.03,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "tolerance_m": 0.02
+  },
+  "required_subassemblies": [
+    {
+      "group_id": "grommet_tab"
+    },
+    {
+      "group_id": "pouch_body"
+    },
+    {
+      "group_id": "zip_seam"
+    }
+  ]
+}

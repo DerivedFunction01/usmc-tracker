@@ -1,0 +1,41 @@
+{
+  "schema": "eaf-asset-spec-v1",
+  "asset_id": "CNT-01-QUADCON",
+  "source_path": "packs/eaf/assets/q3c/containers/cnt-01-quadcon.obj",
+  "asset_class": "tool_case",
+  "lod": 0,
+  "basis": "provisional_proxy",
+  "dimensional_claim": false,
+  "fastener_policy": {
+    "par_12_excluded": true,
+    "lod_0_3_fastener_ban_enforced": true
+  },
+  "dimensions_m": {
+    "x": 2.528,
+    "y": 2.083,
+    "z": 1.467,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "tolerance_m": 0.02
+  },
+  "required_subassemblies": [
+    {
+      "group_id": "corner_castings"
+    },
+    {
+      "group_id": "corner_posts"
+    },
+    {
+      "group_id": "corrugated_shell"
+    },
+    {
+      "group_id": "doors"
+    },
+    {
+      "group_id": "lock_bars"
+    }
+  ]
+}

@@ -8,9 +8,10 @@
   },
   "families": [
     {
-      "family_id": "OBJ_Q1_M31_OUTER_SHELL_ITER-25",
+      "family_id": "M31-OUTER-SHELL",
       "group": "obj",
-      "label": "m31_outer_shell_iter-25",
+      "label": "M31-OUTER-SHELL",
+      "prefix": "m31-",
       "dimensions_m": {
         "x": 7.3114,
         "y": 2.0995,
@@ -20,21 +21,22 @@
       },
       "files": {
         "spec_json": {
-          "path": "geometry/obj/m31_outer_shell_iter-25.spec.json",
-          "bytes": 2465,
-          "sha256": "a247e0312bca3027f29f14244c5100c0edb949ea54815f83ac81d1977fdf0842"
+          "path": "geometry/obj/m31-outer-shell.spec.json",
+          "bytes": 2442,
+          "sha256": "2c7abff58a899716feac8d4c55c8312978a02773eb0b7653b146e94a1cda3048"
         },
         "obj": {
-          "path": "obj/Q1/m31_outer_shell_iter-25.obj",
+          "path": "obj/Q1/m31-outer-shell.obj",
           "bytes": 410236,
           "sha256": "5e2f0b66ca5988cc8b80fef1375702e8974e953375d6bea382d127156f25df85"
         }
       }
     },
     {
-      "family_id": "OBJ_Q3A_HMMWV_M998_ITER-3",
+      "family_id": "HMMWV-M998",
       "group": "obj",
-      "label": "hmmwv_m998_iter-3",
+      "label": "HMMWV-M998",
+      "prefix": "hmmwv-",
       "dimensions_m": {
         "x": 5.09,
         "y": 2.8991,
@@ -44,21 +46,22 @@
       },
       "files": {
         "spec_json": {
-          "path": "geometry/obj/hmmwv_m998_iter-3.spec.json",
-          "bytes": 1354,
-          "sha256": "d1b582cd1935953cd35287b4e6e377102f181ecb2c93cf24723ee529c914b0f8"
+          "path": "geometry/obj/hmmwv-m998.spec.json",
+          "bytes": 1332,
+          "sha256": "760f0c0382df551cde84ab4dd294d3a61de70b2cb91538a056df4df62b8b5323"
         },
         "obj": {
-          "path": "obj/Q3A/hmmwv_m998_iter-3.obj",
+          "path": "obj/Q3A/hmmwv-m998.obj",
           "bytes": 141935,
           "sha256": "e9843804e8314ce1c036d56ed894f636a92b57edeea2ab79fa846f7448b96cfd"
         }
       }
     },
     {
-      "family_id": "OBJ_Q3B_DCP_F83_ITER-2",
+      "family_id": "DCP-F83",
       "group": "obj",
-      "label": "dcp_f83_iter-2",
+      "label": "DCP-F83",
+      "prefix": "dcp-",
       "dimensions_m": {
         "x": 1.355,
         "y": 1.752,
@@ -68,21 +71,22 @@
       },
       "files": {
         "spec_json": {
-          "path": "geometry/obj/dcp_f83_iter-2.spec.json",
-          "bytes": 1257,
-          "sha256": "cf1e5e56070bd6f3c07f0daecef5ecf4a7268462dc0f1d777cb5d601a68a21b4"
+          "path": "geometry/obj/dcp-f83.spec.json",
+          "bytes": 1235,
+          "sha256": "bdf03b11029da8671879a2f86f4374b28cbeec656e882b1a5789f12bc287ae29"
         },
         "obj": {
-          "path": "obj/Q3B/dcp_f83_iter-2.obj",
+          "path": "obj/Q3B/dcp-f83.obj",
           "bytes": 35266,
           "sha256": "caa2e9c02b0bd10805c093f026be9c8e0124998f6557ac65ee0b74c9eee9f3f9"
         }
       }
     },
     {
-      "family_id": "OBJ_Q3B_GEOPROBE_OUTER_SHELL_ITER-2",
+      "family_id": "GEOPROBE-OUTER-SHELL",
       "group": "obj",
-      "label": "geoprobe_outer_shell_iter-2",
+      "label": "GEOPROBE-OUTER-SHELL",
+      "prefix": "geoprobe-",
       "dimensions_m": {
         "x": 3.2723,
         "y": 3.48,
@@ -92,12 +96,12 @@
       },
       "files": {
         "spec_json": {
-          "path": "geometry/obj/geoprobe_outer_shell_iter-2.spec.json",
-          "bytes": 1046,
-          "sha256": "8993bc2e84f87db4033e985a15f33cf9ddaec8ff44a0f862e50a7985374f74e8"
+          "path": "geometry/obj/geoprobe-outer-shell.spec.json",
+          "bytes": 1024,
+          "sha256": "4bbeb32aabce907fe67a1567855da5e433b21e5b74c8ba3f554ee5f5117edf4c"
         },
         "obj": {
-          "path": "obj/Q3B/geoprobe_outer_shell_iter-2.obj",
+          "path": "obj/Q3B/geoprobe-outer-shell.obj",
           "bytes": 183020,
           "sha256": "ba589ee700411506c9e7f49cb5f9c3e145b1043104fee0ac454206e8b2913329"
         }

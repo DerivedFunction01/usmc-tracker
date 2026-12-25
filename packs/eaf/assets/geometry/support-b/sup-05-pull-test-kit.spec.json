@@ -1,0 +1,44 @@
+{
+  "schema": "eaf-asset-spec-v1",
+  "asset_id": "SUP-05-PULL-TEST-KIT",
+  "source_path": "packs/eaf/assets/q3c/support-b/sup-05-pull-test-kit.obj",
+  "asset_class": "hand_tool",
+  "lod": 0,
+  "basis": "provisional_proxy",
+  "dimensional_claim": false,
+  "fastener_policy": {
+    "par_12_excluded": true,
+    "lod_0_3_fastener_ban_enforced": true
+  },
+  "dimensions_m": {
+    "x": 0.775,
+    "y": 0.51,
+    "z": 0.18,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "tolerance_m": 0.02
+  },
+  "required_subassemblies": [
+    {
+      "group_id": "carry_handle"
+    },
+    {
+      "group_id": "crane_scale"
+    },
+    {
+      "group_id": "gauge_dial"
+    },
+    {
+      "group_id": "hyd_ram"
+    },
+    {
+      "group_id": "scale_stand"
+    },
+    {
+      "group_id": "steel_bridge"
+    }
+  ]
+}

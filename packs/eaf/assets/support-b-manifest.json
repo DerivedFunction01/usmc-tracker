@@ -8,9 +8,10 @@
   },
   "families": [
     {
-      "family_id": "Q3C_SUPPORT-B_SUP-04-ROTARY-HAMMER_ITER-1",
+      "family_id": "SUP-04-ROTARY-HAMMER",
       "group": "support-b",
-      "label": "sup-04-rotary-hammer_iter-1",
+      "label": "SUP-04-ROTARY-HAMMER",
+      "prefix": "sup-",
       "dimensions_m": {
         "x": 0.815,
         "y": 0.195,
@@ -20,21 +21,22 @@
       },
       "files": {
         "spec_json": {
-          "path": "geometry/support-b/sup-04-rotary-hammer_iter-1.spec.json",
-          "bytes": 895,
-          "sha256": "0d0fdca1650e719607f318f600146a9b5b65620dccd3b1b979506b08d77b36fe"
+          "path": "geometry/support-b/sup-04-rotary-hammer.spec.json",
+          "bytes": 867,
+          "sha256": "b53da95c3f37f2da07d29791ca43bba92b3a013d1e7b996eef4372cce4d73bed"
         },
         "obj": {
-          "path": "q3c/support-b/sup-04-rotary-hammer_iter-1.obj",
+          "path": "q3c/support-b/sup-04-rotary-hammer.obj",
           "bytes": 65957,
           "sha256": "5a350f7b9862aee1665f59fd32b3066ffa5a4cc652fde9d4536b9ba00374df13"
         }
       }
     },
     {
-      "family_id": "Q3C_SUPPORT-B_SUP-05-PULL-TEST-KIT_ITER-1",
+      "family_id": "SUP-05-PULL-TEST-KIT",
       "group": "support-b",
-      "label": "sup-05-pull-test-kit_iter-1",
+      "label": "SUP-05-PULL-TEST-KIT",
+      "prefix": "sup-",
       "dimensions_m": {
         "x": 0.775,
         "y": 0.51,
@@ -44,12 +46,12 @@
       },
       "files": {
         "spec_json": {
-          "path": "geometry/support-b/sup-05-pull-test-kit_iter-1.spec.json",
-          "bytes": 887,
-          "sha256": "ac2830a4c23b7d58ee92110a78e55920f09cf0398e55375a9e38c984f2211f25"
+          "path": "geometry/support-b/sup-05-pull-test-kit.spec.json",
+          "bytes": 859,
+          "sha256": "6d9ff3934220d94ec2445862b3b659450ff94356ee57f39595055f27c095d7f8"
         },
         "obj": {
-          "path": "q3c/support-b/sup-05-pull-test-kit_iter-1.obj",
+          "path": "q3c/support-b/sup-05-pull-test-kit.obj",
           "bytes": 63340,
           "sha256": "470e8cd6b0056007714701341d94aa69387447ef3993661ecdcd393813537b1e"
         }

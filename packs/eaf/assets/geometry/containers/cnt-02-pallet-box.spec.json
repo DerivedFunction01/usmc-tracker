@@ -1,0 +1,44 @@
+{
+  "schema": "eaf-asset-spec-v1",
+  "asset_id": "CNT-02-PALLET-BOX",
+  "source_path": "packs/eaf/assets/q3c/containers/cnt-02-pallet-box.obj",
+  "asset_class": "tool_case",
+  "lod": 0,
+  "basis": "provisional_proxy",
+  "dimensional_claim": false,
+  "fastener_policy": {
+    "par_12_excluded": true,
+    "lod_0_3_fastener_ban_enforced": true
+  },
+  "dimensions_m": {
+    "x": 2.816,
+    "y": 1.16,
+    "z": 1.057,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "tolerance_m": 0.02
+  },
+  "required_subassemblies": [
+    {
+      "group_id": "frame_posts"
+    },
+    {
+      "group_id": "full_box"
+    },
+    {
+      "group_id": "latches_handles"
+    },
+    {
+      "group_id": "low_box"
+    },
+    {
+      "group_id": "pallet_deck"
+    },
+    {
+      "group_id": "tie_down_bars"
+    }
+  ]
+}

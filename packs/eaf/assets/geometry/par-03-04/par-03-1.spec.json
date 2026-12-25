@@ -1,0 +1,38 @@
+{
+  "schema": "eaf-asset-spec-v1",
+  "asset_id": "PAR-03-1",
+  "source_path": "packs/eaf/assets/q4/par-03-04/par-03-1.obj",
+  "asset_class": "hand_tool",
+  "lod": 0,
+  "basis": "provisional_proxy",
+  "dimensional_claim": false,
+  "fastener_policy": {
+    "par_12_excluded": true,
+    "lod_0_3_fastener_ban_enforced": true
+  },
+  "dimensions_m": {
+    "x": 0.452,
+    "y": 0.0344,
+    "z": 0.044,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "tolerance_m": 0.02
+  },
+  "required_subassemblies": [
+    {
+      "group_id": "chrome_tube"
+    },
+    {
+      "group_id": "knurled_grip"
+    },
+    {
+      "group_id": "scale_collar"
+    },
+    {
+      "group_id": "torque_head"
+    }
+  ]
+}

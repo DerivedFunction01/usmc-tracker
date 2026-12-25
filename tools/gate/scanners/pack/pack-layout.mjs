@@ -82,7 +82,7 @@ function declaredPrefixes(root, packs) {
       const families = Array.isArray(parsed.data.families) ? parsed.data.families : [];
       for (const fam of families) {
         const id = typeof fam?.family_id === "string" ? fam.family_id : "";
-        const m = /^([A-Za-z]+)-/.exec(id);
+        const m = /^([A-Za-z0-9]+)-/.exec(id);
         if (m) prefixes.add(`${m[1].toLowerCase()}-`);
       }
     }

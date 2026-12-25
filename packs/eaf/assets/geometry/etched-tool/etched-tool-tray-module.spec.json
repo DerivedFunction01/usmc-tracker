@@ -1,0 +1,47 @@
+{
+  "schema": "eaf-asset-spec-v1",
+  "asset_id": "ETCHED-TOOL-TRAY-MODULE",
+  "source_path": "packs/eaf/assets/clusters/etched-tool/etched-tool-tray-module.obj",
+  "asset_class": "tool_case",
+  "lod": 0,
+  "basis": "provisional_proxy",
+  "dimensional_claim": false,
+  "fastener_policy": {
+    "par_12_excluded": true,
+    "lod_0_3_fastener_ban_enforced": true
+  },
+  "dimensions_m": {
+    "x": 0.696,
+    "y": 0.095,
+    "z": 0.448,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "tolerance_m": 0.02
+  },
+  "required_subassemblies": [
+    {
+      "group_id": "foam_insert"
+    },
+    {
+      "group_id": "handles"
+    },
+    {
+      "group_id": "label_plate"
+    },
+    {
+      "group_id": "ratchet_driver"
+    },
+    {
+      "group_id": "socket_row"
+    },
+    {
+      "group_id": "tray_shell"
+    },
+    {
+      "group_id": "wrench_row"
+    }
+  ]
+}

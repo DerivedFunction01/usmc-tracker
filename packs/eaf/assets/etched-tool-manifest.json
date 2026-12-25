@@ -8,9 +8,10 @@
   },
   "families": [
     {
-      "family_id": "CLUSTERS_ETCHED-TOOL_ETCHED-SHADOWBOARD-RACK_ITER-1",
+      "family_id": "ETCHED-SHADOWBOARD-RACK",
       "group": "etched-tool",
-      "label": "etched-shadowboard-rack_iter-1",
+      "label": "ETCHED-SHADOWBOARD-RACK",
+      "prefix": "etched-",
       "dimensions_m": {
         "x": 1.57,
         "y": 1.92,
@@ -20,21 +21,22 @@
       },
       "files": {
         "spec_json": {
-          "path": "geometry/etched-tool/etched-shadowboard-rack_iter-1.spec.json",
-          "bytes": 864,
-          "sha256": "fc250ad710d44d9795d86c0fe4bb63b77c0cf0d45ba8373cf5302cdb072a8921"
+          "path": "geometry/etched-tool/etched-shadowboard-rack.spec.json",
+          "bytes": 829,
+          "sha256": "d1711d2280ba302a2c0e607fad258d7b280ec08a6f9f616ac73a74e424f85bd8"
         },
         "obj": {
-          "path": "clusters/etched-tool/etched-shadowboard-rack_iter-1.obj",
+          "path": "clusters/etched-tool/etched-shadowboard-rack.obj",
           "bytes": 61589,
           "sha256": "35d79bb8b715b386658b2f215d91d5f345d708bc3d1e76302f4cb83f14127d4e"
         }
       }
     },
     {
-      "family_id": "CLUSTERS_ETCHED-TOOL_ETCHED-TOOL-TRAY-MODULE_ITER-1",
+      "family_id": "ETCHED-TOOL-TRAY-MODULE",
       "group": "etched-tool",
-      "label": "etched-tool-tray-module_iter-1",
+      "label": "ETCHED-TOOL-TRAY-MODULE",
+      "prefix": "etched-",
       "dimensions_m": {
         "x": 0.696,
         "y": 0.095,
@@ -44,12 +46,12 @@
       },
       "files": {
         "spec_json": {
-          "path": "geometry/etched-tool/etched-tool-tray-module_iter-1.spec.json",
-          "bytes": 953,
-          "sha256": "a1f70efb383f0840b577c782de10f03cd0fad2b098af13533b393a6a0601f5ac"
+          "path": "geometry/etched-tool/etched-tool-tray-module.spec.json",
+          "bytes": 918,
+          "sha256": "bf8590fe931a29f77cb7012501e9a4621ae9f84c739e67ca23ce15561b2a3ebf"
         },
         "obj": {
-          "path": "clusters/etched-tool/etched-tool-tray-module_iter-1.obj",
+          "path": "clusters/etched-tool/etched-tool-tray-module.obj",
           "bytes": 59064,
           "sha256": "80e0d39d5927d3f00025d2d28c978e449119aed9c8eb0cb8a9227264e538d459"
         }

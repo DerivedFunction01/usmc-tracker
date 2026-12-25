@@ -1,0 +1,56 @@
+{
+  "schema": "eaf-asset-spec-v1",
+  "asset_id": "GEOPROBE-OUTER-SHELL",
+  "source_path": "packs/eaf/assets/obj/Q3B/geoprobe-outer-shell.obj",
+  "asset_class": "major_equipment",
+  "lod": 0,
+  "basis": "provisional_proxy",
+  "dimensional_claim": false,
+  "fastener_policy": {
+    "par_12_excluded": true,
+    "lod_0_3_fastener_ban_enforced": true
+  },
+  "dimensions_m": {
+    "x": 3.2723,
+    "y": 3.48,
+    "z": 1.7976,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "tolerance_m": 0.02
+  },
+  "required_subassemblies": [
+    {
+      "group_id": "GP_BLADE"
+    },
+    {
+      "group_id": "GP_CONSOLE"
+    },
+    {
+      "group_id": "GP_DECK"
+    },
+    {
+      "group_id": "GP_HAMMER"
+    },
+    {
+      "group_id": "GP_HOSE_LOOP"
+    },
+    {
+      "group_id": "GP_MAST"
+    },
+    {
+      "group_id": "GP_RODS"
+    },
+    {
+      "group_id": "GP_SHROUD"
+    },
+    {
+      "group_id": "GP_TRACK_L"
+    },
+    {
+      "group_id": "GP_TRACK_R"
+    }
+  ]
+}

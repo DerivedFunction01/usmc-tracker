@@ -8,9 +8,10 @@
   },
   "families": [
     {
-      "family_id": "Q4_PAR-13-14_PAR-13-V1",
+      "family_id": "PAR-13-1",
       "group": "par-13-14",
-      "label": "PAR-13-v1",
+      "label": "PAR-13-1",
+      "prefix": "par-",
       "dimensions_m": {
         "x": 0.4646,
         "y": 0.2315,
@@ -20,21 +21,22 @@
       },
       "files": {
         "spec_json": {
-          "path": "geometry/par-13-14/PAR-13-v1.spec.json",
-          "bytes": 764,
-          "sha256": "cdcce8bcfad4cd2a22f811b85b8014801080ff64d22163cfc46f870f3a903727"
+          "path": "geometry/par-13-14/par-13-1.spec.json",
+          "bytes": 749,
+          "sha256": "fb7e05efccd4b04a3a74a56bf535ce5945eca72b224a26e5a61b6c8a5e1ed1f1"
         },
         "obj": {
-          "path": "q4/par-13-14/PAR-13-v1.obj",
+          "path": "q4/par-13-14/par-13-1.obj",
           "bytes": 13133,
           "sha256": "6468a25918f18ea65a6380233b8960939599d64a8ab46345d7fcf3c8bfea550f"
         }
       }
     },
     {
-      "family_id": "Q4_PAR-13-14_PAR-13-V2",
+      "family_id": "PAR-13-2",
       "group": "par-13-14",
-      "label": "PAR-13-v2",
+      "label": "PAR-13-2",
+      "prefix": "par-",
       "dimensions_m": {
         "x": 0.38,
         "y": 0.2342,
@@ -44,21 +46,22 @@
       },
       "files": {
         "spec_json": {
-          "path": "geometry/par-13-14/PAR-13-v2.spec.json",
-          "bytes": 718,
-          "sha256": "1c9061eab1415192765a8415038d1ea8d2ed67886d3e4e827ff51f6cb93e15cb"
+          "path": "geometry/par-13-14/par-13-2.spec.json",
+          "bytes": 703,
+          "sha256": "7766aba0f163f3f2e0ac25b28969e6e4c436e579577525d22b6cc47ff8a814bd"
         },
         "obj": {
-          "path": "q4/par-13-14/PAR-13-v2.obj",
+          "path": "q4/par-13-14/par-13-2.obj",
           "bytes": 5678,
           "sha256": "a4ebf46de477f113539a5ab084d9647d4b3be1def16dd5ee5fd841105ef7ee27"
         }
       }
     },
     {
-      "family_id": "Q4_PAR-13-14_PAR-13-V3",
+      "family_id": "PAR-13-3",
       "group": "par-13-14",
-      "label": "PAR-13-v3",
+      "label": "PAR-13-3",
+      "prefix": "par-",
       "dimensions_m": {
         "x": 0.1632,
         "y": 0.1224,
@@ -68,21 +71,22 @@
       },
       "files": {
         "spec_json": {
-          "path": "geometry/par-13-14/PAR-13-v3.spec.json",
-          "bytes": 716,
-          "sha256": "50a90ca211e30ac32a1bb355c58a09f268bdd6ba1e99efb76910373441b334c0"
+          "path": "geometry/par-13-14/par-13-3.spec.json",
+          "bytes": 701,
+          "sha256": "e35865fb076867a2c75487e1334dcc53c7d6dfe9fe8063f9b1e98351947d1107"
         },
         "obj": {
-          "path": "q4/par-13-14/PAR-13-v3.obj",
+          "path": "q4/par-13-14/par-13-3.obj",
           "bytes": 5158,
           "sha256": "883b1c67e054c24a5b4ea494b2d0f86760e0943d38fe90f5216a6e9b7a5f6685"
         }
       }
     },
     {
-      "family_id": "Q4_PAR-13-14_PAR-14-V1",
+      "family_id": "PAR-14-1",
       "group": "par-13-14",
-      "label": "PAR-14-v1",
+      "label": "PAR-14-1",
+      "prefix": "par-",
       "dimensions_m": {
         "x": 0.066,
         "y": 0.21,
@@ -92,21 +96,22 @@
       },
       "files": {
         "spec_json": {
-          "path": "geometry/par-13-14/PAR-14-v1.spec.json",
-          "bytes": 721,
-          "sha256": "6915f135eeb4182a95058eabc94518de4d5f27a72a84e02feff3be8ee5c4cd2b"
+          "path": "geometry/par-13-14/par-14-1.spec.json",
+          "bytes": 706,
+          "sha256": "f8a04d480d675335d1aeba9a0a0404d3442ae1d41f15e2cdef754fb9e9cecd38"
         },
         "obj": {
-          "path": "q4/par-13-14/PAR-14-v1.obj",
+          "path": "q4/par-13-14/par-14-1.obj",
           "bytes": 8663,
           "sha256": "465eee7fe52a5ce8488179e150ee30d37c68d6061b3992aafe14c0a8c7f39739"
         }
       }
     },
     {
-      "family_id": "Q4_PAR-13-14_PAR-14-V2",
+      "family_id": "PAR-14-2",
       "group": "par-13-14",
-      "label": "PAR-14-v2",
+      "label": "PAR-14-2",
+      "prefix": "par-",
       "dimensions_m": {
         "x": 0.11,
         "y": 0.2273,
@@ -116,12 +121,12 @@
       },
       "files": {
         "spec_json": {
-          "path": "geometry/par-13-14/PAR-14-v2.spec.json",
-          "bytes": 720,
-          "sha256": "8deb17e26f965ac3a4cc68fa295bf2f0ba6e2ded9471282261c5ce69df60ec3d"
+          "path": "geometry/par-13-14/par-14-2.spec.json",
+          "bytes": 705,
+          "sha256": "e9d4baf365861c51c18de4c3b3ce4409d440ffa8633a1431b69fd7cd69f28684"
         },
         "obj": {
-          "path": "q4/par-13-14/PAR-14-v2.obj",
+          "path": "q4/par-13-14/par-14-2.obj",
           "bytes": 14443,
           "sha256": "023628758251b1a92020ffba3480d222cbf0d9a302a33a3621a5421353ae2011"
         }

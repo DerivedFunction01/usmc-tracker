@@ -18,7 +18,7 @@ Every pull request, patch, or checkpoint must satisfy all invariants below witho
 - **Canonical Hashing**: `server/src/store.ts` hashes state using recursive `canonicalizeValue()` key-sorting so SHA-256 checksums are invariant to JSON property order and sensitive to any nested mutation.
 - **Held Photo Exclusions**: Zero held photos (`#18` / `230200`, `#33` / `230217`, `#36` / `230220`) in code, assets, or packs.
 - **Zero Addresses / GPS**: No physical street addresses, coordinates, or GPS metadata in code, fixtures, or spatial packs.
-- **Zero `PAR-12` `.obj` Files**: Only `PAR-12-sym.svg` is permitted; zero `PAR-12` 3D `.obj` meshes under `packs/`.
+- **Zero `PAR-12` `.obj` Files**: Only `par-12-sym.svg` is permitted; zero `PAR-12` 3D `.obj` meshes under `packs/`.
 
 ## 3. UI, Accessibility & Visual Invariants
 

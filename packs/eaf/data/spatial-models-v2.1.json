@@ -61,7 +61,7 @@
     ],
     "artifact_sha256": {
       "m31_hybrid_3d_2d_iter-25.html": "e1f17d88658e0e6341d79454ff761f27fe2ce68d7f2b79fc52381743cb81aba9",
-      "m31_outer_shell_iter-25.obj": "62eaea07f93f77a901ea9e676eff4689e57ebfc6dd7888ae7099396799fa9c69"
+      "m31-outer-shell.obj": "62eaea07f93f77a901ea9e676eff4689e57ebfc6dd7888ae7099396799fa9c69"
     },
     "drive_anchors": {
       "html": {
@@ -210,7 +210,7 @@
           "title": "queue3a_hmmwv_iso_matting_iter-3.html"
         },
         "obj": {
-          "title": "hmmwv_m998_iter-3.obj"
+          "title": "hmmwv-m998.obj"
         },
         "manifest": {
           "title": "reference_manifest_iter-3.json"
@@ -231,7 +231,7 @@
       "entity_id_count": 17,
       "items": [
         {
-          "file": "geoprobe_outer_shell_iter-2.obj",
+          "file": "geoprobe-outer-shell.obj",
           "system": "Geoprobe Compact Tracked Direct-Push Rig (MAJ-02)",
           "verts": 1659,
           "faces": 1143,
@@ -240,7 +240,7 @@
           "dimensional_claim": false
         },
         {
-          "file": "dcp_f83_iter-2.obj",
+          "file": "dcp-f83.obj",
           "system": "DCP-F83 Dynamic Cone Penetrometer + Pelican 1720 Case (MAJ-01)",
           "verts": 428,
           "faces": 292,
@@ -251,10 +251,10 @@
       ],
       "drive_anchors": {
         "geoprobe_obj": {
-          "title": "geoprobe_outer_shell_iter-2.obj"
+          "title": "geoprobe-outer-shell.obj"
         },
         "dcp_obj": {
-          "title": "dcp_f83_iter-2.obj"
+          "title": "dcp-f83.obj"
         },
         "manifest": {
           "title": "reference_manifest_iter-2.json"

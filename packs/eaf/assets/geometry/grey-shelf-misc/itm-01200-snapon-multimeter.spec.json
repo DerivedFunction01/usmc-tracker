@@ -1,0 +1,50 @@
+{
+  "schema": "eaf-asset-spec-v1",
+  "asset_id": "ITM-01200-SNAPON-MULTIMETER",
+  "source_path": "packs/eaf/assets/clusters/grey-shelf-misc/itm-01200-snapon-multimeter.obj",
+  "asset_class": "hand_tool",
+  "lod": 0,
+  "basis": "provisional_proxy",
+  "dimensional_claim": false,
+  "fastener_policy": {
+    "par_12_excluded": true,
+    "lod_0_3_fastener_ban_enforced": true
+  },
+  "dimensions_m": {
+    "x": 0.106,
+    "y": 0.198,
+    "z": 0.074,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "tolerance_m": 0.02
+  },
+  "required_subassemblies": [
+    {
+      "group_id": "buttons"
+    },
+    {
+      "group_id": "face_plate"
+    },
+    {
+      "group_id": "grip_ribs"
+    },
+    {
+      "group_id": "holster_body"
+    },
+    {
+      "group_id": "input_jacks"
+    },
+    {
+      "group_id": "lcd_screen"
+    },
+    {
+      "group_id": "rotary_dial"
+    },
+    {
+      "group_id": "tilt_stand"
+    }
+  ]
+}
