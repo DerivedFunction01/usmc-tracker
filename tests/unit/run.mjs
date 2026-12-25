@@ -68,6 +68,7 @@ writeFileSync(
     `export * as mmpSchema from ${JSON.stringify(join(ROOT, "src/core/domain/plan/mmpSchema.ts"))};`,
     `export * as workPackageSchema from ${JSON.stringify(join(ROOT, "src/core/domain/plan/workPackageSchema.ts"))};`,
     `export * as workPackageRollup from ${JSON.stringify(join(ROOT, "src/core/domain/plan/workPackageRollup.ts"))};`,
+    `export * as vehicleState from ${JSON.stringify(join(ROOT, "src/core/domain/plan/vehicleState.ts"))};`,
     `export * as recordGovernance from ${JSON.stringify(join(ROOT, "src/core/domain/governance/recordGovernance.ts"))};`,
     `export * as workflowContracts from ${JSON.stringify(join(ROOT, "src/core/domain/governance/workflowContracts.ts"))};`,
     `export * as partsRequestPacket from ${JSON.stringify(join(ROOT, "src/core/domain/governance/partsRequestPacket.ts"))};`,

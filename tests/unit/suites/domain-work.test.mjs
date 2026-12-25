@@ -1,12 +1,13 @@
 /* Unit suite: work-package rollup engine and MMP schema.
  * Covers src/core/domain/plan/workPackageRollup.ts,
- * plan/workPackageSchema.ts, and plan/mmpSchema.ts over fictional fixtures.
+ * plan/workPackageSchema.ts, plan/mmpSchema.ts, and
+ * plan/vehicleState.ts over fictional fixtures.
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { loadCore } from "../harness.mjs";
 
-const { workPackageRollup, workPackageSchema, mmpSchema } = await loadCore();
+const { workPackageRollup, workPackageSchema, mmpSchema, vehicleState } = await loadCore();
 
 function catalogItem(overrides) {
   return {
@@ -320,4 +321,48 @@ test("mmp: buildNodeExceptionMap counts overdue and holds per linked node", () =
   assert.deepEqual(map.get("LOC-1"), { overdue: 1, hold: 1 });
   assert.deepEqual(map.get("ITM-1"), { overdue: 0, hold: 1 });
   assert.equal(map.size, 2);
+});
+
+test("vehicleState: composition counts the standing categories in canonical order", () => {
+  const payload = {
+    schema: "eaf-vehicle-state-v1",
+    vehicles: [
+      { uid: "V-1", readiness: "FMC", deadlined: false },
+      { uid: "V-2", readiness: "NMCS", deadlined: true },
+      { uid: "V-3", readiness: "FMC", deadlined: false },
+      { uid: "V-4", readiness: "HOLD", deadlined: false },
+      { uid: "V-5", readiness: "NMCM", deadlined: true },
+      { uid: "V-6", readiness: "NMCM", deadlined: true },
+    ],
+  };
+  const comp = vehicleState.vehicleReadinessComposition(payload);
+  assert.equal(comp.total, 6);
+  assert.equal(comp.deadlined, 3);
+  assert.deepEqual(
+    comp.categories.map((c) => [c.value, c.label, c.count]),
+    [
+      ["FMC", "FMC", 2],
+      ["NMCM", "NMCM", 2],
+      ["NMCS", "NMCS", 1],
+      ["HOLD", "HOLD", 1],
+    ]
+  );
+});
+
+test("vehicleState: no vehicle population stands as null", () => {
+  assert.equal(vehicleState.vehicleReadinessComposition(null), null);
+  assert.equal(vehicleState.vehicleReadinessComposition({}), null);
+  assert.equal(vehicleState.vehicleReadinessComposition({ vehicles: [] }), null);
+  assert.equal(vehicleState.vehicleReadinessComposition({ vehicles: "nope" }), null);
+});
+
+test("vehicleState: a further standing value reads after the canonical four", () => {
+  const comp = vehicleState.vehicleReadinessComposition({
+    vehicles: [
+      { uid: "V-1", readiness: "PMC", deadlined: false },
+      { uid: "V-2", readiness: "FMC", deadlined: false },
+    ],
+  });
+  assert.deepEqual(comp.categories.map((c) => c.value), ["FMC", "PMC"]);
+  assert.equal(comp.total, 2);
 });

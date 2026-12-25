@@ -1,9 +1,12 @@
 /** Headless port for G-T25 Power BI Readiness Analytics Dashboard.
  * Aggregates items, shortfalls, locations, FSC groups, and persistent
- * condition_code/condition_note records so src/shell/
+ * condition_code/condition_note records, and carries the mounted
+ * pack's served vehicle-state readiness composition, so src/shell/
  * stays 100% zero-SQL. */
 import { useMemo } from "react";
+import vehicleStateRawByPack from "virtual:pack-vehicle-state";
 import { store } from "../../instance";
+import { normalizePackKey } from "../../packIsolation";
 import {
   listAllItems,
   listAllShortfalls,
@@ -13,8 +16,15 @@ import {
 import { fscOfNsn } from "../../domain/identifiers";
 import { useStoreVersion } from "../store/useStoreSubscription";
 import type { AnalyticsItemRow } from "../../domain/itemProjections";
+import {
+  vehicleReadinessComposition,
+  type VehicleReadinessComposition,
+} from "../../domain/plan/vehicleState";
 
 export type { AnalyticsItemRow } from "../../domain/itemProjections";
+export type { VehicleReadinessComposition } from "../../domain/plan/vehicleState";
+
+const VEHICLE_STATE_BY_PACK = (vehicleStateRawByPack ?? {}) as Record<string, unknown>;
 
 
 export interface AnalyticsShortfallRow {
@@ -50,6 +60,7 @@ export interface AnalyticsPort {
   fscGroups: AnalyticsFacetOption[];
   locationBays: AnalyticsFacetOption[];
   conditionStatuses: AnalyticsFacetOption[];
+  vehicleReadiness: VehicleReadinessComposition | null;
   baseline: {
     totalItems: number;
     unlocated: number;
@@ -91,6 +102,7 @@ export function useAnalytics(): AnalyticsPort {
         fscGroups: [],
         locationBays: [],
         conditionStatuses: [],
+        vehicleReadiness: null,
         baseline: {
           totalItems: 0,
           unlocated: 0,
@@ -266,6 +278,11 @@ export function useAnalytics(): AnalyticsPort {
       pairedQtyItems: items.filter((i) => i.qtyOnHandNum !== null && i.qtyRequiredNum !== null).length,
     };
 
+    const packKey = normalizePackKey(store.population);
+    const vehicleReadiness = vehicleReadinessComposition(
+      packKey ? VEHICLE_STATE_BY_PACK[packKey] : null,
+    );
+
     return {
       ready: true,
       population: store.population,
@@ -275,6 +292,7 @@ export function useAnalytics(): AnalyticsPort {
       fscGroups,
       locationBays,
       conditionStatuses,
+      vehicleReadiness,
       baseline,
       packId: store.packId,
     };

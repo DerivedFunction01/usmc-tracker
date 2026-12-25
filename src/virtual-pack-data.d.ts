@@ -5,3 +5,4 @@ declare module "virtual:pack-data/grouped-families-v2.1" { const data: Record<st
 declare module "virtual:pack-data/structure-catalog" { const data: Record<string, Record<string, unknown>>; export default data; }
 declare module "virtual:starter-records" { const data: Record<string, string>; export default data; }
 declare module "virtual:pack-mmp-tasks" { const data: Record<string, unknown[]>; export default data; }
+declare module "virtual:pack-vehicle-state" { const data: Record<string, unknown>; export default data; }

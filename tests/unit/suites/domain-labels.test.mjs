@@ -151,3 +151,11 @@ test("structureFamily: isStructureCatalog keys on schema and the two arrays", ()
   );
   assert.equal(structureFamily.isStructureCatalog(null), false);
 });
+
+test("humanLabels: vehicle readiness codes stand as their own labels", () => {
+  assert.equal(humanLabels.humanLabel("NMCM"), "NMCM");
+  assert.equal(humanLabels.humanLabel("NMCS"), "NMCS");
+  assert.equal(humanLabels.humanLabel("HOLD"), "HOLD");
+  assert.equal(humanLabels.humanLabel("nmcm"), "NMCM");
+  assert.equal(humanLabels.humanLabel("nmcs"), "NMCS");
+});

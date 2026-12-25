@@ -277,6 +277,37 @@ const virtualPackDocumentsPlugin = {
   },
 };
 
+/** Pack-keyed starter vehicle state (`{ [pack_id]: parsedJson }`): each
+ * pack's served vehicle-state derivation (vehicle_state.json), the same
+ * payload the API serves at /api/vehicle-state. */
+const virtualPackVehicleStatePlugin = {
+  name: "virtual-pack-vehicle-state",
+  setup(buildApi) {
+    buildApi.onResolve({ filter: /^virtual:pack-vehicle-state$/ }, (args) => ({
+      path: args.path,
+      namespace: "pack-vehicle-state",
+    }));
+    buildApi.onLoad({ filter: /.*/, namespace: "pack-vehicle-state" }, () => {
+      const byPack = {};
+      for (const entry of PACK_REGISTRY) {
+        const p = join(HERE, "packs", entry.pack_id, "vehicle_state.json");
+        if (existsSync(p)) {
+          try {
+            byPack[entry.pack_id] = JSON.parse(readFileSync(p, "utf8"));
+          } catch {
+            byPack[entry.pack_id] = null;
+          }
+        }
+      }
+      const b64 = Buffer.from(JSON.stringify(byPack), "utf8").toString("base64");
+      return {
+        contents: `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`,
+        loader: "js",
+      };
+    });
+  },
+};
+
 const inlineCssImportsPlugin = {
   name: "inline-css-imports",
   setup(buildApi) {
@@ -311,6 +342,7 @@ const result = await build({
     virtualStarterRecordsPlugin,
     virtualPackMmpTasksPlugin,
     virtualPackDocumentsPlugin,
+    virtualPackVehicleStatePlugin,
   ],
   loader: { ".css": "text" },
   write: false,

@@ -29,6 +29,13 @@ interface Props {
 
 type ReadinessTab = "overview" | "pareto" | "pivot" | "horizon";
 
+const READINESS_TONES: Record<string, "ok" | "warn" | "crit" | "neutral"> = {
+  FMC: "ok",
+  NMCM: "crit",
+  NMCS: "warn",
+  HOLD: "warn",
+};
+
 const PIVOT_COLS = ["nominal", "missing_status", "awaiting_order", "count_vs_design", "shipped_zero"] as const;
 type PivotCol = (typeof PIVOT_COLS)[number];
 function shortBayLabel(raw: string): string {
@@ -37,9 +44,11 @@ function shortBayLabel(raw: string): string {
   return s;
 }
 
-/** Readiness, its own destination in Plan: stat cards, the Pareto
- * and pivot as tables, bay density as the map form, the horizon as
- * tables over custody time. No charts. */
+/** Readiness, its own destination in Plan: stat cards (the item
+ * baseline and, when the pack serves a vehicle population, its
+ * readiness composition), the Pareto and pivot as tables, bay
+ * density as the map form, the horizon as tables over custody time.
+ * No charts. */
 export function Readiness({ onNavigate }: Props) {
   const analytics = useAnalytics();
   const custody = useCustodyAndTurnover();
@@ -189,6 +198,27 @@ export function Readiness({ onNavigate }: Props) {
             <StatCard label="Missing status" value={b.missingStatus.toLocaleString()} tone={b.missingStatus > 0 ? "warn" : "neutral"} />
             <StatCard label="Damaged" value={b.damaged.toLocaleString()} tone={b.damaged > 0 ? "crit" : "neutral"} />
           </div>
+          {analytics.vehicleReadiness && (
+            <section aria-label="Vehicle readiness">
+              <h3 className="ui-section-title">Vehicle readiness</h3>
+              <div className="ui-stat-strip">
+                <StatCard label="Vehicles" value={analytics.vehicleReadiness.total.toLocaleString()} />
+                {analytics.vehicleReadiness.categories.map((c) => (
+                  <StatCard
+                    key={c.value}
+                    label={c.label}
+                    value={c.count.toLocaleString()}
+                    tone={READINESS_TONES[c.value] ?? "neutral"}
+                  />
+                ))}
+                <StatCard
+                  label="Deadlined"
+                  value={analytics.vehicleReadiness.deadlined.toLocaleString()}
+                  tone={analytics.vehicleReadiness.deadlined > 0 ? "crit" : "ok"}
+                />
+              </div>
+            </section>
+          )}
           <section aria-label="Bay density">
             <h3 className="ui-section-title">Bay density</h3>
             <MapView
