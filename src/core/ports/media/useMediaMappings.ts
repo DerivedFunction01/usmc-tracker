@@ -8,9 +8,10 @@ import { getAllowedPackIds, normalizePackKey } from "../../packIsolation";
 import { store } from "../../instance";
 import { getItemById, getLocationById, getPlateById } from "../../queries";
 import { useStoreVersion } from "../store/useStoreSubscription";
-import type {
-  MediaMappingRecord,
-  MediaMappingRelation as MediaRelation,
+import {
+  mediaAssetTitle,
+  type MediaMappingRecord,
+  type MediaMappingRelation as MediaRelation,
 } from "../../domain/itemProjections";
 
 export type {
@@ -208,7 +209,29 @@ export function useMediaMappings(population: string): MediaMappingsPort {
 
   return useMemo(() => {
     const PAYLOAD = collectScopedMedia(populationKey);
-    const assets = PAYLOAD.assets;
+    // Served records carry a title whole. A payload page record in
+    // the sparse citation form stands without a title field, and the
+    // title is read from the record's own plate and citation data at
+    // this seam (mediaAssetTitle), never left for a view to assume.
+    const plateTitleCache = new Map<string, string | null>();
+    const plateTitleFor = (plateId: string): string | null => {
+      const cached = plateTitleCache.get(plateId);
+      if (cached !== undefined) return cached;
+      let title: string | null = null;
+      if (db) {
+        const row = getPlateById(db, plateId);
+        if (row && typeof row.title === "string" && row.title.trim()) title = row.title;
+      }
+      plateTitleCache.set(plateId, title);
+      return title;
+    };
+    const assets = PAYLOAD.assets.map((a) => {
+      if (typeof a.title === "string" && a.title.trim()) return a;
+      return {
+        ...a,
+        title: mediaAssetTitle(a, a.plate_id ? plateTitleFor(a.plate_id) : null),
+      };
+    });
     const mappings = PAYLOAD.media_mappings;
     const assetMap = new Map<string, MediaAssetRecord>();
     for (const a of assets) assetMap.set(a.asset_id, a);

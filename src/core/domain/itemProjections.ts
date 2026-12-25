@@ -77,6 +77,46 @@ export interface MediaMappingRecord {
   note: string;
 }
 
+/** The fields of a media asset record a served title reads from. A
+ * payload record in the sparse page form (a manual page carried by
+ * its citation alone) stands without a title field of its own; the
+ * media port serves every record with the title this derivation
+ * reads from the record's own standing data, so no consumer of a
+ * served record meets a title that is not there. */
+export interface MediaAssetTitleSource {
+  asset_id: string;
+  title?: unknown;
+  plate_id?: string | null;
+  manual?: {
+    doc_title?: unknown;
+    figure_ref?: unknown;
+  } | null;
+}
+
+function standingText(value: unknown): string {
+  return typeof value === "string" ? value : "";
+}
+
+/** A media asset's served title. The record's own title stands where
+ * it carries one. A title-less page record is its plate's source
+ * page, so the plate's title (resolved by the caller from the records
+ * store) names it; where no plate title stands, the record's manual
+ * citation names the page; the asset id is the last resort. */
+export function mediaAssetTitle(
+  asset: MediaAssetTitleSource,
+  plateTitle?: string | null,
+): string {
+  const own = standingText(asset.title);
+  if (own.trim()) return own;
+  const plate = standingText(plateTitle);
+  if (plate.trim()) return plate;
+  const doc = standingText(asset.manual?.doc_title).trim();
+  const figure = standingText(asset.manual?.figure_ref).trim();
+  const citation = doc && figure ? `${doc} ${figure}` : doc || figure;
+  if (citation) return citation;
+  return asset.asset_id;
+}
+
 export interface Q3AItem {
   entity_id: string;
   label: string;

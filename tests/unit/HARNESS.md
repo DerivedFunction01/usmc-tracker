@@ -72,10 +72,12 @@ Standing coverage, by surface, at the suite's landing:
   workflowContracts, and xlsxWriter in `domain-records`. The
   parts-request packet builder (partsRequestPacket) stands in
   `parts-request-packet`.
-  itemProjections, adapterTypes, ioTypes, themeTypes, and
-  waveATypes are type-only modules; they carry no runtime behavior
-  for a unit form to exercise, and their contracts are enforced by
-  the typecheck. xlsxTemplates, the writer's cell and sanitizer
+  adapterTypes, ioTypes, themeTypes, and waveATypes are type-only
+  modules; they carry no runtime behavior for a unit form to
+  exercise, and their contracts are enforced by the typecheck.
+  itemProjections stands in the same form but for one runtime
+  behavior, the media served-title derivation (mediaAssetTitle),
+  which stands in `media-title`. xlsxTemplates, the writer's cell and sanitizer
   helpers, stands in `domain-records` beside xlsxWriter.
 - `src/core/packio` and `src/core/packIsolation`: whole, in `pack`,
   against the runner's fictional registry. The pack suite also
