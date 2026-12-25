@@ -1614,6 +1614,29 @@ no row moves to the archive.
   opened" PASS was a lane-selection artifact.
   The closing evidence is unchanged.
 
+- Union 2 successor critic pass (the
+  re-closed checkpoint-045 candidate,
+  2026-12-25; Challenge mode, candidate
+  at 971ecbe): movement credited, the
+  row stands open. The Horizon timeline
+  stands with its item lanes and "Active
+  loaners: 0", no page errors, the face
+  probed with a pack loaded at register
+  scale on this tree also. The
+  priced-event limb stands unexercised
+  on two passes, with its ground: the
+  population carries no loaner events,
+  and this pass's manufacture attempt
+  could not be aimed — on this pass's
+  reading the Horizon face presents no
+  quick-checkout select to aim the act
+  with, and no borrower was
+  manufactured; the server state store
+  confirms no loaner landed. The limb
+  is recorded unexercised on that
+  ground, not passed and not convicted.
+  The closing evidence is unchanged.
+
 ## DV-018. VERDICT-VALIDATION-CP007: its eight "already closed" items in their cp007 form
 
 - Closed residue (act V3, 2026-12-21): state closed; archived
@@ -3300,6 +3323,41 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): partially cured —
   standing as the residue's cure. No separate
   row is filed for the residue: it stands as
   this row's remaining limb.
+
+- Census over the re-closed
+  checkpoint-045 candidate (2026-12-25,
+  the Union 2 successor two-state
+  critic; candidate at 971ecbe, version
+  3.34.0-cp045-rc1, release
+  UNIFIED-KIT-CP045-2026-12-24): the
+  document limb reads clean whole on
+  this tree also. specs/contract.json
+  agrees whole with
+  RELEASE-MANIFEST.json and package.json
+  (checkpoint-045, base_checkpoint
+  checkpoint-044, 3.34.0-cp045-rc1,
+  built_from_commit a6601d5), and
+  --verify-descent reads PASS on a
+  complete clone at 971ecbe over 18
+  claims, no failures, no notices. One
+  residue stands, named (F-B2 in the
+  successor report's naming):
+  evidence/ax_skeleton.json stands at
+  its checkpoint-037 capture state
+  (UNIFIED-KIT-CP037-RC1-2026-12-23,
+  3.28.0-cp037-rc1, 36 cp037-form
+  fields, 0 cp045 forms), the recapture
+  the candidate-prep record carried as
+  owed; it stands owed still, its
+  re-fire venue-bound and armed
+  separately. The row stands
+  implemented-unverified on that
+  residue; its closure waits on a
+  promoted checkpoint whose census
+  reads clean whole, the evidence set
+  included. No separate row is filed
+  for the residue: it stands as this
+  row's remaining limb.
 
 ## DV-041. The candidate tree's server source stands empty
 
@@ -5084,4 +5142,48 @@ implemented-unverified 2), closed residue
 lines 15, all-time total 51; standing whole
 plus residues equals the all-time total, with
 the DV-026 exception standing as named on the
+face above.
+
+Maintenance 2026-12-25 (the Union 2
+successor critic carriage; lane record
+on workbench todo
+union2-recut-carriage): the successor
+two-state critic's account over the
+re-closed checkpoint-045 candidate at
+971ecbe is carried on two rows. DV-017
+stands open, restated on its face:
+movement is credited on this pass also
+(the Horizon timeline probed with a
+pack loaded at register scale), and
+the priced-event limb stands
+unexercised on two passes with its
+ground (the population carries no
+loaner events, and this pass's
+manufacture attempt could not be
+aimed, the Horizon face presenting no
+quick-checkout select on its reading,
+no loaner landed). DV-040 stands
+implemented-unverified, restated on
+its face: the document limb reads
+clean whole on this tree also
+(contract, manifest, and package
+agreeing whole; --verify-descent PASS
+over 18 claims on a complete clone at
+the candidate), and the one residue is
+the ax_skeleton evidence set at its
+checkpoint-037 capture state (F-B2),
+whose cure is the owed recapture,
+standing venue-bound and armed
+separately; no separate row is filed
+for the residue. No other row moves in
+this act; the gap register's carriage
+of the same account stands in its own
+maintenance entry. Settled face:
+standing whole 36 (open 20,
+closed-verified 7, closed-other 7,
+implemented-unverified 2), closed
+residue lines 15, all-time total 51;
+standing whole plus residues equals
+the all-time total, with the DV-026
+exception standing as named on the
 face above.
