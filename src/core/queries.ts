@@ -87,6 +87,22 @@ export function getPlateById(db: TrackerDb, plateId: string): Row | null {
   return db.queryOne("SELECT * FROM plates WHERE id = ?", [plateId]);
 }
 
+/** Every plate's callout item ids, keyed by plate: the membership
+ * index the plate surfaces read in one pass when a plate's callouts
+ * must be matched against what its assets carry. */
+export function listPlateCalloutIndex(db: TrackerDb): Map<string, Set<string>> {
+  const rows = db.query("SELECT plate_id, item_id FROM plate_callouts");
+  const index = new Map<string, Set<string>>();
+  for (const r of rows) {
+    if (!r.plate_id || !r.item_id) continue;
+    const key = String(r.plate_id);
+    const set = index.get(key) ?? new Set<string>();
+    set.add(String(r.item_id));
+    index.set(key, set);
+  }
+  return index;
+}
+
 export function listPlateParts(db: TrackerDb, plateId: string): Row[] {
   return db.query(
     "SELECT * FROM items WHERE plate_id = ? ORDER BY callout_no, id",

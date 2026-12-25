@@ -562,7 +562,18 @@ export class TrackerStore {
   async payloadFor(storageKey: string): Promise<Uint8Array | null> {
     const session = this.sessionAssets.get(storageKey);
     if (session) return session.bytes;
-    return this.cache ? this.cache.get(storageKey) : null;
+    if (this.cache) {
+      const held = await this.cache.get(storageKey);
+      if (held) return held;
+    }
+    // A corpus view key can carry the asset pack's member path
+    // ("assets/<storage_key>") where the payloads stand keyed by
+    // storage_key alone; the two spellings name one payload, and a
+    // miss under the member spelling reads under the storage key.
+    if (storageKey.startsWith("assets/")) {
+      return this.payloadFor(storageKey.slice("assets/".length));
+    }
+    return null;
   }
 
   async assetUrl(storageKey: string, mediaType: string): Promise<string | null> {

@@ -6,13 +6,19 @@ import type { Row } from "../../db";
 import {
   getPlateById,
   listPlateCallouts,
+  listPlateCalloutIndex,
   listPlateCalloutRows,
   listPlateIdsWithImages,
   listPlateParts,
   listPlatesWithCalloutCounts,
   naturalCompare,
 } from "../../queries";
-import { useMediaMappings } from "./useMediaMappings";
+import {
+  anchoredItemsByAsset,
+  plateRenditionLabel,
+  plateStage,
+} from "../../domain/itemProjections";
+import { useMediaMappings, type MediaAssetRecord } from "./useMediaMappings";
 import { useStoreVersion } from "../store/useStoreSubscription";
 
 export interface PlateHotspot {
@@ -43,28 +49,50 @@ export interface PlateDetailPort {
   sourcePageNum: number | null;
 }
 
+const NO_CALLOUTS: ReadonlySet<string> = new Set();
+
 export function usePlateDetail(plateId: string | null): PlateDetailPort {
   const version = useStoreVersion();
   const media = useMediaMappings(store.population);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const manifestPackId = store.manifest?.pack_id ?? null;
 
-  const plateAsset = plateId
-    ? media.assets.find((a) => a.plate_id === plateId) ?? null
-    : null;
-  const plateAssetId = plateAsset?.asset_id ?? null;
-  const plateViewKey = plateAsset?.view_key ?? null;
-  const plateMime = plateAsset?.mime_type ?? "image/svg+xml";
+  const db = store.db;
+  const calloutRows = db && plateId ? listPlateCalloutRows(db, plateId) : [];
+  const calloutItemIds = new Set<string>();
+  for (const r of calloutRows) {
+    if (r.item_id) calloutItemIds.add(String(r.item_id));
+  }
+
+  // The plate's corpus assets in their standing order: the first is
+  // the source page the citation opens; the stage is the asset the
+  // plate's anchored callouts are mapped on, so the drawing the face
+  // renders and the markers standing on it are one rendition.
+  const anchoredByAsset = anchoredItemsByAsset(media.mappings);
+  const assetsByPlate = new Map<string, MediaAssetRecord[]>();
+  for (const a of media.assets) {
+    if (!a.plate_id) continue;
+    const list = assetsByPlate.get(a.plate_id) ?? [];
+    list.push(a);
+    assetsByPlate.set(a.plate_id, list);
+  }
+  const pageAsset = plateId ? assetsByPlate.get(plateId)?.[0] ?? null : null;
+  const stage = plateId
+    ? plateStage(assetsByPlate.get(plateId) ?? [], anchoredByAsset, calloutItemIds)
+    : { asset: null, anchoredCallouts: 0 };
+  const stageAsset = stage.asset;
+  const stageViewKey = stageAsset?.view_key ?? null;
+  const stageMime = stageAsset?.mime_type ?? "image/svg+xml";
 
   useEffect(() => {
     let live = true;
     setImageUrl(null);
     if (!store.db || !plateId) return;
     (async () => {
-      // Both delivery legs ride the media port: the corpus asset's
+      // Both delivery legs ride the media port: the stage asset's
       // rendition key first, then the plate's held records image.
-      if (plateViewKey) {
-        const url = await media.resolveAssetUrl(plateViewKey, plateMime);
+      if (stageViewKey) {
+        const url = await media.resolveAssetUrl(stageViewKey, stageMime);
         if (url) {
           if (live) setImageUrl(url);
           return;
@@ -76,9 +104,8 @@ export function usePlateDetail(plateId: string | null): PlateDetailPort {
     return () => {
       live = false;
     };
-  }, [plateId, manifestPackId, version, plateViewKey, plateMime, media]);
+  }, [plateId, manifestPackId, version, stageViewKey, stageMime, media]);
 
-  const db = store.db;
   if (!db) {
     return {
       ready: false,
@@ -97,22 +124,37 @@ export function usePlateDetail(plateId: string | null): PlateDetailPort {
     };
   }
 
-  const plates = listPlatesWithCalloutCounts(db).sort((a, b) =>
-    naturalCompare(String(a.id), String(b.id))
-  );
+  // Every served plate row carries the rendition line its stage
+  // supports: the form of the rendition that stands for the plate,
+  // anchored only where its callouts stand on that rendition.
+  const calloutIndex = listPlateCalloutIndex(db);
+  const plates = listPlatesWithCalloutCounts(db)
+    .sort((a, b) => naturalCompare(String(a.id), String(b.id)))
+    .map((p): Row => ({
+      ...p,
+      rendition_grade: plateRenditionLabel(
+        plateStage(
+          assetsByPlate.get(String(p.id)) ?? [],
+          anchoredByAsset,
+          calloutIndex.get(String(p.id)) ?? NO_CALLOUTS,
+        ),
+      ),
+    }));
   const imagePlateIds = listPlateIdsWithImages(db).sort(naturalCompare);
   const defaultPlateId =
     imagePlateIds[0] ?? (plates.length > 0 ? String(plates[0].id) : null);
 
-  const calloutRows = plateId ? listPlateCalloutRows(db, plateId) : [];
   const calloutNoByItem = new Map<string, string>();
   for (const r of calloutRows) {
     if (r.item_id) calloutNoByItem.set(String(r.item_id), String(r.callout_no ?? ""));
   }
-  const hotspots: PlateHotspot[] = plateAssetId
+  const stageAssetId = stageAsset?.asset_id ?? null;
+  const hotspots: PlateHotspot[] = stageAssetId
     ? media
-        .mappingsForAsset(plateAssetId)
-        .filter((m) => m.entity_kind === "item" && m.region)
+        .mappingsForAsset(stageAssetId)
+        .filter(
+          (m) => m.entity_kind === "item" && m.region && calloutNoByItem.has(m.entity_id),
+        )
         .map((m) => ({
           itemId: m.entity_id,
           calloutNo: calloutNoByItem.get(m.entity_id) ?? "",
@@ -123,10 +165,15 @@ export function usePlateDetail(plateId: string | null): PlateDetailPort {
         }))
     : [];
 
+  const plateRow = plateId ? getPlateById(db, plateId) : null;
+  const plate = plateRow
+    ? { ...plateRow, rendition_grade: plateRenditionLabel(stage) }
+    : null;
+
   return {
     ready: true,
     plates,
-    plate: plateId ? getPlateById(db, plateId) : null,
+    plate,
     parts: plateId ? listPlateParts(db, plateId) : [],
     callouts: plateId ? listPlateCallouts(db, plateId) : [],
     calloutRows,
@@ -134,8 +181,8 @@ export function usePlateDetail(plateId: string | null): PlateDetailPort {
     imageUrl,
     imagePlateIds,
     defaultPlateId,
-    sourceAssetId: plateAssetId,
-    sourceFigureRef: plateAsset?.manual?.figure_ref ?? null,
-    sourcePageNum: plateAsset?.manual?.page_num ?? null,
+    sourceAssetId: pageAsset?.asset_id ?? null,
+    sourceFigureRef: pageAsset?.manual?.figure_ref ?? null,
+    sourcePageNum: pageAsset?.manual?.page_num ?? null,
   };
 }

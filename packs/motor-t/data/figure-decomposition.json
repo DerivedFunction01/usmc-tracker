@@ -6,7 +6,7 @@
    "book": "tm-9-2320-280-24p-1",
    "figure": "20",
    "figure_no": "20",
-   "title": null,
+   "title": "Glow Plug",
    "raster": "plates/tm-9-2320-280-24p/f011-f020/plt-mt-f20.png",
    "rows": [
     {
@@ -870,7 +870,7 @@
    "book": "tm-9-2320-280-24p-1",
    "figure": "144",
    "figure_no": "144",
-   "title": null,
+   "title": "Front Suspension",
    "raster": "plates/tm-9-2320-280-24p/f141-f150/plt-mt-f144.png",
    "rows": [
     {
@@ -1518,7 +1518,7 @@
    "book": "tm-9-2320-280-24p-1",
    "figure": "169",
    "figure_no": "169",
-   "title": null,
+   "title": "Steering Column",
    "raster": "plates/tm-9-2320-280-24p/f161-f170/plt-mt-f169.png",
    "rows": [
     {
@@ -3092,7 +3092,7 @@
    "book": "tm-9-2320-280-24p-2",
    "figure": "333",
    "figure_no": "333",
-   "title": null,
+   "title": "Heater",
    "raster": "plates/tm-9-2320-280-24p/f331-f340/plt-mt-f333.png",
    "rows": [
     {

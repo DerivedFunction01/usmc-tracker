@@ -155,6 +155,79 @@ export function mediaAssetTitle(
   return asset.asset_id;
 }
 
+/** The fields of a media asset record a plate's stage binding reads
+ * from: the plate it stands for and the rendition form it carries. */
+export interface PlateStageAssetSource {
+  asset_id: string;
+  plate_id?: string | null;
+  mime_type?: string | null;
+}
+
+/** The item entities each asset carries region mappings for, keyed
+ * by asset: the anchor index a plate's stage binding reads. */
+export function anchoredItemsByAsset(
+  mappings: readonly MediaMappingRecord[],
+): Map<string, Set<string>> {
+  const byAsset = new Map<string, Set<string>>();
+  for (const m of mappings) {
+    if (m.entity_kind !== "item" || !m.region) continue;
+    const set = byAsset.get(m.asset_id) ?? new Set<string>();
+    set.add(m.entity_id);
+    byAsset.set(m.asset_id, set);
+  }
+  return byAsset;
+}
+
+export interface PlateStage<A extends PlateStageAssetSource> {
+  asset: A | null;
+  /** The plate's callouts standing on the stage asset: the distinct
+   * callout items its region mappings name. */
+  anchoredCallouts: number;
+}
+
+/** A plate's stage: the rendition its detail face renders, with the
+ * plate's callout markers standing on it. A plate can carry more
+ * than one corpus asset (a source page standing for citation, the
+ * figure's own rendition carrying the anchored callouts); the stage
+ * is the asset the plate's anchored callouts are mapped on, so the
+ * drawing and its markers are one rendition. Where no asset carries
+ * the plate's callouts, the plate's first asset stands. The anchored
+ * count reads the stage asset alone. Candidates stand in their
+ * corpus order. */
+export function plateStage<A extends PlateStageAssetSource>(
+  candidates: readonly A[],
+  anchoredByAsset: ReadonlyMap<string, ReadonlySet<string>>,
+  calloutItemIds: ReadonlySet<string>,
+): PlateStage<A> {
+  let best: A | null = null;
+  let bestCount = 0;
+  for (const a of candidates) {
+    const carried = anchoredByAsset.get(a.asset_id);
+    if (!carried) continue;
+    let n = 0;
+    for (const id of carried) if (calloutItemIds.has(id)) n += 1;
+    if (n > bestCount) {
+      best = a;
+      bestCount = n;
+    }
+  }
+  const asset = best ?? candidates[0] ?? null;
+  return { asset, anchoredCallouts: best ? bestCount : 0 };
+}
+
+/** The rendition line a plate's face may claim: the form of the
+ * rendition standing on its stage, with the anchored qualifier only
+ * where callout markers stand on it. No stage asset, no rendition:
+ * the absence form the face's empty state states with it. */
+export function plateRenditionLabel(
+  stage: PlateStage<PlateStageAssetSource>,
+): string {
+  const asset = stage.asset;
+  if (!asset) return "No rendition held";
+  const base = asset.mime_type === "image/svg+xml" ? "Vector SVG" : "Raster";
+  return stage.anchoredCallouts > 0 ? `${base} (anchored)` : base;
+}
+
 export interface Q3AItem {
   entity_id: string;
   label: string;
