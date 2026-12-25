@@ -1504,7 +1504,9 @@ no row moves to the archive.
   cure).
 - Gemini's position: PASS. Claim pointer:
   CP009-PLAYWRIGHT-LIVE-QA, Reports & Audits.
-- State: open.
+- State: closed-verified (2026-12-25, the
+  Union 3 two-state critic over the
+  checkpoint-046 candidate at b9e9bbd).
 - Closing evidence: the same drive re-run with a pack
   loaded and the priced event opened, or the row
   carried as an empty-state pass in Gemini's own
@@ -1636,6 +1638,27 @@ no row moves to the archive.
   is recorded unexercised on that
   ground, not passed and not convicted.
   The closing evidence is unchanged.
+
+- Union 3 two-state critic pass (the
+  checkpoint-046 candidate, 2026-12-25;
+  Challenge mode, candidate at b9e9bbd):
+  the row closes whole on this account.
+  Movement credited: the Horizon timeline
+  stands loaded at register scale ("Active
+  loaners: 0" on the untouched population).
+  The priced-event limb, unexercised on
+  two Union 2 passes, is exercised here
+  and passes: the loaner form stands on
+  the Horizon sub-view (the earlier passes
+  read the Readiness landing view; the
+  form is Horizon's), a loaner manufactured
+  through it ("Log loaner", borrower
+  "CP046 Critic Borrower") stands on the
+  face after the act, the server state
+  store confirms the loaner landed, and
+  the Horizon then reads "Active loaners: 1"
+  with the borrower on the timeline. The
+  closing evidence stands discharged whole.
 
 ## DV-018. VERDICT-VALIDATION-CP007: its eight "already closed" items in their cp007 form
 
@@ -3358,6 +3381,38 @@ Reconciliation (2026-12-22, OH-01-W2-WRAPUP candidate tree): partially cured —
   included. No separate row is filed
   for the residue: it stands as this
   row's remaining limb.
+
+- Census over the checkpoint-046
+  candidate (2026-12-25, the Union 3
+  two-state critic; candidate at b9e9bbd,
+  version 3.35.0-cp046-rc1, release
+  UNIFIED-KIT-CP046-2026-12-25): the
+  document limb reads clean whole on
+  this tree also. specs/contract.json
+  (checkpoint-046, base_checkpoint
+  checkpoint-045, 3.35.0-cp046-rc1),
+  RELEASE-MANIFEST.json
+  (UNIFIED-KIT-CP046-2026-12-25,
+  cp046-adopted1, built_from_commit
+  62594f6), and package.json
+  (3.35.0-cp046-rc1) agree, and
+  --verify-descent reads PASS on a fresh
+  full clone in this pass over 34 claims,
+  no failures, no notices. One residue
+  stands, named (F-C2 in the report's
+  naming): evidence/ax_skeleton.json
+  stands at its checkpoint-037 capture
+  state (UNIFIED-KIT-CP037-RC1-2026-12-23,
+  3.28.0-cp037-rc1), the recapture
+  standing owed and venue-bound, its
+  re-fire armed separately. The row
+  stands implemented-unverified on that
+  residue; its closure waits on a
+  promoted checkpoint whose census reads
+  clean whole, the evidence set included.
+  No separate row is filed for the
+  residue: it stands as this row's
+  remaining limb.
 
 ## DV-041. The candidate tree's server source stands empty
 
