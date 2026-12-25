@@ -5,6 +5,7 @@ Instance of the harsh_ui_critic skill for the Inventory Tracker: a unified, pack
 ## Surfaces, flows, personas
 
 - Records surfaces: Register, Identify, Plates, Triage, Place, Sessions, Custody, MMP, Work Pkgs, Media, Map, and the Home/readiness surface. Every surface is graded in both pack states, with a pack loaded and without one; the without-pack state is a graded surface in its own right, and a pass reports the two states separately, never merged.
+- The shell itself: the identity line, the destination zone and topbar, the phone compact bar and drawer, and the settings surface are a graded surface in their own right, in both pack states and at phone width. Its named checks: chrome membership against the flow-navigation design's shell zones and settings boundary (no configuration control standing in the chrome; the polarity selection stands only on the settings surface, behind its intentional open); the bar's form against the design's forms at both widths (on phone the compact bar carries the current destination's name and one open, the drawer behind it the grouped list); and control appearance against the kit (a shell control's rest state is its stylesheet's form; a control rendering at the browser default because its class carries no standing rule is a defect of the undefined-class class below, whatever component it renders from).
 - Personas: the settled set stands in the programme's personas record (eaf-inventory-research/personas.md), nine EAF/NAMP-side personas and the Motor T Maintainer (the 3521/3531 maintainer, section 10 of that set). A run names personas from that set only; a persona the set does not carry is a contract gap, never improvised at the table.
 - Flows of record: the parts lookup in its four entries (from a figure, from an NSN, from a part number, from a name alone); a single vehicle's state; the convoy count and the deadline line over a pool; recording maintenance state and reading it back cold; the parts-request hand-off; the on-board kit check; a pack's completeness as a public demo surface.
 
@@ -25,6 +26,8 @@ Counted task drives are this project's grading currency for the lookup and its k
 - Stale bindings: a manifest, records database, or distribution archive naming superseded bytes after an in-place replacement (the restatement class); a closure claim carried on its claimant's word belongs to this class's grading, not its evidence.
 - Composition placement: assets interpenetrating in a composed scene that every per-asset gate passed; a composition is graded composed, not as the sum of its parts.
 - Release identity drift: version, manifest, and checkpoint faces disagreeing with the tree they were cut from.
+- The undefined class: a shipped component rendering at the browser default because the class it carries is defined in no stylesheet the build loads, or in a sheet nothing imports (the pagination bar whose kit class no sheet defined; the media rules standing in a sheet nothing imported; the toolbar button primitive whose class carries an active-state rule and no rest rule). The component's source reads conforming; only the rendered face convicts it, so source-form grading cannot see this class.
+- Settings content standing in chrome: a configuration control rendered in the shell bar or drawer, outside the settings surface the design names for it, including one control standing in two places at once. Placement is graded against the design's settings boundary, not against whether the control works.
 
 ## Project hard rules
 
@@ -46,5 +49,5 @@ None stands. The project has no client; the owner's rulings stand in the program
 
 ## Approved-design locations
 
-- Flow and navigation: the flow-navigation design of record and the frontend rework design in the programme's plan home (eaf-inventory-research/.plans/).
+- Flow and navigation: the flow-navigation design of record stands as a single copy in this repository on the records branch (gap-register-2026-12-20) at docs/designs/FLOW-NAVIGATION-DESIGN-2026-12-21.md; the frontend rework design stands in the programme's plan home (eaf-inventory-research/.plans/2026-12-23-frontend-rework-design.md). The settings boundary a run grades against is the flow design's section 3.6 as the rework design restates it; a run that cannot reach the design at these locations records the apparatus legs unexercised, never passed.
 - Component kit: the spec-driven-starter UI kit; surfaces render from the kit's components, and a look the kit does not carry is a defect regardless of quality.
