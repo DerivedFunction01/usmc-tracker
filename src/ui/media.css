@@ -253,6 +253,26 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
 .ui-map-tile.t3 { background: var(--warn-soft); border-color: var(--warn); }
 .ui-map-tile.fault { border-color: var(--bad); background: var(--bad-soft); }
 .ui-mapview-empty { color: var(--muted); font-size: 12.5px; padding: 8px; }
+.ui-egograph { display: block; width: 100%; height: auto; }
+.ui-egograph-edge { stroke: var(--bi-accent); stroke-width: 1.4; }
+.ui-egograph-edge.is-emphasis { stroke: var(--bi-violet); stroke-width: 2; }
+.ui-egograph-edge.is-placeholder { stroke-dasharray: 4 3; }
+.ui-egograph-node { cursor: pointer; }
+.ui-egograph-node-box { fill: var(--bi-surface); stroke: var(--bi-border-strong); stroke-width: 1; }
+.ui-egograph-node-id { fill: var(--bi-ink); font-size: 11px; font-weight: 700; text-anchor: middle; }
+.ui-egograph-node-rel { fill: var(--bi-ink-muted); font-size: 10px; text-anchor: middle; }
+.ui-egograph-ring { fill: none; stroke: var(--bi-accent); stroke-width: 2; opacity: 0.65; }
+.ui-egograph-center-box { fill: var(--bi-active-bg); stroke: var(--bi-active-border); stroke-width: 1.5; }
+.ui-egograph-center-id { fill: var(--bi-active-ink); font-size: 11px; font-weight: 700; text-anchor: middle; }
+.ui-egograph-center-kind { fill: var(--bi-active-ink); font-size: 10px; text-anchor: middle; }
+.ui-silhouette { display: flex; flex-direction: column; gap: 6px; }
+.ui-silhouette-svg { width: 168px; height: auto; }
+.ui-silhouette-path { fill: var(--bi-accent-soft); stroke: var(--bi-accent); stroke-width: 1; }
+.ui-silhouette-slots { display: block; width: 100%; height: auto; }
+.ui-silhouette-slot { fill: var(--bi-accent-soft); stroke: var(--bi-border-strong); stroke-width: 0.9; }
+.ui-silhouette-slot.is-ghost { fill: none; stroke: var(--bi-warn); stroke-width: 1.2; stroke-dasharray: 3 2; }
+.ui-silhouette-slot-label { fill: var(--bi-ink-muted); font-size: 6px; font-family: ui-monospace, monospace; text-anchor: middle; }
+.ui-silhouette-slot-label.is-ghost { fill: var(--bi-warn); }
 @media (max-width: 768px) {
     .ui-mv-body.has-rail { grid-template-columns: minmax(0, 1fr); }
   .ui-mv-rail { flex-direction: row; overflow-x: auto; max-height: none; }

@@ -3,6 +3,7 @@ import { ChevronDown, ChevronRight, MapPin } from "lucide-react";
 import {
   Button,
   DataTable,
+  EgoGraph,
   EmptyState,
   EmptyStrip,
   Field,
@@ -12,15 +13,18 @@ import {
   MediaViewer,
   Select,
   type DataTableColumn,
+  type EgoGraphNeighbour,
   type MapTile,
   type MapViewMode,
   type MediaViewerPage,
 } from "../../ui";
 import {
   PLACE_LAYERS,
+  entityKey,
   snapTargetsForFamily,
   useAnalytics,
   useCountSession,
+  useGroupedFamilies,
   useLocationLevels,
   useLocationTree,
   useMediaMappings,
@@ -31,6 +35,7 @@ import {
   type Row,
   type SpatialEntity,
 } from "../../core/ports";
+import { GroupedFamilyAccordion } from "./GroupedFamilyAccordion";
 import type { PlacementState } from "../../core/domain/waveATypes";
 import { humanLabel } from "../../core/ports/facades/labels";
 
@@ -59,6 +64,7 @@ export function Place({ selectedNodeId, onSelectNode, operator, onOpenSession }:
   const levels = useLocationLevels();
   const analytics = useAnalytics();
   const overlay = useSpatialOverlay(analytics.population);
+  const grouped = useGroupedFamilies(analytics.population);
   const media = useMediaMappings(analytics.population);
   const spatial = useSpatialPlacement(analytics.population);
   const [mode, setMode] = useState<MapViewMode>("board");
@@ -251,6 +257,46 @@ export function Place({ selectedNodeId, onSelectNode, operator, onOpenSession }:
       ]
     : [];
 
+  // The picture's graph mode: the selected entity's 1-hop
+  // neighbourhood as linked nodes. The centre is the walk's selected
+  // entity where one stands, else the first entity; selecting a node
+  // re-centres on it, so traversal is continuous with the walk.
+  const graphCenter = walkEntity ?? overlay.entities[0] ?? null;
+  const graphNeighboursAll: EgoGraphNeighbour[] = graphCenter
+    ? [
+        ...overlay.edgesFrom(graphCenter.entity_kind, graphCenter.entity_id),
+        ...overlay.edgesTo(graphCenter.entity_kind, graphCenter.entity_id),
+      ].map((edge) => {
+        const outward =
+          edge.from_kind === graphCenter.entity_kind && edge.from_id === graphCenter.entity_id;
+        const targetKind = outward ? edge.to_kind : edge.from_kind;
+        const targetId = outward ? edge.to_id : edge.from_id;
+        const target = overlay.entityMap.get(entityKey(targetKind, targetId));
+        return {
+          edgeId: edge.edge_id,
+          relation: edge.relation,
+          relationLabel: humanLabel(edge.relation) || edge.relation,
+          placeholder: edge.grade === "unverified-placeholder",
+          emphasis: edge.relation === "same_as",
+          targetKind,
+          targetId,
+          targetLabel: target?.label ?? targetKind,
+        };
+      })
+    : [];
+  const graphRank = (rel: string): number =>
+    rel === "same_as"
+      ? 0
+      : ["contained_in", "stowed_in", "mounted_on", "part_of", "deployed_at"].includes(rel)
+        ? 1
+        : ["adjacent_to", "facing", "across_from", "behind", "above", "below"].includes(rel)
+          ? 2
+          : 3;
+  graphNeighboursAll.sort((a, b) => graphRank(a.relation) - graphRank(b.relation));
+  const GRAPH_NODE_CAP = 10;
+  const graphNeighbours = graphNeighboursAll.slice(0, GRAPH_NODE_CAP);
+  const graphMore = graphNeighboursAll.length - graphNeighbours.length;
+
   return (
     <div className="ui-view" data-testid="place-surface">
       <div className="ui-view-head">
@@ -300,6 +346,38 @@ export function Place({ selectedNodeId, onSelectNode, operator, onOpenSession }:
             />
           ) : (
             <EmptyState message="No media stands mapped to the selected place." />
+          )
+        }
+        graph={
+          !graphCenter ? (
+            <EmptyState message="No spatial entities stand in this population." />
+          ) : (
+            <div className="ui-view">
+              <Field label="Graph centre">
+                <Select
+                  value={entityKey(graphCenter.entity_kind, graphCenter.entity_id)}
+                  onChange={(v) => setWalkEntityKey(v)}
+                  options={overlay.entities.map((e) => ({
+                    value: entityKey(e.entity_kind, e.entity_id),
+                    label: `${e.label || e.entity_id} (${e.entity_id})`,
+                  }))}
+                />
+              </Field>
+              <EgoGraph
+                centerId={graphCenter.entity_id}
+                centerKind={graphCenter.entity_kind}
+                centerKindLabel={humanLabel(graphCenter.entity_kind) || graphCenter.entity_kind}
+                neighbours={graphNeighbours}
+                onSelect={(kind, id) => setWalkEntityKey(entityKey(kind, id))}
+              />
+              <p className="ui-muted">
+                {graphCenter.label || graphCenter.entity_id}
+                {graphCenter.subtitle ? `, ${graphCenter.subtitle}` : ""}.{" "}
+                {graphNeighboursAll.length} neighbour{graphNeighboursAll.length === 1 ? "" : "s"} at
+                one hop.
+                {graphMore > 0 ? ` ${graphMore} further neighbours are listed in Walk.` : ""}
+              </p>
+            </div>
           )
         }
       />
@@ -488,6 +566,17 @@ export function Place({ selectedNodeId, onSelectNode, operator, onOpenSession }:
               </>
             ) : (
               <EmptyStrip message="The structure catalogue does not stand served in this population." />
+            )}
+          </section>
+          <section aria-label="Grouped tool families">
+            <h3 className="ui-section-title">Grouped tool families</h3>
+            {grouped.families.length > 0 ? (
+              <GroupedFamilyAccordion
+                families={grouped.families}
+                archetypeObjFor={grouped.archetypeObjFor}
+              />
+            ) : (
+              <EmptyStrip message="No grouped tool families stand in this population." />
             )}
           </section>
           <section aria-label="Layers and saved views">

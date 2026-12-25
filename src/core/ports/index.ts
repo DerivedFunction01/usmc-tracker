@@ -78,6 +78,12 @@ export {
 } from "./spatial/useSpatialPlacement";
 export { useModelIdentity, type ModelIdentityPort } from "./spatial/useModelIdentity";
 export {
+  useGroupedFamilies,
+  type GroupedFamiliesPort,
+  type Q5FamilyRecord,
+  type Q5InstanceRow,
+} from "./spatial/useGroupedFamilies";
+export {
   useMediaMappings,
   type MediaMappingsPort,
   type MediaAssetKind,

@@ -274,3 +274,17 @@ header.bi-header button:not(.ui-toolbar-btn), .bi-header .gc4-util-btn:not(.ui-t
 .chk-findings { display: flex; flex-direction: column; gap: 6px; }
 .chk-finding { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
 .chk-inspected-by { font-weight: 700; }
+.ui-gfa { display: flex; flex-direction: column; gap: 8px; }
+.ui-gfa-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.ui-gfa-summary { display: flex; flex-wrap: wrap; gap: 14px; }
+.ui-gfa-status { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; }
+.ui-gfa-controls { display: flex; align-items: center; gap: 8px; }
+.ui-gfa-family { border: 1px solid var(--bi-border); border-radius: var(--radius-sm); }
+.ui-gfa-family.is-open { border-color: var(--bi-border-strong); }
+.ui-gfa-row-btn { display: flex; width: 100%; align-items: center; gap: 8px; text-align: left; }
+.ui-gfa-name { font-weight: 600; }
+.ui-gfa-kits { color: var(--muted); font-size: 12px; }
+.ui-gfa-count { margin-left: auto; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.ui-gfa-panel { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--bi-border); }
+.ui-gfa-panel-head { font-weight: 600; margin: 0; }
+.ui-gfa-board-label { font-size: 11px; letter-spacing: 0.04em; color: var(--muted); margin: 0; }

@@ -332,6 +332,46 @@ const virtualPackVehicleStatePlugin = {
   },
 };
 
+/** Pack-keyed Q5 archetype geometry (`{ [pack_id]: { [family_id]: objText } }`):
+ * each pack's grouped-family archetype OBJ files under
+ * assets/tools/q5-grouped, keyed by the family id the file name
+ * carries, so the grouped-families port renders each family's
+ * silhouette from its own geometry. */
+const virtualPackQ5ArchetypesPlugin = {
+  name: "virtual-pack-q5-archetypes",
+  setup(buildApi) {
+    buildApi.onResolve({ filter: /^virtual:pack-q5-archetypes$/ }, (args) => ({
+      path: args.path,
+      namespace: "pack-q5-archetypes",
+    }));
+    buildApi.onLoad({ filter: /.*/, namespace: "pack-q5-archetypes" }, () => {
+      const byPack = {};
+      const collect = (dir, out) => {
+        if (!existsSync(dir)) return;
+        for (const name of readdirSync(dir).sort()) {
+          const full = join(dir, name);
+          if (statSync(full).isDirectory()) {
+            collect(full, out);
+            continue;
+          }
+          const m = /^q5-fam-(\d+)\.obj$/i.exec(name);
+          if (m) out[`Q5-FAM-${m[1]}`] = readFileSync(full, "utf8");
+        }
+      };
+      for (const entry of PACK_REGISTRY) {
+        const out = {};
+        collect(join(HERE, "packs", entry.pack_id, "assets", "tools", "q5-grouped"), out);
+        if (Object.keys(out).length > 0) byPack[entry.pack_id] = out;
+      }
+      const b64 = Buffer.from(JSON.stringify(byPack), "utf8").toString("base64");
+      return {
+        contents: `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`,
+        loader: "js",
+      };
+    });
+  },
+};
+
 const inlineCssImportsPlugin = {
   name: "inline-css-imports",
   setup(buildApi) {
@@ -367,6 +407,7 @@ const result = await build({
     virtualPackMmpTasksPlugin,
     virtualPackDocumentsPlugin,
     virtualPackVehicleStatePlugin,
+    virtualPackQ5ArchetypesPlugin,
   ],
   loader: { ".css": "text" },
   write: false,

@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { loadCore } from "../harness.mjs";
 
-const { spatialPlacement, modelIdentity, waveA } = await loadCore();
+const { spatialPlacement, modelIdentity, waveA, groupedFamilies } = await loadCore();
 const {
   buildPlacementRecord,
   buildSavedViewRecord,
@@ -263,4 +263,63 @@ test("spatial: placements and saved views round trip through the Wave A adapter"
   views = await waveA.listSavedViews(pack);
   assert.equal(placements.length, 0);
   assert.equal(views.length, 0);
+});
+
+test("grouped families: the merge prefers the instance-carrying record and maps the long form", () => {
+  const { mergeGroupedFamilies, mapGroupedFamily } = groupedFamilies;
+  const longForm = {
+    family_id: "QF-FAM-02",
+    code: "wrench_set",
+    name: "Wrench Set Archetype",
+    short_name: "Wrenches",
+    obj_archetype: "objs/QF-FAM-02.obj",
+    svg_archetype: "svgs/QF-FAM-02.svg",
+    mesh_stats: { vertices: 40, faces: 52, triangles: 60 },
+    instance_count: 2,
+    kit_breakdown: { etched_tool_set: 2 },
+    instances: [
+      {
+        id: "QF-2001",
+        name: "Wrench 10mm",
+        kit_membership: "etched_tool_set",
+        etched_or_control_id: "ETCH-01",
+        parsed_size: { drive_in: "1/4", size_label: "10mm" },
+        status: "missing",
+        location_id: "BAY-1",
+      },
+      { id: "QF-2002", n: "Wrench 12mm", k: "GM-1", e: "", s: "12mm", st: "present", l: "BAY-1" },
+    ],
+  };
+  const mapped = mapGroupedFamily(longForm);
+  assert.equal(mapped.instances.length, 2);
+  assert.equal(mapped.instances[0].n, "Wrench 10mm");
+  assert.equal(mapped.instances[0].k, "etched_tool_set");
+  assert.equal(mapped.instances[0].e, "ETCH-01");
+  assert.equal(mapped.instances[0].s, "1/4\" dr, 10mm");
+  assert.equal(mapped.instances[0].st, "missing");
+  assert.equal(mapped.instances[1].s, "12mm");
+
+  const familyLevelOnly = { ...longForm, instances: undefined };
+  const merged = mergeGroupedFamilies(
+    {
+      "pack-lib": { families: [familyLevelOnly] },
+      "pack-main": { families: [{ ...longForm, mesh_stats: undefined, kit_breakdown: undefined }] },
+    },
+    {
+      "pack-lib": { "QF-FAM-02": "v 0 0 0\n" },
+      "pack-main": { "QF-FAM-02": "v 9 9 9\n" },
+    },
+    ["pack-main", "pack-lib"],
+  );
+  assert.equal(merged.families.length, 1);
+  assert.equal(merged.families[0].instances.length, 2);
+  // The instance-carrying record carries no mesh stats or kit
+  // breakdown; the family-level record fills both.
+  assert.equal(merged.families[0].mesh_stats.vertices, 40);
+  assert.equal(merged.families[0].kit_breakdown.etched_tool_set, 2);
+  // The first allowed pack carrying the geometry owns the archetype.
+  assert.equal(merged.archetypeObjByFamily.get("QF-FAM-02"), "v 9 9 9\n");
+
+  const none = mergeGroupedFamilies({}, {}, ["pack-main"]);
+  assert.equal(none.families.length, 0);
 });

@@ -77,7 +77,19 @@ export {
 export { createHostedPdfEngine } from "./media/pdfEngine";
 export { NamedPointOverlay, type NamedPoint } from "./media/NamedPointOverlay";
 export { ZoomStage, type ZoomStageProps } from "./media/ZoomStage";
-export { MapView, type MapViewProps, type MapTile, type MapViewMode } from "./media/MapView";
+export {
+  MapView,
+  type MapViewProps,
+  type MapTile,
+  type MapViewMode,
+  type MapPictureKind,
+} from "./media/MapView";
+export { EgoGraph, type EgoGraphProps, type EgoGraphNeighbour } from "./media/spatial/EgoGraph";
+export {
+  SilhouettePreview,
+  type SilhouettePreviewProps,
+  type SilhouetteSlot,
+} from "./media/spatial/SilhouettePreview";
 export {
   ModelViewer,
   EMBEDDED_MODEL_LIST,

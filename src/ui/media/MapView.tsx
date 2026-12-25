@@ -1,6 +1,8 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { SegmentedControl } from "../layout/SegmentedControl";
-import { MAP_MODE_LABELS } from "../../core/ports/facades/labels";
+import { MAP_MODE_LABELS, MAP_PICTURE_LABELS } from "../../core/ports/facades/labels";
+
+export type MapPictureKind = "media" | "graph";
 
 export type MapViewMode = "board" | "walk" | "picture";
 
@@ -24,13 +26,18 @@ export interface MapViewProps {
   walk?: ReactNode;
   /** Picture mode content (the place's media). */
   picture?: ReactNode;
+  /** The graph rendering: a mode of the picture, never a separate
+   * tab or destination. Where it stands, the picture carries its
+   * own mode control (Picture, Graph). */
+  graph?: ReactNode;
   ariaLabel?: string;
 }
 
 /**
  * A place rendered three ways under one member: tile board, spatial
- * walk, pictures. The mode control is the kit SegmentedControl; the
- * unlocated tray is a tile of its own, never merged into a place.
+ * walk, pictures, with the graph as a mode of the picture. The mode
+ * control is the kit SegmentedControl; the unlocated tray is a tile
+ * of its own, never merged into a place.
  */
 export function MapView({
   mode = "board",
@@ -40,8 +47,10 @@ export function MapView({
   onTileSelect,
   walk,
   picture,
+  graph,
   ariaLabel = "Place view",
 }: MapViewProps) {
+  const [pictureKind, setPictureKind] = useState<MapPictureKind>("media");
   return (
     <div className="ui-mapview" aria-label={ariaLabel}>
       {modes.length > 1 && onModeChange && (
@@ -75,7 +84,22 @@ export function MapView({
         </div>
       )}
       {mode === "walk" && <div className="ui-mapview-walk">{walk}</div>}
-      {mode === "picture" && <div className="ui-mapview-picture">{picture}</div>}
+      {mode === "picture" && (
+        <div className="ui-mapview-picture">
+          {graph && (
+            <SegmentedControl
+              ariaLabel="Picture mode"
+              options={(["media", "graph"] as const).map((k) => ({
+                value: k,
+                label: MAP_PICTURE_LABELS[k],
+              }))}
+              value={pictureKind}
+              onChange={setPictureKind}
+            />
+          )}
+          {graph && pictureKind === "graph" ? graph : picture}
+        </div>
+      )}
     </div>
   );
 }

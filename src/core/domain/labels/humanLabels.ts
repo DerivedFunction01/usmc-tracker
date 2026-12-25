@@ -176,6 +176,12 @@ export const MAP_MODE_LABELS: Record<string, string> = {
   picture: "Picture",
 };
 
+/** Picture sub-modes (the graph is a mode of the picture). */
+export const MAP_PICTURE_LABELS: Record<string, string> = {
+  media: "Picture",
+  graph: "Graph",
+};
+
 export function hasDisplayValue(raw: unknown): boolean {
   if (raw === null || raw === undefined) return false;
   const s = String(raw).trim();
