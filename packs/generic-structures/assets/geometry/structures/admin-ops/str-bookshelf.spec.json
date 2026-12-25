@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "STR-BOOKSHELF",
+  "display_name": "Bookshelf / Publications Shelf",
+  "source_rel_path": "packs/generic-structures/assets/obj/admin-ops/str-bookshelf.obj",
+  "asset_class": "structure",
+  "lod": 0,
+  "fidelity_tier": "provisional_proxy",
+  "dimensional_claim": false,
+  "owner_determination_notes": "First model authored in the supplier-catalog cures tranche C (2026-12-25) from the family's catalog anchor under the owner's rule that non-military items with a civilian equivalent come from Grainger or Uline; provisional proxy, dimensional_claim false.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 0.91,
+    "y": 1.83,
+    "z": 0.3,
+    "tolerance_pct": 1.0,
+    "basis": "provisional_proxy",
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REF-ULINE-BOOKCASE",
+      "tier": "primary",
+      "type": "product_page",
+      "locator": "Uline/Grainger steel bookcase form: five shelves in a welded case, grey; the family's catalog anchor.",
+      "status": "provisional_proxy",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "carcass",
+      "part_name": "Bookcase Carcass",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "shelves",
+      "part_name": "Shelves",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Provisional proxy authored in the supplier-catalog cures tranche C from the catalog anchor's published form; dimensional_claim false until measured reference is supplied."
+  ],
+  "required_verification_views": [
+    "ortho_front_-X",
+    "ortho_side_+Z",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "wireframe_overlay",
+    "polarity_day_dusk_nvg"
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  },
+  "param_metadata": {
+    "family_id": "STR-BOOKSHELF",
+    "group": "Admin & Ops",
+    "label": "Bookshelf / Publications Shelf",
+    "status": "tracked_oh06",
+    "containment_class": "document",
+    "dimensions_m": {
+      "w": 0.91,
+      "d": 0.3,
+      "h": 1.83
+    },
+    "clearance_m": {
+      "front": 0.91,
+      "rear": 0.05,
+      "left": 0.05,
+      "right": 0.05,
+      "overhead": 0.15
+    },
+    "parameters": {},
+    "sizing_variants": [],
+    "finish_variants": [
+      {
+        "finish_id": "FIN-GREY-MATTE",
+        "label": "Industrial Grey Matte Powder Coat",
+        "category": "functional_safety",
+        "material": "matte_powder_coat",
+        "standard_ref": "General storage default",
+        "color_tokens": {
+          "primary": "#6B7280",
+          "secondary": "#4B5563",
+          "accent": "#9CA3AF",
+          "dusk_primary": "#8B95A5",
+          "stroke": "#1F2937"
+        }
+      }
+    ],
+    "personas": [
+      "P5",
+      "P6",
+      "P8"
+    ],
+    "basis_tag": "proxy",
+    "snap_class": "wall_back",
+    "overlay_default": "last_verified"
+  }
+}

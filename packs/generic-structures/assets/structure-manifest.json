@@ -1,1 +1,2426 @@
-{"schema":"structure-assets-manifest","pack_id":"generic-structures","class":"structures","batch_id":"WAVE-C-GENERIC-STRUCTURES-2026-12-23","generated_at":"2026-12-25T01:07:22Z","source_spec":"specs/structures-catalog.md","source_catalog":"structure_catalog.json","summary":{"missing_families_built":19,"catalog_families_total":35,"catalog_tracked_oh06":13,"catalog_context_only":3,"batch_sizing_variants_covered":15,"catalog_sizing_variants_total":40,"batch_finish_bindings":33,"finish_palette_tokens_total":15,"obj_files":20,"param_json_files":20,"svg_files":40,"total_vertices":7716,"total_faces":13068,"xml_valid_svgs":40,"degenerate_faces_total":0,"non_manifold_edges_total":0,"inconsistent_winding_edges_total":0,"max_bbox_delta_m":0.0351,"hygiene_issues_count":0,"ver_suffix_hits_count":0,"total_obj_bytes":941963,"blocky_stubs_remaining":0,"spec_json_files":20},"finish_palette":[{"finish_id":"FIN-SAFETY-YELLOW","label":"Safety Yellow","category":"functional_safety","material":"matte_powder_coat","standard_ref":"OSHA/ANSI Z535","color_tokens":{"primary":"#D9A404","secondary":"#9A7200","accent":"#1F2937","dusk_primary":"#F2C12E","stroke":"#4A3700"}},{"finish_id":"FIN-SAFETY-RED","label":"Safety Red","category":"functional_safety","material":"gloss_enamel_coat","standard_ref":"OSHA/NFPA","color_tokens":{"primary":"#B91C1C","secondary":"#7F1D1D","accent":"#E5E7EB","dusk_primary":"#E04F4F","stroke":"#450A0A"}},{"finish_id":"FIN-SAFETY-ORANGE","label":"Safety Orange","category":"functional_safety","material":"matte_powder_coat","standard_ref":"ANSI Z535","color_tokens":{"primary":"#C2410C","secondary":"#9A3412","accent":"#FED7AA","dusk_primary":"#EA6C2F","stroke":"#431407"}},{"finish_id":"FIN-CARC-GREEN","label":"CARC Green / Olive Drab 383","category":"functional_safety","material":"matte_carc_coat","standard_ref":"MIL-DTL-53039","color_tokens":{"primary":"#4B5842","secondary":"#343E2E","accent":"#8A9679","dusk_primary":"#6E7F61","stroke":"#1E241A"}},{"finish_id":"FIN-COYOTE-TAN","label":"Coyote Tan / Desert Sand","category":"functional_safety","material":"rotomolded_hdpe","standard_ref":"Expeditionary field staging","color_tokens":{"primary":"#9C8360","secondary":"#735F43","accent":"#C7B393","dusk_primary":"#B89F7A","stroke":"#3F3322"}},{"finish_id":"FIN-SHOP-BLUE","label":"Industrial Blue","category":"functional_safety","material":"matte_powder_coat","standard_ref":"Shop air/utility and picking","color_tokens":{"primary":"#1D4ED8","secondary":"#1E3A8A","accent":"#93C5FD","dusk_primary":"#4B7EF2","stroke":"#0F172A"}},{"finish_id":"FIN-GREY-MATTE","label":"Industrial Grey Matte Powder Coat","category":"functional_safety","material":"matte_powder_coat","standard_ref":"General storage default","color_tokens":{"primary":"#6B7280","secondary":"#4B5563","accent":"#9CA3AF","dusk_primary":"#8B95A5","stroke":"#1F2937"}},{"finish_id":"FIN-CHARCOAL-SLATE","label":"Charcoal Slate","category":"functional_safety","material":"matte_powder_coat","standard_ref":"Heavy workshop frame","color_tokens":{"primary":"#374151","secondary":"#1F2937","accent":"#9CA3AF","dusk_primary":"#64748B","stroke":"#111827"}},{"finish_id":"FIN-BOARD-WHITE","label":"White / Slate Frame","category":"functional_safety","material":"porcelain_enamel","standard_ref":"Magnetic MMP status board","color_tokens":{"primary":"#F1F5F9","secondary":"#CBD5E1","accent":"#334155","dusk_primary":"#E2E8F0","stroke":"#475569"}},{"finish_id":"FIN-GALV-STEEL","label":"Galvanized Steel","category":"shop_finish","material":"galvanized_steel","color_tokens":{"primary":"#94A3B8","secondary":"#64748B","accent":"#CBD5E1","dusk_primary":"#A8B5C7","stroke":"#334155"}},{"finish_id":"FIN-BRUSHED-SS","label":"Brushed Stainless Steel","category":"shop_finish","material":"brushed_stainless","color_tokens":{"primary":"#B0B7C0","secondary":"#7E8792","accent":"#DCE2E8","dusk_primary":"#C4CBD4","stroke":"#374151"}},{"finish_id":"FIN-ANODIZED-BLK","label":"Black Anodized Aluminum","category":"shop_finish","material":"anodized_aluminum","color_tokens":{"primary":"#27272A","secondary":"#18181B","accent":"#71717A","dusk_primary":"#52525B","stroke":"#09090B"}},{"finish_id":"FIN-ANODIZED-CLR","label":"Clear Anodized Aluminum","category":"shop_finish","material":"anodized_aluminum","color_tokens":{"primary":"#A1A1AA","secondary":"#71717A","accent":"#E4E4E7","dusk_primary":"#BDBDC7","stroke":"#27272A"}},{"finish_id":"FIN-WOOD-DUNNAGE","label":"Unpainted Wood Dunnage / Pine Crate","category":"shop_finish","material":"unpainted_wood","color_tokens":{"primary":"#B08968","secondary":"#7F5539","accent":"#DDB892","dusk_primary":"#C69F7E","stroke":"#4E3422"}},{"finish_id":"FIN-HDPE-BLACK","label":"Textured Black Polymer / HDPE","category":"shop_finish","material":"rotomolded_hdpe","color_tokens":{"primary":"#2E3440","secondary":"#1C2128","accent":"#5E6776","dusk_primary":"#4C566A","stroke":"#111318"}}],"families":[{"family_id":"STR-RACK-PALLET","group":"Racking & Storage","label":"Pallet Rack, Selective Heavy-Duty","containment_class":"bulk","dimensions_m":{"w":2.44,"d":1.07,"h":3.66},"clearance_m":{"front":3.05,"rear":0.15,"left":0.1,"right":0.1,"overhead":0.6},"sizing_variants_count":4,"finish_variants_count":3,"files":{"obj":{"path":"obj/str-rack-pallet.obj","bytes":102906,"sha256":"6065aa384b05fb1a12711fe707a66bd6b6caba1ed8bd15612bbb9d5a26aaa071"},"param_json":{"path":"geometry/str-rack-pallet.param.json","bytes":5274,"sha256":"549a0be09977edc92e257f305284c89c4e685b60fc476eb2331b6a5bdfe0c7f2"},"svg_top":{"path":"svg/plan/str-rack-pallet-top.svg","bytes":2975,"sha256":"82246d9641bc9fa5786ade5a859a354751e83d1752c85eb003ad24a3ebec9a92"},"svg_elev":{"path":"svg/elev/str-rack-pallet-elev.svg","bytes":3131,"sha256":"80e61d9045be948d3411beb7fd2d753d85512446da8c1a79210906e5454afd4a"},"spec_json":{"path":"geometry/structures/racking-storage/str-rack-pallet.spec.json","bytes":7436,"sha256":"b478ff766224a7638f6597ed8a0d44675023fb4c87825451ffe6713fab7f9099"}},"mesh_verification":{"vertices":2242,"faces":2124,"edges":4248,"degenerate_faces":0,"non_manifold_edges":0,"inconsistent_winding_edges":0,"bbox_m":{"w":2.44,"d":1.07,"h":3.66,"y_min":0.0,"y_max":3.66},"bbox_delta_m":{"dw":0.0,"dd":0.0,"dh":0.0}}},{"family_id":"STR-PALLET-DUNNAGE","group":"Racking & Storage","label":"Dunnage Pallet / Skid","containment_class":"surface","dimensions_m":{"w":1.22,"d":1.02,"h":0.15},"clearance_m":{"front":1.5,"rear":0.1,"left":0.1,"right":0.1,"overhead":1.5},"sizing_variants_count":0,"finish_variants_count":2,"files":{"obj":{"path":"obj/str-pallet-dunnage.obj","bytes":42395,"sha256":"f44c3f8f7a1e887efd5d4f50ae786e03f5cd4feed13b1b9ac421fefe9a222d77"},"param_json":{"path":"geometry/str-pallet-dunnage.param.json","bytes":2688,"sha256":"476a0db7635b8f21fc6a5c59072a58a47fdc54c6e1466be65a43057ad1e96384"},"svg_top":{"path":"svg/plan/str-pallet-dunnage-top.svg","bytes":3602,"sha256":"6f5455c1c8018abc7e80e4afe00e096425aac0cd38b6cd24effc340ef7f24b0b"},"svg_elev":{"path":"svg/elev/str-pallet-dunnage-elev.svg","bytes":2599,"sha256":"9e661d0418b34c17d837f440fc9a133764ed57ff0e736162748c658e4ce55c13"},"spec_json":{"path":"geometry/structures/racking-storage/str-pallet-dunnage.spec.json","bytes":4353,"sha256":"95b24df43ae15c7d046387154c717a23a628710538ae6e731aaddb43635aeb2a"}},"mesh_verification":{"vertices":962,"faces":936,"edges":1854,"degenerate_faces":0,"non_manifold_edges":0,"inconsistent_winding_edges":0,"bbox_m":{"w":1.22,"d":1.02,"h":0.15,"y_min":0.0,"y_max":0.15},"bbox_delta_m":{"dw":0.0,"dd":0.0,"dh":0.0}}},{"family_id":"STR-BIN-RACK","group":"Racking & Storage","label":"Small-Parts Bin Rack / Louver Panel","containment_class":"slot","dimensions_m":{"w":0.91,"d":0.3,"h":1.83},"clearance_m":{"front":0.91,"rear":0.05,"left":0.05,"right":0.05,"overhead":0.15},"sizing_variants_count":3,"finish_variants_count":2,"files":{"obj":{"path":"obj/str-bin-rack.obj","bytes":155828,"sha256":"8abcef25e1865561c84e0d0bfda82450710fa8f21a6b5c4a3540486f8ec6e7d7"},"param_json":{"path":"geometry/str-bin-rack.param.json","bytes":4326,"sha256":"a37fed7faadf671017b8c4f504c3e2228489d700fab213c4f2c2970f5dc92215"},"svg_top":{"path":"svg/plan/str-bin-rack-top.svg","bytes":2634,"sha256":"af4aedc3417b90f40354a984db1d765e65f83351ca6427d416ea7a281ab90483"},"svg_elev":{"path":"svg/elev/str-bin-rack-elev.svg","bytes":6283,"sha256":"ed564993b18cb3b5620348e989878f8292772abbb2cb3d7a79e60753dcfa80bf"},"spec_json":{"path":"geometry/structures/racking-storage/str-bin-rack.spec.json","bytes":6428,"sha256":"fa5f27b7b4f8bdaa4fec21afc7b50860e1d58b159a64be9bdf802af649edf59b"}},"mesh_verification":{"vertices":3344,"faces":3204,"edges":6408,"degenerate_faces":0,"non_manifold_edges":0,"inconsistent_winding_edges":0,"bbox_m":{"w":0.91,"d":0.3,"h":1.83,"y_min":0.0,"y_max":1.83},"bbox_delta_m":{"dw":0.0,"dd":0.0,"dh":0.0}}},{"family_id":"STR-RACK-TIRE","group":"Racking & Storage","label":"Heavy Vehicle Tire Rack","containment_class":"bulk","dimensions_m":{"w":2.44,"d":0.61,"h":2.13},"clearance_m":{"front":1.8,"rear":0.1,"left":0.1,"right":0.1,"overhead":0.5},"sizing_variants_count":0,"finish_variants_count":1,"files":{"obj":{"path":"obj/str-rack-tire.obj","bytes":66655,"sha256":"41f3cc95b8385194d33c576c6030c3b2eb768211d858060f5830e2ab303b4b78"},"param_json":{"path":"geometry/str-rack-tire.param.json","bytes":2339,"sha256":"af81a1001012968a99a6a4bd1f024590870be84d40784abf468fe1f65046c1ca"},"svg_top":{"path":"svg/plan/str-rack-tire-top.svg","bytes":2949,"sha256":"032646848d500c56bccff9881777ea312e62d5e4de9af1e8e72e36b1247973e3"},"svg_elev":{"path":"svg/elev/str-rack-tire-elev.svg","bytes":2948,"sha256":"ff66bcaf23acbb7a29b94718dfe120462409c52a9b17d115d356527bffdee98d"},"spec_json":{"path":"geometry/structures/racking-storage/str-rack-tire.spec.json","bytes":3967,"sha256":"8608aa0f8697dd5fd7cbee15c5b9fbb5943512a95d33663b4aa47dcccba53ca1"}},"mesh_verification":{"vertices":1470,"faces":1404,"edges":2808,"degenerate_faces":0,"non_manifold_edges":0,"inconsistent_winding_edges":0,"bbox_m":{"w":2.44,"d":0.61,"h":2.13,"y_min":0.0,"y_max":2.13},"bbox_delta_m":{"dw":0.0,"dd":0.0,"dh":0.0}}},{"family_id":"STR-SPILL-PALLET","group":"HAZMAT & POL","label":"Secondary Spill Containment Pallet","containment_class":"liquid","dimensions_m":{"w":1.32,"d":1.32,"h":0.3},"clearance_m":{"front":1.5,"rear":0.15,"left":0.15,"right":0.15,"overhead":1.2},"sizing_variants_count":0,"finish_variants_count":2,"files":{"obj":{"path":"obj/str-spill-pallet.obj","bytes":38530,"sha256":"5cafca2884ba51edeafa189527bc07259479be4cbebf69dc35969c6273dc8aa6"},"param_json":{"path":"geometry/str-spill-pallet.param.json","bytes":2325,"sha256":"7026d4a3d84f13296f8fe61b5541530314c0777089205ace6d9653f2b5a15bde"},"svg_top":{"path":"svg/plan/str-spill-pallet-top.svg","bytes":3262,"sha256":"fbd8389b76a031fcff6bc357b4067acd197c9932176f20a65b6b6149e8d2e8ad"},"svg_elev":{"path":"svg/elev/str-spill-pallet-elev.svg","bytes":2615,"sha256":"b13beb3899f5fbb85fbc54538a49c2a65b10e1a1110e9cd8b592e164f85ce548"},"spec_json":{"path":"geometry/structures/hazmat-pol/str-spill-pallet.spec.json","bytes":3957,"sha256":"14108c42c79af265623ce698f51bed3d36cd5ca6a14c066a3a5fe89462291266"}},"mesh_verification":{"vertices":858,"faces":924,"edges":1710,"degenerate_faces":0,"non_manifold_edges":0,"inconsistent_winding_edges":0,"bbox_m":{"w":1.32,"d":1.32,"h":0.3,"y_min":0.0,"y_max":0.3},"bbox_delta_m":{"dw":0.0,"dd":0.0,"dh":0.0}}},{"family_id":"STR-CAB-FLAM","group":"HAZMAT & POL","label":"Flammable Storage Cabinet","containment_class":"liquid","dimensions_m":{"w":1.09,"d":0.46,"h":1.65},"clearance_m":{"front":1.15,"rear":0.05,"left":0.05,"right":0.05,"overhead":0.15},"sizing_variants_count":4,"finish_variants_count":1,"files":{"obj":{"path":"obj/str-cab-flam.obj","bytes":36560,"sha256":"3cd71ab812787ef52c18cc6493903121bb310c896026c251a52bea7446f9f06f"},"param_json":{"path":"geometry/str-cab-flam.param.json","bytes":4350,"sha256":"64172866b1577ce3d7647dca774d068b86447cf06091e16ba42a34030ec8531e"},"svg_top":{"path":"svg/plan/str-cab-flam-top.svg","bytes":2713,"sha256":"03729e681bf949717a9fe88eb0b88d5baaf5b73dd95fcc51f16ddc909f01b5ed"},"svg_elev":{"path":"svg/elev/str-cab-flam-elev.svg","bytes":2769,"sha256":"e62e31b0a42c75508832d7a2731cada7c4e06ccec1f3404af700a607e377d7a5"},"spec_json":{"path":"geometry/structures/hazmat-pol/str-cab-flam.spec.json","bytes":6195,"sha256":"151febe877a01627a3e15d5e4125462a40bbb8612aa97cc25ccf48bccb90c7ee"}},"mesh_verification":{"vertices":776,"faces":1024,"edges":1752,"degenerate_faces":0,"non_manifold_edges":0,"inconsistent_winding_edges":0,"bbox_m":{"w":1.09,"d":0.46,"h":1.65,"y_min":0.0,"y_max":1.65},"bbox_delta_m":{"dw":0.0,"dd":0.0,"dh":0.0}}},{"family_id":"STR-HAZMAT-LOCKER","group":"HAZMAT & POL","label":"HAZMAT Outdoor Storage Locker","containment_class":"liquid","dimensions_m":{"w":3.05,"d":1.83,"h":2.59},"clearance_m":{"front":2.1,"rear":0.6,"left":0.6,"right":0.6,"overhead":0.6},"sizing_variants_count":0,"finish_variants_count":2,"files":{"obj":{"path":"obj/str-hazmat-locker.obj","bytes":57141,"sha256":"a5cd067c06154ab8d6fdc145208430ec8da8935d96222b5963fc3f65c112df8b"},"param_json":{"path":"geometry/str-hazmat-locker.param.json","bytes":2377,"sha256":"cc0d7b44c39c8e4dd4d24f6b0aa395b1c9408d7485dec03e0bbe64ea30b72c89"},"svg_top":{"path":"svg/plan/str-hazmat-locker-top.svg","bytes":2742,"sha256":"bc843f3a1890e3c43b1d3396fa3ead84d7be726674985a820263983de6f63387"},"svg_elev":{"path":"svg/elev/str-hazmat-locker-elev.svg","bytes":2792,"sha256":"e23b7d6d5454645400e16c79b8e53c5838c08db9d27f4118777b57fa145d26db"},"spec_json":{"path":"geometry/structures/hazmat-pol/str-hazmat-locker.spec.json","bytes":4268,"sha256":"6a32ee6a41f5487ba7d84b81e0218862ee82f97a0e69d0bba3b6fdb63807c692"}},"mesh_verification":{"vertices":1274,"faces":1224,"edges":2430,"degenerate_faces":0,"non_manifold_edges":0,"inconsistent_winding_edges":0,"bbox_m":{"w":3.05,"d":1.83,"h":2.59,"y_min":0.0,"y_max":2.59},"bbox_delta_m":{"dw":0.0,"dd":0.0,"dh":0.0}}},{"family_id":"STR-SPILL-KIT","group":"HAZMAT & POL","label":"Spill Kit Station / Yellow Overpack Drum","containment_class":"liquid","dimensions_m":{"w":0.61,"d":0.61,"h":1.07},"clearance_m":{"front":0.91,"rear":0.15,"left":0.15,"right":0.15,"overhead":0.45},"sizing_variants_count":1,"finish_variants_count":1,"files":{"obj":{"path":"obj/str-spill-kit.obj","bytes":22965,"sha256":"6e8a1ee07ff6e0b675157fab36b853f93dbe0dd653381e9fa1f6da040d6fdcfd"},"param_json":{"path":"geometry/str-spill-kit.param.json","bytes":2552,"sha256":"6b8bcd88dbfb68a72ae5ab64f21649885bfa83cedc3b5601d71fb91875a7eda7"},"svg_top":{"path":"svg/plan/str-spill-kit-top.svg","bytes":2816,"sha256":"52021fa2ea4c4033848d4da0b8e7cbd3642b91f6c5296a88e9ed48bafbf590b5"},"svg_elev":{"path":"svg/elev/str-spill-kit-elev.svg","bytes":2676,"sha256":"f093c0f08a658e37cd150507fac78f4fd15ea0254f839c9b84af5599563f1d9b"},"spec_json":{"path":"geometry/structures/hazmat-pol/str-spill-kit.spec.json","bytes":4194,"sha256":"d908b87aa077c7b1cdfbc630ff999d5e699146bb37659463dd0567b640fb4ff1"}},"mesh_verification":{"vertices":442,"faces":792,"edges":1224,"degenerate_faces":0,"non_manifold_edges":0,"inconsistent_winding_edges":0,"bbox_m":{"w":0.61,"d":0.61,"h":1.07,"y_min":0.0,"y_max":1.07},"bbox_delta_m":{"dw":0.0,"dd":0.0,"dh":0.0}}},{"family_id":"STR-CART-ROLLING","group":"Shop Support","label":"Rolling Service Cart / Trolley","containment_class":"surface","dimensions_m":{"w":0.91,"d":0.48,"h":0.89},"clearance_m":{"front":0.76,"rear":0.76,"left":0.6,"right":0.6,"overhead":0.5},"sizing_variants_count":3,"finish_variants_count":2,"files":{"obj":{"path":"obj/str-cart-rolling.obj","bytes":58800,"sha256":"e88c3c66d016fa89d229ac6a806e2a19e345721830bd76f2efd3dfb9b38575a3"},"param_json":{"path":"geometry/str-cart-rolling.param.json","bytes":4315,"sha256":"e165c033c45677e6a25963fbf6e77ad9e751ab31870f0eb517d2869f337c6e14"},"svg_top":{"path":"svg/plan/str-cart-rolling-top.svg","bytes":2780,"sha256":"3510907e49d1bf2d5b013ad7453c8b1298e071d3c2fac17225ede0f4c9df1c9f"},"svg_elev":{"path":"svg/elev/str-cart-rolling-elev.svg","bytes":3264,"sha256":"10425581a1edfdc71e3d75fbf37e79376487aa1c600c2d272085f1e29f9cbb92"},"spec_json":{"path":"geometry/structures/shop-support/str-cart-rolling.spec.json","bytes":6416,"sha256":"e88a991154aa6c1412b45f44cd251418b5a9e133a9ee56bd8186029649b4ce97"}},"mesh_verification":{"vertices":1256,"faces":1476,"edges":2664,"degenerate_faces":0,"non_manifold_edges":0,"inconsistent_winding_edges":0,"bbox_m":{"w":0.91,"d":0.48,"h":0.89,"y_min":0.0,"y_max":0.89},"bbox_delta_m":{"dw":0.0,"dd":0.0,"dh":0.0}}},{"family_id":"STR-JACK-STAND","group":"Shop Support","label":"Rated Jack Stand / Axle Stand Pair","containment_class":"none","dimensions_m":{"w":0.3,"d":0.3,"h":0.46},"clearance_m":{"front":0.4,"rear":0.4,"left":0.4,"right":0.4,"overhead":0.3},"sizing_variants_count":0,"finish_variants_count":2,"files":{"obj":{"path":"obj/str-jack-stand.obj","bytes":27268,"sha256":"5af57e704131ed1ed30c7e74ae34dc7f0231b0dcfe4b28b46afacce4c85e5147"},"param_json":{"path":"geometry/str-jack-stand.param.json","bytes":2348,"sha256":"dc4203137f82d7be28827d15d84ec772b1e9e4389f8dcf17d742fd1f84468f2b"},"svg_top":{"path":"svg/plan/str-jack-stand-top.svg","bytes":2644,"sha256":"5fa1c0591fe1b4dd064573724ba2efe515ffef7ffb4a756c6f8eec4db678c313"},"svg_elev":{"path":"svg/elev/str-jack-stand-elev.svg","bytes":2600,"sha256":"146322be5a4c1f487e712bcfb2a4c92ddc277cb15cb4e865e5234e9147d68f49"},"spec_json":{"path":"geometry/structures/shop-support/str-jack-stand.spec.json","bytes":4251,"sha256":"f0316ef316567cd97b879591aa29a17c583b9a33b69c3d2afa93c177f4c03a36"}},"mesh_verification":{"vertices":620,"faces":624,"edges":1200,"degenerate_faces":0,"non_manifold_edges":0,"inconsistent_winding_edges":0,"bbox_m":{"w":0.3,"d":0.3,"h":0.46,"y_min":0.0,"y_max":0.46},"bbox_delta_m":{"dw":0.0,"dd":0.0,"dh":0.0}}},{"family_id":"STR-JACK-FLOOR","group":"Shop Support","label":"Floor Jack / Transmission Jack","containment_class":"none","dimensions_m":{"w":0.4,"d":0.9,"h":1.22},"clearance_m":{"front":1.2,"rear":0.6,"left":0.3,"right":0.3,"overhead":0.4},"sizing_variants_count":0,"finish_variants_count":2,"files":{"obj":{"path":"obj/str-jack-floor.obj","bytes":29820,"sha256":"63c0885a451c0484b532318e9114ff864cc645496cb347984550d958dbccd2bd"},"param_json":{"path":"geometry/str-jack-floor.param.json","bytes":2421,"sha256":"9671af800642fb9bf37204a9d22705b2e2ce21a65a3731b698809bdc6cc03f78"},"svg_top":{"path":"svg/plan/str-jack-floor-top.svg","bytes":2636,"sha256":"4dfcd421a428ea43e96f8bd550c254cd7b4dbc9fc4403e0e713ffdca7e824fb1"},"svg_elev":{"path":"svg/elev/str-jack-floor-elev.svg","bytes":2592,"sha256":"38a00ecb02d0678c04c915aca47e83400d42f63e6a57fe45763b3f19cb86fa01"},"spec_json":{"path":"geometry/structures/shop-support/str-jack-floor.spec.json","bytes":4573,"sha256":"ee370078b779c72ed3eafe0feb667b31e17ef9b21e45a6f0b699b8361fd5278b"}},"mesh_verification":{"vertices":624,"faces":848,"edges":1440,"degenerate_faces":0,"non_manifold_edges":0,"inconsistent_winding_edges":0,"bbox_m":{"w":0.4,"d":0.9,"h":1.22,"y_min":0.0,"y_max":1.22},"bbox_delta_m":{"dw":0.0,"dd":0.0,"dh":0.0}}},{"family_id":"STR-AIR-COMP","group":"Shop Support","label":"Air Compressor / Hose Reel Station","containment_class":"none","dimensions_m":{"w":0.76,"d":0.66,"h":1.83},"clearance_m":{"front":0.91,"rear":0.3,"left":0.3,"right":0.3,"overhead":0.3},"sizing_variants_count":0,"finish_variants_count":1,"files":{"obj":{"path":"obj/str-air-comp.obj","bytes":64102,"sha256":"93734fa411e34d23f6cf2725a0d8507d9f25d250cd09c4147294d9ad05a6b3ad"},"param_json":{"path":"geometry/str-air-comp.param.json","bytes":2008,"sha256":"cba868a2c38c8f6bf3c9e775a437f3e1e70a62103940c6d381c582d2de273770"},"svg_top":{"path":"svg/plan/str-air-comp-top.svg","bytes":2799,"sha256":"31dee71f574c8265eaea98fe75b92f621168a58df482ea4013638e8f8cadef40"},"svg_elev":{"path":"svg/elev/str-air-comp-elev.svg","bytes":2592,"sha256":"0a7d4f4d14e9005a1005e16bc9e13902ce6a704b80c357a7bc6d161f52e9d060"},"spec_json":{"path":"geometry/structures/shop-support/str-air-comp.spec.json","bytes":4398,"sha256":"0a961647ca583768f74fecf262be4cc6febf55fb0c79b6bcbc0d4df76e9d3e69"}},"mesh_verification":{"vertices":1250,"faces":1996,"edges":3180,"degenerate_faces":0,"non_manifold_edges":0,"inconsistent_winding_edges":0,"bbox_m":{"w":0.76,"d":0.66,"h":1.83,"y_min":0.0,"y_max":1.83},"bbox_delta_m":{"dw":0.0,"dd":0.0,"dh":0.0}}},{"family_id":"STR-BATT-RACK","group":"Utilities & Power","label":"Battery Charging Rack / Maintainer Bench","containment_class":"surface","dimensions_m":{"w":1.22,"d":0.61,"h":1.52},"clearance_m":{"front":1.07,"rear":0.15,"left":0.15,"right":0.15,"overhead":0.45},"sizing_variants_count":0,"finish_variants_count":2,"files":{"obj":{"path":"obj/str-batt-rack.obj","bytes":100330,"sha256":"f876e2414aa4c8a8d874bb8b070cc23e1ad82a31eb55b43a87cb0e3ff5c507c1"},"param_json":{"path":"geometry/str-batt-rack.param.json","bytes":2366,"sha256":"7353a508b5906db84dbc2a52f492dc93f82611a8659cab6adcfca7c60734bb56"},"svg_top":{"path":"svg/plan/str-batt-rack-top.svg","bytes":2993,"sha256":"653ef02d01900fec1b52a9d122ca57af130f2067cd4d13199cd8308dcf348784"},"svg_elev":{"path":"svg/elev/str-batt-rack-elev.svg","bytes":3144,"sha256":"0454a815307cf9429bf0c1f1c474406b66a997fb93bc870b23114f8629d8bbb7"},"spec_json":{"path":"geometry/structures/utilities-power/str-batt-rack.spec.json","bytes":4504,"sha256":"8ff5a55605b239c7cdad996ab8535523c97fb75b2bd2e82190f11312a4b989d3"}},"mesh_verification":{"vertices":2146,"faces":2244,"edges":4272,"degenerate_faces":0,"non_manifold_edges":0,"inconsistent_winding_edges":0,"bbox_m":{"w":1.22,"d":0.61,"h":1.52,"y_min":0.0,"y_max":1.52},"bbox_delta_m":{"dw":0.0,"dd":0.0,"dh":0.0}}},{"family_id":"STR-REEL-CABLE","group":"Utilities & Power","label":"Cable / Hose / Tape Reel","containment_class":"none","dimensions_m":{"w":0.46,"d":0.46,"h":0.51},"clearance_m":{"front":1.2,"rear":0.1,"left":0.15,"right":0.15,"overhead":0.15},"sizing_variants_count":0,"finish_variants_count":2,"files":{"obj":{"path":"obj/str-reel-cable.obj","bytes":39769,"sha256":"5cd88f60d2afc09cf0754f598957505c9837f6d0e92bb12f5cff2c55f6151be9"},"param_json":{"path":"geometry/str-reel-cable.param.json","bytes":2339,"sha256":"a998a0b2187f139b160d0af6b4045bbdb7ea52e59efd5181a006df4b91e45373"},"svg_top":{"path":"svg/plan/str-reel-cable-top.svg","bytes":2622,"sha256":"5d57ef73f26fa8c5bb1f12d308a8f56fc33f1ff532c3cd8a3a8aecc3d7fece91"},"svg_elev":{"path":"svg/elev/str-reel-cable-elev.svg","bytes":2593,"sha256":"13ce2f9390ca6f7770a5594535c9f04e4da21576c5359e916d1538b8f2ebbf1b"},"spec_json":{"path":"geometry/structures/utilities-power/str-reel-cable.spec.json","bytes":4216,"sha256":"e7552b9cfbe8ffa0716002322a8a18f4fd063c8dd13e160f955fcae5d756c645"}},"mesh_verification":{"vertices":814,"faces":1180,"edges":1950,"degenerate_faces":0,"non_manifold_edges":0,"inconsistent_winding_edges":0,"bbox_m":{"w":0.46,"d":0.46,"h":0.51,"y_min":0.0,"y_max":0.51},"bbox_delta_m":{"dw":0.0,"dd":0.0,"dh":0.0}}},{"family_id":"STR-CYL-CAGE","group":"Utilities & Power","label":"Compressed Gas Cylinder Cage / Rack","containment_class":"slot","dimensions_m":{"w":1.22,"d":0.76,"h":1.83},"clearance_m":{"front":1.22,"rear":0.15,"left":0.15,"right":0.15,"overhead":0.3},"sizing_variants_count":0,"finish_variants_count":2,"files":{"obj":{"path":"obj/str-cyl-cage.obj","bytes":84342,"sha256":"dc979c306f3e9bac3a8dc8a5f3721547401d8d01f5875bc9e51c599d8d1c15b2"},"param_json":{"path":"geometry/str-cyl-cage.param.json","bytes":2397,"sha256":"8abf628eb1d890162d15cd66786d31e7ef00c87782b09dbd6528af9549bb03f5"},"svg_top":{"path":"svg/plan/str-cyl-cage-top.svg","bytes":3798,"sha256":"bf453460ee976d55d7b50c16c1a777623ad4acf58c818e3aca916fedc48ed66d"},"svg_elev":{"path":"svg/elev/str-cyl-cage-elev.svg","bytes":3288,"sha256":"fde9687bc75e0935f026c0187b0c9a521e7310312f51d75badf7d8c358402c68"},"spec_json":{"path":"geometry/structures/utilities-power/str-cyl-cage.spec.json","bytes":4537,"sha256":"bf320d9be0fe8dbd46f9d3f236d6ff2f0988deb4ae26fdae23af588879f0d5ea"}},"mesh_verification":{"vertices":1774,"faces":2020,"edges":3708,"degenerate_faces":0,"non_manifold_edges":0,"inconsistent_winding_edges":0,"bbox_m":{"w":1.22,"d":0.76,"h":1.83,"y_min":0.0,"y_max":1.83},"bbox_delta_m":{"dw":0.0,"dd":0.0,"dh":0.0}}},{"family_id":"STR-DESK-OPS","group":"Admin & Ops","label":"Desk / Ops Counter / Dispatch Counter","containment_class":"surface","dimensions_m":{"w":1.52,"d":0.76,"h":0.76},"clearance_m":{"front":1.07,"rear":0.05,"left":0.1,"right":0.1,"overhead":0.6},"sizing_variants_count":0,"finish_variants_count":2,"files":{"obj":{"path":"obj/str-desk-ops.obj","bytes":23912,"sha256":"d6595237b5c24361cb5a7843d84d3920ac6969f97c195198bc1321e126d02422"},"param_json":{"path":"geometry/str-desk-ops.param.json","bytes":2590,"sha256":"f11a38084a7fddcbef2895a83aed9e28a45b7f82e3fdc9c2f4695d31ff8d5f69"},"svg_top":{"path":"svg/plan/str-desk-ops-top.svg","bytes":2648,"sha256":"feffc15662e2652f199ffc6ba1bb2b6d79a78d7a9b96fda4f935feca24afc84f"},"svg_elev":{"path":"svg/elev/str-desk-ops-elev.svg","bytes":2609,"sha256":"3a5c9e914154599016f3a4bd0b3528de39760a2f5b811d46c3fd36f63d983bc0"},"spec_json":{"path":"geometry/structures/admin-ops/str-desk-ops.spec.json","bytes":4504,"sha256":"0eb2f36a9f8452609be03e908c5500e745970411425019f8babff8e8c0029dd0"}},"mesh_verification":{"vertices":540,"faces":564,"edges":1068,"degenerate_faces":0,"non_manifold_edges":0,"inconsistent_winding_edges":0,"bbox_m":{"w":1.52,"d":0.76,"h":0.76,"y_min":0.0,"y_max":0.76},"bbox_delta_m":{"dw":0.0,"dd":0.0,"dh":0.0}}},{"family_id":"STR-CAB-FILE","group":"Admin & Ops","label":"File Cabinet / Lockable Record Safe","containment_class":"document","dimensions_m":{"w":0.91,"d":0.46,"h":1.32},"clearance_m":{"front":0.91,"rear":0.05,"left":0.05,"right":0.05,"overhead":0.1},"sizing_variants_count":0,"finish_variants_count":2,"files":{"obj":{"path":"obj/str-cab-file.obj","bytes":33902,"sha256":"1cd0329eb1881cafda56118b7b4e40a7ec22429c62186a556c0900c211259e34"},"param_json":{"path":"geometry/str-cab-file.param.json","bytes":2440,"sha256":"ba4fbd3e8dedfcd90a0c9839e768ef71fbd777b4990b175254afa65b5734a56b"},"svg_top":{"path":"svg/plan/str-cab-file-top.svg","bytes":2613,"sha256":"c8eac11ac53a772f3f32906c4863b9aec727b26e40c3f7c713caee84eabd3452"},"svg_elev":{"path":"svg/elev/str-cab-file-elev.svg","bytes":3484,"sha256":"7824b70ecc20f7159be5e0251d6fc5e12401558167de8da8c9d278a31f2558d7"},"spec_json":{"path":"geometry/structures/admin-ops/str-cab-file.spec.json","bytes":4592,"sha256":"e7718c64b184ef384900bf21b03936f22d99cd81dee440ae1adf2952791df1c6"}},"mesh_verification":{"vertices":770,"faces":772,"edges":1506,"degenerate_faces":0,"non_manifold_edges":0,"inconsistent_winding_edges":0,"bbox_m":{"w":0.91,"d":0.46,"h":1.32,"y_min":0.0,"y_max":1.32},"bbox_delta_m":{"dw":0.0,"dd":0.0,"dh":0.0}}},{"family_id":"STR-BOARD-MMP","group":"Admin & Ops","label":"Whiteboard / Magnetic Status / MMP Board","containment_class":"document","dimensions_m":{"w":2.44,"d":0.1,"h":1.22},"clearance_m":{"front":1.22,"rear":0.0,"left":0.15,"right":0.15,"overhead":0.1},"sizing_variants_count":0,"finish_variants_count":1,"files":{"obj":{"path":"obj/str-board-mmp.obj","bytes":48872,"sha256":"6aad0c5fc4259060b7219829dce162c07f980e91805836326a4d888f41939202"},"param_json":{"path":"geometry/str-board-mmp.param.json","bytes":1971,"sha256":"ec77b74e83b81aefba5ee6ecfa3c32b558b1f9a36b7fa69bd63947b5119c194e"},"svg_top":{"path":"svg/plan/str-board-mmp-top.svg","bytes":2647,"sha256":"80ea77dc85f98a84302c3c4bbe68ba1190349e731ef91b0af8e1966f1607f4b2"},"svg_elev":{"path":"svg/elev/str-board-mmp-elev.svg","bytes":2652,"sha256":"8a935ba830f8943b9228aa76f8764511bc8b60c9852c818858896799243f4667"},"spec_json":{"path":"geometry/structures/admin-ops/str-board-mmp.spec.json","bytes":4388,"sha256":"aa1ceb8bbe5db7ad7dbbe2ab5c05b69a9ecea907fa1f6db405040bbb929faed8"}},"mesh_verification":{"vertices":1096,"faces":1056,"edges":2088,"degenerate_faces":0,"non_manifold_edges":0,"inconsistent_winding_edges":0,"bbox_m":{"w":2.44,"d":0.1,"h":1.22,"y_min":0.0,"y_max":1.22},"bbox_delta_m":{"dw":0.0,"dd":0.0,"dh":0.0}}},{"family_id":"STR-SAFE-FE","group":"Safety","label":"Fire Extinguisher Station","containment_class":"none","dimensions_m":{"w":0.36,"d":0.3,"h":0.71},"clearance_m":{"front":0.91,"rear":0.05,"left":0.15,"right":0.15,"overhead":0.3},"sizing_variants_count":0,"finish_variants_count":1,"files":{"obj":{"path":"obj/str-safe-fe.obj","bytes":24976,"sha256":"2902f7067ce7917cba61acaf662fa28c47de3e7dcf30d6457b1dfdee959bf68a"},"param_json":{"path":"geometry/str-safe-fe.param.json","bytes":1898,"sha256":"2c15dbae1f460e6b76780032b5fb2ad482e4d022a5816fc38d0f09e78d727a59"},"svg_top":{"path":"svg/plan/str-safe-fe-top.svg","bytes":2771,"sha256":"523cffff4631cf23a97dac1615c66182955b20ae274945d1d37c75d3334e474e"},"svg_elev":{"path":"svg/elev/str-safe-fe-elev.svg","bytes":2567,"sha256":"f30739d4ed2bb53e3c5a5dbc828765be42870cbe580f41c4aa332bbe822533e8"},"spec_json":{"path":"geometry/structures/safety/str-safe-fe.spec.json","bytes":3733,"sha256":"4a856a578f0e444dc8f4b3a07374a91da62c34480d03bd95a1b8ba8904a074a3"}},"mesh_verification":{"vertices":512,"faces":764,"edges":1254,"degenerate_faces":0,"non_manifold_edges":0,"inconsistent_winding_edges":0,"bbox_m":{"w":0.36,"d":0.3,"h":0.71,"y_min":0.0,"y_max":0.71},"bbox_delta_m":{"dw":0.0,"dd":0.0,"dh":0.0}}},{"family_id":"STR-SHELF-LIGHT","group":"Racking & Storage","label":"Shelving, Light Post and Deck","containment_class":"surface","dimensions_m":{"w":1.2192,"d":0.4572,"h":1.8288},"clearance_m":{"front":0.91,"rear":0.05,"left":0.05,"right":0.05,"overhead":0.15},"sizing_variants_count":5,"finish_variants_count":2,"deck_material_axis":["wire","metal","wood","plastic"],"files":{"obj":{"path":"obj/str-shelf-light-wire.obj","bytes":87005,"sha256":"13ca3198bfcbbd2a760a40458eff4ab1f13826b97f36a3ea2f4911a3ffd5e587"},"param_json":{"path":"geometry/str-shelf-light.param.json","bytes":12882,"sha256":"e0bb56566b1baf42af578f73cd6ab54823089475c982cf7debe5eb8f5b968adf"},"svg_top":{"path":"svg/plan/str-shelf-light-top.svg","bytes":4269,"sha256":"c4ca6298e27ab3515eba65abfc6c0623081ee90271c989e31eeb871d2ee24d8a"},"svg_elev":{"path":"svg/elev/str-shelf-light-elev.svg","bytes":6880,"sha256":"01b40a9d12d1a73823413da611540d91b83536f899b487c8fdf030b211337478"},"spec_json":{"path":"geometry/structures/racking-storage/str-shelf-light.spec.json","bytes":5104,"sha256":"1dd6f5c6f8c80bc3cea2b71f98cfbd1cc3740ac96135ba0c44523bf77e04820b"}},"mesh_verification":{"vertices":1792,"faces":1944,"groups":3,"edges":3920,"degenerate_faces":0,"non_manifold_edges":0,"inconsistent_winding_edges":0,"bbox_m":{"w":1.2543,"h":1.8288,"d":0.4669,"y_min":0.0,"y_max":1.8288},"bbox_delta_m":{"dw":0.0351,"dd":0.0097,"dh":0.0}}}],"basis":"proxy","dimensional_claim":false}
+{
+ "schema": "structure-assets-manifest",
+ "pack_id": "generic-structures",
+ "class": "structures",
+ "batch_id": "WAVE-C-GENERIC-STRUCTURES-2026-12-23",
+ "generated_at": "2026-12-25T23:50:07Z",
+ "source_spec": "specs/structures-catalog.md",
+ "source_catalog": "structure_catalog.json",
+ "summary": {
+  "missing_families_built": 31,
+  "catalog_families_total": 35,
+  "catalog_tracked_oh06": 1,
+  "catalog_context_only": 3,
+  "batch_sizing_variants_covered": 15,
+  "catalog_sizing_variants_total": 40,
+  "batch_finish_bindings": 33,
+  "finish_palette_tokens_total": 15,
+  "obj_files": 32,
+  "param_json_files": 20,
+  "svg_files": 64,
+  "total_vertices": 11298,
+  "total_faces": 18576,
+  "xml_valid_svgs": 64,
+  "degenerate_faces_total": 0,
+  "non_manifold_edges_total": 0,
+  "inconsistent_winding_edges_total": 0,
+  "max_bbox_delta_m": 0.0351,
+  "hygiene_issues_count": 0,
+  "ver_suffix_hits_count": 0,
+  "total_obj_bytes": 1111177,
+  "blocky_stubs_remaining": 0,
+  "spec_json_files": 32
+ },
+ "finish_palette": [
+  {
+   "finish_id": "FIN-SAFETY-YELLOW",
+   "label": "Safety Yellow",
+   "category": "functional_safety",
+   "material": "matte_powder_coat",
+   "standard_ref": "OSHA/ANSI Z535",
+   "color_tokens": {
+    "primary": "#D9A404",
+    "secondary": "#9A7200",
+    "accent": "#1F2937",
+    "dusk_primary": "#F2C12E",
+    "stroke": "#4A3700"
+   }
+  },
+  {
+   "finish_id": "FIN-SAFETY-RED",
+   "label": "Safety Red",
+   "category": "functional_safety",
+   "material": "gloss_enamel_coat",
+   "standard_ref": "OSHA/NFPA",
+   "color_tokens": {
+    "primary": "#B91C1C",
+    "secondary": "#7F1D1D",
+    "accent": "#E5E7EB",
+    "dusk_primary": "#E04F4F",
+    "stroke": "#450A0A"
+   }
+  },
+  {
+   "finish_id": "FIN-SAFETY-ORANGE",
+   "label": "Safety Orange",
+   "category": "functional_safety",
+   "material": "matte_powder_coat",
+   "standard_ref": "ANSI Z535",
+   "color_tokens": {
+    "primary": "#C2410C",
+    "secondary": "#9A3412",
+    "accent": "#FED7AA",
+    "dusk_primary": "#EA6C2F",
+    "stroke": "#431407"
+   }
+  },
+  {
+   "finish_id": "FIN-CARC-GREEN",
+   "label": "CARC Green / Olive Drab 383",
+   "category": "functional_safety",
+   "material": "matte_carc_coat",
+   "standard_ref": "MIL-DTL-53039",
+   "color_tokens": {
+    "primary": "#4B5842",
+    "secondary": "#343E2E",
+    "accent": "#8A9679",
+    "dusk_primary": "#6E7F61",
+    "stroke": "#1E241A"
+   }
+  },
+  {
+   "finish_id": "FIN-COYOTE-TAN",
+   "label": "Coyote Tan / Desert Sand",
+   "category": "functional_safety",
+   "material": "rotomolded_hdpe",
+   "standard_ref": "Expeditionary field staging",
+   "color_tokens": {
+    "primary": "#9C8360",
+    "secondary": "#735F43",
+    "accent": "#C7B393",
+    "dusk_primary": "#B89F7A",
+    "stroke": "#3F3322"
+   }
+  },
+  {
+   "finish_id": "FIN-SHOP-BLUE",
+   "label": "Industrial Blue",
+   "category": "functional_safety",
+   "material": "matte_powder_coat",
+   "standard_ref": "Shop air/utility and picking",
+   "color_tokens": {
+    "primary": "#1D4ED8",
+    "secondary": "#1E3A8A",
+    "accent": "#93C5FD",
+    "dusk_primary": "#4B7EF2",
+    "stroke": "#0F172A"
+   }
+  },
+  {
+   "finish_id": "FIN-GREY-MATTE",
+   "label": "Industrial Grey Matte Powder Coat",
+   "category": "functional_safety",
+   "material": "matte_powder_coat",
+   "standard_ref": "General storage default",
+   "color_tokens": {
+    "primary": "#6B7280",
+    "secondary": "#4B5563",
+    "accent": "#9CA3AF",
+    "dusk_primary": "#8B95A5",
+    "stroke": "#1F2937"
+   }
+  },
+  {
+   "finish_id": "FIN-CHARCOAL-SLATE",
+   "label": "Charcoal Slate",
+   "category": "functional_safety",
+   "material": "matte_powder_coat",
+   "standard_ref": "Heavy workshop frame",
+   "color_tokens": {
+    "primary": "#374151",
+    "secondary": "#1F2937",
+    "accent": "#9CA3AF",
+    "dusk_primary": "#64748B",
+    "stroke": "#111827"
+   }
+  },
+  {
+   "finish_id": "FIN-BOARD-WHITE",
+   "label": "White / Slate Frame",
+   "category": "functional_safety",
+   "material": "porcelain_enamel",
+   "standard_ref": "Magnetic MMP status board",
+   "color_tokens": {
+    "primary": "#F1F5F9",
+    "secondary": "#CBD5E1",
+    "accent": "#334155",
+    "dusk_primary": "#E2E8F0",
+    "stroke": "#475569"
+   }
+  },
+  {
+   "finish_id": "FIN-GALV-STEEL",
+   "label": "Galvanized Steel",
+   "category": "shop_finish",
+   "material": "galvanized_steel",
+   "color_tokens": {
+    "primary": "#94A3B8",
+    "secondary": "#64748B",
+    "accent": "#CBD5E1",
+    "dusk_primary": "#A8B5C7",
+    "stroke": "#334155"
+   }
+  },
+  {
+   "finish_id": "FIN-BRUSHED-SS",
+   "label": "Brushed Stainless Steel",
+   "category": "shop_finish",
+   "material": "brushed_stainless",
+   "color_tokens": {
+    "primary": "#B0B7C0",
+    "secondary": "#7E8792",
+    "accent": "#DCE2E8",
+    "dusk_primary": "#C4CBD4",
+    "stroke": "#374151"
+   }
+  },
+  {
+   "finish_id": "FIN-ANODIZED-BLK",
+   "label": "Black Anodized Aluminum",
+   "category": "shop_finish",
+   "material": "anodized_aluminum",
+   "color_tokens": {
+    "primary": "#27272A",
+    "secondary": "#18181B",
+    "accent": "#71717A",
+    "dusk_primary": "#52525B",
+    "stroke": "#09090B"
+   }
+  },
+  {
+   "finish_id": "FIN-ANODIZED-CLR",
+   "label": "Clear Anodized Aluminum",
+   "category": "shop_finish",
+   "material": "anodized_aluminum",
+   "color_tokens": {
+    "primary": "#A1A1AA",
+    "secondary": "#71717A",
+    "accent": "#E4E4E7",
+    "dusk_primary": "#BDBDC7",
+    "stroke": "#27272A"
+   }
+  },
+  {
+   "finish_id": "FIN-WOOD-DUNNAGE",
+   "label": "Unpainted Wood Dunnage / Pine Crate",
+   "category": "shop_finish",
+   "material": "unpainted_wood",
+   "color_tokens": {
+    "primary": "#B08968",
+    "secondary": "#7F5539",
+    "accent": "#DDB892",
+    "dusk_primary": "#C69F7E",
+    "stroke": "#4E3422"
+   }
+  },
+  {
+   "finish_id": "FIN-HDPE-BLACK",
+   "label": "Textured Black Polymer / HDPE",
+   "category": "shop_finish",
+   "material": "rotomolded_hdpe",
+   "color_tokens": {
+    "primary": "#2E3440",
+    "secondary": "#1C2128",
+    "accent": "#5E6776",
+    "dusk_primary": "#4C566A",
+    "stroke": "#111318"
+   }
+  }
+ ],
+ "families": [
+  {
+   "family_id": "STR-RACK-PALLET",
+   "group": "Racking & Storage",
+   "label": "Pallet Rack, Selective Heavy-Duty",
+   "containment_class": "bulk",
+   "dimensions_m": {
+    "w": 2.44,
+    "d": 1.07,
+    "h": 3.66
+   },
+   "clearance_m": {
+    "front": 3.05,
+    "rear": 0.15,
+    "left": 0.1,
+    "right": 0.1,
+    "overhead": 0.6
+   },
+   "sizing_variants_count": 4,
+   "finish_variants_count": 3,
+   "files": {
+    "obj": {
+     "path": "obj/str-rack-pallet.obj",
+     "bytes": 20746,
+     "sha256": "3a626a4b5491f9c15cb30b43f22cbc68819b670a336ec5c132fd9ff6602f732b"
+    },
+    "param_json": {
+     "path": "geometry/str-rack-pallet.param.json",
+     "bytes": 5274,
+     "sha256": "549a0be09977edc92e257f305284c89c4e685b60fc476eb2331b6a5bdfe0c7f2"
+    },
+    "svg_top": {
+     "path": "svg/plan/str-rack-pallet-top.svg",
+     "bytes": 60121,
+     "sha256": "81881864a9dbb0821b7dbd8f32cf350fd0006bb0026190e7be3880f366162976"
+    },
+    "svg_elev": {
+     "path": "svg/elev/str-rack-pallet-elev.svg",
+     "bytes": 60464,
+     "sha256": "3087bd789432d8ee0fbd41c4df7118814197495850e5c54ef17398be58941a45"
+    },
+    "spec_json": {
+     "path": "geometry/structures/racking-storage/str-rack-pallet.spec.json",
+     "bytes": 6720,
+     "sha256": "825e9f5c814074bb6af880682b8e91dd55e6348acc278e93683bcc3d949b4cac"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 486,
+    "faces": 418,
+    "edges": 1182,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 2.44,
+     "d": 1.07,
+     "h": 3.66,
+     "y_min": 0.0,
+     "y_max": 3.66
+    },
+    "bbox_delta_m": {
+     "dw": 0.0,
+     "dd": 0.0,
+     "dh": 0.0
+    },
+    "groups": 4
+   }
+  },
+  {
+   "family_id": "STR-PALLET-DUNNAGE",
+   "group": "Racking & Storage",
+   "label": "Dunnage Pallet / Skid",
+   "containment_class": "surface",
+   "dimensions_m": {
+    "w": 1.22,
+    "d": 1.02,
+    "h": 0.15
+   },
+   "clearance_m": {
+    "front": 1.5,
+    "rear": 0.1,
+    "left": 0.1,
+    "right": 0.1,
+    "overhead": 1.5
+   },
+   "sizing_variants_count": 0,
+   "finish_variants_count": 2,
+   "files": {
+    "obj": {
+     "path": "obj/str-pallet-dunnage.obj",
+     "bytes": 5670,
+     "sha256": "ecc5f7d6beff85fcea3959c9c0c2199eddb91bce543f221f43b6f3107d6fac70"
+    },
+    "param_json": {
+     "path": "geometry/str-pallet-dunnage.param.json",
+     "bytes": 2688,
+     "sha256": "476a0db7635b8f21fc6a5c59072a58a47fdc54c6e1466be65a43057ad1e96384"
+    },
+    "svg_top": {
+     "path": "svg/plan/str-pallet-dunnage-top.svg",
+     "bytes": 15206,
+     "sha256": "77af428f4c648f66761a01ee5449391fdfb0bef4c295beb5b9c1fc5c5be26c68"
+    },
+    "svg_elev": {
+     "path": "svg/elev/str-pallet-dunnage-elev.svg",
+     "bytes": 15301,
+     "sha256": "663e785eb6a3bb791285389fde8e262b55353585ed822774bbe0f73170d1d2bd"
+    },
+    "spec_json": {
+     "path": "geometry/structures/racking-storage/str-pallet-dunnage.spec.json",
+     "bytes": 4079,
+     "sha256": "3f41c125220ee8db6542e6ba9506fc860d0a577e7b78ce40d1711d04bf53004f"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 136,
+    "faces": 102,
+    "edges": 306,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 1.22,
+     "d": 1.02,
+     "h": 0.15,
+     "y_min": 0.0,
+     "y_max": 0.15
+    },
+    "bbox_delta_m": {
+     "dw": 0.0,
+     "dd": 0.0,
+     "dh": 0.0
+    },
+    "groups": 3
+   }
+  },
+  {
+   "family_id": "STR-BIN-RACK",
+   "group": "Racking & Storage",
+   "label": "Small-Parts Bin Rack / Louver Panel",
+   "containment_class": "slot",
+   "dimensions_m": {
+    "w": 0.91,
+    "d": 0.3,
+    "h": 1.83
+   },
+   "clearance_m": {
+    "front": 0.91,
+    "rear": 0.05,
+    "left": 0.05,
+    "right": 0.05,
+    "overhead": 0.15
+   },
+   "sizing_variants_count": 3,
+   "finish_variants_count": 2,
+   "files": {
+    "obj": {
+     "path": "obj/str-bin-rack.obj",
+     "bytes": 19945,
+     "sha256": "ad5a3457af584b4f328f2698c68ff3643927d1e5b3b6fd601a3394eda13bfb3c"
+    },
+    "param_json": {
+     "path": "geometry/str-bin-rack.param.json",
+     "bytes": 4326,
+     "sha256": "a37fed7faadf671017b8c4f504c3e2228489d700fab213c4f2c2970f5dc92215"
+    },
+    "svg_top": {
+     "path": "svg/plan/str-bin-rack-top.svg",
+     "bytes": 61713,
+     "sha256": "1c7a90f0fc6d83e342b465d904507b7ddb2cc2a56722054613575cbe363ddd20"
+    },
+    "svg_elev": {
+     "path": "svg/elev/str-bin-rack-elev.svg",
+     "bytes": 61997,
+     "sha256": "bbf736fd7d3128464c41ac1655350ea81c6631c74c8b81116e99a4df70ba30a0"
+    },
+    "spec_json": {
+     "path": "geometry/structures/racking-storage/str-bin-rack.spec.json",
+     "bytes": 5796,
+     "sha256": "64f19822617da6c62986c25663219ed90b54046698adcf5b310162c4e84533d4"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 459,
+    "faces": 434,
+    "edges": 1120,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 0.91,
+     "d": 0.29,
+     "h": 1.83,
+     "y_min": 0.0,
+     "y_max": 1.83
+    },
+    "bbox_delta_m": {
+     "dw": 0.0,
+     "dd": 0.01,
+     "dh": 0.0
+    },
+    "groups": 4
+   }
+  },
+  {
+   "family_id": "STR-RACK-TIRE",
+   "group": "Racking & Storage",
+   "label": "Heavy Vehicle Tire Rack",
+   "containment_class": "bulk",
+   "dimensions_m": {
+    "w": 2.44,
+    "d": 0.61,
+    "h": 2.13
+   },
+   "clearance_m": {
+    "front": 1.8,
+    "rear": 0.1,
+    "left": 0.1,
+    "right": 0.1,
+    "overhead": 0.5
+   },
+   "sizing_variants_count": 0,
+   "finish_variants_count": 1,
+   "files": {
+    "obj": {
+     "path": "obj/str-rack-tire.obj",
+     "bytes": 29075,
+     "sha256": "761deba63b5b82c70db853e2621095c2310bd9609b862c6163c4823a362b8ed2"
+    },
+    "param_json": {
+     "path": "geometry/str-rack-tire.param.json",
+     "bytes": 2339,
+     "sha256": "af81a1001012968a99a6a4bd1f024590870be84d40784abf468fe1f65046c1ca"
+    },
+    "svg_top": {
+     "path": "svg/plan/str-rack-tire-top.svg",
+     "bytes": 106043,
+     "sha256": "b355003e02375d93ffc4a74a0a11b4ec8640d5f975fbb07615ccccc4224f40d6"
+    },
+    "svg_elev": {
+     "path": "svg/elev/str-rack-tire-elev.svg",
+     "bytes": 105910,
+     "sha256": "c58df3cb6e0ba2ee562b6f2802c05ad586fa02a54551122215c99ff4f5903487"
+    },
+    "spec_json": {
+     "path": "geometry/structures/racking-storage/str-rack-tire.spec.json",
+     "bytes": 3976,
+     "sha256": "002c7f07a019dc3ab341960275572b58f79207227d1f5500d127044003f0e75e"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 624,
+    "faces": 768,
+    "edges": 1656,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 2.44,
+     "d": 0.61,
+     "h": 2.13,
+     "y_min": 0.0,
+     "y_max": 2.13
+    },
+    "bbox_delta_m": {
+     "dw": 0.0,
+     "dd": 0.0,
+     "dh": 0.0
+    },
+    "groups": 4
+   }
+  },
+  {
+   "family_id": "STR-SPILL-PALLET",
+   "group": "HAZMAT & POL",
+   "label": "Secondary Spill Containment Pallet",
+   "containment_class": "liquid",
+   "dimensions_m": {
+    "w": 1.32,
+    "d": 1.32,
+    "h": 0.3
+   },
+   "clearance_m": {
+    "front": 1.5,
+    "rear": 0.15,
+    "left": 0.15,
+    "right": 0.15,
+    "overhead": 1.2
+   },
+   "sizing_variants_count": 0,
+   "finish_variants_count": 2,
+   "files": {
+    "obj": {
+     "path": "obj/str-spill-pallet.obj",
+     "bytes": 8090,
+     "sha256": "815b885895cab8129a6510b3bbae816bd7a0907537fd84660093a5bd2b229795"
+    },
+    "param_json": {
+     "path": "geometry/str-spill-pallet.param.json",
+     "bytes": 2069,
+     "sha256": "097ece3ebb361fbab7f699051773e65283d33673b5ca5f2200066522360f4407"
+    },
+    "svg_top": {
+     "path": "svg/plan/str-spill-pallet-top.svg",
+     "bytes": 24533,
+     "sha256": "98afc29d8dc9351c5591ff1840cebf6112dffbc1e4b47a207958d0f798006ab7"
+    },
+    "svg_elev": {
+     "path": "svg/elev/str-spill-pallet-elev.svg",
+     "bytes": 24676,
+     "sha256": "ea8050e6788d04beba78cb2d7ff8264ea640ce5ddcf827d835dad1dbea1847a0"
+    },
+    "spec_json": {
+     "path": "geometry/structures/hazmat-pol/str-spill-pallet.spec.json",
+     "bytes": 3945,
+     "sha256": "402158f41c3359924d50b31e4e1c47e21c1c37da33aaa6e1b54924dc9594b526"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 182,
+    "faces": 168,
+    "edges": 457,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 1.245,
+     "d": 1.27,
+     "h": 0.279,
+     "y_min": 0.0,
+     "y_max": 0.279
+    },
+    "bbox_delta_m": {
+     "dw": 0.075,
+     "dd": 0.05,
+     "dh": 0.021
+    },
+    "groups": 3
+   }
+  },
+  {
+   "family_id": "STR-CAB-FLAM",
+   "group": "HAZMAT & POL",
+   "label": "Flammable Storage Cabinet",
+   "containment_class": "liquid",
+   "dimensions_m": {
+    "w": 1.09,
+    "d": 0.46,
+    "h": 1.65
+   },
+   "clearance_m": {
+    "front": 1.15,
+    "rear": 0.05,
+    "left": 0.05,
+    "right": 0.05,
+    "overhead": 0.15
+   },
+   "sizing_variants_count": 4,
+   "finish_variants_count": 1,
+   "files": {
+    "obj": {
+     "path": "obj/str-cab-flam.obj",
+     "bytes": 13307,
+     "sha256": "6c15e955d27be4379af506f9731ef63c3a51927f6e2ad8cd815fcbe7989df78f"
+    },
+    "param_json": {
+     "path": "geometry/str-cab-flam.param.json",
+     "bytes": 4350,
+     "sha256": "64172866b1577ce3d7647dca774d068b86447cf06091e16ba42a34030ec8531e"
+    },
+    "svg_top": {
+     "path": "svg/plan/str-cab-flam-top.svg",
+     "bytes": 41892,
+     "sha256": "79dac517e291ac21e7196755ca131327f4d11963a6fbf24e21bd11443f6d1b9d"
+    },
+    "svg_elev": {
+     "path": "svg/elev/str-cab-flam-elev.svg",
+     "bytes": 42311,
+     "sha256": "8e0ca4b93b2ea5262daa1d5a0dac151234932834e32c326602cb588f9b185d3b"
+    },
+    "spec_json": {
+     "path": "geometry/structures/hazmat-pol/str-cab-flam.spec.json",
+     "bytes": 6623,
+     "sha256": "9fa213f5421ebbb5e413ea41f2c82a85d45dbb05315e5dc124b4ef46ad6dc5d8"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 300,
+    "faces": 294,
+    "edges": 770,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 1.122,
+     "d": 0.528,
+     "h": 1.65,
+     "y_min": 0.0,
+     "y_max": 1.65
+    },
+    "bbox_delta_m": {
+     "dw": 0.032,
+     "dd": 0.068,
+     "dh": 0.0
+    },
+    "groups": 7
+   }
+  },
+  {
+   "family_id": "STR-HAZMAT-LOCKER",
+   "group": "HAZMAT & POL",
+   "label": "HAZMAT Outdoor Storage Locker",
+   "containment_class": "liquid",
+   "dimensions_m": {
+    "w": 3.05,
+    "d": 1.83,
+    "h": 2.59
+   },
+   "clearance_m": {
+    "front": 2.1,
+    "rear": 0.6,
+    "left": 0.6,
+    "right": 0.6,
+    "overhead": 0.6
+   },
+   "sizing_variants_count": 0,
+   "finish_variants_count": 2,
+   "files": {
+    "obj": {
+     "path": "obj/str-hazmat-locker.obj",
+     "bytes": 9911,
+     "sha256": "3606d7fc0fd9effc360b985c0b96652495606702de147025e8d134db39377d64"
+    },
+    "param_json": {
+     "path": "geometry/str-hazmat-locker.param.json",
+     "bytes": 2377,
+     "sha256": "cc0d7b44c39c8e4dd4d24f6b0aa395b1c9408d7485dec03e0bbe64ea30b72c89"
+    },
+    "svg_top": {
+     "path": "svg/plan/str-hazmat-locker-top.svg",
+     "bytes": 26979,
+     "sha256": "6d33c93931af9343472e7902d5d18131df54bdc8c20efeb36ba846063c9d77ca"
+    },
+    "svg_elev": {
+     "path": "svg/elev/str-hazmat-locker-elev.svg",
+     "bytes": 26930,
+     "sha256": "a47afdb18df2a9b38053375041ab7e089c31eaf7cb88b6e65abe221a8756dec6"
+    },
+    "spec_json": {
+     "path": "geometry/structures/hazmat-pol/str-hazmat-locker.spec.json",
+     "bytes": 4146,
+     "sha256": "ce305f7f841c16cf09f4da716154de053cb0f254d5335d53017a53bce9c55373"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 236,
+    "faces": 183,
+    "edges": 534,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 3.29,
+     "d": 2.03,
+     "h": 2.59,
+     "y_min": 0.0,
+     "y_max": 2.59
+    },
+    "bbox_delta_m": {
+     "dw": 0.24,
+     "dd": 0.2,
+     "dh": 0.0
+    },
+    "groups": 4
+   }
+  },
+  {
+   "family_id": "STR-SPILL-KIT",
+   "group": "HAZMAT & POL",
+   "label": "Spill Kit Station / Yellow Overpack Drum",
+   "containment_class": "liquid",
+   "dimensions_m": {
+    "w": 0.61,
+    "d": 0.61,
+    "h": 1.07
+   },
+   "clearance_m": {
+    "front": 0.91,
+    "rear": 0.15,
+    "left": 0.15,
+    "right": 0.15,
+    "overhead": 0.45
+   },
+   "sizing_variants_count": 1,
+   "finish_variants_count": 1,
+   "files": {
+    "obj": {
+     "path": "obj/str-spill-kit.obj",
+     "bytes": 12839,
+     "sha256": "a15eaa7a8d963a6c7b87f535459192d2543739cac6a781e843687e4032df1947"
+    },
+    "param_json": {
+     "path": "geometry/str-spill-kit.param.json",
+     "bytes": 2552,
+     "sha256": "6b8bcd88dbfb68a72ae5ab64f21649885bfa83cedc3b5601d71fb91875a7eda7"
+    },
+    "svg_top": {
+     "path": "svg/plan/str-spill-kit-top.svg",
+     "bytes": 44324,
+     "sha256": "34adc7f9c1cd6650ea724554447a97af6ca52431be53453e91f1af90e64ee4b0"
+    },
+    "svg_elev": {
+     "path": "svg/elev/str-spill-kit-elev.svg",
+     "bytes": 44267,
+     "sha256": "d840a3727a8e43ad6fe5ebfd0e192166c7e38054da88c4d2dbe7e793b400e884"
+    },
+    "spec_json": {
+     "path": "geometry/structures/hazmat-pol/str-spill-kit.spec.json",
+     "bytes": 3989,
+     "sha256": "312bf4cfc515b756a2cb22712c0c4372a3cefa099c008dc87a8271b419b28784"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 275,
+    "faces": 308,
+    "edges": 797,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 0.6419,
+     "d": 0.6283,
+     "h": 1.07,
+     "y_min": 0.0,
+     "y_max": 1.07
+    },
+    "bbox_delta_m": {
+     "dw": 0.0319,
+     "dd": 0.0183,
+     "dh": 0.0
+    },
+    "groups": 3
+   }
+  },
+  {
+   "family_id": "STR-CART-ROLLING",
+   "group": "Shop Support",
+   "label": "Rolling Service Cart / Trolley",
+   "containment_class": "surface",
+   "dimensions_m": {
+    "w": 0.91,
+    "d": 0.48,
+    "h": 0.89
+   },
+   "clearance_m": {
+    "front": 0.76,
+    "rear": 0.76,
+    "left": 0.6,
+    "right": 0.6,
+    "overhead": 0.5
+   },
+   "sizing_variants_count": 3,
+   "finish_variants_count": 2,
+   "files": {
+    "obj": {
+     "path": "obj/str-cart-rolling.obj",
+     "bytes": 17373,
+     "sha256": "0b72e5d183bdfccc4f0273eb85f28ce7d21a401f06234f2ea01c427c6c0dda8c"
+    },
+    "param_json": {
+     "path": "geometry/str-cart-rolling.param.json",
+     "bytes": 4315,
+     "sha256": "e165c033c45677e6a25963fbf6e77ad9e751ab31870f0eb517d2869f337c6e14"
+    },
+    "svg_top": {
+     "path": "svg/plan/str-cart-rolling-top.svg",
+     "bytes": 57220,
+     "sha256": "61f25d4702a4ee445fdd30794337841f803cf6344ffee953c85297337b36d945"
+    },
+    "svg_elev": {
+     "path": "svg/elev/str-cart-rolling-elev.svg",
+     "bytes": 57057,
+     "sha256": "9ecfd757d5a90f72139f2656baa078bee46af5878662f2ec0e1e5511c475f89b"
+    },
+    "spec_json": {
+     "path": "geometry/structures/shop-support/str-cart-rolling.spec.json",
+     "bytes": 5730,
+     "sha256": "77169af9dfcc93e3085ca19701af04ef4ea18554f4fa3a1309037e641cda00fb"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 386,
+    "faces": 407,
+    "edges": 1014,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 1.0468,
+     "d": 0.46,
+     "h": 0.9034,
+     "y_min": 0.0006,
+     "y_max": 0.904
+    },
+    "bbox_delta_m": {
+     "dw": 0.1368,
+     "dd": 0.02,
+     "dh": 0.0134
+    },
+    "groups": 4
+   }
+  },
+  {
+   "family_id": "STR-JACK-STAND",
+   "group": "Shop Support",
+   "label": "Rated Jack Stand / Axle Stand Pair",
+   "containment_class": "none",
+   "dimensions_m": {
+    "w": 0.3,
+    "d": 0.3,
+    "h": 0.46
+   },
+   "clearance_m": {
+    "front": 0.4,
+    "rear": 0.4,
+    "left": 0.4,
+    "right": 0.4,
+    "overhead": 0.3
+   },
+   "sizing_variants_count": 0,
+   "finish_variants_count": 2,
+   "files": {
+    "obj": {
+     "path": "obj/str-jack-stand.obj",
+     "bytes": 8489,
+     "sha256": "2842f2e3b05edd78d96bf8d36dddd29881e90e5fabd6d469b614662a35a70f79"
+    },
+    "param_json": {
+     "path": "geometry/str-jack-stand.param.json",
+     "bytes": 2348,
+     "sha256": "dc4203137f82d7be28827d15d84ec772b1e9e4389f8dcf17d742fd1f84468f2b"
+    },
+    "svg_top": {
+     "path": "svg/plan/str-jack-stand-top.svg",
+     "bytes": 28301,
+     "sha256": "fa8d66b37c313321e761177a512c2d076b8be24480b149474c2935afa380ba30"
+    },
+    "svg_elev": {
+     "path": "svg/elev/str-jack-stand-elev.svg",
+     "bytes": 28333,
+     "sha256": "c8f5915f879abfa935320922e712a4e4a5314ce2eab24da05c40c01cef453e21"
+    },
+    "spec_json": {
+     "path": "geometry/structures/shop-support/str-jack-stand.spec.json",
+     "bytes": 4025,
+     "sha256": "8706ef1eee2de094e70666948a0f2f2cfa9170fee8830920a92042b075a5d31c"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 194,
+    "faces": 198,
+    "edges": 474,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 0.35,
+     "d": 0.35,
+     "h": 0.46,
+     "y_min": 0.0,
+     "y_max": 0.46
+    },
+    "bbox_delta_m": {
+     "dw": 0.05,
+     "dd": 0.05,
+     "dh": 0.0
+    },
+    "groups": 4
+   }
+  },
+  {
+   "family_id": "STR-JACK-FLOOR",
+   "group": "Shop Support",
+   "label": "Floor Jack / Transmission Jack",
+   "containment_class": "none",
+   "dimensions_m": {
+    "w": 0.4,
+    "d": 0.9,
+    "h": 1.22
+   },
+   "clearance_m": {
+    "front": 1.2,
+    "rear": 0.6,
+    "left": 0.3,
+    "right": 0.3,
+    "overhead": 0.4
+   },
+   "sizing_variants_count": 0,
+   "finish_variants_count": 2,
+   "files": {
+    "obj": {
+     "path": "obj/str-jack-floor.obj",
+     "bytes": 12463,
+     "sha256": "0065fdbbffee365766f9763e433a06e14a1d08eda00acc6e178a275b2eef83bc"
+    },
+    "param_json": {
+     "path": "geometry/str-jack-floor.param.json",
+     "bytes": 2421,
+     "sha256": "9671af800642fb9bf37204a9d22705b2e2ce21a65a3731b698809bdc6cc03f78"
+    },
+    "svg_top": {
+     "path": "svg/plan/str-jack-floor-top.svg",
+     "bytes": 45855,
+     "sha256": "b229a8386c3a8172e4be0cf8799a4108c3188cc7af3a451a2720fc1a38254280"
+    },
+    "svg_elev": {
+     "path": "svg/elev/str-jack-floor-elev.svg",
+     "bytes": 45919,
+     "sha256": "e37be61e11dd03023924beed09b9952731407a72b39d1a4614412c1f03a42d95"
+    },
+    "spec_json": {
+     "path": "geometry/structures/shop-support/str-jack-floor.spec.json",
+     "bytes": 4370,
+     "sha256": "73be174a1b6603b26c049dfbec922540c5a7a5d36e38977abcc2e6b1cb3a093e"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 265,
+    "faces": 328,
+    "edges": 714,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 0.39,
+     "d": 0.9033,
+     "h": 1.2258,
+     "y_min": 0.0,
+     "y_max": 1.2258
+    },
+    "bbox_delta_m": {
+     "dw": 0.01,
+     "dd": 0.0033,
+     "dh": 0.0058
+    },
+    "groups": 5
+   }
+  },
+  {
+   "family_id": "STR-AIR-COMP",
+   "group": "Shop Support",
+   "label": "Air Compressor / Hose Reel Station",
+   "containment_class": "none",
+   "dimensions_m": {
+    "w": 0.76,
+    "d": 0.66,
+    "h": 1.83
+   },
+   "clearance_m": {
+    "front": 0.91,
+    "rear": 0.3,
+    "left": 0.3,
+    "right": 0.3,
+    "overhead": 0.3
+   },
+   "sizing_variants_count": 0,
+   "finish_variants_count": 1,
+   "files": {
+    "obj": {
+     "path": "obj/str-air-comp.obj",
+     "bytes": 19077,
+     "sha256": "3b4dc43a7645e7cdcdad071e50ac3abe8611dcdf2c813895c1225f460275fa71"
+    },
+    "param_json": {
+     "path": "geometry/str-air-comp.param.json",
+     "bytes": 2008,
+     "sha256": "cba868a2c38c8f6bf3c9e775a437f3e1e70a62103940c6d381c582d2de273770"
+    },
+    "svg_top": {
+     "path": "svg/plan/str-air-comp-top.svg",
+     "bytes": 71055,
+     "sha256": "ca87cc2873d5a2d65610f6b1ec44da553dbf49af249f2aadf20fc38495e89f2d"
+    },
+    "svg_elev": {
+     "path": "svg/elev/str-air-comp-elev.svg",
+     "bytes": 70814,
+     "sha256": "1a49ef6e6f7291ea4b9cc4f29e4540162448ba47975b0f621a965815037da5bd"
+    },
+    "spec_json": {
+     "path": "geometry/structures/shop-support/str-air-comp.spec.json",
+     "bytes": 4248,
+     "sha256": "f698878052f5332d8ae64c3459a25953058a319a48dd796cff093e181ca29de5"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 399,
+    "faces": 504,
+    "edges": 1129,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 0.875,
+     "d": 0.62,
+     "h": 1.79,
+     "y_min": 0.0,
+     "y_max": 1.79
+    },
+    "bbox_delta_m": {
+     "dw": 0.115,
+     "dd": 0.04,
+     "dh": 0.04
+    },
+    "groups": 6
+   }
+  },
+  {
+   "family_id": "STR-BATT-RACK",
+   "group": "Utilities & Power",
+   "label": "Battery Charging Rack / Maintainer Bench",
+   "containment_class": "surface",
+   "dimensions_m": {
+    "w": 1.22,
+    "d": 0.61,
+    "h": 1.52
+   },
+   "clearance_m": {
+    "front": 1.07,
+    "rear": 0.15,
+    "left": 0.15,
+    "right": 0.15,
+    "overhead": 0.45
+   },
+   "sizing_variants_count": 0,
+   "finish_variants_count": 2,
+   "files": {
+    "obj": {
+     "path": "obj/str-batt-rack.obj",
+     "bytes": 13420,
+     "sha256": "1530b88ae518bc7fbd5eae145523dc0095a56a3295315610075864e3a827495c"
+    },
+    "param_json": {
+     "path": "geometry/str-batt-rack.param.json",
+     "bytes": 2366,
+     "sha256": "7353a508b5906db84dbc2a52f492dc93f82611a8659cab6adcfca7c60734bb56"
+    },
+    "svg_top": {
+     "path": "svg/plan/str-batt-rack-top.svg",
+     "bytes": 43616,
+     "sha256": "9a858a007b298d347a0f4a961df44ca7779261e6cba79e2c3ebc656678754ef0"
+    },
+    "svg_elev": {
+     "path": "svg/elev/str-batt-rack-elev.svg",
+     "bytes": 43739,
+     "sha256": "602d11962a848e138c3623025d27387334e99aef1ce69660946a2d0e199e6ad4"
+    },
+    "spec_json": {
+     "path": "geometry/structures/utilities-power/str-batt-rack.spec.json",
+     "bytes": 4280,
+     "sha256": "db3e45e46965e303b34ed1d2542f39b2de8d084aa9108a20ce1e784463562621"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 300,
+    "faces": 306,
+    "edges": 738,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 1.21,
+     "d": 0.608,
+     "h": 1.52,
+     "y_min": 0.0,
+     "y_max": 1.52
+    },
+    "bbox_delta_m": {
+     "dw": 0.01,
+     "dd": 0.002,
+     "dh": 0.0
+    },
+    "groups": 5
+   }
+  },
+  {
+   "family_id": "STR-REEL-CABLE",
+   "group": "Utilities & Power",
+   "label": "Cable / Hose / Tape Reel",
+   "containment_class": "none",
+   "dimensions_m": {
+    "w": 0.46,
+    "d": 0.46,
+    "h": 0.51
+   },
+   "clearance_m": {
+    "front": 1.2,
+    "rear": 0.1,
+    "left": 0.15,
+    "right": 0.15,
+    "overhead": 0.15
+   },
+   "sizing_variants_count": 0,
+   "finish_variants_count": 2,
+   "files": {
+    "obj": {
+     "path": "obj/str-reel-cable.obj",
+     "bytes": 18666,
+     "sha256": "59ab674e49fd412d3c285f81895a0ccd929befe5f7709c2aacfc6fb88d6a3c69"
+    },
+    "param_json": {
+     "path": "geometry/str-reel-cable.param.json",
+     "bytes": 2339,
+     "sha256": "a998a0b2187f139b160d0af6b4045bbdb7ea52e59efd5181a006df4b91e45373"
+    },
+    "svg_top": {
+     "path": "svg/plan/str-reel-cable-top.svg",
+     "bytes": 72386,
+     "sha256": "add972b265069c0b9c23e7bbc2530a9935e9a5cd1a696483837e64e8808ebd2a"
+    },
+    "svg_elev": {
+     "path": "svg/elev/str-reel-cable-elev.svg",
+     "bytes": 72587,
+     "sha256": "dc5fb61d126d7ffb4fb6c49869ddca4c5f6395532d52df72fca70a082c67c0d8"
+    },
+    "spec_json": {
+     "path": "geometry/structures/utilities-power/str-reel-cable.spec.json",
+     "bytes": 3994,
+     "sha256": "da6b19826dac52a4471ffe38c48e4c7b6690fdad1af15d17797f534cd29a68ae"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 392,
+    "faces": 525,
+    "edges": 1068,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 0.44,
+     "d": 0.47,
+     "h": 0.5017,
+     "y_min": 0.0,
+     "y_max": 0.5017
+    },
+    "bbox_delta_m": {
+     "dw": 0.02,
+     "dd": 0.01,
+     "dh": 0.0083
+    },
+    "groups": 4
+   }
+  },
+  {
+   "family_id": "STR-CYL-CAGE",
+   "group": "Utilities & Power",
+   "label": "Compressed Gas Cylinder Cage / Rack",
+   "containment_class": "slot",
+   "dimensions_m": {
+    "w": 1.22,
+    "d": 0.76,
+    "h": 1.83
+   },
+   "clearance_m": {
+    "front": 1.22,
+    "rear": 0.15,
+    "left": 0.15,
+    "right": 0.15,
+    "overhead": 0.3
+   },
+   "sizing_variants_count": 0,
+   "finish_variants_count": 2,
+   "files": {
+    "obj": {
+     "path": "obj/str-cyl-cage.obj",
+     "bytes": 44685,
+     "sha256": "096a51efd99636079f02f473ede7abc23a82548d386acd7d7bab8a773ced61b7"
+    },
+    "param_json": {
+     "path": "geometry/str-cyl-cage.param.json",
+     "bytes": 2397,
+     "sha256": "8abf628eb1d890162d15cd66786d31e7ef00c87782b09dbd6528af9549bb03f5"
+    },
+    "svg_top": {
+     "path": "svg/plan/str-cyl-cage-top.svg",
+     "bytes": 146698,
+     "sha256": "2729874467b0f70e0296b5244bf485623fe71fc1be38e465c6394124ba8f5618"
+    },
+    "svg_elev": {
+     "path": "svg/elev/str-cyl-cage-elev.svg",
+     "bytes": 147187,
+     "sha256": "3834622091cc242c8e0591eaeae6209480649175e627fce0df1107dbce197110"
+    },
+    "spec_json": {
+     "path": "geometry/structures/utilities-power/str-cyl-cage.spec.json",
+     "bytes": 4305,
+     "sha256": "86de35ce61de9d64f0d8f3432f87b9c823924c7dddd229a09111423756e85f25"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 994,
+    "faces": 1028,
+    "edges": 2752,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 1.266,
+     "d": 0.805,
+     "h": 1.83,
+     "y_min": 0.0,
+     "y_max": 1.83
+    },
+    "bbox_delta_m": {
+     "dw": 0.046,
+     "dd": 0.045,
+     "dh": 0.0
+    },
+    "groups": 5
+   }
+  },
+  {
+   "family_id": "STR-DESK-OPS",
+   "group": "Admin & Ops",
+   "label": "Desk / Ops Counter / Dispatch Counter",
+   "containment_class": "surface",
+   "dimensions_m": {
+    "w": 1.52,
+    "d": 0.76,
+    "h": 0.76
+   },
+   "clearance_m": {
+    "front": 1.07,
+    "rear": 0.05,
+    "left": 0.1,
+    "right": 0.1,
+    "overhead": 0.6
+   },
+   "sizing_variants_count": 0,
+   "finish_variants_count": 2,
+   "files": {
+    "obj": {
+     "path": "obj/str-desk-ops.obj",
+     "bytes": 5978,
+     "sha256": "0a2d13f6a95f2264f203caa1ac9f2f7bb4ce58b848d3a6bdf288ae25cb2a0afa"
+    },
+    "param_json": {
+     "path": "geometry/str-desk-ops.param.json",
+     "bytes": 2590,
+     "sha256": "f11a38084a7fddcbef2895a83aed9e28a45b7f82e3fdc9c2f4695d31ff8d5f69"
+    },
+    "svg_top": {
+     "path": "svg/plan/str-desk-ops-top.svg",
+     "bytes": 18152,
+     "sha256": "c9bf027be6fe2b652336104898c910539e309846bcda814ec02aa0a25f62e8c7"
+    },
+    "svg_elev": {
+     "path": "svg/elev/str-desk-ops-elev.svg",
+     "bytes": 18139,
+     "sha256": "e287da83034c53016ccc231f13887cb3e62b1acc8c4201167a3850219858ef19"
+    },
+    "spec_json": {
+     "path": "geometry/structures/admin-ops/str-desk-ops.spec.json",
+     "bytes": 4243,
+     "sha256": "3979793e68d2b6e7c33d108d3831e2467df4a43657706d2ebe579fc8e27f5548"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 136,
+    "faces": 122,
+    "edges": 337,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 1.52,
+     "d": 0.76,
+     "h": 0.764,
+     "y_min": 0.0,
+     "y_max": 0.764
+    },
+    "bbox_delta_m": {
+     "dw": 0.0,
+     "dd": 0.0,
+     "dh": 0.004
+    },
+    "groups": 4
+   }
+  },
+  {
+   "family_id": "STR-CAB-FILE",
+   "group": "Admin & Ops",
+   "label": "File Cabinet / Lockable Record Safe",
+   "containment_class": "document",
+   "dimensions_m": {
+    "w": 0.91,
+    "d": 0.46,
+    "h": 1.32
+   },
+   "clearance_m": {
+    "front": 0.91,
+    "rear": 0.05,
+    "left": 0.05,
+    "right": 0.05,
+    "overhead": 0.1
+   },
+   "sizing_variants_count": 0,
+   "finish_variants_count": 2,
+   "files": {
+    "obj": {
+     "path": "obj/str-cab-file.obj",
+     "bytes": 3890,
+     "sha256": "3cda8aba55432e7defbd730e90656f4f4c1a7ce1e25ffb146e5da96edc201438"
+    },
+    "param_json": {
+     "path": "geometry/str-cab-file.param.json",
+     "bytes": 2440,
+     "sha256": "ba4fbd3e8dedfcd90a0c9839e768ef71fbd777b4990b175254afa65b5734a56b"
+    },
+    "svg_top": {
+     "path": "svg/plan/str-cab-file-top.svg",
+     "bytes": 10150,
+     "sha256": "202b73e0faf754cc74e5af544bea262f3d5180845c41f76df96b73f74126544a"
+    },
+    "svg_elev": {
+     "path": "svg/elev/str-cab-file-elev.svg",
+     "bytes": 10149,
+     "sha256": "18cbcc27be6fd3727a6f272cee16098c6918b4587f5af9d1751c5a5944074bdc"
+    },
+    "spec_json": {
+     "path": "geometry/structures/admin-ops/str-cab-file.spec.json",
+     "bytes": 4416,
+     "sha256": "980b8f136685499be8857475ecbed17383cdd9cd3966f0ecc8f3afd28ca858a2"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 88,
+    "faces": 66,
+    "edges": 198,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 0.91,
+     "d": 0.49,
+     "h": 1.32,
+     "y_min": 0.0,
+     "y_max": 1.32
+    },
+    "bbox_delta_m": {
+     "dw": 0.0,
+     "dd": 0.03,
+     "dh": 0.0
+    },
+    "groups": 5
+   }
+  },
+  {
+   "family_id": "STR-BOARD-MMP",
+   "group": "Admin & Ops",
+   "label": "Whiteboard / Magnetic Status / MMP Board",
+   "containment_class": "document",
+   "dimensions_m": {
+    "w": 2.44,
+    "d": 0.1,
+    "h": 1.22
+   },
+   "clearance_m": {
+    "front": 1.22,
+    "rear": 0.0,
+    "left": 0.15,
+    "right": 0.15,
+    "overhead": 0.1
+   },
+   "sizing_variants_count": 0,
+   "finish_variants_count": 1,
+   "files": {
+    "obj": {
+     "path": "obj/str-board-mmp.obj",
+     "bytes": 7412,
+     "sha256": "d216a91e2dc3a380a9e501bec83a757756701bb3d72450b3183a2d25dcabcc5c"
+    },
+    "param_json": {
+     "path": "geometry/str-board-mmp.param.json",
+     "bytes": 1971,
+     "sha256": "ec77b74e83b81aefba5ee6ecfa3c32b558b1f9a36b7fa69bd63947b5119c194e"
+    },
+    "svg_top": {
+     "path": "svg/plan/str-board-mmp-top.svg",
+     "bytes": 20477,
+     "sha256": "bcf54f95e41309df332018c7f1fcb9e2a15b7191bc359c9a4c03c93b966c85c2"
+    },
+    "svg_elev": {
+     "path": "svg/elev/str-board-mmp-elev.svg",
+     "bytes": 20465,
+     "sha256": "ea5ac87b3509b44e1931bbbb01ce782c778dee28c9587575ff3ef13afe2f5193"
+    },
+    "spec_json": {
+     "path": "geometry/structures/admin-ops/str-board-mmp.spec.json",
+     "bytes": 4217,
+     "sha256": "0a115b611e8ca8c68fa3daea88ca137ecb9d657cf17784c58f30e383d23b3010"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 176,
+    "faces": 138,
+    "edges": 410,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 2.44,
+     "d": 0.18,
+     "h": 1.22,
+     "y_min": 0.0,
+     "y_max": 1.22
+    },
+    "bbox_delta_m": {
+     "dw": 0.0,
+     "dd": 0.08,
+     "dh": 0.0
+    },
+    "groups": 6
+   }
+  },
+  {
+   "family_id": "STR-SAFE-FE",
+   "group": "Safety",
+   "label": "Fire Extinguisher Station",
+   "containment_class": "none",
+   "dimensions_m": {
+    "w": 0.36,
+    "d": 0.3,
+    "h": 0.71
+   },
+   "clearance_m": {
+    "front": 0.91,
+    "rear": 0.05,
+    "left": 0.15,
+    "right": 0.15,
+    "overhead": 0.3
+   },
+   "sizing_variants_count": 0,
+   "finish_variants_count": 1,
+   "files": {
+    "obj": {
+     "path": "obj/str-safe-fe.obj",
+     "bytes": 15880,
+     "sha256": "65152bee06ea569e72ff91f5d55fa1ac8a28e0843b6863024cd13203cf68e740"
+    },
+    "param_json": {
+     "path": "geometry/str-safe-fe.param.json",
+     "bytes": 1898,
+     "sha256": "2c15dbae1f460e6b76780032b5fb2ad482e4d022a5816fc38d0f09e78d727a59"
+    },
+    "svg_top": {
+     "path": "svg/plan/str-safe-fe-top.svg",
+     "bytes": 58182,
+     "sha256": "dfb582f043dac22297581e253035cf6167421801b9579f9a677bb4ff122f504f"
+    },
+    "svg_elev": {
+     "path": "svg/elev/str-safe-fe-elev.svg",
+     "bytes": 57998,
+     "sha256": "31b41d204efd1ea7bf0ca18359384744b0209c1aaa087e87c578229cafa77fa3"
+    },
+    "spec_json": {
+     "path": "geometry/structures/safety/str-safe-fe.spec.json",
+     "bytes": 3642,
+     "sha256": "12efdd79566de560ccf581bf3b52b4a517d923f3fa3c7499d0902d420e77f6bc"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 339,
+    "faces": 412,
+    "edges": 953,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 0.28,
+     "d": 0.26,
+     "h": 0.665,
+     "y_min": 0.005,
+     "y_max": 0.67
+    },
+    "bbox_delta_m": {
+     "dw": 0.08,
+     "dd": 0.04,
+     "dh": 0.045
+    },
+    "groups": 4
+   }
+  },
+  {
+   "family_id": "STR-SHELF-LIGHT",
+   "group": "Racking & Storage",
+   "label": "Shelving, Light Post and Deck",
+   "containment_class": "surface",
+   "dimensions_m": {
+    "w": 1.2192,
+    "d": 0.4572,
+    "h": 1.8288
+   },
+   "clearance_m": {
+    "front": 0.91,
+    "rear": 0.05,
+    "left": 0.05,
+    "right": 0.05,
+    "overhead": 0.15
+   },
+   "sizing_variants_count": 5,
+   "finish_variants_count": 2,
+   "deck_material_axis": [
+    "wire",
+    "metal",
+    "wood",
+    "plastic"
+   ],
+   "files": {
+    "obj": {
+     "path": "obj/str-shelf-light-wire.obj",
+     "bytes": 13655,
+     "sha256": "ef9fefc318a01d0757b117c3318eeeee6d47182a458fb46802a7f603a198d64b"
+    },
+    "param_json": {
+     "path": "geometry/str-shelf-light.param.json",
+     "bytes": 12882,
+     "sha256": "e0bb56566b1baf42af578f73cd6ab54823089475c982cf7debe5eb8f5b968adf"
+    },
+    "svg_top": {
+     "path": "svg/plan/str-shelf-light-top.svg",
+     "bytes": 40584,
+     "sha256": "d39ccc57ad13bab021378dc369fca90f9383b9552f8d310e8848ae74619d72de"
+    },
+    "svg_elev": {
+     "path": "svg/elev/str-shelf-light-elev.svg",
+     "bytes": 40727,
+     "sha256": "1d2426b4cc81a97835198b5d6acb2076a3d3af9c1ee342ee0b5f2a511f0b5094"
+    },
+    "spec_json": {
+     "path": "geometry/structures/racking-storage/str-shelf-light.spec.json",
+     "bytes": 3633,
+     "sha256": "16dcc6ef6bddcd17ba9fba1210d36b9a31048c24eab8d88dd82271b7c63199d5"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 318,
+    "faces": 280,
+    "groups": 4,
+    "edges": 804,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 1.2692,
+     "d": 0.5072,
+     "h": 1.8288,
+     "y_min": 0.0,
+     "y_max": 1.8288
+    },
+    "bbox_delta_m": {
+     "dw": 0.05,
+     "dd": 0.05,
+     "dh": 0.0
+    }
+   }
+  },
+  {
+   "family_id": "STR-LOCKER",
+   "group": "Racking & Storage",
+   "label": "Custody Locker",
+   "containment_class": "slot",
+   "dimensions_m": {
+    "w": 0.91,
+    "d": 0.46,
+    "h": 1.83
+   },
+   "clearance_m": {
+    "front": 1.07,
+    "rear": 0.05,
+    "left": 0.05,
+    "right": 0.05,
+    "overhead": 0.15
+   },
+   "sizing_variants_count": 3,
+   "finish_variants_count": 1,
+   "form_acceptance": {
+    "form": "single_form",
+    "finish": "FIN-GREY-MATTE",
+    "basis": "pack-asset-layout section 12: authored single form from the catalog anchor; parametric sourcing not taken; the catalog entry stands in the spec record's param_metadata."
+   },
+   "files": {
+    "obj": {
+     "path": "obj/racking-storage/str-locker.obj",
+     "bytes": 21326,
+     "sha256": "5fc2d89348654ff99c7d0e97fc857c57e2c84045313a9411f300a15024cd95d9"
+    },
+    "svg_top": {
+     "path": "svg/plan/racking-storage/str-locker-top.svg",
+     "bytes": 1393,
+     "sha256": "05e2719588e42330d7061d216ae6e8b663f85660e06a94aa4d222b832feaed5b"
+    },
+    "svg_elev": {
+     "path": "svg/elev/racking-storage/str-locker-elev.svg",
+     "bytes": 1940,
+     "sha256": "6f1044bc297c8b08bd54186d4835c2f4d58e1b9113927362a27768a798249dfc"
+    },
+    "spec_json": {
+     "path": "geometry/structures/racking-storage/str-locker.spec.json",
+     "bytes": 6139,
+     "sha256": "d4bfe240703358af1f9ffd81fbfa1d66a9c9b3ea79d637769d7bc3e9de1768e0"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 456,
+    "faces": 684,
+    "edges": 1026,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 0.91,
+     "d": 0.48,
+     "h": 1.83,
+     "y_min": 0.0,
+     "y_max": 1.83
+    },
+    "bbox_delta_m": {
+     "dw": 0.0,
+     "dd": 0.02,
+     "dh": 0.0
+    },
+    "groups": 6
+   }
+  },
+  {
+   "family_id": "STR-SHELF",
+   "group": "Racking & Storage",
+   "label": "Industrial Shelving Unit",
+   "containment_class": "slot",
+   "dimensions_m": {
+    "w": 1.22,
+    "d": 0.61,
+    "h": 1.83
+   },
+   "clearance_m": {
+    "front": 0.91,
+    "rear": 0.05,
+    "left": 0.05,
+    "right": 0.05,
+    "overhead": 0.3
+   },
+   "sizing_variants_count": 5,
+   "finish_variants_count": 2,
+   "form_acceptance": {
+    "form": "single_form",
+    "finish": "FIN-GREY-MATTE",
+    "basis": "pack-asset-layout section 12: authored single form from the catalog anchor; parametric sourcing not taken; the catalog entry stands in the spec record's param_metadata."
+   },
+   "files": {
+    "obj": {
+     "path": "obj/racking-storage/str-shelf-steel.obj",
+     "bytes": 6126,
+     "sha256": "4a1c76af7e46dd70c6d662e7a8f444802665008d9e5c844c1d46fb7e85793083"
+    },
+    "svg_top": {
+     "path": "svg/plan/racking-storage/str-shelf-steel-top.svg",
+     "bytes": 1410,
+     "sha256": "576d545e7eb98ff58b90f9a61aa4cf9f3b32d0619682621fd001708dc5194a5b"
+    },
+    "svg_elev": {
+     "path": "svg/elev/racking-storage/str-shelf-steel-elev.svg",
+     "bytes": 2342,
+     "sha256": "89de0d5f227b84ce0ff3d04f6addcf462442478b843544e47bf660d3df1103ab"
+    },
+    "spec_json": {
+     "path": "geometry/structures/racking-storage/str-shelf-steel.spec.json",
+     "bytes": 6857,
+     "sha256": "3d4316bef7f74d93daf529c25e975c33d6afcdc980c342736550f61d4632afcf"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 136,
+    "faces": 204,
+    "edges": 306,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 1.21,
+     "d": 0.59,
+     "h": 1.83,
+     "y_min": 0.0,
+     "y_max": 1.83
+    },
+    "bbox_delta_m": {
+     "dw": 0.01,
+     "dd": 0.02,
+     "dh": 0.0
+    },
+    "groups": 3
+   }
+  },
+  {
+   "family_id": "STR-CONT-ISO",
+   "group": "Racking & Storage",
+   "label": "Shipping Container (ISO 20 ft / QUADCON)",
+   "containment_class": "bulk",
+   "dimensions_m": {
+    "w": 6.06,
+    "d": 2.44,
+    "h": 2.59
+   },
+   "clearance_m": {
+    "front": 3.05,
+    "rear": 0.6,
+    "left": 0.6,
+    "right": 0.6,
+    "overhead": 0.6
+   },
+   "sizing_variants_count": 0,
+   "finish_variants_count": 2,
+   "form_acceptance": {
+    "form": "single_form",
+    "finish": "FIN-CARC-GREEN",
+    "basis": "pack-asset-layout section 12: authored single form from the catalog anchor; parametric sourcing not taken; the catalog entry stands in the spec record's param_metadata."
+   },
+   "files": {
+    "obj": {
+     "path": "obj/racking-storage/str-cont-iso.obj",
+     "bytes": 26496,
+     "sha256": "6228bf6a083417bfdb17423349974bffd2ccb93572f94177a722fcf642f3f0d3"
+    },
+    "svg_top": {
+     "path": "svg/plan/racking-storage/str-cont-iso-top.svg",
+     "bytes": 1451,
+     "sha256": "b9bd519812efe861576f42357e4b870fe1cab48749db0076ebbbdee9d44c079e"
+    },
+    "svg_elev": {
+     "path": "svg/elev/racking-storage/str-cont-iso-elev.svg",
+     "bytes": 4780,
+     "sha256": "27a2ac4adcee037ce44ec6f47ce67df86a9e8cdd5dfb0a6b871a869e9c38526a"
+    },
+    "spec_json": {
+     "path": "geometry/structures/racking-storage/str-cont-iso.spec.json",
+     "bytes": 5161,
+     "sha256": "c45233b6dc6cd20e04b44822ed5bc882873ef06f54cddf8e7dd47b7e9b7813d0"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 560,
+    "faces": 840,
+    "edges": 1260,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 6.06,
+     "d": 2.44,
+     "h": 2.59,
+     "y_min": 0.0,
+     "y_max": 2.59
+    },
+    "bbox_delta_m": {
+     "dw": 0.0,
+     "dd": 0.0,
+     "dh": 0.0
+    },
+    "groups": 6
+   }
+  },
+  {
+   "family_id": "STR-CRATE",
+   "group": "Racking & Storage",
+   "label": "Crate (Wooden / PPE)",
+   "containment_class": "bulk",
+   "dimensions_m": {
+    "w": 1.22,
+    "d": 1.02,
+    "h": 0.91
+   },
+   "clearance_m": {
+    "front": 1.5,
+    "rear": 0.1,
+    "left": 0.1,
+    "right": 0.1,
+    "overhead": 0.9
+   },
+   "sizing_variants_count": 1,
+   "finish_variants_count": 2,
+   "form_acceptance": {
+    "form": "single_form",
+    "finish": "FIN-WOOD-DUNNAGE",
+    "basis": "pack-asset-layout section 12: authored single form from the catalog anchor; parametric sourcing not taken; the catalog entry stands in the spec record's param_metadata."
+   },
+   "files": {
+    "obj": {
+     "path": "obj/racking-storage/str-crate.obj",
+     "bytes": 9966,
+     "sha256": "0ebde8d2b7d282e4fb56bc39b06d2acc9a744ed33ad6fc3c89e9a30ebd817aad"
+    },
+    "svg_top": {
+     "path": "svg/plan/racking-storage/str-crate-top.svg",
+     "bytes": 1525,
+     "sha256": "4c1fdfbe9d90b1067ab4de185c2df146a4b812bc6434c552c1f296bd274e9d01"
+    },
+    "svg_elev": {
+     "path": "svg/elev/racking-storage/str-crate-elev.svg",
+     "bytes": 2056,
+     "sha256": "db633b1f781edd81e687096ae96b0f65a2d17ff80b0db6d90519e763c54ff797"
+    },
+    "spec_json": {
+     "path": "geometry/structures/racking-storage/str-crate.spec.json",
+     "bytes": 4926,
+     "sha256": "5d77a717fc2e8c45c0ecb70456713c0eb7b88506af9375f11d4df5046bcb90ba"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 216,
+    "faces": 324,
+    "edges": 486,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 1.22,
+     "d": 1.02,
+     "h": 0.91,
+     "y_min": 0.0,
+     "y_max": 0.91
+    },
+    "bbox_delta_m": {
+     "dw": 0.0,
+     "dd": 0.0,
+     "dh": 0.0
+    },
+    "groups": 4
+   }
+  },
+  {
+   "family_id": "STR-KIT-CASE",
+   "group": "Racking & Storage",
+   "label": "Kit Case / Hard Case / Pack",
+   "containment_class": "slot",
+   "dimensions_m": {
+    "w": 0.8,
+    "d": 0.52,
+    "h": 0.3
+   },
+   "clearance_m": {
+    "front": 0.6,
+    "rear": 0.1,
+    "left": 0.1,
+    "right": 0.1,
+    "overhead": 0.5
+   },
+   "sizing_variants_count": 3,
+   "finish_variants_count": 3,
+   "form_acceptance": {
+    "form": "single_form",
+    "finish": "FIN-CARC-GREEN",
+    "basis": "pack-asset-layout section 12: authored single form from the catalog anchor; parametric sourcing not taken; the catalog entry stands in the spec record's param_metadata."
+   },
+   "files": {
+    "obj": {
+     "path": "obj/racking-storage/str-kit-case.obj",
+     "bytes": 7305,
+     "sha256": "af15203fd9211bb48430acc1042856f0f1ebfb1c53f910333a1f78f0f64d2f03"
+    },
+    "svg_top": {
+     "path": "svg/plan/racking-storage/str-kit-case-top.svg",
+     "bytes": 1405,
+     "sha256": "e538f4af4ecaadeedf7dc21a82cb3f1c12a939a6ad367da2eb397270bfa4aa79"
+    },
+    "svg_elev": {
+     "path": "svg/elev/racking-storage/str-kit-case-elev.svg",
+     "bytes": 1949,
+     "sha256": "7b02650f90c599828a8ec70965248184d40052b64e21572fb62aa9206e0a6c91"
+    },
+    "spec_json": {
+     "path": "geometry/structures/racking-storage/str-kit-case.spec.json",
+     "bytes": 6965,
+     "sha256": "6639a927b06ddfea5bae76e038983b3110e44d0b01e946ef42947b1e63329604"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 160,
+    "faces": 240,
+    "edges": 360,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 0.808,
+     "d": 0.554,
+     "h": 0.3,
+     "y_min": 0.0,
+     "y_max": 0.3
+    },
+    "bbox_delta_m": {
+     "dw": 0.008,
+     "dd": 0.034,
+     "dh": 0.0
+    },
+    "groups": 6
+   }
+  },
+  {
+   "family_id": "STR-TOOL-CAB",
+   "group": "Racking & Storage",
+   "label": "Tool Cabinet / Roller Chest",
+   "containment_class": "slot",
+   "dimensions_m": {
+    "w": 1.07,
+    "d": 0.56,
+    "h": 1.02
+   },
+   "clearance_m": {
+    "front": 1.07,
+    "rear": 0.05,
+    "left": 0.15,
+    "right": 0.15,
+    "overhead": 0.8
+   },
+   "sizing_variants_count": 5,
+   "finish_variants_count": 2,
+   "form_acceptance": {
+    "form": "single_form",
+    "finish": "FIN-SAFETY-RED",
+    "basis": "pack-asset-layout section 12: authored single form from the catalog anchor; parametric sourcing not taken; the catalog entry stands in the spec record's param_metadata."
+   },
+   "files": {
+    "obj": {
+     "path": "obj/racking-storage/str-tool-cab.obj",
+     "bytes": 9877,
+     "sha256": "827bbd3bcc4f1c12c1cec081efc257b1abef54bd54e029dd3e81f3d17133080b"
+    },
+    "svg_top": {
+     "path": "svg/plan/racking-storage/str-tool-cab-top.svg",
+     "bytes": 1405,
+     "sha256": "a98e6e4487652e5e3f9fe3f2d931daac5a15bb75d91a1a29806fea11e8017466"
+    },
+    "svg_elev": {
+     "path": "svg/elev/racking-storage/str-tool-cab-elev.svg",
+     "bytes": 4855,
+     "sha256": "8900118bb00eaaef4a5e3848a791108a15694f059674bc9c533e4e11693a36b6"
+    },
+    "spec_json": {
+     "path": "geometry/structures/racking-storage/str-tool-cab.spec.json",
+     "bytes": 6919,
+     "sha256": "fea431b20bc1d1f03c76ba834f5f9e34161bf6da7a3f1ed69d7d88d7f12e8075"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 216,
+    "faces": 324,
+    "edges": 486,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 1.08,
+     "d": 0.581,
+     "h": 1.02,
+     "y_min": 0.0,
+     "y_max": 1.02
+    },
+    "bbox_delta_m": {
+     "dw": 0.01,
+     "dd": 0.021,
+     "dh": 0.0
+    },
+    "groups": 3
+   }
+  },
+  {
+   "family_id": "STR-SHADOW-BRD",
+   "group": "Racking & Storage",
+   "label": "Shadow Board / Tool Board",
+   "containment_class": "slot",
+   "dimensions_m": {
+    "w": 1.22,
+    "d": 0.1,
+    "h": 1.52
+   },
+   "clearance_m": {
+    "front": 0.91,
+    "rear": 0.0,
+    "left": 0.1,
+    "right": 0.1,
+    "overhead": 0.15
+   },
+   "sizing_variants_count": 0,
+   "finish_variants_count": 1,
+   "form_acceptance": {
+    "form": "single_form",
+    "finish": "FIN-GREY-MATTE",
+    "basis": "pack-asset-layout section 12: authored single form from the catalog anchor; parametric sourcing not taken; the catalog entry stands in the spec record's param_metadata."
+   },
+   "files": {
+    "obj": {
+     "path": "obj/racking-storage/str-shadow-brd.obj",
+     "bytes": 57956,
+     "sha256": "0f1fa88332e3dea4354ee88b888e5c6556799c86d988bb632eb199116c57c67f"
+    },
+    "svg_top": {
+     "path": "svg/plan/racking-storage/str-shadow-brd-top.svg",
+     "bytes": 1270,
+     "sha256": "15d457d0613d5e2725bc67e5f5d1fc58963549f855c1d4dc84da58724909d645"
+    },
+    "svg_elev": {
+     "path": "svg/elev/racking-storage/str-shadow-brd-elev.svg",
+     "bytes": 2357,
+     "sha256": "5f84fa828c2d8bafb9b3b99b5a964d31dbe8960d8f3237bc0b1a605b84e3eecd"
+    },
+    "spec_json": {
+     "path": "geometry/structures/racking-storage/str-shadow-brd.spec.json",
+     "bytes": 4054,
+     "sha256": "b91c521fbff15f640f898b55e2f1572dcb7623b218c4f65bfe80d5afde716827"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 1208,
+    "faces": 1812,
+    "edges": 2718,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 1.24,
+     "d": 0.065,
+     "h": 1.52,
+     "y_min": 0.0,
+     "y_max": 1.52
+    },
+    "bbox_delta_m": {
+     "dw": 0.02,
+     "dd": 0.035,
+     "dh": 0.0
+    },
+    "groups": 4
+   }
+  },
+  {
+   "family_id": "STR-DRUM-55",
+   "group": "HAZMAT & POL",
+   "label": "Drum Family (15/30/55-gal)",
+   "containment_class": "liquid",
+   "dimensions_m": {
+    "w": 0.58,
+    "d": 0.58,
+    "h": 0.89
+   },
+   "clearance_m": {
+    "front": 0.75,
+    "rear": 0.15,
+    "left": 0.15,
+    "right": 0.15,
+    "overhead": 0.45
+   },
+   "sizing_variants_count": 3,
+   "finish_variants_count": 1,
+   "form_acceptance": {
+    "form": "single_form",
+    "finish": "FIN-CARC-GREEN",
+    "basis": "pack-asset-layout section 12: authored single form from the catalog anchor; parametric sourcing not taken; the catalog entry stands in the spec record's param_metadata."
+   },
+   "files": {
+    "obj": {
+     "path": "obj/hazmat-pol/str-drum-55.obj",
+     "bytes": 13030,
+     "sha256": "76849296a041cdd597a08deb4c07f39e09e2ea2eb9ee86abf869cad2099d0930"
+    },
+    "svg_top": {
+     "path": "svg/plan/hazmat-pol/str-drum-55-top.svg",
+     "bytes": 1259,
+     "sha256": "6f35eb29db0bcc4cddefaf8d560b7785689827e9bdf31d6332c68937c8b36dcf"
+    },
+    "svg_elev": {
+     "path": "svg/elev/hazmat-pol/str-drum-55-elev.svg",
+     "bytes": 1786,
+     "sha256": "7c0eddc3d95da90255dae0a34797589e4b0a1557c96e535fad428bb81f8b3f07"
+    },
+    "spec_json": {
+     "path": "geometry/structures/hazmat-pol/str-drum-55.spec.json",
+     "bytes": 5687,
+     "sha256": "54b08dfecd74ad46afb29d882d71528ac833903b587e61f5914aa6bc0c92d02b"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 254,
+    "faces": 480,
+    "edges": 720,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 0.596,
+     "d": 0.596,
+     "h": 0.908,
+     "y_min": 0.0,
+     "y_max": 0.908
+    },
+    "bbox_delta_m": {
+     "dw": 0.016,
+     "dd": 0.016,
+     "dh": 0.018
+    },
+    "groups": 4
+   }
+  },
+  {
+   "family_id": "STR-FUEL-CAN",
+   "group": "HAZMAT & POL",
+   "label": "Fuel Can / Jerrican",
+   "containment_class": "liquid",
+   "dimensions_m": {
+    "w": 0.35,
+    "d": 0.17,
+    "h": 0.47
+   },
+   "clearance_m": {
+    "front": 0.45,
+    "rear": 0.05,
+    "left": 0.05,
+    "right": 0.05,
+    "overhead": 0.3
+   },
+   "sizing_variants_count": 0,
+   "finish_variants_count": 2,
+   "form_acceptance": {
+    "form": "single_form",
+    "finish": "FIN-CARC-GREEN",
+    "basis": "pack-asset-layout section 12: authored single form from the catalog anchor; parametric sourcing not taken; the catalog entry stands in the spec record's param_metadata."
+   },
+   "files": {
+    "obj": {
+     "path": "obj/hazmat-pol/str-fuel-can.obj",
+     "bytes": 4629,
+     "sha256": "05b643a25e829f33c580da43f00a2244ca32d808395b94c55241c622774a28a8"
+    },
+    "svg_top": {
+     "path": "svg/plan/hazmat-pol/str-fuel-can-top.svg",
+     "bytes": 1405,
+     "sha256": "897b2d6c4472f6987f373a422fa8b562e36d1fb733113499f57ba5872da5f3ea"
+    },
+    "svg_elev": {
+     "path": "svg/elev/hazmat-pol/str-fuel-can-elev.svg",
+     "bytes": 1796,
+     "sha256": "5a81a0d4539eed2dfa83a7d8e066ab5483e5798558e1e7b566b04c40cce32898"
+    },
+    "spec_json": {
+     "path": "geometry/structures/hazmat-pol/str-fuel-can.spec.json",
+     "bytes": 4677,
+     "sha256": "ae23d6aba5ba66a015ca33f4f452315ed8961df2a98bb1da0353842446df4318"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 100,
+    "faces": 168,
+    "edges": 252,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 0.35,
+     "d": 0.174,
+     "h": 0.47,
+     "y_min": 0.0,
+     "y_max": 0.47
+    },
+    "bbox_delta_m": {
+     "dw": 0.0,
+     "dd": 0.004,
+     "dh": 0.0
+    },
+    "groups": 5
+   }
+  },
+  {
+   "family_id": "STR-WORK-BENCH",
+   "group": "Shop Support",
+   "label": "Work Table / Bench",
+   "containment_class": "surface",
+   "dimensions_m": {
+    "w": 1.52,
+    "d": 0.76,
+    "h": 0.86
+   },
+   "clearance_m": {
+    "front": 1.07,
+    "rear": 0.05,
+    "left": 0.3,
+    "right": 0.3,
+    "overhead": 0.75
+   },
+   "sizing_variants_count": 5,
+   "finish_variants_count": 2,
+   "form_acceptance": {
+    "form": "single_form",
+    "finish": "FIN-GREY-MATTE",
+    "basis": "pack-asset-layout section 12: authored single form from the catalog anchor; parametric sourcing not taken; the catalog entry stands in the spec record's param_metadata."
+   },
+   "files": {
+    "obj": {
+     "path": "obj/shop-support/str-work-bench.obj",
+     "bytes": 2481,
+     "sha256": "06acd8dabb367065da625487128915b4175f4cf55b51a4c6e6eb93bd6785c62d"
+    },
+    "svg_top": {
+     "path": "svg/plan/shop-support/str-work-bench-top.svg",
+     "bytes": 1248,
+     "sha256": "38fd6ecc115b02786a0a1507781d1400dc5381d87e2c59855586567d475e8fd7"
+    },
+    "svg_elev": {
+     "path": "svg/elev/shop-support/str-work-bench-elev.svg",
+     "bytes": 1790,
+     "sha256": "a86a5351c06a4744bcd0eea144b83d4b4761c4ffa09bf3e3fdf54bad57f23ae1"
+    },
+    "spec_json": {
+     "path": "geometry/structures/shop-support/str-work-bench.spec.json",
+     "bytes": 6929,
+     "sha256": "5803c83ccbaaef733c9c12f5019b4a11e3d79c249f1dca5cf29b2db342bd6408"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 56,
+    "faces": 84,
+    "edges": 126,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 1.52,
+     "d": 0.76,
+     "h": 0.86,
+     "y_min": 0.0,
+     "y_max": 0.86
+    },
+    "bbox_delta_m": {
+     "dw": 0.0,
+     "dd": 0.0,
+     "dh": 0.0
+    },
+    "groups": 3
+   }
+  },
+  {
+   "family_id": "STR-BOOKSHELF",
+   "group": "Admin & Ops",
+   "label": "Bookshelf / Publications Shelf",
+   "containment_class": "document",
+   "dimensions_m": {
+    "w": 0.91,
+    "d": 0.3,
+    "h": 1.83
+   },
+   "clearance_m": {
+    "front": 0.91,
+    "rear": 0.05,
+    "left": 0.05,
+    "right": 0.05,
+    "overhead": 0.15
+   },
+   "sizing_variants_count": 0,
+   "finish_variants_count": 1,
+   "form_acceptance": {
+    "form": "single_form",
+    "finish": "FIN-GREY-MATTE",
+    "basis": "pack-asset-layout section 12: authored single form from the catalog anchor; parametric sourcing not taken; the catalog entry stands in the spec record's param_metadata."
+   },
+   "files": {
+    "obj": {
+     "path": "obj/admin-ops/str-bookshelf.obj",
+     "bytes": 3517,
+     "sha256": "646716a228960238d42995731c616b81282199b395ef98992d9b63039eb36688"
+    },
+    "svg_top": {
+     "path": "svg/plan/admin-ops/str-bookshelf-top.svg",
+     "bytes": 1428,
+     "sha256": "bf62a96219109820b505e7995e1861e03298785a7bb6bc3c10ca8e0614783042"
+    },
+    "svg_elev": {
+     "path": "svg/elev/admin-ops/str-bookshelf-elev.svg",
+     "bytes": 2071,
+     "sha256": "5e4ce2cff6d35797834399646331fb8839ad89675da0111cc0b957f11802c48f"
+    },
+    "spec_json": {
+     "path": "geometry/structures/admin-ops/str-bookshelf.spec.json",
+     "bytes": 3488,
+     "sha256": "11ffcbaeac5a07c0dd18a95b249a1bf4ac17039d4a12fded9830f43459e15783"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 80,
+    "faces": 120,
+    "edges": 180,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 0.91,
+     "d": 0.3,
+     "h": 1.83,
+     "y_min": 0.0,
+     "y_max": 1.83
+    },
+    "bbox_delta_m": {
+     "dw": 0.0,
+     "dd": 0.0,
+     "dh": 0.0
+    },
+    "groups": 2
+   }
+  },
+  {
+   "family_id": "STR-CHAIR",
+   "group": "Admin & Ops",
+   "label": "Chair Furniture Bound",
+   "containment_class": "none",
+   "dimensions_m": {
+    "w": 0.61,
+    "d": 0.61,
+    "h": 0.91
+   },
+   "clearance_m": {
+    "front": 0.45,
+    "rear": 0.15,
+    "left": 0.15,
+    "right": 0.15,
+    "overhead": 0.3
+   },
+   "sizing_variants_count": 0,
+   "finish_variants_count": 1,
+   "form_acceptance": {
+    "form": "single_form",
+    "finish": "FIN-CHARCOAL-SLATE",
+    "basis": "pack-asset-layout section 12: authored single form from the catalog anchor; parametric sourcing not taken; the catalog entry stands in the spec record's param_metadata."
+   },
+   "files": {
+    "obj": {
+     "path": "obj/admin-ops/str-chair.obj",
+     "bytes": 6505,
+     "sha256": "b165ad8f1f8a644d544d5ab87b0fbd515dd59d0f04f179f338d66a7dc493a286"
+    },
+    "svg_top": {
+     "path": "svg/plan/admin-ops/str-chair-top.svg",
+     "bytes": 1572,
+     "sha256": "c7befbca233fc8e27c64d6e121ed579e722ab81c4b42012a2d4b2c018e7dedf7"
+    },
+    "svg_elev": {
+     "path": "svg/elev/admin-ops/str-chair-elev.svg",
+     "bytes": 1812,
+     "sha256": "2cb439f741552c6be872db74c45329a0faff6ebc5606d360a96e0427e9058363"
+    },
+    "spec_json": {
+     "path": "geometry/structures/admin-ops/str-chair.spec.json",
+     "bytes": 4198,
+     "sha256": "4309452bd1f808ab7508fbd4d1a1094c1e8cc2a3c9c6e7f177bcfea9e1af16cc"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 140,
+    "faces": 228,
+    "edges": 342,
+    "degenerate_faces": 0,
+    "non_manifold_edges": 0,
+    "inconsistent_winding_edges": 0,
+    "bbox_m": {
+     "w": 0.62,
+     "d": 0.62,
+     "h": 0.91,
+     "y_min": 0.0,
+     "y_max": 0.91
+    },
+    "bbox_delta_m": {
+     "dw": 0.01,
+     "dd": 0.01,
+     "dh": 0.0
+    },
+    "groups": 5
+   }
+  }
+ ],
+ "basis": "proxy",
+ "dimensional_claim": false
+}

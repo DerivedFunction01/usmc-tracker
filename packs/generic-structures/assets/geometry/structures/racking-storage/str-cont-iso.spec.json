@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "STR-CONT-ISO",
+  "display_name": "Shipping Container (ISO 20 ft / QUADCON)",
+  "source_rel_path": "packs/generic-structures/assets/obj/racking-storage/str-cont-iso.obj",
+  "asset_class": "structure",
+  "lod": 0,
+  "fidelity_tier": "provisional_proxy",
+  "dimensional_claim": false,
+  "owner_determination_notes": "First model authored in the supplier-catalog cures tranche C (2026-12-25) from the family's catalog anchor under the owner's rule that non-military items with a civilian equivalent come from Grainger or Uline; provisional proxy, dimensional_claim false.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 6.06,
+    "y": 2.59,
+    "z": 2.44,
+    "tolerance_pct": 1.0,
+    "basis": "provisional_proxy",
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REF-ISO-20FT",
+      "tier": "primary",
+      "type": "product_page",
+      "locator": "ISO 20 ft general-purpose freight container, 6.06 x 2.44 x 2.59 m: corrugated steel walls, corner castings, double end doors with four locking rods; the form the supplier catalogs (Grainger/Global Industrial container lines) sell, and the family's catalog anchor.",
+      "status": "provisional_proxy",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "frame",
+      "part_name": "Corner Posts and Rails",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "side_panels",
+      "part_name": "Corrugated Side Walls",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "roof",
+      "part_name": "Roof Panel",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "end_doors",
+      "part_name": "End Doors",
+      "side": "right",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "lock_rods",
+      "part_name": "Locking Rods",
+      "side": "right",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "corner_castings",
+      "part_name": "Corner Castings",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Provisional proxy authored in the supplier-catalog cures tranche C from the catalog anchor's published form; dimensional_claim false until measured reference is supplied."
+  ],
+  "required_verification_views": [
+    "ortho_front_-X",
+    "ortho_side_+Z",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "wireframe_overlay",
+    "polarity_day_dusk_nvg"
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  },
+  "param_metadata": {
+    "family_id": "STR-CONT-ISO",
+    "group": "Racking & Storage",
+    "label": "Shipping Container (ISO 20 ft / QUADCON)",
+    "status": "tracked_oh06",
+    "containment_class": "bulk",
+    "dimensions_m": {
+      "w": 6.06,
+      "d": 2.44,
+      "h": 2.59
+    },
+    "clearance_m": {
+      "front": 3.05,
+      "rear": 0.6,
+      "left": 0.6,
+      "right": 0.6,
+      "overhead": 0.6
+    },
+    "parameters": {},
+    "sizing_variants": [],
+    "finish_variants": [
+      {
+        "finish_id": "FIN-CARC-GREEN",
+        "label": "CARC Green / Olive Drab 383",
+        "category": "functional_safety",
+        "material": "matte_carc_coat",
+        "standard_ref": "MIL-DTL-53039",
+        "color_tokens": {
+          "primary": "#4B5842",
+          "secondary": "#343E2E",
+          "accent": "#8A9679",
+          "dusk_primary": "#6E7F61",
+          "stroke": "#1E241A"
+        }
+      },
+      {
+        "finish_id": "FIN-COYOTE-TAN",
+        "label": "Coyote Tan / Desert Sand",
+        "category": "functional_safety",
+        "material": "rotomolded_hdpe",
+        "standard_ref": "Expeditionary field staging",
+        "color_tokens": {
+          "primary": "#9C8360",
+          "secondary": "#735F43",
+          "accent": "#C7B393",
+          "dusk_primary": "#B89F7A",
+          "stroke": "#3F3322"
+        }
+      }
+    ],
+    "personas": [
+      "P2",
+      "P4",
+      "P7",
+      "P8",
+      "P9"
+    ],
+    "basis_tag": "held",
+    "snap_class": "bay_envelope",
+    "overlay_default": "fullness"
+  }
+}

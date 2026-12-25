@@ -1,0 +1,263 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "STR-KIT-CASE",
+  "display_name": "Kit Case / Hard Case / Pack",
+  "source_rel_path": "packs/generic-structures/assets/obj/racking-storage/str-kit-case.obj",
+  "asset_class": "structure",
+  "lod": 0,
+  "fidelity_tier": "provisional_proxy",
+  "dimensional_claim": false,
+  "owner_determination_notes": "First model authored in the supplier-catalog cures tranche C (2026-12-25) from the family's catalog anchor under the owner's rule that non-military items with a civilian equivalent come from Grainger or Uline; provisional proxy, dimensional_claim false.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 0.8,
+    "y": 0.3,
+    "z": 0.52,
+    "tolerance_pct": 1.0,
+    "basis": "provisional_proxy",
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REF-PELICAN-CASE",
+      "tier": "primary",
+      "type": "product_page",
+      "locator": "Pelican Protector case line (1510/1650/1720 forms): roto-moulded hard case, lid seam, two front latches, front handle, hinge knuckles, corner protection; the family's catalog anchor, variants VAR-CASE-1510/1650/1720.",
+      "status": "provisional_proxy",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "shell_lower",
+      "part_name": "Lower Shell",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "lid",
+      "part_name": "Lid",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "latches",
+      "part_name": "Front Latches",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "hinges",
+      "part_name": "Rear Hinges",
+      "side": "left",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "handle",
+      "part_name": "Carry Handle",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "corner_protectors",
+      "part_name": "Corner Protectors",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Provisional proxy authored in the supplier-catalog cures tranche C from the catalog anchor's published form; dimensional_claim false until measured reference is supplied."
+  ],
+  "required_verification_views": [
+    "ortho_front_-X",
+    "ortho_side_+Z",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "wireframe_overlay",
+    "polarity_day_dusk_nvg"
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  },
+  "param_metadata": {
+    "family_id": "STR-KIT-CASE",
+    "group": "Racking & Storage",
+    "label": "Kit Case / Hard Case / Pack",
+    "status": "tracked_oh06",
+    "containment_class": "slot",
+    "dimensions_m": {
+      "w": 0.8,
+      "d": 0.52,
+      "h": 0.3
+    },
+    "clearance_m": {
+      "front": 0.6,
+      "rear": 0.1,
+      "left": 0.1,
+      "right": 0.1,
+      "overhead": 0.5
+    },
+    "parameters": {},
+    "sizing_variants": [
+      {
+        "variant_id": "VAR-CASE-1510",
+        "label": "22.0x13.8x9.0 in, Pelican 1510 class",
+        "dims_in": {
+          "w": 22.0,
+          "d": 13.8,
+          "h": 9.0
+        },
+        "dims_m": {
+          "w": 0.56,
+          "d": 0.35,
+          "h": 0.23
+        },
+        "clearance_m": {
+          "front": 0.45,
+          "rear": 0.1,
+          "left": 0.1,
+          "right": 0.1,
+          "overhead": 0.35
+        },
+        "config": {
+          "class": "1510"
+        }
+      },
+      {
+        "variant_id": "VAR-CASE-1650",
+        "label": "31.6x20.5x11.7 in, Pelican 1650 class",
+        "dims_in": {
+          "w": 31.6,
+          "d": 20.5,
+          "h": 11.7
+        },
+        "dims_m": {
+          "w": 0.8,
+          "d": 0.52,
+          "h": 0.3
+        },
+        "clearance_m": {
+          "front": 0.6,
+          "rear": 0.1,
+          "left": 0.1,
+          "right": 0.1,
+          "overhead": 0.5
+        },
+        "config": {
+          "class": "1650"
+        }
+      },
+      {
+        "variant_id": "VAR-CASE-1720",
+        "label": "44.4x16.0x6.1 in, Pelican 1720 class",
+        "dims_in": {
+          "w": 44.4,
+          "d": 16.0,
+          "h": 6.1
+        },
+        "dims_m": {
+          "w": 1.13,
+          "d": 0.41,
+          "h": 0.15
+        },
+        "clearance_m": {
+          "front": 0.6,
+          "rear": 0.1,
+          "left": 0.15,
+          "right": 0.15,
+          "overhead": 0.45
+        },
+        "config": {
+          "class": "1720"
+        }
+      }
+    ],
+    "finish_variants": [
+      {
+        "finish_id": "FIN-CARC-GREEN",
+        "label": "CARC Green / Olive Drab 383",
+        "category": "functional_safety",
+        "material": "matte_carc_coat",
+        "standard_ref": "MIL-DTL-53039",
+        "color_tokens": {
+          "primary": "#4B5842",
+          "secondary": "#343E2E",
+          "accent": "#8A9679",
+          "dusk_primary": "#6E7F61",
+          "stroke": "#1E241A"
+        }
+      },
+      {
+        "finish_id": "FIN-COYOTE-TAN",
+        "label": "Coyote Tan / Desert Sand",
+        "category": "functional_safety",
+        "material": "rotomolded_hdpe",
+        "standard_ref": "Expeditionary field staging",
+        "color_tokens": {
+          "primary": "#9C8360",
+          "secondary": "#735F43",
+          "accent": "#C7B393",
+          "dusk_primary": "#B89F7A",
+          "stroke": "#3F3322"
+        }
+      },
+      {
+        "finish_id": "FIN-HDPE-BLACK",
+        "label": "Textured Black Polymer / HDPE",
+        "category": "shop_finish",
+        "material": "rotomolded_hdpe",
+        "color_tokens": {
+          "primary": "#2E3440",
+          "secondary": "#1C2128",
+          "accent": "#5E6776",
+          "dusk_primary": "#4C566A",
+          "stroke": "#111318"
+        }
+      }
+    ],
+    "personas": [
+      "P1",
+      "P3",
+      "P9"
+    ],
+    "basis_tag": "proxy",
+    "snap_class": "surface_top",
+    "overlay_default": "shortfall"
+  }
+}

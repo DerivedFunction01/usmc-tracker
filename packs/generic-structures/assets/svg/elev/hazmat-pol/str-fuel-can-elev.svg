@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460.0 394.0" width="460" height="394" role="img" aria-label="STR-FUEL-CAN Front Elevation">
+  <title>STR-FUEL-CAN Front Elevation</title>
+  <desc>Parametric front elevation for Fuel Can / Jerrican (0.35 m x 0.47 m), provisional proxy from the catalog anchor.</desc>
+  <rect x="0" y="0" width="460.0" height="394.0" fill="#F8FAFC"/>
+  <rect x="12" y="12" width="436.0" height="46" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+  <text x="24" y="33" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">STR-FUEL-CAN FRONT ELEVATION</text>
+  <text x="24" y="49" font-family="Arial, sans-serif" font-size="10.5" fill="#334155">Fuel Can / Jerrican (0.35 m W x 0.47 m H, group: HAZMAT &amp; POL)</text>
+  <text x="436.0" y="33" text-anchor="end" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">FIN-CARC-GREEN</text>
+  <text x="436.0" y="49" text-anchor="end" font-family="Arial, sans-serif" font-size="9.5" fill="#64748B">provisional proxy</text>
+  <g id="layer-body">
+    <rect x="118.3" y="153.4" width="223.4" height="210.6" fill="#4B5842" stroke="#1E241A" stroke-width="1" data-token="FIN-CARC-GREEN"/>
+    <rect x="137.4" y="108.7" width="185.1" height="44.7" fill="#334155" stroke="#1E241A" stroke-width="1" data-token="FIN-CARC-GREEN"/>
+    <rect x="166.2" y="80.0" width="127.7" height="28.7" fill="#E2E8F0" fill-opacity="0.55" stroke="#1E241A" stroke-width="1" data-token="FIN-CARC-GREEN"/>
+    <rect x="132.3" y="64.0" width="48.5" height="44.7" fill="#334155" stroke="#1E241A" stroke-width="1" data-token="FIN-CARC-GREEN"/>
+  </g>
+  <line x1="110.3" y1="364.0" x2="349.7" y2="364.0" stroke="#64748B" stroke-width="1.5"/>
+</svg>

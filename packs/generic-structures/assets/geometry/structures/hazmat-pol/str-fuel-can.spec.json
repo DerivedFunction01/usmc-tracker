@@ -1,0 +1,166 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "STR-FUEL-CAN",
+  "display_name": "Fuel Can / Jerrican",
+  "source_rel_path": "packs/generic-structures/assets/obj/hazmat-pol/str-fuel-can.obj",
+  "asset_class": "structure",
+  "lod": 0,
+  "fidelity_tier": "provisional_proxy",
+  "dimensional_claim": false,
+  "owner_determination_notes": "First model authored in the supplier-catalog cures tranche C (2026-12-25) from the family's catalog anchor under the owner's rule that non-military items with a civilian equivalent come from Grainger or Uline; provisional proxy, dimensional_claim false.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 0.35,
+    "y": 0.47,
+    "z": 0.17,
+    "tolerance_pct": 1.0,
+    "basis": "provisional_proxy",
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REF-GRAINGER-SAFETY-CAN",
+      "tier": "primary",
+      "type": "product_page",
+      "locator": "Grainger Type I safety can form (Justrite/Eagle class): flat steel fuel can with shoulder, carry handle and capped spout; the family's catalog anchor.",
+      "status": "provisional_proxy",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "body",
+      "part_name": "Can Body",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "shoulder",
+      "part_name": "Shoulder",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "handle",
+      "part_name": "Carry Handle",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "spout",
+      "part_name": "Spout",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "cap",
+      "part_name": "Spout Cap",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Provisional proxy authored in the supplier-catalog cures tranche C from the catalog anchor's published form; dimensional_claim false until measured reference is supplied."
+  ],
+  "required_verification_views": [
+    "ortho_front_-X",
+    "ortho_side_+Z",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "wireframe_overlay",
+    "polarity_day_dusk_nvg"
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  },
+  "param_metadata": {
+    "family_id": "STR-FUEL-CAN",
+    "group": "HAZMAT & POL",
+    "label": "Fuel Can / Jerrican",
+    "status": "tracked_oh06",
+    "containment_class": "liquid",
+    "dimensions_m": {
+      "w": 0.35,
+      "d": 0.17,
+      "h": 0.47
+    },
+    "clearance_m": {
+      "front": 0.45,
+      "rear": 0.05,
+      "left": 0.05,
+      "right": 0.05,
+      "overhead": 0.3
+    },
+    "parameters": {},
+    "sizing_variants": [],
+    "finish_variants": [
+      {
+        "finish_id": "FIN-CARC-GREEN",
+        "label": "CARC Green / Olive Drab 383",
+        "category": "functional_safety",
+        "material": "matte_carc_coat",
+        "standard_ref": "MIL-DTL-53039",
+        "color_tokens": {
+          "primary": "#4B5842",
+          "secondary": "#343E2E",
+          "accent": "#8A9679",
+          "dusk_primary": "#6E7F61",
+          "stroke": "#1E241A"
+        }
+      },
+      {
+        "finish_id": "FIN-COYOTE-TAN",
+        "label": "Coyote Tan / Desert Sand",
+        "category": "functional_safety",
+        "material": "rotomolded_hdpe",
+        "standard_ref": "Expeditionary field staging",
+        "color_tokens": {
+          "primary": "#9C8360",
+          "secondary": "#735F43",
+          "accent": "#C7B393",
+          "dusk_primary": "#B89F7A",
+          "stroke": "#3F3322"
+        }
+      }
+    ],
+    "personas": [
+      "P1",
+      "P4"
+    ],
+    "basis_tag": "proxy",
+    "snap_class": "surface_top",
+    "overlay_default": "last_verified"
+  }
+}

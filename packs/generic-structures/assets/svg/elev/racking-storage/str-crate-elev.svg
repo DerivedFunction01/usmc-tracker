@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460.0 394.0" width="460" height="394" role="img" aria-label="STR-CRATE Front Elevation">
+  <title>STR-CRATE Front Elevation</title>
+  <desc>Parametric front elevation for Crate (Wooden / PPE) (1.22 m x 0.91 m), provisional proxy from the catalog anchor.</desc>
+  <rect x="0" y="0" width="460.0" height="394.0" fill="#F8FAFC"/>
+  <rect x="12" y="12" width="436.0" height="46" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+  <text x="24" y="33" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">STR-CRATE FRONT ELEVATION</text>
+  <text x="24" y="49" font-family="Arial, sans-serif" font-size="10.5" fill="#334155">Crate (Wooden / PPE) (1.22 m W x 0.91 m H, group: Racking &amp; Storage)</text>
+  <text x="436.0" y="33" text-anchor="end" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">FIN-WOOD-DUNNAGE</text>
+  <text x="436.0" y="49" text-anchor="end" font-family="Arial, sans-serif" font-size="9.5" fill="#64748B">provisional proxy</text>
+  <g id="layer-body">
+    <rect x="28.9" y="321.1" width="402.2" height="42.9" fill="#334155" stroke="#4E3422" stroke-width="1" data-token="FIN-WOOD-DUNNAGE"/>
+    <rect x="28.9" y="276.6" width="402.2" height="44.5" fill="#B08968" stroke="#4E3422" stroke-width="1" data-token="FIN-WOOD-DUNNAGE"/>
+    <rect x="28.9" y="228.2" width="402.2" height="44.5" fill="#B08968" stroke="#4E3422" stroke-width="1" data-token="FIN-WOOD-DUNNAGE"/>
+    <rect x="28.9" y="179.7" width="402.2" height="44.5" fill="#B08968" stroke="#4E3422" stroke-width="1" data-token="FIN-WOOD-DUNNAGE"/>
+    <rect x="28.9" y="131.3" width="402.2" height="44.5" fill="#B08968" stroke="#4E3422" stroke-width="1" data-token="FIN-WOOD-DUNNAGE"/>
+    <rect x="28.9" y="64.0" width="402.2" height="33.0" fill="#B08968" stroke="#4E3422" stroke-width="1" data-token="FIN-WOOD-DUNNAGE"/>
+  </g>
+  <line x1="20.9" y1="364.0" x2="439.1" y2="364.0" stroke="#64748B" stroke-width="1.5"/>
+</svg>

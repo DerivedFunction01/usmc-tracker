@@ -1,0 +1,272 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "STR-WORK-BENCH",
+  "display_name": "Work Table / Bench",
+  "source_rel_path": "packs/generic-structures/assets/obj/shop-support/str-work-bench.obj",
+  "asset_class": "structure",
+  "lod": 0,
+  "fidelity_tier": "provisional_proxy",
+  "dimensional_claim": false,
+  "owner_determination_notes": "First model authored in the supplier-catalog cures tranche C (2026-12-25) from the family's catalog anchor under the owner's rule that non-military items with a civilian equivalent come from Grainger or Uline; provisional proxy, dimensional_claim false.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 1.52,
+    "y": 0.86,
+    "z": 0.76,
+    "tolerance_pct": 1.0,
+    "basis": "provisional_proxy",
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REF-ULINE-WORKBENCH",
+      "tier": "primary",
+      "type": "product_page",
+      "locator": "Uline industrial workbench form: steel top on four legs with a lower shelf, shop variant VAR-BENCH-603034-SHP proportions at the catalog's declared size; the family's catalog anchor.",
+      "status": "provisional_proxy",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "top",
+      "part_name": "Bench Top",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "legs",
+      "part_name": "Legs",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "lower_shelf",
+      "part_name": "Lower Shelf and Rail",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "lower",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Provisional proxy authored in the supplier-catalog cures tranche C from the catalog anchor's published form; dimensional_claim false until measured reference is supplied."
+  ],
+  "required_verification_views": [
+    "ortho_front_-X",
+    "ortho_side_+Z",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "wireframe_overlay",
+    "polarity_day_dusk_nvg"
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  },
+  "param_metadata": {
+    "family_id": "STR-WORK-BENCH",
+    "group": "Shop Support",
+    "label": "Work Table / Bench",
+    "status": "tracked_oh06",
+    "containment_class": "surface",
+    "dimensions_m": {
+      "w": 1.52,
+      "d": 0.76,
+      "h": 0.86
+    },
+    "clearance_m": {
+      "front": 1.07,
+      "rear": 0.05,
+      "left": 0.3,
+      "right": 0.3,
+      "overhead": 0.75
+    },
+    "parameters": {},
+    "sizing_variants": [
+      {
+        "variant_id": "VAR-BENCH-482430-ADM",
+        "label": "48x24x30 in, admin/layout bench",
+        "dims_in": {
+          "w": 48,
+          "d": 24,
+          "h": 30
+        },
+        "dims_m": {
+          "w": 1.22,
+          "d": 0.61,
+          "h": 0.76
+        },
+        "clearance_m": {
+          "front": 1.07,
+          "rear": 0.05,
+          "left": 0.15,
+          "right": 0.15,
+          "overhead": 0.6
+        },
+        "load_rating_lb": 500,
+        "config": {
+          "duty": "admin"
+        }
+      },
+      {
+        "variant_id": "VAR-BENCH-603034-SHP",
+        "label": "60x30x34 in, standard shop bench",
+        "dims_in": {
+          "w": 60,
+          "d": 30,
+          "h": 34
+        },
+        "dims_m": {
+          "w": 1.52,
+          "d": 0.76,
+          "h": 0.86
+        },
+        "clearance_m": {
+          "front": 1.07,
+          "rear": 0.05,
+          "left": 0.3,
+          "right": 0.3,
+          "overhead": 0.75
+        },
+        "load_rating_lb": 1200,
+        "config": {
+          "duty": "shop"
+        }
+      },
+      {
+        "variant_id": "VAR-BENCH-723034-HVY",
+        "label": "72x30x34 in, heavy steel-top bench",
+        "dims_in": {
+          "w": 72,
+          "d": 30,
+          "h": 34
+        },
+        "dims_m": {
+          "w": 1.83,
+          "d": 0.76,
+          "h": 0.86
+        },
+        "clearance_m": {
+          "front": 1.22,
+          "rear": 0.05,
+          "left": 0.3,
+          "right": 0.3,
+          "overhead": 0.9
+        },
+        "load_rating_lb": 2000,
+        "config": {
+          "duty": "heavy"
+        }
+      },
+      {
+        "variant_id": "VAR-BENCH-963634-ASM",
+        "label": "96x36x34 in, assembly/teardown table",
+        "dims_in": {
+          "w": 96,
+          "d": 36,
+          "h": 34
+        },
+        "dims_m": {
+          "w": 2.44,
+          "d": 0.91,
+          "h": 0.86
+        },
+        "clearance_m": {
+          "front": 1.22,
+          "rear": 0.91,
+          "left": 0.6,
+          "right": 0.6,
+          "overhead": 1.0
+        },
+        "load_rating_lb": 3000,
+        "config": {
+          "duty": "assembly"
+        }
+      },
+      {
+        "variant_id": "VAR-BENCH-723036-ADJ",
+        "label": "72x30x36 in, height-adjustable bench",
+        "dims_in": {
+          "w": 72,
+          "d": 30,
+          "h": 36
+        },
+        "dims_m": {
+          "w": 1.83,
+          "d": 0.76,
+          "h": 0.91
+        },
+        "clearance_m": {
+          "front": 1.22,
+          "rear": 0.05,
+          "left": 0.3,
+          "right": 0.3,
+          "overhead": 0.9
+        },
+        "load_rating_lb": 1500,
+        "config": {
+          "adjustable": true
+        }
+      }
+    ],
+    "finish_variants": [
+      {
+        "finish_id": "FIN-GREY-MATTE",
+        "label": "Industrial Grey Matte Powder Coat",
+        "category": "functional_safety",
+        "material": "matte_powder_coat",
+        "standard_ref": "General storage default",
+        "color_tokens": {
+          "primary": "#6B7280",
+          "secondary": "#4B5563",
+          "accent": "#9CA3AF",
+          "dusk_primary": "#8B95A5",
+          "stroke": "#1F2937"
+        }
+      },
+      {
+        "finish_id": "FIN-WOOD-DUNNAGE",
+        "label": "Unpainted Wood Dunnage / Pine Crate",
+        "category": "shop_finish",
+        "material": "unpainted_wood",
+        "color_tokens": {
+          "primary": "#B08968",
+          "secondary": "#7F5539",
+          "accent": "#DDB892",
+          "dusk_primary": "#C69F7E",
+          "stroke": "#4E3422"
+        }
+      }
+    ],
+    "personas": [
+      "P1",
+      "P5",
+      "P10"
+    ],
+    "basis_tag": "proxy",
+    "snap_class": "floor_grid",
+    "overlay_default": "locatedness"
+  }
+}

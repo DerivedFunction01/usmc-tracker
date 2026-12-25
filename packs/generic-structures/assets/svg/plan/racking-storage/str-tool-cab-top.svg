@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460.0 305.4" width="460" height="305" role="img" aria-label="STR-TOOL-CAB Top Plan">
+  <title>STR-TOOL-CAB Top Plan</title>
+  <desc>Parametric top plan for Tool Cabinet / Roller Chest (1.07 m x 0.56 m), provisional proxy from the catalog anchor.</desc>
+  <rect x="0" y="0" width="460.0" height="305.4" fill="#F8FAFC"/>
+  <rect x="12" y="12" width="436.0" height="46" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+  <text x="24" y="33" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">STR-TOOL-CAB TOP PLAN</text>
+  <text x="24" y="49" font-family="Arial, sans-serif" font-size="10.5" fill="#334155">Tool Cabinet / Roller Chest (1.07 m W x 0.56 m D, group: Racking &amp; Storage)</text>
+  <text x="436.0" y="33" text-anchor="end" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">FIN-SAFETY-RED</text>
+  <text x="436.0" y="49" text-anchor="end" font-family="Arial, sans-serif" font-size="9.5" fill="#64748B">provisional proxy</text>
+  <g id="layer-body">
+    <rect x="28.0" y="64.0" width="404.0" height="211.4" fill="#334155" stroke="#450A0A" stroke-width="1" data-token="FIN-SAFETY-RED"/>
+    <rect x="31.8" y="67.8" width="396.4" height="203.9" fill="#B91C1C" stroke="#450A0A" stroke-width="1" data-token="FIN-SAFETY-RED"/>
+  </g>
+</svg>

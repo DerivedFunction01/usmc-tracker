@@ -1,0 +1,235 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "STR-LOCKER",
+  "display_name": "Custody Locker",
+  "source_rel_path": "packs/generic-structures/assets/obj/racking-storage/str-locker.obj",
+  "asset_class": "structure",
+  "lod": 0,
+  "fidelity_tier": "provisional_proxy",
+  "dimensional_claim": false,
+  "owner_determination_notes": "First model authored in the supplier-catalog cures tranche C (2026-12-25) from the family's catalog anchor under the owner's rule that non-military items with a civilian equivalent come from Grainger or Uline; provisional proxy, dimensional_claim false.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 0.91,
+    "y": 1.83,
+    "z": 0.46,
+    "tolerance_pct": 1.0,
+    "basis": "provisional_proxy",
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REF-ULINE-H-7808",
+      "tier": "primary",
+      "type": "product_page",
+      "locator": "Uline H-7808 ventilated storage cabinet, 36 x 18 x 72 in: two-door ventilated steel locker, five shelves, three-point handle, grey enamel; the family's catalog anchor and the CPTL locker form.",
+      "status": "provisional_proxy",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "carcass",
+      "part_name": "Locker Carcass",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "shelves",
+      "part_name": "Interior Shelves",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "door_left",
+      "part_name": "Left Ventilated Door",
+      "side": "left",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "door_right",
+      "part_name": "Right Ventilated Door",
+      "side": "right",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "handle",
+      "part_name": "Three-Point Handle",
+      "side": "right",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "hinges",
+      "part_name": "Door Hinges",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Provisional proxy authored in the supplier-catalog cures tranche C from the catalog anchor's published form; dimensional_claim false until measured reference is supplied."
+  ],
+  "required_verification_views": [
+    "ortho_front_-X",
+    "ortho_side_+Z",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "wireframe_overlay",
+    "polarity_day_dusk_nvg"
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  },
+  "param_metadata": {
+    "family_id": "STR-LOCKER",
+    "group": "Racking & Storage",
+    "label": "Custody Locker",
+    "status": "tracked_oh06",
+    "containment_class": "slot",
+    "dimensions_m": {
+      "w": 0.91,
+      "d": 0.46,
+      "h": 1.83
+    },
+    "clearance_m": {
+      "front": 1.07,
+      "rear": 0.05,
+      "left": 0.05,
+      "right": 0.05,
+      "overhead": 0.15
+    },
+    "parameters": {},
+    "sizing_variants": [
+      {
+        "variant_id": "VAR-LOCK-121872-1T",
+        "label": "12x18x72 in, single-tier gear locker",
+        "dims_in": {
+          "w": 12,
+          "d": 18,
+          "h": 72
+        },
+        "dims_m": {
+          "w": 0.3,
+          "d": 0.46,
+          "h": 1.83
+        },
+        "clearance_m": {
+          "front": 0.91,
+          "rear": 0.05,
+          "left": 0.05,
+          "right": 0.05,
+          "overhead": 0.15
+        },
+        "config": {
+          "tiers": 1
+        }
+      },
+      {
+        "variant_id": "VAR-LOCK-182172-1T",
+        "label": "18x21x72 in, wide custody locker",
+        "dims_in": {
+          "w": 18,
+          "d": 21,
+          "h": 72
+        },
+        "dims_m": {
+          "w": 0.46,
+          "d": 0.53,
+          "h": 1.83
+        },
+        "clearance_m": {
+          "front": 0.91,
+          "rear": 0.05,
+          "left": 0.05,
+          "right": 0.05,
+          "overhead": 0.15
+        },
+        "config": {
+          "tiers": 1
+        }
+      },
+      {
+        "variant_id": "VAR-LOCK-361872-2W",
+        "label": "36x18x72 in, double-wide cabinet locker",
+        "dims_in": {
+          "w": 36,
+          "d": 18,
+          "h": 72
+        },
+        "dims_m": {
+          "w": 0.91,
+          "d": 0.46,
+          "h": 1.83
+        },
+        "clearance_m": {
+          "front": 1.07,
+          "rear": 0.05,
+          "left": 0.05,
+          "right": 0.05,
+          "overhead": 0.15
+        },
+        "load_rating_lb": 1000,
+        "config": {
+          "doors": 2
+        }
+      }
+    ],
+    "finish_variants": [
+      {
+        "finish_id": "FIN-GREY-MATTE",
+        "label": "Industrial Grey Matte Powder Coat",
+        "category": "functional_safety",
+        "material": "matte_powder_coat",
+        "standard_ref": "General storage default",
+        "color_tokens": {
+          "primary": "#6B7280",
+          "secondary": "#4B5563",
+          "accent": "#9CA3AF",
+          "dusk_primary": "#8B95A5",
+          "stroke": "#1F2937"
+        }
+      }
+    ],
+    "personas": [
+      "P1"
+    ],
+    "basis_tag": "proxy",
+    "snap_class": "wall_back",
+    "overlay_default": "locatedness"
+  }
+}

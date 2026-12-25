@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460.0 394.0" width="460" height="394" role="img" aria-label="STR-SHADOW-BRD Front Elevation">
+  <title>STR-SHADOW-BRD Front Elevation</title>
+  <desc>Parametric front elevation for Shadow Board / Tool Board (1.22 m x 1.52 m), provisional proxy from the catalog anchor.</desc>
+  <rect x="0" y="0" width="460.0" height="394.0" fill="#F8FAFC"/>
+  <rect x="12" y="12" width="436.0" height="46" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+  <text x="24" y="33" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">STR-SHADOW-BRD FRONT ELEVATION</text>
+  <text x="24" y="49" font-family="Arial, sans-serif" font-size="10.5" fill="#334155">Shadow Board / Tool Board (1.22 m W x 1.52 m H, group: Racking &amp; Storage)</text>
+  <text x="436.0" y="33" text-anchor="end" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">FIN-GREY-MATTE</text>
+  <text x="436.0" y="49" text-anchor="end" font-family="Arial, sans-serif" font-size="9.5" fill="#64748B">provisional proxy</text>
+  <g id="layer-body">
+    <rect x="107.6" y="64.0" width="244.7" height="300.0" fill="#6B7280" stroke="#1F2937" stroke-width="1" data-token="FIN-GREY-MATTE"/>
+    <rect x="117.5" y="73.9" width="225.0" height="280.3" fill="#E2E8F0" fill-opacity="0.55" stroke="#1F2937" stroke-width="1" data-token="FIN-GREY-MATTE"/>
+    <rect x="141.2" y="93.6" width="9.9" height="82.9" fill="#334155" stroke="#1F2937" stroke-width="1" data-token="FIN-GREY-MATTE"/>
+    <rect x="170.8" y="91.6" width="11.8" height="94.7" fill="#334155" stroke="#1F2937" stroke-width="1" data-token="FIN-GREY-MATTE"/>
+    <rect x="206.3" y="99.5" width="7.9" height="67.1" fill="#334155" stroke="#1F2937" stroke-width="1" data-token="FIN-GREY-MATTE"/>
+    <rect x="241.8" y="117.3" width="17.8" height="59.2" fill="#334155" stroke="#1F2937" stroke-width="1" data-token="FIN-GREY-MATTE"/>
+    <rect x="285.3" y="107.4" width="31.6" height="78.9" fill="#334155" stroke="#1F2937" stroke-width="1" data-token="FIN-GREY-MATTE"/>
+    <rect x="316.8" y="103.5" width="9.9" height="59.2" fill="#334155" stroke="#1F2937" stroke-width="1" data-token="FIN-GREY-MATTE"/>
+  </g>
+  <line x1="101.6" y1="364.0" x2="358.4" y2="364.0" stroke="#64748B" stroke-width="1.5"/>
+</svg>

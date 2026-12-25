@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "STR-CRATE",
+  "display_name": "Crate (Wooden / PPE)",
+  "source_rel_path": "packs/generic-structures/assets/obj/racking-storage/str-crate.obj",
+  "asset_class": "structure",
+  "lod": 0,
+  "fidelity_tier": "provisional_proxy",
+  "dimensional_claim": false,
+  "owner_determination_notes": "First model authored in the supplier-catalog cures tranche C (2026-12-25) from the family's catalog anchor under the owner's rule that non-military items with a civilian equivalent come from Grainger or Uline; provisional proxy, dimensional_claim false.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "-X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 1.22,
+    "y": 0.91,
+    "z": 1.02,
+    "tolerance_pct": 1.0,
+    "basis": "provisional_proxy",
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "reference_sources": [
+    {
+      "id": "REF-ULINE-H-1404",
+      "tier": "primary",
+      "type": "product_page",
+      "locator": "Uline H-1404 cargo box / bulk crate line: skid-based plank-walled shipping crate with battened lid; the family's catalog anchor (LOC-035 PPE crates read).",
+      "status": "provisional_proxy",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "skid_base",
+      "part_name": "Skid Base",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "walls",
+      "part_name": "Plank Walls",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "battens",
+      "part_name": "Corner Battens",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "lid",
+      "part_name": "Battened Lid",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "Provisional proxy authored in the supplier-catalog cures tranche C from the catalog anchor's published form; dimensional_claim false until measured reference is supplied."
+  ],
+  "required_verification_views": [
+    "ortho_front_-X",
+    "ortho_side_+Z",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "wireframe_overlay",
+    "polarity_day_dusk_nvg"
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  },
+  "param_metadata": {
+    "family_id": "STR-CRATE",
+    "group": "Racking & Storage",
+    "label": "Crate (Wooden / PPE)",
+    "status": "tracked_oh06",
+    "containment_class": "bulk",
+    "dimensions_m": {
+      "w": 1.22,
+      "d": 1.02,
+      "h": 0.91
+    },
+    "clearance_m": {
+      "front": 1.5,
+      "rear": 0.1,
+      "left": 0.1,
+      "right": 0.1,
+      "overhead": 0.9
+    },
+    "parameters": {},
+    "sizing_variants": [
+      {
+        "variant_id": "VAR-CRATE-484036",
+        "label": "48x40x36 in, standard wood/PPE bulk crate",
+        "dims_in": {
+          "w": 48,
+          "d": 40,
+          "h": 36
+        },
+        "dims_m": {
+          "w": 1.22,
+          "d": 1.02,
+          "h": 0.91
+        },
+        "clearance_m": {
+          "front": 1.5,
+          "rear": 0.1,
+          "left": 0.1,
+          "right": 0.1,
+          "overhead": 0.9
+        },
+        "load_rating_lb": 2500,
+        "config": {
+          "stack": true
+        }
+      }
+    ],
+    "finish_variants": [
+      {
+        "finish_id": "FIN-WOOD-DUNNAGE",
+        "label": "Unpainted Wood Dunnage / Pine Crate",
+        "category": "shop_finish",
+        "material": "unpainted_wood",
+        "color_tokens": {
+          "primary": "#B08968",
+          "secondary": "#7F5539",
+          "accent": "#DDB892",
+          "dusk_primary": "#C69F7E",
+          "stroke": "#4E3422"
+        }
+      },
+      {
+        "finish_id": "FIN-CARC-GREEN",
+        "label": "CARC Green / Olive Drab 383",
+        "category": "functional_safety",
+        "material": "matte_carc_coat",
+        "standard_ref": "MIL-DTL-53039",
+        "color_tokens": {
+          "primary": "#4B5842",
+          "secondary": "#343E2E",
+          "accent": "#8A9679",
+          "dusk_primary": "#6E7F61",
+          "stroke": "#1E241A"
+        }
+      }
+    ],
+    "personas": [
+      "P1",
+      "P7"
+    ],
+    "basis_tag": "proxy",
+    "snap_class": "floor_grid",
+    "overlay_default": "fullness"
+  }
+}

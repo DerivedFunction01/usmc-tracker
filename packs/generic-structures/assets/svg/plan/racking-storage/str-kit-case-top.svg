@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460.0 356.6" width="460" height="357" role="img" aria-label="STR-KIT-CASE Top Plan">
+  <title>STR-KIT-CASE Top Plan</title>
+  <desc>Parametric top plan for Kit Case / Hard Case / Pack (0.80 m x 0.52 m), provisional proxy from the catalog anchor.</desc>
+  <rect x="0" y="0" width="460.0" height="356.6" fill="#F8FAFC"/>
+  <rect x="12" y="12" width="436.0" height="46" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+  <text x="24" y="33" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">STR-KIT-CASE TOP PLAN</text>
+  <text x="24" y="49" font-family="Arial, sans-serif" font-size="10.5" fill="#334155">Kit Case / Hard Case / Pack (0.80 m W x 0.52 m D, group: Racking &amp; Storage)</text>
+  <text x="436.0" y="33" text-anchor="end" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">FIN-CARC-GREEN</text>
+  <text x="436.0" y="49" text-anchor="end" font-family="Arial, sans-serif" font-size="9.5" fill="#64748B">provisional proxy</text>
+  <g id="layer-body">
+    <rect x="28.0" y="64.0" width="404.0" height="262.6" fill="#334155" stroke="#1E241A" stroke-width="1" data-token="FIN-CARC-GREEN"/>
+    <rect x="33.1" y="69.0" width="393.9" height="252.5" fill="#4B5842" stroke="#1E241A" stroke-width="1" data-token="FIN-CARC-GREEN"/>
+  </g>
+</svg>
