@@ -156,7 +156,7 @@ function extractInventoryRows(opts: XlsxExportOptions): XlsxInventoryRow[] {
 function buildSummarySheetXml(meta: XlsxMeta, categories: string[], formulaGuard: boolean): string {
   const rows: string[] = [];
   rows.push(`<row r="1" ht="28" customHeight="1">${strCell("A1", `${meta.unit_label ?? "UNIT"} - READINESS & RECONCILIATION SUMMARY`, 5, formulaGuard)}</row>`);
-  rows.push(`<row r="2" ht="18" customHeight="1">${strCell("A2", `MOS: ${meta.mos_id}, Schema: ${meta.schema_ver}, Snapshot: ${meta.ref_date}, Zero-Dep OOXML (No VBA)`, 4, formulaGuard)}</row>`);
+  rows.push(`<row r="2" ht="18" customHeight="1">${strCell("A2", `MOS: ${meta.mos_id}, Snapshot: ${meta.ref_date}`, 4, formulaGuard)}</row>`);
   rows.push(`<row r="3" ht="8" customHeight="1"/>`);
   // Row 4: KPI headers
   rows.push(
@@ -275,7 +275,7 @@ function buildInventorySheetXml(meta: XlsxMeta, items: XlsxInventoryRow[], formu
   const widths = [14, 14, 16, 34, 13, 15, 11, 16, 11, 12, 13, 15, 12, 12];
   const rows: string[] = [];
   rows.push(`<row r="1" ht="24" customHeight="1">${strCell("A1", `${meta.unit_label ?? "UNIT"} - CANONICAL INVENTORY REGISTER (SUPERPOWERS ON TYPING)`, 5, formulaGuard)}</row>`);
-  rows.push(`<row r="2" ht="16" customHeight="1">${strCell("A2", "Blank ON_HAND_QTY = Uncounted (never coerced to 0). Enter 0 explicitly for verified zero. Dropdowns & conditional formatting active rows 5..2000.", 4, formulaGuard)}</row>`);
+  rows.push(`<row r="2" ht="6" customHeight="1"/>`);
   rows.push(`<row r="3" ht="6" customHeight="1"/>`);
   rows.push(`<row r="4" ht="22" customHeight="1">${headers.map((h, i) => strCell(`${String.fromCharCode(65 + i)}4`, h, 1, formulaGuard)).join("")}</row>`);
 
@@ -370,7 +370,7 @@ function buildStagingDiffSheetXml(meta: XlsxMeta, diffs: XlsxStagingDiffRow[], f
   const widths = [12, 14, 14, 12, 12, 11, 13, 28, 12, 15];
   const rows: string[] = [];
   rows.push(`<row r="1" ht="24" customHeight="1">${strCell("A1", `${meta.unit_label ?? "UNIT"} - STAGING DIFF / DUAL-PATH RECONCILIATION`, 5, formulaGuard)}</row>`);
-  rows.push(`<row r="2" ht="16" customHeight="1">${strCell("A2", "Stage proposed updates here before applying to Inventory. ACTION dropdown drives APPLY / REVIEW / REJECT.", 4, formulaGuard)}</row>`);
+  rows.push(`<row r="2" ht="6" customHeight="1"/>`);
   rows.push(`<row r="3" ht="6" customHeight="1"/>`);
   rows.push(`<row r="4" ht="22" customHeight="1">${headers.map((h, i) => strCell(`${String.fromCharCode(65 + i)}4`, h, 18, formulaGuard)).join("")}</row>`);
 
@@ -612,7 +612,7 @@ export function buildFieldCountXlsxBytes(opts: XlsxExportOptions): Uint8Array {
 
   return packageWorkbook(
     meta,
-    opts.sheetName ?? "Field Count Sheet (Seed B)",
+    opts.sheetName ?? "Field Count Sheet",
     [
       { name: "Field_Count", xml: buildFieldCountSheetXml(meta, items, formulaGuard) },
       { name: "Lists", xml: buildListsSheetXml(meta, zones, categories, formulaGuard) },

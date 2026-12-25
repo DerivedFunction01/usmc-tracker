@@ -363,9 +363,6 @@ export function CountWorkspace({
       {cs.sessionOpen && pendingReview.length > 0 && (
         <section aria-label="Lines pending review">
           <h4 className="ui-section-title">Pending review</h4>
-          <p className="ui-muted">
-            Review is a second role's act: the counter cannot review their own count.
-          </p>
           {pendingReview.map((line) => (
             <div key={String(line.item_id)} className="ui-form-row">
               <span>

@@ -12,6 +12,7 @@ import {
   type DataTableColumn,
 } from "../../ui";
 import { useCountSession, usePlateDetail, type Row } from "../../core/ports";
+import { humanLabel } from "../../core/domain/labels/humanLabels";
 
 interface Props {
   /** The route param: a plate ID, or plate ID and item ID joined by
@@ -198,12 +199,18 @@ export function Plates({ selectedPlateId, onSelectPlate, onOpenSource, operator,
     }
   };
 
-  const sourceGrade = String(
-    detail.plate?.source_grade || (detail.plate?.figure_no ? `Fig. ${detail.plate.figure_no}` : ABSENT)
-  );
-  const renditionGrade = String(
-    detail.plate?.rendition_grade || (detail.callouts.length > 0 ? "Vector SVG (anchored)" : "Vector SVG")
-  );
+  const sourceGradeRaw = detail.plate?.source_grade;
+  const sourceGrade = sourceGradeRaw
+    ? humanLabel(sourceGradeRaw) || String(sourceGradeRaw)
+    : detail.plate?.figure_no
+      ? `Fig. ${detail.plate.figure_no}`
+      : ABSENT;
+  const renditionGradeRaw = detail.plate?.rendition_grade;
+  const renditionGrade = renditionGradeRaw
+    ? humanLabel(renditionGradeRaw) || String(renditionGradeRaw)
+    : detail.callouts.length > 0
+      ? "Vector SVG (anchored)"
+      : "Vector SVG";
 
   const calloutColumns: DataTableColumn<Row>[] = [
     {

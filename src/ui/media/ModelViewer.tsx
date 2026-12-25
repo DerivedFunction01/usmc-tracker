@@ -722,7 +722,7 @@ export function ModelViewer({
                 })()}
               </div>
               <div className="amv-hud-bottom" data-testid="viewer-hud-bottom">
-                basis: {mesh.basis}. Drag orbit, shift+drag pan, wheel/pinch zoom.
+                basis: {mesh.basis}
               </div>
             </>
           )}

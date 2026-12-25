@@ -23,6 +23,7 @@ import { Select } from "../../primitives/Select";
 import { EmptyStrip } from "../../overlays/EmptyStrip";
 import { Modal } from "../../overlays/Overlay";
 import { MediaStage } from "./MediaStage";
+import { humanLabel } from "../../../core/domain/labels/humanLabels";
 import type {
   MediaRegionBox,
   MediaTextSpan,
@@ -425,10 +426,12 @@ export function MediaViewer({
         <div className="ui-mv-meta-badges" ref={metaBadgesRef}>
           {(() => {
             const label = activePage.photoStandIn
-              ? "Stand-in photo"
+              ? "Illustration"
               : activePage.provisionalProxy
-                ? "Provisional proxy"
-                : (activePage.renditionGrade ?? "pointer");
+                ? "Provisional illustration"
+                : activePage.renditionGrade
+                  ? humanLabel(activePage.renditionGrade) || activePage.renditionGrade
+                  : humanLabel("not_embedded");
             if (!label || label.trim().toLowerCase() === "none") return null;
             return (
               <Badge tone={activePage.photoStandIn ? "warn" : activePage.provisionalProxy ? "violet" : "ok"}>
@@ -436,7 +439,7 @@ export function MediaViewer({
               </Badge>
             );
           })()}
-          {activePage.sourceGrade && activePage.sourceGrade.toLowerCase() !== "none" && <Badge>src: {activePage.sourceGrade}</Badge>}
+          {activePage.sourceGrade && activePage.sourceGrade.toLowerCase() !== "none" && <Badge>Source: {humanLabel(activePage.sourceGrade) || activePage.sourceGrade}</Badge>}
           {activePage.figureRef && <Badge tone="accent">{activePage.figureRef}</Badge>}
           {activePage.sectionRef && <Badge mono>{activePage.sectionRef}</Badge>}
           {isNvgActive && (
@@ -487,7 +490,6 @@ export function MediaViewer({
             <ToolbarButton
               active={originalPaper}
               onClick={() => setOriginalPaper((v) => !v)}
-              title="Toggle inverted slate paper vs dimmed original paper in DUSK mode"
             >
               {originalPaper ? "Inverted" : "Paper"}
             </ToolbarButton>

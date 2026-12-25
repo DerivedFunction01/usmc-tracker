@@ -20,7 +20,7 @@ export function getWaveABundle(packSha256: string): AdapterBundle {
   if (!bundle) {
     if (!bundleFactory) {
       throw new Error(
-        "Wave A adapter bundle factory is not registered; the composition root must register it at startup.",
+        "Adapter bundle is not registered.",
       );
     }
     bundle = bundleFactory(key);

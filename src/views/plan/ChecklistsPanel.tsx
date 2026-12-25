@@ -260,9 +260,6 @@ export function ChecklistsPanel() {
             <div key={t.template_id} className="chk-template-row" data-testid={`chk-template-${t.template_id}`}>
               <span className="chk-template-title">{t.title}</span>
               <span className="chk-template-meta">
-                {t.template_id}, Version {t.version}, Hash {t.content_hash.slice(0, 12)}
-              </span>
-              <span className="chk-template-meta">
                 {t.steps.length} steps, {t.hold_gates.length} hold points, Appendix{" "}
                 {standing.coverage.bound} of {standing.coverage.rows} bound
               </span>
@@ -327,7 +324,6 @@ export function ChecklistsPanel() {
             >
               <span className="chk-exec-title">{title}</span>
               <span className="chk-exec-meta">{e.target_ref}</span>
-              <span className="chk-exec-meta">Version {e.template_version}</span>
               <span className="chk-exec-meta">
                 {p.complete} of {p.total} complete
               </span>

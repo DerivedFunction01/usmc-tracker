@@ -29,7 +29,7 @@ test("humanLabels: cleanText trims real values and empties placeholders", () => 
 test("humanLabels: humanLabel resolves the enum map first", () => {
   assert.equal(humanLabels.humanLabel("military_nsn_verified"), "Verified NSN");
   assert.equal(humanLabels.humanLabel("in_stock"), "In Stock");
-  assert.equal(humanLabels.humanLabel("stand_in"), "Stand-In");
+  assert.equal(humanLabels.humanLabel("stand_in"), "Illustration");
   assert.equal(humanLabels.humanLabel("go_no_go"), "Go / No-Go");
 });
 

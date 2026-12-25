@@ -14,7 +14,6 @@ import {
   type IoCommitSource,
   type StagedImportRow,
 } from "../../../core/ports/facades/io";
-import { HelpPopover } from "../../../ui";
 
 export interface SmartPasteImporterProps {
   catalog: IoCatalogItem[];
@@ -122,7 +121,7 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
     <div className="io-card" data-testid="io-smart-paste-panel">
       <div className="io-head">
         <div>
-          <h3><FileInputIcon size={15} aria-hidden="true" /> Smart Paste <HelpPopover label="Smart Paste help" testId="help-smart-paste">Offline TSV, CSV, JSON, or notes matcher with exact/normalized/fuzzy scoring, partial commit, and rejected-rows.csv download. Zero built-in AI calls.</HelpPopover></h3>
+          <h3><FileInputIcon size={15} aria-hidden="true" /> Smart Paste</h3>
           <div className="io-sub">
             Offline (TSV, CSV, JSON)
           </div>

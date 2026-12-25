@@ -36,7 +36,7 @@ export function ModelInspect({ itemId, population, polarity, onNavigate }: Model
         title={itemId ? `Inspect ${itemId}` : "Models"}
         notice={itemId && !bound ? (
           <EmptyState
-            message={`No embedded model stands bound to ${itemId}. The viewer stands on the pack's model list.`}
+            message={`No embedded model stands bound to ${itemId}.`}
           />
         ) : undefined}
         onClose={() => onNavigate("register", itemId)}

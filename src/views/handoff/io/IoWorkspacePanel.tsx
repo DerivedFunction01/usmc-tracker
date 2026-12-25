@@ -16,7 +16,6 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { Button, Checkbox, EmptyState, SectionTabs, Select, StatusBanner, Textarea } from "../../../ui";
-import { HelpPopover } from "../../../ui";
 import { triggerFieldCountXlsxDownload, triggerXlsxDownload } from "../../../core/ports/facades/xlsx";
 import { PrintableCountSheet } from "./PrintableCountSheet";
 import { SmartPasteImporter } from "./SmartPasteImporter";
@@ -175,7 +174,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
   const handleDownloadJson = () => {
     const json = buildDeltaJsonPack(snapshot?.snapshotId || "UNFROZEN", activeBatchId, operator, catalog, counts, auditLog);
     triggerTextDownload(`tracker-delta-v1-${activeBatchId}.json`, json, "application/json;charset=utf-8");
-    setExportMsg(`Downloaded tracker-delta-v1 backup (tracker-delta-v1-${activeBatchId}.json).`);
+    setExportMsg(`Downloaded backup (tracker-delta-v1-${activeBatchId}.json).`);
   };
 
   const handleDownloadXlsx = () => {
@@ -228,7 +227,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
       textCols,
       formulaGuard: guardLeadingZeros,
     });
-    setExportMsg(`Downloaded Seed C+A OOXML workbook (${fname}, ${rows.length} rows, 5 tabs).`);
+    setExportMsg(`Downloaded OOXML workbook (${fname}, ${rows.length} rows, 5 tabs).`);
   };
 
   const handleDownloadFieldCountXlsx = () => {
@@ -248,7 +247,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
       rows,
       formulaGuard: guardLeadingZeros,
     });
-    setExportMsg(`Downloaded Seed B B&W Field Count Sheet (${fname}, ${rows.length} rows).`);
+    setExportMsg(`Downloaded B&W Field Count Sheet (${fname}, ${rows.length} rows).`);
   };
 
   return (
@@ -260,7 +259,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
             <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" />{blindMode ? "Blind Mode (Book Masked)" : "Book Mode"}</span>
             <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" />{auditLog.length} Batch(es)</span>
           </div>
-          <h2 className="sm-title">I/O Staging and Export (Offline) <HelpPopover label="I/O Staging help" testId="help-io-sync">Offline round-trip count reconciliation: paste, keyboard grid, printable sheet, safe exports, snapshot freeze, and append-only audit log.</HelpPopover></h2>
+          <h2 className="sm-title">I/O Staging and Export (Offline)</h2>
         </div>
 
         <div className="io-actions">
@@ -324,7 +323,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
         <div className="io-card" data-testid="io-export-panel">
           <div className="io-head">
             <div>
-              <h3><Download size={15} aria-hidden="true" /> Exports <HelpPopover label="Exports help" testId="help-io-exports">Formula-guarded .tsv, UTF-8 BOM .csv, tracker-delta-v1 .json, and locked offline OOXML .xlsx (standard TS + bundled fflate; zero SheetJS/CVEs).</HelpPopover></h3>
+              <h3><Download size={15} aria-hidden="true" /> Exports</h3>
               <div className="io-sub">
                 TSV, CSV, JSON, XLSX
               </div>
@@ -340,7 +339,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
             <Select
               className="amv-select"
               testId="io-export-profile-select"
-              label="Target canonical Excel tab profile"
+              label="Excel tab profile"
               value={exportProfileId}
               onChange={setExportProfileId}
               options={EXPORT_PROFILES.map((prof) => ({ value: prof.id, label: prof.label }))}
@@ -352,12 +351,12 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
               <Download size={12} aria-hidden="true" /> Delta .csv (UTF-8 BOM)
             </Button>
             <Button size="compact" className="amv-mini-btn" data-testid="io-download-json-btn" onClick={handleDownloadJson}>
-              <Download size={12} aria-hidden="true" /> Backup tracker-delta-v1 .json
+              <Download size={12} aria-hidden="true" /> Backup .json
             </Button>
-            <Button variant="primary" data-testid="io-download-xlsx-btn" onClick={handleDownloadXlsx} title="Export Seed C+A multi-tab OOXML .xlsx (Summary, Inventory, Staging_Diff, Lists, veryHidden _META)">
+            <Button variant="primary" data-testid="io-download-xlsx-btn" onClick={handleDownloadXlsx}>
               <Download size={12} aria-hidden="true" /> Export .xlsx
             </Button>
-            <Button size="compact" className="amv-mini-btn" data-testid="io-download-xlsx-field-btn" onClick={handleDownloadFieldCountXlsx} title="Export Seed B Print-First B&W Field Count Sheet .xlsx ([ ] 0 box, repeating headers)">
+            <Button size="compact" className="amv-mini-btn" data-testid="io-download-xlsx-field-btn" onClick={handleDownloadFieldCountXlsx}>
               <Printer size={12} aria-hidden="true" /> Field Count .xlsx
             </Button>
           </div>
@@ -398,7 +397,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
           )}
 
           <StatusBanner tone="ok" compact icon={<Check size={13} aria-hidden="true" />} className="io-status-bar ok" testId="io-xlsx-ready-note">
-            Seed C+A+B OOXML .xlsx ready (Summary, Inventory, Staging_Diff, Lists, _META; zero SheetJS, zero VBA)
+            Workbook ready (.xlsx)
           </StatusBanner>
 
           {exportMsg && (
@@ -423,7 +422,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
         <div className="io-card" data-testid="io-audit-panel">
           <div className="io-head">
             <div>
-              <h3><History size={15} aria-hidden="true" /> Audit Log <HelpPopover label="Audit Log help" testId="help-io-audit">Undo appends a compensating reversal batch instead of deleting history so every change remains auditable.</HelpPopover></h3>
+              <h3><History size={15} aria-hidden="true" /> Audit Log</h3>
               <div className="io-sub">
                 Append-only, reversible
               </div>

@@ -455,8 +455,7 @@ export function App() {
             <section role="alert" data-testid="missing-pack-state">
               <h2 className="ui-view-title">Requested pack not available</h2>
               <p className="ui-muted">
-                Pack <code>{packs.missingPackId}</code> is not registered or mounted. Cross-pack
-                fallback is disabled by policy.
+                Pack <code>{packs.missingPackId}</code> is not registered or mounted.
               </p>
               {packs.availablePacks.length > 0 && (
                 <div className="ui-form-row" data-testid="missing-pack-switcher">

@@ -296,9 +296,7 @@ export function RegisterInspector({
                     <div className="ui-doc-text">
                       {openProc.text}
                     </div>
-                  ) : (
-                    <p>The catalogue anchors this task; its text does not stand in the carried corpus.</p>
-                  )}
+                  ) : null}
                 </>
               )}
             </Modal>

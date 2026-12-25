@@ -6,7 +6,6 @@ import {
   Drawer,
   Field,
   FileInput,
-  HelpPopover,
   Input,
   KeyValueTable,
   StatusBanner,
@@ -90,10 +89,7 @@ export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
           <PackageOpen size={16} aria-hidden="true" />
           <h3 className="ui-section-title">Packs</h3>
         </div>
-        <Field
-          label="Operator write token"
-          hint="Presented only on board writes. A guarded deployment refuses a write without it."
-        >
+        <Field label="Operator write token">
           <Input
             type="password"
             value={writeToken}
@@ -124,11 +120,7 @@ export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
         </div>
         {packs.manifest && (
           <p className="ui-muted" data-testid="pack-summary-line">
-            {packs.population} ({packs.itemCount.toLocaleString()} items){" "}
-            <HelpPopover label="Storage durability help" testId="help-storage">
-              Browser storage is a cache, not the record. Export records and asset-delta packs to
-              save changes.
-            </HelpPopover>
+            {packs.population} ({packs.itemCount.toLocaleString()} items)
           </p>
         )}
         <div data-testid="storage-status-details">
@@ -139,7 +131,7 @@ export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
                 label: "Working state",
                 value: `${packs.workingStateForm}${
                   packs.report.restoredFromStorage
-                    ? ` (restored, ${packs.sentinel?.packId.slice(0, 12)}…)`
+                    ? " (restored)"
                     : packs.sentinel
                       ? " (saved on each update)"
                       : " (no saved working state yet)"
@@ -171,14 +163,11 @@ export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
                       ? "Available"
                       : "Unavailable",
               },
-              ...(packs.manifest
-                ? [{ label: "Pack ID", value: packs.manifest.pack_id.slice(0, 12) }]
-                : []),
-              ...(packs.sentinel?.lastExportPackId
+              ...(packs.sentinel?.lastExportAt
                 ? [
                     {
                       label: "Last export",
-                      value: `${packs.sentinel.lastExportPackId.slice(0, 12)}… (${packs.sentinel.lastExportAt})`,
+                      value: packs.sentinel.lastExportAt,
                     },
                   ]
                 : []),
@@ -190,7 +179,7 @@ export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
         </div>
         {packs.divergence && (
           <StatusBanner tone="warn" compact icon={<TriangleAlert size={14} />}>
-            {packs.divergence}. Reconcile before building on either line.
+            {packs.divergence}
           </StatusBanner>
         )}
         {packs.missing.length > 0 && (

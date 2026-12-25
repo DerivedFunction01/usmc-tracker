@@ -5,7 +5,6 @@
 import { useMemo, useState } from "react";
 import { Eye, EyeOff, Printer } from "lucide-react";
 import { type IoCatalogItem } from "../../../core/ports/facades/io";
-import { HelpPopover } from "../../../ui";
 import { Button } from "../../../ui";
 
 export interface PrintableCountSheetProps {
@@ -47,7 +46,7 @@ export function PrintableCountSheet({
     <div className="io-card io-print-sheet-wrap" data-testid="io-print-sheet-panel">
       <div className="io-head wa-no-print">
         <div>
-          <h3><Printer size={15} aria-hidden="true" /> Count Sheet <HelpPopover label="Count Sheet help" testId="help-print-sheet">Crisp black-on-white @media print grid with short anchor IDs and separate [ ] 0 box vs blank skip line.</HelpPopover></h3>
+          <h3><Printer size={15} aria-hidden="true" /> Count Sheet</h3>
           <div className="io-sub">
             Print-ready (blank = skip)
           </div>

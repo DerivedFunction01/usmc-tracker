@@ -373,7 +373,7 @@ export const INITIAL_MMP_TASKS: MmpTask[] = [
     linked_asset_or_loc_uid: "Bay 1",
     linked_item_uid: "",
     priority: "P3_NORM",
-    notes: "Prepare signed binder before Q1 checkpoint.",
+    notes: "Prepare signed binder for the Q1 review.",
   },
   {
     task_uid: "MMP-FAC-011",

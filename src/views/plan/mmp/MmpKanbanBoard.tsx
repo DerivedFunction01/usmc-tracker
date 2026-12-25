@@ -4,7 +4,6 @@ import { humanLabel } from "../../../core/ports/facades/labels";
  * 390px tap column switcher bar, explicit sign-off prompt for Done/Verified, click-to-zoom spatial link. */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, MapPin, Plus } from "lucide-react";
-import { HelpPopover } from "../../../ui";
 import { Button, Input, Select } from "../../../ui";
 import {
   ALLOWED_CATEGORIES,
@@ -159,11 +158,7 @@ export function MmpKanbanBoard({
   return (
     <div className="mmp-board-wrap" data-testid="mmp-kanban-board">
       <div className="mmp-board-bar">
-        <div className="mmp-keys-hint">
-          <HelpPopover label="Kanban help" testId="help-mmp-kanban">
-            Sign-off rule: moving a task to Done / Verified requires the custodian's initials.
-          </HelpPopover>
-        </div>
+
         <Button
           size="compact"
           className="amv-mini-btn"

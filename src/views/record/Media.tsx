@@ -204,9 +204,9 @@ export function Media({ population, initialAssetId, onOpenEntity }: Props) {
       header: "State",
       cell: (r) =>
         r.asset.photo_stand_in
-          ? "Stand-in photo"
+          ? "Illustration"
           : r.asset.provisional_proxy
-            ? "Provisional proxy"
+            ? "Provisional illustration"
             : humanLabel(r.asset.rendition_state) || r.asset.rendition_state,
     },
   ];
@@ -266,7 +266,7 @@ export function Media({ population, initialAssetId, onOpenEntity }: Props) {
         }
       >
         <Select compact label="Kind" value={kind} onChange={setKind} options={kindOptions} />
-        <Checkbox checked={standInOnly} label="Stand-in and provisional only" onChange={setStandInOnly} />
+        <Checkbox checked={standInOnly} label="Illustrations and provisional only" onChange={setStandInOnly} />
       </FilterBar>
       {loadState &&
         (loadState.ok ? (

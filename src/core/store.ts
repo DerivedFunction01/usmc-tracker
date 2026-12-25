@@ -425,7 +425,7 @@ export class TrackerStore {
     }
     if (this.manifest && !manifest.lineage.includes(this.manifest.pack_id)) {
       this.divergence =
-        "The imported pack does not descend from the pack this state was built on; two lines of work have diverged from a shared parent";
+        "The imported pack does not descend from the standing pack; reconcile before building on either.";
     } else {
       this.divergence = null;
     }

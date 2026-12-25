@@ -3,7 +3,7 @@
   "schema_name": "pack-manifest",
   "pack_id": "generic-structures",
   "mos_id": "SHARED-STRUCTURES",
-  "display_name": "Generic Facility Structures Wave C",
+  "display_name": "Generic Facility Structures",
   "short_label": "StructLib",
   "pack_namespace": "packs/generic-structures/",
   "labeling_ver": "gs-lbl-v1",

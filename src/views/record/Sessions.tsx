@@ -382,9 +382,6 @@ export function Sessions({ operator, selectedSessionId, onSelectSession }: Props
                     >
                       Close and post
                     </Button>
-                    <span className="ui-muted">
-                      The closer attests the postings and is never the counter.
-                    </span>
                   </div>
                 </section>
               )}

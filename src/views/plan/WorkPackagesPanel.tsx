@@ -3,7 +3,6 @@
  * 4 zero-AI authoring paths: Save Selection, Compose Builder, Clone Variant, Smart Paste Intake. */
 import { useEffect, useMemo, useState } from "react";
 import { Calendar, CheckSquare, Copy, Download, Layers, Plus, Snowflake, Upload } from "lucide-react";
-import { HelpPopover } from "../../ui";
 import { humanLabel, VERDICT_LABELS } from "../../core/ports/facades/labels";
 import { Badge, Button, Checkbox, Input, PaginationBar, Select, Textarea, usePagination } from "../../ui";
 import { triggerBlobDownload, type MmpTask } from "../../core/ports/facades/mmp";
@@ -283,9 +282,6 @@ export function WorkPackagesPanel({
             <span className={`cad-dot ${contentionTotal > 0 ? "mmp-dot-crit" : "mmp-dot-ok"}`} aria-hidden="true" />
             Contention {contentionTotal}
           </span>
-          <HelpPopover label="Work Packages help" testId="help-wp-main">
-            Composable DAG sub-packages (depth &lt;= 6), deterministic GO/AT RISK/NO-GO roll-up, parametric Scale preview, pool_archetype selection, usage meters, and Seed C/B .xlsx pull sheets. Zero AI / offline.
-          </HelpPopover>
         </div>
 
         <div className="wp-actions">

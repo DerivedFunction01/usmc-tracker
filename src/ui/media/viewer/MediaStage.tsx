@@ -103,10 +103,9 @@ export function MediaStage({
             draggable={false}
           />
         ) : (
-          <div className="ui-mv-wireframe" aria-label="Pointer-only plate reference frame">
+          <div className="ui-mv-wireframe" aria-label="Plate reference frame">
             <div className="ui-mv-wireframe-note">
               <strong>No public plate image</strong>
-              <span>Pointer-only asset. Region outlines below show normalized reference bounds.</span>
             </div>
             <div className="ui-mv-wireframe-surface" role="img" aria-label="Normalized region reference frame">
               {showOverlay && (activePage.regions ?? []).length > 0 && (
