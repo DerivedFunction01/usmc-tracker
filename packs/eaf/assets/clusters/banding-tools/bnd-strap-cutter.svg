@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160" role="img" aria-label="Crescent H.K. Porter 2690GP Steel Strap Cutter" data-entity-id="BND-STRAP-CUTTER" data-basis="provisional_proxy">
+  <defs>
+    <linearGradient id="metal-bnd-strap-cutter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e5eaf0"/>
+      <stop offset="48%" stop-color="#a8b4c2"/>
+      <stop offset="100%" stop-color="#5d6a79"/>
+    </linearGradient>
+    <linearGradient id="impact-bnd-strap-cutter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#565e68"/>
+      <stop offset="50%" stop-color="#2d343d"/>
+      <stop offset="100%" stop-color="#191e24"/>
+    </linearGradient>
+    <linearGradient id="grip-bnd-strap-cutter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d45547"/>
+      <stop offset="60%" stop-color="#a63125"/>
+      <stop offset="100%" stop-color="#6e1e16"/>
+    </linearGradient>
+  </defs>
+  <g id="layer-bg">
+    <rect class="svg-bg" x="0" y="0" width="320" height="160" rx="6" fill="#f4f6f8"/>
+    <path class="svg-grid" d="M 16 122 L 304 122" stroke="#cbd4de" stroke-width="1" stroke-dasharray="4 4"/>
+    <path class="svg-grid" d="M 16 80 L 304 80" stroke="#e1e6ec" stroke-width="0.75"/>
+  </g>
+  <g id="layer-hero">
+    <rect x="24" y="93.4" width="27.8" height="6.1" fill="url(#metal-bnd-strap-cutter)" stroke="#1c2530" stroke-width="1.6"/>
+    <rect x="24" y="107.2" width="27.8" height="6.1" fill="url(#metal-bnd-strap-cutter)" stroke="#1c2530" stroke-width="1.6"/>
+    <rect x="38.8" y="91.6" width="33.8" height="23.4" fill="url(#impact-bnd-strap-cutter)" stroke="#1c2530" stroke-width="1.6"/>
+    <circle cx="55.2" cy="103.3" r="3.9" fill="url(#metal-bnd-strap-cutter)" stroke="#1c2530" stroke-width="1.2"/>
+    <polygon points="65.5,94.7 65.8,100.7 294.1,86.9 293.7,80.8" fill="url(#metal-bnd-strap-cutter)" stroke="#1c2530" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="65.7,105.9 65.6,112 293.8,119 294,112.9" fill="url(#metal-bnd-strap-cutter)" stroke="#1c2530" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="238.8,81.9 239.6,92.7 296,88.8 295.2,78" fill="url(#grip-bnd-strap-cutter)" stroke="#1c2530" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="239.4,108.8 239,119.6 295.4,121.8 295.8,110.9" fill="url(#grip-bnd-strap-cutter)" stroke="#1c2530" stroke-width="1.6" stroke-linejoin="round"/>
+  </g>
+  <g id="layer-callout" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#1e2a38">
+    <text class="svg-label" x="14" y="18" font-weight="700">BND-STRAP-CUTTER</text>
+    <text class="svg-muted" x="306" y="18" text-anchor="end" fill="#46586b">PROVISIONAL PROXY</text>
+    <path class="svg-dim-line" d="M 24 134 L 296 134" stroke="#46586b" stroke-width="1"/>
+    <path class="svg-dim-line" d="M 24 129 L 24 139 M 296 129 L 296 139" stroke="#46586b" stroke-width="1"/>
+    <text class="svg-label" x="160" y="137" text-anchor="middle" font-weight="600">627mm L, 24 in</text>
+    <text class="svg-muted" x="160" y="152" text-anchor="middle" font-size="8.5" fill="#46586b">Crescent H.K. Porter 2690GP Steel Strap Cutter</text>
+  </g>
+</svg>

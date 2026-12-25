@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160" role="img" aria-label="Strapping Coil Cart" data-entity-id="BND-COIL-CART" data-basis="provisional_proxy">
+  <defs>
+    <linearGradient id="metal-bnd-coil-cart" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e5eaf0"/>
+      <stop offset="48%" stop-color="#a8b4c2"/>
+      <stop offset="100%" stop-color="#5d6a79"/>
+    </linearGradient>
+    <linearGradient id="impact-bnd-coil-cart" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#565e68"/>
+      <stop offset="50%" stop-color="#2d343d"/>
+      <stop offset="100%" stop-color="#191e24"/>
+    </linearGradient>
+    <linearGradient id="grip-bnd-coil-cart" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d45547"/>
+      <stop offset="60%" stop-color="#a63125"/>
+      <stop offset="100%" stop-color="#6e1e16"/>
+    </linearGradient>
+  </defs>
+  <g id="layer-bg">
+    <rect class="svg-bg" x="0" y="0" width="320" height="160" rx="6" fill="#f4f6f8"/>
+    <path class="svg-grid" d="M 16 122 L 304 122" stroke="#cbd4de" stroke-width="1" stroke-dasharray="4 4"/>
+    <path class="svg-grid" d="M 16 80 L 304 80" stroke="#e1e6ec" stroke-width="0.75"/>
+  </g>
+  <g id="layer-hero">
+    <rect x="36" y="118.7" width="52" height="3.3" fill="url(#impact-bnd-coil-cart)" stroke="#1c2530" stroke-width="1.6"/>
+    <rect x="56.9" y="31.6" width="7.2" height="87.2" fill="url(#impact-bnd-coil-cart)" stroke="#1c2530" stroke-width="1.6"/>
+    <circle cx="60.4" cy="68.3" r="36.4" fill="url(#metal-bnd-coil-cart)" stroke="#1c2530" stroke-width="1.6"/>
+    <circle cx="60.4" cy="68.3" r="34.2" fill="url(#impact-bnd-coil-cart)" stroke="#1c2530" stroke-width="1.6"/>
+    <circle cx="60.4" cy="68.3" r="12.2" fill="url(#metal-bnd-coil-cart)" stroke="#1c2530" stroke-width="1.4"/>
+    <rect x="37.7" y="30.6" width="27.6" height="2.3" fill="url(#metal-bnd-coil-cart)" stroke="#1c2530" stroke-width="1.6"/>
+    <circle cx="40.1" cy="113.5" r="8.5" fill="url(#impact-bnd-coil-cart)" stroke="#1c2530" stroke-width="1.6"/>
+    <circle cx="40.1" cy="113.5" r="2.9" fill="url(#grip-bnd-coil-cart)" stroke="#1c2530" stroke-width="1.2"/>
+    <polygon points="91.5,83.3 88.6,84.3 98.8,113.6 101.7,112.5" fill="url(#metal-bnd-coil-cart)" stroke="#1c2530" stroke-width="1.2" stroke-linejoin="round"/>
+  </g>
+  <g id="layer-callout" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#1e2a38">
+    <text class="svg-label" x="14" y="18" font-weight="700">BND-COIL-CART</text>
+    <text class="svg-muted" x="306" y="18" text-anchor="end" fill="#46586b">PROVISIONAL PROXY</text>
+    <path class="svg-dim-line" d="M 24 134 L 101.7 134" stroke="#46586b" stroke-width="1"/>
+    <path class="svg-dim-line" d="M 24 129 L 24 139 M 101.7 129 L 101.7 139" stroke="#46586b" stroke-width="1"/>
+    <text class="svg-label" x="160" y="137" text-anchor="middle" font-weight="600">478mm L</text>
+    <text class="svg-muted" x="160" y="152" text-anchor="middle" font-size="8.5" fill="#46586b">Strapping Coil Cart</text>
+  </g>
+</svg>

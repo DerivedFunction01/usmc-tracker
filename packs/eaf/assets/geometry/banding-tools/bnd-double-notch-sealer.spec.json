@@ -1,0 +1,44 @@
+{
+  "schema": "eaf-asset-spec-v1",
+  "asset_id": "BND-DOUBLE-NOTCH-SEALER",
+  "source_path": "packs/eaf/assets/clusters/banding-tools/bnd-double-notch-sealer.obj",
+  "asset_class": "hand_tool",
+  "lod": 0,
+  "basis": "provisional_proxy",
+  "dimensional_claim": false,
+  "fastener_policy": {
+    "par_12_excluded": true,
+    "lod_0_3_fastener_ban_enforced": true
+  },
+  "dimensions_m": {
+    "x": 0.4523,
+    "y": 0.1303,
+    "z": 0.046,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "tolerance_m": 0.02
+  },
+  "required_subassemblies": [
+    {
+      "group_id": "seal_head"
+    },
+    {
+      "group_id": "jaw_die"
+    },
+    {
+      "group_id": "upper_handle"
+    },
+    {
+      "group_id": "lower_handle"
+    },
+    {
+      "group_id": "upper_grip"
+    },
+    {
+      "group_id": "lower_grip"
+    }
+  ]
+}

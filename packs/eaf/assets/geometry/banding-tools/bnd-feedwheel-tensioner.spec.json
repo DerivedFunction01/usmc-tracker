@@ -1,0 +1,44 @@
+{
+  "schema": "eaf-asset-spec-v1",
+  "asset_id": "BND-FEEDWHEEL-TENSIONER",
+  "source_path": "packs/eaf/assets/clusters/banding-tools/bnd-feedwheel-tensioner.obj",
+  "asset_class": "hand_tool",
+  "lod": 0,
+  "basis": "provisional_proxy",
+  "dimensional_claim": false,
+  "fastener_policy": {
+    "par_12_excluded": true,
+    "lod_0_3_fastener_ban_enforced": true
+  },
+  "dimensions_m": {
+    "x": 0.3102,
+    "y": 0.2545,
+    "z": 0.056,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "tolerance_m": 0.02
+  },
+  "required_subassemblies": [
+    {
+      "group_id": "base_plate"
+    },
+    {
+      "group_id": "feedwheel_housing"
+    },
+    {
+      "group_id": "feedwheel"
+    },
+    {
+      "group_id": "tension_handle"
+    },
+    {
+      "group_id": "handle_knob"
+    },
+    {
+      "group_id": "cutter_lever"
+    }
+  ]
+}

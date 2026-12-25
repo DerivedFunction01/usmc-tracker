@@ -1,0 +1,117 @@
+{
+  "schema": "class-assets-manifest",
+  "pack_id": "eaf",
+  "class": "banding-tools",
+  "generator": "",
+  "summary": {
+    "families": 4
+  },
+  "basis": "proxy",
+  "dimensional_claim": false,
+  "families": [
+    {
+      "family_id": "BND-FEEDWHEEL-TENSIONER",
+      "group": "banding-tools",
+      "label": "BND-FEEDWHEEL-TENSIONER",
+      "prefix": "bnd-",
+      "dimensions_m": {
+        "x": 0.3102,
+        "y": 0.2545,
+        "z": 0.056,
+        "tolerance_pct": 2.0,
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "spec_json": {
+          "path": "geometry/banding-tools/bnd-feedwheel-tensioner.spec.json",
+          "bytes": 888,
+          "sha256": "54c17e694211a460296f9742fc1b7b15d4c1378754c6599f10413685a7efe151"
+        },
+        "obj": {
+          "path": "clusters/banding-tools/bnd-feedwheel-tensioner.obj",
+          "bytes": 7941,
+          "sha256": "a280b21bf01a63cf1a61a23799a0c491e96cfb4a46139ec48bd02ce9d5c881e2"
+        }
+      },
+      "supersedes": {
+        "family_id": "PAR-08-2",
+        "class": "par-07-08"
+      }
+    },
+    {
+      "family_id": "BND-DOUBLE-NOTCH-SEALER",
+      "group": "banding-tools",
+      "label": "BND-DOUBLE-NOTCH-SEALER",
+      "prefix": "bnd-",
+      "dimensions_m": {
+        "x": 0.4523,
+        "y": 0.1303,
+        "z": 0.046,
+        "tolerance_pct": 2.0,
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "spec_json": {
+          "path": "geometry/banding-tools/bnd-double-notch-sealer.spec.json",
+          "bytes": 875,
+          "sha256": "de2516fcf7950ae18ce66c5584b122e0348c4ac350d54a1976c6faafa688fbd8"
+        },
+        "obj": {
+          "path": "clusters/banding-tools/bnd-double-notch-sealer.obj",
+          "bytes": 4111,
+          "sha256": "57ef8c1d0458e556cde658a513956f42c0d45839a015e798d13ce038b79ed212"
+        }
+      }
+    },
+    {
+      "family_id": "BND-STRAP-CUTTER",
+      "group": "banding-tools",
+      "label": "BND-STRAP-CUTTER",
+      "prefix": "bnd-",
+      "dimensions_m": {
+        "x": 0.6269,
+        "y": 0.101,
+        "z": 0.05,
+        "tolerance_pct": 2.0,
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "spec_json": {
+          "path": "geometry/banding-tools/bnd-strap-cutter.spec.json",
+          "bytes": 954,
+          "sha256": "caa690c4a073af77c70f216c3d5e31a39bee7dd5d15550912ba1a446e7eee880"
+        },
+        "obj": {
+          "path": "clusters/banding-tools/bnd-strap-cutter.obj",
+          "bytes": 5808,
+          "sha256": "9e6df5561adcbbeaa70a77d5b905fff327c4a2ab02be2514afdf6f370fceb22e"
+        }
+      }
+    },
+    {
+      "family_id": "BND-COIL-CART",
+      "group": "banding-tools",
+      "label": "BND-COIL-CART",
+      "prefix": "bnd-",
+      "dimensions_m": {
+        "x": 0.478,
+        "y": 0.578,
+        "z": 0.2,
+        "tolerance_pct": 2.0,
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "spec_json": {
+          "path": "geometry/banding-tools/bnd-coil-cart.spec.json",
+          "bytes": 976,
+          "sha256": "1cef6d753c6e0e79e09dd8672bf3e929abef47fe4aa73fa8c649f9425262165a"
+        },
+        "obj": {
+          "path": "clusters/banding-tools/bnd-coil-cart.obj",
+          "bytes": 24486,
+          "sha256": "54d267c674bd4b4f6b54e9e22b4bb8712853cd094d40350883d6154418b47e2b"
+        }
+      }
+    }
+  ]
+}

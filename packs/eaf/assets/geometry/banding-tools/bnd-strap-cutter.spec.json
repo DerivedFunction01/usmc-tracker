@@ -1,0 +1,50 @@
+{
+  "schema": "eaf-asset-spec-v1",
+  "asset_id": "BND-STRAP-CUTTER",
+  "source_path": "packs/eaf/assets/clusters/banding-tools/bnd-strap-cutter.obj",
+  "asset_class": "hand_tool",
+  "lod": 0,
+  "basis": "provisional_proxy",
+  "dimensional_claim": false,
+  "fastener_policy": {
+    "par_12_excluded": true,
+    "lod_0_3_fastener_ban_enforced": true
+  },
+  "dimensions_m": {
+    "x": 0.6269,
+    "y": 0.101,
+    "z": 0.05,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "tolerance_m": 0.02
+  },
+  "required_subassemblies": [
+    {
+      "group_id": "cutter_head"
+    },
+    {
+      "group_id": "blade_upper"
+    },
+    {
+      "group_id": "blade_lower"
+    },
+    {
+      "group_id": "pivot_bolt"
+    },
+    {
+      "group_id": "handle_upper"
+    },
+    {
+      "group_id": "handle_lower"
+    },
+    {
+      "group_id": "grip_upper"
+    },
+    {
+      "group_id": "grip_lower"
+    }
+  ]
+}

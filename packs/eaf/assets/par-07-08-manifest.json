@@ -130,6 +130,10 @@
           "bytes": 4211,
           "sha256": "c0aeb6e1a42177bd4bec9bf83255887758861286d78853a66a3b65113b72dc8e"
         }
+      },
+      "superseded_by": {
+        "family_id": "BND-FEEDWHEEL-TENSIONER",
+        "class": "banding-tools"
       }
     },
     {
