@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Badge,
   Button,
   DataTable,
   EmptyStrip,
+  FilterBar,
   Modal,
   NamedPointOverlay,
+  Select,
   ZoomStage,
   type DataTableColumn,
 } from "../../ui";
@@ -25,10 +27,13 @@ interface Props {
 
 const ABSENT = "N/A";
 
-/** Plates: the index as the one DataTable; a plate renders on the
- * shared ZoomStage with its named points standing on the image in
- * the one overlay component, and the callout list in two-way
- * selection sync with the points. */
+/** Plates: the index as the one DataTable under the one FilterBar
+ * (search over plate ID, title, and figure, with the system and
+ * anchored-callout facets the population carries), paged by the
+ * kit's pagination bar; a plate renders on the shared ZoomStage
+ * with its named points standing on the image in the one overlay
+ * component, and the callout list in two-way selection sync with
+ * the points. */
 export function Plates({ selectedPlateId, onSelectPlate, onOpenSource, operator, onOpenSession }: Props) {
   const sep = (selectedPlateId ?? "").indexOf(":");
   const plateId = !selectedPlateId ? null : sep < 0 ? selectedPlateId : selectedPlateId.slice(0, sep);
@@ -37,7 +42,44 @@ export function Plates({ selectedPlateId, onSelectPlate, onOpenSource, operator,
   const counts = useCountSession(null);
   const [selectedItemId, setSelectedItemId] = useState<string | null>(null);
   const [enlarged, setEnlarged] = useState(false);
+  const [search, setSearch] = useState("");
+  const [calloutFilter, setCalloutFilter] = useState("");
+  const [systemFilter, setSystemFilter] = useState("");
   const stageRef = useRef<HTMLDivElement | null>(null);
+
+  const systemOptions = useMemo(() => {
+    const seen = new Map<string, number>();
+    for (const p of detail.plates) {
+      const sys = String(p.system ?? "").trim();
+      if (!sys) continue;
+      seen.set(sys, (seen.get(sys) ?? 0) + 1);
+    }
+    return [...seen.entries()]
+      .map(([value, count]) => ({ value, count }))
+      .sort((a, b) => b.count - a.count || a.value.localeCompare(b.value));
+  }, [detail.plates]);
+
+  const calloutCounts = useMemo(() => {
+    let anchored = 0;
+    for (const p of detail.plates) if (Number(p.anchored) > 0) anchored++;
+    return { anchored, unanchored: detail.plates.length - anchored };
+  }, [detail.plates]);
+
+  const filteredPlates = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return detail.plates.filter((p) => {
+      if (systemFilter && String(p.system ?? "").trim() !== systemFilter) return false;
+      if (calloutFilter === "anchored" && !(Number(p.anchored) > 0)) return false;
+      if (calloutFilter === "unanchored" && Number(p.anchored) > 0) return false;
+      if (q) {
+        const hay = [p.id, p.system, p.title, p.figure_no, p.source_grade]
+          .map((x) => String(x ?? "").toLowerCase())
+          .join(" ");
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [detail.plates, search, calloutFilter, systemFilter]);
 
   useEffect(() => {
     setSelectedItemId(landingItemId ?? null);
@@ -62,19 +104,75 @@ export function Plates({ selectedPlateId, onSelectPlate, onOpenSource, operator,
       },
       { key: "anchored", header: "Callouts anchored", numeric: true, cell: (p) => String(p.anchored ?? 0) },
     ];
+    const hasFilter = Boolean(search.trim() || calloutFilter || systemFilter);
     return (
       <div className="ui-view">
         <div className="ui-view-head">
           <h2 className="ui-view-title">Plates</h2>
-          <span className="ui-view-sub">{detail.plates.length} plates in this population</span>
+          <span className="ui-view-sub">
+            {hasFilter
+              ? `${filteredPlates.length} of ${detail.plates.length} plates in this population`
+              : `${detail.plates.length} plates in this population`}
+          </span>
         </div>
+        <FilterBar
+          search={{
+            value: search,
+            onChange: setSearch,
+            placeholder: "Search plate ID, title, or figure",
+            label: "Search plates",
+          }}
+          actions={
+            hasFilter ? (
+              <Button
+                variant="ghost"
+                size="compact"
+                onClick={() => {
+                  setSearch("");
+                  setCalloutFilter("");
+                  setSystemFilter("");
+                }}
+              >
+                Reset
+              </Button>
+            ) : undefined
+          }
+        >
+          {systemOptions.length > 1 && (
+            <Select
+              compact
+              label="System"
+              value={systemFilter}
+              onChange={(val) => setSystemFilter(val)}
+              options={[
+                { value: "", label: "All systems" },
+                ...systemOptions.map((o) => ({ value: o.value, label: `${o.value} (${o.count})` })),
+              ]}
+            />
+          )}
+          <Select
+            compact
+            label="Callouts"
+            value={calloutFilter}
+            onChange={(val) => setCalloutFilter(val)}
+            options={[
+              { value: "", label: "All plates" },
+              { value: "anchored", label: `With anchored callouts (${calloutCounts.anchored})` },
+              { value: "unanchored", label: `Without anchored callouts (${calloutCounts.unanchored})` },
+            ]}
+          />
+        </FilterBar>
         <DataTable
           columns={columns}
-          rows={detail.plates}
+          rows={filteredPlates}
           rowKey={(p) => String(p.id)}
           selectedKey={plateId}
           onSelect={(p) => onSelectPlate(String(p.id))}
-          emptyMessage="No plates stand in this population."
+          emptyMessage={
+            hasFilter
+              ? "No plates match the active search or filter criteria."
+              : "No plates stand in this population."
+          }
           ariaLabel="Plate index"
         />
       </div>

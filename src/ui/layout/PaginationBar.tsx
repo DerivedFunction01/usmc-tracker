@@ -66,10 +66,9 @@ export function PaginationBar({
 }: PaginationBarProps) {
   if (totalItems === 0) return null;
   return (
-    <nav className="gc4-pagination" aria-label={label}>
+    <nav className="ui-pagination" aria-label={label}>
       <Button
         size="compact"
-        className="gc4-pg-btn"
         disabled={page <= 1}
         onClick={() => onPageChange(Math.max(1, page - 1))}
         aria-label="Previous page"
@@ -77,12 +76,11 @@ export function PaginationBar({
         <ChevronLeft size={14} aria-hidden="true" />
         <span>Prev</span>
       </Button>
-      <span className="gc4-pg-status">
+      <span>
         Page {page} of {totalPages}
       </span>
       <Button
         size="compact"
-        className="gc4-pg-btn"
         disabled={page >= totalPages}
         onClick={() => onPageChange(Math.min(totalPages, page + 1))}
         aria-label="Next page"
@@ -92,7 +90,6 @@ export function PaginationBar({
       </Button>
       <Select
         compact
-        className="gc4-pg-size"
         aria-label="Rows per page"
         value={String(pageSize)}
         onChange={(val) => onPageSizeChange(Number(val))}

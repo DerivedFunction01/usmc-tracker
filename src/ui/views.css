@@ -4,7 +4,7 @@
 header.bi-header nav .ui-btn, header.bi-header .bi-nav .ui-btn, header.bi-header .ui-btn.bi-nav-btn { min-height: 26px; height: 26px; padding: 0 8px; font-size: 12px; }
 .mm-row.active { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
 .bi-nav-btn { padding: 6px 8px; font-size: 0.78rem; }
-.wa-no-print, .bi-header, .bi-drawer, nav, .gc4-subtab-bar { display: none; }
+.wa-no-print, .bi-header, .bi-drawer, .gc4-subtab-bar { display: none; }
 .bi-nav-btn, .gc4-ops-tab { white-space: nowrap; flex-shrink: 0; }
 .sm-q-table { width: 100%; border-collapse: collapse; font-size: 10.5px; color: var(--bi-ink); }
 .sm-q-table th, .sm-q-table td { text-align: left; padding: 2px 5px; border-bottom: 1px solid var(--bi-border); white-space: nowrap; }
