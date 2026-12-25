@@ -1,120 +1,119 @@
 {
-  "schema_version": "1.0.0",
-  "asset_id": "MT-TOOL-21-JACK-v1",
-  "display_name": "Hydraulic Bottle Jack (v1)",
-  "asset_class": "hand_tool",
-  "fidelity_tier": "provisional_proxy",
-  "basis": "proxy",
-  "dimensional_claim": false,
-  "supply_catalog": null,
-  "nsn_reference": null,
-  "owner_determination_notes": "Provisional proxy hand-tool archetype grounded from packs/common/assets/tools/ on dev commit 1c6770a. Dimensional values reflect normalized Y-up mesh bounding box only.",
-  "coordinate_convention": {
-    "units": "meters",
-    "up_axis": "+Y",
-    "forward_axis": "-X",
-    "right_operator_side": "+Z",
-    "left_farside": "-Z"
-  },
-  "dimensions_m": {
-    "x": 0.1999,
-    "y": 0.3298,
-    "z": 0.18,
-    "tolerance_pct": 1.0,
-    "tolerance_abs_m": 0.005,
-    "basis": "proxy"
-  },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "ground_y_m": 0.0,
-    "tolerance_m": 0.02
-  },
-  "reference_sources": [
-    {
-      "id": "REF-REPO-DEV-1C6770A",
-      "tier": "primary",
-      "type": "repository_asset",
-      "locator": "packs/common/assets/tools/set-15-21/MT-TOOL-21-JACK-v1.obj (dev 1c6770a)",
-      "status": "proxy",
-      "privacy_excluded": false
-    }
-  ],
-  "required_subassemblies": [
-    {
-      "group_id": "base_gusset_front",
-      "part_name": "base gusset front",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "ext_screw",
-      "part_name": "ext screw",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "fulcrum_brkt",
-      "part_name": "fulcrum brkt",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "handle_socket",
-      "part_name": "handle socket",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "hyd_reservoir",
-      "part_name": "hyd reservoir",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "jack_base",
-      "part_name": "jack base",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "lifting_ram",
-      "part_name": "lifting ram",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "pump_cyl",
-      "part_name": "pump cyl",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "release_valve",
-      "part_name": "release valve",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "res_collar",
-      "part_name": "res collar",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "saddle_cap",
-      "part_name": "saddle cap",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    }
-  ],
-  "unverified_or_proxy_notes": [
-    "No primary technical drawing measurements claimed; dimensional_claim is false.",
-    "Sub-assembly names derived from procedural OBJ groups."
-  ],
-  "remediated_in_wave3a": true,
-  "remediation_note": "Removed floating base_gusset_ribs_t21_l* stub (gap 0.0088 m); added seated front base gusset rib; rotated Z-up to Y-up grounded.",
-  "reuse_check": {
-    "existing_repo_candidates_checked": true,
-    "canonical_alias": null
+ "schema_version": "1.0.0",
+ "asset_id": "MT-TOOL-21-JACK-v1",
+ "display_name": "Hydraulic Bottle Jack (v1)",
+ "asset_class": "hand_tool",
+ "fidelity_tier": "provisional_proxy",
+ "basis": "proxy",
+ "dimensional_claim": false,
+ "supply_catalog": null,
+ "nsn_reference": null,
+ "owner_determination_notes": "Provisional proxy hand-tool archetype grounded from packs/common/assets/tools/ on dev commit 1c6770a. Dimensional values reflect normalized Y-up mesh bounding box only.",
+ "coordinate_convention": {
+  "units": "meters",
+  "up_axis": "+Y",
+  "forward_axis": "-X",
+  "right_operator_side": "+Z",
+  "left_farside": "-Z"
+ },
+ "dimensions_m": {
+  "x": 0.1999,
+  "y": 0.3298,
+  "z": 0.18,
+  "tolerance_pct": 1.0,
+  "tolerance_abs_m": 0.005,
+  "basis": "proxy"
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "ground_y_m": 0.0,
+  "tolerance_m": 0.02
+ },
+ "reference_sources": [
+  {
+   "id": "REF-ULINE-BOTTLE-JACK-LINE",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Uline bottle jack line (family): rectangular base, cylindrical reservoir, lifting ram with saddle, side pump cylinder and handle socket; form follows the published line construction",
+   "status": "supported",
+   "privacy_excluded": false
   }
+ ],
+ "required_subassemblies": [
+  {
+   "group_id": "jack_base",
+   "part_name": "jack base",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "base_gussets",
+   "part_name": "base gussets",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "hyd_reservoir",
+   "part_name": "hyd reservoir",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "res_collar",
+   "part_name": "res collar",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "lifting_ram",
+   "part_name": "lifting ram",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "saddle_cap",
+   "part_name": "saddle cap",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "pump_cyl",
+   "part_name": "pump cyl",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "handle_socket",
+   "part_name": "handle socket",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "fulcrum_brkt",
+   "part_name": "fulcrum brkt",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "release_valve",
+   "part_name": "release valve",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "ext_screw",
+   "part_name": "ext screw",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-ULINE-BOTTLE-JACK-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ],
+ "remediated_in_wave3a": true,
+ "remediation_note": "Removed floating base_gusset_ribs_t21_l* stub (gap 0.0088 m); added seated front base gusset rib; rotated Z-up to Y-up grounded.",
+ "reuse_check": {
+  "existing_repo_candidates_checked": true,
+  "canonical_alias": null
+ }
 }

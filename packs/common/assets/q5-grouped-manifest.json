@@ -8,9 +8,9 @@
   "obj_files": 11,
   "spec_json_files": 11,
   "svg_files": 11,
-  "total_vertices": 1286,
-  "total_faces": 1430,
-  "total_obj_bytes": 61592
+  "total_vertices": 1266,
+  "total_faces": 1562,
+  "total_obj_bytes": 57602
  },
  "families": [
   {
@@ -26,30 +26,30 @@
    "files": {
     "obj": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-01.obj",
-     "bytes": 3913,
-     "sha256": "35712fa38e50cc5bc65d973d8d0920c9b0af960582f3bd0980437a2b6b5fae19"
+     "bytes": 3730,
+     "sha256": "7b5e465353496b64ea6deb87fb43801f6d4382b48f5bbea035ce3776650f9397"
     },
     "svg": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-01.svg",
-     "bytes": 2122,
-     "sha256": "45acbcabd1a0166f2575aa516a49b1a10a447e011062cb98f60cb6a34c495406"
+     "bytes": 15098,
+     "sha256": "33a32e2f6c971b93a60b0c1c6c09f194d033d97e8d5799dda859b9261dda0230"
     },
     "spec_json": {
      "path": "geometry/q5-grouped/q5-fam-01.spec.json",
-     "bytes": 1337,
-     "sha256": "be626b3baea30d4e2cdbbd99c05afc0ce631a1625cc84aa896535cf9a6aa9168"
+     "bytes": 2091,
+     "sha256": "c1d88930146bd7ebfd01128688f02d391c16915b38ba6fe7068816cefd1c835a"
     }
    },
    "mesh_verification": {
-    "vertices": 78,
+    "vertices": 81,
     "faces": 108,
-    "groups": 3,
+    "groups": 4,
     "bbox_m": {
      "x": 0.042,
-     "y": 0.025,
-     "z": 0.025
+     "y": 0.0257,
+     "z": 0.0264
     },
-    "y_min": 0.0
+    "y_min": -0.0004
    }
   },
   {
@@ -65,28 +65,28 @@
    "files": {
     "obj": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-02.obj",
-     "bytes": 5591,
-     "sha256": "de3fb55441e9037199147ebef5beec25f00c7aaeb66573129157420c0bfb9de9"
+     "bytes": 3222,
+     "sha256": "42c3d6ae5720299534d5fb0cccc34f45115fcf4e2a37052617dc059e3e370284"
     },
     "svg": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-02.svg",
-     "bytes": 1847,
-     "sha256": "4b33703a402d29f954364929668db829aaba814c34117606a4a350de271c8a95"
+     "bytes": 11842,
+     "sha256": "683846fab5b23ec5ebdf462ed4d05d31fc9c760a67379eee7636d84beac1f1f8"
     },
     "spec_json": {
      "path": "geometry/q5-grouped/q5-fam-02.spec.json",
-     "bytes": 1352,
-     "sha256": "d575c13308813f6d9795507b3abe29932f73fcf8c48c3a5acc634d82a4803d3e"
+     "bytes": 2092,
+     "sha256": "7199d73c242e61d5815cc4b7e0cc9c707c5ddd1d4d0b436b658859ff0ac69d40"
     }
    },
    "mesh_verification": {
-    "vertices": 122,
-    "faces": 114,
-    "groups": 3,
+    "vertices": 72,
+    "faces": 82,
+    "groups": 4,
     "bbox_m": {
-     "x": 0.2155,
+     "x": 0.2145,
      "y": 0.043,
-     "z": 0.0095
+     "z": 0.038
     },
     "y_min": 0.0
    }
@@ -104,28 +104,28 @@
    "files": {
     "obj": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-03.obj",
-     "bytes": 4055,
-     "sha256": "523c7c961f448295a519160cded6abc0c2c3f67a5203c17f8254451f0c59837f"
+     "bytes": 4222,
+     "sha256": "c7cb6c96c1ed871761eb0e427f47ceff3e7ecb52651d7703ed92d313ce99ea82"
     },
     "svg": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-03.svg",
-     "bytes": 1887,
-     "sha256": "2704667452c88011fea13725d4a7c9bfb073ceb78e56674e91731c46e752e8c3"
+     "bytes": 15186,
+     "sha256": "4a1195d5f100930dbbf022e3dddb30f8eba5efe16e01c3e68fcf10fe3603300a"
     },
     "spec_json": {
      "path": "geometry/q5-grouped/q5-fam-03.spec.json",
-     "bytes": 1352,
-     "sha256": "eab21a29e2bef3e1b11ba79ff6c124caf7a86c150fa348dfe5b3947e7a77fe6d"
+     "bytes": 2099,
+     "sha256": "8ea3fc762b09954a7f746f16e88a2b198ff24b5f545403cdf75c08dac9504026"
     }
    },
    "mesh_verification": {
-    "vertices": 82,
+    "vertices": 93,
     "faces": 108,
     "groups": 4,
     "bbox_m": {
-     "x": 0.249,
-     "y": 0.038,
-     "z": 0.0385
+     "x": 0.2445,
+     "y": 0.024,
+     "z": 0.038
     },
     "y_min": 0.0
    }
@@ -143,27 +143,27 @@
    "files": {
     "obj": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-04.obj",
-     "bytes": 3470,
-     "sha256": "67e38dfb355cd26202b222a84d0c0ebec17bfc663512797ebe6dbebedfc3a834"
+     "bytes": 6384,
+     "sha256": "0cb97e4a4062777fdaf1c64cb24411d553f650557e29eb7f667f0963fdd56595"
     },
     "svg": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-04.svg",
-     "bytes": 2066,
-     "sha256": "7eb1274de89164eb0bc679cd806906aad9cf01e58424a8982e138954cb491259"
+     "bytes": 25523,
+     "sha256": "86adc26c46559724413f34393fea5ae1be27b3bcf37232efe35b53810be846c0"
     },
     "spec_json": {
      "path": "geometry/q5-grouped/q5-fam-04.spec.json",
-     "bytes": 1352,
-     "sha256": "4041eeefd501b76e16d90eaf957c6db4e446cfc70b583cb0002cf371513316c5"
+     "bytes": 2301,
+     "sha256": "d249c1b7e97f266aff354308c07e010e0bbcf32bfda65150b9e18e5560cdbd87"
     }
    },
    "mesh_verification": {
-    "vertices": 70,
-    "faces": 90,
-    "groups": 4,
+    "vertices": 139,
+    "faces": 186,
+    "groups": 6,
     "bbox_m": {
      "x": 0.24,
-     "y": 0.03,
+     "y": 0.0316,
      "z": 0.03
     },
     "y_min": 0.0
@@ -182,30 +182,30 @@
    "files": {
     "obj": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-05.obj",
-     "bytes": 4411,
-     "sha256": "cad5361b51a4b33fedf2d86c0decc0700dafc9d37c079617853362653c2776d8"
+     "bytes": 4795,
+     "sha256": "f207634845d2edb85e80231d11ece92ffa52eaba170c10cb0d7ab21f0f4f4447"
     },
     "svg": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-05.svg",
-     "bytes": 1849,
-     "sha256": "4bf0409be4e8376a6a46d6a733a1a1e8243facda6686e5f5782a17c11859b770"
+     "bytes": 17698,
+     "sha256": "3d4f89dddd29e8653b03f97bbb3c6a12efea8eb25d90ee40ea23ef38c4f05678"
     },
     "spec_json": {
      "path": "geometry/q5-grouped/q5-fam-05.spec.json",
-     "bytes": 1357,
-     "sha256": "529aba3a4f400e1962f0d5d28878e921fdd41a23205c551b147fb1f6c1bbc733"
+     "bytes": 2463,
+     "sha256": "cc1da86ffd337ec35a47c983f7ba5182f29841bdd1fdce0cf9b879f8f6b44af5"
     }
    },
    "mesh_verification": {
-    "vertices": 94,
-    "faces": 96,
-    "groups": 5,
+    "vertices": 106,
+    "faces": 126,
+    "groups": 7,
     "bbox_m": {
      "x": 0.195,
-     "y": 0.043,
-     "z": 0.014
+     "y": 0.0129,
+     "z": 0.0253
     },
-    "y_min": 0.0
+    "y_min": 0.0005
    }
   },
   {
@@ -221,30 +221,30 @@
    "files": {
     "obj": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-06.obj",
-     "bytes": 3291,
-     "sha256": "2f25fab31b7811d533d9fa56b499d460d70ca56b491bb9e57115ed20f52a70f3"
+     "bytes": 3742,
+     "sha256": "2434083616555a8357cc39b66ca516b7d980a11e20b77ec1cd147cf521cfef1e"
     },
     "svg": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-06.svg",
-     "bytes": 1741,
-     "sha256": "d96894f0eb6cf19690c756a22a27db94787369633da3321a38ace94a3ee58e72"
+     "bytes": 13527,
+     "sha256": "096c6cac2a8dd66b0b450920fde1feb2d162ac22fafe5e4501d531962640912a"
     },
     "spec_json": {
      "path": "geometry/q5-grouped/q5-fam-06.spec.json",
-     "bytes": 1357,
-     "sha256": "11bfcaf844bb2afd7eaeb5a37002f0a81e7da293ae491749e444740aa92b7af0"
+     "bytes": 2449,
+     "sha256": "66842308e861ab22378e70301470a8b170b82cc0b0892cda50b078d1bd046d01"
     }
    },
    "mesh_verification": {
-    "vertices": 66,
-    "faces": 90,
-    "groups": 3,
+    "vertices": 83,
+    "faces": 96,
+    "groups": 7,
     "bbox_m": {
-     "x": 0.307,
-     "y": 0.0323,
-     "z": 0.104
+     "x": 0.301,
+     "y": 0.0307,
+     "z": 0.08
     },
-    "y_min": 0.0
+    "y_min": 0.0007
    }
   },
   {
@@ -260,28 +260,28 @@
    "files": {
     "obj": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-07.obj",
-     "bytes": 6165,
-     "sha256": "7f24e3949a2b27e355c33b420f7393414fef37fc19b8c0236a762cc16eabbc7e"
+     "bytes": 5959,
+     "sha256": "1ad146e88c2d1b5dd0df8ed73827c66895360d78be5e06e4581a834319f6c190"
     },
     "svg": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-07.svg",
-     "bytes": 1595,
-     "sha256": "879e052f2782c22012423853be5c9f5417fef648bb15e3e4558eec39572700c0"
+     "bytes": 25576,
+     "sha256": "77a428d0873b74ed9c8ff78a9a6426fb53cf3fd7de23d8feb27a229c212fc446"
     },
     "spec_json": {
      "path": "geometry/q5-grouped/q5-fam-07.spec.json",
-     "bytes": 1350,
-     "sha256": "814880cb14967892fd51090b8cc95d812645d4cd1d2b14bff522942306a13d29"
+     "bytes": 2414,
+     "sha256": "373b65cf8e497a364ddc6a93dfa2374c606e3f99527504158b958acf2291cb5a"
     }
    },
    "mesh_verification": {
-    "vertices": 126,
-    "faces": 168,
-    "groups": 3,
+    "vertices": 123,
+    "faces": 186,
+    "groups": 7,
     "bbox_m": {
-     "x": 0.1045,
+     "x": 0.0952,
      "y": 0.009,
-     "z": 0.0405
+     "z": 0.0403
     },
     "y_min": 0.0
    }
@@ -299,28 +299,28 @@
    "files": {
     "obj": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-08.obj",
-     "bytes": 3460,
-     "sha256": "7f53675d603b5749d5dbda82501d9a1ba1d68a07c121c7086df831f4528ad009"
+     "bytes": 4029,
+     "sha256": "ca879bba844fe6862b2821041941ab417654c8756b93c773aaac237f1a71665b"
     },
     "svg": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-08.svg",
-     "bytes": 1972,
-     "sha256": "4ab635d84341d6d4f91cbebe45b6c72862338b9c443663f6d2b2cf081936259a"
+     "bytes": 13066,
+     "sha256": "cf5950d32e4b69fb52b7df2676f73e7abf9d6cc8dd089b7429632a3188a6e9f0"
     },
     "spec_json": {
      "path": "geometry/q5-grouped/q5-fam-08.spec.json",
-     "bytes": 1358,
-     "sha256": "a94183c908b0d0c3292303ba5a1d8709bfddaced161f1a4717af2bd0968900ae"
+     "bytes": 2591,
+     "sha256": "560e8cffd55d2d40417b2a93815d50397f93ce69a41a75b1afa46a3861bb8229"
     }
    },
    "mesh_verification": {
-    "vertices": 72,
-    "faces": 78,
-    "groups": 4,
+    "vertices": 94,
+    "faces": 88,
+    "groups": 8,
     "bbox_m": {
      "x": 0.15,
-     "y": 0.0665,
-     "z": 0.013
+     "y": 0.034,
+     "z": 0.0193
     },
     "y_min": 0.0
    }
@@ -338,30 +338,30 @@
    "files": {
     "obj": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-09.obj",
-     "bytes": 2645,
-     "sha256": "29a753168060f85e41f71cbfa4bbd5ff87a9186d1f89b99dc32dfb0d7a010172"
+     "bytes": 6300,
+     "sha256": "f8d1e9510cd4e0eb6fd7278577bb750d546d04d5bfe4496944c5e2a09415574e"
     },
     "svg": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-09.svg",
-     "bytes": 2216,
-     "sha256": "f454d0e0e9f1b0741e8fc1afdbec9d576e18fe13ff90fc718792dc2fb1261f7b"
+     "bytes": 22496,
+     "sha256": "bae74f679b2f244fb6fde0a02665b13e7285d36895ff25650ac2da039593b174"
     },
     "spec_json": {
      "path": "geometry/q5-grouped/q5-fam-09.spec.json",
-     "bytes": 1360,
-     "sha256": "c4632742be3ec0b0be652f3196dfcb097ff2447200c92f4a7dbcd5d51a55771a"
+     "bytes": 2200,
+     "sha256": "cbbd6439d242a69546f801758a86773ca41e8529c063820cee483d059a22e496"
     }
    },
    "mesh_verification": {
-    "vertices": 52,
-    "faces": 66,
-    "groups": 3,
+    "vertices": 142,
+    "faces": 162,
+    "groups": 5,
     "bbox_m": {
      "x": 0.25,
-     "y": 0.026,
-     "z": 0.0247
+     "y": 0.0224,
+     "z": 0.023
     },
-    "y_min": 0.0
+    "y_min": -0.0047
    }
   },
   {
@@ -377,28 +377,28 @@
    "files": {
     "obj": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-10.obj",
-     "bytes": 12826,
-     "sha256": "2089e726c32e36edee56ca28307d748f4e54f949159bf9271a75d64abbcde856"
+     "bytes": 4574,
+     "sha256": "0fc58819d9df33c5322d59ff851a6703a2824821ba712f59dffc55ef265f4172"
     },
     "svg": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-10.svg",
-     "bytes": 2037,
-     "sha256": "c3edcde3d219b075f530fef350d547faa49f137fd3f203064e6d3bd65db30cb8"
+     "bytes": 15759,
+     "sha256": "e38a2d7d8f9cc4b4a0dfee524c7a31ffdbc3a1f784c117c26ccdbe5f333ba087"
     },
     "spec_json": {
      "path": "geometry/q5-grouped/q5-fam-10.spec.json",
-     "bytes": 1357,
-     "sha256": "4ee8265591f6ee62cec922f553e57ee1f0d7fc182108fb7e6b839a656f69c65f"
+     "bytes": 2340,
+     "sha256": "f9b38f736a6f80624ef45bc6095f6905c542f1597901fca4a3d042eada1ba514"
     }
    },
    "mesh_verification": {
-    "vertices": 274,
-    "faces": 264,
-    "groups": 5,
+    "vertices": 106,
+    "faces": 111,
+    "groups": 6,
     "bbox_m": {
      "x": 0.42,
      "y": 0.307,
-     "z": 0.136
+     "z": 0.148
     },
     "y_min": 0.0
    }
@@ -416,28 +416,28 @@
    "files": {
     "obj": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-11.obj",
-     "bytes": 11765,
-     "sha256": "b2e66648c0c764edb302befff60acb806755ffc7255c3d960c1f1e314d348c1a"
+     "bytes": 10645,
+     "sha256": "5cfce9a10d2cfbcb46077288e861f2ab5d83922fe2075e50176952746b4ce9f9"
     },
     "svg": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-11.svg",
-     "bytes": 1821,
-     "sha256": "9290271aa557be70b863a40d3959b2f1228c2f7725e3c968aa51ad0a48f8b6f1"
+     "bytes": 42133,
+     "sha256": "d1e9cadaf451a5f1b75ee0c3ee41e7785c1dba507040b4e58e9b46c39866083e"
     },
     "spec_json": {
      "path": "geometry/q5-grouped/q5-fam-11.spec.json",
-     "bytes": 1363,
-     "sha256": "e26a9e633c6f4188e8ebf0d735ba2b464d34ff115bfb3a6e59a9786afa9db7d4"
+     "bytes": 2687,
+     "sha256": "1aa1d582004e0e303fa38d7916b1e4e0c2eba9effbb878957baca257a887e343"
     }
    },
    "mesh_verification": {
-    "vertices": 250,
-    "faces": 248,
-    "groups": 3,
+    "vertices": 227,
+    "faces": 309,
+    "groups": 9,
     "bbox_m": {
-     "x": 0.135,
-     "y": 0.1228,
-     "z": 0.032
+     "x": 0.147,
+     "y": 0.1236,
+     "z": 0.046
     },
     "y_min": 0.0
    }

@@ -1,48 +1,109 @@
 {
-  "schema_version": "1.0.0",
-  "asset_id": "MT-TOOL-46-MIG-v2",
-  "display_name": "GMTK Common Tool Archetype MT-TOOL-46-MIG-v2",
-  "asset_class": "hand_tool",
-  "fidelity_tier": "provisional_proxy",
+ "schema_version": "1.0.0",
+ "asset_id": "MT-TOOL-46-MIG-v2",
+ "display_name": "GMTK Common Tool Archetype MT-TOOL-46-MIG-v2",
+ "asset_class": "hand_tool",
+ "fidelity_tier": "provisional_proxy",
+ "basis": "proxy",
+ "dimensional_claim": false,
+ "owner_determination_notes": "Minimal canonical Wave 3B proxy spec; dimensions derived from existing repo mesh bbox as non-binding proxy envelope.",
+ "coordinate_convention": {
+  "units": "meters",
+  "up_axis": "+Y",
+  "forward_axis": "-X",
+  "right_operator_side": "+Z",
+  "left_farside": "-Z"
+ },
+ "dimensions_m": {
+  "x": 0.2948,
+  "y": 0.5362,
+  "z": 0.4189,
+  "tolerance_pct": 5.0,
   "basis": "proxy",
-  "dimensional_claim": false,
-  "owner_determination_notes": "Minimal canonical Wave 3B proxy spec; dimensions derived from existing repo mesh bbox as non-binding proxy envelope.",
-  "coordinate_convention": {
-    "units": "meters",
-    "up_axis": "+Y",
-    "forward_axis": "-X",
-    "right_operator_side": "+Z",
-    "left_farside": "-Z"
-  },
-  "dimensions_m": {
-    "x": 0.2948,
-    "y": 0.5362,
-    "z": 0.4189,
-    "tolerance_pct": 5.0,
-    "basis": "proxy",
-    "tolerance_abs_m": 0.01
-  },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "ground_y_m": 0.0,
-    "tolerance_m": 0.02
-  },
-  "reference_sources": [
-    {
-      "id": "REF-GMTK-PROXY-01",
-      "tier": "proxy",
-      "type": "catalog_seed",
-      "locator": "packs/common/assets/tools/set-43-48/MT-TOOL-46-MIG-v2.svg",
-      "status": "proxy",
-      "privacy_excluded": false
-    }
-  ],
-  "required_subassemblies": [],
-  "unverified_or_proxy_notes": [
-    "GMTK SC 5180-99-CL-B16 proxy tool archetype from dev branch commit 1c6770a."
-  ],
-  "reuse_check": {
-    "existing_repo_candidates_checked": true,
-    "canonical_alias": null
+  "tolerance_abs_m": 0.01
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "ground_y_m": 0.0,
+  "tolerance_m": 0.02
+ },
+ "reference_sources": [
+  {
+   "id": "REF-GRAINGER-POWERMIG-210MP",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Lincoln Electric POWER MIG 210 MP (Grainger line; the model named in Segment D): compact MIG welder cabinet with front control panel, display, two control knobs, euro torch socket, top handle and side vents; form follows the manufacturer's published form at the standing envelope",
+   "status": "supported",
+   "privacy_excluded": false
   }
+ ],
+ "required_subassemblies": [
+  {
+   "group_id": "cabinet_body",
+   "part_name": "cabinet body",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "front_panel",
+   "part_name": "front panel",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "display",
+   "part_name": "display",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "control_knobs",
+   "part_name": "control knobs",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "euro_torch_socket",
+   "part_name": "euro torch socket",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "dinse_socket",
+   "part_name": "dinse socket",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "top_handle",
+   "part_name": "top handle",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "side_vents",
+   "part_name": "side vents",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "side_door_seam",
+   "part_name": "side door seam",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "cable_strain_relief",
+   "part_name": "cable strain relief",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-POWERMIG-210MP); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ],
+ "reuse_check": {
+  "existing_repo_candidates_checked": true,
+  "canonical_alias": null
+ }
 }

@@ -1,150 +1,113 @@
 {
-  "schema_version": "1.0.0",
-  "asset_id": "MT-TOOL-18-FLK-v2",
-  "display_name": "Digital Multimeter (Fluke-style Proxy) (v2)",
-  "asset_class": "hand_tool",
-  "fidelity_tier": "provisional_proxy",
-  "basis": "proxy",
-  "dimensional_claim": false,
-  "supply_catalog": null,
-  "nsn_reference": null,
-  "owner_determination_notes": "Provisional proxy hand-tool archetype grounded from packs/common/assets/tools/ on dev commit 1c6770a. Dimensional values reflect normalized Y-up mesh bounding box only.",
-  "coordinate_convention": {
-    "units": "meters",
-    "up_axis": "+Y",
-    "forward_axis": "-X",
-    "right_operator_side": "+Z",
-    "left_farside": "-Z"
-  },
-  "dimensions_m": {
-    "x": 0.1936,
-    "y": 0.1126,
-    "z": 0.09,
-    "tolerance_pct": 1.0,
-    "tolerance_abs_m": 0.005,
-    "basis": "proxy"
-  },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "ground_y_m": 0.0,
-    "tolerance_m": 0.02
-  },
-  "reference_sources": [
-    {
-      "id": "REF-REPO-DEV-1C6770A",
-      "tier": "primary",
-      "type": "repository_asset",
-      "locator": "packs/common/assets/tools/set-15-21/MT-TOOL-18-FLK-v2.obj (dev 1c6770a)",
-      "status": "proxy",
-      "privacy_excluded": false
-    }
-  ],
-  "required_subassemblies": [
-    {
-      "group_id": "case_bumper_pads_t18_l0",
-      "part_name": "case bumper pads t18 l0",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "dial_knob",
-      "part_name": "dial knob",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "dial_well",
-      "part_name": "dial well",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "flk_holster",
-      "part_name": "flk holster",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "fn_btn_0",
-      "part_name": "fn btn 0",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "fn_btn_1",
-      "part_name": "fn btn 1",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "fn_btn_2",
-      "part_name": "fn btn 2",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "fn_btn_3",
-      "part_name": "fn btn 3",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "kickstand",
-      "part_name": "kickstand",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "lcd_bezel",
-      "part_name": "lcd bezel",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "lcd_glass",
-      "part_name": "lcd glass",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "meter_face",
-      "part_name": "meter face",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "probe_jack_0",
-      "part_name": "probe jack 0",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "probe_jack_1",
-      "part_name": "probe jack 1",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "probe_jack_2",
-      "part_name": "probe jack 2",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "probe_jack_3",
-      "part_name": "probe jack 3",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    }
-  ],
-  "unverified_or_proxy_notes": [
-    "No primary technical drawing measurements claimed; dimensional_claim is false.",
-    "Sub-assembly names derived from procedural OBJ groups."
-  ],
-  "remediated_in_wave3a": false,
-  "remediation_note": "Normalized Z-up to Y-up grounded (y_min=0.0000 m).",
-  "reuse_check": {
-    "existing_repo_candidates_checked": true,
-    "canonical_alias": null
+ "schema_version": "1.0.0",
+ "asset_id": "MT-TOOL-18-FLK-v2",
+ "display_name": "Digital Multimeter (Fluke-style Proxy) (v2)",
+ "asset_class": "hand_tool",
+ "fidelity_tier": "provisional_proxy",
+ "basis": "proxy",
+ "dimensional_claim": false,
+ "supply_catalog": null,
+ "nsn_reference": null,
+ "owner_determination_notes": "Provisional proxy hand-tool archetype grounded from packs/common/assets/tools/ on dev commit 1c6770a. Dimensional values reflect normalized Y-up mesh bounding box only.",
+ "coordinate_convention": {
+  "units": "meters",
+  "up_axis": "+Y",
+  "forward_axis": "-X",
+  "right_operator_side": "+Z",
+  "left_farside": "-Z"
+ },
+ "dimensions_m": {
+  "x": 0.1936,
+  "y": 0.1126,
+  "z": 0.09,
+  "tolerance_pct": 1.0,
+  "tolerance_abs_m": 0.005,
+  "basis": "proxy"
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "ground_y_m": 0.0,
+  "tolerance_m": 0.02
+ },
+ "reference_sources": [
+  {
+   "id": "REF-GRAINGER-4EB18",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Fluke 87V Industrial Multimeter, Grainger #4EB18 (read 2026-12-25): 201 x 98 x 52 mm with holster, LCD with analog bargraph, central rotary selector dial, four input jacks along the bottom edge, tilt stand; proportions follow Fluke's published mechanical specifications at the standing kit envelope",
+   "status": "supported",
+   "privacy_excluded": false
   }
+ ],
+ "required_subassemblies": [
+  {
+   "group_id": "flk_holster",
+   "part_name": "flk holster",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "meter_face",
+   "part_name": "meter face",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "lcd_bezel",
+   "part_name": "lcd bezel",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "lcd_glass",
+   "part_name": "lcd glass",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "dial_well",
+   "part_name": "dial well",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "dial_knob",
+   "part_name": "dial knob",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "fn_btns",
+   "part_name": "fn btns",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "probe_jacks",
+   "part_name": "probe jacks",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "case_bumper_pads",
+   "part_name": "case bumper pads",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "kickstand",
+   "part_name": "kickstand",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-4EB18); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ],
+ "remediated_in_wave3a": false,
+ "remediation_note": "Normalized Z-up to Y-up grounded (y_min=0.0000 m).",
+ "reuse_check": {
+  "existing_repo_candidates_checked": true,
+  "canonical_alias": null
+ }
 }

@@ -1,48 +1,103 @@
 {
-  "schema_version": "1.0.0",
-  "asset_id": "MT-TOOL-43-LIFT-v3",
-  "display_name": "GMTK Common Tool Archetype MT-TOOL-43-LIFT-v3",
-  "asset_class": "hand_tool",
-  "fidelity_tier": "provisional_proxy",
+ "schema_version": "1.0.0",
+ "asset_id": "MT-TOOL-43-LIFT-v3",
+ "display_name": "GMTK Common Tool Archetype MT-TOOL-43-LIFT-v3",
+ "asset_class": "hand_tool",
+ "fidelity_tier": "provisional_proxy",
+ "basis": "proxy",
+ "dimensional_claim": false,
+ "owner_determination_notes": "Minimal canonical Wave 3B proxy spec; dimensions derived from existing repo mesh bbox as non-binding proxy envelope.",
+ "coordinate_convention": {
+  "units": "meters",
+  "up_axis": "+Y",
+  "forward_axis": "-X",
+  "right_operator_side": "+Z",
+  "left_farside": "-Z"
+ },
+ "dimensions_m": {
+  "x": 1.1434,
+  "y": 1.2463,
+  "z": 2.4262,
+  "tolerance_pct": 5.0,
   "basis": "proxy",
-  "dimensional_claim": false,
-  "owner_determination_notes": "Minimal canonical Wave 3B proxy spec; dimensions derived from existing repo mesh bbox as non-binding proxy envelope.",
-  "coordinate_convention": {
-    "units": "meters",
-    "up_axis": "+Y",
-    "forward_axis": "-X",
-    "right_operator_side": "+Z",
-    "left_farside": "-Z"
-  },
-  "dimensions_m": {
-    "x": 1.1434,
-    "y": 1.2463,
-    "z": 2.4262,
-    "tolerance_pct": 5.0,
-    "basis": "proxy",
-    "tolerance_abs_m": 0.01
-  },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "ground_y_m": 0.0,
-    "tolerance_m": 0.02
-  },
-  "reference_sources": [
-    {
-      "id": "REF-GMTK-PROXY-01",
-      "tier": "proxy",
-      "type": "catalog_seed",
-      "locator": "packs/common/assets/tools/set-43-48/MT-TOOL-43-LIFT-v3.svg",
-      "status": "proxy",
-      "privacy_excluded": false
-    }
-  ],
-  "required_subassemblies": [],
-  "unverified_or_proxy_notes": [
-    "GMTK SC 5180-99-CL-B16 proxy tool archetype from dev branch commit 1c6770a."
-  ],
-  "reuse_check": {
-    "existing_repo_candidates_checked": true,
-    "canonical_alias": null
+  "tolerance_abs_m": 0.01
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "ground_y_m": 0.0,
+  "tolerance_m": 0.02
+ },
+ "reference_sources": [
+  {
+   "id": "REF-GRAINGER-VEHICLE-LIFT-LINE",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Grainger two-post vehicle lift line (family): two columns on base plates, overhead crossbar, carriages with two-stage swing arms and adapter pads, power unit and control box; the standing envelope's height and depth axes are cured to the published lift orientation",
+   "status": "supported",
+   "privacy_excluded": false
   }
+ ],
+ "required_subassemblies": [
+  {
+   "group_id": "base_plates",
+   "part_name": "base plates",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "columns",
+   "part_name": "columns",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "carriages",
+   "part_name": "carriages",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "swing_arms",
+   "part_name": "swing arms",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "arm_pads",
+   "part_name": "arm pads",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "lock_racks",
+   "part_name": "lock racks",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "crossbar",
+   "part_name": "crossbar",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "power_unit",
+   "part_name": "power unit",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "control_box",
+   "part_name": "control box",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-VEHICLE-LIFT-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ],
+ "reuse_check": {
+  "existing_repo_candidates_checked": true,
+  "canonical_alias": null
+ }
 }

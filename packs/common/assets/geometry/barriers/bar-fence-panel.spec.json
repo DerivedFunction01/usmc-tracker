@@ -1,105 +1,113 @@
 {
-  "schema_version": "1.0.0",
-  "asset_id": "wire_fence_panel_chainlink",
-  "display_name": "Modular Temporary Chain-Link Wire Fence Panel",
-  "asset_class": "structure",
-  "fidelity_tier": "provisional_proxy",
-  "owner_determination_notes": "Tolerances follow the grounded form (max of tolerance_abs_m=0.005 and tolerance_pct=1.0). Class floors in mesh_quality_gate.py are sanity floors declared as owner determinations.",
-  "coordinate_convention": {
-    "units": "meters",
-    "up_axis": "+Y",
-    "forward_axis": "+Z",
-    "right_operator_side": "+X",
-    "left_farside": "-X"
+ "schema_version": "1.0.0",
+ "asset_id": "wire_fence_panel_chainlink",
+ "display_name": "Modular Temporary Chain-Link Wire Fence Panel",
+ "asset_class": "structure",
+ "fidelity_tier": "provisional_proxy",
+ "owner_determination_notes": "Tolerances follow the grounded form (max of tolerance_abs_m=0.005 and tolerance_pct=1.0). Class floors in mesh_quality_gate.py are sanity floors declared as owner determinations.",
+ "coordinate_convention": {
+  "units": "meters",
+  "up_axis": "+Y",
+  "forward_axis": "+Z",
+  "right_operator_side": "+X",
+  "left_farside": "-X"
+ },
+ "dimensions_m": {
+  "x": 3.054,
+  "y": 2.0,
+  "z": 0.24,
+  "tolerance_pct": 1.0,
+  "tolerance_abs_m": 0.005,
+  "basis": "Standard temporary perimeter fence panel: 3.05 m (10 ft) W x 2.00 m H tubular galvanized frame, weighted feet blocks, center brace, and wire lattice."
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "ground_y_m": 0.0,
+  "tolerance_m": 0.005
+ },
+ "reference_sources": [
+  {
+   "id": "REF-ULINE-TEMP-FENCE-LINE",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Uline temporary fence panel line: 10 ft chain-link panel in a tubular galvanized frame on weighted block feet with corner clamps; form follows the published line construction at the standing envelope",
+   "status": "supported",
+   "privacy_excluded": false
   },
-  "dimensions_m": {
-    "x": 3.054,
-    "y": 2.0,
-    "z": 0.24,
-    "tolerance_pct": 1.0,
-    "tolerance_abs_m": 0.005,
-    "basis": "Standard temporary perimeter fence panel: 3.05 m (10 ft) W x 2.00 m H tubular galvanized frame, weighted feet blocks, center brace, and wire lattice."
-  },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "ground_y_m": 0.0,
-    "tolerance_m": 0.005
-  },
-  "reference_sources": [
-    {
-      "id": "REF-MUTCD-FHWA",
-      "tier": "standard",
-      "type": "published_dimensional_standard",
-      "locator": "Standard temporary perimeter fence panel: 3.05 m (10 ft) W x 2.00 m H tubular galvanized frame, weighted feet blocks, center brace, and wire lattice.",
-      "status": "supported",
-      "privacy_excluded": false
-    }
-  ],
-  "required_subassemblies": [
-    {
-      "group_id": "FENCE_FEET_BLOCKS",
-      "part_name": "Weighted black rubber/concrete base stand blocks",
-      "side": "centerline",
-      "station_x": "full_span",
-      "height_band_y": "nominal",
-      "facing_normal": "+Z",
-      "parent_mount": "ground_or_frame",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "FENCE_FRAME_POSTS",
-      "part_name": "Vertical galvanized tubular steel end posts with caps",
-      "side": "centerline",
-      "station_x": "full_span",
-      "height_band_y": "nominal",
-      "facing_normal": "+Z",
-      "parent_mount": "ground_or_frame",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "FENCE_FRAME_RAILS",
-      "part_name": "Top, center, and bottom horizontal frame rails",
-      "side": "centerline",
-      "station_x": "full_span",
-      "height_band_y": "nominal",
-      "facing_normal": "+Z",
-      "parent_mount": "ground_or_frame",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "FENCE_CORNER_CLAMPS",
-      "part_name": "Welded corner saddle clamps and coupler tabs",
-      "side": "centerline",
-      "station_x": "full_span",
-      "height_band_y": "nominal",
-      "facing_normal": "+Z",
-      "parent_mount": "ground_or_frame",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "FENCE_MESH_GRID",
-      "part_name": "Open real-geometry wire and diagonal diamond lattice",
-      "side": "centerline",
-      "station_x": "full_span",
-      "height_band_y": "nominal",
-      "facing_normal": "+Z",
-      "parent_mount": "ground_or_frame",
-      "evidence_tier": "proxy"
-    }
-  ],
-  "unverified_or_proxy_notes": [
-    "Generic modular site-control asset authored from published FHWA/MUTCD/standard perimeter dimensions as provisional_proxy; not tied to a single proprietary SKU."
-  ],
-  "required_verification_views": [
-    "ortho_front_+Z",
-    "ortho_rear_-Z",
-    "ortho_side_+X",
-    "ortho_top_+Y",
-    "persp_3q_front_right",
-    "lineup_comparison"
-  ],
-  "reuse_check": {
-    "existing_repo_candidates_checked": true,
-    "canonical_alias": null
+  {
+   "id": "REF-MUTCD-FHWA",
+   "tier": "secondary",
+   "type": "published_dimensional_standard",
+   "locator": "Standard temporary perimeter fence panel: 3.05 m (10 ft) W x 2.00 m H tubular galvanized frame, weighted feet blocks, center brace, and wire lattice.",
+   "status": "supported",
+   "privacy_excluded": false
   }
+ ],
+ "required_subassemblies": [
+  {
+   "group_id": "FENCE_FEET_BLOCKS",
+   "part_name": "Weighted black rubber/concrete base stand blocks",
+   "side": "centerline",
+   "station_x": "full_span",
+   "height_band_y": "nominal",
+   "facing_normal": "+Z",
+   "parent_mount": "ground_or_frame",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "FENCE_FRAME_POSTS",
+   "part_name": "Vertical galvanized tubular steel end posts with caps",
+   "side": "centerline",
+   "station_x": "full_span",
+   "height_band_y": "nominal",
+   "facing_normal": "+Z",
+   "parent_mount": "ground_or_frame",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "FENCE_FRAME_RAILS",
+   "part_name": "Top, center, and bottom horizontal frame rails",
+   "side": "centerline",
+   "station_x": "full_span",
+   "height_band_y": "nominal",
+   "facing_normal": "+Z",
+   "parent_mount": "ground_or_frame",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "FENCE_CORNER_CLAMPS",
+   "part_name": "Welded corner saddle clamps and coupler tabs",
+   "side": "centerline",
+   "station_x": "full_span",
+   "height_band_y": "nominal",
+   "facing_normal": "+Z",
+   "parent_mount": "ground_or_frame",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "FENCE_MESH_GRID",
+   "part_name": "Open real-geometry wire and diagonal diamond lattice",
+   "side": "centerline",
+   "station_x": "full_span",
+   "height_band_y": "nominal",
+   "facing_normal": "+Z",
+   "parent_mount": "ground_or_frame",
+   "evidence_tier": "proxy"
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-ULINE-TEMP-FENCE-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ],
+ "required_verification_views": [
+  "ortho_front_+Z",
+  "ortho_rear_-Z",
+  "ortho_side_+X",
+  "ortho_top_+Y",
+  "persp_3q_front_right",
+  "lineup_comparison"
+ ],
+ "reuse_check": {
+  "existing_repo_candidates_checked": true,
+  "canonical_alias": null
+ }
 }

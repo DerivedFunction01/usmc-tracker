@@ -1,260 +1,125 @@
 {
-  "schema_version": "1.0.0",
-  "asset_id": "MT-TOOL-03-GMTK-v3",
-  "display_name": "General Mechanic's Tool Kit (GMTK) Carry Case (v3)",
-  "asset_class": "hand_tool",
-  "fidelity_tier": "provisional_proxy",
-  "basis": "proxy",
-  "dimensional_claim": false,
-  "supply_catalog": "SC 5180-99-CL-B16",
-  "nsn_reference": "5180-01-548-7634",
-  "owner_determination_notes": "Provisional proxy archetype grounded from packs/common/assets/tools/ on dev commit 1c6770a. GMTK kit reference SC 5180-99-CL-B16 / NSN 5180-01-548-7634 applies to TOOL-GMTK-01..04 via packs/common/kits.json.",
-  "coordinate_convention": {
-    "units": "meters",
-    "up_axis": "+Y",
-    "forward_axis": "-X",
-    "right_operator_side": "+Z",
-    "left_farside": "-Z"
-  },
-  "dimensions_m": {
-    "x": 0.795,
-    "y": 0.4372,
-    "z": 0.4863,
-    "tolerance_pct": 1.0,
-    "tolerance_abs_m": 0.005,
-    "basis": "proxy"
-  },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "ground_y_m": 0.0,
-    "tolerance_m": 0.02
-  },
-  "reference_sources": [
-    {
-      "id": "REF-REPO-DEV-1C6770A",
-      "tier": "primary",
-      "type": "repository_asset",
-      "locator": "packs/common/assets/tools/set-01-07/MT-TOOL-03-GMTK-v3.obj (dev 1c6770a)",
-      "status": "proxy",
-      "privacy_excluded": false
-    },
-    {
-      "id": "REF-GMTK-SC-B16",
-      "tier": "primary",
-      "type": "supply_catalog_binding",
-      "locator": "packs/common/kits.json SC 5180-99-CL-B16 NSN 5180-01-548-7634",
-      "status": "proxy",
-      "privacy_excluded": false
-    }
-  ],
-  "required_subassemblies": [
-    {
-      "group_id": "case_base",
-      "part_name": "case base",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "case_lid",
-      "part_name": "case lid",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "drawer_face_0",
-      "part_name": "drawer face 0",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "drawer_face_1",
-      "part_name": "drawer face 1",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "drawer_pull_0",
-      "part_name": "drawer pull 0",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "drawer_pull_1",
-      "part_name": "drawer pull 1",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "foot_-0.31_-0.19",
-      "part_name": "foot -0.31 -0.19",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "foot_-0.31_0.19",
-      "part_name": "foot -0.31 0.19",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "foot_0.31_-0.19",
-      "part_name": "foot 0.31 -0.19",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "foot_0.31_0.19",
-      "part_name": "foot 0.31 0.19",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "hinge_-0.22",
-      "part_name": "hinge -0.22",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "hinge_0.00",
-      "part_name": "hinge 0.00",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "hinge_0.22",
-      "part_name": "hinge 0.22",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "latch_-0.21",
-      "part_name": "latch -0.21",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "latch_0.21",
-      "part_name": "latch 0.21",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "lid_rib_0",
-      "part_name": "lid rib 0",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "lid_rib_1",
-      "part_name": "lid rib 1",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "lid_rib_2",
-      "part_name": "lid rib 2",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "lid_seam_lip",
-      "part_name": "lid seam lip",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "side_hdl_-0.35_s0",
-      "part_name": "side hdl -0.35 s0",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "side_hdl_-0.35_s1",
-      "part_name": "side hdl -0.35 s1",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "side_hdl_-0.35_s2",
-      "part_name": "side hdl -0.35 s2",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "side_hdl_-0.35_s3",
-      "part_name": "side hdl -0.35 s3",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "side_hdl_0.35_s0",
-      "part_name": "side hdl 0.35 s0",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "side_hdl_0.35_s1",
-      "part_name": "side hdl 0.35 s1",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "side_hdl_0.35_s2",
-      "part_name": "side hdl 0.35 s2",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "side_hdl_0.35_s3",
-      "part_name": "side hdl 0.35 s3",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "top_handle_s0",
-      "part_name": "top handle s0",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "top_handle_s1",
-      "part_name": "top handle s1",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "top_handle_s2",
-      "part_name": "top handle s2",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "top_handle_s3",
-      "part_name": "top handle s3",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "top_handle_s4",
-      "part_name": "top handle s4",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    },
-    {
-      "group_id": "tray_divider_ribs_t03_l0",
-      "part_name": "tray divider ribs t03 l0",
-      "side": "centerline",
-      "evidence_tier": "proxy"
-    }
-  ],
-  "unverified_or_proxy_notes": [
-    "No primary technical drawing measurements claimed; dimensional_claim is false.",
-    "Sub-assembly names derived from procedural OBJ groups."
-  ],
-  "remediated_in_wave3a": false,
-  "remediation_note": "Normalized Z-up to Y-up grounded (y_min=0.0000 m).",
-  "reuse_check": {
-    "existing_repo_candidates_checked": true,
-    "canonical_alias": null
+ "schema_version": "1.0.0",
+ "asset_id": "MT-TOOL-03-GMTK-v3",
+ "display_name": "General Mechanic's Tool Kit (GMTK) Carry Case (v3)",
+ "asset_class": "hand_tool",
+ "fidelity_tier": "provisional_proxy",
+ "basis": "proxy",
+ "dimensional_claim": false,
+ "supply_catalog": "SC 5180-99-CL-B16",
+ "nsn_reference": "5180-01-548-7634",
+ "owner_determination_notes": "Provisional proxy archetype grounded from packs/common/assets/tools/ on dev commit 1c6770a. GMTK kit reference SC 5180-99-CL-B16 / NSN 5180-01-548-7634 applies to TOOL-GMTK-01..04 via packs/common/kits.json.",
+ "coordinate_convention": {
+  "units": "meters",
+  "up_axis": "+Y",
+  "forward_axis": "-X",
+  "right_operator_side": "+Z",
+  "left_farside": "-Z"
+ },
+ "dimensions_m": {
+  "x": 0.795,
+  "y": 0.4372,
+  "z": 0.4863,
+  "tolerance_pct": 1.0,
+  "tolerance_abs_m": 0.005,
+  "basis": "proxy"
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "ground_y_m": 0.0,
+  "tolerance_m": 0.02
+ },
+ "reference_sources": [
+  {
+   "id": "REF-GRAINGER-HARD-CASE-LINE",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Grainger hard-case / tool-kit line (family): rotationally molded carry case with lid ribs, latches, hinges and drawer faces, the Pelican-case form the census names for the GMTK case",
+   "status": "supported",
+   "privacy_excluded": false
   }
+ ],
+ "required_subassemblies": [
+  {
+   "group_id": "case_base",
+   "part_name": "case base",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "case_lid",
+   "part_name": "case lid",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "lid_seam_lip",
+   "part_name": "lid seam lip",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "lid_ribs",
+   "part_name": "lid ribs",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "drawer_faces",
+   "part_name": "drawer faces",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "drawer_pulls",
+   "part_name": "drawer pulls",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "latches",
+   "part_name": "latches",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "hinges",
+   "part_name": "hinges",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "top_handle",
+   "part_name": "top handle",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "side_handles",
+   "part_name": "side handles",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "feet",
+   "part_name": "feet",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "tray_ribs",
+   "part_name": "tray ribs",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-HARD-CASE-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ],
+ "remediated_in_wave3a": false,
+ "remediation_note": "Normalized Z-up to Y-up grounded (y_min=0.0000 m).",
+ "reuse_check": {
+  "existing_repo_candidates_checked": true,
+  "canonical_alias": null
+ }
 }

@@ -1,1 +1,2621 @@
-{"schema":"tools-assets-manifest","pack_id":"common","class":"tools","summary":{"families":48,"obj_files":192,"spec_json_files":48,"svg_files":48,"total_vertices":30496,"total_faces":24403,"total_obj_bytes":1384479},"families":[{"family_id":"MT-TOOL-01-GMTK-v1","group":"set-01-07","label":"General Mechanic's Tool Kit (GMTK) Carry Case (v1)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.7418,"y":0.4372,"z":0.4863},"files":{"obj":{"path":"tools/set-01-07/MT-TOOL-01-GMTK-v1.obj","bytes":26783,"sha256":"94f7af9d3538938552692c42206abed305786e8b60c113af6a60a86ce4407912"},"svg":{"path":"tools/set-01-07/MT-TOOL-01-GMTK-v1.svg","bytes":6966,"sha256":"af545bc8a7d7ba16c78f014fdb69c1c40e3d0933f0f32248aab3d7617b12009c"},"spec_json":{"path":"geometry/tools/set-01-07/mt-tool-01-gmtk-1.spec.json","bytes":6703,"sha256":"e1e564e877d65a4701114fb8fbd6f5aae323a2a9a089e49bd0a7d8498f5f4cbb"},"obj_lod1":{"path":"tools/set-01-07/lod1/MT-TOOL-01-GMTK-v1.obj","bytes":26953,"sha256":"9e269f1cb4aa2603a2da1588e0580847b2464ef96cab328116b4f7e4dd30b2c3"},"obj_lod2":{"path":"tools/set-01-07/lod2/MT-TOOL-01-GMTK-v1.obj","bytes":23482,"sha256":"54d05791835b9b3833b95235e37d381654a15ced93c375762a19902b28035dc2"},"obj_lod3":{"path":"tools/set-01-07/lod3/MT-TOOL-01-GMTK-v1.obj","bytes":22437,"sha256":"78fc701a640663d478fcbad72c3fa75c344bb947bb8f2fc5cb7d53b380ab2d9d"}},"mesh_verification":{"vertices":608,"faces":390,"groups":33,"bbox_m":{"x":0.7418,"y":0.4372,"z":0.4863},"y_min":0.0}},{"family_id":"MT-TOOL-02-GMTK-v2","group":"set-01-07","label":"General Mechanic's Tool Kit (GMTK) Carry Case (v2)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.7684,"y":0.4372,"z":0.4863},"files":{"obj":{"path":"tools/set-01-07/MT-TOOL-02-GMTK-v2.obj","bytes":28467,"sha256":"01e0995b3ed198c83a2b4f32b4c08c656a8faca33344d9def1344541de2b2310"},"svg":{"path":"tools/set-01-07/MT-TOOL-02-GMTK-v2.svg","bytes":7321,"sha256":"4d69147f654680788f6c946bffec1d333c3114d83477bcc118e439e52ea08016"},"spec_json":{"path":"geometry/tools/set-01-07/mt-tool-02-gmtk-2.spec.json","bytes":7124,"sha256":"e6a8302663c9fe8cf26986302b8ab8f1a8832f0dc79825e6b9be1fa7d0d66862"},"obj_lod1":{"path":"tools/set-01-07/lod1/MT-TOOL-02-GMTK-v2.obj","bytes":28635,"sha256":"8012a5258b00865f5e20609c6019fb67198fe1c041fa972fd4b10638e0a0f9fb"},"obj_lod2":{"path":"tools/set-01-07/lod2/MT-TOOL-02-GMTK-v2.obj","bytes":25166,"sha256":"e0736afdc14c3c2bdbd68bac4e625f5d10feff0536b804d7647c9287079026f5"},"obj_lod3":{"path":"tools/set-01-07/lod3/MT-TOOL-02-GMTK-v2.obj","bytes":24119,"sha256":"62a79035350971118ff4f5e9ed64a4d276fbdde066ac5c415e4b7746c01cb847"}},"mesh_verification":{"vertices":646,"faces":417,"groups":36,"bbox_m":{"x":0.7684,"y":0.4372,"z":0.4863},"y_min":0.0}},{"family_id":"MT-TOOL-03-GMTK-v3","group":"set-01-07","label":"General Mechanic's Tool Kit (GMTK) Carry Case (v3)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.795,"y":0.4372,"z":0.4863},"files":{"obj":{"path":"tools/set-01-07/MT-TOOL-03-GMTK-v3.obj","bytes":27989,"sha256":"a07147c07b0dc826d1a9928c338a16c4a511990fd2db246d41d38b97395fb7e6"},"svg":{"path":"tools/set-01-07/MT-TOOL-03-GMTK-v3.svg","bytes":6792,"sha256":"c30d8408476a8db7143b3957df9ceac3291030caf988c7a2e970356c8703769b"},"spec_json":{"path":"geometry/tools/set-01-07/mt-tool-03-gmtk-3.spec.json","bytes":6702,"sha256":"4a71d5817642b62c04538bb81c12b33c4eb24cea15b156e5f98cf0bb883cb756"},"obj_lod1":{"path":"tools/set-01-07/lod1/MT-TOOL-03-GMTK-v3.obj","bytes":25376,"sha256":"0f54c6862dba48d563872d0769a33e000a0327d8624eab8b7cf444b231de123a"},"obj_lod2":{"path":"tools/set-01-07/lod2/MT-TOOL-03-GMTK-v3.obj","bytes":21735,"sha256":"c7f2811c7c13da8b5688c0c1a5d19e8fa340f67edc4f9de32fbd5fbeb17500be"},"obj_lod3":{"path":"tools/set-01-07/lod3/MT-TOOL-03-GMTK-v3.obj","bytes":20520,"sha256":"3957019c514b83048d91dfda33b98ae73d8339a360887fc617e598ebe01d5a8a"}},"mesh_verification":{"vertices":636,"faces":408,"groups":33,"bbox_m":{"x":0.795,"y":0.4372,"z":0.4863},"y_min":0.0}},{"family_id":"MT-TOOL-04-GMTK-v4","group":"set-01-07","label":"General Mechanic's Tool Kit (GMTK) Carry Case (v4)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.8214,"y":0.4372,"z":0.4863},"files":{"obj":{"path":"tools/set-01-07/MT-TOOL-04-GMTK-v4.obj","bytes":28279,"sha256":"8654df5d12319a1ff27a779d2bb345071c1e05db6d7b27f87b1e769cf124176b"},"svg":{"path":"tools/set-01-07/MT-TOOL-04-GMTK-v4.svg","bytes":7319,"sha256":"7f56795421010be5bdb7fd2f9897b84ec488e64fa86ef950c8e51d6ec52fb465"},"spec_json":{"path":"geometry/tools/set-01-07/mt-tool-04-gmtk-4.spec.json","bytes":7124,"sha256":"7817fb29eca7aac4daeb4a683f6e15e8be881c339acb42e17fd27f19bf263f0c"},"obj_lod1":{"path":"tools/set-01-07/lod1/MT-TOOL-04-GMTK-v4.obj","bytes":26456,"sha256":"f7cd49e87a97f425340e972be7fe21b52bb4a13a21601cd9817cdbeccfe85e32"},"obj_lod2":{"path":"tools/set-01-07/lod2/MT-TOOL-04-GMTK-v4.obj","bytes":22815,"sha256":"fa204f609d3433b261fa74e59eebec5116ef378683fe2fed89cfc9b7dbd3273d"},"obj_lod3":{"path":"tools/set-01-07/lod3/MT-TOOL-04-GMTK-v4.obj","bytes":21600,"sha256":"8b919853b3ce2eb9e09fced16dd3a0b82397d4ddfc961bd1fba5a117a7cf92b5"}},"mesh_verification":{"vertices":642,"faces":411,"groups":36,"bbox_m":{"x":0.8214,"y":0.4372,"z":0.4863},"y_min":0.0}},{"family_id":"MT-TOOL-05-TW50-v1","group":"set-01-07","label":"1/2-inch Drive Torque Wrench (v1)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.5548,"y":0.058,"z":0.0512},"files":{"obj":{"path":"tools/set-01-07/MT-TOOL-05-TW50-v1.obj","bytes":34735,"sha256":"9d3261b03701399fcb7db9e74c0c658871a8cc7178d3c54c4b1d711c8f0b61dd"},"svg":{"path":"tools/set-01-07/MT-TOOL-05-TW50-v1.svg","bytes":4103,"sha256":"4fc2132391652339b02bb81b59cb295026a642df223b47bf328270a8e2d5b3a5"},"spec_json":{"path":"geometry/tools/set-01-07/mt-tool-05-tw50-1.spec.json","bytes":4111,"sha256":"341e9b2f85cef0012f5a751ee35d771c03dbf889990d30aa7c59af886fee9842"},"obj_lod1":{"path":"tools/set-01-07/lod1/MT-TOOL-05-TW50-v1.obj","bytes":31587,"sha256":"11edba9afeefaa997c41b1a142182d3e8343124ad7c9117c9984b281ac40a79e"},"obj_lod2":{"path":"tools/set-01-07/lod2/MT-TOOL-05-TW50-v1.obj","bytes":22143,"sha256":"e9000cdc720f39a1942463ddae137f6ad356819f5302c2e2e9034f5e9110237e"},"obj_lod3":{"path":"tools/set-01-07/lod3/MT-TOOL-05-TW50-v1.obj","bytes":18995,"sha256":"d551dfefee9a04b10c4852c104124d3388fd7f626be20c1a1ade65686ebac576"}},"mesh_verification":{"vertices":760,"faces":632,"groups":18,"bbox_m":{"x":0.5548,"y":0.058,"z":0.0512},"y_min":0.0}},{"family_id":"MT-TOOL-06-TW50-v2","group":"set-01-07","label":"1/2-inch Drive Torque Wrench (v2)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.5766,"y":0.058,"z":0.0512},"files":{"obj":{"path":"tools/set-01-07/MT-TOOL-06-TW50-v2.obj","bytes":39878,"sha256":"78c9717b98a269683bbd392b6afbcdfc09af73ca4d206bb1276b40c5cbb91998"},"svg":{"path":"tools/set-01-07/MT-TOOL-06-TW50-v2.svg","bytes":4285,"sha256":"f68cd77e39d2ab5027968d978d374690ee51a71e41fffd9800db76142d8df03c"},"spec_json":{"path":"geometry/tools/set-01-07/mt-tool-06-tw50-2.spec.json","bytes":4248,"sha256":"0ecccf59e0ea84923e91afdb414084d4598da791e9ef2e8c992a93e67e1cd0ac"},"obj_lod1":{"path":"tools/set-01-07/lod1/MT-TOOL-06-TW50-v2.obj","bytes":36160,"sha256":"1b31d0047e3e63c28ddc92d5c73b83d877aa20f3ec4498de58c0f433a4db190b"},"obj_lod2":{"path":"tools/set-01-07/lod2/MT-TOOL-06-TW50-v2.obj","bytes":25006,"sha256":"fbcb661cf15a0de9ef948c71f0c286fa7f9a751ed81cf9b4f197091aa8ea7087"},"obj_lod3":{"path":"tools/set-01-07/lod3/MT-TOOL-06-TW50-v2.obj","bytes":21288,"sha256":"c1c63a7398977876c1ff68ef0428fad24899bca746639ccce3b8cc1854438721"}},"mesh_verification":{"vertices":868,"faces":740,"groups":19,"bbox_m":{"x":0.5766,"y":0.058,"z":0.0512},"y_min":0.0}},{"family_id":"MT-TOOL-07-TW50-v3","group":"set-01-07","label":"1/2-inch Drive Torque Wrench (v3)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.5965,"y":0.058,"z":0.0512},"files":{"obj":{"path":"tools/set-01-07/MT-TOOL-07-TW50-v3.obj","bytes":36463,"sha256":"0f0cbdcde9d57d5fc98c1e673fa10ac72f82653006c6c9723304e5ae8c2a446b"},"svg":{"path":"tools/set-01-07/MT-TOOL-07-TW50-v3.svg","bytes":3906,"sha256":"3d8b6f3e9fe05351046114f08f3134619b49601e06cb658b86fb70c19e0f6f16"},"spec_json":{"path":"geometry/tools/set-01-07/mt-tool-07-tw50-3.spec.json","bytes":4066,"sha256":"653334637d7baf0ca877570d58535731556f29eefa834f5b3a5ac1647f786562"},"obj_lod1":{"path":"tools/set-01-07/lod1/MT-TOOL-07-TW50-v3.obj","bytes":33123,"sha256":"31e1315ac829c4857c1655855b00c3f63b44f1b1503bae826ad56e8f08c1f9ac"},"obj_lod2":{"path":"tools/set-01-07/lod2/MT-TOOL-07-TW50-v3.obj","bytes":23103,"sha256":"eb54d75155b33c1208e06c655d7d19b91a395b18d0d4db36d46061dcb23ee130"},"obj_lod3":{"path":"tools/set-01-07/lod3/MT-TOOL-07-TW50-v3.obj","bytes":19763,"sha256":"9b47660b7b8c53e9a6ed59fc5249063570c66655c8f875d819f179d4cbe64c66"}},"mesh_verification":{"vertices":796,"faces":668,"groups":18,"bbox_m":{"x":0.5965,"y":0.058,"z":0.0512},"y_min":0.0}},{"family_id":"MT-TOOL-08-TW50-v4","group":"set-08-14","label":"1/2-inch Drive Torque Wrench (v4)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.6182,"y":0.058,"z":0.0512},"files":{"obj":{"path":"tools/set-08-14/MT-TOOL-08-TW50-v4.obj","bytes":41606,"sha256":"33c404fce48ee4b1766e19518be6677b0796a3ead4f937e3f530d5ae9be7c474"},"svg":{"path":"tools/set-08-14/MT-TOOL-08-TW50-v4.svg","bytes":4087,"sha256":"42e3ff19f0c1f573f0cbf7e5b7c763c18c336f7bb3d07700a272c4b3a9fce463"},"spec_json":{"path":"geometry/tools/set-08-14/mt-tool-08-tw50-4.spec.json","bytes":4203,"sha256":"40b8f25363b8cacfec9de735105db373a3d4945ccd7acbecfc0bab344d34373e"},"obj_lod1":{"path":"tools/set-08-14/lod1/MT-TOOL-08-TW50-v4.obj","bytes":37696,"sha256":"f03f59d10bbe829f4668be22dff078539212c1c8e1d4094004ddd9b7cb3860bf"},"obj_lod2":{"path":"tools/set-08-14/lod2/MT-TOOL-08-TW50-v4.obj","bytes":25966,"sha256":"e8e098c73987698a01cb3381733c24d3d8110638c920ad9e6164a0e65fb31e96"},"obj_lod3":{"path":"tools/set-08-14/lod3/MT-TOOL-08-TW50-v4.obj","bytes":22056,"sha256":"662dee0af7cb5f48d913a67fdacf19df7d7f6988d34a38f94cf1febbbc81f27b"}},"mesh_verification":{"vertices":904,"faces":776,"groups":19,"bbox_m":{"x":0.6182,"y":0.058,"z":0.0512},"y_min":0.0}},{"family_id":"MT-TOOL-09-TW38-v1","group":"set-08-14","label":"3/8-inch Drive Torque Wrench (v1)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.4019,"y":0.044,"z":0.038},"files":{"obj":{"path":"tools/set-08-14/MT-TOOL-09-TW38-v1.obj","bytes":15802,"sha256":"e916276ef113fb9f58c4031d4ea8db1e1ef4a20e842411e3c2f94d11e966827e"},"svg":{"path":"tools/set-08-14/MT-TOOL-09-TW38-v1.svg","bytes":2435,"sha256":"1cbe9a30929ce784b0e404a3696ba969dfb56a9164543d911d3621c166c71439"},"spec_json":{"path":"geometry/tools/set-08-14/mt-tool-09-tw38-1.spec.json","bytes":3150,"sha256":"764866128eb99bbd577182ae71a25274f108ed0c5cc57a490a90d5ba6865f8fd"},"obj_lod1":{"path":"tools/set-08-14/lod1/MT-TOOL-09-TW38-v1.obj","bytes":15970,"sha256":"e538046e415638c2456085c6ef555ab4fd6a697d16620e4caa9e32604d5ce0c0"},"obj_lod2":{"path":"tools/set-08-14/lod2/MT-TOOL-09-TW38-v1.obj","bytes":12385,"sha256":"1f2b5f1db37f8beda099d8bd5d816ac71e91d61792f850342957ffb0f835839e"},"obj_lod3":{"path":"tools/set-08-14/lod3/MT-TOOL-09-TW38-v1.obj","bytes":11301,"sha256":"5cee7966f4dceadc54a635697b90921b288e792bf8fe64b8f12ae134a5361faf"}},"mesh_verification":{"vertices":358,"faces":259,"groups":11,"bbox_m":{"x":0.4019,"y":0.044,"z":0.038},"y_min":0.0}},{"family_id":"MT-TOOL-10-TW38-v2","group":"set-08-14","label":"3/8-inch Drive Torque Wrench (v2)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.4163,"y":0.044,"z":0.038},"files":{"obj":{"path":"tools/set-08-14/MT-TOOL-10-TW38-v2.obj","bytes":16402,"sha256":"6c859d12db1f4b1e728bebce9fd9912c893af3ed2bb4ab2b5bc573de599f92b6"},"svg":{"path":"tools/set-08-14/MT-TOOL-10-TW38-v2.svg","bytes":2434,"sha256":"c0d207cdba5b13023129f33bcf9179fda615fcd1497cd7c6168d9169e1390eb6"},"spec_json":{"path":"geometry/tools/set-08-14/mt-tool-10-tw38-2.spec.json","bytes":3150,"sha256":"e856e625e99ef7e47dac831829789b6a1cd51e8dc59c85ba53647392da9797f7"},"obj_lod1":{"path":"tools/set-08-14/lod1/MT-TOOL-10-TW38-v2.obj","bytes":16570,"sha256":"5c476e185a9410c2ea018f415c01ea6fef291fb92177c9fde602ee594194fb56"},"obj_lod2":{"path":"tools/set-08-14/lod2/MT-TOOL-10-TW38-v2.obj","bytes":12989,"sha256":"dfca0a3e7c0b40111ee5ddbe3e4298132cd39ee1835804dfc229267aba90cd30"},"obj_lod3":{"path":"tools/set-08-14/lod3/MT-TOOL-10-TW38-v2.obj","bytes":11901,"sha256":"2cf069af64970c8d043dbaac90c7bd9f06fc3f2e3c0d2b04ef773dc2be6c5e61"}},"mesh_verification":{"vertices":372,"faces":268,"groups":11,"bbox_m":{"x":0.4163,"y":0.044,"z":0.038},"y_min":0.0}},{"family_id":"MT-TOOL-11-TW38-v3","group":"set-08-14","label":"3/8-inch Drive Torque Wrench (v3)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.4325,"y":0.044,"z":0.038},"files":{"obj":{"path":"tools/set-08-14/MT-TOOL-11-TW38-v3.obj","bytes":16998,"sha256":"f276c93a2807f3fe5ebd157638aa1c31d3bf69bde056f1178a4fbda75b15d9da"},"svg":{"path":"tools/set-08-14/MT-TOOL-11-TW38-v3.svg","bytes":2434,"sha256":"3a505dfc42334bca7d3b18f90931626a6a27f806180cc8ce4089a9a3ba2e5dbc"},"spec_json":{"path":"geometry/tools/set-08-14/mt-tool-11-tw38-3.spec.json","bytes":3150,"sha256":"fac5deb9e18e4429d03a14d085b9e489bd3fe29ec3942b4957da77984e2b0480"},"obj_lod1":{"path":"tools/set-08-14/lod1/MT-TOOL-11-TW38-v3.obj","bytes":17166,"sha256":"c251d18339d309d045b1ed2e1922861e4a450372df71fa71a7bd727f8777d63b"},"obj_lod2":{"path":"tools/set-08-14/lod2/MT-TOOL-11-TW38-v3.obj","bytes":13589,"sha256":"b6bec444e714ed5285fd1061fe1de57d7eaafa263a755d66cefde153dc10e076"},"obj_lod3":{"path":"tools/set-08-14/lod3/MT-TOOL-11-TW38-v3.obj","bytes":10901,"sha256":"7012fe2eed5e9b7eb844ce2897e4ac5123b8d7bf74d21078fcf286ec85e43415"}},"mesh_verification":{"vertices":386,"faces":277,"groups":11,"bbox_m":{"x":0.4325,"y":0.044,"z":0.038},"y_min":0.0}},{"family_id":"MT-TOOL-12-TW38-v4","group":"set-08-14","label":"3/8-inch Drive Torque Wrench (v4)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.447,"y":0.044,"z":0.038},"files":{"obj":{"path":"tools/set-08-14/MT-TOOL-12-TW38-v4.obj","bytes":16210,"sha256":"8ba939af2a26e22e69e1c178c3110f54fca98c53c8c92d181feae673767a1b06"},"svg":{"path":"tools/set-08-14/MT-TOOL-12-TW38-v4.svg","bytes":2434,"sha256":"6fd89e00e4a2c26bd27f410de4213ce1b70294d65d5f2e5a47a40255078f6cd8"},"spec_json":{"path":"geometry/tools/set-08-14/mt-tool-12-tw38-4.spec.json","bytes":3149,"sha256":"ff04c592247219d7363565c424725501ba00774bf53104e2efb4731eee7b2207"},"obj_lod1":{"path":"tools/set-08-14/lod1/MT-TOOL-12-TW38-v4.obj","bytes":13981,"sha256":"5d87f4e843bf034e6ee890e64667d5cef0647781f8248a09d71234cab5f05026"},"obj_lod2":{"path":"tools/set-08-14/lod2/MT-TOOL-12-TW38-v4.obj","bytes":10220,"sha256":"1dfea6bf8337da8f31b53c0938a5d5a0fdacf631a7f72bc0705b613a9ffe4f8d"},"obj_lod3":{"path":"tools/set-08-14/lod3/MT-TOOL-12-TW38-v4.obj","bytes":8976,"sha256":"40a0b1d0d0a37ed5886ec17758265122170bdf4d58692f2ecc900d95da138f92"}},"mesh_verification":{"vertices":368,"faces":262,"groups":11,"bbox_m":{"x":0.447,"y":0.044,"z":0.038},"y_min":0.0}},{"family_id":"MT-TOOL-13-NXQ-v1","group":"set-08-14","label":"Diagnostic / Test Meter Pack (NXQ) (v1)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.3532,"y":0.0566,"z":0.1572},"files":{"obj":{"path":"tools/set-08-14/MT-TOOL-13-NXQ-v1.obj","bytes":23632,"sha256":"2dcd213c41657845e5c0cbbad69e1b3bdfbcd0e9b98fe40080427950d990f772"},"svg":{"path":"tools/set-08-14/MT-TOOL-13-NXQ-v1.svg","bytes":5259,"sha256":"4bdb40256a440e343bcd1ae30c6b9d58e94e74aa08dbf9294f941ba75d56d5c2"},"spec_json":{"path":"geometry/tools/set-08-14/mt-tool-13-nxq-1.spec.json","bytes":5239,"sha256":"719ee75bf49c9ac810e7ad462a89860810a99ef3c313528225af41788d94852f"},"obj_lod1":{"path":"tools/set-08-14/lod1/MT-TOOL-13-NXQ-v1.obj","bytes":23804,"sha256":"4319b6d9fb9533eab467242bac6e7cea5499cbe758d9254b7e6da51e75d4a412"},"obj_lod2":{"path":"tools/set-08-14/lod2/MT-TOOL-13-NXQ-v1.obj","bytes":21756,"sha256":"6832c07b90b722f405ec2e44888811e845fb70e793ac1ac73eb6f0556f2c80ee"},"obj_lod3":{"path":"tools/set-08-14/lod3/MT-TOOL-13-NXQ-v1.obj","bytes":21188,"sha256":"94877719c598a94f61f7922e1b5437aff25a6cccbfa70e68264e218b6d3632a3"}},"mesh_verification":{"vertices":524,"faces":404,"groups":26,"bbox_m":{"x":0.3532,"y":0.0566,"z":0.1572},"y_min":0.0}},{"family_id":"MT-TOOL-14-NXQ-v2","group":"set-08-14","label":"Diagnostic / Test Meter Pack (NXQ) (v2)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.3645,"y":0.0566,"z":0.1572},"files":{"obj":{"path":"tools/set-08-14/MT-TOOL-14-NXQ-v2.obj","bytes":24954,"sha256":"bb2ee4d5139dc70c13acd9c97b7da92565b2494b51ec55af451b6adbb7e6940f"},"svg":{"path":"tools/set-08-14/MT-TOOL-14-NXQ-v2.svg","bytes":5573,"sha256":"06eb3ff23299159aa1c3dcca88b41bc47a1fe3033f5f4a6dbbfefc2328abd6b8"},"spec_json":{"path":"geometry/tools/set-08-14/mt-tool-14-nxq-2.spec.json","bytes":5501,"sha256":"8014dd318ae6bf4b05e28efcd2e4664b431c113280813594be95ea3f896fd9f6"},"obj_lod1":{"path":"tools/set-08-14/lod1/MT-TOOL-14-NXQ-v2.obj","bytes":25126,"sha256":"832b9506bcd0fd55bda11be00a03197d7d980dd78b925bd7ba0f3121d9163a10"},"obj_lod2":{"path":"tools/set-08-14/lod2/MT-TOOL-14-NXQ-v2.obj","bytes":23078,"sha256":"66749f6ba98647a7c8116d1a7b585b9a4962345710eb305f8a01b162289c8614"},"obj_lod3":{"path":"tools/set-08-14/lod3/MT-TOOL-14-NXQ-v2.obj","bytes":22510,"sha256":"4c9d43c1b6494ceecd7bea5725b20ba736b46a0ad4122a4c0d26bba0c6a533e8"}},"mesh_verification":{"vertices":554,"faces":425,"groups":28,"bbox_m":{"x":0.3645,"y":0.0566,"z":0.1572},"y_min":0.0}},{"family_id":"MT-TOOL-15-NXQ-v3","group":"set-15-21","label":"Diagnostic / Test Meter Pack (NXQ) (v3)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.3736,"y":0.0566,"z":0.1572},"files":{"obj":{"path":"tools/set-15-21/MT-TOOL-15-NXQ-v3.obj","bytes":24844,"sha256":"9b7cf58776c1f665f9169b08e6562887efcbd32da4610c670b051f08dae3ab75"},"svg":{"path":"tools/set-15-21/MT-TOOL-15-NXQ-v3.svg","bytes":5259,"sha256":"f70a3559ba71da29c2f3b3cac76fabcd40646c32e81ae63ab7ae4391a3e2ac85"},"spec_json":{"path":"geometry/tools/set-15-21/mt-tool-15-nxq-3.spec.json","bytes":5239,"sha256":"45b6d022add54931720dc8347645c0c607bb507926368e09b7a6be1d08cafa9d"},"obj_lod1":{"path":"tools/set-15-21/lod1/MT-TOOL-15-NXQ-v3.obj","bytes":22385,"sha256":"2a30fb5cc598434574c4f234733f3edb11bcb0cc1a17baf5e8ba0bfe332d49d8"},"obj_lod2":{"path":"tools/set-15-21/lod2/MT-TOOL-15-NXQ-v3.obj","bytes":20165,"sha256":"20e08e87a1d333621ebf704cdb8180f13d85985b531e7ea50d0ba43a97ddaabc"},"obj_lod3":{"path":"tools/set-15-21/lod3/MT-TOOL-15-NXQ-v3.obj","bytes":19425,"sha256":"215f025d7c897ab239fd73f09d3211c7372672f3363570f8108fd57bedaa503a"}},"mesh_verification":{"vertices":552,"faces":422,"groups":26,"bbox_m":{"x":0.3736,"y":0.0566,"z":0.1572},"y_min":0.0}},{"family_id":"MT-TOOL-16-NXQ-v4","group":"set-15-21","label":"Diagnostic / Test Meter Pack (NXQ) (v4)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.3849,"y":0.0566,"z":0.1572},"files":{"obj":{"path":"tools/set-15-21/MT-TOOL-16-NXQ-v4.obj","bytes":24774,"sha256":"e30b33a5aa428d0690ece6dd23f4907bf845e0ef53d6e24ed62ce3b1bd24cb5b"},"svg":{"path":"tools/set-15-21/MT-TOOL-16-NXQ-v4.svg","bytes":5573,"sha256":"93f4d0659fdd4f8780438b4b1e3eec67bb76d02c1a366ffe3353e1361c25b93d"},"spec_json":{"path":"geometry/tools/set-15-21/mt-tool-16-nxq-4.spec.json","bytes":5501,"sha256":"2e4f6bfd7841e50300d4bcfa678d3a3cd7f14dd079593421bd57c699d10154df"},"obj_lod1":{"path":"tools/set-15-21/lod1/MT-TOOL-16-NXQ-v4.obj","bytes":23101,"sha256":"fa2eb9d8788703ccd5d819cc50dc22a557e22fe77ac4ddeeebf57a673e96ae9e"},"obj_lod2":{"path":"tools/set-15-21/lod2/MT-TOOL-16-NXQ-v4.obj","bytes":20881,"sha256":"a4e96627db17941deda518c6f2bc51eeee691d7469895d374177723d93c9af41"},"obj_lod3":{"path":"tools/set-15-21/lod3/MT-TOOL-16-NXQ-v4.obj","bytes":20141,"sha256":"4542080c5c5877c8e6255a3276544de853b44c9769558fa3c9d12b7068e8e85b"}},"mesh_verification":{"vertices":550,"faces":419,"groups":28,"bbox_m":{"x":0.3849,"y":0.0566,"z":0.1572},"y_min":0.0}},{"family_id":"MT-TOOL-17-FLK-v1","group":"set-15-21","label":"Digital Multimeter (Fluke-style Proxy) (v1)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.186,"y":0.1116,"z":0.09},"files":{"obj":{"path":"tools/set-15-21/MT-TOOL-17-FLK-v1.obj","bytes":12543,"sha256":"b7be04f100e68b522d49d045153cc416929f9c86baa3028786b6bab9613d2af9"},"svg":{"path":"tools/set-15-21/MT-TOOL-17-FLK-v1.svg","bytes":3649,"sha256":"e0517266be91749ab546f411609b20b3a545ab7d88361695ebbbcd63fe9be86d"},"spec_json":{"path":"geometry/tools/set-15-21/mt-tool-17-flk-1.spec.json","bytes":3842,"sha256":"6fe478519591d76cb1a5b259b84ccf57e2234d41f3536565e88e2c384c7704f9"},"obj_lod1":{"path":"tools/set-15-21/lod1/MT-TOOL-17-FLK-v1.obj","bytes":12973,"sha256":"660878730d4403f8dfc273c19f4d372ce61eecdd0cc01a53209d7997faecaca5"},"obj_lod2":{"path":"tools/set-15-21/lod2/MT-TOOL-17-FLK-v1.obj","bytes":12189,"sha256":"f5ff018280bf416953017c0bdb5c3f95745ea9925c1bbe9d902a03505f8fc63c"},"obj_lod3":{"path":"tools/set-15-21/lod3/MT-TOOL-17-FLK-v1.obj","bytes":10571,"sha256":"b3eb1002c12b5cb04982ea00c1d30622c1a651c57af460b269b7f6e655d274b9"}},"mesh_verification":{"vertices":288,"faces":188,"groups":16,"bbox_m":{"x":0.186,"y":0.1116,"z":0.09},"y_min":0.0}},{"family_id":"MT-TOOL-18-FLK-v2","group":"set-15-21","label":"Digital Multimeter (Fluke-style Proxy) (v2)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.1936,"y":0.1126,"z":0.09},"files":{"obj":{"path":"tools/set-15-21/MT-TOOL-18-FLK-v2.obj","bytes":13149,"sha256":"a95cebcdfbe36be280b4a266ed2d37448982346d456be101010192e8a0443d58"},"svg":{"path":"tools/set-15-21/MT-TOOL-18-FLK-v2.svg","bytes":3649,"sha256":"e10b92830cfd88265c06aa7c091d1462344af434e6b0d1c7cdc6c6566e39d048"},"spec_json":{"path":"geometry/tools/set-15-21/mt-tool-18-flk-2.spec.json","bytes":3843,"sha256":"7acdc39e61ff4ad63b0ebf84a1a47bc799ae465693e8a5f937aa9e9cdd9b1e36"},"obj_lod1":{"path":"tools/set-15-21/lod1/MT-TOOL-18-FLK-v2.obj","bytes":11963,"sha256":"0b1771d452059b3577e171c9c8cd460695be4d941da4ec58a9009f4c56e7b8a4"},"obj_lod2":{"path":"tools/set-15-21/lod2/MT-TOOL-18-FLK-v2.obj","bytes":11179,"sha256":"dc5be325ae448ff0703a675e70fcb7d361fcc46bafa6558c8598e8335557d009"},"obj_lod3":{"path":"tools/set-15-21/lod3/MT-TOOL-18-FLK-v2.obj","bytes":11609,"sha256":"5dad39b18567730d7c697fcaaa76ee70747c9ab24e25b016d52445787001293c"}},"mesh_verification":{"vertices":302,"faces":197,"groups":16,"bbox_m":{"x":0.1936,"y":0.1126,"z":0.09},"y_min":0.0}},{"family_id":"MT-TOOL-19-FLK-v3","group":"set-15-21","label":"Digital Multimeter (Fluke-style Proxy) (v3)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.2012,"y":0.1137,"z":0.09},"files":{"obj":{"path":"tools/set-15-21/MT-TOOL-19-FLK-v3.obj","bytes":12133,"sha256":"ff5a7daea19b7527318f6f2affdab18cca2d4d86d526e50499d5ac35ef92a7d9"},"svg":{"path":"tools/set-15-21/MT-TOOL-19-FLK-v3.svg","bytes":3649,"sha256":"cb34168af4c9ebcd2cd59c82f32929ba263ae67ba3e977bee316d6d99bed943d"},"spec_json":{"path":"geometry/tools/set-15-21/mt-tool-19-flk-3.spec.json","bytes":3843,"sha256":"10a3e8b715c00fbcd9650b1017d13a6ed9fd5fc21e008f9a5f117419ff7ef08a"},"obj_lod1":{"path":"tools/set-15-21/lod1/MT-TOOL-19-FLK-v3.obj","bytes":11175,"sha256":"8d23ddac5b28784a1459b3f81c28fe27c1112e838fb8a6d2fe4fe7dba24ec353"},"obj_lod2":{"path":"tools/set-15-21/lod2/MT-TOOL-19-FLK-v3.obj","bytes":11779,"sha256":"a1cb654a1f9fea86f7445d7b5f06ad1eeb20b84badfe2581bfe02c9f74adf702"},"obj_lod3":{"path":"tools/set-15-21/lod3/MT-TOOL-19-FLK-v3.obj","bytes":10821,"sha256":"6f23d3941558754d9575d45b380972d5a2feec11a89276d73ef142be3ceb7a9e"}},"mesh_verification":{"vertices":278,"faces":187,"groups":16,"bbox_m":{"x":0.2012,"y":0.1137,"z":0.09},"y_min":0.0}},{"family_id":"MT-TOOL-20-FLK-v4","group":"set-15-21","label":"Digital Multimeter (Fluke-style Proxy) (v4)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.2068,"y":0.1145,"z":0.09},"files":{"obj":{"path":"tools/set-15-21/MT-TOOL-20-FLK-v4.obj","bytes":10291,"sha256":"c78743bb74b63a4b72474bac8be208cceb5a957330a46a7ba63c50607de334bc"},"svg":{"path":"tools/set-15-21/MT-TOOL-20-FLK-v4.svg","bytes":3454,"sha256":"461bf782565bce4cc4946dc78779a04c1d633d30adfaaf7406f874ea1775181f"},"spec_json":{"path":"geometry/tools/set-15-21/mt-tool-20-flk-4.spec.json","bytes":3680,"sha256":"982ac28abba07d3588f692fb96e1e05dbc16376cc338a04eaf7df93c07c4c90b"},"obj_lod1":{"path":"tools/set-15-21/lod1/MT-TOOL-20-FLK-v4.obj","bytes":10117,"sha256":"b248175f61bdae36dfd9fda5c19c898639cde6ff5ad77fb0cee313d47ab424ec"},"obj_lod2":{"path":"tools/set-15-21/lod2/MT-TOOL-20-FLK-v4.obj","bytes":9597,"sha256":"1b4968b8023b06bde17fa0d9bc81b139132bb255c15390baebe7e127324e5e61"},"obj_lod3":{"path":"tools/set-15-21/lod3/MT-TOOL-20-FLK-v4.obj","bytes":9423,"sha256":"fd4292ac03522eca1d0eae62bd17071e64413e15119bff21fef3916999150ce6"}},"mesh_verification":{"vertices":236,"faces":156,"groups":15,"bbox_m":{"x":0.2068,"y":0.1145,"z":0.09},"y_min":0.0}},{"family_id":"MT-TOOL-21-JACK-v1","group":"set-15-21","label":"Hydraulic Bottle Jack (v1)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.1999,"y":0.3298,"z":0.18},"files":{"obj":{"path":"tools/set-15-21/MT-TOOL-21-JACK-v1.obj","bytes":16885,"sha256":"95af0b6a16d75efe2875dea9d6022c6b54dd851c3ea3796eaa03399934d539e3"},"svg":{"path":"tools/set-15-21/MT-TOOL-21-JACK-v1.svg","bytes":3264,"sha256":"d0e62457c39d47f86d533596cb53b80671bc17c37f70a1c64252460247f3d7f4"},"spec_json":{"path":"geometry/tools/set-15-21/mt-tool-21-jack-1.spec.json","bytes":3232,"sha256":"32755323feb6e8040164d90919b2c96956eac9a7aa529fb8d781b88dd2c19f7f"},"obj_lod1":{"path":"tools/set-15-21/lod1/MT-TOOL-21-JACK-v1.obj","bytes":15445,"sha256":"2e9b89eacd28436111abf8e79014ed654022bec09c3a313723d38971736fded8"},"obj_lod2":{"path":"tools/set-15-21/lod2/MT-TOOL-21-JACK-v1.obj","bytes":11123,"sha256":"678f8d91676198d32efde1bf70dc45a4e9d9caeb8ac92129bf09932a7c0e2fe6"},"obj_lod3":{"path":"tools/set-15-21/lod3/MT-TOOL-21-JACK-v1.obj","bytes":9690,"sha256":"ad1625e01b34cae369c7d7160f84238890d22824b7186514693f5979a69d1720"}},"mesh_verification":{"vertices":380,"faces":272,"groups":11,"bbox_m":{"x":0.1999,"y":0.3298,"z":0.18},"y_min":0.0}},{"family_id":"MT-TOOL-22-JACK-v2","group":"set-22-28","label":"Hydraulic Bottle Jack (v2)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.2061,"y":0.3298,"z":0.18},"files":{"obj":{"path":"tools/set-22-28/MT-TOOL-22-JACK-v2.obj","bytes":17263,"sha256":"fb89d55a6cf74da9f9b5287e44a298e9385420a905830174dde692ddcc96b05a"},"svg":{"path":"tools/set-22-28/MT-TOOL-22-JACK-v2.svg","bytes":3262,"sha256":"aa477c7f65eb8cd991b9e21f0687b80aad1870c782f5b8e9a71dc4bd30a2a309"},"spec_json":{"path":"geometry/tools/set-22-28/mt-tool-22-jack-2.spec.json","bytes":3388,"sha256":"d3394ebcc3508d9f2fb76e1419a7fe7dc49a90a364a719713a62c4b545105585"},"obj_lod1":{"path":"tools/set-22-28/lod1/MT-TOOL-22-JACK-v2.obj","bytes":15823,"sha256":"4509f7e4c6dcf34a09dce9960bcfd5f3d124b58c2cfd7911f5cdc90655c96ae1"},"obj_lod2":{"path":"tools/set-22-28/lod2/MT-TOOL-22-JACK-v2.obj","bytes":11501,"sha256":"eb81a8f905f13589dec80df454807d8d97a9bbc0ca8a2dff08e33a449f3e6987"},"obj_lod3":{"path":"tools/set-22-28/lod3/MT-TOOL-22-JACK-v2.obj","bytes":10068,"sha256":"23d2a01c21761519c4e587041db55542caf8e5328edf036f6bdc2335fb90bebf"}},"mesh_verification":{"vertices":388,"faces":278,"groups":12,"bbox_m":{"x":0.2061,"y":0.3298,"z":0.18},"y_min":0.0}},{"family_id":"MT-TOOL-23-JACK-v3","group":"set-22-28","label":"Hydraulic Bottle Jack (v3)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.2108,"y":0.3298,"z":0.18},"files":{"obj":{"path":"tools/set-22-28/MT-TOOL-23-JACK-v3.obj","bytes":17873,"sha256":"90a47d6881b9654789e9e65b74996db466360918ae932c742d64a0998fdd5ca6"},"svg":{"path":"tools/set-22-28/MT-TOOL-23-JACK-v3.svg","bytes":3262,"sha256":"b25d131eaf78b7b2db27fa00fef2894e5603c8f7d9b66a8a87f19fbb593ae0fa"},"spec_json":{"path":"geometry/tools/set-22-28/mt-tool-23-jack-3.spec.json","bytes":3248,"sha256":"ceceef18c5d45123976b401d88df23605ba3ae82c355bc83497434305d4c2b81"},"obj_lod1":{"path":"tools/set-22-28/lod1/MT-TOOL-23-JACK-v3.obj","bytes":16433,"sha256":"941c1da950d301f8f58a0ee55e1efdfa0e1ef115066df185cb5a956544510bfb"},"obj_lod2":{"path":"tools/set-22-28/lod2/MT-TOOL-23-JACK-v3.obj","bytes":12111,"sha256":"7876475c3cd068dab055316c1fcb776ac6bb942b4d0647ce980602232c7c61fc"},"obj_lod3":{"path":"tools/set-22-28/lod3/MT-TOOL-23-JACK-v3.obj","bytes":10678,"sha256":"58dc6216939991182028de16e8f9769e4671b5a3423a9c4376579e56f6e016fb"}},"mesh_verification":{"vertices":398,"faces":302,"groups":11,"bbox_m":{"x":0.2108,"y":0.3298,"z":0.18},"y_min":0.0}},{"family_id":"MT-TOOL-24-JACK-v4","group":"set-22-28","label":"Hydraulic Bottle Jack (v4)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.2171,"y":0.3298,"z":0.18},"files":{"obj":{"path":"tools/set-22-28/MT-TOOL-24-JACK-v4.obj","bytes":16521,"sha256":"7085fa520f51ad6693d978af3433d452835ccd6f3b196f09f13651ad490393a3"},"svg":{"path":"tools/set-22-28/MT-TOOL-24-JACK-v4.svg","bytes":3067,"sha256":"f4b2aa088c8b405788da836583f6913f5e31f0284d45f81af7992a07ce86b6ee"},"spec_json":{"path":"geometry/tools/set-22-28/mt-tool-24-jack-4.spec.json","bytes":3004,"sha256":"046a83ff44c39897bf9f79426f7016ee424fa46e254c1623af1b0aa11227c504"},"obj_lod1":{"path":"tools/set-22-28/lod1/MT-TOOL-24-JACK-v4.obj","bytes":15083,"sha256":"68cb247fcce8d5cfa12be16dee2c88b0d95b787f483ce7b20941e7a185e7ca43"},"obj_lod2":{"path":"tools/set-22-28/lod2/MT-TOOL-24-JACK-v4.obj","bytes":10759,"sha256":"389f2e15dcf792c13ad0b7d19b1da0d3b9f2bb557e2345fa6a5848df78766d02"},"obj_lod3":{"path":"tools/set-22-28/lod3/MT-TOOL-24-JACK-v4.obj","bytes":9326,"sha256":"7d044b382ef238e4dfe5f3bb40c2a443fadf0e8d003ac84baae6458dc705441a"}},"mesh_verification":{"vertices":372,"faces":266,"groups":10,"bbox_m":{"x":0.2171,"y":0.3298,"z":0.18},"y_min":0.0}},{"family_id":"MT-TOOL-25-STND-v1","group":"set-22-28","label":"Tripod Jack Stand (v1)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.2761,"y":0.4207,"z":0.3072},"files":{"obj":{"path":"tools/set-22-28/MT-TOOL-25-STND-v1.obj","bytes":22602,"sha256":"cf0f42106dfd8ce8c002d1f5cc1260b38549a0859aa4ac627eccd07b2c7ade63"},"svg":{"path":"tools/set-22-28/MT-TOOL-25-STND-v1.svg","bytes":4560,"sha256":"1708a1b83f2860cdd44a7d74ba37f5d2a1c1c0b6252cab484e9c7a51a6ba3730"},"spec_json":{"path":"geometry/tools/set-22-28/mt-tool-25-stnd-1.spec.json","bytes":3917,"sha256":"e60726b0633368d9cda6c4da70588dff70b76285dfd6bdb33b23e4bfecc53aaa"},"obj_lod1":{"path":"tools/set-22-28/lod1/MT-TOOL-25-STND-v1.obj","bytes":22602,"sha256":"4c918663247072c08941ad4a4b195c6a66f63cec8aef8758fcc14583b81e8e0f"},"obj_lod2":{"path":"tools/set-22-28/lod2/MT-TOOL-25-STND-v1.obj","bytes":15705,"sha256":"956442df0ae3e3c276332ada829634bd7b415893358e446dbca9c0c4611a6aa2"},"obj_lod3":{"path":"tools/set-22-28/lod3/MT-TOOL-25-STND-v1.obj","bytes":13406,"sha256":"7a95cea4921d558d408af19bca6de914bcb56d2394574075f028166ea2de7deb"}},"mesh_verification":{"vertices":510,"faces":342,"groups":16,"bbox_m":{"x":0.2761,"y":0.4207,"z":0.3072},"y_min":0.0}},{"family_id":"MT-TOOL-26-STND-v2","group":"set-22-28","label":"Tripod Jack Stand (v2)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.2882,"y":0.4207,"z":0.3076},"files":{"obj":{"path":"tools/set-22-28/MT-TOOL-26-STND-v2.obj","bytes":23038,"sha256":"fb979ed0b5bc6ff12ad581d142f0f745d26ea6ab1b0b7ad34885a8888053d592"},"svg":{"path":"tools/set-22-28/MT-TOOL-26-STND-v2.svg","bytes":4604,"sha256":"ed3f0dc11f16d6c6fc769338b669a39001e55847f57e34b71222e06d87e14cff"},"spec_json":{"path":"geometry/tools/set-22-28/mt-tool-26-stnd-2.spec.json","bytes":3924,"sha256":"c8a0a423b763f0e5efff4c9fea1c0b6ad0ef364920f45436809401733e20a6b8"},"obj_lod1":{"path":"tools/set-22-28/lod1/MT-TOOL-26-STND-v2.obj","bytes":23038,"sha256":"aff1c49c100687dac7ac741cb9db0728565dffc3634e18d95b47026e4e836496"},"obj_lod2":{"path":"tools/set-22-28/lod2/MT-TOOL-26-STND-v2.obj","bytes":16137,"sha256":"226140ff29ad2ee5efff0d122b205f8ec9672653d21c681b0323ea60a3f02416"},"obj_lod3":{"path":"tools/set-22-28/lod3/MT-TOOL-26-STND-v2.obj","bytes":13838,"sha256":"7d6abf8e8dfa19e270e9680cc50f12745e1bcc73e831b16d3a2b7b796f65eadf"}},"mesh_verification":{"vertices":518,"faces":354,"groups":16,"bbox_m":{"x":0.2882,"y":0.4207,"z":0.3076},"y_min":0.0}},{"family_id":"MT-TOOL-27-STND-v3","group":"set-22-28","label":"Tripod Jack Stand (v3)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.2967,"y":0.4207,"z":0.3041},"files":{"obj":{"path":"tools/set-22-28/MT-TOOL-27-STND-v3.obj","bytes":22284,"sha256":"a7143b06e027c1c8e5e10e27a0ab20f6af5d2d0f717a34c4142d0f462ea3fa8e"},"svg":{"path":"tools/set-22-28/MT-TOOL-27-STND-v3.svg","bytes":4560,"sha256":"5fb13cb252e619a091c2072edd57fc286f47d6fc369e918a8fd0230f54384636"},"spec_json":{"path":"geometry/tools/set-22-28/mt-tool-27-stnd-3.spec.json","bytes":3915,"sha256":"97d84dafabf73d206afb82726935eec44c62943d6f5b9596ce851847cd724c4c"},"obj_lod1":{"path":"tools/set-22-28/lod1/MT-TOOL-27-STND-v3.obj","bytes":22284,"sha256":"6a4f0625fc3e0f0ba812fa72c1b444cecf603ac7bf5869f8fa26e1baaf8b54f5"},"obj_lod2":{"path":"tools/set-22-28/lod2/MT-TOOL-27-STND-v3.obj","bytes":15382,"sha256":"8d42500fae198b2d6b8daa7ac26ed795fee6fdaa52a7af08111d17aa8049b99a"},"obj_lod3":{"path":"tools/set-22-28/lod3/MT-TOOL-27-STND-v3.obj","bytes":13080,"sha256":"32571af9af7bb488c848c5049abab4ce1db8b4a52face36a8c12625a3034e4e4"}},"mesh_verification":{"vertices":504,"faces":330,"groups":16,"bbox_m":{"x":0.2967,"y":0.4207,"z":0.3041},"y_min":0.0}},{"family_id":"MT-TOOL-28-STND-v4","group":"set-22-28","label":"Tripod Jack Stand (v4)","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.303,"y":0.4207,"z":0.2984},"files":{"obj":{"path":"tools/set-22-28/MT-TOOL-28-STND-v4.obj","bytes":23771,"sha256":"6d6fadb552614d5726a8403ab0e10e28fa8aa6db40497fc47c1cb6ec86bddf98"},"svg":{"path":"tools/set-22-28/MT-TOOL-28-STND-v4.svg","bytes":4615,"sha256":"d8e80469e29aa92041c1fb150b843c4d0ff3373fa45fec9d2cc50256a17a31f2"},"spec_json":{"path":"geometry/tools/set-22-28/mt-tool-28-stnd-4.spec.json","bytes":4063,"sha256":"20159ac6af9ef5a416c3a67d40679e0d88197b3d43b61ca8a0d9911913777d0b"},"obj_lod1":{"path":"tools/set-22-28/lod1/MT-TOOL-28-STND-v4.obj","bytes":23771,"sha256":"a35fb910d81ffa626f36b08f11b3ca6b606c6fde149c8fb90c4bf811437db68a"},"obj_lod2":{"path":"tools/set-22-28/lod2/MT-TOOL-28-STND-v4.obj","bytes":16867,"sha256":"9e2a96dc8db5a1a13f2199262de76cb96f12dfb0cc9cbb0ccbf76fb304e40aca"},"obj_lod3":{"path":"tools/set-22-28/lod3/MT-TOOL-28-STND-v4.obj","bytes":14567,"sha256":"4b8fcfb22d252f5b56cf5e0f317921e9334c6b4fe425a44ca6c70fd0fc6a0462"}},"mesh_verification":{"vertices":532,"faces":372,"groups":17,"bbox_m":{"x":0.303,"y":0.4207,"z":0.2984},"y_min":0.0}},{"family_id":"MT-TOOL-29-DRUM-v1","group":"set-29-35","label":"GMTK Common Tool Archetype MT-TOOL-29-DRUM-v1","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.6166,"y":0.6166,"z":0.881},"files":{"obj":{"path":"tools/set-29-35/MT-TOOL-29-DRUM-v1.obj","bytes":51446,"sha256":"eb059e377d83b8830315ccfd7c96a18053cd0147794c7a7cd34fabe4460e5574"},"svg":{"path":"tools/set-29-35/MT-TOOL-29-DRUM-v1.svg","bytes":3337,"sha256":"23135e89246bff237aa4b885a72dea07b5f78883e17c72e20fe5a46ef1a1c664"},"spec_json":{"path":"geometry/tools/set-29-35/mt-tool-29-drum-1.spec.json","bytes":1335,"sha256":"2595a6a58cfff689aa9f328df76a55374f4bb28e17efde5324944c003cb83981"},"obj_lod1":{"path":"tools/set-29-35/lod1/MT-TOOL-29-DRUM-v1.obj","bytes":39856,"sha256":"7e7f9a00effb625e6f5a968c60d63e5c063d1ad5f3e255feb1377764c9c791c3"},"obj_lod2":{"path":"tools/set-29-35/lod2/MT-TOOL-29-DRUM-v1.obj","bytes":30549,"sha256":"5391b3490be0df27c0275db2a51e09a8c0ada5f23df8cc17361dddddfe37d09c"},"obj_lod3":{"path":"tools/set-29-35/lod3/MT-TOOL-29-DRUM-v1.obj","bytes":25059,"sha256":"e5d0f3d1d5af98405b0e4f9da84abdda841d8b667d8753b837c18c9449ef0539"}},"mesh_verification":{"vertices":1090,"faces":1030,"groups":9,"bbox_m":{"x":0.6166,"y":0.6166,"z":0.881},"y_min":0.0}},{"family_id":"MT-TOOL-30-DRUM-v2","group":"set-29-35","label":"GMTK Common Tool Archetype MT-TOOL-30-DRUM-v2","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.6224,"y":0.6224,"z":0.881},"files":{"obj":{"path":"tools/set-29-35/MT-TOOL-30-DRUM-v2.obj","bytes":53024,"sha256":"b34bc22ee6561c80d73cf0ea09352ad352ba8e2c5192667cf40798beb0fe93b2"},"svg":{"path":"tools/set-29-35/MT-TOOL-30-DRUM-v2.svg","bytes":3337,"sha256":"5077ee2c8a736c4a617575f6e3480792a01b7717bdc91dbac7a2d70379a5f4a6"},"spec_json":{"path":"geometry/tools/set-29-35/mt-tool-30-drum-2.spec.json","bytes":1335,"sha256":"ab4c8054eb359ad761cdc443afefdd40348f85625978786d5717adc662a94590"},"obj_lod1":{"path":"tools/set-29-35/lod1/MT-TOOL-30-DRUM-v2.obj","bytes":41304,"sha256":"fca3b52d87ba37ded3523fa1a00237eb69fb4cc168c200c1e4b5a08c7af91413"},"obj_lod2":{"path":"tools/set-29-35/lod2/MT-TOOL-30-DRUM-v2.obj","bytes":31999,"sha256":"f47f2cda7448babca0dfd5cddb6731658dcaf083421e1442bf94ca23ea744ba7"},"obj_lod3":{"path":"tools/set-29-35/lod3/MT-TOOL-30-DRUM-v2.obj","bytes":24894,"sha256":"706ff93ed7bcc933a8a6c457052fed465257a2b1d49c730143049dcdd22f2989"}},"mesh_verification":{"vertices":1122,"faces":1057,"groups":9,"bbox_m":{"x":0.6224,"y":0.6224,"z":0.881},"y_min":0.0}},{"family_id":"MT-TOOL-31-DRUM-v3","group":"set-29-35","label":"GMTK Common Tool Archetype MT-TOOL-31-DRUM-v3","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.6224,"y":0.6224,"z":0.881},"files":{"obj":{"path":"tools/set-29-35/MT-TOOL-31-DRUM-v3.obj","bytes":54600,"sha256":"675e9c78314f864ced54ad0d08c6aac60f759ecdd97f397a5375fd297a9e70dd"},"svg":{"path":"tools/set-29-35/MT-TOOL-31-DRUM-v3.svg","bytes":3337,"sha256":"fb67d549a89c92351c5e6858e43e7485b35736d9ad4cd133440b0c5cb9c0cf5f"},"spec_json":{"path":"geometry/tools/set-29-35/mt-tool-31-drum-3.spec.json","bytes":1335,"sha256":"3e7dfb2f9e74dca27c7e424e0c14afd4388121fd378143aa5439f1622217ed42"},"obj_lod1":{"path":"tools/set-29-35/lod1/MT-TOOL-31-DRUM-v3.obj","bytes":41138,"sha256":"e80173412c0613a89e4529668fe2c375d20fa9665707e8b0b8c9ef377b008321"},"obj_lod2":{"path":"tools/set-29-35/lod2/MT-TOOL-31-DRUM-v3.obj","bytes":31837,"sha256":"ed332bd7d6a4fbf08a593f425da46e391317b5b645f6fbfe723c0c7090ff0049"},"obj_lod3":{"path":"tools/set-29-35/lod3/MT-TOOL-31-DRUM-v3.obj","bytes":26342,"sha256":"d1513b0eeb56aeeb14f3f0654be1ce041349818f048dcf0969065822c3202774"}},"mesh_verification":{"vertices":1154,"faces":1084,"groups":9,"bbox_m":{"x":0.6224,"y":0.6224,"z":0.881},"y_min":0.0}},{"family_id":"MT-TOOL-32-DRUM-v4","group":"set-29-35","label":"GMTK Common Tool Archetype MT-TOOL-32-DRUM-v4","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.6224,"y":0.6224,"z":0.881},"files":{"obj":{"path":"tools/set-29-35/MT-TOOL-32-DRUM-v4.obj","bytes":47247,"sha256":"c148957881a80b5a95fe78687307ad159a2b4b7108fb728f54d7b64ba3273c8f"},"svg":{"path":"tools/set-29-35/MT-TOOL-32-DRUM-v4.svg","bytes":3141,"sha256":"8ba495b484870f55d746a3675191e5b2392302589e09e1ca2a7158be86d3d942"},"spec_json":{"path":"geometry/tools/set-29-35/mt-tool-32-drum-4.spec.json","bytes":1335,"sha256":"ef3ff1f691328f759397e2f65c9d00d54832c35069be5257bcf3367c79c5c57c"},"obj_lod1":{"path":"tools/set-29-35/lod1/MT-TOOL-32-DRUM-v4.obj","bytes":35823,"sha256":"fc2f6ee258080b1c1fd8a509473055ea151990ea21ef2d77a7630bc5957b67be"},"obj_lod2":{"path":"tools/set-29-35/lod2/MT-TOOL-32-DRUM-v4.obj","bytes":26350,"sha256":"1f01a33b98b0a3fda5f2cdaed228c44564e882d4345d794886f7e44236183a55"},"obj_lod3":{"path":"tools/set-29-35/lod3/MT-TOOL-32-DRUM-v4.obj","bytes":20687,"sha256":"de856def47017d05fc1396d5f6eef9cb33704c2178326470d16e07b54b59a50a"}},"mesh_verification":{"vertices":1006,"faces":964,"groups":8,"bbox_m":{"x":0.6224,"y":0.6224,"z":0.881},"y_min":0.0}},{"family_id":"MT-TOOL-33-CAB-v1","group":"set-29-35","label":"GMTK Common Tool Archetype MT-TOOL-33-CAB-v1","fidelity_tier":"provisional_proxy","dimensions_m":{"x":1.1268,"y":0.4901,"z":1.65},"files":{"obj":{"path":"tools/set-29-35/MT-TOOL-33-CAB-v1.obj","bytes":14124,"sha256":"16039bbd1c45d50e2ccc4447f14538320ebd5dc0ae71b5b4dc9d7ab89d08c52d"},"svg":{"path":"tools/set-29-35/MT-TOOL-33-CAB-v1.svg","bytes":2425,"sha256":"a60af07dbf2e02d5a636aadf0dfced947ab65ba3764e7539c94e5b953c7fd17c"},"spec_json":{"path":"geometry/tools/set-29-35/mt-tool-33-cab-1.spec.json","bytes":1331,"sha256":"051b32d5656ff76d74736cb2bebe3a7bc01db8d01dea3f981ce54f20babb6147"},"obj_lod1":{"path":"tools/set-29-35/lod1/MT-TOOL-33-CAB-v1.obj","bytes":14296,"sha256":"be4edc74d632c409a5fefc16434b6fc8249840da5946335cdde2deaf627390e8"},"obj_lod2":{"path":"tools/set-29-35/lod2/MT-TOOL-33-CAB-v1.obj","bytes":12424,"sha256":"5e714c5edd945e55508dede4443961d761c8370472e81925c22829c8b05f863c"},"obj_lod3":{"path":"tools/set-29-35/lod3/MT-TOOL-33-CAB-v1.obj","bytes":18536,"sha256":"f9813761750c3321ff1f9698ee62ed83b7ec99d7d1173e73149b10655176bd52"}},"mesh_verification":{"vertices":320,"faces":231,"groups":12,"bbox_m":{"x":1.1268,"y":0.4901,"z":1.65},"y_min":0.0}},{"family_id":"MT-TOOL-34-CAB-v2","group":"set-29-35","label":"GMTK Common Tool Archetype MT-TOOL-34-CAB-v2","fidelity_tier":"provisional_proxy","dimensions_m":{"x":1.1692,"y":0.4901,"z":1.65},"files":{"obj":{"path":"tools/set-29-35/MT-TOOL-34-CAB-v2.obj","bytes":15575,"sha256":"30da7d44487542d7c916389ddbdfc025fa1b5e8d6ef77bfb5c3ccf1ef37980cc"},"svg":{"path":"tools/set-29-35/MT-TOOL-34-CAB-v2.svg","bytes":2425,"sha256":"97bfb5a249689103313418ac8b860d6e4bc51751ebc46dbf5416bc84d6376321"},"spec_json":{"path":"geometry/tools/set-29-35/mt-tool-34-cab-2.spec.json","bytes":1331,"sha256":"9df2f201200ad82d862c1b0a7e8cb31c3d64c1334eb1ce6f397deb206955e982"},"obj_lod1":{"path":"tools/set-29-35/lod1/MT-TOOL-34-CAB-v2.obj","bytes":15745,"sha256":"09b266a6537a58df0e0b646ac466e8822b2d4cf4af014a3d0751d469b4ac4286"},"obj_lod2":{"path":"tools/set-29-35/lod2/MT-TOOL-34-CAB-v2.obj","bytes":13875,"sha256":"5bd005887168916c39c339340a4720dcffcaa6f56f71b093b3f328ca9fb7ecd3"},"obj_lod3":{"path":"tools/set-29-35/lod3/MT-TOOL-34-CAB-v2.obj","bytes":19985,"sha256":"4ac483a1861330781a2ae03f8152bb1f522a3b673db21729cde1b7078aba6c45"}},"mesh_verification":{"vertices":352,"faces":258,"groups":12,"bbox_m":{"x":1.1692,"y":0.4901,"z":1.65},"y_min":0.0}},{"family_id":"MT-TOOL-35-CAB-v3","group":"set-29-35","label":"GMTK Common Tool Archetype MT-TOOL-35-CAB-v3","fidelity_tier":"provisional_proxy","dimensions_m":{"x":1.2136,"y":0.4901,"z":1.65},"files":{"obj":{"path":"tools/set-29-35/MT-TOOL-35-CAB-v3.obj","bytes":17025,"sha256":"bd6639159027827dada7438625fca0f65d8860fbc3e5ce0f9cb208b4cbafd676"},"svg":{"path":"tools/set-29-35/MT-TOOL-35-CAB-v3.svg","bytes":2425,"sha256":"7f35f2294530a99d8c6254a358dabf6189f8eba40b258a47e6e67b5eab5860a4"},"spec_json":{"path":"geometry/tools/set-29-35/mt-tool-35-cab-3.spec.json","bytes":1331,"sha256":"6691bdb6832afea7ad61eb8c7959f83d9ea3c0ea6cc7016df68294c60847301e"},"obj_lod1":{"path":"tools/set-29-35/lod1/MT-TOOL-35-CAB-v3.obj","bytes":17193,"sha256":"85905319af6b11136d830f1178675113034aed39f122c8e25d7bedc84d374380"},"obj_lod2":{"path":"tools/set-29-35/lod2/MT-TOOL-35-CAB-v3.obj","bytes":15325,"sha256":"7ccf8254233c85373e6afceb4872fc4ad5fb241cf446c9ef74590d2acb0c8c80"},"obj_lod3":{"path":"tools/set-29-35/lod3/MT-TOOL-35-CAB-v3.obj","bytes":21433,"sha256":"7a84dd68af165abe18940491135c4453fda69f8eeb3ee34e82452fcdb9486343"}},"mesh_verification":{"vertices":384,"faces":285,"groups":12,"bbox_m":{"x":1.2136,"y":0.4901,"z":1.65},"y_min":0.0}},{"family_id":"MT-TOOL-36-CAB-v4","group":"set-36-42","label":"GMTK Common Tool Archetype MT-TOOL-36-CAB-v4","fidelity_tier":"provisional_proxy","dimensions_m":{"x":1.258,"y":0.4901,"z":1.65},"files":{"obj":{"path":"tools/set-36-42/MT-TOOL-36-CAB-v4.obj","bytes":13683,"sha256":"13b505f46f87937bc31a19013df0c79d9040102ec41a9263bc3164594885b447"},"svg":{"path":"tools/set-36-42/MT-TOOL-36-CAB-v4.svg","bytes":2425,"sha256":"eb6daca525b1038bf21c56fa53f0e67f723a8d086741524c107276ac31cf737d"},"spec_json":{"path":"geometry/tools/set-36-42/mt-tool-36-cab-4.spec.json","bytes":1330,"sha256":"35d56dfc75912225eb839aa43c0dca078ee2b7e4073401a1ce07ad208ec1382a"},"obj_lod1":{"path":"tools/set-36-42/lod1/MT-TOOL-36-CAB-v4.obj","bytes":10855,"sha256":"1a3b93fded5646511240f4db5faccc95a66169cc99fc7b0293b007e4ab5c06f0"},"obj_lod2":{"path":"tools/set-36-42/lod2/MT-TOOL-36-CAB-v4.obj","bytes":8815,"sha256":"fa03718cb80dd368b3cb75389b1c49046db984a5ad2e28d0a368cce5a2183c43"},"obj_lod3":{"path":"tools/set-36-42/lod3/MT-TOOL-36-CAB-v4.obj","bytes":14755,"sha256":"bcef13818f1e5a98a8c916d9364398fb5dbbb33cb8932b564c787b9a2517cc65"}},"mesh_verification":{"vertices":312,"faces":216,"groups":12,"bbox_m":{"x":1.258,"y":0.4901,"z":1.65},"y_min":0.0}},{"family_id":"MT-TOOL-37-PIG-v1","group":"set-36-42","label":"GMTK Common Tool Archetype MT-TOOL-37-PIG-v1","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.5794,"y":0.6976,"z":0.496},"files":{"obj":{"path":"tools/set-36-42/MT-TOOL-37-PIG-v1.obj","bytes":48185,"sha256":"ec168700e189cfa605d7c2f43873b217db89267867f82ee4dbc468a844809554"},"svg":{"path":"tools/set-36-42/MT-TOOL-37-PIG-v1.svg","bytes":4684,"sha256":"06584e1482e36e0f791c8575a4b9334f5ee6220652343995b73845f718209b89"},"spec_json":{"path":"geometry/tools/set-36-42/mt-tool-37-pig-1.spec.json","bytes":1332,"sha256":"0ef84f3246e7414ed59091584658c83f0c582bfedbc9da90673f7c75c1819819"},"obj_lod1":{"path":"tools/set-36-42/lod1/MT-TOOL-37-PIG-v1.obj","bytes":43387,"sha256":"53a709839acf8d3e79364efa8b8877f6a3da8e7f40e851f79e78547e66ecf38c"},"obj_lod2":{"path":"tools/set-36-42/lod2/MT-TOOL-37-PIG-v1.obj","bytes":35965,"sha256":"f7ba80e45fe84789dbae6369bcb7793c45534a13740c3e2e60c3ba8c35b8eded"},"obj_lod3":{"path":"tools/set-36-42/lod3/MT-TOOL-37-PIG-v1.obj","bytes":37500,"sha256":"62105299a74631c31433ddb9692570f91dfcf694de2cd0778947505efb275012"}},"mesh_verification":{"vertices":1042,"faces":915,"groups":20,"bbox_m":{"x":0.5794,"y":0.6976,"z":0.496},"y_min":0.0}},{"family_id":"MT-TOOL-38-PIG-v2","group":"set-36-42","label":"GMTK Common Tool Archetype MT-TOOL-38-PIG-v2","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.5854,"y":0.7033,"z":0.496},"files":{"obj":{"path":"tools/set-36-42/MT-TOOL-38-PIG-v2.obj","bytes":47986,"sha256":"a0dd89dc7976e3c2231b1a23c996b94fccbc4f3885d7051484f1ad428080c31f"},"svg":{"path":"tools/set-36-42/MT-TOOL-38-PIG-v2.svg","bytes":4684,"sha256":"e530d698b816127135a57802294fb568547b79dfcc27655c08dac24815504347"},"spec_json":{"path":"geometry/tools/set-36-42/mt-tool-38-pig-2.spec.json","bytes":1332,"sha256":"0acda492c091e85c127730754f9d260f67efcbe71234565904f9966c746cbd43"},"obj_lod1":{"path":"tools/set-36-42/lod1/MT-TOOL-38-PIG-v2.obj","bytes":43223,"sha256":"8c2e5aae032f5e0e42f583c4c2ecb82bb1352cd2e48409fa2d418c8e705a2799"},"obj_lod2":{"path":"tools/set-36-42/lod2/MT-TOOL-38-PIG-v2.obj","bytes":37413,"sha256":"efdf1f5f1516b5dbe407ed819232c7c8d9329ad5b15d06d15cc83548f32c2389"},"obj_lod3":{"path":"tools/set-36-42/lod3/MT-TOOL-38-PIG-v2.obj","bytes":38950,"sha256":"79dbe2ab2a3af60934dbc8a8737e41a453608bc91c27e689eef032b88cfd83d4"}},"mesh_verification":{"vertices":1036,"faces":923,"groups":20,"bbox_m":{"x":0.5854,"y":0.7033,"z":0.496},"y_min":0.0}},{"family_id":"MT-TOOL-39-PIG-v3","group":"set-36-42","label":"GMTK Common Tool Archetype MT-TOOL-39-PIG-v3","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.5854,"y":0.7033,"z":0.496},"files":{"obj":{"path":"tools/set-36-42/MT-TOOL-39-PIG-v3.obj","bytes":49564,"sha256":"59293b9a5bedf4d676361249b835e04c08ad24c440b74e79a4638ad2afab01f4"},"svg":{"path":"tools/set-36-42/MT-TOOL-39-PIG-v3.svg","bytes":4684,"sha256":"3639205f0b7bb917cb433da574300dbfd1f3981d51bbc8dc0127382cc3958210"},"spec_json":{"path":"geometry/tools/set-36-42/mt-tool-39-pig-3.spec.json","bytes":1332,"sha256":"1d371b2109afc7c059388aea296ae6590460336084de091f1def5a1dea7e83c4"},"obj_lod1":{"path":"tools/set-36-42/lod1/MT-TOOL-39-PIG-v3.obj","bytes":44671,"sha256":"cf7b5b5d43bbd73e389a587894469a47794901e16b16d29fccd7cf329bc9ab27"},"obj_lod2":{"path":"tools/set-36-42/lod2/MT-TOOL-39-PIG-v3.obj","bytes":38861,"sha256":"69bd4e3c98269233af5241b1da4079d31d07dbc87a1b6375db31dbc0d27d4d7e"},"obj_lod3":{"path":"tools/set-36-42/lod3/MT-TOOL-39-PIG-v3.obj","bytes":40398,"sha256":"bb5123391340397226bc1d93b3975884ae9024b8f3e0e3cc0e467cad3efed8b1"}},"mesh_verification":{"vertices":1068,"faces":950,"groups":20,"bbox_m":{"x":0.5854,"y":0.7033,"z":0.496},"y_min":0.0}},{"family_id":"MT-TOOL-40-PIG-v4","group":"set-36-42","label":"GMTK Common Tool Archetype MT-TOOL-40-PIG-v4","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.5854,"y":0.7033,"z":0.496},"files":{"obj":{"path":"tools/set-36-42/MT-TOOL-40-PIG-v4.obj","bytes":43716,"sha256":"95c8f8bc894e3e06278ace9d1f89d3abfdf50bba69ad7af0193ca70b6848178e"},"svg":{"path":"tools/set-36-42/MT-TOOL-40-PIG-v4.svg","bytes":4488,"sha256":"43cb80b332a15ba8fc04929f6417bbd9981ff0ee39245da2d4139b156a5b6a32"},"spec_json":{"path":"geometry/tools/set-36-42/mt-tool-40-pig-4.spec.json","bytes":1332,"sha256":"31b7da6c214b2f5672d63cf6d677a6dfda07ef7728e3d256199176f0eb2955b1"},"obj_lod1":{"path":"tools/set-36-42/lod1/MT-TOOL-40-PIG-v4.obj","bytes":38929,"sha256":"0c285cd9140088c539e32ef6e2eb32e8f102ab0b55b272ce88ed2692e31cc65e"},"obj_lod2":{"path":"tools/set-36-42/lod2/MT-TOOL-40-PIG-v4.obj","bytes":32951,"sha256":"1d8e9ca8a9ad35421a64b31c29f3cdaf20fe2f0a835d72a9d1e20079ed8bb98d"},"obj_lod3":{"path":"tools/set-36-42/lod3/MT-TOOL-40-PIG-v4.obj","bytes":34316,"sha256":"f3112f1ad13049d0c59fc4c336a0892c4df6fa523ddb6666cbe63c79c3debb4e"}},"mesh_verification":{"vertices":948,"faces":844,"groups":19,"bbox_m":{"x":0.5854,"y":0.7033,"z":0.496},"y_min":0.0}},{"family_id":"MT-TOOL-41-LIFT-v1","group":"set-36-42","label":"GMTK Common Tool Archetype MT-TOOL-41-LIFT-v1","fidelity_tier":"provisional_proxy","dimensions_m":{"x":1.0714,"y":1.2463,"z":2.4262},"files":{"obj":{"path":"tools/set-36-42/MT-TOOL-41-LIFT-v1.obj","bytes":27938,"sha256":"91f385a9e5508b5cde78a0939411c7af948538ec8b661e3c30f72a3e5b0407ce"},"svg":{"path":"tools/set-36-42/MT-TOOL-41-LIFT-v1.svg","bytes":3736,"sha256":"60f39004723b2257757d0b059ab7ee99740047b4b4eba3c5439bc36ceffb6111"},"spec_json":{"path":"geometry/tools/set-36-42/mt-tool-41-lift-1.spec.json","bytes":1336,"sha256":"554d6119346006fc4068ccf3ef7db0c340c1632c59eaeae10d2e190571107de0"},"obj_lod1":{"path":"tools/set-36-42/lod1/MT-TOOL-41-LIFT-v1.obj","bytes":28108,"sha256":"53f302db526a877bdcfab5b3ad0b70f4654b3968bf879c2cb9579e384677c79b"},"obj_lod2":{"path":"tools/set-36-42/lod2/MT-TOOL-41-LIFT-v1.obj","bytes":26238,"sha256":"eddbd514f0e2962d5043011128319c443330ffebd8b2c0638c8a4f03b7ef8380"},"obj_lod3":{"path":"tools/set-36-42/lod3/MT-TOOL-41-LIFT-v1.obj","bytes":32339,"sha256":"4d12092bee53054d47fff178382efe1c609a33944ddc271e58516bf75c864e17"}},"mesh_verification":{"vertices":616,"faces":502,"groups":18,"bbox_m":{"x":1.0714,"y":1.2463,"z":2.4262},"y_min":0.0}},{"family_id":"MT-TOOL-42-LIFT-v2","group":"set-36-42","label":"GMTK Common Tool Archetype MT-TOOL-42-LIFT-v2","fidelity_tier":"provisional_proxy","dimensions_m":{"x":1.1074,"y":1.2463,"z":2.4262},"files":{"obj":{"path":"tools/set-36-42/MT-TOOL-42-LIFT-v2.obj","bytes":29387,"sha256":"bbbff6c4dc218e20a99cc8f067fb26da0a7fa7e825afb678db1a700ec1400eb1"},"svg":{"path":"tools/set-36-42/MT-TOOL-42-LIFT-v2.svg","bytes":3736,"sha256":"13b69fe01cc23604e5ea0ce389333ed9a5271e7ba2d52d9a4e86baaee871e5aa"},"spec_json":{"path":"geometry/tools/set-36-42/mt-tool-42-lift-2.spec.json","bytes":1336,"sha256":"9bdda497f459b85198c2fa1540ba190a9a182f7c9fcd30f2de4867fc565d1b2e"},"obj_lod1":{"path":"tools/set-36-42/lod1/MT-TOOL-42-LIFT-v2.obj","bytes":29559,"sha256":"bbae1501113dca981d885b86bbfaf62f63975e7e1dc7cf6f69276ade2878ad7d"},"obj_lod2":{"path":"tools/set-36-42/lod2/MT-TOOL-42-LIFT-v2.obj","bytes":27687,"sha256":"374a301281380947a269896d4bac5fe2d6f65f5e1d57d8f743148f9424767a57"},"obj_lod3":{"path":"tools/set-36-42/lod3/MT-TOOL-42-LIFT-v2.obj","bytes":33790,"sha256":"35e36e65cc7ebe67d7fe151afab2eadce21e634136a176ff71ea8df960ce5d2f"}},"mesh_verification":{"vertices":648,"faces":529,"groups":18,"bbox_m":{"x":1.1074,"y":1.2463,"z":2.4262},"y_min":0.0}},{"family_id":"MT-TOOL-43-LIFT-v3","group":"set-43-48","label":"GMTK Common Tool Archetype MT-TOOL-43-LIFT-v3","fidelity_tier":"provisional_proxy","dimensions_m":{"x":1.1434,"y":1.2463,"z":2.4262},"files":{"obj":{"path":"tools/set-43-48/MT-TOOL-43-LIFT-v3.obj","bytes":30837,"sha256":"4c84beebbc5ebb704fb6b3578d803d452243dc550dac4b3ad2f070a7d26723cb"},"svg":{"path":"tools/set-43-48/MT-TOOL-43-LIFT-v3.svg","bytes":3736,"sha256":"f492869ad5ac03bed612904a459c8e66d9d822444b31e189fbccc7aee49435d3"},"spec_json":{"path":"geometry/tools/set-43-48/mt-tool-43-lift-3.spec.json","bytes":1336,"sha256":"7ab0de719801b316cd9a9182297dda3a022808922d1bf49d4286bef498de73c1"},"obj_lod1":{"path":"tools/set-43-48/lod1/MT-TOOL-43-LIFT-v3.obj","bytes":31007,"sha256":"7e47e19c6b6b09a291ce3d802dd173cf1d2979a892740af206705db52016dfa4"},"obj_lod2":{"path":"tools/set-43-48/lod2/MT-TOOL-43-LIFT-v3.obj","bytes":27521,"sha256":"99b8ece986848c5d2784f5d087f93073ee738b5fc95632fd2f314c0c6d4a03cf"},"obj_lod3":{"path":"tools/set-43-48/lod3/MT-TOOL-43-LIFT-v3.obj","bytes":33624,"sha256":"b3dd101631eb651ff0129df4d73d3ecb43e091a7d2a6a5b68ce4b00ff8d840f7"}},"mesh_verification":{"vertices":680,"faces":556,"groups":18,"bbox_m":{"x":1.1434,"y":1.2463,"z":2.4262},"y_min":0.0}},{"family_id":"MT-TOOL-44-LIFT-v4","group":"set-43-48","label":"GMTK Common Tool Archetype MT-TOOL-44-LIFT-v4","fidelity_tier":"provisional_proxy","dimensions_m":{"x":1.1794,"y":1.2463,"z":2.4262},"files":{"obj":{"path":"tools/set-43-48/MT-TOOL-44-LIFT-v4.obj","bytes":27501,"sha256":"6a41c391d077b6746836366192eb779a9235720d73d39acdb27e0394a8a36973"},"svg":{"path":"tools/set-43-48/MT-TOOL-44-LIFT-v4.svg","bytes":3736,"sha256":"ceee464e6bb70fed8ffce3fa4f2c03e701c42f88637eb9c96bc0e4df12653347"},"spec_json":{"path":"geometry/tools/set-43-48/mt-tool-44-lift-4.spec.json","bytes":1336,"sha256":"fd5cb293bc80e1896d5a47d30c2f0300fd18ad73b0cc8a7734da5ac0827b2900"},"obj_lod1":{"path":"tools/set-43-48/lod1/MT-TOOL-44-LIFT-v4.obj","bytes":24247,"sha256":"2908913817934de6717756d0cdbf88e24e77c3d83eb4fb8cfe94a887129f768c"},"obj_lod2":{"path":"tools/set-43-48/lod2/MT-TOOL-44-LIFT-v4.obj","bytes":22207,"sha256":"45361ef7df8f2db1fdace566993739b81f183a584f08a22addcf132f202988a7"},"obj_lod3":{"path":"tools/set-43-48/lod3/MT-TOOL-44-LIFT-v4.obj","bytes":28138,"sha256":"fe921063eb3bda59f2bc44add3bb73265443380396e1c30cbcaa5eb33b55afd4"}},"mesh_verification":{"vertices":608,"faces":487,"groups":18,"bbox_m":{"x":1.1794,"y":1.2463,"z":2.4262},"y_min":0.0}},{"family_id":"MT-TOOL-45-MIG-v1","group":"set-43-48","label":"GMTK Common Tool Archetype MT-TOOL-45-MIG-v1","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.2846,"y":0.5362,"z":0.4189},"files":{"obj":{"path":"tools/set-43-48/MT-TOOL-45-MIG-v1.obj","bytes":43972,"sha256":"f7bac2cf98c4d191652498864cfedce6aad9c9e5772ffd7281b64493220c8f50"},"svg":{"path":"tools/set-43-48/MT-TOOL-45-MIG-v1.svg","bytes":5654,"sha256":"043db5d5fca3a2f7de53a1a56f895e2f1e26288bc516a078925bfdce2ba0c99b"},"spec_json":{"path":"geometry/tools/set-43-48/mt-tool-45-mig-1.spec.json","bytes":1333,"sha256":"bafd2c27deb90139b868c3eee271b20113b16724cfddef87b830f96d674ba495"},"obj_lod1":{"path":"tools/set-43-48/lod1/MT-TOOL-45-MIG-v1.obj","bytes":44140,"sha256":"568ca6d3296467bac50eaaa600792844560cd428c81790e3948225163dcc8a57"},"obj_lod2":{"path":"tools/set-43-48/lod2/MT-TOOL-45-MIG-v1.obj","bytes":39711,"sha256":"a82c62e21d542d500b31584ad147817e88d7dd4f452a2f27ab9c3f97d69a3616"},"obj_lod3":{"path":"tools/set-43-48/lod3/MT-TOOL-45-MIG-v1.obj","bytes":44964,"sha256":"84b0bcdd1b856e254f1e1edabf4bac2f29277be6499d1c22542b22bfa8154b71"}},"mesh_verification":{"vertices":966,"faces":789,"groups":27,"bbox_m":{"x":0.2846,"y":0.5362,"z":0.4189},"y_min":0.0}},{"family_id":"MT-TOOL-46-MIG-v2","group":"set-43-48","label":"GMTK Common Tool Archetype MT-TOOL-46-MIG-v2","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.2948,"y":0.5362,"z":0.4189},"files":{"obj":{"path":"tools/set-43-48/MT-TOOL-46-MIG-v2.obj","bytes":45421,"sha256":"3c796dbd43bdcef8f1a6308d92a41c0e78f2bbdc6b6adac8927220ac251993f8"},"svg":{"path":"tools/set-43-48/MT-TOOL-46-MIG-v2.svg","bytes":5654,"sha256":"bae0421b98f5b4893e64cfa431b7884b2a3f2262393cbe888739fdaa00505001"},"spec_json":{"path":"geometry/tools/set-43-48/mt-tool-46-mig-2.spec.json","bytes":1333,"sha256":"32b36cb2e504925e9c8a18455867961d107684158e352268df79712e69b6953f"},"obj_lod1":{"path":"tools/set-43-48/lod1/MT-TOOL-46-MIG-v2.obj","bytes":45611,"sha256":"d1e2bacadf1cb4474430d15fe706f7ca51344decf4e7cfe48c8e0119fe28eaa7"},"obj_lod2":{"path":"tools/set-43-48/lod2/MT-TOOL-46-MIG-v2.obj","bytes":41160,"sha256":"690000eb82c03aea4e014cbf2174c91b23d12c15b24e1726f7bf66dc3ca1689c"},"obj_lod3":{"path":"tools/set-43-48/lod3/MT-TOOL-46-MIG-v2.obj","bytes":46435,"sha256":"7e8b9e84fc845035e1b59a5117adc2c765a264107c87e2199695811821c9d5de"}},"mesh_verification":{"vertices":998,"faces":816,"groups":27,"bbox_m":{"x":0.2948,"y":0.5362,"z":0.4189},"y_min":0.0}},{"family_id":"MT-TOOL-47-MIG-v3","group":"set-43-48","label":"GMTK Common Tool Archetype MT-TOOL-47-MIG-v3","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.3048,"y":0.5362,"z":0.4189},"files":{"obj":{"path":"tools/set-43-48/MT-TOOL-47-MIG-v3.obj","bytes":47002,"sha256":"efb308493a7b2a6514a00257782b3d04883d45b80186567fcbab059386e1c75e"},"svg":{"path":"tools/set-43-48/MT-TOOL-47-MIG-v3.svg","bytes":5654,"sha256":"320b4f0aabf05a833a0414be450433734668c1527376de1551df0cf7f18b53c2"},"spec_json":{"path":"geometry/tools/set-43-48/mt-tool-47-mig-3.spec.json","bytes":1333,"sha256":"83ba3687a7e32c3ef5d8c2bc93c5ee8e7746bce0e10edfc225af86740da993d0"},"obj_lod1":{"path":"tools/set-43-48/lod1/MT-TOOL-47-MIG-v3.obj","bytes":47190,"sha256":"4b0d385211c435df967b471611fc0d3fae841048a3562de06cb81cebdbc64601"},"obj_lod2":{"path":"tools/set-43-48/lod2/MT-TOOL-47-MIG-v3.obj","bytes":42609,"sha256":"7697871500ef10001c5f6b06347a48d03151ef0005aa7e6e08bbe0d23c8dfab3"},"obj_lod3":{"path":"tools/set-43-48/lod3/MT-TOOL-47-MIG-v3.obj","bytes":48014,"sha256":"5ac1d226bbec130152308ae28ab4018d1745ab2b470a6e410c74f591729d7ea0"}},"mesh_verification":{"vertices":1030,"faces":843,"groups":27,"bbox_m":{"x":0.3048,"y":0.5362,"z":0.4189},"y_min":0.0}},{"family_id":"MT-TOOL-48-MIG-v4","group":"set-43-48","label":"GMTK Common Tool Archetype MT-TOOL-48-MIG-v4","fidelity_tier":"provisional_proxy","dimensions_m":{"x":0.317,"y":0.5362,"z":0.4189},"files":{"obj":{"path":"tools/set-43-48/MT-TOOL-48-MIG-v4.obj","bytes":43533,"sha256":"06b1c774e4c5318c6dfba54dab512b12e87334253b07040723deaf31ef38b6a5"},"svg":{"path":"tools/set-43-48/MT-TOOL-48-MIG-v4.svg","bytes":5654,"sha256":"9f9995f2fd0b8ba32278227f0470a07733da0124786e403e8c82f0a036a58295"},"spec_json":{"path":"geometry/tools/set-43-48/mt-tool-48-mig-4.spec.json","bytes":1332,"sha256":"3dee9360dbe8a76a25fb4fdfff5a52f56d811127dedf8531d951c8961dc70985"},"obj_lod1":{"path":"tools/set-43-48/lod1/MT-TOOL-48-MIG-v4.obj","bytes":40871,"sha256":"eafbb97f210012ea472f293f8a3495908d908e7c4d2fb1e5bd0a8e6304189e67"},"obj_lod2":{"path":"tools/set-43-48/lod2/MT-TOOL-48-MIG-v4.obj","bytes":36270,"sha256":"717972f9ccd86dca8e92b468bc4656a9a123cd6b01bfbe8461ac98e012e55c0a"},"obj_lod3":{"path":"tools/set-43-48/lod3/MT-TOOL-48-MIG-v4.obj","bytes":41355,"sha256":"9f41eef215033eb27f2dc8f16e7fa6eb45ae9328f31d2ed096b9e65c6f2b5f65"}},"mesh_verification":{"vertices":958,"faces":774,"groups":27,"bbox_m":{"x":0.317,"y":0.5362,"z":0.4189},"y_min":0.0}}],"source":{"addition":"WAVE3A-WAVE3B-TOOL-INTAKE-2026-12-24","zips":[{"zip":"wave3a-gmtk-tools-graded.zip","zip_bytes":3603962},{"zip":"wave3b-fixed-assets-and-specs.zip","zip_bytes":5171110}]}}
+{
+ "schema": "tools-assets-manifest",
+ "pack_id": "common",
+ "class": "tools",
+ "summary": {
+  "families": 48,
+  "obj_files": 192,
+  "spec_json_files": 48,
+  "svg_files": 48,
+  "total_vertices": 19677,
+  "total_faces": 21455,
+  "total_obj_bytes": 908626
+ },
+ "families": [
+  {
+   "family_id": "MT-TOOL-01-GMTK-v1",
+   "group": "set-01-07",
+   "label": "General Mechanic's Tool Kit (GMTK) Carry Case (v1)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.7418,
+    "y": 0.4372,
+    "z": 0.4863
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-01-07/MT-TOOL-01-GMTK-v1.obj",
+     "bytes": 17538,
+     "sha256": "446d7df270c05365d9f6466582e22b41c49b401d6613e36c9f593b671e5a636d"
+    },
+    "svg": {
+     "path": "tools/set-01-07/MT-TOOL-01-GMTK-v1.svg",
+     "bytes": 55442,
+     "sha256": "46d2153483cd9a352b4849231cd5afd00ab654466af11162133b8e4c954e38b8"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-01-07/mt-tool-01-gmtk-1.spec.json",
+     "bytes": 3317,
+     "sha256": "5e87db19712091449976a89497c7c3033022ab89dac4a939f8b3525d4e98c98d"
+    },
+    "obj_lod1": {
+     "path": "tools/set-01-07/lod1/MT-TOOL-01-GMTK-v1.obj",
+     "bytes": 14594,
+     "sha256": "3a6548c0eb987e80ed4f6e56be604efeb725e9f8ef486836a40f6c358ae823f4"
+    },
+    "obj_lod2": {
+     "path": "tools/set-01-07/lod2/MT-TOOL-01-GMTK-v1.obj",
+     "bytes": 14594,
+     "sha256": "897c7255e4376656a3f470ac2beb89158ef9fc7de34296f85e06f70b9beae014"
+    },
+    "obj_lod3": {
+     "path": "tools/set-01-07/lod3/MT-TOOL-01-GMTK-v1.obj",
+     "bytes": 14295,
+     "sha256": "1a4d9aa960344520ddbab0bf5c6462f16dc8a5a09dd9564b2beef37f8fa2e16b"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 401,
+    "faces": 396,
+    "groups": 20,
+    "bbox_m": {
+     "x": 0.7658,
+     "y": 0.4372,
+     "z": 0.5263
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-02-GMTK-v2",
+   "group": "set-01-07",
+   "label": "General Mechanic's Tool Kit (GMTK) Carry Case (v2)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.7684,
+    "y": 0.4372,
+    "z": 0.4863
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-01-07/MT-TOOL-02-GMTK-v2.obj",
+     "bytes": 16189,
+     "sha256": "020d4207b3d759ddcb154e8b102b5ec969d0c3e589c987ac77da3ce6d9eea01c"
+    },
+    "svg": {
+     "path": "tools/set-01-07/MT-TOOL-02-GMTK-v2.svg",
+     "bytes": 51776,
+     "sha256": "0d508da18fd2b59f29d975299993646f393cdd288ffb80b408be73ad40c4ad9c"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-01-07/mt-tool-02-gmtk-2.spec.json",
+     "bytes": 3317,
+     "sha256": "591251c56594156f9a18fd6371854754faa1ea07346e7bc4b3cac93939aa86a0"
+    },
+    "obj_lod1": {
+     "path": "tools/set-01-07/lod1/MT-TOOL-02-GMTK-v2.obj",
+     "bytes": 13600,
+     "sha256": "6507a5083e47b59c556cb0fcf3a4af5fc557645d606c35c6b43802de1b149d8e"
+    },
+    "obj_lod2": {
+     "path": "tools/set-01-07/lod2/MT-TOOL-02-GMTK-v2.obj",
+     "bytes": 13600,
+     "sha256": "8851a92da6193dc04fedd70d80ee77b0fd930ffd72e55f1fa9588721529ad7d4"
+    },
+    "obj_lod3": {
+     "path": "tools/set-01-07/lod3/MT-TOOL-02-GMTK-v2.obj",
+     "bytes": 13301,
+     "sha256": "d66771917cab9c5b2ca6eeadc38db43a56533b31d520f1ec3ae3fe8e5da27dc9"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 369,
+    "faces": 370,
+    "groups": 18,
+    "bbox_m": {
+     "x": 0.7924,
+     "y": 0.4372,
+     "z": 0.5263
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-03-GMTK-v3",
+   "group": "set-01-07",
+   "label": "General Mechanic's Tool Kit (GMTK) Carry Case (v3)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.795,
+    "y": 0.4372,
+    "z": 0.4863
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-01-07/MT-TOOL-03-GMTK-v3.obj",
+     "bytes": 18138,
+     "sha256": "fedbc2a8316c1317ed59a04cb6abed2479933311a662d15276f6829e9c573694"
+    },
+    "svg": {
+     "path": "tools/set-01-07/MT-TOOL-03-GMTK-v3.svg",
+     "bytes": 57856,
+     "sha256": "73e05009c7351bd39860535ff825c4bed861f95d1a660ba90b422584427f72a1"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-01-07/mt-tool-03-gmtk-3.spec.json",
+     "bytes": 3316,
+     "sha256": "58d6dc090af56364306cebf240a6f53b3f0359b897e58b2f14e19cf400483466"
+    },
+    "obj_lod1": {
+     "path": "tools/set-01-07/lod1/MT-TOOL-03-GMTK-v3.obj",
+     "bytes": 14295,
+     "sha256": "94a6f37bfbc8bc08ccff7acfb40efb66f13540b0f32c4b8e677e53b8a9b80b30"
+    },
+    "obj_lod2": {
+     "path": "tools/set-01-07/lod2/MT-TOOL-03-GMTK-v3.obj",
+     "bytes": 14295,
+     "sha256": "3da9ebed4d22acbc0f28e108f4a87847ee8b903d6d81a6f958b62b8f8c77bb95"
+    },
+    "obj_lod3": {
+     "path": "tools/set-01-07/lod3/MT-TOOL-03-GMTK-v3.obj",
+     "bytes": 14895,
+     "sha256": "8aac9131df73180ffbad22f3660e55dd79fbfeddc7e88e5b2522b8e0a9b40c71"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 413,
+    "faces": 414,
+    "groups": 20,
+    "bbox_m": {
+     "x": 0.819,
+     "y": 0.4372,
+     "z": 0.5263
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-04-GMTK-v4",
+   "group": "set-01-07",
+   "label": "General Mechanic's Tool Kit (GMTK) Carry Case (v4)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.8214,
+    "y": 0.4372,
+    "z": 0.4863
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-01-07/MT-TOOL-04-GMTK-v4.obj",
+     "bytes": 17605,
+     "sha256": "909e44b049d0fa62c3480e47e0099b66d7b3733ac36b5d3cca772545549eff7b"
+    },
+    "svg": {
+     "path": "tools/set-01-07/MT-TOOL-04-GMTK-v4.svg",
+     "bytes": 56169,
+     "sha256": "dea61f06e566689603782fd861475cf58384c34c1e8665fa04abb77a2b1fb770"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-01-07/mt-tool-04-gmtk-4.spec.json",
+     "bytes": 3317,
+     "sha256": "7189d1ee6aeb1a48459928c7483ffdf9aec18981227ce86ee9f6efc67054dac7"
+    },
+    "obj_lod1": {
+     "path": "tools/set-01-07/lod1/MT-TOOL-04-GMTK-v4.obj",
+     "bytes": 16789,
+     "sha256": "3e37d11a1975111493de636dfb0b5edf8d57eb4ecdfe4b5af959afb08ea23060"
+    },
+    "obj_lod2": {
+     "path": "tools/set-01-07/lod2/MT-TOOL-04-GMTK-v4.obj",
+     "bytes": 16789,
+     "sha256": "a9d9ff81ce49f40dc05caa5f8b25adb72a2e3dd8ae5f4a2753187cbcddaea565"
+    },
+    "obj_lod3": {
+     "path": "tools/set-01-07/lod3/MT-TOOL-04-GMTK-v4.obj",
+     "bytes": 16488,
+     "sha256": "6d26b27c54357731f431328a806559631e4a366601d7efb564c1e6f55e6a5b1f"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 400,
+    "faces": 401,
+    "groups": 18,
+    "bbox_m": {
+     "x": 0.8454,
+     "y": 0.4372,
+     "z": 0.5263
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-05-TW50-v1",
+   "group": "set-01-07",
+   "label": "1/2-inch Drive Torque Wrench (v1)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.5548,
+    "y": 0.058,
+    "z": 0.0512
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-01-07/MT-TOOL-05-TW50-v1.obj",
+     "bytes": 17036,
+     "sha256": "e9fb5a476122eb615451895b9f032588ebe8b10d6b2e22f2f29b21f09d208036"
+    },
+    "svg": {
+     "path": "tools/set-01-07/MT-TOOL-05-TW50-v1.svg",
+     "bytes": 64385,
+     "sha256": "d347c2304381a1ee69ca50fd0c4fa9a86e00205db46eb2f5ebe02149fdd28958"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-01-07/mt-tool-05-tw50-1.spec.json",
+     "bytes": 3745,
+     "sha256": "e1dd39a7ef05ba44d4b101e2b987e1daa038bf635856b868a66d6879b0c59405"
+    },
+    "obj_lod1": {
+     "path": "tools/set-01-07/lod1/MT-TOOL-05-TW50-v1.obj",
+     "bytes": 18822,
+     "sha256": "60df8e555dedd0ac5af8deac1a99566707e1f9a679e0fa503627af73ad5bd6e1"
+    },
+    "obj_lod2": {
+     "path": "tools/set-01-07/lod2/MT-TOOL-05-TW50-v1.obj",
+     "bytes": 18822,
+     "sha256": "3aa2efcb2b8b5f1736acd7624b4cfbf62840bdfbf4680d3c725c72913b8346a8"
+    },
+    "obj_lod3": {
+     "path": "tools/set-01-07/lod3/MT-TOOL-05-TW50-v1.obj",
+     "bytes": 17036,
+     "sha256": "ba0851edea8fe477bbcec542e2da0c669bba205168da0d5ab455967d43a6f137"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 359,
+    "faces": 462,
+    "groups": 16,
+    "bbox_m": {
+     "x": 0.5543,
+     "y": 0.044,
+     "z": 0.051
+    },
+    "y_min": 0.009
+   }
+  },
+  {
+   "family_id": "MT-TOOL-06-TW50-v2",
+   "group": "set-01-07",
+   "label": "1/2-inch Drive Torque Wrench (v2)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.5766,
+    "y": 0.058,
+    "z": 0.0512
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-01-07/MT-TOOL-06-TW50-v2.obj",
+     "bytes": 20260,
+     "sha256": "20ef2c4b13a1312d6bce6cace66de61ce505242ee3803b31f22ba1734a16e1ba"
+    },
+    "svg": {
+     "path": "tools/set-01-07/MT-TOOL-06-TW50-v2.svg",
+     "bytes": 77401,
+     "sha256": "cf89e947c599fe20dcd8ec4773b7969500672e4ce74313cd85c9443178a8e7b6"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-01-07/mt-tool-06-tw50-2.spec.json",
+     "bytes": 3745,
+     "sha256": "7d8aa4736f31d87660a2fc00000d30ddd42302ad9978a857268c9be4794c86c2"
+    },
+    "obj_lod1": {
+     "path": "tools/set-01-07/lod1/MT-TOOL-06-TW50-v2.obj",
+     "bytes": 22242,
+     "sha256": "7fe0dd6a275806721f230b87274d8ee50c01f0b5336729d461b83ead1fa32010"
+    },
+    "obj_lod2": {
+     "path": "tools/set-01-07/lod2/MT-TOOL-06-TW50-v2.obj",
+     "bytes": 22242,
+     "sha256": "5cc3f61b78a609c8ba82445f8b3d6e60804298eaf15c5dd12d4c9ada9609e02d"
+    },
+    "obj_lod3": {
+     "path": "tools/set-01-07/lod3/MT-TOOL-06-TW50-v2.obj",
+     "bytes": 20260,
+     "sha256": "7551725417e4dc5b6765ec7a3ce809a17da76594db6f74e1c4a9ab2664ea05ad"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 425,
+    "faces": 557,
+    "groups": 16,
+    "bbox_m": {
+     "x": 0.5761,
+     "y": 0.044,
+     "z": 0.0497
+    },
+    "y_min": 0.009
+   }
+  },
+  {
+   "family_id": "MT-TOOL-07-TW50-v3",
+   "group": "set-01-07",
+   "label": "1/2-inch Drive Torque Wrench (v3)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.5965,
+    "y": 0.058,
+    "z": 0.0512
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-01-07/MT-TOOL-07-TW50-v3.obj",
+     "bytes": 18970,
+     "sha256": "cf074785b386ec399f9cc16893362b4eb0ff66ca2f0afcd607ec36ebb542671b"
+    },
+    "svg": {
+     "path": "tools/set-01-07/MT-TOOL-07-TW50-v3.svg",
+     "bytes": 72333,
+     "sha256": "e2e86f80c6fb4b1d5cc0c961f0d1a75a960ea660439057da7e8185639a87514e"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-01-07/mt-tool-07-tw50-3.spec.json",
+     "bytes": 3700,
+     "sha256": "ff2be4352d3a7da63d5de73275a49e89151e2174da672ae7ace06fb8a56f4e91"
+    },
+    "obj_lod1": {
+     "path": "tools/set-01-07/lod1/MT-TOOL-07-TW50-v3.obj",
+     "bytes": 15796,
+     "sha256": "6304a32a94d3d8c448bc08b9053e196a4931e85285888136b936dc16901e8ffe"
+    },
+    "obj_lod2": {
+     "path": "tools/set-01-07/lod2/MT-TOOL-07-TW50-v3.obj",
+     "bytes": 15796,
+     "sha256": "2c772262ec4b6c5783580acfe88cbc04a39dfcb87ef22c6c47d3dae18f5d4c31"
+    },
+    "obj_lod3": {
+     "path": "tools/set-01-07/lod3/MT-TOOL-07-TW50-v3.obj",
+     "bytes": 18970,
+     "sha256": "ba58de751c2ad77e945b23747b72f59e738650314418bcc2d046e842fd7b3e90"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 397,
+    "faces": 520,
+    "groups": 16,
+    "bbox_m": {
+     "x": 0.596,
+     "y": 0.044,
+     "z": 0.051
+    },
+    "y_min": 0.009
+   }
+  },
+  {
+   "family_id": "MT-TOOL-08-TW50-v4",
+   "group": "set-08-14",
+   "label": "1/2-inch Drive Torque Wrench (v4)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.6182,
+    "y": 0.058,
+    "z": 0.0512
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-08-14/MT-TOOL-08-TW50-v4.obj",
+     "bytes": 20606,
+     "sha256": "85f822637ee6ce78933e3ebfa513ed678cf57d6f17df7e6be127c0ec44fdea5b"
+    },
+    "svg": {
+     "path": "tools/set-08-14/MT-TOOL-08-TW50-v4.svg",
+     "bytes": 78909,
+     "sha256": "d38c279d9dc97202e746a0a7ba3e2d6748fd1e8e2053d2bc3f909772e3bd75e5"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-08-14/mt-tool-08-tw50-4.spec.json",
+     "bytes": 3700,
+     "sha256": "fb8a003f8ea09d8b3307c1ac47200ee488674614f4eb4b0b2e13381d833dbae0"
+    },
+    "obj_lod1": {
+     "path": "tools/set-08-14/lod1/MT-TOOL-08-TW50-v4.obj",
+     "bytes": 17036,
+     "sha256": "72e1334803b5934119557ac54ab389e1f154ba7d339f7cac7ca2ca384e58b094"
+    },
+    "obj_lod2": {
+     "path": "tools/set-08-14/lod2/MT-TOOL-08-TW50-v4.obj",
+     "bytes": 17036,
+     "sha256": "8dbc5eef921e8edc4660d4ea2f5cb279bdf27a6bdc9630d63c4213b00070cca5"
+    },
+    "obj_lod3": {
+     "path": "tools/set-08-14/lod3/MT-TOOL-08-TW50-v4.obj",
+     "bytes": 20606,
+     "sha256": "14db21d57e5be1aca480d0755b1f21a22286bcd0d2ba635534c18aa61b996632"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 431,
+    "faces": 568,
+    "groups": 16,
+    "bbox_m": {
+     "x": 0.6177,
+     "y": 0.044,
+     "z": 0.051
+    },
+    "y_min": 0.009
+   }
+  },
+  {
+   "family_id": "MT-TOOL-09-TW38-v1",
+   "group": "set-08-14",
+   "label": "3/8-inch Drive Torque Wrench (v1)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.4019,
+    "y": 0.044,
+    "z": 0.038
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-08-14/MT-TOOL-09-TW38-v1.obj",
+     "bytes": 17043,
+     "sha256": "1f30d76b4fb785af47b9f1da05f1f1ef034282ea01655a0c015eb717a1118962"
+    },
+    "svg": {
+     "path": "tools/set-08-14/MT-TOOL-09-TW38-v1.svg",
+     "bytes": 64711,
+     "sha256": "0e787b4b8c4be5bed46f425b3713da236ff019c593f012882ea896d075553371"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-08-14/mt-tool-09-tw38-1.spec.json",
+     "bytes": 3132,
+     "sha256": "23a89419bbe3c985ec936594b4686858c25feb798ab3b1fb93f7fa5b79b230dd"
+    },
+    "obj_lod1": {
+     "path": "tools/set-08-14/lod1/MT-TOOL-09-TW38-v1.obj",
+     "bytes": 18530,
+     "sha256": "1600096ddf0323d001e1691c4c0759e083e51d7bb0725e23668d04edce11ae37"
+    },
+    "obj_lod2": {
+     "path": "tools/set-08-14/lod2/MT-TOOL-09-TW38-v1.obj",
+     "bytes": 18530,
+     "sha256": "a343cb92881a4aacff0944ad88bc92c718848166ad7b232eda7a26b89f41279f"
+    },
+    "obj_lod3": {
+     "path": "tools/set-08-14/lod3/MT-TOOL-09-TW38-v1.obj",
+     "bytes": 17043,
+     "sha256": "686766c4b0e1bd97b3b7edd68e3af600930fc67390ca2ea799a6b84a61a868dc"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 364,
+    "faces": 470,
+    "groups": 11,
+    "bbox_m": {
+     "x": 0.4009,
+     "y": 0.0315,
+     "z": 0.037
+    },
+    "y_min": 0.006
+   }
+  },
+  {
+   "family_id": "MT-TOOL-10-TW38-v2",
+   "group": "set-08-14",
+   "label": "3/8-inch Drive Torque Wrench (v2)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.4163,
+    "y": 0.044,
+    "z": 0.038
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-08-14/MT-TOOL-10-TW38-v2.obj",
+     "bytes": 19068,
+     "sha256": "4f2a73a7f5a7526a614295fc0cb9c4e855ba0ca9d2a78c5a7cb389012b796216"
+    },
+    "svg": {
+     "path": "tools/set-08-14/MT-TOOL-10-TW38-v2.svg",
+     "bytes": 72423,
+     "sha256": "cc1252f7899806729f63d360ce7c60fa63e5fd08c575c55f5a9f8d6612b30d5f"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-08-14/mt-tool-10-tw38-2.spec.json",
+     "bytes": 3132,
+     "sha256": "36e4b06a170efcd6df6ed0d101fa399b7a3c0741e03ecead90317411b1681b4c"
+    },
+    "obj_lod1": {
+     "path": "tools/set-08-14/lod1/MT-TOOL-10-TW38-v2.obj",
+     "bytes": 15524,
+     "sha256": "990957ecca99e62e3758b24b962dd9eb63c8e1f2dda319ac4719a21f6411dc12"
+    },
+    "obj_lod2": {
+     "path": "tools/set-08-14/lod2/MT-TOOL-10-TW38-v2.obj",
+     "bytes": 15524,
+     "sha256": "b55cfa7457e8683d987484caa61113b3fe89f2c8accd78bfa202c32d782d177c"
+    },
+    "obj_lod3": {
+     "path": "tools/set-08-14/lod3/MT-TOOL-10-TW38-v2.obj",
+     "bytes": 18530,
+     "sha256": "226cf3fc2ebd21dd5059643876a68847b07bb1bf6006f314471251b8c597605d"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 406,
+    "faces": 526,
+    "groups": 11,
+    "bbox_m": {
+     "x": 0.4153,
+     "y": 0.0315,
+     "z": 0.038
+    },
+    "y_min": 0.006
+   }
+  },
+  {
+   "family_id": "MT-TOOL-11-TW38-v3",
+   "group": "set-08-14",
+   "label": "3/8-inch Drive Torque Wrench (v3)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.4325,
+    "y": 0.044,
+    "z": 0.038
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-08-14/MT-TOOL-11-TW38-v3.obj",
+     "bytes": 15524,
+     "sha256": "de60faca61959b8f525ce12a4a537a4cfd87db72bee2f89ccd679ac296bfe4c2"
+    },
+    "svg": {
+     "path": "tools/set-08-14/MT-TOOL-11-TW38-v3.svg",
+     "bytes": 58723,
+     "sha256": "b3caa975f341f64e0b926258207e3387f3d70f49e1fa89d0551f6c44b36495c7"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-08-14/mt-tool-11-tw38-3.spec.json",
+     "bytes": 3132,
+     "sha256": "6e9d6911314bc8984f17e807f0e7eff0fc8440351d9c6b83a41f2520f2c5ce25"
+    },
+    "obj_lod1": {
+     "path": "tools/set-08-14/lod1/MT-TOOL-11-TW38-v3.obj",
+     "bytes": 17043,
+     "sha256": "cd82a76a0ed376c1abfdfc1d1c324ae003c9aec45b24c904fcdf84e22d5dec40"
+    },
+    "obj_lod2": {
+     "path": "tools/set-08-14/lod2/MT-TOOL-11-TW38-v3.obj",
+     "bytes": 17043,
+     "sha256": "cf6ad94a9d3d6f489c2f9eb7c177dad9e930c99df9a50ce51a10b3a775444944"
+    },
+    "obj_lod3": {
+     "path": "tools/set-08-14/lod3/MT-TOOL-11-TW38-v3.obj",
+     "bytes": 15524,
+     "sha256": "a01bae1195a0be3eebf7a9b21cdb57db769386af34a6eff4b6f8d4d66981682b"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 334,
+    "faces": 426,
+    "groups": 11,
+    "bbox_m": {
+     "x": 0.4315,
+     "y": 0.0315,
+     "z": 0.038
+    },
+    "y_min": 0.006
+   }
+  },
+  {
+   "family_id": "MT-TOOL-12-TW38-v4",
+   "group": "set-08-14",
+   "label": "3/8-inch Drive Torque Wrench (v4)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.447,
+    "y": 0.044,
+    "z": 0.038
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-08-14/MT-TOOL-12-TW38-v4.obj",
+     "bytes": 18530,
+     "sha256": "9554e645728d1fe28931d923f992f79a12ad61fee9f2f2f9643a8fe94b1b206e"
+    },
+    "svg": {
+     "path": "tools/set-08-14/MT-TOOL-12-TW38-v4.svg",
+     "bytes": 70699,
+     "sha256": "6e839c59dd7a31bc35d2a370cc3cfcaa8529b2dcf34cf6889d636fee0f2ce18f"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-08-14/mt-tool-12-tw38-4.spec.json",
+     "bytes": 3131,
+     "sha256": "37337a2b7f7f74423bc840d9e7ea11aa9076b707e37a10efb7db7ee3fe6e4e59"
+    },
+    "obj_lod1": {
+     "path": "tools/set-08-14/lod1/MT-TOOL-12-TW38-v4.obj",
+     "bytes": 15524,
+     "sha256": "6eb4818452df9c891107b0ac9ad32e2194c1ac00085007ba1d998b5a58d03334"
+    },
+    "obj_lod2": {
+     "path": "tools/set-08-14/lod2/MT-TOOL-12-TW38-v4.obj",
+     "bytes": 15524,
+     "sha256": "28335538568e68fb7fc14094df0188385d984e9d5954de49bab1402b73e00ca4"
+    },
+    "obj_lod3": {
+     "path": "tools/set-08-14/lod3/MT-TOOL-12-TW38-v4.obj",
+     "bytes": 18530,
+     "sha256": "7fe51bc6c87e7436cf06d5f7b0c4173426b98dcadf12c8c158dbbf6dd8b4bfd6"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 394,
+    "faces": 514,
+    "groups": 11,
+    "bbox_m": {
+     "x": 0.446,
+     "y": 0.0315,
+     "z": 0.038
+    },
+    "y_min": 0.006
+   }
+  },
+  {
+   "family_id": "MT-TOOL-13-NXQ-v1",
+   "group": "set-08-14",
+   "label": "Diagnostic / Test Meter Pack (NXQ) (v1)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.3532,
+    "y": 0.0566,
+    "z": 0.1572
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-08-14/MT-TOOL-13-NXQ-v1.obj",
+     "bytes": 23632,
+     "sha256": "2dcd213c41657845e5c0cbbad69e1b3bdfbcd0e9b98fe40080427950d990f772"
+    },
+    "svg": {
+     "path": "tools/set-08-14/MT-TOOL-13-NXQ-v1.svg",
+     "bytes": 5259,
+     "sha256": "4bdb40256a440e343bcd1ae30c6b9d58e94e74aa08dbf9294f941ba75d56d5c2"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-08-14/mt-tool-13-nxq-1.spec.json",
+     "bytes": 5239,
+     "sha256": "719ee75bf49c9ac810e7ad462a89860810a99ef3c313528225af41788d94852f"
+    },
+    "obj_lod1": {
+     "path": "tools/set-08-14/lod1/MT-TOOL-13-NXQ-v1.obj",
+     "bytes": 23804,
+     "sha256": "4319b6d9fb9533eab467242bac6e7cea5499cbe758d9254b7e6da51e75d4a412"
+    },
+    "obj_lod2": {
+     "path": "tools/set-08-14/lod2/MT-TOOL-13-NXQ-v1.obj",
+     "bytes": 21756,
+     "sha256": "6832c07b90b722f405ec2e44888811e845fb70e793ac1ac73eb6f0556f2c80ee"
+    },
+    "obj_lod3": {
+     "path": "tools/set-08-14/lod3/MT-TOOL-13-NXQ-v1.obj",
+     "bytes": 21188,
+     "sha256": "94877719c598a94f61f7922e1b5437aff25a6cccbfa70e68264e218b6d3632a3"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 524,
+    "faces": 404,
+    "groups": 26,
+    "bbox_m": {
+     "x": 0.3532,
+     "y": 0.0566,
+     "z": 0.1572
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-14-NXQ-v2",
+   "group": "set-08-14",
+   "label": "Diagnostic / Test Meter Pack (NXQ) (v2)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.3645,
+    "y": 0.0566,
+    "z": 0.1572
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-08-14/MT-TOOL-14-NXQ-v2.obj",
+     "bytes": 24954,
+     "sha256": "bb2ee4d5139dc70c13acd9c97b7da92565b2494b51ec55af451b6adbb7e6940f"
+    },
+    "svg": {
+     "path": "tools/set-08-14/MT-TOOL-14-NXQ-v2.svg",
+     "bytes": 5573,
+     "sha256": "06eb3ff23299159aa1c3dcca88b41bc47a1fe3033f5f4a6dbbfefc2328abd6b8"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-08-14/mt-tool-14-nxq-2.spec.json",
+     "bytes": 5501,
+     "sha256": "8014dd318ae6bf4b05e28efcd2e4664b431c113280813594be95ea3f896fd9f6"
+    },
+    "obj_lod1": {
+     "path": "tools/set-08-14/lod1/MT-TOOL-14-NXQ-v2.obj",
+     "bytes": 25126,
+     "sha256": "832b9506bcd0fd55bda11be00a03197d7d980dd78b925bd7ba0f3121d9163a10"
+    },
+    "obj_lod2": {
+     "path": "tools/set-08-14/lod2/MT-TOOL-14-NXQ-v2.obj",
+     "bytes": 23078,
+     "sha256": "66749f6ba98647a7c8116d1a7b585b9a4962345710eb305f8a01b162289c8614"
+    },
+    "obj_lod3": {
+     "path": "tools/set-08-14/lod3/MT-TOOL-14-NXQ-v2.obj",
+     "bytes": 22510,
+     "sha256": "4c9d43c1b6494ceecd7bea5725b20ba736b46a0ad4122a4c0d26bba0c6a533e8"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 554,
+    "faces": 425,
+    "groups": 28,
+    "bbox_m": {
+     "x": 0.3645,
+     "y": 0.0566,
+     "z": 0.1572
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-15-NXQ-v3",
+   "group": "set-15-21",
+   "label": "Diagnostic / Test Meter Pack (NXQ) (v3)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.3736,
+    "y": 0.0566,
+    "z": 0.1572
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-15-21/MT-TOOL-15-NXQ-v3.obj",
+     "bytes": 24844,
+     "sha256": "9b7cf58776c1f665f9169b08e6562887efcbd32da4610c670b051f08dae3ab75"
+    },
+    "svg": {
+     "path": "tools/set-15-21/MT-TOOL-15-NXQ-v3.svg",
+     "bytes": 5259,
+     "sha256": "f70a3559ba71da29c2f3b3cac76fabcd40646c32e81ae63ab7ae4391a3e2ac85"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-15-21/mt-tool-15-nxq-3.spec.json",
+     "bytes": 5239,
+     "sha256": "45b6d022add54931720dc8347645c0c607bb507926368e09b7a6be1d08cafa9d"
+    },
+    "obj_lod1": {
+     "path": "tools/set-15-21/lod1/MT-TOOL-15-NXQ-v3.obj",
+     "bytes": 22385,
+     "sha256": "2a30fb5cc598434574c4f234733f3edb11bcb0cc1a17baf5e8ba0bfe332d49d8"
+    },
+    "obj_lod2": {
+     "path": "tools/set-15-21/lod2/MT-TOOL-15-NXQ-v3.obj",
+     "bytes": 20165,
+     "sha256": "20e08e87a1d333621ebf704cdb8180f13d85985b531e7ea50d0ba43a97ddaabc"
+    },
+    "obj_lod3": {
+     "path": "tools/set-15-21/lod3/MT-TOOL-15-NXQ-v3.obj",
+     "bytes": 19425,
+     "sha256": "215f025d7c897ab239fd73f09d3211c7372672f3363570f8108fd57bedaa503a"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 552,
+    "faces": 422,
+    "groups": 26,
+    "bbox_m": {
+     "x": 0.3736,
+     "y": 0.0566,
+     "z": 0.1572
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-16-NXQ-v4",
+   "group": "set-15-21",
+   "label": "Diagnostic / Test Meter Pack (NXQ) (v4)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.3849,
+    "y": 0.0566,
+    "z": 0.1572
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-15-21/MT-TOOL-16-NXQ-v4.obj",
+     "bytes": 24774,
+     "sha256": "e30b33a5aa428d0690ece6dd23f4907bf845e0ef53d6e24ed62ce3b1bd24cb5b"
+    },
+    "svg": {
+     "path": "tools/set-15-21/MT-TOOL-16-NXQ-v4.svg",
+     "bytes": 5573,
+     "sha256": "93f4d0659fdd4f8780438b4b1e3eec67bb76d02c1a366ffe3353e1361c25b93d"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-15-21/mt-tool-16-nxq-4.spec.json",
+     "bytes": 5501,
+     "sha256": "2e4f6bfd7841e50300d4bcfa678d3a3cd7f14dd079593421bd57c699d10154df"
+    },
+    "obj_lod1": {
+     "path": "tools/set-15-21/lod1/MT-TOOL-16-NXQ-v4.obj",
+     "bytes": 23101,
+     "sha256": "fa2eb9d8788703ccd5d819cc50dc22a557e22fe77ac4ddeeebf57a673e96ae9e"
+    },
+    "obj_lod2": {
+     "path": "tools/set-15-21/lod2/MT-TOOL-16-NXQ-v4.obj",
+     "bytes": 20881,
+     "sha256": "a4e96627db17941deda518c6f2bc51eeee691d7469895d374177723d93c9af41"
+    },
+    "obj_lod3": {
+     "path": "tools/set-15-21/lod3/MT-TOOL-16-NXQ-v4.obj",
+     "bytes": 20141,
+     "sha256": "4542080c5c5877c8e6255a3276544de853b44c9769558fa3c9d12b7068e8e85b"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 550,
+    "faces": 419,
+    "groups": 28,
+    "bbox_m": {
+     "x": 0.3849,
+     "y": 0.0566,
+     "z": 0.1572
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-17-FLK-v1",
+   "group": "set-15-21",
+   "label": "Digital Multimeter (Fluke-style Proxy) (v1)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.186,
+    "y": 0.1116,
+    "z": 0.09
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-15-21/MT-TOOL-17-FLK-v1.obj",
+     "bytes": 13913,
+     "sha256": "91f1029994094f5da1fd0a9d9b44f1473b4bb1c0959b83499e9ac44951507cff"
+    },
+    "svg": {
+     "path": "tools/set-15-21/MT-TOOL-17-FLK-v1.svg",
+     "bytes": 51920,
+     "sha256": "8e9e62b34196a6398a0b75274902af2f4d98c211cc4836387cd5c17b5d0f4934"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-15-21/mt-tool-17-flk-1.spec.json",
+     "bytes": 3117,
+     "sha256": "22075d8e9948f72877a41518747a2c321ad1fb8de73e28ae0e388c7fbd972296"
+    },
+    "obj_lod1": {
+     "path": "tools/set-15-21/lod1/MT-TOOL-17-FLK-v1.obj",
+     "bytes": 14811,
+     "sha256": "2a2b854af1883876130e20de5266662a65843ab8f544ce21c6e32c31a8be0916"
+    },
+    "obj_lod2": {
+     "path": "tools/set-15-21/lod2/MT-TOOL-17-FLK-v1.obj",
+     "bytes": 14811,
+     "sha256": "4724c4ee09fcd723cf33149ef1a7da98de91f88cffaf5fa1f2f019a717e159d5"
+    },
+    "obj_lod3": {
+     "path": "tools/set-15-21/lod3/MT-TOOL-17-FLK-v1.obj",
+     "bytes": 13913,
+     "sha256": "e5ff6901322e75c48dc992104cfb8bb8b50229d190a9466adcec233d1998fc15"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 305,
+    "faces": 378,
+    "groups": 10,
+    "bbox_m": {
+     "x": 0.186,
+     "y": 0.1156,
+     "z": 0.1225
+    },
+    "y_min": -0.004
+   }
+  },
+  {
+   "family_id": "MT-TOOL-18-FLK-v2",
+   "group": "set-15-21",
+   "label": "Digital Multimeter (Fluke-style Proxy) (v2)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.1936,
+    "y": 0.1126,
+    "z": 0.09
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-15-21/MT-TOOL-18-FLK-v2.obj",
+     "bytes": 15705,
+     "sha256": "26683863bba59f3665ae731e2404e605fb41efaf8c620e33b19421e86ffeb021"
+    },
+    "svg": {
+     "path": "tools/set-15-21/MT-TOOL-18-FLK-v2.svg",
+     "bytes": 59288,
+     "sha256": "9e377d31c39439bf1ba626d4f1f0c199da0d6041170d24275a6b5414f41ca8c8"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-15-21/mt-tool-18-flk-2.spec.json",
+     "bytes": 3118,
+     "sha256": "9396d0281c26866ebdb18f783eb89df08137e2fcaa0ea35a5a94a16b26e0331a"
+    },
+    "obj_lod1": {
+     "path": "tools/set-15-21/lod1/MT-TOOL-18-FLK-v2.obj",
+     "bytes": 13917,
+     "sha256": "b10579724dbbe4acbc6dd6c0a83bbeff5e7c3ebb8b7d325905be9aacafbcfd74"
+    },
+    "obj_lod2": {
+     "path": "tools/set-15-21/lod2/MT-TOOL-18-FLK-v2.obj",
+     "bytes": 13917,
+     "sha256": "d74c641328ff20c8149731ca69e52dfb97a7388750e62234fd82e999e089c118"
+    },
+    "obj_lod3": {
+     "path": "tools/set-15-21/lod3/MT-TOOL-18-FLK-v2.obj",
+     "bytes": 15705,
+     "sha256": "aa54f6cb879f41746d7447016c41a6c22d1198414fa7a0cbe74ecf0e1bed5b99"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 341,
+    "faces": 432,
+    "groups": 10,
+    "bbox_m": {
+     "x": 0.1936,
+     "y": 0.1166,
+     "z": 0.1225
+    },
+    "y_min": -0.004
+   }
+  },
+  {
+   "family_id": "MT-TOOL-19-FLK-v3",
+   "group": "set-15-21",
+   "label": "Digital Multimeter (Fluke-style Proxy) (v3)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.2012,
+    "y": 0.1137,
+    "z": 0.09
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-15-21/MT-TOOL-19-FLK-v3.obj",
+     "bytes": 14815,
+     "sha256": "1bc08fd67bd054a204c7f9a976e8208b2a10cb3cd3b5e202010b7c4e657c276c"
+    },
+    "svg": {
+     "path": "tools/set-15-21/MT-TOOL-19-FLK-v3.svg",
+     "bytes": 55604,
+     "sha256": "7b560116f0c74fa87ac53994062a6766f2d6afd1e2f6d09508cc21d7f1118607"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-15-21/mt-tool-19-flk-3.spec.json",
+     "bytes": 3118,
+     "sha256": "eba288c72f9343aae5b1c6697914321d1f32cc1c2331a7587cf7a8eab1ba98ce"
+    },
+    "obj_lod1": {
+     "path": "tools/set-15-21/lod1/MT-TOOL-19-FLK-v3.obj",
+     "bytes": 15705,
+     "sha256": "c73c071c07eb2c8c2cf86508f37f40ca553489d702a90dec33e6db4c5b21fe96"
+    },
+    "obj_lod2": {
+     "path": "tools/set-15-21/lod2/MT-TOOL-19-FLK-v3.obj",
+     "bytes": 15705,
+     "sha256": "791b13d3dab84bbe3353bec3a438df42a8f7f374cfa4f6442abc252f84816a5d"
+    },
+    "obj_lod3": {
+     "path": "tools/set-15-21/lod3/MT-TOOL-19-FLK-v3.obj",
+     "bytes": 14815,
+     "sha256": "380189bb31531e906890b6cb2a32f7f0867f80f62834da6d236c8ae290f0785d"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 323,
+    "faces": 405,
+    "groups": 10,
+    "bbox_m": {
+     "x": 0.2012,
+     "y": 0.1177,
+     "z": 0.122
+    },
+    "y_min": -0.004
+   }
+  },
+  {
+   "family_id": "MT-TOOL-20-FLK-v4",
+   "group": "set-15-21",
+   "label": "Digital Multimeter (Fluke-style Proxy) (v4)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.2068,
+    "y": 0.1145,
+    "z": 0.09
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-15-21/MT-TOOL-20-FLK-v4.obj",
+     "bytes": 16075,
+     "sha256": "48b194a373112b4208f7dd86b8d06dfd667311f54f210ef7b520c7fa2a776e81"
+    },
+    "svg": {
+     "path": "tools/set-15-21/MT-TOOL-20-FLK-v4.svg",
+     "bytes": 59568,
+     "sha256": "77435535911c21c0369647bb5ff54638816b4bf134cd3463b817a09abcf349aa"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-15-21/mt-tool-20-flk-4.spec.json",
+     "bytes": 3118,
+     "sha256": "0db7f90153e1c8f41c55408b03784403ef54bbed421591b4e2fa210994c10e2c"
+    },
+    "obj_lod1": {
+     "path": "tools/set-15-21/lod1/MT-TOOL-20-FLK-v4.obj",
+     "bytes": 15709,
+     "sha256": "bca6859dd750e6d34e2e5914756b260943451d27563f74f7beabf362d07de7d1"
+    },
+    "obj_lod2": {
+     "path": "tools/set-15-21/lod2/MT-TOOL-20-FLK-v4.obj",
+     "bytes": 15709,
+     "sha256": "d3640813128a5a037b1a682d2160aa474cfaf756f85a52b1281bbf8f497ba856"
+    },
+    "obj_lod3": {
+     "path": "tools/set-15-21/lod3/MT-TOOL-20-FLK-v4.obj",
+     "bytes": 14819,
+     "sha256": "2404c1e8f2b723e155efa98bbc089a023396d5e2ea08f3b8aabb83e16568e31d"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 351,
+    "faces": 433,
+    "groups": 10,
+    "bbox_m": {
+     "x": 0.2068,
+     "y": 0.1185,
+     "z": 0.122
+    },
+    "y_min": -0.004
+   }
+  },
+  {
+   "family_id": "MT-TOOL-21-JACK-v1",
+   "group": "set-15-21",
+   "label": "Hydraulic Bottle Jack (v1)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.1999,
+    "y": 0.3298,
+    "z": 0.18
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-15-21/MT-TOOL-21-JACK-v1.obj",
+     "bytes": 12667,
+     "sha256": "6ef5559ac1e2f3a73aa53e53f9c363290cca9d1583f71b231fb96046b1481878"
+    },
+    "svg": {
+     "path": "tools/set-15-21/MT-TOOL-21-JACK-v1.svg",
+     "bytes": 46193,
+     "sha256": "a4773ec1471d50818886168d3a448f5037bd568568132e6dc9c8005e09fd792b"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-15-21/mt-tool-21-jack-1.spec.json",
+     "bytes": 3219,
+     "sha256": "1d59f702c6412612a8c9fcfcc9e83f22c715cd0825d3134f5b847ef098ed7923"
+    },
+    "obj_lod1": {
+     "path": "tools/set-15-21/lod1/MT-TOOL-21-JACK-v1.obj",
+     "bytes": 14246,
+     "sha256": "0a031144b42d5b6370623b541ac13240784bfc08adededadf4faa0d894350fd9"
+    },
+    "obj_lod2": {
+     "path": "tools/set-15-21/lod2/MT-TOOL-21-JACK-v1.obj",
+     "bytes": 14246,
+     "sha256": "9bc78f951e90a65c7e84d968ff147d35b5cd53ba32a21bbe3531f67a466e65f2"
+    },
+    "obj_lod3": {
+     "path": "tools/set-15-21/lod3/MT-TOOL-21-JACK-v1.obj",
+     "bytes": 13060,
+     "sha256": "26cf0a7f92e1badacd97b295f4b60379666c602b180500dcbdd512457b6784d7"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 270,
+    "faces": 333,
+    "groups": 11,
+    "bbox_m": {
+     "x": 0.1999,
+     "y": 0.3298,
+     "z": 0.18
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-22-JACK-v2",
+   "group": "set-22-28",
+   "label": "Hydraulic Bottle Jack (v2)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.2061,
+    "y": 0.3298,
+    "z": 0.18
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-22-28/MT-TOOL-22-JACK-v2.obj",
+     "bytes": 13060,
+     "sha256": "de6cd4ec57ded045aaec2f3eb949098ce48095570bfc995564491a64cb0eed0a"
+    },
+    "svg": {
+     "path": "tools/set-22-28/MT-TOOL-22-JACK-v2.svg",
+     "bytes": 47635,
+     "sha256": "1ba5925578811e62acd158b88b90bbe40ad9ba1668858f0e6ebb9e5d4ac66700"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-22-28/mt-tool-22-jack-2.spec.json",
+     "bytes": 3228,
+     "sha256": "1b01c05e31e6f1c1d04ea9e88b281b4b4027780c8e89ff0c5e9ac6a77190209d"
+    },
+    "obj_lod1": {
+     "path": "tools/set-22-28/lod1/MT-TOOL-22-JACK-v2.obj",
+     "bytes": 13841,
+     "sha256": "589bc852bf52d6bfb29b98ccde31242152890ddc4ba4c8538f49feec9f2d5337"
+    },
+    "obj_lod2": {
+     "path": "tools/set-22-28/lod2/MT-TOOL-22-JACK-v2.obj",
+     "bytes": 13841,
+     "sha256": "05731bc813d5340ca47c95bbbb98eb98c2bccdd5209f4b9ebc8e87900127bbff"
+    },
+    "obj_lod3": {
+     "path": "tools/set-22-28/lod3/MT-TOOL-22-JACK-v2.obj",
+     "bytes": 12667,
+     "sha256": "a2c2dd695912e0ee51fb2f12c72b65299c41fc4ee9491a78f710bec83bcedd32"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 279,
+    "faces": 343,
+    "groups": 11,
+    "bbox_m": {
+     "x": 0.2061,
+     "y": 0.3298,
+     "z": 0.18
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-23-JACK-v3",
+   "group": "set-22-28",
+   "label": "Hydraulic Bottle Jack (v3)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.2108,
+    "y": 0.3298,
+    "z": 0.18
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-22-28/MT-TOOL-23-JACK-v3.obj",
+     "bytes": 15114,
+     "sha256": "fd0da10fa47715c6ddec8bb1fabeeec8a57e4554ea3bc78910d804bd739ed272"
+    },
+    "svg": {
+     "path": "tools/set-22-28/MT-TOOL-23-JACK-v3.svg",
+     "bytes": 54732,
+     "sha256": "2fdb077d00556ed809429a625d4e10c7688e10102f8d8e27a0e8fcd413e9a105"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-22-28/mt-tool-23-jack-3.spec.json",
+     "bytes": 3227,
+     "sha256": "01147d1473e53fcc8fba3ab3fbe0388e9e1a7c9ca9ff165f27689dd9ce120cc5"
+    },
+    "obj_lod1": {
+     "path": "tools/set-22-28/lod1/MT-TOOL-23-JACK-v3.obj",
+     "bytes": 11493,
+     "sha256": "4c042f028f417a06eb8adba64e82c78754408964efc0d58be281b23deba17856"
+    },
+    "obj_lod2": {
+     "path": "tools/set-22-28/lod2/MT-TOOL-23-JACK-v3.obj",
+     "bytes": 11493,
+     "sha256": "49b2f45411174ce99edd5752faf0d8cad8cc8b5ff357deaaa23a7765f0936b34"
+    },
+    "obj_lod3": {
+     "path": "tools/set-22-28/lod3/MT-TOOL-23-JACK-v3.obj",
+     "bytes": 13841,
+     "sha256": "5155710eb86acea03795ef47689751a0adb6df8b7bfacfc6038ddbb8245a2ff5"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 322,
+    "faces": 394,
+    "groups": 11,
+    "bbox_m": {
+     "x": 0.2108,
+     "y": 0.3298,
+     "z": 0.18
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-24-JACK-v4",
+   "group": "set-22-28",
+   "label": "Hydraulic Bottle Jack (v4)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.2171,
+    "y": 0.3298,
+    "z": 0.18
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-22-28/MT-TOOL-24-JACK-v4.obj",
+     "bytes": 14580,
+     "sha256": "38380d7a7085907d8b109a55ee956bd6df57a9c9a7ff081864bafac66fa7e85a"
+    },
+    "svg": {
+     "path": "tools/set-22-28/MT-TOOL-24-JACK-v4.svg",
+     "bytes": 53024,
+     "sha256": "05df5b921311b25c515c76fb1e3bb677be509af5ce1d976946134894f8720629"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-22-28/mt-tool-24-jack-4.spec.json",
+     "bytes": 3142,
+     "sha256": "ba3a81214c941a121c12c0e082dffd5bb26bc096cd06ded55d18a788a2dad702"
+    },
+    "obj_lod1": {
+     "path": "tools/set-22-28/lod1/MT-TOOL-24-JACK-v4.obj",
+     "bytes": 11888,
+     "sha256": "b5777ece6c2255963fa48502a1b08a1cfabcc0e6561c30ff48b8296fb1d9d93c"
+    },
+    "obj_lod2": {
+     "path": "tools/set-22-28/lod2/MT-TOOL-24-JACK-v4.obj",
+     "bytes": 11888,
+     "sha256": "00b09589c015294d3cc81503e4a8a585eaaac8c4287b96fb892c2f21f1890ac7"
+    },
+    "obj_lod3": {
+     "path": "tools/set-22-28/lod3/MT-TOOL-24-JACK-v4.obj",
+     "bytes": 14246,
+     "sha256": "638070261ef326528c6582fc2273de97d0745217a588642ec56c55d7405c6650"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 310,
+    "faces": 382,
+    "groups": 11,
+    "bbox_m": {
+     "x": 0.2171,
+     "y": 0.3298,
+     "z": 0.18
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-25-STND-v1",
+   "group": "set-22-28",
+   "label": "Tripod Jack Stand (v1)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.2761,
+    "y": 0.4207,
+    "z": 0.3072
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-22-28/MT-TOOL-25-STND-v1.obj",
+     "bytes": 16642,
+     "sha256": "40b1a31f10518a075fcc35ab0780032ae8d5dc2d97f4167601c88706b32cb655"
+    },
+    "svg": {
+     "path": "tools/set-22-28/MT-TOOL-25-STND-v1.svg",
+     "bytes": 62302,
+     "sha256": "a750d0edc51d146572b3a69a866909040e210d58fbacf12aba55090e4949f712"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-22-28/mt-tool-25-stnd-1.spec.json",
+     "bytes": 3071,
+     "sha256": "b79a766224af285e9f8929382c055710afb078c6d8ca822e9f0c1f829d524d39"
+    },
+    "obj_lod1": {
+     "path": "tools/set-22-28/lod1/MT-TOOL-25-STND-v1.obj",
+     "bytes": 13694,
+     "sha256": "f97379a4d360565582c07b400c7c6a5f5730d23b62ad7f1e9984ca27c0b74bba"
+    },
+    "obj_lod2": {
+     "path": "tools/set-22-28/lod2/MT-TOOL-25-STND-v1.obj",
+     "bytes": 13694,
+     "sha256": "5707a1bcdc74672bce20f8c322c058dc830d93a51b35ea857c285725dbe463cd"
+    },
+    "obj_lod3": {
+     "path": "tools/set-22-28/lod3/MT-TOOL-25-STND-v1.obj",
+     "bytes": 16284,
+     "sha256": "6ad5834481782028e2e2559a6657353d046f67f6ef45f5a2ff36bda5e17b2c0a"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 355,
+    "faces": 452,
+    "groups": 16,
+    "bbox_m": {
+     "x": 0.2521,
+     "y": 0.4207,
+     "z": 0.2508
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-26-STND-v2",
+   "group": "set-22-28",
+   "label": "Tripod Jack Stand (v2)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.2882,
+    "y": 0.4207,
+    "z": 0.3076
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-22-28/MT-TOOL-26-STND-v2.obj",
+     "bytes": 13694,
+     "sha256": "2c538d4dd301330214be89131905dbff7b02026d237598711da1f87cc69f005d"
+    },
+    "svg": {
+     "path": "tools/set-22-28/MT-TOOL-26-STND-v2.svg",
+     "bytes": 50470,
+     "sha256": "60fc50a0de7de56105b2520595d46ce6120fd8bf160a09c464ef276f1efc621a"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-22-28/mt-tool-26-stnd-2.spec.json",
+     "bytes": 3074,
+     "sha256": "8599e70238239a5dd902dd367ece5d5d68be0e667762f640a14d5bb0c3b53c7e"
+    },
+    "obj_lod1": {
+     "path": "tools/set-22-28/lod1/MT-TOOL-26-STND-v2.obj",
+     "bytes": 15344,
+     "sha256": "76206bff512bb9e26cc78065e76b4b9ec2ba8b8d5c55fb1afcfbc6aee6e167c1"
+    },
+    "obj_lod2": {
+     "path": "tools/set-22-28/lod2/MT-TOOL-26-STND-v2.obj",
+     "bytes": 15344,
+     "sha256": "6bc9e3ca60cccc128f488f18182e9abeb354f3138d38f1f5471238a1309416e1"
+    },
+    "obj_lod3": {
+     "path": "tools/set-22-28/lod3/MT-TOOL-26-STND-v2.obj",
+     "bytes": 14052,
+     "sha256": "53ce339b492cc5680c7398ce57f7e2f853cc39fbfe9c877036823b5d232c2e36"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 295,
+    "faces": 366,
+    "groups": 16,
+    "bbox_m": {
+     "x": 0.2617,
+     "y": 0.4207,
+     "z": 0.2511
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-27-STND-v3",
+   "group": "set-22-28",
+   "label": "Tripod Jack Stand (v3)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.2967,
+    "y": 0.4207,
+    "z": 0.3041
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-22-28/MT-TOOL-27-STND-v3.obj",
+     "bytes": 15345,
+     "sha256": "6c71b816f4b92ea34d91111b7d4f24b7c887a5af027d878ca391dc21f2bf0c80"
+    },
+    "svg": {
+     "path": "tools/set-22-28/MT-TOOL-27-STND-v3.svg",
+     "bytes": 56950,
+     "sha256": "aa9e8d7c30e9ca1f3ec2c50f62008d686254fb0e0134833c730212140f125b68"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-22-28/mt-tool-27-stnd-3.spec.json",
+     "bytes": 3069,
+     "sha256": "b55c8aac67cc0c066855998b8a1b16b470d132a8db95d2edfb47ae1b62e5e3f5"
+    },
+    "obj_lod1": {
+     "path": "tools/set-22-28/lod1/MT-TOOL-27-STND-v3.obj",
+     "bytes": 16284,
+     "sha256": "4978a6a6e9c1cbd0831f08f657163475b9446de47ebc9e65e9b810e42a51cccf"
+    },
+    "obj_lod2": {
+     "path": "tools/set-22-28/lod2/MT-TOOL-27-STND-v3.obj",
+     "bytes": 16284,
+     "sha256": "c678625948cc84a597c6535cd465139a122e9cbfcec5742ca260c6f5a6a5332a"
+    },
+    "obj_lod3": {
+     "path": "tools/set-22-28/lod3/MT-TOOL-27-STND-v3.obj",
+     "bytes": 14987,
+     "sha256": "3c8123af95a8e99381cf360e02ae2f5551b29dc30e2c2173e0653250e95abf89"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 329,
+    "faces": 413,
+    "groups": 16,
+    "bbox_m": {
+     "x": 0.2685,
+     "y": 0.4207,
+     "z": 0.2487
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-28-STND-v4",
+   "group": "set-22-28",
+   "label": "Tripod Jack Stand (v4)",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.303,
+    "y": 0.4207,
+    "z": 0.2984
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-22-28/MT-TOOL-28-STND-v4.obj",
+     "bytes": 17356,
+     "sha256": "2d367b5ddf10c097a79d415788983dada3543d21f15d0123b3e77aba6540dbe0"
+    },
+    "svg": {
+     "path": "tools/set-22-28/MT-TOOL-28-STND-v4.svg",
+     "bytes": 64598,
+     "sha256": "a2615b9fdc5524159651ca033f5db12017f64d76e4563844696e9edb1ca5165c"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-22-28/mt-tool-28-stnd-4.spec.json",
+     "bytes": 3068,
+     "sha256": "db534b67c2131c6a51b72a9a99ee73ba2fc82f72186ef1f8253eccc8cfe5d34a"
+    },
+    "obj_lod1": {
+     "path": "tools/set-22-28/lod1/MT-TOOL-28-STND-v4.obj",
+     "bytes": 14052,
+     "sha256": "e2d2d24aa333f8561777a8f3ddb2f2555aff5d29c4e37001ee7aced26184d5a1"
+    },
+    "obj_lod2": {
+     "path": "tools/set-22-28/lod2/MT-TOOL-28-STND-v4.obj",
+     "bytes": 14052,
+     "sha256": "ebc323d3899782fc2b94fae0be333c07e80f34df780e8541f543a42c7797d454"
+    },
+    "obj_lod3": {
+     "path": "tools/set-22-28/lod3/MT-TOOL-28-STND-v4.obj",
+     "bytes": 16642,
+     "sha256": "da82ff64c31312cd0e261ad605ab1881333f621e7c17489856dcb9a1c99ff1af"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 371,
+    "faces": 468,
+    "groups": 16,
+    "bbox_m": {
+     "x": 0.2735,
+     "y": 0.4207,
+     "z": 0.2447
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-29-DRUM-v1",
+   "group": "set-29-35",
+   "label": "GMTK Common Tool Archetype MT-TOOL-29-DRUM-v1",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.6166,
+    "y": 0.6166,
+    "z": 0.881
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-29-35/MT-TOOL-29-DRUM-v1.obj",
+     "bytes": 51446,
+     "sha256": "eb059e377d83b8830315ccfd7c96a18053cd0147794c7a7cd34fabe4460e5574"
+    },
+    "svg": {
+     "path": "tools/set-29-35/MT-TOOL-29-DRUM-v1.svg",
+     "bytes": 3337,
+     "sha256": "23135e89246bff237aa4b885a72dea07b5f78883e17c72e20fe5a46ef1a1c664"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-29-35/mt-tool-29-drum-1.spec.json",
+     "bytes": 1335,
+     "sha256": "2595a6a58cfff689aa9f328df76a55374f4bb28e17efde5324944c003cb83981"
+    },
+    "obj_lod1": {
+     "path": "tools/set-29-35/lod1/MT-TOOL-29-DRUM-v1.obj",
+     "bytes": 39856,
+     "sha256": "7e7f9a00effb625e6f5a968c60d63e5c063d1ad5f3e255feb1377764c9c791c3"
+    },
+    "obj_lod2": {
+     "path": "tools/set-29-35/lod2/MT-TOOL-29-DRUM-v1.obj",
+     "bytes": 30549,
+     "sha256": "5391b3490be0df27c0275db2a51e09a8c0ada5f23df8cc17361dddddfe37d09c"
+    },
+    "obj_lod3": {
+     "path": "tools/set-29-35/lod3/MT-TOOL-29-DRUM-v1.obj",
+     "bytes": 25059,
+     "sha256": "e5d0f3d1d5af98405b0e4f9da84abdda841d8b667d8753b837c18c9449ef0539"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 1090,
+    "faces": 1030,
+    "groups": 9,
+    "bbox_m": {
+     "x": 0.6166,
+     "y": 0.6166,
+     "z": 0.881
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-30-DRUM-v2",
+   "group": "set-29-35",
+   "label": "GMTK Common Tool Archetype MT-TOOL-30-DRUM-v2",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.6224,
+    "y": 0.6224,
+    "z": 0.881
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-29-35/MT-TOOL-30-DRUM-v2.obj",
+     "bytes": 53024,
+     "sha256": "b34bc22ee6561c80d73cf0ea09352ad352ba8e2c5192667cf40798beb0fe93b2"
+    },
+    "svg": {
+     "path": "tools/set-29-35/MT-TOOL-30-DRUM-v2.svg",
+     "bytes": 3337,
+     "sha256": "5077ee2c8a736c4a617575f6e3480792a01b7717bdc91dbac7a2d70379a5f4a6"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-29-35/mt-tool-30-drum-2.spec.json",
+     "bytes": 1335,
+     "sha256": "ab4c8054eb359ad761cdc443afefdd40348f85625978786d5717adc662a94590"
+    },
+    "obj_lod1": {
+     "path": "tools/set-29-35/lod1/MT-TOOL-30-DRUM-v2.obj",
+     "bytes": 41304,
+     "sha256": "fca3b52d87ba37ded3523fa1a00237eb69fb4cc168c200c1e4b5a08c7af91413"
+    },
+    "obj_lod2": {
+     "path": "tools/set-29-35/lod2/MT-TOOL-30-DRUM-v2.obj",
+     "bytes": 31999,
+     "sha256": "f47f2cda7448babca0dfd5cddb6731658dcaf083421e1442bf94ca23ea744ba7"
+    },
+    "obj_lod3": {
+     "path": "tools/set-29-35/lod3/MT-TOOL-30-DRUM-v2.obj",
+     "bytes": 24894,
+     "sha256": "706ff93ed7bcc933a8a6c457052fed465257a2b1d49c730143049dcdd22f2989"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 1122,
+    "faces": 1057,
+    "groups": 9,
+    "bbox_m": {
+     "x": 0.6224,
+     "y": 0.6224,
+     "z": 0.881
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-31-DRUM-v3",
+   "group": "set-29-35",
+   "label": "GMTK Common Tool Archetype MT-TOOL-31-DRUM-v3",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.6224,
+    "y": 0.6224,
+    "z": 0.881
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-29-35/MT-TOOL-31-DRUM-v3.obj",
+     "bytes": 54600,
+     "sha256": "675e9c78314f864ced54ad0d08c6aac60f759ecdd97f397a5375fd297a9e70dd"
+    },
+    "svg": {
+     "path": "tools/set-29-35/MT-TOOL-31-DRUM-v3.svg",
+     "bytes": 3337,
+     "sha256": "fb67d549a89c92351c5e6858e43e7485b35736d9ad4cd133440b0c5cb9c0cf5f"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-29-35/mt-tool-31-drum-3.spec.json",
+     "bytes": 1335,
+     "sha256": "3e7dfb2f9e74dca27c7e424e0c14afd4388121fd378143aa5439f1622217ed42"
+    },
+    "obj_lod1": {
+     "path": "tools/set-29-35/lod1/MT-TOOL-31-DRUM-v3.obj",
+     "bytes": 41138,
+     "sha256": "e80173412c0613a89e4529668fe2c375d20fa9665707e8b0b8c9ef377b008321"
+    },
+    "obj_lod2": {
+     "path": "tools/set-29-35/lod2/MT-TOOL-31-DRUM-v3.obj",
+     "bytes": 31837,
+     "sha256": "ed332bd7d6a4fbf08a593f425da46e391317b5b645f6fbfe723c0c7090ff0049"
+    },
+    "obj_lod3": {
+     "path": "tools/set-29-35/lod3/MT-TOOL-31-DRUM-v3.obj",
+     "bytes": 26342,
+     "sha256": "d1513b0eeb56aeeb14f3f0654be1ce041349818f048dcf0969065822c3202774"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 1154,
+    "faces": 1084,
+    "groups": 9,
+    "bbox_m": {
+     "x": 0.6224,
+     "y": 0.6224,
+     "z": 0.881
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-32-DRUM-v4",
+   "group": "set-29-35",
+   "label": "GMTK Common Tool Archetype MT-TOOL-32-DRUM-v4",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.6224,
+    "y": 0.6224,
+    "z": 0.881
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-29-35/MT-TOOL-32-DRUM-v4.obj",
+     "bytes": 47247,
+     "sha256": "c148957881a80b5a95fe78687307ad159a2b4b7108fb728f54d7b64ba3273c8f"
+    },
+    "svg": {
+     "path": "tools/set-29-35/MT-TOOL-32-DRUM-v4.svg",
+     "bytes": 3141,
+     "sha256": "8ba495b484870f55d746a3675191e5b2392302589e09e1ca2a7158be86d3d942"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-29-35/mt-tool-32-drum-4.spec.json",
+     "bytes": 1335,
+     "sha256": "ef3ff1f691328f759397e2f65c9d00d54832c35069be5257bcf3367c79c5c57c"
+    },
+    "obj_lod1": {
+     "path": "tools/set-29-35/lod1/MT-TOOL-32-DRUM-v4.obj",
+     "bytes": 35823,
+     "sha256": "fc2f6ee258080b1c1fd8a509473055ea151990ea21ef2d77a7630bc5957b67be"
+    },
+    "obj_lod2": {
+     "path": "tools/set-29-35/lod2/MT-TOOL-32-DRUM-v4.obj",
+     "bytes": 26350,
+     "sha256": "1f01a33b98b0a3fda5f2cdaed228c44564e882d4345d794886f7e44236183a55"
+    },
+    "obj_lod3": {
+     "path": "tools/set-29-35/lod3/MT-TOOL-32-DRUM-v4.obj",
+     "bytes": 20687,
+     "sha256": "de856def47017d05fc1396d5f6eef9cb33704c2178326470d16e07b54b59a50a"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 1006,
+    "faces": 964,
+    "groups": 8,
+    "bbox_m": {
+     "x": 0.6224,
+     "y": 0.6224,
+     "z": 0.881
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-33-CAB-v1",
+   "group": "set-29-35",
+   "label": "GMTK Common Tool Archetype MT-TOOL-33-CAB-v1",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 1.1268,
+    "y": 0.4901,
+    "z": 1.65
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-29-35/MT-TOOL-33-CAB-v1.obj",
+     "bytes": 6928,
+     "sha256": "3ba0d0620cbc073d1fa6a1c1b0e7c8e84356e3ee023550d60a4cc118fd371f7f"
+    },
+    "svg": {
+     "path": "tools/set-29-35/MT-TOOL-33-CAB-v1.svg",
+     "bytes": 19542,
+     "sha256": "b01cc7a39c7a68e428cf105a50f79fdc4270fe6b05db2defbc32293262643421"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-29-35/mt-tool-33-cab-1.spec.json",
+     "bytes": 2538,
+     "sha256": "67db96f2a15ab61b9798f7c0aecc47f5cccfa47829aed55ce515b41ea0835e45"
+    },
+    "obj_lod1": {
+     "path": "tools/set-29-35/lod1/MT-TOOL-33-CAB-v1.obj",
+     "bytes": 8677,
+     "sha256": "77ed21d04d3c575a6ae9dbbbca7d018efb9c6ffa11e5736e047bc96c5fa22abc"
+    },
+    "obj_lod2": {
+     "path": "tools/set-29-35/lod2/MT-TOOL-33-CAB-v1.obj",
+     "bytes": 8677,
+     "sha256": "c3799ff9c33f616f9bc1b80012fdb23ecf0bdd20e8dac86c5a017c82f0fcec7a"
+    },
+    "obj_lod3": {
+     "path": "tools/set-29-35/lod3/MT-TOOL-33-CAB-v1.obj",
+     "bytes": 8579,
+     "sha256": "06bf3fe21101959310e8b7d972a96f9ec755f29aed0c79876e9780f69ec8d888"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 164,
+    "faces": 135,
+    "groups": 19,
+    "bbox_m": {
+     "x": 1.1388,
+     "y": 0.4901,
+     "z": 1.68
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-34-CAB-v2",
+   "group": "set-29-35",
+   "label": "GMTK Common Tool Archetype MT-TOOL-34-CAB-v2",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 1.1692,
+    "y": 0.4901,
+    "z": 1.65
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-29-35/MT-TOOL-34-CAB-v2.obj",
+     "bytes": 7934,
+     "sha256": "ce5e78f1c7191b076b2c454889281bf17e81ef87672a8b5f4d8d7bb40d3875e3"
+    },
+    "svg": {
+     "path": "tools/set-29-35/MT-TOOL-34-CAB-v2.svg",
+     "bytes": 22128,
+     "sha256": "03fceb612ece09c435d969cfdf022cc20124064df7c5bb125386fee87249ee7a"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-29-35/mt-tool-34-cab-2.spec.json",
+     "bytes": 2538,
+     "sha256": "97a6e192ef0d20c277470ac349fc375e8bccac95ef0da3c1798d6b10af02ea96"
+    },
+    "obj_lod1": {
+     "path": "tools/set-29-35/lod1/MT-TOOL-34-CAB-v2.obj",
+     "bytes": 9859,
+     "sha256": "e124e66bd6e4cca67e33c3bc9aa1ab75e4d3f0fb1ab607a68a34c1586c17423a"
+    },
+    "obj_lod2": {
+     "path": "tools/set-29-35/lod2/MT-TOOL-34-CAB-v2.obj",
+     "bytes": 9859,
+     "sha256": "ebcc02e9ed01e85f00e17ab8a9696ef8a02da077462dbc4f18d127c23693ed0f"
+    },
+    "obj_lod3": {
+     "path": "tools/set-29-35/lod3/MT-TOOL-34-CAB-v2.obj",
+     "bytes": 9761,
+     "sha256": "c910ae2725aff4d4942924a0fe5125580f0fc3600b6f4d36b479ac7984fbf79d"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 188,
+    "faces": 153,
+    "groups": 22,
+    "bbox_m": {
+     "x": 1.1812,
+     "y": 0.4901,
+     "z": 1.68
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-35-CAB-v3",
+   "group": "set-29-35",
+   "label": "GMTK Common Tool Archetype MT-TOOL-35-CAB-v3",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 1.2136,
+    "y": 0.4901,
+    "z": 1.65
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-29-35/MT-TOOL-35-CAB-v3.obj",
+     "bytes": 10537,
+     "sha256": "127d34a6b32b8ab7cb14d32418574c3680b0cbac245dd1d017165ffa1dee552b"
+    },
+    "svg": {
+     "path": "tools/set-29-35/MT-TOOL-35-CAB-v3.svg",
+     "bytes": 36236,
+     "sha256": "86d0713ed8f45028cb4b64f144f62927367d0c63b6444d0bf416b4d446189892"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-29-35/mt-tool-35-cab-3.spec.json",
+     "bytes": 2435,
+     "sha256": "d8c77d82646f8212098506ba0fcec67456dac56016fa63772df7cd0228135b5e"
+    },
+    "obj_lod1": {
+     "path": "tools/set-29-35/lod1/MT-TOOL-35-CAB-v3.obj",
+     "bytes": 8848,
+     "sha256": "d4d3246adb5b5d8994969513f6e2e72d1cbbec53a3cd159f37e8e26d08378480"
+    },
+    "obj_lod2": {
+     "path": "tools/set-29-35/lod2/MT-TOOL-35-CAB-v3.obj",
+     "bytes": 8848,
+     "sha256": "c0e4057a9ceb8394566246112efe0991c724eb964ba94f3c1e32fd470d8c4569"
+    },
+    "obj_lod3": {
+     "path": "tools/set-29-35/lod3/MT-TOOL-35-CAB-v3.obj",
+     "bytes": 8848,
+     "sha256": "298d756d88becc6a1a17b2f1d6141045c4659012f91ff44b0300e2791c887cff"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 238,
+    "faces": 260,
+    "groups": 9,
+    "bbox_m": {
+     "x": 1.2136,
+     "y": 0.4901,
+     "z": 1.68
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-36-CAB-v4",
+   "group": "set-36-42",
+   "label": "GMTK Common Tool Archetype MT-TOOL-36-CAB-v4",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 1.258,
+    "y": 0.4901,
+    "z": 1.65
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-36-42/MT-TOOL-36-CAB-v4.obj",
+     "bytes": 8848,
+     "sha256": "afe48fb226eecaf36df64a30daacbb116c6af35c91d90a0df4056f2aba8d9376"
+    },
+    "svg": {
+     "path": "tools/set-36-42/MT-TOOL-36-CAB-v4.svg",
+     "bytes": 30814,
+     "sha256": "f6f7bc8aab477889f3894d798ccd681d66d6d3f2e34fc7761a07e110eb791d97"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-36-42/mt-tool-36-cab-4.spec.json",
+     "bytes": 2434,
+     "sha256": "995be154ef1e8d68ac6de51c19fbd6b1f4f3abf8c946ba8a327a07c1ad7eaf3b"
+    },
+    "obj_lod1": {
+     "path": "tools/set-36-42/lod1/MT-TOOL-36-CAB-v4.obj",
+     "bytes": 10537,
+     "sha256": "37fb19fc9a9698e6c1969ecec26231ac7e543b808a3235ce973ad218e55453b4"
+    },
+    "obj_lod2": {
+     "path": "tools/set-36-42/lod2/MT-TOOL-36-CAB-v4.obj",
+     "bytes": 10537,
+     "sha256": "fedce47b418ccc04ee7c1fcd2d9aa1d46168a6b116087a5c861ef6cd7c560fab"
+    },
+    "obj_lod3": {
+     "path": "tools/set-36-42/lod3/MT-TOOL-36-CAB-v4.obj",
+     "bytes": 10537,
+     "sha256": "122f9232df51bb735dcca06517e17ab5e1f0bd91682edfae5fae4690081c0032"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 200,
+    "faces": 222,
+    "groups": 9,
+    "bbox_m": {
+     "x": 1.258,
+     "y": 0.4901,
+     "z": 1.68
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-37-PIG-v1",
+   "group": "set-36-42",
+   "label": "GMTK Common Tool Archetype MT-TOOL-37-PIG-v1",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.5794,
+    "y": 0.6976,
+    "z": 0.496
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-36-42/MT-TOOL-37-PIG-v1.obj",
+     "bytes": 7106,
+     "sha256": "c813211a01e46d002f6021d696e10cbc07c5dfd03cba414d6e80210c1852e43b"
+    },
+    "svg": {
+     "path": "tools/set-36-42/MT-TOOL-37-PIG-v1.svg",
+     "bytes": 22017,
+     "sha256": "fcfe9456ed91f27709a398f11aeabced9b5da8d707b5e4552d2fc1199596a366"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-36-42/mt-tool-37-pig-1.spec.json",
+     "bytes": 2662,
+     "sha256": "a25ac290e0962199abf46277eab8aa9b2623f91c70eccc41d7bd2c18b6408b79"
+    },
+    "obj_lod1": {
+     "path": "tools/set-36-42/lod1/MT-TOOL-37-PIG-v1.obj",
+     "bytes": 10429,
+     "sha256": "7c44bd7614fa81c5314d9e13360bbe1e16b78ff8e9665b99fb10d9dd51e24ae6"
+    },
+    "obj_lod2": {
+     "path": "tools/set-36-42/lod2/MT-TOOL-37-PIG-v1.obj",
+     "bytes": 10429,
+     "sha256": "a61b4b9e5d86f0962fa53d0f68ee421e9bdb35c6246df155c9bcdc7723167c34"
+    },
+    "obj_lod3": {
+     "path": "tools/set-36-42/lod3/MT-TOOL-37-PIG-v1.obj",
+     "bytes": 10025,
+     "sha256": "9c23e40bbb7dcd0b90b5d10925603891a5b7d1fa2f573e362b1a7efd4819380f"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 164,
+    "faces": 156,
+    "groups": 13,
+    "bbox_m": {
+     "x": 0.6074,
+     "y": 0.6976,
+     "z": 0.528
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-38-PIG-v2",
+   "group": "set-36-42",
+   "label": "GMTK Common Tool Archetype MT-TOOL-38-PIG-v2",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.5854,
+    "y": 0.7033,
+    "z": 0.496
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-36-42/MT-TOOL-38-PIG-v2.obj",
+     "bytes": 13916,
+     "sha256": "c5c747b54bc72ab1074346d4e310e3c4362ed90d893cb1b0049322834fe0dfce"
+    },
+    "svg": {
+     "path": "tools/set-36-42/MT-TOOL-38-PIG-v2.svg",
+     "bytes": 43901,
+     "sha256": "26ea181627d3caf0f436e2ef1f1e394b0845aa6d7a3e02f4b5ef34013266d388"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-36-42/mt-tool-38-pig-2.spec.json",
+     "bytes": 2662,
+     "sha256": "0d410f07b824c0a198ea59a210b997404e4c84ff6c0b77f7409f327adb10d642"
+    },
+    "obj_lod1": {
+     "path": "tools/set-36-42/lod1/MT-TOOL-38-PIG-v2.obj",
+     "bytes": 7898,
+     "sha256": "1b87b2c818944348dc741df6f0d4f949f8d0cf45d2fd50d57b2f8a38156b6630"
+    },
+    "obj_lod2": {
+     "path": "tools/set-36-42/lod2/MT-TOOL-38-PIG-v2.obj",
+     "bytes": 7898,
+     "sha256": "08272d17bacaf6c3cb6fb8d2af6412025527a355b1210f37d3072f16e528af8b"
+    },
+    "obj_lod3": {
+     "path": "tools/set-36-42/lod3/MT-TOOL-38-PIG-v2.obj",
+     "bytes": 7502,
+     "sha256": "10a8726ba46f43f70b86bb75443102d70e95ea1ca485a5897cc082192b7ac360"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 316,
+    "faces": 312,
+    "groups": 13,
+    "bbox_m": {
+     "x": 0.6134,
+     "y": 0.7033,
+     "z": 0.528
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-39-PIG-v3",
+   "group": "set-36-42",
+   "label": "GMTK Common Tool Archetype MT-TOOL-39-PIG-v3",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.5854,
+    "y": 0.7033,
+    "z": 0.496
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-36-42/MT-TOOL-39-PIG-v3.obj",
+     "bytes": 10025,
+     "sha256": "491783fc78351a17cec20193a97e5f0c537f734808159aa10a222d70963999e3"
+    },
+    "svg": {
+     "path": "tools/set-36-42/MT-TOOL-39-PIG-v3.svg",
+     "bytes": 31637,
+     "sha256": "9fbd1c53812b3382140e6ef5779a3d7a5cebc6f88ebc665b191166979accd6b8"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-36-42/mt-tool-39-pig-3.spec.json",
+     "bytes": 2662,
+     "sha256": "42acb6985afd76c0364c3f3d45eb98f24a336fe6ee87d2690ff1762766067f51"
+    },
+    "obj_lod1": {
+     "path": "tools/set-36-42/lod1/MT-TOOL-39-PIG-v3.obj",
+     "bytes": 7502,
+     "sha256": "e7f6343341d25ca393a0898fb70f21448991022d0d97a0bf56fb0253f5146732"
+    },
+    "obj_lod2": {
+     "path": "tools/set-36-42/lod2/MT-TOOL-39-PIG-v3.obj",
+     "bytes": 7502,
+     "sha256": "22f869a08aaefa899a25ca69020e81b909f23b293ce437a9ba9b0724fc7b7d2c"
+    },
+    "obj_lod3": {
+     "path": "tools/set-36-42/lod3/MT-TOOL-39-PIG-v3.obj",
+     "bytes": 7106,
+     "sha256": "085efec02cb45f5b6a75168ae00512c1e4ca50bc05d8a3b06d2a5f7fc603f9d7"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 229,
+    "faces": 224,
+    "groups": 13,
+    "bbox_m": {
+     "x": 0.6134,
+     "y": 0.7033,
+     "z": 0.528
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-40-PIG-v4",
+   "group": "set-36-42",
+   "label": "GMTK Common Tool Archetype MT-TOOL-40-PIG-v4",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.5854,
+    "y": 0.7033,
+    "z": 0.496
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-36-42/MT-TOOL-40-PIG-v4.obj",
+     "bytes": 10012,
+     "sha256": "33fa58aa0711d1cf93a77e1bf4fe5412f174c72cde9c97177c7b5f20af7f14e2"
+    },
+    "svg": {
+     "path": "tools/set-36-42/MT-TOOL-40-PIG-v4.svg",
+     "bytes": 31577,
+     "sha256": "10964c47fdcd9e69edd55b553c0d6c2d122d3581cfcf56e4f5ab4d88f62fa250"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-36-42/mt-tool-40-pig-4.spec.json",
+     "bytes": 2662,
+     "sha256": "9796732adfc9f7ed16c90cfedd26005c60f35f324a092a6fa50109709374b040"
+    },
+    "obj_lod1": {
+     "path": "tools/set-36-42/lod1/MT-TOOL-40-PIG-v4.obj",
+     "bytes": 10833,
+     "sha256": "789178c702fffc099a7b03775b5f1e6e0db496b17dacc54dc56319a4e631aea3"
+    },
+    "obj_lod2": {
+     "path": "tools/set-36-42/lod2/MT-TOOL-40-PIG-v4.obj",
+     "bytes": 10833,
+     "sha256": "3274b2f90436b081d53f6b41bb8664e00443e648f1fe5c8b0ab3538dc9f8fb1f"
+    },
+    "obj_lod3": {
+     "path": "tools/set-36-42/lod3/MT-TOOL-40-PIG-v4.obj",
+     "bytes": 10429,
+     "sha256": "02842f472b7efccc875ba4a44f40127f5e3283a8e523d74bd44965bbb35b98d1"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 228,
+    "faces": 224,
+    "groups": 13,
+    "bbox_m": {
+     "x": 0.6134,
+     "y": 0.7033,
+     "z": 0.528
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-41-LIFT-v1",
+   "group": "set-36-42",
+   "label": "GMTK Common Tool Archetype MT-TOOL-41-LIFT-v1",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 1.0714,
+    "y": 1.2463,
+    "z": 2.4262
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-36-42/MT-TOOL-41-LIFT-v1.obj",
+     "bytes": 20828,
+     "sha256": "85e1ffe6049a03135c8a783f1d8debf2a5da3afa230fbaa927ef37487f67bf00"
+    },
+    "svg": {
+     "path": "tools/set-36-42/MT-TOOL-41-LIFT-v1.svg",
+     "bytes": 77951,
+     "sha256": "97502e4016b7bb28a2955f1160a6e2b1d90e42d8c5c6df3a19969ce8263cae9f"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-36-42/mt-tool-41-lift-1.spec.json",
+     "bytes": 2771,
+     "sha256": "853846f74dc0b06595fa586c9e14daf70ed80ccdfaff0aeebf0547bc8ffc11d5"
+    },
+    "obj_lod1": {
+     "path": "tools/set-36-42/lod1/MT-TOOL-41-LIFT-v1.obj",
+     "bytes": 25507,
+     "sha256": "c5881b96ba6249de3c280a236149dc00bc1f6327125924f8c2e3261e475fc96a"
+    },
+    "obj_lod2": {
+     "path": "tools/set-36-42/lod2/MT-TOOL-41-LIFT-v1.obj",
+     "bytes": 25507,
+     "sha256": "858822f799f1f5686f7d7fa4c6de0d25df2cc4f5631ee67c5be057ed9b82dd8f"
+    },
+    "obj_lod3": {
+     "path": "tools/set-36-42/lod3/MT-TOOL-41-LIFT-v1.obj",
+     "bytes": 22787,
+     "sha256": "2502f7c987f52e7545a199378efc8da0b9d44a7241fb2be4b2d3df5f1e57bd8b"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 438,
+    "faces": 561,
+    "groups": 19,
+    "bbox_m": {
+     "x": 1.1614,
+     "y": 1.675,
+     "z": 2.4162
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-42-LIFT-v2",
+   "group": "set-36-42",
+   "label": "GMTK Common Tool Archetype MT-TOOL-42-LIFT-v2",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 1.1074,
+    "y": 1.2463,
+    "z": 2.4262
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-36-42/MT-TOOL-42-LIFT-v2.obj",
+     "bytes": 23548,
+     "sha256": "601d27676a7d99387ea33421231a23c719c2174ca458a9d88bdc96d828207450"
+    },
+    "svg": {
+     "path": "tools/set-36-42/MT-TOOL-42-LIFT-v2.svg",
+     "bytes": 88985,
+     "sha256": "28cb7a5e8dca9fbbe79838afe8cfa0c61e97d1eca35f7799747bc187c83d343d"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-36-42/mt-tool-42-lift-2.spec.json",
+     "bytes": 2771,
+     "sha256": "bf2ea9f38bdddad106d922994b5af4ffc53acd7ebbd9351dc091bb669a2cb664"
+    },
+    "obj_lod1": {
+     "path": "tools/set-36-42/lod1/MT-TOOL-42-LIFT-v2.obj",
+     "bytes": 20067,
+     "sha256": "d2201b3670299a75b60a196301bde09e9afb44d5f0bd23e0796e039823f99e61"
+    },
+    "obj_lod2": {
+     "path": "tools/set-36-42/lod2/MT-TOOL-42-LIFT-v2.obj",
+     "bytes": 20067,
+     "sha256": "9c5317bb32220a4895f00d5bec9344387e645fae042be2ad6e4b5627c4e1f4e8"
+    },
+    "obj_lod3": {
+     "path": "tools/set-36-42/lod3/MT-TOOL-42-LIFT-v2.obj",
+     "bytes": 25507,
+     "sha256": "e8a78689719f90b68b0b701eaffc77ab245c8cc8fed48a3271cf6d6685c97955"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 492,
+    "faces": 642,
+    "groups": 19,
+    "bbox_m": {
+     "x": 1.1974,
+     "y": 1.675,
+     "z": 2.4139
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-43-LIFT-v3",
+   "group": "set-43-48",
+   "label": "GMTK Common Tool Archetype MT-TOOL-43-LIFT-v3",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 1.1434,
+    "y": 1.2463,
+    "z": 2.4262
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-43-48/MT-TOOL-43-LIFT-v3.obj",
+     "bytes": 20067,
+     "sha256": "cfda92eb0d89565978880dc512528542e27bb22bb5477c24686df59165c66c7c"
+    },
+    "svg": {
+     "path": "tools/set-43-48/MT-TOOL-43-LIFT-v3.svg",
+     "bytes": 73001,
+     "sha256": "2d86324498ba6f5c1eb5731b315667731084569e9ea462dee1e3c2452925c092"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-43-48/mt-tool-43-lift-3.spec.json",
+     "bytes": 2771,
+     "sha256": "f76b074a97d98f3c371cf1e4fc880f05f4d51f952540cee5a06c44c85b105aad"
+    },
+    "obj_lod1": {
+     "path": "tools/set-43-48/lod1/MT-TOOL-43-LIFT-v3.obj",
+     "bytes": 20828,
+     "sha256": "5eceef68c183ed9a14438b363444c968fb1a581f91194eb2de98751ac4c872bc"
+    },
+    "obj_lod2": {
+     "path": "tools/set-43-48/lod2/MT-TOOL-43-LIFT-v3.obj",
+     "bytes": 20828,
+     "sha256": "2f5cf016e480db871fb818b6692d5fcde42bd84d05c83c91f51b99cca8c132ea"
+    },
+    "obj_lod3": {
+     "path": "tools/set-43-48/lod3/MT-TOOL-43-LIFT-v3.obj",
+     "bytes": 18092,
+     "sha256": "709bdcb14cc70bee77bac66c140c79586f942e8d01ee8c721048aad3bcc8eab2"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 428,
+    "faces": 524,
+    "groups": 19,
+    "bbox_m": {
+     "x": 1.2334,
+     "y": 1.675,
+     "z": 2.4118
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-44-LIFT-v4",
+   "group": "set-43-48",
+   "label": "GMTK Common Tool Archetype MT-TOOL-44-LIFT-v4",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 1.1794,
+    "y": 1.2463,
+    "z": 2.4262
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-43-48/MT-TOOL-44-LIFT-v4.obj",
+     "bytes": 18092,
+     "sha256": "6003768232e11aab8b40e7cbd33f6866ffecf96c2cc9cd0c207413652ef82e14"
+    },
+    "svg": {
+     "path": "tools/set-43-48/MT-TOOL-44-LIFT-v4.svg",
+     "bytes": 66701,
+     "sha256": "754e5133ded495f4c988932a7e4d25e07158eaaa233a9596c779cec5b677df8b"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-43-48/mt-tool-44-lift-4.spec.json",
+     "bytes": 2771,
+     "sha256": "f97d49cf95939823db5488fe7a579e3defaf6da048d042050b204967930d8e45"
+    },
+    "obj_lod1": {
+     "path": "tools/set-43-48/lod1/MT-TOOL-44-LIFT-v4.obj",
+     "bytes": 22787,
+     "sha256": "dd0f9a6c5a1fa3ed8690763e462cd280595484d4cf9301bda89f777c8dbeed53"
+    },
+    "obj_lod2": {
+     "path": "tools/set-43-48/lod2/MT-TOOL-44-LIFT-v4.obj",
+     "bytes": 22787,
+     "sha256": "306f9013ea65defa87a99ad86d2271bdf6c15d13219740a96702cea6a62150d2"
+    },
+    "obj_lod3": {
+     "path": "tools/set-43-48/lod3/MT-TOOL-44-LIFT-v4.obj",
+     "bytes": 20067,
+     "sha256": "76de67e70a0e0787b60e58a5ffbaff9e02830c26f0b19f05c860df7f153deeb5"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 384,
+    "faces": 480,
+    "groups": 19,
+    "bbox_m": {
+     "x": 1.2694,
+     "y": 1.675,
+     "z": 2.4118
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-45-MIG-v1",
+   "group": "set-43-48",
+   "label": "GMTK Common Tool Archetype MT-TOOL-45-MIG-v1",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.2846,
+    "y": 0.5362,
+    "z": 0.4189
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-43-48/MT-TOOL-45-MIG-v1.obj",
+     "bytes": 12413,
+     "sha256": "c64777a08dd503493721219ee24ad228f791bbc60b654cfc27fe66e9e6323165"
+    },
+    "svg": {
+     "path": "tools/set-43-48/MT-TOOL-45-MIG-v1.svg",
+     "bytes": 46025,
+     "sha256": "9b63e46f35d437b9077fbc4f362e7555a339cca714e71c109fd5d80a5ae5e1cb"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-43-48/mt-tool-45-mig-1.spec.json",
+     "bytes": 2961,
+     "sha256": "80664fb2c34f212c8130d9c60f13ccebf497c4aae8afbee281018c157d4ca842"
+    },
+    "obj_lod1": {
+     "path": "tools/set-43-48/lod1/MT-TOOL-45-MIG-v1.obj",
+     "bytes": 12499,
+     "sha256": "383142e8262d1466593ecafdf5da988ddee910f164177778201c49b2280b1054"
+    },
+    "obj_lod2": {
+     "path": "tools/set-43-48/lod2/MT-TOOL-45-MIG-v1.obj",
+     "bytes": 12499,
+     "sha256": "26d39ebd99d5beb50a2142f9eb7f1bb4ee9e8ada4d1bc0cc73e5eee24457f1b6"
+    },
+    "obj_lod3": {
+     "path": "tools/set-43-48/lod3/MT-TOOL-45-MIG-v1.obj",
+     "bytes": 14471,
+     "sha256": "da2aaa6e9405f8f2fb04bb497147388e112b0bca35639af212deaa3de7995b96"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 270,
+    "faces": 333,
+    "groups": 10,
+    "bbox_m": {
+     "x": 0.2906,
+     "y": 0.5362,
+     "z": 0.4886
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-46-MIG-v2",
+   "group": "set-43-48",
+   "label": "GMTK Common Tool Archetype MT-TOOL-46-MIG-v2",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.2948,
+    "y": 0.5362,
+    "z": 0.4189
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-43-48/MT-TOOL-46-MIG-v2.obj",
+     "bytes": 14471,
+     "sha256": "83f59a6107a8f808c685daaabd2dbec2f1afa5604559c4eb03ebc2df48f186be"
+    },
+    "svg": {
+     "path": "tools/set-43-48/MT-TOOL-46-MIG-v2.svg",
+     "bytes": 52655,
+     "sha256": "1a166965338e2a86d462e0e1754858d94e77823e5d6d98ed67acb0b454fe6daa"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-43-48/mt-tool-46-mig-2.spec.json",
+     "bytes": 2961,
+     "sha256": "a8d20c84f9e538beaf6c52297dfb30c7a1c64f5f9c1be188a5f3ba74f55e2332"
+    },
+    "obj_lod1": {
+     "path": "tools/set-43-48/lod1/MT-TOOL-46-MIG-v2.obj",
+     "bytes": 10425,
+     "sha256": "f90e41b4ba26713100c93fb7f4b5b10462dab2d8c18bbd4190d1444962c65e5f"
+    },
+    "obj_lod2": {
+     "path": "tools/set-43-48/lod2/MT-TOOL-46-MIG-v2.obj",
+     "bytes": 10425,
+     "sha256": "281f39199674900386c9dc6f2a7044292688048abf5b73a86ab3aeb7997f35c8"
+    },
+    "obj_lod3": {
+     "path": "tools/set-43-48/lod3/MT-TOOL-46-MIG-v2.obj",
+     "bytes": 12413,
+     "sha256": "bd44c6ae02f01084740345ad72513d035f4f8dac28e51e8ddec55483fdc1d902"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 316,
+    "faces": 379,
+    "groups": 10,
+    "bbox_m": {
+     "x": 0.3008,
+     "y": 0.5362,
+     "z": 0.4886
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-47-MIG-v3",
+   "group": "set-43-48",
+   "label": "GMTK Common Tool Archetype MT-TOOL-47-MIG-v3",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.3048,
+    "y": 0.5362,
+    "z": 0.4189
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-43-48/MT-TOOL-47-MIG-v3.obj",
+     "bytes": 12499,
+     "sha256": "e3d31418e3f95ccf884df57e13a26a0daa378062621e6556da505dbccda285d2"
+    },
+    "svg": {
+     "path": "tools/set-43-48/MT-TOOL-47-MIG-v3.svg",
+     "bytes": 44517,
+     "sha256": "3d0d5dc8bb0d5400f00e8331199acfb81588c05f7c44b8dab53d0f7adb4f4f23"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-43-48/mt-tool-47-mig-3.spec.json",
+     "bytes": 2961,
+     "sha256": "46c85a2f4c0760f338263b97b8a6d32066c758c2bc17c979fb29d9a886fc26e9"
+    },
+    "obj_lod1": {
+     "path": "tools/set-43-48/lod1/MT-TOOL-47-MIG-v3.obj",
+     "bytes": 11408,
+     "sha256": "f62ceaa9a795fcbb4445a65310718883c0a45468b80e115ca283e7d223040b56"
+    },
+    "obj_lod2": {
+     "path": "tools/set-43-48/lod2/MT-TOOL-47-MIG-v3.obj",
+     "bytes": 11408,
+     "sha256": "a1138fede94e6ed91f8b12a8806210313d83d2fdce2828e337c55901ecf6af57"
+    },
+    "obj_lod3": {
+     "path": "tools/set-43-48/lod3/MT-TOOL-47-MIG-v3.obj",
+     "bytes": 10425,
+     "sha256": "e6b2d0878da1d19a026d97cd9d1c5c610eba6cb9b93e63078da19b8019873112"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 276,
+    "faces": 319,
+    "groups": 10,
+    "bbox_m": {
+     "x": 0.3108,
+     "y": 0.5362,
+     "z": 0.4886
+    },
+    "y_min": 0.0
+   }
+  },
+  {
+   "family_id": "MT-TOOL-48-MIG-v4",
+   "group": "set-43-48",
+   "label": "GMTK Common Tool Archetype MT-TOOL-48-MIG-v4",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.317,
+    "y": 0.5362,
+    "z": 0.4189
+   },
+   "files": {
+    "obj": {
+     "path": "tools/set-43-48/MT-TOOL-48-MIG-v4.obj",
+     "bytes": 11408,
+     "sha256": "778615b15f6133ff864dd8f7dd118cd5487560b45e58f435e19df14c21a1b900"
+    },
+    "svg": {
+     "path": "tools/set-43-48/MT-TOOL-48-MIG-v4.svg",
+     "bytes": 41952,
+     "sha256": "d2ae94db75c38268d347ba255f371017c71ae30c95d8228318cd8c73859d8de4"
+    },
+    "spec_json": {
+     "path": "geometry/tools/set-43-48/mt-tool-48-mig-4.spec.json",
+     "bytes": 2960,
+     "sha256": "c6c461f9e8606b02413357ff1774f80cd6557b48252b9d5790bedd5f304efc0b"
+    },
+    "obj_lod1": {
+     "path": "tools/set-43-48/lod1/MT-TOOL-48-MIG-v4.obj",
+     "bytes": 14471,
+     "sha256": "f3eebac1d4568609e77aedcd031a1c44bd12877bb97801a8b0a3081742e189a1"
+    },
+    "obj_lod2": {
+     "path": "tools/set-43-48/lod2/MT-TOOL-48-MIG-v4.obj",
+     "bytes": 14471,
+     "sha256": "a18be8d14285051c067b97bf0a69c2d43ca6960517a8f90b65f9bc3b59d8864b"
+    },
+    "obj_lod3": {
+     "path": "tools/set-43-48/lod3/MT-TOOL-48-MIG-v4.obj",
+     "bytes": 13486,
+     "sha256": "c7032f09110e2423f7784ce0bdbdbed58afec4dac4b8a6189b33e6b79577ae01"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 250,
+    "faces": 303,
+    "groups": 10,
+    "bbox_m": {
+     "x": 0.323,
+     "y": 0.5362,
+     "z": 0.4886
+    },
+    "y_min": 0.0
+   }
+  }
+ ],
+ "source": {
+  "addition": "WAVE3A-WAVE3B-TOOL-INTAKE-2026-12-24",
+  "zips": [
+   {
+    "zip": "wave3a-gmtk-tools-graded.zip",
+    "zip_bytes": 3603962
+   },
+   {
+    "zip": "wave3b-fixed-assets-and-specs.zip",
+    "zip_bytes": 5171110
+   }
+  ]
+ }
+}

@@ -1,48 +1,103 @@
 {
-  "schema_version": "1.0.0",
-  "asset_id": "MT-TOOL-38-PIG-v2",
-  "display_name": "GMTK Common Tool Archetype MT-TOOL-38-PIG-v2",
-  "asset_class": "hand_tool",
-  "fidelity_tier": "provisional_proxy",
+ "schema_version": "1.0.0",
+ "asset_id": "MT-TOOL-38-PIG-v2",
+ "display_name": "GMTK Common Tool Archetype MT-TOOL-38-PIG-v2",
+ "asset_class": "hand_tool",
+ "fidelity_tier": "provisional_proxy",
+ "basis": "proxy",
+ "dimensional_claim": false,
+ "owner_determination_notes": "Minimal canonical Wave 3B proxy spec; dimensions derived from existing repo mesh bbox as non-binding proxy envelope.",
+ "coordinate_convention": {
+  "units": "meters",
+  "up_axis": "+Y",
+  "forward_axis": "-X",
+  "right_operator_side": "+Z",
+  "left_farside": "-Z"
+ },
+ "dimensions_m": {
+  "x": 0.5854,
+  "y": 0.7033,
+  "z": 0.496,
+  "tolerance_pct": 5.0,
   "basis": "proxy",
-  "dimensional_claim": false,
-  "owner_determination_notes": "Minimal canonical Wave 3B proxy spec; dimensions derived from existing repo mesh bbox as non-binding proxy envelope.",
-  "coordinate_convention": {
-    "units": "meters",
-    "up_axis": "+Y",
-    "forward_axis": "-X",
-    "right_operator_side": "+Z",
-    "left_farside": "-Z"
-  },
-  "dimensions_m": {
-    "x": 0.5854,
-    "y": 0.7033,
-    "z": 0.496,
-    "tolerance_pct": 5.0,
-    "basis": "proxy",
-    "tolerance_abs_m": 0.01
-  },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "ground_y_m": 0.0,
-    "tolerance_m": 0.02
-  },
-  "reference_sources": [
-    {
-      "id": "REF-GMTK-PROXY-01",
-      "tier": "proxy",
-      "type": "catalog_seed",
-      "locator": "packs/common/assets/tools/set-36-42/MT-TOOL-38-PIG-v2.svg",
-      "status": "proxy",
-      "privacy_excluded": false
-    }
-  ],
-  "required_subassemblies": [],
-  "unverified_or_proxy_notes": [
-    "GMTK SC 5180-99-CL-B16 proxy tool archetype from dev branch commit 1c6770a."
-  ],
-  "reuse_check": {
-    "existing_repo_candidates_checked": true,
-    "canonical_alias": null
+  "tolerance_abs_m": 0.01
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "ground_y_m": 0.0,
+  "tolerance_m": 0.02
+ },
+ "reference_sources": [
+  {
+   "id": "REF-ULINE-SPILL-KIT-LINE",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Uline spill kit line (family; the register identity is New Pig): wheeled spill-kit chest with hinged lid, latches and side handles; form follows the published line construction",
+   "status": "supported",
+   "privacy_excluded": false
   }
+ ],
+ "required_subassemblies": [
+  {
+   "group_id": "chest_body",
+   "part_name": "chest body",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "chest_lid",
+   "part_name": "chest lid",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "lid_ribs",
+   "part_name": "lid ribs",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "latches",
+   "part_name": "latches",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "side_handles",
+   "part_name": "side handles",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "wheels",
+   "part_name": "wheels",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "feet",
+   "part_name": "feet",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "label_plate",
+   "part_name": "label plate",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "contents_riser",
+   "part_name": "contents riser",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-ULINE-SPILL-KIT-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ],
+ "reuse_check": {
+  "existing_repo_candidates_checked": true,
+  "canonical_alias": null
+ }
 }

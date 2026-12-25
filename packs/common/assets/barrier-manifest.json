@@ -1,335 +1,335 @@
 {
-  "schema": "barrier-assets-manifest",
-  "pack_id": "common",
-  "class": "barriers",
-  "source": {
-    "addition": "FENCING-BARRIERS-ASSET-ADDITION-2026-12-23",
-    "drive_folder_id": "12aMGQ0MfK0-yVohseXUbt-JUn5nwYz84",
-    "zip": "fencing-barriers-assets-2026-12-23.zip",
-    "zip_bytes": 1309898
-  },
-  "summary": {
-    "families": 6,
-    "obj_files": 6,
-    "spec_json_files": 6,
-    "svg_files": 6,
-    "mtl_files": 6,
-    "total_vertices": 7268,
-    "total_faces": 8666,
-    "total_obj_bytes": 346459
-  },
-  "families": [
-    {
-      "family_id": "BAR-CONE-28IN",
-      "group": "Barriers and Fencing",
-      "label": "Standard 28-inch MUTCD Traffic Cone",
-      "fidelity_tier": "provisional_proxy",
-      "dimensions_m": {
-        "x": 0.36,
-        "y": 0.71,
-        "z": 0.36
-      },
-      "files": {
-        "obj": {
-          "path": "obj/barriers/bar-cone-28in.obj",
-          "bytes": 31545,
-          "sha256": "e7d62f71499050a736a9646b7257772a3ee2b233279e5f437837407ca2473a2f"
-        },
-        "spec_json": {
-          "path": "geometry/barriers/bar-cone-28in.spec.json",
-          "bytes": 3401,
-          "sha256": "5563dab3587f06a017393f7c696ec0a4837a2688e72799f35e758f9bd8e4dc7a"
-        },
-        "svg_elev": {
-          "path": "svg/elev/barriers/bar-cone-28in-elev.svg",
-          "bytes": 1250,
-          "sha256": "28dbdf4af6319d3c2c8189e45b650d6d8e320df9cd900c666d71605681d316f9"
-        },
-        "mtl": {
-          "path": "materials/barriers/bar-cone-28in.mtl",
-          "bytes": 372,
-          "sha256": "76c9f9832f8fbbf7ea7c62af88923dc0a62208fb2ae1dc4aecdf9f0d8580935e"
-        }
-      },
-      "mesh_verification": {
-        "vertices": 698,
-        "faces": 742,
-        "groups": 5,
-        "bbox_m": {
-          "x": 0.36,
-          "y": 0.71,
-          "z": 0.36
-        },
-        "y_min": 0.0,
-        "gate": {
-          "instrument": "mesh_quality_gate.py (cured form, spec-driven-starter 18b6134)",
-          "verdict": "pass",
-          "p0": 0,
-          "p1": 0,
-          "p2": 4,
-          "record": "webapp-loop/asset-qa-rerun-cured-gate-2026-12-23.md"
-        }
-      }
+ "schema": "barrier-assets-manifest",
+ "pack_id": "common",
+ "class": "barriers",
+ "source": {
+  "addition": "FENCING-BARRIERS-ASSET-ADDITION-2026-12-23",
+  "drive_folder_id": "12aMGQ0MfK0-yVohseXUbt-JUn5nwYz84",
+  "zip": "fencing-barriers-assets-2026-12-23.zip",
+  "zip_bytes": 1309898
+ },
+ "summary": {
+  "families": 6,
+  "obj_files": 6,
+  "spec_json_files": 6,
+  "svg_files": 6,
+  "mtl_files": 6,
+  "total_vertices": 1921,
+  "total_faces": 2020,
+  "total_obj_bytes": 86009
+ },
+ "families": [
+  {
+   "family_id": "BAR-CONE-28IN",
+   "group": "Barriers and Fencing",
+   "label": "Standard 28-inch MUTCD Traffic Cone",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.36,
+    "y": 0.71,
+    "z": 0.36
+   },
+   "files": {
+    "obj": {
+     "path": "obj/barriers/bar-cone-28in.obj",
+     "bytes": 12722,
+     "sha256": "96e2a033770daeaead3ddfaff7c609c48727d634130ac5a2607f6683273550fd"
     },
-    {
-      "family_id": "BAR-DRUM",
-      "group": "Barriers and Fencing",
-      "label": "MUTCD Channelizing Drum Barrel",
-      "fidelity_tier": "provisional_proxy",
-      "dimensions_m": {
-        "x": 0.6,
-        "y": 0.98,
-        "z": 0.6
-      },
-      "files": {
-        "obj": {
-          "path": "obj/barriers/bar-drum.obj",
-          "bytes": 51789,
-          "sha256": "409b8dce508bc9cedf094d2880788146b1fc3d1994b3b380924c00aec22a1d06"
-        },
-        "spec_json": {
-          "path": "geometry/barriers/bar-drum.spec.json",
-          "bytes": 3445,
-          "sha256": "ed5b1b7173ab9f8bfeb1503d901e5d39103b2bec060b050a51e131c1a71724c1"
-        },
-        "svg_elev": {
-          "path": "svg/elev/barriers/bar-drum-elev.svg",
-          "bytes": 1442,
-          "sha256": "6a6b94af8b4c7de15ad9f59a4091050c4394da3eac97efb2c6bcc037bb7dc9b2"
-        },
-        "mtl": {
-          "path": "materials/barriers/bar-drum.mtl",
-          "bytes": 594,
-          "sha256": "7bedddd946af32de026e0ccd6bda69d004f927ef464182bcec3d65723f7305ab"
-        }
-      },
-      "mesh_verification": {
-        "vertices": 1136,
-        "faces": 1164,
-        "groups": 5,
-        "bbox_m": {
-          "x": 0.6,
-          "y": 0.98,
-          "z": 0.6
-        },
-        "y_min": 0.0,
-        "gate": {
-          "instrument": "mesh_quality_gate.py (cured form, spec-driven-starter 18b6134)",
-          "verdict": "pass",
-          "p0": 0,
-          "p1": 0,
-          "p2": 5,
-          "record": "webapp-loop/asset-qa-rerun-cured-gate-2026-12-23.md"
-        }
-      }
+    "spec_json": {
+     "path": "geometry/barriers/bar-cone-28in.spec.json",
+     "bytes": 3653,
+     "sha256": "8da24bbd69c443d98974fbccd8893fda27bb6320784013ee615585fa145190e5"
     },
-    {
-      "family_id": "BAR-BARRICADE-TYPE3",
-      "group": "Barriers and Fencing",
-      "label": "MUTCD Type III Roadblock Barricade",
-      "fidelity_tier": "provisional_proxy",
-      "dimensions_m": {
-        "x": 2.439,
-        "y": 1.52,
-        "z": 0.92
-      },
-      "files": {
-        "obj": {
-          "path": "obj/barriers/bar-barricade-type3.obj",
-          "bytes": 67591,
-          "sha256": "ebdfb05a6280617bb230aaccd0ea7c18b21b774bf679012f562096a65bfc9c0a"
-        },
-        "spec_json": {
-          "path": "geometry/barriers/bar-barricade-type3.spec.json",
-          "bytes": 4088,
-          "sha256": "855fee7cd755c15677ddfd0d8c7fd4d951c0f578336d2c10b4429d40e50da9a9"
-        },
-        "svg_elev": {
-          "path": "svg/elev/barriers/bar-barricade-type3-elev.svg",
-          "bytes": 1867,
-          "sha256": "f4effb873ed85af597d452ef79ae4d2ed02915c2ffd1f59bcb5e11e1331a6788"
-        },
-        "mtl": {
-          "path": "materials/barriers/bar-barricade-type3.mtl",
-          "bytes": 488,
-          "sha256": "9bbf24e5863bd48a8a86b0309f0921a3c0465cafa1e71a43324dcceba787d706"
-        }
-      },
-      "mesh_verification": {
-        "vertices": 1414,
-        "faces": 1680,
-        "groups": 12,
-        "bbox_m": {
-          "x": 2.439,
-          "y": 1.52,
-          "z": 0.92
-        },
-        "y_min": 0.0,
-        "gate": {
-          "instrument": "mesh_quality_gate.py (cured form, spec-driven-starter 18b6134)",
-          "verdict": "pass",
-          "p0": 0,
-          "p1": 0,
-          "p2": 9,
-          "record": "webapp-loop/asset-qa-rerun-cured-gate-2026-12-23.md"
-        }
-      }
+    "svg_elev": {
+     "path": "svg/elev/barriers/bar-cone-28in-elev.svg",
+     "bytes": 47750,
+     "sha256": "d66914e6acbfe2a8a85ac5e8eb537c3af8570aadec1b15c1809eaee891a61543"
     },
-    {
-      "family_id": "BAR-JERSEY",
-      "group": "Barriers and Fencing",
-      "label": "Standard F-Shape Concrete Jersey Barrier",
-      "fidelity_tier": "provisional_proxy",
-      "dimensions_m": {
-        "x": 3.05,
-        "y": 0.81,
-        "z": 0.61
-      },
-      "files": {
-        "obj": {
-          "path": "obj/barriers/bar-jersey.obj",
-          "bytes": 31414,
-          "sha256": "82eb6622feb61a1f649ea863f4a2cb8e516f98a2ce43b7c2ef503114661d091a"
-        },
-        "spec_json": {
-          "path": "geometry/barriers/bar-jersey.spec.json",
-          "bytes": 4106,
-          "sha256": "6d12daf6c9308cc9ff5e9b50c75a12eddc7ec2e582d64aa38cb6d23a4e46192b"
-        },
-        "svg_elev": {
-          "path": "svg/elev/barriers/bar-jersey-elev.svg",
-          "bytes": 1639,
-          "sha256": "49119736b5d405d1f6f610ae81b3569c5716e7ddf4cd7d5d7ef00f92008e7fc9"
-        },
-        "mtl": {
-          "path": "materials/barriers/bar-jersey.mtl",
-          "bytes": 378,
-          "sha256": "ee1893342f61ccb9b023aa176caa1779b60ce8b254a8e4da793dc3d1499b7da6"
-        }
-      },
-      "mesh_verification": {
-        "vertices": 672,
-        "faces": 822,
-        "groups": 9,
-        "bbox_m": {
-          "x": 3.05,
-          "y": 0.81,
-          "z": 0.61
-        },
-        "y_min": 0.0,
-        "gate": {
-          "instrument": "mesh_quality_gate.py (cured form, spec-driven-starter 18b6134)",
-          "verdict": "pass",
-          "p0": 0,
-          "p1": 0,
-          "p2": 10,
-          "record": "webapp-loop/asset-qa-rerun-cured-gate-2026-12-23.md"
-        }
-      }
-    },
-    {
-      "family_id": "BAR-FENCE-PANEL",
-      "group": "Barriers and Fencing",
-      "label": "Modular Temporary Chain-Link Wire Fence Panel",
-      "fidelity_tier": "provisional_proxy",
-      "dimensions_m": {
-        "x": 3.054,
-        "y": 2.0,
-        "z": 0.24
-      },
-      "files": {
-        "obj": {
-          "path": "obj/barriers/bar-fence-panel.obj",
-          "bytes": 58998,
-          "sha256": "26040afed43064da57ebc41fac602bf725fc6524a65b3bbfb93e1cf344e34277"
-        },
-        "spec_json": {
-          "path": "geometry/barriers/bar-fence-panel.spec.json",
-          "bytes": 3463,
-          "sha256": "2344322caa5255f1530f22161373da698965ac9e34ab5d4662bfb6e7e4b7c37c"
-        },
-        "svg_elev": {
-          "path": "svg/elev/barriers/bar-fence-panel-elev.svg",
-          "bytes": 1772,
-          "sha256": "3568fac664ecf496acac7e42be40a44e0bb37242bdbe881ed2f96dbd9c5bd804"
-        },
-        "mtl": {
-          "path": "materials/barriers/bar-fence-panel.mtl",
-          "bytes": 483,
-          "sha256": "4b5d551deb4a807837107b87963514070c070cf336e52f41b3c69bb6892a5c79"
-        }
-      },
-      "mesh_verification": {
-        "vertices": 1228,
-        "faces": 1594,
-        "groups": 5,
-        "bbox_m": {
-          "x": 3.054,
-          "y": 2.0,
-          "z": 0.24
-        },
-        "y_min": 0.0,
-        "gate": {
-          "instrument": "mesh_quality_gate.py (cured form, spec-driven-starter 18b6134)",
-          "verdict": "pass",
-          "p0": 0,
-          "p1": 0,
-          "p2": 9,
-          "record": "webapp-loop/asset-qa-rerun-cured-gate-2026-12-23.md"
-        }
-      }
-    },
-    {
-      "family_id": "BAR-FENCE-GATE",
-      "group": "Barriers and Fencing",
-      "label": "Modular Double-Leaf Wire Fence Gate with Outrigger Topper",
-      "fidelity_tier": "provisional_proxy",
-      "dimensions_m": {
-        "x": 3.66,
-        "y": 2.412,
-        "z": 0.4621
-      },
-      "files": {
-        "obj": {
-          "path": "obj/barriers/bar-fence-gate.obj",
-          "bytes": 105122,
-          "sha256": "70a75177df8f5c9c099ed2a1447e16658e08d3ac5650172c9cd1f1dd9ccf1f57"
-        },
-        "spec_json": {
-          "path": "geometry/barriers/bar-fence-gate.spec.json",
-          "bytes": 4407,
-          "sha256": "8d85a7a45711f5b5d3b10c4011fb6de5feeeefe547baf5806c91ee2ae8e0e44b"
-        },
-        "svg_elev": {
-          "path": "svg/elev/barriers/bar-fence-gate-elev.svg",
-          "bytes": 2075,
-          "sha256": "f24eadfc9bc4d8f1880de273eb7684b3a09fa5b899fb8f1020c757eb0abcbfd6"
-        },
-        "mtl": {
-          "path": "materials/barriers/bar-fence-gate.mtl",
-          "bytes": 589,
-          "sha256": "4de63775518c767aaf1086f8adc874f4224f33f8df893234a3b74b6fecddb7bd"
-        }
-      },
-      "mesh_verification": {
-        "vertices": 2120,
-        "faces": 2664,
-        "groups": 11,
-        "bbox_m": {
-          "x": 3.66,
-          "y": 2.412,
-          "z": 0.4622
-        },
-        "y_min": 0.0,
-        "gate": {
-          "instrument": "mesh_quality_gate.py (cured form, spec-driven-starter 18b6134)",
-          "verdict": "pass",
-          "p0": 0,
-          "p1": 0,
-          "p2": 15,
-          "record": "webapp-loop/asset-qa-rerun-cured-gate-2026-12-23.md"
-        }
-      }
+    "mtl": {
+     "path": "materials/barriers/bar-cone-28in.mtl",
+     "bytes": 372,
+     "sha256": "76c9f9832f8fbbf7ea7c62af88923dc0a62208fb2ae1dc4aecdf9f0d8580935e"
     }
-  ]
+   },
+   "mesh_verification": {
+    "vertices": 270,
+    "faces": 342,
+    "groups": 7,
+    "bbox_m": {
+     "x": 0.356,
+     "y": 0.71,
+     "z": 0.356
+    },
+    "y_min": 0.0,
+    "gate": {
+     "instrument": "mesh_quality_gate.py (cured form, spec-driven-starter 18b6134)",
+     "verdict": "pass",
+     "p0": 0,
+     "p1": 0,
+     "p2": 4,
+     "record": "webapp-loop/asset-qa-rerun-cured-gate-2026-12-23.md"
+    }
+   }
+  },
+  {
+   "family_id": "BAR-DRUM",
+   "group": "Barriers and Fencing",
+   "label": "MUTCD Channelizing Drum Barrel",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 0.572,
+    "y": 1.067,
+    "z": 0.572
+   },
+   "files": {
+    "obj": {
+     "path": "obj/barriers/bar-drum.obj",
+     "bytes": 14387,
+     "sha256": "2b314f7d3abc790e24a36e38b1d8a14cf02651e809662b8ed8257feb5a8f4bc6"
+    },
+    "spec_json": {
+     "path": "geometry/barriers/bar-drum.spec.json",
+     "bytes": 3745,
+     "sha256": "07107d0a17c5f065b9d2d129429d030d1ccd54b457adddd6868d89ee4070a67c"
+    },
+    "svg_elev": {
+     "path": "svg/elev/barriers/bar-drum-elev.svg",
+     "bytes": 64089,
+     "sha256": "457c4beb92496ae57ca004a2fecf5decc770a7f72c67353714b0973fe6543069"
+    },
+    "mtl": {
+     "path": "materials/barriers/bar-drum.mtl",
+     "bytes": 594,
+     "sha256": "7bedddd946af32de026e0ccd6bda69d004f927ef464182bcec3d65723f7305ab"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 263,
+    "faces": 463,
+    "groups": 8,
+    "bbox_m": {
+     "x": 0.572,
+     "y": 1.0797,
+     "z": 0.572
+    },
+    "y_min": 0.0,
+    "gate": {
+     "instrument": "mesh_quality_gate.py (cured form, spec-driven-starter 18b6134)",
+     "verdict": "pass",
+     "p0": 0,
+     "p1": 0,
+     "p2": 5,
+     "record": "webapp-loop/asset-qa-rerun-cured-gate-2026-12-23.md"
+    }
+   }
+  },
+  {
+   "family_id": "BAR-BARRICADE-TYPE3",
+   "group": "Barriers and Fencing",
+   "label": "MUTCD Type III Roadblock Barricade",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 2.439,
+    "y": 1.52,
+    "z": 0.92
+   },
+   "files": {
+    "obj": {
+     "path": "obj/barriers/bar-barricade-type3.obj",
+     "bytes": 10870,
+     "sha256": "5aeaafdcb5d178c4d961428430cc988f15503d451d87a59a336aadefc3a5d088"
+    },
+    "spec_json": {
+     "path": "geometry/barriers/bar-barricade-type3.spec.json",
+     "bytes": 4272,
+     "sha256": "7306a173985f2e2754cb0983259a771485df03a9e83455fa118794639ad9d8ae"
+    },
+    "svg_elev": {
+     "path": "svg/elev/barriers/bar-barricade-type3-elev.svg",
+     "bytes": 30872,
+     "sha256": "34fbedfb8ede7ed32d7d843d5e28efbf912442a1bc404a1657762dafa7994715"
+    },
+    "mtl": {
+     "path": "materials/barriers/bar-barricade-type3.mtl",
+     "bytes": 488,
+     "sha256": "9bbf24e5863bd48a8a86b0309f0921a3c0465cafa1e71a43324dcceba787d706"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 260,
+    "faces": 216,
+    "groups": 10,
+    "bbox_m": {
+     "x": 2.315,
+     "y": 1.56,
+     "z": 0.88
+    },
+    "y_min": 0.0,
+    "gate": {
+     "instrument": "mesh_quality_gate.py (cured form, spec-driven-starter 18b6134)",
+     "verdict": "pass",
+     "p0": 0,
+     "p1": 0,
+     "p2": 9,
+     "record": "webapp-loop/asset-qa-rerun-cured-gate-2026-12-23.md"
+    }
+   }
+  },
+  {
+   "family_id": "BAR-JERSEY",
+   "group": "Barriers and Fencing",
+   "label": "Plastic Jersey Barrier 42 x 72 in",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 1.829,
+    "y": 1.067,
+    "z": 0.61
+   },
+   "files": {
+    "obj": {
+     "path": "obj/barriers/bar-jersey.obj",
+     "bytes": 6054,
+     "sha256": "e88292d21982e86266c1357d8d087f35609ff07d3ea092bb66e356afc51f26cb"
+    },
+    "spec_json": {
+     "path": "geometry/barriers/bar-jersey.spec.json",
+     "bytes": 4150,
+     "sha256": "25a39a36e37c6ebc3b02bd15060f6b2044c8b555eb9d32e3d4400281b3c67870"
+    },
+    "svg_elev": {
+     "path": "svg/elev/barriers/bar-jersey-elev.svg",
+     "bytes": 20390,
+     "sha256": "2bad2a72e97f6f3e2f0e8fbe359c6f0f64ffd72781a4dc22235470b6c4ab32cc"
+    },
+    "mtl": {
+     "path": "materials/barriers/bar-jersey.mtl",
+     "bytes": 378,
+     "sha256": "ee1893342f61ccb9b023aa176caa1779b60ce8b254a8e4da793dc3d1499b7da6"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 134,
+    "faces": 144,
+    "groups": 9,
+    "bbox_m": {
+     "x": 1.829,
+     "y": 1.085,
+     "z": 0.61
+    },
+    "y_min": 0.0,
+    "gate": {
+     "instrument": "mesh_quality_gate.py (cured form, spec-driven-starter 18b6134)",
+     "verdict": "pass",
+     "p0": 0,
+     "p1": 0,
+     "p2": 10,
+     "record": "webapp-loop/asset-qa-rerun-cured-gate-2026-12-23.md"
+    }
+   }
+  },
+  {
+   "family_id": "BAR-FENCE-PANEL",
+   "group": "Barriers and Fencing",
+   "label": "Modular Temporary Chain-Link Wire Fence Panel",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 3.054,
+    "y": 2.0,
+    "z": 0.24
+   },
+   "files": {
+    "obj": {
+     "path": "obj/barriers/bar-fence-panel.obj",
+     "bytes": 15808,
+     "sha256": "a893e24795d3f3f11472f60961d8ca6de061f96acc41e77821d399ee782d062a"
+    },
+    "spec_json": {
+     "path": "geometry/barriers/bar-fence-panel.spec.json",
+     "bytes": 3723,
+     "sha256": "bdaae32982f67443b903e470c850be88e9c58f862a7c1c180ee6fd4500621c58"
+    },
+    "svg_elev": {
+     "path": "svg/elev/barriers/bar-fence-panel-elev.svg",
+     "bytes": 42862,
+     "sha256": "7c55c11df77787f331ef05b4220d3d8eb7a9418cde5879e897449bf8d27aca17"
+    },
+    "mtl": {
+     "path": "materials/barriers/bar-fence-panel.mtl",
+     "bytes": 483,
+     "sha256": "4b5d551deb4a807837107b87963514070c070cf336e52f41b3c69bb6892a5c79"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 384,
+    "faces": 298,
+    "groups": 8,
+    "bbox_m": {
+     "x": 3.064,
+     "y": 2.0,
+     "z": 0.24
+    },
+    "y_min": 0.0,
+    "gate": {
+     "instrument": "mesh_quality_gate.py (cured form, spec-driven-starter 18b6134)",
+     "verdict": "pass",
+     "p0": 0,
+     "p1": 0,
+     "p2": 9,
+     "record": "webapp-loop/asset-qa-rerun-cured-gate-2026-12-23.md"
+    }
+   }
+  },
+  {
+   "family_id": "BAR-FENCE-GATE",
+   "group": "Barriers and Fencing",
+   "label": "Modular Double-Leaf Wire Fence Gate with Outrigger Topper",
+   "fidelity_tier": "provisional_proxy",
+   "dimensions_m": {
+    "x": 3.66,
+    "y": 2.412,
+    "z": 0.4621
+   },
+   "files": {
+    "obj": {
+     "path": "obj/barriers/bar-fence-gate.obj",
+     "bytes": 26168,
+     "sha256": "07245adf1f7241f439d150215c03b5298ceeca114f044b3c02fda8ac6e29509f"
+    },
+    "spec_json": {
+     "path": "geometry/barriers/bar-fence-gate.spec.json",
+     "bytes": 4589,
+     "sha256": "07d2aa0f8e0320700637dcabe7c233d1839ac68fe89526551c84ad2bd3f9773b"
+    },
+    "svg_elev": {
+     "path": "svg/elev/barriers/bar-fence-gate-elev.svg",
+     "bytes": 78286,
+     "sha256": "7e833ef927181019dcccfa39326722e5228666f3d827f3f8f64f930766d12429"
+    },
+    "mtl": {
+     "path": "materials/barriers/bar-fence-gate.mtl",
+     "bytes": 589,
+     "sha256": "4de63775518c767aaf1086f8adc874f4224f33f8df893234a3b74b6fecddb7bd"
+    }
+   },
+   "mesh_verification": {
+    "vertices": 610,
+    "faces": 557,
+    "groups": 11,
+    "bbox_m": {
+     "x": 3.644,
+     "y": 2.3958,
+     "z": 0.2682
+    },
+    "y_min": 0.0,
+    "gate": {
+     "instrument": "mesh_quality_gate.py (cured form, spec-driven-starter 18b6134)",
+     "verdict": "pass",
+     "p0": 0,
+     "p1": 0,
+     "p2": 15,
+     "record": "webapp-loop/asset-qa-rerun-cured-gate-2026-12-23.md"
+    }
+   }
+  }
+ ]
 }

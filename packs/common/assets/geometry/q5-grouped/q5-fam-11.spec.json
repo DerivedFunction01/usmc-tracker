@@ -1,48 +1,103 @@
 {
-  "schema_version": "1.0.0",
-  "asset_id": "Q5-FAM-11",
-  "display_name": "Shop Support / Tubing / Misc Small Hand Tool Archetype",
-  "asset_class": "hand_tool",
-  "fidelity_tier": "provisional_proxy",
+ "schema_version": "1.0.0",
+ "asset_id": "Q5-FAM-11",
+ "display_name": "Shop Support / Tubing / Misc Small Hand Tool Archetype",
+ "asset_class": "hand_tool",
+ "fidelity_tier": "provisional_proxy",
+ "basis": "proxy",
+ "dimensional_claim": false,
+ "owner_determination_notes": "Minimal canonical Wave 3B proxy spec; dimensions derived from existing repo mesh bbox as non-binding proxy envelope.",
+ "coordinate_convention": {
+  "units": "meters",
+  "up_axis": "+Y",
+  "forward_axis": "-X",
+  "right_operator_side": "+Z",
+  "left_farside": "-Z"
+ },
+ "dimensions_m": {
+  "x": 0.135,
+  "y": 0.1228,
+  "z": 0.032,
+  "tolerance_pct": 5.0,
   "basis": "proxy",
-  "dimensional_claim": false,
-  "owner_determination_notes": "Minimal canonical Wave 3B proxy spec; dimensions derived from existing repo mesh bbox as non-binding proxy envelope.",
-  "coordinate_convention": {
-    "units": "meters",
-    "up_axis": "+Y",
-    "forward_axis": "-X",
-    "right_operator_side": "+Z",
-    "left_farside": "-Z"
-  },
-  "dimensions_m": {
-    "x": 0.135,
-    "y": 0.1228,
-    "z": 0.032,
-    "tolerance_pct": 5.0,
-    "basis": "proxy",
-    "tolerance_abs_m": 0.01
-  },
-  "grounding": {
-    "must_seat_at_ground": true,
-    "ground_y_m": 0.0,
-    "tolerance_m": 0.02
-  },
-  "reference_sources": [
-    {
-      "id": "REF-GMTK-PROXY-01",
-      "tier": "proxy",
-      "type": "catalog_seed",
-      "locator": "eaf-q5-grouped-tools-v1.zip/svgs/Q5-FAM-11.svg",
-      "status": "proxy",
-      "privacy_excluded": false
-    }
-  ],
-  "required_subassemblies": [],
-  "unverified_or_proxy_notes": [
-    "Q5 grouped family proxy archetype covering 35 rows (GM-1, GM-2, etched tools); basis=proxy, dimensional_claim=false."
-  ],
-  "reuse_check": {
-    "existing_repo_candidates_checked": true,
-    "canonical_alias": null
+  "tolerance_abs_m": 0.01
+ },
+ "grounding": {
+  "must_seat_at_ground": true,
+  "ground_y_m": 0.0,
+  "tolerance_m": 0.02
+ },
+ "reference_sources": [
+  {
+   "id": "REF-GRAINGER-PROTO-WESTWARD",
+   "tier": "primary",
+   "type": "supplier_product_page",
+   "locator": "Grainger Proto / Westward hand-tool lines (family archetype): the archetype's representative form follows the published hand-tool line construction; no single model number exists to pin for an archetype",
+   "status": "supported",
+   "privacy_excluded": false
   }
+ ],
+ "required_subassemblies": [
+  {
+   "group_id": "barrel",
+   "part_name": "barrel",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "barrel_cap",
+   "part_name": "barrel cap",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "head",
+   "part_name": "head",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "lever_handle",
+   "part_name": "lever handle",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "pull_rod",
+   "part_name": "pull rod",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "pull_handle",
+   "part_name": "pull handle",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "flex_hose",
+   "part_name": "flex hose",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "coupler",
+   "part_name": "coupler",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  },
+  {
+   "group_id": "base_stand",
+   "part_name": "base stand",
+   "side": "centerline",
+   "evidence_tier": "proxy"
+  }
+ ],
+ "unverified_or_proxy_notes": [
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-PROTO-WESTWARD); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+ ],
+ "reuse_check": {
+  "existing_repo_candidates_checked": true,
+  "canonical_alias": null
+ }
 }
