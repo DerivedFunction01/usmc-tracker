@@ -135,10 +135,6 @@ export function CommandPalette({
 
   if (!open) return null;
 
-  useEffect(() => {
-    if (open && seedQuery !== undefined) setQuery(seedQuery);
-  }, [open, seedQuery]);
-
   const runAt = (idx: number) => {
     const entry = flat[idx];
     if (!entry) return;
