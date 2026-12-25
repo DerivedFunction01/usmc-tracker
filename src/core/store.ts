@@ -193,6 +193,7 @@ export class TrackerStore {
     const held = await this.workState.load();
     if (!held) return;
     this.db = await TrackerDb.open(held.dbBytes);
+    this.resetServedIndex();
     this.sentinel = held.sentinel;
     const counts = this.served<Record<string, number>>("counts") ?? {};
     this.manifest = {
@@ -285,6 +286,12 @@ export class TrackerStore {
       if (this.sessionAssets.has(asset.storage_key)) continue;
       if (!(await this.cache.has(asset.storage_key))) missing.push(asset);
     }
+    if (missing.length && this.servedStanding()) {
+      // A payload the served index carries stands held: it is
+      // fetched on use, so it is not wanted from an asset pack.
+      const index = await this.loadServedIndex();
+      return missing.filter((asset) => !index.has(asset.storage_key));
+    }
     return missing;
   }
 
@@ -351,6 +358,7 @@ export class TrackerStore {
       served_as_of: "",
       served_derivations: [],
     };
+    this.resetServedIndex();
     this.sentinel = {
       packId: key,
       parentPackId: null,
@@ -381,7 +389,7 @@ export class TrackerStore {
     this.missingPackId = null;
     this.activePackKey = null;
     this.sessionAssets.clear();
-    this.assetPayloadsStoodFor.clear();
+    this.resetServedIndex();
     if (this.workState) {
       try {
         await this.workState.clear();
@@ -432,6 +440,7 @@ export class TrackerStore {
     this.db?.close();
     this.db = await TrackerDb.open(dbBytes);
     this.manifest = manifest;
+    this.resetServedIndex();
     await this.composeMounts();
     this.sentinel = {
       packId: manifest.pack_id,
@@ -446,7 +455,6 @@ export class TrackerStore {
     };
     await this.persistWorking();
     this.sessionAssets.clear();
-    void this.standAssetPayloads();
     const missing = await this.missingAssets();
     this.emit();
     return {
@@ -498,34 +506,100 @@ export class TrackerStore {
     }
   }
 
-  /** Stand the asset payloads the standing population requires:
-   * on the hosted face the packs' asset packs are served beside
-   * the app, and mounting a records pack stands its payloads with
-   * it (its own pack first, then its mounts closure). Anywhere the
-   * fetch cannot reach, payloads stand by the import act alone. */
-  private assetPayloadsStoodFor = new Set<string>();
+  /** The served payload index for the standing population: on the
+   * hosted face each pack's payloads are served per file beside
+   * the app, and the build derives an index (storage key to served
+   * path and the manifest's declared hash) from the pack's asset
+   * manifest. The index is read once, on first payload use, never
+   * at mount; a payload is fetched when a surface renders it and
+   * verified against its declared hash on use. Anywhere the fetch
+   * cannot reach, payloads stand by the import act alone. */
+  private servedIndex: Map<string, { path: string; sha256: string }> | null = null;
+  private servedIndexLoad: Promise<Map<string, { path: string; sha256: string }>> | null = null;
+  private payloadFetches = new Map<string, Promise<Uint8Array | null>>();
 
-  private async standAssetPayloads(): Promise<void> {
-    if (typeof window === "undefined" || typeof fetch === "undefined") return;
-    if (!/^https?:$/.test(window.location.protocol)) return;
-    const activeKey = normalizePackKey(this.population);
-    if (!activeKey) return;
-    for (const packId of getAllowedPackIds(activeKey)) {
-      if (this.assetPayloadsStoodFor.has(packId)) continue;
-      this.assetPayloadsStoodFor.add(packId);
-      const desc = getPackDescriptor(packId);
-      if (!desc?.has_asset_pack) continue;
-      try {
-        const res = await fetch(`packs/${packId}/asset-pack-${packId}.zip`);
-        if (!res.ok) continue;
-        const bytes = new Uint8Array(await res.arrayBuffer());
-        await this.ingestAssetPack(bytes);
-      } catch {
-        // The payloads stand by import where the served copy
-        // cannot be reached; the surfaces state the absence.
+  private servedStanding(): boolean {
+    return (
+      typeof window !== "undefined" &&
+      typeof fetch !== "undefined" &&
+      /^https?:$/.test(window.location.protocol)
+    );
+  }
+
+  private resetServedIndex(): void {
+    this.servedIndex = null;
+    this.servedIndexLoad = null;
+  }
+
+  private async loadServedIndex(): Promise<Map<string, { path: string; sha256: string }>> {
+    if (this.servedIndex) return this.servedIndex;
+    if (this.servedIndexLoad) return this.servedIndexLoad;
+    const index = new Map<string, { path: string; sha256: string }>();
+    this.servedIndexLoad = (async () => {
+      const activeKey = normalizePackKey(this.population);
+      if (activeKey) {
+        for (const packId of getAllowedPackIds(activeKey)) {
+          const desc = getPackDescriptor(packId);
+          if (!desc?.has_asset_pack) continue;
+          try {
+            const res = await fetch(`packs/${packId}/asset-payloads.json`);
+            if (!res.ok) continue;
+            const parsed = (await res.json()) as {
+              entries?: Record<string, { path?: unknown; sha256?: unknown }>;
+            };
+            for (const [key, entry] of Object.entries(parsed.entries ?? {})) {
+              if (
+                entry &&
+                typeof entry.path === "string" &&
+                typeof entry.sha256 === "string" &&
+                !index.has(key)
+              ) {
+                index.set(key, { path: entry.path, sha256: entry.sha256 });
+              }
+            }
+          } catch {
+            // A pack whose index cannot be reached contributes no
+            // served payloads; its payloads stand by import.
+          }
+        }
       }
+      this.servedIndex = index;
+      return index;
+    })();
+    return this.servedIndexLoad;
+  }
+
+  /** Fetch one payload from its served path, on use: the bytes are
+   * verified against the index's declared hash before they are
+   * cached or returned; a payload that does not match its declared
+   * hash is refused, never cached, and the surface states the
+   * absence. */
+  private async fetchServedPayload(storageKey: string): Promise<Uint8Array | null> {
+    if (!this.servedStanding()) return null;
+    const inFlight = this.payloadFetches.get(storageKey);
+    if (inFlight) return inFlight;
+    const run = (async () => {
+      const index = await this.loadServedIndex();
+      const entry = index.get(storageKey);
+      if (!entry) return null;
+      try {
+        const res = await fetch(entry.path);
+        if (!res.ok) return null;
+        const bytes = new Uint8Array(await res.arrayBuffer());
+        const digest = await sha256Hex(bytes);
+        if (digest !== entry.sha256) return null;
+        if (this.cache) await this.cache.put(storageKey, bytes);
+        return bytes;
+      } catch {
+        return null;
+      }
+    })();
+    this.payloadFetches.set(storageKey, run);
+    try {
+      return await run;
+    } finally {
+      this.payloadFetches.delete(storageKey);
     }
-    this.emit();
   }
 
   async loadAssetPack(bytes: Uint8Array): Promise<ImportReport> {
@@ -573,7 +647,7 @@ export class TrackerStore {
     if (storageKey.startsWith("assets/")) {
       return this.payloadFor(storageKey.slice("assets/".length));
     }
-    return null;
+    return this.fetchServedPayload(storageKey);
   }
 
   async assetUrl(storageKey: string, mediaType: string): Promise<string | null> {

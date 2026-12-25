@@ -1,8 +1,10 @@
 /* Build-time Ports & Adapters static app build. */
 import { build } from "esbuild";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, relative, sep } from "node:path";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { strFromU8, unzipSync } from "fflate";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const targetArg = process.argv.find((a) => a.startsWith("--target="));
@@ -370,6 +372,96 @@ ${js}
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, html);
 
+/** The served payload index for the hosted face, derived per pack
+ * from its asset pack: every payload the pack's asset manifest
+ * carries (and every member standing in the archive beside the
+ * carried set) is indexed by storage key with the path it is served
+ * at and the hash its manifest declares, so the client fetches
+ * payloads per file on use and verifies the hash on use, and no
+ * face ever ingests the whole archive at mount. A payload's served
+ * path is the tree file its content hash names (payloads stand
+ * extracted in the pack trees); a payload no tree file carries is
+ * extracted from the archive into the hosted tree at its member
+ * path. The asset pack itself is fetched state: it stands in the
+ * tree as a build input, not as a tracked file the build may
+ * assume; where it does not stand, no index is derived for the
+ * pack and its payloads stand by the import act alone. */
+function deriveServedPayloadIndexes(outDir) {
+  const byHash = new Map();
+  const hashWalk = (dir) => {
+    for (const name of readdirSync(dir).sort()) {
+      const p = join(dir, name);
+      if (statSync(p).isDirectory()) {
+        hashWalk(p);
+        continue;
+      }
+      if (name.endsWith(".zip")) continue;
+      const hash = createHash("sha256").update(readFileSync(p)).digest("hex");
+      if (!byHash.has(hash)) {
+        byHash.set(hash, relative(outDir, p).split(sep).join("/"));
+      }
+    }
+  };
+  for (const entry of PACK_REGISTRY) {
+    const dir = join(outDir, "packs", entry.pack_id);
+    if (existsSync(dir)) hashWalk(dir);
+  }
+  for (const entry of PACK_REGISTRY) {
+    if (!entry.has_asset_pack || !entry.asset_pack_file) continue;
+    const zipPath = join(HERE, "packs", entry.pack_id, entry.asset_pack_file);
+    if (!existsSync(zipPath)) continue;
+    const files = unzipSync(new Uint8Array(readFileSync(zipPath)));
+    const manifestRaw = files["pack-manifest.json"] ?? files["assets-manifest.json"];
+    if (!manifestRaw) continue;
+    const manifest = JSON.parse(strFromU8(manifestRaw));
+    const entries = {};
+    const extractMember = (memberName) => {
+      const served = `packs/${entry.pack_id}/${memberName}`;
+      const target = join(outDir, served);
+      mkdirSync(dirname(target), { recursive: true });
+      writeFileSync(target, files[memberName]);
+      return served;
+    };
+    const carried = Array.isArray(manifest.carried) ? manifest.carried : [];
+    const carriedKeys = new Set();
+    for (const e of carried) {
+      const key = String(e?.storage_key || "");
+      if (!key) continue;
+      carriedKeys.add(key);
+      const memberName = `assets/${key}`;
+      let path = byHash.get(String(e.sha256));
+      if (!path) {
+        if (!files[memberName]) continue;
+        path = extractMember(memberName);
+      }
+      entries[key] = {
+        path,
+        sha256: String(e.sha256),
+        byte_size: Number(e.byte_size ?? files[memberName]?.length ?? 0),
+        kind: String(e.kind ?? ""),
+      };
+    }
+    for (const [name, bytes] of Object.entries(files)) {
+      if (!name.startsWith("assets/")) continue;
+      const key = name.slice("assets/".length);
+      if (carriedKeys.has(key) || entries[key]) continue;
+      const hash = createHash("sha256").update(bytes).digest("hex");
+      const path = byHash.get(hash) ?? extractMember(name);
+      entries[key] = {
+        path,
+        sha256: hash,
+        byte_size: bytes.length,
+        kind: key.includes(".") ? key.slice(key.lastIndexOf(".") + 1) : "",
+      };
+    }
+    writeFileSync(
+      join(outDir, "packs", entry.pack_id, "asset-payloads.json"),
+      JSON.stringify({ pack_id: entry.pack_id, entries }) + "\n"
+    );
+    console.log(`served payload index [${entry.pack_id}]: ${Object.keys(entries).length} payloads`);
+  }
+}
+
 if (TARGET === "hosted-web") {
   writeFileSync(join(OUT_DIR, "index.html"), html);
   for (const entry of PACK_REGISTRY) {
@@ -379,5 +471,6 @@ if (TARGET === "hosted-web") {
     }
   }
   writeFileSync(join(OUT_DIR, "packs", "registry.json"), JSON.stringify({ packs: PACK_REGISTRY }, null, 2) + "\n");
+  deriveServedPayloadIndexes(OUT_DIR);
 }
 console.log(`artifact [${TARGET}]: ${OUT} (${html.length} bytes, ${PACK_REGISTRY.length} starter packs registered)`);
