@@ -6,6 +6,7 @@
   "scripts": {
     "build": "node build.mjs --target=offline-file",
     "build:hosted": "node build.mjs --target=hosted-web",
+    "build:folder": "node build.mjs --target=standalone-folder",
     "build:server": "tsc -p server/tsconfig.json && node --input-type=module -e \"import { writeFileSync } from 'node:fs'; writeFileSync('server/dist/package.json', JSON.stringify({type:'commonjs'}) + '\\n');\"",
     "start:server": "node server/dist/server/src/index.js",
     "typecheck": "tsc --noEmit",

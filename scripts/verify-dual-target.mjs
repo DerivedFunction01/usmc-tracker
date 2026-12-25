@@ -4,7 +4,7 @@
  * Usage: npm run verify
  */
 import { execFileSync, spawn } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -318,6 +318,11 @@ if (offOk) {
     sizeOk && hits.length === 0,
     `${size} B (<10 MiB: ${sizeOk}), forbidden hits: ${hits.length ? hits.join(", ") : "0"}`
   );
+  record(
+    "offline-document-budget",
+    size <= 5_000_000,
+    `${size} B against the single-file document budget of 5,000,000 B`
+  );
 }
 
 // 5. Hosted build (includes static packs/*/)
@@ -326,9 +331,56 @@ if (hostedOk) {
   const okFiles =
     existsSync(join(ROOT, "dist-hosted", "tracker-app.html")) &&
     existsSync(join(ROOT, "dist-hosted", "index.html")) &&
-    existsSync(join(ROOT, "dist-hosted", "packs", PRIMARY_PACK, "manifest.json")) &&
-    existsSync(join(ROOT, "dist-hosted", "packs", SECONDARY_PACK, "manifest.json"));
-  record("hosted-artifacts", okFiles, okFiles ? `dist-hosted/{tracker-app,index}.html + packs/{${PRIMARY_PACK},${SECONDARY_PACK}}/ present` : "missing files");
+    existsSync(join(ROOT, "dist-hosted", "packs", "registry.json"));
+  record("hosted-artifacts", okFiles, okFiles ? "dist-hosted/{tracker-app,index}.html + packs/registry.json present (pack trees stand in no deployment; payloads ride the carriage bridge)" : "missing files");
+}
+
+// 5b. Folder build (the standalone face's exploded layout: a thin
+// index.html at the hosted document budget, per-destination chunks,
+// the packs' data in data chunks beside the document, and the packs
+// exploded in place with every payload at its content-addressed
+// member path; no distribution zip stands in the folder)
+const folderOk = runCmd("build:folder", process.execPath, ["build.mjs", "--target=standalone-folder"]);
+if (folderOk) {
+  const folderRoot = join(ROOT, "dist-folder");
+  const indexSize = statSync(join(folderRoot, "index.html")).size;
+  const registry = JSON.parse(readFileSync(join(folderRoot, "packs", "registry.json"), "utf8"));
+  const problems = [];
+  if (indexSize > 2_000_000) problems.push(`index.html ${indexSize} B over the 2,000,000 B document budget`);
+  const dataChunks = readdirSync(join(folderRoot, "data")).filter((n) => n.endsWith(".js"));
+  if (dataChunks.length === 0) problems.push("no data chunks beside index.html");
+  const walkFiles = (dir) =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
+      const p = join(dir, d.name);
+      return d.isDirectory() ? walkFiles(p) : [p];
+    });
+  const zips = walkFiles(folderRoot).filter((p) => /(asset|records)-pack-.+\.zip$/.test(p));
+  if (zips.length) problems.push(`${zips.length} distribution zips stand in the folder`);
+  let payloads = 0;
+  for (const entry of registry.packs) {
+    if (!entry.has_asset_pack) continue;
+    const indexPath = join(folderRoot, "packs", entry.pack_id, "asset-payloads.json");
+    if (!existsSync(indexPath)) {
+      problems.push(`${entry.pack_id}: no asset-payloads.json`);
+      continue;
+    }
+    const index = JSON.parse(readFileSync(indexPath, "utf8"));
+    for (const [key, served] of Object.entries(index.entries)) {
+      payloads += 1;
+      if (served.path !== `packs/${entry.pack_id}/assets/${key}`) {
+        problems.push(`${entry.pack_id}: ${key} served at ${served.path}, not its member path`);
+      } else if (!existsSync(join(folderRoot, served.path))) {
+        problems.push(`${entry.pack_id}: ${key} member path missing on disk`);
+      }
+    }
+  }
+  record(
+    "folder-layout",
+    problems.length === 0,
+    problems.length
+      ? problems.slice(0, 6).join("; ")
+      : `index.html ${indexSize} B (budget 2,000,000 B), ${dataChunks.length} data chunks, ${payloads} payloads at their member paths, no distribution zips`
+  );
 }
 
 // 6. Server build

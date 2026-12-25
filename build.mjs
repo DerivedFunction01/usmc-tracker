@@ -1,7 +1,7 @@
 /* Build-time Ports & Adapters static app build. */
 import { build } from "esbuild";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, relative, sep } from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { strFromU8, unzipSync } from "fflate";
@@ -9,14 +9,53 @@ import { strFromU8, unzipSync } from "fflate";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const targetArg = process.argv.find((a) => a.startsWith("--target="));
 const rawTarget = targetArg ? targetArg.slice("--target=".length) : "offline-file";
-if (rawTarget !== "offline-file" && rawTarget !== "hosted-web") {
-  console.error(`Invalid --target=${rawTarget}. Expected offline-file or hosted-web.`);
+if (rawTarget !== "offline-file" && rawTarget !== "hosted-web" && rawTarget !== "standalone-folder") {
+  console.error(`Invalid --target=${rawTarget}. Expected offline-file, hosted-web, or standalone-folder.`);
   process.exit(1);
 }
 const TARGET = rawTarget;
+const IS_FOLDER = TARGET === "standalone-folder";
 const API_BASE_URL = TARGET === "hosted-web" ? (process.env.API_BASE_URL || "/api") : "";
-const OUT_DIR = join(HERE, TARGET === "hosted-web" ? "dist-hosted" : "dist");
+const OUT_DIR = join(HERE, TARGET === "hosted-web" ? "dist-hosted" : IS_FOLDER ? "dist-folder" : "dist");
 const OUT = join(OUT_DIR, "tracker-app.html");
+
+/** The folder form's data registry: while the folder build runs,
+ * each virtual data module records its payload here under its key,
+ * and the build writes the payloads as data chunk files beside the
+ * folder's index.html (classic scripts assigning into
+ * globalThis.__TRACKER_FOLDER_DATA__), which the folder's modules
+ * read instead of an embedded copy. The standalone face's data
+ * stands in the layout, not in the document. */
+const FOLDER_DATA = new Map();
+
+/** Emit one virtual data module in the target's form. The hosted
+ * and single-file targets embed (embeddedContents, the standing
+ * base64 module); a data class the single-file form sheds emits its
+ * empty standing form instead (shedContents), so the file a user
+ * carries is the app and its starter records, not the library; the
+ * folder form records the payload for its data chunk and emits a
+ * read of the folder data registry with the same empty form as its
+ * fallback. */
+function emitDataModule(key, value, embeddedContents, fallbackSource, shedSingleFile) {
+  if (IS_FOLDER) {
+    FOLDER_DATA.set(key, value);
+    return {
+      contents: `export default (globalThis.__TRACKER_FOLDER_DATA__?.[${JSON.stringify(key)}] ?? ${fallbackSource});`,
+      loader: "js",
+    };
+  }
+  if (TARGET === "offline-file" && shedSingleFile) {
+    return { contents: `export default ${fallbackSource};`, loader: "js" };
+  }
+  return { contents: embeddedContents, loader: "js" };
+}
+
+/** The standing embedded form of a JSON payload: a base64 module
+ * that decodes to the parsed value. */
+function embeddedJsonModule(jsonText) {
+  const b64 = Buffer.from(jsonText, "utf8").toString("base64");
+  return `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`;
+}
 
 function toStringArray(val) {
   if (!Array.isArray(val)) return [];
@@ -126,11 +165,8 @@ const virtualEmbeddedMeshesPlugin = {
           rawJson = JSON.stringify(parsed);
         }
       }
-      const b64 = Buffer.from(rawJson, "utf8").toString("base64");
-      return {
-        contents: `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`,
-        loader: "js",
-      };
+      const key = isSecondary ? "embedded-meshes-mt" : "embedded-meshes-primary";
+      return emitDataModule(key, JSON.parse(rawJson), embeddedJsonModule(rawJson), `{"models":{}}`, true);
     });
   },
 };
@@ -163,11 +199,7 @@ const virtualPackDataPlugin = {
           }
         }
       }
-      const b64 = Buffer.from(JSON.stringify(byPack), "utf8").toString("base64");
-      return {
-        contents: `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`,
-        loader: "js",
-      };
+      return emitDataModule(`pack-data/${name}`, byPack, embeddedJsonModule(JSON.stringify(byPack)), `{}`, true);
     });
   },
 };
@@ -190,11 +222,14 @@ const virtualStarterRecordsPlugin = {
           byPack[entry.pack_id] = readFileSync(zipPath).toString("base64");
         }
       }
-      const b64 = Buffer.from(JSON.stringify(byPack), "utf8").toString("base64");
-      return {
-        contents: `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`,
-        loader: "js",
-      };
+      // The single-file form carries the starter records once, not
+      // double-encoded: the base64 zips stand as the module's own
+      // object, where the hosted form keeps the standing
+      // base64-of-JSON module.
+      const embedded = TARGET === "offline-file"
+        ? `export default ${JSON.stringify(byPack)};`
+        : embeddedJsonModule(JSON.stringify(byPack));
+      return emitDataModule("starter-records", byPack, embedded, `{}`, false);
     });
   },
 };
@@ -221,11 +256,7 @@ const virtualPackMmpTasksPlugin = {
           }
         }
       }
-      const b64 = Buffer.from(JSON.stringify(byPack), "utf8").toString("base64");
-      return {
-        contents: `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`,
-        loader: "js",
-      };
+      return emitDataModule("pack-mmp-tasks", byPack, embeddedJsonModule(JSON.stringify(byPack)), `{}`, false);
     });
   },
 };
@@ -266,25 +297,22 @@ function collectPackDocuments() {
   return byPack;
 }
 
-/** The documents payload the bundle carries, by target. The
- * offline single-file target embeds the corpus whole, by its own
- * design. The hosted target carries the catalogue only and marks
- * each pack lazy: the texts stand as files in the pack's own
- * served tree (the hosted build copies every pack beside the
- * document), and the documents port fetches them on first use, so
- * no load of the document pays the corpus's decode and parse. */
+/** The documents payload the hosted bundle carries: the
+ * source_manuals catalogue only, each pack marked lazy. The texts
+ * stand as files in the pack's own served tree (the hosted build
+ * copies every pack beside the document), and the documents port
+ * fetches them on first use, so no load of the document pays the
+ * corpus's decode and parse. The standalone forms carry the corpus
+ * in their own layout instead: the folder form's data chunks carry
+ * it whole, and the single-file document carries none of it, its
+ * budget being code, starter records, and shell seed data. */
 function packDocumentsModuleSource() {
   const byPack = collectPackDocuments();
-  if (TARGET === "hosted-web") {
-    const lazyByPack = {};
-    for (const [key, payload] of Object.entries(byPack)) {
-      lazyByPack[key] = { manuals: payload.manuals, texts: {}, lazy: true };
-    }
-    const b64 = Buffer.from(JSON.stringify(lazyByPack), "utf8").toString("base64");
-    return `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`;
+  const lazyByPack = {};
+  for (const [key, payload] of Object.entries(byPack)) {
+    lazyByPack[key] = { manuals: payload.manuals, texts: {}, lazy: true };
   }
-  const b64 = Buffer.from(JSON.stringify(byPack), "utf8").toString("base64");
-  return `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`;
+  return embeddedJsonModule(JSON.stringify(lazyByPack));
 }
 
 const virtualPackDocumentsPlugin = {
@@ -294,10 +322,13 @@ const virtualPackDocumentsPlugin = {
       path: args.path,
       namespace: "pack-documents",
     }));
-    buildApi.onLoad({ filter: /.*/, namespace: "pack-documents" }, () => ({
-      contents: packDocumentsModuleSource(),
-      loader: "js",
-    }));
+    buildApi.onLoad({ filter: /.*/, namespace: "pack-documents" }, () => {
+      if (TARGET === "hosted-web") {
+        return { contents: packDocumentsModuleSource(), loader: "js" };
+      }
+      const byPack = collectPackDocuments();
+      return emitDataModule("pack-documents", byPack, embeddedJsonModule(JSON.stringify(byPack)), `{}`, true);
+    });
   },
 };
 
@@ -323,11 +354,7 @@ const virtualPackVehicleStatePlugin = {
           }
         }
       }
-      const b64 = Buffer.from(JSON.stringify(byPack), "utf8").toString("base64");
-      return {
-        contents: `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`,
-        loader: "js",
-      };
+      return emitDataModule("pack-vehicle-state", byPack, embeddedJsonModule(JSON.stringify(byPack)), `{}`, false);
     });
   },
 };
@@ -363,11 +390,7 @@ const virtualPackQ5ArchetypesPlugin = {
         collect(join(HERE, "packs", entry.pack_id, "assets", "tools", "q5-grouped"), out);
         if (Object.keys(out).length > 0) byPack[entry.pack_id] = out;
       }
-      const b64 = Buffer.from(JSON.stringify(byPack), "utf8").toString("base64");
-      return {
-        contents: `const _b=atob(${JSON.stringify(b64)});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);export default JSON.parse(new TextDecoder().decode(_u));`,
-        loader: "js",
-      };
+      return emitDataModule("pack-q5-archetypes", byPack, embeddedJsonModule(JSON.stringify(byPack)), `{}`, false);
     });
   },
 };
@@ -382,64 +405,22 @@ const inlineCssImportsPlugin = {
   },
 };
 
-const result = await build({
-  entryPoints: [join(HERE, "src", "main.tsx")],
-  bundle: true,
-  format: "iife",
-  platform: "browser",
-  target: ["es2022"],
-  minify: true,
-  treeShaking: true,
-  external: ["node:fs", "node:crypto", "fs", "crypto", "path"],
-  define: {
-    "process.env.NODE_ENV": '"production"',
-    __BUILD_TARGET__: JSON.stringify(TARGET),
-    __API_BASE_URL__: JSON.stringify(API_BASE_URL),
-  },
-  banner: {
-    js: `var __PACK_REGISTRY__=(()=>{const _b=atob(${JSON.stringify(Buffer.from(JSON.stringify(PACK_REGISTRY), "utf8").toString("base64"))});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);return JSON.parse(new TextDecoder().decode(_u));})();`,
-  },
-  plugins: [
-    inlineCssImportsPlugin,
-    virtualEmbeddedMeshesPlugin,
-    virtualPackDataPlugin,
-    virtualStarterRecordsPlugin,
-    virtualPackMmpTasksPlugin,
-    virtualPackDocumentsPlugin,
-    virtualPackVehicleStatePlugin,
-    virtualPackQ5ArchetypesPlugin,
-  ],
-  loader: { ".css": "text" },
-  write: false,
-  logLevel: "info",
-});
-
-let js = new TextDecoder().decode(result.outputFiles[0].contents);
-js = js.replaceAll("</script", "<\\/script");
-
-const html = `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="favicon.ico">
-<title>Inventory Tracker</title>
-</head>
-<body>
-<div id="root"></div>
-<script>
-${js}
-</script>
-</body>
-</html>
-`;
-mkdirSync(dirname(OUT), { recursive: true });
-writeFileSync(OUT, html);
+const BUILD_PLUGINS = [
+  inlineCssImportsPlugin,
+  virtualEmbeddedMeshesPlugin,
+  virtualPackDataPlugin,
+  virtualStarterRecordsPlugin,
+  virtualPackMmpTasksPlugin,
+  virtualPackDocumentsPlugin,
+  virtualPackVehicleStatePlugin,
+  virtualPackQ5ArchetypesPlugin,
+];
 
 /* The icon stands as its own asset at the icon path, so the host's
  * fallback never answers an icon request with the document. */
 const FAVICON_SRC = join(HERE, "assets", "favicon.ico");
 if (existsSync(FAVICON_SRC)) {
+  mkdirSync(OUT_DIR, { recursive: true });
   cpSync(FAVICON_SRC, join(OUT_DIR, "favicon.ico"), { force: true });
 }
 
@@ -534,6 +515,260 @@ function emitCarriageBridge(outDir) {
   }
 }
 
+
+/** The served payload index for the folder form, derived per pack
+ * from its asset pack: every payload the pack's asset manifest
+ * carries (and every member standing in the archive beside the
+ * carried set) is indexed by storage key with the path it is served
+ * at and the hash its manifest declares, so the client fetches
+ * payloads per file on use and verifies the hash on use, and no
+ * face ever ingests the whole archive at mount. A payload's served
+ * path is the tree file its content hash names (payloads stand
+ * extracted in the pack trees); a payload no tree file carries is
+ * extracted from the archive into the hosted tree at its member
+ * path. The asset pack itself is fetched state: it stands in the
+ * tree as a build input, not as a tracked file the build may
+ * assume; where it does not stand, no index is derived for the
+ * pack and its payloads stand by the import act alone. */
+function deriveServedPayloadIndexes(outDir) {
+  const byHash = new Map();
+  const hashWalk = (dir) => {
+    for (const name of readdirSync(dir).sort()) {
+      const p = join(dir, name);
+      if (statSync(p).isDirectory()) {
+        hashWalk(p);
+        continue;
+      }
+      if (name.endsWith(".zip")) continue;
+      const hash = createHash("sha256").update(readFileSync(p)).digest("hex");
+      if (!byHash.has(hash)) {
+        byHash.set(hash, relative(outDir, p).split(sep).join("/"));
+      }
+    }
+  };
+  for (const entry of PACK_REGISTRY) {
+    const dir = join(outDir, "packs", entry.pack_id);
+    if (existsSync(dir)) hashWalk(dir);
+  }
+  for (const entry of PACK_REGISTRY) {
+    if (!entry.has_asset_pack || !entry.asset_pack_file) continue;
+    const zipPath = join(HERE, "packs", entry.pack_id, entry.asset_pack_file);
+    if (!existsSync(zipPath)) continue;
+    const files = unzipSync(new Uint8Array(readFileSync(zipPath)));
+    const manifestRaw = files["pack-manifest.json"] ?? files["assets-manifest.json"];
+    if (!manifestRaw) continue;
+    const manifest = JSON.parse(strFromU8(manifestRaw));
+    const entries = {};
+    const extractMember = (memberName) => {
+      const served = `packs/${entry.pack_id}/${memberName}`;
+      const target = join(outDir, served);
+      mkdirSync(dirname(target), { recursive: true });
+      writeFileSync(target, files[memberName]);
+      return served;
+    };
+    const carried = Array.isArray(manifest.carried) ? manifest.carried : [];
+    const carriedKeys = new Set();
+    for (const e of carried) {
+      const key = String(e?.storage_key || "");
+      if (!key) continue;
+      carriedKeys.add(key);
+      const memberName = `assets/${key}`;
+      let path = byHash.get(String(e.sha256));
+      if (!path) {
+        if (!files[memberName]) continue;
+        path = extractMember(memberName);
+      }
+      entries[key] = {
+        path,
+        sha256: String(e.sha256),
+        byte_size: Number(e.byte_size ?? files[memberName]?.length ?? 0),
+        kind: String(e.kind ?? ""),
+      };
+    }
+    for (const [name, bytes] of Object.entries(files)) {
+      if (!name.startsWith("assets/")) continue;
+      const key = name.slice("assets/".length);
+      if (carriedKeys.has(key) || entries[key]) continue;
+      const hash = createHash("sha256").update(bytes).digest("hex");
+      const path = byHash.get(hash) ?? extractMember(name);
+      entries[key] = {
+        path,
+        sha256: hash,
+        byte_size: bytes.length,
+        kind: key.includes(".") ? key.slice(key.lastIndexOf(".") + 1) : "",
+      };
+    }
+    writeFileSync(
+      join(outDir, "packs", entry.pack_id, "asset-payloads.json"),
+      JSON.stringify({ pack_id: entry.pack_id, entries }) + "\n"
+    );
+    console.log(`served payload index [${entry.pack_id}]: ${Object.keys(entries).length} payloads`);
+  }
+}
+
+/** The folder form's emission: the build creates the layout the
+ * standalone face needs instead of a monolith. The document is a
+ * thin index.html: the pack registry and the packs' data stand in
+ * data chunk files beside it as classic scripts, and the code
+ * stands in per-destination chunks under assets/. The packs stand
+ * exploded in place under packs/<pack-id>/ in the contract's
+ * layout: the pack tree whole, minus its distribution zips (a
+ * transport form, never a served input), with the asset pack's
+ * members exploded over it at their content-addressed member
+ * paths. The served payload index is derived over the folder in
+ * the standing form, so payloads resolve from the tree by relative
+ * path through the same seam the hosted face uses. The folder
+ * travels as a transport zip and is used exploded. */
+async function buildFolderForm() {
+  mkdirSync(join(OUT_DIR, "assets"), { recursive: true });
+  await build({
+    entryPoints: [join(HERE, "src", "main.tsx")],
+    bundle: true,
+    format: "esm",
+    splitting: true,
+    outdir: join(OUT_DIR, "assets"),
+    entryNames: "[name]",
+    chunkNames: "chunk-[hash]",
+    platform: "browser",
+    target: ["es2022"],
+    minify: true,
+    treeShaking: true,
+    external: ["node:fs", "node:crypto", "fs", "crypto", "path"],
+    define: {
+      "process.env.NODE_ENV": '"production"',
+      __BUILD_TARGET__: JSON.stringify("offline-file"),
+      __API_BASE_URL__: JSON.stringify(""),
+    },
+    plugins: BUILD_PLUGINS,
+    loader: { ".css": "text" },
+    logLevel: "info",
+  });
+  mkdirSync(join(OUT_DIR, "data"), { recursive: true });
+  writeFileSync(
+    join(OUT_DIR, "data", "pack-registry.js"),
+    `globalThis.__PACK_REGISTRY__=${JSON.stringify(PACK_REGISTRY)};\n`
+  );
+  const dataScripts = ["data/pack-registry.js"];
+  for (const key of [...FOLDER_DATA.keys()].sort()) {
+    const fileName = `${key.replace(/\//g, "__")}.js`;
+    writeFileSync(
+      join(OUT_DIR, "data", fileName),
+      `globalThis.__TRACKER_FOLDER_DATA__=globalThis.__TRACKER_FOLDER_DATA__||{};globalThis.__TRACKER_FOLDER_DATA__[${JSON.stringify(key)}]=${JSON.stringify(FOLDER_DATA.get(key))};\n`
+    );
+    dataScripts.push(`data/${fileName}`);
+  }
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico">
+<title>Inventory Tracker</title>
+</head>
+<body>
+<div id="root"></div>
+${dataScripts.map((s) => `<script src="${s}"></script>`).join("\n")}
+<script type="module" src="assets/main.js"></script>
+</body>
+</html>
+`;
+  writeFileSync(join(OUT_DIR, "index.html"), html);
+  for (const entry of PACK_REGISTRY) {
+    const srcPack = join(HERE, "packs", entry.pack_id);
+    if (!existsSync(srcPack)) continue;
+    const destPack = join(OUT_DIR, "packs", entry.pack_id);
+    cpSync(srcPack, destPack, {
+      recursive: true,
+      force: true,
+      filter: (src) => {
+        const base = src.split(sep).pop() ?? "";
+        return base !== entry.asset_pack_file && base !== entry.records_pack_file;
+      },
+    });
+    if (entry.asset_pack_file) {
+      const zipPath = join(srcPack, entry.asset_pack_file);
+      if (existsSync(zipPath)) {
+        const files = unzipSync(new Uint8Array(readFileSync(zipPath)));
+        for (const [name, bytes] of Object.entries(files)) {
+          if (name.endsWith("/")) continue;
+          const target = join(destPack, name);
+          mkdirSync(dirname(target), { recursive: true });
+          writeFileSync(target, bytes);
+        }
+      }
+    }
+  }
+  writeFileSync(join(OUT_DIR, "packs", "registry.json"), JSON.stringify({ packs: PACK_REGISTRY }, null, 2) + "\n");
+  deriveServedPayloadIndexes(OUT_DIR);
+  // Every carried payload stands at its content-addressed member
+  // path in the folder, so the index names that path for each
+  // payload it serves: a payload's bytes can also stand at a
+  // semantic tree path, which the derivation's first-carrier walk
+  // may name first, and the folder's served identity for a payload
+  // is its member path.
+  for (const entry of PACK_REGISTRY) {
+    const indexPath = join(OUT_DIR, "packs", entry.pack_id, "asset-payloads.json");
+    if (!existsSync(indexPath)) continue;
+    const index = JSON.parse(readFileSync(indexPath, "utf8"));
+    for (const [key, served] of Object.entries(index.entries)) {
+      if (existsSync(join(OUT_DIR, "packs", entry.pack_id, "assets", key))) {
+        served.path = `packs/${entry.pack_id}/assets/${key}`;
+      }
+    }
+    writeFileSync(indexPath, JSON.stringify(index) + "\n");
+  }
+  console.log(`artifact [standalone-folder]: ${join(OUT_DIR, "index.html")} (${html.length} bytes, ${PACK_REGISTRY.length} starter packs registered)`);
+}
+
+if (IS_FOLDER) {
+  await buildFolderForm();
+} else {
+const result = await build({
+  entryPoints: [join(HERE, "src", "main.tsx")],
+  bundle: true,
+  format: "iife",
+  platform: "browser",
+  target: ["es2022"],
+  minify: true,
+  treeShaking: true,
+  external: ["node:fs", "node:crypto", "fs", "crypto", "path"],
+  define: {
+    "process.env.NODE_ENV": '"production"',
+    __BUILD_TARGET__: JSON.stringify(TARGET),
+    __API_BASE_URL__: JSON.stringify(API_BASE_URL),
+  },
+  banner: {
+    js: `var __PACK_REGISTRY__=(()=>{const _b=atob(${JSON.stringify(Buffer.from(JSON.stringify(PACK_REGISTRY), "utf8").toString("base64"))});const _u=new Uint8Array(_b.length);for(let i=0;i<_b.length;i++)_u[i]=_b.charCodeAt(i);return JSON.parse(new TextDecoder().decode(_u));})();`,
+  },
+  plugins: BUILD_PLUGINS,
+  loader: { ".css": "text" },
+  write: false,
+  logLevel: "info",
+});
+
+let js = new TextDecoder().decode(result.outputFiles[0].contents);
+js = js.replaceAll("</script", "<\\/script");
+
+const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico">
+<title>Inventory Tracker</title>
+</head>
+<body>
+<div id="root"></div>
+<script>
+${js}
+</script>
+</body>
+</html>
+`;
+mkdirSync(dirname(OUT), { recursive: true });
+writeFileSync(OUT, html);
+
+
 if (TARGET === "hosted-web") {
   writeFileSync(join(OUT_DIR, "index.html"), html);
   mkdirSync(join(OUT_DIR, "packs"), { recursive: true });
@@ -541,3 +776,4 @@ if (TARGET === "hosted-web") {
   emitCarriageBridge(OUT_DIR);
 }
 console.log(`artifact [${TARGET}]: ${OUT} (${html.length} bytes, ${PACK_REGISTRY.length} starter packs registered)`);
+}

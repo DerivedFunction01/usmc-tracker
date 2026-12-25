@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Menu, PackageOpen, Search } from "lucide-react";
 import {
   Badge,
@@ -54,24 +54,29 @@ import {
   type MmpServedStanding,
 } from "./persistedState";
 import { PacksDrawer } from "./PacksDrawer";
-import { Home } from "../views/Home";
-import { Settings } from "../views/Settings";
-import { Register } from "../views/find/Register";
-import { Place } from "../views/find/Place";
-import { Plates } from "../views/find/Plates";
-import { IdentifySheet } from "../views/find/Identify";
-import { Identify } from "../views/find/Identify";
-import { Sessions } from "../views/record/Sessions";
-import { Media } from "../views/record/Media";
-import { Readiness } from "../views/plan/Readiness";
-import { Mmp } from "../views/plan/Mmp";
-import { WorkPackages } from "../views/plan/WorkPackages";
-import { Triage } from "../views/handoff/Triage";
-import { Custody } from "../views/handoff/Custody";
-import { PrintStudio } from "../views/handoff/PrintStudio";
-import { IoWorkspace } from "../views/handoff/IoWorkspace";
-import { AuditPacket } from "../views/audit/AuditPacket";
-import { ModelInspect } from "../views/inspect/ModelInspect";
+
+// Destination views load per destination: in the folder form's
+// split build each stands in its own chunk beside index.html, and
+// in the single-file builds the same boundaries fold back into the
+// one bundle, so every form carries the same destinations.
+const Home = lazy(() => import("../views/Home").then((m) => ({ default: m.Home })));
+const Settings = lazy(() => import("../views/Settings").then((m) => ({ default: m.Settings })));
+const Register = lazy(() => import("../views/find/Register").then((m) => ({ default: m.Register })));
+const Place = lazy(() => import("../views/find/Place").then((m) => ({ default: m.Place })));
+const Plates = lazy(() => import("../views/find/Plates").then((m) => ({ default: m.Plates })));
+const IdentifySheet = lazy(() => import("../views/find/Identify").then((m) => ({ default: m.IdentifySheet })));
+const Identify = lazy(() => import("../views/find/Identify").then((m) => ({ default: m.Identify })));
+const Sessions = lazy(() => import("../views/record/Sessions").then((m) => ({ default: m.Sessions })));
+const Media = lazy(() => import("../views/record/Media").then((m) => ({ default: m.Media })));
+const Readiness = lazy(() => import("../views/plan/Readiness").then((m) => ({ default: m.Readiness })));
+const Mmp = lazy(() => import("../views/plan/Mmp").then((m) => ({ default: m.Mmp })));
+const WorkPackages = lazy(() => import("../views/plan/WorkPackages").then((m) => ({ default: m.WorkPackages })));
+const Triage = lazy(() => import("../views/handoff/Triage").then((m) => ({ default: m.Triage })));
+const Custody = lazy(() => import("../views/handoff/Custody").then((m) => ({ default: m.Custody })));
+const PrintStudio = lazy(() => import("../views/handoff/PrintStudio").then((m) => ({ default: m.PrintStudio })));
+const IoWorkspace = lazy(() => import("../views/handoff/IoWorkspace").then((m) => ({ default: m.IoWorkspace })));
+const AuditPacket = lazy(() => import("../views/audit/AuditPacket").then((m) => ({ default: m.AuditPacket })));
+const ModelInspect = lazy(() => import("../views/inspect/ModelInspect").then((m) => ({ default: m.ModelInspect })));
 
 const MMP_REF_DATE = "2026-12-20";
 
@@ -515,6 +520,13 @@ export function App() {
             </section>
           ) : (
           <RouteErrorBoundary routeKey={view} onRecover={() => navigate("home")}>
+            <Suspense
+              fallback={
+                <section>
+                  <h2 className="ui-view-title">{destinationLabel(view)}</h2>
+                </section>
+              }
+            >
             {view === "home" && <Home packName={shellTitle} groups={groups} onNavigate={navigate} />}
             {view === "register" && (
               <Register
@@ -609,6 +621,7 @@ export function App() {
                 onOperator={setOperator}
               />
             )}
+            </Suspense>
           </RouteErrorBoundary>
           )}
         </main>
@@ -621,13 +634,15 @@ export function App() {
       )}
 
       <PacksDrawer open={packsOpen} onClose={() => setPacksOpen(false)} operator={operator} />
-      <IdentifySheet
-        open={identifyOpen}
-        onClose={() => setIdentifyOpen(false)}
-        onOpenPlace={(locationId) => navigate("place", locationId)}
-        onJoinSession={(sessionId) => navigate("sessions", sessionId)}
-        onOpenPlate={openPlateAtItem}
-      />
+      <Suspense fallback={null}>
+        <IdentifySheet
+          open={identifyOpen}
+          onClose={() => setIdentifyOpen(false)}
+          onOpenPlace={(locationId) => navigate("place", locationId)}
+          onJoinSession={(sessionId) => navigate("sessions", sessionId)}
+          onOpenPlate={openPlateAtItem}
+        />
+      </Suspense>
       <CommandPalette
         open={paletteOpen}
         onClose={() => {
