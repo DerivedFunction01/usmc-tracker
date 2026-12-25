@@ -112,7 +112,7 @@ Wave 1 stands up the runner, registry, denylist backstop (`S1`), and all 17 deco
 | `adapter-call-census` | Notice-only census of callers per boundary interface | new | queued (S4) |
 | `staging-diff-form` | C4: single conflict envelope form | new | queued (S4) |
 
-### Shell & Apparatus Scanners (12 legs: 5 mechanized + 7 rendered - S7, `queued`)
+### Shell & Apparatus Scanners (13 legs: 5 mechanized + 8 rendered - S7, `queued`)
 
 | Scanner | Class Convicted | Origin | Status |
 | --- | --- | --- | --- |
@@ -128,6 +128,7 @@ Wave 1 stands up the runner, registry, denylist backstop (`S1`), and all 17 deco
 | `page-growth` | Document height delta on covered overlay controls | adapted (starter) | queued (S7) |
 | `dead-click` | Observable effect required on enabled landmark controls | adapted (starter) | queued (S7) |
 | `parity` | Pixel diff against approved design reference | adapted (starter) | queued (S7) |
+| `css-coverage` | Class a shipped component carries standing as no rest rule in any loaded stylesheet (the undefined-class class, RP-300) | new | implemented |
 
 ### Data & Provenance Scanners (5 scanners - S6, `queued`)
 
