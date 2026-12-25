@@ -168,6 +168,17 @@ function checkStructureHygiene(root) {
   const folderCounts = new Map();
   for (const p of walkRepoFiles(root)) {
     const parent = relPosix(root, dirname(p)) || ".";
+    // The pack-asset layout specification (section 2) carries the
+    // directory cap's index exclusion: class manifests at a pack's
+    // assets/ root are that subtree's index, not its content, and
+    // stand outside the cap's count at any class count. The
+    // pack-layout leg applies the exclusion under the same shared
+    // cap constants; this leg reads the same folders, so it counts
+    // them the same way. Content files at the root count in full.
+    const parts = parent.split("/");
+    const isPackAssetsRoot =
+      parts.length >= 3 && parts[parts.length - 3] === "packs" && parts[parts.length - 1] === "assets";
+    if (isPackAssetsRoot && p.split(sep).pop().endsWith("-manifest.json")) continue;
     folderCounts.set(parent, (folderCounts.get(parent) || 0) + 1);
   }
   const viewsIterSubfolders = [];

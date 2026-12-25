@@ -225,6 +225,16 @@ const OPTIONAL_ITEM_COLUMNS = ["qty_required_raw", "qty_on_hand_raw", "nsn", "pa
 const KNOWN_SCHEMA_MISMATCHES = { shortfalls: { class: "shortfall_class" } };
 const CREATE_TABLE_RE = /CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*\((.*?)\);/gis;
 const PRAGMA_TABLE_INFO_RE = /PRAGMA\s+table_info\(\s*['"]?([A-Za-z_][A-Za-z0-9_]*)['"]?\s*\)/gi;
+// The guarded-column form's single owner (src/core/queries.ts)
+// reads a table's columns through tableColumns(db, "<table>"),
+// whose body is the PRAGMA table_info read, and selects an
+// optional column only through guardedExpr(cols, "<qualifier>",
+// "<column>") or a .has("<column>") gate on that set. A file that
+// guards through the owner stands on the same evidence as a file
+// carrying the literal PRAGMA text, so the guard recognition
+// below takes the owner's forms as well as the literal ones.
+const TABLE_COLUMNS_CALL_RE = /tableColumns\(\s*db\s*,\s*['"]([A-Za-z_][A-Za-z0-9_]*)['"]\s*\)/g;
+const SQL_CONTEXT_RE = /\bSELECT\s|\bFROM\s|db\.query|queryOne\s*\(/;
 
 function parseColumnsFromBody(body) {
   const cols = new Set();
@@ -303,6 +313,9 @@ export function checkSchemaSqlContract(repoRoot) {
     PRAGMA_TABLE_INFO_RE.lastIndex = 0;
     let pm;
     while ((pm = PRAGMA_TABLE_INFO_RE.exec(txt)) !== null) guardedTables.add(pm[1].toLowerCase());
+    TABLE_COLUMNS_CALL_RE.lastIndex = 0;
+    let tm;
+    while ((tm = TABLE_COLUMNS_CALL_RE.exec(txt)) !== null) guardedTables.add(tm[1].toLowerCase());
     const lines = pySplitlines(txt);
 
     lines.forEach((line, i) => {
@@ -335,14 +348,19 @@ export function checkSchemaSqlContract(repoRoot) {
 
       for (const optCol of OPTIONAL_ITEM_COLUMNS) {
         const quotedRe = new RegExp(`["'\`][^"'\`]*\\b${optCol}\\b[^"'\`]*["'\`]`);
-        const sqlRef = new RegExp(`\\bi\\.${optCol}\\b`).test(code) || (
+        // The i.<column> limb reads SQL alias references only:
+        // without SQL evidence in the surrounding window the same
+        // shape is a plain script member access on a served row,
+        // which selects nothing.
+        const aliasRef = new RegExp(`\\bi\\.${optCol}\\b`).test(code) && SQL_CONTEXT_RE.test(ctxWindow);
+        const sqlRef = aliasRef || (
           quotedRe.test(code) &&
           /\bFROM\s+items\b|\bSELECT\s+/i.test(ctxWindow) &&
           !/PRAGMA\s+table_info|\.has\(|\.includes\(/.test(code)
         );
         if (!sqlRef) continue;
         const hasPragma = guardedTables.has("items");
-        const hasColGuard = new RegExp(`\\.has\\(\\s*['"]${optCol}['"]\\s*\\)|\\.includes\\(\\s*['"]${optCol}['"]\\s*\\)`).test(txt);
+        const hasColGuard = new RegExp(`\\.has\\(\\s*['"]${optCol}['"]\\s*\\)|\\.includes\\(\\s*['"]${optCol}['"]\\s*\\)|guardedExpr\\([^)]*['"]${optCol}['"]\\s*\\)`).test(txt);
         if (!(hasPragma && hasColGuard)) {
           findings.push(makeFinding(
             "schema_sql_contract", `unguarded-optional-col-${optCol}`, "error", rel,
