@@ -2,9 +2,9 @@
   "ceiling_lines": 1600,
   "ceiling_basis": "the frontend rework design of record (2026-12-23-frontend-rework-design.md): the rebuilt kit stands in five family sheets plus the view-surface sheet under a 1600-line aggregate budget; the shell stack is deleted whole by the discard",
   "baseline": {
-    "measured_on": "header cure tree (branch header-cure-2026-12-25 over dev c6fdf9b): 6 CSS files, 1033 total lines, 0 duplicated selectors, 0 unowned loaded sheets, 0 unloaded sheets; restated at the measured count - the growth over the 1028 cp046 delta cures baseline is this act's ui-toolbar-btn base rule family in primitives.css (5 lines), the missing base rule for the kit ToolbarButton primitive whose absence rendered the header Search and Packs buttons in the browser's native form, standing landed with the cure",
+    "measured_on": "css-coverage 42 cures tree (branch css-coverage-42-cures-2026-12-25 over dev 57a9f0d): 6 CSS files, 1077 total lines, 0 duplicated selectors, 0 unowned loaded sheets, 0 unloaded sheets; restated at the measured count - the growth over the 1033 header cure baseline is this act's 44 authored rule lines across the five family sheets (primitives 7, layout 6, overlays 7, media 6, views 18), the rest rules for the 42 undefined-class instances the css-coverage leg convicted on dev (RP-300), each authored in its owning sheet in the kit's standing form, standing landed with the cure",
     "duplicate_selectors": [],
-    "total_lines": 1033,
+    "total_lines": 1077,
     "unowned_loaded": [],
     "unloaded": []
   }

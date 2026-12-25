@@ -21,6 +21,7 @@ dialog.ui-modal::backdrop { background: var(--gc4-c-069); }
 .ui-menu { display: flex; flex-direction: column; gap: 2px; padding: 6px; min-width: 200px; }
 .ui-menu-item { display: flex; justify-content: space-between; gap: 12px; width: 100%; text-align: left; }
 .ui-menu-hint { color: var(--muted); font-size: 11.5px; }
+.ui-palette { display: flex; flex-direction: column; min-width: 0; }
 .ui-palette-head { display: flex; gap: 8px; align-items: center; }
 .ui-palette-head .ui-input { flex: 1 1 auto; }
 .ui-palette-list { display: flex; flex-direction: column; gap: 1px; margin-top: 8px; max-height: 50vh; overflow-y: auto; }
@@ -43,3 +44,9 @@ dialog.ui-modal::backdrop { background: var(--gc4-c-069); }
 .ui-toast-bad { border-left-color: var(--bi-bad); background: var(--bi-bad-soft); }
 .ui-empty-state { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px 12px; text-align: center; color: var(--muted); }
 .ui-empty-strip { display: flex; align-items: center; gap: 8px; padding: 8px 10px; font-size: 12.5px; color: var(--muted); border: 1px dashed var(--border); border-radius: var(--radius-sm); }
+.ui-empty-state-copy { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.ui-empty-state-msg { font-size: 13px; font-weight: 600; color: var(--text); }
+.ui-empty-state-detail { font-size: 12px; }
+.ui-empty-state-action { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.ui-empty-state-compact { padding: 10px 8px; gap: 5px; }
+.ui-empty-strip-msg { flex: 1 1 auto; min-width: 0; }

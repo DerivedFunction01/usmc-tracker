@@ -192,7 +192,7 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
 
       {staged.length > 0 && (
         <div className="io-table-wrap">
-          <table className="sm-q-table io-stage-table" data-testid="io-staging-table" aria-label="Smart Paste staging diff table">
+          <table className="sm-q-table" data-testid="io-staging-table" aria-label="Smart Paste staging diff table">
             <thead>
               <tr>
                 <th>Row</th>

@@ -273,7 +273,7 @@ export function MmpCalendarView({
           {agendaGroups.map(([date, list]) => (
             <div key={date} className="mmp-agenda-day">
               <div className="mmp-agenda-date">{date}{date === refDate ? " (TODAY)" : ""}</div>
-              <div className="table-scroll"><table className="ui-data-table sm-q-table mmp-agenda-table">
+              <div className="ui-data-table-scroll"><table className="ui-data-table sm-q-table mmp-agenda-table">
                 <thead>
                   <tr>
                     <th>UID</th>

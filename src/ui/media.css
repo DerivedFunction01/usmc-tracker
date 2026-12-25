@@ -40,6 +40,10 @@
 .ui-mv-pager-count { font-size: 12px; font-weight: 600; color: var(--bi-ink-muted); min-width: 44px; text-align: center; }
 .ui-mv-region-box { position: absolute; border: 1.5px solid var(--bi-accent); background: var(--bi-accent-soft); opacity: 0.72; border-radius: var(--radius-xs, 3px); pointer-events: auto; transition: opacity 0.12s ease, border-width 0.12s ease; }
 .ui-mv-region-idx { position: absolute; top: 3px; left: 3px; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; font-size: 11px; font-weight: 700; line-height: 1; border-radius: 999px; background: var(--bi-surface); color: var(--bi-accent); border: 1px solid var(--bi-accent); }
+.ui-mv-region-idx.is-corner-tl { top: 3px; left: 3px; }
+.ui-mv-region-idx.is-corner-tr { top: 3px; right: 3px; left: auto; }
+.ui-mv-region-idx.is-corner-br { bottom: 3px; right: 3px; top: auto; left: auto; }
+.ui-mv-region-idx.is-corner-bl { bottom: 3px; left: 3px; top: auto; }
 .ui-mv-region-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 12px; border-top: 1px solid var(--bi-border); background: var(--bi-surface); }
 .ui-mv-hotspot-label { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; font-size: 11.5px; line-height: 1.25; font-weight: 600; background: var(--bi-surface-alt); color: var(--bi-ink); border: 1px solid var(--bi-border-strong); border-radius: 999px; white-space: nowrap; cursor: pointer; }
 .ui-mv-legend-num { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 3px; font-size: 10.5px; font-weight: 700; border-radius: 999px; background: var(--bi-surface); color: var(--bi-accent); border: 1px solid var(--bi-accent); }
@@ -193,6 +197,7 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
 .vc-action-row { display: flex; flex-direction: row; gap: 4px; width: 100%; }
 .vc-action-btn { flex: 1 1 0; min-height: 44px; min-width: 44px; height: 44px; padding: 0 4px; font: 700 10.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--bi-ink); background: var(--bi-surface-alt); border: 1px solid var(--bi-border-strong); border-radius: var(--radius-xs); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
 .vc-action-btn.active { color: var(--bi-surface); background: var(--bi-accent); border-color: var(--bi-accent); }
+.vc-iso-action { cursor: pointer; }
 .amv-stage-layout { flex-direction: column; gap: 6px; }
 .amv-vc-rail { width: 100%; }
 .amv-vc-rail .vc-wrap, .vc-wrap { flex-direction: row; flex-wrap: nowrap; justify-content: space-between; width: 100%; padding: 4px 6px; gap: 6px; }
@@ -237,6 +242,7 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
 .ui-mv-route-body .amv-wrap { height: 100%; }
 .ui-mapview { display: flex; flex-direction: column; gap: 8px; }
 .ui-mapview-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.ui-mapview-walk, .ui-mapview-picture { min-width: 0; }
 .ui-map-tile { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); font: inherit; cursor: pointer; text-align: left; min-height: var(--row-h-touch); box-sizing: border-box; }
 .ui-map-tile.is-selected { border-color: var(--active-border); outline: 2px solid var(--active-border); }
 .ui-map-tile-name { font-size: 12.5px; font-weight: 600; overflow-wrap: anywhere; }

@@ -96,7 +96,7 @@ export function DataTable<T>({
 
   return (
     <div className={`ui-data-table-root ${className}`.trim()}>
-      <div className="table-scroll ui-data-table-scroll">
+      <div className="ui-data-table-scroll">
         <table className="ui-data-table" aria-label={ariaLabel}>
           <thead>
             <tr>

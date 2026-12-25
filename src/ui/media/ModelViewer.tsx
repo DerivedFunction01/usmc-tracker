@@ -637,7 +637,7 @@ export function ModelViewer({
         <div className="amv-stage-layout"><div className="amv-stage">
           <canvas
             ref={canvasRef} width={960} height={540}
-            className={`amv-canvas${lockOrbit ? " orbit-locked" : ""}`}
+            className="amv-canvas"
             data-testid="viewer-3d-canvas"
             onPointerDown={(e) => {
               pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });

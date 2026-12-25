@@ -237,7 +237,7 @@ export function Readiness({ onNavigate }: Props) {
               {analytics.items.length.toLocaleString()} items, grand total {matrix.grandTotal.toLocaleString()}
             </span>
           </div>
-          <div className="table-scroll ui-data-table-scroll">
+          <div className="ui-data-table-scroll">
             <table className="ui-data-table" aria-label="Pivot matrix">
               <thead>
                 <tr>

@@ -426,8 +426,8 @@ export function ChecklistsPanel() {
                   );
                 })}
                 {section.key === "inventory" && open.appendix.length > 0 && (
-                  <div className="table-scroll">
-                    <table className="ui-data-table chk-appendix-table">
+                  <div className="ui-data-table-scroll">
+                    <table className="ui-data-table">
                       <thead>
                         <tr>
                           <th>Item</th>
