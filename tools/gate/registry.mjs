@@ -30,6 +30,8 @@ const JS_FAMILIES = {
   "tools/gate/scanners/release/repo-portability-denylist.mjs": "portability",
   "tools/gate/scanners/typographic-separators.mjs": "typographic-separators",
   "tools/gate/scanners/served-vocabulary.mjs": "served-vocabulary",
+  "tools/gate/scanners/carriage/document-weight-budget.mjs": "document-weight",
+  "tools/gate/scanners/carriage/carriage-form.mjs": "carriage-form",
   "tools/gate/scanners/release/version-parity.mjs": "release",
   "tools/gate/scanners/data/manifest-identity.mjs": "data",
   "tools/gate/scanners/data/privacy-gate-counted.mjs": "data",

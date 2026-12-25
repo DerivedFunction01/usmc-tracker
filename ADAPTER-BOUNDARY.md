@@ -9,7 +9,7 @@
 | Interface | `offline-file` (Gov-PC `file://`) | `hosted-web` (Vercel / Node API) | Domain Invariant |
 | --- | --- | --- | --- |
 | **Storage (`StorageAdapter`)** | IndexedDB + user-selected `.zip`/`.xlsx` snapshots | HTTP `/api/state` over `StateStore` (`FileStateStore` dev / pluggable DB prod) | Same snapshot bytes, canonical SHA-256 hash (`canonicalizeValue()`), and `mosId` tagging |
-| **Assets (`AssetsAdapter`)** | In-memory `.zip` loader (`src/core/packio.ts` (`fflate`) + `src/core/hash.ts`) | HTTP asset fetch scoped by pack manifest | Same `manifest.json` + `.obj`/`.svg` paths |
+| **Assets (`AssetsAdapter`)** | The import act's zip loader (user-supplied bytes, per-payload sha256 verification at ingest through `src/core/hash.ts`), plus the folder form's same-tree relative resolution | Per-payload HTTP fetch through the carriage index derived from the pack manifest's declarations: content-addressed object paths, cache-first from the IndexedDB cache, sha256 verified on use; no whole-zip fetch | The same manifest declarations and the same sha256 for every payload on both faces; a private payload class resolves through this same adapter against a private store |
 | **Sync & Auth (`SyncAuthAdapter`)** | Single-user manual staging diff | SSO + server sync (`PUT /api/state` with `ETag`/`base_hash` `409` diff) | Both feed the exact same `tracker-staging-diff-v1` contract |
 | **AI Assist (`AiAssistAdapter`)** | Copyable external-chat prompt (exported snapshot/refpack `.zip`) | Optional BYOK proxy (`POST /api/ai`, `503` disabled unless `ENABLE_BYOK_AI=true`) | `enabledByDefault: false` in both modes |
 
