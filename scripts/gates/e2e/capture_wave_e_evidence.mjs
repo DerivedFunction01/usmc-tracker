@@ -49,12 +49,22 @@ const consoleErrors = [];
 const pageErrors = [];
 
 async function setTheme(page, theme) {
+  // Polarity stands on the Settings surface as a three-state direct-select
+  // (the header toggle the capture was written against is retired): route
+  // there, take the act, and route back to the caller's hash.
   const label = theme.toUpperCase();
+  const here = page.url();
+  const backHash = new URL(here).hash || "#/";
+  const base = here.replace(/#.*$/, "");
+  await page.goto(`${base}#/settings`, { waitUntil: "domcontentloaded", timeout: 30000 }).catch(() => {});
+  await page.waitForTimeout(600);
   const btn = page.getByRole("button", { name: new RegExp(`^${label}$`, "i") }).first();
   if ((await btn.count()) > 0 && (await btn.isVisible().catch(() => false))) {
     await btn.click({ timeout: 5000 }).catch(() => {});
     await page.waitForTimeout(350);
   }
+  await page.goto(`${base}${backHash === "#/settings" ? "#/" : backHash}`, { waitUntil: "domcontentloaded", timeout: 30000 }).catch(() => {});
+  await page.waitForTimeout(800);
 }
 
 async function openFresh(browser, packId, width, height, hash = "#/") {
