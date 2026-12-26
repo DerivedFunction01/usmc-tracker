@@ -1,5 +1,5 @@
 {
-  "schema": "eaf-spatial-models-v2.1",
+  "schema": "spatial-models-v2.1",
   "tracker_version": "G-C4 v2.1",
   "sync_protocol": {
     "name": "Spatial State Sync",

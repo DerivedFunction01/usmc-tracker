@@ -1,5 +1,5 @@
 {
-  "schema": "eaf-triage-holds-v1",
+  "schema": "triage-holds-v1",
   "pack_id": "motor-t",
   "holds": [
     {

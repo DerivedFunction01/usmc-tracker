@@ -52,7 +52,7 @@ export function countsByField(rows, field) {
 
 function writeSeedFile(path, packId, mosId, rows) {
   const data = {
-    schema: "eaf-inventory-seed-v1", pack_id: packId, mos_id: mosId,
+    schema: "inventory-seed-v1", pack_id: packId, mos_id: mosId,
     ref_date: REF_DATE, row_count: rows.length,
     counts_by_kind: countsByField(rows, "item_kind"),
     counts_by_ref_type: countsByField(rows, "catalog_ref_type"),

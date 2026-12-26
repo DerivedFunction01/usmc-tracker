@@ -536,7 +536,7 @@ function main() {
     // the mounts composition; the rest in packs/motor-t. No asset or
     // pack-file regeneration in this mode.
     const [mtRows, cmRows] = writeComposedPair(invRows, OUT);
-    writeJson(join(OUT, "triage_holds.json"), { schema: "eaf-triage-holds-v1", pack_id: "motor-t", holds: triage });
+    writeJson(join(OUT, "triage_holds.json"), { schema: "triage-holds-v1", pack_id: "motor-t", holds: triage });
     writeVehicleState(vehicleState);
     console.log(`Regenerated composed seed pair: motor-t ${mtRows.length} rows, common ${cmRows.length} rows, ${triage.length} holds, ${vehicleState.vehicles.length} vehicle state records`);
     return;
@@ -545,7 +545,7 @@ function main() {
   writeJson(join(OUT, "archetypes.json"), ARCHETYPES);
   const distinctManufacturers = [...new Set(invRows.filter((r) => r.manufacturer).map((r) => r.manufacturer))].sort();
   writeJson(join(OUT, "inventory_seed.json"), {
-    schema: "eaf-inventory-seed-v1", pack_id: "motor-t", mos_id: "MOTOR-T",
+    schema: "inventory-seed-v1", pack_id: "motor-t", mos_id: "MOTOR-T",
     ref_date: REF_DATE, row_count: invRows.length,
     counts_by_kind: countsByField(invRows, "item_kind"),
     counts_by_ref_type: countsByField(invRows, "catalog_ref_type"),
@@ -555,8 +555,8 @@ function main() {
     nsn_backfill_checkpoint: "checkpoint-010 (G-C4 v3.3.0)",
   });
   writeJson(join(OUT, "work_packages.json"), wpPack);
-  writeJson(join(OUT, "mmp_tasks.json"), { schema: "eaf-mmp-tasks-v1", pack_id: "motor-t", mos_id: "MOTOR-T", tasks: mmpTasks });
-  writeJson(join(OUT, "triage_holds.json"), { schema: "eaf-triage-holds-v1", pack_id: "motor-t", holds: triage });
+  writeJson(join(OUT, "mmp_tasks.json"), { schema: "mmp-tasks-v1", pack_id: "motor-t", mos_id: "MOTOR-T", tasks: mmpTasks });
+  writeJson(join(OUT, "triage_holds.json"), { schema: "triage-holds-v1", pack_id: "motor-t", holds: triage });
   writeVehicleState(vehicleState);
   writeJson(join(OUT, "bay_yard_scene_contract.json"), {
     schema: "bay-yard-scene-contract-v1", pack_id: "motor-t",

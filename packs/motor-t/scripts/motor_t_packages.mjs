@@ -143,5 +143,5 @@ export function buildWorkPackages(invRows, archetypes) {
     { task_uid: "MT-MMP-005", title: "Oshkosh MK36 Wrecker annual boom load-test verification", category: "SAFETY", cadence: "ANNUAL", status: "DONE_VERIFIED", priority: "P1_CRIT", owner_role: "MT_RECOV_LEAD", due_date: "2026-12-10", asset_uid: "MT-WK-001", location_zone: "MT-BAY-07", dedupe_key: "mt-mk36-boomtest-2026" },
     { task_uid: "MT-MMP-006", title: "Administrative Deadline monthly visual / quarterly exercise log", category: "FACILITY", cadence: "MONTHLY", status: "BACKLOG", priority: "P3_NORM", owner_role: "MT_MMO_REP", due_date: "2027-01-31", asset_uid: "MT-MV-016", location_zone: "MT-LOT-DEADLINE", dedupe_key: "mt-admin-dl-202701" },
   ];
-  return [{ schema: "eaf-wp-v1.0", pack_id: "motor-t", mos_id: "MOTOR-T", work_packages: workPackages, requirements, archetypes, catalog }, mmpTasks];
+  return [{ schema: "wp-v1.0", pack_id: "motor-t", mos_id: "MOTOR-T", work_packages: workPackages, requirements, archetypes, catalog }, mmpTasks];
 }

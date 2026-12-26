@@ -325,7 +325,7 @@ test("mmp: buildNodeExceptionMap counts overdue and holds per linked node", () =
 
 test("vehicleState: composition counts the standing categories in canonical order", () => {
   const payload = {
-    schema: "eaf-vehicle-state-v1",
+    schema: "vehicle-state-v1",
     vehicles: [
       { uid: "V-1", readiness: "FMC", deadlined: false },
       { uid: "V-2", readiness: "NMCS", deadlined: true },

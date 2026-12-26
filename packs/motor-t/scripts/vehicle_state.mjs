@@ -314,7 +314,7 @@ export function buildVehicleState({ rows, tasks, wpFile, holds, archetypes, endI
     }));
 
   return {
-    schema: "eaf-vehicle-state-v1",
+    schema: "vehicle-state-v1",
     pack_id: "motor-t",
     mos_id: "MOTOR-T",
     as_of: asOf,
