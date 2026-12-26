@@ -15,7 +15,39 @@ the app landing on Register, Search as the palette act, the
 pack chip opening the drawer, Settings as a shell act). Loss
 L2 executes as the design states it (the shadow board
 checklist in Data's Print standing), flagged as the one
-placement the owner has not personally ruled. Ground: the
+placement the owner has not personally ruled.
+
+Owner feedback round 1 (review Space export, 2026-12-26
+~09:18 EST), applied as correction input: (1) the kit
+grammar piece is approved with notes: the legends take
+their dynamic form (a legend shows only the states the
+calling surface's specimen stands, derived by the surface,
+and hides when the derived set is empty), now part of the
+kit piece's locked form; and Expand stands unified with
+its row, in the row's own ToolbarButton form, a form
+choice inside the ViewerChrome set. (2) Shell pin: the
+pack chip drops its item count (the chip keeps the pack's
+identity; the population count stands where the work
+carries it, not in the identity line). (3) Shell pin:
+on mobile, Settings is not a prose item in the header
+strip; it stands in the side panel (the nav drawer's
+foot), per the Steam v2 shell's placement (its More index
+carries the shell's acts as rows of the one model); the
+desktop header keeps its Settings act, graded as standing
+uncrowded at desktop widths, the pin's reasoning not
+convicting it. The shell piece carries no verdict yet;
+further pins on it arrive as live correction input.
+
+Convergence ruling (owner, 2026-12-26 ~09:26 EST): the
+correction loop converges from its seed references
+(professional software in the seed set, the kit corpus,
+the Steam v2 shell) across defect cures, route dropping
+and merging, and component gathering alike; the build's
+remaining form and placement choices grade against those
+seeds in the lane's rounds without the owner's hand, and
+a choice stalled for want of seeding is a defect of the
+loop, reported as such. Owner-bound choices remain only
+ties and genuine preference, as deciding mockup pairs. Ground: the
 consolidation design and
 its conservation ledger in
 webapp-loop/ux-flow-consolidation-design-2026-12-26.md, under
