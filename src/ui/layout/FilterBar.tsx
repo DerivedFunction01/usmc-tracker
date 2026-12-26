@@ -1,6 +1,7 @@
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { Button } from "../primitives/Button";
+import { Icon } from "../primitives/Icon";
 import { SearchField } from "../primitives/SearchField";
 import { Toolbar } from "./Toolbar";
 import type { MenuItem } from "../overlays/Overlay";
@@ -136,9 +137,9 @@ export function FilterBar({
         >
           Filters
           {collapsed ? (
-            <ChevronDown size={14} aria-hidden="true" />
+            <Icon as={ChevronDown} size={14} />
           ) : (
-            <ChevronUp size={14} aria-hidden="true" />
+            <Icon as={ChevronUp} size={14} />
           )}
         </Button>
       )}

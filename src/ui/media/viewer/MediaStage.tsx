@@ -1,6 +1,7 @@
 import type { Dispatch, Ref, SetStateAction } from "react";
 import { Upload } from "lucide-react";
 import { Button } from "../../primitives/Button";
+import { Icon } from "../../primitives/Icon";
 import { EmptyStrip } from "../../overlays/EmptyStrip";
 import { NamedPointOverlay, type NamedPoint } from "../NamedPointOverlay";
 import type { MediaRegionBox, MediaTextSpan, MediaViewerPage } from "./mediaViewerTypes";
@@ -116,7 +117,7 @@ export function MediaStage({
                   <strong>Plate image not loaded</strong>
                   {onRequestLoadPack && (
                     <Button size="compact" onClick={onRequestLoadPack}>
-                      <Upload size={13} /> Load asset pack
+                      <Icon as={Upload} size={14} /> Load asset pack
                     </Button>
                   )}
                 </>

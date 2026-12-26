@@ -1,5 +1,6 @@
 import { forwardRef, type InputHTMLAttributes } from "react";
 import { Search } from "lucide-react";
+import { Icon } from "./Icon";
 
 export type SearchFieldSize = "default" | "compact";
 
@@ -31,7 +32,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
     .join(" ");
   return (
     <span className={cls}>
-      <Search size={size === "compact" ? 14 : 16} aria-hidden="true" className="ui-search-field-icon" />
+      <Icon as={Search} size={size === "compact" ? 14 : 16} className="ui-search-field-icon" />
       <input
         ref={ref}
         type="text"

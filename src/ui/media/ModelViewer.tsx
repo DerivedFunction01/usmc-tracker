@@ -11,7 +11,7 @@ import { CadOutliner } from "./CadOutliner";
 import { ViewCube } from "./ViewCube";
 import { HelpPopover } from "../overlays/Overlay";
 import { Kbd } from "../primitives/Kbd";
-import { Button, FileTrigger, Input, SegmentedControl, Select, ToolbarButton } from "../index";
+import { Button, FileTrigger, Icon, Input, SegmentedControl, Select, ToolbarButton } from "../index";
 import { ExpandButton, ZoomCluster, clampViewerZoom } from "./ViewerChrome";
 import { hydrateSpatialZip, type Q5FamilyRecord } from "./zipHydrator";
 import {
@@ -519,7 +519,7 @@ export function ModelViewer({
         <div>
           <div className="amv-title-row">
             <h3>
-              <Box size={15} aria-hidden="true" /> Asset Viewer{" "}
+              <Icon as={Box} size={16} /> Asset Viewer{" "}
               <HelpPopover label="Asset Viewer shortcuts" testId="help-asset-viewer">
                 <Kbd>1-5</Kbd> views, <Kbd>I</Kbd> isolate, <Kbd>Shift+X</Kbd> slice, <Kbd>F</Kbd> frame, Wheel zoom, Shift+drag pan, <Kbd>Esc</Kbd> restore.
               </HelpPopover>
@@ -549,8 +549,8 @@ export function ModelViewer({
             value={viewMode}
             onChange={(v) => setViewMode(v)}
             options={[
-              { value: "3d", label: "3D", icon: <Compass size={13} aria-hidden="true" />, testId: "viewer-mode-3d" },
-              { value: "2d", label: "2D", icon: <Layers size={13} aria-hidden="true" />, testId: "viewer-mode-2d" },
+              { value: "3d", label: "3D", icon: <Icon as={Compass} size={14} />, testId: "viewer-mode-3d" },
+              { value: "2d", label: "2D", icon: <Icon as={Layers} size={14} />, testId: "viewer-mode-2d" },
             ]}
           />
           <ExpandButton
@@ -590,7 +590,7 @@ export function ModelViewer({
           title="Load local asset .zip"
           onChange={(e) => { void handleLoadSpatialZip(e.target.files?.[0] || null); e.currentTarget.value = ""; }}
         >
-          <Upload size={12} aria-hidden="true" /> Load .zip
+          <Icon as={Upload} size={12} /> Load .zip
         </FileTrigger>
       </div>
 

@@ -1,6 +1,7 @@
 import { forwardRef } from "react";
 import { Maximize2, Minimize2, Minus, Plus, RotateCcw } from "lucide-react";
 import { Button } from "../primitives/Button";
+import { Icon } from "../primitives/Icon";
 import { IconButton } from "../primitives/IconButton";
 
 /**
@@ -91,7 +92,7 @@ export const ExpandButton = forwardRef<HTMLButtonElement, ExpandButtonProps>(fun
       aria-label={expanded ? "Exit expanded view" : "Expand view"}
       onClick={onToggle}
     >
-      {expanded ? <Minimize2 size={13} aria-hidden="true" /> : <Maximize2 size={13} aria-hidden="true" />}
+      {expanded ? <Icon as={Minimize2} size={14} /> : <Icon as={Maximize2} size={14} />}
       {expanded ? " Close" : " Expand"}
     </Button>
   );

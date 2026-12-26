@@ -2,7 +2,7 @@
  * Zero CDN, zero glow/particles, >=10px effective SVG labels, touch-safe 44px controls. */
 import { Lock, Unlock } from "lucide-react";
 import type { Preset } from "./viewerMath";
-import { Button } from "../../ui";
+import { Button, Icon } from "../../ui";
 
 export interface ViewCubeProps {
   activePreset: Preset;
@@ -28,7 +28,7 @@ export function ViewCube({
         onClick={onToggleLockOrbit}
         title={lockOrbit ? "Orbit locked for touch/scroll" : "Lock 3D orbit"}
       >
-        {lockOrbit ? <Lock size={13} aria-hidden="true" /> : <Unlock size={13} aria-hidden="true" />}
+        {lockOrbit ? <Icon as={Lock} size={14} /> : <Icon as={Unlock} size={14} />}
         <span>{lockOrbit ? "Locked" : "Orbit"}</span>
       </Button>
 

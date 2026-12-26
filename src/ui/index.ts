@@ -25,6 +25,7 @@ export {
 export { KeyValueTable, type KeyValueTableProps, type KeyValueRow } from "./layout/KeyValueTable";
 export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from "./layout/SegmentedControl";
 export { SectionTabs, type SectionTabsProps, type TabItem } from "./layout/SectionTabs";
+export { AssetLegend, StatusLegend, FieldKeyLegend, LegendsStrip } from "./layout/Legends";
 export { PaginationBar, usePagination, type PaginationBarProps, type UsePaginationOptions } from "./layout/PaginationBar";
 export { Toolbar, type ToolbarProps } from "./layout/Toolbar";
 export { SplitPane } from "./layout/SplitPane";

@@ -10,6 +10,7 @@ import {
   Upload,
 } from "lucide-react";
 import { Badge } from "../../primitives/Badge";
+import { Icon } from "../../primitives/Icon";
 import { Button } from "../../primitives/Button";
 import { ToolbarButton } from "../../primitives/ToolbarButton";
 import { SearchField } from "../../primitives/SearchField";
@@ -358,7 +359,7 @@ export function MediaViewer({
         action={
           onRequestLoadPack ? (
             <Button size="compact" onClick={onRequestLoadPack}>
-              <Upload size={13} /> Load Media Pack
+              <Icon as={Upload} size={14} /> Load Media Pack
             </Button>
           ) : undefined
         }
