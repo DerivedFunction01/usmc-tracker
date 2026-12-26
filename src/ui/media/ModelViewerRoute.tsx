@@ -15,6 +15,10 @@ export function ModelViewerRoute({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        // Escape peels one layer: while the viewer's fullscreen form
+        // stands, the key exits fullscreen (the viewer's own act) and
+        // the route stays; only a bare route closes.
+        if (document.querySelector('[data-testid="viewer-fullscreen-dialog"]')) return;
         e.stopPropagation();
         onClose();
       }

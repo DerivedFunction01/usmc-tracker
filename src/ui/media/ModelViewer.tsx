@@ -3,7 +3,7 @@
  * Shift-drag / 2-finger pan, pinch zoom, simplified chrome, and landscape-first fullscreen mode. */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Box, Eye, Focus, Layers, RotateCcw, Compass, ScanEye, Scissors, SlidersHorizontal } from "lucide-react";
+import { Box, Eye, Focus, Layers, List, RotateCcw, Compass, ScanEye, Scissors, SlidersHorizontal, Upload } from "lucide-react";
 import primaryMeshesRaw from "virtual:embedded-meshes-primary";
 import mtMeshesRaw from "virtual:embedded-meshes-mt";
 import { useLazyPackData } from "../../core/lazyPackData";
@@ -11,7 +11,7 @@ import { CadOutliner } from "./CadOutliner";
 import { ViewCube } from "./ViewCube";
 import { HelpPopover } from "../overlays/Overlay";
 import { Kbd } from "../primitives/Kbd";
-import { Button, FileTrigger, Input, SegmentedControl, Select } from "../index";
+import { Button, FileTrigger, Input, SegmentedControl, Select, ToolbarButton } from "../index";
 import { ExpandButton, ZoomCluster, clampViewerZoom } from "./ViewerChrome";
 import { hydrateSpatialZip, type Q5FamilyRecord } from "./zipHydrator";
 import {
@@ -197,6 +197,14 @@ export function ModelViewer({
   };
 
   const explodeVecs = useMemo(() => computeExplodeVectors(mesh), [mesh]);
+  /** The configuration control exists only where the asset genuinely
+   * carries two configurations: the mesh holds at least one group the
+   * stationary filter would hide. On every other asset the toggle
+   * would change nothing, so it does not render. */
+  const hasConfigGroups = useMemo(
+    () => mesh.groups.some((g) => isMobileHiddenGroup(g, "STATIONARY")),
+    [mesh],
+  );
   const [camFocus, setCamFocus] = useState<{ cx: number; cy: number; cz: number; span: number }>({
     cx: mesh.center[0], cy: mesh.center[1], cz: mesh.center[2], span: mesh.span,
   });
@@ -557,59 +565,59 @@ export function ModelViewer({
       {fullscreen && !hintDismissed && (
         <div className="amv-portrait-hint" role="status">
           <span>Rotate to landscape for a wider view.</span>
-          <Button size="compact" className="amv-mini-btn" onClick={() => setHintDismissed(true)}>Dismiss</Button>
+          <ToolbarButton onClick={() => setHintDismissed(true)}>Dismiss</ToolbarButton>
         </div>
       )}
 
       <div className="amv-toolbar-compact">
         {/* Camera presets unified into Onshape-style ViewCube */}
-        <Button size="compact" variant={showParts ? "primary" : "secondary"} className={`amv-mini-btn${showParts ? " active" : ""}`} data-testid="viewer-parts-toggle" onClick={() => setShowParts((p) => !p)}>
+        <ToolbarButton icon={List} active={showParts} data-testid="viewer-parts-toggle" onClick={() => setShowParts((p) => !p)}>
           Parts ({mesh.group_count})
-        </Button>
-        <Button size="compact" variant={showTools ? "primary" : "secondary"} className={`amv-mini-btn${showTools ? " active" : ""}`} data-testid="viewer-tools-toggle" aria-expanded={showTools} onClick={() => setShowTools((p) => !p)}>
-          <SlidersHorizontal size={12} aria-hidden="true" /> Tools
-        </Button>
-        <Button size="compact" className="amv-mini-btn" title="Reset view (hotkey F frames selected)" onClick={resetAll}>
-          <RotateCcw size={12} aria-hidden="true" /> Reset
-        </Button>
+        </ToolbarButton>
+        <ToolbarButton icon={SlidersHorizontal} active={showTools} data-testid="viewer-tools-toggle" aria-expanded={showTools} onClick={() => setShowTools((p) => !p)}>
+          Tools
+        </ToolbarButton>
+        <ToolbarButton icon={RotateCcw} title="Reset view (hotkey F frames selected)" onClick={resetAll}>
+          Reset
+        </ToolbarButton>
         <FileTrigger
           ref={packInputRef}
           accept=".zip"
           size="compact"
-          buttonClassName="amv-mini-btn"
+          buttonClassName="ui-toolbar-btn"
           buttonTestId="load-spatial-zip-btn"
           data-testid="spatial-zip-input"
           title="Load local asset .zip"
           onChange={(e) => { void handleLoadSpatialZip(e.target.files?.[0] || null); e.currentTarget.value = ""; }}
         >
-          Load .zip
+          <Upload size={12} aria-hidden="true" /> Load .zip
         </FileTrigger>
       </div>
 
       {showTools && viewMode === "3d" && (
         <div className="amv-tools-drawer" data-testid="viewer-tools-drawer">
-          <Button size="compact" variant={wireframe ? "primary" : "secondary"} className={`amv-mini-btn${wireframe ? " active" : ""}`} data-testid="viewer-wireframe-btn" onClick={() => setWireframe((w) => !w)}>
-            <Eye size={12} aria-hidden="true" /> {wireframe ? "Wireframe" : "Shaded"}
-          </Button>
-          <Button size="compact" variant={xray ? "primary" : "secondary"} className={`amv-mini-btn${xray ? " active" : ""}`} data-testid="viewer-xray-btn" onClick={() => setXray((p) => !p)}>
-            <ScanEye size={12} aria-hidden="true" /> X-Ray
-          </Button>
-          <Button size="compact" variant={isolated ? "primary" : "secondary"} className={`amv-mini-btn${isolated ? " active" : ""}`} data-testid="viewer-isolate-btn" onClick={toggleIsolate}>
-            <Focus size={12} aria-hidden="true" /> Isolate
-          </Button>
-          <Button size="compact" variant={sliceOn ? "primary" : "secondary"} className={`amv-mini-btn${sliceOn ? " active" : ""}`} data-testid="viewer-slice-btn" onClick={() => setSliceOn((p) => !p)}>
-            <Scissors size={12} aria-hidden="true" /> Slice
-          </Button>
-          <Button size="compact" variant={showHud ? "primary" : "secondary"} className={`amv-mini-btn${showHud ? " active" : ""}`} data-testid="viewer-hud-btn" onClick={() => setShowHud((p) => !p)}>
+          <ToolbarButton icon={Eye} active={wireframe} data-testid="viewer-wireframe-btn" onClick={() => setWireframe((w) => !w)}>
+            {wireframe ? "Wireframe" : "Shaded"}
+          </ToolbarButton>
+          <ToolbarButton icon={ScanEye} active={xray} data-testid="viewer-xray-btn" onClick={() => setXray((p) => !p)}>
+            X-Ray
+          </ToolbarButton>
+          <ToolbarButton icon={Focus} active={isolated} data-testid="viewer-isolate-btn" onClick={toggleIsolate}>
+            Isolate
+          </ToolbarButton>
+          <ToolbarButton icon={Scissors} active={sliceOn} data-testid="viewer-slice-btn" onClick={() => setSliceOn((p) => !p)}>
+            Slice
+          </ToolbarButton>
+          <ToolbarButton active={showHud} data-testid="viewer-hud-btn" onClick={() => setShowHud((p) => !p)}>
             HUD
-          </Button>
+          </ToolbarButton>
           <label className="amv-zoom-label">
             Explode {explodePct}% <Input type="range" min={0} max={100} step={5} value={explodePct} data-testid="viewer-explode-slider" onChange={(e) => setExplodePct(parseInt(e.target.value, 10))} aria-label="Exploded assembly separation" />
           </label>
-          {!isSecondaryPack && mesh.id !== "PRIMARY" && (
+          {hasConfigGroups && (
             <div className="amv-seg" role="group" aria-label="Asset configuration">
-              <Button size="compact" variant={m31Config === "MOBILE" ? "primary" : "secondary"} className={`amv-mini-btn${m31Config === "MOBILE" ? " active" : ""}`} data-testid="viewer-m31-mobile" onClick={() => setM31Config("MOBILE")}>MOBILE</Button>
-              <Button size="compact" variant={m31Config === "STATIONARY" ? "primary" : "secondary"} className={`amv-mini-btn${m31Config === "STATIONARY" ? " active" : ""}`} data-testid="viewer-m31-stationary" onClick={() => setM31Config("STATIONARY")}>STATIONARY</Button>
+              <Button size="compact" variant={m31Config === "MOBILE" ? "primary" : "secondary"} data-testid="viewer-m31-mobile" onClick={() => setM31Config("MOBILE")}>MOBILE</Button>
+              <Button size="compact" variant={m31Config === "STATIONARY" ? "primary" : "secondary"} data-testid="viewer-m31-stationary" onClick={() => setM31Config("STATIONARY")}>STATIONARY</Button>
             </div>
           )}
         </div>
@@ -618,11 +626,11 @@ export function ModelViewer({
       {viewMode === "3d" && sliceOn && (
         <div className="amv-slice-bar" data-testid="viewer-slice-bar" aria-label="Non-destructive section slice controls">
           <span className="amv-slice-tag">SECTION SLICE ({sliceAxis.toUpperCase()})</span>
-          <Button size="compact" variant={sliceAxis === "y" ? "primary" : "secondary"} className={`amv-mini-btn${sliceAxis === "y" ? " active" : ""}`} onClick={() => setSliceAxis("y")}>Y-Axis</Button>
-          <Button size="compact" variant={sliceAxis === "z" ? "primary" : "secondary"} className={`amv-mini-btn${sliceAxis === "z" ? " active" : ""}`} onClick={() => setSliceAxis("z")}>Z-Axis</Button>
+          <ToolbarButton active={sliceAxis === "y"} onClick={() => setSliceAxis("y")}>Y-Axis</ToolbarButton>
+          <ToolbarButton active={sliceAxis === "z"} onClick={() => setSliceAxis("z")}>Z-Axis</ToolbarButton>
           <Input type="range" min={10} max={98} step={2} value={slicePct} data-testid="viewer-slice-slider" onChange={(e) => setSlicePct(parseInt(e.target.value, 10))} aria-label="Section slice plane position" />
           <span className="amv-slice-val">{slicePct}%</span>
-          <Button size="compact" className="amv-mini-btn" onClick={() => setSliceOn(false)}>Off</Button>
+          <ToolbarButton onClick={() => setSliceOn(false)}>Off</ToolbarButton>
         </div>
       )}
 
@@ -714,9 +722,9 @@ export function ModelViewer({
                       {onGroupRecord ? (
                         <>
                           {" "}
-                          <Button size="compact" className="amv-mini-btn" onClick={() => onGroupRecord(identity.itemId)}>
+                          <ToolbarButton onClick={() => onGroupRecord(identity.itemId)}>
                             Open record
-                          </Button>
+                          </ToolbarButton>
                         </>
                       ) : null}
                     </span>

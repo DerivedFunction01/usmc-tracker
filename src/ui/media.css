@@ -270,3 +270,87 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
   .ui-mv-rail { flex-direction: row; overflow-x: auto; max-height: none; }
   .ui-mv-hints { display: none; }
 }
+
+/* Asset Viewer layout (landed 2026-12-26 from the layout search,
+ * act record webapp-loop/asset-viewer-layout-search-2026-12-26.md):
+ * the dock form — one head whose groups wrap whole, every action in
+ * a single dock bar under the canvas, the ViewCube bare on the
+ * canvas top-right. The head wraps as whole groups (no control
+ * splits or clips), the segmented groups never wrap inside
+ * themselves, the toolbar is the kit's borderless toolbar member in
+ * one bar, the ViewCube acts are borderless with the accent fill as
+ * the only active face, and the stage takes the height the surface
+ * offers. Spacing on the kit's working scale (2/4/6/8). */
+.amv-wrap { padding: 8px; gap: 8px; border-color: var(--bi-border-strong); border-radius: var(--radius-md); }
+.amv-wrap .amv-head { flex-wrap: wrap; flex-direction: row; align-items: center; justify-content: space-between; min-height: 0; height: auto; padding: 0; gap: 8px; white-space: normal; overflow: visible; }
+.amv-wrap .amv-title-row { flex: 0 1 auto; min-width: 0; }
+.amv-wrap .amv-head .cad-status-inline { display: inline-flex; }
+.amv-wrap .amv-controls-top { width: auto; flex: 1 1 auto; flex-wrap: wrap; justify-content: flex-end; gap: 6px; min-width: 0; }
+.amv-wrap .amv-select-label { flex: 1 1 150px; min-width: 120px; max-width: 300px; }
+.amv-wrap .amv-select-text { display: inline; }
+.amv-wrap .amv-head select.amv-select { max-width: none; width: 100%; }
+.amv-wrap .amv-seg { flex-wrap: nowrap; flex: 0 0 auto; }
+.amv-wrap .amv-seg button { white-space: nowrap; }
+.amv-wrap .amv-toolbar-compact { height: auto; min-height: 0; flex-wrap: wrap; overflow-x: visible; padding: 4px 2px; gap: 4px; border-bottom: 1px solid var(--bi-border); }
+.amv-wrap .amv-toolbar-compact button { min-height: 36px; height: auto; }
+.amv-wrap .amv-tools-drawer { padding: 4px 2px; gap: 4px; background: transparent; border-bottom: 1px solid var(--bi-border); }
+.amv-wrap .amv-tools-drawer button { min-height: 36px; }
+.amv-wrap .amv-slice-bar { padding: 4px 8px; margin-bottom: 0; }
+.amv-wrap .amv-stage-layout { flex: 1 1 auto; min-height: 0; position: relative; }
+.amv-wrap .amv-stage { flex: 1 1 auto; height: auto; min-height: 320px; max-height: none; aspect-ratio: auto; }
+.amv-wrap .amv-hud-detail { display: inline; }
+.amv-wrap .vc-lock-btn { border: 0; background: transparent; box-shadow: none; }
+.amv-wrap .vc-lock-btn:hover { background: var(--bi-surface-alt); }
+.amv-wrap .vc-lock-btn.active { background: var(--bi-accent-soft); }
+.amv-wrap .vc-action-btn { border: 0; background: transparent; box-shadow: none; }
+.amv-wrap .vc-action-btn.active { background: var(--bi-active-bg); color: var(--bi-active-ink); }
+
+/* The dock placement (Autodesk Viewer / Onshape view-only form):
+ * one slim head, every action in a single dock bar under the
+ * canvas, the ViewCube overlaid on the canvas top-right. */
+.amv-wrap .amv-stage-layout { order: 3; }
+.amv-wrap .cad-outliner { order: 2; }
+.amv-wrap .amv-tools-drawer { order: 4; }
+.amv-wrap .amv-slice-bar { order: 4; }
+.amv-wrap .amv-toolbar-compact { order: 5; border-bottom: 0; border-top: 1px solid var(--bi-border); }
+.amv-wrap .cad-inspector { order: 6; }
+.amv-wrap .amv-vc-rail { position: absolute; top: 8px; right: 8px; z-index: 6; }
+.amv-wrap .vc-wrap { width: auto; padding: 4px; gap: 4px; background: color-mix(in srgb, var(--bi-surface) 92%, transparent); }
+.amv-wrap .vc-wrap .vc-svg { width: 84px; height: 64px; }
+.amv-wrap .vc-wrap .vc-lock-btn { min-height: 36px; height: 36px; }
+.amv-wrap .vc-action-btn { min-height: 36px; height: 36px; }
+.amv-wrap .amv-hud-top { max-width: calc(100% - 132px); }
+
+/* The round-2 refinements: the ViewCube cluster carries no card
+ * (no border, no panel fill: the cube and its acts sit bare on the
+ * canvas, the Autodesk and Sketchfab form); the dock's top hairline
+ * is the only separator under the canvas; the Tools drawer's phone
+ * form is two deliberate rows (acts spread, then the configuration
+ * switch and the explode slider sharing a row) instead of a ragged
+ * wrap. */
+.amv-wrap .vc-wrap { background: transparent; border: 0; padding: 0; }
+.amv-wrap .amv-stage { border-bottom: 0; }
+.amv-wrap .amv-tools-drawer { border-bottom: 0; }
+.amv-wrap .amv-tools-drawer .amv-seg { order: 6; }
+.amv-wrap .amv-tools-drawer .amv-zoom-label { order: 7; }
+@media (max-width: 768px) {
+  .amv-wrap { padding: 6px; gap: 6px; }
+  .amv-wrap .amv-tools-drawer > button { flex: 0 0 auto; white-space: nowrap; }
+  .amv-wrap .amv-tools-drawer .amv-zoom-label { flex: 1 1 auto; justify-content: flex-end; }
+}
+
+@media (max-width: 768px) {
+  .amv-wrap .amv-stage { min-height: 300px; }
+  .amv-wrap .amv-select-text { display: none; }
+  .amv-wrap .amv-head select.amv-select { min-width: 168px; }
+  .amv-wrap .amv-slice-tag { white-space: nowrap; }
+  .amv-fullscreen-backdrop select.amv-select { font-size: 11.5px; }
+}
+
+@media (max-width: 768px) {
+    .ui-mv-body.has-rail { grid-template-columns: minmax(0, 1fr); }
+  .ui-mv-rail { flex-direction: row; overflow-x: auto; max-height: none; }
+  .ui-mv-hints { display: none; }
+  .ui-mv-mobile-bar { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px)); background: var(--bi-surface); border-top: 1px solid var(--bi-border-strong); z-index: var(--z-sticky, 200); }
+  .ui-mv-mobile-count { font-size: 12px; font-weight: 700; color: var(--bi-ink); }
+}
