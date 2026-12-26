@@ -1,0 +1,74 @@
+{
+  "count": 13,
+  "unique": 13,
+  "dupes": [],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "shots": [
+    {
+      "file": "eaf_desktop_home_day.png",
+      "sha256": "793d46b20124ecbf4d9c733bcb20068eecdc160f5c2fa2f28d4f7cdebef37314",
+      "bytes": 183018
+    },
+    {
+      "file": "eaf_desktop_home_dusk.png",
+      "sha256": "efb0787967d218925bcf5a8a9631975a6bd5e4d01b10ce1995e848ceca0e5846",
+      "bytes": 183033
+    },
+    {
+      "file": "eaf_desktop_home_nvg.png",
+      "sha256": "d0825e3deb5a05e2c3a128ae780a801723a4b2356eb0382ece41c86cc0f8145a",
+      "bytes": 188862
+    },
+    {
+      "file": "eaf_mobile_home_day.png",
+      "sha256": "3f997d27a833c89f89b18590a313a74498097b395d7be6e49826b84de882cb7b",
+      "bytes": 62169
+    },
+    {
+      "file": "eaf_mobile_home_dusk.png",
+      "sha256": "71c4b4d4d08adc98e7904137e5fc0405e7d8df051b0411f00f1a005e633ad79f",
+      "bytes": 62404
+    },
+    {
+      "file": "eaf_mobile_home_nvg.png",
+      "sha256": "d027d424d25cb71c768ad8fb333ac7e361cac1bb1d22046af7d9c385f60fc0f9",
+      "bytes": 63615
+    },
+    {
+      "file": "eaf_desktop_packs_day.png",
+      "sha256": "ae40109a320779aa0443498f05ae87048f7f5070120af8c3abdceaddedf6b0eb",
+      "bytes": 176540
+    },
+    {
+      "file": "eaf_desktop_media_day.png",
+      "sha256": "39196096cb60e0805b1708346b632c5ee6bbe34ecd524f256a43e700b5438a9d",
+      "bytes": 67759
+    },
+    {
+      "file": "motor-t_desktop_home_day.png",
+      "sha256": "bd0684af999df57893c333ad5299a7e0eda80a1f2704eb0785a0ecb58ff37615",
+      "bytes": 169120
+    },
+    {
+      "file": "motor-t_desktop_media_day.png",
+      "sha256": "4b8a6e800d0c158dc65fd94ae1af71dd316f8ef2930858c4d6860e38ef785032",
+      "bytes": 70723
+    },
+    {
+      "file": "motor-t_media_plate_ecv_day.png",
+      "sha256": "54924e11de57bd2280f2c2e27ae3894c58517bc5e925ba8cf849aaa8880a2b77",
+      "bytes": 54970
+    },
+    {
+      "file": "motor-t_media_plate_fleet_day.png",
+      "sha256": "c1cdd1197eb61fdc571d83232f7b6819a071b37283b357a16d0c26349e3a7395",
+      "bytes": 55118
+    },
+    {
+      "file": "motor-t_desktop_plates_day.png",
+      "sha256": "61bec5a6b5083d5a5847e7884cf2f2c420a290d51ff5b375218da72dfc145a18",
+      "bytes": 160382
+    }
+  ]
+}
