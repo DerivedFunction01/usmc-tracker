@@ -236,7 +236,9 @@ async function runSuite(htmlPath, primaryZip, mtZip, outDir) {
       await page.waitForTimeout(150);
       drawerOutOk = !(await drawerLoc.first().isVisible());
       if (await drawerLoc.first().isVisible()) {
-        await page.locator("button", { hasText: "Packs" }).first().click();
+        // The header Packs button stands under the open overlay and cannot
+        // be clicked through it; close by the drawer's own dismissal law.
+        await page.keyboard.press("Escape");
         await page.waitForTimeout(150);
       }
     }
@@ -267,7 +269,9 @@ async function runSuite(htmlPath, primaryZip, mtZip, outDir) {
       await page.waitForTimeout(120);
     }
     if (!drawerWasOpen && (await drawerLoc.count()) > 0 && (await drawerLoc.first().isVisible())) {
-      await page.locator("button", { hasText: "Packs" }).first().click();
+      // Same dismissal law as RC-01: the header button is covered by the
+      // open overlay, so close by Escape rather than clicking through it.
+      await page.keyboard.press("Escape");
       await page.waitForTimeout(150);
     }
     record("RC-02:help-popover-role", helpRoleOk ? "PASS" : "FAIL", `accessible_role_found=${helpRoleOk}`, helpRoleOk ? [] : [{ rule: "help_popover_missing_role", detail: "No [role='tooltip']/[role='dialog'] opened" }]);
