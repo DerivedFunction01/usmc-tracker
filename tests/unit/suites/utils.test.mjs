@@ -101,12 +101,14 @@ test("hash: sha256Hex matches the known abc vector", async () => {
   );
 });
 
-test("routing: parseHash reads view and param, defaulting to home", () => {
-  assert.deepEqual(routing.parseHash(""), { view: "home", param: null });
-  assert.deepEqual(routing.parseHash("#/"), { view: "home", param: null });
+test("routing: parseHash reads view and param, defaulting to register", () => {
+  assert.deepEqual(routing.parseHash(""), { view: "register", param: null });
+  assert.deepEqual(routing.parseHash("#/"), { view: "register", param: null });
   assert.deepEqual(routing.parseHash("#/register"), { view: "register", param: null });
   assert.deepEqual(routing.parseHash("#/inspect/ITM-9"), { view: "inspect", param: "ITM-9" });
-  assert.deepEqual(routing.parseHash("#/bogus-view"), { view: "home", param: null });
+  assert.deepEqual(routing.parseHash("#/bogus-view"), { view: "register", param: null });
+  // The retired Home hash lands on its re-homed standing.
+  assert.deepEqual(routing.parseHash("#/home"), { view: "register", param: null });
 });
 
 test("routing: parseHash decodes an encoded param and keeps slashes in it", () => {
@@ -123,6 +125,6 @@ test("routing: formatHash and parseHash round-trip", () => {
   });
 });
 
-test("routing: readCurrentRoute without a window reads home", () => {
-  assert.deepEqual(routing.readCurrentRoute(), { view: "home", param: null });
+test("routing: readCurrentRoute without a window reads register", () => {
+  assert.deepEqual(routing.readCurrentRoute(), { view: "register", param: null });
 });

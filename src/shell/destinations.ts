@@ -4,10 +4,10 @@ import type { ViewKey } from "../core/ports";
 export interface DestinationModelEntry {
   key: string;
   label: string;
-  /** A row renders only where its surface stands served (FND 3.2);
-   * unserved entries exist in this record only, never rendered dead. */
-  served: boolean;
-  view?: ViewKey;
+  /** The view the destination lands on. A destination's standings
+   * fold onto it step by step; until a fold lands, the destination
+   * lands on the standing that carries its first work. */
+  view: ViewKey;
 }
 
 export interface DestinationModelGroup {
@@ -16,109 +16,105 @@ export interface DestinationModelGroup {
   entries: readonly DestinationModelEntry[];
 }
 
-/** The flow-navigation model of record: 27 destinations in eight
- * groups. Served rows render through DestinationNav; the rest stand
- * in the model until their surfaces stand served. */
+/** The destination model of record (route consolidation, adopted
+ * 2026-12-26): six destinations in one group. Chrome is not in the
+ * model: Search (the palette), the Packs drawer, Settings (a shell
+ * panel), and the standings strip stand in the shell. A future
+ * feature earns its place inside a destination by its work; it
+ * does not earn a destination. */
 export const DESTINATION_MODEL: readonly DestinationModelGroup[] = [
   {
-    id: "home",
+    id: "destinations",
     label: null,
-    entries: [{ key: "home", label: "Home", served: true, view: "home" }],
-  },
-  {
-    id: "find",
-    label: "Find",
     entries: [
-      { key: "register", label: "Register", served: true, view: "register" },
-      { key: "place", label: "Place", served: true, view: "place" },
-      { key: "models", label: "Models", served: true, view: "inspect" },
-      { key: "plates", label: "Plates", served: true, view: "plates" },
-      { key: "identify", label: "Identify", served: true, view: "identify" },
-      { key: "media", label: "Media", served: true, view: "media" },
+      { key: "register", label: "Register", view: "register" },
+      { key: "place", label: "Place", view: "place" },
+      { key: "work", label: "Work", view: "sessions" },
+      { key: "plan", label: "Plan", view: "mmp" },
+      { key: "readiness", label: "Readiness", view: "readiness" },
+      { key: "data", label: "Data", view: "io" },
     ],
-  },
-  {
-    id: "record",
-    label: "Record",
-    entries: [
-      { key: "sessions", label: "Sessions", served: true, view: "sessions" },
-      { key: "events", label: "Events", served: false },
-      { key: "scan", label: "Scan", served: false },
-      { key: "intake", label: "Intake", served: false },
-    ],
-  },
-  {
-    id: "decide",
-    label: "Decide",
-    entries: [
-      { key: "tribunal", label: "Tribunal", served: false },
-      { key: "closeout", label: "Closeout", served: false },
-      { key: "targets", label: "Targets", served: false },
-    ],
-  },
-  {
-    id: "plan",
-    label: "Plan",
-    entries: [
-      { key: "priority-matrix", label: "Priority Matrix", served: false },
-      { key: "loadout", label: "Loadout", served: false },
-      { key: "guardrails", label: "Guardrails", served: false },
-      { key: "logic-form", label: "Logic Form", served: false },
-      { key: "mmp", label: "MMP", served: true, view: "mmp" },
-      { key: "wp", label: "Work Packages", served: true, view: "wp" },
-      { key: "readiness", label: "Readiness", served: true, view: "readiness" },
-    ],
-  },
-  {
-    id: "handoff",
-    label: "Hand Off",
-    entries: [
-      { key: "custody", label: "Custody", served: true, view: "custody" },
-      { key: "bench", label: "Bench", served: false },
-      { key: "triage", label: "Triage", served: true, view: "triage" },
-      { key: "print-studio", label: "Print", served: true, view: "print-studio" },
-      { key: "io", label: "I/O", served: true, view: "io" },
-    ],
-  },
-  {
-    id: "audit",
-    label: "Audit",
-    entries: [
-      { key: "audit", label: "Audit Packet", served: true, view: "audit" },
-      { key: "audit-programme", label: "Audit Programme", served: false },
-    ],
-  },
-  {
-    id: "settings",
-    label: null,
-    entries: [{ key: "settings", label: "Settings", served: true, view: "settings" }],
   },
 ];
 
-/** The renderable groups: served rows only, empty groups dropped.
- * `values` carries the shell's served values per view (a count or a
- * standing total read from the ports): a row with a served value
- * renders it, a row without one stands bare, never a zero. */
+/** The view each destination key lands on. */
+export const DESTINATION_LANDINGS: Readonly<Record<string, ViewKey>> = Object.fromEntries(
+  DESTINATION_MODEL.flatMap((g) => g.entries.map((e) => [e.key, e.view])),
+);
+
+/** The destination a view belongs to: folded standings read as
+ * their destination, so the nav's active row and the header's
+ * destination name name the destination, not the standing. */
+const VIEW_DESTINATIONS: Readonly<Partial<Record<ViewKey, string>>> = {
+  register: "register",
+  inspect: "register",
+  plates: "register",
+  media: "register",
+  identify: "register",
+  visual: "register",
+  place: "place",
+  sessions: "work",
+  custody: "work",
+  triage: "work",
+  mmp: "plan",
+  wp: "plan",
+  readiness: "readiness",
+  audit: "readiness",
+  io: "data",
+  "print-studio": "data",
+};
+
+export function destinationForView(view: ViewKey): string | null {
+  return VIEW_DESTINATIONS[view] ?? null;
+}
+
+const VIEW_LABELS: Readonly<Record<ViewKey, string>> = {
+  register: "Register",
+  place: "Place",
+  plates: "Plates",
+  sessions: "Sessions",
+  identify: "Identify",
+  triage: "Triage",
+  audit: "Audit Packet",
+  custody: "Custody",
+  "print-studio": "Print",
+  media: "Media",
+  io: "I/O",
+  mmp: "MMP",
+  wp: "Work Packages",
+  readiness: "Readiness",
+  inspect: "Inspect",
+  visual: "Visual",
+  settings: "Settings",
+  locate: "Locate",
+};
+
+/** The shell's name for a standing view: its destination's label,
+ * so the header names where the operator stands in the model. */
+export function destinationLabel(view: ViewKey): string {
+  const dest = destinationForView(view);
+  if (dest) {
+    for (const group of DESTINATION_MODEL) {
+      for (const entry of group.entries) {
+        if (entry.key === dest) return entry.label;
+      }
+    }
+  }
+  return VIEW_LABELS[view] ?? "Register";
+}
+
+/** The renderable groups: the six destinations, each carrying its
+ * served value where the shell reads one (a count or a standing
+ * total from the ports). `values` is keyed by destination key; a
+ * row with no served value stands bare, never a zero. */
 export function servedGroups(values?: Readonly<Record<string, string>>): DestinationGroup[] {
   return DESTINATION_MODEL.map((group) => ({
     id: group.id,
     label: group.label,
-    destinations: group.entries
-      .filter((e) => e.served && e.view)
-      .map((e) => ({
-        key: e.view as string,
-        label: e.label,
-        value: values?.[e.view as string],
-      })),
+    destinations: group.entries.map((e) => ({
+      key: e.key,
+      label: e.label,
+      value: values?.[e.key],
+    })),
   })).filter((g) => g.destinations.length > 0);
-}
-
-export function destinationLabel(view: ViewKey): string {
-  for (const group of DESTINATION_MODEL) {
-    for (const entry of group.entries) {
-      if (entry.view === view) return entry.label;
-    }
-  }
-  if (view === "inspect") return "Inspect";
-  return "Home";
 }

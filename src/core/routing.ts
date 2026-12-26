@@ -3,7 +3,6 @@
 import { parseLocateRoute, type LocateRoute } from "./domain/locateRoute";
 
 export type ViewKey =
-  | "home"
   | "register"
   | "place"
   | "plates"
@@ -24,7 +23,6 @@ export type ViewKey =
   | "locate";
 
 export const VALID_VIEWS: readonly ViewKey[] = [
-  "home",
   "register",
   "place",
   "plates",
@@ -50,15 +48,25 @@ export interface ParsedRoute {
   param: string | null;
 }
 
+/** Retired hashes land on their re-homed standings: a hash naming a
+ * retired route resolves to the destination that carries its work,
+ * so no deep link drops (the route consolidation's landing rule).
+ * Folds add their landings here as their steps land. */
+export const RETIRED_VIEW_LANDINGS: Readonly<Record<string, ViewKey>> = {
+  home: "register",
+};
+
 export function parseHash(hash: string): ParsedRoute {
   const cleaned = hash.replace(/^#\/?/, "").trim();
-  if (!cleaned) return { view: "home", param: null };
+  if (!cleaned) return { view: "register", param: null };
   // The locate deep-link form (#/locate/<pack>/<kind>/<entity>) stands
   // as its own route: the shell resolves it onto the surface that
   // honours the kind, so a copied link lands inside the record.
   if (cleaned.startsWith("locate/")) return { view: "locate", param: cleaned };
   const [rawView, ...rest] = cleaned.split("/");
-  const view = VALID_VIEWS.includes(rawView as ViewKey) ? (rawView as ViewKey) : "home";
+  const view = VALID_VIEWS.includes(rawView as ViewKey)
+    ? (rawView as ViewKey)
+    : (RETIRED_VIEW_LANDINGS[rawView] ?? "register");
   const rawParam = rest.join("/").trim();
   if (!rawParam) return { view, param: null };
   try {
@@ -74,7 +82,7 @@ export function formatHash(view: ViewKey, param?: string | null): string {
 }
 
 export function readCurrentRoute(): ParsedRoute {
-  if (typeof window === "undefined") return { view: "home", param: null };
+  if (typeof window === "undefined") return { view: "register", param: null };
   return parseHash(window.location.hash);
 }
 

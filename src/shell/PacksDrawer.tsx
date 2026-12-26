@@ -4,9 +4,7 @@ import {
   Button,
   DataTable,
   Drawer,
-  Field,
   FileInput,
-  Input,
   KeyValueTable,
   StatusBanner,
   type DataTableColumn,
@@ -16,8 +14,10 @@ import { usePacks } from "../core/ports";
 export interface PacksDrawerProps {
   open: boolean;
   onClose: () => void;
+  /** The operator name the exports stamp, read from the shell's
+   * one field (the settings panel's); the drawer's own duplicate
+   * field is retired (loss L4). */
   operator: string;
-  onOperator: (name: string) => void;
 }
 
 interface PackRow {
@@ -34,7 +34,7 @@ interface PackRow {
  * pack existing. The operator write token is not solicited
  * here; it is solicited on the board surface at the write act a
  * guarded deployment refuses for it. */
-export function PacksDrawer({ open, onClose, operator, onOperator }: PacksDrawerProps) {
+export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
   const packs = usePacks();
   const recordsRef = useRef<HTMLInputElement>(null);
   const assetsRef = useRef<HTMLInputElement>(null);
@@ -231,13 +231,6 @@ export function PacksDrawer({ open, onClose, operator, onOperator }: PacksDrawer
             Unload pack
           </Button>
         </div>
-        <Field label="Operator name (export stamp)">
-          <Input
-            value={operator}
-            onChange={(e) => onOperator(e.target.value)}
-            placeholder="Operator initials or role"
-          />
-        </Field>
         </>
         )}
         {packs.messages.length > 0 && (

@@ -8,11 +8,13 @@ import {
   FilterBar,
   Select,
   SplitPane,
+  StatCard,
   StatusDot,
   type DataTableColumn,
 } from "../../ui";
 import {
   itemMatchesSearch,
+  useAnalytics,
   useCountSession,
   useRegister,
   type RegisterOptions,
@@ -63,6 +65,7 @@ const journalByPopulation = new Map<string, RegisterJournal>();
  * Inspector is the only detail form: the singular record stands in
  * it segmented (Record, Containment, Lifecycle, History). */
 export function Register({ initialOptions, initialItemId, onClearExternalFilter, onNavigate, operator }: Props) {
+  const analytics = useAnalytics();
   const counts = useCountSession(null);
   const belowDesktop = useBelowDesktop();
   const [system, setSystem] = useState<{ v: string | null } | null>(null);
@@ -258,6 +261,35 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
 
   return (
     <section className="ui-view" aria-label="Operator equipment register">
+      {analytics.ready && (
+        <div className="ui-stat-strip" aria-label="Population standings">
+          <StatCard label="Items" value={analytics.baseline.totalItems.toLocaleString()} />
+          <StatCard
+            label="Shortfalls"
+            value={analytics.baseline.shortfalls.toLocaleString()}
+            tone={analytics.baseline.shortfalls > 0 ? "crit" : "ok"}
+            onClick={() => onNavigate?.("readiness")}
+          />
+          <StatCard
+            label="Damaged"
+            value={analytics.baseline.damaged.toLocaleString()}
+            tone={analytics.baseline.damaged > 0 ? "crit" : "neutral"}
+            onClick={() => onNavigate?.("readiness")}
+          />
+          <StatCard
+            label="Unlocated"
+            value={analytics.baseline.unlocated.toLocaleString()}
+            tone={analytics.baseline.unlocated > 0 ? "warn" : "ok"}
+            onClick={() => onNavigate?.("place")}
+          />
+          <StatCard
+            label="Awaiting Order"
+            value={analytics.baseline.awaitingOrder.toLocaleString()}
+            tone={analytics.baseline.awaitingOrder > 0 ? "warn" : "neutral"}
+            onClick={() => onNavigate?.("readiness")}
+          />
+        </div>
+      )}
       <div className="ui-view-head">
         <h2 className="ui-view-title">Register</h2>
         <span className="ui-view-sub">

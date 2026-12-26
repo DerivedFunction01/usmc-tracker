@@ -41,7 +41,7 @@ import {
 } from "./servedState";
 import type { ThemePolarity } from "../core/domain/themeTypes";
 import type { MmpTask } from "../core/ports/facades/mmp";
-import { destinationLabel, servedGroups } from "./destinations";
+import { DESTINATION_LANDINGS, destinationForView, destinationLabel, servedGroups } from "./destinations";
 import { SHELL_CHORDS } from "./keyboardModel";
 import { buildPaletteHomeGroups, buildPaletteProviders } from "./paletteProviders";
 import { RouteErrorBoundary } from "./RouteErrorBoundary";
@@ -61,7 +61,6 @@ import { PacksDrawer } from "./PacksDrawer";
 // split build each stands in its own chunk beside index.html, and
 // in the single-file builds the same boundaries fold back into the
 // one bundle, so every form carries the same destinations.
-const Home = lazy(() => import("../views/Home").then((m) => ({ default: m.Home })));
 const Settings = lazy(() => import("../views/Settings").then((m) => ({ default: m.Settings })));
 const Register = lazy(() => import("../views/find/Register").then((m) => ({ default: m.Register })));
 const Place = lazy(() => import("../views/find/Place").then((m) => ({ default: m.Place })));
@@ -126,6 +125,7 @@ export function App() {
     return !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   });
   const [packsOpen, setPacksOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   // A board write refused for the operator write token (a guarded
   // deployment's 403) raises the solicitation on the board surface
   // itself, at the act that needs the token; it clears when a
@@ -162,15 +162,13 @@ export function App() {
 
   const navValues = useMemo<Record<string, string>>(() => {
     const values: Record<string, string> = {};
-    if (analytics.baseline.shortfalls > 0) values.home = String(analytics.baseline.shortfalls);
     if (analytics.baseline.totalItems > 0)
       values.register = analytics.baseline.totalItems.toLocaleString();
     const flatCount = flatLocations.length;
     if (flatCount > 0) values.place = String(flatCount);
-    if (plateDetail.plates.length > 0) values.plates = String(plateDetail.plates.length);
-    if (countSession.sessions.length > 0) values.sessions = String(countSession.sessions.length);
+    if (countSession.sessions.length > 0) values.work = String(countSession.sessions.length);
     return values;
-  }, [analytics.baseline, flatLocations, plateDetail.plates, countSession.sessions]);
+  }, [analytics.baseline, flatLocations, countSession.sessions]);
   const groups = useMemo(() => servedGroups(navValues), [navValues]);
 
   useEffect(() => {
@@ -355,17 +353,25 @@ export function App() {
     else if (entityKind === "location") navigate("place", entityId);
   };
 
+  // Settings is a shell panel, not a destination: its retired hash
+  // opens the panel over the landing destination.
+  useEffect(() => {
+    if (view !== "settings") return;
+    setSettingsOpen(true);
+    navigate("register");
+  }, [view, navigate]);
+
   // The locate deep link resolves onto the surface that honours its
   // kind, so a copied link lands inside the record it names. A link
   // naming another registered pack switches the pack first and lands
   // on the honouring destination; a link for an unmounted pack or an
-  // unhonoured kind lands on Home rather than mislanding.
+  // unhonoured kind lands on Register rather than mislanding.
   useEffect(() => {
     if (view !== "locate" || !param) return;
     const hash = `#/${param}`;
     const landing = locateLanding(hash);
     if (!landing) {
-      navigate("home");
+      navigate("register");
       return;
     }
     const routePack = normalizePackKey(landing.route.pack);
@@ -380,7 +386,7 @@ export function App() {
         void packs.switchPack(landing.route.pack);
         navigate(landing.view);
       } else {
-        navigate("home");
+        navigate("register");
       }
       return;
     }
@@ -438,9 +444,11 @@ export function App() {
   );
 
   const navTo = (key: string) => {
-    navigate(key as ViewKey);
+    const landing = DESTINATION_LANDINGS[key];
+    if (landing) navigate(landing);
     setNavOpen(false);
   };
+  const activeDestKey = destinationForView(view) ?? view;
 
   return (
     <div className="ui-shell">
@@ -461,7 +469,20 @@ export function App() {
             {destinationLabel(view)}
           </span>
         )}
-        <span className="ui-muted" data-testid="pack-status-pill">
+        <Button
+          size="compact"
+          data-testid="pack-status-pill"
+          aria-haspopup="dialog"
+          aria-expanded={packsOpen}
+          aria-label={
+            packs.missingPackId
+              ? `Open packs drawer, requested pack ${packs.missingPackId} not available`
+              : packs.ready
+                ? `Open packs drawer, current pack ${packs.manifest?.display_name ?? packs.population}, ${packs.itemCount.toLocaleString()} items`
+                : "Open packs drawer, no pack mounted"
+          }
+          onClick={() => setPacksOpen((v) => !v)}
+        >
           {packs.missingPackId ? (
             `Missing pack: ${packs.missingPackId}`
           ) : packs.ready ? (
@@ -474,29 +495,28 @@ export function App() {
           ) : (
             "No pack mounted"
           )}
-        </span>
+          {!packs.ready && (
+            <Badge tone="warn">
+              <span data-testid="packs-offline-cue" aria-label="Offline, no inventory pack loaded" />
+              Offline
+            </Badge>
+          )}
+        </Button>
         <span className="ui-filterbar-actions">
           <ToolbarButton icon={Search} iconSize={16} onClick={() => setPaletteOpen(true)} label="Open command palette" />
           <ToolbarButton
-            active={packsOpen}
-            onClick={() => setPacksOpen((v) => !v)}
-            aria-expanded={packsOpen}
-            label="Packs"
+            onClick={() => setSettingsOpen(true)}
+            aria-haspopup="dialog"
+            label="Settings"
           >
-            Packs
-            {!packs.ready && (
-              <Badge tone="warn">
-                <span data-testid="packs-offline-cue" aria-label="Offline, no inventory pack loaded" />
-                Offline
-              </Badge>
-            )}
+            Settings
           </ToolbarButton>
         </span>
       </header>
 
       <div className="ui-app-body">
         <aside className="ui-app-rail">
-          <DestinationNav groups={groups} activeKey={view} onNavigate={navTo} ariaLabel="Destinations" />
+          <DestinationNav groups={groups} activeKey={activeDestKey} onNavigate={navTo} ariaLabel="Destinations" />
         </aside>
         <main className="ui-app-main">
           {packs.missingPackId ? (
@@ -521,7 +541,7 @@ export function App() {
               )}
             </section>
           ) : (
-          <RouteErrorBoundary routeKey={view} onRecover={() => navigate("home")}>
+          <RouteErrorBoundary routeKey={view} onRecover={() => navigate("register")}>
             <Suspense
               fallback={
                 <section>
@@ -529,7 +549,6 @@ export function App() {
                 </section>
               }
             >
-            {view === "home" && <Home packName={shellTitle} groups={groups} onNavigate={navigate} />}
             {view === "register" && (
               <Register
                 initialOptions={drillOptions}
@@ -616,16 +635,6 @@ export function App() {
             {view === "visual" && (
               <VisualSurface population={analytics.population} polarity={polarity} />
             )}
-            {view === "settings" && (
-              <Settings
-                polarity={polarity}
-                onPolarity={setPolarity}
-                motionEnabled={motionEnabled}
-                onToggleMotion={() => setMotionEnabled((v) => !v)}
-                operator={operator}
-                onOperator={setOperator}
-              />
-            )}
             </Suspense>
           </RouteErrorBoundary>
           )}
@@ -634,11 +643,25 @@ export function App() {
 
       {belowDesktop && (
         <Drawer open={navOpen} onClose={() => setNavOpen(false)} title="Destinations">
-          <DestinationNav groups={groups} activeKey={view} onNavigate={navTo} ariaLabel="Destinations" />
+          <DestinationNav groups={groups} activeKey={activeDestKey} onNavigate={navTo} ariaLabel="Destinations" />
         </Drawer>
       )}
 
-      <PacksDrawer open={packsOpen} onClose={() => setPacksOpen(false)} operator={operator} onOperator={setOperator} />
+      <Drawer open={settingsOpen} onClose={() => setSettingsOpen(false)} title="Settings">
+        <Suspense fallback={null}>
+          <Settings
+            bare
+            polarity={polarity}
+            onPolarity={setPolarity}
+            motionEnabled={motionEnabled}
+            onToggleMotion={() => setMotionEnabled((v) => !v)}
+            operator={operator}
+            onOperator={setOperator}
+          />
+        </Suspense>
+      </Drawer>
+
+      <PacksDrawer open={packsOpen} onClose={() => setPacksOpen(false)} operator={operator} />
       <Suspense fallback={null}>
         <IdentifySheet
           open={identifyOpen}

@@ -57,8 +57,8 @@ export function AuditPacket({ onNavigate }: Props) {
         </Button>
       </div>
       <div className="ui-form-row">
-        <Button size="compact" variant="ghost" onClick={() => onNavigate("home")}>
-          <ArrowLeft size={14} aria-hidden="true" /> Back to Home
+        <Button size="compact" variant="ghost" onClick={() => onNavigate("register")}>
+          <ArrowLeft size={14} aria-hidden="true" /> Back to Register
         </Button>
       </div>
 

@@ -8,13 +8,18 @@ export interface SettingsProps {
   onToggleMotion: () => void;
   operator: string;
   onOperator: (name: string) => void;
+  /** Rendered inside the shell's settings panel, whose frame
+   * carries the title: the surface's own view head stands down. */
+  bare?: boolean;
 }
 
-/** Settings: the settings surface of the flow-navigation design
- * (FND 3.6), behind its own destination. It carries appearance and
- * polarity (the three-state direct selection), the motion control
- * where it changes the OS derivation, and the operator stamp. Pack
- * management stands behind the Packs open, never here. */
+/** Settings: a shell panel, not a destination (route consolidation;
+ * FND 3.6's settings content in the shell's chrome). It carries
+ * appearance and polarity (the three-state direct selection), the
+ * motion control where it changes the OS derivation, and the one
+ * operator name field (the drawer's duplicate is retired, loss
+ * L4). Pack management stands behind the pack chip's drawer open,
+ * never here. */
 export function Settings({
   polarity,
   onPolarity,
@@ -22,12 +27,15 @@ export function Settings({
   onToggleMotion,
   operator,
   onOperator,
+  bare = false,
 }: SettingsProps) {
   return (
     <div className="ui-view">
-      <div className="ui-view-head">
-        <h2 className="ui-view-title">Settings</h2>
-      </div>
+      {!bare && (
+        <div className="ui-view-head">
+          <h2 className="ui-view-title">Settings</h2>
+        </div>
+      )}
       <h3 className="ui-section-title">Appearance</h3>
       <div className="ui-form-row">
         <span className="ui-muted">Polarity</span>
