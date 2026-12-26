@@ -1,11 +1,11 @@
 {
   "schema": "ax-skeleton-v1",
-  "checkpoint": "UNIFIED-KIT-CP037-RC1-2026-12-23",
-  "candidate_revision": "3.28.0-cp037-rc1",
-  "version": "3.28.0-cp037-rc1",
+  "checkpoint": "UNIFIED-KIT-CP046-2026-12-25",
+  "candidate_revision": "3.35.0-cp046-rc1",
+  "version": "3.35.0-cp046-rc1",
   "html_sha256": "e0187d865527a5cdddc4409a18509661a6fb527c509b0595cee94d8d31ee48b8",
   "captured_at": "2026-12-23T18:08:14Z",
-  "generated_at": "2026-12-23T18:08:14Z",
+  "generated_at": "2026-12-26T09:29:02Z",
   "generator": "scripts/gates/e2e/capture_wave_e_evidence.mjs (Node playwright-core + /usr/bin/chromium, offline file://)",
   "header_overlaps": 0,
   "viewports": [
@@ -28,64 +28,64 @@
       "key": "eaf_desktop_1440x900",
       "pack": "eaf",
       "viewport": "1440x900",
-      "version_banner": "v3.28.0-cp037-rc1",
-      "header_app_version": "v3.28.0 (cp037-rc1)",
+      "version_banner": "v3.35.0-cp046-rc1",
+      "header_app_version": "v3.35.0 (cp046-rc1)",
       "header_overlaps": 0
     },
     {
       "key": "eaf_tablet_768x1024",
       "pack": "eaf",
       "viewport": "768x1024",
-      "version_banner": "v3.28.0-cp037-rc1",
-      "header_app_version": "v3.28.0 (cp037-rc1)",
+      "version_banner": "v3.35.0-cp046-rc1",
+      "header_app_version": "v3.35.0 (cp046-rc1)",
       "header_overlaps": 0
     },
     {
       "key": "eaf_mobile_390x844",
       "pack": "eaf",
       "viewport": "390x844",
-      "version_banner": "v3.28.0-cp037-rc1",
-      "header_app_version": "v3.28.0 (cp037-rc1)",
+      "version_banner": "v3.35.0-cp046-rc1",
+      "header_app_version": "v3.35.0 (cp046-rc1)",
       "header_overlaps": 0
     },
     {
       "key": "eaf_landscape_844x390",
       "pack": "eaf",
       "viewport": "844x390",
-      "version_banner": "v3.28.0-cp037-rc1",
-      "header_app_version": "v3.28.0 (cp037-rc1)",
+      "version_banner": "v3.35.0-cp046-rc1",
+      "header_app_version": "v3.35.0 (cp046-rc1)",
       "header_overlaps": 0
     },
     {
       "key": "motor-t_desktop_1440x900",
       "pack": "motor-t",
       "viewport": "1440x900",
-      "version_banner": "v3.28.0-cp037-rc1",
-      "header_app_version": "v3.28.0 (cp037-rc1)",
+      "version_banner": "v3.35.0-cp046-rc1",
+      "header_app_version": "v3.35.0 (cp046-rc1)",
       "header_overlaps": 0
     },
     {
       "key": "motor-t_tablet_768x1024",
       "pack": "motor-t",
       "viewport": "768x1024",
-      "version_banner": "v3.28.0-cp037-rc1",
-      "header_app_version": "v3.28.0 (cp037-rc1)",
+      "version_banner": "v3.35.0-cp046-rc1",
+      "header_app_version": "v3.35.0 (cp046-rc1)",
       "header_overlaps": 0
     },
     {
       "key": "motor-t_mobile_390x844",
       "pack": "motor-t",
       "viewport": "390x844",
-      "version_banner": "v3.28.0-cp037-rc1",
-      "header_app_version": "v3.28.0 (cp037-rc1)",
+      "version_banner": "v3.35.0-cp046-rc1",
+      "header_app_version": "v3.35.0 (cp046-rc1)",
       "header_overlaps": 0
     },
     {
       "key": "motor-t_landscape_844x390",
       "pack": "motor-t",
       "viewport": "844x390",
-      "version_banner": "v3.28.0-cp037-rc1",
-      "header_app_version": "v3.28.0 (cp037-rc1)",
+      "version_banner": "v3.35.0-cp046-rc1",
+      "header_app_version": "v3.35.0 (cp046-rc1)",
       "header_overlaps": 0
     }
   ]
