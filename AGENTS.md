@@ -6,7 +6,7 @@ Unified, pack-agnostic operations tracker with dual-target builds (`offline-file
 
 - Run `npm run check` (`node tools/gate/check.mjs --target .`) or `python3 scripts/gates/check.py --target .` before every release or claim of readiness.
 - One gate runner, one scanner home, one registration form: `tools/gate/check.mjs` runs a `node --check` preflight over the gate's own `.mjs` files (no Python phase inside the JS runner), then every leg named in `tools/gate/registry.mjs` - **every** `.mjs` scanner recursively under `tools/gate/scanners/**/*.mjs` (including `data/` and `rendered/`) by discovery, the SDS set synced under `tools/gate/sds/scanners/` as the `sds-bundle` family, the blocking scanner decomposed one leg per gate, and the DV-041 internal legs; no carried Python legs remain (the registry's `RETIRED_PY_PORTS` record names the retired forms and their proofs). The records-branch density target runs as `node tools/gate/check.mjs --target . --records-target <records-branch checkout>`. The organization and per-family counts are stated in `docs/SCANNERS.md`.
-- Test runners stay separate standard scripts: `npm run typecheck`, `npm run build`, `npm run build:hosted`, `npm run build:server`, `npm run test:workstate`, `npm run test:db`, `npm run test:roundtrip`, and `node scripts/gates/e2e/playwright_loaded_gate.mjs`.
+- Test runners stay separate standard scripts: `npm run typecheck`, `npm run build`, `npm run build:hosted`, `npm run build:server`, `npm run test:workstate`, `npm run test:db`, `npm run test:roundtrip`, `node scripts/gates/e2e/playwright_loaded_gate.mjs`, and `node scripts/gates/e2e/playwright_surface_form_gate.mjs`.
 - Zero waivers, zero allowlist padding, zero weakened rules, zero external assistant-directory dependency.
 
 ## Layout
