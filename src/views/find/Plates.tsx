@@ -8,6 +8,7 @@ import {
   Modal,
   NamedPointOverlay,
   Select,
+  ExpandButton,
   ZoomStage,
   type DataTableColumn,
 } from "../../ui";
@@ -284,9 +285,7 @@ export function Plates({ selectedPlateId, onSelectPlate, onOpenSource, operator,
             </ZoomStage>
           </div>
           <div>
-            <Button size="compact" onClick={() => setEnlarged(true)}>
-              Enlarge plate
-            </Button>
+            <ExpandButton expanded={false} onToggle={() => setEnlarged(true)} />
           </div>
           <Modal
             open={enlarged}

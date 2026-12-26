@@ -78,6 +78,16 @@ export { createHostedPdfEngine } from "./media/pdfEngine";
 export { NamedPointOverlay, type NamedPoint } from "./media/NamedPointOverlay";
 export { ZoomStage, type ZoomStageProps } from "./media/ZoomStage";
 export {
+  ZoomCluster,
+  ExpandButton,
+  clampViewerZoom,
+  VIEWER_ZOOM_MIN,
+  VIEWER_ZOOM_MAX,
+  VIEWER_ZOOM_STEP,
+  type ZoomClusterProps,
+  type ExpandButtonProps,
+} from "./media/ViewerChrome";
+export {
   MapView,
   type MapViewProps,
   type MapTile,

@@ -56,7 +56,6 @@
 .ui-mv-plain-text { font-size: 12px; color: var(--bi-ink-muted); background: var(--bi-surface-alt); border: 1px solid var(--bi-border); border-radius: var(--radius-sm, 4px); padding: 6px 8px; }
 .ui-mv-plain-text p { margin: 6px 0 0; color: var(--bi-ink); user-select: text; }
 .ui-mv-hints { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--bi-ink-muted); }
-.ui-mv-mobile-bar { display: none; }
 .ui-mv-lightbox { display: flex; flex-direction: column; gap: 8px; width: min(92vw, 1280px); }
 dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw; }
 .vc-wrap { display: block; transform: scale(0.84); transform-origin: top right; }
@@ -208,6 +207,8 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
 .ui-zoomstage-content { transform-origin: 0 0; width: fit-content; }
 .ui-zoomstage-bar { display: flex; align-items: center; gap: 6px; }
 .ui-zoomstage-pct { font-size: 12px; min-width: 44px; text-align: center; }
+.ui-viewer-zoom { display: flex; align-items: center; gap: 6px; }
+.ui-viewer-zoom-pct { font-size: 12px; min-width: 44px; text-align: center; }
 .ui-plate-stage { position: relative; line-height: 0; }
 .ui-plate-stage img { max-width: 100%; height: auto; display: block; }
 .ui-plate-marker { position: absolute; transform: translate(-50%, -50%); min-width: 44px; min-height: 44px; padding: 2px 6px; border-radius: 999px; border: 2px solid var(--accent); background: var(--surface); color: var(--text); font: inherit; font-size: 12px; font-weight: 700; line-height: 1; cursor: pointer; box-sizing: border-box; }
@@ -268,6 +269,4 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
     .ui-mv-body.has-rail { grid-template-columns: minmax(0, 1fr); }
   .ui-mv-rail { flex-direction: row; overflow-x: auto; max-height: none; }
   .ui-mv-hints { display: none; }
-  .ui-mv-mobile-bar { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px)); background: var(--bi-surface); border-top: 1px solid var(--bi-border-strong); z-index: var(--z-sticky, 200); }
-  .ui-mv-mobile-count { font-size: 12px; font-weight: 700; color: var(--bi-ink); }
 }

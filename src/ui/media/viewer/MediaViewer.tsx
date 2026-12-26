@@ -5,14 +5,10 @@ import {
   ChevronRight,
   Eye,
   EyeOff,
-  Maximize2,
   PanelLeftClose,
   PanelLeftOpen,
-  RotateCcw,
   Search,
   Upload,
-  ZoomIn,
-  ZoomOut,
 } from "lucide-react";
 import { Badge } from "../../primitives/Badge";
 import { Button } from "../../primitives/Button";
@@ -23,6 +19,7 @@ import { Select } from "../../primitives/Select";
 import { EmptyStrip } from "../../overlays/EmptyStrip";
 import { Modal } from "../../overlays/Overlay";
 import { MediaStage } from "./MediaStage";
+import { ExpandButton, ZoomCluster, clampViewerZoom } from "../ViewerChrome";
 import { humanLabel } from "../../../core/domain/labels/humanLabels";
 import type {
   MediaRegionBox,
@@ -47,12 +44,7 @@ const EXCLUDED_ASSET_RE = new RegExp(
   `(?:^|[^0-9])(${EXCLUDED_SUFFIXES.map((n) => `230${n}`).join("|")})(?:[^0-9]|$)|(?:${EXCLUDED_TAGS.map((n) => `#${n}`).join("|")})\\b`,
   "i"
 );
-const MIN_ZOOM = 0.5;
-const MAX_ZOOM = 3.5;
 
-function clampZoom(z: number): number {
-  return Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, Math.round(z * 100) / 100));
-}
 
 export function MediaViewer({
   pages,
@@ -251,10 +243,10 @@ export function MediaViewer({
         goNext();
       } else if (e.key === "+" || e.key === "=") {
         e.preventDefault();
-        setZoom((z) => clampZoom(z + 0.25));
+        setZoom((z) => clampViewerZoom(z + 0.25));
       } else if (e.key === "-") {
         e.preventDefault();
-        setZoom((z) => clampZoom(z - 0.25));
+        setZoom((z) => clampViewerZoom(z - 0.25));
       } else if (e.key === "0") {
         e.preventDefault();
         setZoom(1);
@@ -318,7 +310,7 @@ export function MediaViewer({
       const dist = Math.hypot(dx, dy);
       const ratio = dist / pinchDistRef.current;
       pinchDistRef.current = dist;
-      setZoom((z) => clampZoom(z * ratio));
+      setZoom((z) => clampViewerZoom(z * ratio));
     }
   };
 
@@ -381,7 +373,7 @@ export function MediaViewer({
   const handleWheelZoom = (e: React.WheelEvent<HTMLDivElement>) => {
     if (e.ctrlKey || e.metaKey) {
       e.preventDefault();
-      setZoom((z) => clampZoom(z + (e.deltaY < 0 ? 0.15 : -0.15)));
+      setZoom((z) => clampViewerZoom(z + (e.deltaY < 0 ? 0.15 : -0.15)));
     }
   };
 
@@ -464,24 +456,10 @@ export function MediaViewer({
             label={showOverlay ? "Hide [0,1] region overlay" : "Show [0,1] region overlay"}
             onClick={() => setShowOverlay((v) => !v)}
           />
-          <ToolbarButton
-            icon={ZoomOut}
-            iconSize={18}
-            label="Zoom out"
-            onClick={() => setZoom((z) => clampZoom(z - 0.25))}
-          />
-          <span className="ui-mv-zoom-readout ui-tnum">{Math.round(zoom * 100)}%</span>
-          <ToolbarButton
-            icon={ZoomIn}
-            iconSize={18}
-            label="Zoom in"
-            onClick={() => setZoom((z) => clampZoom(z + 0.25))}
-          />
-          <ToolbarButton
-            icon={RotateCcw}
-            iconSize={18}
-            label="Reset zoom and pan"
-            onClick={() => {
+          <ZoomCluster
+            zoom={zoom}
+            onZoomChange={setZoom}
+            onReset={() => {
               setZoom(1);
               setPan({ x: 0, y: 0 });
             }}
@@ -494,12 +472,7 @@ export function MediaViewer({
               {originalPaper ? "Inverted" : "Paper"}
             </ToolbarButton>
           )}
-          <ToolbarButton
-            icon={Maximize2}
-            iconSize={18}
-            label="Open full-screen lightbox"
-            onClick={() => setLightboxOpen(true)}
-          />
+          <ExpandButton expanded={false} onToggle={() => setLightboxOpen(true)} />
         </div>
       </div>
 
@@ -616,19 +589,6 @@ export function MediaViewer({
         <span><Kbd>+</Kbd>/<Kbd>-</Kbd>/<Kbd>0</Kbd> Zoom</span>
         <span><Kbd>T</Kbd> Rail</span>
         <span><Kbd>O</Kbd> Overlay</span>
-      </div>
-
-      {/* Mobile sticky thumb-zone Prev / Page X of Y / Next (44x44px minimum touch targets) */}
-      <div className="ui-mv-mobile-bar" role="group" aria-label="Mobile page navigation">
-        <Button size="touch" onClick={goPrev} disabled={safeIndex === 0} aria-label="Previous page">
-          <ChevronLeft size={18} /> Prev
-        </Button>
-        <span className="ui-tnum ui-mv-mobile-count">
-          Page {safeIndex + 1} / {pages.length}
-        </span>
-        <Button size="touch" onClick={goNext} disabled={safeIndex >= pages.length - 1} aria-label="Next page">
-          Next <ChevronRight size={18} />
-        </Button>
       </div>
 
       {/* Full-screen zoom/pan lightbox Modal */}

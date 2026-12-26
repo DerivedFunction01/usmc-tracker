@@ -3,7 +3,7 @@
  * Shift-drag / 2-finger pan, pinch zoom, simplified chrome, and landscape-first fullscreen mode. */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Box, Eye, Focus, Layers, Maximize2, Minimize2, Minus, Plus, RotateCcw, Compass, ScanEye, Scissors, SlidersHorizontal } from "lucide-react";
+import { Box, Eye, Focus, Layers, RotateCcw, Compass, ScanEye, Scissors, SlidersHorizontal } from "lucide-react";
 import primaryMeshesRaw from "virtual:embedded-meshes-primary";
 import mtMeshesRaw from "virtual:embedded-meshes-mt";
 import { useLazyPackData } from "../../core/lazyPackData";
@@ -11,7 +11,8 @@ import { CadOutliner } from "./CadOutliner";
 import { ViewCube } from "./ViewCube";
 import { HelpPopover } from "../overlays/Overlay";
 import { Kbd } from "../primitives/Kbd";
-import { Button, FileTrigger, IconButton, Input, Select } from "../index";
+import { Button, FileTrigger, Input, SegmentedControl, Select } from "../index";
+import { ExpandButton, ZoomCluster, clampViewerZoom } from "./ViewerChrome";
 import { hydrateSpatialZip, type Q5FamilyRecord } from "./zipHydrator";
 import {
   buildOrthoSvgPaths, computeExplodeVectors, computeGroupBounds,
@@ -329,7 +330,7 @@ export function ModelViewer({
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
       const factor = e.deltaY < 0 ? 1.1 : 0.9;
-      setZoom((prev) => Math.max(0.4, Math.min(4.0, Number((prev * factor).toFixed(2)))));
+      setZoom((prev) => clampViewerZoom(prev * factor));
     };
     canvas.addEventListener("wheel", onWheel, { passive: false });
     return () => canvas.removeEventListener("wheel", onWheel);
@@ -535,25 +536,21 @@ export function ModelViewer({
               options={allModelList.map((m) => ({ value: m.id, label: m.label }))}
             />
           </label>
-          <div className="amv-seg" role="group" aria-label="Viewer mode">
-            <Button size="compact" variant={viewMode === "3d" ? "primary" : "default"} className={`bi-nav-btn${viewMode === "3d" ? " active" : ""}`} data-testid="viewer-mode-3d" onClick={() => setViewMode("3d")}>
-              <Compass size={13} aria-hidden="true" /> 3D
-            </Button>
-            <Button size="compact" variant={viewMode === "2d" ? "primary" : "default"} className={`bi-nav-btn${viewMode === "2d" ? " active" : ""}`} data-testid="viewer-mode-2d" onClick={() => setViewMode("2d")}>
-              <Layers size={13} aria-hidden="true" /> 2D
-            </Button>
-          </div>
-          <Button
+          <SegmentedControl
+            ariaLabel="Viewer mode"
+            value={viewMode}
+            onChange={(v) => setViewMode(v)}
+            options={[
+              { value: "3d", label: "3D", icon: <Compass size={13} aria-hidden="true" />, testId: "viewer-mode-3d" },
+              { value: "2d", label: "2D", icon: <Layers size={13} aria-hidden="true" />, testId: "viewer-mode-2d" },
+            ]}
+          />
+          <ExpandButton
             ref={expandBtnRef}
-            size="compact"
-            className="amv-mini-btn"
-            data-testid="viewer-fullscreen-btn"
-            aria-label={fullscreen ? "Exit fullscreen viewer" : "Expand fullscreen landscape viewer"}
-            onClick={() => (fullscreen ? closeFullscreen() : openFullscreen())}
-          >
-            {fullscreen ? <Minimize2 size={13} aria-hidden="true" /> : <Maximize2 size={13} aria-hidden="true" />}
-            {fullscreen ? " Close" : " Expand"}
-          </Button>
+            expanded={fullscreen}
+            testId="viewer-fullscreen-btn"
+            onToggle={() => (fullscreen ? closeFullscreen() : openFullscreen())}
+          />
         </div>
       </div>
 
@@ -669,7 +666,7 @@ export function ModelViewer({
                 const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
                 const ratio = dist / Math.max(10, pinchDistRef.current);
                 pinchDistRef.current = dist;
-                setZoom((prev) => Math.max(0.4, Math.min(4.0, Number((prev * ratio).toFixed(2)))));
+                setZoom((prev) => clampViewerZoom(prev * ratio));
                 return;
               }
               if (!draggingRef.current.active) {
@@ -733,10 +730,13 @@ export function ModelViewer({
               Stand-in
             </span>
           )}
-          <div className="amv-stage-zoom" role="group" aria-label="Zoom controls">
-            <IconButton size="compact" icon={Minus} iconSize={12} label="Zoom out" data-testid="viewer-zoom-out" onClick={() => setZoom((z) => Math.max(0.4, Number((z * 0.85).toFixed(2))))} />
-            <IconButton size="compact" icon={Plus} iconSize={12} label="Zoom in" data-testid="viewer-zoom-in" onClick={() => setZoom((z) => Math.min(4.0, Number((z * 1.18).toFixed(2))))} />
-          </div>
+          <ZoomCluster
+            className="amv-stage-zoom"
+            testIdPrefix="viewer"
+            zoom={zoom}
+            onZoomChange={setZoom}
+            onReset={() => { setZoom(1.0); setPan({ x: 0, y: 0 }); }}
+          />
         </div>
         <aside className="amv-vc-rail" aria-label="View orientation controls">
           <ViewCube activePreset={preset} lockOrbit={lockOrbit} onSnapPreset={applyPreset} onFit={frameSelected} onToggleLockOrbit={() => setLockOrbit((v) => !v)} />

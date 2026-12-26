@@ -1,33 +1,18 @@
 import { useRef, useState, type ReactNode } from "react";
-import { Maximize, Minus, Plus } from "lucide-react";
-import { IconButton } from "../primitives/IconButton";
+import { ZoomCluster, clampViewerZoom } from "./ViewerChrome";
 
 export interface ZoomStageProps {
   children: ReactNode;
   ariaLabel: string;
   className?: string;
-  min?: number;
-  max?: number;
-  step?: number;
-}
-
-function clamp(v: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, v));
 }
 
 /**
- * The shared zoom stage: one scale and pan state, button and drag
- * forms, a percentage readout, and a reset act. Plates render their
- * raster on it.
+ * The shared zoom stage: one scale and pan state, drag pan, and the
+ * viewer chrome kit's ZoomCluster as its one zoom display, under
+ * the kit's one zoom law. Plates and photographs render on it.
  */
-export function ZoomStage({
-  children,
-  ariaLabel,
-  className = "",
-  min = 0.5,
-  max = 4,
-  step = 0.25,
-}: ZoomStageProps) {
+export function ZoomStage({ children, ariaLabel, className = "" }: ZoomStageProps) {
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const dragRef = useRef<{ startX: number; startY: number; panX: number; panY: number } | null>(null);
@@ -65,10 +50,7 @@ export function ZoomStage({
         </div>
       </div>
       <div className="ui-zoomstage-bar">
-        <IconButton size="compact" icon={Minus} label="Zoom out" onClick={() => setZoom((z) => clamp(z - step, min, max))} />
-        <span className="ui-zoomstage-pct ui-tnum">{Math.round(zoom * 100)}%</span>
-        <IconButton size="compact" icon={Plus} label="Zoom in" onClick={() => setZoom((z) => clamp(z + step, min, max))} />
-        <IconButton size="compact" icon={Maximize} label="Reset zoom" onClick={reset} />
+        <ZoomCluster zoom={zoom} onZoomChange={(z) => setZoom(clampViewerZoom(z))} onReset={reset} />
       </div>
     </div>
   );

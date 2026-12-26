@@ -79,6 +79,7 @@ const PrintStudio = lazy(() => import("../views/handoff/PrintStudio").then((m) =
 const IoWorkspace = lazy(() => import("../views/handoff/IoWorkspace").then((m) => ({ default: m.IoWorkspace })));
 const AuditPacket = lazy(() => import("../views/audit/AuditPacket").then((m) => ({ default: m.AuditPacket })));
 const ModelInspect = lazy(() => import("../views/inspect/ModelInspect").then((m) => ({ default: m.ModelInspect })));
+const VisualSurface = lazy(() => import("../views/inspect/VisualSurface").then((m) => ({ default: m.VisualSurface })));
 
 const MMP_REF_DATE = "2026-12-20";
 
@@ -614,6 +615,9 @@ export function App() {
                 polarity={polarity}
                 onNavigate={navigate}
               />
+            )}
+            {view === "visual" && (
+              <VisualSurface population={analytics.population} polarity={polarity} />
             )}
             {view === "settings" && (
               <Settings
