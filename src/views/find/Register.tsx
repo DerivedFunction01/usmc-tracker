@@ -245,6 +245,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
 
   const table = (
     <DataTable
+      phoneStack
       columns={columns}
       rows={filteredItems}
       rowKey={(r) => String(r.id)}

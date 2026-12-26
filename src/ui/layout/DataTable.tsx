@@ -30,6 +30,12 @@ export interface DataTableProps<T> {
   ariaLabel?: string;
   className?: string;
   footer?: ReactNode;
+  /** Phone form only: the stacked summary row. The priority columns
+   * stand as [identifier, name, status]: the identifier and the
+   * status share the first line (status trailing), the name takes
+   * the full second line. Opt-in per table; the column order is the
+   * form's contract. */
+  phoneStack?: boolean;
 }
 
 function usePhoneForm(): boolean {
@@ -64,6 +70,7 @@ export function DataTable<T>({
   ariaLabel,
   className = "",
   footer,
+  phoneStack = false,
 }: DataTableProps<T>) {
   const phone = usePhoneForm();
   const effectivePageSize = pageSize ?? (phone ? 10 : 25);
@@ -99,7 +106,7 @@ export function DataTable<T>({
   return (
     <div className={`ui-data-table-root ${className}`.trim()}>
       <div className="ui-data-table-scroll">
-        <table className="ui-data-table" aria-label={ariaLabel}>
+        <table className={`ui-data-table${phone && phoneStack ? " ui-data-table-stack" : ""}`} aria-label={ariaLabel}>
           <thead>
             <tr>
               {checkable && (
