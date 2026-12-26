@@ -60,6 +60,14 @@ export function Triage({ onNavigate }: Props) {
   const current: TriageQueueItem | null =
     visible.find((i) => i.itemId === selectedId) ?? visible[0] ?? null;
 
+  // The Drawer opens on a selection alone. The first-row fallback
+  // above serves the desktop split pane, which is a standing pane;
+  // fed into the Drawer's open state it can never be null while the
+  // queue is non-empty, so every dismissal (close, scrim, Escape)
+  // lands on a state that does not move and the panel hard-locks.
+  const selected: TriageQueueItem | null =
+    visible.find((i) => i.itemId === selectedId) ?? null;
+
   useEffect(() => {
     setNoteDraft(current?.decision?.note ?? "");
   }, [current?.itemId]);
@@ -286,7 +294,7 @@ export function Triage({ onNavigate }: Props) {
       {belowDesktop ? (
         <>
           {table}
-          <Drawer open={Boolean(current)} onClose={() => setSelectedId(null)} title="Triage Decision">
+          <Drawer open={Boolean(selected)} onClose={() => setSelectedId(null)} title="Triage Decision">
             {inspector}
           </Drawer>
         </>
