@@ -2,7 +2,7 @@
   "schema": "tracker-release-manifest-v1",
   "release_id": "UNIFIED-KIT-CP047-2026-12-26",
   "version": "3.36.0-cp047-rc1",
-  "generated_at": "2026-12-26T17:59:29Z",
+  "generated_at": "2026-12-26T18:02:03Z",
   "status": "READY_FOR_AUDIT",
   "promoted": false,
   "self_certified": false,
@@ -547,7 +547,7 @@
     "S3-RC12-P2-5: Drive screenshots/ copied byte-identically from built tarball evidence/loaded/ (25/25 PNGs)"
   ],
   "candidate_revision": "cp047-adopted1",
-  "built_at": "2026-12-26T17:59:29Z",
+  "built_at": "2026-12-26T18:02:03Z",
   "cp036_rc1_closures": [
     "P2-1: Expanded #/media screenshot coverage to 36 unique PNGs across desktop (1440x900) and landscape (844x390) x DAY/DUSK/NVG for both primary pack and secondary pack, organized in evidence/loaded/ subfolders under folder_density cap",
     "P2-2: Compacted landscape 844x390 #/media header and metadata chip spacing so Find text on page... sits above the 390px bottom fold (secondary pack bottom=333px, primary pack bottom=312px)",
@@ -569,7 +569,7 @@
     "Version parity: Bumped all 9 surfaces to 3.28.0-cp037-rc1 / v3.28.0 (cp037-rc1) and regenerated evidence/ax_skeleton.json matching dist/tracker-app.html SHA-256."
   ],
   "descent": "checkpoint-047 descends from checkpoint-046 (branch checkpoint-046-2026-12-25, candidate tip e9b9653) through origin dev's landed wave at daf1e4a: the morning cure lanes over the owner's live-face findings (the Triage drawer lock cure at 883c3f7, the viewer chrome kit at 00512c2, the drawer, menu, and shell cures with the app-wide borderless pagination unification and the kit variant set at 9ed0fe1, the media surface plate cures at 0bd805c, the Register status, close, and SearchField challenges at 53350fc, the viewer dock layout at 7c81bec), the route-consolidation programme (the design at 57b3310, the census instance record and the promotion cadence leg at 87692d0, and the build's nine steps: kit grammar e9d8a36, shell and model 11ddd08, Register e1aac76, Place b2745ce, Work 5ffa9bb with its layout follow-on 12890e2, Plan 2813d6e, Readiness a923331, Data acdb7de, and the owner feedback round at 4fd732a), closing on the build record at daf1e4a. App version restated to 3.36.0-cp047-rc1.",
-  "built_from_commit": "b515ce9640dcece9f6d02c1acfa5788ae678c6d0",
+  "built_from_commit": "a5af6f86a28e90b76e3481426475f57d90b78637",
   "descent_claims": [
     {
       "id": "OVERHAUL-LADDER-CLOSURE",
