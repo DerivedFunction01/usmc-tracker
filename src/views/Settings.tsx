@@ -1,4 +1,4 @@
-import { Button, Field, Input, SegmentedControl } from "../ui";
+import { Field, Input, SegmentedControl } from "../ui";
 import type { ThemePolarity } from "../core/domain/themeTypes";
 
 export interface SettingsProps {
@@ -44,9 +44,17 @@ export function Settings({
       </div>
       <div className="ui-form-row">
         <span className="ui-muted">Motion</span>
-        <Button variant="ghost" size="compact" onClick={onToggleMotion} aria-pressed={motionEnabled}>
-          Motion {motionEnabled ? "on" : "off"}
-        </Button>
+        <SegmentedControl<"on" | "off">
+          ariaLabel="Motion"
+          value={motionEnabled ? "on" : "off"}
+          onChange={(v) => {
+            if ((v === "on") !== motionEnabled) onToggleMotion();
+          }}
+          options={[
+            { value: "on", label: "On" },
+            { value: "off", label: "Off" },
+          ]}
+        />
       </div>
       <h3 className="ui-section-title">Operator</h3>
       <Field label="Operator name">

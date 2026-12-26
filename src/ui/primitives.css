@@ -13,7 +13,7 @@
 .ui-toolbar-btn:hover:not(:disabled) { background: var(--bi-hover-bg, color-mix(in srgb, var(--bi-ink) 10%, transparent)); }
 .ui-toolbar-btn:focus-visible { outline: 2px solid var(--bi-accent); outline-offset: -2px; }
 .ui-toolbar-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.ui-toolbar-btn-icon { min-width: var(--row-h-compact, 28px); padding: 0; }
+.ui-toolbar-btn-icon { min-width: var(--row-h, 36px); min-height: var(--row-h, 36px); padding: 0; }
 .ui-icon-btn { display: inline-flex; align-items: center; justify-content: center; min-width: var(--row-h-default, 36px); min-height: var(--row-h-default, 36px); padding: 0; border: 0; border-radius: var(--radius-sm, 4px); background: transparent; color: var(--bi-ink); cursor: pointer; }
 .ui-icon-btn:hover:not(:disabled) { background: var(--bi-hover-bg, color-mix(in srgb, var(--bi-ink) 10%, transparent)); }
 .ui-icon-btn:focus-visible { outline: 2px solid var(--bi-accent); outline-offset: -2px; }
@@ -37,7 +37,7 @@
 .ui-dot-bad { background: var(--bi-bad); }
 .ui-dot-accent { background: var(--bi-accent); }
 .ui-dot-muted { background: var(--bi-ink-muted); }
-.ui-badge { display: inline-flex; align-items: center; padding: 2px 6px; border: 1px solid var(--bi-border); border-radius: var(--radius-sm, 4px); font-size: var(--ui-font-floor, 11px); font-weight: 700; font-variant-numeric: tabular-nums; background: var(--bi-surface-alt); color: var(--bi-ink); }
+.ui-badge { display: inline-flex; align-items: center; white-space: nowrap; padding: 2px 6px; border: 1px solid var(--bi-border); border-radius: var(--radius-sm, 4px); font-size: var(--ui-font-floor, 11px); font-weight: 700; font-variant-numeric: tabular-nums; background: var(--bi-surface-alt); color: var(--bi-ink); }
 .ui-badge-ok { background: var(--bi-ok-soft); color: var(--bi-ok); border-color: var(--bi-ok); }
 .ui-badge-warn { background: var(--bi-warn-soft); color: var(--bi-warn); border-color: var(--bi-warn); }
 .ui-badge-bad { background: var(--bi-bad-soft); color: var(--bi-bad); border-color: var(--bi-bad); }

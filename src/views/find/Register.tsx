@@ -175,7 +175,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
     : null;
 
   const columns: DataTableColumn<Row>[] = [
-    { key: "id", header: "ID", priority: true, cell: (r) => <span className="ui-mono">{String(r.id)}</span> },
+    { key: "id", header: "ID", priority: true, cellClassName: "ui-cell-nowrap", cell: (r) => <span className="ui-mono">{String(r.id)}</span> },
     {
       key: "name",
       header: "Name / Title",

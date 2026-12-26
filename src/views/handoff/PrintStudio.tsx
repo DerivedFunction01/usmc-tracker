@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft } from "lucide-react";
 import {
   Button,
   DataTable,
@@ -70,14 +71,16 @@ export function PrintStudio({ onNavigate }: Props) {
   return (
     <div className="ui-view">
       <div className="ui-form-row">
-        <Button variant="ghost" onClick={() => onNavigate("place")}>
-          Place
-        </Button>
         <div className="ui-view-head">
           <h2 className="ui-view-title">Print Studio - QR and Shadow Board</h2>
         </div>
         <Button variant="primary" onClick={() => window.print()}>
           Print Sheet
+        </Button>
+      </div>
+      <div className="ui-form-row">
+        <Button variant="ghost" size="compact" onClick={() => onNavigate("place")}>
+          <ArrowLeft size={14} aria-hidden="true" /> Back to Place
         </Button>
       </div>
 

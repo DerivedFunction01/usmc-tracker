@@ -5,7 +5,7 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { X } from "lucide-react";
+import { CircleHelp, X } from "lucide-react";
 import { Button } from "../primitives/Button";
 import { IconButton } from "../primitives/IconButton";
 
@@ -164,13 +164,14 @@ export function HelpPopover({ label, children, align = "left", testId }: HelpPop
     <span className="ui-anchor">
       <Button
         size="compact"
-        variant="ghost"
         className="ui-help-btn"
         aria-label={label}
+        aria-expanded={open}
         data-testid={testId}
         onClick={() => setOpen((v) => !v)}
       >
-        ?
+        <CircleHelp size={14} aria-hidden="true" />
+        Help
       </Button>
       {open && (
         <Popover onClose={() => setOpen(false)} ariaLabel={label} align={align}>

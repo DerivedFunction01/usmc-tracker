@@ -90,7 +90,7 @@ export function Plates({ selectedPlateId, onSelectPlate, onOpenSource, operator,
 
   if (!plateId) {
     const columns: DataTableColumn<Row>[] = [
-      { key: "plate", header: "Plate", priority: true, cell: (p) => String(p.id) },
+      { key: "plate", header: "Plate", priority: true, cellClassName: "ui-cell-nowrap", cell: (p) => String(p.id) },
       { key: "system", header: "System", priority: true, cell: (p) => String(p.system || p.title || "") },
       {
         key: "source",

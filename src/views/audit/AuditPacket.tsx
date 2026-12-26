@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import {
   Badge,
   Button,
@@ -47,15 +48,17 @@ export function AuditPacket({ onNavigate }: Props) {
   return (
     <div className="ui-view">
       <div className="ui-form-row">
-        <Button size="compact" variant="ghost" onClick={() => onNavigate("home")}>
-          Home
-        </Button>
         <div className="ui-view-head">
           <h2 className="ui-view-title">FSMAO / CGRI Inspector Packet</h2>
           <span className="ui-view-sub">Print-ready brief</span>
         </div>
         <Button variant="primary" size="compact" onClick={() => window.print()}>
           Print / Save PDF
+        </Button>
+      </div>
+      <div className="ui-form-row">
+        <Button size="compact" variant="ghost" onClick={() => onNavigate("home")}>
+          <ArrowLeft size={14} aria-hidden="true" /> Back to Home
         </Button>
       </div>
 
