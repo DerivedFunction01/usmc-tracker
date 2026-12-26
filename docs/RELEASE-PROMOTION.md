@@ -65,3 +65,7 @@ node scripts/promote-release.mjs --repo . --emit-index-entry \
 ```
 
 `--now <ISO timestamp>` pins the stamp clock; rehearsals against a published release use it to reproduce the published stamp byte for byte.
+
+## Standing-face census at promotion (cadence leg)
+
+A promotion does not close on its claim-set critic alone. The closing act carries a standing-face census over the promoted face as deployed, in both pack states and the no-pack state, at the contract widths and appearances, under the cadence the critic instance declares (docs/qa/harsh-ui-critic/instances/inventory-tracker.md, Standing census cadence and state). The promotion's record names the census state it closes under: the census's identifier and date, or the leg outstanding with its ground. A promotion closing over a stale or absent census without the leg named on its face is a defect of the promotion, recorded on register row RP-302's class.

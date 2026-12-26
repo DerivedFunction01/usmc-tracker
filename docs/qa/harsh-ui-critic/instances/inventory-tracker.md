@@ -35,7 +35,7 @@ Counted task drives are this project's grading currency for the lookup and its k
 - Data representation is graded only from the loaded state; source readings file separately as source-grade observations and never carry a surface verdict.
 - Fixture populations keep their standing: every count drawn from a pack population is a fixture-quality fact, and no verdict in a run states or implies a claim about a live register.
 - No cure, stand-in, or grading surface adds explanatory prose to the tracker UI; provenance and population distinctions are carried by served labels, states, and elements.
-- Cadence: a standing census is taken at each checkpoint promotion; a face whose standing census is older than its last promotion carries that on its face.
+- Cadence: the standing census cadence and the face's census state stand declared in the Standing census cadence and state section below; a face whose standing census is older than its last promotion carries that on its face.
 
 ## Mode defaults
 
@@ -45,7 +45,26 @@ Counted task drives are this project's grading currency for the lookup and its k
 
 ## Client-preference record
 
-None stands. The project has no client; the owner's rulings stand in the programme record (the adopted plans and the registers) and bind as rulings, not as a preference record. Surfaces no ruling covers are graded on the professional legs and reported as graded-on-default for that surface.
+The client is the owner. His rulings enter this record in the act that hears them; a ruling a seat heard and did not record, later rediscovered by violation, is that seat's defect. Where this record speaks it is the bar for the surfaces it covers; where it is silent the professional legs govern and the report says graded-on-default for that surface.
+
+- Pagination (2026-12-26): one pagination form across the app, borderless, on the Google pattern the owner named; the page-size selector stands as a member of the pager group at the group's own height, never as a separate bordered control standing off the group. A second pager pattern on a sibling surface is a defect by count.
+- Buttons and chips (2026-12-26): no chip-form buttons; controls take the kit's spacing scale, not excessive padding. The default kit button's bordered-box face is not an accepted standing form where a directed variant owns the act; the variant set is owed at kit level and surfaces unify on it.
+- Icons (2026-12-25 and 2026-12-26): an icon-only control is borderless, one icon-button member across the face. An icon-plus-text pairing stands only where each half earns its place; a pairing that cannot justify both halves loses one.
+- Divergent components (2026-12-26): where two forms serve one act, the owner's pick is canonical and variants derive from it only where a behavior genuinely differs. Standing specimen: the close control; the canonical close form is the kit IconButton form, landed for the viewer route on dev at 53350fc.
+- Status carriage (2026-12-26): status text stands whole beside its mark, or the surface carries a legend that resolves the marks; a status word breaking mid-word or standing alone under its dot is below the bar.
+- Prose (2026-12-25 and 2026-12-26): no explanatory prose and no repeat prose on any surface; served content, state, and honest absence only. A surface restating its own title, its pack identity, or a sibling surface's state in prose is below the bar.
+- Pack standing (2026-12-26): no cross-pack leakage in any state, including through the pack switch; pack identity stands stated at every width.
+- Controls must act (2026-12-26): every control on the face does something on the asset it stands over. A configuration control built for one asset (the M-31 MOBILE and STATIONARY toggle is the standing specimen) does not stand on assets it cannot act on.
+- Search (2026-12-26): the search field is one proportioned unit; the icon stands inside the unit's form, not outside it as a separate element, and the input and its icon carry one height. The unified search field stands landed on dev at 53350fc.
+- Viewer (2026-12-26): the viewer canvas takes its height; one asset's visual material stands in one flow, not scattered across sibling destinations with divergent chrome (see the route ruling).
+- Routes (2026-12-26 06:38 EST): the destination count is six, not seventeen; a feature does not earn a route. The discard-and-rebuild of the frontend stands as the comparison baseline for structural work.
+- Owner picks, 2026-12-26 ~07:45 EST, locking the route consolidation build (plan .plans/2026-12-26-route-consolidation/PLAN.md): six destinations (Register, Place, Work, Plan, Readiness, Data); the count standing folds into Work as its first standing (mockup 03a over 03b); the kit grammar piece (mockup 01) stands as presented, including its two named exceptions (the standings tab member restated to the underline form, and a base font family set in the tree); the shell piece (mockup 02) stands as presented (Home retired, the app landing on Register, Search as the palette act, the pack chip opening the drawer, Settings as a shell act). Loss L2 (the shadow board checklist standing in Data's Print) executes as the design states and is flagged as the one placement the owner has not personally ruled.
+- Uncovered preference: surfaces and acts no ruling above covers stand on the professional legs and are reported graded-on-default. The L2 placement above is the named open placement.
+
+## Standing census cadence and state
+
+- Cadence declared: a standing-face census runs at each checkpoint promotion, over the promoted face as deployed, in both pack states and the no-pack state, at the contract widths and appearances, under the coverage tree the critic core carries. A promotion does not close while the face's standing census is stale under this cadence; the supervision rules carry the enforcement and the checkpoint contract (docs/RELEASE-PROMOTION.md) carries the leg.
+- State: the first standing census ran 2026-12-23 over the checkpoint-034 face. Promotions checkpoint-044, checkpoint-045, and checkpoint-046 closed without one; the census stood stale across all three (register row RP-302). Round 1 of the re-run stands in flight on 2026-12-26 over dev 2f01b69, the checkpoint-046 tree; its report restates this state on its face.
 
 ## Approved-design locations
 
