@@ -6,7 +6,7 @@
  "display_name": "EAF Tracker",
  "short_label": "EAF",
  "pack_namespace": "packs/eaf/",
- "assets_ver": "assets-314-v3.3.2",
+ "assets_ver": "assets-317-v3.3.3",
  "dimensional_claim": false,
  "basis": "proxy",
  "mounts": [
@@ -21,7 +21,7 @@
   "work_packages": false
  },
  "counts": {
-  "assets": 314,
+  "assets": 317,
   "assemblies": 0,
   "parts": 0,
   "manuals": 0,
@@ -656,8 +656,8 @@
   },
   {
    "path": "assets/grey-shelf-misc-manifest.json",
-   "bytes": 2261,
-   "sha256": "ee7a2d5aa3f7f1a39917b587dfcc3ca2b1cdb169b5c7170930e6240ca8b38e30"
+   "bytes": 2950,
+   "sha256": "5dd856ee2b28360f0f3ce8327fc925303cbe4cdee3b0f9fb2910801b3caab56e"
   },
   {
    "path": "assets/interiors-manifest.json",
@@ -1598,10 +1598,25 @@
    "path": "assets/banding-tools-manifest.json",
    "bytes": 3335,
    "sha256": "0423bbe95d6b3c750a5c456f344982a092393068da0a41482cd3db98579efb86"
+  },
+  {
+   "path": "assets/geometry/grey-shelf-misc/itm-leatherman-multitool.spec.json",
+   "bytes": 882,
+   "sha256": "02240c8bea9951ab71f231cfdcd73bb834ef286a821b9a8712a3abb3f496b004"
+  },
+  {
+   "path": "assets/clusters/grey-shelf-misc/itm-leatherman-multitool.obj",
+   "bytes": 8555,
+   "sha256": "8889a332f77a72919a927395a1e3fa8c07944657c101994c8e179c5b69f86423"
+  },
+  {
+   "path": "assets/clusters/grey-shelf-misc/itm-leatherman-multitool-front.svg",
+   "bytes": 1878,
+   "sha256": "dcfe1b09645cd78dd1fafd19389ddef8c27c7b91b8e3dff6ed718da4722710e3"
   }
  ],
  "source_manuals": [],
- "created_at": "2026-12-25T22:50:56Z",
+ "created_at": "2026-12-26T00:01:26Z",
  "register_ver": "reg-2026.12.20",
  "labeling_ver": "lbl-v2.4",
  "extensions": {

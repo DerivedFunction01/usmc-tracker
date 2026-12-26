@@ -4,7 +4,7 @@
  "class": "grey-shelf-misc",
  "generator": "",
  "summary": {
-  "families": 3
+  "families": 4
  },
  "families": [
   {
@@ -22,13 +22,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/grey-shelf-misc/grey-shelf-generic-bin.spec.json",
-     "bytes": 794,
-     "sha256": "0eec62dc41d4a292723a27b5a43e5b1fc5146004021e8787be914810606a94b0"
+     "bytes": 1478,
+     "sha256": "d0cb1b0f5c8bd92ae424d4fb950b5fb9cfbcaaf512bc1075213a6e86770ec8e3"
     },
     "obj": {
      "path": "clusters/grey-shelf-misc/grey-shelf-generic-bin.obj",
-     "bytes": 20677,
-     "sha256": "4b833b5b78fafe79dd598fc4d64f78dfbf482f82f4a5e8b3b339bf943d83f166"
+     "bytes": 3355,
+     "sha256": "1dfa239638ef014aade8b2d03028fe2f779d0c2ebc07eaa36b7e4c2be14bba3d"
     }
    }
   },
@@ -47,13 +47,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/grey-shelf-misc/grey-shelf-rack-unit.spec.json",
-     "bytes": 778,
-     "sha256": "eee40aa94e0f68e1a32f87ca3ddbb20fd8c5e259a1b489f4b6463e0196787384"
+     "bytes": 1489,
+     "sha256": "40859341e585fd7ca445d0bf79b3eaa03449527e03c460e003a7539314a57aff"
     },
     "obj": {
      "path": "clusters/grey-shelf-misc/grey-shelf-rack-unit.obj",
-     "bytes": 47532,
-     "sha256": "de1c07db7158a9e5437204a34a4550c0fcd899d50ed908078a84f7011e0fd4a8"
+     "bytes": 12285,
+     "sha256": "f52537bba4afee056f60f2bb62eb67d15b6d6ad2e8e578bbb84f3787fece6461"
     }
    }
   },
@@ -79,6 +79,31 @@
      "path": "clusters/grey-shelf-misc/itm-01200-snapon-multimeter.obj",
      "bytes": 53274,
      "sha256": "ee239ba8953e36ec4c1b4e8087b89472ba67dce89f392fc6e19594b2a322e74c"
+    }
+   }
+  },
+  {
+   "family_id": "ITM-LEATHERMAN-MULTITOOL",
+   "group": "grey-shelf-misc",
+   "label": "ITM-LEATHERMAN-MULTITOOL",
+   "prefix": "itm-",
+   "dimensions_m": {
+    "x": 0.105,
+    "y": 0.03,
+    "z": 0.0325,
+    "tolerance_pct": 2.0,
+    "tolerance_abs_m": 0.005
+   },
+   "files": {
+    "spec_json": {
+     "path": "geometry/grey-shelf-misc/itm-leatherman-multitool.spec.json",
+     "bytes": 882,
+     "sha256": "02240c8bea9951ab71f231cfdcd73bb834ef286a821b9a8712a3abb3f496b004"
+    },
+    "obj": {
+     "path": "clusters/grey-shelf-misc/itm-leatherman-multitool.obj",
+     "bytes": 8555,
+     "sha256": "8889a332f77a72919a927395a1e3fa8c07944657c101994c8e179c5b69f86423"
     }
    }
   }
