@@ -1,6 +1,7 @@
 import {
   Button,
   DataTable,
+  EmptyStrip,
   Input,
   KeyValueTable,
   Modal,
@@ -34,7 +35,7 @@ export interface IdentifyActs {
  * docked as the shell's Identify sheet; the composition is one. */
 export function IdentifyBody({ onOpenPlace, onJoinSession, onOpenPlate }: IdentifyActs = {}) {
   const id = useIdentify();
-  if (!id.ready) return <p>Import a records pack to open the register.</p>;
+  if (!id.ready) return <EmptyStrip message="Import a records pack to open Identify." />;
 
   const columns: DataTableColumn<Row>[] = [
     {

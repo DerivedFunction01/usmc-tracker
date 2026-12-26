@@ -1,6 +1,7 @@
 import {
   Card,
   DestinationNav,
+  EmptyStrip,
   StatCard,
   type DestinationGroup,
 } from "../ui";
@@ -21,6 +22,24 @@ export function Home({ packName, groups, onNavigate }: HomeProps) {
   const custody = useCustodyAndTurnover();
   const b = analytics.baseline;
   const triagePending = triage.items.filter((i) => !i.decision).length;
+
+  if (!analytics.ready) {
+    return (
+      <div className="ui-view">
+        <div className="ui-view-head">
+          <h2 className="ui-view-title">{packName}</h2>
+        </div>
+        <EmptyStrip message="Import a records pack to open Home." />
+        <DestinationNav
+          variant="index"
+          groups={groups}
+          activeKey="home"
+          onNavigate={(key) => onNavigate(key as ViewKey)}
+          ariaLabel="Destination index"
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="ui-view">

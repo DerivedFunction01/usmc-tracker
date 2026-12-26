@@ -135,7 +135,7 @@ export function Place({ selectedNodeId, onSelectNode, operator, onOpenSession }:
   }, [media, selectedNodeId]);
   const [pictureIdx, setPictureIdx] = useState(0);
 
-  if (!tree.ready) return <p>Import a records pack to open places.</p>;
+  if (!tree.ready) return <EmptyStrip message="Import a records pack to open Place." />;
 
   const toggleCollapse = (id: string) => {
     setCollapsed((prev) => {

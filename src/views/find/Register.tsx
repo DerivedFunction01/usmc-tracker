@@ -4,6 +4,7 @@ import {
   Button,
   DataTable,
   Drawer,
+  EmptyStrip,
   FilterBar,
   Select,
   SplitPane,
@@ -148,7 +149,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
     });
   }, [reg.items, localSearch, statusFilter]);
 
-  if (!reg.ready) return <p>Import a records pack to open the register.</p>;
+  if (!reg.ready) return <EmptyStrip message="Import a records pack to open the Register." />;
 
   const hasExtFilter = Boolean(
     activeOptions &&

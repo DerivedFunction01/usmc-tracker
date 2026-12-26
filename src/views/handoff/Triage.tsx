@@ -4,6 +4,7 @@ import {
   Button,
   DataTable,
   Drawer,
+  EmptyStrip,
   Field,
   FilterBar,
   Input,
@@ -116,7 +117,7 @@ export function Triage({ onNavigate }: Props) {
     return () => window.removeEventListener("keydown", onKey);
   });
 
-  if (!inbox.ready) return <p>Import a records pack to open the Unlocated Triage Inbox.</p>;
+  if (!inbox.ready) return <EmptyStrip message="Import a records pack to open Triage." />;
 
   const pct =
     inbox.summary.totalUnlocatedFromPack > 0

@@ -50,7 +50,7 @@ export function Sessions({ operator, selectedSessionId, onSelectSession }: Props
   const [closeReasons, setCloseReasons] = useState<Record<string, VarianceReasonCode>>({});
 
   const cs = useCountSession(selectedSessionId);
-  if (!cs.ready) return <p>Import a records pack to open sessions.</p>;
+  if (!cs.ready) return <EmptyStrip message="Import a records pack to open Sessions." />;
 
   const effectiveMode = mode || (cs.policy.blindDefault ? "blind" : "sighted");
   const blind = cs.session ? String(cs.session.mode) === "blind" : effectiveMode === "blind";

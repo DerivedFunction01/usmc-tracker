@@ -86,7 +86,7 @@ export function Plates({ selectedPlateId, onSelectPlate, onOpenSource, operator,
     setSelectedItemId(landingItemId ?? null);
   }, [plateId, landingItemId]);
 
-  if (!detail.ready) return <p>Import a records pack to open plates.</p>;
+  if (!detail.ready) return <EmptyStrip message="Import a records pack to open Plates." />;
 
   if (!plateId) {
     const columns: DataTableColumn<Row>[] = [
