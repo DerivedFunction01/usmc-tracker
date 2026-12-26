@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { Menu, PackageOpen, Search } from "lucide-react";
+import { Menu, Search } from "lucide-react";
 import {
   Badge,
   Button,
@@ -466,25 +466,22 @@ export function App() {
             `Missing pack: ${packs.missingPackId}`
           ) : packs.ready ? (
             <>
-              <span data-testid="pack-population-name">
+              <span className="ui-app-pill-name" data-testid="pack-population-name">
                 {packs.manifest?.display_name ?? packs.population}
-              </span>{" "}
-              <span data-testid="pack-item-count">{packs.itemCount.toLocaleString()} items</span>
+              </span>
+              <span className="ui-app-pill-count" data-testid="pack-item-count">{packs.itemCount.toLocaleString()} items</span>
             </>
           ) : (
             "No pack mounted"
           )}
         </span>
         <span className="ui-filterbar-actions">
-          <ToolbarButton icon={Search} iconSize={16} onClick={() => setPaletteOpen(true)} label="Open command palette">
-            <span>Search</span>
-          </ToolbarButton>
+          <ToolbarButton icon={Search} iconSize={16} onClick={() => setPaletteOpen(true)} label="Open command palette" />
           <ToolbarButton
-            icon={PackageOpen}
-            iconSize={16}
             active={packsOpen}
             onClick={() => setPacksOpen((v) => !v)}
             aria-expanded={packsOpen}
+            label="Packs"
           >
             Packs
             {!packs.ready && (

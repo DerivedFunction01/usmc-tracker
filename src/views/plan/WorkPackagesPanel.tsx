@@ -291,16 +291,16 @@ export function WorkPackagesPanel({
             <span className="wp-scale-val" data-testid="wp-scale-val">{scaleSites}</span>
             <Button size="compact" className="amv-mini-btn wp-step-btn" data-testid="wp-scale-inc" onClick={() => setScaleSites((s) => Math.min(6, s + 1))} aria-label="Increase sites">+</Button>
           </div>
-          <Button size="compact" variant={authorMode === "new" ? "primary" : "default"} className={`amv-mini-btn${authorMode === "new" ? " active" : ""}`} data-testid="wp-btn-new" onClick={() => setAuthorMode((m) => (m === "new" ? "none" : "new"))}>
+          <Button size="compact" variant={authorMode === "new" ? "primary" : "secondary"} className={`amv-mini-btn${authorMode === "new" ? " active" : ""}`} data-testid="wp-btn-new" onClick={() => setAuthorMode((m) => (m === "new" ? "none" : "new"))}>
             <Plus size={12} aria-hidden="true" /> New
           </Button>
-          <Button size="compact" variant={authorMode === "save_sel" ? "primary" : "default"} className={`amv-mini-btn${authorMode === "save_sel" ? " active" : ""}`} data-testid="wp-btn-save-sel" onClick={() => setAuthorMode((m) => (m === "save_sel" ? "none" : "save_sel"))}>
+          <Button size="compact" variant={authorMode === "save_sel" ? "primary" : "secondary"} className={`amv-mini-btn${authorMode === "save_sel" ? " active" : ""}`} data-testid="wp-btn-save-sel" onClick={() => setAuthorMode((m) => (m === "save_sel" ? "none" : "save_sel"))}>
             <CheckSquare size={12} aria-hidden="true" /> Save Selection
           </Button>
           <Button size="compact" className="amv-mini-btn" data-testid="wp-btn-clone" onClick={() => activeWp && handleCloneVariant(activeWp)}>
             <Copy size={12} aria-hidden="true" /> Clone Variant
           </Button>
-          <Button size="compact" variant={authorMode === "intake" ? "primary" : "default"} className={`amv-mini-btn${authorMode === "intake" ? " active" : ""}`} data-testid="wp-btn-intake" onClick={() => setAuthorMode((m) => (m === "intake" ? "none" : "intake"))}>
+          <Button size="compact" variant={authorMode === "intake" ? "primary" : "secondary"} className={`amv-mini-btn${authorMode === "intake" ? " active" : ""}`} data-testid="wp-btn-intake" onClick={() => setAuthorMode((m) => (m === "intake" ? "none" : "intake"))}>
             <Upload size={12} aria-hidden="true" /> Intake
           </Button>
         </div>

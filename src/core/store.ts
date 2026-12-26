@@ -504,15 +504,10 @@ export class TrackerStore {
     };
     await this.persistWorking();
     this.sessionAssets.clear();
-    const missing = await this.missingAssets();
     this.emit();
     return {
       kind: "records",
-      detail:
-        `${manifest.counts.items ?? "?"} items, pack ${manifest.pack_id.slice(0, 12)}…; ` +
-        (missing.length
-          ? `${missing.length} asset payload(s) wanted from an asset pack`
-          : "every required asset payload is held"),
+      detail: `${manifest.counts.items ?? "?"} items`,
     };
   }
 
@@ -672,7 +667,6 @@ export class TrackerStore {
     const files = readPack(bytes);
     const manifest = readManifest<AssetManifest>(files, PACK_MANIFEST_NAME, "assets-manifest.json");
     let added = 0;
-    let skipped = 0;
     for (const entry of manifest.carried) {
       const payload = files[`assets/${entry.storage_key}`];
       if (!payload) throw new Error(`asset pack names ${entry.storage_key} but does not carry it`);
@@ -681,7 +675,6 @@ export class TrackerStore {
         throw new Error(`asset pack refused at ${entry.id}: payload hash does not match its manifest entry`);
       }
       if (this.sessionAssets.has(entry.storage_key) || (await this.cache!.has(entry.storage_key))) {
-        skipped += 1;
         continue;
       }
       await this.cache!.put(entry.storage_key, payload);
@@ -690,7 +683,7 @@ export class TrackerStore {
     this.emit();
     return {
       kind: manifest.pack_kind,
-      detail: `${added} payload(s) cached, ${skipped} already held and not re-imported`,
+      detail: `${added} payload(s) imported`,
     };
   }
 

@@ -92,7 +92,7 @@ export function usePacks(): PacksPort {
     try {
       const { bytes, manifest } = await store.exportRecordsPack(operator || "operator");
       download(bytes, `records-pack-${manifest.population}-export.zip`);
-      note(`records pack exported: ${bytes.length} bytes, pack ${manifest.pack_id.slice(0, 12)}…`);
+      note(`records pack exported: ${bytes.length} bytes`);
     } catch (err) {
       note(`export failed: ${err instanceof Error ? err.message : String(err)}`);
     }

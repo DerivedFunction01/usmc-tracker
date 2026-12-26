@@ -63,7 +63,7 @@ export function PrintableCountSheet({
               <Button
                 key={k}
                 size="compact"
-                variant={groupBy === k ? "primary" : "default"}
+                variant={groupBy === k ? "primary" : "secondary"}
                 className={`amv-mini-btn${groupBy === k ? " active" : ""}`}
                 data-testid={`io-print-group-${k}`}
                 onClick={() => setGroupBy(k)}
@@ -74,7 +74,7 @@ export function PrintableCountSheet({
           </div>
           <Button
             size="compact"
-            variant={blindMode ? "primary" : "default"}
+            variant={blindMode ? "primary" : "secondary"}
             className={`amv-mini-btn${blindMode ? " active" : ""}`}
             data-testid="io-print-blind-toggle"
             aria-pressed={blindMode}

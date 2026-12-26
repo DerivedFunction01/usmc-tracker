@@ -1,8 +1,11 @@
 /** Single reusable zero-prose pagination bar & hook (G-C4 v2.9.0 / checkpoint-006).
- * Enforces standing anti-scroll rule: Prev / Page X of Y / Next + compact page-size selector. */
+ * Enforces standing anti-scroll rule: Prev / Page X of Y / Next + compact page-size selector.
+ * The group is one borderless control family (owner ruling 2026-12-26, Google's
+ * pagination the named reference): the acts are the kit's borderless toolbar
+ * form, the current page reads as a state, and the page-size selector stands
+ * at the same compact height as the acts. */
 import { useEffect, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Button } from "../primitives/Button";
+import { ToolbarButton } from "../primitives/ToolbarButton";
 import { Select } from "../primitives/Select";
 
 export interface UsePaginationOptions {
@@ -67,27 +70,23 @@ export function PaginationBar({
   if (totalItems === 0) return null;
   return (
     <nav className="ui-pagination" aria-label={label}>
-      <Button
-        size="compact"
+      <ToolbarButton
         disabled={page <= 1}
         onClick={() => onPageChange(Math.max(1, page - 1))}
         aria-label="Previous page"
       >
-        <ChevronLeft size={14} aria-hidden="true" />
         <span>Prev</span>
-      </Button>
+      </ToolbarButton>
       <span>
         Page {page} of {totalPages}
       </span>
-      <Button
-        size="compact"
+      <ToolbarButton
         disabled={page >= totalPages}
         onClick={() => onPageChange(Math.min(totalPages, page + 1))}
         aria-label="Next page"
       >
         <span>Next</span>
-        <ChevronRight size={14} aria-hidden="true" />
-      </Button>
+      </ToolbarButton>
       <Select
         compact
         aria-label="Rows per page"

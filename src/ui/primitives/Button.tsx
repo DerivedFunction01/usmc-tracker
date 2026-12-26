@@ -8,7 +8,13 @@ import {
   type ReactNode,
 } from "react";
 
-export type ButtonVariant = "default" | "primary" | "danger" | "ghost";
+/**
+ * The variant set is the kit of record's (spec-driven-starter ui-kit
+ * Button): primary, secondary, danger, ghost. There is no "default"
+ * variant: the outlined workhorse form is the secondary variant, and
+ * an act takes the variant that owns it.
+ */
+export type ButtonVariant = "primary" | "secondary" | "danger" | "ghost";
 export type ButtonSize = "compact" | "default" | "touch";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -30,7 +36,7 @@ let disarmCurrent: (() => void) | null = null;
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   {
-    variant = "default",
+    variant = "secondary",
     size = "default",
     armable = false,
     armLabel,
@@ -79,7 +85,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
   const cls = [
     "ui-btn",
-    variant !== "default" ? `ui-btn-${variant}` : "",
+    variant !== "secondary" ? `ui-btn-${variant}` : "",
     size !== "default" ? `ui-btn-${size}` : "",
     armed ? "is-armed" : "",
     className,

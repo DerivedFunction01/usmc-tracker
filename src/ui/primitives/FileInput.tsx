@@ -38,7 +38,7 @@ export interface FileTriggerProps extends Omit<InputHTMLAttributes<HTMLInputElem
 export const FileTrigger = forwardRef<HTMLInputElement, FileTriggerProps>(function FileTrigger(
   {
     children,
-    variant = "default",
+    variant = "secondary",
     size = "default",
     buttonClassName = "",
     buttonTestId,

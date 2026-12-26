@@ -165,7 +165,7 @@ export function MroPickPath({ population, onNavigate }: Props) {
           </div>
           <Button
             size="compact"
-            variant={pathOpen ? "primary" : "default"}
+            variant={pathOpen ? "primary" : "secondary"}
             data-testid="mro-pick-path-toggle"
             aria-pressed={pathOpen}
             onClick={() => setPathOpen((v) => !v)}
@@ -174,14 +174,14 @@ export function MroPickPath({ population, onNavigate }: Props) {
           </Button>
           <Button
             size="compact"
-            variant={statusFilter === "action" ? "primary" : "default"}
+            variant={statusFilter === "action" ? "primary" : "secondary"}
             onClick={() => setStatusFilter((v) => (v === "all" ? "action" : "all"))}
           >
             {statusFilter === "action" ? "Action Only" : "All Rows"}
           </Button>
           <Button
             size="compact"
-            variant={p485Open ? "primary" : "default"}
+            variant={p485Open ? "primary" : "secondary"}
             data-testid="mro-p485-toggle"
             aria-expanded={p485Open}
             onClick={() => setP485Open((v) => !v)}
@@ -336,7 +336,7 @@ export function MroPickPath({ population, onNavigate }: Props) {
             </span>
             <Button
               size="compact"
-              variant={blindMode ? "primary" : "default"}
+              variant={blindMode ? "primary" : "secondary"}
               data-testid="mro-p485-blind-btn"
               onClick={() => setBlindMode((v) => !v)}
             >

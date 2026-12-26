@@ -158,7 +158,7 @@ export function MmpCalendarView({
         <div className="mmp-cal-modes">
           <Button
             size="compact"
-            variant={subMode === "month" ? "primary" : "default"}
+            variant={subMode === "month" ? "primary" : "secondary"}
             className={`bi-nav-btn${subMode === "month" ? " active" : ""}`}
             data-testid="mmp-cal-mode-month"
             onClick={() => setSubMode("month")}
@@ -167,7 +167,7 @@ export function MmpCalendarView({
           </Button>
           <Button
             size="compact"
-            variant={subMode === "agenda" ? "primary" : "default"}
+            variant={subMode === "agenda" ? "primary" : "secondary"}
             className={`bi-nav-btn${subMode === "agenda" ? " active" : ""}`}
             data-testid="mmp-cal-mode-agenda"
             onClick={() => setSubMode("agenda")}

@@ -124,7 +124,7 @@ export function CountWorkspace({
       {cs.sessionOpen && (
         <div className="ui-form-row">
           <Button
-            variant={scanArmed ? "primary" : "default"}
+            variant={scanArmed ? "primary" : "secondary"}
             onClick={() => setScanArmed((v) => !v)}
           >
             {scanArmed ? "Scan mode armed" : "Arm scan mode"}

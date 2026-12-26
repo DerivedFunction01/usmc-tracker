@@ -132,7 +132,7 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
         <div className="io-actions">
           <Button
             size="compact"
-            variant={promptCopied ? "primary" : "default"}
+            variant={promptCopied ? "primary" : "secondary"}
             className={`amv-mini-btn${promptCopied ? " active" : ""}`}
             data-testid="io-copy-ai-prompt-btn"
             onClick={() => void handleCopyPrompt()}

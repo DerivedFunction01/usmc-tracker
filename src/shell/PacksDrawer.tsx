@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Download, PackageOpen, TriangleAlert } from "lucide-react";
+import { TriangleAlert } from "lucide-react";
 import {
   Button,
   DataTable,
@@ -76,7 +76,7 @@ export function PacksDrawer({ open, onClose, operator, onOperator }: PacksDrawer
         packs.activePackKey === p.pack_id ? (
           <span className="ui-muted">Active</span>
         ) : (
-          <Button size="compact" onClick={() => void packs.switchPack(p.pack_id)}>
+          <Button size="compact" variant="ghost" onClick={() => void packs.switchPack(p.pack_id)}>
             Switch
           </Button>
         ),
@@ -86,10 +86,6 @@ export function PacksDrawer({ open, onClose, operator, onOperator }: PacksDrawer
   return (
     <Drawer open={open} onClose={onClose} title="Packs">
       <div className="ui-view">
-        <div className="ui-form-row">
-          <PackageOpen size={16} aria-hidden="true" />
-          <h3 className="ui-section-title">Packs</h3>
-        </div>
         {packs.ready && packs.availablePacks.length > 0 && (
           <DataTable
             columns={packColumns}
@@ -105,8 +101,8 @@ export function PacksDrawer({ open, onClose, operator, onOperator }: PacksDrawer
           />
         )}
         <div className="ui-form-row">
-          <Button onClick={() => recordsRef.current?.click()}>Import records pack</Button>
-          <Button onClick={() => assetsRef.current?.click()}>Import asset pack</Button>
+          <Button variant="secondary" onClick={() => recordsRef.current?.click()}>Import records pack</Button>
+          <Button variant="secondary" onClick={() => assetsRef.current?.click()}>Import asset pack</Button>
           <FileInput ref={recordsRef} accept=".zip" hidden onChange={(e) => void pick(e, "records")} />
           <FileInput ref={assetsRef} accept=".zip" hidden onChange={(e) => void pick(e, "assets")} />
         </div>
@@ -219,11 +215,11 @@ export function PacksDrawer({ open, onClose, operator, onOperator }: PacksDrawer
         {packs.ready && (
         <>
         <div className="ui-form-row">
-          <Button onClick={() => void packs.exportRecordsPack(operator)} disabled={!packs.ready}>
-            <Download size={14} aria-hidden="true" /> Export records pack
+          <Button variant="secondary" onClick={() => void packs.exportRecordsPack(operator)} disabled={!packs.ready}>
+            Export records pack
           </Button>
-          <Button onClick={() => void packs.exportAssetDelta(operator)} disabled={!packs.ready}>
-            <Download size={14} aria-hidden="true" /> Export asset-delta pack
+          <Button variant="secondary" onClick={() => void packs.exportAssetDelta(operator)} disabled={!packs.ready}>
+            Export asset-delta pack
           </Button>
           <Button
             variant="danger"

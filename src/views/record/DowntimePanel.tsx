@@ -375,7 +375,7 @@ export function DowntimePanel({ operator }: Props) {
                   Stage proposal
                 </Button>
                 <Button
-                  variant={propIllegible ? "primary" : "default"}
+                  variant={propIllegible ? "primary" : "secondary"}
                   aria-pressed={propIllegible}
                   onClick={() => setPropIllegible((v) => !v)}
                 >

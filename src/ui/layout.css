@@ -22,7 +22,7 @@
 .ui-destnav-value { margin-left: auto; font-size: 12px; color: var(--muted); }
 .ui-destnav-item.is-active .ui-destnav-value { color: inherit; }
 .ui-destnav-index .ui-destnav-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 6px; }
-.ui-destnav-index .ui-destnav-item { border-color: var(--border); background: var(--surface); min-height: var(--row-h-touch); }
+.ui-destnav-index .ui-destnav-item { min-height: var(--row-h-touch); }
 .ui-destnav-index .ui-destnav-item.is-active { background: var(--accent-soft); color: var(--text); border-color: var(--active-border); }
 .ui-toolbar { display: flex; align-items: center; gap: 8px; min-height: var(--toolbar-h); flex-wrap: nowrap; }
 .ui-toolbar-main { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
@@ -108,8 +108,15 @@
 }
 @media (max-width: 1279px) { .ui-app-rail { display: none; } }
 @media (max-width: 719px) {
-  .ui-app-topbar { flex-wrap: wrap; row-gap: 4px; }
-  .ui-app-topbar .ui-muted { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* One row, no wrap: the bar's fit law. The pack title leaves the bar
+     at phone width (the status pill carries the pack identity and the
+     view below carries its own title); the pill is the flexible
+     element and ellipsizes, never the destination name or the acts. */
+  .ui-app-topbar { flex-wrap: nowrap; padding: 4px 8px; gap: 6px; }
+  .ui-app-pack { display: none; }
+  .ui-app-topbar .ui-muted { display: inline-flex; align-items: baseline; gap: 4px; min-width: 0; overflow: hidden; white-space: nowrap; }
+  .ui-app-pill-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ui-app-pill-count { flex: 0 0 auto; white-space: nowrap; }
   .ui-app-main { padding: 8px; }
   .ui-app-bar { display: flex; align-items: center; gap: 8px; min-height: var(--row-h-touch); padding: 4px 8px; background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: var(--z-sticky); }
   .ui-app-bar-name { flex: 1 1 auto; font-weight: 700; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

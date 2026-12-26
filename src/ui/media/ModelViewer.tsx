@@ -563,10 +563,10 @@ export function ModelViewer({
 
       <div className="amv-toolbar-compact">
         {/* Camera presets unified into Onshape-style ViewCube */}
-        <Button size="compact" variant={showParts ? "primary" : "default"} className={`amv-mini-btn${showParts ? " active" : ""}`} data-testid="viewer-parts-toggle" onClick={() => setShowParts((p) => !p)}>
+        <Button size="compact" variant={showParts ? "primary" : "secondary"} className={`amv-mini-btn${showParts ? " active" : ""}`} data-testid="viewer-parts-toggle" onClick={() => setShowParts((p) => !p)}>
           Parts ({mesh.group_count})
         </Button>
-        <Button size="compact" variant={showTools ? "primary" : "default"} className={`amv-mini-btn${showTools ? " active" : ""}`} data-testid="viewer-tools-toggle" aria-expanded={showTools} onClick={() => setShowTools((p) => !p)}>
+        <Button size="compact" variant={showTools ? "primary" : "secondary"} className={`amv-mini-btn${showTools ? " active" : ""}`} data-testid="viewer-tools-toggle" aria-expanded={showTools} onClick={() => setShowTools((p) => !p)}>
           <SlidersHorizontal size={12} aria-hidden="true" /> Tools
         </Button>
         <Button size="compact" className="amv-mini-btn" title="Reset view (hotkey F frames selected)" onClick={resetAll}>
@@ -588,19 +588,19 @@ export function ModelViewer({
 
       {showTools && viewMode === "3d" && (
         <div className="amv-tools-drawer" data-testid="viewer-tools-drawer">
-          <Button size="compact" variant={wireframe ? "primary" : "default"} className={`amv-mini-btn${wireframe ? " active" : ""}`} data-testid="viewer-wireframe-btn" onClick={() => setWireframe((w) => !w)}>
+          <Button size="compact" variant={wireframe ? "primary" : "secondary"} className={`amv-mini-btn${wireframe ? " active" : ""}`} data-testid="viewer-wireframe-btn" onClick={() => setWireframe((w) => !w)}>
             <Eye size={12} aria-hidden="true" /> {wireframe ? "Wireframe" : "Shaded"}
           </Button>
-          <Button size="compact" variant={xray ? "primary" : "default"} className={`amv-mini-btn${xray ? " active" : ""}`} data-testid="viewer-xray-btn" onClick={() => setXray((p) => !p)}>
+          <Button size="compact" variant={xray ? "primary" : "secondary"} className={`amv-mini-btn${xray ? " active" : ""}`} data-testid="viewer-xray-btn" onClick={() => setXray((p) => !p)}>
             <ScanEye size={12} aria-hidden="true" /> X-Ray
           </Button>
-          <Button size="compact" variant={isolated ? "primary" : "default"} className={`amv-mini-btn${isolated ? " active" : ""}`} data-testid="viewer-isolate-btn" onClick={toggleIsolate}>
+          <Button size="compact" variant={isolated ? "primary" : "secondary"} className={`amv-mini-btn${isolated ? " active" : ""}`} data-testid="viewer-isolate-btn" onClick={toggleIsolate}>
             <Focus size={12} aria-hidden="true" /> Isolate
           </Button>
-          <Button size="compact" variant={sliceOn ? "primary" : "default"} className={`amv-mini-btn${sliceOn ? " active" : ""}`} data-testid="viewer-slice-btn" onClick={() => setSliceOn((p) => !p)}>
+          <Button size="compact" variant={sliceOn ? "primary" : "secondary"} className={`amv-mini-btn${sliceOn ? " active" : ""}`} data-testid="viewer-slice-btn" onClick={() => setSliceOn((p) => !p)}>
             <Scissors size={12} aria-hidden="true" /> Slice
           </Button>
-          <Button size="compact" variant={showHud ? "primary" : "default"} className={`amv-mini-btn${showHud ? " active" : ""}`} data-testid="viewer-hud-btn" onClick={() => setShowHud((p) => !p)}>
+          <Button size="compact" variant={showHud ? "primary" : "secondary"} className={`amv-mini-btn${showHud ? " active" : ""}`} data-testid="viewer-hud-btn" onClick={() => setShowHud((p) => !p)}>
             HUD
           </Button>
           <label className="amv-zoom-label">
@@ -608,8 +608,8 @@ export function ModelViewer({
           </label>
           {!isSecondaryPack && mesh.id !== "PRIMARY" && (
             <div className="amv-seg" role="group" aria-label="Asset configuration">
-              <Button size="compact" variant={m31Config === "MOBILE" ? "primary" : "default"} className={`amv-mini-btn${m31Config === "MOBILE" ? " active" : ""}`} data-testid="viewer-m31-mobile" onClick={() => setM31Config("MOBILE")}>MOBILE</Button>
-              <Button size="compact" variant={m31Config === "STATIONARY" ? "primary" : "default"} className={`amv-mini-btn${m31Config === "STATIONARY" ? " active" : ""}`} data-testid="viewer-m31-stationary" onClick={() => setM31Config("STATIONARY")}>STATIONARY</Button>
+              <Button size="compact" variant={m31Config === "MOBILE" ? "primary" : "secondary"} className={`amv-mini-btn${m31Config === "MOBILE" ? " active" : ""}`} data-testid="viewer-m31-mobile" onClick={() => setM31Config("MOBILE")}>MOBILE</Button>
+              <Button size="compact" variant={m31Config === "STATIONARY" ? "primary" : "secondary"} className={`amv-mini-btn${m31Config === "STATIONARY" ? " active" : ""}`} data-testid="viewer-m31-stationary" onClick={() => setM31Config("STATIONARY")}>STATIONARY</Button>
             </div>
           )}
         </div>
@@ -618,8 +618,8 @@ export function ModelViewer({
       {viewMode === "3d" && sliceOn && (
         <div className="amv-slice-bar" data-testid="viewer-slice-bar" aria-label="Non-destructive section slice controls">
           <span className="amv-slice-tag">SECTION SLICE ({sliceAxis.toUpperCase()})</span>
-          <Button size="compact" variant={sliceAxis === "y" ? "primary" : "default"} className={`amv-mini-btn${sliceAxis === "y" ? " active" : ""}`} onClick={() => setSliceAxis("y")}>Y-Axis</Button>
-          <Button size="compact" variant={sliceAxis === "z" ? "primary" : "default"} className={`amv-mini-btn${sliceAxis === "z" ? " active" : ""}`} onClick={() => setSliceAxis("z")}>Z-Axis</Button>
+          <Button size="compact" variant={sliceAxis === "y" ? "primary" : "secondary"} className={`amv-mini-btn${sliceAxis === "y" ? " active" : ""}`} onClick={() => setSliceAxis("y")}>Y-Axis</Button>
+          <Button size="compact" variant={sliceAxis === "z" ? "primary" : "secondary"} className={`amv-mini-btn${sliceAxis === "z" ? " active" : ""}`} onClick={() => setSliceAxis("z")}>Z-Axis</Button>
           <Input type="range" min={10} max={98} step={2} value={slicePct} data-testid="viewer-slice-slider" onChange={(e) => setSlicePct(parseInt(e.target.value, 10))} aria-label="Section slice plane position" />
           <span className="amv-slice-val">{slicePct}%</span>
           <Button size="compact" className="amv-mini-btn" onClick={() => setSliceOn(false)}>Off</Button>

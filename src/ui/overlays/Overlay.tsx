@@ -8,6 +8,7 @@ import { createPortal } from "react-dom";
 import { CircleHelp, X } from "lucide-react";
 import { Button } from "../primitives/Button";
 import { IconButton } from "../primitives/IconButton";
+import { ToolbarButton } from "../primitives/ToolbarButton";
 
 /**
  * The kit's one overlay primitive: Modal, Drawer, Popover, Menu, Toast
@@ -162,17 +163,14 @@ export function HelpPopover({ label, children, align = "left", testId }: HelpPop
   const [open, setOpen] = useState(false);
   return (
     <span className="ui-anchor">
-      <Button
-        size="compact"
-        className="ui-help-btn"
-        aria-label={label}
+      <ToolbarButton
+        icon={CircleHelp}
+        iconSize={16}
+        label={label}
         aria-expanded={open}
         data-testid={testId}
         onClick={() => setOpen((v) => !v)}
-      >
-        <CircleHelp size={14} aria-hidden="true" />
-        Help
-      </Button>
+      />
       {open && (
         <Popover onClose={() => setOpen(false)} ariaLabel={label} align={align}>
           {children}
