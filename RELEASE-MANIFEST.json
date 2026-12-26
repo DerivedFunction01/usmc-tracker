@@ -2,7 +2,7 @@
   "schema": "tracker-release-manifest-v1",
   "release_id": "UNIFIED-KIT-CP046-2026-12-25",
   "version": "3.35.0-cp046-rc1",
-  "generated_at": "2026-12-25T14:39:46Z",
+  "generated_at": "2026-12-26T09:04:06Z",
   "status": "READY_FOR_AUDIT",
   "promoted": false,
   "self_certified": false,
@@ -12,18 +12,18 @@
   "artifacts": {
     "offline_html": {
       "path": "dist/tracker-app.html",
-      "bytes": 26417936,
-      "sha256": "554c2b67d41200a1cdbf2354289142f1b6ad5780254aaca2dd75a500273abcdb"
+      "bytes": 3875993,
+      "sha256": "5a98be88dd6e4addbef892ecba915e756aeffbf0d2810fcc51259142a59d7e07"
     },
     "hosted_html": {
       "path": "dist-hosted/tracker-app.html",
-      "bytes": 26425044,
-      "sha256": "8c7912af246c59ddc1c6ab4d2fa74231293f8890948c70b36fb17f9ba8244748"
+      "bytes": 1862567,
+      "sha256": "2fc44c5dc5443516e97b703b414ac18d8e9c8c8581623919f59b2e913eedd45a"
     },
     "hosted_index": {
       "path": "dist-hosted/index.html",
-      "bytes": 26425044,
-      "sha256": "8c7912af246c59ddc1c6ab4d2fa74231293f8890948c70b36fb17f9ba8244748"
+      "bytes": 1862567,
+      "sha256": "2fc44c5dc5443516e97b703b414ac18d8e9c8c8581623919f59b2e913eedd45a"
     }
   },
   "remediations_applied": [
@@ -547,7 +547,7 @@
     "S3-RC12-P2-5: Drive screenshots/ copied byte-identically from built tarball evidence/loaded/ (25/25 PNGs)"
   ],
   "candidate_revision": "cp046-adopted1",
-  "built_at": "2026-12-25T14:39:46Z",
+  "built_at": "2026-12-26T09:04:06Z",
   "cp036_rc1_closures": [
     "P2-1: Expanded #/media screenshot coverage to 36 unique PNGs across desktop (1440x900) and landscape (844x390) x DAY/DUSK/NVG for both primary pack and secondary pack, organized in evidence/loaded/ subfolders under folder_density cap",
     "P2-2: Compacted landscape 844x390 #/media header and metadata chip spacing so Find text on page... sits above the 390px bottom fold (secondary pack bottom=333px, primary pack bottom=312px)",
@@ -569,7 +569,7 @@
     "Version parity: Bumped all 9 surfaces to 3.28.0-cp037-rc1 / v3.28.0 (cp037-rc1) and regenerated evidence/ax_skeleton.json matching dist/tracker-app.html SHA-256."
   ],
   "descent": "checkpoint-046 descends from checkpoint-045 (branch checkpoint-045-2026-12-24, built from origin dev bca49f3 and re-closed at 971ecbe) through origin dev's landed wave at 8998286: the challenger-conviction cures (RP-287's Plates index wall at f57184f, RP-288's media title service at 0331d80, the RP-289/290/291 cure landed at 4b919c7), the MT older OQ-3 filename cure (4c53ed1), the second-mesh-home consolidation (2ac6875), which brought the pack-layout leg to zero errors tree-wide, the Union 2 critic's conviction cures (F-A5's FilterBar collapse control at 9ff0b39, the header Search collapse cure at 7cde311, the CAGE carriage onto the Register records at 3e926b2, OH-04's renderer ingest and OCR legs at d8657fa, F-A1's search reachability at 9b5d6b0, the documents surface at 22e4d01, F-A3's F144 plate detail at 993cc40, F-A4's History limb at 8998286), and the node_modules ignore (0a4cc4d). The candidate was first cut at that wave and stands re-cut onto origin dev c6fdf9b, which carries the Union 2 fix round landed on dev whole (the structure, text, content, fake-fixtures form, and diagnosis family cures and the union fix, reconciled against dev's advance and landed at 2a957a1, with the F-B1 common records rekey for the collapse-cured TW50 payloads) and the six checkpoint-046 delta cures (c6fdf9b). The candidate stands re-cut a second time onto origin dev 382b9a8, which carries the header cure (6a68b21: the kit ToolbarButton base rule standing in the kit sheet and the Settings surface standing as its own destination, RP-17 and RP-04), the rendered CSS-coverage leg (92fa268) and its 42-instance cure (85b99e1), the critic-instance restatement (57a9f0d) and its SDS cure (c61ccfb), the rendered shell scanner family implemented to its specification (f0386ef), the RP-304 drawer duplication cure (87b0d15), the RP-305 configuration cure (88a98a2), the checkpoint-046 gate-leg cures (9cfed1c: the manifest de-naming at the close write and SEP-004 in the SDS form), and the MT-06 readiness cure (382b9a8). The candidate stands re-cut a third time onto origin dev 2f01b69, which carries the prose, naming, version, and wave purge (5895ebe, with the served-vocabulary leg standing), perf cure 2 (98c1396: per-payload asset carriage, the whole-zip pack mount removed, RP-307), the makeover restorations (RP-315's count grid at 945c926, RP-316's signature block at 6890c99, RP-317's Place spatial forms at b70b745, RP-318's triage pick path at 636c64f), perf cures 1 and 4 (a193610: the publications corpus leaving the hosted document for a lazily fetched carriage, and the real favicon, RP-309), the payload carriage programme whole (M1 at c9f82cc, M2 at 0785709, M4 at 597535c, M5 and M6 at ae42650 with the document-weight-budget and carriage-form legs standing, RP-308's per-destination split of the hosted document at e7822d4, and M7's cutover at d02db54: the carriage index resolving to the Blob store and the static bridge retired for published packs), the FD shell cures (0e1e77e), the icon-button kit (19f2ba0, RP-330), the banding tool proxies (77e6503), the cabinet rulings on the spatial overlay (dd108d2), the supplier-catalog cure programme (tranche A nomenclature completions at 9b3ed63, tranche B proxy rebuilds at 717244a, fece6fb, 77f683e, and 8e89676, tranche C first models at 5e6a14a, b171668, and b76e62b), the contract section 10 pointer (ef1b0bb), the records bindings cures (83dd5fa: RP-299, RP-229), the gate apparatus set (d6a99e9: RP-232, RP-234), the shell law sets (773b530 and ecdedd8), the surface cure sets (ae1e9bd, 2f568a6, 78944aa, 03ebb27, e142ec0, 683d1f9, 9b76b7b), the Asset Viewer cures (fdd46c0: RP-326, RP-327, RP-328, RP-332), RP-294's records-only forms (aa85cfd), the folder-density band registration (7d77594), and the detection legs (2f01b69: the pack-loaded hosted drive and the audit-2 cure legs). App version restated to 3.35.0-cp046-rc1.",
-  "built_from_commit": "9091cc5223e1867cb8944a8ae5c4e608348141a1",
+  "built_from_commit": "fed41727e791a1d2d9d37352700c59665bc9bbcb",
   "descent_claims": [
     {
       "id": "OVERHAUL-LADDER-CLOSURE",
@@ -746,6 +746,170 @@
     {
       "id": "MT-06-READINESS-CURE",
       "commit": "382b9a8c76d4ace6b94174f64b4f555d302bedaf"
+    },
+    {
+      "id": "PROSE-NAMING-VERSION-PURGE",
+      "commit": "5895ebee6dbc508501c21195cd702d3f7cbb3f11"
+    },
+    {
+      "id": "RP-307-PER-PAYLOAD-CARRIAGE",
+      "commit": "98c13960cb960dc52aa5a26b6033a91583388a2b"
+    },
+    {
+      "id": "RP-315-COUNT-GRID-RESTORATION",
+      "commit": "945c9266fd91b3dd113ed9bb2de81c3ac8c593c1"
+    },
+    {
+      "id": "RP-316-SIGNATURE-BLOCK-RESTORATION",
+      "commit": "6890c998892f8b50849b54d9619de8e98525c331"
+    },
+    {
+      "id": "RP-317-PLACE-FORMS-RESTORATION",
+      "commit": "b70b745e3732b117b1cd57748a262fd441041a4b"
+    },
+    {
+      "id": "RP-318-PICK-PATH-RESTORATION",
+      "commit": "636c64f5dec54c50e1a0646a0a4ca8cf3f26428b"
+    },
+    {
+      "id": "PERF-CURES-1-4",
+      "commit": "a1936100de77aa66fcf1c53a957601fe63262a99"
+    },
+    {
+      "id": "CARRIAGE-M1",
+      "commit": "c9f82cc0169faa701221e0899ab9f3b2ec76008b"
+    },
+    {
+      "id": "CARRIAGE-M2",
+      "commit": "0785709f42ecc70c2149a2823a9e274e963f0522"
+    },
+    {
+      "id": "CARRIAGE-M4",
+      "commit": "597535cba45afe952cd8270cde7d775c70e222c1"
+    },
+    {
+      "id": "CARRIAGE-M5-M6",
+      "commit": "ae42650582ad560f956888f7d3eb02bee511fa80"
+    },
+    {
+      "id": "RP-308-DOCUMENT-SPLIT",
+      "commit": "e7822d4605c6bd8ab579a2d42917ae24fb149eae"
+    },
+    {
+      "id": "CARRIAGE-M7-CUTOVER",
+      "commit": "d02db54e0051c8ecbeb838109ef5f9e1474b7bf0"
+    },
+    {
+      "id": "FD-SHELL-CURES",
+      "commit": "0e1e77e8ae84833a0ec4d8464dde5620cc31f3df"
+    },
+    {
+      "id": "ICON-BUTTON-KIT",
+      "commit": "19f2ba04ceb7408fbd052151abcb283c2b2009ae"
+    },
+    {
+      "id": "BANDING-TOOL-PROXIES",
+      "commit": "77e650329b65a20742f9b9b46dab1017933f78c3"
+    },
+    {
+      "id": "CABINET-RULINGS-OVERLAY",
+      "commit": "dd108d2f6e181f4d5cf27127d5aa4e6474e33552"
+    },
+    {
+      "id": "CATALOG-CURES-TRANCHE-A",
+      "commit": "9b3ed630ea2bb19023e0c56c6c27ef4d869c17e4"
+    },
+    {
+      "id": "CATALOG-CURES-TRANCHE-B1",
+      "commit": "717244add98c0d78f8d34056ec7ba81509695dd2"
+    },
+    {
+      "id": "CATALOG-CURES-TRANCHE-B2",
+      "commit": "fece6fb575f13c34ab0bd2c9bf31185b0b9e4ff5"
+    },
+    {
+      "id": "CATALOG-CURES-TRANCHE-B3",
+      "commit": "77f683e5f7ba4908c5c475d32c8da56e8ecf8699"
+    },
+    {
+      "id": "CATALOG-CURES-TRANCHE-B4",
+      "commit": "8e896761dfcdc13209715ed40df45bc42f51b109"
+    },
+    {
+      "id": "CATALOG-CURES-TRANCHE-C1",
+      "commit": "5e6a14a6339e922b09b76eaea25e4f31c7851d22"
+    },
+    {
+      "id": "CATALOG-CURES-TRANCHE-C2",
+      "commit": "b17166817043b716193ef65fa715aca4cb441547"
+    },
+    {
+      "id": "CATALOG-CURES-TRANCHE-C3",
+      "commit": "b76e62b5e66dbde312ae63850573e351d293601a"
+    },
+    {
+      "id": "CONTRACT-S10-POINTER",
+      "commit": "ef1b0bbcef73317fe49d32b0ef55b6e5a5f76b33"
+    },
+    {
+      "id": "RECORDS-BINDINGS-CURES-GF",
+      "commit": "83dd5fae4ea18da2925344de09d08483e4cc78cf"
+    },
+    {
+      "id": "GATE-APPARATUS-GL",
+      "commit": "d6a99e9df6dcbcd49294429920d5545abffa6372"
+    },
+    {
+      "id": "SHELL-LAW-SETS-135",
+      "commit": "773b5300ea136d0d9862ec9f9ce61bca56ac01e3"
+    },
+    {
+      "id": "SHELL-LAW-SET-4",
+      "commit": "ecdedd833da459c5606a3792aa193a9f3b3aeab0"
+    },
+    {
+      "id": "SURFACE-CURES-GI-I2",
+      "commit": "ae1e9bd91e1088cdce3e493d7bb3af0b2ce379b1"
+    },
+    {
+      "id": "WORKFLOW-SURFACE-CURES-GI-I4",
+      "commit": "2f568a65ff50a13d1ade290a7db5d95ece6cf0e8"
+    },
+    {
+      "id": "SURFACE-CURES-I3-SET3",
+      "commit": "78944aabb5e4fde08b328d2cda34d6c41b426576"
+    },
+    {
+      "id": "SURFACE-CURES-I3-SET4",
+      "commit": "03ebb273ee32b5e888af11588be1742e05411cd4"
+    },
+    {
+      "id": "SURFACE-CURES-I3-SET5",
+      "commit": "e142ec0dd29c4f6ee2c4c7318bf313a1e63a2272"
+    },
+    {
+      "id": "SURFACE-CURES-I3-SET6",
+      "commit": "683d1f9aa9e8480d559b3eebe02ef3edc32c846d"
+    },
+    {
+      "id": "STANDING-FACE-CURES-GD",
+      "commit": "9b76b7b3e316920533c6c518dd25a9b8491e7d84"
+    },
+    {
+      "id": "ASSET-VIEWER-CURES-GC",
+      "commit": "fdd46c0baed89bb3c20ee7ef38c066cb9be17bce"
+    },
+    {
+      "id": "RP-294-RECORDS-ONLY-FORMS",
+      "commit": "aa85cfdb2c6d98c9230b22bfc11fc259c8a5c871"
+    },
+    {
+      "id": "FOLDER-DENSITY-BAND-REGISTRATION",
+      "commit": "7d775941e95521ddfab49ab2533ed00663df88ed"
+    },
+    {
+      "id": "DETECTION-LEGS-GB",
+      "commit": "2f01b69c83b9942d5b55531d4d7014b2e3b379cd"
     }
   ]
 }
