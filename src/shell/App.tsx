@@ -515,7 +515,7 @@ export function App() {
             packs.missingPackId
               ? `Open packs drawer, requested pack ${packs.missingPackId} not available`
               : packs.ready
-                ? `Open packs drawer, current pack ${packs.manifest?.display_name ?? packs.population}, ${packs.itemCount.toLocaleString()} items`
+                ? `Open packs drawer, current pack ${packs.manifest?.display_name ?? packs.population}`
                 : "Open packs drawer, no pack mounted"
           }
           onClick={() => setPacksOpen((v) => !v)}
@@ -523,12 +523,9 @@ export function App() {
           {packs.missingPackId ? (
             `Missing pack: ${packs.missingPackId}`
           ) : packs.ready ? (
-            <>
-              <span className="ui-app-pill-name" data-testid="pack-population-name">
-                {packs.manifest?.display_name ?? packs.population}
-              </span>
-              <span className="ui-app-pill-count" data-testid="pack-item-count">{packs.itemCount.toLocaleString()} items</span>
-            </>
+            <span className="ui-app-pill-name" data-testid="pack-population-name">
+              {packs.manifest?.display_name ?? packs.population}
+            </span>
           ) : (
             "No pack mounted"
           )}
@@ -541,13 +538,15 @@ export function App() {
         </Button>
         <span className="ui-filterbar-actions">
           <ToolbarButton icon={Search} iconSize={16} onClick={() => setPaletteOpen(true)} label="Open command palette" />
-          <ToolbarButton
-            onClick={() => setSettingsOpen(true)}
-            aria-haspopup="dialog"
-            label="Settings"
-          >
-            Settings
-          </ToolbarButton>
+          {!belowDesktop && (
+            <ToolbarButton
+              onClick={() => setSettingsOpen(true)}
+              aria-haspopup="dialog"
+              label="Settings"
+            >
+              Settings
+            </ToolbarButton>
+          )}
         </span>
       </header>
 
@@ -655,6 +654,23 @@ export function App() {
       {belowDesktop && (
         <Drawer open={navOpen} onClose={() => setNavOpen(false)} title="Destinations">
           <DestinationNav groups={groups} activeKey={activeDestKey} onNavigate={navTo} ariaLabel="Destinations" />
+          {/* The mobile side panel carries the shell's acts, as the
+              Steam v2 shell's More index carries them: on mobile
+              Settings stands here, a row of the panel, never a
+              prose item in the compact header strip. The desktop
+              header keeps its own Settings act (graded: the full
+              bar stands uncrowded at desktop widths). */}
+          <div className="ui-nav-panel-acts">
+            <Button
+              variant="ghost"
+              onClick={() => {
+                setNavOpen(false);
+                setSettingsOpen(true);
+              }}
+            >
+              Settings
+            </Button>
+          </div>
         </Drawer>
       )}
 

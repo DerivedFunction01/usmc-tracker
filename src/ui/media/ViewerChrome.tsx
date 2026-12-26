@@ -1,8 +1,7 @@
 import { forwardRef } from "react";
 import { Maximize2, Minimize2, Minus, Plus, RotateCcw } from "lucide-react";
-import { Button } from "../primitives/Button";
-import { Icon } from "../primitives/Icon";
 import { IconButton } from "../primitives/IconButton";
+import { ToolbarButton } from "../primitives/ToolbarButton";
 
 /**
  * The viewer chrome kit: the controls every visual surface shares,
@@ -15,7 +14,9 @@ import { IconButton } from "../primitives/IconButton";
  * - Reset is RotateCcw everywhere, and resets the surface's view
  *   state (zoom and pan, or the camera) as that surface defines it.
  * - Expand is one act form (Maximize2 with its word; Minimize2
- *   with Close while expanded). The Maximize glyph means expand
+ *   with Close while expanded), standing in the row's own
+ *   ToolbarButton form so it reads as one of its row, never as a
+ *   different member beside it. The Maximize glyph means expand
  *   and nothing else, on every surface.
  * - Mode switches are the kit SegmentedControl; no surface rolls
  *   its own segmented pair.
@@ -84,16 +85,16 @@ export const ExpandButton = forwardRef<HTMLButtonElement, ExpandButtonProps>(fun
   ref,
 ) {
   return (
-    <Button
+    <ToolbarButton
       ref={ref}
-      size="compact"
+      icon={expanded ? Minimize2 : Maximize2}
+      iconSize={14}
       className={className}
       data-testid={testId}
-      aria-label={expanded ? "Exit expanded view" : "Expand view"}
+      label={expanded ? "Exit expanded view" : "Expand view"}
       onClick={onToggle}
     >
-      {expanded ? <Icon as={Minimize2} size={14} /> : <Icon as={Maximize2} size={14} />}
-      {expanded ? " Close" : " Expand"}
-    </Button>
+      {expanded ? "Close" : "Expand"}
+    </ToolbarButton>
   );
 });
