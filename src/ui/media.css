@@ -179,7 +179,6 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
 .cad-outliner-list { mask-image: linear-gradient(to bottom, var(--gc4-c-055) 0%, var(--gc4-c-055) calc(100% - 26px), transparent 100%); -webkit-mask-image: linear-gradient(to bottom, var(--gc4-c-055) 0%, var(--gc4-c-055) calc(100% - 26px), transparent 100%); padding-bottom: 18px; }
 .vc-svg .vc-label { font-size: 10.5px; font-weight: 700; }
 .vc-svg .vc-sub { font-size: 10px; font-weight: 700; }
-.amv-wrap:not([data-fullscreen="true"]) .vc-wrap { position: static; display: inline-flex; flex-direction: row; align-items: center; gap: 8px; margin-top: 6px; width: 100%; justify-content: space-between; }
 .gc4-filter-row button, .ui-mv-hotspot-label, .ui-mv-region-legend button, .gc4-seg-group button, .ui-mv-controls button, .ui-mv-nav-row button, .bi-card button:not(.help-pop-btn), .amv-toolbar-compact button { min-height: 44px; height: auto; }
 .amv-wrap { gap: 2px; }
 .amv-stage { position: relative; min-height: 244px; }
@@ -197,13 +196,6 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
 .vc-action-btn { flex: 1 1 0; min-height: 44px; min-width: 44px; height: 44px; padding: 0 4px; font: 700 10.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--bi-ink); background: var(--bi-surface-alt); border: 1px solid var(--bi-border-strong); border-radius: var(--radius-xs); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
 .vc-action-btn.active { color: var(--bi-surface); background: var(--bi-accent); border-color: var(--bi-accent); }
 .vc-iso-action { cursor: pointer; }
-.amv-stage-layout { flex-direction: column; gap: 6px; }
-.amv-vc-rail { width: 100%; }
-.amv-vc-rail .vc-wrap, .vc-wrap { flex-direction: row; flex-wrap: nowrap; justify-content: space-between; width: 100%; padding: 4px 6px; gap: 6px; }
-.vc-wrap .vc-lock-btn { width: auto; min-width: 68px; flex: 0 0 auto; }
-.vc-wrap .vc-svg { width: 82px; height: 62px; flex: 0 0 auto; }
-.vc-wrap .vc-label { font-size: 12.2px; }
-.vc-action-row { width: auto; flex: 1 1 auto; justify-content: flex-end; }
 .amv-stage-layout { flex-direction: row; align-items: stretch; gap: 6px; }
 .amv-vc-rail .vc-wrap, .vc-wrap { width: 112px; flex-direction: column; justify-content: flex-start; padding: 4px; gap: 4px; }
 .vc-wrap .vc-svg { width: 92px; height: 70px; }
@@ -234,7 +226,7 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
 .ui-reg-photo span { font-size: 12px; color: var(--muted); max-width: 132px; overflow-wrap: anywhere; }
 .ui-reg-photo-static { display: flex; flex-direction: column; gap: 4px; }
 .ui-reg-photo-static span { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
-.ui-mv-route { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; background: var(--bg); padding: 10px; box-sizing: border-box; }
+.ui-mv-route { position: fixed; inset: 0; z-index: var(--z-overlay, 300); display: flex; flex-direction: column; background: var(--bg); padding: 10px; box-sizing: border-box; }
 .ui-mv-route-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; }
 .ui-mv-route-title { font-weight: 700; font-size: 14px; }
 .ui-mv-route-body { flex: 1 1 auto; min-height: 0; overflow: auto; }

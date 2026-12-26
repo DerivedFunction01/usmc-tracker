@@ -14,6 +14,8 @@ header.bi-header nav .ui-btn, header.bi-header .bi-nav .ui-btn, header.bi-header
 .cad-dot.warn { background: var(--bi-warn); }
 .gc4-scope-btn.active { color: var(--bi-surface); background: var(--bi-accent); border-color: var(--bi-accent); }
 .vc-lock-btn.active { color: var(--bi-surface); background: var(--bi-accent); border-color: var(--bi-accent); }
+.vc-face { fill: var(--bi-surface-alt); stroke: var(--bi-border-strong); stroke-width: 1; }
+.vc-corner { fill: var(--bi-ink-muted); }
 .vc-face:hover, .vc-face.active { fill: var(--bi-accent-soft); stroke: var(--bi-accent); }
 .vc-corner.active { fill: var(--bi-accent); }
 .vc-pill.active { fill: var(--bi-accent-soft); stroke: var(--bi-accent); }
