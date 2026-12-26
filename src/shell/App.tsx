@@ -67,12 +67,11 @@ const Settings = lazy(() => import("../views/Settings").then((m) => ({ default: 
 const Register = lazy(() => import("../views/find/Register").then((m) => ({ default: m.Register })));
 const Place = lazy(() => import("../views/find/Place").then((m) => ({ default: m.Place })));
 const IdentifySheet = lazy(() => import("../views/find/Identify").then((m) => ({ default: m.IdentifySheet })));
-const Sessions = lazy(() => import("../views/record/Sessions").then((m) => ({ default: m.Sessions })));
+const Work = lazy(() => import("../views/record/Work").then((m) => ({ default: m.Work })));
 const Readiness = lazy(() => import("../views/plan/Readiness").then((m) => ({ default: m.Readiness })));
 const Mmp = lazy(() => import("../views/plan/Mmp").then((m) => ({ default: m.Mmp })));
 const WorkPackages = lazy(() => import("../views/plan/WorkPackages").then((m) => ({ default: m.WorkPackages })));
-const Triage = lazy(() => import("../views/handoff/Triage").then((m) => ({ default: m.Triage })));
-const Custody = lazy(() => import("../views/handoff/Custody").then((m) => ({ default: m.Custody })));
+
 const PrintStudio = lazy(() => import("../views/handoff/PrintStudio").then((m) => ({ default: m.PrintStudio })));
 const IoWorkspace = lazy(() => import("../views/handoff/IoWorkspace").then((m) => ({ default: m.IoWorkspace })));
 const AuditPacket = lazy(() => import("../views/audit/AuditPacket").then((m) => ({ default: m.AuditPacket })));
@@ -606,16 +605,16 @@ export function App() {
                 onOpenSession={(id) => navigate("sessions", id)}
               />
             )}
-            {view === "sessions" && (
-              <Sessions
+            {(view === "sessions" || view === "custody" || view === "triage") && (
+              <Work
+                standing={view === "sessions" ? "count" : view}
                 operator={operator}
                 selectedSessionId={param}
                 onSelectSession={(id) => navigate("sessions", id)}
+                onNavigate={navigate}
               />
             )}
-            {view === "triage" && <Triage onNavigate={navigate} />}
             {view === "audit" && <AuditPacket onNavigate={navigate} />}
-            {view === "custody" && <Custody />}
             {view === "print-studio" && <PrintStudio onNavigate={navigate} />}
             {view === "io" && <IoWorkspace operator={operator} />}
             {view === "mmp" && (

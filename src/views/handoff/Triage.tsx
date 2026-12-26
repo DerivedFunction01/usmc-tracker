@@ -25,6 +25,9 @@ import { MroPickPath } from "./MroPickPath";
 
 interface Props {
   onNavigate: (view: ViewKey, param?: string | null) => void;
+  /** Standing form: the destination's head carries the frame;
+   * the inbox's own title line does not render. */
+  bare?: boolean;
 }
 
 function useBelowDesktop(): boolean {
@@ -43,7 +46,7 @@ function useBelowDesktop(): boolean {
 /** Triage: the unlocated queue as the one DataTable, the decision
  * form in the Inspector, Undo in place of any confirm arm. Keyboard:
  * j/k move, b/u/d/x/s decide, z undo. */
-export function Triage({ onNavigate }: Props) {
+export function Triage({ onNavigate, bare }: Props) {
   const inbox = useTriageInbox();
   const [filterMode, setFilterMode] = useState<"all" | "pending" | "triaged">("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -245,7 +248,7 @@ export function Triage({ onNavigate }: Props) {
   return (
     <div className="ui-view">
       <div className="ui-view-head">
-        <h2 className="ui-view-title">Unlocated Triage Inbox</h2>
+        {!bare && <h2 className="ui-view-title">Unlocated Triage Inbox</h2>}
         <Badge tone="neutral">{inbox.summary.triagedCount.toLocaleString()} triaged</Badge>
         <Badge tone="neutral">{inbox.summary.totalUnlocatedFromPack.toLocaleString()} unlocated</Badge>
         <Badge tone="neutral">{pct}% triaged</Badge>

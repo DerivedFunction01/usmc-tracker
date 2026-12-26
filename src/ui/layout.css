@@ -92,6 +92,11 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
 .ui-inspector-title { font-size: 14px; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
 .ui-section-title { font-size: 13px; font-weight: 700; margin: 0 0 6px; }
 .ui-form-grid { display: flex; flex-direction: column; gap: 8px; }
+/* The form measure: a stacked form stands in a capped column,
+   never stretched across the destination's canvas (the layout
+   law; the full-width form is the named defect form). Tables
+   and boards are canvas content and do not take the measure. */
+.ui-form-measure { max-width: 560px; }
 .ui-form-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end; }
 .ui-anchor { position: relative; display: inline-flex; }
 .ui-muted { color: var(--muted); }

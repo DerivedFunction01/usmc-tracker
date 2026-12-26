@@ -27,6 +27,9 @@ interface Props {
   operator: string;
   selectedSessionId: string | null;
   onSelectSession: (id: string | null) => void;
+  /** Standing form: the destination's head carries the frame;
+   * the workspace's own title line does not render. */
+  bare?: boolean;
 }
 
 type SessionsTab = "count" | "sessions" | "receipts" | "downtime";
@@ -38,7 +41,7 @@ type ScopeKind = "location" | "kit" | "item";
  * with the confirm sheet, the variance machine's states served as
  * labels, review by a second role, and close as the posting moment
  * with its closing accounting. */
-export function Sessions({ operator, selectedSessionId, onSelectSession }: Props) {
+export function Sessions({ operator, selectedSessionId, onSelectSession, bare }: Props) {
   const [tab, setTab] = useState<SessionsTab>("count");
   const [scopeKind, setScopeKind] = useState<ScopeKind>("location");
   const [scopeId, setScopeId] = useState("");
@@ -126,7 +129,7 @@ export function Sessions({ operator, selectedSessionId, onSelectSession }: Props
   return (
     <div className="ui-view">
       <div className="ui-view-head">
-        <h2 className="ui-view-title">Sessions</h2>
+        {!bare && <h2 className="ui-view-title">Sessions</h2>}
         <span className="ui-view-sub">{cs.sessions.length} on record</span>
       </div>
       {note && <StatusBanner tone="neutral">{note}</StatusBanner>}

@@ -47,7 +47,7 @@ function speakReadback(text: string) {
  * carries the calibration lockout; the loaner table carries Return
  * and Flag Broken; turnover carries the unsigned-draft banner,
  * snapshots, the latest diff, and the hand-receipt signature block. */
-export function Custody() {
+export function Custody({ bare }: { bare?: boolean } = {}) {
   const port = useCustodyAndTurnover();
   const [tab, setTab] = useState<CustodyTab>("loaners");
   const [selectedItemId, setSelectedItemId] = useState("");
@@ -109,7 +109,7 @@ export function Custody() {
   if (!port.ready) {
     return (
       <div className="ui-view">
-        <h2 className="ui-view-title">Custody and Shift Turnover</h2>
+        {!bare && <h2 className="ui-view-title">Custody and Shift Turnover</h2>}
         <EmptyStrip message="No pack loaded" />
       </div>
     );
@@ -199,7 +199,7 @@ export function Custody() {
   return (
     <div className="ui-view">
       <div className="ui-view-head">
-        <h2 className="ui-view-title">Custody and Shift Turnover</h2>
+        {!bare && <h2 className="ui-view-title">Custody and Shift Turnover</h2>}
         <span className="ui-view-sub">{port.population || "Active Pack"}</span>
         <Badge tone="neutral">{port.activeLoaners.length} loaners</Badge>
         <Badge tone="neutral">{port.snapshots.length} snapshots</Badge>
@@ -218,11 +218,11 @@ export function Custody() {
       {tab === "loaners" && (
         <>
           <section aria-label="Quick tool check-out">
-            <div className="ui-form-row">
+            <div className="ui-form-row ui-form-measure">
               <h3 className="ui-section-title">Quick Tool Check-Out</h3>
               <Checkbox label="Voice" checked={speechOn} onChange={setSpeechOn} />
             </div>
-            <div className="ui-form-grid">
+            <div className="ui-form-grid ui-form-measure">
               <Field label="Item">
                 <Select
                   compact
@@ -319,7 +319,7 @@ export function Custody() {
           </section>
           <section aria-label="Extended custody act">
             <h3 className="ui-section-title">Transfer, Loan, Subcustody</h3>
-            <div className="ui-form-grid">
+            <div className="ui-form-grid ui-form-measure">
               <Field label="Act kind">
                 <Select
                   compact
@@ -432,7 +432,7 @@ export function Custody() {
           </div>
           <section aria-label="Shift snapshot">
             <h3 className="ui-section-title">Shift snapshot</h3>
-            <div className="ui-form-row">
+            <div className="ui-form-row ui-form-measure">
               <Field label="From">
                 <Input value={shiftFrom} onChange={(e) => setShiftFrom(e.target.value)} />
               </Field>
