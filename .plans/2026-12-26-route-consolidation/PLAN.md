@@ -1,8 +1,22 @@
 # Route Consolidation: Adopted-Form Plan
 
-Executor: unclaimed (staffed by the coordinator as fresh
-lanes; this plan's author lane graded the structures and
-landed the kit ground). Ground: the consolidation design and
+Executor: route-consolidation-build (claimed 2026-12-26
+~07:48 EST by the executing lane's own edit of this header;
+todo route-consolidation-build in the master-plan bundle).
+Owner picks, made 2026-12-26 ~07:45 EST, lock the build:
+the destination count is SIX (Register, Place, Work, Plan,
+Readiness, Data) with the count standing folded into Work
+as its first standing (mockup 03a over 03b); the kit grammar
+piece (mockup 01) stands as presented, including its two
+named exceptions (the standings tab member restated to the
+underline form, and a base font family set in the tree); the
+shell piece (mockup 02) stands as presented (Home retired,
+the app landing on Register, Search as the palette act, the
+pack chip opening the drawer, Settings as a shell act). Loss
+L2 executes as the design states it (the shadow board
+checklist in Data's Print standing), flagged as the one
+placement the owner has not personally ruled. Ground: the
+consolidation design and
 its conservation ledger in
 webapp-loop/ux-flow-consolidation-design-2026-12-26.md, under
 the owner's ruling of 2026-12-26 06:38 EST (17 routes are not
@@ -75,13 +89,12 @@ owner's pick on it locks the step's build.
    renders through the kit; the interior takes the grammar.
    Files: src/views/find/Place.tsx, src/ui/media/MapView.
 5. **Work.** Sessions, Custody, Triage restated as the
-   destination's Count, Custody, Triage standings. The count
-   standing's mockup decides the S4 fold against S3's
-   separation (the design's Section 2): if the directed
-   session flow does not carry inside the destination,
-   Sessions stands alone as a seventh destination and the
-   plan's count reads 7. Files: src/views/record, src/views/
-   handoff/Custody.tsx, src/views/handoff/Triage.tsx.
+   destination's Count, Custody, Triage standings. The fold
+   is decided: the owner's pick of mockup 03a (2026-12-26
+   ~07:45 EST) folds the count standing into Work as its
+   first standing; the destination count reads 6. Files:
+   src/views/record, src/views/handoff/Custody.tsx,
+   src/views/handoff/Triage.tsx.
 6. **Plan.** MMP, Work Packages, Checklists as standings;
    the interior takes the grammar. Files: src/views/plan.
 7. **Readiness.** Its standings stand; the Audit Packet
