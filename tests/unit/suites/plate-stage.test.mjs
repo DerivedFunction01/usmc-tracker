@@ -105,3 +105,21 @@ test("plate-rendition: the line names the rendition that stands", () => {
   );
   assert.equal(plateRenditionLabel({ asset: null, anchoredCallouts: 0 }), "No rendition held");
 });
+
+test("plate-rendition: no claim where no image stands on the stage", () => {
+  // The records-only state: the stage asset's binding and its
+  // anchored callouts stand in the records, but no payload is
+  // loaded, so the detail's line takes the absence form.
+  assert.equal(
+    plateRenditionLabel({ asset: rasterAsset, anchoredCallouts: 3 }, false),
+    "No rendition held",
+  );
+  assert.equal(
+    plateRenditionLabel({ asset: pageAsset, anchoredCallouts: 2 }, false),
+    "No rendition held",
+  );
+  assert.equal(
+    plateRenditionLabel({ asset: rasterAsset, anchoredCallouts: 3 }, true),
+    "Raster (anchored)",
+  );
+});

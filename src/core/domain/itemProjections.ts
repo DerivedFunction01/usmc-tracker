@@ -217,13 +217,19 @@ export function plateStage<A extends PlateStageAssetSource>(
 
 /** The rendition line a plate's face may claim: the form of the
  * rendition standing on its stage, with the anchored qualifier only
- * where callout markers stand on it. No stage asset, no rendition:
- * the absence form the face's empty state states with it. */
+ * where callout markers stand on it. The claim reads off the stage
+ * that stands, not the stage's binding: where no image stands on
+ * the stage in the current state (the records-only state, where the
+ * stage asset's payload is held in the asset pack and not loaded),
+ * the line takes the absence form, whatever the binding names. No
+ * stage asset, no rendition: the same absence form the face's
+ * empty state states with it. */
 export function plateRenditionLabel(
   stage: PlateStage<PlateStageAssetSource>,
+  imageStanding = true,
 ): string {
   const asset = stage.asset;
-  if (!asset) return "No rendition held";
+  if (!asset || !imageStanding) return "No rendition held";
   const base = asset.mime_type === "image/svg+xml" ? "Vector SVG" : "Raster";
   return stage.anchoredCallouts > 0 ? `${base} (anchored)` : base;
 }

@@ -166,8 +166,12 @@ export function usePlateDetail(plateId: string | null): PlateDetailPort {
     : [];
 
   const plateRow = plateId ? getPlateById(db, plateId) : null;
+  // The detail's rendition line claims only what stands on its
+  // stage: gated on the resolved image, so the records-only state
+  // (no payload loaded for the stage asset) reads the absence form
+  // over the face's no-image statement, never the anchored claim.
   const plate = plateRow
-    ? { ...plateRow, rendition_grade: plateRenditionLabel(stage) }
+    ? { ...plateRow, rendition_grade: plateRenditionLabel(stage, Boolean(imageUrl)) }
     : null;
 
   return {

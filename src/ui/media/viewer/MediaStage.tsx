@@ -105,7 +105,8 @@ export function MediaStage({
         ) : (
           <div className="ui-mv-wireframe" aria-label="Plate reference frame">
             <div className="ui-mv-wireframe-note">
-              <strong>No public plate image</strong>
+              <strong>Plate image not loaded</strong>
+              <span>Load the asset pack to view this image.</span>
             </div>
             <div className="ui-mv-wireframe-surface" role="img" aria-label="Normalized region reference frame">
               {showOverlay && (activePage.regions ?? []).length > 0 && (
