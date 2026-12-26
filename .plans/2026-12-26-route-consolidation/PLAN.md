@@ -157,3 +157,23 @@ owner's pick on it locks the step's build.
 - RP-343 (the M-31 configuration toggle) is the viewer lane's
   row; the inspector's Model standing arms it only where the
   asset carries two configurations, per that row's cure form.
+
+Build record (route-consolidation-build lane): the build is
+complete, all nine steps landed on dev and drive-verified:
+step 1 kit grammar e9d8a36; step 2 shell and model 11ddd08;
+step 3 Register e1aac76; step 4 Place b2745ce; step 5 Work
+5ffa9bb with its layout-law follow-on 12890e2; step 6 Plan
+2813d6e; step 7 Readiness with Packet a923331; step 8 Data
+acdb7de; owner feedback round 1 applied at 4fd732a. Step 9,
+the union heavy pass, stands executed over acdb7de: the
+full gate's headline identical to the pre-consolidation
+base (59 of 87), the leg diff attributing every red family
+(the delta's own new findings stand as register follow-on,
+RP-395 first among them), and the two-state Challenge
+critic's account over the conservation ledger standing in
+the register at RP-351. Every consolidation row stands
+implemented-unverified on gap-register-2026-12-20 (settled
+face whole 612); verified closes ride the promotion act.
+Loss L2 stands executed as the design states it, flagged
+throughout as the one placement the owner has not
+personally ruled.
