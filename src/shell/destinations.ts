@@ -47,11 +47,6 @@ export const DESTINATION_LANDINGS: Readonly<Record<string, ViewKey>> = Object.fr
  * destination name name the destination, not the standing. */
 const VIEW_DESTINATIONS: Readonly<Partial<Record<ViewKey, string>>> = {
   register: "register",
-  inspect: "register",
-  plates: "register",
-  media: "register",
-  identify: "register",
-  visual: "register",
   place: "place",
   sessions: "work",
   custody: "work",
@@ -71,20 +66,15 @@ export function destinationForView(view: ViewKey): string | null {
 const VIEW_LABELS: Readonly<Record<ViewKey, string>> = {
   register: "Register",
   place: "Place",
-  plates: "Plates",
   sessions: "Sessions",
-  identify: "Identify",
   triage: "Triage",
   audit: "Audit Packet",
   custody: "Custody",
   "print-studio": "Print",
-  media: "Media",
   io: "I/O",
   mmp: "MMP",
   wp: "Work Packages",
   readiness: "Readiness",
-  inspect: "Inspect",
-  visual: "Visual",
   settings: "Settings",
   locate: "Locate",
 };

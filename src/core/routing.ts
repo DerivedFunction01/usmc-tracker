@@ -5,40 +5,30 @@ import { parseLocateRoute, type LocateRoute } from "./domain/locateRoute";
 export type ViewKey =
   | "register"
   | "place"
-  | "plates"
   | "sessions"
-  | "identify"
   | "triage"
   | "audit"
   | "custody"
   | "print-studio"
-  | "media"
   | "io"
   | "mmp"
   | "wp"
   | "readiness"
-  | "inspect"
-  | "visual"
   | "settings"
   | "locate";
 
 export const VALID_VIEWS: readonly ViewKey[] = [
   "register",
   "place",
-  "plates",
   "sessions",
-  "identify",
   "triage",
   "audit",
   "custody",
   "print-studio",
-  "media",
   "io",
   "mmp",
   "wp",
   "readiness",
-  "inspect",
-  "visual",
   "settings",
   "locate",
 ] as const;
@@ -54,7 +44,37 @@ export interface ParsedRoute {
  * Folds add their landings here as their steps land. */
 export const RETIRED_VIEW_LANDINGS: Readonly<Record<string, ViewKey>> = {
   home: "register",
+  plates: "register",
+  media: "register",
+  inspect: "register",
+  visual: "register",
+  identify: "register",
 };
+
+/** The Register fold seed a retired hash carries: which standing of
+ * the destination the hash's work stands on, which inspector
+ * segment arms, and whether the scan sheet opens. The hash's param
+ * rides as the seed's plate, asset, or item, by standing. */
+export interface RegisterFoldSeed {
+  standing: "items" | "plates" | "media";
+  segment: "record" | "plates" | "model" | "place" | "history";
+  scan: boolean;
+}
+
+const FOLD_SEEDS: Readonly<Record<string, RegisterFoldSeed>> = {
+  plates: { standing: "plates", segment: "record", scan: false },
+  media: { standing: "media", segment: "record", scan: false },
+  inspect: { standing: "items", segment: "model", scan: false },
+  visual: { standing: "items", segment: "model", scan: false },
+  identify: { standing: "items", segment: "record", scan: true },
+};
+
+export function foldSeedForHash(hash: string): RegisterFoldSeed | null {
+  const cleaned = hash.replace(/^#\/?/, "").trim();
+  if (!cleaned || cleaned.startsWith("locate/")) return null;
+  const rawView = cleaned.split("/")[0];
+  return FOLD_SEEDS[rawView] ?? null;
+}
 
 export function parseHash(hash: string): ParsedRoute {
   const cleaned = hash.replace(/^#\/?/, "").trim();
@@ -101,11 +121,13 @@ export interface LocateLanding {
 }
 
 /** The surface that honours each locate kind: a location or a
- * structure lands on its place, a plate or a hotspot on its plate, an
- * asset on its record inspection, an item or a kit on its register
- * record (the shell reads the register landing's param as the drill
- * item). A kind no surface honours resolves to null and the link
- * stands unlanded rather than mislanded. */
+ * structure lands on its place; a plate or a hotspot lands on the
+ * Register's Plates corpus standing; an asset lands on its record
+ * with the Model standing armed; an item or a kit lands on its
+ * register record (the shell reads the register landing's param
+ * as the drill item and the route kind as the fold). A kind no
+ * surface honours resolves to null and the link stands unlanded
+ * rather than mislanded. */
 export function locateLanding(hash: string): LocateLanding | null {
   const route = parseLocateRoute(hash.startsWith("#") ? hash : `#${hash}`);
   if (!route) return null;
@@ -115,9 +137,7 @@ export function locateLanding(hash: string): LocateLanding | null {
       return { view: "place", param: route.entityId, route };
     case "plate":
     case "hotspot":
-      return { view: "plates", param: route.entityId, route };
     case "asset":
-      return { view: "inspect", param: route.entityId, route };
     case "item":
     case "kit":
       return { view: "register", param: route.entityId, route };

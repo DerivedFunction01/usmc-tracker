@@ -6,6 +6,7 @@ import {
   Drawer,
   EmptyStrip,
   FilterBar,
+  SectionTabs,
   Select,
   SplitPane,
   StatCard,
@@ -17,6 +18,7 @@ import {
   useAnalytics,
   useCountSession,
   useRegister,
+  type RegisterFoldSeed,
   type RegisterOptions,
   type Row,
   type ViewKey,
@@ -24,6 +26,16 @@ import {
 import { cleanText, humanLabel } from "../../core/ports/facades/labels";
 import { label, partNsnDisplay, qtyDisplay, statusTone } from "./registerDisplay";
 import { RegisterInspector, type DetailSegment } from "./RegisterInspector";
+import { Plates } from "./Plates";
+import { Media } from "../record/Media";
+
+export type RegisterStanding = "items" | "plates" | "media";
+
+export interface RegisterFold extends RegisterFoldSeed {
+  plateParam?: string | null;
+  assetId?: string | null;
+  nonce: number;
+}
 
 function useBelowDesktop(): boolean {
   const [below, setBelow] = useState<boolean>(
@@ -41,9 +53,19 @@ function useBelowDesktop(): boolean {
 interface Props {
   initialOptions?: RegisterOptions | null;
   initialItemId?: string | null;
+  /** A fold seed from the shell: the standing, segment, plate, or
+   * asset an outside act or a retired hash named. Applied on its
+   * nonce, never as standing state. */
+  fold?: RegisterFold | null;
   onClearExternalFilter?: () => void;
   onNavigate?: (view: ViewKey, param?: string | null) => void;
+  /** The filter bar's Scan act: Identify's lookup, standing as the
+   * shell's sheet over this destination. */
+  onScan?: () => void;
+  /** A depicted entity's act out of the Media corpus standing. */
+  onOpenEntity?: (entityKind: string, entityId: string, plateItemId?: string) => void;
   operator?: string;
+  polarity?: "light" | "dark" | "nvg";
 }
 
 interface RegisterJournal {
@@ -60,11 +82,16 @@ interface RegisterJournal {
  * restores it field for field. */
 const journalByPopulation = new Map<string, RegisterJournal>();
 
-/** Register: FilterBar over the one DataTable, the Inspector beside
- * it on desktop and over it as a drawer below desktop width. The
- * Inspector is the only detail form: the singular record stands in
- * it segmented (Record, Containment, Lifecycle, History). */
-export function Register({ initialOptions, initialItemId, onClearExternalFilter, onNavigate, operator }: Props) {
+/** Register: the item destination. Its standings are the item
+ * table (FilterBar over the one DataTable, the Inspector beside it
+ * on desktop and over it as a drawer below desktop width) and the
+ * two corpus standings, the plates corpus table and the media
+ * corpus apparatus, indexes over the same items. The Inspector is
+ * the only detail form: the singular record stands in it with its
+ * material standings (Record, Plates, Model, Place, History)
+ * arming per material that stands. Identify's lookup stands as
+ * the filter bar's Scan act. */
+export function Register({ initialOptions, initialItemId, fold, onClearExternalFilter, onNavigate, onScan, onOpenEntity, operator, polarity = "light" }: Props) {
   const analytics = useAnalytics();
   const counts = useCountSession(null);
   const belowDesktop = useBelowDesktop();
@@ -73,11 +100,27 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
   const [statusFilter, setStatusFilter] = useState("");
   const [inspectedId, setInspectedId] = useState<string | null>(initialItemId ?? null);
   const [segment, setSegment] = useState<DetailSegment>("record");
+  const [standing, setStanding] = useState<RegisterStanding>("items");
+  const [corpusPlateParam, setCorpusPlateParam] = useState<string | null>(null);
+  const [corpusAssetId, setCorpusAssetId] = useState<string | null>(null);
   const restoredForRef = useRef<string | null>(null);
+  const appliedFoldRef = useRef<number>(0);
 
   useEffect(() => {
     if (initialItemId) setInspectedId(initialItemId);
   }, [initialItemId]);
+
+  // A fold seed applies once, on its nonce: the standing and
+  // segment it names stand, and the plate or asset it carries
+  // stands selected in its corpus standing.
+  useEffect(() => {
+    if (!fold || fold.nonce === appliedFoldRef.current) return;
+    appliedFoldRef.current = fold.nonce;
+    setStanding(fold.standing);
+    if (fold.segment !== "record") setSegment(fold.segment as DetailSegment);
+    if (fold.plateParam !== undefined) setCorpusPlateParam(fold.plateParam);
+    if (fold.assetId !== undefined) setCorpusAssetId(fold.assetId);
+  }, [fold]);
 
   const activeOptions = initialOptions ?? undefined;
   const reg = useRegister(system, inspectedId, activeOptions);
@@ -243,6 +286,11 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
       segment={segment}
       onSegmentChange={setSegment}
       inspectedId={inspectedId}
+      polarity={polarity}
+      onInspectItem={(id) => {
+        setInspectedId(id);
+        setSegment("record");
+      }}
     />
   ) : null;
 
@@ -298,7 +346,18 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
         </span>
       </div>
 
-      {hasExtFilter && (
+      <SectionTabs
+        ariaLabel="Register standings"
+        tabs={[
+          { id: "items", label: "Items" },
+          { id: "plates", label: "Plates" },
+          { id: "media", label: "Media" },
+        ]}
+        activeId={standing}
+        onSelect={(id) => setStanding(id as RegisterStanding)}
+      />
+
+      {standing === "items" && hasExtFilter && (
         <div className="ui-form-row" aria-label="Drill-through filter">
           {activeOptions?.shortfallClass && (
             <Badge tone="accent">{humanLabel(activeOptions.shortfallClass)}</Badge>
@@ -330,6 +389,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
         </div>
       )}
 
+      {standing === "items" && (
       <FilterBar
         activeFilterLabels={activeFilterLabels}
         search={{
@@ -339,19 +399,26 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
           label: "Search register",
         }}
         actions={
-          hasLocalFilter ? (
-            <Button
-              variant="ghost"
-              size="compact"
-              onClick={() => {
-                setLocalSearch("");
-                setStatusFilter("");
-                setSystem(null);
-              }}
-            >
-              Reset
-            </Button>
-          ) : undefined
+          <>
+            {onScan && (
+              <Button variant="secondary" size="compact" onClick={onScan}>
+                Scan
+              </Button>
+            )}
+            {hasLocalFilter && (
+              <Button
+                variant="ghost"
+                size="compact"
+                onClick={() => {
+                  setLocalSearch("");
+                  setStatusFilter("");
+                  setSystem(null);
+                }}
+              >
+                Reset
+              </Button>
+            )}
+          </>
         }
       >
         <Select
@@ -385,22 +452,41 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
           ]}
         />
       </FilterBar>
+      )}
 
-      {belowDesktop ? (
-        <>
-          {table}
-          <Drawer
-            open={Boolean(inspectedRow)}
-            onClose={() => setInspectedId(null)}
-            title="Item Detail"
-          >
-            {inspector}
-          </Drawer>
-        </>
-      ) : inspectedRow ? (
-        <SplitPane primary={table} secondary={inspector} />
-      ) : (
-        table
+      {standing === "items" &&
+        (belowDesktop ? (
+          <>
+            {table}
+            <Drawer
+              open={Boolean(inspectedRow)}
+              onClose={() => setInspectedId(null)}
+              title="Item Detail"
+            >
+              {inspector}
+            </Drawer>
+          </>
+        ) : inspectedRow ? (
+          <SplitPane primary={table} secondary={inspector} />
+        ) : (
+          table
+        ))}
+
+      {standing === "plates" && (
+        <Plates
+          selectedPlateId={corpusPlateParam}
+          onSelectPlate={setCorpusPlateParam}
+          onOpenSource={(assetId) => {
+            setCorpusAssetId(assetId);
+            setStanding("media");
+          }}
+          operator={operator}
+          onOpenSession={(id) => onNavigate?.("sessions", id)}
+        />
+      )}
+
+      {standing === "media" && (
+        <Media population={reg.population} initialAssetId={corpusAssetId} onOpenEntity={onOpenEntity} />
       )}
     </section>
   );

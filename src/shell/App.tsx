@@ -13,6 +13,7 @@ import {
 } from "../ui";
 import {
   buildLocateRoute,
+  foldSeedForHash,
   locateLanding,
   useAnalytics,
   useCountSession,
@@ -22,6 +23,7 @@ import {
   usePacks,
   usePlateDetail,
   type LocationTreeNode,
+  type RegisterFoldSeed,
   type RegisterOptions,
   type ViewKey,
 } from "../core/ports";
@@ -64,11 +66,8 @@ import { PacksDrawer } from "./PacksDrawer";
 const Settings = lazy(() => import("../views/Settings").then((m) => ({ default: m.Settings })));
 const Register = lazy(() => import("../views/find/Register").then((m) => ({ default: m.Register })));
 const Place = lazy(() => import("../views/find/Place").then((m) => ({ default: m.Place })));
-const Plates = lazy(() => import("../views/find/Plates").then((m) => ({ default: m.Plates })));
 const IdentifySheet = lazy(() => import("../views/find/Identify").then((m) => ({ default: m.IdentifySheet })));
-const Identify = lazy(() => import("../views/find/Identify").then((m) => ({ default: m.Identify })));
 const Sessions = lazy(() => import("../views/record/Sessions").then((m) => ({ default: m.Sessions })));
-const Media = lazy(() => import("../views/record/Media").then((m) => ({ default: m.Media })));
 const Readiness = lazy(() => import("../views/plan/Readiness").then((m) => ({ default: m.Readiness })));
 const Mmp = lazy(() => import("../views/plan/Mmp").then((m) => ({ default: m.Mmp })));
 const WorkPackages = lazy(() => import("../views/plan/WorkPackages").then((m) => ({ default: m.WorkPackages })));
@@ -77,8 +76,6 @@ const Custody = lazy(() => import("../views/handoff/Custody").then((m) => ({ def
 const PrintStudio = lazy(() => import("../views/handoff/PrintStudio").then((m) => ({ default: m.PrintStudio })));
 const IoWorkspace = lazy(() => import("../views/handoff/IoWorkspace").then((m) => ({ default: m.IoWorkspace })));
 const AuditPacket = lazy(() => import("../views/audit/AuditPacket").then((m) => ({ default: m.AuditPacket })));
-const ModelInspect = lazy(() => import("../views/inspect/ModelInspect").then((m) => ({ default: m.ModelInspect })));
-const VisualSurface = lazy(() => import("../views/inspect/VisualSurface").then((m) => ({ default: m.VisualSurface })));
 
 const MMP_REF_DATE = "2026-12-20";
 
@@ -144,6 +141,12 @@ export function App() {
   const [identifyOpen, setIdentifyOpen] = useState(false);
   const [drillOptions, setDrillOptions] = useState<RegisterOptions | null>(readPersistedDrillOptions);
   const [drillItemId, setDrillItemId] = useState<string | null>(null);
+  // The Register fold seed: an act outside the destination (a
+  // retired hash, a locate link, a depicted entity) names the
+  // standing, segment, plate, or asset the destination opens on.
+  const [registerFold, setRegisterFold] = useState<
+    (RegisterFoldSeed & { plateParam?: string | null; assetId?: string | null; nonce: number }) | null
+  >(null);
   const [chordPending, setChordPending] = useState(false);
   const [mmpTasks, setMmpTasks] = useState<MmpTask[]>([]);
   const chordTimerRef = useRef<number>(0);
@@ -344,7 +347,14 @@ export function App() {
   };
 
   const openPlateAtItem = (plateId: string, itemId?: string) => {
-    navigate("plates", itemId ? `${plateId}:${itemId}` : plateId);
+    setRegisterFold({
+      standing: "plates",
+      segment: "record",
+      scan: false,
+      plateParam: itemId ? `${plateId}:${itemId}` : plateId,
+      nonce: Date.now(),
+    });
+    navigate("register");
   };
 
   const openMediaEntity = (entityKind: string, entityId: string, plateItemId?: string) => {
@@ -352,6 +362,23 @@ export function App() {
     else if (entityKind === "plate") openPlateAtItem(entityId, plateItemId);
     else if (entityKind === "location") navigate("place", entityId);
   };
+
+  // A retired hash landing on Register carries its fold seed: the
+  // standing (and inspector segment) its work re-homed to, with the
+  // hash's param standing as the plate, asset, or item it names.
+  useEffect(() => {
+    if (view !== "register" || typeof window === "undefined") return;
+    const seed = foldSeedForHash(window.location.hash);
+    if (!seed) return;
+    setRegisterFold({
+      ...seed,
+      plateParam: seed.standing === "plates" ? param : null,
+      assetId: seed.standing === "media" ? param : null,
+      nonce: Date.now(),
+    });
+    if (seed.standing === "items" && param) setDrillItemId(param);
+    if (seed.scan) setIdentifyOpen(true);
+  }, [view, param]);
 
   // Settings is a shell panel, not a destination: its retired hash
   // opens the panel over the landing destination.
@@ -391,13 +418,13 @@ export function App() {
       return;
     }
     const label =
-      landing.view === "register"
-        ? (analytics.items.find((it) => it.id === landing.param)?.label ?? landing.param)
-        : landing.view === "plates"
-          ? String(
-              plateDetail.plates.find((p) => String(p.id) === landing.param)?.system ??
-                landing.param,
-            )
+      landing.route.kind === "plate" || landing.route.kind === "hotspot"
+        ? String(
+            plateDetail.plates.find((p) => String(p.id) === landing.param)?.system ??
+              landing.param,
+          )
+        : landing.view === "register"
+          ? (analytics.items.find((it) => it.id === landing.param)?.label ?? landing.param)
           : landing.param;
     setPaletteHome(
       recordRecentView(
@@ -406,7 +433,17 @@ export function App() {
         Date.now(),
       ),
     );
-    if (landing.view === "register") {
+    if (landing.route.kind === "plate" || landing.route.kind === "hotspot") {
+      openPlateAtItem(landing.param);
+    } else if (landing.route.kind === "asset") {
+      drillToRegister({}, landing.param);
+      setRegisterFold({
+        standing: "items",
+        segment: "model",
+        scan: false,
+        nonce: Date.now(),
+      });
+    } else if (landing.view === "register") {
       drillToRegister({}, landing.param);
     } else {
       navigate(landing.view, landing.param);
@@ -553,24 +590,19 @@ export function App() {
               <Register
                 initialOptions={drillOptions}
                 initialItemId={drillItemId}
+                fold={registerFold}
                 onClearExternalFilter={() => setDrillOptions(null)}
                 onNavigate={navigate}
+                onScan={() => setIdentifyOpen(true)}
+                onOpenEntity={openMediaEntity}
                 operator={operator}
+                polarity={polarity}
               />
             )}
             {view === "place" && (
               <Place
                 selectedNodeId={param}
                 onSelectNode={(id) => navigate("place", id)}
-                operator={operator}
-                onOpenSession={(id) => navigate("sessions", id)}
-              />
-            )}
-            {view === "plates" && (
-              <Plates
-                selectedPlateId={param}
-                onSelectPlate={(id) => navigate("plates", id)}
-                onOpenSource={(assetId) => navigate("media", assetId)}
                 operator={operator}
                 onOpenSession={(id) => navigate("sessions", id)}
               />
@@ -582,20 +614,10 @@ export function App() {
                 onSelectSession={(id) => navigate("sessions", id)}
               />
             )}
-            {view === "identify" && (
-              <Identify
-                onOpenPlace={(locationId) => navigate("place", locationId)}
-                onJoinSession={(sessionId) => navigate("sessions", sessionId)}
-                onOpenPlate={openPlateAtItem}
-              />
-            )}
             {view === "triage" && <Triage onNavigate={navigate} />}
             {view === "audit" && <AuditPacket onNavigate={navigate} />}
             {view === "custody" && <Custody />}
             {view === "print-studio" && <PrintStudio onNavigate={navigate} />}
-            {view === "media" && (
-              <Media population={analytics.population} initialAssetId={param} onOpenEntity={openMediaEntity} />
-            )}
             {view === "io" && <IoWorkspace operator={operator} />}
             {view === "mmp" && (
               <Mmp
@@ -623,17 +645,6 @@ export function App() {
                   navigate(target, targetParam);
                 }}
               />
-            )}
-            {view === "inspect" && (
-              <ModelInspect
-                itemId={param}
-                population={analytics.population}
-                polarity={polarity}
-                onNavigate={navigate}
-              />
-            )}
-            {view === "visual" && (
-              <VisualSurface population={analytics.population} polarity={polarity} />
             )}
             </Suspense>
           </RouteErrorBoundary>

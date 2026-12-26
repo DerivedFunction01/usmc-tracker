@@ -102,11 +102,11 @@ test("targeting: locateLanding maps each kind to the surface that honours it", (
   );
   assert.deepEqual(
     (({ view, param }) => ({ view, param }))(routing.locateLanding("#/locate/pack-a/plate/PLT-9")),
-    { view: "plates", param: "PLT-9" },
+    { view: "register", param: "PLT-9" },
   );
   assert.deepEqual(
     (({ view, param }) => ({ view, param }))(routing.locateLanding("#/locate/pack-a/asset/AST-2")),
-    { view: "inspect", param: "AST-2" },
+    { view: "register", param: "AST-2" },
   );
   assert.deepEqual(
     (({ view, param }) => ({ view, param }))(routing.locateLanding("#/locate/pack-a/item/ITM-3")),
@@ -126,7 +126,7 @@ test("targeting: locateLanding refuses a hash that is not a locate link", () => 
 test("targeting: a built locate link round-trips through the landing map", () => {
   const hash = locateRoute.buildLocateRoute({ pack: "pack-a", kind: "plate", entityId: "PLT-9", highlight: true });
   const landing = routing.locateLanding(hash);
-  assert.equal(landing.view, "plates");
+  assert.equal(landing.view, "register");
   assert.equal(landing.param, "PLT-9");
   assert.equal(landing.route.highlight, true);
 });

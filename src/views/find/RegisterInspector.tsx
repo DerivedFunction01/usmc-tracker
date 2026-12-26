@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Badge,
   Button,
@@ -7,10 +7,16 @@ import {
   FileTrigger,
   Input,
   KeyValueTable,
+  MapView,
+  MediaViewer,
   Modal,
+  ModelViewer,
   SectionTabs,
   Select,
   ZoomStage,
+  useEmbeddedMeshes,
+  type MapTile,
+  type MediaViewerPage,
 } from "../../ui";
 import {
   useCountSession,
@@ -19,6 +25,9 @@ import {
   useItemMovements,
   useKitSplits,
   useLifecycleActs,
+  useLocationTree,
+  useMediaMappings,
+  useModelIdentity,
   useRegister,
   type AnchoredProcedure,
   type LifecycleActKind,
@@ -40,7 +49,7 @@ import {
 import { downloadBlob } from "../../core/ports/facades/ioUtils";
 import { custodyParties, label } from "./registerDisplay";
 
-export type DetailSegment = "record" | "containment" | "lifecycle" | "history";
+export type DetailSegment = "record" | "plates" | "model" | "place" | "history";
 
 const LIFECYCLE_ACT_KINDS: LifecycleActKind[] = [
   "turn_in",
@@ -64,12 +73,19 @@ interface RegisterInspectorProps {
   segment: DetailSegment;
   onSegmentChange: (segment: DetailSegment) => void;
   inspectedId: string | null;
+  polarity?: "light" | "dark" | "nvg";
+  /** A model group's record act: stand on that item's record. */
+  onInspectItem?: (itemId: string) => void;
 }
 
-/** The Register Inspector: the singular record's detail form,
- * segmented (Record, Containment, Lifecycle, History), with its
- * own form state (condition record, lifecycle acts, parts
- * request) standing here beside the segments it serves. */
+/** The Register Inspector: the singular record's own surface. Its
+ * standings are the record in full (Record, carrying containment
+ * and the lifecycle forms as its sections) and the item's
+ * material standings (Plates, Model, Place) arming per material
+ * that stands, with History closing the set. The item-to-model
+ * binding stands here: the item, its model, the model's embedded
+ * mesh. Its own form state (condition record, lifecycle acts,
+ * parts request) stands beside the standings it serves. */
 export function RegisterInspector({
   inspectedRow,
   reg,
@@ -79,6 +95,8 @@ export function RegisterInspector({
   segment,
   onSegmentChange,
   inspectedId,
+  polarity = "light",
+  onInspectItem,
 }: RegisterInspectorProps) {
   const [note, setNote] = useState("");
   const [condCode, setCondCode] = useState("");
@@ -100,6 +118,107 @@ export function RegisterInspector({
   const itemCustodyEvents = useItemCustodyEvents(inspectedId);
   const kitSplits = useKitSplits();
   const fileRef = useRef<HTMLInputElement>(null);
+
+  // The item's material: its plates (the corpus assets mapped to
+  // it), its model (the embedded mesh bound by its id), and its
+  // place (the location it stands in). Each arms its standing
+  // only where the material stands.
+  const media = useMediaMappings(reg.population);
+  const { modelList } = useEmbeddedMeshes();
+  const identity = useModelIdentity();
+  const tree = useLocationTree(null);
+  const [platePageIdx, setPlatePageIdx] = useState(0);
+
+  useEffect(() => {
+    setPlatePageIdx(0);
+  }, [inspectedId]);
+
+  const linkedAssets = useMemo(() => {
+    if (!inspectedId) return [];
+    const ids = new Set(media.mappingsForEntity(inspectedId).map((m) => m.asset_id));
+    return media.assets.filter((a) => ids.has(a.asset_id));
+  }, [media, inspectedId]);
+
+  const resolveAssetUrl = useCallback(
+    async (key: string, mediaType: string): Promise<string | null> => {
+      if (key.startsWith("plate:")) return media.resolvePlateImageUrl(key.slice("plate:".length));
+      return media.resolveAssetUrl(key, mediaType);
+    },
+    [media],
+  );
+
+  const platePages: MediaViewerPage[] = useMemo(
+    () =>
+      linkedAssets.map((a, idx) => {
+        const links = media.mappingsForAsset(a.asset_id);
+        return {
+          id: a.asset_id,
+          title: a.title,
+          sha256: a.sha256,
+          pageNum: a.manual?.page_num ?? idx + 1,
+          figureRef: a.manual?.figure_ref ?? null,
+          sectionRef: a.manual?.section_ref ?? null,
+          mimeType: a.mime_type ?? "image/webp",
+          docStyle: a.doc_style ?? (a.asset_kind === "photo" ? "photo" : "scan"),
+          storageKey: a.view_key ?? (a.plate_id ? `plate:${a.plate_id}` : media.platePageStorageKey(a.sha256)),
+          thumbKey: a.thumb_key,
+          textLayerKey: a.text_layer_key ?? a.manual?.text_layer_key,
+          pdfKey: a.pdf_key ?? a.manual?.pdf_key ?? null,
+          renditionGrade: a.rendition_grade,
+          sourceGrade: a.source_grade,
+          photoStandIn: a.photo_stand_in,
+          provisionalProxy: a.provisional_proxy,
+          regions: links.map((m) => {
+            const reg = m.region ?? { x: 0.05, y: 0.05, w: 0.9, h: 0.9 };
+            return {
+              id: m.mapping_id,
+              label: media.labelForEntity(m.entity_kind, m.entity_id),
+              entityKind: m.entity_kind,
+              entityId: m.entity_id,
+              x: reg.x,
+              y: reg.y,
+              w: reg.w,
+              h: reg.h,
+            };
+          }),
+        };
+      }),
+    [linkedAssets, media],
+  );
+
+  const mesh = useMemo(
+    () => (inspectedId ? modelList.find((m) => m.id === inspectedId) ?? null : null),
+    [inspectedId, modelList],
+  );
+  const locationId = cleanText(inspectedRow.location_id) || null;
+  const tiles: MapTile[] = useMemo(() => {
+    const out: MapTile[] = [];
+    const walk = (nodes: readonly { id: string; name: string; rollupCount: number | null; children: readonly unknown[] }[]) => {
+      for (const n of nodes) {
+        out.push({
+          id: n.id,
+          name: n.name,
+          count: n.rollupCount ?? 0,
+          shortfalls: 0,
+          tier: "t1",
+          selected: locationId === n.id,
+        });
+        walk(n.children as typeof nodes);
+      }
+    };
+    walk(tree.roots as never);
+    return out;
+  }, [tree.roots, locationId]);
+
+  const tabs = useMemo(() => {
+    const list: { id: DetailSegment; label: string }[] = [{ id: "record", label: "Record" }];
+    if (platePages.length > 0) list.push({ id: "plates", label: `Plates (${platePages.length})` });
+    if (mesh) list.push({ id: "model", label: "Model" });
+    if (locationId) list.push({ id: "place", label: "Place" });
+    list.push({ id: "history", label: "History" });
+    return list;
+  }, [platePages.length, mesh, locationId]);
+  const activeSegment: DetailSegment = tabs.some((t) => t.id === segment) ? segment : "record";
 
   const docs = useDocuments(reg.population);
   const itemProcedures: AnchoredProcedure[] = useMemo(() => {
@@ -150,17 +269,12 @@ export function RegisterInspector({
       )}
     </div>
     <SectionTabs
-      ariaLabel="Record segments"
-      tabs={[
-        { id: "record", label: "Record" },
-        { id: "containment", label: "Containment" },
-        { id: "lifecycle", label: "Lifecycle" },
-        { id: "history", label: "History" },
-      ]}
-      activeId={segment}
+      ariaLabel="Record standings"
+      tabs={tabs}
+      activeId={activeSegment}
       onSelect={(id) => onSegmentChange(id as DetailSegment)}
     />
-    {segment === "record" && (
+    {activeSegment === "record" && (
       <>
         <KeyValueTable
           rows={[
@@ -322,7 +436,9 @@ export function RegisterInspector({
         )}
       </>
     )}
-    {segment === "containment" && (
+    {activeSegment === "record" && (
+      <>
+      <h4 className="ui-section-title">Containment</h4>
       <KeyValueTable
         rows={[
           {
@@ -360,8 +476,9 @@ export function RegisterInspector({
           }),
         ]}
       />
+      </>
     )}
-    {segment === "lifecycle" && (
+    {activeSegment === "record" && (
       <>
         <KeyValueTable
           rows={[
@@ -568,7 +685,37 @@ export function RegisterInspector({
         </section>
       </>
     )}
-    {segment === "history" && (
+    {activeSegment === "plates" && platePages.length > 0 && (
+      <MediaViewer
+        pages={platePages}
+        activeIndex={Math.min(platePageIdx, Math.max(0, platePages.length - 1))}
+        onPageChange={setPlatePageIdx}
+        resolveAssetUrl={resolveAssetUrl}
+      />
+    )}
+    {activeSegment === "model" && mesh && (
+      <ModelViewer
+        selectedModelId={mesh.id}
+        onSelectModel={() => {}}
+        polarity={polarity}
+        population={reg.population}
+        groupIdentity={(groupName) => identity.resolve(groupName)}
+        onGroupRecord={(recordItemId) => onInspectItem?.(recordItemId)}
+      />
+    )}
+    {activeSegment === "place" && locationId && (
+      <>
+        <MapView mode="board" modes={["board"]} tiles={tiles} ariaLabel="Item place" />
+        {onNavigate && (
+          <div className="ui-form-row">
+            <Button size="compact" onClick={() => onNavigate("place", locationId)}>
+              Open in Place
+            </Button>
+          </div>
+        )}
+      </>
+    )}
+    {activeSegment === "history" && (
       <div role="list" aria-label="Record history">
         {reg.history.adjustments.map((a) => (
           <div role="listitem" key={String(a.id)}>
@@ -611,15 +758,6 @@ export function RegisterInspector({
             <EmptyStrip message="No adjustments, shortfalls, or movements stand on this record." />
           )}
       </div>
-    )}
-    {onNavigate && (
-      <Button
-        variant="ghost"
-        size="compact"
-        onClick={() => onNavigate("inspect", String(inspectedRow.id))}
-      >
-        Inspect model
-      </Button>
     )}
   </div>
   );

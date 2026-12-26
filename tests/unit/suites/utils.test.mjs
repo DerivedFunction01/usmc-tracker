@@ -105,22 +105,33 @@ test("routing: parseHash reads view and param, defaulting to register", () => {
   assert.deepEqual(routing.parseHash(""), { view: "register", param: null });
   assert.deepEqual(routing.parseHash("#/"), { view: "register", param: null });
   assert.deepEqual(routing.parseHash("#/register"), { view: "register", param: null });
-  assert.deepEqual(routing.parseHash("#/inspect/ITM-9"), { view: "inspect", param: "ITM-9" });
   assert.deepEqual(routing.parseHash("#/bogus-view"), { view: "register", param: null });
   // The retired Home hash lands on its re-homed standing.
   assert.deepEqual(routing.parseHash("#/home"), { view: "register", param: null });
 });
 
 test("routing: parseHash decodes an encoded param and keeps slashes in it", () => {
-  assert.deepEqual(routing.parseHash("#/inspect/a%20b"), { view: "inspect", param: "a b" });
-  assert.deepEqual(routing.parseHash("#/media/set/plate-1"), { view: "media", param: "set/plate-1" });
+  assert.deepEqual(routing.parseHash("#/register/a%20b"), { view: "register", param: "a b" });
+  assert.deepEqual(routing.parseHash("#/register/set/plate-1"), { view: "register", param: "set/plate-1" });
+});
+
+test("routing: retired hashes land on Register carrying their param and fold seed", () => {
+  assert.deepEqual(routing.parseHash("#/inspect/ITM-9"), { view: "register", param: "ITM-9" });
+  assert.deepEqual(routing.parseHash("#/plates/PLT-1"), { view: "register", param: "PLT-1" });
+  assert.deepEqual(routing.parseHash("#/media/AST-1"), { view: "register", param: "AST-1" });
+  assert.deepEqual(routing.foldSeedForHash("#/plates/PLT-1"), { standing: "plates", segment: "record", scan: false });
+  assert.deepEqual(routing.foldSeedForHash("#/media/AST-1"), { standing: "media", segment: "record", scan: false });
+  assert.deepEqual(routing.foldSeedForHash("#/inspect/ITM-9"), { standing: "items", segment: "model", scan: false });
+  assert.deepEqual(routing.foldSeedForHash("#/visual/ITM-9"), { standing: "items", segment: "model", scan: false });
+  assert.deepEqual(routing.foldSeedForHash("#/identify"), { standing: "items", segment: "record", scan: true });
+  assert.equal(routing.foldSeedForHash("#/register"), null);
 });
 
 test("routing: formatHash and parseHash round-trip", () => {
   assert.equal(routing.formatHash("register"), "#/register");
-  assert.equal(routing.formatHash("inspect", "ITM 9"), "#/inspect/ITM%209");
-  assert.deepEqual(routing.parseHash(routing.formatHash("plates", "PLT 1/2")), {
-    view: "plates",
+  assert.equal(routing.formatHash("register", "ITM 9"), "#/register/ITM%209");
+  assert.deepEqual(routing.parseHash(routing.formatHash("register", "PLT 1/2")), {
+    view: "register",
     param: "PLT 1/2",
   });
 });
