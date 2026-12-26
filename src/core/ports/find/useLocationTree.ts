@@ -81,7 +81,17 @@ export function useLocationTree(selectedNodeId: string | null): LocationTreePort
       .sort((a, b) => naturalCompare(a.name, b.name));
     const trayTotal = countNoLocationTray(db);
     const tray = listNoLocationTray(db, 300);
-    const selectedNode = selectedNodeId ? getLocationById(db, selectedNodeId) : null;
+    // A zoom-to act may name its target by id (palette, Place tiles)
+    // or by location name (work-package and MMP zoom acts, the MRO
+    // frame-zone act); both resolve to the location they name, so
+    // the act lands framed on its target either way.
+    const resolvedRow = selectedNodeId
+      ? (nodes.find((n) => String(n.id) === selectedNodeId) ??
+        nodes.find((n) => String(n.name) === selectedNodeId) ??
+        null)
+      : null;
+    const resolvedNodeId = resolvedRow ? String(resolvedRow.id) : selectedNodeId;
+    const selectedNode = resolvedNodeId ? getLocationById(db, resolvedNodeId) : null;
     const itemCols = new Set<string>();
     try {
       const info = db.query("PRAGMA table_info(items)");
@@ -93,10 +103,10 @@ export function useLocationTree(selectedNodeId: string | null): LocationTreePort
     }
     const ohExpr = guardedExpr(itemCols, "i", "qty_on_hand_raw");
     const pnExpr = guardedExpr(itemCols, "i", "part_number");
-    const selectedContents = selectedNodeId
+    const selectedContents = resolvedNodeId
       ? itemsInLocationSubtree(
           db,
-          selectedNodeId,
+          resolvedNodeId,
           `i.id, i.canonical_name, i.name_as_written, ${pnExpr}, ${ohExpr}`,
           "ORDER BY i.id LIMIT 500"
         )
