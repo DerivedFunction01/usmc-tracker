@@ -1,29 +1,29 @@
 {
   "schema": "tracker-release-manifest-v1",
-  "release_id": "UNIFIED-KIT-CP043-2026-12-24",
-  "version": "3.32.0-cp043-rc1",
-  "generated_at": "2026-12-24T13:31:56Z",
+  "release_id": "UNIFIED-KIT-CP046-2026-12-25",
+  "version": "3.35.0-cp046-rc1",
+  "generated_at": "2026-12-25T14:39:46Z",
   "status": "READY_FOR_AUDIT",
   "promoted": false,
   "self_certified": false,
-  "base_candidate": "UNIFIED-KIT-CP042-2026-12-24",
-  "base_checkpoint": "checkpoint-042",
+  "base_candidate": "UNIFIED-KIT-CP045-2026-12-24",
+  "base_checkpoint": "checkpoint-045",
   "frozen_baseline_ref": "checkpoint-030 (fold-017 main f52cbcfb9ae00f06f4f8e33a570cf3a27ac5f17a)",
   "artifacts": {
     "offline_html": {
       "path": "dist/tracker-app.html",
-      "bytes": 3014898,
-      "sha256": "779686c53727c31aebf5bacb32e0f7be473708c69e69441bb3b295e75631a140"
+      "bytes": 26417936,
+      "sha256": "554c2b67d41200a1cdbf2354289142f1b6ad5780254aaca2dd75a500273abcdb"
     },
     "hosted_html": {
       "path": "dist-hosted/tracker-app.html",
-      "bytes": 3021035,
-      "sha256": "b675abf120f24a0457d5707f60b1026c6c4df5cc50e353e09d4fe3deb409916d"
+      "bytes": 26425044,
+      "sha256": "8c7912af246c59ddc1c6ab4d2fa74231293f8890948c70b36fb17f9ba8244748"
     },
     "hosted_index": {
       "path": "dist-hosted/index.html",
-      "bytes": 3021035,
-      "sha256": "b675abf120f24a0457d5707f60b1026c6c4df5cc50e353e09d4fe3deb409916d"
+      "bytes": 26425044,
+      "sha256": "8c7912af246c59ddc1c6ab4d2fa74231293f8890948c70b36fb17f9ba8244748"
     }
   },
   "remediations_applied": [
@@ -546,8 +546,8 @@
     "S3-RC12-P2-4: Removed dead unimported src/shell/styles/gc4-11b-work-packages-part2.css",
     "S3-RC12-P2-5: Drive screenshots/ copied byte-identically from built tarball evidence/loaded/ (25/25 PNGs)"
   ],
-  "candidate_revision": "cp043-adopted1",
-  "built_at": "2026-12-24T13:31:56Z",
+  "candidate_revision": "cp046-adopted1",
+  "built_at": "2026-12-25T14:39:46Z",
   "cp036_rc1_closures": [
     "P2-1: Expanded #/media screenshot coverage to 36 unique PNGs across desktop (1440x900) and landscape (844x390) x DAY/DUSK/NVG for both primary pack and secondary pack, organized in evidence/loaded/ subfolders under folder_density cap",
     "P2-2: Compacted landscape 844x390 #/media header and metadata chip spacing so Find text on page... sits above the 390px bottom fold (secondary pack bottom=333px, primary pack bottom=312px)",
@@ -555,7 +555,7 @@
     "P2-4: Harmonized DAY/DUSK/NVG polarity buttons to 30px height and subtle accent-soft active styling matching adjacent borderless ToolbarButton header utilities with high contrast and zero hover override",
     "P2-5: Added verified source_archive_sha256 (0d1e3b18acfbb7655326cae9d0d5952558350c6afb163d77e914ebefec295e62) to secondary fleet pack manifest and dist-hosted mirror (0 provenance-diff notices), bumped all 9 version-parity surfaces to 3.27.0-cp036-rc1, and regenerated evidence/ax_skeleton.json"
   ],
-  "version_label": "v3.32.0 (cp043-rc1)",
+  "version_label": "v3.35.0 (cp046-rc1)",
   "open_asks_reconciliation": {
     "in_tree_carried_ids_count": 456,
     "canonical_register_note": "Canonical GAP-REGISTER-2026-12-20.md open count after Pass 26 is 458 (per Pass 26 critic report); in-tree list carries 456 bundled IDs without fabricating 2 unbundled IDs."
@@ -568,12 +568,184 @@
     "Separators: Stripped U+2013, U+2014, U+00B7, and U+2022 from README.md, docs/AGNOSTICISM.md, and docs/SCANNERS.md while preserving Markdown table pipe syntax (19 vendored skills/ files noted honestly).",
     "Version parity: Bumped all 9 surfaces to 3.28.0-cp037-rc1 / v3.28.0 (cp037-rc1) and regenerated evidence/ax_skeleton.json matching dist/tracker-app.html SHA-256."
   ],
-  "descent": "checkpoint-043 descends from checkpoint-042 (branch checkpoint-042-2026-12-24, built from origin main 6848cef) through origin main's token-gated writes client leg at c88e867: the served-state client presents an operator write token, held in the browser's local store, as a bearer credential on the served-state write only; the settings surface carries the masked token entry; the kit Input admits the password type. The server guard already stood in the base tree: under the read-only standing, the state and triage writes require a bearer token matched against the deployment environment's write-token variable. That variable stands set on the project's production environment in the enablement act, its value held only in that environment and in the driving process, named in records by its existence and home alone. The read-only standing itself stands unlifted, so tokenless writes remain refused. App version restated to 3.32.0-cp043-rc1.",
-  "built_from_commit": "5782e36ee7fce45a3a5e8e865ef3b4c8fc788046",
+  "descent": "checkpoint-046 descends from checkpoint-045 (branch checkpoint-045-2026-12-24, built from origin dev bca49f3 and re-closed at 971ecbe) through origin dev's landed wave at 8998286: the challenger-conviction cures (RP-287's Plates index wall at f57184f, RP-288's media title service at 0331d80, the RP-289/290/291 cure landed at 4b919c7), the MT older OQ-3 filename cure (4c53ed1), the second-mesh-home consolidation (2ac6875), which brought the pack-layout leg to zero errors tree-wide, the Union 2 critic's conviction cures (F-A5's FilterBar collapse control at 9ff0b39, the header Search collapse cure at 7cde311, the CAGE carriage onto the Register records at 3e926b2, OH-04's renderer ingest and OCR legs at d8657fa, F-A1's search reachability at 9b5d6b0, the documents surface at 22e4d01, F-A3's F144 plate detail at 993cc40, F-A4's History limb at 8998286), and the node_modules ignore (0a4cc4d). The candidate was first cut at that wave and stands re-cut onto origin dev c6fdf9b, which carries the Union 2 fix round landed on dev whole (the structure, text, content, fake-fixtures form, and diagnosis family cures and the union fix, reconciled against dev's advance and landed at 2a957a1, with the F-B1 common records rekey for the collapse-cured TW50 payloads) and the six checkpoint-046 delta cures (c6fdf9b). The candidate stands re-cut a second time onto origin dev 382b9a8, which carries the header cure (6a68b21: the kit ToolbarButton base rule standing in the kit sheet and the Settings surface standing as its own destination, RP-17 and RP-04), the rendered CSS-coverage leg (92fa268) and its 42-instance cure (85b99e1), the critic-instance restatement (57a9f0d) and its SDS cure (c61ccfb), the rendered shell scanner family implemented to its specification (f0386ef), the RP-304 drawer duplication cure (87b0d15), the RP-305 configuration cure (88a98a2), the checkpoint-046 gate-leg cures (9cfed1c: the manifest de-naming at the close write and SEP-004 in the SDS form), and the MT-06 readiness cure (382b9a8). The candidate stands re-cut a third time onto origin dev 2f01b69, which carries the prose, naming, version, and wave purge (5895ebe, with the served-vocabulary leg standing), perf cure 2 (98c1396: per-payload asset carriage, the whole-zip pack mount removed, RP-307), the makeover restorations (RP-315's count grid at 945c926, RP-316's signature block at 6890c99, RP-317's Place spatial forms at b70b745, RP-318's triage pick path at 636c64f), perf cures 1 and 4 (a193610: the publications corpus leaving the hosted document for a lazily fetched carriage, and the real favicon, RP-309), the payload carriage programme whole (M1 at c9f82cc, M2 at 0785709, M4 at 597535c, M5 and M6 at ae42650 with the document-weight-budget and carriage-form legs standing, RP-308's per-destination split of the hosted document at e7822d4, and M7's cutover at d02db54: the carriage index resolving to the Blob store and the static bridge retired for published packs), the FD shell cures (0e1e77e), the icon-button kit (19f2ba0, RP-330), the banding tool proxies (77e6503), the cabinet rulings on the spatial overlay (dd108d2), the supplier-catalog cure programme (tranche A nomenclature completions at 9b3ed63, tranche B proxy rebuilds at 717244a, fece6fb, 77f683e, and 8e89676, tranche C first models at 5e6a14a, b171668, and b76e62b), the contract section 10 pointer (ef1b0bb), the records bindings cures (83dd5fa: RP-299, RP-229), the gate apparatus set (d6a99e9: RP-232, RP-234), the shell law sets (773b530 and ecdedd8), the surface cure sets (ae1e9bd, 2f568a6, 78944aa, 03ebb27, e142ec0, 683d1f9, 9b76b7b), the Asset Viewer cures (fdd46c0: RP-326, RP-327, RP-328, RP-332), RP-294's records-only forms (aa85cfd), the folder-density band registration (7d77594), and the detection legs (2f01b69: the pack-loaded hosted drive and the audit-2 cure legs). App version restated to 3.35.0-cp046-rc1.",
+  "built_from_commit": "9091cc5223e1867cb8944a8ae5c4e608348141a1",
   "descent_claims": [
     {
-      "id": "TOKEN-GATED-WRITES-CLIENT",
-      "commit": "c88e86783fc9d149ab3f12a187ca664275f97caf"
+      "id": "OVERHAUL-LADDER-CLOSURE",
+      "commit": "174ac3ff3c015840628efdc45ebef7b30558ccb5"
+    },
+    {
+      "id": "RP-284-ACT-LISTING-CURE",
+      "commit": "0fe87603ea63b98fc11de5f48158734ecae2880f"
+    },
+    {
+      "id": "MODULE-OWNERSHIP-PROGRAMME",
+      "commit": "7668b7a9ef28927f0798aa40a140cbb0298f0e7c"
+    },
+    {
+      "id": "PACK-ASSET-CONTRACT",
+      "commit": "8215bc5c1b789b96e96d60234be82cd9b693b39f"
+    },
+    {
+      "id": "PACK-INTAKE-COMMON",
+      "commit": "1a29e04699e0443e0b6e64f6e751332446ce6214"
+    },
+    {
+      "id": "PACK-INTAKE-EAF",
+      "commit": "ddecdbbbc0eb725da3bc5a139e47e948b171726d"
+    },
+    {
+      "id": "PACK-INTAKE-MT",
+      "commit": "e2afcdd77e858bdb2c8083402e9bb4275defd748"
+    },
+    {
+      "id": "PACK-INTAKE-GENERIC-STRUCTURES",
+      "commit": "dd793bf406c582617a3f459493ab5d7f1cd85f9c"
+    },
+    {
+      "id": "MTD-03-TRANCHE-4-UNION",
+      "commit": "8bbecc660c76c67c1e5ccaa6d9f1a805521d5965"
+    },
+    {
+      "id": "MTD-07-PUBLICATIONS-PACKET",
+      "commit": "23d1966c60a815797ed91d42aa981e7ea7131ed3"
+    },
+    {
+      "id": "MTD-08-CRITIC-INSTANCE",
+      "commit": "b26117b35fc021b8ab287bfb90d9f167523d59f6"
+    },
+    {
+      "id": "MAP-REPO-CARRIAGES",
+      "commit": "4bcb33d750c347fc08c14d1a4aed69a255f1740e"
+    },
+    {
+      "id": "HUMVEE-HOME-MOVE",
+      "commit": "678bce363ea2e50151929936bb278faada6152bd"
+    },
+    {
+      "id": "COMMON-RECORDS-REKEY",
+      "commit": "f1a0e8c19042efbb816fcc2f91be7a4026402d95"
+    },
+    {
+      "id": "MT-FILENAME-CURE",
+      "commit": "014e42ceaf98a593e1b4b2529b06ba63fe04e771"
+    },
+    {
+      "id": "EAF-OQ3-FILENAME-CURE",
+      "commit": "a067025e50e27c7a04999568518617888a9db926"
+    },
+    {
+      "id": "MT-FILES-STALE-CURE",
+      "commit": "3d8bd9ce70c2da08cb67ad68c6f0c1b96dd46995"
+    },
+    {
+      "id": "LINT-CENSUS-CURE",
+      "commit": "bca49f3b0b74ce7588167e7f2ec0c604273b773a"
+    },
+    {
+      "id": "NODE-MODULES-IGNORE",
+      "commit": "0a4cc4d43e46c150e7329956e37d362aa0acfed2"
+    },
+    {
+      "id": "RP-289-290-291-CURE",
+      "commit": "4b919c7ec5d7d37b1ac9dedf9105b3b68e5d48d0"
+    },
+    {
+      "id": "RP-287-PLATES-WALL-CURE",
+      "commit": "f57184fbfb0cb9d924c633e43d59558df04d15b0"
+    },
+    {
+      "id": "RP-288-MEDIA-TITLE-CURE",
+      "commit": "0331d8079db252590513e6aebbe94e003a06bb53"
+    },
+    {
+      "id": "MT-OQ3-OLDER-CURE",
+      "commit": "4c53ed1d35a0e93d7c1eb89e6fb882efe34e53fe"
+    },
+    {
+      "id": "MT-SECOND-MESH-HOME",
+      "commit": "2ac6875830f7b461fb6965474e6a3e5e6ffb8394"
+    },
+    {
+      "id": "FA5-FILTERBAR-CURE",
+      "commit": "9ff0b39d2651e0666e7be59aac58b40612ee9fe0"
+    },
+    {
+      "id": "HEADER-SEARCH-COLLAPSE-CURE",
+      "commit": "7cde3114e6360880b1d2cfa20761b1bcb751952d"
+    },
+    {
+      "id": "CAGE-CARRIAGE",
+      "commit": "3e926b2140db06b5f1a83efd35c1bb067ebd9059"
+    },
+    {
+      "id": "OH04-RENDERER-INGEST-OCR",
+      "commit": "d8657fa80582d39ac3da994bd52aeb29271e6b1c"
+    },
+    {
+      "id": "FA1-SEARCH-REACHABILITY",
+      "commit": "9b5d6b02b853e12be738eea585024b504a414bb4"
+    },
+    {
+      "id": "DOCUMENTS-SURFACE",
+      "commit": "22e4d01b83fc8bb3b1a61880c538ad1522d5b059"
+    },
+    {
+      "id": "FA3-F144-PLATE-DETAIL",
+      "commit": "993cc4005974c75380b21aa774f2d54f17a3ceda"
+    },
+    {
+      "id": "FA4-HISTORY-LIMB",
+      "commit": "8998286717e58e0441c6afe2449ebf42be66cfda"
+    },
+    {
+      "id": "UNION2-FIXROUND-TO-DEV",
+      "commit": "2a957a1ec1cdb8c602a2aa0c733d9f693e8436c0"
+    },
+    {
+      "id": "CP046-DELTA-CURES",
+      "commit": "c6fdf9b18bd36b88f288b982b4672a07356ea64b"
+    },
+    {
+      "id": "HEADER-CURE",
+      "commit": "6a68b21c06a3ce1fd86d2e9d44efd6b6e346bbfb"
+    },
+    {
+      "id": "CSS-COVERAGE-LEG",
+      "commit": "92fa26840255c09d6ee686ab5c7eea408903e76b"
+    },
+    {
+      "id": "CRITIC-INSTANCE-RESTATEMENT",
+      "commit": "57a9f0da683225f79cb009df7856284c401a1bca"
+    },
+    {
+      "id": "SHELL-SCANNER-FAMILY",
+      "commit": "f0386effc74691c64c7753692dfc8f705586b4a4"
+    },
+    {
+      "id": "RP-304-DRAWER-CURE",
+      "commit": "87b0d15e2d571811b389ad88ccb5524ef5c958e1"
+    },
+    {
+      "id": "CSS-COVERAGE-42-CURES",
+      "commit": "85b99e1f5e4601c19b0e5921ab10b3a60c1efa93"
+    },
+    {
+      "id": "SDS-INSTANCE-CURE",
+      "commit": "c61ccfb3a33c3dc3c23da3bbb18f7c8a54e043aa"
+    },
+    {
+      "id": "RP-305-CONFIGURATION-CURE",
+      "commit": "88a98a26eabf9cabee563266b9349a5070b45873"
+    },
+    {
+      "id": "CP046-GATE-LEG-CURES",
+      "commit": "9cfed1c9663b8bbce506b76090379d333a0d7c08"
+    },
+    {
+      "id": "MT-06-READINESS-CURE",
+      "commit": "382b9a8c76d4ace6b94174f64b4f555d302bedaf"
     }
   ]
 }

@@ -1,6 +1,6 @@
-# Inventory Tracker Ports & Adapters Build-Time Boundary (`checkpoint-043`, G-C4 v3.32.0-cp043-rc1)
+# Inventory Tracker Ports & Adapters Build-Time Boundary (`checkpoint-046`, G-C4 v3.35.0-cp046-rc1)
 
-- **Status:** Locked contract for `checkpoint-043` (`UNIFIED-KIT-CP043-2026-12-24`).
+- **Status:** Locked contract for `checkpoint-046` (`UNIFIED-KIT-CP046-2026-12-25`).
 - **Core Rule:** Gov-PC `file://` limitations live behind one compile-time adapter implementation (`offline-file`). Hosted/Vercel deployments swap in `hosted-web` at build time without changing domain logic, UI themes, or MOS asset packs.
 - **No Runtime Sniffing:** Select adapters exclusively via compile-time constant `__BUILD_TARGET__` (`'offline-file' | 'hosted-web'`), never via `window.location` checks, enabling true esbuild dead-code elimination (tree-shaking).
 

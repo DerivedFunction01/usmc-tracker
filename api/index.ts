@@ -1,5 +1,5 @@
 // @ts-nocheck: the wrapper imports the compiled server build (server/dist), which carries no .d.ts.
-/** Vercel Serverless Function wrapper over server/src/router.ts (G-C4 v3.32.0-cp043-rc1). */
+/** Vercel Serverless Function wrapper over server/src/router.ts (G-C4 v3.35.0-cp046-rc1). */
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { IncomingMessage, ServerResponse } from "node:http";

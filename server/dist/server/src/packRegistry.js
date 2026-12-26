@@ -1,16 +1,18 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.UnknownPackError = void 0;
+exports.projectPackManifest = projectPackManifest;
 exports.getDefaultPackId = getDefaultPackId;
 exports.resolvePackId = resolvePackId;
+exports.getPackDirPath = getPackDirPath;
 exports.getPackSummaryIfExists = getPackSummaryIfExists;
 exports.getPackBundle = getPackBundle;
 exports.listPackSummaries = listPackSummaries;
 const node_fs_1 = require("node:fs");
 const packEnv_1 = require("./packEnv");
 const node_path_1 = require("node:path");
-const mmpSchema_1 = require("../../src/core/domain/mmpSchema");
-const workPackageSchema_1 = require("../../src/core/domain/workPackageSchema");
+const mmpSchema_1 = require("../../src/core/domain/plan/mmpSchema");
+const workPackageSchema_1 = require("../../src/core/domain/plan/workPackageSchema");
 class UnknownPackError extends Error {
     statusCode = 404;
     code = "UNKNOWN_PACK";
@@ -22,6 +24,82 @@ class UnknownPackError extends Error {
     }
 }
 exports.UnknownPackError = UnknownPackError;
+/** The server's reading form of the pack manifest schema of record
+ * (src/core/packio.ts, pack-asset contract section 6.1). The server
+ * keeps its process boundary and cannot import the client module, so
+ * its projection restates the schema's form here: core fields stand
+ * as declared, every other top-level field folds into extensions.
+ * tools/test-manifest-parity.mjs pins this projection to packio's
+ * parsePackManifest over the standing pack manifests, field for
+ * field. The legacy manifest.json dual read stands as the one
+ * declared exception named in packio, under the same retirement
+ * condition. */
+const PACK_MANIFEST_CORE_FIELD_SET = new Set([
+    "schema",
+    "schema_name",
+    "pack_id",
+    "mos_id",
+    "display_name",
+    "short_label",
+    "pack_namespace",
+    "register_ver",
+    "labeling_ver",
+    "assets_ver",
+    "dimensional_claim",
+    "basis",
+    "mounts",
+    "capabilities",
+    "counts",
+    "files",
+    "source_manuals",
+    "created_at",
+    "extensions",
+]);
+function projectPackManifest(raw) {
+    if (typeof raw !== "object" || raw === null || Array.isArray(raw))
+        return null;
+    const record = raw;
+    if (typeof record.pack_id !== "string" || record.pack_id.length === 0)
+        return null;
+    const extensions = {};
+    for (const [key, value] of Object.entries(record)) {
+        if (!PACK_MANIFEST_CORE_FIELD_SET.has(key))
+            extensions[key] = value;
+    }
+    const declared = record.extensions;
+    if (typeof declared === "object" && declared !== null && !Array.isArray(declared)) {
+        Object.assign(extensions, declared);
+    }
+    const manifest = {
+        schema: typeof record.schema === "string" ? record.schema : "",
+        pack_id: record.pack_id,
+        extensions,
+    };
+    const writable = manifest;
+    for (const key of PACK_MANIFEST_CORE_FIELD_SET) {
+        if (key === "schema" || key === "pack_id" || key === "extensions")
+            continue;
+        const value = record[key];
+        if (value !== undefined)
+            writable[key] = value;
+    }
+    return manifest;
+}
+function extString(manifest, key) {
+    const value = manifest.extensions[key];
+    return typeof value === "string" && value.length > 0 ? value : undefined;
+}
+function extStringArray(manifest, key) {
+    const value = manifest.extensions[key];
+    if (!Array.isArray(value))
+        return [];
+    return value.filter((v) => typeof v === "string");
+}
+/** The pack's declared composition references: mounts from the
+ * schema's core field, extends from its extensions home. */
+function compositionRefs(manifest) {
+    return [...extStringArray(manifest, "extends"), ...(manifest.mounts ?? [])];
+}
 function findPacksDir() {
     const candidates = [
         (0, node_path_1.join)(process.cwd(), "packs"),
@@ -64,8 +142,8 @@ function discoverPacks() {
         const dirPath = (0, node_path_1.join)(packsDir, dirName);
         const manifestPath = (0, node_path_1.join)(dirPath, "pack-manifest.json");
         const legacyManifestPath = (0, node_path_1.join)(dirPath, "manifest.json");
-        const raw = readJsonFile(manifestPath) ??
-            readJsonFile(legacyManifestPath);
+        const raw = projectPackManifest(readJsonFile(manifestPath)) ??
+            projectPackManifest(readJsonFile(legacyManifestPath));
         if (!raw)
             continue;
         const packId = (raw.pack_id || dirName).trim().toLowerCase();
@@ -80,11 +158,9 @@ function discoverPacks() {
         if (raw.short_label) {
             aliases.add(raw.short_label.trim().toLowerCase());
         }
-        if (Array.isArray(raw.aliases)) {
-            for (const a of raw.aliases) {
-                if (typeof a === "string" && a.trim())
-                    aliases.add(a.trim().toLowerCase());
-            }
+        for (const a of extStringArray(raw, "aliases")) {
+            if (a.trim())
+                aliases.add(a.trim().toLowerCase());
         }
         map.set(packId, { packId, dirName, dirPath, manifest: raw, aliases });
     }
@@ -113,7 +189,7 @@ function getDefaultPackId() {
     // composed into a working pack; it is never the default population.
     const mountTargets = new Set();
     for (const entry of entries.values()) {
-        for (const ref of [...(entry.manifest.extends ?? []), ...(entry.manifest.mounts ?? [])]) {
+        for (const ref of compositionRefs(entry.manifest)) {
             const matched = matchSupportedPack(ref);
             if (matched)
                 mountTargets.add(matched);
@@ -151,6 +227,16 @@ function resolvePackId(rawPackId, rawMosId) {
     }
     return getDefaultPackId();
 }
+/** The discovered pack's tree directory, for readers whose
+ * declarations stand in the pack tree beside the manifest (the
+ * carriage derivation reads the pack's asset pack there). Null
+ * where the pack is not discovered. */
+function getPackDirPath(packId) {
+    const matched = matchSupportedPack(packId);
+    if (!matched)
+        return null;
+    return discoverPacks().get(matched)?.dirPath ?? null;
+}
 function getPackSummaryIfExists(packId) {
     const matched = matchSupportedPack(packId);
     if (!matched)
@@ -159,7 +245,7 @@ function getPackSummaryIfExists(packId) {
 }
 function loadOwnPack(entry) {
     const { packId, dirName, dirPath, manifest } = entry;
-    const legacy = readJsonFile((0, node_path_1.join)(dirPath, "manifest.json"));
+    const legacy = projectPackManifest(readJsonFile((0, node_path_1.join)(dirPath, "manifest.json")));
     const wpFile = readJsonFile((0, node_path_1.join)(dirPath, "work_packages.json"));
     const invFile = readJsonFile((0, node_path_1.join)(dirPath, "inventory_seed.json"));
     const mmpFile = readJsonFile((0, node_path_1.join)(dirPath, "mmp_tasks.json"));
@@ -167,8 +253,8 @@ function loadOwnPack(entry) {
     const vehicleStateFile = readJsonFile((0, node_path_1.join)(dirPath, "vehicle_state.json"));
     const mosId = (manifest.mos_id || legacy?.mos_id || packId.toUpperCase()).trim();
     const shortPrefix = (manifest.short_label || mosId).trim().toUpperCase().replace(/[^A-Z0-9]+/g, "-");
-    const defaultEquipParent = manifest.default_parent_sys || `${shortPrefix}-SYS-01`;
-    const defaultSupParent = manifest.default_support_sys || `${shortPrefix}-SUP-01`;
+    const defaultEquipParent = extString(manifest, "default_parent_sys") || `${shortPrefix}-SYS-01`;
+    const defaultSupParent = extString(manifest, "default_support_sys") || `${shortPrefix}-SUP-01`;
     const wps = wpFile?.work_packages ?? workPackageSchema_1.INITIAL_WORK_PACKAGES;
     const reqs = wpFile?.requirements ?? workPackageSchema_1.INITIAL_WP_REQUIREMENTS;
     const catalog = wpFile?.catalog ?? workPackageSchema_1.INITIAL_WP_CATALOG;
@@ -261,7 +347,7 @@ function resolveComposedEntries(entry) {
         out.push(e);
         if (depth >= 4)
             return;
-        for (const ref of [...(e.manifest.extends ?? []), ...(e.manifest.mounts ?? [])]) {
+        for (const ref of compositionRefs(e.manifest)) {
             const matched = matchSupportedPack(ref);
             if (matched && entries.has(matched))
                 visit(entries.get(matched), depth + 1);

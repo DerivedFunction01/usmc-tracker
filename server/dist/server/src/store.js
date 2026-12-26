@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.FileStateStore = exports.MissingPreconditionError = void 0;
 exports.computeStateHash = computeStateHash;
 exports.makeEtag = makeEtag;
+exports.normalizePackKey = normalizePackKey;
 const node_crypto_1 = require("node:crypto");
 const node_fs_1 = require("node:fs");
 const node_path_1 = require("node:path");
@@ -16,30 +17,50 @@ class MissingPreconditionError extends Error {
     }
 }
 exports.MissingPreconditionError = MissingPreconditionError;
-function canonicalizeValue(value) {
+/* The canonical JSON form, restated to the semantics owned by
+ * src/core/hash.ts (canonicalJson): object keys sorted recursively,
+ * undefined-valued object entries dropped, arrays in order, Date
+ * values as their ISO string, primitives in their JSON.stringify
+ * form. The server cannot import the client module, so the form
+ * stands here as a string serializer (never a sorted object, whose
+ * key order JavaScript would not preserve for integer-like keys) and
+ * is pinned to the owner's form by the fixture-parity suite
+ * (tests/unit/suites/canonical-hash.test.mjs). */
+function canonicalJsonString(value) {
+    if (value === null || typeof value !== "object") {
+        return JSON.stringify(value) ?? "null";
+    }
+    if (value instanceof Date) {
+        return JSON.stringify(value.toISOString());
+    }
     if (Array.isArray(value)) {
-        return value.map((item) => canonicalizeValue(item));
+        return "[" + value.map((item) => canonicalJsonString(item)).join(",") + "]";
     }
-    if (value !== null && typeof value === "object") {
-        const sorted = {};
-        for (const key of Object.keys(value).sort()) {
-            sorted[key] = canonicalizeValue(value[key]);
-        }
-        return sorted;
-    }
-    return value;
+    const record = value;
+    const keys = Object.keys(record)
+        .filter((k) => record[k] !== undefined)
+        .sort();
+    return "{" + keys.map((k) => JSON.stringify(k) + ":" + canonicalJsonString(record[k])).join(",") + "}";
 }
 function computeStateHash(state) {
-    const canonical = JSON.stringify(canonicalizeValue(state));
+    const canonical = canonicalJsonString(state);
     const hex = (0, node_crypto_1.createHash)("sha256").update(canonical).digest("hex");
     return `sha256:${hex.slice(0, 16)}`;
 }
 function makeEtag(baseHash) {
     return `"${baseHash.replace(/^sha256:/, "")}"`;
 }
+/** The pack-key rule, restated to the client's governing form
+ * (src/core/packIsolation.ts normalizePackKey): trim, lowercase,
+ * underscores fold to hyphens, every other character stands, and
+ * the empty key stays empty. The server cannot import the client
+ * module, so the rule stands here as a second pinned
+ * implementation: the unit suite's parity leg
+ * (tests/unit/suites/pack.test.mjs) holds both implementations to
+ * one fixture set. The empty key's "default" pack is a call-site
+ * decision, stated at each call site below, not part of the rule. */
 function normalizePackKey(id) {
-    const lower = (id || "").trim().toLowerCase();
-    return lower.replace(/[^a-z0-9_-]/g, "") || "default";
+    return String(id ?? "").trim().toLowerCase().replace(/_/g, "-");
 }
 class FileStateStore {
     backendName = "json-file-store";
@@ -50,7 +71,7 @@ class FileStateStore {
         this.load();
     }
     compositeKey(packId, key) {
-        return `${normalizePackKey(packId)}:${key}`;
+        return `${normalizePackKey(packId) || "default"}:${key}`;
     }
     load() {
         if (!(0, node_fs_1.existsSync)(this.filePath))
@@ -99,7 +120,7 @@ class FileStateStore {
         }
     }
     async getState(packId, key = "default") {
-        const pid = normalizePackKey(packId);
+        const pid = normalizePackKey(packId) || "default";
         const ck = this.compositeKey(pid, key);
         const existing = this.data.states[ck];
         if (existing)
@@ -148,7 +169,7 @@ class FileStateStore {
         if (!hasHash && !hasVersion) {
             throw new MissingPreconditionError();
         }
-        const pid = normalizePackKey(packId);
+        const pid = normalizePackKey(packId) || "default";
         const current = await this.getState(pid, key);
         const hashMismatch = hasHash && opts.expectedHash !== current.base_hash;
         const versionMismatch = hasVersion && opts.expectedVersion !== current.version;
@@ -188,15 +209,15 @@ class FileStateStore {
         return { ok: true, record };
     }
     async listAudit(packId, limit = 50) {
-        const pid = normalizePackKey(packId);
+        const pid = normalizePackKey(packId) || "default";
         return this.data.audit.filter((a) => a.pack_id === pid).slice(0, Math.max(1, Math.min(200, limit)));
     }
     async listTriageHolds(packId) {
-        const pid = normalizePackKey(packId);
+        const pid = normalizePackKey(packId) || "default";
         return this.data.triage.filter((t) => t.pack_id === pid);
     }
     async createTriageHold(packId, hold) {
-        const pid = normalizePackKey(packId);
+        const pid = normalizePackKey(packId) || "default";
         const created = {
             hold_id: hold.hold_id ?? `HOLD-${pid.toUpperCase()}-${Date.now()}`,
             pack_id: pid,
@@ -218,7 +239,7 @@ class FileStateStore {
         return created;
     }
     async resetPackDemo(packId, initialState, actor = "demo-reset") {
-        const pid = normalizePackKey(packId);
+        const pid = normalizePackKey(packId) || "default";
         const current = await this.getState(pid, "default");
         const newHash = computeStateHash(initialState);
         const now = new Date().toISOString();

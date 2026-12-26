@@ -1,9 +1,9 @@
 {
   "schema": "ops.spec-contract/v1",
-  "checkpoint": "checkpoint-043",
-  "release_id": "UNIFIED-KIT-CP043-2026-12-24",
-  "package_version": "3.32.0-cp043-rc1",
-  "base_checkpoint": "checkpoint-042",
+  "checkpoint": "checkpoint-046",
+  "release_id": "UNIFIED-KIT-CP046-2026-12-25",
+  "package_version": "3.35.0-cp046-rc1",
+  "base_checkpoint": "checkpoint-045",
   "domain": {
     "mos_agnostic": true,
     "modules": [

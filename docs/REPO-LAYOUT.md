@@ -1,4 +1,4 @@
-# Inventory Tracker Repository Layout (`checkpoint-043`, G-C4 v3.32.0-cp043-rc1)
+# Inventory Tracker Repository Layout (`checkpoint-046`, G-C4 v3.35.0-cp046-rc1)
 
 ## Tracked in Git (IN)
 
