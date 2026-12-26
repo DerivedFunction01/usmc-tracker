@@ -1,4 +1,3 @@
-import { ArrowLeft } from "lucide-react";
 import {
   Badge,
   Button,
@@ -7,11 +6,7 @@ import {
   KeyValueTable,
   type DataTableColumn,
 } from "../../ui";
-import { useFsmaoPacket, useProgrammeExposure, type ViewKey } from "../../core/ports";
-
-interface Props {
-  onNavigate: (view: ViewKey, param?: string | null) => void;
-}
+import { useFsmaoPacket, useProgrammeExposure } from "../../core/ports";
 
 interface DamagedRow {
   itemId: string;
@@ -19,16 +14,18 @@ interface DamagedRow {
   conditionNote: string | null;
 }
 
-/** Audit Packet: the FSMAO / CGRI brief as served sections over the
- * packet record, with the print act on the surface. */
-export function AuditPacket({ onNavigate }: Props) {
+/** The Packet standing of Readiness: the FSMAO / CGRI brief as
+ * served sections over the packet record, with the print act on
+ * the surface. It stood as its own destination (the audit route);
+ * under the consolidation it is Readiness's print standing, and
+ * its in-body return act retired with the route. */
+export function AuditPacket() {
   const { ready, packet: data } = useFsmaoPacket();
   const exposure = useProgrammeExposure();
 
   if (!ready || !data) {
     return (
       <div className="ui-view">
-        <h2 className="ui-view-title">FSMAO / CGRI Inspector Packet</h2>
         <EmptyStrip message="Import a records pack to generate the FSMAO / CGRI Inspector Packet." />
       </div>
     );
@@ -48,17 +45,10 @@ export function AuditPacket({ onNavigate }: Props) {
   return (
     <div className="ui-view">
       <div className="ui-form-row">
-        <div className="ui-view-head">
-          <h2 className="ui-view-title">FSMAO / CGRI Inspector Packet</h2>
-          <span className="ui-view-sub">Print-ready brief</span>
-        </div>
+        <h3 className="ui-section-title">FSMAO / CGRI Inspector Packet</h3>
+        <span className="ui-view-sub">Print-ready brief</span>
         <Button variant="primary" size="compact" onClick={() => window.print()}>
           Print / Save PDF
-        </Button>
-      </div>
-      <div className="ui-form-row">
-        <Button size="compact" variant="ghost" onClick={() => onNavigate("register")}>
-          <ArrowLeft size={14} aria-hidden="true" /> Back to Register
         </Button>
       </div>
 

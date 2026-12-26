@@ -22,12 +22,16 @@ import {
 } from "../../core/ports";
 import { formatDisplayDateTime } from "../../core/ports/facades/dates";
 import { READINESS_COL_LABELS } from "../../core/ports/facades/labels";
+import { AuditPacket } from "../audit/AuditPacket";
 
 interface Props {
   onNavigate: (view: ViewKey, param?: string | null, options?: RegisterOptions | null) => void;
+  /** The standing armed on entry: a retired audit hash lands on
+   * the Packet standing (the consolidation's landing rule). */
+  initialTab?: ReadinessTab;
 }
 
-type ReadinessTab = "overview" | "pareto" | "pivot" | "horizon";
+type ReadinessTab = "overview" | "pareto" | "pivot" | "horizon" | "packet";
 
 const READINESS_TONES: Record<string, "ok" | "warn" | "crit" | "neutral"> = {
   FMC: "ok",
@@ -49,10 +53,10 @@ function shortBayLabel(raw: string): string {
  * readiness composition), the Pareto and pivot as tables, bay
  * density as the map form, the horizon as tables over custody time.
  * No charts. */
-export function Readiness({ onNavigate }: Props) {
+export function Readiness({ onNavigate, initialTab }: Props) {
   const analytics = useAnalytics();
   const custody = useCustodyAndTurnover();
-  const [tab, setTab] = useState<ReadinessTab>("overview");
+  const [tab, setTab] = useState<ReadinessTab>(initialTab ?? "overview");
   const [rowAxis, setRowAxis] = useState<"system" | "bay" | "fsc">("system");
   const [phoneCol, setPhoneCol] = useState<PivotCol>("missing_status");
   const [borrower, setBorrower] = useState("");
@@ -183,6 +187,7 @@ export function Readiness({ onNavigate }: Props) {
           { id: "pareto", label: "Pareto" },
           { id: "pivot", label: "Pivot" },
           { id: "horizon", label: "Loaners & Turnover" },
+          { id: "packet", label: "Packet" },
         ]}
         activeId={tab}
         onSelect={(id) => setTab(id as ReadinessTab)}
@@ -391,6 +396,8 @@ export function Readiness({ onNavigate }: Props) {
           </section>
         </>
       )}
+
+      {tab === "packet" && <AuditPacket />}
     </div>
   );
 }

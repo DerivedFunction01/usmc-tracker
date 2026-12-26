@@ -158,6 +158,6 @@ export { naturalCompare } from "../utils/naturalCompare";
 export type { Row } from "../db";
 export type { DowntimePacket, KitSplitSummary, LocationLevel, RecordsExportRow } from "../queries";
 export type { ViewKey, ParsedRoute } from "../routing";
-export { foldSeedForHash, locateLanding, type LocateLanding, type RegisterFoldSeed } from "../routing";
+export { foldSeedForHash, readinessSeedForHash, locateLanding, type LocateLanding, type RegisterFoldSeed } from "../routing";
 export { buildLocateRoute, type LocateRoute } from "../domain/locateRoute";
 export { isPackManifestEntryName, parsePackManifest, readAndHashZip, type VerifiedZipPack } from "./packs/useZipPack";

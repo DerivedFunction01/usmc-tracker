@@ -14,6 +14,7 @@ import {
 import {
   buildLocateRoute,
   foldSeedForHash,
+  readinessSeedForHash,
   locateLanding,
   useAnalytics,
   useCountSession,
@@ -73,7 +74,7 @@ const Plan = lazy(() => import("../views/plan/Plan").then((m) => ({ default: m.P
 
 const PrintStudio = lazy(() => import("../views/handoff/PrintStudio").then((m) => ({ default: m.PrintStudio })));
 const IoWorkspace = lazy(() => import("../views/handoff/IoWorkspace").then((m) => ({ default: m.IoWorkspace })));
-const AuditPacket = lazy(() => import("../views/audit/AuditPacket").then((m) => ({ default: m.AuditPacket })));
+
 
 const MMP_REF_DATE = "2026-12-20";
 
@@ -378,6 +379,13 @@ export function App() {
     if (seed.scan) setIdentifyOpen(true);
   }, [view, param]);
 
+  // A retired audit hash lands on Readiness with its Packet
+  // standing armed (the consolidation's landing rule).
+  const readinessSeed =
+    view === "readiness" && typeof window !== "undefined"
+      ? readinessSeedForHash(window.location.hash)
+      : null;
+
   // Settings is a shell panel, not a destination: its retired hash
   // opens the panel over the landing destination.
   useEffect(() => {
@@ -613,7 +621,7 @@ export function App() {
                 onNavigate={navigate}
               />
             )}
-            {view === "audit" && <AuditPacket onNavigate={navigate} />}
+
             {view === "print-studio" && <PrintStudio onNavigate={navigate} />}
             {view === "io" && <IoWorkspace operator={operator} />}
             {(view === "mmp" || view === "wp" || view === "checklists") && (
@@ -631,6 +639,8 @@ export function App() {
             )}
             {view === "readiness" && (
               <Readiness
+                key={readinessSeed ?? "plain"}
+                initialTab={readinessSeed ?? undefined}
                 onNavigate={(target, targetParam, options) => {
                   if (options !== undefined) setDrillOptions(options);
                   navigate(target, targetParam);

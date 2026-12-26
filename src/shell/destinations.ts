@@ -55,7 +55,6 @@ const VIEW_DESTINATIONS: Readonly<Partial<Record<ViewKey, string>>> = {
   wp: "plan",
   checklists: "plan",
   readiness: "readiness",
-  audit: "readiness",
   io: "data",
   "print-studio": "data",
 };
@@ -69,7 +68,6 @@ const VIEW_LABELS: Readonly<Record<ViewKey, string>> = {
   place: "Place",
   sessions: "Sessions",
   triage: "Triage",
-  audit: "Audit Packet",
   custody: "Custody",
   "print-studio": "Print",
   io: "I/O",

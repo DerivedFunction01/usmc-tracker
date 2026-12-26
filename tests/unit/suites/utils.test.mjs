@@ -127,6 +127,13 @@ test("routing: retired hashes land on Register carrying their param and fold see
   assert.equal(routing.foldSeedForHash("#/register"), null);
 });
 
+test("routing: the retired audit hash lands on Readiness carrying its packet seed", () => {
+  assert.deepEqual(routing.parseHash("#/audit"), { view: "readiness", param: null });
+  assert.equal(routing.readinessSeedForHash("#/audit"), "packet");
+  assert.equal(routing.readinessSeedForHash("#/readiness"), null);
+  assert.equal(routing.readinessSeedForHash("#/register"), null);
+});
+
 test("routing: formatHash and parseHash round-trip", () => {
   assert.equal(routing.formatHash("register"), "#/register");
   assert.equal(routing.formatHash("register", "ITM 9"), "#/register/ITM%209");

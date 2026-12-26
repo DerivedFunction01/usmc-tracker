@@ -7,7 +7,6 @@ export type ViewKey =
   | "place"
   | "sessions"
   | "triage"
-  | "audit"
   | "custody"
   | "print-studio"
   | "io"
@@ -23,7 +22,6 @@ export const VALID_VIEWS: readonly ViewKey[] = [
   "place",
   "sessions",
   "triage",
-  "audit",
   "custody",
   "print-studio",
   "io",
@@ -51,6 +49,7 @@ export const RETIRED_VIEW_LANDINGS: Readonly<Record<string, ViewKey>> = {
   inspect: "register",
   visual: "register",
   identify: "register",
+  audit: "readiness",
 };
 
 /** The Register fold seed a retired hash carries: which standing of
@@ -76,6 +75,16 @@ export function foldSeedForHash(hash: string): RegisterFoldSeed | null {
   if (!cleaned || cleaned.startsWith("locate/")) return null;
   const rawView = cleaned.split("/")[0];
   return FOLD_SEEDS[rawView] ?? null;
+}
+
+/** The Readiness standing a retired hash carries: the audit
+ * packet's hash lands on Readiness with its Packet standing
+ * armed, the same landing rule as the Register fold seeds. */
+export function readinessSeedForHash(hash: string): "packet" | null {
+  const cleaned = hash.replace(/^#\/?/, "").trim();
+  if (!cleaned || cleaned.startsWith("locate/")) return null;
+  const rawView = cleaned.split("/")[0];
+  return rawView === "audit" ? "packet" : null;
 }
 
 export function parseHash(hash: string): ParsedRoute {
