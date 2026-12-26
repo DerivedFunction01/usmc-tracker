@@ -67,6 +67,74 @@
         "assets_ver": "mt-assets-154-v3.2.0",
         "items": []
       }
+    },
+    "eaf:mmp-tasks": {
+      "pack_id": "eaf",
+      "mos_id": "EAF-7011",
+      "key": "mmp-tasks",
+      "version": 1,
+      "base_hash": "sha256:3fa89b8a45f693de",
+      "etag": "\"3fa89b8a45f693de\"",
+      "updated_at": "2026-12-26T19:41:40.777Z",
+      "updated_by": "seed",
+      "state": {
+        "pack_id": "eaf",
+        "mos_id": "EAF-7011",
+        "register_ver": "reg-2026.12.20",
+        "assets_ver": "assets-317-v3.3.3",
+        "items": []
+      }
+    },
+    "eaf:wave-a:df354182707a67a5b10fb9423da1b15aba3c170e64121e2f0b3ab322077b2052": {
+      "pack_id": "eaf",
+      "mos_id": "EAF-7011",
+      "key": "wave-a:df354182707a67a5b10fb9423da1b15aba3c170e64121e2f0b3ab322077b2052",
+      "version": 1,
+      "base_hash": "sha256:3fa89b8a45f693de",
+      "etag": "\"3fa89b8a45f693de\"",
+      "updated_at": "2026-12-26T19:41:48.748Z",
+      "updated_by": "seed",
+      "state": {
+        "pack_id": "eaf",
+        "mos_id": "EAF-7011",
+        "register_ver": "reg-2026.12.20",
+        "assets_ver": "assets-317-v3.3.3",
+        "items": []
+      }
+    },
+    "eaf:checklists:df354182707a67a5b10fb9423da1b15aba3c170e64121e2f0b3ab322077b2052": {
+      "pack_id": "eaf",
+      "mos_id": "EAF-7011",
+      "key": "checklists:df354182707a67a5b10fb9423da1b15aba3c170e64121e2f0b3ab322077b2052",
+      "version": 1,
+      "base_hash": "sha256:3fa89b8a45f693de",
+      "etag": "\"3fa89b8a45f693de\"",
+      "updated_at": "2026-12-26T19:43:01.970Z",
+      "updated_by": "seed",
+      "state": {
+        "pack_id": "eaf",
+        "mos_id": "EAF-7011",
+        "register_ver": "reg-2026.12.20",
+        "assets_ver": "assets-317-v3.3.3",
+        "items": []
+      }
+    },
+    "common:mmp-tasks": {
+      "pack_id": "common",
+      "mos_id": "COMMON",
+      "key": "mmp-tasks",
+      "version": 1,
+      "base_hash": "sha256:b7d6d74131820fd7",
+      "etag": "\"b7d6d74131820fd7\"",
+      "updated_at": "2026-12-26T19:44:04.352Z",
+      "updated_by": "seed",
+      "state": {
+        "pack_id": "common",
+        "mos_id": "COMMON",
+        "register_ver": "common-reg-2026.12.23",
+        "assets_ver": "common-assets-96-v4",
+        "items": []
+      }
     }
   },
   "audit": [],

@@ -2,26 +2,23 @@
   "schema": "tracker-release-manifest-v1",
   "release_id": "UNIFIED-KIT-CP047-2026-12-26",
   "version": "3.36.0-cp047-rc1",
-  "generated_at": "2026-12-26T18:02:03Z",
-  "status": "READY_FOR_AUDIT",
+  "generated_at": "2026-12-26T20:01:09Z",
+  "status": "FINALIZED_IMMUTABLE",
   "promoted": false,
   "self_certified": false,
   "base_candidate": "UNIFIED-KIT-CP046-2026-12-25",
   "base_checkpoint": "checkpoint-046",
   "frozen_baseline_ref": "checkpoint-030 (fold-017 main f52cbcfb9ae00f06f4f8e33a570cf3a27ac5f17a)",
   "artifacts": {
-    "offline_html": {
-      "path": "dist/tracker-app.html",
+    "dist/tracker-app.html": {
       "bytes": 3879692,
       "sha256": "cebf954077173967cfd54f1a60b6d66afa968fbb80ac3ab1eeaf34ef915c04bd"
     },
-    "hosted_html": {
-      "path": "dist-hosted/tracker-app.html",
+    "dist-hosted/tracker-app.html": {
       "bytes": 1866266,
       "sha256": "6e3bb5939016e4eae61b378052b7c74c2cf1d26596b6bdcc237d5631f329e4af"
     },
-    "hosted_index": {
-      "path": "dist-hosted/index.html",
+    "dist-hosted/index.html": {
       "bytes": 1866266,
       "sha256": "6e3bb5939016e4eae61b378052b7c74c2cf1d26596b6bdcc237d5631f329e4af"
     }
@@ -546,7 +543,7 @@
     "S3-RC12-P2-4: Removed dead unimported src/shell/styles/gc4-11b-work-packages-part2.css",
     "S3-RC12-P2-5: Drive screenshots/ copied byte-identically from built tarball evidence/loaded/ (25/25 PNGs)"
   ],
-  "candidate_revision": "cp047-adopted1",
+  "candidate_revision": null,
   "built_at": "2026-12-26T18:02:03Z",
   "cp036_rc1_closures": [
     "P2-1: Expanded #/media screenshot coverage to 36 unique PNGs across desktop (1440x900) and landscape (844x390) x DAY/DUSK/NVG for both primary pack and secondary pack, organized in evidence/loaded/ subfolders under folder_density cap",
@@ -987,5 +984,19 @@
       "id": "CONSOLIDATION-BUILD-RECORD",
       "commit": "daf1e4a71ab17298d5d875fefe37c338463c00d2"
     }
-  ]
+  ],
+  "promoted_from_candidate_revision": "cp047-adopted1",
+  "candidate": null,
+  "immutable": true,
+  "staging_status": "finalized",
+  "critic_verdict": "PASS_WITH_P2_NOTES",
+  "critic_report_id": "cp047-challenge-critic-2026-12-26",
+  "critic_reference": "Two-state Challenge critic over the promoted tree (motor-t and eaf graded separately; common read on the Register phone stack), act home standing-face-census-round2/critic-verdicts.json with supplements: 40 claims, 37 verified, 3 failed all on RP-389's Model standing (unexercised by every drive form, the census round-2 report's identical gap; the four armed standings verified in both states). RP-341's closing leg performed and verified in both states (session opened from the surface's own face, standing on record). Census round 2 (webapp-loop/standing-face-census-round-2-2026-12-26.md) stands as the cadence leg's named census: verdict the face does not pass, 252 nodes 85 failed 82 clean 85 unvisited 0 blocked; its convictions are the named follow-on classes under the union rule. Loaded gate over the promoted tree completes whole: 33 legs, 24 PASS, page_errors 0, console_errors 0, RC-01 PASS; its red families (L-01's rules-derivation expectation against the ruled chip form, RC-02, the gate fixture's retired Home subtabs, RP-367's leak read by its ROUTE-MT legs) stand as named follow-ons. Surface-form gate over the promoted tree: FAIL, 28 findings (CHIP-FORM 24, PAGINATION-BORDER 4), RP-376's closure clause unmet.",
+  "deadline_iso": null,
+  "promoted_at": "2026-12-26T20:01:09Z",
+  "finalized_at": "2026-12-26T20:01:09Z",
+  "screenshots": {
+    "count": 61
+  },
+  "screenshots_count": 61
 }
