@@ -27,19 +27,21 @@ export function PrintableCountSheet({
   const [groupBy, setGroupBy] = useState<GroupMode>("pick");
 
   const groups = useMemo(() => {
-    const map = new Map<string, IoCatalogItem[]>();
+    const map = new Map<string, { stop: string | null; room: string; rows: IoCatalogItem[] }>();
     for (const item of catalog) {
       const key =
-        groupBy === "pick"
-          ? `Pick-Path Stop ${item.pickOrder}: ${item.room}`
+        groupBy === "pick" ? `${item.pickOrder}:${item.room}` : groupBy === "room" ? item.room : item.familyId;
+      const entry =
+        map.get(key) ??
+        (groupBy === "pick"
+          ? { stop: `Stop ${item.pickOrder}`, room: item.room, rows: [] }
           : groupBy === "room"
-            ? item.room
-            : item.familyId;
-      const list = map.get(key) || [];
-      list.push(item);
-      map.set(key, list);
+            ? { stop: null, room: item.room, rows: [] }
+            : { stop: null, room: item.familyId, rows: [] });
+      entry.rows.push(item);
+      map.set(key, entry);
     }
-    return Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+    return Array.from(map.values()).sort((a, b) => (a.stop ?? "").localeCompare(b.stop ?? "") || a.room.localeCompare(b.room));
   }, [catalog, groupBy]);
 
   return (
@@ -89,29 +91,36 @@ export function PrintableCountSheet({
 
       <div className="io-print-surface" data-testid="io-print-surface" data-blind={blindMode ? "true" : "false"}>
         <div className="io-print-meta">
-          <span><strong>BATCH:</strong> <code>{batchId}</code></span>
-          <span><strong>MODE:</strong> {blindMode ? "BLIND" : "BOOK"}</span>
-          <span><strong>GROUPING:</strong> {groupBy.toUpperCase()}</span>
-          <span><strong>ROWS:</strong> {catalog.length}</span>
+          <span><strong>Batch</strong></span>
+          <span><code>{batchId}</code></span>
+          <span><strong>Mode</strong></span>
+          <span>{blindMode ? "Blind" : "Book"}</span>
+          <span><strong>Grouping</strong></span>
+          <span>{groupBy === "pick" ? "Pick Path" : groupBy === "room" ? "Room" : "Family"}</span>
+          <span><strong>Rows</strong></span>
+          <span>{catalog.length}</span>
         </div>
 
-        {groups.map(([title, rows]) => (
-          <div key={title} className="io-print-group">
-            <div className="io-print-group-title">{title}</div>
-            <table className="io-print-table" aria-label={title}>
+        {groups.map((group) => (
+          <div key={`${group.stop ?? ""}:${group.room}`} className="io-print-group">
+            <div className="io-print-group-title">
+              {group.stop && <span>{group.stop}</span>}
+              <span>{group.room}</span>
+            </div>
+            <table className="io-print-table" aria-label={group.room}>
               <thead>
                 <tr>
-                  <th>ANCHOR</th>
-                  <th>ITM_ID</th>
-                  <th>ITEM / SPEC</th>
-                  {!blindMode && <th>BOOK</th>}
-                  <th>[ ] 0</th>
-                  <th>COUNT QTY</th>
-                  <th>NOTE</th>
+                  <th>Anchor</th>
+                  <th>Item ID</th>
+                  <th>Item</th>
+                  {!blindMode && <th>Book</th>}
+                  <th>Zero</th>
+                  <th>Count</th>
+                  <th>Note</th>
                 </tr>
               </thead>
               <tbody>
-                {rows.map((item) => (
+                {group.rows.map((item) => (
                   <tr key={item.id}>
                     <td><code>{item.anchorId}</code></td>
                     <td><code>{item.id}</code></td>
@@ -128,10 +137,16 @@ export function PrintableCountSheet({
         ))}
 
         <div className="io-print-footer">
-          <span><strong>BATCH_ID:</strong> {batchId}</span>
-          <span><strong>COUNTER:</strong> {operatorLabel || "______________"}</span>
-          <span><strong>VERIFIER:</strong> ______________</span>
-          <span><strong>DATE/TIME:</strong> ______________</span>
+          <span><strong>Batch</strong></span>
+          <span>{batchId}</span>
+          <span><strong>Counter</strong></span>
+          <span>{operatorLabel || "______________"}</span>
+          <span><strong>Verifier</strong></span>
+          <span>______________</span>
+          <span><strong>Date</strong></span>
+          <span>______________</span>
+          <span><strong>Time</strong></span>
+          <span>______________</span>
         </div>
       </div>
     </div>

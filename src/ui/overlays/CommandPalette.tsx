@@ -117,7 +117,7 @@ export function CommandPalette({
       const homeSections: PaletteSection[] = homeGroups
         .filter((g) => g.entries.length > 0)
         .map((g) => ({ id: `home:${g.id}`, label: g.label, type: null, entries: g.entries }));
-      return [...homeSections, ...resultSections];
+      return [...resultSections, ...homeSections];
     }
     return resultSections;
   }, [allEntries, query, scope, mode, parsed.text, homeGroups]);
@@ -221,10 +221,8 @@ export function CommandPalette({
                   onMouseEnter={() => setActiveIdx(idx)}
                   onClick={() => runAt(idx)}
                 >
-                  <span className="ui-palette-name">
-                    {entry.code && <code className="ui-palette-code">{entry.code}</code>}
-                    {entry.name}
-                  </span>
+                  {entry.code && <code className="ui-palette-code">{entry.code}</code>}
+                  <span className="ui-palette-name">{entry.name}</span>
                   <span className="ui-palette-meta">
                     {entry.hint && <span className="ui-palette-hint">{entry.hint}</span>}
                     {section.type !== entry.type && <Badge tone="neutral">{entry.type}</Badge>}

@@ -18,6 +18,7 @@ import {
   type ActiveLoanerRow,
   type TurnoverSnapshotRecord,
 } from "../../core/ports";
+import { CUSTODY_EVENT_KIND_LABELS, LOANER_URGENCY_LABELS } from "../../core/ports/facades/labels";
 import type { JobRefKind } from "../../core/domain/waveATypes";
 import { formatDisplayDateTime, todayIso } from "../../core/ports/facades/dates";
 
@@ -58,6 +59,7 @@ export function Custody() {
   const [note, setNote] = useState("");
   const [speechOn, setSpeechOn] = useState(false);
   const [banner, setBanner] = useState("");
+  const [lastOutcome, setLastOutcome] = useState("");
   const [shiftFrom, setShiftFrom] = useState("Outgoing RO");
   const [shiftTo, setShiftTo] = useState("Incoming RO");
   const [turnNote, setTurnNote] = useState("");
@@ -81,8 +83,10 @@ export function Custody() {
   const isCalOverdue = Boolean(selectedOpt?.calDueDate && selectedOpt.calDueDate < todayIso());
   const calBlocked = isCalOverdue && !calOverrideRef.trim();
 
-  const displayedEvents: ActiveLoanerRow[] = useMemo(() => {
-    if (unreturnedOnly) return port.activeLoaners;
+  type DisplayedLoaner = ActiveLoanerRow & { kindLabel: string };
+  const displayedEvents: DisplayedLoaner[] = useMemo(() => {
+    if (unreturnedOnly)
+      return port.activeLoaners.map((r) => ({ ...r, kindLabel: CUSTODY_EVENT_KIND_LABELS.checkout }));
     const servedLoaners = new Map(port.activeLoaners.map((r) => [r.eventId, r]));
     return port.events.map((e) => {
       const served = servedLoaners.get(e.eventId);
@@ -90,13 +94,14 @@ export function Custody() {
         eventId: e.eventId,
         itemId: e.itemId,
         nomenclature: port.itemOptions.find((o) => o.itemId === e.itemId)?.nomenclature ?? e.itemId,
-        toPerson: e.toPerson || e.kind,
+        toPerson: e.toPerson ?? "",
         locationId: e.locationId,
         recordedAtIso: e.recordedAtIso,
         dueBackAtIso: e.dueBackAtIso,
         elapsedMinutes: served?.elapsedMinutes ?? 0,
         urgencyBand: served?.urgencyBand ?? (e.resolvedByEventId || e.kind === "return" ? "nominal" : "amber_4h"),
-        note: e.kind === "return" ? `RETURNED${e.note ? `: ${e.note}` : ""}` : e.note,
+        note: e.note,
+        kindLabel: CUSTODY_EVENT_KIND_LABELS[e.kind] ?? e.kind,
       };
     });
   }, [unreturnedOnly, port.activeLoaners, port.events, port.itemOptions]);
@@ -105,7 +110,7 @@ export function Custody() {
     return (
       <div className="ui-view">
         <h2 className="ui-view-title">Custody and Shift Turnover</h2>
-        <EmptyStrip message="Load a pack to manage custody" />
+        <EmptyStrip message="No pack loaded" />
       </div>
     );
   }
@@ -126,7 +131,8 @@ export function Custody() {
       calOverrideRef: isCalOverdue ? calOverrideRef.trim() : null,
     });
     const msg = `Checked out ${activeItemId} to ${borrower.trim()} (${jobRefKind} ${jobRef.trim()})`;
-    setBanner(msg);
+    setBanner("");
+    setLastOutcome("Checked out");
     if (speechOn) speakReadback(msg);
     setBorrower("");
     setJobRef("");
@@ -134,12 +140,15 @@ export function Custody() {
     setNote("");
   };
 
-  const loanerColumns: DataTableColumn<ActiveLoanerRow>[] = [
+  const loanerColumns: DataTableColumn<ActiveLoanerRow & { kindLabel: string }>[] = [
     { key: "item", header: "Item", priority: true, cell: (r) => r.itemId },
     { key: "name", header: "Nomenclature", cell: (r) => r.nomenclature },
     { key: "to", header: "Issued To", priority: true, cell: (r) => r.toPerson },
+    { key: "bay", header: "Bay", cell: (r) => r.locationId ?? "" },
+    { key: "kind", header: "Kind", cell: (r) => <Badge tone="neutral">{r.kindLabel}</Badge> },
+    { key: "note", header: "Note", cell: (r) => r.note },
     { key: "elapsed", header: "Elapsed (min)", numeric: true, cell: (r) => r.elapsedMinutes.toLocaleString() },
-    { key: "band", header: "Urgency", cell: (r) => <Badge tone={r.urgencyBand === "red_overdue" ? "bad" : r.urgencyBand === "nominal" ? "ok" : "warn"}>{r.urgencyBand}</Badge> },
+    { key: "band", header: "Urgency", cell: (r) => <Badge tone={r.urgencyBand === "red_overdue" ? "bad" : r.urgencyBand === "nominal" ? "ok" : "warn"}>{LOANER_URGENCY_LABELS[r.urgencyBand] ?? r.urgencyBand}</Badge> },
     {
       key: "acts",
       header: "",
@@ -150,7 +159,7 @@ export function Custody() {
             onClick={async () => {
               await port.returnItem(r.eventId);
               const msg = `Returned ${r.itemId} to crib`;
-              setBanner(msg);
+              setLastOutcome("Returned");
               if (speechOn) speakReadback(msg);
             }}
           >
@@ -161,7 +170,7 @@ export function Custody() {
             variant="danger"
             onClick={async () => {
               await port.flagBrokenItem(r.itemId, note.trim() || "Flagged broken in custody flow", r.eventId);
-              setBanner(`Flagged ${r.itemId} broken / unserviceable (surfaced in FSMAO Audit)`);
+              setLastOutcome("Flagged broken");
             }}
           >
             Flag Broken
@@ -171,21 +180,29 @@ export function Custody() {
     },
   ];
   const snapshotColumns: DataTableColumn<TurnoverSnapshotRecord>[] = [
-    { key: "id", header: "Snapshot", priority: true, cell: (s) => s.snapshotId },
-    { key: "shift", header: "Shift", priority: true, cell: (s) => `${s.shiftFrom} to ${s.shiftTo}` },
+    {
+      key: "shift",
+      header: "Shift",
+      priority: true,
+      cell: (s) => (
+        <span className="ui-form-row">
+          <span>{s.shiftFrom}</span>
+          <span>{s.shiftTo}</span>
+        </span>
+      ),
+    },
     { key: "at", header: "Taken", cell: (s) => formatDisplayDateTime(s.createdAtIso) },
     { key: "items", header: "Items", numeric: true, cell: (s) => s.itemCountSnapshot.toLocaleString() },
-    { key: "signed", header: "Signed", cell: (s) => (s.signedAtIso ? s.signedAtIso.slice(0, 10) : "Unsigned draft") },
+    { key: "signed", header: "Signed", cell: (s) => (s.signedAtIso ? formatDisplayDateTime(s.signedAtIso) : "Unsigned draft") },
   ];
 
   return (
     <div className="ui-view">
       <div className="ui-view-head">
         <h2 className="ui-view-title">Custody and Shift Turnover</h2>
-        <span className="ui-view-sub">
-          {port.population || "Active Pack"}, {port.activeLoaners.length} loaners,{" "}
-          {port.snapshots.length} snapshots
-        </span>
+        <span className="ui-view-sub">{port.population || "Active Pack"}</span>
+        <Badge tone="neutral">{port.activeLoaners.length} loaners</Badge>
+        <Badge tone="neutral">{port.snapshots.length} snapshots</Badge>
       </div>
       {banner && <StatusBanner tone="neutral">{banner}</StatusBanner>}
       <SectionTabs
@@ -206,14 +223,18 @@ export function Custody() {
               <Checkbox label="Voice" checked={speechOn} onChange={setSpeechOn} />
             </div>
             <div className="ui-form-grid">
-              <Field label="Item (ID / Nomenclature)">
+              <Field label="Item">
                 <Select
                   compact
                   label="Item for checkout"
                   value={activeItemId}
-                  options={port.itemOptions.map((o) => ({ value: o.itemId, label: `${o.itemId} - ${o.nomenclature}` }))}
+                  options={port.itemOptions.map((o) => ({ value: o.itemId, label: o.nomenclature }))}
                   onChange={setSelectedItemId}
                 />
+                <span className="ui-form-row">
+                  <code>{activeItemId}</code>
+                  <span>{selectedOpt?.nomenclature ?? ""}</span>
+                </span>
               </Field>
               <Field label="Issued To (Person / Billet)">
                 <Input value={borrower} onChange={(e) => setBorrower(e.target.value)} placeholder="e.g., Sgt J. Doe" />
@@ -243,16 +264,23 @@ export function Custody() {
                 </span>
               </Field>
               {isCalOverdue && (
-                <StatusBanner tone="bad" role="alert" testId="custody-cal-lockout-banner">
-                  {`CAL OVERDUE - LOCKED (${selectedOpt?.calDueDate})`}
-                  <Input
-                    value={calOverrideRef}
-                    onChange={(e) => setCalOverrideRef(e.target.value)}
-                    placeholder="Supervisor waiver ref"
-                    aria-label="Calibration override waiver reference"
-                    data-testid="custody-cal-override-input"
-                  />
-                </StatusBanner>
+                <div className="ui-form-row" role="alert" data-testid="custody-cal-lockout-banner">
+                  <span>
+                    <code>{activeItemId}</code>
+                  </span>
+                  <span>{selectedOpt?.nomenclature ?? ""}</span>
+                  <Badge tone="bad">Calibration overdue</Badge>
+                  <span>Cal due {selectedOpt?.calDueDate}</span>
+                  <Field label="Supervisor waiver">
+                    <Input
+                      value={calOverrideRef}
+                      onChange={(e) => setCalOverrideRef(e.target.value)}
+                      placeholder="Supervisor waiver ref"
+                      aria-label="Calibration override waiver reference"
+                      data-testid="custody-cal-override-input"
+                    />
+                  </Field>
+                </div>
               )}
               <Field label="FOD Return Window">
                 <Select
@@ -280,7 +308,7 @@ export function Custody() {
                   size="compact"
                   onClick={async () => {
                     await port.flagBrokenItem(activeItemId, note.trim() || "Flagged broken in custody flow", null);
-                    setBanner(`Flagged ${activeItemId} broken / unserviceable (surfaced in FSMAO Audit)`);
+                    setLastOutcome("Flagged broken");
                     setNote("");
                   }}
                 >
@@ -354,7 +382,7 @@ export function Custody() {
                           dueHours: extKind === "transfer" ? undefined : extDueHours,
                         }
                       );
-                      setBanner(`Recorded ${extKind} of ${activeItemId} to ${extTo.trim()}`);
+                      setLastOutcome(CUSTODY_EVENT_KIND_LABELS[extKind] ?? extKind);
                       setExtFrom("");
                       setExtTo("");
                       setExtAuthority("");
@@ -371,16 +399,19 @@ export function Custody() {
           </section>
           <section aria-label="Active loaners">
             <div className="ui-form-row">
-              <h3 className="ui-section-title">Active Loaners: {port.activeLoaners.length}</h3>
-              <Button
-                size="compact"
-                variant={unreturnedOnly ? "primary" : "default"}
-                data-testid="custody-unreturned-toggle"
-                aria-pressed={unreturnedOnly}
-                onClick={() => setUnreturnedOnly((v) => !v)}
-              >
-                Unreturned only
-              </Button>
+              <h3 className="ui-section-title">Active Loaners</h3>
+              <SectionTabs
+                ariaLabel="Loaner view"
+                tabs={[
+                  { id: "unreturned", label: "Unreturned", testId: "custody-unreturned-toggle" },
+                  { id: "all", label: "All Events" },
+                ]}
+                activeId={unreturnedOnly ? "unreturned" : "all"}
+                onSelect={(id) => setUnreturnedOnly(id === "unreturned")}
+              />
+              <Badge tone="neutral">{port.activeLoaners.length} unreturned</Badge>
+              <Badge tone="neutral">{port.events.length} events</Badge>
+              {lastOutcome && <Badge tone="ok">{lastOutcome}</Badge>}
             </div>
             <DataTable
               columns={loanerColumns}
@@ -395,9 +426,10 @@ export function Custody() {
 
       {tab === "turnover" && (
         <>
-          <StatusBanner tone="accent" role="alert">
-            <strong>UNSIGNED DRAFT - NOT LEGALLY BINDING</strong> until signed on paper.
-          </StatusBanner>
+          <div className="ui-form-row" role="status">
+            <Badge tone="warn">Unsigned draft</Badge>
+            <span>Not signed</span>
+          </div>
           <section aria-label="Shift snapshot">
             <h3 className="ui-section-title">Shift snapshot</h3>
             <div className="ui-form-row">
@@ -414,7 +446,8 @@ export function Custody() {
                 variant="primary"
                 onClick={async () => {
                   await port.createSnapshot(shiftFrom, shiftTo, turnNote);
-                  setBanner("Saved unsigned shift turnover snapshot draft.");
+                  setBanner("");
+                  setLastOutcome("Snapshot saved");
                   setTurnNote("");
                 }}
               >
@@ -423,17 +456,62 @@ export function Custody() {
             </div>
           </section>
           <section aria-label="Latest turnover diff">
-            <h3 className="ui-section-title">Latest diff</h3>
-            <KeyValueTable
-              rows={[
-                { label: "Previous snapshot", value: port.latestDiff.previousSnapshotId ?? "None" },
-                { label: "Previous snapshot at", value: port.latestDiff.previousSnapshotAtIso ?? "None" },
-                { label: "New loaners", value: port.latestDiff.newLoaners.length.toLocaleString() },
-                { label: "Returned since last", value: port.latestDiff.returnedSinceLast.length.toLocaleString() },
-                { label: "Newly flagged broken", value: port.latestDiff.newlyFlaggedBroken.length.toLocaleString() },
-                { label: "Unlocated delta", value: String(port.latestDiff.unlocatedDelta) },
-              ]}
-            />
+            <div className="ui-form-row">
+              <h3 className="ui-section-title">Latest diff</h3>
+              {lastOutcome && <Badge tone="ok">{lastOutcome}</Badge>}
+              {port.latestDiff.previousSnapshotAtIso && (
+                <span>Previous snapshot {formatDisplayDateTime(port.latestDiff.previousSnapshotAtIso)}</span>
+              )}
+            </div>
+            {(() => {
+              const prev = port.snapshots[0] ?? null;
+              const currentDamaged = new Set(
+                port.events.filter((e) => e.kind === "flag_broken").map((e) => e.itemId),
+              ).size;
+              const measures: Array<{ label: string; previous: number | null; current: number }> = [
+                { label: "Items recorded", previous: prev ? prev.itemCountSnapshot : null, current: port.totalItems },
+                { label: "Loaners out", previous: prev ? prev.openLoanerIds.length : null, current: port.activeLoaners.length },
+                { label: "Unlocated", previous: prev ? prev.unlocatedCountSnapshot : null, current: port.unlocatedCount },
+                { label: "Flagged broken", previous: prev ? prev.damagedItemIds.length : null, current: currentDamaged },
+              ];
+              return (
+                <table className="ui-data-table" aria-label="Turnover diff measures">
+                  <thead>
+                    <tr>
+                      <th>Measure</th>
+                      <th>Previous</th>
+                      <th>Current</th>
+                      <th>Delta</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {measures.map((m) => (
+                      <tr key={m.label}>
+                        <td>{m.label}</td>
+                        <td>{m.previous === null ? "" : m.previous.toLocaleString()}</td>
+                        <td>{m.current.toLocaleString()}</td>
+                        <td>{m.previous === null ? "" : String(m.current - m.previous)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              );
+            })()}
+            {[
+              { label: "New loaner", rows: port.latestDiff.newLoaners },
+              { label: "Returned", rows: port.latestDiff.returnedSinceLast },
+              { label: "Flagged broken", rows: port.latestDiff.newlyFlaggedBroken },
+            ].map((group) => (
+              <div key={group.label}>
+                {group.rows.map((e) => (
+                  <div key={e.eventId} className="ui-form-row">
+                    <Badge tone="neutral">{group.label}</Badge>
+                    <span>{port.itemOptions.find((o) => o.itemId === e.itemId)?.nomenclature ?? e.itemId}</span>
+                    <code>{e.itemId}</code>
+                  </div>
+                ))}
+              </div>
+            ))}
           </section>
           <DataTable
             columns={snapshotColumns}
@@ -442,14 +520,9 @@ export function Custody() {
             emptyMessage="No turnover snapshots recorded yet."
             ariaLabel="Turnover snapshots"
           />
-          <section aria-label="Sub-custody hand receipt">
-            <h3 className="ui-section-title">Sub-Custody Hand-Receipt Wet-Signature Block</h3>
-            <KeyValueTable
-              rows={[
-                { label: "Population", value: port.population || "Active Pack" },
-                { label: "Status", value: "Unsigned draft" },
-              ]}
-            />
+          <section aria-label="Sub-custody hand receipt" className="ui-print-only">
+            <h3 className="ui-section-title">Sub-Custody Hand Receipt</h3>
+            <KeyValueTable rows={[{ label: "Status", value: "Unsigned draft" }]} />
             <div className="ui-sig-grid">
               <div className="ui-sig-line">Outgoing RO Signature &amp; Rank</div>
               <div className="ui-sig-line">Incoming RO Signature &amp; Rank</div>

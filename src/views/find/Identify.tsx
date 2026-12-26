@@ -55,7 +55,7 @@ export function IdentifyBody({ onOpenPlace, onJoinSession, onOpenPlate }: Identi
         <Input
           value={id.fragment}
           onChange={(e) => id.setFragment(e.target.value)}
-          placeholder="A worn number, an etched mark, a name fragment"
+          placeholder="Fragment"
           aria-label="Fragment"
           onKeyDown={(e) => {
             if (e.key === "Enter") id.search();
@@ -74,7 +74,7 @@ export function IdentifyBody({ onOpenPlace, onJoinSession, onOpenPlate }: Identi
             rowKey={(c) => String(c.id)}
             selectedKey={id.chosen ? String(id.chosen.id) : null}
             onSelect={(c) => id.selectCandidate(c)}
-            emptyMessage="No candidate. The fragment stands unmatched."
+            emptyMessage="No candidate"
             ariaLabel="Identify candidates"
           />
         </>

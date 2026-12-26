@@ -53,7 +53,7 @@ export function listKits(db: TrackerDb): Row[] {
 }
 
 export function listRequisitions(db: TrackerDb): Row[] {
-  return db.query("SELECT id FROM requisitions ORDER BY id");
+  return db.query("SELECT id, state FROM requisitions ORDER BY id");
 }
 
 /* ---- CB-SF9: Pure served kit-split derivation ---- */

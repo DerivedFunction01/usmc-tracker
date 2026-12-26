@@ -186,6 +186,8 @@ header.bi-header button:not(.ui-toolbar-btn), .bi-header .gc4-util-btn:not(.ui-t
 .io-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .io-head h3 { margin: 0; font-size: 13.5px; display: inline-flex; align-items: center; gap: 6px; color: var(--bi-ink); }
 .io-sub { font-size: 11.5px; color: var(--bi-ink-muted); margin-top: 2px; }
+.io-sub span + span { margin-left: 8px; }
+.io-print-group-title span + span { margin-left: 10px; }
 .io-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .io-paste-grid { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 8px; align-items: start; }
 .io-paste-side { display: flex; flex-direction: column; gap: 6px; }

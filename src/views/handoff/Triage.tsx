@@ -9,6 +9,7 @@ import {
   FilterBar,
   Input,
   KeyValueTable,
+  Kbd,
   SegmentedControl,
   SplitPane,
   type DataTableColumn,
@@ -47,7 +48,7 @@ export function Triage({ onNavigate }: Props) {
   const [filterMode, setFilterMode] = useState<"all" | "pending" | "triaged">("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [noteDraft, setNoteDraft] = useState("");
-  const [lastAction, setLastAction] = useState("");
+  const [lastAction, setLastAction] = useState<{ label: string; itemId: string } | null>(null);
   const belowDesktop = useBelowDesktop();
 
   const visible = useMemo(() => {
@@ -66,7 +67,7 @@ export function Triage({ onNavigate }: Props) {
   const act = async (status: TriageStatus, locId: string | null) => {
     if (!current) return;
     await inbox.recordDecision(current, status, locId, noteDraft);
-    setLastAction(`${current.itemId} to ${TRIAGE_STATUS_LABELS[status]}${locId ? ` (${locId})` : ""}`);
+    setLastAction({ label: TRIAGE_STATUS_LABELS[status], itemId: current.itemId });
     const idx = visible.findIndex((i) => i.itemId === current.itemId);
     const next = visible[idx + 1] ?? visible[idx - 1] ?? null;
     if (next) setSelectedId(next.itemId);
@@ -74,7 +75,7 @@ export function Triage({ onNavigate }: Props) {
 
   const undo = () => {
     void inbox.undoLast().then((id) => {
-      if (id) setLastAction(`Undid ${id.split(":")[1] ?? id}`);
+      if (id) setLastAction({ label: "Undone", itemId: id.split(":")[1] ?? id });
     });
   };
 
@@ -125,8 +126,7 @@ export function Triage({ onNavigate }: Props) {
       : 0;
 
   const columns: DataTableColumn<TriageQueueItem>[] = [
-    { key: "id", header: "Item", priority: true, cell: (i) => <span className="ui-mono">{i.itemId}</span> },
-    { key: "name", header: "Nomenclature", priority: true, cell: (i) => i.nomenclature },
+    { key: "name", header: "Item", priority: true, cell: (i) => i.nomenclature },
     {
       key: "status",
       header: "Status",
@@ -145,9 +145,9 @@ export function Triage({ onNavigate }: Props) {
       </div>
       <KeyValueTable
         rows={[
-          { label: "Part Number", value: current.partNumber ?? "-" },
-          { label: "NSN", value: current.nsn ?? "-" },
-          { label: "System / Kit", value: current.systemLabel ?? "-" },
+          ...(current.partNumber ? [{ label: "Part Number", value: current.partNumber }] : []),
+          ...(current.nsn ? [{ label: "NSN", value: current.nsn }] : []),
+          ...(current.systemLabel ? [{ label: "System / Kit", value: current.systemLabel }] : []),
           {
             label: "Decision",
             value: current.decision ? TRIAGE_STATUS_LABELS[current.decision.status] : "Pending",
@@ -159,9 +159,12 @@ export function Triage({ onNavigate }: Props) {
         <div className="ui-form-row">
           {current.suggestedLocationIds.length > 0 ? (
             current.suggestedLocationIds.map((locId) => (
-              <Button key={locId} size="touch" onClick={() => void act("assigned", locId)}>
-                Assign {locId}: {inbox.locationNames[locId] ?? locId}
-              </Button>
+              <span key={locId} className="ui-form-row">
+                <code>{locId}</code>
+                <Button size="touch" onClick={() => void act("assigned", locId)}>
+                  Assign {inbox.locationNames[locId] ?? "bay"}
+                </Button>
+              </span>
             ))
           ) : (
             <span className="ui-muted">No sibling bays recorded.</span>
@@ -175,25 +178,45 @@ export function Triage({ onNavigate }: Props) {
           placeholder="Optional inspection or location observation"
         />
       </Field>
+      <div className="ui-form-row" aria-label="Decision keys">
+        <span>
+          <Kbd>b</Kbd> assign
+        </span>
+        <span>
+          <Kbd>u</Kbd> unverified
+        </span>
+        <span>
+          <Kbd>d</Kbd> damaged
+        </span>
+        <span>
+          <Kbd>x</Kbd> duplicate
+        </span>
+        <span>
+          <Kbd>s</Kbd> defer
+        </span>
+        <span>
+          <Kbd>z</Kbd> undo
+        </span>
+      </div>
       <div className="ui-form-row">
         <Button
           size="touch"
           variant="primary"
           onClick={() => void act("assigned", current.suggestedLocationIds[0] ?? null)}
         >
-          Assign Bay (b)
+          Assign Bay
         </Button>
         <Button size="touch" onClick={() => void act("unverified", null)}>
-          Unverified (u)
+          Unverified
         </Button>
         <Button size="touch" variant="danger" onClick={() => void act("damaged", null)}>
-          Damaged (d)
+          Damaged
         </Button>
         <Button size="touch" onClick={() => void act("duplicate", null)}>
-          Duplicate (x)
+          Duplicate
         </Button>
         <Button size="touch" onClick={() => void act("deferred", null)}>
-          Skip / Defer (s)
+          Defer
         </Button>
       </div>
     </div>
@@ -215,25 +238,30 @@ export function Triage({ onNavigate }: Props) {
     <div className="ui-view">
       <div className="ui-view-head">
         <h2 className="ui-view-title">Unlocated Triage Inbox</h2>
-        <span className="ui-view-sub">
-          {inbox.summary.triagedCount.toLocaleString()} of{" "}
-          {inbox.summary.totalUnlocatedFromPack.toLocaleString()} triaged ({pct}%),{" "}
-          {inbox.summary.remainingCount.toLocaleString()} remaining
-        </span>
+        <Badge tone="neutral">{inbox.summary.triagedCount.toLocaleString()} triaged</Badge>
+        <Badge tone="neutral">{inbox.summary.totalUnlocatedFromPack.toLocaleString()} unlocated</Badge>
+        <Badge tone="neutral">{pct}% triaged</Badge>
+        <Badge tone="neutral">{inbox.summary.remainingCount.toLocaleString()} remaining</Badge>
       </div>
       <div className="ui-form-row">
         {(Object.keys(TRIAGE_STATUS_LABELS) as TriageStatus[]).map((st) => (
-          <Badge key={st} tone="neutral">
-            {TRIAGE_STATUS_LABELS[st]}: {inbox.summary.countsByStatus[st]}
-          </Badge>
+          <span key={st} className="ui-form-row">
+            <Badge tone="neutral">{TRIAGE_STATUS_LABELS[st]}</Badge>
+            <span>{inbox.summary.countsByStatus[st]}</span>
+          </span>
         ))}
-        {lastAction && <Badge tone="ok">{lastAction}</Badge>}
+        {lastAction && (
+          <span className="ui-form-row">
+            <Badge tone="ok">{lastAction.label}</Badge>
+            <code>{lastAction.itemId}</code>
+          </span>
+        )}
       </div>
       <FilterBar
         actions={
           <>
             <Button size="compact" onClick={undo} aria-label="Undo last triage decision">
-              Undo (z)
+              Undo
             </Button>
             <Button size="compact" variant="ghost" onClick={() => onNavigate("place")}>
               Place

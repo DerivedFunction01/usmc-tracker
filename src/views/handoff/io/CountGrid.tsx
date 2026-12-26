@@ -8,12 +8,11 @@ import { Check, Grid3x3, Plus } from "lucide-react";
 import {
   Button,
   DataTableSessionGrid,
-  HelpPopover,
   Input,
-  Kbd,
   StatusBanner,
   type DataTableColumn,
 } from "../../../ui";
+import { IO_CELL_STATE_LABELS } from "../../../core/ports/facades/labels";
 import type { IoCatalogItem, IoCommitSource, IoCountEntry } from "../../../core/ports/facades/io";
 
 export interface CountGridProps {
@@ -39,7 +38,7 @@ export function CountGrid({
   onUpdateDraftCount,
   onCommitAllDrafts,
 }: CountGridProps) {
-  const [pasteNotice, setPasteNotice] = useState<string>("");
+  const [pasteNotice, setPasteNotice] = useState<{ applied: number; trimmed: number } | null>(null);
   const inputRefs = useRef<Array<HTMLInputElement | null>>([]);
   const noteRefs = useRef<Array<HTMLInputElement | null>>([]);
   const indexById = useMemo(() => new Map(catalog.map((it, i) => [it.id, i])), [catalog]);
@@ -77,11 +76,8 @@ export function CountGrid({
       }
       applied++;
     }
-    if (lines.length !== remaining) {
-      setPasteNotice(`${applied}/${lines.length} pasted (${lines.length - applied} trimmed)`);
-    } else {
-      setPasteNotice(`${applied} pasted at row ${startIdx + 1}`);
-    }
+    void remaining;
+    setPasteNotice({ applied, trimmed: lines.length - applied });
     return true;
   };
 
@@ -98,7 +94,7 @@ export function CountGrid({
     {
       key: "book",
       header: "Book",
-      cell: (item) => <span className="io-mono">{blindMode ? "MASK" : item.bookQty}</span>,
+      cell: (item) => <span className="io-mono">{blindMode ? "" : item.bookQty}</span>,
     },
     {
       key: "count",
@@ -182,7 +178,7 @@ export function CountGrid({
         const entry = entryFor(item);
         return (
           <span className={`io-state-tag state-${entry.state}`} data-testid={`io-grid-state-${item.id}`}>
-            {entry.state === "skip" ? "SKIP" : entry.state === "zero" ? "0 MISSING" : "COUNTED"}
+            {IO_CELL_STATE_LABELS[entry.state]}
           </span>
         );
       },
@@ -194,7 +190,7 @@ export function CountGrid({
       cell: (item) => {
         const entry = entryFor(item);
         const varVal = entry.state === "skip" ? null : (entry.state === "zero" ? 0 : entry.qty ?? 0) - item.bookQty;
-        return <span className="io-mono">{blindMode || varVal === null ? "-" : varVal > 0 ? `+${varVal}` : varVal}</span>;
+        return <span className="io-mono">{blindMode || varVal === null ? "" : varVal > 0 ? `+${varVal}` : varVal}</span>;
       },
     },
     {
@@ -225,15 +221,8 @@ export function CountGrid({
       <div className="io-head">
         <div>
           <h3>
-            <Grid3x3 size={15} aria-hidden="true" /> Count Grid{" "}
-            <HelpPopover label="Count Grid keyboard help" testId="help-count-grid">
-              <Kbd>Tab</Kbd> <Kbd>Enter</Kbd> <Kbd>↑↓</Kbd> move, <Kbd>+</Kbd> tally +1, <Kbd>Space</Kbd>{" "}
-              toggles SKIP vs 0 MISSING, paste column with <Kbd>Ctrl/Cmd+V</Kbd>.
-            </HelpPopover>
+            <Grid3x3 size={15} aria-hidden="true" /> Count Grid
           </h3>
-          <div className="io-sub">
-            Keys: <Kbd>Tab</Kbd> <Kbd>↑↓</Kbd> <Kbd>+</Kbd> <Kbd>Space</Kbd>
-          </div>
         </div>
         <div className="io-actions">
           <span className="cad-status-inline" data-testid="io-grid-counted-summary">
@@ -254,7 +243,8 @@ export function CountGrid({
 
       {pasteNotice && (
         <StatusBanner tone="warn" compact className="io-status-bar warn" testId="io-grid-paste-notice">
-          {pasteNotice}
+          <span>{pasteNotice.applied} applied</span>
+          <span>{pasteNotice.trimmed} trimmed</span>
         </StatusBanner>
       )}
 

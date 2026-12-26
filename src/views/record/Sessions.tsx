@@ -18,6 +18,7 @@ import {
   type Row,
   type VarianceReasonCode,
 } from "../../core/ports";
+import { REQUISITION_STATE_LABELS } from "../../core/ports/facades/labels";
 import { DowntimePanel } from "./DowntimePanel";
 import { CountWorkspace, itemLabel } from "./CountWorkspace";
 import { SessionClosing } from "./SessionClosing";
@@ -245,9 +246,24 @@ export function Sessions({ operator, selectedSessionId, onSelectSession }: Props
                   onChange={(val) => setReceiptReq(val)}
                   options={[
                     { value: "", label: "Choose requisition" },
-                    ...cs.requisitions.map((r) => ({ value: String(r.id), label: String(r.id) })),
+                    ...cs.requisitions.map((r) => ({
+                      value: String(r.id),
+                      label: REQUISITION_STATE_LABELS[String(r.state ?? "")] ?? "Requisition",
+                    })),
                   ]}
                 />
+                {receiptReq &&
+                  (() => {
+                    const req = cs.requisitions.find((r) => String(r.id) === receiptReq);
+                    return req ? (
+                      <span className="ui-form-row">
+                        <code>{String(req.id)}</code>
+                        <span>
+                          {REQUISITION_STATE_LABELS[String(req.state ?? "")] ?? String(req.state ?? "")}
+                        </span>
+                      </span>
+                    ) : null;
+                  })()}
               </Field>
               <Field label="Quantity received">
                 <Input

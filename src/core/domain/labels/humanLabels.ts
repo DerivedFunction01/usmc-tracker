@@ -160,6 +160,59 @@ export const TRIAGE_STATUS_LABELS: Record<string, string> = {
   damaged: "Damaged",
 };
 
+/** Loaner urgency bands (the Custody loaner table's badge labels). */
+export const LOANER_URGENCY_LABELS: Record<string, string> = {
+  nominal: "Nominal",
+  amber_4h: "Due within 4 hours",
+  red_overdue: "Overdue",
+};
+
+/** Custody event kinds (the Custody event rows' kind labels). */
+export const CUSTODY_EVENT_KIND_LABELS: Record<string, string> = {
+  checkout: "Checked out",
+  return: "Returned",
+  flag_broken: "Flagged broken",
+  transfer: "Transfer",
+  loan: "Loan",
+  subcustody: "Subcustody",
+  replacement_issue: "Replacement issued",
+};
+
+/** Requisition states (the Sessions receipt form's requisition labels). */
+export const REQUISITION_STATE_LABELS: Record<string, string> = {
+  draft: "Draft",
+  requested: "Requested",
+  ordered: "Ordered",
+  received: "Received",
+  cancelled: "Cancelled",
+};
+
+/** I/O batch sources (the I/O audit log's source labels). */
+export const IO_SOURCE_LABELS: Record<string, string> = {
+  paper_ai: "Paper / AI paste",
+  notes: "Notes paste",
+  excel_paste: "Excel paste",
+  grid: "Count grid",
+  undo: "Undo",
+};
+
+/** I/O staged-row warning flags (the Smart Paste staging table's flag labels). */
+export const IO_FLAG_LABELS: Record<string, string> = {
+  AMBIGUOUS: "Ambiguous match",
+  DUPLICATE: "Duplicate",
+  BLANK_VS_ZERO: "Blank or zero",
+  NEGATIVE: "Negative quantity",
+  NON_NUMERIC: "Non-numeric quantity",
+  LARGE_DELTA: "Large delta",
+};
+
+/** I/O count-cell states (the count grid's and staging table's state labels). */
+export const IO_CELL_STATE_LABELS: Record<string, string> = {
+  skip: "Not counted",
+  zero: "Zero, missing",
+  qty: "Counted",
+};
+
 /** MRO pick-path queue item statuses (the pick-path form's row and peek labels). */
 export const MRO_STATUS_LABELS: Record<string, string> = {
   in_crib: "In Crib",

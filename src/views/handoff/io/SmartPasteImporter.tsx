@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { AlertTriangle, Check, Copy, Download, FileInput as FileInputIcon, Sparkles } from "lucide-react";
 import { buildRejectedRowsCsv, parseSmartPaste, triggerTextDownload } from "./ioMatcher";
 import { Button, Select, Textarea } from "../../../ui";
+import { IO_CELL_STATE_LABELS, IO_FLAG_LABELS } from "../../../core/ports/facades/labels";
 import {
   AI_PROMPT_TEMPLATE,
   SAMPLE_AI_TSV_INPUT,
@@ -123,7 +124,9 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
         <div>
           <h3><FileInputIcon size={15} aria-hidden="true" /> Smart Paste</h3>
           <div className="io-sub">
-            Offline (TSV, CSV, JSON)
+            <span>TSV</span>
+            <span>CSV</span>
+            <span>JSON</span>
           </div>
         </div>
         <div className="io-actions">
@@ -207,8 +210,8 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
             <tbody>
               {staged.map((r) => {
                 const matched = r.selectedItemId ? catalogById.get(r.selectedItemId) : null;
-                const beforeText = !matched ? "-" : blindMode ? "MASKED" : String(matched.bookQty);
-                const afterText = r.afterState === "skip" ? "SKIP" : r.afterState === "zero" ? "0 MISSING" : String(r.afterQty);
+                const beforeText = !matched ? "" : blindMode ? "" : String(matched.bookQty);
+                const afterText = r.afterState === "skip" ? IO_CELL_STATE_LABELS.skip : r.afterState === "zero" ? IO_CELL_STATE_LABELS.zero : String(r.afterQty);
                 const varVal = matched && (r.afterState === "qty" || r.afterState === "zero") ? (r.afterQty ?? 0) - matched.bookQty : null;
                 const varText = blindMode || varVal === null ? "-" : varVal > 0 ? `+${varVal}` : String(varVal);
                 return (
@@ -217,22 +220,29 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
                     <td className="io-src-cell"><code>{r.sourceText}</code></td>
                     <td>
                       {matched && !r.flags.includes("AMBIGUOUS") ? (
-                        <span className="io-name-ellipsis" title={matched.name}><code>{matched.id}</code>: {matched.name}</span>
+                        <span>
+                          <code>{matched.id}</code>
+                          <span>{matched.name}</span>
+                        </span>
                       ) : (
-                        <Select
-                          className="amv-select io-inline-select"
-                          compact
-                          label={`Select item for row ${r.rowNum}`}
-                          value={r.selectedItemId || ""}
-                          onChange={(val) => updateRow(r.rowNum, { selectedItemId: val || null })}
-                          options={[
-                            { value: "", label: `Pick match (${r.candidates.length})...` },
-                            ...r.candidates.map((c) => ({
-                              value: c.item.id,
-                              label: `[${c.confidence}%] ${c.item.id} ${c.item.name.slice(0, 26)}`,
-                            })),
-                          ]}
-                        />
+                        <span>
+                          <Select
+                            className="amv-select io-inline-select"
+                            compact
+                            label={`Select item for row ${r.rowNum}`}
+                            value={r.selectedItemId || ""}
+                            onChange={(val) => updateRow(r.rowNum, { selectedItemId: val || null })}
+                            options={[
+                              { value: "", label: "Pick match" },
+                              ...r.candidates.map((c) => ({
+                                value: c.item.id,
+                                label: c.item.name,
+                              })),
+                            ]}
+                          />
+                          {r.candidates[0] && <span>{r.candidates[0].confidence}% match</span>}
+                          <span>{r.candidates.length} candidates</span>
+                        </span>
                       )}
                     </td>
                     <td><span className="io-mono">{r.confidence}%</span></td>
@@ -264,10 +274,10 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
                       <div className="io-flags">
                         {r.flags.map((f) => (
                           <span key={f} className="io-flag-amber" data-flag={f}>
-                            <AlertTriangle size={10} aria-hidden="true" /> {f}
+                            <AlertTriangle size={10} aria-hidden="true" /> {IO_FLAG_LABELS[f] ?? f}
                           </span>
                         ))}
-                        {r.flags.length === 0 && <span className="io-ok-txt">VALID</span>}
+                        {r.flags.length === 0 && <span className="io-ok-txt">Valid</span>}
                         {r.flags.includes("DUPLICATE") && (
                           <Select
                             className="amv-select io-inline-select"

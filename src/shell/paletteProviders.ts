@@ -55,7 +55,7 @@ export function buildPaletteProviders(args: {
           name: it.label,
           code: it.id,
           type: "Record",
-          hint: it.partNumber || it.nsn || undefined,
+          hint: it.rootBayName || undefined,
           run: land("item", it.id),
         }));
       },
@@ -100,7 +100,7 @@ export function buildPaletteProviders(args: {
           name: String(s.scope_ref || s.id),
           code: String(s.id),
           type: "Session",
-          hint: s.state ? String(s.state) : undefined,
+          hint: s.scope_label ? String(s.scope_label) : s.state_label ? String(s.state_label) : undefined,
           run: () => navigate("sessions", String(s.id)),
         }));
       },

@@ -29,6 +29,8 @@ import {
   triggerTextDownload,
 } from "./ioMatcher";
 import { useRecordsExport } from "../../../core/ports";
+import { IO_SOURCE_LABELS } from "../../../core/ports/facades/labels";
+import { formatDisplayDateTime } from "../../../core/ports/facades/dates";
 import {
   EXPORT_PROFILES,
   buildInitialCatalog,
@@ -105,7 +107,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
       batchId,
       timestamp: new Date().toISOString(),
       sourceMode,
-      operatorLabel: operator || "local-operator",
+      operatorLabel: operator || "",
       rowCount: diffs.length,
       note,
       reversesBatchId,
@@ -154,7 +156,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
         batchId: undoBatchId,
         timestamp: new Date().toISOString(),
         sourceMode: "undo",
-        operatorLabel: operator || "local-operator",
+        operatorLabel: operator || "",
         rowCount: revDiffs.length,
         note: `Compensating undo of ${target.batchId}`,
         reversesBatchId: target.batchId,
@@ -268,11 +270,11 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
       <div className="io-top-bar wa-no-print">
         <div>
           <div className="cad-status-strip">
-            <span className="cad-strip-item"><span className={`cad-dot${snapshot ? " ok" : " warn"}`} aria-hidden="true" />{snapshot ? `Snapshot ${snapshot.snapshotId}` : "No Snapshot Frozen"}</span>
-            <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" />{blindMode ? "Blind Mode (Book Masked)" : "Book Mode"}</span>
-            <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" />{auditLog.length} Batch(es)</span>
+            <span className="cad-strip-item"><span className={`cad-dot${snapshot ? " ok" : " warn"}`} aria-hidden="true" /><span>Snapshot</span><span>{snapshot ? snapshot.label : "None frozen"}</span></span>
+            <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" /><span>{blindMode ? "Blind" : "Book"}</span></span>
+            <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" /><span>{auditLog.length}</span><span>Batches</span></span>
           </div>
-          <h2 className="sm-title">I/O Staging and Export (Offline)</h2>
+          <h2 className="sm-title">I/O Staging and Export</h2>
         </div>
 
         <div className="io-actions">
@@ -292,7 +294,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
             onClick={() => setBlindMode((v) => !v)}
           >
             {blindMode ? <EyeOff size={12} aria-hidden="true" /> : <Eye size={12} aria-hidden="true" />}
-            {blindMode ? " Reveal Diff" : " Blind"}
+            Blind
           </Button>
         </div>
       </div>
@@ -309,9 +311,13 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
           { id: "grid", label: "Grid", icon: <Grid3x3 size={14} aria-hidden="true" />, testId: "io-tab-grid" },
           { id: "print", label: "Print", icon: <Printer size={14} aria-hidden="true" />, testId: "io-tab-print" },
           { id: "export", label: "Export", icon: <Download size={14} aria-hidden="true" />, testId: "io-tab-export" },
-          { id: "audit", label: `Audit Log (${auditLog.length})`, icon: <History size={14} aria-hidden="true" />, testId: "io-tab-audit" },
+          { id: "audit", label: "Audit Log", icon: <History size={14} aria-hidden="true" />, testId: "io-tab-audit" },
         ]}
       />
+      <span className="cad-status-inline">
+        <span>{auditLog.length}</span>
+        <span>batches</span>
+      </span>
 
       {activeTab === "paste" && (
         <SmartPasteImporter
@@ -351,13 +357,16 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
             <div>
               <h3><Download size={15} aria-hidden="true" /> Exports</h3>
               <div className="io-sub">
-                TSV, CSV, JSON, XLSX
+                <span>TSV</span>
+                <span>CSV</span>
+                <span>JSON</span>
+                <span>XLSX</span>
               </div>
             </div>
             <Checkbox
               checked={guardLeadingZeros}
               onChange={(checked) => setGuardLeadingZeros(checked)}
-              label="Guard leading zeros (=&quot;0042&quot;)"
+              label="Guard leading zeros"
             />
           </div>
 
@@ -422,10 +431,6 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
             </div>
           )}
 
-          <StatusBanner tone="ok" compact icon={<Check size={13} aria-hidden="true" />} className="io-status-bar ok" testId="io-xlsx-ready-note">
-            Workbook ready (.xlsx)
-          </StatusBanner>
-
           {exportMsg && (
             <StatusBanner tone="ok" compact icon={<Check size={13} aria-hidden="true" />} className="io-status-bar ok" testId="io-export-msg">
               {exportMsg}
@@ -456,7 +461,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
           </div>
 
           {auditLog.length === 0 ? (
-            <EmptyState message="No batches yet." action={<Button size="compact" variant="ghost" className="amv-link-btn" onClick={() => setActiveTab("paste")}>Go to Paste →</Button>} />
+            <EmptyState message="No batches yet." action={<Button size="compact" variant="ghost" className="amv-link-btn" onClick={() => setActiveTab("paste")}>Paste</Button>} />
           ) : (
             <div className="io-table-wrap">
               <table className="ui-data-table sm-q-table" aria-label="Immutable batch audit log">
@@ -475,14 +480,15 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
                   {[...auditLog].reverse().map((b) => (
                     <tr key={b.batchId} data-testid={`io-audit-row-${b.batchId}`}>
                       <td><code>{b.batchId}</code></td>
-                      <td className="io-mono">{b.timestamp.slice(11, 19)}Z</td>
-                      <td><code>{b.sourceMode}</code></td>
+                      <td>{formatDisplayDateTime(b.timestamp)}</td>
+                      <td><span className="io-flag-amber">{IO_SOURCE_LABELS[b.sourceMode] ?? b.sourceMode}</span></td>
                       <td>{b.operatorLabel}</td>
                       <td className="io-mono">{b.rowCount}</td>
                       <td>
                       <div className="io-audit-note-cell">
                         <span>{b.note}</span>
-                        {b.undoneByBatchId && <span className="io-flag-amber io-audit-badge-gap">UNDONE → {b.undoneByBatchId}</span>}
+                        {b.undoneByBatchId && <span className="io-flag-amber io-audit-badge-gap">Undone</span>}
+                        {b.undoneByBatchId && <code>{b.undoneByBatchId}</code>}
                       </div>
                     </td>
                       <td>
@@ -495,9 +501,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
                           >
                             <RotateCcw size={10} aria-hidden="true" /> Undo Batch
                           </Button>
-                        ) : (
-                          <span className="io-mono">-</span>
-                        )}
+                        ) : null}
                       </td>
                     </tr>
                   ))}

@@ -27,7 +27,7 @@ dialog.ui-modal::backdrop { background: var(--gc4-c-069); }
 .ui-palette-list { display: flex; flex-direction: column; gap: 1px; margin-top: 8px; max-height: 50vh; overflow-y: auto; }
 .ui-palette-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: var(--row-h); padding: 4px 8px; font: inherit; font-size: 13px; text-align: left; color: var(--text); background: transparent; border: 1px solid transparent; border-radius: var(--radius-sm); cursor: pointer; box-sizing: border-box; }
 .ui-palette-item.is-active { background: var(--accent-soft); border-color: var(--border); }
-.ui-palette-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-palette-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1 1 auto; }
 .ui-palette-meta { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; }
 .ui-palette-hint { color: var(--muted); font-size: 11.5px; }
 .ui-palette-empty { padding: 10px; color: var(--muted); font-size: 12.5px; }
