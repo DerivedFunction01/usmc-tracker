@@ -13,6 +13,7 @@ export type ViewKey =
   | "io"
   | "mmp"
   | "wp"
+  | "checklists"
   | "readiness"
   | "settings"
   | "locate";
@@ -28,6 +29,7 @@ export const VALID_VIEWS: readonly ViewKey[] = [
   "io",
   "mmp",
   "wp",
+  "checklists",
   "readiness",
   "settings",
   "locate",

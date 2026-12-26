@@ -69,8 +69,7 @@ const Place = lazy(() => import("../views/find/Place").then((m) => ({ default: m
 const IdentifySheet = lazy(() => import("../views/find/Identify").then((m) => ({ default: m.IdentifySheet })));
 const Work = lazy(() => import("../views/record/Work").then((m) => ({ default: m.Work })));
 const Readiness = lazy(() => import("../views/plan/Readiness").then((m) => ({ default: m.Readiness })));
-const Mmp = lazy(() => import("../views/plan/Mmp").then((m) => ({ default: m.Mmp })));
-const WorkPackages = lazy(() => import("../views/plan/WorkPackages").then((m) => ({ default: m.WorkPackages })));
+const Plan = lazy(() => import("../views/plan/Plan").then((m) => ({ default: m.Plan })));
 
 const PrintStudio = lazy(() => import("../views/handoff/PrintStudio").then((m) => ({ default: m.PrintStudio })));
 const IoWorkspace = lazy(() => import("../views/handoff/IoWorkspace").then((m) => ({ default: m.IoWorkspace })));
@@ -617,23 +616,17 @@ export function App() {
             {view === "audit" && <AuditPacket onNavigate={navigate} />}
             {view === "print-studio" && <PrintStudio onNavigate={navigate} />}
             {view === "io" && <IoWorkspace operator={operator} />}
-            {view === "mmp" && (
-              <Mmp
+            {(view === "mmp" || view === "wp" || view === "checklists") && (
+              <Plan
+                standing={view === "mmp" ? "mmp" : view === "wp" ? "packages" : "checklists"}
                 tasks={mmpTasks}
                 refDate={MMP_REF_DATE}
                 onTasksChange={setMmpTasks}
+                packId={analytics.packId}
+                onSpawnMmpTasks={(added) => setMmpTasks((prev) => [...prev, ...added])}
                 onNavigate={navigate}
                 writeGateOpen={boardWriteGate}
                 onWriteToken={submitBoardWriteToken}
-              />
-            )}
-            {view === "wp" && (
-              <WorkPackages
-                packId={analytics.packId}
-                refDate={MMP_REF_DATE}
-                existingMmpTasks={mmpTasks}
-                onSpawnMmpTasks={(added) => setMmpTasks((prev) => [...prev, ...added])}
-                onNavigate={navigate}
               />
             )}
             {view === "readiness" && (

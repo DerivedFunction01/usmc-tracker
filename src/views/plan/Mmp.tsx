@@ -21,13 +21,16 @@ export interface MmpProps {
    * act that needs it, and submitting it retries the write. */
   writeGateOpen?: boolean;
   onWriteToken?: (token: string) => void;
+  /** Standing form: the destination's head carries the frame;
+   * the board's own title line does not render. */
+  bare?: boolean;
 }
 
 type MmpSubView = "kanban" | "calendar";
 
 /** MMP: the Board and Calendar forms under SectionTabs, over the
  * shell-owned task record. */
-export function Mmp({ tasks, refDate, onTasksChange, onNavigate, writeGateOpen, onWriteToken }: MmpProps) {
+export function Mmp({ tasks, refDate, onTasksChange, onNavigate, writeGateOpen, onWriteToken, bare }: MmpProps) {
   const [subView, setSubView] = useState<MmpSubView>("kanban");
   const [tokenDraft, setTokenDraft] = useState("");
   const exceptions = buildNodeExceptionMap(tasks, refDate);
@@ -37,9 +40,11 @@ export function Mmp({ tasks, refDate, onTasksChange, onNavigate, writeGateOpen, 
 
   return (
     <div className="ui-view">
-      <div className="ui-view-head">
-        <h2 className="ui-view-title">MMP - Master Maintenance Plan</h2>
-      </div>
+      {!bare && (
+        <div className="ui-view-head">
+          <h2 className="ui-view-title">MMP - Master Maintenance Plan</h2>
+        </div>
+      )}
       {writeGateOpen && (
         <form
           className="ui-form-row"

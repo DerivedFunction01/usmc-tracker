@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Calendar, CheckSquare, Copy, Download, Layers, Plus, Snowflake, Upload } from "lucide-react";
 import { humanLabel, VERDICT_LABELS } from "../../core/ports/facades/labels";
-import { Badge, Button, Checkbox, Input, PaginationBar, Select, Textarea, usePagination } from "../../ui";
+import { Badge, Button, Checkbox, EmptyState, Input, PaginationBar, Select, Textarea, usePagination } from "../../ui";
 import { triggerBlobDownload, type MmpTask } from "../../core/ports/facades/mmp";
 import { triggerFieldCountXlsxDownload, triggerXlsxDownload } from "../../core/ports/facades/xlsx";
 import {
@@ -339,6 +339,23 @@ export function WorkPackagesPanel({
         </div>
       )}
 
+      {wps.length === 0 ? (
+        <EmptyState
+          testId="wp-empty"
+          message="No work packages stand on this pack."
+          detail="Author the first package, or stage a requirements intake."
+          action={
+            <Button
+              size="compact"
+              variant="primary"
+              data-testid="wp-empty-new"
+              onClick={() => setAuthorMode("new")}
+            >
+              <Plus size={12} aria-hidden="true" /> New package
+            </Button>
+          }
+        />
+      ) : (
       <div className="wp-list" role="list">
         {wpPager.pageItems.map((wp) => {
           const run = runByWp.get(wp.wp_uid);
@@ -485,16 +502,19 @@ export function WorkPackagesPanel({
           );
         })}
       </div>
-      <PaginationBar
-        page={wpPager.page}
-        totalPages={wpPager.totalPages}
-        totalItems={wpPager.totalItems}
-        pageSize={wpPager.pageSize}
-        pageSizes={wpPager.pageSizes}
-        onPageChange={wpPager.setPage}
-        onPageSizeChange={wpPager.setPageSize}
-        label="Work packages pagination"
-      />
+      )}
+      {wps.length > 0 && (
+        <PaginationBar
+          page={wpPager.page}
+          totalPages={wpPager.totalPages}
+          totalItems={wpPager.totalItems}
+          pageSize={wpPager.pageSize}
+          pageSizes={wpPager.pageSizes}
+          onPageChange={wpPager.setPage}
+          onPageSizeChange={wpPager.setPageSize}
+          label="Work packages pagination"
+        />
+      )}
     </section>
   );
 }
