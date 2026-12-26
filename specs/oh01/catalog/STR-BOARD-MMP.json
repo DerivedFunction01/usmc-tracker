@@ -1,0 +1,45 @@
+{
+  "family_id": "STR-BOARD-MMP",
+  "group": "Admin & Ops",
+  "label": "Whiteboard / Magnetic Status / MMP Board",
+  "status": "new_missing",
+  "containment_class": "document",
+  "dimensions_m": {
+    "w": 2.44,
+    "d": 0.1,
+    "h": 1.22
+  },
+  "clearance_m": {
+    "front": 1.22,
+    "rear": 0.0,
+    "left": 0.15,
+    "right": 0.15,
+    "overhead": 0.1
+  },
+  "parameters": {},
+  "sizing_variants": [],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-BOARD-WHITE",
+      "label": "White / Slate Frame",
+      "category": "functional_safety",
+      "material": "porcelain_enamel",
+      "standard_ref": "Magnetic MMP status board",
+      "color_tokens": {
+        "primary": "#F1F5F9",
+        "secondary": "#CBD5E1",
+        "accent": "#334155",
+        "dusk_primary": "#E2E8F0",
+        "stroke": "#475569"
+      }
+    }
+  ],
+  "personas": [
+    "P5",
+    "P6",
+    "P8"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "wall_back",
+  "overlay_default": "count_state"
+}

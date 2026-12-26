@@ -1,0 +1,184 @@
+{
+  "family_id": "STR-WORK-BENCH",
+  "group": "Shop Support",
+  "label": "Work Table / Bench",
+  "status": "tracked_oh06",
+  "containment_class": "surface",
+  "dimensions_m": {
+    "w": 1.52,
+    "d": 0.76,
+    "h": 0.86
+  },
+  "clearance_m": {
+    "front": 1.07,
+    "rear": 0.05,
+    "left": 0.3,
+    "right": 0.3,
+    "overhead": 0.75
+  },
+  "parameters": {},
+  "sizing_variants": [
+    {
+      "variant_id": "VAR-BENCH-482430-ADM",
+      "label": "48x24x30 in, admin/layout bench",
+      "dims_in": {
+        "w": 48,
+        "d": 24,
+        "h": 30
+      },
+      "dims_m": {
+        "w": 1.22,
+        "d": 0.61,
+        "h": 0.76
+      },
+      "clearance_m": {
+        "front": 1.07,
+        "rear": 0.05,
+        "left": 0.15,
+        "right": 0.15,
+        "overhead": 0.6
+      },
+      "load_rating_lb": 500,
+      "config": {
+        "duty": "admin"
+      }
+    },
+    {
+      "variant_id": "VAR-BENCH-603034-SHP",
+      "label": "60x30x34 in, standard shop bench",
+      "dims_in": {
+        "w": 60,
+        "d": 30,
+        "h": 34
+      },
+      "dims_m": {
+        "w": 1.52,
+        "d": 0.76,
+        "h": 0.86
+      },
+      "clearance_m": {
+        "front": 1.07,
+        "rear": 0.05,
+        "left": 0.3,
+        "right": 0.3,
+        "overhead": 0.75
+      },
+      "load_rating_lb": 1200,
+      "config": {
+        "duty": "shop"
+      }
+    },
+    {
+      "variant_id": "VAR-BENCH-723034-HVY",
+      "label": "72x30x34 in, heavy steel-top bench",
+      "dims_in": {
+        "w": 72,
+        "d": 30,
+        "h": 34
+      },
+      "dims_m": {
+        "w": 1.83,
+        "d": 0.76,
+        "h": 0.86
+      },
+      "clearance_m": {
+        "front": 1.22,
+        "rear": 0.05,
+        "left": 0.3,
+        "right": 0.3,
+        "overhead": 0.9
+      },
+      "load_rating_lb": 2000,
+      "config": {
+        "duty": "heavy"
+      }
+    },
+    {
+      "variant_id": "VAR-BENCH-963634-ASM",
+      "label": "96x36x34 in, assembly/teardown table",
+      "dims_in": {
+        "w": 96,
+        "d": 36,
+        "h": 34
+      },
+      "dims_m": {
+        "w": 2.44,
+        "d": 0.91,
+        "h": 0.86
+      },
+      "clearance_m": {
+        "front": 1.22,
+        "rear": 0.91,
+        "left": 0.6,
+        "right": 0.6,
+        "overhead": 1.0
+      },
+      "load_rating_lb": 3000,
+      "config": {
+        "duty": "assembly"
+      }
+    },
+    {
+      "variant_id": "VAR-BENCH-723036-ADJ",
+      "label": "72x30x36 in, height-adjustable bench",
+      "dims_in": {
+        "w": 72,
+        "d": 30,
+        "h": 36
+      },
+      "dims_m": {
+        "w": 1.83,
+        "d": 0.76,
+        "h": 0.91
+      },
+      "clearance_m": {
+        "front": 1.22,
+        "rear": 0.05,
+        "left": 0.3,
+        "right": 0.3,
+        "overhead": 0.9
+      },
+      "load_rating_lb": 1500,
+      "config": {
+        "adjustable": true
+      }
+    }
+  ],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-GREY-MATTE",
+      "label": "Industrial Grey Matte Powder Coat",
+      "category": "functional_safety",
+      "material": "matte_powder_coat",
+      "standard_ref": "General storage default",
+      "color_tokens": {
+        "primary": "#6B7280",
+        "secondary": "#4B5563",
+        "accent": "#9CA3AF",
+        "dusk_primary": "#8B95A5",
+        "stroke": "#1F2937"
+      }
+    },
+    {
+      "finish_id": "FIN-WOOD-DUNNAGE",
+      "label": "Unpainted Wood Dunnage / Pine Crate",
+      "category": "shop_finish",
+      "material": "unpainted_wood",
+      "color_tokens": {
+        "primary": "#B08968",
+        "secondary": "#7F5539",
+        "accent": "#DDB892",
+        "dusk_primary": "#C69F7E",
+        "stroke": "#4E3422"
+      }
+    }
+  ],
+  "personas": [
+    "P1",
+    "P5",
+    "P10"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "floor_grid",
+  "overlay_default": "locatedness"
+}

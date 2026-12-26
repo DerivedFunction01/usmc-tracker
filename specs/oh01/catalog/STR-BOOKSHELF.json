@@ -1,0 +1,45 @@
+{
+  "family_id": "STR-BOOKSHELF",
+  "group": "Admin & Ops",
+  "label": "Bookshelf / Publications Shelf",
+  "status": "tracked_oh06",
+  "containment_class": "document",
+  "dimensions_m": {
+    "w": 0.91,
+    "d": 0.3,
+    "h": 1.83
+  },
+  "clearance_m": {
+    "front": 0.91,
+    "rear": 0.05,
+    "left": 0.05,
+    "right": 0.05,
+    "overhead": 0.15
+  },
+  "parameters": {},
+  "sizing_variants": [],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-GREY-MATTE",
+      "label": "Industrial Grey Matte Powder Coat",
+      "category": "functional_safety",
+      "material": "matte_powder_coat",
+      "standard_ref": "General storage default",
+      "color_tokens": {
+        "primary": "#6B7280",
+        "secondary": "#4B5563",
+        "accent": "#9CA3AF",
+        "dusk_primary": "#8B95A5",
+        "stroke": "#1F2937"
+      }
+    }
+  ],
+  "personas": [
+    "P5",
+    "P6",
+    "P8"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "wall_back",
+  "overlay_default": "last_verified"
+}

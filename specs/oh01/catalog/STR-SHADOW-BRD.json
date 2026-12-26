@@ -1,0 +1,44 @@
+{
+  "family_id": "STR-SHADOW-BRD",
+  "group": "Racking & Storage",
+  "label": "Shadow Board / Tool Board",
+  "status": "tracked_oh06",
+  "containment_class": "slot",
+  "dimensions_m": {
+    "w": 1.22,
+    "d": 0.1,
+    "h": 1.52
+  },
+  "clearance_m": {
+    "front": 0.91,
+    "rear": 0.0,
+    "left": 0.1,
+    "right": 0.1,
+    "overhead": 0.15
+  },
+  "parameters": {},
+  "sizing_variants": [],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-GREY-MATTE",
+      "label": "Industrial Grey Matte Powder Coat",
+      "category": "functional_safety",
+      "material": "matte_powder_coat",
+      "standard_ref": "General storage default",
+      "color_tokens": {
+        "primary": "#6B7280",
+        "secondary": "#4B5563",
+        "accent": "#9CA3AF",
+        "dusk_primary": "#8B95A5",
+        "stroke": "#1F2937"
+      }
+    }
+  ],
+  "personas": [
+    "P1",
+    "P2"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "wall_back",
+  "overlay_default": "shortfall"
+}

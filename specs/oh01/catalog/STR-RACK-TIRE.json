@@ -1,0 +1,45 @@
+{
+  "family_id": "STR-RACK-TIRE",
+  "group": "Racking & Storage",
+  "label": "Heavy Vehicle Tire Rack",
+  "status": "new_missing",
+  "containment_class": "bulk",
+  "dimensions_m": {
+    "w": 2.44,
+    "d": 0.61,
+    "h": 2.13
+  },
+  "clearance_m": {
+    "front": 1.8,
+    "rear": 0.1,
+    "left": 0.1,
+    "right": 0.1,
+    "overhead": 0.5
+  },
+  "parameters": {},
+  "sizing_variants": [],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-GREY-MATTE",
+      "label": "Industrial Grey Matte Powder Coat",
+      "category": "functional_safety",
+      "material": "matte_powder_coat",
+      "standard_ref": "General storage default",
+      "color_tokens": {
+        "primary": "#6B7280",
+        "secondary": "#4B5563",
+        "accent": "#9CA3AF",
+        "dusk_primary": "#8B95A5",
+        "stroke": "#1F2937"
+      }
+    }
+  ],
+  "personas": [
+    "P1",
+    "P4",
+    "P10"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "floor_grid",
+  "overlay_default": "fullness"
+}

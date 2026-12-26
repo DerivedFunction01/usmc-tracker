@@ -1,0 +1,55 @@
+{
+  "family_id": "STR-CTX-STAGING",
+  "group": "Racking & Storage",
+  "label": "Outdoor Staging Stacks (YARD-05)",
+  "status": "context_only",
+  "containment_class": "bulk",
+  "dimensions_m": {
+    "w": 4.88,
+    "d": 2.44,
+    "h": 1.83
+  },
+  "clearance_m": {
+    "front": 2.4,
+    "rear": 0.6,
+    "left": 0.6,
+    "right": 0.6,
+    "overhead": 1.0
+  },
+  "parameters": {},
+  "sizing_variants": [],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-WOOD-DUNNAGE",
+      "label": "Unpainted Wood Dunnage / Pine Crate",
+      "category": "shop_finish",
+      "material": "unpainted_wood",
+      "color_tokens": {
+        "primary": "#B08968",
+        "secondary": "#7F5539",
+        "accent": "#DDB892",
+        "dusk_primary": "#C69F7E",
+        "stroke": "#4E3422"
+      }
+    },
+    {
+      "finish_id": "FIN-GALV-STEEL",
+      "label": "Galvanized Steel",
+      "category": "shop_finish",
+      "material": "galvanized_steel",
+      "color_tokens": {
+        "primary": "#94A3B8",
+        "secondary": "#64748B",
+        "accent": "#CBD5E1",
+        "dusk_primary": "#A8B5C7",
+        "stroke": "#334155"
+      }
+    }
+  ],
+  "personas": [
+    "P7"
+  ],
+  "basis_tag": "held",
+  "snap_class": "bay_envelope",
+  "overlay_default": "fullness"
+}

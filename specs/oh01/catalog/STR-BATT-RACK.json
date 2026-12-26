@@ -1,0 +1,58 @@
+{
+  "family_id": "STR-BATT-RACK",
+  "group": "Utilities & Power",
+  "label": "Battery Charging Rack / Maintainer Bench",
+  "status": "new_missing",
+  "containment_class": "surface",
+  "dimensions_m": {
+    "w": 1.22,
+    "d": 0.61,
+    "h": 1.52
+  },
+  "clearance_m": {
+    "front": 1.07,
+    "rear": 0.15,
+    "left": 0.15,
+    "right": 0.15,
+    "overhead": 0.45
+  },
+  "parameters": {},
+  "sizing_variants": [],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-CHARCOAL-SLATE",
+      "label": "Charcoal Slate",
+      "category": "functional_safety",
+      "material": "matte_powder_coat",
+      "standard_ref": "Heavy workshop frame",
+      "color_tokens": {
+        "primary": "#374151",
+        "secondary": "#1F2937",
+        "accent": "#9CA3AF",
+        "dusk_primary": "#64748B",
+        "stroke": "#111827"
+      }
+    },
+    {
+      "finish_id": "FIN-BRUSHED-SS",
+      "label": "Brushed Stainless Steel",
+      "category": "shop_finish",
+      "material": "brushed_stainless",
+      "color_tokens": {
+        "primary": "#B0B7C0",
+        "secondary": "#7E8792",
+        "accent": "#DCE2E8",
+        "dusk_primary": "#C4CBD4",
+        "stroke": "#374151"
+      }
+    }
+  ],
+  "personas": [
+    "P1",
+    "P4",
+    "P10"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "wall_back",
+  "overlay_default": "last_verified"
+}

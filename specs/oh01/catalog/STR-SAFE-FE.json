@@ -1,0 +1,46 @@
+{
+  "family_id": "STR-SAFE-FE",
+  "group": "Safety",
+  "label": "Fire Extinguisher Station",
+  "status": "new_missing",
+  "containment_class": "none",
+  "dimensions_m": {
+    "w": 0.36,
+    "d": 0.3,
+    "h": 0.71
+  },
+  "clearance_m": {
+    "front": 0.91,
+    "rear": 0.05,
+    "left": 0.15,
+    "right": 0.15,
+    "overhead": 0.3
+  },
+  "parameters": {},
+  "sizing_variants": [],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-SAFETY-RED",
+      "label": "Safety Red",
+      "category": "functional_safety",
+      "material": "gloss_enamel_coat",
+      "standard_ref": "OSHA/NFPA",
+      "color_tokens": {
+        "primary": "#B91C1C",
+        "secondary": "#7F1D1D",
+        "accent": "#E5E7EB",
+        "dusk_primary": "#E04F4F",
+        "stroke": "#450A0A"
+      }
+    }
+  ],
+  "personas": [
+    "P1",
+    "P4",
+    "P8",
+    "P10"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "wall_back",
+  "overlay_default": "last_verified"
+}

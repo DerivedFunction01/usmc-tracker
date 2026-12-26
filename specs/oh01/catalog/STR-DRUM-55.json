@@ -1,0 +1,120 @@
+{
+  "family_id": "STR-DRUM-55",
+  "group": "HAZMAT & POL",
+  "label": "Drum Family (15/30/55-gal)",
+  "status": "tracked_oh06",
+  "containment_class": "liquid",
+  "dimensions_m": {
+    "w": 0.58,
+    "d": 0.58,
+    "h": 0.89
+  },
+  "clearance_m": {
+    "front": 0.75,
+    "rear": 0.15,
+    "left": 0.15,
+    "right": 0.15,
+    "overhead": 0.45
+  },
+  "parameters": {},
+  "sizing_variants": [
+    {
+      "variant_id": "VAR-DRUM-15G",
+      "label": "14.5x14.5x26.5 in, 15-gal poly drum",
+      "dims_in": {
+        "w": 14.5,
+        "d": 14.5,
+        "h": 26.5
+      },
+      "dims_m": {
+        "w": 0.37,
+        "d": 0.37,
+        "h": 0.67
+      },
+      "clearance_m": {
+        "front": 0.45,
+        "rear": 0.1,
+        "left": 0.1,
+        "right": 0.1,
+        "overhead": 0.4
+      },
+      "load_rating_lb": 200,
+      "config": {
+        "capacity_gal": 15
+      }
+    },
+    {
+      "variant_id": "VAR-DRUM-30G",
+      "label": "19.0x19.0x29.0 in, 30-gal tight-head drum",
+      "dims_in": {
+        "w": 19.0,
+        "d": 19.0,
+        "h": 29.0
+      },
+      "dims_m": {
+        "w": 0.48,
+        "d": 0.48,
+        "h": 0.74
+      },
+      "clearance_m": {
+        "front": 0.6,
+        "rear": 0.15,
+        "left": 0.15,
+        "right": 0.15,
+        "overhead": 0.45
+      },
+      "load_rating_lb": 400,
+      "config": {
+        "capacity_gal": 30
+      }
+    },
+    {
+      "variant_id": "VAR-DRUM-55G",
+      "label": "23.0x23.0x35.0 in, 55-gal steel/poly drum",
+      "dims_in": {
+        "w": 23.0,
+        "d": 23.0,
+        "h": 35.0
+      },
+      "dims_m": {
+        "w": 0.58,
+        "d": 0.58,
+        "h": 0.89
+      },
+      "clearance_m": {
+        "front": 0.75,
+        "rear": 0.15,
+        "left": 0.15,
+        "right": 0.15,
+        "overhead": 0.45
+      },
+      "load_rating_lb": 800,
+      "config": {
+        "capacity_gal": 55
+      }
+    }
+  ],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-CARC-GREEN",
+      "label": "CARC Green / Olive Drab 383",
+      "category": "functional_safety",
+      "material": "matte_carc_coat",
+      "standard_ref": "MIL-DTL-53039",
+      "color_tokens": {
+        "primary": "#4B5842",
+        "secondary": "#343E2E",
+        "accent": "#8A9679",
+        "dusk_primary": "#6E7F61",
+        "stroke": "#1E241A"
+      }
+    }
+  ],
+  "personas": [
+    "P4",
+    "P8"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "floor_grid",
+  "overlay_default": "last_verified"
+}

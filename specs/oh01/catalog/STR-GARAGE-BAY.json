@@ -1,0 +1,44 @@
+{
+  "family_id": "STR-GARAGE-BAY",
+  "group": "Shop Support",
+  "label": "Garage Bay Envelope",
+  "status": "tracked_oh06",
+  "containment_class": "bulk",
+  "dimensions_m": {
+    "w": 10.0,
+    "d": 6.0,
+    "h": 4.5
+  },
+  "clearance_m": {
+    "front": 3.0,
+    "rear": 0.6,
+    "left": 0.6,
+    "right": 0.6,
+    "overhead": 0.6
+  },
+  "parameters": {},
+  "sizing_variants": [],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-GREY-MATTE",
+      "label": "Industrial Grey Matte Powder Coat",
+      "category": "functional_safety",
+      "material": "matte_powder_coat",
+      "standard_ref": "General storage default",
+      "color_tokens": {
+        "primary": "#6B7280",
+        "secondary": "#4B5563",
+        "accent": "#9CA3AF",
+        "dusk_primary": "#8B95A5",
+        "stroke": "#1F2937"
+      }
+    }
+  ],
+  "personas": [
+    "P1",
+    "P10"
+  ],
+  "basis_tag": "held",
+  "snap_class": "bay_envelope",
+  "overlay_default": "locatedness"
+}

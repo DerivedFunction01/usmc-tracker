@@ -1,0 +1,58 @@
+{
+  "family_id": "STR-FUEL-CAN",
+  "group": "HAZMAT & POL",
+  "label": "Fuel Can / Jerrican",
+  "status": "tracked_oh06",
+  "containment_class": "liquid",
+  "dimensions_m": {
+    "w": 0.35,
+    "d": 0.17,
+    "h": 0.47
+  },
+  "clearance_m": {
+    "front": 0.45,
+    "rear": 0.05,
+    "left": 0.05,
+    "right": 0.05,
+    "overhead": 0.3
+  },
+  "parameters": {},
+  "sizing_variants": [],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-CARC-GREEN",
+      "label": "CARC Green / Olive Drab 383",
+      "category": "functional_safety",
+      "material": "matte_carc_coat",
+      "standard_ref": "MIL-DTL-53039",
+      "color_tokens": {
+        "primary": "#4B5842",
+        "secondary": "#343E2E",
+        "accent": "#8A9679",
+        "dusk_primary": "#6E7F61",
+        "stroke": "#1E241A"
+      }
+    },
+    {
+      "finish_id": "FIN-COYOTE-TAN",
+      "label": "Coyote Tan / Desert Sand",
+      "category": "functional_safety",
+      "material": "rotomolded_hdpe",
+      "standard_ref": "Expeditionary field staging",
+      "color_tokens": {
+        "primary": "#9C8360",
+        "secondary": "#735F43",
+        "accent": "#C7B393",
+        "dusk_primary": "#B89F7A",
+        "stroke": "#3F3322"
+      }
+    }
+  ],
+  "personas": [
+    "P1",
+    "P4"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "surface_top",
+  "overlay_default": "last_verified"
+}

@@ -1,0 +1,58 @@
+{
+  "family_id": "STR-CYL-CAGE",
+  "group": "Utilities & Power",
+  "label": "Compressed Gas Cylinder Cage / Rack",
+  "status": "new_missing",
+  "containment_class": "slot",
+  "dimensions_m": {
+    "w": 1.22,
+    "d": 0.76,
+    "h": 1.83
+  },
+  "clearance_m": {
+    "front": 1.22,
+    "rear": 0.15,
+    "left": 0.15,
+    "right": 0.15,
+    "overhead": 0.3
+  },
+  "parameters": {},
+  "sizing_variants": [],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-CHARCOAL-SLATE",
+      "label": "Charcoal Slate",
+      "category": "functional_safety",
+      "material": "matte_powder_coat",
+      "standard_ref": "Heavy workshop frame",
+      "color_tokens": {
+        "primary": "#374151",
+        "secondary": "#1F2937",
+        "accent": "#9CA3AF",
+        "dusk_primary": "#64748B",
+        "stroke": "#111827"
+      }
+    },
+    {
+      "finish_id": "FIN-GALV-STEEL",
+      "label": "Galvanized Steel",
+      "category": "shop_finish",
+      "material": "galvanized_steel",
+      "color_tokens": {
+        "primary": "#94A3B8",
+        "secondary": "#64748B",
+        "accent": "#CBD5E1",
+        "dusk_primary": "#A8B5C7",
+        "stroke": "#334155"
+      }
+    }
+  ],
+  "personas": [
+    "P1",
+    "P4",
+    "P10"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "floor_grid",
+  "overlay_default": "last_verified"
+}

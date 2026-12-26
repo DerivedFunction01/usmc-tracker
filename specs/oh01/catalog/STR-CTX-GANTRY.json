@@ -1,0 +1,44 @@
+{
+  "family_id": "STR-CTX-GANTRY",
+  "group": "Shop Support",
+  "label": "A-Frame Gantry Crane (BAY-02)",
+  "status": "context_only",
+  "containment_class": "none",
+  "dimensions_m": {
+    "w": 3.05,
+    "d": 1.52,
+    "h": 3.35
+  },
+  "clearance_m": {
+    "front": 1.5,
+    "rear": 1.5,
+    "left": 0.6,
+    "right": 0.6,
+    "overhead": 0.6
+  },
+  "parameters": {},
+  "sizing_variants": [],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-SAFETY-ORANGE",
+      "label": "Safety Orange",
+      "category": "functional_safety",
+      "material": "matte_powder_coat",
+      "standard_ref": "ANSI Z535",
+      "color_tokens": {
+        "primary": "#C2410C",
+        "secondary": "#9A3412",
+        "accent": "#FED7AA",
+        "dusk_primary": "#EA6C2F",
+        "stroke": "#431407"
+      }
+    }
+  ],
+  "personas": [
+    "P1",
+    "P10"
+  ],
+  "basis_tag": "held",
+  "snap_class": "bay_envelope",
+  "overlay_default": "locatedness"
+}

@@ -54,7 +54,6 @@ function listMjsRecursive(dir) {
 }
 
 function jsArgForm(rel) {
-  if (rel.endsWith("typographic-separators.mjs")) return "positional";
   if (rel.endsWith("anti-slop-static.mjs")) return "positional";
   if (rel.endsWith("repo-portability-denylist.mjs")) return "denylist";
   return "target-flag";

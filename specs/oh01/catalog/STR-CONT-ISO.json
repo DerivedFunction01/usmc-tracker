@@ -1,0 +1,61 @@
+{
+  "family_id": "STR-CONT-ISO",
+  "group": "Racking & Storage",
+  "label": "Shipping Container (ISO 20 ft / QUADCON)",
+  "status": "tracked_oh06",
+  "containment_class": "bulk",
+  "dimensions_m": {
+    "w": 6.06,
+    "d": 2.44,
+    "h": 2.59
+  },
+  "clearance_m": {
+    "front": 3.05,
+    "rear": 0.6,
+    "left": 0.6,
+    "right": 0.6,
+    "overhead": 0.6
+  },
+  "parameters": {},
+  "sizing_variants": [],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-CARC-GREEN",
+      "label": "CARC Green / Olive Drab 383",
+      "category": "functional_safety",
+      "material": "matte_carc_coat",
+      "standard_ref": "MIL-DTL-53039",
+      "color_tokens": {
+        "primary": "#4B5842",
+        "secondary": "#343E2E",
+        "accent": "#8A9679",
+        "dusk_primary": "#6E7F61",
+        "stroke": "#1E241A"
+      }
+    },
+    {
+      "finish_id": "FIN-COYOTE-TAN",
+      "label": "Coyote Tan / Desert Sand",
+      "category": "functional_safety",
+      "material": "rotomolded_hdpe",
+      "standard_ref": "Expeditionary field staging",
+      "color_tokens": {
+        "primary": "#9C8360",
+        "secondary": "#735F43",
+        "accent": "#C7B393",
+        "dusk_primary": "#B89F7A",
+        "stroke": "#3F3322"
+      }
+    }
+  ],
+  "personas": [
+    "P2",
+    "P4",
+    "P7",
+    "P8",
+    "P9"
+  ],
+  "basis_tag": "held",
+  "snap_class": "bay_envelope",
+  "overlay_default": "fullness"
+}

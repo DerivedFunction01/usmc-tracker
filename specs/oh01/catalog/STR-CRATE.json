@@ -1,0 +1,83 @@
+{
+  "family_id": "STR-CRATE",
+  "group": "Racking & Storage",
+  "label": "Crate (Wooden / PPE)",
+  "status": "tracked_oh06",
+  "containment_class": "bulk",
+  "dimensions_m": {
+    "w": 1.22,
+    "d": 1.02,
+    "h": 0.91
+  },
+  "clearance_m": {
+    "front": 1.5,
+    "rear": 0.1,
+    "left": 0.1,
+    "right": 0.1,
+    "overhead": 0.9
+  },
+  "parameters": {},
+  "sizing_variants": [
+    {
+      "variant_id": "VAR-CRATE-484036",
+      "label": "48x40x36 in, standard wood/PPE bulk crate",
+      "dims_in": {
+        "w": 48,
+        "d": 40,
+        "h": 36
+      },
+      "dims_m": {
+        "w": 1.22,
+        "d": 1.02,
+        "h": 0.91
+      },
+      "clearance_m": {
+        "front": 1.5,
+        "rear": 0.1,
+        "left": 0.1,
+        "right": 0.1,
+        "overhead": 0.9
+      },
+      "load_rating_lb": 2500,
+      "config": {
+        "stack": true
+      }
+    }
+  ],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-WOOD-DUNNAGE",
+      "label": "Unpainted Wood Dunnage / Pine Crate",
+      "category": "shop_finish",
+      "material": "unpainted_wood",
+      "color_tokens": {
+        "primary": "#B08968",
+        "secondary": "#7F5539",
+        "accent": "#DDB892",
+        "dusk_primary": "#C69F7E",
+        "stroke": "#4E3422"
+      }
+    },
+    {
+      "finish_id": "FIN-CARC-GREEN",
+      "label": "CARC Green / Olive Drab 383",
+      "category": "functional_safety",
+      "material": "matte_carc_coat",
+      "standard_ref": "MIL-DTL-53039",
+      "color_tokens": {
+        "primary": "#4B5842",
+        "secondary": "#343E2E",
+        "accent": "#8A9679",
+        "dusk_primary": "#6E7F61",
+        "stroke": "#1E241A"
+      }
+    }
+  ],
+  "personas": [
+    "P1",
+    "P7"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "floor_grid",
+  "overlay_default": "fullness"
+}

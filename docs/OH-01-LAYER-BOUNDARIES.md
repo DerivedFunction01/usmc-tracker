@@ -21,7 +21,7 @@ All 4 scattered type files are consolidated under `src/models/` with backward-co
 ## 3. Bound Substrate Contracts
 
 - `MediaHotspot`: `src/models/mediaHotspot.ts` + `specs/oh01/media-hotspot.schema.json` + `specs/oh01/media_manifest_v1.json`.
-- `StructureFamily`: `src/models/structureFamily.ts` + `specs/oh01/structure-family.schema.json` + `specs/oh01/structure_catalog.json` (35 families, 40 sizing variants, 15 finish variants).
+- `StructureFamily`: `src/models/structureFamily.ts` + `specs/oh01/structure-family.schema.json` + `specs/oh01/structure_catalog.json` (the catalog index: header, summary, and finish palette, with the 35 families carried one per file under `specs/oh01/catalog/`, named by family_id in the index's `family_files` order; 40 sizing variants, 15 finish variants).
 - Deep-link routing: `src/models/locateRoute.ts` (`#/locate/<pack>/<kind>/<entityId>`).
 
 ## 4. Import Boundary Gate (S4)

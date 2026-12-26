@@ -1,0 +1,176 @@
+{
+  "family_id": "STR-RACK-PALLET",
+  "group": "Racking & Storage",
+  "label": "Pallet Rack, Selective Heavy-Duty",
+  "status": "new_missing",
+  "containment_class": "bulk",
+  "dimensions_m": {
+    "w": 2.44,
+    "d": 1.07,
+    "h": 3.66
+  },
+  "clearance_m": {
+    "front": 3.05,
+    "rear": 0.15,
+    "left": 0.1,
+    "right": 0.1,
+    "overhead": 0.6
+  },
+  "parameters": {},
+  "sizing_variants": [
+    {
+      "variant_id": "VAR-PRACK-9642144-2T",
+      "label": "96x42x144 in, 2-tier beam bay",
+      "dims_in": {
+        "w": 96,
+        "d": 42,
+        "h": 144
+      },
+      "dims_m": {
+        "w": 2.44,
+        "d": 1.07,
+        "h": 3.66
+      },
+      "clearance_m": {
+        "front": 3.05,
+        "rear": 0.15,
+        "left": 0.1,
+        "right": 0.1,
+        "overhead": 0.6
+      },
+      "load_rating_lb": 4000,
+      "config": {
+        "tiers": 2
+      }
+    },
+    {
+      "variant_id": "VAR-PRACK-9642144-3T",
+      "label": "96x42x144 in, 3-tier beam bay",
+      "dims_in": {
+        "w": 96,
+        "d": 42,
+        "h": 144
+      },
+      "dims_m": {
+        "w": 2.44,
+        "d": 1.07,
+        "h": 3.66
+      },
+      "clearance_m": {
+        "front": 3.05,
+        "rear": 0.15,
+        "left": 0.1,
+        "right": 0.1,
+        "overhead": 0.6
+      },
+      "load_rating_lb": 3500,
+      "config": {
+        "tiers": 3
+      }
+    },
+    {
+      "variant_id": "VAR-PRACK-9648192-4T",
+      "label": "96x48x192 in, 4-tier deep bay",
+      "dims_in": {
+        "w": 96,
+        "d": 48,
+        "h": 192
+      },
+      "dims_m": {
+        "w": 2.44,
+        "d": 1.22,
+        "h": 4.88
+      },
+      "clearance_m": {
+        "front": 3.2,
+        "rear": 0.15,
+        "left": 0.1,
+        "right": 0.1,
+        "overhead": 0.6
+      },
+      "load_rating_lb": 5000,
+      "config": {
+        "tiers": 4
+      }
+    },
+    {
+      "variant_id": "VAR-PRACK-14448192-4T",
+      "label": "144x48x192 in, 4-tier wide heavy bay",
+      "dims_in": {
+        "w": 144,
+        "d": 48,
+        "h": 192
+      },
+      "dims_m": {
+        "w": 3.66,
+        "d": 1.22,
+        "h": 4.88
+      },
+      "clearance_m": {
+        "front": 3.35,
+        "rear": 0.15,
+        "left": 0.1,
+        "right": 0.1,
+        "overhead": 0.6
+      },
+      "load_rating_lb": 6500,
+      "config": {
+        "tiers": 4
+      }
+    }
+  ],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-GREY-MATTE",
+      "label": "Industrial Grey Matte Powder Coat",
+      "category": "functional_safety",
+      "material": "matte_powder_coat",
+      "standard_ref": "General storage default",
+      "color_tokens": {
+        "primary": "#6B7280",
+        "secondary": "#4B5563",
+        "accent": "#9CA3AF",
+        "dusk_primary": "#8B95A5",
+        "stroke": "#1F2937"
+      }
+    },
+    {
+      "finish_id": "FIN-SHOP-BLUE",
+      "label": "Industrial Blue",
+      "category": "functional_safety",
+      "material": "matte_powder_coat",
+      "standard_ref": "Shop air/utility and picking",
+      "color_tokens": {
+        "primary": "#1D4ED8",
+        "secondary": "#1E3A8A",
+        "accent": "#93C5FD",
+        "dusk_primary": "#4B7EF2",
+        "stroke": "#0F172A"
+      }
+    },
+    {
+      "finish_id": "FIN-SAFETY-ORANGE",
+      "label": "Safety Orange",
+      "category": "functional_safety",
+      "material": "matte_powder_coat",
+      "standard_ref": "ANSI Z535",
+      "color_tokens": {
+        "primary": "#C2410C",
+        "secondary": "#9A3412",
+        "accent": "#FED7AA",
+        "dusk_primary": "#EA6C2F",
+        "stroke": "#431407"
+      }
+    }
+  ],
+  "personas": [
+    "P1",
+    "P2",
+    "P4",
+    "P7",
+    "P8"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "floor_grid",
+  "overlay_default": "fullness"
+}

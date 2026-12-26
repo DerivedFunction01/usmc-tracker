@@ -1,0 +1,136 @@
+{
+  "family_id": "STR-CART-ROLLING",
+  "group": "Shop Support",
+  "label": "Rolling Service Cart / Trolley",
+  "status": "new_missing",
+  "containment_class": "surface",
+  "dimensions_m": {
+    "w": 0.91,
+    "d": 0.48,
+    "h": 0.89
+  },
+  "clearance_m": {
+    "front": 0.76,
+    "rear": 0.76,
+    "left": 0.6,
+    "right": 0.6,
+    "overhead": 0.5
+  },
+  "parameters": {},
+  "sizing_variants": [
+    {
+      "variant_id": "VAR-CART-241632-2T",
+      "label": "24x16x32 in, 2-tier compact utility cart",
+      "dims_in": {
+        "w": 24,
+        "d": 16,
+        "h": 32
+      },
+      "dims_m": {
+        "w": 0.61,
+        "d": 0.41,
+        "h": 0.81
+      },
+      "clearance_m": {
+        "front": 0.61,
+        "rear": 0.61,
+        "left": 0.45,
+        "right": 0.45,
+        "overhead": 0.45
+      },
+      "load_rating_lb": 300,
+      "config": {
+        "tiers": 2
+      }
+    },
+    {
+      "variant_id": "VAR-CART-361935-3T",
+      "label": "36x19x35 in, 3-tier standard shop cart",
+      "dims_in": {
+        "w": 36,
+        "d": 19,
+        "h": 35
+      },
+      "dims_m": {
+        "w": 0.91,
+        "d": 0.48,
+        "h": 0.89
+      },
+      "clearance_m": {
+        "front": 0.76,
+        "rear": 0.76,
+        "left": 0.6,
+        "right": 0.6,
+        "overhead": 0.5
+      },
+      "load_rating_lb": 500,
+      "config": {
+        "tiers": 3
+      }
+    },
+    {
+      "variant_id": "VAR-CART-482436-HD",
+      "label": "48x24x36 in, heavy-duty trolley",
+      "dims_in": {
+        "w": 48,
+        "d": 24,
+        "h": 36
+      },
+      "dims_m": {
+        "w": 1.22,
+        "d": 0.61,
+        "h": 0.91
+      },
+      "clearance_m": {
+        "front": 0.91,
+        "rear": 0.91,
+        "left": 0.6,
+        "right": 0.6,
+        "overhead": 0.6
+      },
+      "load_rating_lb": 1200,
+      "config": {
+        "tiers": 2
+      }
+    }
+  ],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-SAFETY-RED",
+      "label": "Safety Red",
+      "category": "functional_safety",
+      "material": "gloss_enamel_coat",
+      "standard_ref": "OSHA/NFPA",
+      "color_tokens": {
+        "primary": "#B91C1C",
+        "secondary": "#7F1D1D",
+        "accent": "#E5E7EB",
+        "dusk_primary": "#E04F4F",
+        "stroke": "#450A0A"
+      }
+    },
+    {
+      "finish_id": "FIN-CHARCOAL-SLATE",
+      "label": "Charcoal Slate",
+      "category": "functional_safety",
+      "material": "matte_powder_coat",
+      "standard_ref": "Heavy workshop frame",
+      "color_tokens": {
+        "primary": "#374151",
+        "secondary": "#1F2937",
+        "accent": "#9CA3AF",
+        "dusk_primary": "#64748B",
+        "stroke": "#111827"
+      }
+    }
+  ],
+  "personas": [
+    "P1",
+    "P2",
+    "P5",
+    "P9"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "free_mobile",
+  "overlay_default": "locatedness"
+}

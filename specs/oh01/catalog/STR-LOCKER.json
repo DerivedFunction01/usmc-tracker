@@ -1,0 +1,117 @@
+{
+  "family_id": "STR-LOCKER",
+  "group": "Racking & Storage",
+  "label": "Custody Locker",
+  "status": "tracked_oh06",
+  "containment_class": "slot",
+  "dimensions_m": {
+    "w": 0.91,
+    "d": 0.46,
+    "h": 1.83
+  },
+  "clearance_m": {
+    "front": 1.07,
+    "rear": 0.05,
+    "left": 0.05,
+    "right": 0.05,
+    "overhead": 0.15
+  },
+  "parameters": {},
+  "sizing_variants": [
+    {
+      "variant_id": "VAR-LOCK-121872-1T",
+      "label": "12x18x72 in, single-tier gear locker",
+      "dims_in": {
+        "w": 12,
+        "d": 18,
+        "h": 72
+      },
+      "dims_m": {
+        "w": 0.3,
+        "d": 0.46,
+        "h": 1.83
+      },
+      "clearance_m": {
+        "front": 0.91,
+        "rear": 0.05,
+        "left": 0.05,
+        "right": 0.05,
+        "overhead": 0.15
+      },
+      "config": {
+        "tiers": 1
+      }
+    },
+    {
+      "variant_id": "VAR-LOCK-182172-1T",
+      "label": "18x21x72 in, wide custody locker",
+      "dims_in": {
+        "w": 18,
+        "d": 21,
+        "h": 72
+      },
+      "dims_m": {
+        "w": 0.46,
+        "d": 0.53,
+        "h": 1.83
+      },
+      "clearance_m": {
+        "front": 0.91,
+        "rear": 0.05,
+        "left": 0.05,
+        "right": 0.05,
+        "overhead": 0.15
+      },
+      "config": {
+        "tiers": 1
+      }
+    },
+    {
+      "variant_id": "VAR-LOCK-361872-2W",
+      "label": "36x18x72 in, double-wide cabinet locker",
+      "dims_in": {
+        "w": 36,
+        "d": 18,
+        "h": 72
+      },
+      "dims_m": {
+        "w": 0.91,
+        "d": 0.46,
+        "h": 1.83
+      },
+      "clearance_m": {
+        "front": 1.07,
+        "rear": 0.05,
+        "left": 0.05,
+        "right": 0.05,
+        "overhead": 0.15
+      },
+      "load_rating_lb": 1000,
+      "config": {
+        "doors": 2
+      }
+    }
+  ],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-GREY-MATTE",
+      "label": "Industrial Grey Matte Powder Coat",
+      "category": "functional_safety",
+      "material": "matte_powder_coat",
+      "standard_ref": "General storage default",
+      "color_tokens": {
+        "primary": "#6B7280",
+        "secondary": "#4B5563",
+        "accent": "#9CA3AF",
+        "dusk_primary": "#8B95A5",
+        "stroke": "#1F2937"
+      }
+    }
+  ],
+  "personas": [
+    "P1"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "wall_back",
+  "overlay_default": "locatedness"
+}

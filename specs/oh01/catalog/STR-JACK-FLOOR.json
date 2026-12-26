@@ -1,0 +1,58 @@
+{
+  "family_id": "STR-JACK-FLOOR",
+  "group": "Shop Support",
+  "label": "Floor Jack / Transmission Jack",
+  "status": "new_missing",
+  "containment_class": "none",
+  "dimensions_m": {
+    "w": 0.4,
+    "d": 0.9,
+    "h": 1.22
+  },
+  "clearance_m": {
+    "front": 1.2,
+    "rear": 0.6,
+    "left": 0.3,
+    "right": 0.3,
+    "overhead": 0.4
+  },
+  "parameters": {},
+  "sizing_variants": [],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-SAFETY-RED",
+      "label": "Safety Red",
+      "category": "functional_safety",
+      "material": "gloss_enamel_coat",
+      "standard_ref": "OSHA/NFPA",
+      "color_tokens": {
+        "primary": "#B91C1C",
+        "secondary": "#7F1D1D",
+        "accent": "#E5E7EB",
+        "dusk_primary": "#E04F4F",
+        "stroke": "#450A0A"
+      }
+    },
+    {
+      "finish_id": "FIN-CHARCOAL-SLATE",
+      "label": "Charcoal Slate",
+      "category": "functional_safety",
+      "material": "matte_powder_coat",
+      "standard_ref": "Heavy workshop frame",
+      "color_tokens": {
+        "primary": "#374151",
+        "secondary": "#1F2937",
+        "accent": "#9CA3AF",
+        "dusk_primary": "#64748B",
+        "stroke": "#111827"
+      }
+    }
+  ],
+  "personas": [
+    "P1",
+    "P10"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "free_mobile",
+  "overlay_default": "count_state"
+}

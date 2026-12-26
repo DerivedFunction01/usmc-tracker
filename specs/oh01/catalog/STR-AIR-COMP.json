@@ -1,0 +1,44 @@
+{
+  "family_id": "STR-AIR-COMP",
+  "group": "Shop Support",
+  "label": "Air Compressor / Hose Reel Station",
+  "status": "new_missing",
+  "containment_class": "none",
+  "dimensions_m": {
+    "w": 0.76,
+    "d": 0.66,
+    "h": 1.83
+  },
+  "clearance_m": {
+    "front": 0.91,
+    "rear": 0.3,
+    "left": 0.3,
+    "right": 0.3,
+    "overhead": 0.3
+  },
+  "parameters": {},
+  "sizing_variants": [],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-SHOP-BLUE",
+      "label": "Industrial Blue",
+      "category": "functional_safety",
+      "material": "matte_powder_coat",
+      "standard_ref": "Shop air/utility and picking",
+      "color_tokens": {
+        "primary": "#1D4ED8",
+        "secondary": "#1E3A8A",
+        "accent": "#93C5FD",
+        "dusk_primary": "#4B7EF2",
+        "stroke": "#0F172A"
+      }
+    }
+  ],
+  "personas": [
+    "P1",
+    "P10"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "wall_back",
+  "overlay_default": "locatedness"
+}

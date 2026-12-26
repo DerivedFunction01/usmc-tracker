@@ -1,0 +1,58 @@
+{
+  "family_id": "STR-PALLET-DUNNAGE",
+  "group": "Racking & Storage",
+  "label": "Dunnage Pallet / Skid",
+  "status": "new_missing",
+  "containment_class": "surface",
+  "dimensions_m": {
+    "w": 1.22,
+    "d": 1.02,
+    "h": 0.15
+  },
+  "clearance_m": {
+    "front": 1.5,
+    "rear": 0.1,
+    "left": 0.1,
+    "right": 0.1,
+    "overhead": 1.5
+  },
+  "parameters": {},
+  "sizing_variants": [],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-WOOD-DUNNAGE",
+      "label": "Unpainted Wood Dunnage / Pine Crate",
+      "category": "shop_finish",
+      "material": "unpainted_wood",
+      "color_tokens": {
+        "primary": "#B08968",
+        "secondary": "#7F5539",
+        "accent": "#DDB892",
+        "dusk_primary": "#C69F7E",
+        "stroke": "#4E3422"
+      }
+    },
+    {
+      "finish_id": "FIN-HDPE-BLACK",
+      "label": "Textured Black Polymer / HDPE",
+      "category": "shop_finish",
+      "material": "rotomolded_hdpe",
+      "color_tokens": {
+        "primary": "#2E3440",
+        "secondary": "#1C2128",
+        "accent": "#5E6776",
+        "dusk_primary": "#4C566A",
+        "stroke": "#111318"
+      }
+    }
+  ],
+  "personas": [
+    "P2",
+    "P4",
+    "P7",
+    "P8"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "floor_grid",
+  "overlay_default": "locatedness"
+}

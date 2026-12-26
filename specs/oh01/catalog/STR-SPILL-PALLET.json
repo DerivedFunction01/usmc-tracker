@@ -1,0 +1,57 @@
+{
+  "family_id": "STR-SPILL-PALLET",
+  "group": "HAZMAT & POL",
+  "label": "Secondary Spill Containment Pallet",
+  "status": "new_missing",
+  "containment_class": "liquid",
+  "dimensions_m": {
+    "w": 1.32,
+    "d": 1.32,
+    "h": 0.3
+  },
+  "clearance_m": {
+    "front": 1.5,
+    "rear": 0.15,
+    "left": 0.15,
+    "right": 0.15,
+    "overhead": 1.2
+  },
+  "parameters": {},
+  "sizing_variants": [],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-SAFETY-YELLOW",
+      "label": "Safety Yellow",
+      "category": "functional_safety",
+      "material": "matte_powder_coat",
+      "standard_ref": "OSHA/ANSI Z535",
+      "color_tokens": {
+        "primary": "#D9A404",
+        "secondary": "#9A7200",
+        "accent": "#1F2937",
+        "dusk_primary": "#F2C12E",
+        "stroke": "#4A3700"
+      }
+    },
+    {
+      "finish_id": "FIN-HDPE-BLACK",
+      "label": "Textured Black Polymer / HDPE",
+      "category": "shop_finish",
+      "material": "rotomolded_hdpe",
+      "color_tokens": {
+        "primary": "#2E3440",
+        "secondary": "#1C2128",
+        "accent": "#5E6776",
+        "dusk_primary": "#4C566A",
+        "stroke": "#111318"
+      }
+    }
+  ],
+  "personas": [
+    "P4",
+    "P8"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "floor_grid",
+  "overlay_default": "last_verified"
+}

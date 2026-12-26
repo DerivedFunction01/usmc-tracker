@@ -1,0 +1,58 @@
+{
+  "family_id": "STR-HAZMAT-LOCKER",
+  "group": "HAZMAT & POL",
+  "label": "HAZMAT Outdoor Storage Locker",
+  "status": "new_missing",
+  "containment_class": "liquid",
+  "dimensions_m": {
+    "w": 3.05,
+    "d": 1.83,
+    "h": 2.59
+  },
+  "clearance_m": {
+    "front": 2.1,
+    "rear": 0.6,
+    "left": 0.6,
+    "right": 0.6,
+    "overhead": 0.6
+  },
+  "parameters": {},
+  "sizing_variants": [],
+  "finish_variants": [
+    {
+      "finish_id": "FIN-GALV-STEEL",
+      "label": "Galvanized Steel",
+      "category": "shop_finish",
+      "material": "galvanized_steel",
+      "color_tokens": {
+        "primary": "#94A3B8",
+        "secondary": "#64748B",
+        "accent": "#CBD5E1",
+        "dusk_primary": "#A8B5C7",
+        "stroke": "#334155"
+      }
+    },
+    {
+      "finish_id": "FIN-SAFETY-YELLOW",
+      "label": "Safety Yellow",
+      "category": "functional_safety",
+      "material": "matte_powder_coat",
+      "standard_ref": "OSHA/ANSI Z535",
+      "color_tokens": {
+        "primary": "#D9A404",
+        "secondary": "#9A7200",
+        "accent": "#1F2937",
+        "dusk_primary": "#F2C12E",
+        "stroke": "#4A3700"
+      }
+    }
+  ],
+  "personas": [
+    "P4",
+    "P8",
+    "P10"
+  ],
+  "basis_tag": "proxy",
+  "snap_class": "floor_grid",
+  "overlay_default": "last_verified"
+}
