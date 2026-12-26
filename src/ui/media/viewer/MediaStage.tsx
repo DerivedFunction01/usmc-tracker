@@ -1,4 +1,6 @@
 import type { Dispatch, Ref, SetStateAction } from "react";
+import { Upload } from "lucide-react";
+import { Button } from "../../primitives/Button";
 import { EmptyStrip } from "../../overlays/EmptyStrip";
 import { NamedPointOverlay, type NamedPoint } from "../NamedPointOverlay";
 import type { MediaRegionBox, MediaTextSpan, MediaViewerPage } from "./mediaViewerTypes";
@@ -7,6 +9,8 @@ export interface MediaStageProps {
   activePage: MediaViewerPage;
   docStyle: "scan" | "photo";
   isExcluded: boolean;
+  heldBytes: boolean;
+  onRequestLoadPack?: () => void;
   hasRealCanvas: boolean;
   hasRealImage: boolean;
   imgUrl: string | null;
@@ -39,6 +43,8 @@ export function MediaStage({
   activePage,
   docStyle,
   isExcluded,
+  heldBytes,
+  onRequestLoadPack,
   hasRealCanvas,
   hasRealImage,
   imgUrl,
@@ -63,7 +69,7 @@ export function MediaStage({
 }: MediaStageProps) {
   if (isExcluded) {
     return (
-      <EmptyStrip message="Blocked by privacy exclusion policy (#18 / #33 / #36)." />
+      <EmptyStrip message="Blocked by privacy exclusion policy." />
     );
   }
 
@@ -105,8 +111,18 @@ export function MediaStage({
         ) : (
           <div className="ui-mv-wireframe" aria-label="Plate reference frame">
             <div className="ui-mv-wireframe-note">
-              <strong>Plate image not loaded</strong>
-              <span>Load the asset pack to view this image.</span>
+              {heldBytes ? (
+                <>
+                  <strong>Plate image not loaded</strong>
+                  {onRequestLoadPack && (
+                    <Button size="compact" onClick={onRequestLoadPack}>
+                      <Upload size={13} /> Load asset pack
+                    </Button>
+                  )}
+                </>
+              ) : (
+                <strong>No rendition held</strong>
+              )}
             </div>
             <div className="ui-mv-wireframe-surface" role="img" aria-label="Normalized region reference frame">
               {showOverlay && (activePage.regions ?? []).length > 0 && (

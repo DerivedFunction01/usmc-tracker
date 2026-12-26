@@ -122,6 +122,7 @@ export function Media({ population, initialAssetId, onOpenEntity }: Props) {
           pdfKey: a.pdf_key ?? a.manual?.pdf_key ?? null,
           renditionGrade: a.rendition_grade,
           sourceGrade: a.source_grade,
+          heldBytes: Boolean(a.view_key ?? a.pdf_key),
           photoStandIn: a.photo_stand_in,
           provisionalProxy: a.provisional_proxy,
           regions: links.map((m) => {

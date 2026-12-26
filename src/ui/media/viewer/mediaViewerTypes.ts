@@ -37,6 +37,11 @@ export interface MediaViewerPage {
   pdfKey?: string | null;
   renditionGrade?: string;
   sourceGrade?: string | null;
+  /** The page's bytes stand under a key a pack or the carriage
+   * carries (a view key or a PDF key on the record). Where no key
+   * stands, no load act can render the page, and the stage states
+   * the absence instead of naming a remedy. */
+  heldBytes?: boolean;
   photoStandIn?: boolean;
   provisionalProxy?: boolean;
   regions?: MediaRegionBox[];

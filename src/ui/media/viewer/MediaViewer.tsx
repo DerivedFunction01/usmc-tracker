@@ -382,6 +382,8 @@ export function MediaViewer({
       activePage={activePage}
       docStyle={docStyle}
       isExcluded={isExcluded}
+      heldBytes={Boolean(activePage.heldBytes)}
+      onRequestLoadPack={onRequestLoadPack}
       hasRealCanvas={hasRealCanvas}
       hasRealImage={hasRealImage}
       imgUrl={imgUrl}

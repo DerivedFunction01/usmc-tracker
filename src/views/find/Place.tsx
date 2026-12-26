@@ -129,6 +129,7 @@ export function Place({ selectedNodeId, onSelectNode, operator, onOpenSession }:
         pdfKey: a.pdf_key ?? null,
         renditionGrade: a.rendition_grade,
         sourceGrade: a.source_grade,
+        heldBytes: Boolean(a.view_key ?? a.pdf_key),
         photoStandIn: a.photo_stand_in,
         provisionalProxy: a.provisional_proxy,
       }));
