@@ -10,11 +10,11 @@ what none of them carries alone: one schema, one state set, and a
 closure rule both sides can read, so a gap's standing is known from
 this list without reconstructing it from six documents in four forms.
 
-Publication: Drive Docs & Specs and Reports & Audits as
-GAP-REGISTER-2026-12-20.md (living copies, maintained in place at
-their standing IDs), and the public repository at docs/GAP-REGISTER.md
-on the gap-register-2026-12-20 branch. The home copy is
-webapp-loop/gap-register.md in the research home.
+Publication: the single copy stands here, at docs/GAP-REGISTER.md
+on the gap-register-2026-12-20 branch of the public repository. The
+research-home file webapp-loop/gap-register.md is a pointer to this
+copy and carries no document content. Drive editions are publication
+copies issued at refresh stages, not living copies.
 
 ## The census this register answers
 
