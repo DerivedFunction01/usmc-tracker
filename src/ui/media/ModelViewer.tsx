@@ -166,14 +166,12 @@ export function ModelViewer({
   const [m31Config, setM31Config] = useState<"MOBILE" | "STATIONARY">("MOBILE");
   const [domTheme, setDomTheme] = useState<string>(() => readDomTheme(polarity));
   const [canvasSize, setCanvasSize] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
-  const [packStatus, setPackStatus] = useState<string>(
-    `${activeMeshPack.model_count} embedded (${population ? population.toUpperCase() : "PACK"})`,
-  );
+  const [packStatus, setPackStatus] = useState<string | null>(null);
   const packInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     setHydratedModels({});
-    setPackStatus(`${activeMeshPack.model_count} embedded (${population ? population.toUpperCase() : "PACK"})`);
+    setPackStatus(null);
     setPan({ x: 0, y: 0 });
     setZoom(1.0);
   }, [isSecondaryPack, activeMeshPack.model_count, population]);
@@ -517,27 +515,9 @@ export function ModelViewer({
                 <Kbd>1-5</Kbd> views, <Kbd>I</Kbd> isolate, <Kbd>Shift+X</Kbd> slice, <Kbd>F</Kbd> frame, Wheel zoom, Shift+drag pan, <Kbd>Esc</Kbd> restore.
               </HelpPopover>
             </h3>
-            <span className="cad-status-inline" data-testid="viewer-pack-status">
-              {packStatus}
-            </span>
-          </div>
-          <div className="amv-sub amv-sub-row">
-            <span>{mesh.label} ({allModelList.length} models)</span>
-            {mesh.basis === "proxy" && (
-              <span
-                data-testid="viewer-basis-proxy-badge"
-                style={{
-                  fontSize: "11px",
-                  fontWeight: 600,
-                  lineHeight: 1.2,
-                  padding: "2px 7px",
-                  borderRadius: "999px",
-                  border: "1px solid currentColor",
-                  opacity: 0.9,
-                  whiteSpace: "nowrap",
-                }}
-              >
-                basis: proxy
+            {packStatus !== null && (
+              <span className="cad-status-inline" data-testid="viewer-pack-status">
+                {packStatus}
               </span>
             )}
           </div>
@@ -552,7 +532,7 @@ export function ModelViewer({
               compact
               value={mesh.id}
               onChange={(val) => onSelectModel(val)}
-              options={allModelList.map((m) => ({ value: m.id, label: `[${m.queue}] ${m.label}` }))}
+              options={allModelList.map((m) => ({ value: m.id, label: m.label }))}
             />
           </label>
           <div className="amv-seg" role="group" aria-label="Viewer mode">
@@ -721,8 +701,7 @@ export function ModelViewer({
           {showHud && (
             <>
               <div className="amv-hud-top" data-testid="viewer-hud-top">
-                <span>{mesh.id} ({Math.round(zoom * 100)}%)</span>
-                <span className="amv-hud-detail">, {mesh.vert_count.toLocaleString()}v / {mesh.face_count.toLocaleString()}f / {mesh.group_count}g</span>
+                <span>{mesh.label} ({Math.round(zoom * 100)}%)</span>
                 {(hoveredGroupIdx !== null || activeGroupIdx !== null) ? `, focus: ${mesh.groups[hoveredGroupIdx ?? activeGroupIdx ?? 0]}` : ""}
                 {isolated ? " (ISOLATED)" : ""}
                 {(() => {
@@ -747,10 +726,12 @@ export function ModelViewer({
                   );
                 })()}
               </div>
-              <div className="amv-hud-bottom" data-testid="viewer-hud-bottom">
-                basis: {mesh.basis}
-              </div>
             </>
+          )}
+          {mesh.basis === "proxy" && (
+            <span className="amv-proxy-badge" data-testid="viewer-basis-proxy-badge">
+              Stand-in
+            </span>
           )}
           <div className="amv-stage-zoom" role="group" aria-label="Zoom controls">
             <IconButton size="compact" icon={Minus} iconSize={12} label="Zoom out" data-testid="viewer-zoom-out" onClick={() => setZoom((z) => Math.max(0.4, Number((z * 0.85).toFixed(2))))} />
@@ -774,13 +755,23 @@ export function ModelViewer({
         </div>
       )}
 
-      <dl className="cad-inspector" data-testid="cad-property-inspector" aria-label="Active model property inspector">
-        <div><dt>Asset</dt><dd>{mesh.id}</dd></div>
-        <div><dt>Queue</dt><dd>{mesh.queue}</dd></div>
-        <div><dt>Topology</dt><dd>{mesh.vert_count.toLocaleString()}v / {mesh.face_count.toLocaleString()}f / {mesh.group_count}g</dd></div>
-        <div><dt>Models</dt><dd>{allModelList.length} loaded</dd></div>
-        <div><dt>Basis</dt><dd>{mesh.basis || "Nominal"}</dd></div>
-      </dl>
+      {activeGroupIdx !== null && mesh.groups[activeGroupIdx] && (() => {
+        const identity = groupIdentity ? groupIdentity(mesh.groups[activeGroupIdx]) : null;
+        return (
+          <dl className="cad-inspector" data-testid="cad-property-inspector" aria-label="Selected part inspector">
+            <div><dt>Part</dt><dd>{mesh.groups[activeGroupIdx]}</dd></div>
+            {identity ? (
+              <>
+                <div><dt>Record</dt><dd>{identity.name}</dd></div>
+                <div><dt>Place</dt><dd>{identity.locationId ?? "Not recorded"}</dd></div>
+                <div><dt>Status</dt><dd>On record</dd></div>
+              </>
+            ) : (
+              <div><dt>Status</dt><dd>No record bound</dd></div>
+            )}
+          </dl>
+        );
+      })()}
     </section>
   );
 

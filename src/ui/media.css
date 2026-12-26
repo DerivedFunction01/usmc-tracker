@@ -182,7 +182,6 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
 .gc4-filter-row button, .ui-mv-hotspot-label, .ui-mv-region-legend button, .gc4-seg-group button, .ui-mv-controls button, .ui-mv-nav-row button, .bi-card button:not(.help-pop-btn), .amv-toolbar-compact button { min-height: 44px; height: auto; }
 .amv-wrap { gap: 2px; }
 .amv-stage { position: relative; min-height: 244px; }
-.amv-toolbar-compact { display: none; }
 .vc-svg .vc-mini-action rect { stroke-width: 1.2; }
 .vc-svg .vc-mini-action text { font-size: 10.5px; font-weight: 700; }
 .amv-stage-layout { display: flex; flex-direction: row; align-items: stretch; gap: 8px; width: 100%; min-width: 0; }
@@ -203,6 +202,7 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
 dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw; }
 .amv-sub-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .amv-proxy-badge { font-size: 10px; padding: 1px 6px; border-radius: 3px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.amv-stage .amv-proxy-badge { position: absolute; left: 10px; bottom: 10px; z-index: 2; }
 .ui-zoomstage { display: flex; flex-direction: column; gap: 6px; }
 .ui-zoomstage-viewport { overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-alt); touch-action: none; }
 .ui-zoomstage-content { transform-origin: 0 0; width: fit-content; }

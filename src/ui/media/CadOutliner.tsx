@@ -1,3 +1,4 @@
+import { Eye, EyeOff } from "lucide-react";
 import { Button } from "../../ui";
 /** Collapsible CAD Scene Tree / Outliner component (G-C4 v2.1).
  * Supports bidirectional hover-to-highlight BOM row <-> 3D geometry sync. */
@@ -82,7 +83,11 @@ export function CadOutliner({
                 aria-label={isHidden ? `Show ${g}` : `Hide ${g}`}
                 onClick={() => onToggleHidden(idx)}
               >
-                {isHidden ? "off" : "vis"}
+                {isHidden ? (
+                  <EyeOff size={13} aria-hidden="true" />
+                ) : (
+                  <Eye size={13} aria-hidden="true" />
+                )}
               </Button>
             </div>
           );
