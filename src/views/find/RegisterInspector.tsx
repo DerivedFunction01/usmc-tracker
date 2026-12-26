@@ -29,10 +29,8 @@ import {
   CONDITION_CODE_OPTIONS,
   cleanText,
   formatConditionCode,
-  formatProvenance,
   humanLabel,
 } from "../../core/ports/facades/labels";
-import { fscOfNsn } from "../../core/ports/facades/identifiers";
 import { formatDisplayDateTime } from "../../core/ports/facades/dates";
 import {
   buildPartsRequestPacket,
@@ -40,7 +38,7 @@ import {
   renderPartsRequestPacket,
 } from "../../core/ports/facades/partsRequest";
 import { downloadBlob } from "../../core/ports/facades/ioUtils";
-import { buildIdentityLine, custodyParties, label } from "./registerDisplay";
+import { custodyParties, label } from "./registerDisplay";
 
 export type DetailSegment = "record" | "containment" | "lifecycle" | "history";
 
@@ -166,11 +164,24 @@ export function RegisterInspector({
       <>
         <KeyValueTable
           rows={[
-            ...(buildIdentityLine(inspectedRow)
-              ? [{ label: "Identity", value: buildIdentityLine(inspectedRow) }]
+            ...(cleanText(inspectedRow.cage)
+              ? [{ label: "CAGE", value: cleanText(inspectedRow.cage) }]
               : []),
-            ...(fscOfNsn(inspectedRow.nsn, "")
-              ? [{ label: "FSC", value: fscOfNsn(inspectedRow.nsn, "") }]
+            ...(cleanText(inspectedRow.commercial_equivalent)
+              ? [
+                  {
+                    label: "Commercial equivalent",
+                    value: cleanText(inspectedRow.commercial_equivalent_for)
+                      ? `${cleanText(inspectedRow.commercial_equivalent)} for ${cleanText(inspectedRow.commercial_equivalent_for)}`
+                      : cleanText(inspectedRow.commercial_equivalent),
+                  },
+                ]
+              : []),
+            ...(cleanText(inspectedRow.local_control_number)
+              ? [{ label: "Local control", value: cleanText(inspectedRow.local_control_number) }]
+              : []),
+            ...(cleanText(inspectedRow.fsc_label)
+              ? [{ label: "FSC", value: cleanText(inspectedRow.fsc_label) }]
               : []),
             ...(cleanText(inspectedRow.system_or_kit)
               ? [{ label: "System", value: cleanText(inspectedRow.system_or_kit) }]
@@ -196,12 +207,17 @@ export function RegisterInspector({
             },
             {
               label: "Status",
-              value: humanLabel(inspectedRow.verification_status) || "Unverified",
+              value: cleanText(inspectedRow.state_label) || "Unverified",
             },
           ]}
         />
         <section aria-label="Item media">
-          <h4 className="ui-section-title">Media ({reg.photos.length})</h4>
+          <h4 className="ui-section-title">
+            Photographs
+            {reg.photos.length > 0 && (
+              <span className="ui-muted ui-tnum"> {reg.photos.length}</span>
+            )}
+          </h4>
           <div role="list" className="ui-reg-photos">
             {reg.photos.map((p) => {
               const url = reg.photoUrls[String(p.id)];
@@ -256,8 +272,8 @@ export function RegisterInspector({
                 e.target.value = "";
                 if (!file || !inspectedId) return;
                 try {
-                  const id = await reg.attachPhoto(inspectedId, file, "");
-                  setNote(`Photograph attached as ${id}; export the asset-delta pack to move it`);
+                  await reg.attachPhoto(inspectedId, file, "");
+                  setNote(`Photograph attached to ${label(inspectedRow)}.`);
                 } catch (err) {
                   setNote(`Attach refused: ${err instanceof Error ? err.message : String(err)}`);
                 }
@@ -358,19 +374,13 @@ export function RegisterInspector({
               : []),
             {
               label: "Verification",
-              value: humanLabel(inspectedRow.verification_status) || "Unverified",
+              value: cleanText(inspectedRow.state_label) || "Unverified",
             },
-            ...(formatProvenance(inspectedRow.basis_class, inspectedRow.verification_status, inspectedRow.settled_by)
-              ? [
-                  {
-                    label: "Provenance",
-                    value: formatProvenance(
-                      inspectedRow.basis_class,
-                      inspectedRow.verification_status,
-                      inspectedRow.settled_by,
-                    ),
-                  },
-                ]
+            ...(cleanText(inspectedRow.basis_label)
+              ? [{ label: "Basis", value: cleanText(inspectedRow.basis_label) }]
+              : []),
+            ...(cleanText(inspectedRow.settled_by_label)
+              ? [{ label: "Settled by", value: cleanText(inspectedRow.settled_by_label) }]
               : []),
             ...(cleanText(inspectedRow.source_ref)
               ? [{ label: "Source", value: cleanText(inspectedRow.source_ref) }]

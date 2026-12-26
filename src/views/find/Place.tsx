@@ -675,7 +675,10 @@ export function Place({ selectedNodeId, onSelectNode, operator, onOpenSession }:
             />
           </section>
           <section aria-label="No-location tray">
-            <h3 className="ui-section-title">Unlocated tray ({tree.trayTotal.toLocaleString()})</h3>
+            <div className="ui-form-row">
+              <h3 className="ui-section-title">Unlocated tray</h3>
+              <span className="ui-muted ui-tnum">{tree.trayTotal.toLocaleString()}</span>
+            </div>
             <DataTable
               columns={contentColumns}
               rows={tree.tray}

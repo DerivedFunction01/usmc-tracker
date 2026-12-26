@@ -625,7 +625,7 @@ export function App() {
         </Drawer>
       )}
 
-      <PacksDrawer open={packsOpen} onClose={() => setPacksOpen(false)} operator={operator} />
+      <PacksDrawer open={packsOpen} onClose={() => setPacksOpen(false)} operator={operator} onOperator={setOperator} />
       <Suspense fallback={null}>
         <IdentifySheet
           open={identifyOpen}

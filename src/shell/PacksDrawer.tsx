@@ -1,10 +1,12 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Download, PackageOpen, TriangleAlert } from "lucide-react";
 import {
   Button,
   DataTable,
   Drawer,
+  Field,
   FileInput,
+  Input,
   KeyValueTable,
   StatusBanner,
   type DataTableColumn,
@@ -15,6 +17,7 @@ export interface PacksDrawerProps {
   open: boolean;
   onClose: () => void;
   operator: string;
+  onOperator: (name: string) => void;
 }
 
 interface PackRow {
@@ -31,10 +34,11 @@ interface PackRow {
  * pack existing. The operator write token is not solicited
  * here; it is solicited on the board surface at the write act a
  * guarded deployment refuses for it. */
-export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
+export function PacksDrawer({ open, onClose, operator, onOperator }: PacksDrawerProps) {
   const packs = usePacks();
   const recordsRef = useRef<HTMLInputElement>(null);
   const assetsRef = useRef<HTMLInputElement>(null);
+  const [showAllMissing, setShowAllMissing] = useState(false);
 
   const pick = async (event: React.ChangeEvent<HTMLInputElement>, kind: "records" | "assets") => {
     const file = event.target.files?.[0];
@@ -107,51 +111,25 @@ export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
           <FileInput ref={assetsRef} accept=".zip" hidden onChange={(e) => void pick(e, "assets")} />
         </div>
         {packs.manifest && (
-          <p className="ui-muted" data-testid="pack-summary-line">
-            {packs.population} ({packs.itemCount.toLocaleString()} items)
-          </p>
+          <div className="ui-form-row" data-testid="pack-summary-line">
+            <span>{packs.population}</span>
+            <span className="ui-muted ui-tnum">{packs.itemCount.toLocaleString()} items</span>
+          </div>
         )}
         {packs.ready && (
-        <div data-testid="storage-status-details">
-          <p data-testid="storage-status-line">Storage: {storageStatusLabel}</p>
+        <details data-testid="storage-status-details">
+          <summary data-testid="storage-status-line">Storage: {storageStatusLabel}</summary>
           <KeyValueTable
             rows={[
               {
                 label: "Working state",
-                value: `${packs.workingStateForm}${
-                  packs.report.restoredFromStorage
-                    ? " (restored)"
-                    : packs.sentinel
-                      ? " (saved on each update)"
-                      : " (no saved working state yet)"
-                }`,
+                value: packs.sentinel?.dirty
+                  ? "Unsaved changes"
+                  : packs.report.restoredFromStorage
+                    ? "Restored"
+                    : packs.workingStateForm,
               },
               { label: "Asset cache", value: packs.storageForm },
-              {
-                label: "Persistence",
-                value:
-                  packs.report.persisted === true
-                    ? "Granted"
-                    : packs.report.persisted === false
-                      ? "Best-effort"
-                      : "Not reported",
-              },
-              {
-                label: "Usage",
-                value:
-                  packs.report.usageBytes !== null
-                    ? `${packs.report.usageBytes.toLocaleString()} bytes`
-                    : "Not reported",
-              },
-              {
-                label: "OPFS",
-                value:
-                  packs.report.opfsAvailable === null
-                    ? "Not probed"
-                    : packs.report.opfsAvailable
-                      ? "Available"
-                      : "Unavailable",
-              },
               ...(packs.sentinel?.lastExportAt
                 ? [
                     {
@@ -162,33 +140,84 @@ export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
                 : []),
             ]}
           />
-          {packs.sentinel?.dirty && (
-            <p className="ui-muted">Unsaved changes - export pack to keep changes.</p>
-          )}
-        </div>
+        </details>
         )}
         {packs.ready && packs.divergence && (
           <StatusBanner tone="warn" compact icon={<TriangleAlert size={14} />}>
-            {packs.divergence}
+            <div className="ui-view">
+              <span>Pack divergence: the imported pack does not descend from the standing pack.</span>
+              <KeyValueTable
+                rows={[
+                  {
+                    label: "Standing pack",
+                    value: (
+                      <>
+                        <span className="ui-mono">{packs.divergence.standingPackId}</span>
+                        {packs.divergence.standingItems !== null && (
+                          <span className="ui-muted ui-tnum">
+                            {" "}
+                            {packs.divergence.standingItems.toLocaleString()} items
+                          </span>
+                        )}
+                      </>
+                    ),
+                  },
+                  {
+                    label: "Imported pack",
+                    value: (
+                      <>
+                        <span className="ui-mono">{packs.divergence.importedPackId}</span>
+                        {packs.divergence.importedItems !== null && (
+                          <span className="ui-muted ui-tnum">
+                            {" "}
+                            {packs.divergence.importedItems.toLocaleString()} items
+                          </span>
+                        )}
+                      </>
+                    ),
+                  },
+                ]}
+              />
+              <div className="ui-form-row">
+                <Button
+                  size="compact"
+                  variant="danger"
+                  armable
+                  armLabel="Unload imported pack?"
+                  onClick={() => void packs.unloadPack()}
+                >
+                  Unload imported pack
+                </Button>
+              </div>
+            </div>
           </StatusBanner>
         )}
         {packs.ready && packs.missing.length > 0 && (
           <details>
             <summary>
-              {packs.missing.length} optional asset payload{packs.missing.length === 1 ? "" : "s"} not
-              cached locally (fetched on demand or import asset pack / delta)
+              <span className="ui-tnum">{packs.missing.length}</span> asset
+              {packs.missing.length === 1 ? "" : "s"} not held locally
             </summary>
             <div role="list">
-              {packs.missing.slice(0, 8).map((a) => (
-                <div role="listitem" key={a.storage_key}>
-                  {a.id} ({a.kind}, {a.byte_size} bytes)
+              {(showAllMissing ? packs.missing : packs.missing.slice(0, 8)).map((a) => (
+                <div role="listitem" key={a.storage_key} className="ui-form-row">
+                  <span className="ui-mono">{a.id}</span>
+                  <span>{a.kind}</span>
+                  <span className="ui-muted ui-tnum">{a.byte_size.toLocaleString()} bytes</span>
                 </div>
               ))}
-              {packs.missing.length > 8 && <div role="listitem">and {packs.missing.length - 8} more</div>}
             </div>
+            {packs.missing.length > 8 && (
+              <Button size="compact" variant="ghost" onClick={() => setShowAllMissing((v) => !v)}>
+                {showAllMissing
+                  ? "Show fewer"
+                  : `Show all ${packs.missing.length.toLocaleString()}`}
+              </Button>
+            )}
           </details>
         )}
         {packs.ready && (
+        <>
         <div className="ui-form-row">
           <Button onClick={() => void packs.exportRecordsPack(operator)} disabled={!packs.ready}>
             <Download size={14} aria-hidden="true" /> Export records pack
@@ -206,15 +235,19 @@ export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
             Unload pack
           </Button>
         </div>
+        <Field label="Operator name (export stamp)">
+          <Input
+            value={operator}
+            onChange={(e) => onOperator(e.target.value)}
+            placeholder="Operator initials or role"
+          />
+        </Field>
+        </>
         )}
         {packs.messages.length > 0 && (
-          <div role="list">
-            {packs.messages.map((m, i) => (
-              <div role="listitem" key={i}>
-                {m}
-              </div>
-            ))}
-          </div>
+          <p role="status" className="ui-muted">
+            {packs.messages[0]}
+          </p>
         )}
       </div>
     </Drawer>

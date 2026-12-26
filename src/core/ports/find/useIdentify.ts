@@ -8,6 +8,7 @@ import {
   listPlatesForItem,
   searchIdentifyCandidates,
 } from "../../queries";
+import { humanLabel } from "../../domain/labels/humanLabels";
 import { useStoreVersion } from "../store/useStoreSubscription";
 
 export interface IdentifyPort {
@@ -42,7 +43,12 @@ export function useIdentify(): IdentifyPort {
       return;
     }
     setChosen(null);
-    setCandidates(searchIdentifyCandidates(db, f, 50));
+    setCandidates(
+      searchIdentifyCandidates(db, f, 50).map((c) => ({
+        ...c,
+        basis_label: humanLabel(c.basis_class) || null,
+      })),
+    );
   }, [fragment]);
 
   const selectCandidate = useCallback((candidate: Row) => {

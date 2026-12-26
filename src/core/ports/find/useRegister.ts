@@ -17,6 +17,7 @@ import {
 } from "../../queries";
 import { attachPhoto as actAttachPhoto } from "../../sessions";
 import { fscOfNsn } from "../../domain/identifiers";
+import { cleanText, humanLabel } from "../../domain/labels/humanLabels";
 import { itemMatchesSearch } from "../../domain/itemProjections";
 
 export { itemMatchesSearch } from "../../domain/itemProjections";
@@ -47,6 +48,21 @@ export interface RegisterPort {
   photoUrls: Record<string, string>;
   attachPhoto: (itemId: string, file: File, caption?: string) => Promise<string>;
   updateCondition: (itemId: string, conditionCode: string, conditionNote: string) => void;
+}
+
+/** The served display projection: every row the port hands the
+ * surface carries its display-ready state label, FSC label (null
+ * where no FSC stands), and system label, so the surface renders
+ * served values and derives none of its own. */
+function serveRow(row: Row): Row {
+  return {
+    ...row,
+    state_label: humanLabel(row.verification_status) || "Unverified",
+    fsc_label: fscOfNsn(row.nsn, "") || null,
+    system_label: cleanText(row.system_or_kit) || "Unassigned",
+    basis_label: humanLabel(row.basis_class) || null,
+    settled_by_label: humanLabel(row.settled_by) || null,
+  };
 }
 
 function hasActiveFilter(options?: RegisterOptions): boolean {
@@ -137,16 +153,16 @@ export function useRegister(
       items = listAllItems(db);
     }
 
-    const systems = listSystems(db).sort((a, b) =>
-      naturalCompare(String(a.system ?? ""), String(b.system ?? ""))
-    );
+    const systems = listSystems(db)
+      .sort((a, b) => naturalCompare(String(a.system ?? ""), String(b.system ?? "")))
+      .map((s) => ({ ...s, label: cleanText(s.system) || "Unassigned" }));
 
     return {
       ready: true,
       population: store.population,
       systems,
-      items,
-      item,
+      items: items.map(serveRow),
+      item: item ? serveRow(item) : null,
       itemCondition,
       containment,
       history,

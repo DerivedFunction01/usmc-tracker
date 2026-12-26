@@ -26,25 +26,6 @@ export function statusTone(raw: unknown): StatusTone {
   return "muted";
 }
 
-export function buildIdentityLine(item: Row): string {
-  const parts: string[] = [];
-  if (hasDisplayValue(item.part_number)) parts.push(`Part ${cleanText(item.part_number)}`);
-  if (hasDisplayValue(item.nsn)) parts.push(`NSN ${cleanText(item.nsn)}`);
-  if (hasDisplayValue(item.cage)) parts.push(`CAGE ${cleanText(item.cage)}`);
-  if (hasDisplayValue(item.commercial_equivalent)) {
-    const equivFor = cleanText(item.commercial_equivalent_for);
-    parts.push(
-      equivFor
-        ? `Equivalent ${cleanText(item.commercial_equivalent)} (for ${equivFor})`
-        : `Equivalent ${cleanText(item.commercial_equivalent)}`,
-    );
-  }
-  if (hasDisplayValue(item.local_control_number)) {
-    parts.push(`Local control ${cleanText(item.local_control_number)}`);
-  }
-  return parts.join(", ");
-}
-
 export function qtyDisplay(item: Row): string {
   const oh = cleanText(item.qty_on_hand_raw) || cleanText(item.qty_on_hand_num);
   const req = cleanText(item.qty_required_raw);

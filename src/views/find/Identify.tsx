@@ -8,7 +8,7 @@ import {
   type DataTableColumn,
 } from "../../ui";
 import { useIdentify, type Row } from "../../core/ports";
-import { cleanText, formatProvenance } from "../../core/ports/facades/labels";
+import { cleanText } from "../../core/ports/facades/labels";
 
 function candidatePart(c: Row) {
   const part = cleanText(c.part_number);
@@ -21,7 +21,7 @@ function candidateNsn(c: Row) {
 }
 
 function candidateBasis(c: Row): string {
-  return formatProvenance(c.basis_class, c.verification_status, null);
+  return cleanText(c.basis_label);
 }
 
 export interface IdentifyActs {

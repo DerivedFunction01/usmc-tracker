@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { store } from "../../instance";
 import { countItems } from "../../queries";
 import { download, type RecordsManifest } from "../../packio";
-import type { RequiredAsset, StorageReport } from "../../store";
+import type { PackDivergence, RequiredAsset, StorageReport } from "../../store";
 import type { Sentinel } from "../../workstate";
 import { getRegisteredPacks, normalizePackKey } from "../../packIsolation";
 import { useStoreVersion } from "../store/useStoreSubscription";
@@ -17,7 +17,7 @@ export interface PacksPort {
   workingStateForm: string;
   report: StorageReport;
   sentinel: Sentinel | null;
-  divergence: string | null;
+  divergence: PackDivergence | null;
   missing: RequiredAsset[];
   messages: string[];
   availablePacks: RegisteredStarterPack[];

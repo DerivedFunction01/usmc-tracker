@@ -20,7 +20,6 @@ import {
   type ViewKey,
 } from "../../core/ports";
 import { cleanText, humanLabel } from "../../core/ports/facades/labels";
-import { fscOfNsn } from "../../core/ports/facades/identifiers";
 import { label, partNsnDisplay, qtyDisplay, statusTone } from "./registerDisplay";
 import { RegisterInspector, type DetailSegment } from "./RegisterInspector";
 
@@ -124,17 +123,15 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
   }, [population]);
 
   const statusOptions = useMemo(() => {
-    const seen = new Map<string, number>();
+    const seen = new Map<string, { label: string; count: number }>();
     for (const r of reg.items) {
       const k = String(r.verification_status ?? "").trim() || "__unset__";
-      seen.set(k, (seen.get(k) ?? 0) + 1);
+      const cur = seen.get(k) ?? { label: String(r.state_label ?? "Unverified"), count: 0 };
+      cur.count += 1;
+      seen.set(k, cur);
     }
     return [...seen.entries()]
-      .map(([value, count]) => ({
-        value,
-        label: value === "__unset__" ? "Unverified" : humanLabel(value) || value,
-        count,
-      }))
+      .map(([value, { label, count }]) => ({ value, label, count }))
       .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
   }, [reg.items]);
 
@@ -164,7 +161,11 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
   const hasLocalFilter = Boolean(localSearch.trim() || statusFilter || system);
   const activeFilterLabels = [
     localSearch.trim() ? `"${localSearch.trim()}"` : null,
-    system ? (system.v === null ? "Unassigned" : system.v) : null,
+    system
+      ? (reg.systems.find((s) => ((s.system as string | null) ?? null) === system.v)?.label ??
+        system.v ??
+        "Unassigned")
+      : null,
     statusFilter
       ? (statusOptions.find((o) => o.value === statusFilter)?.label ?? statusFilter)
       : null,
@@ -180,7 +181,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
       header: "Name / Title",
       priority: true,
       cell: (r) => {
-        const sysName = cleanText(r.system_or_kit) || "Unassigned";
+        const sysName = String(r.system_label ?? "Unassigned");
         const text =
           label(r).trim() !== String(r.id).trim()
             ? label(r)
@@ -207,8 +208,8 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
       key: "system",
       header: "System / Location",
       cell: (r) => {
-        const sysName = cleanText(r.system_or_kit) || "Unassigned";
-        const fsc = fscOfNsn(r.nsn, "");
+        const sysName = String(r.system_label ?? "Unassigned");
+        const fsc = cleanText(r.fsc_label);
         return (
           <span>
             <div>{sysName}</div>
@@ -224,7 +225,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
       cell: (r) => (
         <span>
           <StatusDot tone={statusTone(r.verification_status)} />{" "}
-          {humanLabel(r.verification_status) || "Unverified"}
+          {String(r.state_label ?? "Unverified")}
         </span>
       ),
     },
@@ -267,22 +268,29 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
       </div>
 
       {hasExtFilter && (
-        <div className="ui-form-row">
-          <Badge tone="accent">
-            Filter active:{" "}
-            {[
-              activeOptions?.shortfallClass && humanLabel(activeOptions.shortfallClass),
-              activeOptions?.fscGroup && `FSC ${activeOptions.fscGroup}`,
-              activeOptions?.locationId &&
-                `Location ${activeOptions.locationId === "__unlocated__" ? "Unlocated" : activeOptions.locationId}`,
-              activeOptions?.conditionStatus && humanLabel(activeOptions.conditionStatus),
-              activeOptions?.unlocatedOnly && "Unlocated only",
-              activeOptions?.search && `"${activeOptions.search}"`,
-            ]
-              .filter(Boolean)
-              .join(", ")}{" "}
-            ({reg.items.length} matching rows)
-          </Badge>
+        <div className="ui-form-row" aria-label="Drill-through filter">
+          {activeOptions?.shortfallClass && (
+            <Badge tone="accent">{humanLabel(activeOptions.shortfallClass)}</Badge>
+          )}
+          {activeOptions?.fscGroup && <Badge tone="accent">FSC {activeOptions.fscGroup}</Badge>}
+          {activeOptions?.locationId && (
+            <Badge tone="accent">
+              Location{" "}
+              {activeOptions.locationId === "__unlocated__" ? (
+                "Unlocated"
+              ) : (
+                <span className="ui-mono">{activeOptions.locationId}</span>
+              )}
+            </Badge>
+          )}
+          {activeOptions?.conditionStatus && (
+            <Badge tone="accent">{humanLabel(activeOptions.conditionStatus)}</Badge>
+          )}
+          {activeOptions?.unlocatedOnly && <Badge tone="accent">Unlocated only</Badge>}
+          {activeOptions?.search && <Badge tone="accent">&quot;{activeOptions.search}&quot;</Badge>}
+          <span className="ui-muted">
+            {reg.items.length.toLocaleString()} matching row{reg.items.length === 1 ? "" : "s"}
+          </span>
           {onClearExternalFilter && (
             <Button variant="ghost" size="compact" onClick={onClearExternalFilter}>
               Clear drill-through filter
@@ -330,7 +338,7 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
               const val = (s.system as string | null) ?? null;
               return {
                 value: val === null ? "__unassigned__" : val,
-                label: `${String(s.system || "Unassigned")} (${String(s.n)})`,
+                label: `${String(s.label ?? "Unassigned")} (${String(s.n)})`,
               };
             }),
           ]}

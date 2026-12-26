@@ -37,6 +37,15 @@ export interface RequiredAsset {
 }
 
 /* The storage detection sequence's results (STATIC-DEPLOYMENT.md, */
+/** A pack divergence as a case: the two lines' identities and
+ * item counts, served whole for the surface to compose. */
+export interface PackDivergence {
+  standingPackId: string;
+  importedPackId: string;
+  standingItems: number | null;
+  importedItems: number | null;
+}
+
 export interface StorageReport {
   persisted: boolean | null;
   usageBytes: number | null;
@@ -61,7 +70,7 @@ export class TrackerStore {
     localStorageSentinel: null, workingStateSelection: null,
   };
   manifest: RecordsManifest | null = null;
-  divergence: string | null = null;
+  divergence: PackDivergence | null = null;
   missingPackId: string | null = null;
   activePackKey: string | null = null;
   private initStarted = false;
@@ -432,8 +441,12 @@ export class TrackerStore {
       );
     }
     if (this.manifest && !manifest.lineage.includes(this.manifest.pack_id)) {
-      this.divergence =
-        "The imported pack does not descend from the standing pack; reconcile before building on either.";
+      this.divergence = {
+        standingPackId: this.manifest.pack_id,
+        importedPackId: manifest.pack_id,
+        standingItems: Number(this.manifest.counts?.items ?? NaN) || null,
+        importedItems: Number(manifest.counts?.items ?? NaN) || null,
+      };
     } else {
       this.divergence = null;
     }
