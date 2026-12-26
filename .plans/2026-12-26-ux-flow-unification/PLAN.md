@@ -1,5 +1,13 @@
 # Unified Visual Surface: Adopted-Form Plan
 
+SUPERSEDED in its destination steps by
+.plans/2026-12-26-route-consolidation/PLAN.md under the
+owner's route ruling of 2026-12-26 06:38 EST (round 2 of this
+lane; design in webapp-loop/ux-flow-consolidation-design-
+2026-12-26.md). Step 1 (the viewer chrome kit) stands landed
+at dev 00512c2 and is the consolidation plan's ground; steps
+2 to 8 below are replaced, not carried.
+
 Executor: unclaimed (staffed by the coordinator as a fresh lane;
 this plan's author lane landed step 1 and does not carry the
 merger). Ground: the scatter census and graded rounds in
