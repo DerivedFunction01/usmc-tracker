@@ -68,7 +68,7 @@ Kind: preference
 Anchor: SKILL.md — client-preference-record
 State: current
 
-## The 2026-12-26 picks lock the consolidation: six destinations, count folded into Work, kit grammar and shell pieces as presented, L2 flagged unruled
+## The consolidation picks lock: six destinations, count folded into Work, kit grammar and shell pieces as presented, L2 flagged unruled
 
 Kind: preference
 Anchor: SKILL.md — client-preference-record

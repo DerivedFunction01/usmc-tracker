@@ -2,3 +2,19 @@
 # Untracked local portability literals denylist
 .local/
 .local/portability-denylist.json
+
+# Live workbench state: the plan and todo bundles and the registry are the
+# programme's work record, kept on disk in the checkout, never tracked.
+/.plans/
+/workbench/
+/workbench.yaml
+
+# Runtime state: drive-sync state, release staging and bundles, storyboard
+# runtime output, the local tracker database. Regenerable; never tracked.
+/var/
+
+# Dependency and bytecode caches, and the retired storyboard formation's
+# vendored tree. Regenerable; never tracked.
+node_modules/
+__pycache__/
+/flavors/
