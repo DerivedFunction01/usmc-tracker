@@ -223,7 +223,7 @@ async function runSuite(htmlPath, primaryZip, mtZip, outDir) {
     // RC-01: Packs drawer Escape & outside-click
     let drawerEscOk = false;
     let drawerOutOk = false;
-    const drawerLoc = page.locator(".bi-drawer");
+    const drawerLoc = page.locator(".ui-overlay-drawer");
     if ((await drawerLoc.count()) > 0 && (await drawerLoc.first().isVisible())) {
       await page.keyboard.press("Escape");
       await page.waitForTimeout(150);
@@ -406,14 +406,14 @@ async function runSuite(htmlPath, primaryZip, mtZip, outDir) {
     if (mobOv > 0) mobIssues.push({ rule: "mobile_horizontal_overflow", detail: `overflowX=${mobOv}px` });
     if (!railState.hidden) mobIssues.push({ rule: "mobile_nav_rail_sliver", detail: `rail visible: ${JSON.stringify(railState)}` });
     // Close any open Packs drawer so mobile_390_home_collapsed.png captures the collapsed home screen
-    const drawerVisible = await page.locator(".bi-drawer").isVisible().catch(() => false);
+    const drawerVisible = await page.locator(".ui-overlay-drawer").isVisible().catch(() => false);
     if (drawerVisible) {
       await page.keyboard.press("Escape");
       await page.waitForTimeout(250);
     }
-    const stillOpen = await page.locator(".bi-drawer").isVisible().catch(() => false);
+    const stillOpen = await page.locator(".ui-overlay-drawer").isVisible().catch(() => false);
     if (stillOpen) {
-      await page.locator(".bi-drawer-scrim").click({ position: { x: 8, y: 100 }, force: true }).catch(() => {});
+      await page.locator(".ui-overlay-drawer").click({ position: { x: 8, y: 100 }, force: true }).catch(() => {});
       await page.waitForTimeout(250);
     }
     const mobShot = resolve(outDir, "mobile_390_home_collapsed.png");
