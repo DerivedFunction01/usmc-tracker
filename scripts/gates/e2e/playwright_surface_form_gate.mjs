@@ -319,7 +319,9 @@ async function mountPack(page, packId) {
   }
   if (await pillReads()) return;
   await page.evaluate(() => {
-    const b = [...document.querySelectorAll("button")].find((x) => (x.textContent || "").trim().startsWith("Packs"));
+    // The header Packs button is retired on the consolidated shell;
+    // the identity line's pack chip is the drawer's open.
+    const b = document.querySelector('[data-testid="pack-status-pill"]');
     if (b) b.click();
   });
   // The row is found inside the drawer's own table body, by the
