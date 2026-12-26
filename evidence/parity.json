@@ -1,12 +1,12 @@
 {
   "schema": "tracker-rendered-evidence-v1",
-  "captured_at": "2026-12-23T18:05:22.818Z",
-  "browser": "HeadlessChrome/156.0.8078.114",
+  "captured_at": "2026-12-26T06:57:05.717Z",
+  "browser": "HeadlessChrome/136.0.7103.25",
   "artifact": "dist/tracker-app.html",
   "scanner": "parity",
   "viewport": "390x844",
-  "background": "rgb(8, 2, 2)",
-  "color": "rgb(255, 156, 148)",
-  "bodyTextLength": 3818,
+  "background": "rgb(243, 245, 248)",
+  "color": "rgb(23, 32, 43)",
+  "bodyTextLength": 107,
   "violations": []
 }

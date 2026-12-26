@@ -1,0 +1,39 @@
+{
+  "schema": "tracker-rendered-evidence-v1",
+  "captured_at": "2026-12-26T06:57:05.717Z",
+  "browser": "HeadlessChrome/136.0.7103.25",
+  "artifact": "dist/tracker-app.html",
+  "scanner": "required-content",
+  "readings": [
+    {
+      "pack": "eaf",
+      "width": 390,
+      "form": "compact-bar",
+      "bar_texts": [
+        "EAF Tracker",
+        "Home",
+        "eaf",
+        "149 items",
+        "Search",
+        "Packs"
+      ],
+      "destination_name": "Home",
+      "destination_source": "nav-toggle-label"
+    },
+    {
+      "pack": "motor-t",
+      "width": 390,
+      "form": "compact-bar",
+      "bar_texts": [
+        "Motor Transport / HMMWV Fleet Showcase",
+        "Home",
+        "motor-t",
+        "612 items",
+        "Search",
+        "Packs"
+      ],
+      "destination_name": "Home",
+      "destination_source": "nav-toggle-label"
+    }
+  ]
+}

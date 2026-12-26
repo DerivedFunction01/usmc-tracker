@@ -39,6 +39,10 @@ const JS_FAMILIES = {
   "tools/gate/scanners/data/provenance-diff.mjs": "data",
   "tools/gate/scanners/data/register-drift.mjs": "data",
   "tools/gate/scanners/data/stand-in-carriage.mjs": "data",
+  "tools/gate/scanners/rendered/text-fit.mjs": "rendered-dom",
+  "tools/gate/scanners/rendered/required-content.mjs": "rendered-dom",
+  "tools/gate/scanners/rendered/credential-placement.mjs": "rendered-dom",
+  "tools/gate/scanners/rendered/served-routes.mjs": "rendered-dom",
 };
 
 function listMjsRecursive(dir) {

@@ -4,9 +4,12 @@
  * for the snapshot-backed rendered scanners, dom-extras included.
  */
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
+import { domExtrasMeasure, shellMeasure } from "./rendered_measures.mjs";
+import { defaultPacks, runPackLoadedDrive } from "./pack_loaded_drive.mjs";
+import { probeServedRoutes } from "./probe_served_routes.mjs";
 
 const _req = createRequire(import.meta.url);
 let chromium;
@@ -24,6 +27,8 @@ function getArg(flag, fallback) {
 
 const htmlPath = resolve(getArg("--html", "dist/tracker-app.html"));
 const outDir = resolve(getArg("--out-dir", "evidence"));
+const hostedDir = resolve(getArg("--hosted-dir", "dist-hosted"));
+const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 if (!existsSync(htmlPath)) {
   console.error(`Missing HTML artifact: ${htmlPath}`);
   process.exit(1);
@@ -157,6 +162,13 @@ try {
     try {
       await navButtons.nth(i).click({ timeout: 3000 });
       await page.waitForTimeout(150);
+      // A control that opens a modal (the palette stands first in
+      // the header) leaves the remaining controls behind its
+      // overlay, and their clicks then read as failures of the
+      // controls rather than of the sequence. Dismiss between
+      // clicks so each control is graded on its own response.
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(120);
     } catch (err) {
       deadViolations.push(`Control index ${i} failed click: ${String(err).slice(0, 100)}`);
     }
@@ -178,11 +190,15 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(200);
   const parityData = await page.evaluate(() => {
-    const cs = window.getComputedStyle(document.body);
+    // The themed background stands on the shell root by the face's
+    // composition; the body itself stands transparent. The probe
+    // reads the shell root's background (the body's as fallback).
+    const shellRoot = document.querySelector(".ui-shell") || document.body;
+    const cs = window.getComputedStyle(shellRoot);
     const hasBg = cs.backgroundColor && cs.backgroundColor !== "rgba(0, 0, 0, 0)";
     const textLen = (document.body.innerText || "").trim().length;
     const violations = [];
-    if (!hasBg) violations.push("Body missing computed backgroundColor");
+    if (!hasBg) violations.push("Shell root missing computed backgroundColor");
     if (textLen < 50) violations.push(`Mobile 390x844 render unexpectedly sparse (${textLen} chars)`);
     return { viewport: "390x844", background: cs.backgroundColor, color: cs.color, bodyTextLength: textLen, violations };
   });
@@ -202,115 +218,7 @@ try {
     await vpPage.setViewportSize({ width: vp.width, height: vp.height });
     await vpPage.goto(pathToFileURL(htmlPath).href, { waitUntil: "domcontentloaded", timeout: 30000 });
     await vpPage.waitForTimeout(600);
-    const res = await vpPage.evaluate((cfg) => {
-      const isVisible = (el) => {
-        const cs = getComputedStyle(el);
-        if (cs.display === "none" || cs.visibility === "hidden") return false;
-        const r = el.getBoundingClientRect();
-        return r.width > 0 && r.height > 0;
-      };
-      const describe = (el) => {
-        const id = el.id ? `#${el.id}` : "";
-        const cls = typeof el.className === "string" && el.className ? `.${el.className.trim().split(/\s+/).slice(0, 2).join(".")}` : "";
-        return `${el.tagName.toLowerCase()}${id}${cls}`;
-      };
-      // Badge overlap (dom_geometry_gate DOM-00x form).
-      const badges = [...document.querySelectorAll(".ui-mv-region-idx, .ui-mv-badge, [data-testid^='region-badge']")]
-        .filter(isVisible)
-        .map((el) => ({ el, rect: el.getBoundingClientRect(), text: (el.textContent || "").trim().slice(0, 24) }));
-      let badgeOverlaps = 0;
-      const badgeViolations = [];
-      for (let i = 0; i < badges.length; i++) {
-        for (let j = i + 1; j < badges.length; j++) {
-          const a = badges[i].rect;
-          const b = badges[j].rect;
-          const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-          const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-          if (ox > 1 && oy > 1) {
-            badgeOverlaps += 1;
-            badgeViolations.push(`Badge overlap between '${badges[i].text}' and '${badges[j].text}' (${Math.round(ox)}x${Math.round(oy)}px)`);
-          }
-        }
-      }
-      // Painted-invisible (appearance_probe_gate form): direct text
-      // painted at a contrast ratio under 1.5 against its effective
-      // background.
-      const parseRGB = (s) => {
-        const m = /rgba?\(([^)]+)\)/.exec(s || "");
-        if (!m) return null;
-        const parts = m[1].split(",").map((x) => parseFloat(x));
-        return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
-      };
-      const luminance = ({ r, g, b }) => {
-        const f = (c) => {
-          const s = c / 255;
-          return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-        };
-        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
-      };
-      const effectiveBg = (el) => {
-        let cur = el;
-        while (cur) {
-          const bg = parseRGB(getComputedStyle(cur).backgroundColor);
-          if (bg && bg.a > 0) return bg;
-          cur = cur.parentElement;
-        }
-        return { r: 255, g: 255, b: 255, a: 1 };
-      };
-      const paintedInvisible = [];
-      for (const el of document.body.querySelectorAll("*")) {
-        if (el.namespaceURI && el.namespaceURI.includes("svg")) continue;
-        const ownText = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent || "").join("").trim();
-        if (!ownText) continue;
-        const r = el.getBoundingClientRect();
-        if (r.width < 2 || r.height < 2) continue;
-        const cs = getComputedStyle(el);
-        if (cs.display === "none" || cs.visibility === "hidden" || parseFloat(cs.opacity) === 0) continue;
-        const fg = parseRGB(cs.color);
-        if (!fg) continue;
-        const bg = effectiveBg(el);
-        const l1 = luminance(fg);
-        const l2 = luminance(bg);
-        const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
-        if (ratio < 1.5) {
-          paintedInvisible.push(`${describe(el)} "${ownText.slice(0, 40)}" contrast=${Math.round(ratio * 100) / 100}`);
-        }
-      }
-      // Target-size floors (appearance_probe_gate form): the 24px
-      // floor everywhere; the 44px floor on touch viewports.
-      const INTERACTIVE = "a[href], button, input, select, textarea, summary, [role='button'], [role='link']";
-      const targetBox = (el) => {
-        const rect = el.getBoundingClientRect();
-        if (el instanceof HTMLInputElement && (el.type === "checkbox" || el.type === "radio")) {
-          const label = el.closest("label");
-          if (label) {
-            const lr = label.getBoundingClientRect();
-            if (lr.width >= rect.width && lr.height >= rect.height) return lr;
-          }
-        }
-        return rect;
-      };
-      const sub24 = [];
-      const sub44 = [];
-      let targetsChecked = 0;
-      for (const el of document.querySelectorAll(INTERACTIVE)) {
-        if (el.disabled || el.closest('[aria-hidden="true"]') || !isVisible(el)) continue;
-        targetsChecked += 1;
-        const box = targetBox(el);
-        if (box.width < 23.5 || box.height < 23.5) sub24.push(`${describe(el)} ${Math.round(box.width)}x${Math.round(box.height)}px`);
-        else if (box.width < 43.5 || box.height < 43.5) sub44.push(`${describe(el)} ${Math.round(box.width)}x${Math.round(box.height)}px`);
-      }
-      return {
-        badgesChecked: badges.length,
-        badgeOverlaps,
-        badgeViolations,
-        paintedInvisible,
-        targetsChecked,
-        sub24,
-        sub44,
-        isTouch: cfg.isTouch,
-      };
-    }, { isTouch: vp.isTouch });
+    const res = await vpPage.evaluate(domExtrasMeasure, { isTouch: vp.isTouch });
     extrasCounts.badges_checked += res.badgesChecked;
     extrasCounts.badge_overlaps += res.badgeOverlaps;
     extrasCounts.painted_invisible += res.paintedInvisible.length;
@@ -332,69 +240,8 @@ try {
 
   // 9. shell family (chrome-membership, nav-form, header-actions): raw
   // rendered measurements at the contract widths; the legs classify.
-  const shellMeasure = () => {
-    const visible = (el) => {
-      const cs = getComputedStyle(el);
-      if (cs.display === "none" || cs.visibility === "hidden") return false;
-      const r = el.getBoundingClientRect();
-      return r.width > 0 && r.height > 0;
-    };
-    const nameOf = (el) => (el.getAttribute("aria-label") || el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 120);
-    const rectOf = (el) => {
-      const r = el.getBoundingClientRect();
-      const round = (n) => Math.round(n * 10) / 10;
-      return { top: round(r.top), left: round(r.left), width: round(r.width), height: round(r.height), bottom: round(r.bottom), right: round(r.right) };
-    };
-    const topbar = document.querySelector("header.ui-app-topbar") || document.querySelector("header");
-    const chromeMembers = [];
-    if (topbar) {
-      const segRoots = [...topbar.querySelectorAll("[role='tablist'], [role='radiogroup'], .ui-segmented")].filter(visible);
-      const segInner = new Set();
-      for (const root of segRoots) {
-        const options = [...root.querySelectorAll("button")].filter(visible);
-        options.forEach((b) => segInner.add(b));
-        chromeMembers.push({
-          tag: root.tagName.toLowerCase(), form: "segmented", control: true,
-          classes: typeof root.className === "string" ? root.className : "",
-          name: nameOf(root), options: options.map(nameOf), testid: root.getAttribute("data-testid") || "",
-        });
-      }
-      const controls = [...topbar.querySelectorAll("button, input, select, textarea, [role='switch']")].filter(visible).filter((el) => !segInner.has(el));
-      for (const el of controls) {
-        const form = el.getAttribute("role") === "switch" ? "switch"
-          : el.tagName === "INPUT" ? "input"
-          : el.tagName === "SELECT" ? "select"
-          : el.tagName === "TEXTAREA" ? "input" : "button";
-        chromeMembers.push({
-          tag: el.tagName.toLowerCase(), form, control: true,
-          classes: typeof el.className === "string" ? el.className : "",
-          name: nameOf(el), text: (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 120),
-          testid: el.getAttribute("data-testid") || "",
-        });
-      }
-      for (const el of [...topbar.querySelectorAll(".ui-app-pack, [data-testid='pack-status-pill']")].filter(visible)) {
-        chromeMembers.push({
-          tag: el.tagName.toLowerCase(), form: "static", control: false,
-          classes: typeof el.className === "string" ? el.className : "",
-          name: nameOf(el), testid: el.getAttribute("data-testid") || "",
-        });
-      }
-    }
-    const navs = [...document.querySelectorAll("nav")].map((n) => ({
-      label: n.getAttribute("aria-label") || "",
-      classes: typeof n.className === "string" ? n.className : "",
-      inMain: Boolean(n.closest("main")),
-      visible: visible(n),
-      scrollWidth: n.scrollWidth,
-      clientWidth: n.clientWidth,
-      itemNames: [...n.querySelectorAll("button, a")].filter(visible).map(nameOf),
-    }));
-    const headings = [...document.querySelectorAll("h1, h2, .ui-view-title")].filter(visible)
-      .map((h) => ({ text: nameOf(h), rect: rectOf(h) }));
-    const buttons = [...document.querySelectorAll("button")].filter(visible)
-      .map((b) => ({ name: nameOf(b), text: (b.textContent || "").replace(/\s+/g, " ").trim(), classes: typeof b.className === "string" ? b.className : "", rect: rectOf(b) }));
-    return { chromeMembers, navs, headings, buttons };
-  };
+  // shellMeasure stands in rendered_measures.mjs, shared with the
+  // pack-loaded hosted drive.
   const shellWidths = [
     { width: 1440, height: 900 },
     { width: 768, height: 1024 },
@@ -433,6 +280,33 @@ try {
     await p.close();
   }
 
+  // 10. The pack-loaded hosted drive (RP-320): the same instruments
+  // over both pack states against the local hosted serve, plus the
+  // opened-surface populations for the text-fit leg and the
+  // credential census, the compact bar's content reading, and the
+  // served-route probe (RP-324). Its dom-extras and shell readings
+  // join the standing snapshots; its own populations write their
+  // own snapshot files below.
+  let packLoaded = null;
+  if (existsSync(hostedDir)) {
+    packLoaded = await runPackLoadedDrive({ browser, hostedDir, packs: defaultPacks(repoRoot) });
+    extrasCounts.badges_checked += packLoaded.domExtras.counts.badges_checked;
+    extrasCounts.badge_overlaps += packLoaded.domExtras.counts.badge_overlaps;
+    extrasCounts.painted_invisible += packLoaded.domExtras.counts.painted_invisible;
+    extrasCounts.targets_checked += packLoaded.domExtras.counts.targets_checked;
+    extrasCounts.sub24 += packLoaded.domExtras.counts.sub24;
+    extrasCounts.sub44_touch += packLoaded.domExtras.counts.sub44_touch;
+    extrasCounts.sub44_desktop += packLoaded.domExtras.counts.sub44_desktop;
+    extrasViolations.push(...packLoaded.domExtras.violations);
+    extrasWarnings.push(...packLoaded.domExtras.warnings);
+    chromeReadings.push(...packLoaded.shell.chromeReadings);
+    navReadings.push(...packLoaded.shell.navReadings);
+    headerReadings.push(...packLoaded.shell.headerReadings);
+    for (const mount of packLoaded.mounts) {
+      console.log(`[MOUNTED] hosted pack ${mount.pack}: ${mount.pill}`);
+    }
+  }
+
   const base = { schema: "tracker-rendered-evidence-v1", captured_at: capturedAt, browser: `HeadlessChrome/${browserVersion}`, artifact: "dist/tracker-app.html" };
   const files = {
     "axe.json": { ...base, scanner: "axe", ...axeResult },
@@ -447,7 +321,14 @@ try {
     "nav-form.json": { ...base, scanner: "nav-form", readings: navReadings },
     "header-actions.json": { ...base, scanner: "header-actions", readings: headerReadings },
   };
-  const compactFiles = new Set(["chrome-membership.json", "nav-form.json", "header-actions.json"]);
+  if (packLoaded) {
+    files["text-fit.json"] = { ...base, scanner: "text-fit", readings: packLoaded.textFitReadings };
+    files["required-content.json"] = { ...base, scanner: "required-content", readings: packLoaded.requiredContentReadings };
+    files["credential-placement.json"] = { ...base, scanner: "credential-placement", readings: packLoaded.credentialReadings };
+    const routeReadings = await probeServedRoutes({ hostedDir, root: repoRoot });
+    files["served-routes.json"] = { ...base, scanner: "served-routes", artifact: "dist-hosted (local hosted serve, vercel.json rewrite form)", readings: routeReadings };
+  }
+  const compactFiles = new Set(["chrome-membership.json", "nav-form.json", "header-actions.json", "text-fit.json", "credential-placement.json"]);
   for (const [name, data] of Object.entries(files)) {
     // The shell snapshots carry full rendered geometry and stand in the
     // repo's compact data form, like the other large carried JSON files.

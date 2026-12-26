@@ -103,12 +103,13 @@ export function scan(root) {
         }));
       }
     }
-    byWidthSection.set(`${reading.width}|${reading.section}`, signature(list));
+    byWidthSection.set(`${reading.width}|${reading.pack || "standalone"}|${reading.section}`, signature(list));
   }
-  const widths = [...new Set(readings.map((r) => r.width))];
-  for (const width of widths) {
-    const home = byWidthSection.get(`${width}|home`);
-    const register = byWidthSection.get(`${width}|register`);
+  const widthPacks = [...new Set(readings.map((r) => `${r.width}|${r.pack || "standalone"}`))];
+  for (const widthPack of widthPacks) {
+    const [width] = widthPack.split("|");
+    const home = byWidthSection.get(`${widthPack}|home`);
+    const register = byWidthSection.get(`${widthPack}|register`);
     if (home !== undefined && register !== undefined && home !== register) {
       findings.push(makeFinding({
         rule: META.rule,

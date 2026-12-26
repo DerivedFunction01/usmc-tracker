@@ -9,8 +9,11 @@
  * a primary region; horizontal scroll in a primary nav container at a
  * contract width; and item sets that differ between the forms in use
  * (the rail form and the drawer form publish the same destination
- * model, so their counts and labels must agree). Fails closed if the
- * snapshot is missing.
+ * model, so their counts and labels must agree). The comparisons
+ * are scoped per pack state: different pack states publish
+ * different served counts in the same model's rows, and pooling
+ * the states would convict the model for the population's
+ * identity. Fails closed if the snapshot is missing.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -57,11 +60,16 @@ export function scan(root) {
   }
   const readings = parsed.data.readings;
   let navs = 0;
-  const widths = [...new Set(readings.map((r) => r.width))];
-  const visibleByWidth = new Map();
-  const itemSets = new Map();
+  // The comparisons are scoped per pack state: the rail form and
+  // the drawer form in use within one state publish the same
+  // destination model, while different pack states publish
+  // different served counts in the same model's rows. Pooling the
+  // states would convict the model for the population's identity.
+  const visibleByWidthPack = new Map();
+  const itemSetsByPack = new Map();
   for (const reading of readings) {
-    const where = `width ${reading.width}, state ${reading.state}`;
+    const pack = reading.pack || "standalone";
+    const where = `width ${reading.width}, state ${reading.state}, pack ${pack}`;
     const list = (Array.isArray(reading.navs) ? reading.navs : []).filter(isPrimaryNav);
     navs += list.length;
     const visible = list.filter((n) => n.visible);
@@ -75,8 +83,10 @@ export function scan(root) {
       }));
     }
     if (visible.length > 0) {
-      if (!visibleByWidth.has(reading.width)) visibleByWidth.set(reading.width, 0);
-      visibleByWidth.set(reading.width, visibleByWidth.get(reading.width) + visible.length);
+      const widthKey = `${reading.width}|${pack}`;
+      visibleByWidthPack.set(widthKey, (visibleByWidthPack.get(widthKey) || 0) + visible.length);
+      if (!itemSetsByPack.has(pack)) itemSetsByPack.set(pack, new Map());
+      const itemSets = itemSetsByPack.get(pack);
       for (const nav of visible) {
         const key = (Array.isArray(nav.itemNames) ? nav.itemNames : []).join("|");
         itemSets.set(key, (Array.isArray(nav.itemNames) ? nav.itemNames : []).length);
@@ -95,29 +105,35 @@ export function scan(root) {
       }
     }
   }
-  for (const width of widths) {
-    if (!visibleByWidth.get(width)) {
+  const widthPacks = [...new Set(readings.map((r) => `${r.width}|${r.pack || "standalone"}`))];
+  for (const widthPack of widthPacks) {
+    if (!visibleByWidthPack.get(widthPack)) {
+      const [width, pack] = widthPack.split("|");
       findings.push(makeFinding({
         rule: META.rule,
         path: SNAPSHOT_REL,
         severity: "error",
         category: "no-primary-nav-region",
-        detail: `no primary navigation region stands in any rendered state at width ${width}`,
+        detail: `no primary navigation region stands in any rendered state at width ${width} in pack state ${pack}`,
       }));
     }
   }
-  if (itemSets.size > 1) {
-    findings.push(makeFinding({
-      rule: META.rule,
-      path: SNAPSHOT_REL,
-      severity: "error",
-      category: "nav-item-set-mismatch",
-      detail: `the navigation forms in use publish different item sets (counts: ${[...itemSets.values()].join(", ")})`,
-    }));
+  const allCounts = [];
+  for (const [pack, itemSets] of itemSetsByPack) {
+    allCounts.push(...itemSets.values());
+    if (itemSets.size > 1) {
+      findings.push(makeFinding({
+        rule: META.rule,
+        path: SNAPSHOT_REL,
+        severity: "error",
+        category: "nav-item-set-mismatch",
+        detail: `the navigation forms in use in pack state ${pack} publish different item sets (counts: ${[...itemSets.values()].join(", ")})`,
+      }));
+    }
   }
   return formatResult({
     name: META.name,
-    population: { snapshot: 1, readings: readings.length, navs, item_counts: [...itemSets.values()], mode: "snapshot" },
+    population: { snapshot: 1, readings: readings.length, navs, item_counts: allCounts, mode: "snapshot" },
     findings,
   });
 }
@@ -171,6 +187,21 @@ export function selfTest() {
     const mismatch = scan(dir);
     assert.equal(mismatch.verdict, "FAIL");
     assert.ok(mismatch.findings.some((f) => f.category === "nav-item-set-mismatch"));
+    // Different pack states publish different served counts in the
+    // same model's rows: not a mismatch. Two forms within one pack
+    // state disagreeing is.
+    writeFile(dir, SNAPSHOT_REL, snapshot([
+      { width: 1440, state: "closed", pack: "eaf", navs: [nav(["Home", "Register 149", "Settings"])] },
+      { width: 1440, state: "closed", pack: "motor-t", navs: [nav(["Home", "Register 612", "Settings"])] },
+    ]));
+    assert.equal(scan(dir).verdict, "PASS");
+    writeFile(dir, SNAPSHOT_REL, snapshot([
+      { width: 1440, state: "closed", pack: "eaf", navs: [nav(ITEMS)] },
+      { width: 390, state: "nav-open", pack: "eaf", navs: [nav(["Home", "Register"])] },
+    ]));
+    const packMismatch = scan(dir);
+    assert.equal(packMismatch.verdict, "FAIL");
+    assert.ok(packMismatch.findings.some((f) => f.category === "nav-item-set-mismatch"));
     return true;
   });
 }

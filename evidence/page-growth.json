@@ -1,11 +1,11 @@
 {
   "schema": "tracker-rendered-evidence-v1",
-  "captured_at": "2026-12-23T18:05:22.818Z",
-  "browser": "HeadlessChrome/156.0.8078.114",
+  "captured_at": "2026-12-26T06:57:05.717Z",
+  "browser": "HeadlessChrome/136.0.7103.25",
   "artifact": "dist/tracker-app.html",
   "scanner": "page-growth",
-  "height_1440x900": 1702,
-  "height_1280x720": 1691,
+  "height_1440x900": 916,
+  "height_1280x720": 868,
   "overflow_1280x720": 0,
   "violations": []
 }

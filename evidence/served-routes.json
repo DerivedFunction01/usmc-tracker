@@ -1,0 +1,57 @@
+{
+  "schema": "tracker-rendered-evidence-v1",
+  "captured_at": "2026-12-26T06:57:05.717Z",
+  "browser": "HeadlessChrome/136.0.7103.25",
+  "artifact": "dist-hosted (local hosted serve, vercel.json rewrite form)",
+  "scanner": "served-routes",
+  "readings": [
+    {
+      "route": "/",
+      "owed": "document",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 1862567,
+      "answered_document": true
+    },
+    {
+      "route": "/index.html",
+      "owed": "document",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 1862567,
+      "answered_document": true
+    },
+    {
+      "route": "/tracker-app.html",
+      "owed": "document",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 1862567,
+      "answered_document": true
+    },
+    {
+      "route": "/favicon.ico",
+      "owed": "non-document",
+      "status": 200,
+      "content_type": "image/x-icon",
+      "bytes": 4286,
+      "answered_document": false
+    },
+    {
+      "route": "/packs/registry.json",
+      "owed": "non-document",
+      "status": 200,
+      "content_type": "application/json",
+      "bytes": 3489,
+      "answered_document": false
+    },
+    {
+      "route": "/api/health",
+      "owed": "non-document",
+      "status": 404,
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 9,
+      "answered_document": false
+    }
+  ]
+}
