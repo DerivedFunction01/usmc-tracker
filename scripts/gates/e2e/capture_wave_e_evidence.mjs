@@ -36,9 +36,9 @@ const primaryPackId = variantPacks[0];
 const secondaryPackId = variantPacks[1];
 console.log("DYNAMIC_PACKS:", { primaryPackId, secondaryPackId, all: variantPacks });
 
-const RELEASE_ID = "UNIFIED-KIT-CP037-RC1-2026-12-23";
-const VERSION = "3.28.0-cp037-rc1";
-const VERSION_LABEL = "v3.28.0 (cp037-rc1)";
+const RELEASE_ID = "UNIFIED-KIT-CP047-2026-12-26";
+const VERSION = "3.36.0-cp047-rc1";
+const VERSION_LABEL = "v3.36.0 (cp047-rc1)";
 const GENERATOR = "scripts/gates/e2e/capture_wave_e_evidence.mjs (Node playwright-core + /usr/bin/chromium, offline file://)";
 
 fs.mkdirSync(LOADED_DIR, { recursive: true });
