@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { SectionTabs } from "../layout/SectionTabs";
 import { SegmentedControl } from "../layout/SegmentedControl";
 import { MAP_MODE_LABELS, MAP_PICTURE_LABELS } from "../../core/ports/facades/labels";
 
@@ -35,9 +36,12 @@ export interface MapViewProps {
 
 /**
  * A place rendered three ways under one member: tile board, spatial
- * walk, pictures, with the graph as a mode of the picture. The mode
- * control is the kit SegmentedControl; the unlocated tray is a tile
- * of its own, never merged into a place.
+ * walk, pictures, with the graph as a mode of the picture. The
+ * standings switch is the kit's underline tab bar (standings take
+ * the tab bar under the interior grammar); the picture's own kind
+ * toggle (media, graph) is a mode inside the standing and keeps
+ * the kit SegmentedControl. The unlocated tray is a tile of its
+ * own, never merged into a place.
  */
 export function MapView({
   mode = "board",
@@ -54,11 +58,11 @@ export function MapView({
   return (
     <div className="ui-mapview" aria-label={ariaLabel}>
       {modes.length > 1 && onModeChange && (
-        <SegmentedControl
-          ariaLabel="Place mode"
-          options={modes.map((m) => ({ value: m, label: MAP_MODE_LABELS[m] }))}
-          value={mode}
-          onChange={onModeChange}
+        <SectionTabs
+          ariaLabel="Place standings"
+          tabs={modes.map((m) => ({ id: m, label: MAP_MODE_LABELS[m] }))}
+          activeId={mode}
+          onSelect={(id) => onModeChange(id as MapViewMode)}
         />
       )}
       {mode === "board" && (
