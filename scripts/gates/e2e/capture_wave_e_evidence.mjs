@@ -24,7 +24,7 @@ const packsDir = path.join(ROOT, "packs");
 const variantPacks = fs.readdirSync(packsDir)
   .filter((d) => fs.existsSync(path.join(packsDir, d, "pack-manifest.json")))
   .map((d) => JSON.parse(fs.readFileSync(path.join(packsDir, d, "pack-manifest.json"), "utf8")))
-  .filter((m) => m.kind !== "library" && Boolean(m.source_archive))
+  .filter((m) => Boolean(m.source_archive ?? m.extensions?.source_archive))
   .map((m) => String(m.pack_id || "").trim())
   .filter(Boolean)
   .sort();
@@ -49,12 +49,22 @@ const consoleErrors = [];
 const pageErrors = [];
 
 async function setTheme(page, theme) {
+  // Polarity stands on the Settings surface as a three-state direct-select
+  // (the header toggle the capture was written against is retired): route
+  // there, take the act, and route back to the caller's hash.
   const label = theme.toUpperCase();
+  const here = page.url();
+  const backHash = new URL(here).hash || "#/";
+  const base = here.replace(/#.*$/, "");
+  await page.goto(`${base}#/settings`, { waitUntil: "domcontentloaded", timeout: 30000 }).catch(() => {});
+  await page.waitForTimeout(600);
   const btn = page.getByRole("button", { name: new RegExp(`^${label}$`, "i") }).first();
   if ((await btn.count()) > 0 && (await btn.isVisible().catch(() => false))) {
     await btn.click({ timeout: 5000 }).catch(() => {});
     await page.waitForTimeout(350);
   }
+  await page.goto(`${base}${backHash === "#/settings" ? "#/" : backHash}`, { waitUntil: "domcontentloaded", timeout: 30000 }).catch(() => {});
+  await page.waitForTimeout(800);
 }
 
 async function openFresh(browser, packId, width, height, hash = "#/") {
@@ -181,28 +191,39 @@ async function main() {
       await ctx.close();
     }
 
-    // 5. Secondary pack distinct loaded views: 2 media plates + Register + Plates/Spatial
+    // 5. Secondary pack distinct loaded views: 2 plate details + Register + Plates/Spatial
+    // The media picker's plate select the capture was written against is
+    // retired; plate detail stands on the Plates face, addressed by route.
+    // The two captures take the first two plate details standing there.
     {
-      const { ctx, page } = await openFresh(browser, secondaryPackId, 1440, 900, "#/media");
+      const { ctx, page } = await openFresh(browser, secondaryPackId, 1440, 900, "#/plates");
       await setTheme(page, "day");
       await page.waitForTimeout(700);
-      const select = page.locator("select").first();
-      if ((await select.count()) > 0) {
-        await select.selectOption({ index: 4 }).catch(() => {});
-        await page.waitForTimeout(700);
-      }
-      await capture(page, SHOTS_DIR, `${secondaryPackId}_media_plate_ecv_day.png`);
-      if ((await select.count()) > 0) {
-        await select.selectOption({ index: 5 }).catch(() => {});
-        await page.waitForTimeout(700);
-      }
-      await capture(page, SHOTS_DIR, `${secondaryPackId}_media_plate_fleet_day.png`);
+      const plateIds = await page.evaluate(() => {
+        const ids = [];
+        for (const tr of document.querySelectorAll("tbody tr")) {
+          const m = (tr.textContent || "").match(/PLT-[A-Z0-9-]+/);
+          if (m && !ids.includes(m[0])) ids.push(m[0]);
+          if (ids.length >= 2) break;
+        }
+        return ids;
+      });
+      const plateShot = async (idx, file) => {
+        if (plateIds[idx]) {
+          const url = `${pathToFileURL(HTML_PATH).href}?pack=${encodeURIComponent(secondaryPackId)}#/plates/${plateIds[idx]}`;
+          await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 }).catch(() => {});
+          await page.waitForTimeout(900);
+        }
+        await capture(page, SHOTS_DIR, file);
+      };
+      await plateShot(0, `${secondaryPackId}_media_plate_ecv_day.png`);
+      await plateShot(1, `${secondaryPackId}_media_plate_fleet_day.png`);
       await ctx.close();
     }
     {
       const { ctx, page } = await openFresh(browser, secondaryPackId, 1440, 900, "#/");
       await setTheme(page, "day");
-      const platesBtn = page.getByRole("button", { name: /^Plates$/i }).first();
+      const platesBtn = page.getByRole("button", { name: /^Plates/ }).first();
       if ((await platesBtn.count()) > 0 && (await platesBtn.isVisible().catch(() => false))) {
         await platesBtn.click({ timeout: 5000 }).catch(() => {});
         await page.waitForTimeout(800);
