@@ -3,13 +3,14 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.VERSION = void 0;
 exports.handleApiRequest = handleApiRequest;
 const node_crypto_1 = require("node:crypto");
-const mmpSchema_1 = require("../../src/core/domain/mmpSchema");
-const workPackageRollup_1 = require("../../src/core/domain/workPackageRollup");
-const workPackageSchema_1 = require("../../src/core/domain/workPackageSchema");
-const xlsxWriter_1 = require("../../src/core/domain/xlsxWriter");
+const mmpSchema_1 = require("../../src/core/domain/plan/mmpSchema");
+const workPackageRollup_1 = require("../../src/core/domain/plan/workPackageRollup");
+const workPackageSchema_1 = require("../../src/core/domain/plan/workPackageSchema");
+const xlsxWriter_1 = require("../../src/core/domain/xlsx/xlsxWriter");
 const packRegistry_1 = require("./packRegistry");
+const carriage_1 = require("./carriage");
 const store_1 = require("./store");
-exports.VERSION = "3.32.0-cp043-rc1";
+exports.VERSION = "3.36.0-cp047-rc1";
 const DEFAULT_REF_DATE = "2026-12-20";
 const JSON_SOFT_CAP_BYTES = Math.floor(1.5 * 1024 * 1024); // 1.5 MB soft cap (413)
 const VALID_HOLD_TYPES = [
@@ -240,6 +241,23 @@ async function handleApiRequest(req, res, store) {
                 default_pack_id: (0, packRegistry_1.getDefaultPackId)(),
                 packs: (0, packRegistry_1.listPackSummaries)(),
             });
+            return;
+        }
+        // 1b. Carriage index: the pack's payload carriage in the
+        // content-addressed form (payload carriage design D-2).
+        // Metadata rides the API; payload bytes ride their object
+        // URLs. A pack outside the deployment's carriage scope has
+        // no index: the absence is stated, never substituted.
+        if (method === "GET" && pathname === "/api/carriage") {
+            const index = (0, carriage_1.getCarriageIndex)(packId);
+            if (!index) {
+                sendJson(res, 404, {
+                    error: `Pack is outside the carriage scope: ${packId}`,
+                    code: "CARRIAGE_NOT_IN_SCOPE",
+                });
+                return;
+            }
+            sendJson(res, 200, index);
             return;
         }
         // 2. State read / atomic optimistic-concurrency write

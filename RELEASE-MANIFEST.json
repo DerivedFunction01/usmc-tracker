@@ -2,7 +2,7 @@
   "schema": "tracker-release-manifest-v1",
   "release_id": "UNIFIED-KIT-CP043-2026-12-24",
   "version": "3.32.0-cp043-rc1",
-  "generated_at": "2026-12-26T17:55:02Z",
+  "generated_at": "2026-12-26T17:59:29Z",
   "status": "READY_FOR_AUDIT",
   "promoted": false,
   "self_certified": false,
@@ -547,7 +547,7 @@
     "S3-RC12-P2-5: Drive screenshots/ copied byte-identically from built tarball evidence/loaded/ (25/25 PNGs)"
   ],
   "candidate_revision": "cp047-adopted1",
-  "built_at": "2026-12-26T17:55:02Z",
+  "built_at": "2026-12-26T17:59:29Z",
   "cp036_rc1_closures": [
     "P2-1: Expanded #/media screenshot coverage to 36 unique PNGs across desktop (1440x900) and landscape (844x390) x DAY/DUSK/NVG for both primary pack and secondary pack, organized in evidence/loaded/ subfolders under folder_density cap",
     "P2-2: Compacted landscape 844x390 #/media header and metadata chip spacing so Find text on page... sits above the 390px bottom fold (secondary pack bottom=333px, primary pack bottom=312px)",
@@ -569,7 +569,7 @@
     "Version parity: Bumped all 9 surfaces to 3.28.0-cp037-rc1 / v3.28.0 (cp037-rc1) and regenerated evidence/ax_skeleton.json matching dist/tracker-app.html SHA-256."
   ],
   "descent": "checkpoint-043 descends from checkpoint-042 (branch checkpoint-042-2026-12-24, built from origin main 6848cef) through origin main's token-gated writes client leg at c88e867: the served-state client presents an operator write token, held in the browser's local store, as a bearer credential on the served-state write only; the settings surface carries the masked token entry; the kit Input admits the password type. The server guard already stood in the base tree: under the read-only standing, the state and triage writes require a bearer token matched against the deployment environment's write-token variable. That variable stands set on the project's production environment in the enablement act, its value held only in that environment and in the driving process, named in records by its existence and home alone. The read-only standing itself stands unlifted, so tokenless writes remain refused. App version restated to 3.32.0-cp043-rc1.",
-  "built_from_commit": "20ace8b11acb9916c405be6946e9ad4dd3dfd2d3",
+  "built_from_commit": "b515ce9640dcece9f6d02c1acfa5788ae678c6d0",
   "descent_claims": [
     {
       "id": "OVERHAUL-LADDER-CLOSURE",
