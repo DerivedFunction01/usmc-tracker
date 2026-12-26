@@ -2,14 +2,17 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { strFromU8, unzipSync } from "fflate";
-import { readCarriagePackIds } from "./packEnv";
+import { readCarriageBlobBaseUrl, readCarriagePackIds } from "./packEnv";
 import { getPackDirPath, getPackSummaryIfExists } from "./packRegistry";
 
 /** The per-pack carriage index (payload carriage design D-2,
  * act M1): for each payload the pack's asset manifest carries,
  * and each archive member standing beside the carried set, its
  * storage key, its sha256, and its object URL in the content-
- * addressed form (D-1: packs/<pack-id>/<2-hex>/<sha256>.<ext>).
+ * addressed form (D-1: packs/<pack-id>/<2-hex>/<sha256>.<ext>),
+ * absolute against the payload object store's public base from
+ * the M7 cutover (the M2 static bridge's same-origin form is
+ * retired for the published packs).
  * The index is a derivation from the manifests' declarations,
  * never a second record: it is derived here at read time from
  * the pack's asset pack and cached for the process, and act M3
@@ -55,7 +58,7 @@ function objectUrlFor(packId: string, sha256: string, storageKey: string): strin
   const dot = storageKey.lastIndexOf(".");
   const rawExt = dot >= 0 ? storageKey.slice(dot + 1).toLowerCase() : "";
   const ext = /^[a-z0-9]{1,8}$/.test(rawExt) ? `.${rawExt}` : "";
-  return `packs/${packId}/${sha256.slice(0, 2)}/${sha256}${ext}`;
+  return `${readCarriageBlobBaseUrl()}/packs/${packId}/${sha256.slice(0, 2)}/${sha256}${ext}`;
 }
 
 function projectCarried(raw: unknown): AssetManifestEntryProjection[] {

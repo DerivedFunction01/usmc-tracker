@@ -325,14 +325,28 @@ if (offOk) {
   );
 }
 
-// 5. Hosted build (includes static packs/*/)
+// 5. Hosted build (document and registry only; payload objects
+// stand in the object store from the M7 cutover, never in the
+// deployment tree)
 const hostedOk = runCmd("build:hosted", process.execPath, ["build.mjs", "--target=hosted-web"]);
 if (hostedOk) {
   const okFiles =
     existsSync(join(ROOT, "dist-hosted", "tracker-app.html")) &&
     existsSync(join(ROOT, "dist-hosted", "index.html")) &&
     existsSync(join(ROOT, "dist-hosted", "packs", "registry.json"));
-  record("hosted-artifacts", okFiles, okFiles ? "dist-hosted/{tracker-app,index}.html + packs/registry.json present (pack trees stand in no deployment; payloads ride the carriage bridge)" : "missing files");
+  record("hosted-artifacts", okFiles, okFiles ? "dist-hosted/{tracker-app,index}.html + packs/registry.json present (pack trees stand in no deployment; payloads ride the object store through the carriage index)" : "missing files");
+  const hostedPacks = join(ROOT, "dist-hosted", "packs");
+  const packTreeFiles = existsSync(hostedPacks)
+    ? readdirSync(hostedPacks, { recursive: true }).map(String)
+    : [];
+  // The packs tree carries the registry and each pack's records
+  // zip (the records line's transport, standing by design); a
+  // bridge payload object stands at a content-addressed path
+  // (<pack-id>/<2-hex>/<sha256>.<ext>) and convicts this record.
+  const bridgeResidue = packTreeFiles.filter((n) =>
+    /(^|\/)[0-9a-f]{2}\/[0-9a-f]{64}\.[a-z0-9]+$/.test(n.replace(/\\/g, "/"))
+  );
+  record("hosted-bridge-retired", bridgeResidue.length === 0, bridgeResidue.length === 0 ? "no bridge payload objects stand in the deployment; payloads ride the object store through the carriage index" : `bridge payload objects still stand in the deployment: ${bridgeResidue.slice(0, 5).join(", ")}`);
 }
 
 // 5b. Folder build (the standalone face's exploded layout: a thin

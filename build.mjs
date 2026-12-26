@@ -452,98 +452,6 @@ if (existsSync(FAVICON_SRC)) {
   cpSync(FAVICON_SRC, join(OUT_DIR, "favicon.ico"), { force: true });
 }
 
-/** The deployment's payload-carriage scope (payload carriage
- * design, adoption refinement 1): the pack ids whose payloads
- * the hosted carriage publishes, named by the deployment's own
- * configuration (the same CARRIAGE_PACK_IDS the API reads in
- * server/src/packEnv.ts' form), never by a pack name in code.
- * Unset names no packs. */
-function readCarriagePackIds() {
-  return (process.env.CARRIAGE_PACK_IDS || "")
-    .split(",")
-    .map((s) => s.trim().toLowerCase())
-    .filter(Boolean);
-}
-
-/** The hash-addressed static bridge (payload carriage design
- * act M2): for each pack in the carriage scope, the build emits
- * the pack's payloads at their content-addressed object paths
- * (packs/<pack-id>/<2-hex>/<sha256>.<ext>, design D-1) from the
- * pack's asset pack, so the carriage index's object URLs
- * resolve against the deployment's static tree in exactly the
- * form the object store serves from act M3. The population is
- * the asset manifest's carried set plus every archive member
- * standing beside it, the same population the API's carriage
- * index derives. Every emitted object is hash-verified against
- * its declaration at emission; a payload whose bytes do not
- * match its declared hash, or one the archive names but does
- * not carry, fails the build closed. The pack trees themselves
- * are not copied into the deployment: their served role ended
- * with the path-addressed index (act M1), and the bridge is
- * their only payload presence. The asset pack is fetched
- * state standing in the tree as a build input, not a tracked
- * file the build may assume; where it does not stand, no
- * bridge is emitted for the pack and its payloads stand by
- * the import act alone. */
-function emitCarriageBridge(outDir) {
-  const scope = new Set(readCarriagePackIds());
-  if (scope.size === 0) {
-    console.log("carriage bridge: CARRIAGE_PACK_IDS names no packs; no payload objects emitted");
-    return;
-  }
-  for (const entry of PACK_REGISTRY) {
-    if (!scope.has(entry.pack_id)) continue;
-    if (!entry.has_asset_pack || !entry.asset_pack_file) continue;
-    const zipPath = join(HERE, "packs", entry.pack_id, entry.asset_pack_file);
-    if (!existsSync(zipPath)) continue;
-    const files = unzipSync(new Uint8Array(readFileSync(zipPath)));
-    const manifestRaw = files["pack-manifest.json"] ?? files["assets-manifest.json"];
-    if (!manifestRaw) continue;
-    const manifest = JSON.parse(strFromU8(manifestRaw));
-    const written = new Set();
-    let objects = 0;
-    const emit = (storageKey, bytes, declaredSha) => {
-      const sha256 = createHash("sha256").update(bytes).digest("hex");
-      if (declaredSha && sha256 !== declaredSha) {
-        throw new Error(
-          `carriage bridge [${entry.pack_id}]: payload ${storageKey} hashes to ${sha256}, not its declared ${declaredSha}`
-        );
-      }
-      const dot = storageKey.lastIndexOf(".");
-      const rawExt = dot >= 0 ? storageKey.slice(dot + 1).toLowerCase() : "";
-      const ext = /^[a-z0-9]{1,8}$/.test(rawExt) ? `.${rawExt}` : "";
-      const rel = `packs/${entry.pack_id}/${sha256.slice(0, 2)}/${sha256}${ext}`;
-      if (written.has(rel)) return;
-      written.add(rel);
-      const target = join(outDir, rel);
-      mkdirSync(dirname(target), { recursive: true });
-      writeFileSync(target, bytes);
-      objects += 1;
-    };
-    const carriedKeys = new Set();
-    for (const e of Array.isArray(manifest.carried) ? manifest.carried : []) {
-      const key = String(e?.storage_key || "");
-      if (!key) continue;
-      carriedKeys.add(key);
-      const member = files[`assets/${key}`];
-      if (!member) {
-        throw new Error(
-          `carriage bridge [${entry.pack_id}]: the asset pack names ${key} but does not carry it`
-        );
-      }
-      emit(key, member, String(e.sha256 || ""));
-    }
-    for (const [name, bytes] of Object.entries(files)) {
-      if (!name.startsWith("assets/")) continue;
-      const key = name.slice("assets/".length);
-      if (!key || carriedKeys.has(key)) continue;
-      emit(key, bytes, null);
-    }
-    console.log(`carriage bridge [${entry.pack_id}]: ${objects} payload objects at content-addressed paths`);
-  }
-}
-
-
 /** The served payload index for the folder form, derived per pack
  * from its asset pack: every payload the pack's asset manifest
  * carries (and every member standing in the archive beside the
@@ -806,6 +714,8 @@ if (TARGET === "hosted-web") {
   // fetched by the destination that uses it, and every starter
   // pack's records zip stands in the packs tree as the zip itself,
   // so the store's mount fetch carries the records once, as bytes.
+  // Payload objects stand in the object store from the M7
+  // cutover: no bridge emission stands in this tail.
   mkdirSync(join(OUT_DIR, "data"), { recursive: true });
   for (const key of [...HOSTED_DATA.keys()].sort()) {
     writeFileSync(
@@ -821,7 +731,6 @@ if (TARGET === "hosted-web") {
     mkdirSync(destDir, { recursive: true });
     cpSync(zipPath, join(destDir, entry.records_pack_file), { force: true });
   }
-  emitCarriageBridge(OUT_DIR);
 }
 console.log(`artifact [${TARGET}]: ${OUT} (${html.length} bytes, ${PACK_REGISTRY.length} starter packs registered)`);
 }

@@ -15,3 +15,19 @@ export function readCarriagePackIds(): string[] {
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean);
 }
+
+/** The payload object store's public base URL (payload carriage
+ * design D-2, act M3): the store of record for the published
+ * packs (inventory-tracker-payloads, public, created at M3),
+ * against which every carriage index object URL stands absolute
+ * from the M7 cutover. The deployment may name another base
+ * through CARRIAGE_BLOB_BASE_URL (the design's fallback form:
+ * the same content-addressed paths resolved against another
+ * carriage home); unset names the store of record. */
+const CARRIAGE_STORE_BASE_URL =
+  "https://pfqsqd3vdglswhtt.public.blob.vercel-storage.com";
+
+export function readCarriageBlobBaseUrl(): string {
+  const named = (process.env.CARRIAGE_BLOB_BASE_URL ?? "").trim();
+  return (named || CARRIAGE_STORE_BASE_URL).replace(/\/+$/, "");
+}
