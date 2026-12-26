@@ -10,6 +10,7 @@ import {
 import type { PaletteHomeState } from "./paletteHome";
 import type { flattenLocations } from "./persistedState";
 import { servedGroups } from "./destinations";
+import { SHELL_CHORDS, SURFACE_KEY_EXTENSIONS } from "./keyboardModel";
 
 /** The command palette's provider set, built from the shell's
  * standing ports: destinations, the whole standing population,
@@ -131,8 +132,28 @@ export function buildPaletteProviders(args: {
 export function buildPaletteHomeGroups(
   paletteHome: PaletteHomeState,
   onSeedSearch: (text: string) => void,
+  navigate?: (view: ViewKey) => void,
 ): PaletteHomeGroup[] {
+  const keyboardGroup: PaletteHomeGroup = {
+    id: "keyboard",
+    label: "Keyboard",
+    entries: [
+      ...Object.entries(SHELL_CHORDS).map(([key, chord]) => ({
+        id: `chord:${key}`,
+        name: `G then ${key.toUpperCase()}: ${chord.label}`,
+        type: "Keyboard",
+        run: () => navigate?.(chord.view),
+      })),
+      ...SURFACE_KEY_EXTENSIONS.map((ext) => ({
+        id: `surface-keys:${ext.view}`,
+        name: `${ext.surface} keys: ${ext.keys}`,
+        type: "Keyboard",
+        run: () => navigate?.(ext.view),
+      })),
+    ],
+  };
   return [
+    keyboardGroup,
     {
       id: "recent-searches",
       label: "Recent searches",

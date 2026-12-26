@@ -7,7 +7,6 @@ import {
   DestinationNav,
   Drawer,
   IconButton,
-  Kbd,
   ToolbarButton,
   type PaletteHomeGroup,
   type PaletteProvider,
@@ -43,6 +42,7 @@ import {
 import type { ThemePolarity } from "../core/domain/themeTypes";
 import type { MmpTask } from "../core/ports/facades/mmp";
 import { destinationLabel, servedGroups } from "./destinations";
+import { SHELL_CHORDS } from "./keyboardModel";
 import { buildPaletteHomeGroups, buildPaletteProviders } from "./paletteProviders";
 import { RouteErrorBoundary } from "./RouteErrorBoundary";
 import { formatShellTitle } from "./shellTitle";
@@ -80,21 +80,9 @@ const ModelInspect = lazy(() => import("../views/inspect/ModelInspect").then((m)
 
 const MMP_REF_DATE = "2026-12-20";
 
-const CHORD_ROUTES: Record<string, ViewKey> = {
-  h: "home",
-  r: "register",
-  p: "place",
-  l: "plates",
-  i: "identify",
-  s: "sessions",
-  c: "custody",
-  t: "triage",
-  a: "audit",
-  o: "io",
-  m: "mmp",
-  w: "wp",
-  d: "readiness",
-};
+const CHORD_ROUTES: Record<string, ViewKey> = Object.fromEntries(
+  Object.entries(SHELL_CHORDS).map(([key, chord]) => [key, chord.view]),
+);
 
 function useBelowDesktop(): boolean {
   const [below, setBelow] = useState<boolean>(
@@ -189,6 +177,13 @@ export function App() {
   useEffect(() => {
     useInitStore();
   }, []);
+
+  // The document title carries the same served identity as the
+  // shell title: the loaded pack's display name, the neutral name
+  // in the no-pack state (CP-02).
+  useEffect(() => {
+    document.title = shellTitle;
+  }, [shellTitle]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -425,8 +420,8 @@ export function App() {
   );
 
   const paletteHomeGroups: PaletteHomeGroup[] = useMemo(
-    () => buildPaletteHomeGroups(paletteHome, setPaletteSeed),
-    [paletteHome],
+    () => buildPaletteHomeGroups(paletteHome, setPaletteSeed, navigate),
+    [paletteHome, navigate],
   );
 
   const navTo = (key: string) => {
@@ -454,22 +449,19 @@ export function App() {
           </span>
         )}
         <span className="ui-muted" data-testid="pack-status-pill">
-          {packs.missingPackId
-            ? `Missing pack: ${packs.missingPackId}`
-            : packs.ready
-              ? `${packs.population} (${packs.itemCount.toLocaleString()} items)`
-              : "No pack mounted"}
+          {packs.missingPackId ? (
+            `Missing pack: ${packs.missingPackId}`
+          ) : packs.ready ? (
+            <>
+              <span data-testid="pack-population-name">
+                {packs.manifest?.display_name ?? packs.population}
+              </span>{" "}
+              <span data-testid="pack-item-count">{packs.itemCount.toLocaleString()} items</span>
+            </>
+          ) : (
+            "No pack mounted"
+          )}
         </span>
-        {chordPending && (
-          <span data-testid="chord-indicator" title="G chord: H Home, R Register, P Place, L Plates, I Identify, S Sessions, C Custody, T Triage, A Audit, O I/O, M MMP, W Work Packages, D Readiness">
-            G <Kbd>R</Kbd>
-            <Kbd>P</Kbd>
-            <Kbd>C</Kbd>
-            <Kbd>T</Kbd>
-            <Kbd>A</Kbd>
-            <Kbd>O</Kbd>
-          </span>
-        )}
         <span className="ui-filterbar-actions">
           <ToolbarButton icon={Search} iconSize={16} onClick={() => setPaletteOpen(true)} label="Open command palette">
             <span>Search</span>
