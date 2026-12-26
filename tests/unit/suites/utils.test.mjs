@@ -134,6 +134,10 @@ test("routing: the retired audit hash lands on Readiness carrying its packet see
   assert.equal(routing.readinessSeedForHash("#/register"), null);
 });
 
+test("routing: the retired print-studio hash lands on the Data destination", () => {
+  assert.deepEqual(routing.parseHash("#/print-studio"), { view: "io", param: null });
+});
+
 test("routing: formatHash and parseHash round-trip", () => {
   assert.equal(routing.formatHash("register"), "#/register");
   assert.equal(routing.formatHash("register", "ITM 9"), "#/register/ITM%209");

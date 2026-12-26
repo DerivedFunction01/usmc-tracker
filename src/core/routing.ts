@@ -8,7 +8,6 @@ export type ViewKey =
   | "sessions"
   | "triage"
   | "custody"
-  | "print-studio"
   | "io"
   | "mmp"
   | "wp"
@@ -23,7 +22,6 @@ export const VALID_VIEWS: readonly ViewKey[] = [
   "sessions",
   "triage",
   "custody",
-  "print-studio",
   "io",
   "mmp",
   "wp",
@@ -50,6 +48,7 @@ export const RETIRED_VIEW_LANDINGS: Readonly<Record<string, ViewKey>> = {
   visual: "register",
   identify: "register",
   audit: "readiness",
+  "print-studio": "io",
 };
 
 /** The Register fold seed a retired hash carries: which standing of

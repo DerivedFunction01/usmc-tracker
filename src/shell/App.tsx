@@ -72,8 +72,7 @@ const Work = lazy(() => import("../views/record/Work").then((m) => ({ default: m
 const Readiness = lazy(() => import("../views/plan/Readiness").then((m) => ({ default: m.Readiness })));
 const Plan = lazy(() => import("../views/plan/Plan").then((m) => ({ default: m.Plan })));
 
-const PrintStudio = lazy(() => import("../views/handoff/PrintStudio").then((m) => ({ default: m.PrintStudio })));
-const IoWorkspace = lazy(() => import("../views/handoff/IoWorkspace").then((m) => ({ default: m.IoWorkspace })));
+const Data = lazy(() => import("../views/handoff/Data").then((m) => ({ default: m.Data })));
 
 
 const MMP_REF_DATE = "2026-12-20";
@@ -622,8 +621,7 @@ export function App() {
               />
             )}
 
-            {view === "print-studio" && <PrintStudio onNavigate={navigate} />}
-            {view === "io" && <IoWorkspace operator={operator} />}
+            {view === "io" && <Data operator={operator} />}
             {(view === "mmp" || view === "wp" || view === "checklists") && (
               <Plan
                 standing={view === "mmp" ? "mmp" : view === "wp" ? "packages" : "checklists"}

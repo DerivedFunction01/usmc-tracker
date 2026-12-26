@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft } from "lucide-react";
 import {
   Button,
   DataTable,
@@ -8,15 +7,15 @@ import {
   Select,
   type DataTableColumn,
 } from "../../ui";
-import { usePrintStudio, type ShadowBoardItem, type ViewKey } from "../../core/ports";
+import { usePrintStudio, type ShadowBoardItem } from "../../core/ports";
 
-interface Props {
-  onNavigate: (view: ViewKey, param?: string | null) => void;
-}
-
-/** Print: the shadow board checklist and the QR label grid as the
- * print surfaces, composed over the print studio port. */
-export function PrintStudio({ onNavigate }: Props) {
+/** The shadow board and label half of Data's Print standing: the
+ * shadow board checklist and the QR label grid as the print
+ * surfaces, composed over the print studio port. It stood as its
+ * own destination (the print-studio route); under the
+ * consolidation it stands as a section of the Print standing,
+ * loss L2's home as the design states it. */
+export function PrintStudio() {
   const studio = usePrintStudio();
   const [layout, setLayout] = useState<"shadow" | "qr-grid">("shadow");
   const [selectedLoc, setSelectedLoc] = useState<string>("");
@@ -38,10 +37,10 @@ export function PrintStudio({ onNavigate }: Props) {
 
   if (!studio.ready) {
     return (
-      <div className="ui-view">
-        <h2 className="ui-view-title">Print Studio</h2>
+      <section aria-label="Shadow board and label printing">
+        <h3 className="ui-section-title">Shadow Board and Labels</h3>
         <EmptyStrip message="No records pack stands loaded." />
-      </div>
+      </section>
     );
   }
 
@@ -69,18 +68,11 @@ export function PrintStudio({ onNavigate }: Props) {
   ];
 
   return (
-    <div className="ui-view">
+    <section aria-label="Shadow board and label printing">
       <div className="ui-form-row">
-        <div className="ui-view-head">
-          <h2 className="ui-view-title">Print Studio - QR and Shadow Board</h2>
-        </div>
-        <Button variant="primary" onClick={() => window.print()}>
+        <h3 className="ui-section-title">Shadow Board and Labels</h3>
+        <Button variant="primary" size="compact" onClick={() => window.print()}>
           Print Sheet
-        </Button>
-      </div>
-      <div className="ui-form-row">
-        <Button variant="ghost" size="compact" onClick={() => onNavigate("place")}>
-          <ArrowLeft size={14} aria-hidden="true" /> Back to Place
         </Button>
       </div>
 
@@ -136,6 +128,6 @@ export function PrintStudio({ onNavigate }: Props) {
           ))}
         </section>
       )}
-    </div>
+    </section>
   );
 }

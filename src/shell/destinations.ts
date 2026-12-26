@@ -56,7 +56,6 @@ const VIEW_DESTINATIONS: Readonly<Partial<Record<ViewKey, string>>> = {
   checklists: "plan",
   readiness: "readiness",
   io: "data",
-  "print-studio": "data",
 };
 
 export function destinationForView(view: ViewKey): string | null {
@@ -69,7 +68,6 @@ const VIEW_LABELS: Readonly<Record<ViewKey, string>> = {
   sessions: "Sessions",
   triage: "Triage",
   custody: "Custody",
-  "print-studio": "Print",
   io: "I/O",
   mmp: "MMP",
   wp: "Work Packages",

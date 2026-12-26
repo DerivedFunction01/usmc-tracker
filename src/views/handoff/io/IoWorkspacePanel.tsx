@@ -20,6 +20,7 @@ import { Button, Checkbox, EmptyState, SectionTabs, Select, StatusBanner, Textar
 import { triggerFieldCountXlsxDownload, triggerXlsxDownload } from "../../../core/ports/facades/xlsx";
 import { CountGrid } from "./CountGrid";
 import { PrintableCountSheet } from "./PrintableCountSheet";
+import { PrintStudio } from "../PrintStudio";
 import { SmartPasteImporter } from "./SmartPasteImporter";
 import {
   buildDeltaCsvBom,
@@ -301,17 +302,15 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
 
       <SectionTabs
         className="io-tabs wa-no-print"
-        ariaLabel="I/O tools"
-        itemClassName="bi-nav-btn"
-        activeItemClassName="active"
+        ariaLabel="Data standings"
         activeId={activeTab}
         onSelect={(id) => setActiveTab(id as IoSubTab)}
         tabs={[
-          { id: "paste", label: "Paste", icon: <FileInputIcon size={14} aria-hidden="true" />, testId: "io-tab-paste" },
+          { id: "paste", label: "Import", icon: <FileInputIcon size={14} aria-hidden="true" />, testId: "io-tab-paste" },
           { id: "grid", label: "Grid", icon: <Grid3x3 size={14} aria-hidden="true" />, testId: "io-tab-grid" },
           { id: "print", label: "Print", icon: <Printer size={14} aria-hidden="true" />, testId: "io-tab-print" },
           { id: "export", label: "Export", icon: <Download size={14} aria-hidden="true" />, testId: "io-tab-export" },
-          { id: "audit", label: "Audit Log", icon: <History size={14} aria-hidden="true" />, testId: "io-tab-audit" },
+          { id: "audit", label: "Log", icon: <History size={14} aria-hidden="true" />, testId: "io-tab-audit" },
         ]}
       />
       <span className="cad-status-inline">
@@ -342,13 +341,16 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
 
 
       {activeTab === "print" && (
-        <PrintableCountSheet
-          catalog={catalog}
-          blindMode={blindMode}
-          onToggleBlindMode={() => setBlindMode((v) => !v)}
-          batchId={activeBatchId}
-          operatorLabel={operator}
-        />
+        <>
+          <PrintableCountSheet
+            catalog={catalog}
+            blindMode={blindMode}
+            onToggleBlindMode={() => setBlindMode((v) => !v)}
+            batchId={activeBatchId}
+            operatorLabel={operator}
+          />
+          <PrintStudio />
+        </>
       )}
 
       {activeTab === "export" && (
@@ -379,7 +381,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
               onChange={setExportProfileId}
               options={EXPORT_PROFILES.map((prof) => ({ value: prof.id, label: prof.label }))}
             />
-            <Button variant="primary" className="bi-nav-btn active" data-testid="io-copy-tsv-btn" onClick={() => void handleCopyTsv()}>
+            <Button variant="primary" data-testid="io-copy-tsv-btn" onClick={() => void handleCopyTsv()}>
               <Copy size={13} aria-hidden="true" /> Copy .tsv Patch
             </Button>
             <Button size="compact" className="amv-mini-btn" data-testid="io-download-csv-btn" onClick={handleDownloadCsv}>
