@@ -222,11 +222,9 @@ export function Register({ initialOptions, initialItemId, onClearExternalFilter,
       key: "status",
       header: "Status",
       priority: true,
+      cellClassName: "ui-cell-nowrap",
       cell: (r) => (
-        <span>
-          <StatusDot tone={statusTone(r.verification_status)} />{" "}
-          {String(r.state_label ?? "Unverified")}
-        </span>
+        <StatusDot tone={statusTone(r.verification_status)} label={String(r.state_label ?? "Unverified")} />
       ),
     },
     { key: "qty", header: "Qty (OH / REQ)", numeric: true, cell: (r) => qtyDisplay(r) },
