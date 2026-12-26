@@ -8,6 +8,7 @@ import { lazyPackDataKey } from "../dataMarker";
 import type {
   CalibrationState,
   MroQueueItem,
+  P485Standing,
   PickZoneId,
   TriageItemStatus,
 } from "./itemProjections";
@@ -16,6 +17,7 @@ import { MRO_STATUS_LABELS } from "./labels/humanLabels";
 export type {
   CalibrationState,
   MroQueueItem,
+  P485Standing,
   PickZoneId,
   TriageItemStatus,
 } from "./itemProjections";
@@ -310,8 +312,8 @@ const MRO_DISPOSITION_BY_STATUS: Record<TriageItemStatus, string> = {
   cal_hold: "Hold for calibration",
 };
 
-export function mroP485Standing(zoneLabel: string, status: TriageItemStatus): string {
-  return `LOC: ${zoneLabel.toUpperCase()}, STAT: ${MRO_STATUS_LABELS[status].toUpperCase()}`;
+export function mroP485Standing(zoneLabel: string, status: TriageItemStatus): P485Standing {
+  return { location: zoneLabel, status: MRO_STATUS_LABELS[status] };
 }
 
 export function buildMroQueue(activePackId?: string | null): MroQueueItem[] {

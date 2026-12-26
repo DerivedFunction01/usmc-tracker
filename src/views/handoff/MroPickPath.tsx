@@ -49,7 +49,7 @@ export function MroPickPath({ population, onNavigate }: Props) {
   const [pathOpen, setPathOpen] = useState(true);
   const [scanCode, setScanCode] = useState("");
   const [statusFilter, setStatusFilter] = useState<"all" | "action">("all");
-  const [lastMsg, setLastMsg] = useState("Ready [j/k] [Space]");
+  const [lastMsg, setLastMsg] = useState("");
   const containerRef = useRef<HTMLElement | null>(null);
 
   const visibleItems = useMemo(() => {
@@ -130,7 +130,6 @@ export function MroPickPath({ population, onNavigate }: Props) {
   const frameStop = (stop: (typeof PICK_STOPS)[number]) => {
     const idx = visibleItems.findIndex((it) => it.zone === stop.zone);
     if (idx >= 0) setCursor(idx);
-    setLastMsg(`Framed pick stop ${stop.step}: ${stopLabel(stop.zone, stop.fallbackLabel)}`);
   };
 
   return (
@@ -238,7 +237,13 @@ export function MroPickPath({ population, onNavigate }: Props) {
                       <code>{item.id}</code> <span>{item.name}</span>
                     </div>
                     <div className="mro-row-sub">
-                      {item.etchedId}, {item.zoneLabel} ({MRO_STATUS_LABELS[item.status]})
+                      <span>{item.etchedId}</span>
+                      <span>{item.zoneLabel}</span>
+                      <StatusDot
+                        tone={item.status === "in_crib" ? "ok" : item.status === "missing" ? "bad" : "warn"}
+                        size={8}
+                        label={MRO_STATUS_LABELS[item.status]}
+                      />
                     </div>
                   </div>
                   <div className="mro-row-actions">
@@ -282,14 +287,8 @@ export function MroPickPath({ population, onNavigate }: Props) {
               </div>
               <KeyValueTable
                 rows={[
-                  {
-                    label: "Item / Etched",
-                    value: (
-                      <>
-                        <code>{activeItem.id}</code> / <code>{activeItem.etchedId}</code>
-                      </>
-                    ),
-                  },
+                  { label: "Item", value: <code>{activeItem.id}</code> },
+                  { label: "Etched", value: <code>{activeItem.etchedId}</code> },
                   {
                     label: "Calibration",
                     value: (
@@ -312,7 +311,7 @@ export function MroPickPath({ population, onNavigate }: Props) {
                 <Button size="compact" onClick={() => updateStatus(activeItem.id, "missing")}>
                   Flag Missing
                 </Button>
-                <Button size="compact" onClick={() => onNavigate("place")}>
+                <Button size="compact" onClick={() => onNavigate("place", activeItem.zoneLabel)}>
                   Frame Zone
                 </Button>
               </div>
@@ -324,7 +323,7 @@ export function MroPickPath({ population, onNavigate }: Props) {
       {!peekOpen && visibleItems.length > 0 && (
         <div>
           <Button size="compact" onClick={() => setPeekOpen(true)}>
-            Show Instant Peek (Space)
+            Show Peek
           </Button>
         </div>
       )}
@@ -348,11 +347,41 @@ export function MroPickPath({ population, onNavigate }: Props) {
           <div className="mro-p485-grid">
             <div className="mro-p485-col">
               <div className="mro-p485-label">BEFORE</div>
-              <div className="mro-p485-val">{blindMode ? "MASKED (blind count active)" : activeItem.p485Before}</div>
+              {blindMode ? (
+                <div className="mro-p485-val">MASKED (blind count active)</div>
+              ) : (
+                <KeyValueTable
+                  rows={[
+                    { label: "Location", value: activeItem.p485Before.location },
+                    { label: "Status", value: activeItem.p485Before.status },
+                  ]}
+                />
+              )}
             </div>
             <div className="mro-p485-col">
               <div className="mro-p485-label">AFTER</div>
-              <div className="mro-p485-val">{activeItem.p485After}</div>
+              <KeyValueTable
+                rows={[
+                  {
+                    label: "Location",
+                    value:
+                      activeItem.p485After.location !== activeItem.p485Before.location ? (
+                        <mark>{activeItem.p485After.location}</mark>
+                      ) : (
+                        activeItem.p485After.location
+                      ),
+                  },
+                  {
+                    label: "Status",
+                    value:
+                      activeItem.p485After.status !== activeItem.p485Before.status ? (
+                        <mark>{activeItem.p485After.status}</mark>
+                      ) : (
+                        activeItem.p485After.status
+                      ),
+                  },
+                ]}
+              />
             </div>
             <div className="mro-p485-col">
               <div className="mro-p485-label">DISPOSITION</div>

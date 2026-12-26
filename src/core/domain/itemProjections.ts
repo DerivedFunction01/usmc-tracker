@@ -270,6 +270,11 @@ export type TriageItemStatus = "in_crib" | "issued" | "missing" | "cal_hold";
 export type CalibrationState = "ok" | "due" | "overdue";
 export type PickZoneId = "cptl" | "tool" | "yard06" | "m31_1";
 
+export interface P485Standing {
+  location: string;
+  status: string;
+}
+
 export interface MroQueueItem {
   id: string;
   etchedId: string;
@@ -280,8 +285,8 @@ export interface MroQueueItem {
   status: TriageItemStatus;
   calibration: CalibrationState;
   calNote: string;
-  p485Before: string;
-  p485After: string;
+  p485Before: P485Standing;
+  p485After: P485Standing;
   p485Disposition: string;
   lastHolder: string;
 }

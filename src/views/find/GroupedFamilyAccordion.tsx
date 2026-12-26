@@ -12,6 +12,7 @@ import {
   type SilhouetteSlot,
 } from "../../ui";
 import type { Q5FamilyRecord, Q5InstanceRow } from "../../core/ports";
+import { humanLabel } from "../../core/ports/facades/labels";
 
 export interface GroupedFamilyAccordionProps {
   families: Q5FamilyRecord[];
@@ -27,10 +28,12 @@ function isUnreturnedStatus(status: string): boolean {
   return s.includes("missing") || s.includes("short") || s.includes("out") || s.includes("unret");
 }
 
-function kitText(fam: Q5FamilyRecord): string {
-  return Object.entries(fam.kit_breakdown)
-    .map(([k, v]) => `${k === "etched_tool_set" ? "Etched" : k}: ${v}`)
-    .join(", ");
+function kitChips(fam: Q5FamilyRecord) {
+  return Object.entries(fam.kit_breakdown).map(([k, v]) => (
+    <span key={k} className="ui-gfa-kit-chip">
+      {k === "etched_tool_set" ? "Etched" : k}: {v}
+    </span>
+  ));
 }
 
 /**
@@ -138,14 +141,14 @@ export function GroupedFamilyAccordion({ families, archetypeObjFor }: GroupedFam
               { key: "id", header: "ID", priority: true, cell: (r) => <span className="ui-mono">{r.id}</span> },
               { key: "spec", header: "Size / Spec", priority: true, cell: (r) => r.s || r.n },
               { key: "kit", header: "Kit", cell: (r) => (r.k === "etched_tool_set" ? "Etched" : r.k) },
-              { key: "etched", header: "Etched / Ctrl", cell: (r) => <span className="ui-mono">{r.e || "-"}</span> },
+              { key: "etched", header: "Etched / Ctrl", cell: (r) => <span className="ui-mono">{r.e}</span> },
               {
                 key: "status",
                 header: "Status",
                 cell: (r) => (
                   <StatusDot
                     tone={isUnreturned(r) ? "warn" : "ok"}
-                    label={checkedIds[r.id] ? "returned" : r.st}
+                    label={checkedIds[r.id] ? "Returned" : humanLabel(r.st) || r.st}
                   />
                 ),
               },
@@ -180,21 +183,16 @@ export function GroupedFamilyAccordion({ families, archetypeObjFor }: GroupedFam
                   )}
                   <span className="ui-mono">{fam.family_id}</span>
                   <span className="ui-gfa-name">{fam.short_name}</span>
-                  <span className="ui-gfa-kits">{kitText(fam)}</span>
-                  <span className="ui-gfa-count">
-                    {fam.instance_count.toLocaleString()} items
-                    {unretCount > 0 ? `, ${unretCount} unreturned` : ""}
-                  </span>
+                  <span className="ui-gfa-kits">{kitChips(fam)}</span>
+                  <span className="ui-gfa-count">{fam.instance_count.toLocaleString()} items</span>
+                  {unretCount > 0 && (
+                    <span className="ui-gfa-count">{unretCount} unreturned</span>
+                  )}
                 </Button>
 
                 {isOpen && (
                   <div className="ui-gfa-panel">
-                    <p className="ui-gfa-panel-head">
-                      {fam.name}
-                      {fam.mesh_stats.vertices > 0
-                        ? ` (${fam.mesh_stats.vertices} vertices, ${fam.mesh_stats.faces} faces)`
-                        : ""}
-                    </p>
+                    <p className="ui-gfa-panel-head">{fam.name}</p>
                     <p className="ui-gfa-board-label">Shadow board (dashed = missing)</p>
                     <SilhouettePreview
                       familyId={fam.family_id}
@@ -222,7 +220,7 @@ export function GroupedFamilyAccordion({ families, archetypeObjFor }: GroupedFam
                       <KeyValueTable
                         rows={[
                           { label: "Items", value: fam.instance_count.toLocaleString() },
-                          { label: "Kits", value: kitText(fam) },
+                          { label: "Kits", value: <span className="ui-gfa-kits">{kitChips(fam)}</span> },
                           {
                             label: "Instance rows",
                             value: "None stand in this population.",
