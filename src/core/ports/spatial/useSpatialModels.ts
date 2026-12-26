@@ -3,6 +3,7 @@
  * + m31.state.sync v1.0 envelope emitter. Zero SQLite mutation, zero runtime CDN. */
 import { useCallback, useMemo, useState } from "react";
 import modelsRawByPack from "virtual:pack-data/spatial-models-v2.1";
+import { useLazyPackData } from "../../lazyPackData";
 import { selectPackScopedData } from "../../packIsolation";
 import type {
   Q3AItem,
@@ -204,10 +205,14 @@ export interface StateSyncEnvelope {
   };
 }
 
-const MODELS_BY_PACK = (modelsRawByPack ?? {}) as unknown as Record<string, SpatialModelsPayload>;
+const EMPTY_MODELS_BY_PACK: Record<string, SpatialModelsPayload> = {};
 
 export function useSpatialModels(activePackId?: string | null) {
   const [lastSync, setLastSync] = useState<StateSyncEnvelope | null>(null);
+  const modelsByPack = useLazyPackData(
+    (modelsRawByPack ?? {}) as unknown as Record<string, SpatialModelsPayload>,
+    EMPTY_MODELS_BY_PACK,
+  );
 
   const emitSync = useCallback((selectedEntityId: string, activeModel: string) => {
     const envelope: StateSyncEnvelope = {
@@ -236,8 +241,8 @@ export function useSpatialModels(activePackId?: string | null) {
   }, []);
 
   const data = useMemo(
-    () => selectPackScopedData(MODELS_BY_PACK, activePackId ?? null),
-    [activePackId],
+    () => selectPackScopedData(modelsByPack, activePackId ?? null),
+    [activePackId, modelsByPack],
   );
 
   return useMemo(

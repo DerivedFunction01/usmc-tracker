@@ -5,6 +5,7 @@
  * stays 100% zero-SQL. */
 import { useMemo } from "react";
 import vehicleStateRawByPack from "virtual:pack-vehicle-state";
+import { useLazyPackData } from "../../lazyPackData";
 import { store } from "../../instance";
 import { normalizePackKey } from "../../packIsolation";
 import {
@@ -24,7 +25,7 @@ import {
 export type { AnalyticsItemRow } from "../../domain/itemProjections";
 export type { VehicleReadinessComposition } from "../../domain/plan/vehicleState";
 
-const VEHICLE_STATE_BY_PACK = (vehicleStateRawByPack ?? {}) as Record<string, unknown>;
+const EMPTY_VEHICLE_STATE_BY_PACK: Record<string, unknown> = {};
 
 
 export interface AnalyticsShortfallRow {
@@ -88,6 +89,10 @@ function toFiniteNumber(val: unknown): number | null {
 
 export function useAnalytics(): AnalyticsPort {
   const version = useStoreVersion();
+  const vehicleStateByPack = useLazyPackData(
+    (vehicleStateRawByPack ?? {}) as Record<string, unknown>,
+    EMPTY_VEHICLE_STATE_BY_PACK,
+  );
 
   return useMemo(() => {
     void version;
@@ -280,7 +285,7 @@ export function useAnalytics(): AnalyticsPort {
 
     const packKey = normalizePackKey(store.population);
     const vehicleReadiness = vehicleReadinessComposition(
-      packKey ? VEHICLE_STATE_BY_PACK[packKey] : null,
+      packKey ? vehicleStateByPack[packKey] : null,
     );
 
     return {
@@ -296,5 +301,5 @@ export function useAnalytics(): AnalyticsPort {
       baseline,
       packId: store.packId,
     };
-  }, [version]);
+  }, [version, vehicleStateByPack]);
 }

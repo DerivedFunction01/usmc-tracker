@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { Box, Eye, Focus, Layers, Maximize2, Minimize2, Minus, Plus, RotateCcw, Compass, ScanEye, Scissors, SlidersHorizontal } from "lucide-react";
 import primaryMeshesRaw from "virtual:embedded-meshes-primary";
 import mtMeshesRaw from "virtual:embedded-meshes-mt";
+import { useLazyPackData } from "../../core/lazyPackData";
 import { CadOutliner } from "./CadOutliner";
 import { ViewCube } from "./ViewCube";
 import { HelpPopover } from "../overlays/Overlay";
@@ -21,12 +22,36 @@ import {
 
 export type { EmbeddedMesh };
 
-const PRIMARY_MESH_PACK = primaryMeshesRaw as unknown as EmbeddedMeshPack;
-const SECONDARY_MESH_PACK = mtMeshesRaw as unknown as EmbeddedMeshPack;
+const EMPTY_MESH_PACK: EmbeddedMeshPack = {
+  schema: "",
+  zero_runtime_cdn: false,
+  dimensional_claim: false,
+  lod_0_3_fastener_ban_enforced: false,
+  par12_obj_count: 0,
+  model_count: 0,
+  models: {},
+};
 
-export const EMBEDDED_MODEL_LIST: EmbeddedMesh[] = Object.values(PRIMARY_MESH_PACK.models);
-export const EMBEDDED_MODEL_COUNT: number = PRIMARY_MESH_PACK.model_count;
-export const MT_EMBEDDED_MODEL_COUNT: number = SECONDARY_MESH_PACK.model_count;
+/** The embedded mesh packs, resolved by carriage form: embedded
+ * in the standalone builds, and on the hosted face fetched as the
+ * split's data files on first use of a viewer surface (RP-308),
+ * the packs standing empty until the files land. */
+export function useEmbeddedMeshes(): {
+  primary: EmbeddedMeshPack;
+  secondary: EmbeddedMeshPack;
+  modelList: EmbeddedMesh[];
+} {
+  const primary = useLazyPackData(
+    primaryMeshesRaw as unknown as EmbeddedMeshPack,
+    EMPTY_MESH_PACK,
+  );
+  const secondary = useLazyPackData(
+    mtMeshesRaw as unknown as EmbeddedMeshPack,
+    EMPTY_MESH_PACK,
+  );
+  const modelList = useMemo(() => Object.values(primary.models ?? {}), [primary]);
+  return { primary, secondary, modelList };
+}
 
 export interface ModelViewerGroupIdentity {
   itemId: string;
@@ -89,8 +114,9 @@ export function ModelViewer({
   selectedModelId, onSelectModel, requestedPartName, onClearRequestedPart, onQ5FamiliesLoaded, polarity, population = "",
   groupIdentity, onGroupRecord,
 }: ModelViewerProps) {
+  const { primary: primaryMeshPack, secondary: secondaryMeshPack } = useEmbeddedMeshes();
   const isSecondaryPack = population.toLowerCase().includes("motor") || population.toLowerCase() === "mt";
-  const activeMeshPack: EmbeddedMeshPack = isSecondaryPack ? SECONDARY_MESH_PACK : PRIMARY_MESH_PACK;
+  const activeMeshPack: EmbeddedMeshPack = isSecondaryPack ? secondaryMeshPack : primaryMeshPack;
 
   const [hydratedModels, setHydratedModels] = useState<Record<string, EmbeddedMesh>>({});
   const allModelsMap = useMemo(() => {

@@ -5,6 +5,7 @@
  * the domain, never in a component. */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import catalogRawByPack from "virtual:pack-data/structure-catalog";
+import { useLazyPackData } from "../../lazyPackData";
 import { store } from "../../instance";
 import { selectPackScopedData } from "../../packIsolation";
 import { listAllItems, listAllShortfalls, listLocations } from "../../queries";
@@ -45,7 +46,7 @@ export {
   type SnapTarget,
 } from "../../domain/spatial/spatialPlacement";
 
-const CATALOG_BY_PACK = (catalogRawByPack ?? {}) as unknown as Record<string, unknown>;
+const EMPTY_CATALOG_BY_PACK: Record<string, unknown> = {};
 
 function makeSpatialId(prefix: string): string {
   const rand = Math.random().toString(36).slice(2, 8).toUpperCase();
@@ -103,10 +104,14 @@ export function useSpatialPlacement(activePackId?: string | null): SpatialPlacem
   const [records, setRecords] = useState<PlacementRecord[]>([]);
   const [views, setViews] = useState<SavedViewRecord[]>([]);
 
+  const catalogByPack = useLazyPackData(
+    (catalogRawByPack ?? {}) as unknown as Record<string, unknown>,
+    EMPTY_CATALOG_BY_PACK,
+  );
   const catalog = useMemo<StructureCatalog | null>(() => {
-    const scoped = selectPackScopedData(CATALOG_BY_PACK, activePackId ?? packId ?? null);
+    const scoped = selectPackScopedData(catalogByPack, activePackId ?? packId ?? null);
     return isStructureCatalog(scoped) ? scoped : null;
-  }, [activePackId, packId]);
+  }, [activePackId, packId, catalogByPack]);
 
   const reload = useCallback(async () => {
     if (!packId) {

@@ -28,6 +28,21 @@ const OUT = join(OUT_DIR, "tracker-app.html");
  * stands in the layout, not in the document. */
 const FOLDER_DATA = new Map();
 
+/** The hosted face's per-destination data registry (RP-308):
+ * while the hosted build runs, each virtual data module records
+ * its payload here under its key instead of embedding it, and the
+ * build writes the payloads as served data files beside the
+ * document (dist-hosted/data/<key>.json). The module the bundle
+ * carries is a marker naming its key; the destination's port
+ * fetches its file on first use through src/core/lazyPackData.ts,
+ * so no load of the document decodes a data family before the
+ * face that uses it stands. The starter records are the one
+ * family not carried this way: their module is a marker too, but
+ * the store fetches each pack's records zip itself from
+ * dist-hosted/packs/<pack-id>/, the zip's bytes carried once,
+ * never base64 inside a JSON payload again. */
+const HOSTED_DATA = new Map();
+
 /** Emit one virtual data module in the target's form. The hosted
  * and single-file targets embed (embeddedContents, the standing
  * base64 module); a data class the single-file form sheds emits its
@@ -37,6 +52,13 @@ const FOLDER_DATA = new Map();
  * read of the folder data registry with the same empty form as its
  * fallback. */
 function emitDataModule(key, value, embeddedContents, fallbackSource, shedSingleFile) {
+  if (TARGET === "hosted-web") {
+    HOSTED_DATA.set(key, value);
+    return {
+      contents: `export default {__lazyPackDataKey:${JSON.stringify(key)}};`,
+      loader: "js",
+    };
+  }
   if (IS_FOLDER) {
     FOLDER_DATA.set(key, value);
     return {
@@ -214,6 +236,17 @@ const virtualStarterRecordsPlugin = {
       namespace: "starter-records",
     }));
     buildApi.onLoad({ filter: /.*/, namespace: "starter-records" }, () => {
+      if (TARGET === "hosted-web") {
+        // The hosted module is a marker only: the store fetches
+        // each pack's records zip from the served packs tree the
+        // hosted tail emits, so the records stand single-encoded
+        // (the zip's own bytes, fetched as bytes) and no load
+        // decodes them before a records face mounts its pack.
+        return {
+          contents: `export default {__lazyPackDataKey:"starter-records"};`,
+          loader: "js",
+        };
+      }
       const byPack = {};
       for (const entry of PACK_REGISTRY) {
         if (!entry.records_pack_file) continue;
@@ -297,24 +330,6 @@ function collectPackDocuments() {
   return byPack;
 }
 
-/** The documents payload the hosted bundle carries: the
- * source_manuals catalogue only, each pack marked lazy. The texts
- * stand as files in the pack's own served tree (the hosted build
- * copies every pack beside the document), and the documents port
- * fetches them on first use, so no load of the document pays the
- * corpus's decode and parse. The standalone forms carry the corpus
- * in their own layout instead: the folder form's data chunks carry
- * it whole, and the single-file document carries none of it, its
- * budget being code, starter records, and shell seed data. */
-function packDocumentsModuleSource() {
-  const byPack = collectPackDocuments();
-  const lazyByPack = {};
-  for (const [key, payload] of Object.entries(byPack)) {
-    lazyByPack[key] = { manuals: payload.manuals, texts: {}, lazy: true };
-  }
-  return embeddedJsonModule(JSON.stringify(lazyByPack));
-}
-
 const virtualPackDocumentsPlugin = {
   name: "virtual-pack-documents",
   setup(buildApi) {
@@ -324,7 +339,20 @@ const virtualPackDocumentsPlugin = {
     }));
     buildApi.onLoad({ filter: /.*/, namespace: "pack-documents" }, () => {
       if (TARGET === "hosted-web") {
-        return { contents: packDocumentsModuleSource(), loader: "js" };
+        // The catalogue rides the per-destination split like every
+        // other data family (RP-308): it stands in the served data
+        // file the marker names, and the documents port resolves it
+        // on first use, then fetches the pack's texts as before.
+        const byPack = collectPackDocuments();
+        const lazyByPack = {};
+        for (const [key, payload] of Object.entries(byPack)) {
+          lazyByPack[key] = { manuals: payload.manuals, texts: {}, lazy: true };
+        }
+        HOSTED_DATA.set("pack-documents", lazyByPack);
+        return {
+          contents: `export default {__lazyPackDataKey:"pack-documents"};`,
+          loader: "js",
+        };
       }
       const byPack = collectPackDocuments();
       return emitDataModule("pack-documents", byPack, embeddedJsonModule(JSON.stringify(byPack)), `{}`, true);
@@ -773,6 +801,26 @@ if (TARGET === "hosted-web") {
   writeFileSync(join(OUT_DIR, "index.html"), html);
   mkdirSync(join(OUT_DIR, "packs"), { recursive: true });
   writeFileSync(join(OUT_DIR, "packs", "registry.json"), JSON.stringify({ packs: PACK_REGISTRY }, null, 2) + "\n");
+  // The per-destination split's served side (RP-308): every data
+  // family the bundle's markers name stands as its own data file,
+  // fetched by the destination that uses it, and every starter
+  // pack's records zip stands in the packs tree as the zip itself,
+  // so the store's mount fetch carries the records once, as bytes.
+  mkdirSync(join(OUT_DIR, "data"), { recursive: true });
+  for (const key of [...HOSTED_DATA.keys()].sort()) {
+    writeFileSync(
+      join(OUT_DIR, "data", `${key.replace(/\//g, "__")}.json`),
+      JSON.stringify(HOSTED_DATA.get(key)) + "\n"
+    );
+  }
+  for (const entry of PACK_REGISTRY) {
+    if (!entry.records_pack_file) continue;
+    const zipPath = join(HERE, "packs", entry.pack_id, entry.records_pack_file);
+    if (!existsSync(zipPath)) continue;
+    const destDir = join(OUT_DIR, "packs", entry.pack_id);
+    mkdirSync(destDir, { recursive: true });
+    cpSync(zipPath, join(destDir, entry.records_pack_file), { force: true });
+  }
   emitCarriageBridge(OUT_DIR);
 }
 console.log(`artifact [${TARGET}]: ${OUT} (${html.length} bytes, ${PACK_REGISTRY.length} starter packs registered)`);

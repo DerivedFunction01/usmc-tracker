@@ -48,6 +48,8 @@ import { RouteErrorBoundary } from "./RouteErrorBoundary";
 import { formatShellTitle } from "./shellTitle";
 import {
   flattenLocations,
+  hasStoredMmpTasks,
+  loadStarterMmpTasks,
   readPersistedDrillOptions,
   readPersistedMmpTasks,
   writePersistedMmpTasks,
@@ -223,6 +225,16 @@ export function App() {
     mmpLoadedForRef.current = activePackStorageId;
     mmpServedRef.current = null;
     setMmpTasks(restored);
+    if (!hasStoredMmpTasks(activePackStorageId)) {
+      // No stored board stands: the seed is the pack's starter
+      // tasks, which on the hosted face ride the per-destination
+      // split (RP-308) and resolve asynchronously.
+      const packId = activePackStorageId;
+      void loadStarterMmpTasks(packId).then((seeded) => {
+        if (mmpLoadedForRef.current !== packId) return;
+        if (seeded.length > 0) setMmpTasks(seeded);
+      });
+    }
     if (servedStateReachable()) {
       const packId = activePackStorageId;
       void loadServedMmpTasks(packId).then((served) => {

@@ -92,9 +92,7 @@ export {
 } from "./media/spatial/SilhouettePreview";
 export {
   ModelViewer,
-  EMBEDDED_MODEL_LIST,
-  EMBEDDED_MODEL_COUNT,
-  MT_EMBEDDED_MODEL_COUNT,
+  useEmbeddedMeshes,
   type ModelViewerProps,
   type EmbeddedMesh,
 } from "./media/ModelViewer";

@@ -7,6 +7,7 @@ import {
 } from "./workstate";
 import { sha256Hex } from "./hash";
 import starterRecordsByPack from "virtual:starter-records";
+import { lazyPackDataKey } from "./lazyPackData";
 import {
   decodeBase64ToBytes,
   getAllowedPackIds,
@@ -79,6 +80,41 @@ export class TrackerStore {
   private persistRequested = false;
   private listeners = new Set<() => void>();
   private version = 0;
+  private starterRecordsBytesCache = new Map<string, Promise<Uint8Array | null>>();
+
+  /** The starter records' bytes for one pack, by carriage form.
+   * Where the build embeds them (the standalone forms), the
+   * module's base64 zip decodes in place. On the hosted face the
+   * module is a per-destination split marker (RP-308) and the
+   * pack's records zip is fetched as bytes from the served packs
+   * tree, single-encoded: the zip itself, carried once, never a
+   * base64 payload inside a JSON payload. Null where the pack
+   * carries no records zip on this face. */
+  private starterRecordsBytes(packId: string): Promise<Uint8Array | null> {
+    const key = normalizePackKey(packId);
+    if (!key) return Promise.resolve(null);
+    const cached = this.starterRecordsBytesCache.get(key);
+    if (cached) return cached;
+    const promise = (async (): Promise<Uint8Array | null> => {
+      const embedded = (starterRecordsByPack ?? {}) as unknown as Record<string, unknown>;
+      const carried = embedded[key];
+      if (typeof carried === "string" && carried) {
+        return decodeBase64ToBytes(carried);
+      }
+      if (!lazyPackDataKey(starterRecordsByPack)) return null;
+      const desc = getPackDescriptor(key);
+      if (!desc?.records_pack_file) return null;
+      try {
+        const res = await fetch(`packs/${key}/${desc.records_pack_file}`);
+        if (!res.ok) return null;
+        return new Uint8Array(await res.arrayBuffer());
+      } catch {
+        return null;
+      }
+    })();
+    this.starterRecordsBytesCache.set(key, promise);
+    return promise;
+  }
 
   /** Reactive subscription interface for headless ports (G1). */
   subscribe = (listener: () => void): (() => void) => {
@@ -124,9 +160,9 @@ export class TrackerStore {
           this.emit();
           return;
         }
-        const b64 = (starterRecordsByPack ?? {})[normalizePackKey(desc.pack_id)];
-        if (b64) {
-          await this.loadRecordsPackInternal(decodeBase64ToBytes(b64));
+        const starterBytes = await this.starterRecordsBytes(desc.pack_id);
+        if (starterBytes) {
+          await this.loadRecordsPackInternal(starterBytes);
           this.activePackKey = normalizePackKey(desc.pack_id);
           this.emit();
           return;
@@ -155,9 +191,9 @@ export class TrackerStore {
       } catch { /* localStorage may not stand on this origin */ }
       if (!unloadStands && typeof __BUILD_TARGET__ !== "undefined" && __BUILD_TARGET__ === "hosted-web") {
         const defaultId = getDefaultStarterPackId();
-        const b64 = defaultId ? (starterRecordsByPack ?? {})[defaultId] : undefined;
-        if (defaultId && b64) {
-          await this.loadRecordsPackInternal(decodeBase64ToBytes(b64));
+        const starterBytes = defaultId ? await this.starterRecordsBytes(defaultId) : null;
+        if (defaultId && starterBytes) {
+          await this.loadRecordsPackInternal(starterBytes);
           this.activePackKey = defaultId;
         }
       }
@@ -308,14 +344,14 @@ export class TrackerStore {
     await this.init();
     const key = normalizePackKey(packId);
     const desc = getPackDescriptor(key);
-    const b64 = desc ? (starterRecordsByPack ?? {})[normalizePackKey(desc.pack_id)] : undefined;
-    if (desc && !b64) {
+    const starterBytes = desc ? await this.starterRecordsBytes(desc.pack_id) : null;
+    if (desc && !starterBytes) {
       // A registered pack with no records of its own stands as the
       // library its served record declares: an empty records
       // standing under its own name, its assets the population.
       return this.mountLibraryPack(desc);
     }
-    if (!desc || !b64) {
+    if (!desc || !starterBytes) {
       this.missingPackId = key || "unknown";
       this.db?.close();
       this.db = null;
@@ -325,7 +361,7 @@ export class TrackerStore {
       throw new Error(`starter pack unavailable: ${key}`);
     }
     this.missingPackId = null;
-    const report = await this.loadRecordsPackInternal(decodeBase64ToBytes(b64));
+    const report = await this.loadRecordsPackInternal(starterBytes);
     this.activePackKey = normalizePackKey(desc.pack_id);
     if (typeof window !== "undefined") {
       try {
@@ -492,10 +528,10 @@ export class TrackerStore {
     );
     let mergedAny = false;
     for (const mountedId of closure) {
-      const b64 = (starterRecordsByPack ?? {})[mountedId];
-      if (!b64) continue;
+      const starterBytes = await this.starterRecordsBytes(mountedId);
+      if (!starterBytes) continue;
       try {
-        const files = readPack(decodeBase64ToBytes(b64));
+        const files = readPack(starterBytes);
         const mountedManifest = readManifest<RecordsManifest>(
           files, PACK_MANIFEST_NAME, "records-manifest.json");
         const mountedBytes = files[mountedManifest.db_file];

@@ -6,16 +6,19 @@
  *
  * Carriage, by build target. The offline single-file build embeds
  * each pack's texts in the document, and the corpus stands at
- * module load. The hosted build carries the catalogue only: the
- * texts stand as files in each pack's served tree, and this port
- * fetches them on first use, caches them in the asset cache (the
- * store's standing payload cache), and builds the corpus when
- * they land, so no load of the document pays the corpus's decode
- * and parse. Until a lazy pack's texts stand, its catalogue and
+ * module load. The hosted build carries neither the texts nor the
+ * catalogue in the document (RP-308): the catalogue stands in the
+ * split's served data file and resolves on first use of this
+ * port, the texts stand as files in each pack's served tree, and
+ * this port fetches them on first use, caches them in the asset
+ * cache (the store's standing payload cache), and builds the
+ * corpus when they land, so no load of the document pays the
+ * corpus's decode and parse. Until a lazy pack's texts stand, its catalogue and
  * anchors stand with no sections, the domain's own absence form;
  * the port's status names the load's state for the surfaces. */
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 import documentsRawByPack from "virtual:pack-documents";
+import { useLazyPackData } from "../../lazyPackData";
 import { getAllowedPackIds, normalizePackKey } from "../../packIsolation";
 import { parseSourceManuals, type SourceManual } from "../../packio";
 import { openAssetCache, type AssetCache } from "../../assets";
@@ -37,7 +40,7 @@ interface PackDocumentsPayload {
   lazy?: boolean;
 }
 
-const PAYLOADS_BY_PACK = (documentsRawByPack ?? {}) as unknown as Record<string, PackDocumentsPayload>;
+const EMPTY_PAYLOADS_BY_PACK: Record<string, PackDocumentsPayload> = {};
 
 /** The load state of one lazy pack's texts. A pack whose payload
  * carries its texts inline never enters this map. */
@@ -81,7 +84,10 @@ const TEXTS_KEY_PREFIX = "documents:";
  * cache. A text that neither stands in the cache nor answers is
  * left out of the map, the corpus's per-entry absence form; the
  * pack reads failed only when no text stands at all. */
-async function loadPackTexts(packId: string): Promise<void> {
+async function loadPackTexts(
+  packId: string,
+  PAYLOADS_BY_PACK: Record<string, PackDocumentsPayload>,
+): Promise<void> {
   const payload = PAYLOADS_BY_PACK[packId];
   if (!payload || !payload.lazy) return;
   const standing = packTextsState.get(packId);
@@ -121,7 +127,10 @@ async function loadPackTexts(packId: string): Promise<void> {
   emitLoaderChange();
 }
 
-function collectScopedCorpus(populationKey: string): DocumentsCorpus {
+function collectScopedCorpus(
+  populationKey: string,
+  PAYLOADS_BY_PACK: Record<string, PackDocumentsPayload>,
+): DocumentsCorpus {
   const manuals: SourceManual[] = [];
   const texts: Record<string, string> = {};
   for (const id of getAllowedPackIds(populationKey)) {
@@ -142,7 +151,10 @@ function collectScopedCorpus(populationKey: string): DocumentsCorpus {
  * be stood at all, ready otherwise. */
 export type DocumentsLoadStatus = "ready" | "loading" | "absent" | "unavailable";
 
-function scopedLoadStatus(populationKey: string): DocumentsLoadStatus {
+function scopedLoadStatus(
+  populationKey: string,
+  PAYLOADS_BY_PACK: Record<string, PackDocumentsPayload>,
+): DocumentsLoadStatus {
   let needed = 0;
   let loading = false;
   let failed = false;
@@ -183,23 +195,30 @@ export interface DocumentsPort {
 export function useDocuments(population: string): DocumentsPort {
   const populationKey = normalizePackKey(population) || "unloaded";
   const version = useSyncExternalStore(subscribeLoader, getLoaderVersion, getLoaderVersion);
+  // The catalogue rides the per-destination split (RP-308): on the
+  // hosted face it stands in the served data file and resolves on
+  // first use of this port, before the pack texts' own lazy fetch.
+  const payloadsByPack = useLazyPackData(
+    (documentsRawByPack ?? {}) as unknown as Record<string, PackDocumentsPayload>,
+    EMPTY_PAYLOADS_BY_PACK,
+  );
 
   useEffect(() => {
     for (const id of getAllowedPackIds(populationKey)) {
-      void loadPackTexts(id);
+      void loadPackTexts(id, payloadsByPack);
     }
-  }, [populationKey]);
+  }, [populationKey, payloadsByPack]);
 
   return useMemo(() => {
-    const corpus = collectScopedCorpus(populationKey);
+    const corpus = collectScopedCorpus(populationKey, payloadsByPack);
     return {
       populationKey,
-      status: scopedLoadStatus(populationKey),
+      status: scopedLoadStatus(populationKey, payloadsByPack),
       manuals: corpus.books.map((b) => b.manual),
       sectionCount: corpus.books.reduce((n, b) => n + b.sections.length, 0),
       search: (query: string) => searchDocuments(corpus, query),
       proceduresForItem: (itemId: string) => proceduresForItem(corpus, itemId),
       proceduresForFigure: (plateId: string) => proceduresForFigure(corpus, plateId),
     };
-  }, [populationKey, version]);
+  }, [populationKey, version, payloadsByPack]);
 }

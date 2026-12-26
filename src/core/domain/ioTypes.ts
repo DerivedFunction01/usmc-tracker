@@ -4,6 +4,7 @@
 /** Round 2 I/O Round-Trip Types, Catalog Builder & Export Profiles (G-C4 v2.1).
  * Pure offline file:// TypeScript - zero SQL, zero CDN, zero SheetJS 0.18.5. */
 import groupedRawByPack from "virtual:pack-data/grouped-families-v2.1";
+import { lazyPackDataKey } from "../dataMarker";
 import type {
   CalibrationState,
   MroQueueItem,
@@ -226,7 +227,13 @@ export function buildInitialCatalog(activePackId?: string | null): IoCatalogItem
     seen.add(row.id);
     out.push({ ...row, anchorId: `A${String(out.length + 1).padStart(2, "0")}` });
   }
-  const scopedGrouped = activePackId ? selectPackScoped(groupedRawByPack as unknown as Record<string, { families?: RawFamily[] }>, activePackId) : null;
+  // On the hosted face the grouped-families family rides the
+  // per-destination split (RP-308) and this synchronous builder
+  // reads it as absent; the grouped surface itself resolves the
+  // fetched family through its port (useGroupedFamilies). The
+  // standing caller builds with no pack scope, where the scoped
+  // reading is null in every carriage form.
+  const scopedGrouped = activePackId && !lazyPackDataKey(groupedRawByPack) ? selectPackScoped(groupedRawByPack as unknown as Record<string, { families?: RawFamily[] }>, activePackId) : null;
   const fams = Array.isArray(scopedGrouped?.families) ? scopedGrouped.families : [];
   const perFamCap = 3;
   for (const fam of fams) {

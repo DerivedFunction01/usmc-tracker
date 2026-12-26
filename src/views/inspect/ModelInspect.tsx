@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { EMBEDDED_MODEL_LIST, EmptyState, ModelViewerRoute } from "../../ui";
+import { EmptyState, ModelViewerRoute, useEmbeddedMeshes } from "../../ui";
 import { useModelIdentity, type ViewKey } from "../../core/ports";
 
 export interface ModelInspectProps {
@@ -15,16 +15,16 @@ export interface ModelInspectProps {
  * either direction. Where no model stands bound to the item, the
  * absence is stated above the pack's model list. */
 export function ModelInspect({ itemId, population, polarity, onNavigate }: ModelInspectProps) {
+  const { modelList } = useEmbeddedMeshes();
   const bound = useMemo(
-    () => (itemId ? EMBEDDED_MODEL_LIST.find((m) => m.id === itemId) ?? null : null),
-    [itemId],
+    () => (itemId ? modelList.find((m) => m.id === itemId) ?? null : null),
+    [itemId, modelList],
   );
   const identity = useModelIdentity();
-  const [selectedModelId, setSelectedModelId] = useState<string>(
-    () => bound?.id ?? EMBEDDED_MODEL_LIST[0]?.id ?? "",
-  );
+  const [pickedModelId, setPickedModelId] = useState<string>("");
+  const selectedModelId = pickedModelId || bound?.id || modelList[0]?.id || "";
 
-  if (EMBEDDED_MODEL_LIST.length === 0) {
+  if (modelList.length === 0) {
     return (
       <div className="ui-view">
         <EmptyState message="No embedded models stand in this build." />
@@ -41,7 +41,7 @@ export function ModelInspect({ itemId, population, polarity, onNavigate }: Model
         ) : undefined}
         onClose={() => onNavigate("register", itemId)}
         selectedModelId={selectedModelId}
-        onSelectModel={setSelectedModelId}
+        onSelectModel={setPickedModelId}
         polarity={polarity}
         population={population}
         groupIdentity={(groupName) => identity.resolve(groupName)}

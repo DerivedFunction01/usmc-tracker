@@ -2,6 +2,7 @@
  * Zero SQLite mutation and zero SQL in views/themes. */
 import { useMemo } from "react";
 import overlayRawByPack from "virtual:pack-data/spatial-overlay";
+import { useLazyPackData } from "../../lazyPackData";
 import { getAllowedPackIds, normalizePackKey } from "../../packIsolation";
 
 export interface SpatialEntity {
@@ -65,14 +66,17 @@ interface OverlayPayload {
   scene_bindings: SceneBinding[];
 }
 
-const OVERLAYS_BY_PACK = (overlayRawByPack ?? {}) as unknown as Record<string, OverlayPayload>;
+const EMPTY_OVERLAYS_BY_PACK: Record<string, OverlayPayload> = {};
 
 function normalizePopulation(pop: string): string {
   const p = normalizePackKey(pop);
   return p || "unloaded";
 }
 
-function collectScopedOverlay(populationKey: string): OverlayPayload {
+function collectScopedOverlay(
+  populationKey: string,
+  OVERLAYS_BY_PACK: Record<string, OverlayPayload>,
+): OverlayPayload {
   const allowed = getAllowedPackIds(populationKey);
   const entities: SpatialEntity[] = [];
   const entity_roles: SpatialRole[] = [];
@@ -135,9 +139,13 @@ export interface SpatialOverlayPort {
 
 export function useSpatialOverlay(population: string): SpatialOverlayPort {
   const populationKey = normalizePopulation(population);
+  const overlaysByPack = useLazyPackData(
+    (overlayRawByPack ?? {}) as unknown as Record<string, OverlayPayload>,
+    EMPTY_OVERLAYS_BY_PACK,
+  );
 
   return useMemo(() => {
-    const OVERLAY = collectScopedOverlay(populationKey);
+    const OVERLAY = collectScopedOverlay(populationKey, overlaysByPack);
     const entities = OVERLAY.entities;
     const roles = OVERLAY.entity_roles;
     const edges = OVERLAY.spatial_edges;
@@ -173,5 +181,5 @@ export function useSpatialOverlay(population: string): SpatialOverlayPort {
           .filter((b) => b.entity_kind === kind && b.entity_id === id)
           .sort((a, b) => a.fallback_rank - b.fallback_rank),
     };
-  }, [populationKey]);
+  }, [populationKey, overlaysByPack]);
 }

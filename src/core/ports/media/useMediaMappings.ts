@@ -4,6 +4,7 @@
  * Strictly zero BLOBs - SHA-256 pointers only, normalized [0,1] regions and text spans. */
 import { useMemo } from "react";
 import mediaRawByPack from "virtual:pack-data/media-mappings";
+import { useLazyPackData } from "../../lazyPackData";
 import { getAllowedPackIds, normalizePackKey } from "../../packIsolation";
 import { store } from "../../instance";
 import { getItemById, getLocationById, getPlateById } from "../../queries";
@@ -119,14 +120,17 @@ interface MediaPayload {
   coverage_gaps?: RawCoverageGap[];
 }
 
-const PAYLOADS_BY_PACK = (mediaRawByPack ?? {}) as unknown as Record<string, MediaPayload>;
+const EMPTY_PAYLOADS_BY_PACK: Record<string, MediaPayload> = {};
 
 function normalizePopulation(pop: string): string {
   const p = normalizePackKey(pop);
   return p || "unloaded";
 }
 
-function collectScopedMedia(populationKey: string): MediaPayload {
+function collectScopedMedia(
+  populationKey: string,
+  PAYLOADS_BY_PACK: Record<string, MediaPayload>,
+): MediaPayload {
   const allowed = getAllowedPackIds(populationKey);
   const assets: MediaAssetRecord[] = [];
   const media_mappings: MediaMappingRecord[] = [];
@@ -206,9 +210,17 @@ export function useMediaMappings(population: string): MediaMappingsPort {
   const version = useStoreVersion();
   const populationKey = normalizePopulation(population);
   const db = store.db;
+  // The mappings family rides the per-destination split (RP-308):
+  // on the hosted face its data file is fetched on first use of
+  // this port and the port re-reads when it lands; elsewhere the
+  // build's standing value stands.
+  const payloadsByPack = useLazyPackData(
+    (mediaRawByPack ?? {}) as unknown as Record<string, MediaPayload>,
+    EMPTY_PAYLOADS_BY_PACK,
+  );
 
   return useMemo(() => {
-    const PAYLOAD = collectScopedMedia(populationKey);
+    const PAYLOAD = collectScopedMedia(populationKey, payloadsByPack);
     // Served records carry a title whole. A payload page record in
     // the sparse citation form stands without a title field, and the
     // title is read from the record's own plate and citation data at
@@ -343,5 +355,5 @@ export function useMediaMappings(population: string): MediaMappingsPort {
       },
       loadAssetPack: (bytes: Uint8Array) => store.loadAssetPack(bytes),
     };
-  }, [populationKey, db, version]);
+  }, [populationKey, db, version, payloadsByPack]);
 }

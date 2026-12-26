@@ -1,6 +1,7 @@
 import type { LocationTreeNode, RegisterOptions } from "../core/ports";
 import { normalizePackKey, packStorageKey, selectPackScopedData } from "../core/ports/facades/packScope";
 import type { MmpTask } from "../core/ports/facades/mmp";
+import { lazyPackDataKey, resolveLazyPackData } from "../core/lazyPackData";
 import starterMmpByPack from "virtual:pack-mmp-tasks";
 
 /** The shell's persisted client state: the drill options riding
@@ -26,6 +27,20 @@ export function flattenLocations(nodes: LocationTreeNode[]): Array<{ id: string;
   return out;
 }
 
+export function hasStoredMmpTasks(packKey: string | null | undefined): boolean {
+  const norm = normalizePackKey(packKey);
+  if (!norm || norm === "none" || norm === "unloaded") return false;
+  if (typeof window === "undefined") return false;
+  try {
+    const raw = window.localStorage.getItem(packStorageKey(norm, "mmp-tasks-v1"));
+    if (!raw) return false;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed);
+  } catch {
+    return false;
+  }
+}
+
 export function readPersistedMmpTasks(packKey: string | null | undefined): MmpTask[] {
   const norm = normalizePackKey(packKey);
   if (!norm || norm === "none" || norm === "unloaded") return [];
@@ -40,7 +55,28 @@ export function readPersistedMmpTasks(packKey: string | null | undefined): MmpTa
       // ignore storage errors on restricted file:// origins
     }
   }
+  // On the hosted face the starter tasks ride the per-destination
+  // split (RP-308): the module is a marker and the seed resolves
+  // through loadStarterMmpTasks instead; the synchronous read
+  // stands empty until it lands.
+  if (lazyPackDataKey(starterMmpByPack)) return [];
   const seeded = selectPackScopedData((starterMmpByPack ?? {}) as Record<string, unknown[]>, norm);
+  return Array.isArray(seeded) ? (seeded as MmpTask[]) : [];
+}
+
+/** The pack's starter MMP tasks, resolved through the carriage
+ * form: the embedded value where the build carries it, the
+ * split's fetched data file on the hosted face. */
+export async function loadStarterMmpTasks(
+  packKey: string | null | undefined,
+): Promise<MmpTask[]> {
+  const norm = normalizePackKey(packKey);
+  if (!norm || norm === "none" || norm === "unloaded") return [];
+  const resolved = await resolveLazyPackData(
+    (starterMmpByPack ?? {}) as Record<string, unknown[]>,
+  );
+  if (!resolved) return [];
+  const seeded = selectPackScopedData(resolved, norm);
   return Array.isArray(seeded) ? (seeded as MmpTask[]) : [];
 }
 

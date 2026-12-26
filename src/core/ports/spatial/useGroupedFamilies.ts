@@ -5,6 +5,7 @@
 import { useMemo } from "react";
 import groupedRawByPack from "virtual:pack-data/grouped-families-v2.1";
 import archetypeRawByPack from "virtual:pack-q5-archetypes";
+import { useLazyPackData } from "../../lazyPackData";
 import { getAllowedPackIds, normalizePackKey } from "../../packIsolation";
 import {
   mergeGroupedFamilies,
@@ -14,11 +15,8 @@ import type { Q5FamilyRecord } from "../../domain/itemProjections";
 
 export type { Q5FamilyRecord, Q5InstanceRow } from "../../domain/itemProjections";
 
-const GROUPED_BY_PACK = (groupedRawByPack ?? {}) as unknown as Record<string, GroupedFamiliesData>;
-const ARCHETYPE_BY_PACK = (archetypeRawByPack ?? {}) as unknown as Record<
-  string,
-  Record<string, string>
->;
+const EMPTY_GROUPED_BY_PACK: Record<string, GroupedFamiliesData> = {};
+const EMPTY_ARCHETYPE_BY_PACK: Record<string, Record<string, string>> = {};
 
 export interface GroupedFamiliesPort {
   populationKey: string;
@@ -30,12 +28,23 @@ export interface GroupedFamiliesPort {
 
 export function useGroupedFamilies(population: string): GroupedFamiliesPort {
   const populationKey = normalizePackKey(population) || "unloaded";
+  // Both families ride the per-destination split (RP-308): on the
+  // hosted face their data files are fetched on first use of this
+  // port and the port re-reads when they land.
+  const groupedByPack = useLazyPackData(
+    (groupedRawByPack ?? {}) as unknown as Record<string, GroupedFamiliesData>,
+    EMPTY_GROUPED_BY_PACK,
+  );
+  const archetypeByPack = useLazyPackData(
+    (archetypeRawByPack ?? {}) as unknown as Record<string, Record<string, string>>,
+    EMPTY_ARCHETYPE_BY_PACK,
+  );
 
   return useMemo(() => {
     const allowed = getAllowedPackIds(populationKey);
     const { families, archetypeObjByFamily } = mergeGroupedFamilies(
-      GROUPED_BY_PACK,
-      ARCHETYPE_BY_PACK,
+      groupedByPack,
+      archetypeByPack,
       allowed,
     );
     return {
@@ -43,5 +52,5 @@ export function useGroupedFamilies(population: string): GroupedFamiliesPort {
       families,
       archetypeObjFor: (familyId: string) => archetypeObjByFamily.get(familyId) ?? null,
     };
-  }, [populationKey]);
+  }, [populationKey, groupedByPack, archetypeByPack]);
 }
