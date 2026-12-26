@@ -7,13 +7,12 @@ import {
   EyeOff,
   PanelLeftClose,
   PanelLeftOpen,
-  Search,
   Upload,
 } from "lucide-react";
 import { Badge } from "../../primitives/Badge";
 import { Button } from "../../primitives/Button";
 import { ToolbarButton } from "../../primitives/ToolbarButton";
-import { Input } from "../../primitives/Input";
+import { SearchField } from "../../primitives/SearchField";
 import { Kbd } from "../../primitives/Kbd";
 import { Select } from "../../primitives/Select";
 import { EmptyStrip } from "../../overlays/EmptyStrip";
@@ -501,10 +500,9 @@ export function MediaViewer({
           />
         )}
         <div className="ui-mv-search">
-          <Search size={13} aria-hidden="true" />
-          <Input
-            type="search"
-            aria-label="Search page text"
+          <SearchField
+            size="compact"
+            label="Search page text"
             mono
             value={searchQuery}
             placeholder="Find text on page…"
@@ -602,7 +600,6 @@ export function MediaViewer({
         <div className="ui-mv-lightbox">
           <div className="ui-toolbar">
             <strong>{activePage.title}</strong>
-            <Button size="compact" onClick={() => setLightboxOpen(false)}>Close</Button>
           </div>
           {stage}
         </div>

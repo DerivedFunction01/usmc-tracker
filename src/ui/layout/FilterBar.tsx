@@ -1,7 +1,7 @@
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronDown, ChevronUp, Search } from "lucide-react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import { Button } from "../primitives/Button";
-import { Input } from "../primitives/Input";
+import { SearchField } from "../primitives/SearchField";
 import { Toolbar } from "./Toolbar";
 import type { MenuItem } from "../overlays/Overlay";
 
@@ -143,15 +143,13 @@ export function FilterBar({
         </Button>
       )}
       {search && (
-        <span className="ui-filterbar-search">
-          <Search size={14} aria-hidden="true" className="ui-filterbar-search-icon" />
-          <Input
-            value={search.value}
-            onChange={(e) => search.onChange(e.target.value)}
-            placeholder={search.placeholder}
-            aria-label={search.label}
-          />
-        </span>
+        <SearchField
+          className="ui-filterbar-search"
+          value={search.value}
+          onChange={(e) => search.onChange(e.target.value)}
+          placeholder={search.placeholder}
+          label={search.label}
+        />
       )}
       {showReading && (
         <span className="ui-filterbar-active-reading">{activeFilterLabels.join(", ")}</span>

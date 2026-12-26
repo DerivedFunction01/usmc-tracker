@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { X } from "lucide-react";
-import { Button } from "../primitives/Button";
+import { IconButton } from "../primitives/IconButton";
 import { ModelViewer, type ModelViewerProps } from "./ModelViewer";
 
 /** The model viewer standing on its own route: a full-viewport
@@ -31,9 +31,7 @@ export function ModelViewerRoute({
     <div className="ui-mv-route" role="dialog" aria-modal="true" aria-label={title}>
       <div className="ui-mv-route-head">
         <span className="ui-mv-route-title">{title}</span>
-        <Button size="compact" onClick={onClose}>
-          <X size={14} aria-hidden="true" /> Close
-        </Button>
+        <IconButton icon={X} label="Close" onClick={onClose} />
       </div>
       <div className="ui-mv-route-body">
         {notice}

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Badge } from "../primitives/Badge";
 import { Button } from "../primitives/Button";
-import { Input } from "../primitives/Input";
+import { SearchField } from "../primitives/SearchField";
 import { Overlay } from "./Overlay";
 import {
   paletteQuery,
@@ -148,12 +148,12 @@ export function CommandPalette({
   return (
     <Overlay open={open} onClose={onClose} role="palette" ariaLabel="Command palette" className="ui-palette">
       <div className="ui-palette-head">
-        <Input
+        <SearchField
           ref={inputRef}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={placeholder}
-          aria-label="Palette search"
+          label="Palette search"
           data-testid="palette-input"
           onKeyDown={(e) => {
             if (e.key === "ArrowDown") {

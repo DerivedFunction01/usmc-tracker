@@ -22,7 +22,7 @@ dialog.ui-modal::backdrop { background: var(--gc4-c-069); }
 .ui-menu-hint { color: var(--muted); font-size: 11.5px; }
 .ui-palette { display: flex; flex-direction: column; min-width: 0; }
 .ui-palette-head { display: flex; gap: 8px; align-items: center; }
-.ui-palette-head .ui-input { flex: 1 1 auto; }
+.ui-palette-head .ui-search-field { flex: 1 1 auto; }
 .ui-palette-list { display: flex; flex-direction: column; gap: 1px; margin-top: 8px; max-height: 50vh; overflow-y: auto; }
 .ui-palette-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: var(--row-h); padding: 4px 8px; font: inherit; font-size: 13px; text-align: left; color: var(--text); background: transparent; border: 1px solid transparent; border-radius: var(--radius-sm); cursor: pointer; box-sizing: border-box; }
 .ui-palette-item.is-active { background: var(--accent-soft); border-color: var(--border); }

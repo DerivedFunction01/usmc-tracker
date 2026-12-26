@@ -28,9 +28,7 @@
 .ui-toolbar-main { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
 .ui-toolbar-overflow { position: relative; flex: 0 0 auto; }
 .ui-filterbar { min-width: 0; }
-.ui-filterbar-search { display: inline-flex; align-items: center; gap: 6px; flex: 1 1 220px; min-width: 140px; }
-.ui-filterbar-search .ui-input { flex: 1 1 auto; }
-.ui-filterbar-search-icon { color: var(--muted); flex: 0 0 auto; }
+.ui-filterbar-search { flex: 1 1 220px; min-width: 140px; }
 .ui-filterbar-actions { display: inline-flex; gap: 6px; margin-left: auto; }
 .ui-filterbar-facets { display: contents; }
 .ui-filterbar-facets.is-collapsed { display: none; }

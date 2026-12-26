@@ -4,8 +4,8 @@ import {
   Button,
   DataTable,
   EmptyStrip,
-  Input,
   KeyValueTable,
+  SearchField,
   SilhouettePreview,
   StatusDot,
   type DataTableColumn,
@@ -94,12 +94,11 @@ export function GroupedFamilyAccordion({ families, archetypeObjFor }: GroupedFam
           </span>
         </div>
         <div className="ui-gfa-controls">
-          <Input
-            type="search"
+          <SearchField
             value={familyFilter}
             onChange={(e) => setFamilyFilter(e.target.value)}
             placeholder="Filter family, ID, or size"
-            aria-label="Filter grouped tool families"
+            label="Filter grouped tool families"
           />
           <Button
             variant={unreturnedOnly ? "primary" : "ghost"}

@@ -3,6 +3,7 @@ export { Icon, type IconProps, type IconSize } from "./primitives/Icon";
 export { IconButton, type IconButtonProps } from "./primitives/IconButton";
 export { ToolbarButton, type ToolbarButtonProps } from "./primitives/ToolbarButton";
 export { Input, type InputProps } from "./primitives/Input";
+export { SearchField, type SearchFieldProps, type SearchFieldSize } from "./primitives/SearchField";
 export { FileInput, FileTrigger, type FileInputProps, type FileTriggerProps } from "./primitives/FileInput";
 export { Textarea, type TextareaProps } from "./primitives/Textarea";
 export { Field, type FieldProps } from "./primitives/Field";
