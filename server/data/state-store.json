@@ -1,0 +1,75 @@
+{
+  "states": {
+    "motor-t:default": {
+      "pack_id": "motor-t",
+      "mos_id": "MOTOR-T",
+      "key": "default",
+      "version": 1,
+      "base_hash": "sha256:8c7aecf3ad675a6b",
+      "etag": "\"8c7aecf3ad675a6b\"",
+      "updated_at": "2026-12-26T19:09:13.466Z",
+      "updated_by": "seed",
+      "state": {
+        "pack_id": "motor-t",
+        "mos_id": "MOTOR-T",
+        "register_ver": "mt-reg-2026.12.24-mtd06",
+        "assets_ver": "mt-assets-154-v3.2.0",
+        "items": []
+      }
+    },
+    "motor-t:mmp-tasks": {
+      "pack_id": "motor-t",
+      "mos_id": "MOTOR-T",
+      "key": "mmp-tasks",
+      "version": 1,
+      "base_hash": "sha256:8c7aecf3ad675a6b",
+      "etag": "\"8c7aecf3ad675a6b\"",
+      "updated_at": "2026-12-26T19:10:05.464Z",
+      "updated_by": "seed",
+      "state": {
+        "pack_id": "motor-t",
+        "mos_id": "MOTOR-T",
+        "register_ver": "mt-reg-2026.12.24-mtd06",
+        "assets_ver": "mt-assets-154-v3.2.0",
+        "items": []
+      }
+    },
+    "motor-t:wave-a:b54a4bdfa7f36b5783bf631d6186956fbbfaed0f087296565dddf25e86837f93": {
+      "pack_id": "motor-t",
+      "mos_id": "MOTOR-T",
+      "key": "wave-a:b54a4bdfa7f36b5783bf631d6186956fbbfaed0f087296565dddf25e86837f93",
+      "version": 1,
+      "base_hash": "sha256:8c7aecf3ad675a6b",
+      "etag": "\"8c7aecf3ad675a6b\"",
+      "updated_at": "2026-12-26T19:11:08.191Z",
+      "updated_by": "seed",
+      "state": {
+        "pack_id": "motor-t",
+        "mos_id": "MOTOR-T",
+        "register_ver": "mt-reg-2026.12.24-mtd06",
+        "assets_ver": "mt-assets-154-v3.2.0",
+        "items": []
+      }
+    },
+    "motor-t:checklists:b54a4bdfa7f36b5783bf631d6186956fbbfaed0f087296565dddf25e86837f93": {
+      "pack_id": "motor-t",
+      "mos_id": "MOTOR-T",
+      "key": "checklists:b54a4bdfa7f36b5783bf631d6186956fbbfaed0f087296565dddf25e86837f93",
+      "version": 1,
+      "base_hash": "sha256:8c7aecf3ad675a6b",
+      "etag": "\"8c7aecf3ad675a6b\"",
+      "updated_at": "2026-12-26T19:14:54.082Z",
+      "updated_by": "seed",
+      "state": {
+        "pack_id": "motor-t",
+        "mos_id": "MOTOR-T",
+        "register_ver": "mt-reg-2026.12.24-mtd06",
+        "assets_ver": "mt-assets-154-v3.2.0",
+        "items": []
+      }
+    }
+  },
+  "audit": [],
+  "triage": [],
+  "nextAuditId": 1
+}
