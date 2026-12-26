@@ -49,6 +49,16 @@ header.bi-header nav .ui-btn, header.bi-header .bi-nav .ui-btn, header.bi-header
 .mmp-quick-add, .mmp-signoff-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px; border: 1px solid var(--border, var(--gc4-c-041)); background: var(--surface, var(--gc4-c-001)); }
 .mmp-input { font-size: 12px; padding: 4px 7px; border: 1px solid var(--border, var(--gc4-c-041)); background: var(--surface, var(--gc4-c-001)); color: var(--fg, var(--gc4-c-044)); border-radius: 0; }
 .mmp-mobile-switcher { display: none; gap: 4px; overflow-x: auto; padding-bottom: 4px; }
+.pivot-phone-picker { display: none; }
+@media (max-width: 719px) {
+  .pivot-phone-picker { display: block; }
+  .pivot-matrix-scroll[data-phone-col="nominal"] .pivot-col:not(.pivot-col-nominal) { display: none; }
+  .pivot-matrix-scroll[data-phone-col="missing_status"] .pivot-col:not(.pivot-col-missing_status) { display: none; }
+  .pivot-matrix-scroll[data-phone-col="awaiting_order"] .pivot-col:not(.pivot-col-awaiting_order) { display: none; }
+  .pivot-matrix-scroll[data-phone-col="count_vs_design"] .pivot-col:not(.pivot-col-count_vs_design) { display: none; }
+  .pivot-matrix-scroll[data-phone-col="shipped_zero"] .pivot-col:not(.pivot-col-shipped_zero) { display: none; }
+  .pivot-matrix-scroll .pivot-col-total { display: table-cell; }
+}
 @media (max-width: 719px) {
   .mmp-mobile-switcher { display: flex; }
   .mmp-grid { grid-template-columns: minmax(0, 1fr); }
@@ -323,7 +333,8 @@ header.bi-header button:not(.ui-toolbar-btn), .bi-header .gc4-util-btn:not(.ui-t
 .ui-gfa-family.is-open { border-color: var(--bi-border-strong); }
 .ui-gfa-row-btn { display: flex; width: 100%; align-items: center; gap: 8px; text-align: left; }
 .ui-gfa-name { font-weight: 600; }
-.ui-gfa-kits { color: var(--muted); font-size: 12px; }
+.ui-gfa-kits { color: var(--muted); font-size: 12px; display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.ui-gfa-kit-chip { border: 1px solid var(--border); border-radius: 999px; padding: 0 6px; white-space: nowrap; }
 .ui-gfa-count { margin-left: auto; font-size: 12px; color: var(--muted); white-space: nowrap; }
 .ui-gfa-panel { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--bi-border); }
 .ui-gfa-panel-head { font-weight: 600; margin: 0; }

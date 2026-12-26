@@ -54,6 +54,7 @@ export function Readiness({ onNavigate }: Props) {
   const custody = useCustodyAndTurnover();
   const [tab, setTab] = useState<ReadinessTab>("overview");
   const [rowAxis, setRowAxis] = useState<"system" | "bay" | "fsc">("system");
+  const [phoneCol, setPhoneCol] = useState<PivotCol>("missing_status");
   const [borrower, setBorrower] = useState("");
   const [loanItemId, setLoanItemId] = useState("");
   const b = analytics.baseline;
@@ -157,7 +158,6 @@ export function Readiness({ onNavigate }: Props) {
     },
   ];
   const snapshotColumns: DataTableColumn<TurnoverSnapshotRecord>[] = [
-    { key: "id", header: "Snapshot", priority: true, cell: (s) => s.snapshotId },
     {
       key: "at",
       header: "Taken",
@@ -182,7 +182,7 @@ export function Readiness({ onNavigate }: Props) {
           { id: "overview", label: "Overview" },
           { id: "pareto", label: "Pareto" },
           { id: "pivot", label: "Pivot" },
-          { id: "horizon", label: "Horizon" },
+          { id: "horizon", label: "Loaners & Turnover" },
         ]}
         activeId={tab}
         onSelect={(id) => setTab(id as ReadinessTab)}
@@ -266,14 +266,24 @@ export function Readiness({ onNavigate }: Props) {
             <span className="ui-muted">
               {analytics.items.length.toLocaleString()} items, grand total {matrix.grandTotal.toLocaleString()}
             </span>
+            <span className="pivot-phone-picker">
+              <Field label="Status">
+                <Select
+                  label="Pivot status column"
+                  value={phoneCol}
+                  onChange={(v) => setPhoneCol(v as PivotCol)}
+                  options={PIVOT_COLS.map((c) => ({ value: c, label: READINESS_COL_LABELS[c] }))}
+                />
+              </Field>
+            </span>
           </div>
-          <div className="ui-data-table-scroll">
+          <div className="ui-data-table-scroll pivot-matrix-scroll" data-phone-col={phoneCol}>
             <table className="ui-data-table" aria-label="Pivot matrix">
               <thead>
                 <tr>
                   <th>{rowAxis === "system" ? "System / Kit" : rowAxis === "bay" ? "Location Bay" : "FSC Group"}</th>
                   {PIVOT_COLS.map((c) => (
-                    <th key={c} className="ui-ta-right">
+                    <th key={c} className={`ui-ta-right pivot-col pivot-col-${c}`}>
                       {c === "nominal" ? (
                         READINESS_COL_LABELS[c]
                       ) : (
@@ -283,7 +293,7 @@ export function Readiness({ onNavigate }: Props) {
                       )}
                     </th>
                   ))}
-                  <th className="ui-ta-right">Row Total</th>
+                  <th className="ui-ta-right pivot-col-total">Row Total</th>
                 </tr>
               </thead>
               <tbody>
@@ -291,7 +301,7 @@ export function Readiness({ onNavigate }: Props) {
                   <tr key={row.label}>
                     <td>{row.label}</td>
                     {PIVOT_COLS.map((c) => (
-                      <td key={c} className="ui-ta-right ui-tnum">
+                      <td key={c} className={`ui-ta-right ui-tnum pivot-col pivot-col-${c}`}>
                         {row.counts[c] > 0
                           ? c === "nominal"
                             ? row.counts[c].toLocaleString()
@@ -303,7 +313,7 @@ export function Readiness({ onNavigate }: Props) {
                           : "0"}
                       </td>
                     ))}
-                    <td className="ui-ta-right ui-tnum">{row.rowTotal.toLocaleString()}</td>
+                    <td className="ui-ta-right ui-tnum pivot-col-total">{row.rowTotal.toLocaleString()}</td>
                   </tr>
                 ))}
               </tbody>
@@ -311,11 +321,11 @@ export function Readiness({ onNavigate }: Props) {
                 <tr>
                   <td>Grand Total ({matrix.entries.length} rows)</td>
                   {PIVOT_COLS.map((c) => (
-                    <td key={c} className="ui-ta-right ui-tnum">
+                    <td key={c} className={`ui-ta-right ui-tnum pivot-col pivot-col-${c}`}>
                       {matrix.colTotals[c].toLocaleString()}
                     </td>
                   ))}
-                  <td className="ui-ta-right ui-tnum">{matrix.grandTotal.toLocaleString()}</td>
+                  <td className="ui-ta-right ui-tnum pivot-col-total">{matrix.grandTotal.toLocaleString()}</td>
                 </tr>
               </tfoot>
             </table>
