@@ -1,9 +1,12 @@
 /** Offline Wave A delta bundle export/import (JSON portability across packs).
  * Persists strictly through the compile-time StorageAdapter boundary. */
 import type { WaveADeltaBundle } from "./types";
+import type { StagingDiffEnvelope } from "../domain/adapterTypes";
+import { sha256Hex } from "../hash";
 import {
   appendLocationMovement,
   loadWaveAState,
+  stageStateDiff,
   putCustodyEvent,
   putDowntimePeriod,
   putLifecycleAct,
@@ -33,8 +36,12 @@ export async function exportWaveADeltasJson(packSha256: string): Promise<string>
   return JSON.stringify(bundle, null, 2);
 }
 
-export async function importWaveADeltasJson(raw: string): Promise<{ imported: number }> {
+export async function importWaveADeltasJson(
+  raw: string,
+): Promise<{ imported: number; diff: StagingDiffEnvelope | null }> {
   const parsed = JSON.parse(raw) as Partial<WaveADeltaBundle>;
+  const packSha256 = parsed.packSha256 ?? "";
+  const before = packSha256 ? await loadWaveAState(packSha256) : null;
   let imported = 0;
   for (const t of parsed.triageDecisions ?? []) {
     await putTriageDecision(t);
@@ -72,5 +79,20 @@ export async function importWaveADeltasJson(raw: string): Promise<{ imported: nu
     await putDowntimePeriod(p);
     imported += 1;
   }
-  return { imported };
+  // The import's staging diff (CP-31): what the merge changed,
+  // in the sync seam's one conflict currency, served to the
+  // caller for review instead of a silent procedure.
+  let diff: StagingDiffEnvelope | null = null;
+  if (packSha256 && before) {
+    const after = await loadWaveAState(packSha256);
+    const enc = new TextEncoder();
+    diff = stageStateDiff(
+      packSha256,
+      before,
+      after,
+      await sha256Hex(enc.encode(JSON.stringify(before))),
+      await sha256Hex(enc.encode(JSON.stringify(after))),
+    );
+  }
+  return { imported, diff };
 }

@@ -344,14 +344,34 @@ export function readPackManifest(files: PackFiles): PackManifest {
   return parsePackManifest(readManifest<unknown>(files, PACK_MANIFEST_NAME, LEGACY_PACK_MANIFEST_NAME));
 }
 
-export function writeRecordsPack(dbBytes: Uint8Array, manifest: RecordsManifest): Uint8Array {
-  return zipSync(
-    {
-      "tracker.db": [dbBytes, { level: 9 }],
-      "pack-manifest.json": strToU8(JSON.stringify({ ...manifest, schema_name: "pack-manifest" }, null, 1)),
-    },
-    { level: 9 }
-  );
+/** The records pack's wave-a state entry (CP-29): wave-a record
+ * sets ride the records pack itself, so a pack round trip carries
+ * them, not only the snapshot seam. */
+export const WAVE_A_STATE_ENTRY = "wave-a-state.json";
+
+export function readWaveAState<TState>(files: PackFiles): TState | null {
+  const raw = files[WAVE_A_STATE_ENTRY];
+  if (!raw) return null;
+  try {
+    return JSON.parse(strFromU8(raw)) as TState;
+  } catch {
+    return null;
+  }
+}
+
+export function writeRecordsPack(
+  dbBytes: Uint8Array,
+  manifest: RecordsManifest,
+  waveAState?: unknown,
+): Uint8Array {
+  const entries: Record<string, Uint8Array | [Uint8Array, { level: 9 }]> = {
+    "tracker.db": [dbBytes, { level: 9 }],
+    "pack-manifest.json": strToU8(JSON.stringify({ ...manifest, schema_name: "pack-manifest" }, null, 1)),
+  };
+  if (waveAState !== undefined && waveAState !== null) {
+    entries[WAVE_A_STATE_ENTRY] = strToU8(JSON.stringify(waveAState));
+  }
+  return zipSync(entries, { level: 9 });
 }
 
 export function writeAssetPack(

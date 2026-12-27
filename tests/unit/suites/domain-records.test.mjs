@@ -7,7 +7,7 @@ import { test } from "node:test";
 import { unzipSync, strFromU8 } from "fflate";
 import { loadCore } from "../harness.mjs";
 
-const { recordGovernance, workflowContracts, xlsxWriter, xlsxTemplates } = await loadCore();
+const { recordGovernance, workflowContracts, xlsxWriter, xlsxTemplates, resilience } = await loadCore();
 const gov = recordGovernance;
 
 test("governance: computeChainHash is deterministic and prev-sensitive", () => {
@@ -297,4 +297,212 @@ test("xlsx: buildFieldCountXlsxBytes emits a workbook in the same form", () => {
   });
   assert.ok(bytes.byteLength > 0);
   assert.ok(sheetXml(bytes).includes("Serial"));
+});
+
+/* The EAF resilience set (src/core/domain/resilience), one test
+ * per row behavior, fixtures fictional and fixed. The area rides
+ * this suite file: the suites home stands at its folder-density
+ * cap, so no new suite file stands for it. */
+const RESILIENCE_ROWS = [
+  "EAFG-003", "EAFG-004", "EAFG-007", "EAFG-008", "EAFG-009", "EAFG-013", "EAFG-014",
+  "EAFG-B01", "EAFG-B02", "EAFG-B03", "EAFG-B04", "EAFG-B05", "EAFG-B06", "EAFG-B07",
+  "EAFG-B09", "EAFG-B10", "EAFG-B11", "EAFG-B12", "EAFG-B13", "EAFG-B14",
+];
+
+test("resilience: reference pack builder scopes, dedupes, and fingerprints deterministically", () => {
+  const population = [
+    { id: "IT-2", name: "Wrench", system: "tools", location: "bay-1", model: "M-1" },
+    { id: "IT-1", name: "Jack", system: "tools", location: "bay-2" },
+    { id: "IT-3", name: "Hoist", system: "lift", location: "bay-1", model: "M-2" },
+    { id: "IT-2", name: "Wrench duplicate", system: "tools", location: "bay-1" },
+  ];
+  const pack = resilience.buildScopedReferencePack(population, { systems: ["tools"] });
+  assert.deepEqual(pack.records.map((r) => r.id), ["IT-1", "IT-2"]);
+  assert.equal(pack.countsBySystem.tools, 2);
+  assert.equal(pack.excludedCount, 2);
+  assert.equal(pack.referenceOnly, true);
+  const again = resilience.buildScopedReferencePack(population, { systems: ["tools"] });
+  assert.equal(pack.fingerprint, again.fingerprint);
+});
+
+test("resilience: archive import rolls back whole on version mismatch and partial entries", () => {
+  const bad = resilience.decideArchiveImport({
+    entries: ["manifest.json"],
+    requiredEntries: ["manifest.json", "records.json"],
+    manifestVersion: "1.0",
+    expectedVersion: "2.0",
+    declaredFingerprint: null,
+    computedFingerprint: "abc",
+    entryCount: 3,
+  });
+  assert.equal(bad.decision, "rollback");
+  assert.equal(bad.reasons.length, 3);
+  const good = resilience.decideArchiveImport({
+    entries: ["manifest.json", "records.json"],
+    requiredEntries: ["manifest.json", "records.json"],
+    manifestVersion: "2.0",
+    expectedVersion: "2.0",
+    declaredFingerprint: "abc",
+    computedFingerprint: "abc",
+    entryCount: 2,
+  });
+  assert.deepEqual(good, { decision: "accept", reasons: [] });
+});
+
+test("resilience: offline merge takes one-sided edits and names both-sided conflicts", () => {
+  const result = resilience.mergeOfflineEdits(
+    { "IT-1": { name: "Jack", location: "bay-1" } },
+    { "IT-1": { name: "Jack", location: "bay-2" } },
+    { "IT-1": { name: "Jack Pro", location: "bay-3" } },
+  );
+  assert.equal(result.merged["IT-1"].name, "Jack Pro");
+  assert.equal(result.merged["IT-1"].location, "bay-1");
+  assert.deepEqual(result.conflicts.map((c) => c.field), ["location"]);
+});
+
+test("resilience: label reconciliation names unknown, moved, and missing labels", () => {
+  const drift = resilience.reconcileLabels(
+    [
+      { id: "IT-1", location: "bay-1" },
+      { id: "IT-2", location: "bay-2" },
+      { id: "IT-3", location: "bay-3" },
+    ],
+    [
+      { id: "IT-1", location: "bay-9" },
+      { id: "IT-9", location: "bay-1" },
+    ],
+  );
+  assert.deepEqual(
+    drift.map((d) => `${d.id}:${d.kind}`),
+    ["IT-1:moved-label", "IT-2:missing-label", "IT-3:missing-label", "IT-9:unknown-label"],
+  );
+});
+
+test("resilience: turnover packet counts the population and requires two distinct custodians", () => {
+  const packet = resilience.buildTurnoverPacket({
+    outgoingCustodian: "A. One",
+    incomingCustodian: "B. Two",
+    items: [
+      { id: "IT-1", name: "Jack", status: "on-hand", location: "bay-1" },
+      { id: "IT-2", name: "Hoist", status: "loaned", location: "bay-1", holder: "C. Three" },
+    ],
+  });
+  assert.equal(packet.complete, true);
+  assert.equal(packet.totalItems, 2);
+  assert.deepEqual(packet.openLoans.map((l) => l.id), ["IT-2"]);
+  const same = resilience.buildTurnoverPacket({
+    outgoingCustodian: "A. One",
+    incomingCustodian: "A. One",
+    items: [],
+  });
+  assert.equal(same.complete, false);
+});
+
+test("resilience: workbook health applies aliases and names broken formula cells", () => {
+  const [health] = resilience.assessWorkbook(
+    [{ name: "Stock", header: ["PART NO", "NSN", "QTY OH"], rows: [["P-1", "123", "#REF!"]] }],
+    ["PART", "NSN", "QTY"],
+  );
+  assert.equal(health.usable, true);
+  assert.ok(health.repairs.some((r) => r.includes("aliases")));
+  assert.ok(health.problems.some((p) => p.includes("broken formula")));
+});
+
+test("resilience: field profile enlarges targets under gloves and rests under low battery", () => {
+  const profile = resilience.resolveFieldProfile({ gloves: true, glare: true, lowBattery: true });
+  assert.deepEqual(profile, {
+    minTouchTargetPx: 48,
+    fontScale: 1.125,
+    contrast: "high",
+    motion: "reduced",
+    autoRefresh: false,
+  });
+  assert.equal(resilience.resolveFieldProfile({}).minTouchTargetPx, 36);
+});
+
+test("resilience: blank-sheet intake holds with manual route and leaves only by a named act", () => {
+  const entry = resilience.submitBlankSheet({ entryId: "IN-1", title: "New item", submittedBy: "Op A" });
+  assert.equal(entry.route, "manual");
+  assert.equal(entry.state, "held");
+  const assigned = resilience.decideHoldingEntry(entry, { action: "assign", operator: "Op B", assignee: "Op C" });
+  assert.equal(assigned.state, "assigned");
+  assert.throws(() => resilience.decideHoldingEntry(assigned, { action: "reject", operator: "Op B" }));
+});
+
+test("resilience: canonical scan verifies a clean round trip and names changed fields", () => {
+  const outbound = { id: "IT-1", name: "Jack", _mode: "scan", _deviceId: "dev-1" };
+  assert.equal(resilience.verifyRoundTrip(outbound, { id: "IT-1", name: "Jack" }).ok, true);
+  const changed = resilience.verifyRoundTrip(outbound, { id: "IT-1", name: "Jack Pro" });
+  assert.deepEqual(changed.changedFields, ["name"]);
+  assert.deepEqual(resilience.IO_MODES, ["scan", "key-entry", "spreadsheet", "workbook", "pack-transfer"]);
+});
+
+test("resilience: AI policy defaults to zero-AI and requires an agnostic provider shape to enable", () => {
+  assert.deepEqual(resilience.resolveAiPolicy({}), { aiEnabled: false, provider: null });
+  assert.throws(() => resilience.resolveAiPolicy({ aiEnabled: true }));
+  const on = resilience.resolveAiPolicy({
+    aiEnabled: true,
+    provider: { endpoint: "https://example.invalid/v1", model: "model-x", credentialRef: "vault:ai" },
+  });
+  assert.equal(on.aiEnabled, true);
+});
+
+test("resilience: hygiene scan names duplicate serials, deployed parts sources, and overdue loans", () => {
+  const findings = resilience.scanDataHygiene(
+    [
+      { id: "IT-1", serial: "S-1", status: "on-hand", location: "bay-1" },
+      { id: "IT-2", serial: "S-1", status: "on-hand", location: "bay-2" },
+      { id: "IT-3", status: "cannibalized", location: "bay-1" },
+      { id: "IT-4", status: "loaned", location: "bay-1", loanReturnDue: "2026-01-01" },
+    ],
+    "2026-02-01",
+  );
+  assert.deepEqual(findings.map((f) => f.kind), ["duplicate-serial", "cannibalized-deployed", "loan-overdue"]);
+});
+
+test("resilience: pack-out manifest names missing and short lines", () => {
+  const manifest = resilience.buildPackOutManifest(
+    [
+      { id: "IT-1", name: "Jack", requiredQty: 2 },
+      { id: "IT-2", name: "Hoist", requiredQty: 1 },
+    ],
+    { "IT-1": 1 },
+  );
+  assert.equal(manifest.complete, false);
+  assert.deepEqual(manifest.lines.map((l) => l.state), ["short", "missing"]);
+});
+
+test("resilience: storage assessment raises the export reminder at the threshold", () => {
+  assert.equal(resilience.assessStorage(50, 100).exportReminderDue, false);
+  assert.equal(resilience.assessStorage(85, 100).state, "remind");
+  assert.equal(resilience.assessStorage(99, 100).state, "critical");
+});
+
+test("resilience: clock assessment grades skew against tolerance and corrects it", () => {
+  const ok = resilience.assessClock("2026-01-01T10:03:00.000Z", "2026-01-01T10:00:00.000Z");
+  assert.equal(ok.withinTolerance, true);
+  const bad = resilience.assessClock("2026-01-01T11:00:00.000Z", "2026-01-01T10:00:00.000Z");
+  assert.equal(bad.withinTolerance, false);
+  assert.equal(bad.correctedIso, "2026-01-01T10:00:00.000Z");
+});
+
+test("resilience: lockdown assessment names denied capabilities and the degraded form", () => {
+  const full = resilience.assessLockdown({ storage: true, download: true, clipboard: true });
+  assert.equal(full.form, "full");
+  const degraded = resilience.assessLockdown({ storage: false, download: true, clipboard: false });
+  assert.deepEqual(degraded.denied, ["storage", "clipboard"]);
+  assert.equal(degraded.form, "degraded");
+});
+
+test("resilience: claim gate quarantines claims without resolvable evidence", () => {
+  const verdicts = resilience.verifyClaims([
+    { claimId: "C-1", statement: "cure landed", evidence: ["commit:0123abc"] },
+    { claimId: "C-2", statement: "cure landed", evidence: [] },
+    { claimId: "C-3", statement: "count is 12", evidence: ["a spreadsheet somewhere"] },
+  ]);
+  assert.deepEqual(verdicts.map((v) => v.verdict), ["verified-form", "quarantined", "quarantined"]);
+});
+
+test("resilience: regression registry covers every row of the set", () => {
+  assert.deepEqual(resilience.regressionRegistryGaps(RESILIENCE_ROWS), []);
 });
