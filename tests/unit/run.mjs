@@ -79,6 +79,7 @@ writeFileSync(
     `export * as persistence from ${JSON.stringify(join(ROOT, "src/core/domain/persistence.ts"))};`,
     `export * as itemProjections from ${JSON.stringify(join(ROOT, "src/core/domain/itemProjections.ts"))};`,
     `export * as documents from ${JSON.stringify(join(ROOT, "src/core/domain/documents.ts"))};`,
+    `export * as resilience from ${JSON.stringify(join(ROOT, "src/core/domain/resilience/index.ts"))};`,
     `export * as xlsxWriter from ${JSON.stringify(join(ROOT, "src/core/domain/xlsx/xlsxWriter.ts"))};`,
     `export * as xlsxTemplates from ${JSON.stringify(join(ROOT, "src/core/domain/xlsx/xlsxTemplates.ts"))};`,
     `export * as assets from ${JSON.stringify(join(ROOT, "src/core/assets.ts"))};`,

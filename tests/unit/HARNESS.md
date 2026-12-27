@@ -97,6 +97,14 @@ Standing coverage, by surface, at the suite's landing:
   in `spatial-placement`; the placements and saved views storage
   round trip stands in the same suite over the offline adapter
   bundle.
+- `src/core/domain/resilience` (the EAF resilience set: reference
+  pack builder, archive import rollback, offline merge, label
+  drift, turnover packet, workbook health, field conditions,
+  intake holding queue, I/O canonical scan, AI policy, data
+  hygiene, pack-out manifest, environment guard, claim
+  verification): whole, in `domain-records` (the suite home
+  stands at the folder-density cap, so the area rides the
+  existing domain suite file rather than a new one).
 - `src/core/workstate`: covered by the standing script
   `tools/test-workstate.mjs`, which keeps its act; the suite does
   not duplicate it.
