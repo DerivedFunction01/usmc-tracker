@@ -48,7 +48,7 @@ export function PrintableCountSheet({
     <div className="io-card io-print-sheet-wrap" data-testid="io-print-sheet-panel">
       <div className="io-head wa-no-print">
         <div>
-          <h3><Printer size={15} aria-hidden="true" /> Count Sheet</h3>
+          <h3><Printer size={16} aria-hidden="true" /> Count Sheet</h3>
           <div className="io-sub">
             Print-ready (blank = skip)
           </div>

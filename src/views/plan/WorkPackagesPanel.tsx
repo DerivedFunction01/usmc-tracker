@@ -467,7 +467,7 @@ export function WorkPackagesPanel({
                   )}
 
                   <div className="wp-arch-strip">
-                    <Layers size={11} aria-hidden="true" />
+                    <Layers size={12} aria-hidden="true" />
                     {initialArchetypes.map((a) => (
                       <span key={a.archetype_uid} className="wp-arch-item">
                         <span className="wp-arch-name">{a.archetype_uid}</span>

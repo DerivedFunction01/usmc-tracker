@@ -164,7 +164,7 @@ export function CountGrid({
               aria-label={`Increment ${item.id} by 1`}
               onClick={() => tally(item)}
             >
-              <Plus size={10} aria-hidden="true" />1
+              <Plus size={12} aria-hidden="true" />1
             </Button>
           </div>
         );
@@ -221,7 +221,7 @@ export function CountGrid({
       <div className="io-head">
         <div>
           <h3>
-            <Grid3x3 size={15} aria-hidden="true" /> Count Grid
+            <Grid3x3 size={16} aria-hidden="true" /> Count Grid
           </h3>
         </div>
         <div className="io-actions">
