@@ -357,7 +357,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
         <div className="io-card" data-testid="io-export-panel">
           <div className="io-head">
             <div>
-              <h3><Download size={15} aria-hidden="true" /> Exports</h3>
+              <h3><Download size={16} aria-hidden="true" /> Exports</h3>
               <div className="io-sub">
                 <span>TSV</span>
                 <span>CSV</span>
@@ -382,7 +382,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
               options={EXPORT_PROFILES.map((prof) => ({ value: prof.id, label: prof.label }))}
             />
             <Button variant="primary" data-testid="io-copy-tsv-btn" onClick={() => void handleCopyTsv()}>
-              <Copy size={13} aria-hidden="true" /> Copy .tsv Patch
+              <Copy size={14} aria-hidden="true" /> Copy .tsv Patch
             </Button>
             <Button size="compact" className="amv-mini-btn" data-testid="io-download-csv-btn" onClick={handleDownloadCsv}>
               <Download size={12} aria-hidden="true" /> Delta .csv (UTF-8 BOM)
@@ -434,7 +434,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
           )}
 
           {exportMsg && (
-            <StatusBanner tone="ok" compact icon={<Check size={13} aria-hidden="true" />} className="io-status-bar ok" testId="io-export-msg">
+            <StatusBanner tone="ok" compact icon={<Check size={14} aria-hidden="true" />} className="io-status-bar ok" testId="io-export-msg">
               {exportMsg}
             </StatusBanner>
           )}
@@ -455,7 +455,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
         <div className="io-card" data-testid="io-audit-panel">
           <div className="io-head">
             <div>
-              <h3><History size={15} aria-hidden="true" /> Audit Log</h3>
+              <h3><History size={16} aria-hidden="true" /> Audit Log</h3>
               <div className="io-sub">
                 Append-only, reversible
               </div>
@@ -501,7 +501,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
                             data-testid={`io-undo-btn-${b.batchId}`}
                             onClick={() => handleUndoBatch(b)}
                           >
-                            <RotateCcw size={10} aria-hidden="true" /> Undo Batch
+                            <RotateCcw size={12} aria-hidden="true" /> Undo Batch
                           </Button>
                         ) : null}
                       </td>

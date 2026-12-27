@@ -180,7 +180,7 @@ export function Place({ selectedNodeId, onSelectNode, operator, onOpenSession }:
             onClick={() => onSelectNode(node.id)}
             aria-current={isSelected ? "true" : undefined}
           >
-            <MapPin size={13} aria-hidden="true" /> {node.name}
+            <MapPin size={14} aria-hidden="true" /> {node.name}
           </Button>
           {node.rollupCount !== null && (
             <span className="ui-muted ui-tnum">{node.rollupCount.toLocaleString()}</span>

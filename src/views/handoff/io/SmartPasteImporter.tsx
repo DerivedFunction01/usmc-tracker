@@ -122,7 +122,7 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
     <div className="io-card" data-testid="io-smart-paste-panel">
       <div className="io-head">
         <div>
-          <h3><FileInputIcon size={15} aria-hidden="true" /> Smart Paste</h3>
+          <h3><FileInputIcon size={16} aria-hidden="true" /> Smart Paste</h3>
           <div className="io-sub">
             <span>TSV</span>
             <span>CSV</span>
@@ -274,7 +274,7 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
                       <div className="io-flags">
                         {r.flags.map((f) => (
                           <span key={f} className="io-flag-amber" data-flag={f}>
-                            <AlertTriangle size={10} aria-hidden="true" /> {IO_FLAG_LABELS[f] ?? f}
+                            <AlertTriangle size={12} aria-hidden="true" /> {IO_FLAG_LABELS[f] ?? f}
                           </span>
                         ))}
                         {r.flags.length === 0 && <span className="io-ok-txt">Valid</span>}

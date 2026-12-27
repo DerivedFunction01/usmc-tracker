@@ -494,7 +494,6 @@ export function MediaViewer({
         {pages.length > 1 && (
           <Select
             label="Jump to figure or page"
-            compact
             value={String(safeIndex)}
             options={figureOptions}
             onChange={(val) => onPageChange(Number(val) || 0)}
