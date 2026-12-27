@@ -3,6 +3,10 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { store } from "../../instance";
 import type { Row } from "../../db";
 import {
+  addKitMember,
+  createRegisterItem,
+  createRegisterKit,
+  createRegisterLocation,
   getItemById,
   getItemCondition,
   getItemContainment,
@@ -11,10 +15,21 @@ import {
   listItemHistory,
   listItemPhotos,
   listItemsBySystem,
+  listKits,
+  listLocations,
   listSystems,
   naturalCompare,
   setItemCondition,
+  updateRegisterItem,
 } from "../../queries";
+import {
+  buildRegisterItemEdit,
+  buildRegisterItemRecord,
+  buildRegisterKitRecord,
+  buildRegisterLocationRecord,
+  type RegisterItemEditPatch,
+} from "../../domain/governance/workflowContracts";
+import { getActiveOperatorId } from "../../waveA/waveAStateAdapter";
 import { attachPhoto as actAttachPhoto } from "../../sessions";
 import { fscOfNsn } from "../../domain/identifiers";
 import { cleanText, humanLabel } from "../../domain/labels/humanLabels";
@@ -48,6 +63,25 @@ export interface RegisterPort {
   photoUrls: Record<string, string>;
   attachPhoto: (itemId: string, file: File, caption?: string) => Promise<string>;
   updateCondition: (itemId: string, conditionCode: string, conditionNote: string) => void;
+  /** CP-09 / IO-21: the register record acts. Creation and edit land
+   * through the domain contracts and the register record queries;
+   * each act names its author from the active operator identity. */
+  locations: Row[];
+  kits: Row[];
+  createItem: (draft: {
+    itemId: string;
+    name: string;
+    locationId?: string | null;
+    qtyOnHand?: number | null;
+    partNumber?: string | null;
+    nsn?: string | null;
+    cage?: string | null;
+    systemOrKit?: string | null;
+  }) => Promise<void>;
+  editItem: (itemId: string, patch: RegisterItemEditPatch) => Promise<void>;
+  createKit: (kitId: string, name: string) => Promise<void>;
+  createLocation: (locationId: string, name: string, parentId?: string | null) => Promise<void>;
+  addItemToKit: (kitId: string, itemId: string) => Promise<void>;
 }
 
 /** The served display projection: every row the port hands the
@@ -98,6 +132,8 @@ export function useRegister(
         containment: { locationName: null, kits: [] as string[] },
         history: { adjustments: [] as Row[], shortfalls: [] as Row[] },
         photos: [] as Row[],
+        locations: [] as Row[],
+        kits: [] as Row[],
       };
     }
 
@@ -176,6 +212,8 @@ export function useRegister(
       containment,
       history,
       photos: item && selectedItemId ? listItemPhotos(db, selectedItemId) : [],
+      locations: listLocations(db),
+      kits: listKits(db),
     };
   }, [version, selectedSystem, selectedItemId, options]);
 
@@ -219,10 +257,74 @@ export function useRegister(
     []
   );
 
+  const author = useCallback((): string => {
+    if (!store.db) throw new Error("no records pack is open");
+    return getActiveOperatorId(store.manifest?.pack_id ?? "");
+  }, []);
+
+  const createItem: RegisterPort["createItem"] = useCallback(
+    async (draft) => {
+      if (!store.db) throw new Error("no records pack is open");
+      const rec = buildRegisterItemRecord({ ...draft, author: author() });
+      createRegisterItem(store.db, rec);
+      await store.afterMutation();
+    },
+    [author]
+  );
+
+  const editItem: RegisterPort["editItem"] = useCallback(
+    async (itemId, patch) => {
+      if (!store.db) throw new Error("no records pack is open");
+      const edit = buildRegisterItemEdit(itemId, patch, author());
+      updateRegisterItem(store.db, edit);
+      await store.afterMutation();
+    },
+    [author]
+  );
+
+  const createKit: RegisterPort["createKit"] = useCallback(
+    async (kitId, name) => {
+      if (!store.db) throw new Error("no records pack is open");
+      const rec = buildRegisterKitRecord({ recordId: kitId, name, author: author() });
+      createRegisterKit(store.db, rec);
+      await store.afterMutation();
+    },
+    [author]
+  );
+
+  const createLocation: RegisterPort["createLocation"] = useCallback(
+    async (locationId, name, parentId) => {
+      if (!store.db) throw new Error("no records pack is open");
+      const rec = buildRegisterLocationRecord({
+        recordId: locationId,
+        name,
+        parentId: parentId ?? null,
+        author: author(),
+      });
+      createRegisterLocation(store.db, rec);
+      await store.afterMutation();
+    },
+    [author]
+  );
+
+  const addItemToKit: RegisterPort["addItemToKit"] = useCallback(
+    async (kitId, itemId) => {
+      if (!store.db) throw new Error("no records pack is open");
+      addKitMember(store.db, kitId, itemId);
+      await store.afterMutation();
+    },
+    []
+  );
+
   return {
     ...data,
     photoUrls,
     attachPhoto,
     updateCondition,
+    createItem,
+    editItem,
+    createKit,
+    createLocation,
+    addItemToKit,
   };
 }

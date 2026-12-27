@@ -18,7 +18,14 @@ import {
   putCustodyEvent,
   putTurnoverSnapshot,
 } from "../../waveA/waveAStateAdapter";
-import { buildCustodyEventRecord } from "../../domain/governance/workflowContracts";
+import {
+  buildCustodyEventRecord,
+  signTurnoverSnapshot,
+} from "../../domain/governance/workflowContracts";
+import {
+  buildHorizonTimeline,
+  type HorizonEntry,
+} from "../../domain/horizonTimeline";
 import { useStoreVersion } from "../store/useStoreSubscription";
 
 function makeEventId(prefix: string): string {
@@ -68,6 +75,17 @@ export function useItemCustodyEvents(itemId: string | null): ItemCustodyEventsPo
   return { ready: Boolean(packId && itemId), events, reload };
 }
 
+/** CP-20 / IO-34: one holder's read standing in the External
+ * Custody Holder shell's read form: the items standing out to that
+ * holder, each with its kind, its due-back, and its urgency. The
+ * read form carries no write act; the write form rides the custody
+ * kinds on the loaners standing. */
+export interface HolderStanding {
+  holder: string;
+  holdings: ActiveLoanerRow[];
+  overdueCount: number;
+}
+
 export interface CustodyAndTurnoverPort {
   ready: boolean;
   packId: string;
@@ -109,6 +127,26 @@ export interface CustodyAndTurnoverPort {
   returnItem: (checkoutEventId: string, note?: string) => Promise<void>;
   flagBrokenItem: (itemId: string, note: string, checkoutEventId?: string | null) => Promise<void>;
   createSnapshot: (shiftFrom: string, shiftTo: string, note: string) => Promise<void>;
+  /** CP-20 / IO-10: sign a turnover snapshot in its served form. */
+  signSnapshot: (
+    snapshotId: string,
+    role: "outgoing" | "incoming",
+    signerName: string
+  ) => Promise<void>;
+  /** CP-20 / IO-34: the holder shell's read standings. */
+  holderStandings: HolderStanding[];
+  /** IO-29: the readiness horizon timeline, served ready-made. */
+  horizonTimeline: HorizonEntry[];
+  /** IO-30: bulk forms of the standing custody acts. Each writes the
+   * same act records as its single-record form, through the same
+   * port acts; no second write path stands. */
+  checkoutItems: (
+    itemIds: string[],
+    toPerson: string,
+    dueHours: number,
+    note: string
+  ) => Promise<void>;
+  returnItems: (checkoutEventIds: string[], note?: string) => Promise<void>;
   reload: () => Promise<void>;
 }
 
@@ -398,6 +436,70 @@ export function useCustodyAndTurnover(): CustodyAndTurnoverPort {
     [packId, events, totalItems, activeLoaners, unlocatedCount, reload]
   );
 
+  const signSnapshot = useCallback(
+    async (snapshotId: string, role: "outgoing" | "incoming", signerName: string) => {
+      if (!packId) return;
+      const snap = snapshots.find((s) => s.snapshotId === snapshotId);
+      if (!snap) throw new Error(`Turnover signing failed: snapshot ${snapshotId} does not stand.`);
+      const signed = signTurnoverSnapshot(snap, role, signerName);
+      await putTurnoverSnapshot(signed);
+      await reload();
+    },
+    [packId, snapshots, reload]
+  );
+
+  const holderStandings = useMemo<HolderStanding[]>(() => {
+    const now = Date.now();
+    const byHolder = new Map<string, ActiveLoanerRow[]>();
+    for (const e of events) {
+      if (e.resolvedByEventId) continue;
+      if (e.kind !== "checkout" && e.kind !== "transfer" && e.kind !== "loan" && e.kind !== "subcustody") continue;
+      if (!e.toPerson) continue;
+      const recMs = Date.parse(e.recordedAtIso);
+      const elapsedMinutes = Math.max(0, Math.round((now - recMs) / 60000));
+      const row: ActiveLoanerRow = {
+        eventId: e.eventId,
+        itemId: e.itemId,
+        nomenclature: nameMap.get(e.itemId) ?? e.itemId,
+        toPerson: e.toPerson,
+        locationId: e.locationId,
+        recordedAtIso: e.recordedAtIso,
+        dueBackAtIso: e.dueBackAtIso,
+        elapsedMinutes,
+        urgencyBand: computeUrgencyBand(elapsedMinutes, e.dueBackAtIso),
+        note: e.note,
+      };
+      const list = byHolder.get(e.toPerson) ?? [];
+      list.push(row);
+      byHolder.set(e.toPerson, list);
+    }
+    return [...byHolder.entries()]
+      .map(([holder, holdings]) => ({
+        holder,
+        holdings: holdings.sort((a, b) => b.elapsedMinutes - a.elapsedMinutes),
+        overdueCount: holdings.filter((h) => h.urgencyBand === "red_overdue").length,
+      }))
+      .sort((a, b) => b.holdings.length - a.holdings.length || a.holder.localeCompare(b.holder));
+  }, [events, nameMap]);
+
+  const checkoutItems = useCallback(
+    async (itemIds: string[], toPerson: string, dueHours: number, note: string) => {
+      for (const itemId of itemIds) {
+        await checkoutItem(itemId, toPerson, null, dueHours, note);
+      }
+    },
+    [checkoutItem]
+  );
+
+  const returnItems = useCallback(
+    async (checkoutEventIds: string[], note = "") => {
+      for (const eventId of checkoutEventIds) {
+        await returnItem(eventId, note);
+      }
+    },
+    [returnItem]
+  );
+
   return {
     ready: Boolean(db),
     packId,
@@ -415,6 +517,15 @@ export function useCustodyAndTurnover(): CustodyAndTurnoverPort {
     returnItem,
     flagBrokenItem,
     createSnapshot,
+    signSnapshot,
+    holderStandings,
+    horizonTimeline: buildHorizonTimeline(
+      events,
+      itemOptions.map((o) => ({ itemId: o.itemId, calDueDate: o.calDueDate })),
+      new Date().toISOString()
+    ),
+    checkoutItems,
+    returnItems,
     reload,
   };
 }

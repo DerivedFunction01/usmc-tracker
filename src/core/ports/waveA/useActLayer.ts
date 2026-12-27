@@ -11,10 +11,14 @@ import {
   deriveContainerSealStanding,
   deriveKitSplits,
   deriveLocationLevels,
+  deriveShortfallEvidence,
   getProgrammeExposureSummary,
   type ContainerSealStanding,
+  listItemEvidenceAttachments,
+  type EvidenceAttachment,
   type KitSplitSummary,
   type LocationLevel,
+  type ShortfallEvidence,
 } from "../../queries";
 import {
   buildLifecycleActRecord,
@@ -264,6 +268,31 @@ export function useContainerSealStanding(locationId: string | null): ContainerSe
     if (!db || !locationId) return null;
     return deriveContainerSealStanding(db, locationId);
   }, [db, version, locationId]);
+}
+
+/** CP-23: the evidence-to-slot attachments standing on one item:
+ * the evidence assets its count acts and media mappings attach to
+ * the item and to the plate slot it stands in. */
+export function useItemEvidence(itemId: string | null): EvidenceAttachment[] {
+  const version = useStoreVersion();
+  const db = store.db;
+  return useMemo(() => {
+    void version;
+    if (!db || !itemId) return [];
+    return listItemEvidenceAttachments(db, itemId);
+  }, [db, version, itemId]);
+}
+
+/** CP-23: every shortfall with the slot it counts against and the
+ * evidence attached to that slot. */
+export function useShortfallEvidence(): ShortfallEvidence[] {
+  const version = useStoreVersion();
+  const db = store.db;
+  return useMemo(() => {
+    void version;
+    if (!db) return [];
+    return deriveShortfallEvidence(db);
+  }, [db, version]);
 }
 
 export function useLocationLevels(): LocationLevel[] {

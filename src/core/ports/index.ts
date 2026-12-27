@@ -106,11 +106,13 @@ export {
   useChecklistExecutions,
   useChecklistTemplates,
   useItemCustodyEvents,
+  useItemEvidence,
   useItemMovements,
   useContainerSealStanding,
   useKitSplits,
   useLifecycleActs,
   useLocationLevels,
+  useShortfallEvidence,
   useDowntime,
   DOWNTIME_SEVERITY_LABELS,
   usePrintStudio,
@@ -156,6 +158,8 @@ export {
   type TurnoverSnapshotRecord,
   type WaveADeltaBundle,
 } from "./waveA/waveAPort";
+export type { HolderStanding } from "./waveA/useCustodyAndTurnover";
+export type { HorizonEntry } from "../domain/horizonTimeline";
 export { naturalCompare } from "../utils/naturalCompare";
 export type { Row } from "../db";
 export type { DowntimePacket, KitSplitSummary, LocationLevel, RecordsExportRow } from "../queries";

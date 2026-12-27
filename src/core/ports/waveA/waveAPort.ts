@@ -528,12 +528,14 @@ export {
 
 export {
   useContainerSealStanding,
+  useItemEvidence,
   useItemMovements,
   useKitSplits,
   useLifecycleActs,
   useLocationLevels,
   useProgrammeExposure,
   useQueueResolutions,
+  useShortfallEvidence,
   type ItemMovementsPort,
   type LifecycleActsPort,
   type QueueResolutionsPort,
