@@ -160,6 +160,13 @@ export const TRIAGE_STATUS_LABELS: Record<string, string> = {
   damaged: "Damaged",
 };
 
+/** Decision act kinds (CP-17: the served decision act's labels). */
+export const DECISION_KIND_LABELS: Record<string, string> = {
+  order: "Order",
+  transfer: "Transfer",
+  accept: "Accept",
+};
+
 /** Loaner urgency bands (the Custody loaner table's badge labels). */
 export const LOANER_URGENCY_LABELS: Record<string, string> = {
   nominal: "Nominal",
@@ -178,11 +185,15 @@ export const CUSTODY_EVENT_KIND_LABELS: Record<string, string> = {
   replacement_issue: "Replacement issued",
 };
 
-/** Requisition states (the Sessions receipt form's requisition labels). */
+/** Requisition states (the Sessions receipt form's requisition labels
+ * and SN-11's pipeline states on the Triage requisition list). */
 export const REQUISITION_STATE_LABELS: Record<string, string> = {
   draft: "Draft",
   requested: "Requested",
+  raised: "Raised",
   ordered: "Ordered",
+  referred: "Referred",
+  in_transit: "In Transit",
   received: "Received",
   cancelled: "Cancelled",
 };

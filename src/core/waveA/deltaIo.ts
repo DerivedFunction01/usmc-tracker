@@ -4,6 +4,7 @@ import type { WaveADeltaBundle } from "./types";
 import type { StagingDiffEnvelope } from "../domain/adapterTypes";
 import { sha256Hex } from "../hash";
 import {
+  appendDecisionAct,
   appendLocationMovement,
   loadWaveAState,
   stageStateDiff,
@@ -12,6 +13,7 @@ import {
   putLifecycleAct,
   putPlacement,
   putQueueResolution,
+  putRequisition,
   putSavedView,
   putTriageDecision,
   putTurnoverSnapshot,
@@ -32,6 +34,8 @@ export async function exportWaveADeltasJson(packSha256: string): Promise<string>
     placements: state.placements,
     savedViews: state.savedViews,
     downtimePeriods: state.downtimePeriods ?? [],
+    decisionActs: state.decisionActs ?? [],
+    requisitions: state.requisitions ?? [],
   };
   return JSON.stringify(bundle, null, 2);
 }
@@ -77,6 +81,14 @@ export async function importWaveADeltasJson(
   }
   for (const p of parsed.downtimePeriods ?? []) {
     await putDowntimePeriod(p);
+    imported += 1;
+  }
+  for (const d of parsed.decisionActs ?? []) {
+    await appendDecisionAct(d);
+    imported += 1;
+  }
+  for (const r of parsed.requisitions ?? []) {
+    await putRequisition(r);
     imported += 1;
   }
   // The import's staging diff (CP-31): what the merge changed,

@@ -29,6 +29,60 @@ export type RequisitionState =
   | "received"
   | "cancelled";
 
+// CP-17 / SF2: the served decision act kinds, as SF2's disposition
+// names them (order, transfer, accept a shortage), each recorded
+// with author and grounds against its matter.
+export type DecisionActKind = "order" | "transfer" | "accept";
+
+export interface DecisionActRecord {
+  decisionId: string;
+  packSha256: PackKey;
+  matterItemId: string;
+  kind: DecisionActKind;
+  author: string;
+  grounds: string;
+  recordedAtIso: string;
+  // A disposition is superseded only by a later disposition on the
+  // same matter; the earlier record stands unedited and is named here.
+  supersedesDecisionId: string | null;
+  transferToLocationId: string | null;
+  requisitionId: string | null;
+}
+
+// SN-11: the requisition pipeline states of the Expediter's loop
+// (raise, ordered, referred, in transit, received), with cancelled
+// as the terminal withdrawal.
+export type RequisitionPipelineState =
+  | "raised"
+  | "ordered"
+  | "referred"
+  | "in_transit"
+  | "received"
+  | "cancelled";
+
+export interface RequisitionStateChange {
+  state: RequisitionPipelineState;
+  by: string;
+  atIso: string;
+  note: string;
+}
+
+export interface RequisitionRecord {
+  requisitionId: string;
+  packSha256: PackKey;
+  // The requisition document number (DD Form 1348 form) stands on
+  // the record; it has no other home.
+  documentNumber: string;
+  itemId: string;
+  quantity: number;
+  raisedBy: string;
+  raisedAtIso: string;
+  state: RequisitionPipelineState;
+  history: RequisitionStateChange[];
+  sourceDecisionId: string | null;
+  sourceShortfallRef: string | null;
+}
+
 export interface TriageDecisionRecord {
   id: string; // `${packSha256}:${itemId}`
   packSha256: PackKey;
@@ -421,6 +475,8 @@ export interface WaveAState {
   assetStopWorkLocks?: AssetStopWorkLockRecord[];
   brokenToolReports?: BrokenToolReportRecord[];
   downtimePeriods?: DowntimePeriodRecord[];
+  decisionActs?: DecisionActRecord[];
+  requisitions?: RequisitionRecord[];
 }
 
 export interface WaveADeltaBundle {
@@ -439,4 +495,6 @@ export interface WaveADeltaBundle {
   assetStopWorkLocks?: AssetStopWorkLockRecord[];
   brokenToolReports?: BrokenToolReportRecord[];
   downtimePeriods?: DowntimePeriodRecord[];
+  decisionActs?: DecisionActRecord[];
+  requisitions?: RequisitionRecord[];
 }
