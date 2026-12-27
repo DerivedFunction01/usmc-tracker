@@ -74,6 +74,10 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
 .ui-segmented-btn { border-radius: 0; border: 0; }
 .ui-segmented-btn.is-active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .ui-pagination { display: flex; align-items: center; gap: 8px; font-size: var(--type-body-sm-size); flex-wrap: wrap; }
+/* Pagination form (RP-376): the bar stands unified and borderless;
+   the page-size selector takes the acts' borderless toolbar form at
+   the same compact height, never its field border. */
+.ui-pagination .ui-select { border: 0; background: transparent; min-height: var(--row-h-compact, 28px); }
 .ui-stat-card { display: flex; flex-direction: column; gap: 4px; }
 .ui-stat-label { font-size: var(--type-caption-size); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 .ui-stat-value { font-size: var(--type-display-size); font-weight: 700; line-height: var(--type-display-leading); }
