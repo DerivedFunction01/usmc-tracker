@@ -422,7 +422,6 @@ export function Register({ initialOptions, initialItemId, fold, onClearExternalF
         }
       >
         <Select
-          compact
           label="System"
           value={system === null ? "__all__" : system.v === null ? "__unassigned__" : system.v}
           onChange={(val) => {
@@ -442,7 +441,6 @@ export function Register({ initialOptions, initialItemId, fold, onClearExternalF
           ]}
         />
         <Select
-          compact
           label="Status"
           value={statusFilter}
           onChange={(val) => setStatusFilter(val)}

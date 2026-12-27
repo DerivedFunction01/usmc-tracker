@@ -490,7 +490,6 @@ export class TrackerStore {
     this.db = await TrackerDb.open(dbBytes);
     this.manifest = manifest;
     this.resetServedIndex();
-    await this.composeMounts();
     this.sentinel = {
       packId: manifest.pack_id,
       parentPackId: manifest.parent_pack_id,
@@ -511,44 +510,15 @@ export class TrackerStore {
     };
   }
 
-  /** Compose the standing database over the pack's declared
-   * mounts closure, the same composition the server reads by:
-   * mounted packs' rows fill the standing database, its own rows
-   * win. The manifest's counts restate to the composed totals. */
-  private async composeMounts(): Promise<void> {
-    if (!this.db || !this.manifest) return;
-    const activeKey = normalizePackKey(this.manifest.population);
-    const closure = getAllowedPackIds(activeKey).filter(
-      (id) => id !== activeKey
-    );
-    let mergedAny = false;
-    for (const mountedId of closure) {
-      const starterBytes = await this.starterRecordsBytes(mountedId);
-      if (!starterBytes) continue;
-      try {
-        const files = readPack(starterBytes);
-        const mountedManifest = readManifest<RecordsManifest>(
-          files, PACK_MANIFEST_NAME, "records-manifest.json");
-        const mountedBytes = files[mountedManifest.db_file];
-        if (!mountedBytes) continue;
-        const mountedDb = await TrackerDb.open(mountedBytes);
-        const merged = this.db.mergeFrom(mountedDb);
-        mountedDb.close();
-        if (Object.keys(merged).length > 0) mergedAny = true;
-      } catch {
-        // A mounted pack that cannot be read contributes nothing;
-        // the standing pack's own rows are never displaced by it.
-      }
-    }
-    if (mergedAny && this.db && this.manifest) {
-      const counts: Record<string, number> = {};
-      for (const table of ["items", "locations", "plates", "assets"]) {
-        const row = this.db.queryOne(`SELECT COUNT(*) AS n FROM ${table}`);
-        counts[table] = Number(row?.n ?? 0);
-      }
-      this.manifest = { ...this.manifest, counts: { ...this.manifest.counts, ...counts } };
-    }
-  }
+  /** The standing database carries the loaded pack's own records
+   * only (RP-367): a declared mounts closure never merges another
+   * pack's records rows (items, locations, plates, assets) into
+   * the standing population. Mounted packs serve through the
+   * pack-data seams that scope by the closure themselves (grouped
+   * families, overlays, models, media, and the carriage index
+   * below), each carrying its own population tagging; the records
+   * faces (Register, Place, Print, Readiness, Plates) read the
+   * standing database, so it stands as the one pack's own. */
 
   /** The carriage index for the standing population (payload
    * carriage design D-2, act M1): on the hosted face the API

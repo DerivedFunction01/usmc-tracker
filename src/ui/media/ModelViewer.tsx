@@ -538,7 +538,6 @@ export function ModelViewer({
               className="amv-select"
               testId="viewer-model-select"
               label="Model"
-              compact
               value={mesh.id}
               onChange={(val) => onSelectModel(val)}
               options={allModelList.map((m) => ({ value: m.id, label: m.label }))}

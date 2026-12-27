@@ -21,16 +21,16 @@ export {
   type DataTableProps,
   type DataTableSessionGridProps,
   type DataTableColumn,
-} from "./layout/DataTable";
-export { KeyValueTable, type KeyValueTableProps, type KeyValueRow } from "./layout/KeyValueTable";
+} from "./layout/tables/DataTable";
+export { KeyValueTable, type KeyValueTableProps, type KeyValueRow } from "./layout/tables/KeyValueTable";
 export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from "./layout/SegmentedControl";
 export { SectionTabs, type SectionTabsProps, type TabItem } from "./layout/SectionTabs";
 export { AssetLegend, StatusLegend, FieldKeyLegend, LegendsStrip } from "./layout/Legends";
-export { PaginationBar, usePagination, type PaginationBarProps, type UsePaginationOptions } from "./layout/PaginationBar";
+export { PaginationBar, usePagination, type PaginationBarProps, type UsePaginationOptions } from "./layout/tables/PaginationBar";
 export { Toolbar, type ToolbarProps } from "./layout/Toolbar";
 export { SplitPane } from "./layout/SplitPane";
-export { Card } from "./layout/Card";
-export { StatCard, type StatCardProps } from "./layout/StatCard";
+export { Card } from "./layout/cards/Card";
+export { StatCard, type StatCardProps } from "./layout/cards/StatCard";
 export { FilterBar, type FilterBarProps, type FilterBarSearch } from "./layout/FilterBar";
 export {
   DestinationNav,

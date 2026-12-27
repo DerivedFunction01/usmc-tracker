@@ -222,6 +222,36 @@
     --radius-lg: 10px;
     --radius-xl: 12px;
     --radius-pill: 999px;
+    /* Kit type scale: named steps, size and leading per step. Members
+       consume the step tokens only; no per-component size or leading
+       literal stands in the sheets. The caption step is the floor for
+       labelled controls (11px); the micro step stands only where no
+       labelled control reads (SVG and print micro-labels). */
+    --type-micro-size: 10px;
+    --type-micro-leading: 1.3;
+    --type-caption-size: 11px;
+    --type-caption-leading: 1.3;
+    --type-body-sm-size: 12px;
+    --type-body-sm-leading: 1.25;
+    --type-control-size: 12px;
+    --type-control-leading: 1;
+    --type-body-size: 13px;
+    --type-body-leading: 1.3;
+    --type-strong-size: 14px;
+    --type-strong-leading: 1.4;
+    --type-title-sm-size: 15px;
+    --type-title-sm-leading: 1.3;
+    --type-title-size: 18px;
+    --type-title-leading: 1.25;
+    --type-display-size: 22px;
+    --type-display-leading: 1.15;
+    --ui-font-floor: var(--type-caption-size);
+    /* Motion: state-change elements stand instant as a declared
+       restraint (no transition token applies to them). The media
+       viewer's rendering layer carries the kit's only two motion
+       tokens, named here beside the restraint. */
+    --motion-viewer-transform: 0.08s ease-out;
+    --motion-viewer-region: 0.12s ease;
     /* Semantic layout, touch, focus, and stacking tokens (Wave 1) */
     --header-h: 56px;
     --row-h-compact: 28px;

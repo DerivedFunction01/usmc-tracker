@@ -161,7 +161,7 @@ export function GroupedFamilyAccordion({ families, archetypeObjFor }: GroupedFam
                     </Button>
                   ) : (
                     <Button size="compact" onClick={() => toggleCheck(r.id)}>
-                      <RotateCcw size={11} aria-hidden="true" /> {isUnreturned(r) ? "Return" : "Verify"}
+                      <RotateCcw size={12} aria-hidden="true" /> {isUnreturned(r) ? "Return" : "Verify"}
                     </Button>
                   ),
               },

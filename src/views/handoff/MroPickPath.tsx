@@ -149,7 +149,7 @@ export function MroPickPath({ population, onNavigate }: Props) {
 
         <div className="mro-controls">
           <div className="mro-scan-box">
-            <ScanBarcode size={13} aria-hidden="true" />
+            <ScanBarcode size={14} aria-hidden="true" />
             <Input
               type="text"
               className="mro-scan-field"
@@ -196,7 +196,7 @@ export function MroPickPath({ population, onNavigate }: Props) {
           <span className="mro-pick-label">KIT LOADOUT:</span>
           {PICK_STOPS.map((stop, idx) => (
             <span key={stop.step} className="mro-pick-stop-wrap">
-              {idx > 0 && <ArrowRight size={11} className="mro-pick-arrow" aria-hidden="true" />}
+              {idx > 0 && <ArrowRight size={12} className="mro-pick-arrow" aria-hidden="true" />}
               <Button
                 size="compact"
                 data-testid={`pick-step-${stop.step}`}
@@ -340,7 +340,7 @@ export function MroPickPath({ population, onNavigate }: Props) {
               data-testid="mro-p485-blind-btn"
               onClick={() => setBlindMode((v) => !v)}
             >
-              {blindMode ? <EyeOff size={11} aria-hidden="true" /> : <Eye size={11} aria-hidden="true" />}
+              {blindMode ? <EyeOff size={12} aria-hidden="true" /> : <Eye size={12} aria-hidden="true" />}
               {blindMode ? "Blind Masked" : "Blind Mode"}
             </Button>
           </div>

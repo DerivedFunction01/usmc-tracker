@@ -2,7 +2,7 @@
  * Unifies IO-S01 (Smart Paste & Diff), IO-S02 (AI-Friendly Printable Count Sheet),
  * IO-S03 (Excel-Grid Entry), IO-S04 core (TSV / UTF-8 BOM CSV / tracker-delta-v1 JSON exports),
  * IO-S05 (Baseline Snapshot Freeze + Blind-vs-Book toggle), and IO-S06 (Append-only Audit Log + 1-click Undo). */
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Camera,
   Check,
@@ -29,7 +29,7 @@ import {
   buildTabMappedTsv,
   triggerTextDownload,
 } from "./ioMatcher";
-import { useRecordsExport } from "../../../core/ports";
+import { useAnalytics, useRecordsExport } from "../../../core/ports";
 import { IO_SOURCE_LABELS } from "../../../core/ports/facades/labels";
 import { formatDisplayDateTime } from "../../../core/ports/facades/dates";
 import {
@@ -51,9 +51,19 @@ export interface IoWorkspacePanelProps {
 
 export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
   const recordsExport = useRecordsExport();
+  const analytics = useAnalytics();
   const [recordsScope, setRecordsScope] = useState<string>("");
-  const catalog = useMemo(() => buildInitialCatalog(), []);
+  // The grid mounts the mounted pack's own population (RP-368):
+  // the catalog is built scoped to the standing population, and a
+  // pack switch rebuilds it (and its draft counts) whole.
+  const catalog = useMemo(
+    () => buildInitialCatalog(analytics.population || null),
+    [analytics.population],
+  );
   const [counts, setCounts] = useState<Record<string, IoCountEntry>>(() => buildInitialCounts(catalog));
+  useEffect(() => {
+    setCounts(buildInitialCounts(catalog));
+  }, [catalog]);
   const [activeTab, setActiveTab] = useState<IoSubTab>("paste");
   const [blindMode, setBlindMode] = useState<boolean>(true);
   const [snapshot, setSnapshot] = useState<BaselineSnapshot | null>(null);
@@ -357,7 +367,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
         <div className="io-card" data-testid="io-export-panel">
           <div className="io-head">
             <div>
-              <h3><Download size={15} aria-hidden="true" /> Exports</h3>
+              <h3><Download size={16} aria-hidden="true" /> Exports</h3>
               <div className="io-sub">
                 <span>TSV</span>
                 <span>CSV</span>
@@ -382,7 +392,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
               options={EXPORT_PROFILES.map((prof) => ({ value: prof.id, label: prof.label }))}
             />
             <Button variant="primary" data-testid="io-copy-tsv-btn" onClick={() => void handleCopyTsv()}>
-              <Copy size={13} aria-hidden="true" /> Copy .tsv Patch
+              <Copy size={14} aria-hidden="true" /> Copy .tsv Patch
             </Button>
             <Button size="compact" className="amv-mini-btn" data-testid="io-download-csv-btn" onClick={handleDownloadCsv}>
               <Download size={12} aria-hidden="true" /> Delta .csv (UTF-8 BOM)
@@ -434,7 +444,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
           )}
 
           {exportMsg && (
-            <StatusBanner tone="ok" compact icon={<Check size={13} aria-hidden="true" />} className="io-status-bar ok" testId="io-export-msg">
+            <StatusBanner tone="ok" compact icon={<Check size={14} aria-hidden="true" />} className="io-status-bar ok" testId="io-export-msg">
               {exportMsg}
             </StatusBanner>
           )}
@@ -455,7 +465,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
         <div className="io-card" data-testid="io-audit-panel">
           <div className="io-head">
             <div>
-              <h3><History size={15} aria-hidden="true" /> Audit Log</h3>
+              <h3><History size={16} aria-hidden="true" /> Audit Log</h3>
               <div className="io-sub">
                 Append-only, reversible
               </div>
@@ -501,7 +511,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
                             data-testid={`io-undo-btn-${b.batchId}`}
                             onClick={() => handleUndoBatch(b)}
                           >
-                            <RotateCcw size={10} aria-hidden="true" /> Undo Batch
+                            <RotateCcw size={12} aria-hidden="true" /> Undo Batch
                           </Button>
                         ) : null}
                       </td>

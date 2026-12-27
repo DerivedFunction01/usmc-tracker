@@ -286,7 +286,7 @@ export function MmpKanbanBoard({
                         <div className="mmp-card-l3">
                           {t.linked_asset_or_loc_uid && (
                             <span className="mmp-crumb">
-                              <MapPin size={10} aria-hidden="true" /> {t.linked_asset_or_loc_uid}
+                              <MapPin size={12} aria-hidden="true" /> {t.linked_asset_or_loc_uid}
                             </span>
                           )}
                           {t.linked_item_uid && <span className="mmp-crumb">{t.linked_item_uid}</span>}

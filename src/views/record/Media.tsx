@@ -267,7 +267,7 @@ export function Media({ population, initialAssetId, onOpenEntity }: Props) {
           </>
         }
       >
-        <Select compact label="Kind" value={kind} onChange={setKind} options={kindOptions} />
+        <Select label="Kind" value={kind} onChange={setKind} options={kindOptions} />
         <Checkbox checked={standInOnly} label="Illustrations and provisional only" onChange={setStandInOnly} />
       </FilterBar>
       {loadState &&
