@@ -1,65 +1,50 @@
-/**
- * Scanner: geometry
- * Rule: RENDERED-GEOMETRY (docs/MAKING-PLAN.md §2.6 - rendered/manual leg).
- * Reads a rendered verification snapshot when present (evidence/geometry.json);
- * fails closed with severity "error" if the snapshot is missing.
- */
+// Rendered snapshot consumer: geometry. Grades the family's
+// recorded evidence under the capture contract; see
+// tools/gate/rendered-contract.md for the family form.
 import fs from "node:fs";
-import path from "node:path";
 import assert from "node:assert/strict";
-import { formatResult, makeFinding, readJsonSafe, runScannerCli, withTempDir, writeFile } from "../../common.mjs";
+import {
+  gradeRendered,
+  renderedSelfTest,
+  snapshotRel,
+} from "../../rendered-snapshot.mjs";
+import { runScannerCli, sha256Hex, writeFile } from "../../common.mjs";
 
-export const META = { name: "geometry", rule: "RENDERED-GEOMETRY" };
-const SNAPSHOT_REL = "evidence/geometry.json";
+export const META = {
+  name: "geometry",
+  rule: "RENDERED-GEOMETRY",
+  blurb: "Bounding-box, overlap, and overflow geometry check on the rendered surface",
+};
 
 export function scan(root) {
-  const sp = path.join(root, SNAPSHOT_REL);
-  const findings = [];
-  if (!fs.existsSync(sp)) {
-    findings.push(makeFinding({
-      rule: META.rule,
-      path: SNAPSHOT_REL,
-      severity: "error",
-      category: "missing-snapshot",
-      detail: "Bounding-box / overlap / overflow geometry check - FAIL_CLOSED: required live browser snapshot missing; generate and attach evidence/geometry.json",
-    }));
-    return formatResult({ name: META.name, population: { snapshot: 0, mode: "missing-snapshot" }, findings });
-  }
-  const parsed = readJsonSafe(sp);
-  if (!parsed.ok || !parsed.data) {
-    findings.push(makeFinding({
-      rule: META.rule,
-      path: SNAPSHOT_REL,
-      severity: "error",
-      category: "invalid-snapshot",
-      detail: parsed.error || "invalid JSON snapshot",
-    }));
-    return formatResult({ name: META.name, population: { snapshot: 1, mode: "snapshot" }, findings });
-  }
-  const violations = Array.isArray(parsed.data.violations) ? parsed.data.violations : [];
-  for (const v of violations) {
-    findings.push(makeFinding({
-      rule: META.rule,
-      path: SNAPSHOT_REL,
-      severity: "error",
-      category: "geometry-violation",
-      detail: typeof v === "string" ? v : (v?.message || JSON.stringify(v)),
-    }));
-  }
-  return formatResult({ name: META.name, population: { snapshot: 1, violations: violations.length, mode: "snapshot" }, findings });
+  return gradeRendered(root, META);
+}
+
+// Beyond the family cases: a fingerprint that no longer
+// matches the artifact in the tree convicts as stale, and a
+// matching fingerprint clears the freshness finding.
+function staleCases(dir, meta) {
+  const rel = snapshotRel(meta.name);
+  const fixture = JSON.parse(
+    fs.readFileSync(
+      new URL("../../fixtures/rendered/geometry.stale.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  writeFile(dir, "artifact.html", "<!doctype html><title>stale case</title>\n");
+  writeFile(dir, rel, JSON.stringify(fixture));
+  const stale = gradeRendered(dir, meta);
+  assert.equal(stale.verdict, "FAIL");
+  assert.ok(stale.findings.some((f) => f.category === "stale-snapshot"));
+  const fresh = { ...fixture, artifact_sha256: sha256Hex(fs.readFileSync(`${dir}/artifact.html`)) };
+  writeFile(dir, rel, JSON.stringify(fresh));
+  const ok = gradeRendered(dir, meta);
+  assert.equal(ok.verdict, "PASS");
+  assert.ok(!ok.findings.some((f) => f.category === "stale-snapshot"));
 }
 
 export function selfTest() {
-  return withTempDir("gate_geometry_", (dir) => {
-    assert.equal(scan(dir).verdict, "FAIL");
-    assert.equal(scan(dir).errors, 1);
-    writeFile(dir, SNAPSHOT_REL, JSON.stringify({"violations": []}));
-    assert.equal(scan(dir).verdict, "PASS");
-    assert.equal(scan(dir).notices, 0);
-    writeFile(dir, SNAPSHOT_REL, JSON.stringify({"violations": ["sample failure"]}));
-    assert.equal(scan(dir).verdict, "FAIL");
-    return true;
-  });
+  return renderedSelfTest(META, staleCases);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) runScannerCli(META, scan, selfTest);

@@ -1,41 +1,65 @@
-/**
- * Scanner: header-actions
- * Rule: SHELL-HEADER-ACTIONS (docs/MAKING-PLAN.md §2.6).
- * Counts <button> controls inside <header> blocks in src/shell/ and surfaces a
- * notice if any single header block exceeds 6 inline actions.
- */
+#!/usr/bin/env node
+// Scanner: header-actions (rule HEADER-ACTIONS).
+// Full mechanism, data contract, and lift notes in
+// tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
-import { formatResult, makeFinding, relPath, runScannerCli, stripComments, walkFiles, withTempDir, writeFile } from "../../common.mjs";
+import {
+  formatResult,
+  makeFinding,
+  readJsonSafe,
+  relPath,
+  runScannerCli,
+  stripComments,
+  walkFiles,
+  withTempDir,
+  writeFile,
+} from "../../common.mjs";
 
-export const META = { name: "header-actions", rule: "SHELL-HEADER-ACTIONS" };
+export const META = { name: "header-actions", rule: "HEADER-ACTIONS" };
+const DEFAULT_SCOPES = ["src/shell", "src/surfaces", "src/components"];
+const DEFAULT_MAX_ACTIONS = 6;
 const HEADER_RE = /<header\b[\s\S]*?<\/header>/g;
-const MAX_ACTIONS = 6;
+
+function loadConfig(root) {
+  const p = path.join(root, "tools", "gate", "data", `${META.name}.json`);
+  if (!fs.existsSync(p)) return {};
+  const r = readJsonSafe(p);
+  return r.ok && r.data ? r.data : {};
+}
 
 export function scan(root) {
-  const files = walkFiles(path.join(root, "src", "shell"), [".tsx"]);
+  const cfg = loadConfig(root);
+  const scopes = Array.isArray(cfg.scopes) ? cfg.scopes : DEFAULT_SCOPES;
+  const maxActions =
+    typeof cfg.maxActions === "number" ? cfg.maxActions : DEFAULT_MAX_ACTIONS;
+  const files = scopes.flatMap((s) => walkFiles(path.join(root, s), [".tsx"]));
   const findings = [];
   let headers = 0;
-
   for (const full of files) {
     const code = stripComments(fs.readFileSync(full, "utf8"));
     let m;
+    HEADER_RE.lastIndex = 0;
     while ((m = HEADER_RE.exec(code)) !== null) {
       headers += 1;
       const btns = (m[0].match(/<(?:button|IconButton|Button)\b/g) || []).length;
-      if (btns > MAX_ACTIONS) {
+      if (btns > maxActions) {
         findings.push(makeFinding({
           rule: META.rule,
           path: relPath(root, full),
           severity: "notice",
           category: "crowded-header",
-          detail: `<header> block contains ${btns} button actions (soft cap ${MAX_ACTIONS})`,
+          detail: `<header> block contains ${btns} button actions (cap ${maxActions})`,
         }));
       }
     }
   }
-  return formatResult({ name: META.name, population: { files: files.length, headers }, findings });
+  return formatResult({
+    name: META.name,
+    population: { files: files.length, headers },
+    findings,
+  });
 }
 
 export function selfTest() {
@@ -48,4 +72,6 @@ export function selfTest() {
   });
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) runScannerCli(META, scan, selfTest);
+if (import.meta.url === `file://${process.argv[1]}`) {
+  runScannerCli(META, scan, selfTest);
+}

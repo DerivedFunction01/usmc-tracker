@@ -1,41 +1,100 @@
-/**
- * Scanner: chrome-membership
- * Rule: SHELL-CHROME (docs/MAKING-PLAN.md §2.6).
- * Verifies a single top-level shell home (src/shell/) exists and legacy
- * src/app/App.tsx and src/themes/ remain retired.
- */
+#!/usr/bin/env node
+// Scanner: chrome-membership (rule CHROME-MEMBERSHIP).
+// Full mechanism, data contract, and lift notes in
+// tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
-import { formatResult, makeFinding, runScannerCli, withTempDir, writeFile } from "../../common.mjs";
+import {
+  formatResult,
+  makeFinding,
+  readJsonSafe,
+  runScannerCli,
+  withTempDir,
+  writeFile,
+} from "../../common.mjs";
 
-export const META = { name: "chrome-membership", rule: "SHELL-CHROME" };
+export const META = { name: "chrome-membership", rule: "CHROME-MEMBERSHIP" };
+
+function loadConfig(root) {
+  const p = path.join(root, "tools", "gate", "data", `${META.name}.json`);
+  if (!fs.existsSync(p)) return { config: null, error: null };
+  const r = readJsonSafe(p);
+  if (!r.ok) return { config: null, error: r.error };
+  return { config: r.data, error: null };
+}
 
 export function scan(root) {
   const findings = [];
-  const legacyShell = path.join(root, "src", "app", "App.tsx");
-  const legacyThemes = path.join(root, "src", "themes");
-  const shellDir = path.join(root, "src", "shell");
-  if (!fs.existsSync(shellDir)) {
-    findings.push(makeFinding({ rule: META.rule, path: "src/shell", severity: "error", category: "missing-shell", detail: "single shell directory src/shell/ missing" }));
+  const { config, error } = loadConfig(root);
+  if (error) {
+    findings.push(makeFinding({
+      rule: META.rule,
+      path: `tools/gate/data/${META.name}.json`,
+      severity: "error",
+      category: "config-parse",
+      detail: `data file does not parse: ${error}`,
+    }));
+    return formatResult({ name: META.name, population: { checks: 0 }, findings });
   }
-  if (fs.existsSync(legacyShell)) {
-    findings.push(makeFinding({ rule: META.rule, path: "src/app/App.tsx", severity: "error", category: "second-shell", detail: "retired second shell src/app/App.tsx reappeared" }));
+  const required = config && Array.isArray(config.required) ? config.required : [];
+  const retired = config && Array.isArray(config.retired) ? config.retired : [];
+  if (required.length === 0 && retired.length === 0) {
+    findings.push(makeFinding({
+      rule: META.rule,
+      path: ".",
+      severity: "notice",
+      category: "no-config",
+      detail: "no required or retired homes provisioned; leg ran unconfigured",
+    }));
+    return formatResult({ name: META.name, population: { checks: 0 }, findings });
   }
-  if (fs.existsSync(legacyThemes)) {
-    findings.push(makeFinding({ rule: META.rule, path: "src/themes", severity: "error", category: "legacy-themes", detail: "retired src/themes/ directory reappeared" }));
+  for (const rel of required) {
+    if (!fs.existsSync(path.join(root, rel))) {
+      findings.push(makeFinding({
+        rule: META.rule,
+        path: rel,
+        severity: "error",
+        category: "missing-home",
+        detail: `required surface home ${rel} does not stand`,
+      }));
+    }
   }
-  return formatResult({ name: META.name, population: { checks: 3 }, findings });
+  for (const rel of retired) {
+    if (fs.existsSync(path.join(root, rel))) {
+      findings.push(makeFinding({
+        rule: META.rule,
+        path: rel,
+        severity: "error",
+        category: "retired-home",
+        detail: `retired surface home ${rel} stands again`,
+      }));
+    }
+  }
+  return formatResult({
+    name: META.name,
+    population: { checks: required.length + retired.length },
+    findings,
+  });
 }
 
 export function selfTest() {
   return withTempDir("gate_chrome_", (dir) => {
-    writeFile(dir, "src/shell/UnifiedApp.tsx", "export const UnifiedApp = () => null;\n");
+    writeFile(
+      dir,
+      "tools/gate/data/chrome-membership.json",
+      JSON.stringify({ required: ["src/shell"], retired: ["src/app/App.tsx", "src/themes"] }),
+    );
+    writeFile(dir, "src/shell/App.tsx", "export const App = () => null;\n");
     assert.equal(scan(dir).verdict, "PASS");
     writeFile(dir, "src/app/App.tsx", "export const App = () => null;\n");
-    assert.equal(scan(dir).verdict, "FAIL");
+    const res = scan(dir);
+    assert.equal(res.verdict, "FAIL");
+    assert.ok(res.findings.some((f) => f.category === "retired-home"));
     return true;
   });
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) runScannerCli(META, scan, selfTest);
+if (import.meta.url === `file://${process.argv[1]}`) {
+  runScannerCli(META, scan, selfTest);
+}
