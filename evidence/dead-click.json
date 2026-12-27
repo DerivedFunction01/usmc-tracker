@@ -1,25 +1,14 @@
 {
-  "schema": "tracker-rendered-evidence-v1",
-  "captured_at": "2026-12-23T18:05:22.818Z",
-  "browser": "HeadlessChrome/156.0.8078.114",
+  "schema": "rendered-evidence-v1",
+  "captured_at": "2026-12-27T06:54:52.811Z",
   "artifact": "dist/tracker-app.html",
+  "artifact_sha256": "2e5fc9fe8f511db53fd27ff1ca05e63f6c2dd3caf18e55fd0aa3599eef9c68de",
+  "instrument": "capture-rendered.mjs (CDP) + HeadlessChrome/136.0.7103.25",
   "scanner": "dead-click",
-  "visible_nav_controls": 21,
-  "labels": [
-    "DAY",
-    "DUSK",
-    "NVG",
-    "⌘K / SearchSearch",
-    "Packs",
-    "Home",
-    "Home",
-    "Triage",
-    "Audit",
-    "Register",
-    "Place",
-    "Plates"
-  ],
-  "clicked_count": 4,
-  "page_errors": 0,
+  "facts": {
+    "controls_seen": 21,
+    "clicked_count": 4,
+    "page_errors": 0
+  },
   "violations": []
 }
