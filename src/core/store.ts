@@ -6,6 +6,9 @@ import {
   type MemberSelection,
 } from "./workstate";
 import { sha256Hex } from "./hash";
+import {
+  createTombstone, stampAct, type SessionIdentity, type TombstoneRecord,
+} from "./domain/persistence";
 import starterRecordsByPack from "virtual:starter-records";
 import { lazyPackDataKey } from "./lazyPackData";
 import {
@@ -322,6 +325,56 @@ export class TrackerStore {
           AND storage_key != ''
         GROUP BY storage_key ORDER BY id`
     ) as unknown as RequiredAsset[];
+  }
+
+  /** Remove an asset's payload (CP-27): the removal writes a
+   * tombstone record carrying the payload's content address and
+   * the session identity's act stamp (CP-32), drops the held
+   * payload, and marks the asset removed, so the removal stands
+   * proven and travels with the pack. Returns the tombstone, or
+   * null where the asset does not stand in the records. */
+  removeAssetPayload(
+    assetId: string,
+    identity: SessionIdentity,
+    reason: string,
+    at: string,
+  ): TombstoneRecord | null {
+    if (!this.db) return null;
+    const row = this.db.queryOne(
+      "SELECT id, storage_key, sha256, byte_size FROM assets WHERE id = ?",
+      [assetId],
+    );
+    if (!row) return null;
+    const tombstone = createTombstone(
+      {
+        id: String(row.id),
+        storageKey: String(row.storage_key ?? ""),
+        sha256: String(row.sha256 ?? ""),
+        byteSize: Number(row.byte_size ?? 0),
+      },
+      stampAct(identity, at),
+      reason,
+    );
+    this.db.recordTombstone(tombstone);
+    this.sessionAssets.delete(tombstone.storageKey);
+    this.emit();
+    return tombstone;
+  }
+
+  /** The pack's tombstone records, served ready for the surfaces
+   * and for pack export. */
+  tombstones(): TombstoneRecord[] {
+    if (!this.db) return [];
+    return this.db.tombstoneRows().map((r) => ({
+      schema: "tracker-tombstone-v1",
+      assetId: String(r.asset_id),
+      storageKey: String(r.storage_key ?? ""),
+      sha256: String(r.sha256 ?? ""),
+      byteSize: Number(r.byte_size ?? 0),
+      removedAt: String(r.removed_at ?? ""),
+      removedBy: JSON.parse(String(r.removed_by ?? "{}")) as TombstoneRecord["removedBy"],
+      reason: String(r.reason ?? ""),
+    }));
   }
 
   async missingAssets(): Promise<RequiredAsset[]> {

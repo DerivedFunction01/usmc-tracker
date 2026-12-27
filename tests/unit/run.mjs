@@ -76,6 +76,7 @@ writeFileSync(
     `export * as groupedFamilies from ${JSON.stringify(join(ROOT, "src/core/domain/spatial/groupedFamilies.ts"))};`,
     `export * as modelIdentity from ${JSON.stringify(join(ROOT, "src/core/domain/spatial/modelIdentity.ts"))};`,
     `export * as modelBinding from ${JSON.stringify(join(ROOT, "src/core/domain/spatial/modelBinding.ts"))};`,
+    `export * as persistence from ${JSON.stringify(join(ROOT, "src/core/domain/persistence.ts"))};`,
     `export * as itemProjections from ${JSON.stringify(join(ROOT, "src/core/domain/itemProjections.ts"))};`,
     `export * as documents from ${JSON.stringify(join(ROOT, "src/core/domain/documents.ts"))};`,
     `export * as xlsxWriter from ${JSON.stringify(join(ROOT, "src/core/domain/xlsx/xlsxWriter.ts"))};`,
