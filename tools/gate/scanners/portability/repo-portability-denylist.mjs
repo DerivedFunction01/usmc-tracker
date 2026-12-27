@@ -22,7 +22,7 @@ const DEFAULT_STRUCTURAL = join(HERE, "repo-portability-denylist.json");
 const SELF_PATH = fileURLToPath(import.meta.url);
 
 function parseArgs(argv) {
-  let target = resolve(HERE, "..", "..", "..");
+  let target = resolve(HERE, "..", "..", "..", "..");
   let denylistPath = "";
   let extraDenylistPath = "";
   let rulesPath = "";

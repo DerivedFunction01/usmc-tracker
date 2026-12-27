@@ -365,7 +365,7 @@ export function checkAutodiscoveredScanners(root) {
       }
       cmd = [nodeBin, sPath, "--target", root];
       if (sPath.split("/").pop() === "repo-portability-denylist.mjs") {
-        const trackedRules = join(root, "tools", "gate", "scanners", "repo-portability-denylist.json");
+        const trackedRules = join(root, "tools", "gate", "scanners", "portability", "repo-portability-denylist.json");
         cmd.push("--denylist", trackedRules);
         const envExtra = (process.env.PORTABILITY_DENYLIST_PATH || "").trim();
         const localExtra = join(root, ".local", "portability-denylist.json");

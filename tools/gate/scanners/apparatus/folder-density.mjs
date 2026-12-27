@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
-import { formatResult, makeFinding, printResult, readJsonSafe, withTempDir, writeFile } from "../common.mjs";
+import { formatResult, makeFinding, printResult, readJsonSafe, withTempDir, writeFile } from "../../common.mjs";
 
 export const META = { name: "folder-density", rule: "DIRECTORY-DENSITY" };
 const CONTRACT_REL = "tools/gate/scanners/data/directory-contract.json";
@@ -18,7 +18,7 @@ export function loadContract(root) {
   if (parsed.ok && parsed.data && parsed.data.code && parsed.data.records) return parsed.data;
   // A records-branch checkout carries no contract of its own; fall back
   // to the contract beside this scanner (the gate's own tree).
-  const own = readJsonSafe(path.join(path.dirname(fileURLToPath(import.meta.url)), "data", "directory-contract.json"));
+  const own = readJsonSafe(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "directory-contract.json"));
   if (own.ok && own.data) return own.data;
   return null;
 }

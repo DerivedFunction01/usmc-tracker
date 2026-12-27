@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
-import { formatResult, makeFinding, printResult, readJsonSafe, walkFiles, withTempDir, writeFile } from "../common.mjs";
+import { formatResult, makeFinding, printResult, readJsonSafe, walkFiles, withTempDir, writeFile } from "../../common.mjs";
 
 export const META = { name: "css-aggregate", rule: "CSS-AGGREGATE" };
 const CONTRACT_REL = "tools/gate/scanners/data/css-aggregate.json";
@@ -18,7 +18,7 @@ const FINDING_CAP = 40;
 function loadContract(root) {
   const parsed = readJsonSafe(path.join(root, CONTRACT_REL));
   if (parsed.ok && parsed.data && typeof parsed.data.ceiling_lines === "number") return parsed.data;
-  const own = readJsonSafe(path.join(path.dirname(fileURLToPath(import.meta.url)), "data", "css-aggregate.json"));
+  const own = readJsonSafe(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "data", "css-aggregate.json"));
   if (own.ok && own.data) return own.data;
   return null;
 }

@@ -31,4 +31,4 @@ Every pull request, patch, or checkpoint must satisfy all invariants below witho
 ## 4. Layering Boundary (G1 Zero-SQL)
 
 - `src/views/**`, `src/shell/**`, and `src/ui/**` MUST NOT import `src/core/store`, `db`, `instance`, `queries`, `sessions`, `packio`, `workstate`, `assets`, `hash`, or `routing` directly.
-- All view/shell data and mutations flow strictly through `src/core/ports/` (enforced by `eslint.config.mjs` and the boundary gate, `tools/gate/scanners/oh01-import-boundary-gate.mjs`).
+- All view/shell data and mutations flow strictly through `src/core/ports/` (enforced by `eslint.config.mjs` and the boundary gate, `tools/gate/scanners/boundary/oh01-import-boundary-gate.mjs`).

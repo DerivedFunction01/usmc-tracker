@@ -7,7 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
-import { formatResult, makeFinding, printResult, readJsonSafe, walkFiles, withTempDir, writeFile } from "../common.mjs";
+import { formatResult, makeFinding, printResult, readJsonSafe, walkFiles, withTempDir, writeFile } from "../../common.mjs";
 
 export const META = { name: "contrast-pairs", rule: "CONTRAST-PAIRS" };
 const CONTRACT_REL = "scripts/gates/tokens.contract.json";

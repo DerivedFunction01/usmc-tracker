@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { inflateRawSync } from "node:zlib";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const REPO_DEFAULT = resolve(HERE, "..", "..", "..");
+const REPO_DEFAULT = resolve(HERE, "..", "..", "..", "..");
 
 function parseArgs(argv) {
   let target = REPO_DEFAULT;
