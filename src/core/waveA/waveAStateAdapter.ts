@@ -12,7 +12,7 @@ import {
   type LoadedSnapshot,
 } from "./snapshotEnvelope";
 import type {
-  StagingDiffEnvelope, SyncResult,
+  StagingDiffEnvelope, StateSnapshotEnvelope, SyncResult,
 } from "../domain/adapterTypes";
 import type {
   CustodyEventRecord,
@@ -120,7 +120,9 @@ export async function syncWaveAState(packSha256: string): Promise<SyncResult> {
   if (!env) {
     return { status: "SYNCED", baseHash: "", message: "no standing wave-a state to sync" };
   }
-  return bundle.syncAuth.syncState(env);
+  return bundle.syncAuth.syncState(
+    env as StateSnapshotEnvelope<Record<string, unknown>>,
+  );
 }
 
 export async function loadWaveAState(packSha256: string): Promise<WaveAState> {
