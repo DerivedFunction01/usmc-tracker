@@ -111,7 +111,7 @@ export function DataTable<T>({
             <tr>
               {checkable && (
                 <th className="ui-data-table-check">
-                  <Checkbox checked={allPageChecked} label="" onChange={togglePage} />
+                  <Checkbox checked={allPageChecked} label="" ariaLabel="Select page" onChange={togglePage} />
                 </th>
               )}
               {visibleColumns.map((c) => (
@@ -141,6 +141,7 @@ export function DataTable<T>({
                       <Checkbox
                         checked={Boolean(checkedKeys?.has(key))}
                         label=""
+                        ariaLabel={`Select row ${key}`}
                         onChange={() => toggleRow(key)}
                       />
                     </td>

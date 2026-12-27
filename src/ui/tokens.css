@@ -253,6 +253,11 @@
     --motion-viewer-transform: 0.08s ease-out;
     --motion-viewer-region: 0.12s ease;
     /* Semantic layout, touch, focus, and stacking tokens (Wave 1) */
+    /* Content measure: the tree-wide cap on a destination's content
+       column, consumed by .ui-view in layout.css. Canvas content
+       (tables, boards) stands full width inside the capped column;
+       no destination stretches past the measure at any width. */
+    --content-measure: 1280px;
     --header-h: 56px;
     --row-h-compact: 28px;
     --row-h: 36px;
