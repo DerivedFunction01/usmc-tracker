@@ -16,6 +16,7 @@ import {
   useCustodyAndTurnover,
   type ActiveLoanerRow,
   type AnalyticsFacetOption,
+  type HorizonEntry,
   type RegisterOptions,
   type TurnoverSnapshotRecord,
   type ViewKey,
@@ -171,6 +172,22 @@ export function Readiness({ onNavigate, initialTab }: Props) {
     { key: "items", header: "Items", numeric: true, cell: (s) => s.itemCountSnapshot.toLocaleString() },
     { key: "loaners", header: "Loaners", numeric: true, cell: (s) => String(s.openLoanerIds.length) },
     { key: "unloc", header: "Unlocated", numeric: true, cell: (s) => s.unlocatedCountSnapshot.toLocaleString() },
+  ];
+  const horizonColumns: DataTableColumn<HorizonEntry>[] = [
+    { key: "at", header: "Due", priority: true, cell: (e) => formatDisplayDateTime(e.atIso) },
+    {
+      key: "kind",
+      header: "Obligation",
+      priority: true,
+      cell: (e) => (e.kind === "loaner_due" ? "Loaner due back" : "Calibration due"),
+    },
+    { key: "item", header: "Item", cell: (e) => e.itemId },
+    { key: "detail", header: "Detail", cell: (e) => e.detail },
+    {
+      key: "standing",
+      header: "Standing",
+      cell: (e) => (e.overdue ? "Overdue" : "Upcoming"),
+    },
   ];
   const activeLoanItem = loanItemId || custody.itemOptions[0]?.itemId || "";
 
@@ -381,6 +398,17 @@ export function Readiness({ onNavigate, initialTab }: Props) {
               rowKey={(r) => r.eventId}
               emptyMessage="No active loaners logged on this pack."
               ariaLabel="Active loaners"
+            />
+          </section>
+          <section aria-label="Horizon timeline">
+            <h3 className="ui-section-title">Horizon timeline: {custody.horizonTimeline.length}</h3>
+            <DataTable
+              columns={horizonColumns}
+              rows={custody.horizonTimeline}
+              rowKey={(e) => `${e.kind}:${e.itemId}:${e.atIso}`}
+              onSelect={(e) => onNavigate("register", e.itemId)}
+              emptyMessage="No dated obligations stand on this pack."
+              ariaLabel="Readiness horizon timeline"
             />
           </section>
           <section aria-label="Turnover snapshots">

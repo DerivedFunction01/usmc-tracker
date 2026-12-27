@@ -22,6 +22,7 @@ import {
   useCountSession,
   useDocuments,
   useItemCustodyEvents,
+  useItemEvidence,
   useItemMovements,
   useKitSplits,
   useLifecycleActs,
@@ -115,8 +116,16 @@ export function RegisterInspector({
   const [prQty, setPrQty] = useState("");
   const [prDisc, setPrDisc] = useState("");
   const [prMsg, setPrMsg] = useState("");
+  const [editName, setEditName] = useState("");
+  const [editPart, setEditPart] = useState("");
+  const [editNsn, setEditNsn] = useState("");
+  const [editCage, setEditCage] = useState("");
+  const [editSystem, setEditSystem] = useState("");
+  const [editQty, setEditQty] = useState("");
+  const [editMsg, setEditMsg] = useState("");
   const [openProc, setOpenProc] = useState<AnchoredProcedure | null>(null);
   const lifecycleActs = useLifecycleActs(inspectedId);
+  const itemEvidence = useItemEvidence(inspectedId);
   const itemMovements = useItemMovements(inspectedId);
   const itemCustodyEvents = useItemCustodyEvents(inspectedId);
   const kitSplits = useKitSplits();
@@ -264,6 +273,16 @@ export function RegisterInspector({
     setCondCode(reg.itemCondition.conditionCode);
     setCondNote(reg.itemCondition.conditionNote);
   }, [inspectedId, reg.itemCondition.conditionCode, reg.itemCondition.conditionNote]);
+
+  useEffect(() => {
+    setEditMsg("");
+    setEditName(label(inspectedRow));
+    setEditPart(cleanText(inspectedRow.part_number));
+    setEditNsn(cleanText(inspectedRow.nsn));
+    setEditCage(cleanText(inspectedRow.cage));
+    setEditSystem(cleanText(inspectedRow.system_or_kit));
+    setEditQty(cleanText(inspectedRow.qty_on_hand_num));
+  }, [inspectedId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
   <div className="ui-inspector" aria-label="Item detail inspector">
@@ -568,6 +587,54 @@ export function RegisterInspector({
             {condMsg && <p className="ui-muted">{condMsg}</p>}
           </div>
         </section>
+        <section aria-label="Edit record">
+          <h3 className="ui-section-title">Edit Record</h3>
+          <div className="ui-form-grid">
+            <Field label="Name">
+              <Input value={editName} onChange={(e) => setEditName(e.target.value)} placeholder="Record name (required)" />
+            </Field>
+            <Field label="Part No.">
+              <Input value={editPart} onChange={(e) => setEditPart(e.target.value)} placeholder="Part number" />
+            </Field>
+            <Field label="NSN">
+              <Input value={editNsn} onChange={(e) => setEditNsn(e.target.value)} placeholder="NSN" />
+            </Field>
+            <Field label="CAGE">
+              <Input value={editCage} onChange={(e) => setEditCage(e.target.value)} placeholder="CAGE" />
+            </Field>
+            <Field label="System">
+              <Input value={editSystem} onChange={(e) => setEditSystem(e.target.value)} placeholder="System or kit" />
+            </Field>
+            <Field label="Qty on hand">
+              <Input value={editQty} onChange={(e) => setEditQty(e.target.value)} placeholder="Quantity on hand" />
+            </Field>
+            <div>
+              <Button
+                size="compact"
+                variant="primary"
+                onClick={async () => {
+                  if (!inspectedId) return;
+                  try {
+                    await reg.editItem(inspectedId, {
+                      name: editName.trim(),
+                      partNumber: editPart.trim() || null,
+                      nsn: editNsn.trim() || null,
+                      cage: editCage.trim() || null,
+                      systemOrKit: editSystem.trim() || null,
+                      qtyOnHand: editQty.trim() ? Number(editQty) : null,
+                    });
+                    setEditMsg("Record saved.");
+                  } catch (err) {
+                    setEditMsg(`Save refused: ${err instanceof Error ? err.message : String(err)}`);
+                  }
+                }}
+              >
+                Save record
+              </Button>
+            </div>
+            {editMsg && <p className="ui-muted">{editMsg}</p>}
+          </div>
+        </section>
         <section aria-label="Lifecycle acts">
           <h3 className="ui-section-title">Lifecycle Acts</h3>
           <div className="ui-form-grid">
@@ -753,6 +820,17 @@ export function RegisterInspector({
           <div role="listitem" key={String(s.id)}>
             Shortfall {humanLabel(s.shortfall_class ?? s.class) || String(s.shortfall_class ?? s.class ?? "")}
             {s.note ? `: ${String(s.note)}` : ""}
+            {cleanText(inspectedRow.plate_id)
+              ? `, counted against ${cleanText(inspectedRow.plate_id)}${cleanText(inspectedRow.callout_no) ? ` callout ${cleanText(inspectedRow.callout_no)}` : ""}`
+              : ""}
+          </div>
+        ))}
+        {itemEvidence.map((a) => (
+          <div role="listitem" key={`${a.source}:${a.assetId}:${a.sessionId ?? ""}`}>
+            Evidence {a.assetId}
+            {a.source === "count_act"
+              ? `, attached by count act${a.sessionId ? ` in session ${a.sessionId}` : ""}`
+              : `, attached to ${a.entityKind} ${a.entityId}`}
           </div>
         ))}
         {itemMovements.movements.map((m) => (
@@ -780,7 +858,8 @@ export function RegisterInspector({
           reg.history.shortfalls.length === 0 &&
           itemMovements.movements.length === 0 &&
           lifecycleActs.acts.length === 0 &&
-          itemCustodyEvents.events.length === 0 && (
+          itemCustodyEvents.events.length === 0 &&
+          itemEvidence.length === 0 && (
             <EmptyStrip message="No adjustments, shortfalls, or movements stand on this record." />
           )}
       </div>

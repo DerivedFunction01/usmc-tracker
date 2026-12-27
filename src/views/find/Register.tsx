@@ -5,7 +5,9 @@ import {
   DataTable,
   Drawer,
   EmptyStrip,
+  Field,
   FilterBar,
+  Input,
   SectionTabs,
   Select,
   SplitPane,
@@ -101,6 +103,16 @@ export function Register({ initialOptions, initialItemId, fold, onClearExternalF
   const [inspectedId, setInspectedId] = useState<string | null>(initialItemId ?? null);
   const [segment, setSegment] = useState<DetailSegment>("record");
   const [standing, setStanding] = useState<RegisterStanding>("items");
+  const [createOpen, setCreateOpen] = useState(false);
+  const [createKind, setCreateKind] = useState<"item" | "kit" | "location">("item");
+  const [newId, setNewId] = useState("");
+  const [newName, setNewName] = useState("");
+  const [newLocationId, setNewLocationId] = useState("");
+  const [newParentId, setNewParentId] = useState("");
+  const [newPart, setNewPart] = useState("");
+  const [newNsn, setNewNsn] = useState("");
+  const [newQty, setNewQty] = useState("");
+  const [createMsg, setCreateMsg] = useState("");
   const [corpusPlateParam, setCorpusPlateParam] = useState<string | null>(null);
   const [corpusAssetId, setCorpusAssetId] = useState<string | null>(null);
   const restoredForRef = useRef<string | null>(null);
@@ -402,6 +414,16 @@ export function Register({ initialOptions, initialItemId, fold, onClearExternalF
                 Scan
               </Button>
             )}
+            <Button
+              variant="secondary"
+              size="compact"
+              onClick={() => {
+                setCreateMsg("");
+                setCreateOpen((v) => !v);
+              }}
+            >
+              New record
+            </Button>
             {hasLocalFilter && (
               <Button
                 variant="ghost"
@@ -447,6 +469,115 @@ export function Register({ initialOptions, initialItemId, fold, onClearExternalF
           ]}
         />
       </FilterBar>
+      )}
+
+      {standing === "items" && createOpen && (
+        <section aria-label="Create register record">
+          <h3 className="ui-section-title">New register record</h3>
+          <div className="ui-form-grid">
+            <Field label="Kind">
+              <Select
+                label="Record kind"
+                compact
+                value={createKind}
+                onChange={(v) => setCreateKind(v as "item" | "kit" | "location")}
+                options={[
+                  { value: "item", label: "Item" },
+                  { value: "kit", label: "Kit" },
+                  { value: "location", label: "Location" },
+                ]}
+              />
+            </Field>
+            <Field label="ID">
+              <Input value={newId} onChange={(e) => setNewId(e.target.value)} placeholder="Record ID (required)" />
+            </Field>
+            <Field label="Name">
+              <Input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Record name (required)" />
+            </Field>
+            {createKind === "item" && (
+              <>
+                <Field label="Location">
+                  <Select
+                    label="Location"
+                    compact
+                    value={newLocationId}
+                    onChange={setNewLocationId}
+                    options={[
+                      { value: "", label: "Unlocated" },
+                      ...reg.locations.map((l) => ({
+                        value: String(l.id),
+                        label: `${String(l.name ?? l.id)} (${String(l.id)})`,
+                      })),
+                    ]}
+                  />
+                </Field>
+                <Field label="Part number">
+                  <Input value={newPart} onChange={(e) => setNewPart(e.target.value)} placeholder="Part number" />
+                </Field>
+                <Field label="NSN">
+                  <Input value={newNsn} onChange={(e) => setNewNsn(e.target.value)} placeholder="NSN" />
+                </Field>
+                <Field label="Qty on hand">
+                  <Input value={newQty} onChange={(e) => setNewQty(e.target.value)} placeholder="Quantity on hand" />
+                </Field>
+              </>
+            )}
+            {createKind === "location" && (
+              <Field label="Parent location">
+                <Select
+                  label="Parent location"
+                  compact
+                  value={newParentId}
+                  onChange={setNewParentId}
+                  options={[
+                    { value: "", label: "No parent" },
+                    ...reg.locations.map((l) => ({
+                      value: String(l.id),
+                      label: `${String(l.name ?? l.id)} (${String(l.id)})`,
+                    })),
+                  ]}
+                />
+              </Field>
+            )}
+            <div>
+              <Button
+                size="compact"
+                variant="primary"
+                onClick={async () => {
+                  try {
+                    if (createKind === "item") {
+                      await reg.createItem({
+                        itemId: newId.trim(),
+                        name: newName.trim(),
+                        locationId: newLocationId || null,
+                        partNumber: newPart.trim() || null,
+                        nsn: newNsn.trim() || null,
+                        qtyOnHand: newQty.trim() ? Number(newQty) : null,
+                      });
+                      setInspectedId(newId.trim());
+                      setSegment("record");
+                    } else if (createKind === "kit") {
+                      await reg.createKit(newId.trim(), newName.trim());
+                    } else {
+                      await reg.createLocation(newId.trim(), newName.trim(), newParentId || null);
+                    }
+                    setCreateMsg(`Record ${newId.trim()} created.`);
+                    setNewId("");
+                    setNewName("");
+                    setNewPart("");
+                    setNewNsn("");
+                    setNewQty("");
+                  } catch (err) {
+                    setCreateMsg(`Create refused: ${err instanceof Error ? err.message : String(err)}`);
+                  }
+                }}
+              >
+                Create record
+              </Button>
+            </div>
+            {createMsg && <p className="ui-muted">{createMsg}</p>}
+          </div>
+        </section>
       )}
 
       {standing === "items" &&

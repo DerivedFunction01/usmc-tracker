@@ -30,7 +30,7 @@ const DUE_HOUR_OPTIONS = [
   { value: "24", label: "24 hours" },
 ];
 
-type CustodyTab = "loaners" | "turnover";
+type CustodyTab = "loaners" | "turnover" | "holders";
 
 function speakReadback(text: string) {
   try {
@@ -71,6 +71,11 @@ export function Custody({ bare }: { bare?: boolean } = {}) {
   const [extTravel, setExtTravel] = useState(false);
   const [extDueHours, setExtDueHours] = useState(24);
   const [extNote, setExtNote] = useState("");
+  const [selectedEvents, setSelectedEvents] = useState<ReadonlySet<string>>(new Set());
+  const [bulkItems, setBulkItems] = useState<ReadonlySet<string>>(new Set());
+  const [signRole, setSignRole] = useState<"outgoing" | "incoming">("outgoing");
+  const [signerName, setSignerName] = useState("");
+  const [signMsg, setSignMsg] = useState("");
 
   const activeItemId = useMemo(() => {
     if (selectedItemId && port.itemOptions.some((o) => o.itemId === selectedItemId)) return selectedItemId;
@@ -140,7 +145,37 @@ export function Custody({ bare }: { bare?: boolean } = {}) {
     setNote("");
   };
 
+  const toggleEvent = (eventId: string) =>
+    setSelectedEvents((prev) => {
+      const next = new Set(prev);
+      if (next.has(eventId)) next.delete(eventId);
+      else next.add(eventId);
+      return next;
+    });
+  const toggleBulkItem = (itemId: string) =>
+    setBulkItems((prev) => {
+      const next = new Set(prev);
+      if (next.has(itemId)) next.delete(itemId);
+      else next.add(itemId);
+      return next;
+    });
+
   const loanerColumns: DataTableColumn<ActiveLoanerRow & { kindLabel: string }>[] = [
+    {
+      key: "select",
+      header: "",
+      cell: (r) => {
+        const ev = port.events.find((e) => e.eventId === r.eventId);
+        if (!ev || ev.kind !== "checkout" || ev.resolvedByEventId) return null;
+        return (
+          <Checkbox
+            label={`Select ${r.itemId} for bulk return`}
+            checked={selectedEvents.has(r.eventId)}
+            onChange={() => toggleEvent(r.eventId)}
+          />
+        );
+      },
+    },
     { key: "item", header: "Item", priority: true, cell: (r) => r.itemId },
     { key: "name", header: "Nomenclature", cell: (r) => r.nomenclature },
     { key: "to", header: "Issued To", priority: true, cell: (r) => r.toPerson },
@@ -213,6 +248,7 @@ export function Custody({ bare }: { bare?: boolean } = {}) {
         tabs={[
           { id: "loaners", label: "Active Loaners" },
           { id: "turnover", label: "Shift Turnover" },
+          { id: "holders", label: "Holder View" },
         ]}
         activeId={tab}
         onSelect={(id) => setTab(id as CustodyTab)}
@@ -426,16 +462,141 @@ export function Custody({ bare }: { bare?: boolean } = {}) {
               emptyMessage="No loaners stand on this pack."
               ariaLabel="Custody loaners"
             />
+            {selectedEvents.size > 0 && (
+              <div className="ui-form-row">
+                <span>{selectedEvents.size} selected for bulk return</span>
+                <Button
+                  size="compact"
+                  variant="primary"
+                  onClick={async () => {
+                    await port.returnItems([...selectedEvents]);
+                    setSelectedEvents(new Set());
+                    setLastOutcome("Bulk return recorded");
+                  }}
+                >
+                  Return selected
+                </Button>
+                <Button size="compact" variant="ghost" onClick={() => setSelectedEvents(new Set())}>
+                  Clear selection
+                </Button>
+              </div>
+            )}
+          </section>
+          <section aria-label="Bulk issue">
+            <h3 className="ui-section-title">Bulk Issue</h3>
+            <p className="ui-muted">
+              Issues every selected item to the borrower named in Quick Tool Check-Out, on that
+              form&apos;s return window, one checkout record per item.
+            </p>
+            <div className="ui-form-grid ui-form-measure">
+              {port.itemOptions.slice(0, 60).map((o) => (
+                <Checkbox
+                  key={o.itemId}
+                  label={`${o.itemId} ${o.nomenclature}`}
+                  checked={bulkItems.has(o.itemId)}
+                  onChange={() => toggleBulkItem(o.itemId)}
+                />
+              ))}
+            </div>
+            <div className="ui-form-row">
+              <Button
+                size="compact"
+                variant="primary"
+                disabled={bulkItems.size === 0 || !borrower.trim()}
+                onClick={async () => {
+                  await port.checkoutItems([...bulkItems], borrower.trim(), dueHours, note);
+                  setBulkItems(new Set());
+                  setLastOutcome("Bulk issue recorded");
+                }}
+              >
+                Issue selected ({bulkItems.size})
+              </Button>
+            </div>
           </section>
         </>
       )}
 
       {tab === "turnover" && (
         <>
-          <div className="ui-form-row" role="status">
-            <Badge tone="warn">Unsigned draft</Badge>
-            <span>Not signed</span>
-          </div>
+          {(() => {
+            const latest = port.snapshots[0] ?? null;
+            if (!latest) {
+              return (
+                <div className="ui-form-row" role="status">
+                  <Badge tone="neutral">No snapshot</Badge>
+                  <span>No turnover snapshot stands on this pack.</span>
+                </div>
+              );
+            }
+            if (latest.signedAtIso) {
+              return (
+                <div className="ui-form-row" role="status">
+                  <Badge tone="ok">Signed and locked</Badge>
+                  <span>
+                    Signed {formatDisplayDateTime(latest.signedAtIso)} by {latest.incomingRoName ?? ""}
+                  </span>
+                </div>
+              );
+            }
+            return (
+              <div className="ui-form-row" role="status">
+                <Badge tone="warn">Unsigned draft</Badge>
+                <span>
+                  {latest.outgoingRoName
+                    ? `Outgoing RO ${latest.outgoingRoName} signed; the incoming RO signature stands open.`
+                    : "Not signed"}
+                </span>
+              </div>
+            );
+          })()}
+          {port.snapshots[0] && !port.snapshots[0].signedAtIso && (
+            <section aria-label="Sign turnover">
+              <h3 className="ui-section-title">Sign Turnover</h3>
+              <div className="ui-form-row ui-form-measure">
+                <Field label="Signature">
+                  <Select
+                    compact
+                    label="Signing role"
+                    value={signRole}
+                    options={[
+                      { value: "outgoing", label: "Outgoing RO" },
+                      { value: "incoming", label: "Incoming RO" },
+                    ]}
+                    onChange={(v) => setSignRole(v as "outgoing" | "incoming")}
+                  />
+                </Field>
+                <Field label="Signer name">
+                  <Input
+                    value={signerName}
+                    onChange={(e) => setSignerName(e.target.value)}
+                    placeholder="Signer name and rank"
+                    aria-label="Turnover signer name"
+                  />
+                </Field>
+                <Button
+                  variant="primary"
+                  size="compact"
+                  disabled={!signerName.trim()}
+                  onClick={async () => {
+                    try {
+                      await port.signSnapshot(port.snapshots[0].snapshotId, signRole, signerName.trim());
+                      setSignMsg(
+                        signRole === "incoming"
+                          ? "Turnover signed and locked."
+                          : "Outgoing signature recorded; the incoming RO countersigns to lock."
+                      );
+                      setSignerName("");
+                    } catch (err) {
+                      setSignMsg(`Signing refused: ${err instanceof Error ? err.message : String(err)}`);
+                    }
+                  }}
+                >
+                  Sign
+                </Button>
+                {signMsg && <span className="ui-muted">{signMsg}</span>}
+              </div>
+            </section>
+          )}
           <section aria-label="Shift snapshot">
             <h3 className="ui-section-title">Shift snapshot</h3>
             <div className="ui-form-row ui-form-measure">
@@ -528,7 +689,22 @@ export function Custody({ bare }: { bare?: boolean } = {}) {
           />
           <section aria-label="Sub-custody hand receipt" className="ui-print-only">
             <h3 className="ui-section-title">Sub-Custody Hand Receipt</h3>
-            <KeyValueTable rows={[{ label: "Status", value: "Unsigned draft" }]} />
+            <KeyValueTable
+              rows={[
+                {
+                  label: "Status",
+                  value: port.snapshots[0]?.signedAtIso
+                    ? `Signed ${formatDisplayDateTime(port.snapshots[0].signedAtIso)}`
+                    : "Unsigned draft",
+                },
+                ...(port.snapshots[0]?.outgoingRoName
+                  ? [{ label: "Outgoing RO", value: port.snapshots[0].outgoingRoName }]
+                  : []),
+                ...(port.snapshots[0]?.incomingRoName
+                  ? [{ label: "Incoming RO", value: port.snapshots[0].incomingRoName }]
+                  : []),
+              ]}
+            />
             <div className="ui-sig-grid">
               <div className="ui-sig-line">Outgoing RO Signature &amp; Rank</div>
               <div className="ui-sig-line">Incoming RO Signature &amp; Rank</div>
@@ -536,6 +712,37 @@ export function Custody({ bare }: { bare?: boolean } = {}) {
             </div>
           </section>
         </>
+      )}
+
+      {tab === "holders" && (
+        <section aria-label="External custody holders">
+          <h3 className="ui-section-title">External Custody Holders</h3>
+          <p className="ui-muted">
+            Read form: every item standing out to a holder, with its due-back standing. Acts
+            stand on the Active Loaners standing.
+          </p>
+          {port.holderStandings.map((h) => (
+            <section key={h.holder} aria-label={`Holdings of ${h.holder}`}>
+              <div className="ui-form-row">
+                <h4 className="ui-section-title">{h.holder}</h4>
+                <Badge tone="neutral">
+                  {h.holdings.length} item{h.holdings.length === 1 ? "" : "s"}
+                </Badge>
+                {h.overdueCount > 0 && <Badge tone="bad">{h.overdueCount} overdue</Badge>}
+              </div>
+              <DataTable
+                columns={loanerColumns.filter((c) => c.key !== "select" && c.key !== "acts")}
+                rows={h.holdings.map((r) => ({ ...r, kindLabel: "" }))}
+                rowKey={(r) => r.eventId}
+                emptyMessage="No holdings stand for this holder."
+                ariaLabel={`Holdings of ${h.holder}`}
+              />
+            </section>
+          ))}
+          {port.holderStandings.length === 0 && (
+            <EmptyStrip message="No items stand out to a custody holder on this pack." />
+          )}
+        </section>
       )}
     </div>
   );
