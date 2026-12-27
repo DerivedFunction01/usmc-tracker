@@ -120,6 +120,7 @@ header.bi-header button:not(.ui-toolbar-btn), .bi-header .gc4-util-btn:not(.ui-t
    primary fill serves the view's one primary act alone. These rules
    stand in this sheet because it loads after the media sheet that
    carries the mini acts' base form. */
+.amv-mini-btn { font-size: var(--ui-font-floor, 11px); }
 .amv-mini-btn.active { background: var(--bi-accent-soft); color: var(--bi-accent); border-color: var(--bi-accent); }
 :root[data-theme="dark"] .amv-mini-btn.active { background: var(--bi-accent-soft); color: var(--bi-accent); border-color: var(--bi-accent); }
 :root[data-theme="nvg"] .amv-mini-btn.active { background: var(--bi-accent-soft); color: var(--bi-accent); border-color: var(--bi-accent); }
