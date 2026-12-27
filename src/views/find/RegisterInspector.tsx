@@ -444,7 +444,9 @@ export function RegisterInspector({
           {
             label: "Location",
             value: reg.containment.locationName
-              ? `${reg.containment.locationName} (${cleanText(inspectedRow.location_id)})`
+              ? reg.containment.locationName === cleanText(inspectedRow.location_id)
+                ? reg.containment.locationName
+                : `${reg.containment.locationName} (${cleanText(inspectedRow.location_id)})`
               : "Unlocated",
           },
           ...(cleanText(inspectedRow.plate_id)

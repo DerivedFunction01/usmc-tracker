@@ -130,7 +130,9 @@ export function Sessions({ operator, selectedSessionId, onSelectSession, bare }:
     <div className="ui-view">
       <div className="ui-view-head">
         {!bare && <h2 className="ui-view-title">Sessions</h2>}
-        <span className="ui-view-sub">{cs.sessions.length} on record</span>
+        {tab === "sessions" && (
+          <span className="ui-view-sub">{cs.sessions.length} on record</span>
+        )}
       </div>
       {note && <StatusBanner tone="neutral">{note}</StatusBanner>}
       <SectionTabs

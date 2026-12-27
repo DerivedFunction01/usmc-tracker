@@ -1,5 +1,5 @@
-import { SectionTabs } from "../../ui";
-import type { ViewKey } from "../../core/ports";
+import { EmptyStrip, SectionTabs } from "../../ui";
+import { usePacks, type ViewKey } from "../../core/ports";
 import { Sessions } from "./Sessions";
 import { Custody } from "../handoff/Custody";
 import { Triage } from "../handoff/Triage";
@@ -31,6 +31,20 @@ interface Props {
  * own sections and controls standing as they are.
  */
 export function Work({ standing, operator, selectedSessionId, onSelectSession, onNavigate }: Props) {
+  const packs = usePacks();
+  if (!packs.ready) {
+    // The one no-pack form: the destination head and the honest
+    // absence line, no standings bar standing over an empty state
+    // (the Register's form, RP-388).
+    return (
+      <div className="ui-view" data-testid="work-surface">
+        <div className="ui-view-head">
+          <h2 className="ui-view-title">Work</h2>
+        </div>
+        <EmptyStrip message="Import a records pack to open Work." />
+      </div>
+    );
+  }
   return (
     <div className="ui-view" data-testid="work-surface">
       <div className="ui-view-head">

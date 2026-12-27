@@ -348,7 +348,6 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
           <PrintableCountSheet
             catalog={catalog}
             blindMode={blindMode}
-            onToggleBlindMode={() => setBlindMode((v) => !v)}
             batchId={activeBatchId}
             operatorLabel={operator}
           />

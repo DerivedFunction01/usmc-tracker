@@ -3,14 +3,13 @@
  * book toggle, separate [ ] 0 box vs blank write-in line. The packet header
  * carries batch, mode, grouping, and row count only (RP-226). */
 import { useMemo, useState } from "react";
-import { Eye, EyeOff, Printer } from "lucide-react";
+import { Printer } from "lucide-react";
 import { type IoCatalogItem } from "../../../core/ports/facades/io";
 import { Button } from "../../../ui";
 
 export interface PrintableCountSheetProps {
   catalog: IoCatalogItem[];
   blindMode: boolean;
-  onToggleBlindMode: () => void;
   batchId: string;
   operatorLabel: string;
 }
@@ -20,7 +19,6 @@ type GroupMode = "pick" | "room" | "family";
 export function PrintableCountSheet({
   catalog,
   blindMode,
-  onToggleBlindMode,
   batchId,
   operatorLabel,
 }: PrintableCountSheetProps) {
@@ -72,17 +70,6 @@ export function PrintableCountSheet({
               </Button>
             ))}
           </div>
-          <Button
-            size="compact"
-            variant={blindMode ? "primary" : "secondary"}
-            className={`amv-mini-btn${blindMode ? " active" : ""}`}
-            data-testid="io-print-blind-toggle"
-            aria-pressed={blindMode}
-            onClick={onToggleBlindMode}
-          >
-            {blindMode ? <EyeOff size={12} aria-hidden="true" /> : <Eye size={12} aria-hidden="true" />}
-            {blindMode ? " Blind Mode" : " Book Mode"}
-          </Button>
           <Button variant="primary" data-testid="io-print-now-btn" onClick={() => window.print()}>
             <Printer size={12} aria-hidden="true" /> Print Sheet
           </Button>

@@ -101,7 +101,7 @@ const ENUM_LABELS: Record<string, string> = {
   own: "Owned Rendition",
   analogue_own: "Analogue Own",
   analogue_proxy: "Analogue Proxy",
-  own_partial: "Partially Owned Source",
+  own_partial: "Partially Owned",
   photo_possible: "Photo Possible",
   unofficial: "Unofficial",
   complete: "Complete",

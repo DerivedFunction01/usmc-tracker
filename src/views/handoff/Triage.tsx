@@ -187,6 +187,7 @@ export function Triage({ onNavigate, bare }: Props) {
           value={noteDraft}
           onChange={(e) => setNoteDraft(e.target.value)}
           placeholder="Optional inspection or location observation"
+          aria-label="Triage note"
         />
       </Field>
       <div className="ui-form-row" aria-label="Decision keys">
