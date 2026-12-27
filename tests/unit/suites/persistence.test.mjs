@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { loadCore } from "../harness.mjs";
 
-const { TrackerDb, persistence, packio } = await loadCore();
+const { TrackerDb, persistence, packio, waveA } = await loadCore();
 const identity = { id: "op-1", label: "Fixture Operator", role: "custodian" };
 
 test("persistence: an act stamp derives from the session identity alone", () => {
@@ -83,6 +83,15 @@ test("persistence: wave-a record sets ride the records pack (CP-29)", () => {
   assert.equal(carried.triageDecisions[0].id, "TD-1");
   const bare = packio.writeRecordsPack(new Uint8Array([1, 2, 3]), manifest);
   assert.equal(packio.readWaveAState(packio.readPack(bare)), null);
+});
+
+test("persistence: the staging diff is the sync seam's conflict currency (CP-31)", () => {
+  const before = { schema: "tracker-wave-a-state-v2", packSha256: "fx", triageDecisions: [] };
+  const after = { ...before, triageDecisions: [{ id: "TD-1" }] };
+  const diff = waveA.stageStateDiff("fx", before, after, "base", "proposed");
+  assert.equal(diff.schema, "tracker-staging-diff-v1");
+  assert.equal(diff.entries.length, 1);
+  assert.equal(diff.entries[0].key, "triageDecisions");
 });
 
 test("persistence: the database records a tombstone and marks the asset removed", async () => {
