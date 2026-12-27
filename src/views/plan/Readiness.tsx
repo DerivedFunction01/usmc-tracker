@@ -178,7 +178,6 @@ export function Readiness({ onNavigate, initialTab }: Props) {
     <div className="ui-view">
       <div className="ui-view-head">
         <h2 className="ui-view-title">Readiness</h2>
-        {analytics.population && <span className="ui-view-sub">{analytics.population}</span>}
       </div>
       <SectionTabs
         ariaLabel="Readiness sections"

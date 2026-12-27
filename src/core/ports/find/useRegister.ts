@@ -102,9 +102,18 @@ export function useRegister(
     }
 
     const item = selectedItemId ? getItemById(db, selectedItemId) : null;
-    const itemCondition = item && selectedItemId
+    const rawCondition = item && selectedItemId
       ? getItemCondition(db, selectedItemId)
       : { conditionCode: "", conditionNote: "" };
+    // A condition note standing as a bare storage token (a code, not
+    // a written note) serves as its label, never as the raw code.
+    const itemCondition = {
+      ...rawCondition,
+      conditionNote:
+        rawCondition.conditionNote && !/\s/.test(rawCondition.conditionNote.trim())
+          ? humanLabel(rawCondition.conditionNote) || rawCondition.conditionNote
+          : rawCondition.conditionNote,
+    };
     const containment = item && selectedItemId
       ? getItemContainment(db, selectedItemId)
       : { locationName: null, kits: [] as string[] };

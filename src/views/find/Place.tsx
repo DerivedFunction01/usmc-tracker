@@ -517,16 +517,16 @@ export function Place({ selectedNodeId, onSelectNode, operator, onOpenSession }:
                     />
                   </Field>
                   <Field label="Position">
-                    <Input value={positionLabel} onChange={(e) => setPositionLabel(e.target.value)} />
+                    <Input value={positionLabel} onChange={(e) => setPositionLabel(e.target.value)} aria-label="Position" />
                   </Field>
                   <Field label="Asset reference">
-                    <Input value={assetRef} onChange={(e) => setAssetRef(e.target.value)} />
+                    <Input value={assetRef} onChange={(e) => setAssetRef(e.target.value)} aria-label="Asset reference" />
                   </Field>
                   <Field label="Verified by">
-                    <Input value={verifiedBy} onChange={(e) => setVerifiedBy(e.target.value)} />
+                    <Input value={verifiedBy} onChange={(e) => setVerifiedBy(e.target.value)} aria-label="Verified by" />
                   </Field>
                   <Field label="Note">
-                    <Input value={placementNote} onChange={(e) => setPlacementNote(e.target.value)} />
+                    <Input value={placementNote} onChange={(e) => setPlacementNote(e.target.value)} aria-label="Note" />
                   </Field>
                 </div>
                 {placementError && <p className="ui-error">{placementError}</p>}
@@ -566,7 +566,7 @@ export function Place({ selectedNodeId, onSelectNode, operator, onOpenSession }:
                 />
               </>
             ) : (
-              <EmptyStrip message="The structure catalogue does not stand served in this population." />
+              <EmptyStrip message="No structures stand in this population." />
             )}
           </section>
           <section aria-label="Grouped tool families">
@@ -617,7 +617,7 @@ export function Place({ selectedNodeId, onSelectNode, operator, onOpenSession }:
             <h4 className="ui-section-title">Saved views</h4>
             <div className="ui-form-grid">
               <Field label="View name">
-                <Input value={viewName} onChange={(e) => setViewName(e.target.value)} />
+                <Input value={viewName} onChange={(e) => setViewName(e.target.value)} aria-label="View name" />
               </Field>
               <Field label="Follows family">
                 <Select

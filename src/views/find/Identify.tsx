@@ -128,7 +128,6 @@ export function Identify({ onOpenPlace, onJoinSession, onOpenPlate }: IdentifyAc
     <div className="ui-view">
       <div className="ui-view-head">
         <h2 className="ui-view-title">Identify</h2>
-        <span className="ui-view-sub">Name this thing from a fragment</span>
       </div>
       <IdentifyBody onOpenPlace={onOpenPlace} onJoinSession={onJoinSession} onOpenPlate={onOpenPlate} />
     </div>

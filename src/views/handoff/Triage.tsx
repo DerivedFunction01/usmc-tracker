@@ -187,6 +187,7 @@ export function Triage({ onNavigate, bare }: Props) {
           value={noteDraft}
           onChange={(e) => setNoteDraft(e.target.value)}
           placeholder="Optional inspection or location observation"
+          aria-label="Triage note"
         />
       </Field>
       <div className="ui-form-row" aria-label="Decision keys">
@@ -249,18 +250,26 @@ export function Triage({ onNavigate, bare }: Props) {
     <div className="ui-view">
       <div className="ui-view-head">
         {!bare && <h2 className="ui-view-title">Unlocated Triage Inbox</h2>}
-        <Badge tone="neutral">{inbox.summary.triagedCount.toLocaleString()} triaged</Badge>
-        <Badge tone="neutral">{inbox.summary.totalUnlocatedFromPack.toLocaleString()} unlocated</Badge>
-        <Badge tone="neutral">{pct}% triaged</Badge>
-        <Badge tone="neutral">{inbox.summary.remainingCount.toLocaleString()} remaining</Badge>
+        {inbox.summary.totalUnlocatedFromPack > 0 && (
+          <>
+            <Badge tone="neutral">{inbox.summary.triagedCount.toLocaleString()} triaged</Badge>
+            <Badge tone="neutral">{inbox.summary.totalUnlocatedFromPack.toLocaleString()} unlocated</Badge>
+            <Badge tone="neutral">{pct}% triaged</Badge>
+            <Badge tone="neutral">{inbox.summary.remainingCount.toLocaleString()} remaining</Badge>
+          </>
+        )}
       </div>
+      {inbox.summary.totalUnlocatedFromPack === 0 && (
+        <EmptyStrip message="No unlocated items stand in this pack." />
+      )}
       <div className="ui-form-row">
-        {(Object.keys(TRIAGE_STATUS_LABELS) as TriageStatus[]).map((st) => (
-          <span key={st} className="ui-form-row">
-            <Badge tone="neutral">{TRIAGE_STATUS_LABELS[st]}</Badge>
-            <span>{inbox.summary.countsByStatus[st]}</span>
-          </span>
-        ))}
+        {inbox.summary.totalUnlocatedFromPack > 0 &&
+          (Object.keys(TRIAGE_STATUS_LABELS) as TriageStatus[]).map((st) => (
+            <span key={st} className="ui-form-row">
+              <Badge tone="neutral">{TRIAGE_STATUS_LABELS[st]}</Badge>
+              <span>{inbox.summary.countsByStatus[st]}</span>
+            </span>
+          ))}
         {lastAction && (
           <span className="ui-form-row">
             <Badge tone="ok">{lastAction.label}</Badge>

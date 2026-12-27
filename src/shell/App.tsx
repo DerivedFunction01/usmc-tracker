@@ -520,7 +520,7 @@ export function App() {
             packs.missingPackId
               ? `Open packs drawer, requested pack ${packs.missingPackId} not available`
               : packs.ready
-                ? `Open packs drawer, current pack ${packs.manifest?.display_name ?? packs.population}`
+                ? `Open packs drawer, current pack ${packs.manifest?.display_name ?? shellTitle}`
                 : "Open packs drawer, no pack mounted"
           }
           onClick={() => setPacksOpen((v) => !v)}
@@ -529,7 +529,7 @@ export function App() {
             `Missing pack: ${packs.missingPackId}`
           ) : packs.ready ? (
             <span className="ui-app-pill-name" data-testid="pack-population-name">
-              {packs.manifest?.display_name ?? packs.population}
+              {packs.manifest?.display_name ?? shellTitle}
             </span>
           ) : (
             "No pack mounted"

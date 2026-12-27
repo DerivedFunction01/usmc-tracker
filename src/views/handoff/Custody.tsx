@@ -200,9 +200,12 @@ export function Custody({ bare }: { bare?: boolean } = {}) {
     <div className="ui-view">
       <div className="ui-view-head">
         {!bare && <h2 className="ui-view-title">Custody and Shift Turnover</h2>}
-        <span className="ui-view-sub">{port.population || "Active Pack"}</span>
-        <Badge tone="neutral">{port.activeLoaners.length} loaners</Badge>
-        <Badge tone="neutral">{port.snapshots.length} snapshots</Badge>
+        {port.activeLoaners.length > 0 && (
+          <Badge tone="neutral">{port.activeLoaners.length} loaners</Badge>
+        )}
+        {port.snapshots.length > 0 && (
+          <Badge tone="neutral">{port.snapshots.length} snapshots</Badge>
+        )}
       </div>
       {banner && <StatusBanner tone="neutral">{banner}</StatusBanner>}
       <SectionTabs
@@ -233,11 +236,10 @@ export function Custody({ bare }: { bare?: boolean } = {}) {
                 />
                 <span className="ui-form-row">
                   <code>{activeItemId}</code>
-                  <span>{selectedOpt?.nomenclature ?? ""}</span>
                 </span>
               </Field>
               <Field label="Issued To (Person / Billet)">
-                <Input value={borrower} onChange={(e) => setBorrower(e.target.value)} placeholder="e.g., Sgt J. Doe" />
+                <Input value={borrower} onChange={(e) => setBorrower(e.target.value)} placeholder="e.g., Sgt J. Doe" aria-label="Issued to" />
               </Field>
               <Field label={`Job Ref (${jobRefKind} #, required)`}>
                 <span className="ui-form-row">
@@ -292,7 +294,7 @@ export function Custody({ bare }: { bare?: boolean } = {}) {
                 />
               </Field>
               <Field label="Condition / Note">
-                <Input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Optional calibration / FOD note" />
+                <Input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Optional calibration / FOD note" aria-label="Condition note" />
               </Field>
               <div className="ui-form-row">
                 <Button
@@ -334,10 +336,10 @@ export function Custody({ bare }: { bare?: boolean } = {}) {
                 />
               </Field>
               <Field label="From (Person / Billet)">
-                <Input value={extFrom} onChange={(e) => setExtFrom(e.target.value)} placeholder="Current holder" />
+                <Input value={extFrom} onChange={(e) => setExtFrom(e.target.value)} placeholder="Current holder" aria-label="From" />
               </Field>
               <Field label="To (Person / Billet)">
-                <Input value={extTo} onChange={(e) => setExtTo(e.target.value)} placeholder="Receiving holder" />
+                <Input value={extTo} onChange={(e) => setExtTo(e.target.value)} placeholder="Receiving holder" aria-label="To" />
               </Field>
               <Field label="Directing Authority (required)">
                 <Input
@@ -359,7 +361,7 @@ export function Custody({ bare }: { bare?: boolean } = {}) {
                 </Field>
               )}
               <Field label="Note">
-                <Input value={extNote} onChange={(e) => setExtNote(e.target.value)} placeholder="Act note" />
+                <Input value={extNote} onChange={(e) => setExtNote(e.target.value)} placeholder="Act note" aria-label="Act note" />
               </Field>
               <div className="ui-form-row">
                 <Checkbox label="Records travel with the item" checked={extTravel} onChange={setExtTravel} />
@@ -409,8 +411,12 @@ export function Custody({ bare }: { bare?: boolean } = {}) {
                 activeId={unreturnedOnly ? "unreturned" : "all"}
                 onSelect={(id) => setUnreturnedOnly(id === "unreturned")}
               />
-              <Badge tone="neutral">{port.activeLoaners.length} unreturned</Badge>
-              <Badge tone="neutral">{port.events.length} events</Badge>
+              {port.activeLoaners.length > 0 && (
+                <Badge tone="neutral">{port.activeLoaners.length} unreturned</Badge>
+              )}
+              {port.events.length > 0 && (
+                <Badge tone="neutral">{port.events.length} events</Badge>
+              )}
               {lastOutcome && <Badge tone="ok">{lastOutcome}</Badge>}
             </div>
             <DataTable
@@ -434,13 +440,13 @@ export function Custody({ bare }: { bare?: boolean } = {}) {
             <h3 className="ui-section-title">Shift snapshot</h3>
             <div className="ui-form-row ui-form-measure">
               <Field label="From">
-                <Input value={shiftFrom} onChange={(e) => setShiftFrom(e.target.value)} />
+                <Input value={shiftFrom} onChange={(e) => setShiftFrom(e.target.value)} aria-label="Shift from" />
               </Field>
               <Field label="To">
-                <Input value={shiftTo} onChange={(e) => setShiftTo(e.target.value)} />
+                <Input value={shiftTo} onChange={(e) => setShiftTo(e.target.value)} aria-label="Shift to" />
               </Field>
               <Field label="Note">
-                <Input value={turnNote} onChange={(e) => setTurnNote(e.target.value)} />
+                <Input value={turnNote} onChange={(e) => setTurnNote(e.target.value)} aria-label="Turnover note" />
               </Field>
               <Button
                 variant="primary"

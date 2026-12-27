@@ -255,7 +255,7 @@ export function MroPickPath({ population, onNavigate }: Props) {
                         updateStatus(item.id, item.status === "issued" ? "in_crib" : "issued");
                       }}
                     >
-                      {item.status === "issued" ? "turn-in" : "issue"}
+                      {item.status === "issued" ? "Turn-In" : "Issue"}
                     </Button>
                     <Button
                       size="compact"
@@ -264,7 +264,7 @@ export function MroPickPath({ population, onNavigate }: Props) {
                         updateStatus(item.id, "missing");
                       }}
                     >
-                      flag
+                      Flag
                     </Button>
                   </div>
                 </div>
