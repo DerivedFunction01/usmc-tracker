@@ -18,6 +18,7 @@ async function fixtureDb() {
     "INSERT INTO items (id, location_id, qty_on_hand_num, canonical_name, name_as_written, part_number, nsn) VALUES ('ITM-1', 'LOC-A', 3, 'Widget', 'WIDGET', 'PN-1', '1000-00-000-0001')"
   );
   db.run("INSERT INTO kits VALUES ('KIT-1', 'Fixture Kit')");
+  db.run("INSERT INTO kit_members VALUES ('KIT-1', 'ITM-1')");
   return db;
 }
 
