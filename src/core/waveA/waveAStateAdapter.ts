@@ -126,7 +126,9 @@ export async function syncWaveAState(packSha256: string): Promise<SyncResult> {
   if (!env) {
     return { status: "SYNCED", baseHash: "", message: "no standing wave-a state to sync" };
   }
-  return bundle.syncAuth.syncState(env as unknown as StateSnapshotEnvelope);
+  return bundle.syncAuth.syncState(
+    env as unknown as StateSnapshotEnvelope<Record<string, unknown>>,
+  );
 }
 
 export async function loadWaveAState(packSha256: string): Promise<WaveAState> {

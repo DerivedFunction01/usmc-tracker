@@ -14,6 +14,12 @@
  * - the catalogue's binding for modeled assets: a catalogue model
  *   binds an item whose served record names the model, the model
  *   id standing as a whole token of the item's system or name.
+ *   A model keyed under a catalogue prefix (a leading alphabetic
+ *   segment and a numeric segment, struck for the catalogue's own
+ *   ordering) also binds by its short name, the id past the prefix
+ *   standing as one whole token, where that short name is unique
+ *   in the catalogue: the held instruments stand keyed this way
+ *   (MA-11), their served records naming the short name only.
  *
  * An item no served join names stands unbound, never guessed. */
 
@@ -118,5 +124,27 @@ export function resolveItemModelBinding(
     }
     if (best !== null) break;
   }
-  return best !== null ? { modelId: best, via: "catalogue" } : null;
+  if (best !== null) return { modelId: best, via: "catalogue" };
+  // The short-name leg (MA-11): a prefixed catalogue id binds by
+  // the name past its prefix where that name is the catalogue's
+  // only bearer of it, so an ambiguous short name binds nothing.
+  const shortNames = new Map<string, string | null>();
+  for (const modelId of catalogueModelIds) {
+    const segments = modelId.split("-");
+    if (segments.length < 3) continue;
+    if (!/^[A-Za-z]+$/.test(segments[0]) || !/^[0-9]+$/.test(segments[1])) continue;
+    const short = segments.slice(2).join("-").toUpperCase();
+    if (!short) continue;
+    shortNames.set(short, shortNames.has(short) ? null : modelId);
+  }
+  for (const field of fields) {
+    const tokens = new Set(fieldTokens(field));
+    let fieldBest: string | null = null;
+    for (const [short, modelId] of shortNames) {
+      if (modelId === null || !tokens.has(short)) continue;
+      if (fieldBest === null || modelId.length > fieldBest.length) fieldBest = modelId;
+    }
+    if (fieldBest !== null) return { modelId: fieldBest, via: "catalogue" };
+  }
+  return null;
 }
