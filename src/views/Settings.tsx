@@ -1,5 +1,6 @@
 import { Field, Input, SegmentedControl } from "../ui";
 import type { ThemePolarity } from "../core/domain/themeTypes";
+import { useAiAssist } from "../core/ports/waveA/useAiAssist";
 
 export interface SettingsProps {
   polarity: ThemePolarity;
@@ -29,6 +30,7 @@ export function Settings({
   onOperator,
   bare = false,
 }: SettingsProps) {
+  const aiAssist = useAiAssist();
   return (
     <div className="ui-view">
       {!bare && (
@@ -58,6 +60,19 @@ export function Settings({
           onChange={(v) => {
             if ((v === "on") !== motionEnabled) onToggleMotion();
           }}
+          options={[
+            { value: "on", label: "On" },
+            { value: "off", label: "Off" },
+          ]}
+        />
+      </div>
+      <h3 className="ui-section-title">AI assist</h3>
+      <div className="ui-form-row">
+        <span className="ui-muted">{aiAssist.standing.label}</span>
+        <SegmentedControl<"on" | "off">
+          ariaLabel="AI assist"
+          value={aiAssist.standing.state === "ready" ? "on" : "off"}
+          onChange={(v) => aiAssist.setEnabled(v === "on")}
           options={[
             { value: "on", label: "On" },
             { value: "off", label: "Off" },

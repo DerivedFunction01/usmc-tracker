@@ -8,8 +8,12 @@ import { getWaveABundle } from "../ports/waveA/waveABundle";
 import {
   loadSnapshotEnvelope,
   saveSnapshotEnvelope,
+  snapshotKey,
   type LoadedSnapshot,
 } from "./snapshotEnvelope";
+import type {
+  StagingDiffEnvelope, SyncResult,
+} from "../domain/adapterTypes";
 import type {
   CustodyEventRecord,
   DecisionActRecord,
@@ -91,9 +95,55 @@ async function saveState(
   await saveSnapshotEnvelope(SNAPSHOT_KEY, packSha256, state, etag, baseHash);
 }
 
+/* ---------------- Sync and staging diff (CP-31) ----------------- */
+
+/** The staging diff between two wave-a states, built by the
+ * seam's sync-auth member: the one conflict currency both
+ * adapters share. */
+export function stageStateDiff(
+  packSha256: string,
+  before: WaveAState,
+  after: WaveAState,
+  baseHash: string,
+  proposedHash: string,
+): StagingDiffEnvelope {
+  return getBundle(packSha256).syncAuth.buildStagingDiff(
+    before as unknown as Record<string, unknown>,
+    after as unknown as Record<string, unknown>,
+    baseHash,
+    proposedHash,
+  );
+}
+
+/** Sync the standing wave-a envelope through the sync-auth
+ * member: the adapter classifies the outcome (SYNCED, CONFLICT
+ * with its staging diff, or MANUAL_REVIEW). */
+export async function syncWaveAState(packSha256: string): Promise<SyncResult> {
+  const bundle = getBundle(packSha256);
+  const env = await bundle.storage.loadSnapshot<WaveAState>(
+    snapshotKey(SNAPSHOT_KEY, packSha256),
+  );
+  if (!env) {
+    return { status: "SYNCED", baseHash: "", message: "no standing wave-a state to sync" };
+  }
+  return bundle.syncAuth.syncState(env);
+}
+
 export async function loadWaveAState(packSha256: string): Promise<WaveAState> {
   const { state } = await loadEnvelope(packSha256);
   return state;
+}
+
+/** Save a whole wave-a state carried from elsewhere (the records
+ * pack's wave-a entry, CP-29): normalized onto the standing form
+ * and saved through the envelope pair, so a pack import restores
+ * the record sets the pack carries. */
+export async function saveWaveAState(
+  packSha256: string,
+  raw: Partial<WaveAState>,
+): Promise<void> {
+  const { etag, baseHash } = await loadEnvelope(packSha256);
+  await saveState(packSha256, normalizeState(packSha256, raw), etag, baseHash);
 }
 
 export async function listTriageDecisions(packSha256: string): Promise<TriageDecisionRecord[]> {

@@ -5,6 +5,9 @@ import { api } from "./api";
 import { store } from "./core/instance";
 import { normalizePackKey } from "./core/packIsolation";
 import { registerWaveABundleFactory } from "./core/ports/waveA/waveABundle";
+import {
+  AdapterMember, registerWorkingStateMembers,
+} from "./core/workstate";
 import { App } from "./shell/App";
 import tokensCss from "./ui/tokens.css";
 import primitivesCss from "./ui/primitives.css";
@@ -22,6 +25,12 @@ declare global {
 
 window.TrackerApp = api;
 window.TrackerAdapters = createAdapters("");
+// The working-state composite's adapter member (CP-28, CP-30):
+// the seam's storage member stands in the composite's selection
+// path, registered here by the composition root.
+registerWorkingStateMembers(() => [
+  new AdapterMember(createAdapters("").storage),
+]);
 // A wave-a bundle's mos identity is the mounted pack's registry id when
 // the requested lineage sha is the loaded records pack's own: the hosted
 // server resolves registry ids, never lineage shas, and the sha itself

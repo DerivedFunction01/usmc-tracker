@@ -22,6 +22,9 @@ import { CountGrid } from "./CountGrid";
 import { PrintableCountSheet } from "./PrintableCountSheet";
 import { PrintStudio } from "../PrintStudio";
 import { SmartPasteImporter } from "./SmartPasteImporter";
+import { TranscriptionConfirmPanel } from "./TranscriptionConfirmPanel";
+import { TurnoverPanel } from "./TurnoverPanel";
+import { WorkbookIntakePanel } from "./WorkbookIntakePanel";
 import {
   buildDeltaCsvBom,
   buildDeltaJsonPack,
@@ -43,7 +46,7 @@ import {
   type IoCountEntry,
 } from "../../../core/ports/facades/io";
 
-type IoSubTab = "paste" | "grid" | "print" | "export" | "audit";
+type IoSubTab = "paste" | "intake" | "grid" | "print" | "export" | "audit";
 
 export interface IoWorkspacePanelProps {
   operator: string;
@@ -315,6 +318,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
         onSelect={(id) => setActiveTab(id as IoSubTab)}
         tabs={[
           { id: "paste", label: "Import", icon: <FileInputIcon size={14} aria-hidden="true" />, testId: "io-tab-paste" },
+          { id: "intake", label: "Intake", icon: <FileInputIcon size={14} aria-hidden="true" />, testId: "io-tab-intake" },
           { id: "grid", label: "Grid", icon: <Grid3x3 size={14} aria-hidden="true" />, testId: "io-tab-grid" },
           { id: "print", label: "Print", icon: <Printer size={14} aria-hidden="true" />, testId: "io-tab-print" },
           { id: "export", label: "Export", icon: <Download size={14} aria-hidden="true" />, testId: "io-tab-export" },
@@ -328,6 +332,23 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
           batchId={activeBatchId}
           onCommitRows={(updates, src, note) => commitBatch(updates, src, note)}
         />
+      )}
+
+      {activeTab === "intake" && (
+        <div className="io-intake-stack">
+          <TranscriptionConfirmPanel
+            catalog={catalog}
+            batchId={activeBatchId}
+            operator={operator}
+            onCommitRows={(updates, src, note) => commitBatch(updates, src, note)}
+          />
+          <WorkbookIntakePanel
+            catalog={catalog}
+            batchId={activeBatchId}
+            onCommitRows={(updates, src, note) => commitBatch(updates, src, note)}
+          />
+          <TurnoverPanel catalog={catalog} counts={counts} scopeLabel="Standing population" />
+        </div>
       )}
 
       {activeTab === "grid" && (

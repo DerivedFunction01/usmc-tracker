@@ -338,12 +338,12 @@ ${DRIVER_PREAMBLE}
     results.attachedAsset = assetId;
     check("proof 4: a photograph attaches as an original plus a display rendition",
       /^AST-/.test(assetId), assetId);
-    const exported = await api.exportRecordsPack("roundtrip");
+    const exported = await api.exportRecordsPack({ id: "roundtrip", label: "roundtrip", role: "harness" });
     results.exportedPackId = exported.manifest.pack_id;
     results.exportedParent = exported.manifest.parent_pack_id;
     results.exportedBytes = exported.bytes.length;
     results.exportRecordsB64 = bytesToB64(exported.bytes);
-    const delta = await api.exportAssetDelta("roundtrip");
+    const delta = await api.exportAssetDelta({ id: "roundtrip", label: "roundtrip", role: "harness" });
     results.deltaBytes = delta ? delta.length : 0;
     results.exportDeltaB64 = delta ? bytesToB64(delta) : "";
     check("proof 5: records pack exported; asset-delta pack produced for the new photo",

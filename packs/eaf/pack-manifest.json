@@ -20,6 +20,9 @@
   "triage_holds": false,
   "work_packages": false
  },
+ "entry_count": 317,
+ "format_counts": {"obj": 121, "json": 102, "svg": 94},
+ "entry_count_convention": "assets_only_excluding_manifest",
  "counts": {
   "assets": 317,
   "assemblies": 0,

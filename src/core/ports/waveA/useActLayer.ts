@@ -8,9 +8,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { store } from "../../instance";
 import {
+  deriveContainerSealStanding,
   deriveKitSplits,
   deriveLocationLevels,
   getProgrammeExposureSummary,
+  type ContainerSealStanding,
   type KitSplitSummary,
   type LocationLevel,
 } from "../../queries";
@@ -252,6 +254,16 @@ export function useProgrammeExposure(): ProgrammeExposureSummary | null {
     if (!db) return null;
     return getProgrammeExposureSummary(db);
   }, [db, version]);
+}
+
+export function useContainerSealStanding(locationId: string | null): ContainerSealStanding | null {
+  const version = useStoreVersion();
+  const db = store.db;
+  return useMemo(() => {
+    void version;
+    if (!db || !locationId) return null;
+    return deriveContainerSealStanding(db, locationId);
+  }, [db, version, locationId]);
 }
 
 export function useLocationLevels(): LocationLevel[] {

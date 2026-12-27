@@ -9,6 +9,7 @@ import {
   recordReceipt, attachPhoto, type CloseAccounting, type LineActInput,
 } from "./core/sessions";
 import type { VarianceReasonCode } from "./core/domain/governance/countContracts";
+import type { SessionIdentity } from "./core/domain/persistence";
 
 export const api = {
   version: 1,
@@ -72,8 +73,8 @@ export const api = {
       selection: store.report.workingStateSelection,
     };
   },
-  async exportRecordsPack(exporter: string) { return store.exportRecordsPack(exporter); },
-  async exportAssetDelta(exporter: string) { return store.exportAssetDelta(exporter); },
+  async exportRecordsPack(identity: SessionIdentity) { return store.exportRecordsPack(identity); },
+  async exportAssetDelta(identity: SessionIdentity) { return store.exportAssetDelta(identity); },
   async plateImageUrl(plateId: string) {
     const images = store.plateImages(plateId);
     for (const img of images) {

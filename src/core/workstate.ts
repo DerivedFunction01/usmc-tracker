@@ -322,12 +322,117 @@ export class MemoryMember implements WorkingStateMember {
   }
 }
 
+/* ------------------- Adapter member (CP-28, CP-30) ------------ */
+
+import type {
+  StateSnapshotEnvelope, StorageAdapter,
+} from "./domain/adapterTypes";
+
+const ADAPTER_WORKING_KEY = "working-state";
+
+function bytesToBase64(bytes: Uint8Array): string {
+  let binary = "";
+  const CHUNK = 0x8000;
+  for (let i = 0; i < bytes.length; i += CHUNK) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + CHUNK));
+  }
+  return btoa(binary);
+}
+
+function base64ToBytes(text: string): Uint8Array {
+  const binary = atob(text);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
+interface AdapterWorkingPayload {
+  dbBase64: string;
+  sentinel: Sentinel;
+}
+
+class AdapterWorkingState implements WorkingStateStore {
+  readonly form: string;
+
+  constructor(private adapter: StorageAdapter) {
+    this.form = `adapter storage (${adapter.backendLabel})`;
+  }
+
+  async save(state: WorkingState): Promise<void> {
+    const envelope: StateSnapshotEnvelope<AdapterWorkingPayload> = {
+      mosId: this.adapter.mosId,
+      baseHash: "",
+      updatedAt: new Date().toISOString(),
+      state: {
+        dbBase64: bytesToBase64(state.dbBytes),
+        sentinel: state.sentinel,
+      },
+    };
+    const result = await this.adapter.saveSnapshot(envelope, ADAPTER_WORKING_KEY);
+    if (!result.ok) throw new Error(`adapter working-state save refused: ${result.message}`);
+  }
+
+  async load(): Promise<WorkingState | null> {
+    const env = await this.adapter.loadSnapshot<AdapterWorkingPayload>(ADAPTER_WORKING_KEY);
+    if (!env || !env.state.dbBase64 || !env.state.sentinel) return null;
+    return {
+      dbBytes: base64ToBytes(env.state.dbBase64),
+      sentinel: env.state.sentinel,
+    };
+  }
+
+  async clear(): Promise<void> {
+    const envelope: StateSnapshotEnvelope<AdapterWorkingPayload> = {
+      mosId: this.adapter.mosId,
+      baseHash: "",
+      updatedAt: new Date().toISOString(),
+      state: { dbBase64: "", sentinel: null as unknown as Sentinel },
+    };
+    await this.adapter.saveSnapshot(envelope, ADAPTER_WORKING_KEY);
+  }
+}
+
+/** A composite member served by the seam's StorageAdapter: the
+ * working-state composite as the storage boundary's own member,
+ * not a second seam beside it (CP-30's cure form, CP-28's register
+ * door). Constructed by the composition root with the bundle's
+ * storage member and injected into the member list. */
+export class AdapterMember implements WorkingStateMember {
+  readonly name = "adapter";
+
+  constructor(private adapter: StorageAdapter) {}
+
+  async open(): Promise<WorkingStateStore> {
+    const store = new AdapterWorkingState(this.adapter);
+    await withTimeout(store.load(), "adapter working-state probe");
+    return store;
+  }
+}
+
 /* --------------------------- The seam -------------------------- */
 
+/** Extra members the composition root registers (the adapter
+ * member, CP-28/CP-30): injected at open, between the OPFS member
+ * and the IndexedDB floor, so the seam's storage member stands in
+ * the selection path with its probe recorded. */
+let extraMemberProvider: (() => WorkingStateMember[]) | null = null;
+
+export function registerWorkingStateMembers(
+  provider: () => WorkingStateMember[],
+): void {
+  extraMemberProvider = provider;
+}
+
 /** The member list, in selection order: the OPFS member first,
- * the IndexedDB floor second, session memory last. */
+ * the composition root's registered members next, the IndexedDB
+ * floor second, session memory last. */
 export function defaultMembers(): WorkingStateMember[] {
-  return [new OpfsMember(), new IndexedDbMember(), new MemoryMember()];
+  return [
+    new OpfsMember(),
+    ...(extraMemberProvider ? extraMemberProvider() : []),
+    new IndexedDbMember(),
+    new MemoryMember(),
+  ];
 }
 
 export async function openWorkingState(

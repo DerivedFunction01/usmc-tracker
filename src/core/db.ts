@@ -63,6 +63,10 @@ CREATE TABLE pack_lineage (
   seq INTEGER PRIMARY KEY AUTOINCREMENT, parent_pack_id TEXT, exporter TEXT,
   exported_at TEXT, note TEXT
 );
+CREATE TABLE tombstones (
+  asset_id TEXT PRIMARY KEY, storage_key TEXT, sha256 TEXT,
+  byte_size INTEGER, removed_at TEXT, removed_by TEXT, reason TEXT
+);
 `;
 
 let sqlPromise: Promise<Awaited<ReturnType<typeof initSqlJs>>> | null = null;
@@ -118,7 +122,9 @@ export class TrackerDb {
         ? "id"
         : table === "served_derivations" && otherCols.includes("name")
           ? "name"
-          : null;
+          : table === "tombstones" && otherCols.includes("asset_id")
+            ? "asset_id"
+            : null;
       if (!identity || !myCols.has(identity)) continue;
       const shared = otherCols.filter((c) => myCols.has(c));
       if (shared.length === 0) continue;
@@ -146,6 +152,45 @@ export class TrackerDb {
       if (added > 0) merged[table] = added;
     }
     return merged;
+  }
+
+  /** Record an asset removal as a tombstone (CP-27) and mark the
+   * asset row removed, in one act: the tombstone carries the
+   * payload's content address and the removing act's signature
+   * (serialized), so the removal stands proven in the pack. */
+  recordTombstone(tombstone: {
+    assetId: string; storageKey: string; sha256: string; byteSize: number;
+    removedAt: string; removedBy: unknown; reason: string;
+  }): void {
+    this.ensureTombstones();
+    this.db.run(
+      `INSERT OR REPLACE INTO tombstones
+         (asset_id, storage_key, sha256, byte_size, removed_at, removed_by, reason)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [tombstone.assetId, tombstone.storageKey, tombstone.sha256,
+       tombstone.byteSize, tombstone.removedAt,
+       JSON.stringify(tombstone.removedBy), tombstone.reason] as never[],
+    );
+    this.db.run(
+      "UPDATE assets SET status = 'payload_removed' WHERE id = ?",
+      [tombstone.assetId] as never[],
+    );
+  }
+
+  private ensureTombstones(): void {
+    this.db.exec(
+      `CREATE TABLE IF NOT EXISTS tombstones (
+         asset_id TEXT PRIMARY KEY, storage_key TEXT, sha256 TEXT,
+         byte_size INTEGER, removed_at TEXT, removed_by TEXT, reason TEXT
+       )`,
+    );
+  }
+
+  tombstoneRows(): Row[] {
+    this.ensureTombstones();
+    return this.query(
+      "SELECT asset_id, storage_key, sha256, byte_size, removed_at, removed_by, reason FROM tombstones ORDER BY asset_id",
+    );
   }
 
   query(sqlText: string, params: unknown[] = []): Row[] {

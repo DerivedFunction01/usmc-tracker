@@ -688,7 +688,7 @@ export function App() {
         </Suspense>
       </Drawer>
 
-      <PacksDrawer open={packsOpen} onClose={() => setPacksOpen(false)} operator={operator} />
+      <PacksDrawer open={packsOpen} onClose={() => setPacksOpen(false)} />
       <Suspense fallback={null}>
         <IdentifySheet
           open={identifyOpen}

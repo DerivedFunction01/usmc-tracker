@@ -6,6 +6,10 @@ import {
   type MemberSelection,
 } from "./workstate";
 import { sha256Hex } from "./hash";
+import {
+  createTombstone, signatureLine, stampAct,
+  type SessionIdentity, type TombstoneRecord,
+} from "./domain/persistence";
 import starterRecordsByPack from "virtual:starter-records";
 import { lazyPackDataKey } from "./lazyPackData";
 import {
@@ -21,8 +25,11 @@ import {
 } from "./packIsolation";
 import {
   readPack, readManifest, writeRecordsPack, writeAssetPack, PACK_MANIFEST_NAME,
+  readWaveAState,
   type RecordsManifest, type AssetManifest,
 } from "./packio";
+import { loadWaveAState, saveWaveAState } from "./waveA/waveAStateAdapter";
+import type { WaveAState } from "./domain/waveATypes";
 
 export interface ImportReport {
   kind: string;
@@ -324,6 +331,56 @@ export class TrackerStore {
     ) as unknown as RequiredAsset[];
   }
 
+  /** Remove an asset's payload (CP-27): the removal writes a
+   * tombstone record carrying the payload's content address and
+   * the session identity's act stamp (CP-32), drops the held
+   * payload, and marks the asset removed, so the removal stands
+   * proven and travels with the pack. Returns the tombstone, or
+   * null where the asset does not stand in the records. */
+  removeAssetPayload(
+    assetId: string,
+    identity: SessionIdentity,
+    reason: string,
+    at: string,
+  ): TombstoneRecord | null {
+    if (!this.db) return null;
+    const row = this.db.queryOne(
+      "SELECT id, storage_key, sha256, byte_size FROM assets WHERE id = ?",
+      [assetId],
+    );
+    if (!row) return null;
+    const tombstone = createTombstone(
+      {
+        id: String(row.id),
+        storageKey: String(row.storage_key ?? ""),
+        sha256: String(row.sha256 ?? ""),
+        byteSize: Number(row.byte_size ?? 0),
+      },
+      stampAct(identity, at),
+      reason,
+    );
+    this.db.recordTombstone(tombstone);
+    this.sessionAssets.delete(tombstone.storageKey);
+    this.emit();
+    return tombstone;
+  }
+
+  /** The pack's tombstone records, served ready for the surfaces
+   * and for pack export. */
+  tombstones(): TombstoneRecord[] {
+    if (!this.db) return [];
+    return this.db.tombstoneRows().map((r) => ({
+      schema: "tracker-tombstone-v1",
+      assetId: String(r.asset_id),
+      storageKey: String(r.storage_key ?? ""),
+      sha256: String(r.sha256 ?? ""),
+      byteSize: Number(r.byte_size ?? 0),
+      removedAt: String(r.removed_at ?? ""),
+      removedBy: JSON.parse(String(r.removed_by ?? "{}")) as TombstoneRecord["removedBy"],
+      reason: String(r.reason ?? ""),
+    }));
+  }
+
   async missingAssets(): Promise<RequiredAsset[]> {
     if (!this.cache) return this.requiredAssets();
     const missing: RequiredAsset[] = [];
@@ -489,6 +546,12 @@ export class TrackerStore {
     this.db?.close();
     this.db = await TrackerDb.open(dbBytes);
     this.manifest = manifest;
+    // A records pack carrying its wave-a record sets (CP-29)
+    // restores them through the snapshot seam on import.
+    const carriedWaveA = readWaveAState<WaveAState>(files);
+    if (carriedWaveA) {
+      await saveWaveAState(manifest.pack_id, carriedWaveA);
+    }
     this.resetServedIndex();
     this.sentinel = {
       packId: manifest.pack_id,
@@ -708,9 +771,14 @@ export class TrackerStore {
     return row ? (JSON.parse(String(row.payload)) as T) : null;
   }
 
-  async exportRecordsPack(exporter: string): Promise<{ bytes: Uint8Array; manifest: RecordsManifest }> {
+  /** Export the records pack. Authorship is the session
+   * identity's act stamp (CP-32): the exporter face on the
+   * manifest, the lineage, and the sentinel derives from the
+   * stamp, never from a free-text argument. */
+  async exportRecordsPack(identity: SessionIdentity): Promise<{ bytes: Uint8Array; manifest: RecordsManifest }> {
     if (!this.db || !this.manifest) throw new Error("no records pack is open");
     const now = new Date().toISOString();
+    const exporter = signatureLine(stampAct(identity, now));
     this.db.run(
       "INSERT INTO pack_lineage (parent_pack_id, exporter, exported_at, note) VALUES (?, ?, ?, ?)",
       [this.manifest.pack_id, exporter, now, "exported from the static app"]
@@ -727,7 +795,9 @@ export class TrackerStore {
       db_sha256: packId,
       db_bytes: dbBytes.length,
     };
-    const bytes = writeRecordsPack(dbBytes, manifest);
+    // The wave-a record sets ride the records pack (CP-29).
+    const waveAState = await loadWaveAState(this.manifest.pack_id).catch(() => null);
+    const bytes = writeRecordsPack(dbBytes, manifest, waveAState);
     this.manifest = manifest;
     if (this.sentinel) {
       this.sentinel = {
@@ -747,8 +817,10 @@ export class TrackerStore {
     return { bytes, manifest };
   }
 
-  async exportAssetDelta(exporter: string): Promise<Uint8Array | null> {
+  async exportAssetDelta(identity: SessionIdentity): Promise<Uint8Array | null> {
     if (!this.sessionAssets.size) return null;
+    const exporter = signatureLine(
+      stampAct(identity, new Date().toISOString()));
     const carried = [...this.sessionAssets.values()].map((a) => ({
       id: a.assetId,
       storage_key: a.storageKey,

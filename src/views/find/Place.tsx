@@ -24,6 +24,7 @@ import {
   snapTargetsForFamily,
   useAnalytics,
   useCountSession,
+  useContainerSealStanding,
   useGroupedFamilies,
   useLocationLevels,
   useLocationTree,
@@ -62,6 +63,7 @@ export function Place({ selectedNodeId, onSelectNode, operator, onOpenSession }:
   const tree = useLocationTree(selectedNodeId);
   const counts = useCountSession(null);
   const levels = useLocationLevels();
+  const sealStanding = useContainerSealStanding(selectedNodeId);
   const analytics = useAnalytics();
   const overlay = useSpatialOverlay(analytics.population);
   const grouped = useGroupedFamilies(analytics.population);
@@ -426,6 +428,27 @@ export function Place({ selectedNodeId, onSelectNode, operator, onOpenSession }:
                           level.shortfallItemCount > 0
                             ? `${level.shortfallItemCount} items short, ${level.shortQtyTotal.toLocaleString()} units short`
                             : "None",
+                      },
+                      {
+                        label: "Seal standing at this location",
+                        value: !sealStanding || sealStanding.sealNumber === null
+                          ? "No seal record stands"
+                          : sealStanding.sealIntact
+                            ? `Seal ${sealStanding.sealNumber} intact since ${sealStanding.sealedOn ?? "an unrecorded date"}; contents standing inherited from the full check ${sealStanding.lastFullCheckOn ?? "not named"}${sealStanding.lastFullCheckBy ? ` by ${sealStanding.lastFullCheckBy}` : ""}; the seal certifies no recorded opening since that check`
+                            : `Seal ${sealStanding.sealNumber} broken ${sealStanding.sealBrokenOn ?? ""}; no inheritance stands`,
+                      },
+                      {
+                        label: "Earliest due among contents",
+                        value: !sealStanding || sealStanding.dueStanding === "non_computable"
+                          ? "Not computable from served data"
+                          : `${sealStanding.earliestDue} (${sealStanding.earliestDueItemId})`,
+                      },
+                      {
+                        label: "Configured level at this location",
+                        value:
+                          level.standing === "non_computable"
+                            ? "Not computable, no level configured"
+                            : `${level.minQty === null ? "No minimum" : `Minimum ${level.minQty.toLocaleString()}`}, ${level.maxQty === null ? "no maximum" : `maximum ${level.maxQty.toLocaleString()}`}, standing ${level.standing === "below_min" ? "below minimum" : level.standing === "above_max" ? "above maximum" : "within level"}`,
                       },
                     ]}
                   />

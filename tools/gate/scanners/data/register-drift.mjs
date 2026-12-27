@@ -19,7 +19,10 @@ export function scan(root) {
 
   for (const pack of packs) {
     const rel = `packs/${pack}/manifest.json`;
-    const mp = path.join(root, rel);
+    const altRel = `packs/${pack}/pack-manifest.json`;
+    const mp = fs.existsSync(path.join(root, rel))
+      ? path.join(root, rel)
+      : path.join(root, altRel);
     if (!fs.existsSync(mp)) continue;
     const parsed = readJsonSafe(mp);
     if (!parsed.ok || !parsed.data) {

@@ -107,6 +107,7 @@ export {
   useChecklistTemplates,
   useItemCustodyEvents,
   useItemMovements,
+  useContainerSealStanding,
   useKitSplits,
   useLifecycleActs,
   useLocationLevels,
@@ -170,4 +171,4 @@ export type { DowntimePacket, KitSplitSummary, LocationLevel, RecordsExportRow }
 export type { ViewKey, ParsedRoute } from "../routing";
 export { foldSeedForHash, readinessSeedForHash, locateLanding, type LocateLanding, type RegisterFoldSeed } from "../routing";
 export { buildLocateRoute, type LocateRoute } from "../domain/locateRoute";
-export { isPackManifestEntryName, parsePackManifest, readAndHashZip, type VerifiedZipPack } from "./packs/useZipPack";
+export { isPackManifestEntryName, parsePackManifest, readAndHashZip, verifySpatialZipManifest, type VerifiedZipPack, type SpatialZipIntakeResult } from "./packs/useZipPack";

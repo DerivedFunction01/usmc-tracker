@@ -7,6 +7,16 @@ import type { PackDivergence, RequiredAsset, StorageReport } from "../../store";
 import type { Sentinel } from "../../workstate";
 import { getRegisteredPacks, normalizePackKey } from "../../packIsolation";
 import { useStoreVersion } from "../store/useStoreSubscription";
+import { getActiveOperatorId } from "../../waveA/waveAStateAdapter";
+import type { SessionIdentity } from "../../domain/persistence";
+
+/** The session identity for export stamps (CP-32): read from the
+ * seam's identity member through the wave-a adapter, the identity
+ * port's standing caller, never typed into a form. */
+function sessionIdentity(): SessionIdentity {
+  const label = getActiveOperatorId(store.manifest?.pack_id ?? "");
+  return { id: label, label, role: "operator" };
+}
 
 export interface PacksPort {
   ready: boolean;
@@ -27,8 +37,8 @@ export interface PacksPort {
   unloadPack: () => Promise<void>;
   importRecordsPack: (file: File) => Promise<void>;
   importAssetPack: (file: File) => Promise<void>;
-  exportRecordsPack: (operator: string) => Promise<void>;
-  exportAssetDelta: (operator: string) => Promise<void>;
+  exportRecordsPack: () => Promise<void>;
+  exportAssetDelta: () => Promise<void>;
 }
 
 export function usePacks(): PacksPort {
@@ -88,9 +98,9 @@ export function usePacks(): PacksPort {
     }
   }, [note]);
 
-  const exportRecordsPack = useCallback(async (operator: string) => {
+  const exportRecordsPack = useCallback(async () => {
     try {
-      const { bytes, manifest } = await store.exportRecordsPack(operator || "operator");
+      const { bytes, manifest } = await store.exportRecordsPack(sessionIdentity());
       download(bytes, `records-pack-${manifest.population}-export.zip`);
       note(`records pack exported: ${bytes.length} bytes`);
     } catch (err) {
@@ -98,8 +108,8 @@ export function usePacks(): PacksPort {
     }
   }, [note]);
 
-  const exportAssetDelta = useCallback(async (operator: string) => {
-    const bytes = await store.exportAssetDelta(operator || "operator");
+  const exportAssetDelta = useCallback(async () => {
+    const bytes = await store.exportAssetDelta(sessionIdentity());
     if (!bytes) {
       note("no new asset payloads this session; no asset-delta pack to export");
       return;
