@@ -70,3 +70,15 @@ export { deriveContainerSealStanding } from "./queries/containerSeal";
 export type { ContainerSealStanding } from "./queries/containerSeal";
 export { deriveDowntimePacket, listRecordsForExport } from "./queries/exports";
 export type { DowntimePacket, RecordsExportRow } from "./queries/exports";
+export {
+  addKitMember,
+  createRegisterItem,
+  createRegisterKit,
+  createRegisterLocation,
+  updateRegisterItem,
+} from "./queries/registerRecords";
+export {
+  deriveShortfallEvidence,
+  listItemEvidenceAttachments,
+} from "./queries/evidence";
+export type { EvidenceAttachment, ShortfallEvidence } from "./queries/evidence";

@@ -13,6 +13,7 @@ import type {
   LifecycleActRecord,
   LocationMovementRecord,
   QueueResolutionAct,
+  TurnoverSnapshotRecord,
 } from "../waveATypes";
 import { deepFreeze } from "./recordGovernance";
 import { isValidIsoTimestamp } from "../../utils/dates";
@@ -666,4 +667,229 @@ export function buildLocationMovementRecord(
     reason,
   };
   return deepFreeze(record);
+}
+
+export interface RegisterItemDraft {
+  readonly itemId: string;
+  readonly name: string;
+  readonly author: string;
+  readonly locationId?: string | null;
+  readonly plateId?: string | null;
+  readonly calloutNo?: string | null;
+  readonly qtyOnHand?: number | null;
+  readonly partNumber?: string | null;
+  readonly nsn?: string | null;
+  readonly cage?: string | null;
+  readonly configuration?: string | null;
+  readonly systemOrKit?: string | null;
+  readonly recordedAtIso?: string;
+}
+
+export interface RegisterItemRecord {
+  readonly itemId: string;
+  readonly name: string;
+  readonly author: string;
+  readonly locationId: string | null;
+  readonly plateId: string | null;
+  readonly calloutNo: string | null;
+  readonly qtyOnHand: number | null;
+  readonly partNumber: string | null;
+  readonly nsn: string | null;
+  readonly cage: string | null;
+  readonly configuration: string | null;
+  readonly systemOrKit: string | null;
+  readonly recordedAtIso: string;
+}
+
+function optionalQty(value: number | null | undefined, fieldName: string): number | null {
+  if (value === undefined || value === null) return null;
+  if (!Number.isFinite(value) || value < 0) {
+    throw new Error(`Workflow validation failed: ${fieldName} must be a non-negative number.`);
+  }
+  return value;
+}
+
+/**
+ * CP-09 / IO-21: Validate and build a register item creation record.
+ * The creation act is served with its author and date, in the act
+ * layer's standing form; the write itself lands through the register
+ * record queries, which refuse an identity that already stands.
+ */
+export function buildRegisterItemRecord(
+  draft: RegisterItemDraft
+): Readonly<RegisterItemRecord> {
+  const record: RegisterItemRecord = {
+    itemId: requireText(draft.itemId, "itemId"),
+    name: requireText(draft.name, "name"),
+    author: requireText(draft.author, "author"),
+    locationId: draft.locationId?.trim() || null,
+    plateId: draft.plateId?.trim() || null,
+    calloutNo: draft.calloutNo?.trim() || null,
+    qtyOnHand: optionalQty(draft.qtyOnHand, "qtyOnHand"),
+    partNumber: draft.partNumber?.trim() || null,
+    nsn: draft.nsn?.trim() || null,
+    cage: draft.cage?.trim() || null,
+    configuration: draft.configuration?.trim() || null,
+    systemOrKit: draft.systemOrKit?.trim() || null,
+    recordedAtIso: requireIso(draft.recordedAtIso, "recordedAtIso"),
+  };
+  return deepFreeze(record);
+}
+
+export interface RegisterItemEditPatch {
+  readonly name?: string;
+  readonly partNumber?: string | null;
+  readonly nsn?: string | null;
+  readonly cage?: string | null;
+  readonly configuration?: string | null;
+  readonly systemOrKit?: string | null;
+  readonly qtyOnHand?: number | null;
+}
+
+export interface RegisterItemEdit {
+  readonly itemId: string;
+  readonly author: string;
+  readonly editedAtIso: string;
+  readonly patch: Readonly<RegisterItemEditPatch>;
+}
+
+/**
+ * CP-09 / IO-21: Validate and build a register item edit. The patch
+ * carries only the fields the edit names; an edit naming no field is
+ * refused. Location stands outside the edit on purpose: a location
+ * change is a movement, and movements land as CP-24's append-only
+ * movement records, never as a field overwrite.
+ */
+export function buildRegisterItemEdit(
+  itemId: string,
+  patch: RegisterItemEditPatch,
+  author: string,
+  editedAtIso?: string
+): Readonly<RegisterItemEdit> {
+  const clean: RegisterItemEditPatch = {};
+  if (patch.name !== undefined) clean.name = requireText(patch.name, "name");
+  if (patch.partNumber !== undefined) clean.partNumber = patch.partNumber?.trim() || null;
+  if (patch.nsn !== undefined) clean.nsn = patch.nsn?.trim() || null;
+  if (patch.cage !== undefined) clean.cage = patch.cage?.trim() || null;
+  if (patch.configuration !== undefined) clean.configuration = patch.configuration?.trim() || null;
+  if (patch.systemOrKit !== undefined) clean.systemOrKit = patch.systemOrKit?.trim() || null;
+  if (patch.qtyOnHand !== undefined) clean.qtyOnHand = optionalQty(patch.qtyOnHand, "qtyOnHand");
+  if (Object.keys(clean).length === 0) {
+    throw new Error("Workflow validation failed: an edit must name at least one field.");
+  }
+  const record: RegisterItemEdit = {
+    itemId: requireText(itemId, "itemId"),
+    author: requireText(author, "author"),
+    editedAtIso: requireIso(editedAtIso, "editedAtIso"),
+    patch: clean,
+  };
+  return deepFreeze(record);
+}
+
+export interface RegisterNamedRecordDraft {
+  readonly recordId: string;
+  readonly name: string;
+  readonly author: string;
+  readonly parentId?: string | null;
+  readonly recordedAtIso?: string;
+}
+
+export interface RegisterNamedRecord {
+  readonly recordId: string;
+  readonly name: string;
+  readonly author: string;
+  readonly parentId: string | null;
+  readonly recordedAtIso: string;
+}
+
+function buildRegisterNamedRecord(
+  draft: RegisterNamedRecordDraft,
+  kindLabel: string
+): Readonly<RegisterNamedRecord> {
+  const record: RegisterNamedRecord = {
+    recordId: requireText(draft.recordId, `${kindLabel} id`),
+    name: requireText(draft.name, `${kindLabel} name`),
+    author: requireText(draft.author, "author"),
+    parentId: draft.parentId?.trim() || null,
+    recordedAtIso: requireIso(draft.recordedAtIso, "recordedAtIso"),
+  };
+  return deepFreeze(record);
+}
+
+/** CP-09 / IO-21: a kit record creation, in the same served form. */
+export function buildRegisterKitRecord(
+  draft: RegisterNamedRecordDraft
+): Readonly<RegisterNamedRecord> {
+  return buildRegisterNamedRecord(draft, "kit");
+}
+
+/** CP-09 / IO-21: a location record creation; its parent, where one
+ * is named, is validated by the write against the standing tree. */
+export function buildRegisterLocationRecord(
+  draft: RegisterNamedRecordDraft
+): Readonly<RegisterNamedRecord> {
+  return buildRegisterNamedRecord(draft, "location");
+}
+
+export interface TurnoverSignature {
+  readonly snapshotId: string;
+  readonly outgoingRoName: string | null;
+  readonly outgoingSignedAtIso: string | null;
+  readonly incomingRoName: string | null;
+  readonly incomingSignedAtIso: string | null;
+  readonly signedAtIso: string | null;
+  readonly isLocked: boolean;
+}
+
+/**
+ * CP-20 / IO-10: Sign a shift turnover snapshot. The turnover object
+ * is served and signed: the outgoing RO signs first, the incoming RO
+ * countersigns, and the two signatures are never the same person. The
+ * second signature completes the object: signedAtIso stands and the
+ * snapshot locks against any further signing. A locked snapshot, and
+ * a signature standing in the wrong order, are refused.
+ */
+export function signTurnoverSnapshot(
+  snapshot: TurnoverSnapshotRecord,
+  role: "outgoing" | "incoming",
+  signerName: string,
+  signedAtIso?: string
+): Readonly<TurnoverSnapshotRecord> {
+  const signer = requireText(signerName, "signerName");
+  const atIso = requireIso(signedAtIso, "signedAtIso");
+  if (snapshot.isLocked || snapshot.signedAtIso) {
+    throw new Error(
+      `Workflow validation failed: turnover snapshot ${snapshot.snapshotId} already stands signed and locked.`
+    );
+  }
+  const outgoing = snapshot.outgoingRoName?.trim() || null;
+  const incoming = snapshot.incomingRoName?.trim() || null;
+  if (role === "outgoing") {
+    if (outgoing) {
+      throw new Error("Workflow validation failed: the outgoing RO signature already stands.");
+    }
+    return deepFreeze({
+      ...snapshot,
+      outgoingRoName: signer,
+      outgoingSignedAtIso: atIso,
+    });
+  }
+  if (!outgoing) {
+    throw new Error("Workflow validation failed: the outgoing RO signs before the incoming RO.");
+  }
+  if (incoming) {
+    throw new Error("Workflow validation failed: the incoming RO signature already stands.");
+  }
+  if (signer === outgoing) {
+    throw new Error(
+      "Workflow validation failed: the incoming RO signature is never the outgoing RO's own."
+    );
+  }
+  return deepFreeze({
+    ...snapshot,
+    incomingRoName: signer,
+    incomingSignedAtIso: atIso,
+    signedAtIso: atIso,
+    isLocked: true,
+  });
 }
