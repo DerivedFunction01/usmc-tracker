@@ -1,6 +1,6 @@
 import type { CustodyEventRecord, Row } from "../../core/ports";
 import type { StatusTone } from "../../ui";
-import { cleanText, hasDisplayValue } from "../../core/ports/facades/labels";
+import { cleanText } from "../../core/ports/facades/labels";
 
 /** Row display derivations for the register surface: the name a
  * row stands under, its status tone, and the identity, quantity,
