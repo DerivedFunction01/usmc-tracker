@@ -225,7 +225,9 @@ export function CommandPalette({
                   <span className="ui-palette-name">{entry.name}</span>
                   <span className="ui-palette-meta">
                     {entry.hint && <span className="ui-palette-hint">{entry.hint}</span>}
-                    {section.type !== entry.type && <Badge tone="neutral">{entry.type}</Badge>}
+                    {section.type !== null && section.type !== entry.type && (
+                      <Badge tone="neutral">{entry.type}</Badge>
+                    )}
                   </span>
                 </button>
               );

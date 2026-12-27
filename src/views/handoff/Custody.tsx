@@ -200,9 +200,12 @@ export function Custody({ bare }: { bare?: boolean } = {}) {
     <div className="ui-view">
       <div className="ui-view-head">
         {!bare && <h2 className="ui-view-title">Custody and Shift Turnover</h2>}
-        <span className="ui-view-sub">{port.population || "Active Pack"}</span>
-        <Badge tone="neutral">{port.activeLoaners.length} loaners</Badge>
-        <Badge tone="neutral">{port.snapshots.length} snapshots</Badge>
+        {port.activeLoaners.length > 0 && (
+          <Badge tone="neutral">{port.activeLoaners.length} loaners</Badge>
+        )}
+        {port.snapshots.length > 0 && (
+          <Badge tone="neutral">{port.snapshots.length} snapshots</Badge>
+        )}
       </div>
       {banner && <StatusBanner tone="neutral">{banner}</StatusBanner>}
       <SectionTabs
@@ -233,7 +236,6 @@ export function Custody({ bare }: { bare?: boolean } = {}) {
                 />
                 <span className="ui-form-row">
                   <code>{activeItemId}</code>
-                  <span>{selectedOpt?.nomenclature ?? ""}</span>
                 </span>
               </Field>
               <Field label="Issued To (Person / Billet)">

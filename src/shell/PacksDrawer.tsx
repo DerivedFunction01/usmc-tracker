@@ -108,7 +108,7 @@ export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
         </div>
         {packs.manifest && (
           <div className="ui-form-row" data-testid="pack-summary-line">
-            <span>{packs.population}</span>
+            <span>{packs.manifest.display_name || packs.population}</span>
             <span className="ui-muted ui-tnum">{packs.itemCount.toLocaleString()} items</span>
           </div>
         )}

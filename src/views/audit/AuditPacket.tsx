@@ -53,7 +53,7 @@ export function AuditPacket() {
       </div>
 
       <div className="ui-form-row">
-        <h3 className="ui-section-title">{data.populationLabel} - Inspection Brief</h3>
+        <h3 className="ui-section-title">Inspection Brief</h3>
         <Badge tone={data.shortfallCount === 0 ? "ok" : "warn"} mono>
           {data.shortfallCount === 0 ? "NOMINAL (0 SHORTFALLS)" : `${data.shortfallCount} OPEN SHORTFALLS`}
         </Badge>
@@ -64,7 +64,6 @@ export function AuditPacket() {
         <h3 className="ui-section-title">1. Pack Integrity</h3>
         <KeyValueTable
           rows={[
-            { label: "Population", value: data.populationLabel },
             { label: "NAVSUP P-485 Closed Sessions", value: String(data.closedSessionsCount) },
             {
               label: "Lineage",
@@ -85,7 +84,7 @@ export function AuditPacket() {
       <section aria-label="Open shortfall classes">
         <h3 className="ui-section-title">2. Open Shortfall Classes ({data.shortfallCount})</h3>
         {data.shortfallsByClass.length === 0 ? (
-          <EmptyStrip message={`Zero open shortfalls recorded in ${data.populationLabel}.`} />
+          <EmptyStrip message="Zero open shortfalls recorded." />
         ) : (
           <DataTable
             columns={shortfallColumns}
@@ -102,7 +101,7 @@ export function AuditPacket() {
           rows={[
             { label: "Items missing NSN", value: data.ksdGaps.missingNsnCount.toLocaleString() },
             { label: "Items missing Part Number", value: data.ksdGaps.missingPartNumberCount.toLocaleString() },
-            { label: "Unanchored Raster Plates (0 callouts)", value: String(data.ksdGaps.unanchoredPlatesCount) },
+            { label: "Raster plates with no callouts", value: String(data.ksdGaps.unanchoredPlatesCount) },
           ]}
         />
       </section>
@@ -116,7 +115,6 @@ export function AuditPacket() {
                 label: "Linkage",
                 value: exposure.linkageStatus === "linked" ? "Linked by served programme" : "Unlinked register weight",
               },
-              { label: "Basis", value: exposure.disclosure },
               ...exposure.programmes.map((p) => ({
                 label: p.programmeId,
                 value: `${p.itemCount.toLocaleString()} items`,
