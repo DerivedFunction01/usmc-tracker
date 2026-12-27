@@ -1,6 +1,6 @@
 # Bounded Discovery Settled Persona Set (DA-SPEC-20261222-01, RP-231)
 
-- **Schema:** `persona-discovery-v1` (authored per `skills/persona_discovery/SKILL.md`)
+- **Schema:** `persona-discovery-v1` (authored per `skills/research/persona_discovery/SKILL.md`)
 - **Build Target:** Inventory Tracker G-C4 v3.15.0 (`checkpoint-023`)
 - **Scope Declaration:**
   - *In-Scope User Classes:* `P1` Expeditionary Airfield Technician (MOS 7011), `P2` Supply / Readiness Clerk (`CB-SF11`), `P3` Motor Transport Fleet Maintainer (MOS 3521/3531; pack `mos_id: "MOTOR-T"`).
