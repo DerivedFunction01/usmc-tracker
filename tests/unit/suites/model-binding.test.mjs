@@ -78,6 +78,26 @@ test("binding: a partial token binds nothing", () => {
   assert.equal(binding, null);
 });
 
+test("binding: a prefixed instrument model binds by its unique short name (MA-11)", () => {
+  const catalogue = [...CATALOGUE, "INS-01-PROBE-X9"];
+  const binding = resolveItemModelBinding(
+    { id: "ITM-INST-1", systemOrKit: "PROBE-X9 survey kit", name: "Survey probe case" },
+    JOIN,
+    catalogue,
+  );
+  assert.deepEqual(binding, { modelId: "INS-01-PROBE-X9", via: "catalogue" });
+});
+
+test("binding: an ambiguous short name binds nothing (MA-11)", () => {
+  const catalogue = [...CATALOGUE, "INS-01-PROBE-X9", "INS-02-PROBE-X9"];
+  const binding = resolveItemModelBinding(
+    { id: "ITM-INST-2", systemOrKit: "PROBE-X9 survey kit", name: "Survey probe case" },
+    JOIN,
+    catalogue,
+  );
+  assert.equal(binding, null);
+});
+
 test("binding: an unjoined, unmodeled item stands unbound", () => {
   const binding = resolveItemModelBinding(
     { id: "ITM-PLAIN-1", systemOrKit: "Field Matting", name: "Landing Mat Panel" },

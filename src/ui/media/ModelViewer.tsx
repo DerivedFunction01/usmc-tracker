@@ -166,6 +166,12 @@ export function ModelViewer({
   const [showTools, setShowTools] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const [hintDismissed, setHintDismissed] = useState(false);
+  const [portrait, setPortrait] = useState<boolean>(
+    () => typeof window !== "undefined" && window.innerHeight > window.innerWidth,
+  );
+  const [focusedOrthoKey, setFocusedOrthoKey] = useState<string | null>(null);
+  const [orthoZoom, setOrthoZoom] = useState(1.0);
+  const orthoCardRefs = useRef<Map<string, HTMLButtonElement | null>>(new Map());
   const [activeGroupIdx, setActiveGroupIdx] = useState<number | null>(null);
   const [hoveredGroupIdx, setHoveredGroupIdx] = useState<number | null>(null);
   const [hiddenGroups, setHiddenGroups] = useState<Record<number, boolean>>({});
@@ -290,9 +296,14 @@ export function ModelViewer({
     animateFocusTo({ cx: mesh.center[0], cy: mesh.center[1], cz: mesh.center[2], span: mesh.span });
   }, [mesh, animateFocusTo]);
 
-  const openFullscreen = useCallback(() => {
-    setFullscreen(true);
-    setHintDismissed(false);
+  // ZP-02: the axis form's first act, shared by the fullscreen
+  // form and the focused projection form (ZP-03): request
+  // landscape inside the gesture where the platform grants it.
+  // Where it does not, the rotate state stands in the fullscreen
+  // form (the portrait hint standing as a state with its own
+  // continue act, not a prompt), and the constrained axis sheds
+  // the ViewCube rail and stacks the ortho grid in the sheet.
+  const tryLockLandscape = useCallback(() => {
     try {
       const orient = screen.orientation as unknown as { lock?: (mode: string) => Promise<void> } | undefined;
       if (orient && typeof orient.lock === "function" && window.innerWidth < window.innerHeight) {
@@ -302,6 +313,49 @@ export function ModelViewer({
       // Orientation lock is optional and only attempted inside user gesture
     }
   }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const sync = () => setPortrait(window.innerHeight > window.innerWidth);
+    sync();
+    window.addEventListener("resize", sync);
+    window.addEventListener("orientationchange", sync);
+    return () => {
+      window.removeEventListener("resize", sync);
+      window.removeEventListener("orientationchange", sync);
+    };
+  }, []);
+
+  const openFullscreen = useCallback(() => {
+    setFullscreen(true);
+    setHintDismissed(false);
+    tryLockLandscape();
+  }, [tryLockLandscape]);
+
+  const openOrtho = useCallback(
+    (key: string) => {
+      setFocusedOrthoKey(key);
+      setOrthoZoom(1.0);
+      tryLockLandscape();
+    },
+    [tryLockLandscape],
+  );
+
+  const closeOrtho = useCallback(() => {
+    const key = focusedOrthoKey;
+    setFocusedOrthoKey(null);
+    if (!fullscreen) {
+      try {
+        const orient = screen.orientation as unknown as { unlock?: () => void } | undefined;
+        if (orient && typeof orient.unlock === "function") orient.unlock();
+      } catch {
+        // Ignore unlock failure
+      }
+    }
+    if (key) {
+      requestAnimationFrame(() => orthoCardRefs.current.get(key)?.focus({ preventScroll: true }));
+    }
+  }, [focusedOrthoKey, fullscreen]);
 
   const closeFullscreen = useCallback(() => {
     setFullscreen(false);
@@ -355,6 +409,7 @@ export function ModelViewer({
       if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === "Escape") {
+        if (focusedOrthoKey) { closeOrtho(); return; }
         if (fullscreen) { closeFullscreen(); return; }
         if (isolated || activeGroupIdx !== null) { setIsolated(false); setActiveGroupIdx(null); frameSelected(); }
         return;
@@ -372,7 +427,7 @@ export function ModelViewer({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [viewMode, fullscreen, closeFullscreen, isolated, activeGroupIdx, applyPreset, toggleIsolate, frameSelected]);
+  }, [viewMode, fullscreen, closeFullscreen, focusedOrthoKey, closeOrtho, isolated, activeGroupIdx, applyPreset, toggleIsolate, frameSelected]);
 
   useEffect(() => {
     if (viewMode !== "3d") return;
@@ -566,10 +621,10 @@ export function ModelViewer({
         </div>
       </div>
 
-      {fullscreen && !hintDismissed && (
-        <div className="amv-portrait-hint" role="status">
+      {fullscreen && portrait && !hintDismissed && (
+        <div className="amv-portrait-hint" role="status" data-testid="viewer-rotate-state">
           <span>Rotate to landscape for a wider view.</span>
-          <ToolbarButton onClick={() => setHintDismissed(true)}>Dismiss</ToolbarButton>
+          <ToolbarButton onClick={() => setHintDismissed(true)}>Continue in portrait</ToolbarButton>
         </div>
       )}
 
@@ -766,12 +821,22 @@ export function ModelViewer({
       ) : (
         <div className="amv-ortho-grid" data-testid="viewer-2d-ortho-grid">
           {orthoViews.map((ov) => (
-            <figure key={ov.key} className="amv-ortho-card">
-              <figcaption>{ov.title}</figcaption>
+            <button
+              key={ov.key}
+              type="button"
+              className="amv-ortho-card"
+              data-testid={`viewer-ortho-open-${ov.key}`}
+              aria-label={`Open the ${ov.title} projection at reading size`}
+              ref={(el) => {
+                orthoCardRefs.current.set(ov.key, el);
+              }}
+              onClick={() => openOrtho(ov.key)}
+            >
+              <span className="amv-ortho-caption">{ov.title}</span>
               <svg viewBox="0 0 120 96" className="amv-ortho-svg" role="img" aria-label={`${mesh.label} ${ov.title} orthographic projection`}>
                 <path d={ov.d} fill="none" stroke="var(--bi-ink)" strokeWidth="0.6" strokeLinejoin="round" />
               </svg>
-            </figure>
+            </button>
           ))}
         </div>
       )}
@@ -795,6 +860,43 @@ export function ModelViewer({
       })()}
     </section>
   );
+
+  // ZP-03: a projection opens focused at reading size, in the
+  // media viewer's focused form: one projection, its own zoom,
+  // Escape or Close returning to the grid as it stood.
+  const focusedOrtho = focusedOrthoKey
+    ? orthoViews.find((ov) => ov.key === focusedOrthoKey) ?? null
+    : null;
+  if (focusedOrtho && typeof document !== "undefined") {
+    return createPortal(
+      <div className="amv-fullscreen-backdrop" role="dialog" aria-modal="true" aria-label={`${mesh.label} ${focusedOrtho.title} projection`} data-testid="viewer-ortho-focused-dialog">
+        <div className="amv-head">
+          <h3>
+            {mesh.label} {focusedOrtho.title}
+          </h3>
+          <ToolbarButton onClick={closeOrtho}>Close</ToolbarButton>
+        </div>
+        <div className="amv-ortho-focused-stage">
+          <svg
+            viewBox="0 0 120 96"
+            className="amv-ortho-focused-svg"
+            style={{ transform: `scale(${orthoZoom})` }}
+            role="img"
+            aria-label={`${mesh.label} ${focusedOrtho.title} orthographic projection at reading size`}
+          >
+            <path d={focusedOrtho.d} fill="none" stroke="var(--bi-ink)" strokeWidth="0.6" strokeLinejoin="round" />
+          </svg>
+        </div>
+        <ZoomCluster
+          testIdPrefix="ortho"
+          zoom={orthoZoom}
+          onZoomChange={setOrthoZoom}
+          onReset={() => setOrthoZoom(1.0)}
+        />
+      </div>,
+      document.body,
+    );
+  }
 
   if (fullscreen && typeof document !== "undefined") {
     return createPortal(

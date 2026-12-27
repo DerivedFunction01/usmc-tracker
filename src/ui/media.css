@@ -93,7 +93,14 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
 .amv-zoom-label { display: inline-flex; align-items: center; gap: 4px; font-size: var(--type-caption-size); color: var(--bi-ink); }
 .amv-zoom-label input[type="range"] { width: 90px; }
 .amv-ortho-card { margin: 0; padding: 6px; border-radius: var(--radius-md-sm); border: 1px solid var(--bi-border-strong); background: var(--bi-surface); display: flex; flex-direction: column; gap: 4px; }
-.amv-ortho-card figcaption { font-size: var(--type-caption-size); font-weight: 700; color: var(--bi-ink-muted); text-transform: uppercase; text-align: center; }
+.amv-ortho-card figcaption, .amv-ortho-caption { font-size: var(--type-caption-size); font-weight: 700; color: var(--bi-ink-muted); text-transform: uppercase; text-align: center; }
+.amv-ortho-card { cursor: pointer; font: inherit; color: inherit; width: 100%; }
+.amv-ortho-focused-stage { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; overflow: auto; min-height: 0; }
+.amv-ortho-focused-svg { width: min(92vw, 140vh); height: auto; }
+@media (orientation: portrait) {
+  [data-testid="viewer-fullscreen-dialog"] .amv-vc-rail { display: none; }
+  [data-testid="viewer-fullscreen-dialog"] .amv-ortho-grid { grid-template-columns: minmax(0, 1fr); }
+}
 .amv-ortho-svg { display: block; width: 100%; height: auto; }
 .amv-seg { display: inline-flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--bi-border-strong); border-radius: var(--radius-xs); overflow: hidden; }
 .amv-seg .amv-mini-btn, .amv-seg .bi-nav-btn { border: none; border-right: 1px solid var(--bi-border-strong); border-radius: 0; }
