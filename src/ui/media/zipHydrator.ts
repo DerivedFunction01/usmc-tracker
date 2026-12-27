@@ -1,5 +1,5 @@
 /* Headless client-side .zip hydrator (G-C4 v2.7.0). */
-import { isPackManifestEntryName, parsePackManifest, readAndHashZip } from "../../core/ports";
+import { isPackManifestEntryName, parsePackManifest, readAndHashZip, verifySpatialZipManifest } from "../../core/ports";
 import type { EmbeddedMesh } from "./viewerMath";
 import type { Q5FamilyRecord } from "../../core/domain/itemProjections";
 
@@ -14,6 +14,11 @@ export interface HydratedZipResult {
   svgCount: number;
   jsonCount: number;
   packKind: "spatial-assets" | "q5-grouped-tools" | "generic-zip";
+  /** IO-11: standing only when the zip carried a spatial manifest and
+   * every entry verified against it. A refused intake loads nothing:
+   * models stands empty and the status line names the refusal. */
+  manifestVerified: boolean;
+  manifestRefusal: string;
   models: EmbeddedMesh[];
   svgNames: string[];
   q5Families: Q5FamilyRecord[] | null;
@@ -119,6 +124,25 @@ export async function hydrateSpatialZip(file: File): Promise<HydratedZipResult> 
   const rawBytes = new Uint8Array(await file.arrayBuffer());
 
   const { files, sha256, integrityTag } = await readAndHashZip(rawBytes);
+  const manifestResult = await verifySpatialZipManifest(files);
+  if (manifestResult && !manifestResult.accepted) {
+    return {
+      fileName: file.name,
+      byteLength: rawBytes.byteLength,
+      sha256,
+      entryCount: 0,
+      objCount: 0,
+      svgCount: 0,
+      jsonCount: 0,
+      packKind: "generic-zip",
+      manifestVerified: false,
+      manifestRefusal: manifestResult.refusalReason,
+      models: [],
+      svgNames: [],
+      q5Families: null,
+      statusLine: `refused ${file.name}: ${manifestResult.refusalReason}`,
+    };
+  }
   const entryNames = Object.keys(files).filter(
     (name) => !name.endsWith("/") && !name.startsWith("__MACOSX/"),
   );
@@ -214,9 +238,11 @@ export async function hydrateSpatialZip(file: File): Promise<HydratedZipResult> 
     svgCount,
     jsonCount,
     packKind,
+    manifestVerified: manifestResult !== null,
+    manifestRefusal: "",
     models,
     svgNames,
     q5Families,
-    statusLine,
+    statusLine: manifestResult ? `${statusLine} (spatial manifest verified)` : statusLine,
   };
 }
