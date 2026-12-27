@@ -113,3 +113,17 @@ Kind: declare
 Anchor module: SKILL.md
 Anchor item: amendment-strike-threshold
 State: current
+
+## The kit type scale stands declared: nine named steps, size and leading per step, the caption step the labelled-control floor
+
+Kind: declare
+Anchor module: reference-surfaces.md
+Anchor item: type-scale
+State: current
+
+## Motion stands as a declared restraint for state-change elements, with the media viewer two durations as the kit motion tokens
+
+Kind: declare
+Anchor module: reference-surfaces.md
+Anchor item: motion
+State: current
