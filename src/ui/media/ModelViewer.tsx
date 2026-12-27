@@ -41,6 +41,7 @@ export function useEmbeddedMeshes(): {
   primary: EmbeddedMeshPack;
   secondary: EmbeddedMeshPack;
   modelList: EmbeddedMesh[];
+  secondaryModelList: EmbeddedMesh[];
 } {
   const primary = useLazyPackData(
     primaryMeshesRaw as unknown as EmbeddedMeshPack,
@@ -51,7 +52,11 @@ export function useEmbeddedMeshes(): {
     EMPTY_MESH_PACK,
   );
   const modelList = useMemo(() => Object.values(primary.models ?? {}), [primary]);
-  return { primary, secondary, modelList };
+  const secondaryModelList = useMemo(
+    () => Object.values(secondary.models ?? {}),
+    [secondary],
+  );
+  return { primary, secondary, modelList, secondaryModelList };
 }
 
 export interface ModelViewerGroupIdentity {

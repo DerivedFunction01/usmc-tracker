@@ -26,6 +26,7 @@ import {
   useKitSplits,
   useLifecycleActs,
   useLocationTree,
+  useItemModel,
   useMediaMappings,
   useModelIdentity,
   useRegister,
@@ -84,8 +85,10 @@ interface RegisterInspectorProps {
  * material standings (Plates, Model, Place) arming per material
  * that stands, with History closing the set. The item-to-model
  * binding stands here: the item, its model, the model's embedded
- * mesh. Its own form state (condition record, lifecycle acts,
- * parts request) stands beside the standings it serves. */
+ * mesh, the model resolved through the served join the item's
+ * port supplies (RP-397), never by id identity. Its own form
+ * state (condition record, lifecycle acts, parts request) stands
+ * beside the standings it serves. */
 export function RegisterInspector({
   inspectedRow,
   reg,
@@ -120,11 +123,12 @@ export function RegisterInspector({
   const fileRef = useRef<HTMLInputElement>(null);
 
   // The item's material: its plates (the corpus assets mapped to
-  // it), its model (the embedded mesh bound by its id), and its
-  // place (the location it stands in). Each arms its standing
-  // only where the material stands.
+  // it), its model (the embedded mesh the served join binds to
+  // it), and its place (the location it stands in). Each arms its
+  // standing only where the material stands.
   const media = useMediaMappings(reg.population);
-  const { modelList } = useEmbeddedMeshes();
+  const { modelList, secondaryModelList } = useEmbeddedMeshes();
+  const itemModel = useItemModel();
   const identity = useModelIdentity();
   const tree = useLocationTree(null);
   const [platePageIdx, setPlatePageIdx] = useState(0);
@@ -186,10 +190,30 @@ export function RegisterInspector({
     [linkedAssets, media],
   );
 
-  const mesh = useMemo(
-    () => (inspectedId ? modelList.find((m) => m.id === inspectedId) ?? null : null),
-    [inspectedId, modelList],
+  // The item-to-model binding (RP-397): the port resolves the
+  // inspected item's model from the served data, the archetype
+  // join for end items and the catalogue's binding for modeled
+  // assets, and the mesh is the catalogue entry that resolution
+  // names, in either mesh pack. No resolution, no Model standing.
+  const modelBinding = useMemo(
+    () =>
+      inspectedId
+        ? itemModel.bindingFor({
+            id: inspectedId,
+            systemOrKit: cleanText(inspectedRow.system_or_kit),
+            name: label(inspectedRow),
+          })
+        : null,
+    [inspectedId, inspectedRow, itemModel],
   );
+  const mesh = useMemo(() => {
+    if (!modelBinding) return null;
+    return (
+      modelList.find((m) => m.id === modelBinding.modelId) ??
+      secondaryModelList.find((m) => m.id === modelBinding.modelId) ??
+      null
+    );
+  }, [modelBinding, modelList, secondaryModelList]);
   const locationId = cleanText(inspectedRow.location_id) || null;
   const tiles: MapTile[] = useMemo(() => {
     const out: MapTile[] = [];

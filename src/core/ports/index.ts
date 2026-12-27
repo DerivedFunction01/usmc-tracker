@@ -77,6 +77,7 @@ export {
   type SnapTarget,
 } from "./spatial/useSpatialPlacement";
 export { useModelIdentity, type ModelIdentityPort } from "./spatial/useModelIdentity";
+export { useItemModel, type ItemModelPort, type ModelBinding } from "./spatial/useItemModel";
 export {
   useGroupedFamilies,
   type GroupedFamiliesPort,
