@@ -122,7 +122,7 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
     <div className="io-card" data-testid="io-smart-paste-panel">
       <div className="io-head">
         <div>
-          <h3><FileInputIcon size={16} aria-hidden="true" /> Smart Paste</h3>
+          <h3><FileInputIcon size={16} aria-hidden="true" /> Paste Import</h3>
           <div className="io-sub">
             <span>TSV</span>
             <span>CSV</span>
@@ -138,13 +138,13 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
             onClick={() => void handleCopyPrompt()}
           >
             {promptCopied ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
-            {promptCopied ? " Prompt Copied" : " Copy AI Prompt"}
+            {promptCopied ? " Prompt Copied" : " Copy Prompt"}
           </Button>
           <Button size="compact" className="amv-mini-btn" data-testid="io-load-notes-sample" onClick={() => runStage(SAMPLE_NOTES_INPUT)}>
             <Sparkles size={12} aria-hidden="true" /> Sample Notes
           </Button>
           <Button size="compact" className="amv-mini-btn" data-testid="io-load-tsv-sample" onClick={() => runStage(SAMPLE_AI_TSV_INPUT)}>
-            Sample AI TSV
+            Sample TSV
           </Button>
         </div>
       </div>
@@ -157,7 +157,7 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
           onChange={(e) => setRawText(e.target.value)}
           placeholder="Paste TSV, CSV, or notes…"
           rows={5}
-          aria-label="Smart Paste input text"
+          aria-label="Paste import input text"
         />
         <div className="io-paste-side">
           <Button variant="primary" data-testid="io-stage-btn" onClick={() => runStage(rawText)}>
@@ -194,7 +194,7 @@ export function SmartPasteImporter({ catalog, blindMode, batchId, onCommitRows }
 
       {staged.length > 0 && (
         <div className="io-table-wrap">
-          <table className="sm-q-table" data-testid="io-staging-table" aria-label="Smart Paste staging diff table">
+          <table className="sm-q-table" data-testid="io-staging-table" aria-label="Paste import staging diff table">
             <thead>
               <tr>
                 <th>Row</th>

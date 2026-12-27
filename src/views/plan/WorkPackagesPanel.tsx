@@ -274,7 +274,6 @@ export function WorkPackagesPanel({
     <section className="wp-wrap" data-testid="wp-workspace-panel" aria-label="Work Packages">
       <div className="wp-toolbar wa-no-print">
         <div className="wp-title-group">
-          <span className="wp-heading">WORK PACKAGES</span>
           <span className="cad-strip-item" data-testid="wp-dag-status">
             <Badge tone={dagCheck.ok ? "ok" : "bad"}>{dagCheck.ok ? "Valid" : "Invalid"}</Badge>
           </span>

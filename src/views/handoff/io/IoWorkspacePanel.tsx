@@ -281,11 +281,9 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
       <div className="io-top-bar wa-no-print">
         <div>
           <div className="cad-status-strip">
-            <span className="cad-strip-item"><span className={`cad-dot${snapshot ? " ok" : " warn"}`} aria-hidden="true" /><span>Snapshot</span><span>{snapshot ? snapshot.label : "None frozen"}</span></span>
-            <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" /><span>{blindMode ? "Blind" : "Book"}</span></span>
+            <span className="cad-strip-item"><span className={`cad-dot${snapshot ? " ok" : " warn"}`} aria-hidden="true" /><span>Snapshot</span><span>{snapshot ? snapshot.label : "No snapshot"}</span></span>
             <span className="cad-strip-item"><span className="cad-dot ok" aria-hidden="true" /><span>{auditLog.length}</span><span>Batches</span></span>
           </div>
-          <h2 className="sm-title">I/O Staging and Export</h2>
         </div>
 
         <div className="io-actions">
@@ -323,11 +321,6 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
           { id: "audit", label: "Log", icon: <History size={14} aria-hidden="true" />, testId: "io-tab-audit" },
         ]}
       />
-      <span className="cad-status-inline">
-        <span>{auditLog.length}</span>
-        <span>batches</span>
-      </span>
-
       {activeTab === "paste" && (
         <SmartPasteImporter
           catalog={catalog}
