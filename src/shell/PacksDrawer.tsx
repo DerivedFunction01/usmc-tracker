@@ -14,10 +14,6 @@ import { usePacks } from "../core/ports";
 export interface PacksDrawerProps {
   open: boolean;
   onClose: () => void;
-  /** The operator name the exports stamp, read from the shell's
-   * one field (the settings panel's); the drawer's own duplicate
-   * field is retired (loss L4). */
-  operator: string;
 }
 
 interface PackRow {
@@ -34,7 +30,7 @@ interface PackRow {
  * pack existing. The operator write token is not solicited
  * here; it is solicited on the board surface at the write act a
  * guarded deployment refuses for it. */
-export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
+export function PacksDrawer({ open, onClose }: PacksDrawerProps) {
   const packs = usePacks();
   const recordsRef = useRef<HTMLInputElement>(null);
   const assetsRef = useRef<HTMLInputElement>(null);
@@ -215,10 +211,10 @@ export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
         {packs.ready && (
         <>
         <div className="ui-form-row">
-          <Button variant="secondary" onClick={() => void packs.exportRecordsPack(operator)} disabled={!packs.ready}>
+          <Button variant="secondary" onClick={() => void packs.exportRecordsPack()} disabled={!packs.ready}>
             Export records pack
           </Button>
-          <Button variant="secondary" onClick={() => void packs.exportAssetDelta(operator)} disabled={!packs.ready}>
+          <Button variant="secondary" onClick={() => void packs.exportAssetDelta()} disabled={!packs.ready}>
             Export asset-delta pack
           </Button>
           <Button

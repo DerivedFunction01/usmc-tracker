@@ -90,6 +90,18 @@ export async function loadWaveAState(packSha256: string): Promise<WaveAState> {
   return state;
 }
 
+/** Save a whole wave-a state carried from elsewhere (the records
+ * pack's wave-a entry, CP-29): normalized onto the standing form
+ * and saved through the envelope pair, so a pack import restores
+ * the record sets the pack carries. */
+export async function saveWaveAState(
+  packSha256: string,
+  raw: Partial<WaveAState>,
+): Promise<void> {
+  const { etag, baseHash } = await loadEnvelope(packSha256);
+  await saveState(packSha256, normalizeState(packSha256, raw), etag, baseHash);
+}
+
 export async function listTriageDecisions(packSha256: string): Promise<TriageDecisionRecord[]> {
   return (await loadWaveAState(packSha256)).triageDecisions;
 }

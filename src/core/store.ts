@@ -7,7 +7,8 @@ import {
 } from "./workstate";
 import { sha256Hex } from "./hash";
 import {
-  createTombstone, stampAct, type SessionIdentity, type TombstoneRecord,
+  createTombstone, signatureLine, stampAct,
+  type SessionIdentity, type TombstoneRecord,
 } from "./domain/persistence";
 import starterRecordsByPack from "virtual:starter-records";
 import { lazyPackDataKey } from "./lazyPackData";
@@ -24,8 +25,11 @@ import {
 } from "./packIsolation";
 import {
   readPack, readManifest, writeRecordsPack, writeAssetPack, PACK_MANIFEST_NAME,
+  readWaveAState,
   type RecordsManifest, type AssetManifest,
 } from "./packio";
+import { loadWaveAState, saveWaveAState } from "./waveA/waveAStateAdapter";
+import type { WaveAState } from "./domain/waveATypes";
 
 export interface ImportReport {
   kind: string;
@@ -542,6 +546,12 @@ export class TrackerStore {
     this.db?.close();
     this.db = await TrackerDb.open(dbBytes);
     this.manifest = manifest;
+    // A records pack carrying its wave-a record sets (CP-29)
+    // restores them through the snapshot seam on import.
+    const carriedWaveA = readWaveAState<WaveAState>(files);
+    if (carriedWaveA) {
+      await saveWaveAState(manifest.pack_id, carriedWaveA);
+    }
     this.resetServedIndex();
     this.sentinel = {
       packId: manifest.pack_id,
@@ -761,9 +771,14 @@ export class TrackerStore {
     return row ? (JSON.parse(String(row.payload)) as T) : null;
   }
 
-  async exportRecordsPack(exporter: string): Promise<{ bytes: Uint8Array; manifest: RecordsManifest }> {
+  /** Export the records pack. Authorship is the session
+   * identity's act stamp (CP-32): the exporter face on the
+   * manifest, the lineage, and the sentinel derives from the
+   * stamp, never from a free-text argument. */
+  async exportRecordsPack(identity: SessionIdentity): Promise<{ bytes: Uint8Array; manifest: RecordsManifest }> {
     if (!this.db || !this.manifest) throw new Error("no records pack is open");
     const now = new Date().toISOString();
+    const exporter = signatureLine(stampAct(identity, now));
     this.db.run(
       "INSERT INTO pack_lineage (parent_pack_id, exporter, exported_at, note) VALUES (?, ?, ?, ?)",
       [this.manifest.pack_id, exporter, now, "exported from the static app"]
@@ -780,7 +795,9 @@ export class TrackerStore {
       db_sha256: packId,
       db_bytes: dbBytes.length,
     };
-    const bytes = writeRecordsPack(dbBytes, manifest);
+    // The wave-a record sets ride the records pack (CP-29).
+    const waveAState = await loadWaveAState(this.manifest.pack_id).catch(() => null);
+    const bytes = writeRecordsPack(dbBytes, manifest, waveAState);
     this.manifest = manifest;
     if (this.sentinel) {
       this.sentinel = {
@@ -800,8 +817,10 @@ export class TrackerStore {
     return { bytes, manifest };
   }
 
-  async exportAssetDelta(exporter: string): Promise<Uint8Array | null> {
+  async exportAssetDelta(identity: SessionIdentity): Promise<Uint8Array | null> {
     if (!this.sessionAssets.size) return null;
+    const exporter = signatureLine(
+      stampAct(identity, new Date().toISOString()));
     const carried = [...this.sessionAssets.values()].map((a) => ({
       id: a.assetId,
       storage_key: a.storageKey,

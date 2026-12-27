@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { loadCore } from "../harness.mjs";
 
-const { TrackerDb, persistence } = await loadCore();
+const { TrackerDb, persistence, packio } = await loadCore();
 const identity = { id: "op-1", label: "Fixture Operator", role: "custodian" };
 
 test("persistence: an act stamp derives from the session identity alone", () => {
@@ -67,6 +67,22 @@ test("persistence: the AI-assist standing is off by default and ready only when 
   const ready = persistence.aiAssistStanding({ enabled: true, mode: "copy-external-prompt" });
   assert.equal(ready.state, "ready");
   assert.equal(ready.canRequest, true);
+});
+
+test("persistence: wave-a record sets ride the records pack (CP-29)", () => {
+  const manifest = {
+    pack_kind: "records", pack_id: "fixture", parent_pack_id: null,
+    lineage: ["fixture"], exporter: "Fixture Operator (operator)",
+    exported_at: "2026-12-27T00:00:00Z", population: "fixture",
+    db_file: "tracker.db", db_sha256: "x", db_bytes: 3,
+  };
+  const waveA = { schema: "tracker-wave-a-state-v2", packSha256: "fixture", triageDecisions: [{ id: "TD-1" }] };
+  const bytes = packio.writeRecordsPack(new Uint8Array([1, 2, 3]), manifest, waveA);
+  const files = packio.readPack(bytes);
+  const carried = packio.readWaveAState(files);
+  assert.equal(carried.triageDecisions[0].id, "TD-1");
+  const bare = packio.writeRecordsPack(new Uint8Array([1, 2, 3]), manifest);
+  assert.equal(packio.readWaveAState(packio.readPack(bare)), null);
 });
 
 test("persistence: the database records a tombstone and marks the asset removed", async () => {
