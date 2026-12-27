@@ -99,3 +99,10 @@ Kind: declare
 Anchor module: reference-buttons.md
 Anchor item: icon-scale
 State: current
+
+## Census rounds carry a plateau test on two movement measures, with margins stated
+
+Kind: augment-item
+Anchor module: SKILL.md
+Anchor item: standing-face-census-cadence
+State: current
