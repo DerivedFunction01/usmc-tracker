@@ -1,36 +1,38 @@
 import { Field, Input, SegmentedControl } from "../ui";
 import type { ThemePolarity } from "../core/domain/themeTypes";
+import type { SettingsPort } from "../core/ports/settings/useSettings";
 import { useAiAssist } from "../core/ports/waveA/useAiAssist";
 
 export interface SettingsProps {
-  polarity: ThemePolarity;
-  onPolarity: (polarity: ThemePolarity) => void;
-  motionEnabled: boolean;
-  onToggleMotion: () => void;
-  operator: string;
-  onOperator: (name: string) => void;
+  settings: SettingsPort;
   /** Rendered inside the shell's settings panel, whose frame
    * carries the title: the surface's own view head stands down. */
   bare?: boolean;
 }
 
-/** Settings: a shell panel, not a destination (route consolidation;
- * FND 3.6's settings content in the shell's chrome). It carries
- * appearance and polarity (the three-state direct selection), the
- * motion control where it changes the OS derivation, and the one
- * operator name field (the drawer's duplicate is retired, loss
- * L4). Pack management stands behind the pack chip's drawer open,
- * never here. */
-export function Settings({
-  polarity,
-  onPolarity,
-  motionEnabled,
-  onToggleMotion,
-  operator,
-  onOperator,
-  bare = false,
-}: SettingsProps) {
+const POLARITY_LABELS: Record<ThemePolarity, string> = {
+  light: "DAY",
+  dark: "DUSK",
+  nvg: "NVG",
+};
+
+function scopeLabel(scope: string): string {
+  if (scope === "population") return "Population scope";
+  if (scope === "operator") return "Operator scope";
+  return "Session seed";
+}
+
+/** Settings: the settings page (design section 3.6), also standing
+ * in the shell's settings panel under the same record. It carries
+ * the scoped, editable settings record: the operator scope (the
+ * operator stamp, polarity, and motion defaults) and the
+ * population scope (polarity and motion overrides for the loaded
+ * population), with the effective standing served from the record
+ * through the settings port. Pack management stands behind the
+ * pack chip's drawer open, never here. */
+export function Settings({ settings, bare = false }: SettingsProps) {
   const aiAssist = useAiAssist();
+  const { operatorRecord, populationRecord, effective } = settings;
   return (
     <div className="ui-view">
       {!bare && (
@@ -38,13 +40,30 @@ export function Settings({
           <h2 className="ui-view-title">Settings</h2>
         </div>
       )}
-      <h3 className="ui-section-title">Appearance</h3>
+      <h3 className="ui-section-title">Effective standing</h3>
+      <div className="ui-form-row">
+        <span className="ui-muted">Polarity</span>
+        <span>{POLARITY_LABELS[effective.polarity]}</span>
+        <span className="ui-muted">{scopeLabel(effective.polarityScope)}</span>
+      </div>
+      <div className="ui-form-row">
+        <span className="ui-muted">Motion</span>
+        <span>{effective.motionEnabled ? "On" : "Off"}</span>
+        <span className="ui-muted">{scopeLabel(effective.motionScope)}</span>
+      </div>
+      <div className="ui-form-row">
+        <span className="ui-muted">Operator name</span>
+        <span>{effective.operatorName || "Not set"}</span>
+        <span className="ui-muted">{scopeLabel(effective.operatorNameScope)}</span>
+      </div>
+
+      <h3 className="ui-section-title">Operator scope</h3>
       <div className="ui-form-row">
         <span className="ui-muted">Polarity</span>
         <SegmentedControl<ThemePolarity>
-          ariaLabel="Polarity"
-          value={polarity}
-          onChange={onPolarity}
+          ariaLabel="Operator polarity"
+          value={operatorRecord.polarity ?? effective.polarity}
+          onChange={(v) => settings.edit("operator", { polarity: v })}
           options={[
             { value: "light", label: "DAY" },
             { value: "dark", label: "DUSK" },
@@ -55,18 +74,15 @@ export function Settings({
       <div className="ui-form-row">
         <span className="ui-muted">Motion</span>
         <SegmentedControl<"on" | "off">
-          ariaLabel="Motion"
-          value={motionEnabled ? "on" : "off"}
-          onChange={(v) => {
-            if ((v === "on") !== motionEnabled) onToggleMotion();
-          }}
+          ariaLabel="Operator motion"
+          value={operatorRecord.motion ?? (effective.motionEnabled ? "on" : "off")}
+          onChange={(v) => settings.edit("operator", { motion: v })}
           options={[
             { value: "on", label: "On" },
             { value: "off", label: "Off" },
           ]}
         />
       </div>
-      <h3 className="ui-section-title">AI assist</h3>
       <div className="ui-form-row">
         <span className="ui-muted">{aiAssist.standing.label}</span>
         <SegmentedControl<"on" | "off">
@@ -79,14 +95,49 @@ export function Settings({
           ]}
         />
       </div>
-      <h3 className="ui-section-title">Operator</h3>
       <Field label="Operator name">
         <Input
-          value={operator}
-          onChange={(e) => onOperator(e.target.value)}
+          value={operatorRecord.operatorName ?? ""}
+          onChange={(e) => settings.edit("operator", { operatorName: e.target.value })}
           placeholder="Operator initials or role"
         />
       </Field>
+
+      <h3 className="ui-section-title">Population scope</h3>
+      <div className="ui-form-row">
+        <span className="ui-muted">Polarity</span>
+        <SegmentedControl<"inherit" | ThemePolarity>
+          ariaLabel="Population polarity"
+          value={populationRecord.polarity ?? "inherit"}
+          onChange={(v) =>
+            settings.edit("population", { polarity: v === "inherit" ? null : v })
+          }
+          options={[
+            { value: "inherit", label: "Operator" },
+            { value: "light", label: "DAY" },
+            { value: "dark", label: "DUSK" },
+            { value: "nvg", label: "NVG" },
+          ]}
+        />
+      </div>
+      <div className="ui-form-row">
+        <span className="ui-muted">Motion</span>
+        <SegmentedControl<"inherit" | "on" | "off">
+          ariaLabel="Population motion"
+          value={populationRecord.motion ?? "inherit"}
+          onChange={(v) =>
+            settings.edit("population", { motion: v === "inherit" ? null : v })
+          }
+          options={[
+            { value: "inherit", label: "Operator" },
+            { value: "on", label: "On" },
+            { value: "off", label: "Off" },
+          ]}
+        />
+      </div>
+      {!settings.populationKey && (
+        <p className="ui-muted">No population loaded, so the population scope stands empty.</p>
+      )}
     </div>
   );
 }

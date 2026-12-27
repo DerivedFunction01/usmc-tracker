@@ -23,6 +23,7 @@ import {
   useLocationTree,
   usePacks,
   usePlateDetail,
+  useSettings,
   type LocationTreeNode,
   type RegisterFoldSeed,
   type RegisterOptions,
@@ -42,7 +43,6 @@ import {
   saveServedMmpTasks,
   servedStateReachable,
 } from "./servedState";
-import type { ThemePolarity } from "../core/domain/themeTypes";
 import type { MmpTask } from "../core/ports/facades/mmp";
 import { DESTINATION_LANDINGS, destinationForView, destinationLabel, servedGroups } from "./destinations";
 import { SHELL_CHORDS } from "./keyboardModel";
@@ -105,20 +105,16 @@ export function App() {
   const plateDetail = usePlateDetail(null);
   const countSession = useCountSession(null);
 
-  const [operator, setOperator] = useState("");
-  const [polarity, setPolarity] = useState<ThemePolarity>(() => {
-    if (typeof window === "undefined") return "light";
-    const sp = new URLSearchParams(window.location.search);
-    const p = (sp.get("polarity") || sp.get("theme") || "").toLowerCase();
-    if (p === "dusk" || p === "dark") return "dark";
-    if (p === "nvg" || p === "red") return "nvg";
-    return "light";
-  });
-  const [motionEnabled, setMotionEnabled] = useState<boolean>(() => {
-    if (typeof window === "undefined") return true;
-    if (new URLSearchParams(window.location.search).get("motion") === "off") return false;
-    return !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  });
+  // Settings stand as the scoped, editable settings record
+  // (design section 3.6), served through the settings port: the
+  // shell consumes its effective standing and holds no setting
+  // as local state.
+  const settingsPackKey =
+    packs.activePackKey ?? (normalizePackKey(packs.population) || null);
+  const settings = useSettings(settingsPackKey);
+  const operator = settings.effective.operatorName;
+  const polarity = settings.effective.polarity;
+  const motionEnabled = settings.effective.motionEnabled;
   const [packsOpen, setPacksOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   // A board write refused for the operator write token (a guarded
@@ -385,13 +381,11 @@ export function App() {
       ? readinessSeedForHash(window.location.hash)
       : null;
 
-  // Settings is a shell panel, not a destination: its retired hash
-  // opens the panel over the landing destination.
-  useEffect(() => {
-    if (view !== "settings") return;
-    setSettingsOpen(true);
-    navigate("register");
-  }, [view, navigate]);
+  // Settings stands as a page on its own hash (owner ruling,
+  // 2026-12-27, routed via main: the settings page is the act, no
+  // scope-model ruling was needed). The shell panel remains the
+  // one intentional open of design section 3.6, rendering the
+  // same page surface in its bare form over the standing view.
 
   // The locate deep link resolves onto the surface that honours its
   // kind, so a copied link lands inside the record it names. A link
@@ -635,6 +629,7 @@ export function App() {
                 onWriteToken={submitBoardWriteToken}
               />
             )}
+            {view === "settings" && <Settings settings={settings} />}
             {view === "readiness" && (
               <Readiness
                 key={readinessSeed ?? "plain"}
@@ -676,15 +671,7 @@ export function App() {
 
       <Drawer open={settingsOpen} onClose={() => setSettingsOpen(false)} title="Settings">
         <Suspense fallback={null}>
-          <Settings
-            bare
-            polarity={polarity}
-            onPolarity={setPolarity}
-            motionEnabled={motionEnabled}
-            onToggleMotion={() => setMotionEnabled((v) => !v)}
-            operator={operator}
-            onOperator={setOperator}
-          />
+          <Settings bare settings={settings} />
         </Suspense>
       </Drawer>
 
