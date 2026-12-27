@@ -2,7 +2,8 @@
 // discovery over the tree being graded. This helper stood in the
 // tree's locally evolved copy of the synced common module; the
 // canonical common module does not carry it, so it is vendored
-// here, beside the legs that consume it, outside the synced paths.
+// here, at the gate level beside pack-common.mjs, outside the
+// synced paths and outside the scanner discovery root.
 import fs from "node:fs";
 import path from "node:path";
 

@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
 import { formatResult, makeFinding, readJsonSafe, runScannerCli, walkFiles, withTempDir, writeFile } from "../../common.mjs";
-import { discoverPackDirs } from "./pack-discovery.mjs";
+import { discoverPackDirs } from "../../pack-discovery.mjs";
 
 export const META = { name: "privacy-gate-counted", rule: "PROV-PRIVACY-COUNTED" };
 
