@@ -26,7 +26,7 @@ All 4 scattered type files are consolidated under `src/models/` with backward-co
 
 ## 4. Import Boundary Gate (S4)
 
-`tools/gate/scanners/oh01-import-boundary-gate.mjs` enforces the layer allowlist across `src/models`, `src/core`, `src/adapters`, `src/themes`, and `packs/`, with `--self-check` proving seeded violations fail.
+`tools/gate/scanners/boundary/oh01-import-boundary-gate.mjs` enforces the layer allowlist across `src/models`, `src/core`, `src/adapters`, `src/themes`, and `packs/`, with `--self-check` proving seeded violations fail.
 
 ## 5. Friction Research Alignment
 

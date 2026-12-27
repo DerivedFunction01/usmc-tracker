@@ -13,13 +13,13 @@
   "checks": [
     {
       "id": "oh01_import_boundary_self_check",
-      "command": "node tools/gate/scanners/oh01-import-boundary-gate.mjs --self-check",
+      "command": "node tools/gate/scanners/boundary/oh01-import-boundary-gate.mjs --self-check",
       "status": "PASS",
       "evidence": "models=true, adapters=true, core=true, packs=true (enforces ../shell/)"
     },
     {
       "id": "no_raw_native_ui",
-      "command": "node tools/gate/scanners/no-raw-native-ui.mjs --target .",
+      "command": "node tools/gate/scanners/apparatus/no-raw-native-ui.mjs --target .",
       "status": "PASS",
       "evidence": "files_scanned=38 (includes src/shell/), banned_counts=0"
     },
@@ -91,7 +91,7 @@
     },
     {
       "id": "repo_portability_denylist",
-      "command": "node tools/gate/scanners/repo-portability-denylist.mjs --target . --denylist tools/gate/scanners/repo-portability-denylist.json --extra-denylist <PORTABILITY_DENYLIST_PATH|.local/portability-denylist.json>",
+      "command": "node tools/gate/scanners/portability/repo-portability-denylist.mjs --target . --denylist tools/gate/scanners/portability/repo-portability-denylist.json --extra-denylist <PORTABILITY_DENYLIST_PATH|.local/portability-denylist.json>",
       "status": "PASS",
       "evidence": "rules=82 (38 tracked + 44 untracked local Drive IDs), findings=0"
     }

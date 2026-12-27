@@ -1,26 +1,44 @@
-/**
- * Scanner: duplicate-labels
- * Rule: SHELL-DUP-LABELS (docs/MAKING-PLAN.md §2.6).
- * Detects duplicate literal aria-label strings inside a single component file
- * in src/shell/ (notices).
- */
+#!/usr/bin/env node
+// Scanner: duplicate-labels (rule DUPLICATE-LABELS).
+// Full mechanism, data contract, and lift notes in
+// tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
-import { formatResult, makeFinding, relPath, runScannerCli, stripComments, walkFiles, withTempDir, writeFile } from "../../common.mjs";
+import {
+  formatResult,
+  makeFinding,
+  readJsonSafe,
+  relPath,
+  runScannerCli,
+  stripComments,
+  walkFiles,
+  withTempDir,
+  writeFile,
+} from "../../common.mjs";
 
-export const META = { name: "duplicate-labels", rule: "SHELL-DUP-LABELS" };
+export const META = { name: "duplicate-labels", rule: "DUPLICATE-LABELS" };
+const DEFAULT_SCOPES = ["src/shell", "src/surfaces", "src/components"];
 const LABEL_RE = /aria-label="([^"]{3,})"/g;
 
+function loadScopes(root) {
+  const p = path.join(root, "tools", "gate", "data", `${META.name}.json`);
+  if (!fs.existsSync(p)) return DEFAULT_SCOPES;
+  const r = readJsonSafe(p);
+  if (r.ok && r.data && Array.isArray(r.data.scopes)) return r.data.scopes;
+  return DEFAULT_SCOPES;
+}
+
 export function scan(root) {
-  const files = walkFiles(path.join(root, "src", "shell"), [".tsx"]);
+  const scopes = loadScopes(root);
+  const files = scopes.flatMap((s) => walkFiles(path.join(root, s), [".tsx"]));
   const findings = [];
   let labels = 0;
-
   for (const full of files) {
     const code = stripComments(fs.readFileSync(full, "utf8"));
     const counts = new Map();
     let m;
+    LABEL_RE.lastIndex = 0;
     while ((m = LABEL_RE.exec(code)) !== null) {
       labels += 1;
       const lbl = m[1].trim();
@@ -33,22 +51,28 @@ export function scan(root) {
           path: relPath(root, full),
           severity: "notice",
           category: "duplicate-aria-label",
-          detail: `aria-label "${lbl}" appears ${cnt} times in file`,
+          detail: `aria-label "${lbl}" appears ${cnt} times in one file`,
         }));
       }
     }
   }
-  return formatResult({ name: META.name, population: { files: files.length, labels }, findings });
+  return formatResult({
+    name: META.name,
+    population: { files: files.length, labels },
+    findings,
+  });
 }
 
 export function selfTest() {
   return withTempDir("gate_duplbl_", (dir) => {
-    writeFile(dir, "src/shell/ok.tsx", '<button aria-label="Open menu"/><button aria-label="Close menu"/>\n');
+    writeFile(dir, "src/shell/ok.tsx", "<button aria-label=\"Open menu\"/><button aria-label=\"Close menu\"/>\n");
     assert.equal(scan(dir).notices, 0);
-    writeFile(dir, "src/shell/dup.tsx", '<button aria-label="Close"/><button aria-label="Close"/>\n');
+    writeFile(dir, "src/shell/dup.tsx", "<button aria-label=\"Close\"/><button aria-label=\"Close\"/>\n");
     assert.equal(scan(dir).notices, 1);
     return true;
   });
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) runScannerCli(META, scan, selfTest);
+if (import.meta.url === `file://${process.argv[1]}`) {
+  runScannerCli(META, scan, selfTest);
+}

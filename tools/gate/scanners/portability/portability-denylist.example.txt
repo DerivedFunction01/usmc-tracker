@@ -1,0 +1,10 @@
+# Example provisioned literals file: plain text, one literal per line.
+# Provision the real file by pointing STARTER_DENYLIST_FILE at it, or by
+# standing it at var/config/denylist.txt in the target tree. The env var
+# wins and never falls back; no list, no findings. Matching is
+# case-insensitive containment; blank lines and lines starting with #
+# are skipped. The real file is untracked and never committed; this
+# example carries placeholder shapes only.
+REPLACE_WITH_A_PERSONAL_NAME
+REPLACE_WITH_AN_EXTERNAL_ID
+REPLACE_WITH_A_LOCAL_HOST_LABEL

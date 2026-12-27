@@ -1,12 +1,23 @@
 {
-  "schema": "tracker-rendered-evidence-v1",
-  "captured_at": "2026-12-26T06:57:05.717Z",
-  "browser": "HeadlessChrome/136.0.7103.25",
+  "schema": "rendered-evidence-v1",
+  "captured_at": "2026-12-27T06:54:52.811Z",
   "artifact": "dist/tracker-app.html",
+  "artifact_sha256": "2e5fc9fe8f511db53fd27ff1ca05e63f6c2dd3caf18e55fd0aa3599eef9c68de",
+  "instrument": "capture-rendered.mjs (CDP) + HeadlessChrome/136.0.7103.25",
   "scanner": "parity",
-  "viewport": "390x844",
-  "background": "rgb(243, 245, 248)",
-  "color": "rgb(23, 32, 43)",
-  "bodyTextLength": 107,
+  "facts": {
+    "states": [
+      {
+        "state": "1440x900",
+        "body_text_length": 410,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "state": "390x844",
+        "body_text_length": 265,
+        "background": "rgba(0, 0, 0, 0)"
+      }
+    ]
+  },
   "violations": []
 }

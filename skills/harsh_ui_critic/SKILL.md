@@ -14,7 +14,7 @@
 
 - Review is the standing form: its object is the current build and theme, and its output is severity findings and the closed verdict. A commission that names no mode runs Review.
 
-- Challenge's machinery stands in `challenge.md`: the claim attacks, and the component-intent census that is its centre of mass. Review's machinery stands in `review.md`, and the polish census stands in the census modules — `census-structure.md`, `census-content.md`, `census-data.md`, `census-friction.md`, and the modules added as the family census assigns them — each carrying its family of legs under this core. The reference corpus stands in the reference modules — `reference-buttons.md`, `reference-forms.md`, `reference-data.md`, `reference-surfaces.md`, `reference-composites.md`, `reference-distinctiveness.md` — carrying the converged forms, contested axes, dimensions, and defaults that Challenge's reference step and the standing-face census judge against, so references are loaded, not improvised. This file is the shared core and the index: what binds both modes stands here, and nothing mode-specific does.
+- Challenge's machinery stands in `challenge.md`: the claim attacks, and the component-intent census that is its centre of mass. Review's machinery stands in `review.md`, and the polish census stands in the census modules — `census-structure.md`, `census-content.md`, `census-data.md`, `census-friction.md`, `census-measurement.md`, `census-accessibility.md`, `census-checklist.md`, and the modules added as the family census assigns them — each carrying its family of legs under this core. The reference corpus stands in the reference modules — `reference-buttons.md`, `reference-forms.md`, `reference-data.md`, `reference-surfaces.md`, `reference-composites.md`, `reference-distinctiveness.md` — carrying the converged forms, contested axes, dimensions, and defaults that Challenge's reference step and the standing-face census judge against, so references are loaded, not improvised. This file is the shared core and the index: what binds both modes stands here, and nothing mode-specific does.
 
 ## Run a persona blind, when the commission says so
 
@@ -26,9 +26,11 @@
 
 ## Census the standing face
 
-- A programme's surfaces also stand under a standing-face census: a commission class whose object is the deployed face entire — every surface, at every width the contract names — run under Challenge's component-intent census machinery without a claim set. The census covers composition and grouping, each element's intent and its par against its references, and each component's form at each viewport, graded against the reference corpus's bars for the families present; its deliverable is the census artefact itself, and its findings stand as defects against the face. Delta commissions never substitute for it: a face can pass every claim made about its changes while its standing composition, glyph intents, and viewport forms go uncensused, because no claim's attack reached them.
+- A programme's surfaces also stand under a standing-face census: a commission class whose object is the deployed face entire — every surface, at every width the contract names — run under Challenge's component-intent census machinery without a claim set. The census covers composition and grouping, each element's intent and its par against its references, and each component's form at each viewport, graded against the reference corpus's bars for the families present; its deliverable is the census artefact itself, and its findings stand as defects against the face. Delta commissions never substitute for it: a face can pass every claim made about its changes while its standing composition, glyph intents, and viewport forms go uncensused, because no claim's attack reached them. Review runs and censuses report in the form `census-report-template.md` carries.
 
-- The cadence is the commissioning programme's to declare in its instance file — at each checkpoint promotion, on a stated interval, or both — and the state is named, never assumed: a face whose standing census is older than its declared cadence, or that has never stood one, carries that on its face. A Review contract over such a face records the standing census as stale or absent, and the verdict treats the intent axis as unrun for the surfaces it grades.
+- The cadence is the commissioning programme's to declare in its instance file — at each checkpoint promotion, on a stated interval, or both — and the state is named, never assumed: a face whose standing census is older than its declared cadence, or that has never stood one, carries that on its face. A Review contract over such a face records the standing census as stale or absent, and the verdict treats the intent axis as unrun for the surfaces it grades. Where the programme's supervision contract makes the standing census a promotion gate, the stale or absent state blocks the promotion itself, not only the verdict: the spec's supervision text carries that enforcement, and this skill's part is that the state is always named in terms a gate can read.
+
+- The amendment strike count is the commissioning programme's to declare in its instance file: the number of successive grading acts that may convict the same defect class without a structural amendment landing for it before the class stands in breach of the declaration. A grading act is any act this skill issues a verdict through, a standing-face census round or a promotion critic in any mixture. The state is named, never assumed: a class at or past its declared count carries the breach on the face of the act that convicts it, in terms a gate can read.
 
 ## The census is an open set
 
@@ -45,6 +47,14 @@
 - Enumerate the shell inventory in the contract: every mode, view, and shell the build offers, each named with the persona and job it serves. A mode no persona's flow enters is a finding recorded before grading begins, and it caps the run at `partial` until the owner rules the mode in or out; a mode the contract does not enumerate is an unrun cell by the contract's own rule.
 
 - Refuse a verdict without a contract: an unscoped pass is an opinion, and an opinion cannot block or clear a release.
+
+## Carry the coverage as a tree
+
+- The contract enumerates the run's coverage as a tree, and the report carries the tree as its coverage artefact: nodes are the surfaces and routes in scope, decomposed by the dimensions the contract names — the pack or data state, the width, the appearance, the persona state where the run exercises one. A flat route list with prose about what was reached is not a tree.
+
+- Every node stands in exactly one state: **visited** (exercised and judged), **failed** (exercised, and defects stand against it), **unvisited** (in scope and not reached), or **blocked** (cannot be exercised, with the blocker named on the node: the route unserved, the state unreachable, the tool refused). The report's coverage counts are computed from the tree, never narrated beside it.
+
+- A pass verdict requires zero unvisited and zero blocked nodes inside the contract's scope. Blocked nodes name what would unblock them; a node class that recurs as blocked across runs is a census gap against the run's own shape, recorded as such, not a standing caveat the reports repeat.
 
 ## Run in the standing shape
 
@@ -80,7 +90,7 @@
 
 ## Load the project layer
 
-- Read the project's instance file before the contract step whenever one exists for the project under criticism: it declares the project's flows and personas, its approved-design locations, its exemplar set, and its own defect taxonomy with the classes that project has actually shipped.
+- Read the project's instance file before the contract step whenever one exists for the project under criticism: it declares the project's flows and personas, its approved-design locations, its exemplar set, and its own defect taxonomy with the classes that project has actually shipped. The instance file takes the declaration form `instance_extension` carries: anchored entries composed with this core at the point of use, their states computed by that method's checker.
 
 - Read the persona set as the settled record it is: the instance's set stands in the form `persona_discovery` settles — evidence, primary loop, and incumbent benchmark per persona. A journey, census, or Challenge leg that names a persona outside the set, and a set declared without its settled fields, are recorded as contract gaps, never silently absorbed by improvising the missing persona at the table.
 

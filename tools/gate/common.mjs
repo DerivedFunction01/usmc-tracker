@@ -1,16 +1,13 @@
-/**
- * Shared helpers for the JavaScript scanner suite (tools/gate/).
- *
- * Pure Node stdlib only. Zero third-party dependencies.
- * R6 compliance: populations and excluded-identifier sets are derived from
- * the tree or external provisioning files, never hardcoded here.
- */
+// Shared base for the Node gate's scanner suite (tools/gate/).
+// Pure Node stdlib only; no third-party dependencies.
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import os from "node:os";
 import { execFileSync } from "node:child_process";
 
+// One skip set for every walk: VCS internals, installed
+// dependencies, tool caches, and runtime state (var/).
 export const SKIP_DIRS = new Set([
   ".git",
   "node_modules",
@@ -29,13 +26,15 @@ export function relPath(root, target) {
   return path.relative(root, target).split(path.sep).join("/");
 }
 
+// Every file under base (optionally filtered by suffix), in
+// stable sorted order, under the one skip discipline.
 export function walkFiles(base, suffixes = null) {
   if (!fs.existsSync(base)) return [];
   const out = [];
   function visit(dir) {
-    const entries = fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) =>
-      a.name.localeCompare(b.name)
-    );
+    const entries = fs
+      .readdirSync(dir, { withFileTypes: true })
+      .sort((a, b) => a.name.localeCompare(b.name));
     for (const ent of entries) {
       if (SKIP_DIRS.has(ent.name)) continue;
       const full = path.join(dir, ent.name);
@@ -52,6 +51,8 @@ export function walkFiles(base, suffixes = null) {
   return out;
 }
 
+// Tracked files when the target is a git tree; the walk is the
+// fallback for an untracked tree.
 export function listTrackedFiles(root) {
   try {
     const stdout = execFileSync("git", ["-C", root, "ls-files"], {
@@ -74,20 +75,6 @@ export function stripComments(text) {
   return out;
 }
 
-/**
- * R6: derive standing packs from packs/ directories containing manifest.json
- * (or packs/ directories when testing PACK-MANIFEST absence).
- */
-export function discoverPackDirs(root) {
-  const packsRoot = path.join(root, "packs");
-  if (!fs.existsSync(packsRoot)) return [];
-  return fs
-    .readdirSync(packsRoot, { withFileTypes: true })
-    .filter((d) => d.isDirectory())
-    .map((d) => d.name)
-    .sort((a, b) => a.localeCompare(b));
-}
-
 export function readJsonSafe(filePath) {
   try {
     return { ok: true, data: JSON.parse(fs.readFileSync(filePath, "utf8")) };
@@ -96,51 +83,19 @@ export function readJsonSafe(filePath) {
   }
 }
 
-export function resolveProvisionedList({ envVar, defaultRelPath, root }) {
-  const envVal = process.env[envVar];
-  if (envVal !== undefined && envVal.length > 0) {
-    const candidate = path.resolve(envVal);
-    if (!fs.existsSync(candidate)) {
-      return { ok: false, source: `${envVar}=${candidate}`, reason: "file_not_found", entries: [], filePath: candidate };
-    }
-    try {
-      const raw = fs.readFileSync(candidate, "utf8");
-      const entries = parseLineList(raw);
-      if (entries.length === 0) {
-        return { ok: false, source: `${envVar}=${candidate}`, reason: "empty_list", entries: [], filePath: candidate };
-      }
-      return { ok: true, source: `${envVar}=${candidate}`, entries, filePath: candidate };
-    } catch {
-      return { ok: false, source: `${envVar}=${candidate}`, reason: "unreadable", entries: [], filePath: candidate };
-    }
-  }
-  const fallback = path.join(root, defaultRelPath);
-  if (!fs.existsSync(fallback)) {
-    return { ok: false, source: `${defaultRelPath}`, reason: "not_provisioned", entries: [], filePath: fallback };
-  }
-  try {
-    const raw = fs.readFileSync(fallback, "utf8");
-    const entries = parseLineList(raw);
-    if (entries.length === 0) {
-      return { ok: false, source: `${defaultRelPath}`, reason: "empty_list", entries: [], filePath: fallback };
-    }
-    return { ok: true, source: `${defaultRelPath}`, entries, filePath: fallback };
-  } catch {
-    return { ok: false, source: `${defaultRelPath}`, reason: "unreadable", entries: [], filePath: fallback };
-  }
-}
-
-function parseLineList(raw) {
-  return raw
-    .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter((line) => line.length > 0 && !line.startsWith("#"));
-}
-
-export function makeFinding({ rule, path: filePath, line = null, severity = "error", category = null, detail = "" }) {
+// The one finding record form every scanner returns.
+export function makeFinding({
+  rule,
+  path: filePath,
+  line = null,
+  severity = "error",
+  category = null,
+  detail = "",
+}) {
   return { rule, path: filePath, line, severity, category, detail };
 }
 
+// The one result form: errors fail the leg, notices never do.
 export function formatResult({ name, population, findings, extra = {} }) {
   const errors = findings.filter((f) => f.severity === "error").length;
   const notices = findings.filter((f) => f.severity === "notice").length;
@@ -152,9 +107,12 @@ export function printResult(res) {
   const popStr = Object.entries(res.population || {})
     .map(([k, v]) => `${k}=${v}`)
     .join(" ");
-  console.log(`[${res.verdict}] ${res.name} | ${popStr} errors=${res.errors} notices=${res.notices}`);
+  console.log(
+    `[${res.verdict}] ${res.name} | ${popStr} errors=${res.errors} notices=${res.notices}`,
+  );
   for (const f of res.findings) {
-    const loc = f.line !== null && f.line !== undefined ? `${f.path}:${f.line}` : f.path;
+    const loc =
+      f.line !== null && f.line !== undefined ? `${f.path}:${f.line}` : f.path;
     const cat = f.category ? ` category=${f.category}` : "";
     const det = f.detail ? `: ${f.detail}` : "";
     console.log(`  ${f.severity.toUpperCase()} [${f.rule}] ${loc}${cat}${det}`);
@@ -177,17 +135,28 @@ export function writeFile(root, rel, content) {
   return full;
 }
 
+// The scanner registration form: name, scan function, self-test.
+// A module without a self-test fails its self-check leg rather
+// than skipping it.
 export function runScannerCli(moduleMeta, scanFn, selfTestFn) {
   const args = process.argv.slice(2);
-  if (args.includes("--self-test")) {
-    const ok = selfTestFn();
-    console.log(`[${ok ? "PASS" : "FAIL"}] ${moduleMeta.name} --self-test`);
+  if (args.includes("--self-check") || args.includes("--self-test")) {
+    if (typeof selfTestFn !== "function") {
+      console.log(
+        `[FAIL] ${moduleMeta.name} --self-check: no self-test registered`,
+      );
+      process.exit(1);
+    }
+    const r = selfTestFn();
+    const ok = r === true || (r && r.verdict === "PASS");
+    console.log(`[${ok ? "PASS" : "FAIL"}] ${moduleMeta.name} --self-check`);
     process.exit(ok ? 0 : 1);
   }
   const targetIdx = args.indexOf("--target");
-  const root = targetIdx >= 0 && args[targetIdx + 1]
-    ? path.resolve(args[targetIdx + 1])
-    : path.resolve(process.cwd());
+  const root =
+    targetIdx >= 0 && args[targetIdx + 1]
+      ? path.resolve(args[targetIdx + 1])
+      : path.resolve(process.cwd());
   const res = scanFn(root);
   if (args.includes("--json")) {
     console.log(JSON.stringify(res, null, 2));

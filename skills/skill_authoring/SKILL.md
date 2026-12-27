@@ -40,7 +40,7 @@ Every sentence in the file serves the skill's next user performing the work. Con
 
 ## 5. One act, one home — the split rule
 
-- A duty with its own trigger, deliverable, and verdict becomes its own skill, routed to by pointer from its neighbours; a duty folds into an existing skill only when it is the same act — same trigger, same bound, same deliverable. Size alone never splits a skill, and kinship of topic never merges two acts.
+- A duty with its own trigger, deliverable, and verdict becomes its own skill, routed to by pointer from its neighbours; a duty folds into an existing skill only when it is the same act — same trigger, same bound, same deliverable. Size alone never splits a skill, and kinship of topic never merges two acts. A project's own declarations against a skill are not a skill duty at all: they take the form `instance_extension` carries, at the project's instance root, and never land in the starter.
 - Where a skill's duties share one act but divide by evidence instrument or defect family, the split runs inside the skill: module files under the one skill, indexed from its core, each carrying its family — never separate skills carrying fragments of one verdict.
 - A split by reviewer persona or role costume is not a split: units that differ only in the persona their reader is told to adopt are one unit with theatre added, and are merged back on detection.
 
@@ -55,6 +55,7 @@ Every sentence in the file serves the skill's next user performing the work. Con
 - A skill's home is the starter: author and revise it there, never in a downstream repo or a local mirror first.
 - Land through the starter's gate, then carry the file to every repo the sync registry names for it by filtered sync; the mirror copies are byte-identical to the starter copy.
 - A new skill is registered for sync in the same landing that creates it: an unregistered skill exists in one tree only and drifts from the first downstream need.
+- Placement follows the grouping rule: a skill joins a group folder under `skills/<group>/<name>/` when at least one other catalogued skill shares its intent family, where family means the skills route to each other as siblings, are selected by carriers as a set, or are censused as one family in a starter doc. A skill whose family has no second member stands alone at `skills/<name>/`; standalone is a normal state, and no group folder ever holds exactly one skill. The second landing in a family moves both members into a new group folder in the same act, and a group that drops to one member collapses back to standalone in the act that empties it. Group names are short intent nouns in snake_case, changed only by a re-layout. Carrier destinations and the workspace mirrors stay flat by skill name regardless of the canonical grouping.
 - Check the home repo's doc register in the same act: a landing that changes a fact a living doc states — a skill the doc describes, a count it carries, a form it names — updates that doc before the landing closes.
 
 ## 8. Anti-patterns

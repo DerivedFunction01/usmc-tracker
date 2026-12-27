@@ -27,6 +27,7 @@ The reference corpus carries the converged forms a run judges against, so refere
 
 - Bar: the smallest button in the system — transparent or ghost at rest, one uniform cell form across any row it stands in, a 44–48 target carrying a 20–24 glyph, with a tooltip on hover or focus describing the action and an accessible name in verb-and-object form. Toggle icon buttons show state by the filled/outlined swap of the same glyph.
 - The glyph rule: icon-only is admissible only for a near-universal glyph (home, search, print, cart, close ×, menu ≡ in its place) or a glyph the product's daily users have learned, in a dense toolbar or row in that glyph's home context. Any other glyph stands labelled or fails. The share glyph is contested (Apple's box-and-arrow against the connected-dots form) and is graded as a variant, never a bar.
+- Icon scale: a system's glyphs render at a declared scale — a small closed set of named sizes, each size bound to a role (inline, control, display) — and no glyph renders off the set. The holders' scales are recorded, not averaged: Carbon ships 16/20/24/32, Material's grid runs 18/24/36/48. Absent an instance declaration, the corpus's scale is 16/20/24 for inline and control glyphs, with display sizes named individually past 24; an instance that declares its own scale replaces it entire. The measurement leg grades against the declared scale, the instance's first, the corpus's otherwise — a census never stands without a scale to grade against.
 
 ## Toggles and switches
 
@@ -42,7 +43,8 @@ The reference corpus carries the converged forms a run judges against, so refere
 
 ## Chips and filter tags
 
-- Bar: small pills in a horizontal set, noun labels (the family's legitimate exception to verb-first), selected shown by fill or tint with a leading check, and a removable input chip carrying a trailing ×. Labels stay short — about 20 characters is the stated bound in the source system.
+- Bar: small pills in a horizontal set, noun labels (the family's legitimate exception to verb-first), selected shown by fill or tint with a leading check, and a removable input chip carrying a trailing ×. Labels are at most 20 characters — the bound the source system states as its rule, not a holder's approximation. A set carries at most 8 chips; past that count the options take a list, a select, or a grouped control, and a set that scrolls to fit is over the bar by construction.
+- Variants: the family splits by act, and the split is the bar's substance — a filter chip narrows the set in place, an input chip is a removable token of an entered or applied value, a tag is a static label that categorises and never acts, a badge is a status or count and never acts. Chips never navigate: destinations take the navigation components (bar, rail, list, tabs), and a single offered action takes a button, never a suggestion or assist chip.
 
 ## Steppers and quantity controls
 

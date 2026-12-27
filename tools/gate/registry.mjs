@@ -7,42 +7,33 @@ import { existsSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const JS_FAMILIES = {
-  "tools/gate/scanners/adapter-runtime-sniff.mjs": "adapters",
+  "tools/gate/scanners/adapters/adapter-runtime-sniff.mjs": "adapters",
   "tools/gate/scanners/ported/anti-slop-static.mjs": "anti-slop",
-  "tools/gate/scanners/asset-detail-gate.mjs": "assets",
+  "tools/gate/scanners/adapters/asset-detail-gate.mjs": "assets",
   "tools/gate/scanners/blocking/blocking-gate.mjs": "blocking",
-  "tools/gate/scanners/contrast-pairs.mjs": "anti-slop",
+  "tools/gate/scanners/apparatus/contrast-pairs.mjs": "anti-slop",
   "tools/gate/scanners/ported/cp016-gate.mjs": "cp016",
-  "tools/gate/scanners/css-aggregate.mjs": "css-aggregate",
-  "tools/gate/scanners/folder-density.mjs": "directory-density",
+  "tools/gate/scanners/apparatus/css-aggregate.mjs": "css-aggregate",
+  "tools/gate/scanners/apparatus/folder-density.mjs": "directory-density",
   "tools/gate/scanners/ported/line-cap.mjs": "line-cap",
-  "tools/gate/scanners/no-hardcoded-pack-names.mjs": "pack-leakage",
-  "tools/gate/scanners/no-raw-native-ui.mjs": "shell-apparatus",
-  "tools/gate/scanners/shell/icon-button-border.mjs": "shell-apparatus",
-  "tools/gate/scanners/oh01-import-boundary-gate.mjs": "import-boundary",
-  "tools/gate/scanners/pack/pack-completeness.mjs": "pack-suite",
+  "tools/gate/scanners/packs/no-hardcoded-pack-names.mjs": "pack-leakage",
+  "tools/gate/scanners/apparatus/no-raw-native-ui.mjs": "shell-apparatus",
+  "tools/gate/scanners/boundary/oh01-import-boundary-gate.mjs": "import-boundary",
+  "tools/gate/scanners/packs/pack-completeness.mjs": "pack-suite",
   "tools/gate/scanners/ported/pack-constraints.mjs": "pack-suite",
-  "tools/gate/scanners/pack/pack-isolation.mjs": "pack-suite",
-  "tools/gate/scanners/pack/pack-layout.mjs": "pack-layout",
-  "tools/gate/scanners/pack/parametric-duplication.mjs": "pack-suite",
+  "tools/gate/scanners/packs/pack-isolation.mjs": "pack-suite",
+  "tools/gate/scanners/packs/parametric-duplication.mjs": "pack-suite",
   "tools/gate/scanners/ported/policy-static.mjs": "policy",
   "tools/gate/scanners/release/release-manifest-freshness.mjs": "release",
   "tools/gate/scanners/data/candidate-manifest-identity.mjs": "release",
-  "tools/gate/scanners/release/repo-portability-denylist.mjs": "portability",
+  "tools/gate/scanners/portability/repo-portability-denylist.mjs": "portability",
   "tools/gate/scanners/typographic-separators.mjs": "typographic-separators",
-  "tools/gate/scanners/served-vocabulary.mjs": "served-vocabulary",
-  "tools/gate/scanners/carriage/document-weight-budget.mjs": "document-weight",
-  "tools/gate/scanners/carriage/carriage-form.mjs": "carriage-form",
   "tools/gate/scanners/release/version-parity.mjs": "release",
   "tools/gate/scanners/data/manifest-identity.mjs": "data",
   "tools/gate/scanners/data/privacy-gate-counted.mjs": "data",
   "tools/gate/scanners/data/provenance-diff.mjs": "data",
   "tools/gate/scanners/data/register-drift.mjs": "data",
   "tools/gate/scanners/data/stand-in-carriage.mjs": "data",
-  "tools/gate/scanners/rendered/text-fit.mjs": "rendered-dom",
-  "tools/gate/scanners/rendered/required-content.mjs": "rendered-dom",
-  "tools/gate/scanners/rendered/credential-placement.mjs": "rendered-dom",
-  "tools/gate/scanners/rendered/served-routes.mjs": "rendered-dom",
 };
 
 function listMjsRecursive(dir) {
@@ -58,6 +49,7 @@ function listMjsRecursive(dir) {
 }
 
 function jsArgForm(rel) {
+  if (rel.endsWith("typographic-separators.mjs")) return "positional";
   if (rel.endsWith("anti-slop-static.mjs")) return "positional";
   if (rel.endsWith("repo-portability-denylist.mjs")) return "denylist";
   return "target-flag";
@@ -143,7 +135,7 @@ export const TARGET_LEGS = [
     id: "folder-density:records",
     family: "directory-density",
     kind: "js-target",
-    module: "tools/gate/scanners/folder-density.mjs",
+    module: "tools/gate/scanners/apparatus/folder-density.mjs",
     argForm: "records-target",
     flag: "--records-target",
     counts: "cap 15 direct files per directory over a records-branch checkout, band register enforced",

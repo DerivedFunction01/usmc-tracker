@@ -1,10 +1,13 @@
 {
-  "schema": "tracker-rendered-evidence-v1",
-  "captured_at": "2026-12-26T06:57:05.717Z",
-  "browser": "HeadlessChrome/136.0.7103.25",
+  "schema": "rendered-evidence-v1",
+  "captured_at": "2026-12-27T06:54:52.811Z",
   "artifact": "dist/tracker-app.html",
+  "artifact_sha256": "2e5fc9fe8f511db53fd27ff1ca05e63f6c2dd3caf18e55fd0aa3599eef9c68de",
+  "instrument": "capture-rendered.mjs (CDP) + HeadlessChrome/136.0.7103.25",
   "scanner": "block-separation",
-  "sections_checked": 0,
-  "overlap_pairs": 0,
+  "facts": {
+    "sections_checked": 0,
+    "overlap_pairs": 0
+  },
   "violations": []
 }

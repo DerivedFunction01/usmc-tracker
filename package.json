@@ -26,8 +26,8 @@
     "derive-manifest": "node scripts/derive-manifest-evidence.mjs",
     "scan:separators": "node tools/gate/scanners/typographic-separators.mjs --target .",
     "test:separators": "node tools/gate/scanners/typographic-separators.mjs --self-check",
-    "scan:boundaries": "node tools/gate/scanners/oh01-import-boundary-gate.mjs --target .",
-    "test:boundaries": "node tools/gate/scanners/oh01-import-boundary-gate.mjs --self-check"
+    "scan:boundaries": "node tools/gate/scanners/boundary/oh01-import-boundary-gate.mjs --target .",
+    "test:boundaries": "node tools/gate/scanners/boundary/oh01-import-boundary-gate.mjs --self-check"
   },
   "dependencies": {
     "fflate": "^0.8.2",
