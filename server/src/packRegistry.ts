@@ -482,9 +482,11 @@ export function getPackBundle(packId: SupportedPackId): PackBundle {
   let mmpTasks = own.bundle.mmp_tasks;
   for (const mountedEntry of closure.slice(1)) {
     const mounted = getOwnPack(mountedEntry.packId);
-    if (mounted.declared.inventory) {
-      inventoryRows = unionByIdentity(inventoryRows, mounted.bundle.inventory_rows, (r) => r.uid);
-    }
+    // The served inventory population is the working pack's own
+    // only (RP-367): a mounted pack's inventory seed never unions
+    // into the standing pack's rows, whatever it declares. The
+    // composition below carries the declared reference slices
+    // (catalogue, work packages, MMP tasks), not populations.
     if (mounted.declared.workPackages) {
       catalog = unionByIdentity(catalog, mounted.bundle.catalog, (c) => c.uid);
       archetypes = unionByIdentity(archetypes, mounted.bundle.archetypes, (a) => a.archetype_uid);

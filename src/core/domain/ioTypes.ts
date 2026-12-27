@@ -159,89 +159,27 @@ interface RawFamily {
   instances: Array<{ id: string; n: string; k: string; e: string; s: string; st: string; l: string }>;
 }
 
-const PINNED_SEED: Omit<IoCatalogItem, "anchorId">[] = [
-  {
-    id: "ITM-01200",
-    etchedId: "TAG-01200",
-    name: "Digital Multimeter (Grey N-S Shelf)",
-    familyId: "Q5-FAM-08",
-    room: "Tool Room",
-    pickOrder: 1,
-    bookQty: 1,
-    unit: "ea",
-    status: "cal_hold",
-    critical: true,
-  },
-  {
-    id: "ITM-01058",
-    etchedId: "TAG-01058",
-    name: "Ratchet Wrench 3/4 in Drive",
-    familyId: "Q5-FAM-03",
-    room: "Tool Room",
-    pickOrder: 2,
-    bookQty: 1,
-    unit: "ea",
-    status: "issued",
-    critical: true,
-  },
-  {
-    id: "ITM-00989",
-    etchedId: "TAG-00989",
-    name: "Socket 3/4 in Drive 1-7/8 in 12pt",
-    familyId: "Q5-FAM-01",
-    room: "CPTL Trio",
-    pickOrder: 3,
-    bookQty: 1,
-    unit: "ea",
-    status: "missing",
-    critical: true,
-  },
-  {
-    id: "ITM-01484",
-    etchedId: "PN:FADH6B",
-    name: "Red 6 in Adjustable Wrench (GM-1)",
-    familyId: "Q5-FAM-02",
-    room: "Bay 1",
-    pickOrder: 4,
-    bookQty: 1,
-    unit: "ea",
-    status: "present",
-    critical: false,
-  },
-  {
-    id: "ITM-00612",
-    etchedId: "YARD-F95",
-    name: "F95 Banded Matting Panel Spec",
-    familyId: "Q5-FAM-10",
-    room: "YARD-06",
-    pickOrder: 4,
-    bookQty: 12,
-    unit: "pnl",
-    status: "present",
-    critical: false,
-  },
-];
-
 export function buildInitialCatalog(activePackId?: string | null): IoCatalogItem[] {
+  // The catalog is the scoped pack's own grouped-families population
+  // only (RP-368): no specimen set stands pre-populated in any pack.
+  // A pack carrying no grouped-families instances (a library pack, or
+  // a pack with no such data file) yields an empty catalog, and the
+  // faces over it stand in their honest empty state.
   const seen = new Set<string>();
   const out: IoCatalogItem[] = [];
-  for (const row of PINNED_SEED) {
-    seen.add(row.id);
-    out.push({ ...row, anchorId: `A${String(out.length + 1).padStart(2, "0")}` });
-  }
   // On the hosted face the grouped-families family rides the
   // per-destination split (RP-308) and this synchronous builder
   // reads it as absent; the grouped surface itself resolves the
-  // fetched family through its port (useGroupedFamilies). The
-  // standing caller builds with no pack scope, where the scoped
-  // reading is null in every carriage form.
+  // fetched family through its port (useGroupedFamilies). With no
+  // pack scope the scoped reading is null and the catalog is empty.
   const scopedGrouped = activePackId && !lazyPackDataKey(groupedRawByPack) ? selectPackScoped(groupedRawByPack as unknown as Record<string, { families?: RawFamily[] }>, activePackId) : null;
   const fams = Array.isArray(scopedGrouped?.families) ? scopedGrouped.families : [];
   const perFamCap = 3;
   for (const fam of fams) {
     let added = 0;
     // Include 3/8 socket rows first for Q5-FAM-01 so ambiguous matching is immediately testable
-    const ordered = [...fam.instances].sort((a, b) => {
+    const instances = Array.isArray(fam.instances) ? fam.instances : [];
+    const ordered = [...instances].sort((a, b) => {
       const aMiss = a.st.toLowerCase().includes("missing") ? 0 : 1;
       const bMiss = b.st.toLowerCase().includes("missing") ? 0 : 1;
       if (aMiss !== bMiss) return aMiss - bMiss;
