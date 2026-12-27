@@ -106,3 +106,10 @@ Kind: augment-item
 Anchor module: SKILL.md
 Anchor item: standing-face-census-cadence
 State: current
+
+## A defect class convicted in three successive grading acts without a structural amendment stands in breach; the next act on it is the amendment itself
+
+Kind: declare
+Anchor module: SKILL.md
+Anchor item: amendment-strike-threshold
+State: current
