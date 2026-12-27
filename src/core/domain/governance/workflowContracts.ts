@@ -766,7 +766,7 @@ export function buildRegisterItemEdit(
   author: string,
   editedAtIso?: string
 ): Readonly<RegisterItemEdit> {
-  const clean: RegisterItemEditPatch = {};
+  const clean: { -readonly [K in keyof RegisterItemEditPatch]: RegisterItemEditPatch[K] } = {};
   if (patch.name !== undefined) clean.name = requireText(patch.name, "name");
   if (patch.partNumber !== undefined) clean.partNumber = patch.partNumber?.trim() || null;
   if (patch.nsn !== undefined) clean.nsn = patch.nsn?.trim() || null;
