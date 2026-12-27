@@ -35,11 +35,24 @@ export function qtyDisplay(item: Row): string {
   return "Not recorded";
 }
 
-export function partNsnDisplay(item: Row): { primary: string; secondary: string } {
-  const pn = cleanText(item.part_number);
-  const nsn = cleanText(item.nsn);
-  if (pn && nsn) return { primary: pn, secondary: nsn };
-  if (pn) return { primary: pn, secondary: "" };
-  if (nsn) return { primary: nsn, secondary: "" };
-  return { primary: "-", secondary: "" };
+/** One fact per column (RP-406): the part number and the NSN stand
+ * as separate columns, each rendering its own value or an honest
+ * absence, never stacked in one cell. */
+export function partDisplay(item: Row): string {
+  return cleanText(item.part_number) || "Not recorded";
+}
+
+export function nsnDisplay(item: Row): string {
+  return cleanText(item.nsn) || "Not recorded";
+}
+
+/** One fact per column (RP-406): on-hand and required quantities
+ * stand as separate numeric columns; a header never promises a
+ * pair its cells half-render. */
+export function qtyOhDisplay(item: Row): string {
+  return cleanText(item.qty_on_hand_raw) || cleanText(item.qty_on_hand_num) || "Not recorded";
+}
+
+export function qtyReqDisplay(item: Row): string {
+  return cleanText(item.qty_required_raw) || "Not recorded";
 }

@@ -72,7 +72,7 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
 .ui-kv-table-compact td { padding: 2px 0; }
 .ui-segmented { display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
 .ui-segmented-btn { border-radius: 0; border: 0; }
-.ui-segmented-btn.is-active { background: var(--active-bg); color: var(--active-ink); font-weight: 600; }
+.ui-segmented-btn.is-active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .ui-pagination { display: flex; align-items: center; gap: 8px; font-size: var(--type-body-sm-size); flex-wrap: wrap; }
 .ui-stat-card { display: flex; flex-direction: column; gap: 4px; }
 .ui-stat-label { font-size: var(--type-caption-size); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
@@ -82,6 +82,13 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
 .ui-stat-crit { color: var(--bad); }
 .ui-stat-badge { font-size: var(--type-caption-size); color: var(--muted); }
 .ui-stat-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+/* Grid completion (RP-404): at phone width the strip stands two
+   tracks wide; a final row holding a single card spans both tracks
+   so the grid completes its final row instead of leaving a void
+   beside a half-width card. */
+@media (max-width: 480px) {
+  .ui-stat-strip > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 .ui-queue-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
 .ui-view { display: flex; flex-direction: column; gap: 12px; min-width: 0; max-width: var(--content-measure); }
 .ui-view-head { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
@@ -98,6 +105,20 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
    and boards are canvas content and do not take the measure. */
 .ui-form-measure { max-width: 560px; }
 .ui-form-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end; }
+/* Tree rows (Place's Walk tree, RP-399): the form-row member carries
+   the row's indent and toggle slot as declared classes, one per
+   depth step on the spacing scale; no element stands on an inline
+   style. The selected node reads as a selection (accent-soft), never
+   as the view's primary fill (RP-398). */
+.ui-tree-row { align-items: center; }
+.ui-tree-depth-0 { padding-left: 0; }
+.ui-tree-depth-1 { padding-left: 16px; }
+.ui-tree-depth-2 { padding-left: 32px; }
+.ui-tree-depth-3 { padding-left: 48px; }
+.ui-tree-depth-4 { padding-left: 64px; }
+.ui-tree-depth-5 { padding-left: 80px; }
+.ui-tree-toggle-slot { width: var(--row-h-compact, 28px); flex: 0 0 var(--row-h-compact, 28px); }
+.ui-tree-row .ui-btn.is-selected { background: var(--accent-soft); color: var(--accent); }
 .ui-anchor { position: relative; display: inline-flex; }
 .ui-muted { color: var(--muted); }
 .ui-doc-text { white-space: pre-wrap; overflow-y: auto; max-height: 60vh; font-family: inherit; }

@@ -344,7 +344,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
 
 
       {activeTab === "print" && (
-        <>
+        <div className="io-print-standing">
           <PrintableCountSheet
             catalog={catalog}
             blindMode={blindMode}
@@ -352,7 +352,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
             operatorLabel={operator}
           />
           <PrintStudio />
-        </>
+        </div>
       )}
 
       {activeTab === "export" && (
@@ -383,7 +383,7 @@ export function IoWorkspacePanel({ operator }: IoWorkspacePanelProps) {
               onChange={setExportProfileId}
               options={EXPORT_PROFILES.map((prof) => ({ value: prof.id, label: prof.label }))}
             />
-            <Button variant="primary" data-testid="io-copy-tsv-btn" onClick={() => void handleCopyTsv()}>
+            <Button variant="secondary" data-testid="io-copy-tsv-btn" onClick={() => void handleCopyTsv()}>
               <Copy size={14} aria-hidden="true" /> Copy .tsv Patch
             </Button>
             <Button size="compact" className="amv-mini-btn" data-testid="io-download-csv-btn" onClick={handleDownloadCsv}>

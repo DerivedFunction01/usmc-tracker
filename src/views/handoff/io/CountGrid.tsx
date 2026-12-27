@@ -230,7 +230,7 @@ export function CountGrid({
             {countedTotal}/{catalog.length} entered
           </span>
           <Button
-            variant="primary"
+            variant={countedTotal === 0 ? "secondary" : "primary"}
             size="compact"
             data-testid="io-grid-commit-btn"
             disabled={countedTotal === 0}

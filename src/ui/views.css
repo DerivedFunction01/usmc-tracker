@@ -1,6 +1,6 @@
 /* View-surface rules for the MMP, Work Packages, and I/O surfaces: their own classes, carried from the discarded shell sheets at the rules these surfaces use. Kit family sheets carry the kit; this sheet carries the three moved surfaces until their class systems retire. */
-.sg-entity-row.active { background: var(--bi-active-bg); color: var(--bi-active-ink); border-color: var(--bi-active-border); }
-.sg-entity-row.active .sg-entity-meta { color: var(--bi-active-ink); opacity: 0.9; }
+.sg-entity-row.active { background: var(--bi-accent-soft); color: var(--bi-ink); border-color: var(--bi-accent); }
+.sg-entity-row.active .sg-entity-meta { color: var(--bi-ink-muted); opacity: 0.9; }
 header.bi-header nav .ui-btn, header.bi-header .bi-nav .ui-btn, header.bi-header .ui-btn.bi-nav-btn { min-height: 26px; height: 26px; padding: 0 8px; font-size: var(--type-body-sm-size); }
 .mm-row.active { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
 .bi-nav-btn { padding: 6px 8px; font-size: var(--type-body-sm-size); }
@@ -113,7 +113,16 @@ header.bi-header button:not(.ui-toolbar-btn), .bi-header .gc4-util-btn:not(.ui-t
 .bi-polarity-btn:focus-visible, .gc4-nav-item:focus-visible, .bi-nav-btn:focus-visible, .gc4-util-btn:focus-visible, .gc4-mobile-nav-toggle:focus-visible { outline: 2px solid var(--bi-accent); outline-offset: -2px; }
 .ui-btn-primary.bi-nav-btn.active { background: var(--bi-accent); color: var(--bi-surface); border-bottom-color: transparent; }
 .bi-header .gc4-util-btn:not(.active), .gc4-util-btn { border: 0; border-color: transparent; background: transparent; box-shadow: none; }
-.ui-toolbar-btn.active, .ui-toolbar-btn[aria-pressed="true"] { background: var(--bi-active-bg); color: var(--bi-active-ink); border: 0; }
+.ui-toolbar-btn.active, .ui-toolbar-btn[aria-pressed="true"] { background: var(--bi-accent-soft); color: var(--bi-accent); border: 0; }
+/* Selection form (RP-398): a toggle's pressed state, a segmented
+   segment, and the mini acts' active state read as a selection
+   (accent-soft ground, accent ink), never as the primary fill; the
+   primary fill serves the view's one primary act alone. These rules
+   stand in this sheet because it loads after the media sheet that
+   carries the mini acts' base form. */
+.amv-mini-btn.active { background: var(--bi-accent-soft); color: var(--bi-accent); border-color: var(--bi-accent); }
+:root[data-theme="dark"] .amv-mini-btn.active { background: var(--bi-accent-soft); color: var(--bi-accent); border-color: var(--bi-accent); }
+:root[data-theme="nvg"] .amv-mini-btn.active { background: var(--bi-accent-soft); color: var(--bi-accent); border-color: var(--bi-accent); }
 [role="tablist"] .bi-nav-btn:hover, .gc4-subtab-bar .bi-nav-btn:hover, .mmp-sub-tabs .bi-nav-btn:hover { color: var(--bi-ink); }
 [role="tablist"] .bi-nav-btn.active, [role="tablist"] .bi-nav-btn[aria-selected="true"], .gc4-subtab-bar .bi-nav-btn.active, .mmp-sub-tabs .bi-nav-btn.active { border-bottom-color: var(--bi-accent); color: var(--bi-accent); background: transparent; font-weight: 600; }
 .bi-status-tag.ok { color: var(--bi-ok); }
@@ -243,6 +252,17 @@ header.bi-header button:not(.ui-toolbar-btn), .bi-header .gc4-util-btn:not(.ui-t
 @media print {
   .io-print-surface { background: var(--gc4-c-001); color: var(--gc4-c-022); }
   .io-print-table th, .io-print-table td { color: var(--gc4-c-022); border-color: var(--gc4-c-022); }
+  /* Print form (RP-400): the Print standing prints as its documents
+     alone. Screen chrome and controls never stand on paper: the
+     no-print class binds in print regardless of the element's screen
+     display rule, pagination bars do not print, and while a print
+     act's target stands, the standing's other documents do not
+     print. A print act with no target named prints the standing's
+     documents and nothing else on the destination. */
+  .wa-no-print { display: none !important; }
+  .ui-pagination { display: none !important; }
+  body[data-print-target="count-sheet"] .io-print-doc:not([data-print-doc="count-sheet"]) { display: none !important; }
+  body[data-print-target="shadow-board"] .io-print-doc:not([data-print-doc="shadow-board"]) { display: none !important; }
 }
 [data-theme="dark"] .wa-qr-card, [data-polarity="dusk"] .wa-qr-card, [data-theme="dark"] .io-print-surface, [data-polarity="dusk"] .io-print-surface { background: var(--bi-surface-alt); color: var(--bi-ink); border-color: var(--bi-border-strong); }
 [data-theme="nvg"] .wa-qr-card, :root[data-polarity="nvg"] .wa-qr-card, [data-theme="nvg"] .io-print-surface, :root[data-polarity="nvg"] .io-print-surface { background: var(--bi-surface); color: var(--bi-ink); border-color: var(--bi-border-strong); }

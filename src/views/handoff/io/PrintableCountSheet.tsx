@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { Printer } from "lucide-react";
 import { type IoCatalogItem } from "../../../core/ports/facades/io";
 import { Button } from "../../../ui";
+import { printDocument } from "../printDocument";
 
 export interface PrintableCountSheetProps {
   catalog: IoCatalogItem[];
@@ -43,7 +44,7 @@ export function PrintableCountSheet({
   }, [catalog, groupBy]);
 
   return (
-    <div className="io-card io-print-sheet-wrap" data-testid="io-print-sheet-panel">
+    <div className="io-card io-print-sheet-wrap io-print-doc" data-print-doc="count-sheet" data-testid="io-print-sheet-panel">
       <div className="io-head wa-no-print">
         <div>
           <h3><Printer size={16} aria-hidden="true" /> Count Sheet</h3>
@@ -61,7 +62,7 @@ export function PrintableCountSheet({
               <Button
                 key={k}
                 size="compact"
-                variant={groupBy === k ? "primary" : "secondary"}
+                variant="secondary"
                 className={`amv-mini-btn${groupBy === k ? " active" : ""}`}
                 data-testid={`io-print-group-${k}`}
                 onClick={() => setGroupBy(k)}
@@ -70,7 +71,7 @@ export function PrintableCountSheet({
               </Button>
             ))}
           </div>
-          <Button variant="primary" data-testid="io-print-now-btn" onClick={() => window.print()}>
+          <Button variant="primary" data-testid="io-print-now-btn" onClick={() => printDocument("count-sheet")}>
             <Printer size={12} aria-hidden="true" /> Print Sheet
           </Button>
         </div>

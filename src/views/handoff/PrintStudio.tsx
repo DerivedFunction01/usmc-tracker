@@ -8,6 +8,7 @@ import {
   type DataTableColumn,
 } from "../../ui";
 import { usePrintStudio, type ShadowBoardItem } from "../../core/ports";
+import { printDocument } from "./printDocument";
 
 /** The shadow board and label half of Data's Print standing: the
  * shadow board checklist and the QR label grid as the print
@@ -45,6 +46,10 @@ export function PrintStudio() {
   }
 
   const activeLocMeta = studio.locations.find((l) => l.id === selectedLoc);
+  // Column composition (RP-406): a served field whose column would
+  // stand empty on every row of the document does not stand as a
+  // column; PN, NSN, and Req each earn their place only when some
+  // row of the board carries the value.
   const boardColumns: DataTableColumn<ShadowBoardItem>[] = [
     { key: "chk", header: "Chk", cell: () => <span className="ui-print-check" aria-hidden="true" /> },
     {
@@ -54,29 +59,46 @@ export function PrintStudio() {
     },
     { key: "id", header: "ID", priority: true, cell: (it) => <span className="ui-mono">{it.id}</span> },
     { key: "name", header: "Nomenclature", priority: true, cell: (it) => it.nomenclature },
-    {
-      key: "pn",
-      header: "PN",
-      cell: (it) => <span className="ui-mono">{it.partNumber ?? ""}</span>,
-    },
-    {
-      key: "nsn",
-      header: "NSN",
-      cell: (it) => <span className="ui-mono">{it.nsn ?? ""}</span>,
-    },
-    { key: "req", header: "Req", numeric: true, cell: (it) => it.qtyRequired ?? "" },
+    ...(boardItems.some((it) => it.partNumber)
+      ? [
+          {
+            key: "pn",
+            header: "PN",
+            cell: (it: ShadowBoardItem) => <span className="ui-mono">{it.partNumber ?? ""}</span>,
+          } as DataTableColumn<ShadowBoardItem>,
+        ]
+      : []),
+    ...(boardItems.some((it) => it.nsn)
+      ? [
+          {
+            key: "nsn",
+            header: "NSN",
+            cell: (it: ShadowBoardItem) => <span className="ui-mono">{it.nsn ?? ""}</span>,
+          } as DataTableColumn<ShadowBoardItem>,
+        ]
+      : []),
+    ...(boardItems.some((it) => it.qtyRequired)
+      ? [
+          {
+            key: "req",
+            header: "Req",
+            numeric: true,
+            cell: (it: ShadowBoardItem) => it.qtyRequired ?? "",
+          } as DataTableColumn<ShadowBoardItem>,
+        ]
+      : []),
   ];
 
   return (
-    <section aria-label="Shadow board and label printing">
-      <div className="ui-form-row">
+    <section aria-label="Shadow board and label printing" className="io-print-doc" data-print-doc="shadow-board">
+      <div className="ui-form-row wa-no-print">
         <h3 className="ui-section-title">Shadow Board and Labels</h3>
-        <Button variant="primary" size="compact" onClick={() => window.print()}>
+        <Button variant="secondary" size="compact" onClick={() => printDocument("shadow-board")}>
           Print Sheet
         </Button>
       </div>
 
-      <div className="ui-form-row">
+      <div className="ui-form-row wa-no-print">
         <SegmentedControl
           ariaLabel="Print layout"
           options={[

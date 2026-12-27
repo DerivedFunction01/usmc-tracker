@@ -153,10 +153,7 @@ export function Place({ selectedNodeId, onSelectNode, operator, onOpenSession }:
     const isSelected = selectedNodeId === node.id;
     return (
       <div key={node.id}>
-        <div
-          className="ui-form-row"
-          style={{ paddingLeft: `${Math.min(depth, 5) * 16}px`, alignItems: "center" }}
-        >
+        <div className={`ui-form-row ui-tree-row ui-tree-depth-${Math.min(depth, 5)}`}>
           {hasChildren ? (
             <Button
               size="compact"
@@ -172,11 +169,12 @@ export function Place({ selectedNodeId, onSelectNode, operator, onOpenSession }:
               )}
             </Button>
           ) : (
-            <span style={{ width: 28 }} aria-hidden="true" />
+            <span className="ui-tree-toggle-slot" aria-hidden="true" />
           )}
           <Button
-            variant={isSelected ? "primary" : "ghost"}
+            variant="ghost"
             size="compact"
+            className={isSelected ? "is-selected" : undefined}
             onClick={() => onSelectNode(node.id)}
             aria-current={isSelected ? "true" : undefined}
           >
@@ -199,7 +197,6 @@ export function Place({ selectedNodeId, onSelectNode, operator, onOpenSession }:
 
   const walkColumns: DataTableColumn<SpatialEntity>[] = [
     { key: "name", header: "Entity", priority: true, cell: (e) => e.label || e.entity_id },
-    { key: "kind", header: "Kind", priority: true, cell: (e) => humanLabel(e.entity_kind) || e.entity_kind },
     { key: "id", header: "ID", cell: (e) => <span className="ui-mono">{e.entity_id}</span> },
   ];
   const selectedFamily = spatial.placeableFamilies.find((f) => f.family_id === familyId) ?? null;

@@ -24,7 +24,7 @@ import {
   type ViewKey,
 } from "../../core/ports";
 import { cleanText, humanLabel } from "../../core/ports/facades/labels";
-import { label, partNsnDisplay, qtyDisplay, statusTone } from "./registerDisplay";
+import { label, nsnDisplay, partDisplay, qtyOhDisplay, qtyReqDisplay, statusTone } from "./registerDisplay";
 import { RegisterInspector, type DetailSegment } from "./RegisterInspector";
 import { Plates } from "./Plates";
 import { Media } from "../record/Media";
@@ -239,30 +239,26 @@ export function Register({ initialOptions, initialItemId, fold, onClearExternalF
     },
     {
       key: "part",
-      header: "Part / NSN",
-      cell: (r) => {
-        const ids = partNsnDisplay(r);
-        return (
-          <span>
-            <div>{ids.primary}</div>
-            {ids.secondary && <div className="ui-muted">{ids.secondary}</div>}
-          </span>
-        );
-      },
+      header: "Part",
+      cellClassName: "ui-cell-nowrap",
+      cell: (r) => <span className="ui-mono">{partDisplay(r)}</span>,
+    },
+    {
+      key: "nsn",
+      header: "NSN",
+      cellClassName: "ui-cell-nowrap",
+      cell: (r) => <span className="ui-mono">{nsnDisplay(r)}</span>,
     },
     {
       key: "system",
-      header: "System / Location",
-      cell: (r) => {
-        const sysName = String(r.system_label ?? "Unassigned");
-        const fsc = cleanText(r.fsc_label);
-        return (
-          <span>
-            <div>{sysName}</div>
-            {fsc && <div className="ui-muted">FSC {fsc}</div>}
-          </span>
-        );
-      },
+      header: "System",
+      cell: (r) => String(r.system_label ?? "Unassigned"),
+    },
+    {
+      key: "fsc",
+      header: "FSC",
+      cellClassName: "ui-cell-nowrap",
+      cell: (r) => cleanText(r.fsc_label) || "Not recorded",
     },
     {
       key: "status",
@@ -273,7 +269,8 @@ export function Register({ initialOptions, initialItemId, fold, onClearExternalF
         <StatusDot tone={statusTone(r.verification_status)} label={String(r.state_label ?? "Unverified")} />
       ),
     },
-    { key: "qty", header: "Qty (OH / REQ)", numeric: true, cell: (r) => qtyDisplay(r) },
+    { key: "qtyOh", header: "Qty OH", numeric: true, cell: (r) => qtyOhDisplay(r) },
+    { key: "qtyReq", header: "Qty REQ", numeric: true, cell: (r) => qtyReqDisplay(r) },
   ];
 
   const inspector = inspectedRow ? (
