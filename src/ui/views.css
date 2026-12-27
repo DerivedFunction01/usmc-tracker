@@ -201,7 +201,7 @@ header.bi-header button:not(.ui-toolbar-btn), .bi-header .gc4-util-btn:not(.ui-t
 .mro-cal-dot.warn { background: var(--bi-warn); }
 .io-wrap { display: flex; flex-direction: column; gap: 12px; }
 .io-top-bar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--bi-border-strong); }
-.io-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.io-tabs { display: flex; flex-wrap: nowrap; gap: 8px; }
 .io-card { background: var(--bi-surface); border: 1px solid var(--bi-border-strong); border-radius: var(--radius-sm); padding: 12px; display: flex; flex-direction: column; gap: 12px; }
 .io-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .io-head h3 { margin: 0; font-size: var(--type-strong-size); display: inline-flex; align-items: center; gap: 8px; color: var(--bi-ink); }

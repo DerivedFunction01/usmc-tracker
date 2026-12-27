@@ -1,8 +1,12 @@
 /* Kit layout: frame, tables, tabs, toolbar, filter bar, stat cards, destination nav, surface grids. */
 body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: var(--type-body-size); line-height: var(--type-body-leading); }
-.ui-tabs { display: flex; flex-wrap: wrap; gap: 4px; position: sticky; top: 0; z-index: var(--z-sticky, 200); background: var(--bi-bg); border-bottom: 1px solid var(--bi-border); scrollbar-width: none; }
+/* Tab-row overflow (RP-401): the row scrolls at narrow widths,
+   never wraps; a tab never drops to an orphan second row. The
+   scrollbar stands hidden, the row's underline rule unbroken. */
+.ui-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 4px; position: sticky; top: 0; z-index: var(--z-sticky, 200); background: var(--bi-bg); border-bottom: 1px solid var(--bi-border); scrollbar-width: none; }
 .ui-tabs::-webkit-scrollbar { display: none; }
-.ui-tab { appearance: none; background: transparent; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 8px 10px; font: 600 var(--type-control-size)/var(--type-control-leading) inherit; color: var(--bi-ink-muted); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.ui-tab { appearance: none; background: transparent; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 8px 10px; font: 600 var(--type-control-size)/var(--type-control-leading) inherit; color: var(--bi-ink-muted); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; white-space: nowrap; }
+>>>>>>> f4dd432 (RP-401: standings tab rows scroll at phone width, never wrap (SectionTabs overflow form, after L-KIT scale landing 92545c9 on dev))
 .ui-tab:hover { color: var(--bi-ink); }
 .ui-tab.is-active { color: var(--bi-accent); border-bottom-color: var(--bi-accent); }
 .ui-tab:focus-visible { outline: 2px solid var(--bi-accent); outline-offset: -2px; }
