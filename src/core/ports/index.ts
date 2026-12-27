@@ -107,6 +107,7 @@ export {
   useChecklistTemplates,
   useItemCustodyEvents,
   useItemMovements,
+  useContainerSealStanding,
   useKitSplits,
   useLifecycleActs,
   useLocationLevels,

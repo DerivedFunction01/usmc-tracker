@@ -151,7 +151,17 @@ export function getProgrammeExposureSummary(db: TrackerDb): {
  * the shortfall weight standing against them (shortfall rows joined
  * through their items). No per-location min/max setting stands in any
  * pack's data; the level basis is stated on the derivation's face so
- * no surface presents it as a configured par. */
+ * no surface presents it as a configured par. Where the pack serves
+ * the optional location_levels table, its min_qty and max_qty stand
+ * as the configured per-location levels and the standing derives
+ * against them; a location with no configured level stands
+ * non_computable, never at a zero threshold. */
+
+export type LocationLevelStanding =
+  | "below_min"
+  | "above_max"
+  | "within"
+  | "non_computable";
 
 export interface LocationLevel {
   locationId: string;
@@ -161,6 +171,14 @@ export interface LocationLevel {
   shortfallItemCount: number;
   shortQtyTotal: number;
   lowStockItemIds: string[];
+  /* IO-33 / CP-11: the configured per-location minimum and maximum
+   * where the pack serves them (the optional location_levels table).
+   * Both stand null where no level is configured, and the standing
+   * then reads non_computable: a missing level is a state, never a
+   * zero threshold. */
+  minQty: number | null;
+  maxQty: number | null;
+  standing: LocationLevelStanding;
 }
 
 export function deriveLocationLevels(db: TrackerDb): LocationLevel[] {
@@ -203,17 +221,42 @@ export function deriveLocationLevels(db: TrackerDb): LocationLevel[] {
   } catch {
     /* a pack without shortfalls carries levels without shortfall weight */
   }
+  const configured = new Map<string, { minQty: number | null; maxQty: number | null }>();
+  try {
+    for (const r of db.query(
+      "SELECT location_id, min_qty, max_qty FROM location_levels"
+    )) {
+      configured.set(String(r.location_id), {
+        minQty: r.min_qty === null || r.min_qty === undefined ? null : Number(r.min_qty),
+        maxQty: r.max_qty === null || r.max_qty === undefined ? null : Number(r.max_qty),
+      });
+    }
+  } catch {
+    /* a pack without the location_levels table carries no configured
+     * levels; every standing below reads non_computable */
+  }
   return itemRows.map((r) => {
     const locationId = String(r.location_id);
     const short = shortByLoc.get(locationId);
+    const onHandTotal = Number(r.oh ?? 0);
+    const level = configured.get(locationId) ?? { minQty: null, maxQty: null };
+    let standing: LocationLevelStanding = "non_computable";
+    if (level.minQty !== null || level.maxQty !== null) {
+      if (level.minQty !== null && onHandTotal < level.minQty) standing = "below_min";
+      else if (level.maxQty !== null && onHandTotal > level.maxQty) standing = "above_max";
+      else standing = "within";
+    }
     return {
       locationId,
       locationName: nameById.get(locationId) ?? null,
       itemCount: Number(r.n ?? 0),
-      onHandTotal: Number(r.oh ?? 0),
+      onHandTotal,
       shortfallItemCount: short ? short.items.size : 0,
       shortQtyTotal: short ? short.qty : 0,
       lowStockItemIds: short ? [...short.items].sort() : [],
+      minQty: level.minQty,
+      maxQty: level.maxQty,
+      standing,
     };
   });
 }

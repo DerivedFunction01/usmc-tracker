@@ -65,6 +65,8 @@ export {
   listKits,
   listRequisitions,
 } from "./queries/programme";
-export type { CycleScopeStanding, KitSplitSummary, LocationLevel } from "./queries/programme";
+export type { CycleScopeStanding, KitSplitSummary, LocationLevel, LocationLevelStanding } from "./queries/programme";
+export { deriveContainerSealStanding } from "./queries/containerSeal";
+export type { ContainerSealStanding } from "./queries/containerSeal";
 export { deriveDowntimePacket, listRecordsForExport } from "./queries/exports";
 export type { DowntimePacket, RecordsExportRow } from "./queries/exports";
