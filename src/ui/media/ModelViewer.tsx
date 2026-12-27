@@ -570,32 +570,24 @@ export function ModelViewer({
       )}
 
       <div className="amv-toolbar-compact">
-        {/* Camera presets unified into Onshape-style ViewCube */}
+        {/* Camera presets unified into Onshape-style ViewCube. The
+            dock carries the two standing toggles only (RP-105):
+            Reset and Load .zip stand in the Tools overflow drawer,
+            so at phone width the head's mode group and the dock
+            read as two short rows and the canvas keeps the
+            viewport. */}
         <ToolbarButton icon={List} active={showParts} data-testid="viewer-parts-toggle" onClick={() => setShowParts((p) => !p)}>
           Parts ({mesh.group_count})
         </ToolbarButton>
         <ToolbarButton icon={SlidersHorizontal} active={showTools} data-testid="viewer-tools-toggle" aria-expanded={showTools} onClick={() => setShowTools((p) => !p)}>
           Tools
         </ToolbarButton>
-        <ToolbarButton icon={RotateCcw} title="Reset view (hotkey F frames selected)" onClick={resetAll}>
-          Reset
-        </ToolbarButton>
-        <FileTrigger
-          ref={packInputRef}
-          accept=".zip"
-          size="compact"
-          buttonClassName="ui-toolbar-btn"
-          buttonTestId="load-spatial-zip-btn"
-          data-testid="spatial-zip-input"
-          title="Load local asset .zip"
-          onChange={(e) => { void handleLoadSpatialZip(e.target.files?.[0] || null); e.currentTarget.value = ""; }}
-        >
-          <Icon as={Upload} size={12} /> Load .zip
-        </FileTrigger>
       </div>
 
-      {showTools && viewMode === "3d" && (
+      {showTools && (
         <div className="amv-tools-drawer" data-testid="viewer-tools-drawer">
+          {viewMode === "3d" && (
+            <>
           <ToolbarButton icon={Eye} active={wireframe} data-testid="viewer-wireframe-btn" onClick={() => setWireframe((w) => !w)}>
             {wireframe ? "Wireframe" : "Shaded"}
           </ToolbarButton>
@@ -620,6 +612,23 @@ export function ModelViewer({
               <Button size="compact" variant={m31Config === "STATIONARY" ? "primary" : "secondary"} data-testid="viewer-m31-stationary" onClick={() => setM31Config("STATIONARY")}>STATIONARY</Button>
             </div>
           )}
+            </>
+          )}
+          <ToolbarButton icon={RotateCcw} title="Reset view (hotkey F frames selected)" onClick={resetAll}>
+            Reset
+          </ToolbarButton>
+          <FileTrigger
+            ref={packInputRef}
+            accept=".zip"
+            size="compact"
+            buttonClassName="ui-toolbar-btn"
+            buttonTestId="load-spatial-zip-btn"
+            data-testid="spatial-zip-input"
+            title="Load local asset .zip"
+            onChange={(e) => { void handleLoadSpatialZip(e.target.files?.[0] || null); e.currentTarget.value = ""; }}
+          >
+            <Icon as={Upload} size={12} /> Load .zip
+          </FileTrigger>
         </div>
       )}
 

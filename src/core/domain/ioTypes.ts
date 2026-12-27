@@ -240,8 +240,13 @@ export function buildInitialCatalog(activePackId?: string | null): IoCatalogItem
   const perFamCap = 3;
   for (const fam of fams) {
     let added = 0;
+    // A family-level record carries no instance rows (the common
+    // pack's grouped families stand in that form); its instances
+    // field is absent, not an empty list, so the spread reads the
+    // guarded form the grouped-families mapping stands on.
+    const famInstances = Array.isArray(fam.instances) ? fam.instances : [];
     // Include 3/8 socket rows first for Q5-FAM-01 so ambiguous matching is immediately testable
-    const ordered = [...fam.instances].sort((a, b) => {
+    const ordered = [...famInstances].sort((a, b) => {
       const aMiss = a.st.toLowerCase().includes("missing") ? 0 : 1;
       const bMiss = b.st.toLowerCase().includes("missing") ? 0 : 1;
       if (aMiss !== bMiss) return aMiss - bMiss;
