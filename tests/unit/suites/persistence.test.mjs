@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { loadCore } from "../harness.mjs";
 
-const { TrackerDb, persistence, packio, waveA } = await loadCore();
+const { TrackerDb, persistence, packio, waveA, workstate } = await loadCore();
 const identity = { id: "op-1", label: "Fixture Operator", role: "custodian" };
 
 test("persistence: an act stamp derives from the session identity alone", () => {
@@ -92,6 +92,35 @@ test("persistence: the staging diff is the sync seam's conflict currency (CP-31)
   assert.equal(diff.schema, "tracker-staging-diff-v1");
   assert.equal(diff.entries.length, 1);
   assert.equal(diff.entries[0].key, "triageDecisions");
+});
+
+test("persistence: the adapter member carries working state through the storage seam (CP-28, CP-30)", async () => {
+  const held = new Map();
+  const fakeAdapter = {
+    kind: "offline-file",
+    mosId: "fx",
+    backendLabel: "fixture adapter",
+    async loadSnapshot(key) { return held.get(key) ?? null; },
+    async saveSnapshot(env, key) {
+      held.set(key, env);
+      return { ok: true, baseHash: env.baseHash, message: "saved" };
+    },
+    async listKeys() { return [...held.keys()]; },
+    async exportBytes() { return null; },
+  };
+  const member = new workstate.AdapterMember(fakeAdapter);
+  const store = await member.open();
+  const sentinel = {
+    packId: "fx-pack", parentPackId: null, lineage: ["fx-pack"],
+    exporter: "Fixture Operator (operator)", exportedAt: "2026-12-27T00:00:00Z",
+    population: "fixture", lastExportPackId: null, lastExportAt: null, dirty: false,
+  };
+  await store.save({ dbBytes: new Uint8Array([9, 8, 7]), sentinel });
+  const loaded = await store.load();
+  assert.deepEqual([...loaded.dbBytes], [9, 8, 7]);
+  assert.equal(loaded.sentinel.packId, "fx-pack");
+  await store.clear();
+  assert.equal(await store.load(), null);
 });
 
 test("persistence: the database records a tombstone and marks the asset removed", async () => {
