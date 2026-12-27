@@ -121,7 +121,7 @@ export async function syncWaveAState(packSha256: string): Promise<SyncResult> {
     return { status: "SYNCED", baseHash: "", message: "no standing wave-a state to sync" };
   }
   return bundle.syncAuth.syncState(
-    env as StateSnapshotEnvelope<Record<string, unknown>>,
+    env as unknown as StateSnapshotEnvelope<Record<string, unknown>>,
   );
 }
 
