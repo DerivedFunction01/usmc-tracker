@@ -6,7 +6,6 @@
       "src/core/domain": 11,
       "src/core/ports/facades": 12,
       "src/shell": 10,
-      "src/ui/layout": 11,
       "src/ui/media": 10,
       "tests/unit/suites": 15,
       "tools": 10,

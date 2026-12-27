@@ -5,8 +5,8 @@
  * form, the current page reads as a state, and the page-size selector stands
  * at the same compact height as the acts. */
 import { useEffect, useMemo, useState } from "react";
-import { ToolbarButton } from "../primitives/ToolbarButton";
-import { Select } from "../primitives/Select";
+import { ToolbarButton } from "../../primitives/ToolbarButton";
+import { Select } from "../../primitives/Select";
 
 export interface UsePaginationOptions {
   initialPageSize?: number;
