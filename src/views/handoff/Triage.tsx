@@ -15,12 +15,21 @@ import {
   type DataTableColumn,
 } from "../../ui";
 import {
+  requisitionNextStates,
+  useDecisionActs,
+  useRequisitions,
   useTriageInbox,
+  type DecisionActKind,
+  type RequisitionPipelineState,
   type TriageQueueItem,
   type TriageStatus,
   type ViewKey,
 } from "../../core/ports";
-import { TRIAGE_STATUS_LABELS } from "../../core/ports/facades/labels";
+import {
+  DECISION_KIND_LABELS,
+  REQUISITION_STATE_LABELS,
+  TRIAGE_STATUS_LABELS,
+} from "../../core/ports/facades/labels";
 import { MroPickPath } from "./MroPickPath";
 
 interface Props {
@@ -48,9 +57,15 @@ function useBelowDesktop(): boolean {
  * j/k move, b/u/d/x/s decide, z undo. */
 export function Triage({ onNavigate, bare }: Props) {
   const inbox = useTriageInbox();
+  const decisions = useDecisionActs();
+  const requisitions = useRequisitions();
   const [filterMode, setFilterMode] = useState<"all" | "pending" | "triaged">("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [noteDraft, setNoteDraft] = useState("");
+  const [groundsDraft, setGroundsDraft] = useState("");
+  const [docNumberDraft, setDocNumberDraft] = useState("");
+  const [qtyDraft, setQtyDraft] = useState("1");
+  const [decisionError, setDecisionError] = useState<string | null>(null);
   const [lastAction, setLastAction] = useState<{ label: string; itemId: string } | null>(null);
   const belowDesktop = useBelowDesktop();
 
@@ -82,6 +97,46 @@ export function Triage({ onNavigate, bare }: Props) {
     const idx = visible.findIndex((i) => i.itemId === current.itemId);
     const next = visible[idx + 1] ?? visible[idx - 1] ?? null;
     if (next) setSelectedId(next.itemId);
+  };
+
+  const decide = async (kind: DecisionActKind) => {
+    if (!current) return;
+    setDecisionError(null);
+    try {
+      const qty = Number.parseInt(qtyDraft, 10);
+      await decisions.perform(current.itemId, kind, groundsDraft, {
+        transferToLocationId:
+          kind === "transfer" ? (current.suggestedLocationIds[0] ?? null) : null,
+        raiseRequisition:
+          kind === "order" && docNumberDraft.trim()
+            ? {
+                documentNumber: docNumberDraft.trim(),
+                quantity: Number.isFinite(qty) && qty > 0 ? qty : 1,
+              }
+            : undefined,
+      });
+      if (kind === "order" && docNumberDraft.trim()) {
+        await requisitions.reload();
+        setDocNumberDraft("");
+      }
+      setLastAction({ label: DECISION_KIND_LABELS[kind], itemId: current.itemId });
+    } catch (err) {
+      setDecisionError(err instanceof Error ? err.message : "The decision was refused.");
+    }
+  };
+
+  const moveRequisition = async (
+    requisitionId: string,
+    next: RequisitionPipelineState,
+  ) => {
+    const rec = requisitions.requisitions.find((r) => r.requisitionId === requisitionId);
+    if (!rec) return;
+    setDecisionError(null);
+    try {
+      await requisitions.transition(rec, next);
+    } catch (err) {
+      setDecisionError(err instanceof Error ? err.message : "The requisition move was refused.");
+    }
   };
 
   const undo = () => {
@@ -231,6 +286,58 @@ export function Triage({ onNavigate, bare }: Props) {
           Defer
         </Button>
       </div>
+      <div>
+        <h4 className="ui-section-title">Decision act</h4>
+        <Field label="Grounds">
+          <Input
+            value={groundsDraft}
+            onChange={(e) => setGroundsDraft(e.target.value)}
+            placeholder="Grounds for the disposition"
+            aria-label="Decision grounds"
+          />
+        </Field>
+        <Field label="Requisition document number">
+          <Input
+            value={docNumberDraft}
+            onChange={(e) => setDocNumberDraft(e.target.value)}
+            placeholder="Document number for an order"
+            aria-label="Requisition document number"
+          />
+        </Field>
+        <Field label="Quantity">
+          <Input
+            value={qtyDraft}
+            onChange={(e) => setQtyDraft(e.target.value)}
+            aria-label="Requisition quantity"
+          />
+        </Field>
+        <div className="ui-form-row">
+          <Button size="touch" variant="primary" onClick={() => void decide("order")}>
+            Order
+          </Button>
+          <Button
+            size="touch"
+            onClick={() => void decide("transfer")}
+            disabled={current.suggestedLocationIds.length === 0}
+          >
+            Transfer
+          </Button>
+          <Button size="touch" onClick={() => void decide("accept")}>
+            Accept
+          </Button>
+        </div>
+        {decisions.acts
+          .filter((a) => a.matterItemId === current.itemId)
+          .slice()
+          .reverse()
+          .map((a) => (
+            <div key={a.decisionId} className="ui-form-row">
+              <Badge tone="neutral">{DECISION_KIND_LABELS[a.kind] ?? a.kind}</Badge>
+              <span>{a.grounds}</span>
+              <span className="ui-muted">{a.author}</span>
+            </div>
+          ))}
+      </div>
     </div>
   );
 
@@ -315,6 +422,32 @@ export function Triage({ onNavigate, bare }: Props) {
       ) : (
         table
       )}
+      {decisionError && <EmptyStrip message={decisionError} />}
+      <div>
+        <h3 className="ui-section-title">Requisitions</h3>
+        {requisitions.requisitions.length === 0 ? (
+          <EmptyStrip message="No requisitions stand in this pack." />
+        ) : (
+          requisitions.requisitions.map((r) => (
+            <div key={r.requisitionId} className="ui-form-row">
+              <code>{r.documentNumber}</code>
+              <span>{r.itemId}</span>
+              <span>Qty {r.quantity}</span>
+              <Badge tone="neutral">{REQUISITION_STATE_LABELS[r.state] ?? r.state}</Badge>
+              <span className="ui-muted">{r.raisedBy}</span>
+              {requisitionNextStates(r.state).map((next) => (
+                <Button
+                  key={next}
+                  size="compact"
+                  onClick={() => void moveRequisition(r.requisitionId, next)}
+                >
+                  {REQUISITION_STATE_LABELS[next] ?? next}
+                </Button>
+              ))}
+            </div>
+          ))
+        )}
+      </div>
       <MroPickPath population={inbox.population} onNavigate={onNavigate} />
     </div>
   );

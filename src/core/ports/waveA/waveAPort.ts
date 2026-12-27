@@ -64,6 +64,10 @@ export type {
   ProgrammeExposureSummary,
   ProgrammeLinkageStatus,
   QueueResolutionAct,
+  DecisionActKind,
+  DecisionActRecord,
+  RequisitionPipelineState,
+  RequisitionRecord,
   RequisitionState,
   TriageDecisionAct,
   TriageDecisionRecord,
@@ -537,6 +541,14 @@ export {
   type LifecycleActsPort,
   type QueueResolutionsPort,
 } from "./useActLayer";
+
+export {
+  useDecisionActs,
+  useRequisitions,
+  requisitionNextStates,
+  type DecisionActsPort,
+  type RequisitionsPort,
+} from "./useDecisionRequisition";
 
 export {
   usePrintStudio,

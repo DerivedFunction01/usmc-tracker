@@ -2,6 +2,7 @@
  * Persists strictly through the compile-time StorageAdapter boundary. */
 import type { WaveADeltaBundle } from "./types";
 import {
+  appendDecisionAct,
   appendLocationMovement,
   loadWaveAState,
   putCustodyEvent,
@@ -9,6 +10,7 @@ import {
   putLifecycleAct,
   putPlacement,
   putQueueResolution,
+  putRequisition,
   putSavedView,
   putTriageDecision,
   putTurnoverSnapshot,
@@ -29,6 +31,8 @@ export async function exportWaveADeltasJson(packSha256: string): Promise<string>
     placements: state.placements,
     savedViews: state.savedViews,
     downtimePeriods: state.downtimePeriods ?? [],
+    decisionActs: state.decisionActs ?? [],
+    requisitions: state.requisitions ?? [],
   };
   return JSON.stringify(bundle, null, 2);
 }
@@ -70,6 +74,14 @@ export async function importWaveADeltasJson(raw: string): Promise<{ imported: nu
   }
   for (const p of parsed.downtimePeriods ?? []) {
     await putDowntimePeriod(p);
+    imported += 1;
+  }
+  for (const d of parsed.decisionActs ?? []) {
+    await appendDecisionAct(d);
+    imported += 1;
+  }
+  for (const r of parsed.requisitions ?? []) {
+    await putRequisition(r);
     imported += 1;
   }
   return { imported };

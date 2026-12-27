@@ -12,11 +12,13 @@ import {
 } from "./snapshotEnvelope";
 import type {
   CustodyEventRecord,
+  DecisionActRecord,
   DowntimePeriodRecord,
   LifecycleActRecord,
   LocationMovementRecord,
   PlacementRecord,
   QueueResolutionAct,
+  RequisitionRecord,
   SavedViewRecord,
   TriageDecisionRecord,
   TurnoverSnapshotRecord,
@@ -42,6 +44,8 @@ function emptyState(packSha256: string): WaveAState {
     placements: [],
     savedViews: [],
     downtimePeriods: [],
+    decisionActs: [],
+    requisitions: [],
   };
 }
 
@@ -60,6 +64,8 @@ function normalizeState(packSha256: string, raw: Partial<WaveAState> | null | un
     placements: Array.isArray(raw.placements) ? raw.placements : [],
     savedViews: Array.isArray(raw.savedViews) ? raw.savedViews : [],
     downtimePeriods: Array.isArray(raw.downtimePeriods) ? raw.downtimePeriods : [],
+    decisionActs: Array.isArray(raw.decisionActs) ? raw.decisionActs : [],
+    requisitions: Array.isArray(raw.requisitions) ? raw.requisitions : [],
   };
 }
 
@@ -190,6 +196,32 @@ export async function deleteSavedView(packSha256: string, viewId: string): Promi
   const { state, etag, baseHash } = await loadEnvelope(packSha256);
   const next = state.savedViews.filter((r) => r.viewId !== viewId);
   await saveState(packSha256, { ...state, savedViews: next }, etag, baseHash);
+}
+
+export async function listDecisionActs(packSha256: string): Promise<DecisionActRecord[]> {
+  return (await loadWaveAState(packSha256)).decisionActs ?? [];
+}
+
+// Decision acts are append-only: a second record under a standing
+// decision id is refused, so a disposition is superseded by a new
+// record, never edited in place (T8 commitment 4).
+export async function appendDecisionAct(rec: DecisionActRecord): Promise<void> {
+  const { state, etag, baseHash } = await loadEnvelope(rec.packSha256);
+  const existing = state.decisionActs ?? [];
+  if (existing.some((r) => r.decisionId === rec.decisionId)) {
+    throw new Error(`Decision act ${rec.decisionId} already stands; decisions are append-only.`);
+  }
+  await saveState(rec.packSha256, { ...state, decisionActs: [...existing, rec] }, etag, baseHash);
+}
+
+export async function listRequisitions(packSha256: string): Promise<RequisitionRecord[]> {
+  return (await loadWaveAState(packSha256)).requisitions ?? [];
+}
+
+export async function putRequisition(rec: RequisitionRecord): Promise<void> {
+  const { state, etag, baseHash } = await loadEnvelope(rec.packSha256);
+  const rest = (state.requisitions ?? []).filter((r) => r.requisitionId !== rec.requisitionId);
+  await saveState(rec.packSha256, { ...state, requisitions: [...rest, rec] }, etag, baseHash);
 }
 
 export async function listDowntimePeriods(packSha256: string): Promise<DowntimePeriodRecord[]> {
