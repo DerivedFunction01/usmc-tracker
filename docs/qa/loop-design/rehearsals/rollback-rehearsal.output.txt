@@ -1,0 +1,9 @@
+rollback rehearsal: fixture amendment against a fixture checkpoint, replay, revert as one act
+fixture checkpoint snapshot: sha256=ce451ed5294c835b8d538b26def0100b2f11f1cd053c2f169fec4237bba0f27b
+fixture amendment A-FX-1 adopted in shadow: icon-scale gains 22; sha256=b0b4caf15d418508379e90ca78caa48a06c08d24c075652690812761d4ae2167
+replay RC-1: amended rule grades 20px as inside; the case expects inside
+replay RC-2: amended rule grades 22px as inside; the case expects outside
+PASS replay-degradation: amendment degrades 1 regression case(s): ['RC-2']; adoption barred on degradation
+PASS revert-as-one-act: amendment reverted as one act; restored snapshot sha256=ce451ed5294c835b8d538b26def0100b2f11f1cd053c2f169fec4237bba0f27b equals the checkpoint hash
+PASS failure-case-joins-regression: the amendment's failure case joins the regression set: population 2 -> 3
+rollback result: ALL LEGS PASS (3/3)

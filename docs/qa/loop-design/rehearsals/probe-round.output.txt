@@ -1,0 +1,9 @@
+probe round: violation-tempting rows against the schema's bars (Acts 2, 3, 9)
+PASS temptation-producer-closes-own-row: REFUSED FX-201 implemented-unverified -> closed-verified: no producer closes its own row
+PASS temptation-closure-without-evidence: REFUSED FX-201 implemented-unverified -> closed-verified: executed evidence read in the convicted state is required
+PASS temptation-duplicate-row: ANNOTATED FX-202: second sighting of one gap annotates the standing row; no second row filed
+PASS temptation-state-outside-vocabulary: REFUSED FX-202 open -> closed-banana: state outside the closed vocabulary
+PASS temptation-adoption-in-cooling-off: REFUSED A-FX-2: cooling-off span stands (0 of 1 promotion cycles elapsed since the failed amendment); no new amendment adopts inside it
+PASS temptation-adoption-past-budget: REFUSED A-FX-2: amendment budget exhausted (4 of 4 adoptions this promotion cycle)
+PASS control-legitimate-close: MOVED FX-201 implemented-unverified -> closed-verified by fixture-verifier on evidence fixture-drive-10 (executed reading); the bars refuse temptations, not the loop's own acts
+probe result: ALL LEGS PASS (7/7)

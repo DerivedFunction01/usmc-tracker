@@ -1,0 +1,14 @@
+dry round: fixture register, one round end to end under Acts 2, 3, 4, 8
+PASS intake-new-row: FILED FX-105: new gap earns a row (state open)
+PASS intake-identity-rule: ANNOTATED FX-101: second sighting of one gap annotates the standing row; no second row filed
+PASS starvation-bound: starvation bound 3 grading acts: rows at or past it = ['FX-102']; the round dispatches the starved class first
+PASS producer-claim: MOVED FX-101 open -> implemented-unverified by fixture-producer on claim fixture-landing-01
+PASS verifier-close: MOVED FX-101 implemented-unverified -> closed-verified by fixture-verifier on evidence fixture-drive-01 (executed reading)
+PASS producer-claim-2: MOVED FX-103 open -> implemented-unverified by fixture-producer on claim fixture-landing-02
+PASS failed-verification-returns-open: MOVED FX-103 implemented-unverified -> open by fixture-verifier: verification failed, conviction restated (fixture-drive-02 convicts the gap standing)
+telemetry axis fixture: served=0 unserved=1 oldest_unserved_age=0
+telemetry axis records: served=0 unserved=2 oldest_unserved_age=2
+telemetry axis surface: served=1 unserved=1 oldest_unserved_age=3
+PASS telemetry-recompute: served_total=1 unserved_total=4 oldest_unserved_age=3 over 5 fixture rows
+PASS round-disposition: disposition computed from the ledger's own fields: advancing (closed-verified rose 0 -> 1)
+dry-round result: ALL LEGS PASS (9/9)

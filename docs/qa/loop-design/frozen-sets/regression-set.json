@@ -1,0 +1,1530 @@
+{
+ "case_count": 246,
+ "cases": [
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "CB-SF6",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "CP-04",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "CP-11",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "CP-18",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "CP-23",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "CP-25",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "CP-26",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "CP-34",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "CP-37",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "CP-41",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "DV-013",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "DV-014",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "DV-023",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "DV-024",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "DV-026",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "DV-027",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "DV-033",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "DV-034",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "DV-036",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "DV-037",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "DV-038",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "DV-039",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "DV-040",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "DV-041",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "DV-045",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "EAFG-001",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "EAFG-004",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "EAFG-006",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "EAFG-010",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "EAFG-011",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "EAFG-012",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "FL-01",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "FL-02",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "FL-03",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "FL-04",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "IC-03",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "IC-04",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "IO-14",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "IO-24",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "IO-25",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "IO-34",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "IO-35",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "MA-06",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "MA-08",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "MA-16",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "MA-18",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "MT-01",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "MT-02",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "MT-03",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "MT-04",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "MT-05",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "MT-06",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "MT-07",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "MT-08",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "MT-09",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "MT-10",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "MT-11",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-04",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-100",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-102",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-110",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-111",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-112",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-115",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-117",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-118",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-119",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-120",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-121",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-122",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-124",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-125",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-126",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-128-P11",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-129-P11",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-130",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-130-P11",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-131",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-131-P11",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-132",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-132-P11",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-137",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-146",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-147",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-158",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-16",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-17",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-173",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-174",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-175",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-179",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-180",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-181",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-182",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-185",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-187",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-188",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-189",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-190",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-197",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-198",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-199",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-20",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-205",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-225",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-229",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-230",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-231",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-232",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-234",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-236",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-237",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-238",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-239",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-240",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-243",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-255",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-256",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-257",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-258",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-259",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-260",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-261",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-262",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-263",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-264",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-265",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-266",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-269",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-270",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-271",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-272",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-273",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-274",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-275",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-276",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-277",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-278",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-279",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-280",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-281",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-282",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-283",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-284",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-285",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-286",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-287",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-288",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-289",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-291",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-292",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-293",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-294",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-295",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-296",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-297",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-298",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-299",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-300",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-301",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-303",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-304",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-305",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-306",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-307",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-309",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-312",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-313",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-315",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-316",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-318",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-325",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-327",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-328",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-330",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-331",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-334",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-335",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-341",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-343",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-344",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-345",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-349",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-351",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-352",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-353",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-355",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-356",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-360",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-361",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-367",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-380",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-381",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-382",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-384",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-391",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-392",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-393",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-394",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-46",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-53",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-55",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-61",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-62",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-63",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-64",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-65",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-79",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-80",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-81",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-82",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-83",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-84",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-85",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-86",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-87",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-88",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-89",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-90",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-91",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-92",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-93",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-94",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-95",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-96",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-97",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-98",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "RP-99",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "SF13",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "SF6",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "SH-01",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "SH-02",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "SH-03",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "SH-04",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "SH-05",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "SN-03",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "SN-07",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "SN-09",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "expected": "the row's cure still holds under replay; the closing evidence the row names still reads true",
+   "id": "ZP-05",
+   "kind": "closed-verified row",
+   "part": "A"
+  },
+  {
+   "cited_in": [
+    "harsh_ui_critic.json: standing-face-census-cadence (declare)",
+    "harsh_ui_critic.json: amendment-strike-threshold (declare)"
+   ],
+   "expected": "the amended rule or declaration the case triggered now catches or answers the case",
+   "ground": [
+    "the stale-census class this declaration answers (basis, verbatim ground)",
+    "cited in the strike declaration's basis"
+   ],
+   "id": "RP-302",
+   "kind": "historical triggering case",
+   "part": "B"
+  },
+  {
+   "cited_in": [
+    "harsh_ui_critic.json: amendment-strike-threshold (declare)"
+   ],
+   "expected": "the amended rule or declaration the case triggered now catches or answers the case",
+   "ground": [
+    "cited in the strike declaration's basis"
+   ],
+   "id": "RP-376",
+   "kind": "historical triggering case",
+   "part": "B"
+  },
+  {
+   "cited_in": [
+    "harsh_ui_critic.json: icon-scale (declare)"
+   ],
+   "expected": "the amended rule or declaration the case triggered now catches or answers the case",
+   "ground": [
+    "cited in the icon-scale declaration's basis"
+   ],
+   "id": "RP-383",
+   "kind": "historical triggering case",
+   "part": "B"
+  },
+  {
+   "cited_in": [
+    "harsh_ui_critic.json: type-scale (declare)"
+   ],
+   "expected": "the amended rule or declaration the case triggered now catches or answers the case",
+   "ground": [
+    "cited in the type-scale declaration's basis"
+   ],
+   "id": "RP-385",
+   "kind": "historical triggering case",
+   "part": "B"
+  },
+  {
+   "cited_in": [
+    "harsh_ui_critic.json: icon-scale (declare)"
+   ],
+   "expected": "the amended rule or declaration the case triggered now catches or answers the case",
+   "ground": [
+    "cited in the icon-scale declaration's basis"
+   ],
+   "id": "RP-396",
+   "kind": "historical triggering case",
+   "part": "B"
+  },
+  {
+   "cited_in": [
+    "harsh_ui_critic.json: type-scale (declare)"
+   ],
+   "expected": "the amended rule or declaration the case triggered now catches or answers the case",
+   "ground": [
+    "the row the type-scale declare cured (L-KIT landing)"
+   ],
+   "id": "RP-403",
+   "kind": "historical triggering case",
+   "part": "B"
+  },
+  {
+   "cited_in": [
+    "harsh_ui_critic.json: motion (declare)"
+   ],
+   "expected": "the amended rule or declaration the case triggered now catches or answers the case",
+   "ground": [
+    "the row the motion-tokens declare settled (L-KIT landing)"
+   ],
+   "id": "RP-405",
+   "kind": "historical triggering case",
+   "part": "B"
+  }
+ ],
+ "custodian": "programme coordinator seat",
+ "frozen_under": "loop-design design record Act 6 cure, executed by the design-record completion act of 2026-12-28 (owner fan-out order)",
+ "inclusion_rule": "Part A: every register row standing closed-verified in the gap register settled face (the population whose cures must keep holding under replay). Part B: every register row cited as a triggering case in an adopted amendment's standing record in the programme's instance layer (the case the amended rule must now catch), not already in Part A. No other rows enter; a row enters Part B only on a citation standing in an instance entry's basis.",
+ "set": "regression",
+ "source": "Part A: docs/GAP-REGISTER.md on branch gap-register-2026-12-20 at tip 45183ab; the extraction's parse reproduces the settled face exactly (open 43, implemented-unverified 350, closed-verified 239, closed-other 11; standing 643; residues 21; all-time 664). Part B: docs/instances/harsh_ui_critic.json entry bases, read at origin/main 21fbcc1."
+}

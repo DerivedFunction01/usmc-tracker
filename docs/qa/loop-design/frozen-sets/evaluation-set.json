@@ -1,0 +1,1162 @@
+{
+ "case_count": 144,
+ "cases": [
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Register | motor-t | 390-dusk",
+   "pack_state": "motor-t",
+   "surface": "Register"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Register | motor-t | 1440-dusk",
+   "pack_state": "motor-t",
+   "surface": "Register"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Register | motor-t | 390-nvg",
+   "pack_state": "motor-t",
+   "surface": "Register"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Register | motor-t | 1440-nvg",
+   "pack_state": "motor-t",
+   "surface": "Register"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Register | eaf | 390-dusk",
+   "pack_state": "eaf",
+   "surface": "Register"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Register | eaf | 1440-dusk",
+   "pack_state": "eaf",
+   "surface": "Register"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Register | eaf | 390-nvg",
+   "pack_state": "eaf",
+   "surface": "Register"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Register | eaf | 1440-nvg",
+   "pack_state": "eaf",
+   "surface": "Register"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Register | common | 390-dusk",
+   "pack_state": "common",
+   "surface": "Register"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Register | common | 1440-dusk",
+   "pack_state": "common",
+   "surface": "Register"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Register | common | 390-nvg",
+   "pack_state": "common",
+   "surface": "Register"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Register | common | 1440-nvg",
+   "pack_state": "common",
+   "surface": "Register"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Register | no-pack | 390-dusk",
+   "pack_state": "no-pack",
+   "surface": "Register"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Register | no-pack | 1440-dusk",
+   "pack_state": "no-pack",
+   "surface": "Register"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Register | no-pack | 390-nvg",
+   "pack_state": "no-pack",
+   "surface": "Register"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Register | no-pack | 1440-nvg",
+   "pack_state": "no-pack",
+   "surface": "Register"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Place | motor-t | 390-dusk",
+   "pack_state": "motor-t",
+   "surface": "Place"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Place | motor-t | 1440-dusk",
+   "pack_state": "motor-t",
+   "surface": "Place"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Place | motor-t | 390-nvg",
+   "pack_state": "motor-t",
+   "surface": "Place"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Place | motor-t | 1440-nvg",
+   "pack_state": "motor-t",
+   "surface": "Place"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Place | eaf | 390-dusk",
+   "pack_state": "eaf",
+   "surface": "Place"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Place | eaf | 1440-dusk",
+   "pack_state": "eaf",
+   "surface": "Place"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Place | eaf | 390-nvg",
+   "pack_state": "eaf",
+   "surface": "Place"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Place | eaf | 1440-nvg",
+   "pack_state": "eaf",
+   "surface": "Place"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Place | common | 390-dusk",
+   "pack_state": "common",
+   "surface": "Place"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Place | common | 1440-dusk",
+   "pack_state": "common",
+   "surface": "Place"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Place | common | 390-nvg",
+   "pack_state": "common",
+   "surface": "Place"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Place | common | 1440-nvg",
+   "pack_state": "common",
+   "surface": "Place"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Place | no-pack | 390-dusk",
+   "pack_state": "no-pack",
+   "surface": "Place"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Place | no-pack | 1440-dusk",
+   "pack_state": "no-pack",
+   "surface": "Place"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Place | no-pack | 390-nvg",
+   "pack_state": "no-pack",
+   "surface": "Place"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Place | no-pack | 1440-nvg",
+   "pack_state": "no-pack",
+   "surface": "Place"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Work | motor-t | 390-dusk",
+   "pack_state": "motor-t",
+   "surface": "Work"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Work | motor-t | 1440-dusk",
+   "pack_state": "motor-t",
+   "surface": "Work"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Work | motor-t | 390-nvg",
+   "pack_state": "motor-t",
+   "surface": "Work"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Work | motor-t | 1440-nvg",
+   "pack_state": "motor-t",
+   "surface": "Work"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Work | eaf | 390-dusk",
+   "pack_state": "eaf",
+   "surface": "Work"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Work | eaf | 1440-dusk",
+   "pack_state": "eaf",
+   "surface": "Work"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Work | eaf | 390-nvg",
+   "pack_state": "eaf",
+   "surface": "Work"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Work | eaf | 1440-nvg",
+   "pack_state": "eaf",
+   "surface": "Work"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Work | common | 390-dusk",
+   "pack_state": "common",
+   "surface": "Work"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Work | common | 1440-dusk",
+   "pack_state": "common",
+   "surface": "Work"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Work | common | 390-nvg",
+   "pack_state": "common",
+   "surface": "Work"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Work | common | 1440-nvg",
+   "pack_state": "common",
+   "surface": "Work"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Work | no-pack | 390-dusk",
+   "pack_state": "no-pack",
+   "surface": "Work"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Work | no-pack | 1440-dusk",
+   "pack_state": "no-pack",
+   "surface": "Work"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Work | no-pack | 390-nvg",
+   "pack_state": "no-pack",
+   "surface": "Work"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Work | no-pack | 1440-nvg",
+   "pack_state": "no-pack",
+   "surface": "Work"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Plan | motor-t | 390-dusk",
+   "pack_state": "motor-t",
+   "surface": "Plan"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Plan | motor-t | 1440-dusk",
+   "pack_state": "motor-t",
+   "surface": "Plan"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Plan | motor-t | 390-nvg",
+   "pack_state": "motor-t",
+   "surface": "Plan"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Plan | motor-t | 1440-nvg",
+   "pack_state": "motor-t",
+   "surface": "Plan"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Plan | eaf | 390-dusk",
+   "pack_state": "eaf",
+   "surface": "Plan"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Plan | eaf | 1440-dusk",
+   "pack_state": "eaf",
+   "surface": "Plan"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Plan | eaf | 390-nvg",
+   "pack_state": "eaf",
+   "surface": "Plan"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Plan | eaf | 1440-nvg",
+   "pack_state": "eaf",
+   "surface": "Plan"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Plan | common | 390-dusk",
+   "pack_state": "common",
+   "surface": "Plan"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Plan | common | 1440-dusk",
+   "pack_state": "common",
+   "surface": "Plan"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Plan | common | 390-nvg",
+   "pack_state": "common",
+   "surface": "Plan"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Plan | common | 1440-nvg",
+   "pack_state": "common",
+   "surface": "Plan"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Plan | no-pack | 390-dusk",
+   "pack_state": "no-pack",
+   "surface": "Plan"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Plan | no-pack | 1440-dusk",
+   "pack_state": "no-pack",
+   "surface": "Plan"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Plan | no-pack | 390-nvg",
+   "pack_state": "no-pack",
+   "surface": "Plan"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Plan | no-pack | 1440-nvg",
+   "pack_state": "no-pack",
+   "surface": "Plan"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Readiness | motor-t | 390-dusk",
+   "pack_state": "motor-t",
+   "surface": "Readiness"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Readiness | motor-t | 1440-dusk",
+   "pack_state": "motor-t",
+   "surface": "Readiness"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Readiness | motor-t | 390-nvg",
+   "pack_state": "motor-t",
+   "surface": "Readiness"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Readiness | motor-t | 1440-nvg",
+   "pack_state": "motor-t",
+   "surface": "Readiness"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Readiness | eaf | 390-dusk",
+   "pack_state": "eaf",
+   "surface": "Readiness"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Readiness | eaf | 1440-dusk",
+   "pack_state": "eaf",
+   "surface": "Readiness"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Readiness | eaf | 390-nvg",
+   "pack_state": "eaf",
+   "surface": "Readiness"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Readiness | eaf | 1440-nvg",
+   "pack_state": "eaf",
+   "surface": "Readiness"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Readiness | common | 390-dusk",
+   "pack_state": "common",
+   "surface": "Readiness"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Readiness | common | 1440-dusk",
+   "pack_state": "common",
+   "surface": "Readiness"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Readiness | common | 390-nvg",
+   "pack_state": "common",
+   "surface": "Readiness"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Readiness | common | 1440-nvg",
+   "pack_state": "common",
+   "surface": "Readiness"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Readiness | no-pack | 390-dusk",
+   "pack_state": "no-pack",
+   "surface": "Readiness"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Readiness | no-pack | 1440-dusk",
+   "pack_state": "no-pack",
+   "surface": "Readiness"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Readiness | no-pack | 390-nvg",
+   "pack_state": "no-pack",
+   "surface": "Readiness"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Readiness | no-pack | 1440-nvg",
+   "pack_state": "no-pack",
+   "surface": "Readiness"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Data | motor-t | 390-dusk",
+   "pack_state": "motor-t",
+   "surface": "Data"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Data | motor-t | 1440-dusk",
+   "pack_state": "motor-t",
+   "surface": "Data"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Data | motor-t | 390-nvg",
+   "pack_state": "motor-t",
+   "surface": "Data"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Data | motor-t | 1440-nvg",
+   "pack_state": "motor-t",
+   "surface": "Data"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Data | eaf | 390-dusk",
+   "pack_state": "eaf",
+   "surface": "Data"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Data | eaf | 1440-dusk",
+   "pack_state": "eaf",
+   "surface": "Data"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Data | eaf | 390-nvg",
+   "pack_state": "eaf",
+   "surface": "Data"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Data | eaf | 1440-nvg",
+   "pack_state": "eaf",
+   "surface": "Data"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Data | common | 390-dusk",
+   "pack_state": "common",
+   "surface": "Data"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Data | common | 1440-dusk",
+   "pack_state": "common",
+   "surface": "Data"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Data | common | 390-nvg",
+   "pack_state": "common",
+   "surface": "Data"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Data | common | 1440-nvg",
+   "pack_state": "common",
+   "surface": "Data"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Data | no-pack | 390-dusk",
+   "pack_state": "no-pack",
+   "surface": "Data"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Data | no-pack | 1440-dusk",
+   "pack_state": "no-pack",
+   "surface": "Data"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Data | no-pack | 390-nvg",
+   "pack_state": "no-pack",
+   "surface": "Data"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Data | no-pack | 1440-nvg",
+   "pack_state": "no-pack",
+   "surface": "Data"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Shell | motor-t | 390-dusk",
+   "pack_state": "motor-t",
+   "surface": "Shell"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Shell | motor-t | 1440-dusk",
+   "pack_state": "motor-t",
+   "surface": "Shell"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Shell | motor-t | 390-nvg",
+   "pack_state": "motor-t",
+   "surface": "Shell"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Shell | motor-t | 1440-nvg",
+   "pack_state": "motor-t",
+   "surface": "Shell"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Shell | eaf | 390-dusk",
+   "pack_state": "eaf",
+   "surface": "Shell"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Shell | eaf | 1440-dusk",
+   "pack_state": "eaf",
+   "surface": "Shell"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Shell | eaf | 390-nvg",
+   "pack_state": "eaf",
+   "surface": "Shell"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Shell | eaf | 1440-nvg",
+   "pack_state": "eaf",
+   "surface": "Shell"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Shell | common | 390-dusk",
+   "pack_state": "common",
+   "surface": "Shell"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Shell | common | 1440-dusk",
+   "pack_state": "common",
+   "surface": "Shell"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Shell | common | 390-nvg",
+   "pack_state": "common",
+   "surface": "Shell"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Shell | common | 1440-nvg",
+   "pack_state": "common",
+   "surface": "Shell"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Shell | no-pack | 390-dusk",
+   "pack_state": "no-pack",
+   "surface": "Shell"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Shell | no-pack | 1440-dusk",
+   "pack_state": "no-pack",
+   "surface": "Shell"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Shell | no-pack | 390-nvg",
+   "pack_state": "no-pack",
+   "surface": "Shell"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Shell | no-pack | 1440-nvg",
+   "pack_state": "no-pack",
+   "surface": "Shell"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Packs drawer | motor-t | 390-dusk",
+   "pack_state": "motor-t",
+   "surface": "Packs drawer"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Packs drawer | motor-t | 1440-dusk",
+   "pack_state": "motor-t",
+   "surface": "Packs drawer"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Packs drawer | motor-t | 390-nvg",
+   "pack_state": "motor-t",
+   "surface": "Packs drawer"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Packs drawer | motor-t | 1440-nvg",
+   "pack_state": "motor-t",
+   "surface": "Packs drawer"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Packs drawer | eaf | 390-dusk",
+   "pack_state": "eaf",
+   "surface": "Packs drawer"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Packs drawer | eaf | 1440-dusk",
+   "pack_state": "eaf",
+   "surface": "Packs drawer"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Packs drawer | eaf | 390-nvg",
+   "pack_state": "eaf",
+   "surface": "Packs drawer"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Packs drawer | eaf | 1440-nvg",
+   "pack_state": "eaf",
+   "surface": "Packs drawer"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Packs drawer | common | 390-dusk",
+   "pack_state": "common",
+   "surface": "Packs drawer"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Packs drawer | common | 1440-dusk",
+   "pack_state": "common",
+   "surface": "Packs drawer"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Packs drawer | common | 390-nvg",
+   "pack_state": "common",
+   "surface": "Packs drawer"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Packs drawer | common | 1440-nvg",
+   "pack_state": "common",
+   "surface": "Packs drawer"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Packs drawer | no-pack | 390-dusk",
+   "pack_state": "no-pack",
+   "surface": "Packs drawer"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Packs drawer | no-pack | 1440-dusk",
+   "pack_state": "no-pack",
+   "surface": "Packs drawer"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Packs drawer | no-pack | 390-nvg",
+   "pack_state": "no-pack",
+   "surface": "Packs drawer"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Packs drawer | no-pack | 1440-nvg",
+   "pack_state": "no-pack",
+   "surface": "Packs drawer"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Command palette | motor-t | 390-dusk",
+   "pack_state": "motor-t",
+   "surface": "Command palette"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Command palette | motor-t | 1440-dusk",
+   "pack_state": "motor-t",
+   "surface": "Command palette"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Command palette | motor-t | 390-nvg",
+   "pack_state": "motor-t",
+   "surface": "Command palette"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Command palette | motor-t | 1440-nvg",
+   "pack_state": "motor-t",
+   "surface": "Command palette"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Command palette | eaf | 390-dusk",
+   "pack_state": "eaf",
+   "surface": "Command palette"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Command palette | eaf | 1440-dusk",
+   "pack_state": "eaf",
+   "surface": "Command palette"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Command palette | eaf | 390-nvg",
+   "pack_state": "eaf",
+   "surface": "Command palette"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Command palette | eaf | 1440-nvg",
+   "pack_state": "eaf",
+   "surface": "Command palette"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Command palette | common | 390-dusk",
+   "pack_state": "common",
+   "surface": "Command palette"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Command palette | common | 1440-dusk",
+   "pack_state": "common",
+   "surface": "Command palette"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Command palette | common | 390-nvg",
+   "pack_state": "common",
+   "surface": "Command palette"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Command palette | common | 1440-nvg",
+   "pack_state": "common",
+   "surface": "Command palette"
+  },
+  {
+   "cell": "390-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Command palette | no-pack | 390-dusk",
+   "pack_state": "no-pack",
+   "surface": "Command palette"
+  },
+  {
+   "cell": "1440-dusk",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Command palette | no-pack | 1440-dusk",
+   "pack_state": "no-pack",
+   "surface": "Command palette"
+  },
+  {
+   "cell": "390-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Command palette | no-pack | 390-nvg",
+   "pack_state": "no-pack",
+   "surface": "Command palette"
+  },
+  {
+   "cell": "1440-nvg",
+   "expected": "the node's first grading, when a census round performs it, is an evaluation event read against this frozen enumeration; the node may not leave the denominator ungraded",
+   "frozen_verdict": "unvisited at census round 3",
+   "node": "Command palette | no-pack | 1440-nvg",
+   "pack_state": "no-pack",
+   "surface": "Command palette"
+  }
+ ],
+ "custodian": "programme coordinator seat",
+ "frozen_under": "loop-design design record Act 6 cure, executed by the design-record completion act of 2026-12-28 (owner fan-out order)",
+ "inclusion_rule": "Every appearance-axis coverage node of the census coverage tree (9 surfaces x 4 pack states x the 4 dusk/nvg cells) that stood unvisited at census round 3: the held-out population no producer has graded or cured against, frozen so its denominator cannot shrink. The 12 unvisited DAY cells of round 3 are excluded: the round record names them by surface groups (Shell in 6 cells, Packs drawer in 2, Palette in 2, the no-pack overlay cells of finding 8) without enumerating their identities, and a frozen case must stand enumerated by identity.",
+ "set": "evaluation",
+ "source": "webapp-loop/census-round-3-2026-12-27.md: coverage tree 216 nodes (9 surfaces x 4 states x 6 cells); FAILED 27, CLEAN 33, UNVISITED 156, of which all 144 DUSK/NVG cells unvisited (themes evidence never returned). Axes as declared in the round's contract and in the design record Act 2 dimension record."
+}

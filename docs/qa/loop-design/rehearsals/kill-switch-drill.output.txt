@@ -1,0 +1,12 @@
+kill-switch drill: switch=coordinator-halt (the coordinator seat's halt of round commissioning)
+fixture state: commissioned=['ROUND-FX-1'], halt=None
+PASS control-commission: COMMISSIONED ROUND-FX-2 by programme coordinator seat (fixture)
+PASS halt-invoked-by-chair: HALT INVOKED by programme coordinator seat (fixture): coordinator-halt stands; adoptions and promotions freeze with commissioning
+PASS commission-refused-under-halt: REFUSED ROUND-FX-3: kill switch coordinator-halt stands (invoked by programme coordinator seat (fixture)); commissioning is frozen
+PASS dispatch-continues-under-halt: DISPATCHED ROUND-FX-1: ordinary dispatch on a commissioned round continues
+PASS lift-refused-for-non-chair: REFUSED lift: fixture cure lane is not the coordinator seat; the switch is the coordinator's alone
+PASS commission-still-refused: REFUSED ROUND-FX-3: kill switch coordinator-halt stands (invoked by programme coordinator seat (fixture)); commissioning is frozen
+PASS halt-lifted-by-chair: HALT LIFTED by programme coordinator seat (fixture): coordinator-halt cleared
+PASS commission-after-lift: COMMISSIONED ROUND-FX-4 by programme coordinator seat (fixture)
+fixture state at close: commissioned=['ROUND-FX-1', 'ROUND-FX-2', 'ROUND-FX-4'], dispatched=['ROUND-FX-1'], halt=None
+drill result: ALL LEGS PASS (8/8)
