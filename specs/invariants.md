@@ -1,4 +1,4 @@
-# Hard Invariants (`checkpoint-043`, G-C4 v3.32.0-cp043-rc1)
+# Hard Invariants (`checkpoint-048`, G-C4 v3.37.0-cp048-rc1)
 
 Every pull request, patch, or checkpoint must satisfy all invariants below without exception.
 

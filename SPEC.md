@@ -1,4 +1,4 @@
-# Inventory Tracker - Spec-Driven Contract (`checkpoint-043`, G-C4 v3.32.0-cp043-rc1)
+# Inventory Tracker - Spec-Driven Contract (`checkpoint-048`, G-C4 v3.37.0-cp048-rc1)
 
 This repository is **completely self-contained**. Assume no external branch, sibling repo, or prior conversation context exists. Every architectural decision, domain boundary, hard constraint, and verification gate lives inside this repo and is anchored here.
 
