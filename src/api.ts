@@ -9,6 +9,10 @@ import {
   recordReceipt, attachPhoto, type CloseAccounting, type LineActInput,
 } from "./core/sessions";
 import type { VarianceReasonCode } from "./core/domain/governance/countContracts";
+import {
+  listTurnoverSnapshots, putTurnoverSnapshot,
+} from "./core/waveA/waveAStateAdapter";
+import type { TurnoverSnapshotRecord } from "./core/waveA/types";
 
 export const api = {
   version: 1,
@@ -73,6 +77,8 @@ export const api = {
     };
   },
   async exportRecordsPack(exporter: string) { return store.exportRecordsPack(exporter); },
+  async putTurnoverSnapshot(rec: TurnoverSnapshotRecord) { return putTurnoverSnapshot(rec); },
+  async listTurnoverSnapshots(packId: string) { return listTurnoverSnapshots(packId); },
   async exportAssetDelta(exporter: string) { return store.exportAssetDelta(exporter); },
   async plateImageUrl(plateId: string) {
     const images = store.plateImages(plateId);

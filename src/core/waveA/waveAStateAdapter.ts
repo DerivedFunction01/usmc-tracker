@@ -90,6 +90,15 @@ export async function loadWaveAState(packSha256: string): Promise<WaveAState> {
   return state;
 }
 
+/** Save a whole wave-a state under a pack identity: the records
+ * pack round trip's restore path (DV-001 / RP-411), where a state
+ * carried inside an imported pack stands back up under the
+ * imported pack's own identity. */
+export async function saveWaveAState(packSha256: string, state: WaveAState): Promise<void> {
+  const { etag, baseHash } = await loadEnvelope(packSha256);
+  await saveState(packSha256, normalizeState(packSha256, state), etag, baseHash);
+}
+
 export async function listTriageDecisions(packSha256: string): Promise<TriageDecisionRecord[]> {
   return (await loadWaveAState(packSha256)).triageDecisions;
 }

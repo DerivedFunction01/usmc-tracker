@@ -426,10 +426,42 @@ export function Custody({ bare }: { bare?: boolean } = {}) {
 
       {tab === "turnover" && (
         <>
-          <div className="ui-form-row" role="status">
-            <Badge tone="warn">Unsigned draft</Badge>
-            <span>Not signed</span>
-          </div>
+          {(() => {
+            const latest = port.snapshots[0] ?? null;
+            const signed = Boolean(latest?.signedAtIso);
+            return (
+              <div className="ui-form-row" role="status">
+                <Badge tone={signed ? "ok" : "warn"}>{signed ? "Signed" : "Unsigned draft"}</Badge>
+                <span>
+                  {latest
+                    ? `Outgoing ${latest.outgoingSignedAtIso ? `signed by ${latest.outgoingRoName ?? ""}` : "unsigned"}; incoming ${latest.incomingSignedAtIso ? `signed by ${latest.incomingRoName ?? ""}` : "unsigned"}`
+                    : "No snapshot stands yet"}
+                </span>
+                {latest && !latest.outgoingSignedAtIso && (
+                  <Button
+                    variant="secondary"
+                    onClick={async () => {
+                      await port.signSnapshot(latest.snapshotId, "outgoing", latest.shiftFrom);
+                      setLastOutcome("Turnover signed by outgoing");
+                    }}
+                  >
+                    Sign as outgoing
+                  </Button>
+                )}
+                {latest && !latest.incomingSignedAtIso && (
+                  <Button
+                    variant="secondary"
+                    onClick={async () => {
+                      await port.signSnapshot(latest.snapshotId, "incoming", latest.shiftTo);
+                      setLastOutcome("Turnover signed by incoming");
+                    }}
+                  >
+                    Sign as incoming
+                  </Button>
+                )}
+              </div>
+            );
+          })()}
           <section aria-label="Shift snapshot">
             <h3 className="ui-section-title">Shift snapshot</h3>
             <div className="ui-form-row ui-form-measure">

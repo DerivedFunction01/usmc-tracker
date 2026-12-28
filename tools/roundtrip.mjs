@@ -338,6 +338,31 @@ ${DRIVER_PREAMBLE}
     results.attachedAsset = assetId;
     check("proof 4: a photograph attaches as an original plus a display rendition",
       /^AST-/.test(assetId), assetId);
+    const turnTs = new Date().toISOString();
+    await api.putTurnoverSnapshot({
+      snapshotId: "TRN-ROUNDTRIP",
+      packSha256: api.store.packId,
+      shiftFrom: "Outgoing RO",
+      shiftTo: "Incoming RO",
+      signedAtIso: turnTs,
+      itemCountSnapshot: api.query("SELECT COUNT(*) AS n FROM items")[0].n,
+      openLoanerIds: [],
+      damagedItemIds: [],
+      unlocatedCountSnapshot: 0,
+      deltaSummaryNote: "round-trip turnover snapshot",
+      createdAtIso: turnTs,
+      outgoingRoName: "Outgoing RO",
+      outgoingSignedAtIso: turnTs,
+      incomingRoName: "Incoming RO",
+      incomingSignedAtIso: turnTs,
+      openMtrIds: [],
+      isLocked: true,
+    });
+    const snapsBefore = await api.listTurnoverSnapshots(api.store.packId);
+    check("proof 5: a turnover snapshot signed by both custodians stands stored (RP-411)",
+      snapsBefore.some((s) => s.snapshotId === "TRN-ROUNDTRIP" && s.signedAtIso &&
+        s.outgoingSignedAtIso && s.incomingSignedAtIso),
+      snapsBefore.length + " snapshot(s)");
     const exported = await api.exportRecordsPack("roundtrip");
     results.exportedPackId = exported.manifest.pack_id;
     results.exportedParent = exported.manifest.parent_pack_id;
@@ -440,6 +465,13 @@ ${DRIVER_PREAMBLE}
     const photo = api.query("SELECT id FROM assets WHERE original_filename = 'roundtrip.png'");
     check("proof 6: the attached photo's asset record stands", photo.length === 1,
       JSON.stringify(photo));
+    const snapsAfter = await api.listTurnoverSnapshots(api.store.packId);
+    const rtSnap = snapsAfter.find((s) => s.snapshotId === "TRN-ROUNDTRIP");
+    check("proof 6: the signed turnover snapshot round-trips in the records pack, standing signed after a cold rebuild (RP-411)",
+      !!rtSnap && !!rtSnap.signedAtIso && !!rtSnap.outgoingSignedAtIso && !!rtSnap.incomingSignedAtIso,
+      rtSnap ? String(rtSnap.signedAtIso) : "absent");
+    check("proof 6: the wave-a state carried in the exported pack's database stands restored under the imported pack (DV-001 pack-level leg)",
+      !!rtSnap, snapsAfter.length + " snapshot(s) restored");
     const missing = await api.missingAssets();
     check("proof 6: no required payload is missing", missing.length === 0,
       missing.length + " missing");

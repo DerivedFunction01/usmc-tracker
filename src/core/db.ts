@@ -79,7 +79,12 @@ export class TrackerDb {
 
   static async open(bytes: Uint8Array): Promise<TrackerDb> {
     const SQL = await sql();
-    return new TrackerDb(new SQL.Database(bytes));
+    // RP-407: the open stands as its own stage, yielded around, so
+    // the mount path's stages never fuse into one main-thread task.
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    const opened = new TrackerDb(new SQL.Database(bytes));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    return opened;
   }
 
   static async empty(): Promise<TrackerDb> {

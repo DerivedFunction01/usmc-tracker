@@ -20,58 +20,39 @@ import {
   resolvePackIdFromUrl,
 } from "./packIsolation";
 import {
-  readPack, readManifest, writeRecordsPack, writeAssetPack, PACK_MANIFEST_NAME,
+  readPack, readPackAsync, readManifest, writeRecordsPack, writeAssetPack, PACK_MANIFEST_NAME,
   type RecordsManifest, type AssetManifest,
 } from "./packio";
+import { ServedPayloadResolver } from "./servedPayloads";
+import { loadWaveAState, saveWaveAState } from "./waveA/waveAStateAdapter";
+import type { WaveAState } from "./waveA/types";
 
-export interface ImportReport {
-  kind: string;
-  detail: string;
+/** Yield the main thread between mount stages (RP-407): no single
+ * task carries a whole stage of the records mount. */
+export function yieldTask(): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, 0));
 }
 
-export interface RequiredAsset {
-  id: string;
-  storage_key: string;
-  sha256: string;
-  byte_size: number;
-  kind: string;
-}
-
-/* The storage detection sequence's results (STATIC-DEPLOYMENT.md, */
-/** A pack divergence as a case: the two lines' identities and
- * item counts, served whole for the surface to compose. */
-export interface PackDivergence {
-  standingPackId: string;
-  importedPackId: string;
-  standingItems: number | null;
-  importedItems: number | null;
-}
-
-export interface StorageReport {
-  persisted: boolean | null;
-  usageBytes: number | null;
-  opfsAvailable: boolean | null;
-  fileSystemAccess: boolean;
-  restoredFromStorage: boolean;
-  localStorageSentinel: string | null;
-  /** The working-state composite's selection: which member
-   * serves, and the recorded outcome of every member probed
-   * before it. */
-  workingStateSelection: MemberSelection | null;
-}
+export type {
+  ImportReport, RequiredAsset, PackDivergence, StorageReport,
+} from "./storeTypes";
+import type {
+  ImportReport as ImportReportT, RequiredAsset as RequiredAssetT,
+  PackDivergence as PackDivergenceT, StorageReport as StorageReportT,
+} from "./storeTypes";
 
 export class TrackerStore {
   db: TrackerDb | null = null;
   cache: AssetCache | null = null;
   workState: CompositeWorkingState | null = null;
   sentinel: Sentinel | null = null;
-  report: StorageReport = {
+  report: StorageReportT = {
     persisted: null, usageBytes: null, opfsAvailable: null,
     fileSystemAccess: false, restoredFromStorage: false,
     localStorageSentinel: null, workingStateSelection: null,
   };
   manifest: RecordsManifest | null = null;
-  divergence: PackDivergence | null = null;
+  divergence: PackDivergenceT | null = null;
   missingPackId: string | null = null;
   activePackKey: string | null = null;
   private initStarted = false;
@@ -80,6 +61,29 @@ export class TrackerStore {
   private persistRequested = false;
   private listeners = new Set<() => void>();
   private version = 0;
+  /** The content epoch of the standing database: it advances on a
+   * records mutation and on a database replacement whose identity
+   * differs, and stands still across a re-mount of the same
+   * database, so projections keyed on it (RP-407 part 3) reuse
+   * their standing form instead of re-running over the population. */
+  private contentEpoch = 0;
+  private servedPayloads = new ServedPayloadResolver({
+    getCache: () => this.cache,
+    getPopulation: () => this.population,
+    sessionBytes: (key) => this.sessionAssets.get(key)?.bytes ?? null,
+  });
+
+  /** The standing database's identity (RP-407 part 3): population
+   * plus store lineage (the pack id and its lineage chain). */
+  get databaseIdentity(): string {
+    return `${this.population}|${this.manifest?.pack_id ?? ""}|${(this.manifest?.lineage ?? []).join(">")}`;
+  }
+
+  /** The key the served projections stand on: the database
+   * identity plus its content epoch, never the version counter. */
+  get projectionKey(): string {
+    return `${this.databaseIdentity}|${this.contentEpoch}`;
+  }
   private starterRecordsBytesCache = new Map<string, Promise<Uint8Array | null>>();
 
   /** The starter records' bytes for one pack, by carriage form.
@@ -238,6 +242,7 @@ export class TrackerStore {
     const held = await this.workState.load();
     if (!held) return;
     this.db = await TrackerDb.open(held.dbBytes);
+    this.contentEpoch += 1;
     this.resetServedIndex();
     this.sentinel = held.sentinel;
     const counts = this.served<Record<string, number>>("counts") ?? {};
@@ -264,8 +269,13 @@ export class TrackerStore {
   private async persistWorking(): Promise<void> {
     if (!this.db || !this.manifest || !this.workState || !this.sentinel) return;
     try {
+      // RP-407: the export-bytes stage stands apart from the save
+      // stage, yielded between, never fused into the mount's task.
+      await yieldTask();
+      const dbBytes = this.db.exportBytes();
+      await yieldTask();
       await this.workState.save({
-        dbBytes: this.db.exportBytes(),
+        dbBytes,
         sentinel: this.sentinel,
       });
     } catch { /* storage loss is detected at the next open, by the sentinel */ }
@@ -282,6 +292,7 @@ export class TrackerStore {
   /* A records-mutating act has landed: the working state is */
   async afterMutation(): Promise<void> {
     if (this.sentinel) this.sentinel.dirty = true;
+    this.contentEpoch += 1;
     this.emit();
     if (!this.persistRequested && navigator.storage?.persist) {
       this.persistRequested = true;
@@ -312,7 +323,7 @@ export class TrackerStore {
   /** Assets whose payloads the open records require: local,
    * stored, not an original (originals travel by hash only), one
    * entry per storage key (a range shares its parent's key). */
-  requiredAssets(): RequiredAsset[] {
+  requiredAssets(): RequiredAssetT[] {
     if (!this.db) return [];
     return this.db.query(
       `SELECT id, storage_key, sha256, byte_size, kind FROM assets
@@ -321,12 +332,12 @@ export class TrackerStore {
           AND rendition_state IS NULL
           AND storage_key != ''
         GROUP BY storage_key ORDER BY id`
-    ) as unknown as RequiredAsset[];
+    ) as unknown as RequiredAssetT[];
   }
 
-  async missingAssets(): Promise<RequiredAsset[]> {
+  async missingAssets(): Promise<RequiredAssetT[]> {
     if (!this.cache) return this.requiredAssets();
-    const missing: RequiredAsset[] = [];
+    const missing: RequiredAssetT[] = [];
     for (const asset of this.requiredAssets()) {
       if (this.sessionAssets.has(asset.storage_key)) continue;
       if (!(await this.cache.has(asset.storage_key))) missing.push(asset);
@@ -340,7 +351,7 @@ export class TrackerStore {
     return missing;
   }
 
-  async mountStarterPack(packId: string): Promise<ImportReport> {
+  async mountStarterPack(packId: string): Promise<ImportReportT> {
     await this.init();
     const key = normalizePackKey(packId);
     const desc = getPackDescriptor(key);
@@ -380,7 +391,7 @@ export class TrackerStore {
    * records schema empty under the pack's own manifest identity,
    * so every surface renders the population its served record
    * states (an asset library, no register rows). */
-  private async mountLibraryPack(desc: RegisteredStarterPack): Promise<ImportReport> {
+  private async mountLibraryPack(desc: RegisteredStarterPack): Promise<ImportReportT> {
     this.clearUnloadMarker();
     const key = normalizePackKey(desc.pack_id);
     this.missingPackId = null;
@@ -455,7 +466,7 @@ export class TrackerStore {
     } catch { /* localStorage may not stand on this origin */ }
   }
 
-  async loadRecordsPack(bytes: Uint8Array): Promise<ImportReport> {
+  async loadRecordsPack(bytes: Uint8Array): Promise<ImportReportT> {
     await this.init();
     this.missingPackId = null;
     const report = await this.loadRecordsPackInternal(bytes);
@@ -464,13 +475,21 @@ export class TrackerStore {
     return report;
   }
 
-  private async loadRecordsPackInternal(bytes: Uint8Array): Promise<ImportReport> {
+  private async loadRecordsPackInternal(bytes: Uint8Array): Promise<ImportReportT> {
     this.clearUnloadMarker();
-    const files = readPack(bytes);
+    const previousIdentity = this.databaseIdentity;
+    // RP-407 part 1: the mount stages stand apart, each yielded
+    // around: the pack read is the asynchronous unzip form, the
+    // database hash is the async subtle form, and the database
+    // open yields at its own seams in TrackerDb.open.
+    const files = await readPackAsync(bytes);
+    await yieldTask();
     const manifest = readManifest<RecordsManifest>(files, PACK_MANIFEST_NAME, "records-manifest.json");
     const dbBytes = files[manifest.db_file];
     if (!dbBytes) throw new Error(`records pack carries no ${manifest.db_file}`);
+    await yieldTask();
     const digest = await sha256Hex(dbBytes);
+    await yieldTask();
     if (digest !== manifest.db_sha256) {
       throw new Error(
         "records pack refused: the database hash does not match its manifest (integrity check failed)"
@@ -489,8 +508,12 @@ export class TrackerStore {
     this.db?.close();
     this.db = await TrackerDb.open(dbBytes);
     this.manifest = manifest;
+    if (this.databaseIdentity !== previousIdentity) this.contentEpoch += 1;
     this.resetServedIndex();
+    await yieldTask();
     await this.composeMounts();
+    await this.restorePackedWaveAState(manifest);
+    await yieldTask();
     this.sentinel = {
       packId: manifest.pack_id,
       parentPackId: manifest.parent_pack_id,
@@ -511,6 +534,25 @@ export class TrackerStore {
     };
   }
 
+  /** The wave-a state a records pack carries inside its database
+   * (the served_derivations row named wave-a-state, written at
+   * export) stands back up in the wave-a side store under the
+   * imported pack's identity, so the record sets a pack carries
+   * round-trip with the pack itself (DV-001's pack-level leg;
+   * RP-411's turnover record among them). A pack carrying no such
+   * row restores nothing; a restore the storage boundary refuses
+   * never refuses the pack import itself. */
+  private async restorePackedWaveAState(manifest: RecordsManifest): Promise<void> {
+    const carried = this.served<WaveAState>("wave-a-state");
+    if (!carried) return;
+    try {
+      await saveWaveAState(manifest.pack_id, {
+        ...carried,
+        packSha256: manifest.pack_id,
+      } as WaveAState);
+    } catch { /* the side store's refusal is read at its own surface */ }
+  }
+
   /** Compose the standing database over the pack's declared
    * mounts closure, the same composition the server reads by:
    * mounted packs' rows fill the standing database, its own rows
@@ -521,12 +563,29 @@ export class TrackerStore {
     const closure = getAllowedPackIds(activeKey).filter(
       (id) => id !== activeKey
     );
+    // RP-407 part 2: a database whose mounts-composition record
+    // names this pack's lineage and hash, over the same closure,
+    // already stands composed (the persisted working database, or
+    // a pack exported from one): recomposition is skipped whole.
+    const prior = this.served<{
+      forPackId: string; forDbSha256: string; lineage: string[]; mounts: string[];
+    }>("mounts-composition");
+    if (
+      prior &&
+      prior.forPackId === this.manifest.pack_id &&
+      prior.forDbSha256 === this.manifest.db_sha256 &&
+      (prior.lineage ?? []).join(">") === this.manifest.lineage.join(">") &&
+      (prior.mounts ?? []).join("|") === closure.join("|")
+    ) {
+      return;
+    }
     let mergedAny = false;
     for (const mountedId of closure) {
       const starterBytes = await this.starterRecordsBytes(mountedId);
       if (!starterBytes) continue;
       try {
-        const files = readPack(starterBytes);
+        const files = await readPackAsync(starterBytes);
+        await yieldTask();
         const mountedManifest = readManifest<RecordsManifest>(
           files, PACK_MANIFEST_NAME, "records-manifest.json");
         const mountedBytes = files[mountedManifest.db_file];
@@ -548,123 +607,47 @@ export class TrackerStore {
       }
       this.manifest = { ...this.manifest, counts: { ...this.manifest.counts, ...counts } };
     }
-  }
-
-  /** The carriage index for the standing population (payload
-   * carriage design D-2, act M1): on the hosted face the API
-   * serves each in-scope pack's carriage index (storage key to
-   * object URL in the content-addressed form, and the manifest's
-   * declared hash), derived server-side from the pack's asset
-   * manifest. The adapter resolution is cache-first: a payload
-   * the AssetCache holds is never fetched; a miss resolves
-   * through the index, is fetched per payload from its object
-   * URL, and is verified against its declared hash on use
-   * before it is cached or returned. The index is read once,
-   * on first payload use, never at mount. A pack outside the
-   * carriage scope has no index and contributes no served
-   * payloads; anywhere the API cannot be reached, payloads
-   * stand by the import act alone. */
-  private servedIndex: Map<string, { url: string; sha256: string }> | null = null;
-  private servedIndexLoad: Promise<Map<string, { url: string; sha256: string }>> | null = null;
-  private payloadFetches = new Map<string, Promise<Uint8Array | null>>();
-
-  private servedStanding(): boolean {
-    return (
-      typeof window !== "undefined" &&
-      typeof fetch !== "undefined" &&
-      /^https?:$/.test(window.location.protocol)
-    );
-  }
-
-  private resetServedIndex(): void {
-    this.servedIndex = null;
-    this.servedIndexLoad = null;
-  }
-
-  private async loadServedIndex(): Promise<Map<string, { url: string; sha256: string }>> {
-    if (this.servedIndex) return this.servedIndex;
-    if (this.servedIndexLoad) return this.servedIndexLoad;
-    const index = new Map<string, { url: string; sha256: string }>();
-    this.servedIndexLoad = (async () => {
-      const hosted =
-        typeof __BUILD_TARGET__ !== "undefined" && __BUILD_TARGET__ === "hosted-web";
-      const apiBase = typeof __API_BASE_URL__ !== "undefined" ? __API_BASE_URL__ : "";
-      const activeKey = normalizePackKey(this.population);
-      if (hosted && activeKey) {
-        for (const packId of getAllowedPackIds(activeKey)) {
-          const desc = getPackDescriptor(packId);
-          if (!desc?.has_asset_pack) continue;
-          try {
-            const res = await fetch(
-              `${apiBase}/carriage?pack_id=${encodeURIComponent(packId)}`
-            );
-            if (!res.ok) continue;
-            const parsed = (await res.json()) as {
-              entries?: Record<string, { url?: unknown; sha256?: unknown }>;
-            };
-            for (const [key, entry] of Object.entries(parsed.entries ?? {})) {
-              if (
-                entry &&
-                typeof entry.url === "string" &&
-                typeof entry.sha256 === "string" &&
-                !index.has(key)
-              ) {
-                index.set(key, { url: entry.url, sha256: entry.sha256 });
-              }
-            }
-          } catch {
-            // A pack whose index cannot be reached (or which
-            // stands outside the carriage scope) contributes no
-            // served payloads; its payloads stand by import.
-          }
-        }
-      }
-      this.servedIndex = index;
-      return index;
-    })();
-    return this.servedIndexLoad;
-  }
-
-  /** Fetch one payload from its object URL, on use: the bytes are
-   * verified against the index's declared hash before they are
-   * cached or returned; a payload that does not match its declared
-   * hash is refused, never cached, and the surface states the
-   * absence. */
-  private async fetchServedPayload(storageKey: string): Promise<Uint8Array | null> {
-    if (!this.servedStanding()) return null;
-    const inFlight = this.payloadFetches.get(storageKey);
-    if (inFlight) return inFlight;
-    const run = (async () => {
-      const index = await this.loadServedIndex();
-      const entry = index.get(storageKey);
-      if (!entry) return null;
+    if (this.db && this.manifest) {
+      // The composition record the skip above reads: this
+      // database, composed over this closure, under this pack's
+      // lineage and hash.
       try {
-        const res = await fetch(entry.url);
-        if (!res.ok) return null;
-        const bytes = new Uint8Array(await res.arrayBuffer());
-        const digest = await sha256Hex(bytes);
-        if (digest !== entry.sha256) return null;
-        if (this.cache) await this.cache.put(storageKey, bytes);
-        return bytes;
-      } catch {
-        return null;
-      }
-    })();
-    this.payloadFetches.set(storageKey, run);
-    try {
-      return await run;
-    } finally {
-      this.payloadFetches.delete(storageKey);
+        this.db.run(
+          "INSERT OR REPLACE INTO served_derivations (name, as_of, payload) VALUES (?, ?, ?)",
+          [
+            "mounts-composition",
+            new Date().toISOString(),
+            JSON.stringify({
+              forPackId: this.manifest.pack_id,
+              forDbSha256: this.manifest.db_sha256,
+              lineage: this.manifest.lineage,
+              mounts: closure,
+            }),
+          ]
+        );
+      } catch { /* a database with no served_derivations table composes unrecorded */ }
     }
   }
 
-  async loadAssetPack(bytes: Uint8Array): Promise<ImportReport> {
+  private servedStanding(): boolean {
+    return this.servedPayloads.standing();
+  }
+
+  private resetServedIndex(): void {
+    this.servedPayloads.reset();
+  }
+
+  private async loadServedIndex(): Promise<Map<string, { url: string; sha256: string }>> {
+    return this.servedPayloads.loadIndex();
+  }
+
+  async loadAssetPack(bytes: Uint8Array): Promise<ImportReportT> {
     await this.init();
     return this.ingestAssetPack(bytes);
   }
 
-  private async ingestAssetPack(bytes: Uint8Array): Promise<ImportReport> {
-    const files = readPack(bytes);
+  private async ingestAssetPack(bytes: Uint8Array): Promise<ImportReportT> {
+    const files = await readPackAsync(bytes);
     const manifest = readManifest<AssetManifest>(files, PACK_MANIFEST_NAME, "assets-manifest.json");
     let added = 0;
     for (const entry of manifest.carried) {
@@ -688,20 +671,7 @@ export class TrackerStore {
   }
 
   async payloadFor(storageKey: string): Promise<Uint8Array | null> {
-    const session = this.sessionAssets.get(storageKey);
-    if (session) return session.bytes;
-    if (this.cache) {
-      const held = await this.cache.get(storageKey);
-      if (held) return held;
-    }
-    // A corpus view key can carry the asset pack's member path
-    // ("assets/<storage_key>") where the payloads stand keyed by
-    // storage_key alone; the two spellings name one payload, and a
-    // miss under the member spelling reads under the storage key.
-    if (storageKey.startsWith("assets/")) {
-      return this.payloadFor(storageKey.slice("assets/".length));
-    }
-    return this.fetchServedPayload(storageKey);
+    return this.servedPayloads.payloadFor(storageKey);
   }
 
   async assetUrl(storageKey: string, mediaType: string): Promise<string | null> {
@@ -745,6 +715,29 @@ export class TrackerStore {
       "INSERT INTO pack_lineage (parent_pack_id, exporter, exported_at, note) VALUES (?, ?, ?, ?)",
       [this.manifest.pack_id, exporter, now, "exported from the static app"]
     );
+    // DV-001 / RP-411 / RP-416: the wave-a record sets ride the
+    // records pack inside its database, as a served_derivations
+    // row, never as a pack entry of their own: the exported pack
+    // carries records entries only (tracker.db and its manifest),
+    // and the side-store closure is satisfied at pack level on
+    // the round trip (loadRecordsPackInternal restores the row).
+    try {
+      const waveAState = await loadWaveAState(this.manifest.pack_id);
+      const carriesRecords = [
+        waveAState.triageDecisions, waveAState.custodyEvents,
+        waveAState.turnoverSnapshots, waveAState.lifecycleActs,
+        waveAState.queueResolutions, waveAState.locationMovements,
+        waveAState.placements, waveAState.savedViews,
+        waveAState.downtimePeriods ?? [],
+      ].some((set) => Array.isArray(set) && set.length > 0);
+      if (carriesRecords) {
+        this.db.run(
+          "INSERT OR REPLACE INTO served_derivations (name, as_of, payload) VALUES (?, ?, ?)",
+          ["wave-a-state", now, JSON.stringify(waveAState)]
+        );
+      }
+    } catch { /* no registered storage boundary: the pack exports records alone */ }
+    await yieldTask();
     const dbBytes = this.db.exportBytes();
     const packId = await sha256Hex(dbBytes);
     const manifest: RecordsManifest = {

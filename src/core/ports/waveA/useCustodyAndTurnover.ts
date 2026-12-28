@@ -109,6 +109,17 @@ export interface CustodyAndTurnoverPort {
   returnItem: (checkoutEventId: string, note?: string) => Promise<void>;
   flagBrokenItem: (itemId: string, note: string, checkoutEventId?: string | null) => Promise<void>;
   createSnapshot: (shiftFrom: string, shiftTo: string, note: string) => Promise<void>;
+  /** RP-411 / IO-10: sign a turnover snapshot on one side. The
+   * snapshot stands signed (and locked) only when both the
+   * outgoing and the incoming custodian have signed; a one-sided
+   * signature never reads as a completed turnover. The signed
+   * record is a stored served record: it stands in the wave-a
+   * state the records pack carries on export. */
+  signSnapshot: (
+    snapshotId: string,
+    role: "outgoing" | "incoming",
+    signerName: string
+  ) => Promise<void>;
   reload: () => Promise<void>;
 }
 
@@ -398,6 +409,30 @@ export function useCustodyAndTurnover(): CustodyAndTurnoverPort {
     [packId, events, totalItems, activeLoaners, unlocatedCount, reload]
   );
 
+  const signSnapshot = useCallback(
+    async (snapshotId: string, role: "outgoing" | "incoming", signerName: string) => {
+      if (!packId || !signerName.trim()) return;
+      const snap = snapshots.find((s) => s.snapshotId === snapshotId);
+      if (!snap) return;
+      const now = new Date().toISOString();
+      const next: TurnoverSnapshotRecord = { ...snap };
+      if (role === "outgoing") {
+        next.outgoingRoName = signerName.trim();
+        next.outgoingSignedAtIso = now;
+      } else {
+        next.incomingRoName = signerName.trim();
+        next.incomingSignedAtIso = now;
+      }
+      if (next.outgoingSignedAtIso && next.incomingSignedAtIso) {
+        next.signedAtIso = now;
+        next.isLocked = true;
+      }
+      await putTurnoverSnapshot(next);
+      await reload();
+    },
+    [packId, snapshots, reload]
+  );
+
   return {
     ready: Boolean(db),
     packId,
@@ -415,6 +450,7 @@ export function useCustodyAndTurnover(): CustodyAndTurnoverPort {
     returnItem,
     flagBrokenItem,
     createSnapshot,
+    signSnapshot,
     reload,
   };
 }

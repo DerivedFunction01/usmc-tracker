@@ -82,10 +82,15 @@ export function useRegister(
   selectedItemId: string | null,
   options?: RegisterOptions
 ): RegisterPort {
-  const version = useStoreVersion();
+  useStoreVersion();
+  // RP-407 part 3: the projection keys on the database identity
+  // (population plus store lineage) and its content epoch, not on
+  // the store version counter: a re-mount of the same database
+  // reuses the standing projection.
+  const projectionKey = store.projectionKey;
 
   const data = useMemo(() => {
-    void version;
+    void projectionKey;
     const db = store.db;
     if (!db) {
       return {
@@ -168,7 +173,7 @@ export function useRegister(
       history,
       photos: item && selectedItemId ? listItemPhotos(db, selectedItemId) : [],
     };
-  }, [version, selectedSystem, selectedItemId, options]);
+  }, [projectionKey, selectedSystem, selectedItemId, options]);
 
   const [photoUrls, setPhotoUrls] = useState<Record<string, string>>({});
   const photoKey = data.photos.map((p) => String(p.id)).join("|");
@@ -189,7 +194,7 @@ export function useRegister(
     return () => {
       live = false;
     };
-  }, [photoKey, version]);
+  }, [photoKey, projectionKey]);
 
   const attachPhoto = useCallback(
     async (itemId: string, file: File, caption = ""): Promise<string> => {
