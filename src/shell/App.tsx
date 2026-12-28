@@ -598,6 +598,9 @@ export function App() {
                 fold={registerFold}
                 onClearExternalFilter={() => setDrillOptions(null)}
                 onNavigate={navigate}
+                destinationGroups={groups}
+                destinationActiveKey={activeDestKey}
+                onDestinationNavigate={navTo}
                 onScan={() => setIdentifyOpen(true)}
                 onOpenEntity={openMediaEntity}
                 operator={operator}
