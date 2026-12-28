@@ -135,7 +135,7 @@ function checkTextDefects(text, checkMtLeak = false) {
 }
 
 async function loadPack(page, zipPath) {
-  const packsBtn = page.locator("button", { hasText: "Packs" }).first();
+  const packsBtn = page.locator('[data-testid="pack-status-pill"]').first();
   await packsBtn.click();
   await page.waitForTimeout(200);
   await page.locator('input[type="file"]').first().setInputFiles(zipPath);
@@ -223,20 +223,22 @@ async function runSuite(htmlPath, primaryZip, mtZip, outDir) {
     // RC-01: Packs drawer Escape & outside-click
     let drawerEscOk = false;
     let drawerOutOk = false;
-    const drawerLoc = page.locator(".bi-drawer");
+    const drawerLoc = page.locator(".ui-overlay-drawer");
     if ((await drawerLoc.count()) > 0 && (await drawerLoc.first().isVisible())) {
       await page.keyboard.press("Escape");
       await page.waitForTimeout(150);
       drawerEscOk = !(await drawerLoc.first().isVisible());
       if (drawerEscOk) {
-        await page.locator("button", { hasText: "Packs" }).first().click();
+        await page.locator('[data-testid="pack-status-pill"]').first().click();
         await page.waitForTimeout(150);
       }
       await page.mouse.click(200, 700);
       await page.waitForTimeout(150);
       drawerOutOk = !(await drawerLoc.first().isVisible());
       if (await drawerLoc.first().isVisible()) {
-        await page.locator("button", { hasText: "Packs" }).first().click();
+        // The header Packs button stands under the open overlay and cannot
+        // be clicked through it; close by the drawer's own dismissal law.
+        await page.keyboard.press("Escape");
         await page.waitForTimeout(150);
       }
     }
@@ -249,7 +251,7 @@ async function runSuite(htmlPath, primaryZip, mtZip, outDir) {
     let helpRoleOk = false;
     const drawerWasOpen = (await drawerLoc.count()) > 0 && (await drawerLoc.first().isVisible());
     if (!drawerWasOpen) {
-      await page.locator("button", { hasText: "Packs" }).first().click();
+      await page.locator('[data-testid="pack-status-pill"]').first().click();
       await page.waitForTimeout(150);
     }
     const helpLoc = page.locator('[data-testid="help-storage"]');
@@ -267,7 +269,9 @@ async function runSuite(htmlPath, primaryZip, mtZip, outDir) {
       await page.waitForTimeout(120);
     }
     if (!drawerWasOpen && (await drawerLoc.count()) > 0 && (await drawerLoc.first().isVisible())) {
-      await page.locator("button", { hasText: "Packs" }).first().click();
+      // Same dismissal law as RC-01: the header button is covered by the
+      // open overlay, so close by Escape rather than clicking through it.
+      await page.keyboard.press("Escape");
       await page.waitForTimeout(150);
     }
     record("RC-02:help-popover-role", helpRoleOk ? "PASS" : "FAIL", `accessible_role_found=${helpRoleOk}`, helpRoleOk ? [] : [{ rule: "help_popover_missing_role", detail: "No [role='tooltip']/[role='dialog'] opened" }]);
@@ -406,14 +410,14 @@ async function runSuite(htmlPath, primaryZip, mtZip, outDir) {
     if (mobOv > 0) mobIssues.push({ rule: "mobile_horizontal_overflow", detail: `overflowX=${mobOv}px` });
     if (!railState.hidden) mobIssues.push({ rule: "mobile_nav_rail_sliver", detail: `rail visible: ${JSON.stringify(railState)}` });
     // Close any open Packs drawer so mobile_390_home_collapsed.png captures the collapsed home screen
-    const drawerVisible = await page.locator(".bi-drawer").isVisible().catch(() => false);
+    const drawerVisible = await page.locator(".ui-overlay-drawer").isVisible().catch(() => false);
     if (drawerVisible) {
       await page.keyboard.press("Escape");
       await page.waitForTimeout(250);
     }
-    const stillOpen = await page.locator(".bi-drawer").isVisible().catch(() => false);
+    const stillOpen = await page.locator(".ui-overlay-drawer").isVisible().catch(() => false);
     if (stillOpen) {
-      await page.locator(".bi-drawer-scrim").click({ position: { x: 8, y: 100 }, force: true }).catch(() => {});
+      await page.locator(".ui-overlay-drawer").click({ position: { x: 8, y: 100 }, force: true }).catch(() => {});
       await page.waitForTimeout(250);
     }
     const mobShot = resolve(outDir, "mobile_390_home_collapsed.png");
