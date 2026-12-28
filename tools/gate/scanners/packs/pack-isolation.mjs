@@ -139,7 +139,7 @@ export function runSelfCheck() {
   const td = mkdtempSync(join(tmpdir(), "pack-iso-check-"));
   try {
     // Negative probe: missing manifests and split('-') bug
-    mkdirSync(join(td, "src/core/ports"), { recursive: true });
+    mkdirSync(join(td, "src/core/ports/media"), { recursive: true });
     writeFileSync(join(td, "src/core/ports/media/useMediaMappings.ts"), 'const x = p.split("-")[0];\n');
     const bad = scanPackIsolation(td);
     const ok = bad.verdict === "FAIL" && bad.findings.length >= 4;
