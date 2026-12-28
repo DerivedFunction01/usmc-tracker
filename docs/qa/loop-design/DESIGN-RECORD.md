@@ -8,7 +8,7 @@ design verdict is complete only when no act stands incomplete.
 
 Basis of this record: the loop_design skill, carried on this tree at
 `skills/loop_design/` in this same landing (catalog form: spec-driven
-starter 48463ac; sizing derivation at starter d92b10f). The skill
+starter b794a98; sizing derivation at starter d92b10f). The skill
 stood catalog-only at birth under the loop-design plan's Decision D2;
 this programme is the first to take it into carriage. The design is
 run over the standing loop's whole apparatus as the follow-on
