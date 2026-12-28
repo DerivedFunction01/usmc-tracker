@@ -1,5 +1,7 @@
 # Release Promotion & Tarball Stamping (`DV-034` Cure)
 
+The promotion sequence stands in `docs/loop-flow.md` (Checkpoint promotion), which governs the order; this document carries the rules, invariants, and machinery forms the sequence runs under.
+
 Every finalized, immutable release tarball must contain a matching in-tree `RELEASE-MANIFEST.json` with:
 - `status: "FINALIZED_IMMUTABLE"`
 - `immutable: true`
