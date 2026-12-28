@@ -24,7 +24,7 @@ import {
 import { join, resolve } from "node:path";
 import { gzipSync, gunzipSync } from "node:zlib";
 import { manifestEntryForPath, sha256Bytes, sha256File } from "./derive-manifest-evidence.mjs";
-import { loadDeclaredPackTerms } from "../tools/gate/scanners/no-hardcoded-pack-names.mjs";
+import { loadDeclaredPackTerms } from "../tools/gate/scanners/packs/no-hardcoded-pack-names.mjs";
 
 const EXCLUDE_DIRS = new Set([".git", "node_modules", "__pycache__", ".pytest_cache"]);
 const EXCLUDE_EXTS = new Set([".pyc", ".pyo"]);
