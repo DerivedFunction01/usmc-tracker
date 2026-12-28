@@ -1,9 +1,9 @@
 {
   "schema": "ops.spec-contract/v1",
-  "checkpoint": "checkpoint-043",
-  "release_id": "UNIFIED-KIT-CP043-2026-12-24",
-  "package_version": "3.32.0-cp043-rc1",
-  "base_checkpoint": "checkpoint-042",
+  "checkpoint": "checkpoint-048",
+  "release_id": "UNIFIED-KIT-CP048-2026-12-27",
+  "package_version": "3.37.0-cp048-rc1",
+  "base_checkpoint": "checkpoint-047",
   "domain": {
     "mos_agnostic": true,
     "modules": [
@@ -15,8 +15,14 @@
       "scoped-reference-packs"
     ],
     "zero_sql_boundary": {
-      "allowed_layers": ["src/core/ports/**"],
-      "forbidden_layers": ["src/views/**", "src/shell/**", "src/ui/**"],
+      "allowed_layers": [
+        "src/core/ports/**"
+      ],
+      "forbidden_layers": [
+        "src/views/**",
+        "src/shell/**",
+        "src/ui/**"
+      ],
       "enforced_by": "tools/gate/scanners/oh01-import-boundary-gate.mjs"
     }
   },
@@ -87,12 +93,24 @@
     "zero_vba": true,
     "max_offline_html_bytes": 10485760,
     "wcag_aa_contrast": true,
-    "polarities_on_html_root": ["day", "dusk", "nvg"],
+    "polarities_on_html_root": [
+      "day",
+      "dusk",
+      "nvg"
+    ],
     "mobile_min_width_px": 390,
     "mobile_max_horizontal_overflow_px": 0,
     "lod_0_to_3_fastener_ban": true,
-    "excluded_held_photo_ids": ["230200", "230217", "230220"],
-    "excluded_held_photo_labels": ["#18", "#33", "#36"],
+    "excluded_held_photo_ids": [
+      "230200",
+      "230217",
+      "230220"
+    ],
+    "excluded_held_photo_labels": [
+      "#18",
+      "#33",
+      "#36"
+    ],
     "zero_addresses_or_gps": true,
     "zero_par12_obj_files": true,
     "expected_primary_pack_assets": {
