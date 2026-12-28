@@ -92,10 +92,7 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
 .ui-inspector-title { font-size: 14px; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
 .ui-section-title { font-size: 13px; font-weight: 700; margin: 0 0 6px; }
 .ui-form-grid { display: flex; flex-direction: column; gap: 8px; }
-/* The form measure: a stacked form stands in a capped column,
-   never stretched across the destination's canvas (the layout
-   law; the full-width form is the named defect form). Tables
-   and boards are canvas content and do not take the measure. */
+/* The form measure: a stacked form stands in a capped column, never stretched across the canvas; tables and boards are canvas content and do not take the measure. */
 .ui-form-measure { max-width: 560px; }
 .ui-form-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end; }
 .ui-anchor { position: relative; display: inline-flex; }
@@ -120,19 +117,14 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
   .ui-print-only { display: block; }
   .ui-app-rail, .ui-app-bar, .ui-app-topbar { display: none; }
   .ui-app-main { overflow: visible; padding: 0; }
-  /* EAFG-B08: produced documents print as documents: table headers
-   * repeat on every page, rows never slice across a page break, and
-   * the print face is black on white regardless of the screen theme. */
+  /* EAFG-B08: table headers repeat on every page, rows never slice across a page break, print face is black on white. */
   thead { display: table-header-group; }
   tr { break-inside: avoid; }
   .ui-print-qr-card { background: var(--gc4-c-001); color: var(--gc4-c-022); }
 }
 @media (max-width: 1279px) { .ui-app-rail { display: none; } }
 @media (max-width: 719px) {
-  /* One row, no wrap: the bar's fit law. The pack title leaves the bar
-     at phone width (the status pill carries the pack identity and the
-     view below carries its own title); the pill is the flexible
-     element and ellipsizes, never the destination name or the acts. */
+  /* One row, no wrap: the pack title leaves the bar at phone width; the pill is the flexible element and ellipsizes, never the destination name or the acts. */
   .ui-app-topbar { flex-wrap: nowrap; padding: 4px 8px; gap: 6px; }
   .ui-app-pack { display: none; }
   .ui-app-topbar .ui-muted { display: inline-flex; align-items: baseline; gap: 4px; min-width: 0; overflow: hidden; white-space: nowrap; }

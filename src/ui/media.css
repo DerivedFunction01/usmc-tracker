@@ -265,22 +265,7 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
 .ui-silhouette-slot.is-ghost { fill: none; stroke: var(--bi-warn); stroke-width: 1.2; stroke-dasharray: 3 2; }
 .ui-silhouette-slot-label { fill: var(--bi-ink-muted); font-size: 6px; font-family: ui-monospace, monospace; text-anchor: middle; }
 .ui-silhouette-slot-label.is-ghost { fill: var(--bi-warn); }
-@media (max-width: 768px) {
-    .ui-mv-body.has-rail { grid-template-columns: minmax(0, 1fr); }
-  .ui-mv-rail { flex-direction: row; overflow-x: auto; max-height: none; }
-  .ui-mv-hints { display: none; }
-}
-
-/* Asset Viewer layout (landed 2026-12-26 from the layout search,
- * act record webapp-loop/asset-viewer-layout-search-2026-12-26.md):
- * the dock form — one head whose groups wrap whole, every action in
- * a single dock bar under the canvas, the ViewCube bare on the
- * canvas top-right. The head wraps as whole groups (no control
- * splits or clips), the segmented groups never wrap inside
- * themselves, the toolbar is the kit's borderless toolbar member in
- * one bar, the ViewCube acts are borderless with the accent fill as
- * the only active face, and the stage takes the height the surface
- * offers. Spacing on the kit's working scale (2/4/6/8). */
+/* Asset Viewer dock form: head groups wrap whole, one dock bar under the canvas, ViewCube bare on the canvas top-right, spacing on the 2/4/6/8 scale. */
 .amv-wrap { padding: 8px; gap: 8px; border-color: var(--bi-border-strong); border-radius: var(--radius-md); }
 .amv-wrap .amv-head { flex-wrap: wrap; flex-direction: row; align-items: center; justify-content: space-between; min-height: 0; height: auto; padding: 0; gap: 8px; white-space: normal; overflow: visible; }
 .amv-wrap .amv-title-row { flex: 0 1 auto; min-width: 0; }
@@ -305,9 +290,7 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
 .amv-wrap .vc-action-btn { border: 0; background: transparent; box-shadow: none; }
 .amv-wrap .vc-action-btn.active { background: var(--bi-active-bg); color: var(--bi-active-ink); }
 
-/* The dock placement (Autodesk Viewer / Onshape view-only form):
- * one slim head, every action in a single dock bar under the
- * canvas, the ViewCube overlaid on the canvas top-right. */
+/* Dock placement: one slim head, one dock bar under the canvas, ViewCube overlaid on the canvas top-right. */
 .amv-wrap .amv-stage-layout { order: 3; }
 .amv-wrap .cad-outliner { order: 2; }
 .amv-wrap .amv-tools-drawer { order: 4; }
@@ -321,13 +304,7 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
 .amv-wrap .vc-action-btn { min-height: 36px; height: 36px; }
 .amv-wrap .amv-hud-top { max-width: calc(100% - 132px); }
 
-/* The round-2 refinements: the ViewCube cluster carries no card
- * (no border, no panel fill: the cube and its acts sit bare on the
- * canvas, the Autodesk and Sketchfab form); the dock's top hairline
- * is the only separator under the canvas; the Tools drawer's phone
- * form is two deliberate rows (acts spread, then the configuration
- * switch and the explode slider sharing a row) instead of a ragged
- * wrap. */
+/* Round-2 refinements: the ViewCube cluster carries no card; the dock top hairline is the only separator under the canvas; the Tools drawer phone form is two deliberate rows. */
 .amv-wrap .vc-wrap { background: transparent; border: 0; padding: 0; }
 .amv-wrap .amv-stage { border-bottom: 0; }
 .amv-wrap .amv-tools-drawer { border-bottom: 0; }
@@ -337,17 +314,11 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
   .amv-wrap { padding: 6px; gap: 6px; }
   .amv-wrap .amv-tools-drawer > button { flex: 0 0 auto; white-space: nowrap; }
   .amv-wrap .amv-tools-drawer .amv-zoom-label { flex: 1 1 auto; justify-content: flex-end; }
-}
-
-@media (max-width: 768px) {
   .amv-wrap .amv-stage { min-height: 300px; }
   .amv-wrap .amv-select-text { display: none; }
   .amv-wrap .amv-head select.amv-select { min-width: 168px; }
   .amv-wrap .amv-slice-tag { white-space: nowrap; }
   .amv-fullscreen-backdrop select.amv-select { font-size: 11.5px; }
-}
-
-@media (max-width: 768px) {
     .ui-mv-body.has-rail { grid-template-columns: minmax(0, 1fr); }
   .ui-mv-rail { flex-direction: row; overflow-x: auto; max-height: none; }
   .ui-mv-hints { display: none; }

@@ -141,7 +141,7 @@ export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
         {packs.ready && packs.divergence && (
           <StatusBanner tone="warn" compact icon={<TriangleAlert size={14} />}>
             <div className="ui-view">
-              <span>Pack divergence: the imported pack does not descend from the standing pack.</span>
+              <span>Divergent pack: import does not descend from standing pack.</span>
               <KeyValueTable
                 rows={[
                   {

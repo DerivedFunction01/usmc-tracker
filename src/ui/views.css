@@ -58,8 +58,6 @@ header.bi-header nav .ui-btn, header.bi-header .bi-nav .ui-btn, header.bi-header
   .pivot-matrix-scroll[data-phone-col="count_vs_design"] .pivot-col:not(.pivot-col-count_vs_design) { display: none; }
   .pivot-matrix-scroll[data-phone-col="shipped_zero"] .pivot-col:not(.pivot-col-shipped_zero) { display: none; }
   .pivot-matrix-scroll .pivot-col-total { display: table-cell; }
-}
-@media (max-width: 719px) {
   .mmp-mobile-switcher { display: flex; }
   .mmp-grid { grid-template-columns: minmax(0, 1fr); }
   .mmp-col { display: none; }

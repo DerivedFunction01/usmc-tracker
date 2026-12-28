@@ -56,7 +56,7 @@ export function Mmp({ tasks, refDate, onTasksChange, onNavigate, writeGateOpen, 
         >
           <Field
             label="Operator write token"
-            hint="Presented only on board writes. A guarded deployment refuses a write without it."
+            hint="Only on board writes; guarded deployments require it"
           >
             <Input
               type="password"
