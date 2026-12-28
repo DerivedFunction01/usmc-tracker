@@ -24,7 +24,7 @@ const packsDir = path.join(ROOT, "packs");
 const variantPacks = fs.readdirSync(packsDir)
   .filter((d) => fs.existsSync(path.join(packsDir, d, "pack-manifest.json")))
   .map((d) => JSON.parse(fs.readFileSync(path.join(packsDir, d, "pack-manifest.json"), "utf8")))
-  .filter((m) => m.kind !== "library" && Boolean(m.source_archive))
+  .filter((m) => m.kind !== "library" && Boolean(m.source_archive ?? m.extensions?.source_archive))
   .map((m) => String(m.pack_id || "").trim())
   .filter(Boolean)
   .sort();
@@ -36,7 +36,7 @@ const primaryPackId = variantPacks[0];
 const secondaryPackId = variantPacks[1];
 console.log("DYNAMIC_PACKS:", { primaryPackId, secondaryPackId, all: variantPacks });
 
-const RELEASE_ID = "UNIFIED-KIT-CP037-RC1-2026-12-23";
+const RELEASE_ID = "UNIFIED-KIT-CP048-2026-12-27";
 const VERSION = "3.37.0-cp048-rc1";
 const VERSION_LABEL = "v3.37.0 (cp048-rc1)";
 const GENERATOR = "scripts/gates/e2e/capture_wave_e_evidence.mjs (Node playwright-core + /usr/bin/chromium, offline file://)";
