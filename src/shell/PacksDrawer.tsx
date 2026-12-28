@@ -28,12 +28,17 @@ interface PackRow {
 
 /** Packs: the intentional-open drawer. The pack list is the kit
  * DataTable with the switch as its row act; storage lines are the
- * KeyValueTable; import and export are the drawer's acts. In the
- * no-pack state the panel takes the first-run form: the import
- * acts alone, with no management apparatus standing ahead of a
- * pack existing. The operator write token is not solicited
- * here; it is solicited on the board surface at the write act a
- * guarded deployment refuses for it. */
+ * KeyValueTable; import and export are the drawer's acts. The
+ * pack list stands in every state, the no-pack state included:
+ * the standing packs registered at build time are the mount
+ * acts a fresh face opens by, so the drawer serves their rows
+ * and Switch acts before any pack stands mounted (RP-408: the
+ * offline form boots no-pack, and a list gated on a mounted pack
+ * could never be reached from that boot). The management
+ * apparatus below the list (storage, export, unload) stands
+ * only while a pack stands. The operator write token is not
+ * solicited here; it is solicited on the board surface at the
+ * write act a guarded deployment refuses for it. */
 export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
   const packs = usePacks();
   const recordsRef = useRef<HTMLInputElement>(null);
@@ -86,7 +91,7 @@ export function PacksDrawer({ open, onClose, operator }: PacksDrawerProps) {
   return (
     <Drawer open={open} onClose={onClose} title="Packs">
       <div className="ui-view">
-        {packs.ready && packs.availablePacks.length > 0 && (
+        {packs.availablePacks.length > 0 && (
           <DataTable
             columns={packColumns}
             rows={packs.availablePacks.map((p) => ({

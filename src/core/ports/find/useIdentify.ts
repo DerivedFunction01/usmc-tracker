@@ -25,6 +25,12 @@ export interface IdentifyPort {
   chosenPlateId: string | null;
   chosenPlateCallout: string | null;
   search: () => void;
+  /** Resolve an explicit code (a scan capture, or the code-entry
+   * fallback's typed code) through the same candidate search the
+   * fragment entry runs: the code stands as the fragment and the
+   * search runs on its value in the same act, so a scan never
+   * waits on a state round-trip (SN-10). */
+  searchCode: (code: string) => void;
   selectCandidate: (candidate: Row) => void;
 }
 
@@ -34,10 +40,10 @@ export function useIdentify(): IdentifyPort {
   const [candidates, setCandidates] = useState<Row[] | null>(null);
   const [chosen, setChosen] = useState<Row | null>(null);
 
-  const search = useCallback(() => {
+  const runSearch = useCallback((value: string) => {
     const db = store.db;
     if (!db) return;
-    const f = fragment.trim();
+    const f = value.trim();
     if (!f) {
       setCandidates(null);
       return;
@@ -49,7 +55,17 @@ export function useIdentify(): IdentifyPort {
         basis_label: humanLabel(c.basis_class) || null,
       })),
     );
-  }, [fragment]);
+  }, []);
+
+  const search = useCallback(() => runSearch(fragment), [fragment, runSearch]);
+
+  const searchCode = useCallback(
+    (code: string) => {
+      setFragment(code);
+      runSearch(code);
+    },
+    [runSearch],
+  );
 
   const selectCandidate = useCallback((candidate: Row) => {
     setChosen(candidate);
@@ -78,6 +94,7 @@ export function useIdentify(): IdentifyPort {
     chosenPlateId: chosenPlate ? String(chosenPlate.plate_id) : null,
     chosenPlateCallout: chosenPlate ? String(chosenPlate.callout_no ?? "") || null : null,
     search,
+    searchCode,
     selectCandidate,
   };
 }

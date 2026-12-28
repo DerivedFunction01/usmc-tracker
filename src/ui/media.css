@@ -243,6 +243,7 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
 .ui-map-tile.t3 { background: var(--warn-soft); border-color: var(--warn); }
 .ui-map-tile.fault { border-color: var(--bad); background: var(--bad-soft); }
 .ui-mapview-empty { color: var(--muted); font-size: 12.5px; padding: 8px; }
+.ui-egograph-wrap { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .ui-egograph { display: block; width: 100%; height: auto; }
 .ui-egograph-edge { stroke: var(--bi-accent); stroke-width: 1.4; }
 .ui-egograph-edge.is-emphasis { stroke: var(--bi-violet); stroke-width: 2; }
