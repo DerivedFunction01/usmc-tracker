@@ -8,7 +8,7 @@ Charge: the programme seat: staffs and briefs lanes, verifies arming from the wo
 
 Skills it runs: `coding_plan`, `correction_loop`.
 
-Checklists it executes: the plan form in `skills/coding/coding_plan/SKILL.md`; the arming record in the bundle of record, `.plans/2026-12-23-gemini-handoff-master-plan/`.
+Checklists it executes: the plan form in `skills/coding/coding_plan/SKILL.md`; the arming record in the programme's workbench bundle of record.
 
 How its loop turns: its charge is the programme loop itself; the flow stands in `docs/loop-flow.md` (The programme loop). Cadence intent: continuous while commissions stand open; a lane's stall is read from the workbench record at one missed 15-minute interval. Inputs: commissions and register rows, recorded as todos in the bundle of record and in the register on the records branch (`gap-register-2026-12-20`). Outputs: landings on `origin/main` and `origin/dev`, register state carried on the records branch.
 
@@ -18,7 +18,7 @@ Charge: works one briefed act in its own worktree and lands or hands back its de
 
 Skills it runs: `coding_implementation`; `coding_plan` for plan-authoring lanes.
 
-Checklists it executes: the checklist its brief names, carried on its todo in the bundle of record (`.plans/2026-12-23-gemini-handoff-master-plan/todos/`), with the brief's two standing clauses standing on the todo beside it.
+Checklists it executes: the checklist its brief names, carried on its todo in the workbench bundle of record, with the brief's two standing clauses standing on the todo beside it.
 
 How its loop turns: one act per commission, armed as a todo in doing state at a 15-minute progress-checkpoint cadence (intent; spacing is the harness's); venue work fires and collects by run id only. Inputs: its brief, on the todo of record. Outputs: its landing or its handoff record, and the todo closed done with the act's account.
 
