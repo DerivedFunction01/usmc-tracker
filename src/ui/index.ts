@@ -2,13 +2,13 @@ export { Button, type ButtonProps, type ButtonVariant, type ButtonSize } from ".
 export { Icon, type IconProps, type IconSize } from "./primitives/Icon";
 export { IconButton, type IconButtonProps } from "./primitives/IconButton";
 export { ToolbarButton, type ToolbarButtonProps } from "./primitives/ToolbarButton";
-export { Input, type InputProps } from "./primitives/Input";
-export { SearchField, type SearchFieldProps, type SearchFieldSize } from "./primitives/SearchField";
-export { FileInput, FileTrigger, type FileInputProps, type FileTriggerProps } from "./primitives/FileInput";
-export { Textarea, type TextareaProps } from "./primitives/Textarea";
-export { Field, type FieldProps } from "./primitives/Field";
-export { Select, type SelectProps, type SelectOption } from "./primitives/Select";
-export { Checkbox, type CheckboxProps } from "./primitives/Checkbox";
+export { Input, type InputProps } from "./primitives/form/Input";
+export { SearchField, type SearchFieldProps, type SearchFieldSize } from "./primitives/form/SearchField";
+export { FileInput, FileTrigger, type FileInputProps, type FileTriggerProps } from "./primitives/form/FileInput";
+export { Textarea, type TextareaProps } from "./primitives/form/Textarea";
+export { Field, type FieldProps } from "./primitives/form/Field";
+export { Select, type SelectProps, type SelectOption } from "./primitives/form/Select";
+export { Checkbox, type CheckboxProps } from "./primitives/form/Checkbox";
 export { Kbd } from "./primitives/Kbd";
 export { StatusDot, type StatusDotProps, type StatusTone } from "./primitives/StatusDot";
 export { Badge, type BadgeProps, type BadgeTone } from "./primitives/Badge";
@@ -21,8 +21,8 @@ export {
   type DataTableProps,
   type DataTableSessionGridProps,
   type DataTableColumn,
-} from "./layout/DataTable";
-export { KeyValueTable, type KeyValueTableProps, type KeyValueRow } from "./layout/KeyValueTable";
+} from "./layout/tables/DataTable";
+export { KeyValueTable, type KeyValueTableProps, type KeyValueRow } from "./layout/tables/KeyValueTable";
 export { SegmentedControl, type SegmentedControlProps, type SegmentedOption } from "./layout/SegmentedControl";
 export { SectionTabs, type SectionTabsProps, type TabItem } from "./layout/SectionTabs";
 export { AssetLegend, StatusLegend, FieldKeyLegend, LegendsStrip } from "./layout/Legends";

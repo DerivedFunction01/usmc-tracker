@@ -1,5 +1,5 @@
 /* Unit suite: the records database, its queries, and count sessions.
- * Covers src/core/db.ts, src/core/queries.ts, and
+ * Covers src/core/db.ts, src/core/queries/index.ts, and
  * src/core/sessions.ts over a fictional fixture database built on
  * the records schema. Session ids and dates are read for shape and
  * effect, never for their generated values.

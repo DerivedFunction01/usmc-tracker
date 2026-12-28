@@ -5,8 +5,8 @@
  * The forms stand split by family under queries/ (schema,
  * locations, plates, items, identify, sessions, programme,
  * exports); this module is the family's one import surface. */
-export { naturalCompare } from "./utils/naturalCompare";
-export { guardedExpr, tableColumns } from "./queries/schema";
+export { naturalCompare } from "../utils/naturalCompare";
+export { guardedExpr, tableColumns } from "./schema";
 export {
   countItems,
   countNoLocationTray,
@@ -15,7 +15,7 @@ export {
   itemsInLocationSubtree,
   listLocations,
   listNoLocationTray,
-} from "./queries/locations";
+} from "./locations";
 export {
   findFigureRowsByIdentifier,
   getPlateById,
@@ -28,7 +28,7 @@ export {
   listPlateRecordStageIndex,
   listPlatesWithCalloutCounts,
   type PlateRecordStage,
-} from "./queries/plates";
+} from "./plates";
 export {
   ensureConditionColumns,
   getItemById,
@@ -44,8 +44,8 @@ export {
   listPlatesForItem,
   listSystems,
   setItemCondition,
-} from "./queries/items";
-export { searchIdentifyCandidates } from "./queries/identify";
+} from "./items";
+export { searchIdentifyCandidates } from "./identify";
 export {
   countAdjustmentsForSession,
   deriveCountLineStates,
@@ -58,8 +58,8 @@ export {
   listCountSessions,
   listLocationScopes,
   listRegisterItemOptions,
-} from "./queries/sessions";
-export type { CountLineStanding } from "./queries/sessions";
+} from "./sessions";
+export type { CountLineStanding } from "./sessions";
 export {
   deriveCycleProgramme,
   deriveKitSplits,
@@ -67,7 +67,7 @@ export {
   getProgrammeExposureSummary,
   listKits,
   listRequisitions,
-} from "./queries/programme";
-export type { CycleScopeStanding, KitSplitSummary, LocationLevel } from "./queries/programme";
-export { deriveDowntimePacket, listRecordsForExport } from "./queries/exports";
-export type { DowntimePacket, RecordsExportRow } from "./queries/exports";
+} from "./programme";
+export type { CycleScopeStanding, KitSplitSummary, LocationLevel } from "./programme";
+export { deriveDowntimePacket, listRecordsForExport } from "./exports";
+export type { DowntimePacket, RecordsExportRow } from "./exports";

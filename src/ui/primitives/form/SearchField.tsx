@@ -1,6 +1,6 @@
 import { forwardRef, type InputHTMLAttributes } from "react";
 import { Search } from "lucide-react";
-import { Icon } from "./Icon";
+import { Icon } from "../Icon";
 
 export type SearchFieldSize = "default" | "compact";
 

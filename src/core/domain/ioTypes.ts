@@ -4,7 +4,7 @@
 /** Round 2 I/O Round-Trip Types, Catalog Builder & Export Profiles (G-C4 v2.1).
  * Pure offline file:// TypeScript - zero SQL, zero CDN, zero SheetJS 0.18.5. */
 import groupedRawByPack from "virtual:pack-data/grouped-families-v2.1";
-import { lazyPackDataKey } from "../dataMarker";
+import { lazyPackDataKey } from "../lazy/dataMarker";
 import type {
   CalibrationState,
   MroQueueItem,

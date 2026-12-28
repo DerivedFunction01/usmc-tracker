@@ -83,7 +83,7 @@ writeFileSync(
     `export * as packio from ${JSON.stringify(join(ROOT, "src/core/packio.ts"))};`,
     `export * as packIsolation from ${JSON.stringify(join(ROOT, "src/core/packIsolation.ts"))};`,
     `export { TrackerDb } from ${JSON.stringify(join(ROOT, "src/core/db.ts"))};`,
-    `export * as queries from ${JSON.stringify(join(ROOT, "src/core/queries.ts"))};`,
+    `export * as queries from ${JSON.stringify(join(ROOT, "src/core/queries/index.ts"))};`,
     `export * as sessions from ${JSON.stringify(join(ROOT, "src/core/sessions.ts"))};`,
     `export * as qrSvg from ${JSON.stringify(join(ROOT, "src/core/waveA/qrSvg.ts"))};`,
     `export * as waveA from ${JSON.stringify(join(ROOT, "src/core/waveA/waveAStateAdapter.ts"))};`,

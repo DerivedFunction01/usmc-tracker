@@ -1,6 +1,6 @@
 /* The store's served report and record types, homed apart from
  * the store class along the file's type seam (RP-418). */
-import type { MemberSelection } from "./workstate";
+import type { MemberSelection } from "../workstate";
 
 export interface ImportReport {
   kind: string;

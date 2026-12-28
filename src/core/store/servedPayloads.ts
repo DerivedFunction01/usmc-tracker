@@ -12,13 +12,13 @@
  * never at mount. A pack outside the carriage scope has no index
  * and contributes no served payloads; anywhere the API cannot be
  * reached, payloads stand by the import act alone. */
-import type { AssetCache } from "./assets";
-import { sha256Hex } from "./hash";
+import type { AssetCache } from "../assets";
+import { sha256Hex } from "../hash";
 import {
   getAllowedPackIds,
   getPackDescriptor,
   normalizePackKey,
-} from "./packIsolation";
+} from "../packIsolation";
 
 export interface ServedPayloadDeps {
   getCache: () => AssetCache | null;

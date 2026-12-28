@@ -1,5 +1,5 @@
 import { forwardRef, useRef, type InputHTMLAttributes, type ReactNode } from "react";
-import { Button, type ButtonSize, type ButtonVariant } from "./Button";
+import { Button, type ButtonSize, type ButtonVariant } from "../Button";
 
 export interface FileInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type"> {
   label?: string;

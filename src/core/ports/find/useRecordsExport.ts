@@ -1,6 +1,6 @@
 /** CP-43 / IO-28: the records-only scoped export port. Serves the
  * register's locations and, for a chosen scope, the register's records
- * alone (the records export derivation in queries.ts): no session
+ * alone (the records export derivation in queries/index.ts): no session
  * staging, no count state, no delta. The surface builds the file from
  * the served rows. */
 import { useMemo } from "react";

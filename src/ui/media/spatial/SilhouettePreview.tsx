@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { parseObjToEmbeddedMesh } from "../zipHydrator";
+import { parseObjToEmbeddedMesh } from "../viewer/zipHydrator";
 import { buildOrthoSvgPaths } from "../viewerMath";
 
 export interface SilhouetteSlot {

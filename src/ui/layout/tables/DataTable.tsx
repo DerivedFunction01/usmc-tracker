@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Checkbox } from "../primitives/Checkbox";
-import { EmptyStrip } from "../overlays/EmptyStrip";
-import { PaginationBar, usePagination } from "./PaginationBar";
+import { Checkbox } from "../primitives/form/Checkbox";
+import { EmptyStrip } from "../../overlays/EmptyStrip";
+import { PaginationBar, usePagination } from "../PaginationBar";
 
 export interface DataTableColumn<T> {
   key: string;

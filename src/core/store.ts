@@ -23,7 +23,7 @@ import {
   readPack, readPackAsync, readManifest, writeRecordsPack, writeAssetPack, PACK_MANIFEST_NAME,
   type RecordsManifest, type AssetManifest,
 } from "./packio";
-import { ServedPayloadResolver } from "./servedPayloads";
+import { ServedPayloadResolver } from "./store/servedPayloads";
 import { loadWaveAState, saveWaveAState } from "./waveA/waveAStateAdapter";
 import type { WaveAState } from "./waveA/types";
 
@@ -35,11 +35,11 @@ export function yieldTask(): Promise<void> {
 
 export type {
   ImportReport, RequiredAsset, PackDivergence, StorageReport,
-} from "./storeTypes";
+} from "./store/storeTypes";
 import type {
   ImportReport as ImportReportT, RequiredAsset as RequiredAssetT,
   PackDivergence as PackDivergenceT, StorageReport as StorageReportT,
-} from "./storeTypes";
+} from "./store/storeTypes";
 
 export class TrackerStore {
   db: TrackerDb | null = null;
