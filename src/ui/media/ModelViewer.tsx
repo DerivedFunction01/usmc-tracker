@@ -738,11 +738,6 @@ export function ModelViewer({
               </div>
             </>
           )}
-          {mesh.basis === "proxy" && (
-            <span className="amv-proxy-badge" data-testid="viewer-basis-proxy-badge">
-              Stand-in
-            </span>
-          )}
           <ZoomCluster
             className="amv-stage-zoom"
             testIdPrefix="viewer"

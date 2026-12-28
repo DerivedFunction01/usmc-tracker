@@ -17,7 +17,7 @@ import {
 } from "../../queries";
 import { attachPhoto as actAttachPhoto } from "../../sessions";
 import { fscOfNsn } from "../../domain/identifiers";
-import { cleanText, humanLabel } from "../../domain/labels/humanLabels";
+import { cleanText, formatConditionNote, humanLabel } from "../../domain/labels/humanLabels";
 import { itemMatchesSearch } from "../../domain/itemProjections";
 
 export { itemMatchesSearch } from "../../domain/itemProjections";
@@ -107,9 +107,16 @@ export function useRegister(
     }
 
     const item = selectedItemId ? getItemById(db, selectedItemId) : null;
-    const itemCondition = item && selectedItemId
+    const rawCondition = item && selectedItemId
       ? getItemCondition(db, selectedItemId)
       : { conditionCode: "", conditionNote: "" };
+    // The stored note's bare tokens read through the label map at
+    // the port, so no face serves a raw storage code as text and
+    // the Note input prefills the served form (RP-373).
+    const itemCondition = {
+      conditionCode: rawCondition.conditionCode,
+      conditionNote: formatConditionNote(rawCondition.conditionNote),
+    };
     const containment = item && selectedItemId
       ? getItemContainment(db, selectedItemId)
       : { locationName: null, kits: [] as string[] };

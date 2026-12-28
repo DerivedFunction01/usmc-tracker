@@ -24,7 +24,10 @@ export {
   listPlateCallouts,
   listPlateIdsWithImages,
   listPlateParts,
+  listPlateRecordStage,
+  listPlateRecordStageIndex,
   listPlatesWithCalloutCounts,
+  type PlateRecordStage,
 } from "./queries/plates";
 export {
   ensureConditionColumns,

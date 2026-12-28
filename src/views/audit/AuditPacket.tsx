@@ -116,7 +116,6 @@ export function AuditPacket() {
                 label: "Linkage",
                 value: exposure.linkageStatus === "linked" ? "Linked by served programme" : "Unlinked register weight",
               },
-              { label: "Basis", value: exposure.disclosure },
               ...exposure.programmes.map((p) => ({
                 label: p.programmeId,
                 value: `${p.itemCount.toLocaleString()} items`,

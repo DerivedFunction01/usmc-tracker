@@ -22,11 +22,8 @@ import { MediaStage } from "./MediaStage";
 import { ExpandButton, ZoomCluster, clampViewerZoom } from "../ViewerChrome";
 import { humanLabel } from "../../../core/domain/labels/humanLabels";
 import type {
-  MediaRegionBox,
   MediaTextSpan,
-  MediaViewerPage,
   MediaViewerProps,
-  PdfEngineAdapter,
 } from "./mediaViewerTypes";
 
 export type {

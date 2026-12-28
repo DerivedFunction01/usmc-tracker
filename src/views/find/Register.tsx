@@ -269,9 +269,17 @@ export function Register({ initialOptions, initialItemId, fold, onClearExternalF
       header: "Status",
       priority: true,
       cellClassName: "ui-cell-nowrap",
-      cell: (r) => (
-        <StatusDot tone={statusTone(r.verification_status)} label={String(r.state_label ?? "Unverified")} />
-      ),
+      // The badge stands only where it discriminates: a row on the
+      // population's declared default state (unverified) carries no
+      // per-row badge; the status filter's counted option carries
+      // that state (RP-423).
+      cell: (r) => {
+        const st = String(r.verification_status ?? "").trim().toLowerCase();
+        if (!st || st === "unverified") return null;
+        return (
+          <StatusDot tone={statusTone(r.verification_status)} label={String(r.state_label ?? "Unverified")} />
+        );
+      },
     },
     { key: "qty", header: "Qty (OH / REQ)", numeric: true, cell: (r) => qtyDisplay(r) },
   ];

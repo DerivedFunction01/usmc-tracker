@@ -79,9 +79,6 @@ export function Mmp({ tasks, refDate, onTasksChange, onNavigate, writeGateOpen, 
         {hold > 0 && <StatCard label="On hold" value={hold.toLocaleString()} tone="warn" />}
       </div>
       <div className="mmp-priority-record" data-testid="mmp-priority-record">
-        <span className="mmp-priority-by">
-          Priorities set by {MMP_PRIORITY_RECORD[0].author}, {MMP_PRIORITY_RECORD[0].date}
-        </span>
         {MMP_PRIORITY_RECORD.map((r) => (
           <span key={r.priority} className="mmp-priority-item">
             {humanLabel(r.priority)}

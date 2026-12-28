@@ -200,8 +200,6 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
 .vc-wrap .vc-label { font-size: 11px; }.ui-mv-lightbox { display: flex; flex-direction: column; gap: 8px; width: min(92vw, 1280px); }
 dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw; }
 .amv-sub-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.amv-proxy-badge { font-size: 10px; padding: 1px 6px; border-radius: 3px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
-.amv-stage .amv-proxy-badge { position: absolute; left: 10px; bottom: 10px; z-index: 2; }
 .ui-zoomstage { display: flex; flex-direction: column; gap: 6px; }
 .ui-zoomstage-viewport { overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-alt); touch-action: none; }
 .ui-zoomstage-content { transform-origin: 0 0; width: fit-content; }

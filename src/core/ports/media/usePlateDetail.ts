@@ -10,6 +10,8 @@ import {
   listPlateCalloutRows,
   listPlateIdsWithImages,
   listPlateParts,
+  listPlateRecordStage,
+  listPlateRecordStageIndex,
   listPlatesWithCalloutCounts,
   naturalCompare,
 } from "../../queries";
@@ -80,6 +82,14 @@ export function usePlateDetail(plateId: string | null): PlateDetailPort {
   const stage = plateId
     ? plateStage(assetsByPlate.get(plateId) ?? [], anchoredByAsset, calloutItemIds)
     : { asset: null, anchoredCallouts: 0 };
+  // Where the corpus overlay carries no stage for this plate (the
+  // single-file form sheds the corpus payload), the records store
+  // carries the same stage state: its depicts asset and the item
+  // regions standing on it. The detail resolves its rendition
+  // claim and its markers off that stage, the same state the
+  // folder form reads from the corpus (RP-339).
+  const recordStage =
+    db && plateId && !stage.asset ? listPlateRecordStage(db, plateId) : null;
   const stageAsset = stage.asset;
   const stageViewKey = stageAsset?.view_key ?? null;
   const stageMime = stageAsset?.mime_type ?? "image/svg+xml";
@@ -128,18 +138,29 @@ export function usePlateDetail(plateId: string | null): PlateDetailPort {
   // supports: the form of the rendition that stands for the plate,
   // anchored only where its callouts stand on that rendition.
   const calloutIndex = listPlateCalloutIndex(db);
+  const recordStageIndex = media.assets.length === 0 ? listPlateRecordStageIndex(db) : null;
   const plates = listPlatesWithCalloutCounts(db)
     .sort((a, b) => naturalCompare(String(a.id), String(b.id)))
-    .map((p): Row => ({
-      ...p,
-      rendition_grade: plateRenditionLabel(
-        plateStage(
-          assetsByPlate.get(String(p.id)) ?? [],
-          anchoredByAsset,
-          calloutIndex.get(String(p.id)) ?? NO_CALLOUTS,
-        ),
-      ),
-    }));
+    .map((p): Row => {
+      const corpusStage = plateStage(
+        assetsByPlate.get(String(p.id)) ?? [],
+        anchoredByAsset,
+        calloutIndex.get(String(p.id)) ?? NO_CALLOUTS,
+      );
+      if (corpusStage.asset || !recordStageIndex) {
+        return { ...p, rendition_grade: plateRenditionLabel(corpusStage) };
+      }
+      const rec = recordStageIndex.get(String(p.id));
+      return {
+        ...p,
+        rendition_grade: rec
+          ? plateRenditionLabel({
+              asset: { asset_id: String(p.id), mime_type: rec.mediaType },
+              anchoredCallouts: rec.anchoredCallouts,
+            })
+          : "No rendition held",
+      };
+    });
   const imagePlateIds = listPlateIdsWithImages(db).sort(naturalCompare);
   const defaultPlateId =
     imagePlateIds[0] ?? (plates.length > 0 ? String(plates[0].id) : null);
@@ -149,7 +170,7 @@ export function usePlateDetail(plateId: string | null): PlateDetailPort {
     if (r.item_id) calloutNoByItem.set(String(r.item_id), String(r.callout_no ?? ""));
   }
   const stageAssetId = stageAsset?.asset_id ?? null;
-  const hotspots: PlateHotspot[] = stageAssetId
+  const corpusHotspots: PlateHotspot[] = stageAssetId
     ? media
         .mappingsForAsset(stageAssetId)
         .filter(
@@ -164,6 +185,19 @@ export function usePlateDetail(plateId: string | null): PlateDetailPort {
           h: m.region!.h,
         }))
     : [];
+  const hotspots: PlateHotspot[] =
+    corpusHotspots.length > 0 || !recordStage
+      ? corpusHotspots
+      : recordStage.regions
+          .filter((r) => calloutNoByItem.has(r.itemId))
+          .map((r) => ({
+            itemId: r.itemId,
+            calloutNo: calloutNoByItem.get(r.itemId) ?? "",
+            x: r.x,
+            y: r.y,
+            w: r.w,
+            h: r.h,
+          }));
 
   const plateRow = plateId ? getPlateById(db, plateId) : null;
   // The detail's rendition line claims only what stands on its
@@ -171,7 +205,20 @@ export function usePlateDetail(plateId: string | null): PlateDetailPort {
   // (no payload loaded for the stage asset) reads the absence form
   // over the face's no-image statement, never the anchored claim.
   const plate = plateRow
-    ? { ...plateRow, rendition_grade: plateRenditionLabel(stage, Boolean(imageUrl)) }
+    ? {
+        ...plateRow,
+        rendition_grade: plateRenditionLabel(
+          stage.asset
+            ? stage
+            : recordStage
+              ? {
+                  asset: { asset_id: recordStage.assetId, mime_type: recordStage.mediaType },
+                  anchoredCallouts: hotspots.length,
+                }
+              : stage,
+          Boolean(imageUrl),
+        ),
+      }
     : null;
 
   return {

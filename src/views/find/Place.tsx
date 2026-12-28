@@ -566,7 +566,7 @@ export function Place({ selectedNodeId, onSelectNode, operator, onOpenSession }:
                 />
               </>
             ) : (
-              <EmptyStrip message="The structure catalogue does not stand served in this population." />
+              <EmptyStrip message="No structure catalogue stands in this population." />
             )}
           </section>
           <section aria-label="Grouped tool families">
