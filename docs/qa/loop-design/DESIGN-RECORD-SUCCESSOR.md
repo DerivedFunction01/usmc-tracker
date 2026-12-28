@@ -12,10 +12,10 @@ verification form: complete only when no act stands incomplete.
 
 Basis of this record: the loop_design skill, carried on this tree at
 `skills/loop_design/` (catalog form: spec-driven starter b794a98).
-Commission: the owner's order of 2026-12-28 that the remaining work
-be fanned out and worked grouped, executed as the design-record
-completion act; the 2026-12-28 reconciliation read the three
-incomplete acts fresh and confirmed no cure had landed. Verification
+Commission: the owner's fan-out order that the remaining work be
+worked grouped, executed as the design-record completion act; the
+reconciliation preceding the commission read the three incomplete
+acts fresh and confirmed no cure had landed. Verification
 of this record is the coordinator seat's act on receipt of the
 landing, as the original record's handoff provides.
 
@@ -52,10 +52,10 @@ verdict: "judgment-closed"
 ## Act 2: Owed-set register
 
 Carried from the original record, artifact unchanged: the gap
-register's settled face on branch gap-register-2026-12-20. The
+register's settled face on branch `gap-register-2026-12-20`. The
 records branch has not moved since the original record (tip
-45183ab, confirmed by the 2026-12-28 reconciliation's re-derivation
-of every count from the register files), so the recompute runs on
+45183ab, confirmed by the reconciliation's re-derivation of every
+count from the register files), so the recompute runs on
 the successor exactly as on the original.
 
 - `item_identity_rule`: one register row per gap, identified by its
