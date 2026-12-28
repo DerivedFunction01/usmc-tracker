@@ -24,7 +24,7 @@ const packsDir = path.join(ROOT, "packs");
 const variantPacks = fs.readdirSync(packsDir)
   .filter((d) => fs.existsSync(path.join(packsDir, d, "pack-manifest.json")))
   .map((d) => JSON.parse(fs.readFileSync(path.join(packsDir, d, "pack-manifest.json"), "utf8")))
-  .filter((m) => m.kind !== "library" && Boolean(m.source_archive ?? m.extensions?.source_archive))
+  .filter((m) => Boolean(m.source_archive ?? m.extensions?.source_archive))
   .map((m) => String(m.pack_id || "").trim())
   .filter(Boolean)
   .sort();
@@ -49,12 +49,28 @@ const consoleErrors = [];
 const pageErrors = [];
 
 async function setTheme(page, theme) {
+  // Polarity stands on the Settings surface as a three-state direct-select
+  // (the header toggle the capture was written against is retired): route
+  // there, take the act, and route back to the caller's hash.
   const label = theme.toUpperCase();
+  const here = page.url();
+  const backHash = new URL(here).hash || "#/";
+  const base = here.replace(/#.*$/, "");
+  await page.goto(`${base}#/settings`, { waitUntil: "domcontentloaded", timeout: 30000 }).catch(() => {});
+  await page.waitForTimeout(600);
   const btn = page.getByRole("button", { name: new RegExp(`^${label}$`, "i") }).first();
   if ((await btn.count()) > 0 && (await btn.isVisible().catch(() => false))) {
     await btn.click({ timeout: 5000 }).catch(() => {});
     await page.waitForTimeout(350);
   }
+  await page.goto(`${base}${backHash === "#/settings" ? "#/" : backHash}`, { waitUntil: "domcontentloaded", timeout: 30000 }).catch(() => {});
+  await page.waitForTimeout(800);
+  // The Settings surface stands as a shell drawer on the consolidated
+  // shell (the routed destination the cure above was written against is
+  // retired); dismiss it under the overlay dismissal law before the
+  // caller's captures continue.
+  await page.keyboard.press("Escape").catch(() => {});
+  await page.waitForTimeout(300);
 }
 
 async function openFresh(browser, packId, width, height, hash = "#/") {
@@ -142,12 +158,14 @@ async function main() {
     {
       const { ctx, page } = await openFresh(browser, primaryPackId, 1440, 900, "#/");
       await setTheme(page, "day");
-      const packsBtn = page.getByRole("button", { name: /Packs/i }).first();
+      // The header Packs button is retired on the consolidated shell;
+      // the identity line's pack chip is the drawer's open.
+      const packsBtn = page.locator('[data-testid="pack-status-pill"]').first();
       if ((await packsBtn.count()) > 0 && (await packsBtn.isVisible().catch(() => false))) {
         await packsBtn.click({ timeout: 5000 });
         await page.waitForTimeout(500);
       } else {
-        throw new Error("Packs button not found or not visible on desktop");
+        throw new Error("Pack chip not found or not visible on desktop");
       }
       await capture(page, SHOTS_DIR, `${primaryPackId}_desktop_packs_day.png`);
       await ctx.close();
@@ -181,32 +199,63 @@ async function main() {
       await ctx.close();
     }
 
-    // 5. Secondary pack distinct loaded views: 2 media plates + Register + Plates/Spatial
+    // 5. Secondary pack distinct loaded views: 2 plate details + Register + Plates/Spatial
+    // The media picker's plate select the capture was written against is
+    // retired; plate detail stands on the Plates face, addressed by route.
+    // The two captures take the first two plate details standing there.
     {
-      const { ctx, page } = await openFresh(browser, secondaryPackId, 1440, 900, "#/media");
+      const { ctx, page } = await openFresh(browser, secondaryPackId, 1440, 900, "#/plates");
       await setTheme(page, "day");
       await page.waitForTimeout(700);
-      const select = page.locator("select").first();
-      if ((await select.count()) > 0) {
-        await select.selectOption({ index: 4 }).catch(() => {});
-        await page.waitForTimeout(700);
-      }
-      await capture(page, SHOTS_DIR, `${secondaryPackId}_media_plate_ecv_day.png`);
-      if ((await select.count()) > 0) {
-        await select.selectOption({ index: 5 }).catch(() => {});
-        await page.waitForTimeout(700);
-      }
-      await capture(page, SHOTS_DIR, `${secondaryPackId}_media_plate_fleet_day.png`);
+      const plateIds = await page.evaluate(() => {
+        const ids = [];
+        for (const tr of document.querySelectorAll("tbody tr")) {
+          const m = (tr.textContent || "").match(/PLT-[A-Z0-9-]+/);
+          if (m && !ids.includes(m[0])) ids.push(m[0]);
+          if (ids.length >= 2) break;
+        }
+        return ids;
+      });
+      const plateShot = async (idx, file) => {
+        const url = plateIds[idx]
+          ? `${pathToFileURL(HTML_PATH).href}?pack=${encodeURIComponent(secondaryPackId)}#/plates/${plateIds[idx]}`
+          : null;
+        // The plate detail's stage can crash the target under contention
+        // and keeps the screenshot's font wait from settling; attempt the
+        // plain capture, then a fresh page, then a CDP frame.
+        let pg = page;
+        for (let attempt = 1; attempt <= 3; attempt++) {
+          try {
+            if (attempt > 1) { pg = await ctx.newPage(); }
+            if (url) {
+              await pg.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 }).catch(() => {});
+              await pg.waitForTimeout(900);
+            }
+            if (attempt < 3) {
+              await capture(pg, SHOTS_DIR, file);
+            } else {
+              const out = path.join(SHOTS_DIR, file);
+              const cdp = await pg.context().newCDPSession(pg);
+              const shot = await cdp.send("Page.captureScreenshot", { format: "png" });
+              fs.writeFileSync(out, Buffer.from(shot.data, "base64"));
+              shots.push({ file, sha256: sha256File(out), bytes: fs.statSync(out).size });
+              console.log("CAPTURED (CDP):", file);
+            }
+            return;
+          } catch (e) {
+            console.log(`plateShot ${file} attempt ${attempt} failed: ${String(e).slice(0, 90)}`);
+            if (attempt === 3) throw e;
+          }
+        }
+      };
+      await plateShot(0, `${secondaryPackId}_media_plate_ecv_day.png`);
+      await plateShot(1, `${secondaryPackId}_media_plate_fleet_day.png`);
       await ctx.close();
     }
     {
-      const { ctx, page } = await openFresh(browser, secondaryPackId, 1440, 900, "#/");
+      const { ctx, page } = await openFresh(browser, secondaryPackId, 1440, 900, "#/plates");
       await setTheme(page, "day");
-      const platesBtn = page.getByRole("button", { name: /^Plates$/i }).first();
-      if ((await platesBtn.count()) > 0 && (await platesBtn.isVisible().catch(() => false))) {
-        await platesBtn.click({ timeout: 5000 }).catch(() => {});
-        await page.waitForTimeout(800);
-      }
+      await page.waitForTimeout(800);
       await capture(page, SHOTS_DIR, `${secondaryPackId}_desktop_plates_day.png`);
       await ctx.close();
     }

@@ -1,3 +1,4 @@
+// G-C4 v3.37.0 (cp048-rc1)
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Menu, Search } from "lucide-react";
 import {
