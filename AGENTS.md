@@ -27,7 +27,7 @@ Unified, pack-agnostic operations tracker with dual-target builds (`offline-file
 - Build & review: `coding_plan`, `coding_implementation`, `code_quality_review`, `coding_compaction`, `skill_authoring`.
 - Critic & UX: `harsh_ui_critic` (with its census modules), `persona_discovery`, `bounded_discovery`.
 - Research: `deep_research`, `scoped_open_research`, `source_verification`, `research_basis_before_landing`.
-- Governance & analysis: `correction_loop`, `meta_analysis`, `retrospective_analysis`.
+- Governance & analysis: `correction_loop`, `loop_design`, `meta_analysis`, `retrospective_analysis`.
 - Design & media: `ppt_design`, `svg_graphics`.
 
 ## Hard Rules
