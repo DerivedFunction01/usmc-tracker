@@ -1,27 +1,24 @@
 {
   "schema": "tracker-release-manifest-v1",
-  "release_id": "UNIFIED-KIT-CP048-2026-12-27",
+  "release_id": "RELEASE-20261227-R48-checkpoint-048",
   "version": "3.37.0-cp048-rc1",
-  "generated_at": "2026-12-28T00:32:49Z",
-  "status": "READY_FOR_AUDIT",
+  "generated_at": "2026-12-28T02:28:50Z",
+  "status": "FINALIZED_IMMUTABLE",
   "promoted": false,
   "self_certified": false,
   "base_candidate": "UNIFIED-KIT-CP047-2026-12-26",
   "base_checkpoint": "checkpoint-047",
   "frozen_baseline_ref": "checkpoint-030 (fold-017 main f52cbcfb9ae00f06f4f8e33a570cf3a27ac5f17a)",
   "artifacts": {
-    "offline_html": {
-      "path": "dist/tracker-app.html",
+    "dist/tracker-app.html": {
       "bytes": 3954190,
       "sha256": "783137bceae768dd56a706b635639e2b1319738062ee668c9b5bef57a9713236"
     },
-    "hosted_html": {
-      "path": "dist-hosted/tracker-app.html",
+    "dist-hosted/tracker-app.html": {
       "bytes": 1940762,
       "sha256": "ffeecd3ef601cafaafc7024bc0b8386810c3dd827562a1b9a346355017e80c42"
     },
-    "hosted_index": {
-      "path": "dist-hosted/index.html",
+    "dist-hosted/index.html": {
       "bytes": 1940762,
       "sha256": "ffeecd3ef601cafaafc7024bc0b8386810c3dd827562a1b9a346355017e80c42"
     }
@@ -546,7 +543,7 @@
     "S3-RC12-P2-4: Removed dead unimported src/shell/styles/gc4-11b-work-packages-part2.css",
     "S3-RC12-P2-5: Drive screenshots/ copied byte-identically from built tarball evidence/loaded/ (25/25 PNGs)"
   ],
-  "candidate_revision": "cp048-adopted1",
+  "candidate_revision": null,
   "built_at": "2026-12-28T00:32:49Z",
   "cp036_rc1_closures": [
     "P2-1: Expanded #/media screenshot coverage to 36 unique PNGs across desktop (1440x900) and landscape (844x390) x DAY/DUSK/NVG for both primary pack and secondary pack, organized in evidence/loaded/ subfolders under folder_density cap",
@@ -1291,5 +1288,19 @@
       "id": "DEV-WAVE-SYNCED-FROM-THE-SPEC-STARTER-9C6C4BE-6217E4D-META-ANALYSIS-C",
       "commit": "8f9edab23b1de4e15b697a572b14fd8586d5756c"
     }
-  ]
+  ],
+  "promoted_from_candidate_revision": "cp048-adopted1",
+  "candidate": null,
+  "immutable": true,
+  "staging_status": "finalized",
+  "critic_verdict": "PASS_WITH_P2_NOTES",
+  "critic_report_id": "grouping-wave2-union-critic-2026-12-27",
+  "critic_reference": "grouping-wave2-union-critic-2026-12-27 (webapp-loop/grouping-wave2-union-critic-2026-12-27.md) over dev c8395b0, the candidate base tree, beside this promotions own gate and capture accounts",
+  "deadline_iso": null,
+  "promoted_at": "2026-12-28T02:28:50Z",
+  "finalized_at": "2026-12-28T02:28:50Z",
+  "screenshots": {
+    "count": 140
+  },
+  "screenshots_count": 140
 }
