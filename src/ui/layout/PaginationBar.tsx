@@ -4,7 +4,7 @@
  * pagination the named reference): the acts are the kit's borderless toolbar
  * form, the current page reads as a state, and the page-size selector stands
  * at the same compact height as the acts. */
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ToolbarButton } from "../primitives/ToolbarButton";
 import { Select } from "../primitives/Select";
 
@@ -35,10 +35,10 @@ export function usePagination<T>(items: readonly T[], opts: UsePaginationOptions
     page: safePage,
     setPage,
     pageSize,
-    setPageSize: (next: number) => {
+    setPageSize: useCallback((next: number) => {
       setPageSize(next);
       setPage(1);
-    },
+    }, []),
     pageSizes: sizes,
     totalItems,
     totalPages,

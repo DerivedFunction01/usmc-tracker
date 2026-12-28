@@ -19,7 +19,7 @@ import {
   useAnalytics,
   useCountSession,
   useHashRoute,
-  useInitStore,
+  initStore,
   useLocationTree,
   usePacks,
   usePlateDetail,
@@ -177,7 +177,7 @@ export function App() {
   }, [activePackStorageId]);
 
   useEffect(() => {
-    useInitStore();
+    initStore();
   }, []);
 
   // The document title carries the same served identity as the

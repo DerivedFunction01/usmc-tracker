@@ -126,13 +126,18 @@ export function ModelViewer({
       base[k] = v;
     }
     return { ...base, ...hydratedModels };
-  }, [activeMeshPack, hydratedModels, isSecondaryPack]);
+  }, [activeMeshPack, hydratedModels]);
   const allModelList = useMemo(() => Object.values(allModelsMap), [allModelsMap]);
-  const mesh: EmbeddedMesh = allModelsMap[selectedModelId] || allModelList[0] || {
-    id: "PRIMARY", label: "No Model Loaded", queue: "", basis: "nominal",
-    dimensional_claim: false, vert_count: 0, face_count: 0, group_count: 0,
-    groups: [], center: [0, 0, 0], span: 1, bbox: [0, 0, 0, 0, 0, 0], v: [], f: [],
-  };
+  const mesh: EmbeddedMesh = useMemo(
+    () =>
+      allModelsMap[selectedModelId] ||
+      allModelList[0] || {
+        id: "PRIMARY", label: "No Model Loaded", queue: "", basis: "nominal",
+        dimensional_claim: false, vert_count: 0, face_count: 0, group_count: 0,
+        groups: [], center: [0, 0, 0], span: 1, bbox: [0, 0, 0, 0, 0, 0], v: [], f: [],
+      },
+    [allModelsMap, allModelList, selectedModelId],
+  );
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const expandBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -478,7 +483,7 @@ export function ModelViewer({
       }
     }
     ctx.globalAlpha = 1;
-  }, [mesh, viewMode, yaw, pitch, zoom, pan, explodePct, explodeVecs, wireframe, xray, sliceOn, slicePct, sliceAxis, isolated, showHud, activeGroupIdx, hoveredGroupIdx, hiddenGroups, camFocus, m31Config, domTheme, fullscreen, canvasSize]);
+  }, [mesh, viewMode, yaw, pitch, zoom, pan, explodePct, explodeVecs, wireframe, xray, sliceOn, slicePct, sliceAxis, isolated, showHud, activeGroupIdx, hoveredGroupIdx, hiddenGroups, camFocus, m31Config, domTheme, fullscreen, canvasSize, isSecondaryPack]);
 
   const hitTestGroup = (clientX: number, clientY: number): number | null => {
     const canvas = canvasRef.current;

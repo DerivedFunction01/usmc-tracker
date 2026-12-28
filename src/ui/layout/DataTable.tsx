@@ -78,9 +78,10 @@ export function DataTable<T>({
     initialPageSize: effectivePageSize,
     pageSizes,
   });
+  const { setPageSize: setPagerPageSize } = pager;
   useEffect(() => {
-    pager.setPageSize(effectivePageSize);
-  }, [effectivePageSize]);
+    setPagerPageSize(effectivePageSize);
+  }, [effectivePageSize, setPagerPageSize]);
 
   const visibleColumns = phone ? columns.filter((c) => c.priority) : columns;
   const checkable = Boolean(onCheckedChange);
