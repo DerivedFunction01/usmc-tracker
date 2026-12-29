@@ -258,9 +258,16 @@ try {
     return false;
   });
   if (!toGraph) throw new Error("no Graph mode act in the Place picture");
-  await page.waitForTimeout(1200);
-  const graphStanding = await page.evaluate(() => Boolean(document.querySelector('[data-testid="egograph"]')));
-  if (!graphStanding) throw new Error("the ego graph does not stand in the eaf picture");
+  // Standing wait (cured form): wait on the egograph standing itself, not a
+  // fixed wait plus a single-shot read. A slow async population mount after
+  // the pack switch resolves inside the wait; only a standing that never
+  // arrives within the full bounded wait reads as absent, and that absence
+  // is reported as a measured negative, not a timing casualty.
+  const graphStanding = await page.waitForFunction(
+    () => Boolean(document.querySelector('[data-testid="egograph"]')),
+    null, { timeout: 60000 },
+  ).then(() => true).catch(() => false);
+  if (!graphStanding) throw new Error("measured negative: the ego graph standing ([data-testid=\"egograph\"]) remained absent for the full 60000ms standing wait after the Graph act under the mounted eaf pack");
 
   const results = [];
   // Desktop yard form + sweep.
