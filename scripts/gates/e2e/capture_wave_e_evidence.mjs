@@ -24,7 +24,11 @@ const packsDir = path.join(ROOT, "packs");
 const variantPacks = fs.readdirSync(packsDir)
   .filter((d) => fs.existsSync(path.join(packsDir, d, "pack-manifest.json")))
   .map((d) => JSON.parse(fs.readFileSync(path.join(packsDir, d, "pack-manifest.json"), "utf8")))
-  .filter((m) => m.kind !== "library" && Boolean(m.source_archive))
+  // Standing manifest convention: the inventory faces are the packs that
+  // mount other packs (mounts non-empty). This restates the retired
+  // kind/source_archive filter, which selected the same set before the
+  // manifest restatement dropped those fields.
+  .filter((m) => Array.isArray(m.mounts) && m.mounts.length > 0)
   .map((m) => String(m.pack_id || "").trim())
   .filter(Boolean)
   .sort();

@@ -1,3 +1,4 @@
+/** Shell composition root (G-C4 v3.32.0 (cp043-rc1)). */
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Menu, Search } from "lucide-react";
 import {
