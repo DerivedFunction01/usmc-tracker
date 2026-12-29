@@ -71,7 +71,7 @@ function amvToken(name: string): string {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || "currentColor";
 }
 
-function getSemanticVehicleFill(groupName: string, theme: string, fallback: string): string {
+export function getSemanticVehicleFill(groupName: string, theme: string, fallback: string): string {
   const g = (groupName || "").toLowerCase();
   const isNvg = theme === "nvg";
   const isDark = theme === "dark";

@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Checkbox } from "../primitives/form/Checkbox";
+import { Checkbox } from "../../primitives/form/Checkbox";
 import { EmptyStrip } from "../../overlays/EmptyStrip";
 import { PaginationBar, usePagination } from "../PaginationBar";
 

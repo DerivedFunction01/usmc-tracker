@@ -115,7 +115,7 @@ export function RegisterInspector({
   const fileRef = useRef<HTMLInputElement>(null);
 
   const locationId = cleanText(inspectedRow.location_id) || null;
-  const { platePages, resolveAssetUrl, mesh, tiles, tabs, activeSegment, platePageIdx, identity } =
+  const { platePages, resolveAssetUrl, mesh, tiles, tabs, activeSegment, platePageIdx, setPlatePageIdx, identity } =
     useInspectorMaterial({ inspectedId, locationId, population: reg.population, segment });
 
   const docs = useDocuments(reg.population);

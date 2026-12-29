@@ -126,5 +126,5 @@ export function useInspectorMaterial({
     return list;
   }, [platePages.length, mesh, locationId]);
   const activeSegment: DetailSegment = tabs.some((t) => t.id === segment) ? segment : "record";
-    return { platePages, resolveAssetUrl, mesh, tiles, tabs, activeSegment, platePageIdx, identity };
+    return { platePages, resolveAssetUrl, mesh, tiles, tabs, activeSegment, platePageIdx, setPlatePageIdx, identity };
 }
