@@ -257,3 +257,85 @@ carrying no fact the title has not already stated. Under the
 rule the pill carries the pack's status (its load standing, its
 population's freshness) or does not stand; the title carries the
 name, once.
+
+## 8. Rebuild rule — no keyboard shortcuts; the search bar carries finding
+
+Keyboard shortcuts are dropped from the rebuild. The search bar
+carries finding and navigating in their place: it is the one
+entry for reaching a record, a place, and a destination. Its
+providers pull slices on demand, per §5's invariant — the old
+shell's eager whole-population palette providers, built from the
+mounted population even while the palette stands closed, are the
+counter-specimen and do not return. The kit's Kbd member and the
+chord apparatus of the standing shell have no successor in the
+rebuild.
+
+## 9. Kit element, priced — the scrollbar form
+
+The default scrollbar is not an acceptable form. The kit carries
+one scrollbar treatment, declared once at the kit level in
+`primitives.css` over the standard scrollbar properties and the
+webkit pseudo-elements, and every scrolling region in the
+rebuild wears it by standing in the kit, not by per-component
+declaration:
+
+- **Width.** Thin: 8px on both axes, against the platform
+  default's 15 to 17px.
+- **Thumb.** The kit's border-strong token on a transparent
+  track; radius `--radius-pill`; the thumb darkens to the ink
+  token on hover and takes the accent token while active. No
+  buttons, no track piece, no corner square of its own.
+- **Theme.** Every value is a token, so the form follows the
+  polarity (day, dusk, nvg) with no per-theme rule.
+- **Where it serves.** It is the form of the sidebar's
+  self-contained scrolling (the standing spec's form: the
+  sidebar scrolls its own column, the shell does not scroll for
+  it), of the editor area's overflow, and of any panel whose
+  content exceeds its standing — one treatment, named once.
+
+This element is priced here and built with the shell's rebuild;
+it is not built in this act.
+
+## 10. Form decision — the activity bar, desktop and tablet only
+
+The rebuild goes the VS Code route: the left side panel becomes
+a thin vertical activity bar, and the main area takes the room
+the panel gives back. Settings stand on the bar's bottom edge.
+Mobile is out of the equation: the rebuild's forms are desktop
+and tablet forms, and no phone-width form is designed, built, or
+graded for it.
+
+## 11. Sequencing — behavior drives deferred behind the form work
+
+Behavior verification by Playwright drive is deferred until the
+tablet/desktop view is good enough; that standing is the
+deferral's end condition. In its concrete form: the mobile
+critic does not run while the deferral stands — no mobile critic
+passes and no mobile screenshots — and the standing
+mobile-included critic coverage is suspended for this programme's
+rebuild under this ruling, mobile itself being out of the
+rebuild's scope per §10. The deferral covers performed behavior
+drives and critic behavior grading. It does not cover the kits'
+deterministic offline unit tests or the code gate, which stand
+as they stand.
+
+## 12. Layout lock — the workbench shell
+
+The rebuilt shell takes the VS Code workbench layout, locked in
+the owner's own diagram:
+
+- **Title Bar** across the top: menu, Command Center, layout
+  controls, window buttons. The Command Center is the search bar
+  of §8.
+- **Activity Bar** down the left (§10), settings on its bottom
+  edge.
+- **Primary Side Bar** beside it.
+- **Editor Area**: tabs, breadcrumbs, content.
+- **Panel** under the editor, where VS Code carries Problems,
+  Output, and Terminal. The owner rules this panel will be used
+  for a different purpose; the purpose is not yet named and
+  stands open on this record. No purpose is invented for it
+  here.
+- **Secondary Side Bar** at the right.
+- **Status Bar** across the bottom.
+
