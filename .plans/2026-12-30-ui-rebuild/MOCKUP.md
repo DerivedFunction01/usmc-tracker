@@ -243,6 +243,17 @@ inspector strip last.
   label as priced. A frame that cannot front the whole stack
   fronts a smaller display; the 3D display does not front
   cropped.
+- Toolbar wrap class (round 4 conviction, priced at round 5):
+  a frame-form toolbar never wraps. Its budget is counted
+  before it stands: the frame-form table's toolbar carries
+  search, the Density caption with its control, and nothing
+  else (the Shown count stands in the pagination row); the
+  3D dock stands priced at two rows (Mode and Framing, then
+  Visibility) with the stage height fixed at 176px, and a
+  frame fronting the 3D display takes the flex share the
+  whole stack needs. A toolbar that wraps pushes priced
+  content off the face; the wrap is the defect, in whichever
+  toolbar it stands.
 
 ### Focus viewer display
 
@@ -691,3 +702,33 @@ by the frame-form stack retiring the list); the tablet cell
 for round 3 standing at source level only (the standing
 tablet capture predates the cures; a post-cure capture stands
 at round 4).
+
+### Round 4
+
+Fourth critic (clean context, Challenge mode) over the
+composite, the cured 3D capture copy, and the post-cure
+tablet capture. Two cures standing: the sidebar viewer's
+legend above its canvas in the Focus form's family, and the
+post-cure tablet capture agreeing with the source on the
+round 3 cures. The plate defect's handling is graded
+sufficient for the set to close with it open: named plainly,
+cure priced and owned by the pack, blocking a clean grade
+but not the form pick, since it travels with the pack's
+content into any arrangement that fronts the plate.
+
+Two cures fallen, one class: the Table frame's toolbar still
+wraps (the search field shrank; the row still does not fit
+the frame, and the Density caption stands orphaned across
+the wrap), and the 3D stack's inspector strip still stands
+below the fold because the dock toolbar wraps to two rows at
+frame width, spending the height the reprice budgeted for
+the inspector. The class is convicted as one item: priced
+toolbars wrap at frame width and push priced content off the
+face. Round 5 cures the class, not the instances: frame-form
+toolbars stand no-wrap by budget (the Table toolbar's Shown
+cluster moves to the pagination row; the 3D dock stands
+priced at two rows with the stage height fixed, and a frame
+fronting the 3D display takes the flex share its stack
+needs). The closing verdict stands from this round: the
+composite is the recommended form with named cures owed;
+the set is a sufficient basis for the pick.
