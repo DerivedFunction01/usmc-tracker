@@ -230,6 +230,19 @@ inspector strip last.
   ui-mv-wireframe form): the pack carries a real mesh, so the
   real rendering stands; the wireframe form is for packs with
   no mesh, and using it here would understate the pack.
+- Frame-form stack (round 4 reprice, after the round 3
+  conviction): at frame height the stack re-budgets stage
+  first. The outliner retires to its head row only (group
+  count and Reset; the 18-row list, its eye chips, and its
+  mixed label registers stand at editor height only). The
+  stage stands at its frame min-height with the whole item
+  framed (nothing cropped at the frame's edge). The dock
+  toolbar stands directly under the stage at the priced
+  labels (Mode, Framing, Visibility), and the inspector strip
+  stands last, on the face. The ViewCube carries its ISO
+  label as priced. A frame that cannot front the whole stack
+  fronts a smaller display; the 3D display does not front
+  cropped.
 
 ### Focus viewer display
 
@@ -626,3 +639,55 @@ selection (priced in section 5 as amended); the 3D display's
 frame-height stack and its placeholder-grade forms (ungraded
 behind the alternate tab; the reprice from round 1 stands
 open against the build, not the mockup set).
+
+### Round 3
+
+Third critic (clean context, Challenge mode), with a
+3D-fronted capture copy admitted as evidence. All five round 3
+cures verified on the face (readout retired; Focus at Mode 2D;
+legend above the canvas, badge paired with the uid; sidebar
+legend words only; the 3D alternate standing exactly once).
+One pricing accepted under attack: the two viewer forms over
+one selection (the hybrid's defining pattern; the defaults
+agree, the Mode difference is depiction-bound). Three
+pricings rejected, and the record carries them as defects,
+not as priced standings:
+
+- The floorplan plate's prose and microtext: a defect of the
+  fronted form, not a quarantined pack defect. The plate's
+  text renders at 3 to 5px in the Focus frame, its lower rows
+  fall below the frame's fold, and several of its text
+  elements are spec prose and internal metadata standing on a
+  user face. Cure routed to the pack: the plate's prose cut
+  and a frame-scale variant of the plate (labels sized for a
+  frame-width rendering). The mockup does not strip the plate
+  in its own copy: a depiction edited for the study would
+  misstate the pack the form must carry. Standing open
+  against the pack, named in this lane's report.
+- The Table frame's cost: the split is priced, but the frame's
+  toolbar stacks into three rows (head, search, segmented)
+  before the first data row, compounding the row budget; the
+  frame-form toolbar was never priced. Cured at round 4: the
+  frame-form table's toolbar stands as one row.
+- The 3D display: graded from the fronted capture and fallen.
+  The outliner consumes the frame (7 of 18 rows, eye acts as
+  repeated "shown" chips), the stage is cropped at the
+  frame's bottom edge, the dock toolbar and inspector stand
+  below the fold, the dock still renders the fallen "Frame"
+  and "Show" labels, and the ViewCube's priced ISO label is
+  an empty text element. Its status moves from standing
+  priced to convicted defect, cured at round 4 by the
+  frame-form stack reprice in section 3.
+
+Fresh findings: the Table toolbar's Density caption orphaned
+from its control when the row wraps (cured by the one-row
+toolbar); the sidebar viewer's hotspot legend standing below
+its canvas in a different form from the Focus frame's (cured
+at round 4: the legend row stands above the canvas in both
+viewer forms, the numbered badge standing where a numbered
+region stands); the outliner list's mixed label registers
+(caps-mono group names over raw snake_case mesh keys; cured
+by the frame-form stack retiring the list); the tablet cell
+for round 3 standing at source level only (the standing
+tablet capture predates the cures; a post-cure capture stands
+at round 4).
