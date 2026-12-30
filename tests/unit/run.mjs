@@ -94,7 +94,7 @@ writeFileSync(
     `export * as packIsolation from ${JSON.stringify(join(ROOT, "src/core/packIsolation.ts"))};`,
     `export { TrackerDb } from ${JSON.stringify(join(ROOT, "src/core/db.ts"))};`,
     `export * as workstate from ${JSON.stringify(join(ROOT, "src/core/workstate.ts"))};`,
-    `export * as queries from ${JSON.stringify(join(ROOT, "src/core/queries.ts"))};`,
+    `export * as queries from ${JSON.stringify(join(ROOT, "src/core/queries/index.ts"))};`,
     `export * as sessions from ${JSON.stringify(join(ROOT, "src/core/sessions.ts"))};`,
     `export * as qrSvg from ${JSON.stringify(join(ROOT, "src/core/waveA/qrSvg.ts"))};`,
     `export * as waveA from ${JSON.stringify(join(ROOT, "src/core/waveA/waveAStateAdapter.ts"))};`,
@@ -132,7 +132,7 @@ writeFileSync(
   uiEntry,
   [
     `export * as paletteModel from ${JSON.stringify(join(ROOT, "src/ui/overlays/paletteModel.ts"))};`,
-    `export * as qtyStepperModel from ${JSON.stringify(join(ROOT, "src/ui/primitives/qtyStepperModel.ts"))};`,
+    `export * as qtyStepperModel from ${JSON.stringify(join(ROOT, "src/ui/primitives/form/qtyStepperModel.ts"))};`,
     `export * as spacingModel from ${JSON.stringify(join(ROOT, "src/ui/layout/spacingModel.ts"))};`,
     "",
   ].join("\n")

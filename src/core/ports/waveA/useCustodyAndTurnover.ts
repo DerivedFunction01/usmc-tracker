@@ -127,7 +127,12 @@ export interface CustodyAndTurnoverPort {
   returnItem: (checkoutEventId: string, note?: string) => Promise<void>;
   flagBrokenItem: (itemId: string, note: string, checkoutEventId?: string | null) => Promise<void>;
   createSnapshot: (shiftFrom: string, shiftTo: string, note: string) => Promise<void>;
-  /** CP-20 / IO-10: sign a turnover snapshot in its served form. */
+  /** RP-411 / IO-10: sign a turnover snapshot on one side. The
+   * snapshot stands signed (and locked) only when both the
+   * outgoing and the incoming custodian have signed; a one-sided
+   * signature never reads as a completed turnover. The signed
+   * record is a stored served record: it stands in the wave-a
+   * state the records pack carries on export. */
   signSnapshot: (
     snapshotId: string,
     role: "outgoing" | "incoming",

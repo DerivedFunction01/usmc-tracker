@@ -288,6 +288,40 @@ export function humanLabel(raw: unknown): string {
   return s;
 }
 
+/** A served location name with its provenance qualifier struck: a
+ * trailing parenthetical carrying the word "proxy" names how the
+ * dimension was derived, not the place, and provenance does not
+ * stand on the face (RP-373). The name otherwise stands as served. */
+export function displayLocationName(raw: unknown): string {
+  const s = cleanText(raw);
+  if (!s) return "";
+  return s.replace(/\s*\(([^()]*\bproxy\b[^()]*)\)\s*$/i, (_m, inner: string) => {
+    const kept = inner.replace(/\bproxy\b/gi, "").replace(/\s+/g, " ").trim();
+    return kept ? ` (${kept})` : "";
+  });
+}
+
+/** A stored condition note served as face text: the note stands as
+ * semicolon-separated stored tokens, and each token the label maps
+ * name (a status code, a verification class) reads through the map;
+ * free tokens (an ERO number, a plain word) stand as stored. */
+export function formatConditionNote(raw: unknown): string {
+  const s = cleanText(raw);
+  if (!s) return "";
+  return s
+    .split(";")
+    .map((part) => {
+      const token = part.trim();
+      if (!token) return token;
+      const lower = token.toLowerCase();
+      if (ENUM_LABELS[lower]) return ENUM_LABELS[lower];
+      if (token.includes("_")) return humanLabel(token);
+      return token;
+    })
+    .filter(Boolean)
+    .join("; ");
+}
+
 export function formatConditionCode(raw: unknown): string {
   const s = cleanText(raw).toUpperCase();
   if (!s) return "";

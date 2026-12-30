@@ -40,8 +40,8 @@ Missing, and supplied by this act:
 
 ## 2. The qty stepper kit
 
-Home: `src/ui/primitives/QtyStepper.tsx`, with its value law in
-`src/ui/primitives/qtyStepperModel.ts` (a pure model, in the form of
+Home: `src/ui/primitives/form/QtyStepper.tsx`, with its value law in
+`src/ui/primitives/form/qtyStepperModel.ts` (a pure model, in the form of
 `src/ui/overlays/paletteModel.ts`: the component renders the model's
 decisions). Exported from `src/ui/index.ts` with the primitives.
 

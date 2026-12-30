@@ -2,7 +2,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { store } from "../../instance";
 import { countNoLocationTray, guardedExpr, listLocations } from "../../queries";
-import { formatDisplayDateTime } from "../../utils/dates";
+import { formatDisplayDateTimeWithZone } from "../../utils/dates";
+import { getPackDescriptor } from "../../packIsolation";
 
 /** RP-181: shortfall class labels are served display-ready from this
  * layer; no surface maps a class name to its label. */
@@ -495,8 +496,14 @@ export function useFsmaoPacket(): FsmaoPacketPort {
     const generatedAtIso = new Date().toISOString();
     return {
       generatedAtIso,
-      generatedAtLabel: formatDisplayDateTime(generatedAtIso),
-      populationLabel: population || "Active Pack",
+      generatedAtLabel: formatDisplayDateTimeWithZone(generatedAtIso),
+      // The packet names its population by its display name, never
+      // the raw pack key (RP-373).
+      populationLabel:
+        store.manifest?.display_name ||
+        getPackDescriptor(population)?.display_name ||
+        population ||
+        "Active Pack",
       packSha256: packId || "UNLOADED",
       workingStateBackend: /securityerror/i.test(waveABackend)
         ? "Offline companion storage (browser sandbox fallback)"

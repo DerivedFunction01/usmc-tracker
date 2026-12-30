@@ -8,6 +8,7 @@ import {
   type CountLineState,
   type CountPolicy,
 } from "../domain/governance/countContracts";
+import { displayLocationName } from "../domain/labels/humanLabels";
 import { guardedExpr, tableColumns } from "./schema";
 
 export function findOpenSessionForLocation(db: TrackerDb, locationId: string): Row | null {
@@ -49,7 +50,9 @@ export function countAdjustmentsForSession(db: TrackerDb, sessionId: string): nu
 }
 
 export function listLocationScopes(db: TrackerDb): Row[] {
-  return db.query("SELECT id, name FROM locations ORDER BY name");
+  return db
+    .query("SELECT id, name FROM locations ORDER BY name")
+    .map((r) => ({ ...r, name: displayLocationName(r.name) }));
 }
 
 /** Register items as scope and scan options: served identity only,

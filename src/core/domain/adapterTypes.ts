@@ -118,7 +118,10 @@ export interface AdapterBundle {
   readonly buildTarget: BuildTarget;
   readonly mosId: string;
   readonly storage: StorageAdapter;
-  readonly assets: AssetsAdapter;
+  /** The target's assets adapter, or null where the target carries
+   * none: on the hosted target payloads ride the store's carriage
+   * seam and no bundle assets surface stands (RP-338). */
+  readonly assets: AssetsAdapter | null;
   readonly syncAuth: SyncAuthAdapter;
   readonly aiAssist: AiAssistAdapter;
 }

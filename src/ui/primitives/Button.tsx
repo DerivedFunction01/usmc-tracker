@@ -1,5 +1,6 @@
 import {
   forwardRef,
+  useCallback,
   useEffect,
   useRef,
   useState,
@@ -53,21 +54,21 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   const [armed, setArmed] = useState(false);
   const timerRef = useRef<number | null>(null);
 
-  const disarm = () => {
+  const disarm = useCallback(() => {
     setArmed(false);
     if (timerRef.current !== null) {
       window.clearTimeout(timerRef.current);
       timerRef.current = null;
     }
     if (disarmCurrent === disarm) disarmCurrent = null;
-  };
+  }, []);
 
   useEffect(
     () => () => {
       if (timerRef.current !== null) window.clearTimeout(timerRef.current);
       if (disarmCurrent === disarm) disarmCurrent = null;
     },
-    [],
+    [disarm],
   );
 
   const handleClick = (e: MouseEvent<HTMLButtonElement>) => {

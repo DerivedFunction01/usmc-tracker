@@ -1,5 +1,5 @@
 /* Pack I/O adapter over fflate. A pack is a zip with a JSON */
-import { unzipSync, zipSync, strToU8, strFromU8 } from "fflate";
+import { unzip, unzipSync, zipSync, strToU8, strFromU8 } from "fflate";
 import { downloadBlob } from "./utils/download";
 
 export type PackFiles = Record<string, Uint8Array>;
@@ -17,6 +17,30 @@ export function readPack(bytes: Uint8Array): PackFiles {
       "Upload refused: file is not a valid .zip pack archive. Export a pack .zip from this workspace or select a valid .zip bundle."
     );
   }
+}
+
+/** The asynchronous form of readPack (RP-407): fflate's unzip runs
+ * its decompression off the caller's synchronous task, so a pack
+ * read on the store's mount path never carries a whole unzip stage
+ * as one main-thread task. The synchronous readPack above stands
+ * for the other readers (the import act's zip path among them). */
+export function readPackAsync(bytes: Uint8Array): Promise<PackFiles> {
+  if (bytes.length > 0 && (bytes[0] === 0x7b || bytes[0] === 0x5b)) {
+    return Promise.reject(new Error(
+      "Upload refused: raw JSON file detected. Expected a .zip pack containing pack-manifest.json and tracker.db."
+    ));
+  }
+  return new Promise<PackFiles>((resolve, reject) => {
+    unzip(bytes, (err, data) => {
+      if (err || !data) {
+        reject(new Error(
+          "Upload refused: file is not a valid .zip pack archive. Export a pack .zip from this workspace or select a valid .zip bundle."
+        ));
+        return;
+      }
+      resolve(data as PackFiles);
+    });
+  });
 }
 
 /** The pack manifest's file names, stated once. The dual read of the

@@ -1,6 +1,7 @@
 /** Location-tree query forms: the subtree descent and the
  * location reads of the served register. */
 import type { Row, TrackerDb } from "../db";
+import { displayLocationName } from "../domain/labels/humanLabels";
 
 /** Items standing in a location subtree: the recursive descent
  * over the location tree from the named node, the named item
@@ -26,16 +27,19 @@ export function countItems(db: TrackerDb): number {
 /* ---- Place / location tree queries ---- */
 
 export function listLocations(db: TrackerDb): Row[] {
-  return db.query("SELECT * FROM locations ORDER BY name");
+  return db
+    .query("SELECT * FROM locations ORDER BY name")
+    .map((r) => ({ ...r, name: displayLocationName(r.name) }));
 }
 
 export function getLocationById(db: TrackerDb, locationId: string): Row | null {
-  return db.queryOne("SELECT * FROM locations WHERE id = ?", [locationId]);
+  const row = db.queryOne("SELECT * FROM locations WHERE id = ?", [locationId]);
+  return row ? { ...row, name: displayLocationName(row.name) } : null;
 }
 
 export function getLocationName(db: TrackerDb, locationId: string): string {
   const row = db.queryOne("SELECT name FROM locations WHERE id = ?", [locationId]);
-  return String(row?.name ?? locationId);
+  return row ? displayLocationName(row.name) : locationId;
 }
 
 export function countNoLocationTray(db: TrackerDb): number {

@@ -1,5 +1,5 @@
 /* Unit suite: the records database, its queries, and count sessions.
- * Covers src/core/db.ts, src/core/queries.ts, and
+ * Covers src/core/db.ts, src/core/queries/index.ts, and
  * src/core/sessions.ts over a fictional fixture database built on
  * the records schema. Session ids and dates are read for shape and
  * effect, never for their generated values.
@@ -36,6 +36,25 @@ async function fixtureDb() {
   db.run("INSERT INTO kit_members VALUES ('KIT-1', 'ITM-3')");
   return db;
 }
+
+test("db: the records plate stage carries the depicts asset and its anchored regions", async () => {
+  const db = await fixtureDb();
+  db.run("INSERT INTO assets (id, kind, storage_key, media_type) VALUES ('AST-PAGE', 'plate', 'aa/page.svg', 'image/svg+xml')");
+  db.run("INSERT INTO assets (id, kind, storage_key, media_type) VALUES ('AST-DRAW', 'plate', 'bb/draw.png', 'image/png')");
+  db.run("INSERT INTO media_mappings VALUES ('AST-PAGE', 'plate', 'PLT-1', 'depicts', 'rect_norm', '{\"x\":0,\"y\":0,\"w\":1,\"h\":1}')");
+  db.run("INSERT INTO media_mappings VALUES ('AST-DRAW', 'plate', 'PLT-1', 'depicts', 'rect_norm', '{\"x\":0,\"y\":0,\"w\":1,\"h\":1}')");
+  db.run("INSERT INTO media_mappings VALUES ('AST-DRAW', 'item', 'ITM-1', 'depicts', 'rect_norm', '{\"x\":0.1,\"y\":0.2,\"w\":0.05,\"h\":0.05}')");
+  db.run("INSERT INTO media_mappings VALUES ('AST-DRAW', 'item', 'ITM-2', 'depicts', 'rect_norm', '{\"x\":0.3,\"y\":0.4,\"w\":0.05,\"h\":0.05}')");
+  const stage = queries.listPlateRecordStage(db, "PLT-1");
+  assert.equal(stage.assetId, "AST-DRAW");
+  assert.equal(stage.mediaType, "image/png");
+  assert.equal(stage.regions.length, 2);
+  assert.equal(stage.regions[0].itemId, "ITM-1");
+  const index = queries.listPlateRecordStageIndex(db);
+  assert.equal(index.get("PLT-1").anchoredCallouts, 2);
+  assert.equal(index.get("PLT-1").mediaType, "image/png");
+  db.close();
+});
 
 test("db: an opened database round-trips through exported bytes", async () => {
   const db = await fixtureDb();

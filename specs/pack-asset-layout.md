@@ -128,7 +128,7 @@ Built-in material (vendored, synced, or starter-derived) carries one declared ho
 |---|---|---|
 | SDS scanner bundle | `scripts/gates/sds_bundle/` | Vendored snapshot of the starter's bundle. Refreshed from the starter as a snapshot (standing specimen: the path_discipline refresh from starter f59715b); never patched downstream. Its end state is the registry's named form (a JS sync, per `port-sds-bundle`), which replaces this home when it lands. |
 | Synced skills | `skills/` (18 standing) | The spec sync registry's carrier set; landings at the spec sync down in the same act. No skill file is authored in this repo. |
-| Asset QA instrument | `skills/asset_modeling_qa/` | A synced skill like the others; the mesh gate it carries is the intake instrument (section 12). |
+| Asset QA instrument | `skills/design/asset_modeling_qa/` | A synced skill like the others; the mesh gate it carries is the intake instrument (section 12). |
 | Gate scanner data | `tools/gate/scanners/data/` | Data the discovered scanners read (line-cap constants, directory contract), homed with the scanners that own it. |
 | Seed and fixture data | The owning pack's root and `data/` homes | Each pack's seed files stand named in its `pack-manifest.json`; fixture data for a pack homes in that pack, under one name per role. No fixture or seed file stands outside a declared pack or gate home. |
 

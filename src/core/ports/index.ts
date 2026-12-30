@@ -1,5 +1,5 @@
 /** Headless ports barrel (G1 zero-SQL boundary for views and themes). */
-export { useStoreVersion, useInitStore } from "./store/useStoreSubscription";
+export { useStoreVersion, initStore, useInitStore } from "./store/useStoreSubscription";
 export { useHashRoute, type HashRoutePort } from "./store/useHashRoute";
 export {
   useHoldBoard,

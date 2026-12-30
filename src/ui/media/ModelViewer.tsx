@@ -13,7 +13,7 @@ import { HelpPopover } from "../overlays/Overlay";
 import { Kbd } from "../primitives/Kbd";
 import { Button, FileTrigger, Icon, Input, SegmentedControl, Select, ToolbarButton } from "../index";
 import { ExpandButton, ZoomCluster, clampViewerZoom } from "./ViewerChrome";
-import { hydrateSpatialZip, type Q5FamilyRecord } from "./zipHydrator";
+import { hydrateSpatialZip, type Q5FamilyRecord } from "./viewer/zipHydrator";
 import {
   buildOrthoSvgPaths, computeExplodeVectors, computeGroupBounds,
   type EmbeddedMesh, type EmbeddedMeshPack, getThemePalette, isMobileHiddenGroup,

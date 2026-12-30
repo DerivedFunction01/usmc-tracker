@@ -139,7 +139,7 @@ Standing coverage, by surface, at the suite's landing:
   bundles. The kit component that renders the model's decisions is
   a rendering surface, covered by the loaded gate and the driven
   checks, not the unit form.
-- `src/ui/primitives/qtyStepperModel` and
+- `src/ui/primitives/form/qtyStepperModel` and
   `src/ui/layout/spacingModel`: the qty stepper's value law and
   the auto-gap spacing scale, in `kit-models`, bundled with the
   palette model in the ui bundle. The spacing suite pins the

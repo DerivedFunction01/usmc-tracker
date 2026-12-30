@@ -25,7 +25,7 @@ writeFileSync(
   coreEntry,
   `export { TrackerDb } from ${JSON.stringify(join(ROOT, "src/core/db.ts"))};
 export { openCountSession, closeCountSession, recordLineAct, addProvisionalLine, setCountLine, deriveSessionClosePacket } from ${JSON.stringify(join(ROOT, "src/core/sessions.ts"))};
-export { deriveKitSplits, deriveLocationLevels, deriveDowntimePacket, listRecordsForExport, getProgrammeExposureSummary, listAssetMappings, listCountLines, listPlatesForItem, deriveCountLineStates, getCountPolicy } from ${JSON.stringify(join(ROOT, "src/core/queries.ts"))};
+export { deriveKitSplits, deriveLocationLevels, deriveDowntimePacket, listRecordsForExport, getProgrammeExposureSummary, listAssetMappings, listCountLines, listPlatesForItem, deriveCountLineStates, getCountPolicy } from ${JSON.stringify(join(ROOT, "src/core/queries/index.ts"))};
 export * as waveA from ${JSON.stringify(join(ROOT, "src/core/waveA/waveAStateAdapter.ts"))};
 import { createAdapters as __createAdapters } from ${JSON.stringify(join(ROOT, "src/adapters/index.ts"))};
 import { registerWaveABundleFactory as __registerWaveABundleFactory } from ${JSON.stringify(join(ROOT, "src/core/ports/waveA/waveABundle.ts"))};

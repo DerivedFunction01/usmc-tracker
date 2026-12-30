@@ -19,16 +19,16 @@ Unified, pack-agnostic operations tracker with dual-target builds (`offline-file
 - `server/`: backend API server (`build:server` -> `server/dist/`).
 - `tools/gate/`: recursive `.mjs` scanners + the leg registry (`registry.mjs`) + unified fail-closed `check.mjs`.
 - `scripts/gates/`: the `check.py` delegator to the JS runner + the Playwright E2E harness and its JS builders; no Python scanner stands (every ported family's JS form stands in `tools/gate/`).
-- `docs/`: `MAKING-PLAN.md`, `LAYOUT-PROPOSAL.md`, `SCANNERS.md`, `AGNOSTICISM.md`, `REPO-LAYOUT.md`, `RELEASE-PROMOTION.md`, `OH-01-LAYER-BOUNDARIES.md`.
+- `docs/`: `AGNOSTICISM.md`, `LAYOUT-PROPOSAL.md`, `MAKING-PLAN.md`, `MAKING-PLAN-PART2.md`, `OH-01-LAYER-BOUNDARIES.md`, `RELEASE-PROMOTION.md`, `REPO-LAYOUT.md`, `SCANNERS.md`, `SE-CHECKLIST-INTEGRATION.md`, `loop-flow.md`, `personas.md`, `roles.md`, and the `instances/` and `qa/` homes.
 - `skills/`: synced `spec-driven-starter` skills (see below).
 
 ## Synced Skills (`skills/`)
 
-- Build & review: `coding_plan`, `coding_implementation`, `code_quality_review`, `coding_compaction`, `skill_authoring`.
-- Critic & UX: `harsh_ui_critic` (with its census modules), `persona_discovery`, `bounded_discovery`.
-- Research: `deep_research`, `scoped_open_research`, `source_verification`, `research_basis_before_landing`.
-- Governance & analysis: `correction_loop`, `loop_design`, `meta_analysis`, `retrospective_analysis`.
-- Design & media: `ppt_design`, `svg_graphics`.
+- `skills/coding/`: `coding_compaction`, `coding_implementation`, `coding_plan`.
+- `skills/design/`: `asset_modeling_qa`, `ppt_design`, `svg_graphics`.
+- `skills/research/`: `bounded_discovery`, `deep_research`, `meta_analysis`, `persona_discovery`, `research_basis_before_landing`, `retrospective_analysis`, `scoped_open_research`, `source_verification`.
+- `skills/review/`: `autonomous_improvement_loop`, `code_quality_review`, `component_gap_detection`, `correction_loop`, `harsh_ui_critic` (with its census modules), `instance_extension`, `pillar_breadth_audit`, `skill_authoring`.
+- `skills/loop_design/`: `loop_design` (programme-adopted on dev; stands at the flat path).
 
 ## Hard Rules
 

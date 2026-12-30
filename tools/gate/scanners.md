@@ -171,6 +171,133 @@ scope does not cross; the generic form scans the roots the
 target declares, defaulting to src/. The PROV-STAND-IN rule id
 and its provenance citation are the tracker's programme record.
 
+## reference-resolution
+
+Scanner: reference-resolution
+Rule: REFERENCE-RESOLUTION
+
+Mechanism: a programme's referencing surface (a payload, a
+schedule set) names anchors (machinery names, state names,
+capability identifiers) that its repo documents are supposed
+to carry. When the documents drop or rename an anchor and the
+surface keeps naming it, the reference dangles in silence:
+the surface dispatches against machinery no text stands
+behind. The scanner extracts the anchors a target declares
+(by pattern, and by an explicit name list for shapes a pattern
+cannot see) from the declared surface files and roots, and
+convicts every anchor the declared doc population does not
+carry, at the anchor's first surface site. An anchor carried
+by any document in the population resolves. The reverse
+direction (a document naming machinery no surface uses) is a
+census matter, not this leg's conviction.
+
+The same leg carries the code-ward direction as verb parity:
+a surface can mandate a CLI verb (`tool.py <verb>`) that the
+tool's own source does not define, and that reference dangles
+against code rather than docs. A target declares verb surfaces
+in the same data file: the tool, the files or roots whose
+mandates are read, a mandate pattern whose first capture group
+is the verb, and a verb pattern whose first capture group is
+a verb the tool's source defines (the argparse `add_parser`
+form is the common case). A mandated verb with no definition
+in the tool's source is convicted at its mandate site; an
+unreadable declared tool fails closed.
+
+The same leg carries a third direction as value parity: a
+dispatch surface names filter values (a priority class list)
+that select from a register, and a value matching no row of
+that register selects nothing in silence. A target declares
+value parity in the same data file: the surface files or
+roots, a pattern whose first capture group is a filter value,
+the register file (JSON array or JSONL rows), and the field
+the values select by. A named value with no populated row
+under that field is convicted at its surface site; an
+unreadable declared register fails closed.
+
+Data (target-supplied, tools/gate/data/reference-resolution.json):
+  { "surface_files": [],
+    "surface_roots": [],
+    "surface_extensions": [".json", ".md", ".txt"],
+    "doc_roots": ["docs"],
+    "doc_extensions": [".md", ".txt"],
+    "anchor_pattern": "\\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\\b",
+    "anchor_names": [],
+    "ignore": [],
+    "verb_surfaces": [],
+    "value_parity": [] }
+Defaults are as shown; a data file overrides any subset. A
+target with no data file declares no surface and the leg
+stands idle; a data file whose declared surface holds no
+files fails closed. Unreadable files in either population are
+skipped with a notice, never a crash.
+
+## register-population
+
+Scanner: register-population
+Rule: REGISTER-POPULATION
+
+Mechanism: a register's selection key is the field its
+consumers select by. A key populated on a minority of rows
+makes selection a partial mechanism in silence: consumers
+filter on a key most rows do not carry, and the unpopulated
+rows are unreachable by the selection that governs them. The
+scanner reads each declared register (a JSON array or JSONL
+rows) and convicts a declared key whose populated share of
+rows stands under its declared minimum (default: every row).
+The declaration is the schema's population duty made
+checkable: a register that lawfully stands partially
+populated declares its share and carries the selection
+behaviour over unpopulated rows on its own face, under the
+register contract in the governance skill.
+
+Data (target-supplied, tools/gate/data/register-population.json):
+  { "registers": [{ "file": "ledger.jsonl", "key": "owner",
+                    "min_share": 1 }] }
+A target with no data file declares no registers and the leg
+stands idle; a declared register that cannot be read or
+parsed fails closed.
+
+## test-live-seams
+
+Scanner: test-live-seams
+Rule: TEST-LIVE-SEAMS
+
+Mechanism: tests run offline and isolated, on fakes: no real
+sleeps, no live servers, no socket connects, no network
+calls. A live seam inside a test source makes the suite's
+verdict depend on timing, ports, and the network, and the
+failure surfaces as flakiness rather than as a named defect.
+The scanner reads the repo's test sources (files named as
+tests: a test_ prefix, a _test or .test or .spec suffix, or
+conftest.py, anywhere in the tree outside the gate's own
+tree, runtime state, and any served directory) and convicts
+each hit of four classes: real-sleep (a sleep call in a
+Python test), live-server (a live HTTP server class, its
+serve call, or a server factory), socket-connect (a socket
+construction, a connection factory, or a connect call in a
+file that works with sockets), and network-call (a urlopen
+or fetch call). Helper files a suite invokes as tools are
+not test sources by name and stand outside the population;
+a suite that keeps test logic in a helper-named file
+declares it in the data file's extra_files. Live-requiring
+tests belong to a named tooling layer: a directory named
+served is that layer's home and stands outside the
+population.
+
+Data (target-supplied, tools/gate/data/test-live-seams.json):
+  { "allow": [{ "file": "tests/test_x.py",
+                "class": "real-sleep", "count": 2 }],
+    "extra_files": [] }
+An allowance names the exact number of hits of one class
+that stand in one file today (a specimen string a scanner
+test feeds its subject is the standing case). Hits beyond
+the count convict individually. The register is shrink-only:
+an allowance whose file's hits fall below its count, or
+whose file carries none, convicts as a stale allowance, so
+the count only ever moves down. A target with no data file
+declares no allowances. An unreadable test source is
+skipped with a notice, never a crash.
+
 ## adapter-sniff
 
 Scanner: adapter-sniff

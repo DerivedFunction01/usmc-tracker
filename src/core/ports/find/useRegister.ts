@@ -32,7 +32,7 @@ import {
 import { getActiveOperatorId } from "../../waveA/waveAStateAdapter";
 import { attachPhoto as actAttachPhoto } from "../../sessions";
 import { fscOfNsn } from "../../domain/identifiers";
-import { cleanText, humanLabel } from "../../domain/labels/humanLabels";
+import { cleanText, formatConditionNote, humanLabel } from "../../domain/labels/humanLabels";
 import { itemMatchesSearch } from "../../domain/itemProjections";
 
 export { itemMatchesSearch } from "../../domain/itemProjections";
@@ -116,10 +116,15 @@ export function useRegister(
   selectedItemId: string | null,
   options?: RegisterOptions
 ): RegisterPort {
-  const version = useStoreVersion();
+  useStoreVersion();
+  // RP-407 part 3: the projection keys on the database identity
+  // (population plus store lineage) and its content epoch, not on
+  // the store version counter: a re-mount of the same database
+  // reuses the standing projection.
+  const projectionKey = store.projectionKey;
 
   const data = useMemo(() => {
-    void version;
+    void projectionKey;
     const db = store.db;
     if (!db) {
       return {
@@ -141,14 +146,12 @@ export function useRegister(
     const rawCondition = item && selectedItemId
       ? getItemCondition(db, selectedItemId)
       : { conditionCode: "", conditionNote: "" };
-    // A condition note standing as a bare storage token (a code, not
-    // a written note) serves as its label, never as the raw code.
+    // The stored note's bare tokens read through the label map at
+    // the port, so no face serves a raw storage code as text and
+    // the Note input prefills the served form (RP-373).
     const itemCondition = {
-      ...rawCondition,
-      conditionNote:
-        rawCondition.conditionNote && !/\s/.test(rawCondition.conditionNote.trim())
-          ? humanLabel(rawCondition.conditionNote) || rawCondition.conditionNote
-          : rawCondition.conditionNote,
+      conditionCode: rawCondition.conditionCode,
+      conditionNote: formatConditionNote(rawCondition.conditionNote),
     };
     const containment = item && selectedItemId
       ? getItemContainment(db, selectedItemId)
@@ -215,7 +218,7 @@ export function useRegister(
       locations: listLocations(db),
       kits: listKits(db),
     };
-  }, [version, selectedSystem, selectedItemId, options]);
+  }, [projectionKey, selectedSystem, selectedItemId, options]);
 
   const [photoUrls, setPhotoUrls] = useState<Record<string, string>>({});
   const photoKey = data.photos.map((p) => String(p.id)).join("|");
@@ -236,7 +239,7 @@ export function useRegister(
     return () => {
       live = false;
     };
-  }, [photoKey, version]);
+  }, [photoKey, projectionKey]);
 
   const attachPhoto = useCallback(
     async (itemId: string, file: File, caption = ""): Promise<string> => {

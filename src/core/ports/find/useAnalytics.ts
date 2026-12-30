@@ -88,14 +88,17 @@ function toFiniteNumber(val: unknown): number | null {
 }
 
 export function useAnalytics(): AnalyticsPort {
-  const version = useStoreVersion();
+  useStoreVersion();
+  // RP-407 part 3: keyed on the database identity (population plus
+  // store lineage) and its content epoch, not the version counter.
+  const projectionKey = store.projectionKey;
   const vehicleStateByPack = useLazyPackData(
     (vehicleStateRawByPack ?? {}) as Record<string, unknown>,
     EMPTY_VEHICLE_STATE_BY_PACK,
   );
 
   return useMemo(() => {
-    void version;
+    void projectionKey;
     const db = store.db;
     if (!db) {
       return {
@@ -301,5 +304,5 @@ export function useAnalytics(): AnalyticsPort {
       baseline,
       packId: store.packId,
     };
-  }, [version, vehicleStateByPack]);
+  }, [projectionKey, vehicleStateByPack]);
 }

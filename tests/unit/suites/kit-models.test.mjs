@@ -1,5 +1,5 @@
 /* Unit suite: the unified kit's two new members' pure models.
- * Covers src/ui/primitives/qtyStepperModel.ts (the qty stepper's
+ * Covers src/ui/primitives/form/qtyStepperModel.ts (the qty stepper's
  * value law) and src/ui/layout/spacingModel.ts (the auto-gap
  * scale) through the ui bundle, and pins the spacing scale against
  * the --space-* tokens standing in src/ui/tokens.css and the
