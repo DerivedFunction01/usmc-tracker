@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="Standard 28-inch MUTCD Traffic Cone">
   <title>Standard 28-inch MUTCD Traffic Cone</title>
-  <desc>Catalog rebuild elevation for Standard 28-inch MUTCD Traffic Cone.</desc>
   <rect x="0" y="0" width="320" height="240" fill="#F8FAFC"/>
   <text x="12" y="18" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Standard 28-inch MUTCD Traffic Cone</text>
   <polygon points="210.1,226.0 109.9,226.0 109.9,220.4 210.1,220.4" fill="#E8641B" stroke="#1F2937" stroke-width="0.7" stroke-linejoin="round"/>

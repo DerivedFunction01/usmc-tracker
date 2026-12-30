@@ -24,13 +24,11 @@ def svg_header(family_id, label, dims_text, finish_id, kind):
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460.0 428.0" width="460" height="428" role="img" aria-label="%s %s">' % (family_id, kind),
         '  <title>%s %s</title>' % (family_id, kind),
-        '  <desc>Parametric %s for %s (%s), generated from the .param.json source.</desc>' % (kind.lower(), label, dims_text),
         '  <rect x="0" y="0" width="460.0" height="428.0" fill="#F8FAFC"/>',
         '  <rect x="12" y="12" width="436.0" height="46" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>',
         '  <text x="24" y="33" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">%s %s</text>' % (family_id, kind.upper()),
         '  <text x="24" y="49" font-family="Arial, sans-serif" font-size="10.5" fill="#334155">%s (%s)</text>' % (label, dims_text),
         '  <text x="436.0" y="33" text-anchor="end" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">%s</text>' % finish_id,
-        '  <text x="436.0" y="49" text-anchor="end" font-family="Arial, sans-serif" font-size="9.5" fill="#64748B">common pack, mounts reference</text>',
     ]
 
 

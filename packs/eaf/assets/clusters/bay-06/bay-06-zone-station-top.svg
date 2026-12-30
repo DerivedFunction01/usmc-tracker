@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="BAY-06-ZONE-STATION Zone Station">
   <title>BAY-06-ZONE-STATION Zone Station</title>
-  <desc>Catalog rebuild drawing for Zone Station.</desc>
   <rect x="0" y="0" width="320" height="240" fill="#F8FAFC"/>
   <text x="12" y="18" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">BAY-06-ZONE-STATION Zone Station</text>
   <polygon points="75.2,223.2 244.8,223.2 244.8,93.6 75.2,93.6" fill="#5B7A9D" stroke="#1F2937" stroke-width="0.7" stroke-linejoin="round"/>

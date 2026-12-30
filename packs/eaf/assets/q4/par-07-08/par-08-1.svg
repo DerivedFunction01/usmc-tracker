@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160" role="img" aria-label="PAR-08-1 C-Clamp">
   <title>PAR-08-1 C-Clamp</title>
-  <desc>Catalog rebuild drawing for C-Clamp.</desc>
   <rect x="0" y="0" width="320" height="160" fill="#F8FAFC"/>
   <text x="12" y="18" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">PAR-08-1 C-Clamp</text>
   <polygon points="189.3,137.0 187.2,140.6 185.1,137.0" fill="#8A919C" stroke="#1F2937" stroke-width="0.7" stroke-linejoin="round"/>

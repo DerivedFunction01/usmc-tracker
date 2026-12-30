@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160" role="img" aria-label="PAR-04-1 Screwdriver (Variant 1)">
   <title>PAR-04-1 Screwdriver (Variant 1)</title>
-  <desc>Catalog rebuild drawing for Screwdriver (Variant 1).</desc>
   <rect x="0" y="0" width="320" height="160" fill="#F8FAFC"/>
   <text x="12" y="18" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">PAR-04-1 Screwdriver (Variant 1)</text>
   <polygon points="219.2,93.5 219.2,86.0 290.2,86.0 290.2,93.5" fill="#6B7280" stroke="#1F2937" stroke-width="0.7" stroke-linejoin="round"/>

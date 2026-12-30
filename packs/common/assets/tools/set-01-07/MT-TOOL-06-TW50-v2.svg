@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="MT-TOOL-06-TW50-v2">
   <title>MT-TOOL-06-TW50-v2</title>
-  <desc>Catalog rebuild drawing for 1/2-inch Drive Torque Wrench (v2).</desc>
   <rect x="0" y="0" width="240" height="240" fill="#F8FAFC"/>
   <text x="12" y="18" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">MT-TOOL-06-TW50-v2</text>
   <polygon points="19.6,131.6 23.6,131.6 23.7,126.7 19.4,126.7" fill="#6B7280" stroke="#1F2937" stroke-width="0.7" stroke-linejoin="round"/>

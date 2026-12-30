@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="GREY-SHELF-RACK-UNIT Grey Shelf Rack Unit">
   <title>GREY-SHELF-RACK-UNIT Grey Shelf Rack Unit</title>
-  <desc>Catalog rebuild drawing for Grey Shelf Rack Unit.</desc>
   <rect x="0" y="0" width="320" height="240" fill="#F8FAFC"/>
   <text x="12" y="18" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">GREY-SHELF-RACK-UNIT Grey Shelf Rack Unit</text>
   <polygon points="128.6,226.0 133.2,226.0 133.2,26.0 128.6,26.0" fill="#1F6E6B" stroke="#1F2937" stroke-width="0.7" stroke-linejoin="round"/>

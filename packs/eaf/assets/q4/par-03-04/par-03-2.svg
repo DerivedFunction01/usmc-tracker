@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160" role="img" aria-label="PAR-03-2 Torque Wrench (Variant 2)">
   <title>PAR-03-2 Torque Wrench (Variant 2)</title>
-  <desc>Catalog rebuild drawing for Torque Wrench (Variant 2).</desc>
   <rect x="0" y="0" width="320" height="160" fill="#F8FAFC"/>
   <text x="12" y="18" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">PAR-03-2 Torque Wrench (Variant 2)</text>
   <polygon points="20.8,92.1 28.3,92.1 28.3,84.1 20.2,84.1" fill="#A7B0BA" stroke="#1F2937" stroke-width="0.7" stroke-linejoin="round"/>

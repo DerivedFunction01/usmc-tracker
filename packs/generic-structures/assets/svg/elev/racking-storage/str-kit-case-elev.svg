@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460.0 245.5" width="460" height="246" role="img" aria-label="STR-KIT-CASE Front Elevation">
   <title>STR-KIT-CASE Front Elevation</title>
-  <desc>Parametric front elevation for Kit Case / Hard Case / Pack (0.80 m x 0.30 m), provisional proxy from the catalog anchor.</desc>
   <rect x="0" y="0" width="460.0" height="245.5" fill="#F8FAFC"/>
   <rect x="12" y="12" width="436.0" height="46" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
   <text x="24" y="33" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">STR-KIT-CASE FRONT ELEVATION</text>
