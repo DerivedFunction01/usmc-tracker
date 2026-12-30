@@ -59,10 +59,7 @@ export function canStepQty(value: number | null, direction: 1 | -1, bounds: QtyB
   return bounds.max === undefined || value < bounds.max;
 }
 
-export type QtyParse =
-  | { kind: "value"; value: number }
-  | { kind: "empty" }
-  | { kind: "invalid" };
+export type QtyParse = { kind: "value"; value: number } | { kind: "empty" } | { kind: "invalid" };
 
 /**
  * The entry law: a digit string parses to its integer as typed (the
