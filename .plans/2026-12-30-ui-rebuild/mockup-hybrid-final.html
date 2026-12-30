@@ -301,6 +301,11 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
   .mx-frame { flex: none !important; min-height: 320px; }
 }
 
+/* Round 5 wrap-class cure: a caption and its segmented control
+   stand as one non-wrapping unit; frame toolbars wrap only
+   between units, never inside one. */
+.mx-seg-unit { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+
 </style>
 </head>
 <body>
@@ -401,7 +406,7 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
   <circle cx="11" cy="11" r="8" />
 </svg></span>
     <input class="ui-search-field-input" type="search" placeholder="Search" aria-label="Search records"></label>
-    <span class="ui-muted" style="font-size:var(--type-caption-size)">Density</span><div class="ui-segmented" role="group" aria-label="Density" data-seg><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn is-active">Compact</button><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn">Standard</button><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn">Detailed</button></div>
+    <span class="mx-seg-unit"><span class="ui-muted" style="font-size:var(--type-caption-size)">Density</span><div class="ui-segmented" role="group" aria-label="Density" data-seg><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn is-active">Compact</button><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn">Standard</button><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn">Detailed</button></div></span>
   </div></div>
   <div class="ui-data-table-root mx-density-compact"><div class="ui-data-table-scroll"><table class="ui-data-table">
     <thead><tr><th>ID</th><th>Item</th><th class="ui-ta-right">Meter or Qty</th><th>Status</th></tr></thead>
@@ -443,9 +448,9 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
     <span class="ui-badge ui-badge-mono">ARCH-HMMWV-CARGO</span>
     <span class="ui-badge ui-badge-warn">NMCM</span></div></div>
   <div class="ui-toolbar"><div class="ui-toolbar-main">
-    <span class="ui-muted" style="font-size:var(--type-caption-size)">Mode</span><div class="ui-segmented" role="group" aria-label="Mode" data-seg><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn">3D</button><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn is-active">2D</button></div>
-    <span class="ui-muted" style="font-size:var(--type-caption-size)">Framing</span><div class="ui-segmented" role="group" aria-label="Framing" data-seg><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn is-active">Selection</button><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn">All</button></div>
-    <span class="ui-muted" style="font-size:var(--type-caption-size)">Visibility</span><div class="ui-segmented" role="group" aria-label="Visibility" data-seg><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn is-active">Context</button><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn">Isolate</button><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn">Hidden</button></div>
+    <span class="mx-seg-unit"><span class="ui-muted" style="font-size:var(--type-caption-size)">Mode</span><div class="ui-segmented" role="group" aria-label="Mode" data-seg><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn">3D</button><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn is-active">2D</button></div></span>
+    <span class="mx-seg-unit"><span class="ui-muted" style="font-size:var(--type-caption-size)">Framing</span><div class="ui-segmented" role="group" aria-label="Framing" data-seg><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn is-active">Selection</button><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn">All</button></div></span>
+    <span class="mx-seg-unit"><span class="ui-muted" style="font-size:var(--type-caption-size)">Visibility</span><div class="ui-segmented" role="group" aria-label="Visibility" data-seg><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn is-active">Context</button><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn">Isolate</button><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn">Hidden</button></div></span>
   </div></div>
   <div class="ui-flow"><span class="ui-mv-hotspot-label"><span class="ui-mv-legend-num">3</span>MT-HV-C-013</span>
     <span class="ui-muted">Bay 3</span></div>

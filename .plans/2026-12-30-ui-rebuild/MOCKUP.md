@@ -732,3 +732,25 @@ fronting the 3D display takes the flex share its stack
 needs). The closing verdict stands from this round: the
 composite is the recommended form with named cures owed;
 the set is a sufficient basis for the pick.
+
+### Round 5
+
+Fifth critic (clean context, Challenge mode). The 3D half of
+the round 4 cure stands whole: the frame-form stack fronts
+complete at frame height, inspector strip on the face with
+its four priced values. The Table half fell again, and the
+pass found the class's third instance: the Focus frame's
+viewer toolbar splits the Visibility caption from its
+control. Root mechanism named in source: the kit toolbar's
+inner row (.ui-toolbar-main) carries flex-wrap: wrap, and
+instance-level budget cuts never reached the shared element.
+The plate defect's disposition is unchanged.
+
+Class cure, landed after this round: a caption and its
+segmented control stand as one non-wrapping unit
+(.mx-seg-unit) in every frame-form toolbar the composite
+carries (Table toolbar, Focus viewer toolbar, the 3D dock);
+frame toolbars wrap only between units, never inside one.
+The pricing in section 3 stands amended by this form: the
+unit is the toolbar's atom. A sixth pass verifies the class
+cure only.
