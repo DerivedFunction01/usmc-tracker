@@ -113,6 +113,27 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
    and boards are canvas content and do not take the measure. */
 .ui-form-measure { max-width: 560px; }
 .ui-form-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end; }
+/* The auto-gap members: sibling separation is the container's gap,
+   set once from the spacing scale; no child margin is consulted or
+   required, so siblings composed in a Stack or a Flow stand
+   separated by construction. The members carry no padding and no
+   margin of their own. The ui-gap-* modifiers name the non-default
+   steps; the base classes stand at the default step (space-2). */
+.ui-stack { display: flex; flex-direction: column; gap: var(--space-2); }
+.ui-stack-align-start { align-items: flex-start; }
+.ui-stack-align-center { align-items: center; }
+.ui-stack-align-end { align-items: flex-end; }
+.ui-flow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.ui-flow-align-start { align-items: flex-start; }
+.ui-flow-align-end { align-items: flex-end; }
+.ui-flow-align-stretch { align-items: stretch; }
+.ui-gap-0 { gap: var(--space-0); }
+.ui-gap-1 { gap: var(--space-1); }
+.ui-gap-2 { gap: var(--space-2); }
+.ui-gap-3 { gap: var(--space-3); }
+.ui-gap-4 { gap: var(--space-4); }
+.ui-gap-5 { gap: var(--space-5); }
+.ui-gap-6 { gap: var(--space-6); }
 /* Tree rows (Place's Walk tree, RP-399): the form-row member carries
    the row's indent and toggle slot as declared classes, one per
    depth step on the spacing scale; no element stands on an inline

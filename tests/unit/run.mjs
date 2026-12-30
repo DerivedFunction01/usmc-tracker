@@ -125,10 +125,17 @@ await build({
 // The palette's pure model stands outside src/core (it is kit
 // logic with no DOM in it); it bundles on its own so the targeting
 // suite proves the palette's decisions in the same offline form.
+// The qty stepper's and the spacing scale's pure models stand in
+// the same form beside it, for the kit-models suite.
 const uiEntry = join(bundleDir, "ui-entry.ts");
 writeFileSync(
   uiEntry,
-  `export * as paletteModel from ${JSON.stringify(join(ROOT, "src/ui/overlays/paletteModel.ts"))};\n`
+  [
+    `export * as paletteModel from ${JSON.stringify(join(ROOT, "src/ui/overlays/paletteModel.ts"))};`,
+    `export * as qtyStepperModel from ${JSON.stringify(join(ROOT, "src/ui/primitives/qtyStepperModel.ts"))};`,
+    `export * as spacingModel from ${JSON.stringify(join(ROOT, "src/ui/layout/spacingModel.ts"))};`,
+    "",
+  ].join("\n")
 );
 await build({
   entryPoints: [uiEntry],

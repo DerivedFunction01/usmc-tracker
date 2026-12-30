@@ -57,6 +57,10 @@
   .ui-icon-btn, .ui-icon-btn-compact { min-width: 44px; min-height: 44px; }
   .ui-select:not(.ui-select-compact) { height: var(--row-h-touch, 44px); min-height: var(--row-h-touch, 44px); }
 }
+.ui-qty-stepper { display: inline-flex; align-items: center; gap: var(--space-1); }
+.ui-qty-stepper .ui-qty-input { width: 64px; text-align: center; }
+.ui-qty-stepper-compact .ui-qty-input { width: 52px; }
+.ui-qty-stepper-touch .ui-qty-input { width: 72px; min-height: var(--row-h-touch, 44px); }
 .ui-textarea { width: 100%; min-height: 72px; padding: 6px 8px; font: inherit; font-size: var(--type-body-size); color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); box-sizing: border-box; }
 .ui-textarea:focus { outline: 2px solid var(--ui-focus-ring); outline-offset: 0; }
 .ui-field { display: flex; flex-direction: column; gap: 4px; font-size: var(--type-body-sm-size); }
