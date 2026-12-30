@@ -375,6 +375,23 @@ carries the data, the viewer carries the depiction.
 - The graded dimension: placement, framing default, control
   placement, and whether the depiction reads clearly at focus
   zoom.
+- Round 2 amendments: the MediaViewer header's zoom readout
+  retires from the priced form (it carried the surface's own
+  name, not a zoom value, in every build; a readout stands
+  again when a zoom model is priced). The viewer stands in two
+  forms over one selection where a candidate prices both (the
+  persistent sidebar form and the editor-scale Focus frame);
+  each form's controls govern its own depiction, and the
+  standing defaults agree. For a single-object depiction (the
+  item's own axonometric), Context and Isolate render the
+  same; the Visibility control governs multi-object
+  depictions and plates, where a scene stands around the
+  selection. In the composite the Focus frame fronts the
+  floorplan plate with Mode standing at 2D (the plate is the
+  plan form of the same model), and its hotspot legend row
+  stands above the canvas in frame form so it cannot fall
+  below a frame's fold; the legend pairs the numbered badge
+  with the item's uid, the zone as muted text.
 
 ## 6. Content record
 
@@ -442,6 +459,17 @@ vehicle: status dot, uid mono, severity badge right; the
 selected vehicle's row stands active (accent-soft, active
 border). Its head carries the count as a Badge.
 
+Composite (round 1 recommendation, built as
+mockup-hybrid-final.html): three frames: Sheet lead [Sheet,
+Table] at Labels; a stacked column of the frame-form Table
+[Table, Dashboard] over the Focus frame [Focus, 3D] fronting
+the floorplan at Mode 2D, Context standing, legend row above
+the canvas. Primary: the dashboard summary with its legend at
+words only (the counts stand in the stat cards; the summary
+legend carries dot and word). Secondary: the viewer (Context,
+axonometric, stacked labelled controls, no zoom readout) over
+the deadline queue. Panel: the cured strip.
+
 ## 8. Roads not taken, collected
 
 - The qty stepper stands in no surface here: the datasheet's
@@ -500,7 +528,8 @@ Fallen claims and convictions:
   its hold block; repriced in section 4. The strip (V2, 96px)
   is the only form that fits, but as priced it hides the
   deadline state (no Overdue badge, no hold indicator); section
-  4 amended to carry both in the strip's badge cluster.
+  4 amended to carry both in the strip's badge cluster (the
+  Overdue badge stands in its service-due form, "120 mi over").
 - Viewer defaults (V2, V3): Isolate standing contradicts SPEC's
   Context default; graded, the Isolate defaults are rejected.
   V3's Isolate viewer also duplicates its own 3D frame's
@@ -548,3 +577,52 @@ viewer (Context, the axonometric depiction that reads at
 260px, stacked labelled controls) over the deadline queue;
 Panel is the cured strip. Cures land on the composite only;
 V1 to V4 stand as built with these grades.
+
+### Round 2
+
+Fresh critic (clean context, Challenge mode) over the
+composite at desktop and tablet. Verdict: the composite stands
+as the recommended form, with named findings priced. Cure
+verification against round 1: six convictions cured on the
+face (density defaults and the frame-form table; Context
+defaults as control state; Framing and Visibility wording;
+hold-card restatement, cured by the full form's retirement;
+plate off sidebar surfaces; the Primary Side Bar restored),
+one cured with a wording deviation (the strip's Overdue badge
+stands in its "120 mi over" form; section 4 amended to name
+it), one not cured: the zoom readout carried the surface's own
+name, not a value, in both viewers, and the Focus frame's
+hotspot legend stood below the frame's fold with its numbered
+chip paired to the bay id instead of the item's uid.
+
+Fresh findings: the Focus depiction's legibility at its actual
+frame size (the plate's labels are microtext in a half-height
+frame, its internal prose standing on the face); control state
+and depiction disagreeing (Mode 3D over a 2D plate in the
+Focus frame; Visibility Context over a lone object in the
+sidebar viewer); two viewer control sets standing at once and
+the 3D tab assigned as alternate in two frames; the right
+column's row budget (the Table frame shows three rows on the
+desktop face); the sidebar summary's legend restating its stat
+cards' counts; the ViewCube and outliner forms ungraded behind
+the 3D alternate tabs. Tablet graded for the first time: the
+stacked form stands (the Sheet reads better than at desktop;
+the queue retires and the viewer falls below the first face,
+both priced; the strip fits with wrapped pairs, minor).
+
+Round 3 cures, landed on the composite: the zoom readout
+retires from the priced form and from both viewers (section
+5 amended); the Focus frame fronts the plate at Mode 2D, its
+legend row stands above the canvas, numbered badge paired
+with the item's uid; the sidebar summary legend drops its
+counts; the Sheet frame's alternate becomes Table, so the 3D
+tab stands as alternate once. Standing priced, not cured: the
+plate's internal prose and microtext at frame size (a
+pack-content defect, routed with this record; the cure belongs
+to the pack's plate, not the form); the right column's row
+budget (the divided workspace's priced cost; the lead frame
+carries the standing state); the two viewer forms over one
+selection (priced in section 5 as amended); the 3D display's
+frame-height stack and its placeholder-grade forms (ungraded
+behind the alternate tab; the reprice from round 1 stands
+open against the build, not the mockup set).
