@@ -286,6 +286,20 @@ tab member, so the look is the kit's.
   sizes the split gives, frame chrome weight, and how the
   Panel strip and the focus viewer hold up inside a divided
   workspace.
+- Frame-form table (round 1 cure, priced): at frame width the
+  table's Compact density also retires columns: System and
+  Location drop, leaving ID (never wrapping), Item, Meter or
+  Qty, Status. The full column set stands at editor width; the
+  frame form is the density control's business, per the rule
+  above.
+- Tablet form (round 1 cure, priced): at 1180px and below the
+  Secondary Side Bar retires (its viewer stands as the Focus
+  frame; its queue retires with it), and the workspace stacks
+  to one column of frames at min-height 320px, scrolling as
+  one column. The Primary Side Bar and the Panel strip stand
+  unchanged. Stands in the composite as a study media rule;
+  the frame build owes the same form in its own responsive
+  terms.
 
 ## 4. Panel: the selection strip
 
@@ -296,21 +310,32 @@ step 700; uid mono; badges: readiness warn, ERO mono, severity
 warn), the parameter set (Model, NSN, Location, Meter, Service
 due, Overdue as a bad Badge, Calibration due, Record basis),
 the hold block, the open-work block, the work packages block.
+The hold block carries no identity restatement: its subject
+line (label, readiness, ERO repeated as a sentence) duplicates
+the identity block standing beside it and stands dropped from
+round 1 (title duplication leg, applied inside the Panel).
 
 - Full form (200px, the frame's standing height): three columns
   at gap space-4, padding 10px/12px: identity (250px), the
   parameters as two compact KeyValueTables side by side (four
   rows each), then the hold card and open work stacked at
   300px. KeyValueTable compact: muted 600 keys, 2px/6px cell
-  padding.
+  padding. Retired at round 1: the stacked column overflows
+  200px in both carriers; the form stands in V1 and V3 as
+  graded evidence only.
 - Mid form (144px): two columns: identity, then a stack of one
-  KeyValueTable (five parameters) and the hold block.
+  KeyValueTable (five parameters) and the hold block. Repriced
+  at round 1 to 168px: at 144px the hold block clips.
 - Strip form (96px): one row, vertically centered: identity
   inline, four parameters as muted-label + value pairs, the
   readiness and ERO badges right-aligned. Panel height follows
   the form (200 / 144 / 96): a VS Code panel is a resizable
   region, and the height is priced per form so no form stands
-  over a void.
+  over a void. Amended at round 1: the strip's badge cluster
+  carries the deadline state (the Overdue badge, bad tone) and
+  the hold state (an OPEN badge beside the ERO badge); a strip
+  that hides the deadline state fails the Panel's job. The
+  strip is the standing form from round 1.
 
 ## 5. Selection focus viewer
 
@@ -442,14 +467,84 @@ after the round.
 
 ### Round 1
 
-Standing: pending the comparative Challenge pass over the four
-frame builds. The pass grades comparatively: a ranking,
-per-variant findings on the census legs (title duplication,
-sibling gaps, explanatory prose, density, simplistic form), the
-viewer dimension (placement, framing default, control
-placement, depiction legibility at focus zoom), and the
-arrangement dimension (simultaneous legibility, frame chrome
-weight, the Panel strip and the focus viewer inside a divided
-workspace). The single-pane builds stand superseded by the
-frame builds as candidates; their fragments are the frame
-builds' content.
+Comparative Challenge pass over the four frame builds (clean
+context critic, harsh_ui_critic Challenge mode; desktop captures
+at 1440 by 900 plus source; tablet unvisited, so the set verdict
+is partial). The single-pane builds stood superseded by the
+frame builds as candidates before this round; their fragments
+are the frame builds' content.
+
+Ranking: V2 first, V3 second, V1 third, V4 fourth. No variant
+stands as built; the recommendation is a composite (below).
+
+Standing claims: the title duplication leg passes literally in
+all four (the pack name occurs once per file, Title Bar only).
+V2's Table frame and Focus depiction are the set's best
+surfaces; V3's Sheet lead frame and dashboard-as-sidebar-summary
+are the best lead content and the best Primary assignment; V1
+carries the only spec-correct viewer (persistent, Context
+default, a depiction no other frame fronts); V4's Dashboard
+frame proves what width buys and its frame chrome is lightest.
+
+Fallen claims and convictions:
+- Density (V1, V2): frames front Detail and Standard densities
+  against section 3.6's priced rule (small frames front Summary
+  and Compact). V1's 2 by 2 arrangement puts every frame below
+  its legibility floor (Table ID column wraps mid-token, 3D
+  stage a sliver); V3's Table frame is the set's worst surface
+  (one partial row, single-character wraps). Legibility tracks
+  frame count inversely: three frames survive, four do not.
+- Panel full form (V1, V3): the 300px hold and open-work column
+  overflows the priced 200px in both carriers; the form is
+  retired (section 4 amended). The mid form (V4, 144px) clips
+  its hold block; repriced in section 4. The strip (V2, 96px)
+  is the only form that fits, but as priced it hides the
+  deadline state (no Overdue badge, no hold indicator); section
+  4 amended to carry both in the strip's badge cluster.
+- Viewer defaults (V2, V3): Isolate standing contradicts SPEC's
+  Context default; graded, the Isolate defaults are rejected.
+  V3's Isolate viewer also duplicates its own 3D frame's
+  depiction, where V1's Context viewer fronts the floorplan, a
+  depiction no frame fronts.
+- Viewer completeness (V2): the Focus frame omits the priced
+  zoom readout and the hotspot legend row the sidebar forms
+  carry.
+- Viewer claim (V4): fallen at the fronted state. The 3D
+  display's control set stands below the frame fold (outliner
+  and stage consume the frame), so no control is visible; the
+  Secondary depiction plate is not a focus depiction (no region
+  box, no hotspot, no controls) and carries spec prose in its
+  SVG. V4 also deletes the Primary Side Bar's navigation with
+  no priced replacement; the side-region-as-frame experiment is
+  rejected.
+- Prose (V1, V4): the floorplan plate and the variants plate
+  carry spec sentences inside their SVGs; barred by the
+  Fundamentals prose cut at any size, and microtext at sidebar
+  width. The plates stand off sidebar-width surfaces; at editor
+  scale the floorplan stands with its prose as the pack carries
+  it, priced as a pack-content defect standing against the
+  pack, not the form.
+- Near-duplication (all): the Panel hold card restates the
+  Panel identity as a sentence. Cured wherever a hold card
+  stands by dropping the restatement line.
+- Control labels (all): the builds render Frame and Show where
+  section 5 prices Framing and Visibility. The priced wording
+  stands in the composite.
+- Simplistic form (3D frames): the ViewCube glyph and the
+  outliner eye chips read placeholder-grade at frame sizes;
+  the 3D display's internal stack is repriced for frame
+  heights in the composite's tab assignment (the 3D display
+  stands as a frame alternate, not a fronted frame, in the
+  composite).
+
+Composite (joins the set as mockup-hybrid-final.html): V2's
+skeleton (one full-height lead frame plus a stacked two-frame
+column, three frames); Sheet as lead (V3's lead content) at
+Labels; the column carries the Table at Compact over the Focus
+frame (the floorplan at editor scale, Context standing, zoom
+readout and hotspot legend restored, labels at the priced
+wording); Primary is V3's dashboard summary; Secondary is the
+viewer (Context, the axonometric depiction that reads at
+260px, stacked labelled controls) over the deadline queue;
+Panel is the cured strip. Cures land on the composite only;
+V1 to V4 stand as built with these grades.
