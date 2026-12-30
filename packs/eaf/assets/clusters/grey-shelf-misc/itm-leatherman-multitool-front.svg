@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 190" width="460" height="190" role="img" aria-label="ITM-LEATHERMAN-MULTITOOL Front">
   <title>ITM-LEATHERMAN-MULTITOOL Front</title>
-  <desc>Closed folding multi-tool, front view: two handle scales, closed plier head at the right, pivot discs, pocket clip. Provisional proxy from the Leatherman Wave-class catalog form (4 in closed).</desc>
   <rect x="0" y="0" width="460" height="190" fill="#F8FAFC"/>
   <rect x="12" y="12" width="436" height="46" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
   <text x="24" y="33" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">ITM-LEATHERMAN-MULTITOOL FRONT</text>

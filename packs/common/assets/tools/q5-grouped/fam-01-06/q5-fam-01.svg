@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 164" width="340" height="164" role="img" aria-label="Socket & Drive Bit Archetype">
   <title>Socket & Drive Bit Archetype</title>
-  <desc>Catalog rebuild drawing for Socket & Drive Bit Archetype.</desc>
   <rect x="0" y="0" width="340" height="164" fill="#F8FAFC"/>
   <text x="12" y="18" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Socket & Drive Bit Archetype</text>
   <polygon points="150.7,115.6 150.7,88.0 189.3,88.0 189.3,115.6" fill="#D7DEE6" stroke="#1F2937" stroke-width="0.7" stroke-linejoin="round"/>

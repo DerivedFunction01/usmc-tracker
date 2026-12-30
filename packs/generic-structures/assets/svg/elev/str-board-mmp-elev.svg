@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 384" width="460" height="384" role="img" aria-label="STR-BOARD-MMP Front Elevation">
   <title>STR-BOARD-MMP Front Elevation</title>
-  <desc>Catalog rebuild elevation for Whiteboard / Magnetic Status / MMP Board (2.44m W x 1.22m H).</desc>
   <rect x="0" y="0" width="460" height="384" fill="#F8FAFC"/>
   <rect x="12" y="12" width="436" height="46" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
   <text x="24" y="41" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">STR-BOARD-MMP Front Elevation</text>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="MT-POL-BERM-RACK POL Berm Rack">
   <title>MT-POL-BERM-RACK POL Berm Rack</title>
-  <desc>Catalog rebuild plan drawing for POL Berm Rack.</desc>
   <rect x="0" y="0" width="640" height="480" fill="#F8FAFC"/>
   <rect x="12" y="12" width="616" height="46" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
   <text x="24" y="41" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">MT-POL-BERM-RACK POL Berm Rack</text>

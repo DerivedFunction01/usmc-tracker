@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 164" width="340" height="164" role="img" aria-label="Ratchet / Extension / Breaker Bar Archetype">
   <title>Ratchet / Extension / Breaker Bar Archetype</title>
-  <desc>Catalog rebuild drawing for Ratchet / Extension / Breaker Bar Archetype.</desc>
   <rect x="0" y="0" width="340" height="164" fill="#F8FAFC"/>
   <text x="12" y="18" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Ratchet / Extension / Breaker Bar Archetype</text>
   <polygon points="31.7,93.2 42.7,93.2 42.8,85.4 31.6,85.4" fill="#6B7280" stroke="#1F2937" stroke-width="0.7" stroke-linejoin="round"/>

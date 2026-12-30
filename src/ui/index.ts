@@ -3,6 +3,16 @@ export { Icon, type IconProps, type IconSize } from "./primitives/Icon";
 export { IconButton, type IconButtonProps } from "./primitives/IconButton";
 export { ToolbarButton, type ToolbarButtonProps } from "./primitives/ToolbarButton";
 export { Input, type InputProps } from "./primitives/form/Input";
+export { QtyStepper, type QtyStepperProps, type QtyStepperSize } from "./primitives/form/QtyStepper";
+export {
+  clampQty,
+  canStepQty,
+  parseQtyText,
+  settleQtyText,
+  stepQty,
+  type QtyBounds,
+  type QtyParse,
+} from "./primitives/form/qtyStepperModel";
 export { SearchField, type SearchFieldProps, type SearchFieldSize } from "./primitives/form/SearchField";
 export { FileInput, FileTrigger, type FileInputProps, type FileTriggerProps } from "./primitives/form/FileInput";
 export { Textarea, type TextareaProps } from "./primitives/form/Textarea";
@@ -29,6 +39,15 @@ export { AssetLegend, StatusLegend, FieldKeyLegend, LegendsStrip } from "./layou
 export { PaginationBar, usePagination, type PaginationBarProps, type UsePaginationOptions } from "./layout/tables/PaginationBar";
 export { Toolbar, type ToolbarProps } from "./layout/Toolbar";
 export { SplitPane } from "./layout/SplitPane";
+export { Stack, type StackProps, type StackAlign } from "./layout/Stack";
+export { Flow, type FlowProps, type FlowAlign } from "./layout/Flow";
+export {
+  SPACE_STEPS,
+  SPACE_STEP_PX,
+  DEFAULT_SPACE_STEP,
+  gapClassName,
+  type SpaceStep,
+} from "./layout/spacingModel";
 export { Card } from "./layout/cards/Card";
 export { StatCard, type StatCardProps } from "./layout/cards/StatCard";
 export { FilterBar, type FilterBarProps, type FilterBarSearch } from "./layout/FilterBar";

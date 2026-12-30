@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="CNT-03-TOOLBOX-CRATE Toolbox Crate Cluster">
   <title>CNT-03-TOOLBOX-CRATE Toolbox Crate Cluster</title>
-  <desc>Catalog rebuild drawing for Toolbox Crate Cluster.</desc>
   <rect x="0" y="0" width="320" height="240" fill="#F8FAFC"/>
   <text x="12" y="18" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">CNT-03-TOOLBOX-CRATE Toolbox Crate Cluster</text>
   <polygon points="99.2,214.4 220.0,214.4 220.0,204.8 99.2,204.8" fill="#D7DEE6" stroke="#1F2937" stroke-width="0.7" stroke-linejoin="round"/>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="MT-TOOL-33-CAB-v1">
   <title>MT-TOOL-33-CAB-v1</title>
-  <desc>Catalog rebuild drawing for GMTK Common Tool Archetype MT-TOOL-33-CAB-v1.</desc>
   <rect x="0" y="0" width="240" height="240" fill="#F8FAFC"/>
   <text x="12" y="18" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">MT-TOOL-33-CAB-v1</text>
   <polygon points="228.0,82.9 12.0,82.9 12.0,79.5 228.0,79.5" fill="#A7B0BA" stroke="#1F2937" stroke-width="0.7" stroke-linejoin="round"/>

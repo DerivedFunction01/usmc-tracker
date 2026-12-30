@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 164" width="340" height="164" role="img" aria-label="Kit Storage Case / Drawer / Tray / Pouch Archetype">
   <title>Kit Storage Case / Drawer / Tray / Pouch Archetype</title>
-  <desc>Catalog rebuild drawing for Kit Storage Case / Drawer / Tray / Pouch Archetype.</desc>
   <rect x="0" y="0" width="340" height="164" fill="#F8FAFC"/>
   <text x="12" y="18" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">Kit Storage Case / Drawer / Tray / Pouch Archetype</text>
   <polygon points="254.8,150.0 85.2,150.0 85.2,78.1 254.8,78.1" fill="#A7B0BA" stroke="#1F2937" stroke-width="0.7" stroke-linejoin="round"/>

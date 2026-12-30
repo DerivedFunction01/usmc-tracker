@@ -257,6 +257,19 @@
        column, consumed by .ui-view in layout.css. Canvas content
        (tables, boards) stands full width inside the capped column;
        no destination stretches past the measure at any width. */
+    /* Spacing scale: named steps, the one scale sibling separation
+       is priced from. The Stack and Flow members of the layout
+       family consume the step tokens only; no per-component
+       separation literal stands as a member's own value. The zero
+       step names the deliberate flush form, so a flush join is a
+       choice on the scale, never an accident off it. */
+    --space-0: 0;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
     --content-measure: 1280px;
     --header-h: 56px;
     --row-h-compact: 28px;

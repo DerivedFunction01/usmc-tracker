@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="MUTCD Channelizing Drum Barrel">
   <title>MUTCD Channelizing Drum Barrel</title>
-  <desc>Catalog rebuild elevation for MUTCD Channelizing Drum Barrel.</desc>
   <rect x="0" y="0" width="320" height="240" fill="#F8FAFC"/>
   <text x="12" y="18" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">MUTCD Channelizing Drum Barrel</text>
   <polygon points="139.7,223.8 160.0,223.8 160.0,217.7 139.7,217.7" fill="#E8641B" stroke="#1F2937" stroke-width="0.7" stroke-linejoin="round"/>

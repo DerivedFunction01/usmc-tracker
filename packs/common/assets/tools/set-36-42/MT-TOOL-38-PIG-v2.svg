@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="MT-TOOL-38-PIG-v2">
   <title>MT-TOOL-38-PIG-v2</title>
-  <desc>Catalog rebuild drawing for GMTK Common Tool Archetype MT-TOOL-38-PIG-v2.</desc>
   <rect x="0" y="0" width="240" height="240" fill="#F8FAFC"/>
   <text x="12" y="18" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">MT-TOOL-38-PIG-v2</text>
   <polygon points="58.1,210.4 44.0,217.1 42.5,210.4" fill="#5B7A9D" stroke="#1F2937" stroke-width="0.7" stroke-linejoin="round"/>

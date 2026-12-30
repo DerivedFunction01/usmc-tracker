@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="MT-TOOL-21-JACK-v1">
   <title>MT-TOOL-21-JACK-v1</title>
-  <desc>Catalog rebuild drawing for Hydraulic Bottle Jack (v1).</desc>
   <rect x="0" y="0" width="240" height="240" fill="#F8FAFC"/>
   <text x="12" y="18" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">MT-TOOL-21-JACK-v1</text>
   <polygon points="180.6,226.0 59.4,226.0 59.4,215.1 180.6,215.1" fill="#3F444B" stroke="#1F2937" stroke-width="0.7" stroke-linejoin="round"/>

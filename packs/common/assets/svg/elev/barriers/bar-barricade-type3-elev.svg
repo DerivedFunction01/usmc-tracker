@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="MUTCD Type III Roadblock Barricade">
   <title>MUTCD Type III Roadblock Barricade</title>
-  <desc>Catalog rebuild elevation for MUTCD Type III Roadblock Barricade.</desc>
   <rect x="0" y="0" width="320" height="240" fill="#F8FAFC"/>
   <text x="12" y="18" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#0F172A">MUTCD Type III Roadblock Barricade</text>
   <polygon points="33.7,225.7 21.0,225.7 21.0,218.1 33.7,218.1" fill="#A7B0BA" stroke="#1F2937" stroke-width="0.7" stroke-linejoin="round"/>
