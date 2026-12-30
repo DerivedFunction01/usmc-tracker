@@ -18,4 +18,4 @@ The UI implementation is removed on dev: `src/views/**` and the shell's mounting
 
 ## 4. Rebuild
 
-Features are added one at a time, in the owner's reorder, each against the spec he locks for it. Behavior verification in Playwright runs is deferred until the tablet/desktop view is good enough; the mobile critic does not run. Unit tests and the code gate are not deferred.
+Features are added one at a time, in the owner's reorder, each against the spec he locks for it. Features land as displays under the hybrid model in SPEC.md. Behavior verification in Playwright runs is deferred until the tablet/desktop view is good enough; the mobile critic does not run. Unit tests and the code gate are not deferred.
