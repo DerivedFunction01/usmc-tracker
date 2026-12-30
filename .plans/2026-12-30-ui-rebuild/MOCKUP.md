@@ -1,0 +1,368 @@
+# Hybrid Mockup: Plan and Priced Spec
+
+The mockup set for the hybrid shell (SPEC.md: the VS Code frame, the
+Eos content model). Four candidates stand in parallel, graded against
+each other; the variants differ in arrangement and emphasis only, same
+frame, same kit, same content, so the grading compares form. Rounds
+run until the time-box closes (owner direction 2026-12-30: iteration
+to about 21:45 EST, grades recorded per round in section 9).
+
+Every element's form is priced below: size, padding, location,
+variant provenance in the unified kit, and the road not taken where
+one was weighed. An element with no price here does not stand in the
+builds. All sizes ride the kit's tokens (src/ui/tokens.css on dev);
+all components are the kit's members (the five family sheets), never
+a parallel look. Icons are Lucide, the kit's icon set, at the kit's
+Icon sizes (12, 14, 16, 18, 20) and stroke 1.75.
+
+## Owner-directed additions
+
+Two elements arrived by owner direction during this act, derived
+from the reference systems he named (ETC Eos with Augment3d, CAD,
+Unity), and are recorded here as additions to the hybrid, not as
+lane inventions:
+
+- The selection focus viewer (section 5): one pattern in the three
+  references: the selection is global, a viewer frames or isolates
+  the selected thing's depiction, and a data surface carries its
+  properties. In Augment3d a selected channel frames its fixture
+  while the CIA carries its data; in CAD, zoom-to-selection frames
+  the picked entity and isolate shows only the selected components,
+  the properties palette carrying its data; in Unity, Frame Selected
+  centers the picked object in the scene view while the Inspector
+  carries its properties. SPEC.md carries the element; section 5
+  prices its forms, and its placement is a graded axis across the
+  candidate set.
+- The viewer control set (section 5): mode, framing, and visibility
+  controls on the focus viewer and the 3D display, from the same
+  references.
+
+## 1. Frame (priced once, identical in every candidate)
+
+Geometry is the standing frame's own (src/shell/App.tsx on dev),
+carried into the study as classes so content can stand in it.
+
+| Region | Form | Provenance | Road not taken |
+| --- | --- | --- | --- |
+| Root | flex column, 100vh, overflow hidden, bg token | frame as built | page scroll: barred by the spec (bars scroll internally or not at all) |
+| Title Bar | min-height 40px, padding 0 space-3, surface, bottom border | frame as built | the old shell's 56px header token: the frame's own 40px stands |
+| Activity Bar | 48px wide, surface, right border; entries 48px tall; settings zone min-height 48px on the bottom edge, top border | frame as built; SPEC (settings on the bottom edge) | a labelled rail: the old 208px rail is the discarded face's form |
+| Primary Side Bar | 260px, surface, right border, own scroll, padding space-2/6px | frame as built | collapsible at tablet: no width hooks stand in the frame; priced again at the tablet round |
+| Editor tabs region | min-height 35px, surface, bottom border | frame as built | filled tab pills: the kit's tab member is the underline form (SectionTabs) |
+| Breadcrumbs region | min-height 26px, surface, bottom border, body-sm muted text | frame as built | a second title line: barred by the title duplication leg |
+| Editor content | own scroll, padding space-3, bg token | frame as built | content measure past 1280px: the kit's --content-measure caps view stacks |
+| Panel | top border, surface, own scroll; height follows the datasheet form (section 4) | frame as built at 200px for the full form | a fixed 200px for every form: the compact strip at 200px leaves a void under the strip |
+| Secondary Side Bar | 260px, surface, left border, own scroll | frame as built | no secondary bar: the owner's diagram carries it |
+| Status Bar | min-height 26px, padding 0 space-3, surface, top border, muted body-sm | frame as built | pack name in the status bar: barred (the name stands in the Title Bar only) |
+| Scrollbar | 8px, border-strong thumb on transparent track, pill radius, ink on hover, accent while active | fundamentals record section 9, priced there, carried here | the platform default: rejected by the owner by name |
+
+## 2. Chrome elements
+
+- Menu button: kit IconButton, borderless, 36px, Menu icon 16. The
+  frame's menu slot stood empty; the member fills it. Road not
+  taken: a text menu bar (File, Edit): no menu content is specced,
+  and text menus are the discarded face's form.
+- Title: the standing pack's display name, 600 weight at body size,
+  in the frame's title slot. It stands in exactly this one place in
+  the set. Road not taken: the app name in the title slot with the
+  pack named in a sidebar header: two titled regions, and the
+  sidebar header would stand as a second name site against the
+  title duplication leg's bar.
+- Command Center: kit SearchField at width min(560px, 100%),
+  centered; search icon 16 muted; placeholder "Search". The kit
+  member governs over the standing frame's plain input stand-in
+  (surface-2 fill, 6px radius): the member's form (border-strong,
+  radius-sm) is the kit's search form everywhere. Providers stand
+  unbuilt per SPEC (slices on demand when built).
+- Layout controls: three IconButtons (PanelLeft, PanelBottom,
+  PanelRight), 36px, icons 16. They name the three collapsible
+  regions the frame carries. Road not taken: omitting them leaves
+  the locked diagram's named slot empty.
+- Window buttons: three IconButtons (Minus, Square, X), 36px,
+  icons 16, at the bar's right edge, per the owner's diagram.
+- Activity entries: four buttons, 48px tall, Lucide 20 (the kit's
+  largest Icon step), muted ink, accent ink plus a 2px accent bar
+  at the bar's left edge for the standing display. Icons:
+  LayoutDashboard, Table2, Map, Box, one per display, matched on
+  intent (dashboard, table, spatial sheet, 3D). Road not taken:
+  labelled entries: the bar is 48px; labels are the rail form
+  rejected above. Settings: IconButton, Settings icon 20, centered
+  in the bottom-edge zone.
+- Editor tabs: kit SectionTabs (underline form): five tabs,
+  Dashboard, Table, Sheet, 3D, Focus; the standing display reads
+  accent text over a 2px accent underline. Focus is a tab with no
+  activity entry: it is a viewer, not a display destination.
+- Breadcrumbs: the standing display's name in muted body-sm, a
+  ChevronRight icon 12, then the selected item's uid in the kit's
+  mono form at caption size, ink, 600. The trail reflects the
+  canonical chain (display, selection), never a visit order.
+- Status Bar: left, a StatusDot (ok, 8px) with "Pack mounted";
+  then "528 records" (the pack's inventory row count). Right:
+  "Data as of 2026-12-20" (the pack's served date) and the
+  polarity name "Day". The pack component carries status only;
+  no pack name stands here.
+
+## 3. Displays
+
+One population stands behind every display (SPEC content model).
+Each display carries its own density control on its toolbar
+(SPEC: density is a display's own control): a kit SegmentedControl
+of ghost compact buttons in a bordered segmented group, caption
+size, the standing value accent-soft.
+
+### Dashboard
+
+- Head: the view title "Fleet standing" at the kit's title step
+  (18px, 700), no subtitle (a subtitle would restate the title or
+  explain; both are barred).
+- Stat strip: kit StatCards in ui-stat-strip (auto-fit, min
+  150px, gap space-2): label caption uppercase, value at the
+  display step (22px, 700) with tone classes (ok, warn, crit),
+  badge line caption muted. Five cards: Vehicles 60, FMC 51,
+  NMCM 5, NMCS 2, On hold 2. Card padding 10px/12px (kit Card).
+- Readiness bar: a study composition over kit tokens: 12px bar,
+  radius-xs, border, four segments at the standing counts' shares
+  in the status tokens (ok, warn, bad, violet), with the kit
+  Legend form under it (group name "Readiness", dot + word +
+  count per state). Road not taken: a pie or donut: the kit
+  carries no chart member; the bar is the stacked form the kit's
+  bar tokens name.
+- Archetype table: kit DataTable inside a Card: columns Type,
+  Total, FMC, Deadlined (counts right-aligned, tabular). Seven
+  rows, the pack's convoy counts.
+- Service due table: kit DataTable inside a Card: Vehicle (uid
+  mono over label), Meter, Due, Over (right-aligned); the over
+  value stands as a bad-tone Badge ("120 mi over"), the badge
+  carrying the state, not a sentence. The selected vehicle's row
+  carries is-selected (accent-soft), as in every display.
+- Density: SegmentedControl Summary / Detail, Detail standing;
+  Summary retires the two tables, keeping the strip and the bar.
+
+### Table
+
+- Toolbar: kit FilterBar form: a compact SearchField (28px),
+  the density segmented control, and the shown count as a muted
+  label with a Badge count (26, the drawn slice).
+- Columns: ID (mono caption), Item, System, Location, Meter or
+  Qty (right), Status (Badge: readiness word in its tone for
+  vehicles; COND A/B/C in ok/warn/bad for M31 rows). The column
+  set is priced: identity, name, system, place, measure, state;
+  part number and NSN join only at Detailed density (they stand
+  in the datasheet; a standing table that carries every field is
+  the everything-at-once form the owner named).
+- Density: Compact / Standard / Detailed. Compact: cell padding
+  3px/8px (rows at the compact row step). Standard: the kit's
+  table padding (6px/8px). Detailed: Standard padding plus the
+  Part and NSN columns.
+- Rows: the drawn slice, 26 rows (section 6). The selected row
+  carries is-selected. Pagination bar: kit PaginationBar form:
+  Previous and Next compact buttons, "Page 1 of 21", and the
+  record count muted (528).
+
+### Spatial sheet
+
+- Zones: study composition over kit tokens: zone blocks on a
+  12-column grid at gap space-2; each zone is a surface block
+  (border, radius-sm, padding space-2) with a head row (zone
+  name, caption uppercase muted; zone count right, caption
+  muted) and a tile grid (auto-fill, min 118px, gap 6px).
+  Zone spans follow the yard's own weights: Ready line 8,
+  PMCS lot 4, the five bays 4/4/4/6/6, Deadline lot 7, Trailer
+  yard 5.
+- Objects: kit MapView tiles: name (short uid, body-sm 600),
+  count line (the readiness word at title step, 700), meta line
+  (model and zone, caption muted). Tone classes are the kit's
+  own: default surface for FMC, t2 (warn-soft) NMCM, t3
+  (warn-soft, warn border) NMCS, fault (bad border, bad-soft)
+  HOLD. The selected tile carries is-selected (active border
+  plus 2px outline, the kit's selected tile form).
+- Density: SegmentedControl Status / Labels, Labels standing;
+  Status retires the meta line, leaving dot-free name and
+  readiness only.
+- The sheet's legend stands in its toolbar (kit Legend,
+  Readiness group) so tile tones read without a key hunt.
+
+### 3D display
+
+The kit's ModelViewer in its landed dock form (amv-wrap): one
+slim head, the outliner, the stage with the ViewCube bare on the
+canvas top-right, one dock toolbar under the canvas, the CAD
+inspector strip last.
+
+- Head: the selected item's uid at strong step with its status
+  inline (StatusDot + word), and the archetype id as a slice tag
+  (mono, the kit's amv-slice-tag).
+- Outliner: kit CAD outliner: head row (group count, Reset act),
+  the archetype's 18 group rows (mono caption labels, shown eye
+  acts), its list capped and internally scrolled.
+- Stage: the pack's axonometric rendering of the selected item's
+  archetype, generated from the pack's own mesh
+  (packs/motor-t/assets/embedded/arch-hmmwv-cargo.json: 1,448
+  vertices, 954 faces, 18 groups) projected axonometrically and
+  shaded with the kit's asset-model material tokens (the amv
+  day set). The HUD carries the item's uid (kit amv-hud-top);
+  the basis badge "Proxy" stands at the stage's bottom left
+  (kit amv-proxy-badge; the pack's dimensional claim is false
+  and the badge is the drawing's own state, priced and kept per
+  the fundamentals record). ViewCube: the kit's vc form (cube
+  glyph, ISO label, Frame and Reset acts).
+- Dock toolbar: the viewer control set (section 5) in the
+  viewer's own segmented mini-button form.
+- Inspector strip: kit CAD inspector, four cells: Length
+  5.09 m, Width 2.48 m, Height 2.90 m, Faces 954: the mesh's
+  own span and counts, mono values.
+- Road not taken: a wireframe or placeholder stage (the kit's
+  ui-mv-wireframe form): the pack carries a real mesh, so the
+  real rendering stands; the wireframe form is for packs with
+  no mesh, and using it here would understate the pack.
+
+### Focus viewer display
+
+The selection focus viewer standing as an Editor tab (its form
+is priced in section 5): the kit's MediaViewer form at editor
+scale: header (meta badges: archetype mono badge, readiness
+badge; zoom readout), the control set on a toolbar row, the
+canvas wrap with the framed depiction, and a legend row
+(hotspot label: numbered badge + the item's uid, its zone as
+muted text).
+
+## 4. Panel: the selection strip
+
+The Panel carries the selected item's datasheet
+(MT-HV-C-013, section 6) in three priced forms; the form is a
+graded axis. Shared content: identity block (label at strong
+step 700; uid mono; badges: readiness warn, ERO mono, severity
+warn), the parameter set (Model, NSN, Location, Meter, Service
+due, Overdue as a bad Badge, Calibration due, Record basis),
+the hold block, the open-work block, the work packages block.
+
+- Full form (200px, the frame's standing height): three columns
+  at gap space-4, padding 10px/12px: identity (250px), the
+  parameters as two compact KeyValueTables side by side (four
+  rows each), then the hold card and open work stacked at
+  300px. KeyValueTable compact: muted 600 keys, 2px/6px cell
+  padding.
+- Mid form (144px): two columns: identity, then a stack of one
+  KeyValueTable (five parameters) and the hold block.
+- Strip form (96px): one row, vertically centered: identity
+  inline, four parameters as muted-label + value pairs, the
+  readiness and ERO badges right-aligned. Panel height follows
+  the form (200 / 144 / 96): a VS Code panel is a resizable
+  region, and the height is priced per form so no form stands
+  over a void.
+
+## 5. Selection focus viewer
+
+The element (SPEC.md, content model): a viewer bound to the
+standing selection. Selecting in any display points it at the
+item's depiction, framed at focus zoom; selecting in the viewer
+selects in every display. It pairs with the Panel: the Panel
+carries the data, the viewer carries the depiction.
+
+- Depiction: whatever the pack carries for the item. For the
+  standing selection the pack carries two: the garage floorplan
+  plate (the item's place, Bay 3, in its parent rendering) and
+  the archetype's axonometric rendering (the item itself).
+- Framing forms: in context (the parent rendering stands whole,
+  the item's portion framed by the kit's region box with its
+  numbered index badge) or isolated (the item's own depiction
+  only). Zoom to the selection is the standing focus behavior.
+- Control set, the viewer's own controls, in the kit's
+  segmented forms (SegmentedControl in the MediaViewer form,
+  the amv segmented mini-buttons in the ModelViewer dock):
+  Mode: 3D / 2D (perspective or plan/elevation of the same
+  model; the switch changes depiction dimension, never data).
+  Framing: Selection / All (frame the selection, or frame
+  everything: zoom extents). Visibility: Context / Isolate /
+  Hidden (the selection shown in its scene, alone, or not
+  shown). Each control stands labelled in caption text; the
+  standing value reads active.
+- Placement, the graded axis: V1 carries the viewer persistent
+  in the Secondary Side Bar at Context default; V3 carries it
+  persistent in the Secondary Side Bar at Isolate default; V2
+  carries it as the Focus tab in the Editor Area at Isolate
+  default; V4's 3D display is itself the viewer, its dock
+  carrying the control set at Context default. The side-bar
+  form is the kit's MediaViewer at bar width (260px, stage
+  min-height 190px, its controls stacked in labelled rows);
+  the tab form is the same member at editor scale.
+- The graded dimension: placement, framing default, control
+  placement, and whether the depiction reads clearly at focus
+  zoom.
+
+## 6. Content record
+
+All content is drawn from the packs' own fixture data on dev;
+nothing is invented. The standing pack is motor-t (display name
+in the manifest). Sources:
+
+- Vehicle standing: packs/motor-t/vehicle_state.json: 60
+  vehicles; pool counts FMC 51, NMCM 5, NMCS 2, HOLD 2; seven
+  archetype convoy counts; zones Ready line 38, PMCS lot 7,
+  Deadline lot 4, Trailer yard 6, Bays 3 to 7 one each.
+- Record count and served date: packs/motor-t/inventory_seed.json
+  (528 rows) and vehicle_state.json (as of 2026-12-20).
+- The drawn slice: 16 vehicles (every deadlined vehicle, every
+  service-due vehicle, and FMC representatives of each
+  archetype) and 10 M31 rows from packs/eaf/fixture_seed.json
+  (M31-BRK-401, TAP-407, SHV-419, PND-423, VLV-431, CYL-442,
+  RTR-455, SLK-461, PMP-489, FLG-492, with their locations,
+  quantities, condition codes, and notes as the seed carries
+  them). Both sets appear in the population displays.
+- The selection: MT-HV-C-013, AM General M1152A1 Cargo #13,
+  NMCM in Maintenance Bay 3, ERO-2101 (P2 HIGH, corrective
+  maintenance, owner MT_MAINT_CHIEF), meter 9,430 mi against
+  service due 9,310 (120 over), calibration due 2027-02-15,
+  open work MT-MMP-001 (due 2027-01-12, P1 CRIT), two work
+  packages. Its NSN stands from the register's system row
+  MT-00001 (2320-01-107-7155).
+- Depictions: the axonometric rendering generated from
+  packs/motor-t/assets/embedded/arch-hmmwv-cargo.json; the
+  garage floorplan plate packs/motor-t/assets/plates/scenes/
+  plt-mt-garage-floorplan.svg (Bay 3 labelled in the plate);
+  the variants plate plt-mt-hmmwv-ecv-variants.svg.
+
+## 7. Variants
+
+Shared: the frame, the chrome, the five displays, the content,
+the selection. Deltas only:
+
+| | Home display | Panel form | Viewer placement and default | Sidebar deltas |
+| --- | --- | --- | --- | --- |
+| V1 Dashboard-first | Dashboard (Detail standing) | Full, 200px | Secondary Bar, Context | Primary: displays nav + fleet by type standings; Secondary: viewer over deadline queue |
+| V2 Table-first | Table (Compact standing) | Strip, 96px | Focus tab, Isolate | Primary: places tree (Bay 3 standing); Secondary: deadline queue + work packages |
+| V3 Sheet-first | Sheet (Labels standing) | Full, 200px | Secondary Bar, Isolate | Primary: the dashboard as a summary (stat cards stacked + legend); Secondary: viewer over deadline queue |
+| V4 3D-first | 3D display | Mid, 144px | The 3D display itself, Context | Primary: the population as a cell grid (16 of 60, selection standing); Secondary: deadline queue + depiction plate |
+
+Deadline queue (shared block): nine rows, one per deadlined
+vehicle: status dot, uid mono, severity badge right; the
+selected vehicle's row stands active (accent-soft, active
+border). Its head carries the count as a Badge.
+
+## 8. Roads not taken, collected
+
+- The qty stepper stands in no surface here: the datasheet's
+  acts are not this study's subject, and a stepper against a
+  vehicle record would be furniture. Its home is the count
+  surfaces, a later feature; the kit member stands ready.
+- No create act stands in the chrome: no create flow is
+  specced for the rebuild yet, and an unpriced act is not
+  smuggled in as a button.
+- No notifications or profile utility stands in the Title Bar:
+  the locked diagram names menu, Command Center, layout
+  controls, and window buttons only.
+- The 3D display carries no invented 3D engine: the depiction
+  is the pack's mesh, projected. The true scene model the
+  viewer presupposes is a sibling lane's census, not this set's
+  claim.
+
+## 9. Grading record
+
+Rounds append here as they run: the critic, the claims standing
+and fallen per candidate, the cures landed, and the standings
+after the round.
+
+### Round 1
+
+Standing: pending the comparative Challenge pass over the four
+built candidates.
