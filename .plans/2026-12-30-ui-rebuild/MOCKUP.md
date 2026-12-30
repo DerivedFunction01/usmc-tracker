@@ -754,3 +754,53 @@ frame toolbars wrap only between units, never inside one.
 The pricing in section 3 stands amended by this form: the
 unit is the toolbar's atom. A sixth pass verifies the class
 cure only.
+
+### Round 6
+
+Targeted verification (clean context, Challenge mode) of the
+wrap class only: resolved, no surviving instance. Every
+frame-form toolbar on the desktop capture and the 3D-fronted
+capture holds its captions on the same row as their controls
+(Table, Focus, Sheet, the sidebar viewer's stacked rows, the
+3D dock), and the dock's two-row form no longer spends the
+inspector's height. Closing grade from this pass: the
+composite stands clean on its own face with exactly one open
+item, the pack-owned plate item, which does not block the
+form pick. The set can close on this grade.
+
+### Round 7
+
+Tablet face pass (clean context, Challenge mode) over the
+full stacked form at 1024px, including a tall capture
+standing every frame: the tablet form stands. The Sheet
+reads better than at desktop; the Table stands complete with
+all 26 rows and its pagination on the face, its toolbar unit
+fused at this width too; the Focus frame's units, legend, and
+plate stand whole; the Secondary retirement reads as priced
+absence (the viewer's intent served by the Focus frame, no
+dangling reference to the retired queue); the Panel strip
+fits with its recorded wrap minor. The plate reads better at
+tablet width than at desktop frame size; its pack-owned
+stratum is diminished, not cured, and stands open as
+recorded.
+
+Two minor findings, tablet face only: zone-stretch voids in
+the Sheet (zone blocks sized by their row-mates hold one
+drawn tile over blank interior; the drawn slice is the priced
+content of section 6, and the zone heads carry the full
+counts, so the void reads as slice sparsity: standing
+priced, minor), and the Primary summary legend's last entry
+wrapping alone onto a second line (cured after this round:
+the summary legend stands as a two-column grid).
+
+Set closing state: the composite (mockup-hybrid-final.html)
+is the recommended form, clean on its desktop and tablet
+faces except the pack-owned floorplan plate item (prose and
+microtext inside the plate; cure routed to the pack: prose
+cut and a frame-scale plate variant), which blocks a fully
+clean grade and not the form pick. V1 to V4 stand as built
+with their round 1 grades. The build that follows the pick
+inherits three named obligations: the pack plate cure, the
+frame-form forms priced here (frame-form table columns,
+one-row toolbar budgets with the caption-and-control unit,
+the 3D frame-form stack), and the tablet stacked form.
