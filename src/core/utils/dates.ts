@@ -58,3 +58,19 @@ export function formatDisplayDateTime(iso: string): string {
     minute: "2-digit",
   });
 }
+
+/** The display form with its zone named: a generated line reads in
+ * the reader's local time, and the named zone keeps the reading
+ * from standing as a bare UTC-based timestamp (RP-373). */
+export function formatDisplayDateTimeWithZone(iso: string): string {
+  const dt = new Date(iso);
+  if (Number.isNaN(dt.getTime())) return iso;
+  return dt.toLocaleString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZoneName: "short",
+  });
+}

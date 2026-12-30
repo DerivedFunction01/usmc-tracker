@@ -13,20 +13,17 @@ import { Badge } from "../../primitives/Badge";
 import { Icon } from "../../primitives/Icon";
 import { Button } from "../../primitives/Button";
 import { ToolbarButton } from "../../primitives/ToolbarButton";
-import { SearchField } from "../../primitives/SearchField";
+import { SearchField } from "../../primitives/form/SearchField";
 import { Kbd } from "../../primitives/Kbd";
-import { Select } from "../../primitives/Select";
+import { Select } from "../../primitives/form/Select";
 import { EmptyStrip } from "../../overlays/EmptyStrip";
 import { Modal } from "../../overlays/Overlay";
 import { MediaStage } from "./MediaStage";
 import { ExpandButton, ZoomCluster, clampViewerZoom } from "../ViewerChrome";
 import { humanLabel } from "../../../core/domain/labels/humanLabels";
 import type {
-  MediaRegionBox,
   MediaTextSpan,
-  MediaViewerPage,
   MediaViewerProps,
-  PdfEngineAdapter,
 } from "./mediaViewerTypes";
 
 export type {

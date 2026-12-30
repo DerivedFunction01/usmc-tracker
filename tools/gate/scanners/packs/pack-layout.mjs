@@ -464,7 +464,7 @@ export function selfTest() {
     }
     writeFile(dir, "packs/many/assets/notes-a.txt", "x\n");
     writeFile(dir, "packs/many/assets/notes-b.txt", "x\n");
-    writeFile(dir, "skills/asset_modeling_qa/SKILL.md", "x\n");
+    writeFile(dir, "skills/design/asset_modeling_qa/SKILL.md", "x\n");
     let res = scan(dir);
     assert.equal(res.verdict, "PASS", JSON.stringify(res.findings, null, 2));
     assert.equal(res.findings.length, 0);

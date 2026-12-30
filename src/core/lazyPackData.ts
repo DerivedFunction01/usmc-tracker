@@ -10,9 +10,9 @@
  * forms and never produce a marker, so every consumer reads the
  * standing value there with no fetch. */
 import { useEffect, useSyncExternalStore } from "react";
-import { lazyDataFilePath, lazyPackDataKey } from "./dataMarker";
+import { lazyDataFilePath, lazyPackDataKey } from "./lazy/dataMarker";
 
-export { lazyDataFilePath, lazyPackDataKey, type LazyPackDataMarker } from "./dataMarker";
+export { lazyDataFilePath, lazyPackDataKey, type LazyPackDataMarker } from "./lazy/dataMarker";
 
 type Entry =
   | { status: "loading"; promise: Promise<unknown | null> }

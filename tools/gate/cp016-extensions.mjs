@@ -225,7 +225,7 @@ const OPTIONAL_ITEM_COLUMNS = ["qty_required_raw", "qty_on_hand_raw", "nsn", "pa
 const KNOWN_SCHEMA_MISMATCHES = { shortfalls: { class: "shortfall_class" } };
 const CREATE_TABLE_RE = /CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*\((.*?)\);/gis;
 const PRAGMA_TABLE_INFO_RE = /PRAGMA\s+table_info\(\s*['"]?([A-Za-z_][A-Za-z0-9_]*)['"]?\s*\)/gi;
-// The guarded-column form's single owner (src/core/queries.ts)
+// The guarded-column form's single owner (src/core/queries/index.ts)
 // reads a table's columns through tableColumns(db, "<table>"),
 // whose body is the PRAGMA table_info read, and selects an
 // optional column only through guardedExpr(cols, "<qualifier>",

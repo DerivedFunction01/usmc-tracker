@@ -70,7 +70,7 @@ CRIT-P2-1 closed, both halves. Side elevation: notch 18 px wide at every row fro
 
 ## Gate re-run on the cured instrument
 
-The original gate numbers above were issued by the starter mesh gate carrying the off-by-one defect in its sibling-overlap block (group bounding boxes computed from shifted vertex indices). The gate was cured at the spec (starter 18b6134) and the cured script now stands in-tree in usmc-tracker (origin main 813a47e, skills/asset_modeling_qa/scripts/mesh_quality_gate.py, byte-identical to the starter's). This re-run is the gate leg only; the blind-critic visual verdicts above stand as they are.
+The original gate numbers above were issued by the starter mesh gate carrying the off-by-one defect in its sibling-overlap block (group bounding boxes computed from shifted vertex indices). The gate was cured at the spec (starter 18b6134) and the cured script now stands in-tree in usmc-tracker (origin main 813a47e, skills/design/asset_modeling_qa/scripts/mesh_quality_gate.py, byte-identical to the starter's). This re-run is the gate leg only; the blind-critic visual verdicts above stand as they are.
 
 Re-run form: mesh_quality_gate.py (cured, in-tree at 813a47e), hand_tool class, LOD 0, over all six OBJs. Result: STATUS=pass, exit 0, P0=0, P1=0, P2=6. The twenty P2 GEOM-OVERLAP-001 notes carried open above restate to six on the cured gate; fourteen of the twenty were artifacts of the indexing defect. Per class, buggy gate to cured gate: FST-BUTN-TORX 4 to 2, FST-FLAT-SLOT 6 to 1, FST-HEX-BOLT 1 to 0, FST-HEX-NUT 1 to 1, FST-PAN-PHIL 4 to 1, FST-SOCK-CAP 4 to 1.
 

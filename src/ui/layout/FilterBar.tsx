@@ -2,7 +2,7 @@ import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { Button } from "../primitives/Button";
 import { Icon } from "../primitives/Icon";
-import { SearchField } from "../primitives/SearchField";
+import { SearchField } from "../primitives/form/SearchField";
 import { Toolbar } from "./Toolbar";
 import type { MenuItem } from "../overlays/Overlay";
 

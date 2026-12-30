@@ -221,7 +221,11 @@ const virtualPackDataPlugin = {
           }
         }
       }
-      return emitDataModule(`pack-data/${name}`, byPack, embeddedJsonModule(JSON.stringify(byPack)), `{}`, true);
+      // spatial-overlay is exempt from the single-file shed: the
+      // Place picture graph (ZP-04 egograph) reads it in the offline
+      // build, so shedding it empties that face in the shipped file.
+      const shedSingleFile = name !== "spatial-overlay";
+      return emitDataModule(`pack-data/${name}`, byPack, embeddedJsonModule(JSON.stringify(byPack)), `{}`, shedSingleFile);
     });
   },
 };

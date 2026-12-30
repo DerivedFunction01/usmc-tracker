@@ -139,7 +139,10 @@ export async function loadWaveAState(packSha256: string): Promise<WaveAState> {
 /** Save a whole wave-a state carried from elsewhere (the records
  * pack's wave-a entry, CP-29): normalized onto the standing form
  * and saved through the envelope pair, so a pack import restores
- * the record sets the pack carries. */
+ * the record sets the pack carries. The records pack round trip's
+ * restore path (DV-001 / RP-411) rides this same seam, where a
+ * state carried inside an imported pack stands back up under the
+ * imported pack's own identity. */
 export async function saveWaveAState(
   packSha256: string,
   raw: Partial<WaveAState>,

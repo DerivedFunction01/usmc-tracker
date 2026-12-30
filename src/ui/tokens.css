@@ -310,8 +310,7 @@
   --amv-body-dark: #666e54;
   --amv-body-nvg: #33613c;
 }
-/* Kit alias scale: the short names the family sheets author against,
-   bound to the polarity values above. */
+/* Kit alias scale: the short names the family sheets author against, bound to the polarity values above. */
 :root {
   --bg: var(--bi-bg);
   --surface: var(--bi-surface);

@@ -20,6 +20,24 @@ test("humanLabels: hasDisplayValue rejects blanks and placeholder spellings", ()
   assert.equal(humanLabels.hasDisplayValue(0), true);
 });
 
+test("humanLabels: displayLocationName strikes the proxy qualifier and keeps the dimension", () => {
+  assert.equal(
+    humanLabels.displayLocationName("Outside Motor Pool Yard (95.0 x 55.0 m proxy)"),
+    "Outside Motor Pool Yard (95.0 x 55.0 m)"
+  );
+  assert.equal(humanLabels.displayLocationName("Bay A (proxy)"), "Bay A");
+  assert.equal(humanLabels.displayLocationName("53.0 x 22.5 m 8-Bay Motor T Garage"), "53.0 x 22.5 m 8-Bay Motor T Garage");
+});
+
+test("humanLabels: formatConditionNote maps stored tokens and keeps free tokens", () => {
+  assert.equal(
+    humanLabels.formatConditionNote("IN_STOCK; military_nsn_verified"),
+    "In Stock; Verified NSN"
+  );
+  assert.equal(humanLabels.formatConditionNote("NMCM; ERO-2101; oem_verified"), "NMCM; ERO-2101; Verified OEM");
+  assert.equal(humanLabels.formatConditionNote(""), "");
+});
+
 test("humanLabels: cleanText trims real values and empties placeholders", () => {
   assert.equal(humanLabels.cleanText("  Wrench  "), "Wrench");
   assert.equal(humanLabels.cleanText("undefined"), "");

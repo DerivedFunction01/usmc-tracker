@@ -6,7 +6,7 @@
  * at the same compact height as the acts. */
 import { useEffect, useMemo, useState } from "react";
 import { ToolbarButton } from "../../primitives/ToolbarButton";
-import { Select } from "../../primitives/Select";
+import { Select } from "../../primitives/form/Select";
 
 export interface UsePaginationOptions {
   initialPageSize?: number;

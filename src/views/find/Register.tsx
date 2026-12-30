@@ -3,6 +3,7 @@ import {
   Badge,
   Button,
   DataTable,
+  DestinationNav,
   Drawer,
   EmptyStrip,
   Field,
@@ -14,6 +15,7 @@ import {
   StatCard,
   StatusDot,
   type DataTableColumn,
+  type DestinationGroup,
 } from "../../ui";
 import {
   itemMatchesSearch,
@@ -61,6 +63,12 @@ interface Props {
   fold?: RegisterFold | null;
   onClearExternalFilter?: () => void;
   onNavigate?: (view: ViewKey, param?: string | null) => void;
+  /** The destination-model index standing on the landing: the
+   * same served groups the rail reads, with the shell's
+   * destination navigation. Absent leaves the index unrendered. */
+  destinationGroups?: readonly DestinationGroup[];
+  destinationActiveKey?: string;
+  onDestinationNavigate?: (key: string) => void;
   /** The filter bar's Scan act: Identify's lookup, standing as the
    * shell's sheet over this destination. */
   onScan?: () => void;
@@ -93,7 +101,7 @@ const journalByPopulation = new Map<string, RegisterJournal>();
  * material standings (Record, Plates, Model, Place, History)
  * arming per material that stands. Identify's lookup stands as
  * the filter bar's Scan act. */
-export function Register({ initialOptions, initialItemId, fold, onClearExternalFilter, onNavigate, onScan, onOpenEntity, operator, polarity = "light" }: Props) {
+export function Register({ initialOptions, initialItemId, fold, onClearExternalFilter, onNavigate, destinationGroups, destinationActiveKey, onDestinationNavigate, onScan, onOpenEntity, operator, polarity = "light" }: Props) {
   const analytics = useAnalytics();
   const counts = useCountSession(null);
   const belowDesktop = useBelowDesktop();
@@ -277,9 +285,17 @@ export function Register({ initialOptions, initialItemId, fold, onClearExternalF
       header: "Status",
       priority: true,
       cellClassName: "ui-cell-nowrap",
-      cell: (r) => (
-        <StatusDot tone={statusTone(r.verification_status)} label={String(r.state_label ?? "Unverified")} />
-      ),
+      // The badge stands only where it discriminates: a row on the
+      // population's declared default state (unverified) carries no
+      // per-row badge; the status filter's counted option carries
+      // that state (RP-423).
+      cell: (r) => {
+        const st = String(r.verification_status ?? "").trim().toLowerCase();
+        if (!st || st === "unverified") return null;
+        return (
+          <StatusDot tone={statusTone(r.verification_status)} label={String(r.state_label ?? "Unverified")} />
+        );
+      },
     },
     { key: "qtyOh", header: "Qty OH", numeric: true, cell: (r) => qtyOhDisplay(r) },
     { key: "qtyReq", header: "Qty REQ", numeric: true, cell: (r) => qtyReqDisplay(r) },
@@ -346,6 +362,15 @@ export function Register({ initialOptions, initialItemId, fold, onClearExternalF
             onClick={() => onNavigate?.("readiness")}
           />
         </div>
+      )}
+      {destinationGroups && onDestinationNavigate && (
+        <DestinationNav
+          variant="index"
+          groups={destinationGroups}
+          activeKey={destinationActiveKey ?? "register"}
+          onNavigate={onDestinationNavigate}
+          ariaLabel="Destinations"
+        />
       )}
       <div className="ui-view-head">
         <h2 className="ui-view-title">Register</h2>

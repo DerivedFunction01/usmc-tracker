@@ -4,7 +4,7 @@
   "display_name": "Generic Full-Size Medium-Roof Fleet Van",
   "asset_class": "vehicle",
   "fidelity_tier": "provisional_proxy",
-  "owner_determination_notes": "Tolerances follow the canonical grounded form (max of tolerance_abs_m and tolerance_pct) under skills/asset_modeling_qa/references/lod-and-budgets.md; class floors in the gate are sanity floors declared as owner determinations.",
+  "owner_determination_notes": "Tolerances follow the canonical grounded form (max of tolerance_abs_m and tolerance_pct) under skills/design/asset_modeling_qa/references/lod-and-budgets.md; class floors in the gate are sanity floors declared as owner determinations.",
   "coordinate_convention": {
     "units": "meters",
     "up_axis": "+Y",

@@ -443,7 +443,7 @@ const PERSONA_REQUIRED_CHECKS = [
 export function checkPersonaDiscoveryFields(personasPath) {
   const findings = [];
   if (personasPath === null || personasPath === undefined || !existsSync(personasPath)) {
-    findings.push(makeFinding("PER-000", "ERROR", `BOUNDED-DISCOVERY-PERSONAS.md not found: ${personasPath}`));
+    findings.push(makeFinding("PER-000", "ERROR", `${personasPath.split("/").pop()} not found: ${personasPath}`));
     return ["FAIL", findings, { present: 0, required: PERSONA_REQUIRED_CHECKS.length }];
   }
   const name = personasPath.split("/").pop();

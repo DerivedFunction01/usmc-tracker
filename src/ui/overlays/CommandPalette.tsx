@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Badge } from "../primitives/Badge";
 import { Button } from "../primitives/Button";
-import { SearchField } from "../primitives/SearchField";
+import { SearchField } from "../primitives/form/SearchField";
 import { Overlay } from "./Overlay";
 import {
   paletteQuery,

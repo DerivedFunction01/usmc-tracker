@@ -77,11 +77,11 @@ export function MapView({
             >
               <span className="ui-map-tile-name">{tile.name}</span>
               <span className="ui-map-tile-count ui-tnum">{tile.count.toLocaleString()}</span>
-              <span className="ui-map-tile-meta">
-                {tile.shortfalls > 0
-                  ? `${tile.shortfalls} shortfall${tile.shortfalls === 1 ? "" : "s"}`
-                  : "nominal"}
-              </span>
+              {tile.shortfalls > 0 && (
+                <span className="ui-map-tile-meta">
+                  {`${tile.shortfalls} shortfall${tile.shortfalls === 1 ? "" : "s"}`}
+                </span>
+              )}
             </button>
           ))}
           {tiles.length === 0 && <div className="ui-mapview-empty">No places in this pack.</div>}

@@ -33,7 +33,7 @@ writeFileSync(
   [
     `export * as packio from ${JSON.stringify(join(ROOT, "src/core/packio.ts"))};`,
     `export { OfflineZipAssetsAdapter } from ${JSON.stringify(join(ROOT, "src/adapters/offline-file/assets.ts"))};`,
-    `export { hydrateSpatialZip } from ${JSON.stringify(join(ROOT, "src/ui/media/zipHydrator.ts"))};`,
+    `export { hydrateSpatialZip } from ${JSON.stringify(join(ROOT, "src/ui/media/viewer/zipHydrator.ts"))};`,
     "",
   ].join("\n")
 );

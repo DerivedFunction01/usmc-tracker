@@ -10,7 +10,7 @@ import {
 import { sha256Hex } from "./hash";
 import { todayIso as today } from "./utils/dates";
 import { getCountPolicy } from "./queries";
-// getCountPolicy is defined in queries.ts; the act layer reads the
+// getCountPolicy is defined in queries/index.ts; the act layer reads the
 // served policy through it on every act.
 import type { TrackerStore } from "./store";
 

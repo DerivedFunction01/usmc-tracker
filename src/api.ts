@@ -10,6 +10,10 @@ import {
 } from "./core/sessions";
 import type { VarianceReasonCode } from "./core/domain/governance/countContracts";
 import type { SessionIdentity } from "./core/domain/persistence";
+import {
+  listTurnoverSnapshots, putTurnoverSnapshot,
+} from "./core/waveA/waveAStateAdapter";
+import type { TurnoverSnapshotRecord } from "./core/waveA/types";
 
 export const api = {
   version: 1,
@@ -74,6 +78,8 @@ export const api = {
     };
   },
   async exportRecordsPack(identity: SessionIdentity) { return store.exportRecordsPack(identity); },
+  async putTurnoverSnapshot(rec: TurnoverSnapshotRecord) { return putTurnoverSnapshot(rec); },
+  async listTurnoverSnapshots(packId: string) { return listTurnoverSnapshots(packId); },
   async exportAssetDelta(identity: SessionIdentity) { return store.exportAssetDelta(identity); },
   async plateImageUrl(plateId: string) {
     const images = store.plateImages(plateId);
