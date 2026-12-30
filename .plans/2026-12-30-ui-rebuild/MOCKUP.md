@@ -36,6 +36,14 @@ lane inventions:
 - The viewer control set (section 5): mode, framing, and visibility
   controls on the focus viewer and the 3D display, from the same
   references.
+- Workspace frames (section 3.6): the Editor Area's interior is a
+  frame workspace, from Eos's workspace model: frames the user
+  arranges, each frame holding tabs with one display per tab, tabs
+  dragged between frames, and a snapshot saving the whole
+  arrangement. This replaces the single tabbed pane (one display at
+  a time, mutually exclusive), which the owner named as the defect.
+  The single-pane builds stand as the fragment library the frame
+  builds compose from; no candidate stands single-pane.
 
 ## 1. Frame (priced once, identical in every candidate)
 
@@ -78,6 +86,13 @@ carried into the study as classes so content can stand in it.
   PanelRight), 36px, icons 16. They name the three collapsible
   regions the frame carries. Road not taken: omitting them leaves
   the locked diagram's named slot empty.
+- Snapshot control: in the layout slot, after the three region
+  toggles: a Camera IconButton (36px, icon 16) and the standing
+  arrangement's name at caption size, muted ("Snapshot 1"). Frame
+  layouts and snapshots live in the Title Bar's layout controls
+  (SPEC, workspace frames); the control stands in every candidate
+  at the same form, and the arrangement it names is the
+  candidate's own.
 - Window buttons: three IconButtons (Minus, Square, X), 36px,
   icons 16, at the bar's right edge, per the owner's diagram.
 - Activity entries: four buttons, 48px tall, Lucide 20 (the kit's
@@ -226,6 +241,52 @@ canvas wrap with the framed depiction, and a legend row
 (hotspot label: numbered badge + the item's uid, its zone as
 muted text).
 
+### 3.6 Workspace frames
+
+The Editor Area's interior, priced once; the candidates differ
+only in arrangement (section 7). Study compositions over kit
+tokens (the mx-ws, mx-frame classes), because the kit carries no
+frame member yet; the compositions ride kit tokens and the kit's
+tab member, so the look is the kit's.
+
+- Workspace: flex row or column filling the Editor Area, bg
+  token; frames split across (flex row) and down (flex column),
+  separated by 1px border-token rules. The editor-level tab row
+  and breadcrumb row retire in the frame form: each frame's tab
+  bar is its tab row, and the selection's crumb stands in the
+  Panel identity. Road not taken: keeping one editor tab row over
+  the frames duplicates the frame tab bars (a second tab system
+  over the same displays).
+- Frame: flex column, surface, overflow hidden. Tab bar:
+  min-height 35px (the frame's tab region metric), bottom
+  border, the kit's SectionTabs underline form carrying the
+  frame's assigned displays, the fronted display's tab standing
+  active. Content: own scroll, padding space-2, bg token; a
+  display whose form is edge-to-edge (table, 3D dock) stands
+  flush (padding 0, surface).
+- Split affordances: at each frame tab bar's right edge, two
+  borderless IconButtons, 28px, icons 14: split right
+  (PanelRight), split down (PanelBottom). They are the standing
+  affordance for the arrangement acts; in the study they stand
+  priced and inert, as every control stands in a study file.
+- Frame-size forms: a display stands whole inside its frame
+  with internal scroll; two priced reductions ride the frame
+  context: the 3D stage's min-height drops from 320px to 180px,
+  and view stacks tighten to gap space-2. What retires first as
+  a frame shrinks is the display's own density control's
+  business (a dashboard frame at Summary density, a table frame
+  at Compact), never the chrome's.
+- Activity Bar in the frame form: its buttons stand as the
+  display palette; the active state marks the candidate's home
+  display (the display the arrangement fronts in its lead
+  frame).
+- The graded dimension: arrangement. Frame count, split
+  orientation, which displays stand together, whether a side
+  region stands as a frame, simultaneous legibility at the
+  sizes the split gives, frame chrome weight, and how the
+  Panel strip and the focus viewer hold up inside a divided
+  workspace.
+
 ## 4. Panel: the selection strip
 
 The Panel carries the selected item's datasheet
@@ -325,14 +386,31 @@ in the manifest). Sources:
 ## 7. Variants
 
 Shared: the frame, the chrome, the five displays, the content,
-the selection. Deltas only:
+the selection. Deltas only. Under workspace frames every
+candidate stands multi-frame; the home display names the
+arrangement's lead display, and each frame's tab bar carries
+its assigned displays with the fronted one standing.
 
-| | Home display | Panel form | Viewer placement and default | Sidebar deltas |
+| | Arrangement (frames) | Panel form | Viewer placement and default | Sidebar deltas |
 | --- | --- | --- | --- | --- |
-| V1 Dashboard-first | Dashboard (Detail standing) | Full, 200px | Secondary Bar, Context | Primary: displays nav + fleet by type standings; Secondary: viewer over deadline queue |
-| V2 Table-first | Table (Compact standing) | Strip, 96px | Focus tab, Isolate | Primary: places tree (Bay 3 standing); Secondary: deadline queue + work packages |
-| V3 Sheet-first | Sheet (Labels standing) | Full, 200px | Secondary Bar, Isolate | Primary: the dashboard as a summary (stat cards stacked + legend); Secondary: viewer over deadline queue |
-| V4 3D-first | 3D display | Mid, 144px | The 3D display itself, Context | Primary: the population as a cell grid (16 of 60, selection standing); Secondary: deadline queue + depiction plate |
+| V1 Dashboard-first | The owner's example arrangement: two columns. Left: Dashboard over Table. Right: Sheet over 3D | Full, 200px | Secondary Bar, Context | Primary: displays nav + fleet by type standings; Secondary: viewer over deadline queue |
+| V2 Table-first | Table frame at full height (flex 1.5); right column: Focus frame over Dashboard frame | Strip, 96px | A workspace frame (Focus), Isolate | Primary: places tree (Bay 3 standing); Secondary: deadline queue + work packages |
+| V3 Sheet-first | Sheet frame (flex 1.4); right column: 3D frame over Table frame | Full, 200px | Secondary Bar, Isolate | Primary: the dashboard as a summary (stat cards stacked + legend); Secondary: viewer over deadline queue |
+| V4 3D-first | No Primary Side Bar: the grid stands as a workspace frame (flex 0.55); right column: 3D frame over Dashboard frame | Mid, 144px | The 3D display itself, Context | Primary region stands as a frame (the side-region-as-frame test); Secondary: deadline queue + depiction plate |
+
+Frame tab assignments: every frame carries two tabs, the
+fronted display and one alternate, so each frame's tab bar
+reads as a working tab bar, not a label: V1 Dashboard frame
+[Dashboard, Sheet], Table frame [Table, Grid], Sheet frame
+[Sheet, Dashboard], 3D frame [3D, Focus]; V2 Table frame
+[Table, Sheet], Focus frame [Focus, 3D], Dashboard frame
+[Dashboard, Table]; V3 Sheet frame [Sheet, Table], 3D frame
+[3D, Focus], Table frame [Table, Dashboard]; V4 Grid frame
+[Grid, Table], 3D frame [3D, Focus], Dashboard frame
+[Dashboard, Sheet]. The grid display (the population as
+session cells under a "Fleet" head with the shown count)
+stands only where a frame or the single-pane V4 sidebar
+carried it; its cell form is the kit's session cell.
 
 Deadline queue (shared block): nine rows, one per deadlined
 vehicle: status dot, uid mono, severity badge right; the
@@ -365,4 +443,13 @@ after the round.
 ### Round 1
 
 Standing: pending the comparative Challenge pass over the four
-built candidates.
+frame builds. The pass grades comparatively: a ranking,
+per-variant findings on the census legs (title duplication,
+sibling gaps, explanatory prose, density, simplistic form), the
+viewer dimension (placement, framing default, control
+placement, depiction legibility at focus zoom), and the
+arrangement dimension (simultaneous legibility, frame chrome
+weight, the Panel strip and the focus viewer inside a divided
+workspace). The single-pane builds stand superseded by the
+frame builds as candidates; their fragments are the frame
+builds' content.
