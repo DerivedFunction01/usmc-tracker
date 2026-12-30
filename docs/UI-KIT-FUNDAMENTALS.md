@@ -332,10 +332,27 @@ the owner's own diagram:
 - **Primary Side Bar** beside it.
 - **Editor Area**: tabs, breadcrumbs, content.
 - **Panel** under the editor, where VS Code carries Problems,
-  Output, and Terminal. The owner rules this panel will be used
-  for a different purpose; the purpose is not yet named and
-  stands open on this record. No purpose is invented for it
-  here.
+  Output, and Terminal. The panel is the selection strip: the
+  selected item's datasheet and parameters, persistent across
+  views, standing whichever display is in front.
 - **Secondary Side Bar** at the right.
 - **Status Bar** across the bottom.
+
+The frame is VS Code's; the content model is Eos's. The regions
+hold live views onto the one population of items, not
+destinations. The Editor Area's tabs are displays of the
+population, each a format of the same data: a dashboard display
+carrying the population's standing state at a glance, live;
+table and grid formats; the spatial sheet, items laid out as
+they physically sit with live status on each object and
+selection made from the sheet; and the 3D view, the population
+and its setting in 3D, live-linked to the same data, a display
+among displays and never a separate picture or a separate data
+path.
+
+The Panel's selection strip is the Eos CIA role. The command and
+search function does not move into it: search stays in the Title
+Bar's Command Center (§8). Density is a display's own control:
+how much of the population a display shows is set on the
+display, so a surface never has to show everything at once.
 
