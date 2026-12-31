@@ -878,7 +878,10 @@ Priced keeps, with their reasons:
   prefix names what the date is.
 - Tile meta (model, zone): the tile's own record; tiles
   migrate between zones in the live surface, and the meta
-  is read out of zone context.
+  is read out of zone context. (Struck by the section
+  12.3 re-census: the zone segment is standing text
+  repeated per tile; the meta now carries the model
+  only.)
 
 Rules the build inherits: one state vocabulary across
 cards, legends, badges, and tiles; a label takes the kit
@@ -1163,3 +1166,402 @@ Two items bar a fully clean grade: the pack-owned plate
 stratum (section 9, its cure routed to the pack) and the
 scrollbar perceptibility proof, which stands as a
 build-stage obligation in 11.2.
+
+## 12. Responsive row, shell edges, text re-census, viewer icon form, density
+
+Owner-directed pass, 2026-12-31. The winner's cured forms
+from section 11 stand except where this section names a
+supersession. Captures stand in the lane's capture set;
+the fold states stand in mockup-hybrid-final-fold.html
+beside the winner.
+
+### 12.1 The responsive row (kit member: FoldRow)
+
+Derivation. The specimen is the Steam Power kit's list
+row (steampowernj: packages/ui/src/layout/ListRow.tsx;
+its anatomy sheet packages/ui/src/styles/layout/
+list.css; the anatomy pinned by packages/ui/src/layout/
+specs/list-row-anatomy.test.ts). Taken: the wrap valve
+itself (the row is a flex row with wrap, and a region
+that cannot share the line at its natural measure stacks
+whole onto its own line); content-measure flex for the
+yielding region (flex from a content basis, never a zero
+basis; the specimen's own record convicts the zero-basis
+form for starving the label); the no-clip rule (no slot
+ellipsizes: a column wraps, or the row stacks); the row
+carries its own hairline separation; the anatomy has one
+home. Changed: the specimen's two regions (main,
+trailing) generalize to N columns with declared roles;
+its single implicit fold becomes ordered fold steps by
+declared priority; the folded region is not one block
+but a composed second line (the folded columns in
+declared order); and the fold state is driven by priced
+thresholds on the row container's own width, where the
+specimen leaves folding to per-row fit. In a table,
+per-row fit folds different rows differently and exiles
+the wrong column first (measured on the winner before
+the cure: at the standing width, rows with long Items
+exiled Status while short-Item rows held it); the state
+must be uniform across a table's rows, so the state is
+priced, not emergent.
+
+The member's contract:
+
+- Column roles: anchor-left (holds line 1's left, never
+  folds), anchor-right (holds line 1's right by an auto
+  margin, never folds), and foldable columns each with a
+  fold priority (priority 1 folds first). A fixed leading
+  element (a state dot, a plate) is not a column and
+  never folds.
+- Trigger: the row container's own width (container
+  queries in the study; the build derives the same
+  states from the container's measure). Never the
+  viewport, never a device name.
+- Thresholds derive from content floors: a column's
+  floor is its min-content width including cell padding,
+  measured on the standing population at the standing
+  density. T1 (the first fold) is the sum of all floors
+  plus the line's gaps; each later threshold is the sum
+  of the floors still standing on line 1 plus their
+  gaps; the anchors' floor is the two anchors plus one
+  gap.
+- States. State 0: one line; a foldable column may still
+  wrap its own text at word boundaries inside its range
+  (section 11.5's behavior, standing in this state
+  only). State k: priorities 1..k stand on line 2, in
+  declared order, from the row's left inset. An anchor
+  that folds (only the datasheet pair's value can) drops
+  its auto margin on the folded line and stands at the
+  left inset. End state, below the anchors' floor: the
+  member stops folding and the surface's root scrolls
+  horizontally at the anchors' floor width; the scroll
+  stands only here.
+- The two-line form's price: column gap space-2, line
+  gap space-1, cell padding unchanged. Row heights at
+  compact density, measured: one line 27px; state 1,
+  53px; state 2, 53px (64px where the folded Item itself
+  wraps to two lines). The header row folds in the same
+  state at the same thresholds, so a folded column's
+  header stands over its folded line (two-line header
+  58px). Selection: the row's tint spans both lines (the
+  row is one element); the standing selection and hover
+  forms are unchanged. Floors are measured per density;
+  thresholds recompute from the floors at the density in
+  force (the study prices compact, the standing
+  density).
+
+The population table (the frame table), priced
+instance. Roles: ID anchor-left; Item fold 1; Meter or
+Qty anchor-right; Status fold 2. Floors on the winner
+population at compact density, measured in place
+(min-content including the 16px cell padding): ID 88.9
+(the 11-character uid), Item 71.4 (its longest word),
+Meter or Qty 105 (its header; the cells stand under
+it), Status 73.4 (the widest badge, COND B). Thresholds:
+T1 362.7, T2 283.3, anchors' floor 201.9 (the table's
+minimum width re-prices from 364 to 202). The standing
+frame gives the root 362.9px: state 0 stands there by
+0.2px, with Item wrapping at word boundaries (section
+11.5's form); a narrower split folds Item, which is the
+member working as priced. The stress population derives
+its own set by the same rule (floors 155.1, 97.4, 105,
+73.4; T1 454.9, T2 349.5, anchors' floor 268.1), carried
+in the fold study file; every state verified uniform
+across all 26 rows in both populations.
+
+Supersessions against section 11.5, named: for the
+frame table, the fold supersedes (a) the colgroup's
+preferred widths (removed; the columns are
+content-driven under the member), (b) the rule that
+past the priced minimum the table scrolls horizontally
+inside its root (the scroll now stands only below the
+anchors' floor, at 202), and (c) Item's word-boundary
+wrap as the narrowing answer (it stands in state 0
+only; below T1, Item folds instead of compressing). The
+general table (the table display at full width) keeps
+section 11.5 entire: its columns stand at full width
+and horizontal scroll past the minimum is its priced
+answer. Basis: the fold serves containers that narrow
+by arrangement (frames, bars), whose rows must stay
+whole at every width the arrangement allows; the full
+display's scanning geometry (one header, aligned
+columns) is that display's value, and its width is the
+editor's, not a split's.
+
+Queue rows: the member's roles stand (state dot
+leading-fixed, uid anchor-left, severity badge
+anchor-right) and the fold set is empty by price: every
+element is identity or state, and a folded badge would
+read as a second record's state. Floors: 171 at the
+winner's uids, 232 at the stress uid (21 characters),
+both under the bar's 247px row box; the rows hold one
+line at both (fold study). The end state below the
+floor is the queue's standing internal scroll; the
+bar's fixed 260px width keeps the floor unreachable in
+the standing shell.
+
+Datasheet pairs: label anchor-left, value anchor-right
+within the pair; the pair's floor is the label's floor
+plus the value's min-content plus one gap (the Location
+pair: 141, from Maintenance at 78). On the Panel strip,
+the strip's whole-group wrap (section 11.5) fires
+before any pair is capped, so the fold stands priced
+and untriggered there; it triggers where a pair's width
+is capped (the full Panel form's fixed key-value
+columns). The fold study carries the Location pair at
+its natural 169 and folded at 130. The identity pair is
+not a key-value row: the name is anchor-left and the
+uid fold 1. The badge cluster is a state group, not a
+row, and carries no roles.
+
+Build price: one kit member (the row, its role props,
+the threshold derivation from declared floors, the
+state form in the kit's table and row sheets) plus the
+three adoptions (frame table, queue row, datasheet
+pair): 6 hours. The member renders native table
+semantics where the surface is a table; the study's
+flex form prices the geometry.
+
+### 12.2 Shell edge census and cure
+
+Measured on the committed winner at 1440 (the owner's
+observation: the program identity at the Title Bar's
+top-left reads flush at the corner). Title Bar: padding
+12 (space-3) at both ends; the leading element is the
+borderless Menu IconButton, its box at 12, its glyph at
+22; the title text at 60. Trailing edge: the Close
+button's box 12 from the right, its glyph at 22.
+Status Bar: padding 12 at both ends; the status dot at
+12; Day 12 from the right. Activity Bar head: the first
+act's glyph centered in its 48px cell (14px from the
+bar's left edge, 14px below the cell's top); foot: the
+settings glyph the same in the bottom-edge zone.
+Verdicts: the Activity Bar stands (a centered-glyph
+rail; its insets are the cell's own). The bars convict
+on the owner's ruling: a borderless glyph at a 12px bar
+inset reads as no inset at the corner. Cure: the
+shell's bars carry one priced edge inset, space-4
+(16px), at both ends of both bars; the Menu glyph now
+stands at 26, the title at 64, the Close glyph 26 from
+the right, the status dot at 16, Day 16 from the right.
+Recorded as a shell rule in SPEC.md (Shell layout). The
+breadcrumbs region (12px) is frame-internal, priced in
+section 1, and stands; the side bars' heads stand as
+priced in 11.4.
+
+### 12.3 Text re-census (the flipped default)
+
+The discipline's presumption inverts (owner ruling,
+2026-12-31): text defaults to cut; a standing text
+element stands only as a priced keep with its reason,
+and a standing string repeated across sibling elements,
+cards, rows, or regions convicts at bar zero. The
+exemption is narrow: a repeated value that varies with
+the record it stands on is data and does not convict; a
+string identical regardless of its record is standing
+text and does.
+
+Re-census of the cured winner: 267 rendered text
+elements, 206 distinct entries (section 11.1's census
+read 291 and 238 before this pass). One convicted
+class: the sheet tiles' meta carried the zone name as a
+suffix on every tile (16 nodes: Ready line five times,
+Deadline lot four, and the rest), a standing fact
+stamped per card under a zone head that already carries
+it once. Cure: the meta carries the record's own part
+only (the model); the zone name stands once, at the
+zone head. The priced keep section 11.1 carried for the
+tile meta is struck (12.3's annotation there); the
+ruling supersedes it.
+
+Every other repeated string is data under the
+exemption, each class with its basis: the state words
+on records (FMC, NMCM, NMCS, Hold, COND A to C, P1
+CRIT, P2 HIGH, WAIVED) vary with the record they stand
+on; a uid or name standing on several surfaces
+(MT-HV-C-013 on the table, both hotspot lines, the
+Panel, the queue) is the one selection or the one
+record depicted on each surface, the hybrid's
+one-selection model; ARCH-HMMWV-CARGO on both viewer
+surfaces is the selection's plate; Bay 3 as a hotspot
+value is the selection's location (the zone head's Bay
+3 is the name's own one standing). The tooltip names
+(section 12.4) are the controls' names, one per
+control, standing in the tooltip channel only.
+
+Priced keeps after the re-census (each stands once per
+its own component or surface): the pack title (its one
+place); the view titles Motor pool and Population; the
+display tab names (a tab names its display wherever
+the workspace puts it; Table stands in two frames' tab
+lists because a display can stand in any frame); the
+column headers; the datasheet field labels; the legend
+name Readiness on each surface that renders the scale
+(the legend component names its scale where it
+stands); the Objects caption and its Status and Labels
+options (the segmented member's text form; the icon
+conversion of section 12.4 is scoped to the viewer
+groups); the SearchField placeholder Search on both
+fields (the member's own text, one form); Prev and
+Next (the PaginationBar member's labels); Page 1 of 21
+and Shown 26 of 528 records (pagination state); Pack
+mounted, 528 records, Data as of 2026-12-20, Day (the
+Status Bar's priced set); Snapshot 1 (the arrangement's
+name); the stat card labels and their glosses; the
+side titles Standing, Viewer, Deadline queue. Struck
+from section 11.1's keeps: the viewer control captions
+and options (converted in 12.4), the Density caption
+and options (converted in 12.5), and the tile meta
+(above). The floorplan plate's text stratum stands as
+section 9 records it: pack-owned, routed, not the
+winner's text.
+
+### 12.4 Viewer icon form and the Tooltip member
+
+The viewer's three control groups (Mode, Framing,
+Visibility) stand in icon form in both placements (the
+Focus frame's toolbar units and the Secondary Bar's
+viewer rows); their captions and text options are cut.
+The groups stand as quick-toolbar groups: borderless
+icon buttons (34 by 28, glyph 16) at gap space-1, the
+standing state in the accent-soft fill with accent ink,
+no container border and no container clip. One finding
+shaped the form: the kit segmented container clips at
+its own box (overflow hidden), which clipped the
+buttons' tooltips whole (measured: the pseudo-element
+computed visible and painted nothing outside the
+container); the quick-toolbar group carries no
+container box, so nothing clips the tooltip, and the
+form is the CAD quick toolbar the owner named. The
+segmented member's form stands for text segmented
+controls (Objects) unchanged.
+
+Glyph derivations (the build inherits these as kit
+assets):
+
+- Mode, 3D perspective: Lucide Box (route 1, a single
+  glyph carries it).
+- Mode, 2D plan: composite from Lucide parts (route 2):
+  the Square rect with a centered inner rect at 7 units
+  (the plan of a solid: its outline and inner edges),
+  where no single glyph separates plan from a plain
+  shape.
+- Framing, Selection: Lucide Focus (route 1): the frame
+  corners with the center dot, the selection framed.
+- Framing, All: Lucide Scan (route 1): the same corners
+  bare, the whole extent. The pair differs by the dot
+  only, which is the distinction itself.
+- Visibility, In context: composite (route 2): Lucide
+  Grid2x2 (rect and cross) with the near-left cell
+  filled: the selection standing among its neighbours.
+- Visibility, Isolated: composite (route 2): one filled
+  rect centered at 10 units, nothing around it: only
+  the selection stands.
+- Visibility, Hidden: Lucide EyeOff (route 1).
+
+The three visibility glyphs differ in silhouette (a
+grid with one filled cell, a lone filled square, a
+struck eye); the two framing glyphs differ by the
+center dot; the current state reads from the
+accent-soft fill with no text standing. Captures at
+control scale and in situ stand in the fold study file
+and the lane's capture set.
+
+The Tooltip member (kit addition, priced here): every
+icon-only control carries a tooltip naming it; for a
+state control the name is the control's name and its
+state (Mode: 3D perspective; Framing: Selection;
+Visibility: In context; Density; Split right). Form:
+caption size at 600, surface text on the ink ground,
+padding space-1 by space-2, radius-sm, the shadow
+token, no border, one line. Behavior: it appears after
+a 600ms hover (long enough that a pass across a toolbar
+teaches nothing by accident, short enough to teach on
+a first deliberate hover; the CAD convention) and on
+keyboard focus; it dismisses on leave, on focus loss,
+and on activation. Placement: below the control,
+centered, 6px clear; for the Activity Bar's rail, to
+the right (the rail's own form). The build renders
+tooltips in the shell's overlay layer, never inside a
+clipped region (the segmented clip above is the
+specimen); the study carries the CSS form on the
+control. Tooltip text is standing text and stands under
+section 12.3's default: a name, never a sentence.
+Application in the winner: the viewer groups (14
+buttons), the density trigger, and every standing
+icon-only act (Title Bar 8, frame split acts 6,
+Activity acts 4 at right placement, Settings at right
+placement): 34 names, each the control's own aria name
+carried in the visible channel.
+
+Kit prices: the Tooltip member, 2 hours; the
+quick-toolbar group form and the seven glyphs as kit
+assets, 2 hours (the composites are priced as assets
+with their recipes above).
+
+### 12.5 Density: the merged search row
+
+Measured on the committed winner: the Population
+toolbar wrapped. The search field stood at its 150px
+cap on the first line (about two fifths of the 363px
+row) and the density unit (caption plus three text
+options, 225px) wrapped to a second line under it; the
+first line's remaining 213px stood empty. That is the
+pattern the owner named: a partial-width field with its
+controls exiled to a separate row.
+
+Cure: the density control stands in the search row as
+an icon dropdown. The row composes from measured
+widths: the SearchField at its priced cap (150px; it
+does not stretch to fill), gap space-2, the dropdown
+trigger (a 36px icon button carrying the standing
+level's glyph and a 12px ChevronDown), and the row's
+remainder standing empty by price (the table's
+breathing room, not an accident of wrap). The toolbar
+stands one line at the frame's width (verified: search
+and trigger share a line at desktop and tablet). The
+trigger shows the standing level by its glyph's state
+form: Compact four lines (at 5, 9.7, 14.3, 19),
+Standard three (5, 12, 19), Detailed two (6.5, 17.5),
+authored from line parts in the Rows family's form;
+the levels differ in count and spacing together, so
+the standing level reads without text. The menu
+(priced): surface ground, border, radius-sm, the
+shadow token, padding space-1, min-width 168, opening
+below the trigger at space-1 clear; its items carry
+glyph and name (Compact, Standard, Detailed: the
+control's vocabulary in its menu; the names stand in
+the menu only), the standing item in the accent-soft
+fill with accent ink. Choosing a level sets the
+trigger's glyph and, in the study, the table's density
+class (Compact carries the compact padding; Standard
+and Detailed stand at the kit's table padding in the
+frame table; Detailed's Part and NSN columns belong to
+the full display per section 3).
+
+The standalone density row is removed wherever it
+stands: in the winner it stood as the wrapped second
+line, now gone; the set's other candidates stand as
+graded and are not cured. The sweep for the pattern (a
+partial-width field with its controls exiled to a
+separate row) across the winner: the Title Bar's
+Command Center is a capped field by its own price
+(min(560px, 100%), section 2), flanked by its slots in
+the same row, not the pattern; the Sheet toolbar
+carries no field (its Objects unit and legend share one
+row); the Focus frame's header row carries badges
+(data) and its toolbar the controls, the MediaViewer
+member's two rows by form, no field standing partial;
+the Secondary viewer's rows each carry one control
+group in a 260px bar that has no search row to join
+(the expected form joins an existing control row; the
+bar's groups are its rows). One instance stood, and it
+is cured. The placement rule stands in SPEC.md (Content
+model): density is a display's own control whose
+standing form is the icon dropdown in the display's
+search row.
+
+### 12.6 Challenge
+
+Standing open at this section's first commit; the
+rounds record here.
