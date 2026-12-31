@@ -1,0 +1,535 @@
+# Frontend Track
+
+This track carries the frontend spec entire. The index (`SPEC.md`)
+maps it; the build sequence stands in `MASTER-PLAN.md`. Statements
+stand once, here. Sources: the pre-conversion spec at 6e5b25b6, the
+winner record (`archive/MOCKUP.md`), the coverage census
+(`archive/COVERAGE.md`), and the ratified competitions record
+(`COMPETITIONS.md` sections 14 to 21). Where a competition decided a
+form, the decided form stands here as spec; the competition record
+carries the rounds and grades.
+
+## Shell layout
+
+The frame is the VS Code layout, hybrid with the ETC Eos content
+model. Regions, in standing order:
+
+- Title Bar: program identity at the top-left corner, the menu, the
+  Command Center (search and command), layout controls (including
+  the Views control), and the window buttons. Height 40.
+- Activity Bar: the window launcher (see Bounded composition). The
+  Settings entry stands on its bottom edge, the named non-panel
+  exception.
+- Primary Side Bar: a window region standing beside the editor; in
+  the default view it carries the dashboard composition.
+- Editor Area: the windows' home; in the default view, the winner's
+  frames.
+- The Panel: the selection strip only. A fixed strip under the
+  editor, 96 tall, carrying the standing selection's datasheet and
+  parameters. It is chrome, not a tile, and never a composition
+  target.
+- Secondary Side Bar: a window region standing beside the editor;
+  in the default view it carries the context viewer over the
+  deadline queue.
+- Status Bar: 26 tall. The pack component carries pack status only
+  ("No pack mounted" when none stands). Pack management stands in
+  Settings, never behind the chip.
+
+Side bars are fixed regions; they never scroll with the page, and
+their content scrolls internally only. The framable axis is closed:
+no region outside this set is framable, and no new chrome region is
+created by a tile.
+
+Frame prices, standing: Title Bar 40, Panel 96, Status Bar 26,
+every display toolbar row 40, the Table display's FilterBar row 40.
+Pane content inset is space-2 (8 px) on every edge of every pane.
+Title and Status Bar edge inset is `0 var(--space-4)`.
+
+The Settings surface stands outside the tile system: not placeable,
+not saved in a view, not a link consumer. Its sections are
+application preferences, Packs (pack management and intake), and
+Import/Export. Its ruled form is the cured original
+(`COMPETITIONS.md` section 16, candidate settings-c): scoped
+preferences in Settings with provenance; pack lifecycle behind the
+chip's status only, with management in the Packs section; uploads
+as data acts in the surfaces whose data they change, with pack
+intake in Packs; the write credential presented at the write act
+only; apparatus gated on a pack existing; dangerous acts armed
+(the Unload act, armed as "Unload pack?", stands in Packs; Clear
+configuration is armed); real file inputs and a Last export line
+stand; the Standing column is named, with a badge per row; the pack
+table scrolls at tablet inside a 560 minimum width; the Default
+pack select carries display names; seed provenance reads as Seed
+scope. The Settings surface's outbound contract stands under Saved
+views and the link law: it emits pack identity and version, mounted
+or unconfigured state, publish started and completed, source
+change, and preference change through the shell's standing status
+channel.
+
+No AI assist surface stands in the rebuild. The inherited AI row is
+deleted entire; the headless seam's disposition is a backend
+obligation (see the backend track, Obligations).
+
+## Content model
+
+Regions hold live views onto the one population. Dashboard, table,
+spatial sheet, and 3D are first-class displays of the same data;
+no display owns a copy of the population. The shell and navigation
+hold no population state and derive nothing from the whole
+population; each display pulls its own bounded slice on demand, by
+named slice, derivation, or payload query. Mounted is not the
+defect; coupling is.
+
+The population's displays:
+
+- Dashboard: a composition surface whose content is chart tiles
+  (see Charts). The winner's dashboard summary is its default
+  composition.
+- Table: the full-width tabular display; its narrowing response is
+  horizontal scroll (see Responsive row).
+- Sheet: the spatial sheet display, leading at Labels in the
+  default view.
+- 3D: the scene display (see the backend track, Scene contract).
+- Focus viewer: the selection's depiction (see Focus viewer).
+- Deadline queue: the queue display standing in the default view's
+  Secondary Side Bar under the context viewer.
+- Places tree: stands as a tile (see Tile roster), tree-a form,
+  with the roster-reconciliation cure standing.
+- Grid: does not stand. The grid display was decided against
+  (`COMPETITIONS.md` section 15.9). Its re-entry condition: the
+  pack's actual depiction thumbnails on the kit session-cell
+  member, ID no-wrap, a bottom-anchored foot, and Detailed adding
+  a field.
+
+## The default view
+
+The winning mockup (`mockup-hybrid-final.html`, cured form) is the
+default view and the reproduced form. Bounded composition changes
+placement law, not this face: the winner's frames and placements
+stand as default placements, not fixed assignments.
+
+The default view, as ratified: three frames in the Editor Area
+(spatial Sheet leading at Labels; a stacked column of Table over
+the Focus frame fronting the floorplan at Mode 2D and Context);
+the dashboard summary composition in the Primary Side Bar; the
+Context viewer with axonometric depiction over the deadline queue
+in the Secondary Side Bar; the Panel strip at 96. The owner's
+approval of the cured face stands (2026-12-31).
+
+Winner cures carried as spec: the text census discipline (see Text
+discipline); the gap ledger closed per variant; the scrollbar
+priced at 5 px in overlay form (fundamentals section 9), its
+perceptibility proof a build-stage obligation, since headless
+captures cannot evidence it.
+
+## Bounded composition
+
+Adopted in bounded form (owner ruling, 2026-12-31). The model:
+
+- The Activity Bar is a window launcher in the taskbar sense: an
+  icon opens a window; each open window carries its rail entry.
+  A window's rail entry is a kit form: its name is the window's
+  name, "Window" until saved.
+- A window is a user-arranged pane tree. A split node carries an
+  axis, a ratio, and children; a leaf is a pane. A pane holds one
+  tile; where a pane carries more than one tile, they stand as a
+  stack with a fronted tile, and the pane's tabs stand inside the
+  pane. Composition rule, unchanged by the chrome competition:
+  tabs inside the pane; the standing in-panel chrome form won
+  (`COMPETITIONS.md` section 14, form A).
+- Any tile is placeable in any pane of any window.
+- A per-pane collapse act is a separate priced act. It does not
+  stand until priced. Its form, when priced: one borderless kit
+  icon button in the pane's acts cluster, and a restore surface
+  outside the collapsed pane.
+- Window scroll: the window's stacked column scrolls as one region
+  with pane minimums enforced (`COMPETITIONS.md` section 15.1,
+  scroll-a). Cures standing: a below-fold pane is announced; the
+  scrollbar stands on the column's right edge; Focus and Queue
+  minimums stand repriced to the measured 426 and 321; the queue's
+  internal scroll at its floor is carried in. Window scroll is an
+  option: a per-window display-state value with a Preferences
+  default (see the backend track, Toggle layout).
+- The new-window face (`COMPETITIONS.md` section 20): a new window
+  is an empty pane carrying the tile picker, rendered from the
+  tile registry. The picker is a kit member rendered from the
+  registry, never a second list. The nine tiles of the tile
+  roster stand in it; the two chart picks carry distinct glyphs
+  (bars, clock). Zero-window state: no windows stand, the side
+  bars retire, the Panel stands empty, the Status Bar keeps the
+  mounted pack's status. First-run state: the picker stands, both
+  side bars stand empty, the title reads "Inventory Tracker", the
+  Status Bar reads "No pack mounted" with a neutral dot. The
+  priced limit C14 is closed by this face: its cost is one
+  registry-rendered roster surface and one rail entry per window;
+  no new navigation or surface class is bought, and Settings
+  stands outside it unchanged.
+- The split act is the pane-floor arbiter: a split that would push
+  a standing pane below its floor is refused at the act, with
+  tabbing offered.
+- Size law is enforceable at the act boundary and inside each
+  tile's own forms only; it stands recorded as unenforced in the
+  composed interior (priced limit C16).
+
+## The tile contract
+
+A tile is the implementation of one design portion, standing in a
+pane. The composition class is a tile; the Panel is not one.
+
+Link surface: the standing selection (global, both ways), the open
+pack and its mounts as scope, and shared filter state.
+
+Every tile implements:
+
+- Stable identity: tile id, portion, icon, and name, each in one
+  place.
+- Bounded slice pull on demand: named slice, derivation, or
+  payload queries; never a whole-population pull.
+- Selection out and selection in.
+- A link declaration: what it publishes and what it consumes,
+  including chart cross-filter terms.
+- Serializable per-tile display state, restorable without data.
+  Display state is keyed by the user-visible instance id created
+  at placement, never by pane.
+- Size behavior: a declared minimum per axis and a response below
+  it per axis (fold, scroll, summary reduction, or enforced pane
+  minimum). The squish is a barred defect form. A tile spec is
+  incomplete without its size behavior.
+- Honest absence: an unbuilt portion or uncarried slice stands in
+  honest-absence form.
+- Kit-only composition, with priced text keeps.
+
+Graded detail: detail levels are chosen per size under density's
+law. Grades are named; thresholds derive from content floors; a
+priced keep stands at every grade; no grade fires at or above
+standing size; a user-set density wins over the grade law.
+
+Fixed size requirements: a tile may declare named size classes or
+hard minima. Placement and recall share one law: an unmeetable
+requirement refuses the act with the tile named and the pane's tab
+form offered. A tile with no priced tab or retirement form may not
+declare a hard requirement. Substitution and form escalation are
+named below-minimum responses.
+
+Density is a display's own control. It stands in the display's own
+control row (in the search row as an icon dropdown where a search
+row stands; in the display's own control row where none does),
+never in frame chrome, and never in a row of its own. Its ruled
+forms: dens-a (`COMPETITIONS.md` section 15.4), with sheet toolbar
+unit widths priced so the row holds. A tile's density control
+stands in its own control row at every size at which the tile
+stands.
+
+Scope clause: the tile contract does not cover the non-tile
+classes. Chrome portions (the shell frame, Title Bar chrome,
+Command Center, Activity Bar, Status Bar) are P1 to P5 in the
+coverage census's portion numbering; the kit substrate is P6; the
+workspace container is P16; the Settings lifecycle surface is P17;
+operational workflows are P18 entire. Those classes answer to
+their own portions of this track and the backend track, not to
+the tile contract.
+
+## The link law (cured form)
+
+Selection, predicate filter, and highlight are three typed
+payloads, never conflated. A payload is an item-id set or a named
+derivation key, never both. An empty intersection is a named state
+on the receiving tile.
+
+- Selection is global and pack-scoped. It stands in both
+  directions: selecting anywhere frames the selection in the
+  focus viewer; selecting in a depiction selects the item.
+- Filter is window-scoped. Highlight is global.
+- Chart filter propagation is one hop and non-transitive. A tile
+  never receives its own selection back as a filter.
+- Stale-selection rule (priced limit): selection dies with the
+  pack. A dead selection clears to the kit's empty form in every
+  consumer in the same act.
+- The Settings carve-out's outbound contract stands at Shell
+  layout. On a pack version change, every tile in a window
+  re-pulls against the new handle in one act, or the window
+  stands on the old handle under the held-store form.
+- Export scope is the whole standing pack out of the database.
+  No selection-scoped export stands.
+
+## Tile roster and priced forms
+
+The roster is the tile registry's content (the registry itself
+stands in the backend track, Toggle layout). Each tile below
+stands at its ratified form (`COMPETITIONS.md` section 19), with
+its declared minimum. Remaining tiles declare 340 by 250 or below
+as shown, except where a larger minimum is stated.
+
+- Dashboard: stands. Density Summary and Detail. At small size it
+  reduces to a bar and a counts line; the control's active level
+  follows the face.
+- Chart, Readiness by state: stands after cures. Density stands
+  in its own control row at both sizes. Small size is Summary:
+  one stacked bar and its legend. Card titles are retired; the
+  tab carries the name.
+- Chart, Service due: stands after cures. Detail carries per-state
+  bars; Summary is a stacked bar. The small-face defect stands
+  cured by the Summary form.
+- Table (full-width): stands after cure. FilterBar and
+  PaginationBar stand at both sizes. The small response is
+  horizontal scroll; the minimum width engages the scroll root.
+  Its filter form stands at Displays.
+- Population (frame form): stands. FoldRow states; no cell wraps
+  in any state.
+- Sheet: stands. Zones stack full-width at small size; no squish.
+- Focus viewer: stands after cure. The 300 floor is retired at
+  small size; the plate scales whole and the region box stands.
+  Declared minimum 340 by 330.
+- 3D: stands at its declared minimum. At small size the outliner
+  and inspector strip retire and the dock reduces to icon form
+  with Mode and Show, Framing and Reset on the ViewCube rail.
+  Minimum 340 by 330, enforced by composition: the pane holds at
+  its minimum and window scroll absorbs the overflow. It does not
+  stand at 340 by 250.
+- Deadline queue: stands after cure. Rows stand in their own
+  scroll container; the head carries the count badge only.
+- Places tree: stands as a tile. Its name stands in one place;
+  counts are data.
+- Absence forms stand: a depiction-less stage carries the item's
+  name alone; an empty table's count is zero; an empty queue's
+  badge is zero; an empty dashboard is empty.
+
+Contract additions priced into the composition leg: a declared
+minimum per tile, and a tile's density control standing in its own
+control row at every size at which the tile stands.
+
+## Saved views
+
+A view is a named saved window arrangement: every open window's
+pane tree, the tile in each pane with its stacks, each tile's
+display-state record, window order, and the fronted window.
+
+Home: the StateStore operational surface (backend item B18). The
+view record is its first specified citizen: one record per view,
+a CAS put under audit, read by get. A view is not pack data; it is
+not published and not exported.
+
+Flows stand in the Title Bar's layout controls, in the Views
+control: save under a user-given name (save-over replaces by CAS),
+load, rename, delete, and list.
+
+Load replaces the window set and restores tiles by identity and
+saved display state. An unbuilt portion or uncarried slice stands
+in honest-absence form and the load completes.
+
+A view does not capture population data, working state or drafts,
+shared filter state, the standing selection's target (selection
+stands empty on load), or the open pack. Tiles are pack-agnostic;
+the pack id stands in the record as provenance only.
+
+Saved-view recall never touches working state. Recall over dirty
+panes is a named disposition act reusing `migrateWork` semantics.
+
+## Charts
+
+Charts are a first-class tile class; a chart is a tile entire.
+Selection in a chart propagates as filter or highlight through
+shared filter state, under the link law (one hop, non-transitive).
+
+The dashboard is a composition surface whose content is chart
+tiles. The winner's dashboard summary is its default composition
+and the source of the candidate chart inventory: readiness-state
+counts, readiness rate, archetype counts, service due and overdue,
+EROs open with deadline severity distribution, awaiting parts, and
+waivers. Register lens measures stand as candidates beside them:
+located-ness, fullness, last-verified age, shortfall presence.
+Readiness-report measures (register item G24) are candidates only
+when their backend stands.
+
+Individual charts are designed one at a time on the owner's
+portion picks. The chart kit family is priced in the master plan
+(unit U12); no chart member stands in the kit today.
+
+Named lenses are sheet display-state presets (lens-a,
+`COMPETITIONS.md` section 15.2). Register item R18 closes on the
+lenses half.
+
+## Focus viewer
+
+The focus viewer is bound to the standing selection. Selecting
+anywhere frames the selection's depiction at focus zoom. It is
+depiction-agnostic and stands in-context by default; isolate is
+the viewer's own control. Panel is data; the viewer is depiction.
+
+Control set, icon form with tooltips: mode (3D perspective, 2D
+plan-elevation), framing (selection, all), visibility (context,
+isolated, hidden), and zoom-to-selection. Selection runs both
+ways. Viewer controls are Lucide icons, composites, or
+svg-graphics glyphs; a glyph that misleads convicts, and an
+unfamiliar glyph accurately named by its tooltip passes.
+
+The viewer set is not a duplication; it stands as a priced keep
+(`COMPETITIONS.md` section 21.3). Its two placements carry
+divergent standing state (the Focus frame at 2D plan; the
+Secondary viewer at 3D perspective), so hoisting the set to a
+common area abolishes the second pane's acts. The set stands per
+pane: 40 in a frame toolbar row, 84 in the three stacked form
+rows. Both hoists (Title Bar, bottom bar) stand convicted on the
+record and do not stand.
+
+Viewer forms by depiction kind:
+
+- Photograph (photo-b, cured): Framing and Mode stand restored
+  alone; Visibility never stands over a photograph; the selection
+  is marked in the depiction; the Mode state name stands cured.
+- Depiction-less item: the stage carries the item's name alone
+  on an empty stage (absent-a, thinned). Register items R15 and
+  R16 close on these forms and the places tree.
+
+## Displays: priced forms
+
+Display switching: the standing frame tabs win
+(`COMPETITIONS.md` section 21.2). The marginal cost of switching
+is zero against the 39 tabs row that stands regardless. Sheet,
+Table, and Dashboard stand as separate tiles. An internally
+switched tile is not barred; on this evidence it is unneeded and
+unpriced.
+
+The filter form (`COMPETITIONS.md` section 21.1, adopted): one
+filter button stands on the display's own title line, never in
+frame chrome. The full FilterBar stands on demand as an overlay
+card that does not displace the table. The head stack above the
+table reads 36, returning 27.4 from the standing 63.4. Cures
+standing: the overlay is a true overlay; it opens at the table's
+standing density; the button carries a data-tip and an aria-label.
+The recorded trap stands as a rule: a control appended to the
+Table view's column head stacks as a new line and returns nothing;
+the title-line row form is the cure, here and in every relocation.
+
+Control relocation, general (`COMPETITIONS.md` section 21.4): the
+filter button is the one relocation adopted. Every other common
+control stands where the ratified face puts it.
+
+Search (`COMPETITIONS.md` section 15.10): the grouped palette
+(search-a) stands. Cures: counts stand out of the badge slot; item
+rows carry their place; the palette anchors to its field. Shared
+obligation, standing in neither candidate file and owed: palette
+dismissal (Escape and outside click) is specified at build.
+
+Datasheet (`COMPETITIONS.md` section 15.11): the Panel strip
+expands from 96 to 190 for the full datasheet (data-a); blocks
+stand as cards. The 94 standing strip tax is priced. Cures: card
+widths follow content; titles stand whole at both widths; the due
+date stands unbroken. Register item R5 closes on this form.
+
+Polarity: no switch stands; polarity is served state only
+(`COMPETITIONS.md` section 15.5). Register item R11 closes. The
+conditional surviving form (pol-a, a Status Bar segmented control
+at 98) stands named, unpriced, and does not stand unless priced.
+
+Title Bar menu: no menu content stands (`COMPETITIONS.md`
+section 15.8). The button stands as the frame's slot. Register
+item R1 closes.
+
+Density, scroll, lenses, places tree, grid: see Content model,
+Bounded composition, Charts, and Tile roster; each stands at its
+competition form as stated there.
+
+## Responsive row
+
+Target forms are desktop and tablet only. There is no mobile form
+and no below-desktop form; the mobile critic does not run.
+
+FoldRow is the kit's fold member: derived from Steam Power's
+ListRow, generalized to N columns, one uniform state across a
+table's rows, container-driven. Its contract: fold floors are
+derived at natural single-line measure; no cell wraps in any
+state. The governing rule: a narrowing tabular surface chooses
+horizontal scroll or the fold. Standing assignments: the
+Population frame table folds; the full-width Table display
+scrolls; queue rows scroll at their floor; datasheet pairs fold
+at 156.11.
+
+Frame content inset is space-2 (8 px) on every edge of every
+frame. Search fills its row (flex 1 1 0, minimum width 110).
+
+Population face, standing: state 1, with Item whole on line 2.
+The Meter-or-Qty right-edge spread stands cured to zero.
+
+Census gaps carried on the record: the full-width Table display's
+scroll leg and the queue end state's scroll leg stand on record
+text only, with no rendered instance; they stand unattacked, not
+passed.
+
+## SVG zoom form
+
+Rules 1 to 8 stand as ruled (study: `archive/SVG-SCALING-STUDY.md`;
+rework landed on dev at 3f3e3251, record c56caa0c):
+
+1. Zoom is layout scaling only. A CSS transform zoom is forbidden;
+   it defeats the stroke form entire.
+2. Strokes carry `vector-effect="non-scaling-stroke"` at the
+   priced ladder: wall 2, outline 1.5, dimension 1.25, hairline 1,
+   utility 2.5.
+3. Text stands out of the SVG, in overlay text inventories beside
+   each SVG. No text element stands in any pack SVG.
+4. Plate furniture is rendered by the frame, outside the zoom
+   surface.
+5. The scale bar is the named hybrid: frame-rendered, reading the
+   layout scale.
+6. Dash rhythm, pattern hairlines, and dimension arrowheads hold
+   constant under layout scaling by the same stroke form.
+7. Classes not yet in the estate (map symbols, scale bars in
+   geometry) are priced before they arrive, under rules 2 and 5.
+8. Strokes at width 5 and above stand as drawn mass, unpriced
+   (8 strokes stand in the estate in this class).
+
+Standing figures: 301 pack SVGs; 72,115 stroked shapes carry the
+form at the ladder; 749 texts stand out in 284 inventories (323
+label spans, 388 furniture spans; 38 prose lines cut). Geometry
+stands byte-preserved under the restyle.
+
+Build-phase obligations: the client overlay renderer (priced in
+the master plan, unit U18, at the study's price of about 6 h);
+carriage restatement at the next bundle build (backend obligation
+B38).
+
+## Input and navigation
+
+Search carries navigation. Keyboard shortcuts are dropped entire;
+no shortcut stands in the rebuild. The search bar stands in the
+Title Bar's Command Center. The search route's providers stand
+unspecified in the census (portion P3); the grouped palette form
+stands at Displays, and its dismissal obligation stands there.
+
+Selection is the navigation act between displays: it is global,
+two-way, and framed by the focus viewer (see the link law).
+
+## Text discipline
+
+Text defaults to cut. A standing text stands only as a priced
+keep. Any standing text repeated across siblings convicts at bar
+zero; a value that varies with its record is data and is exempt.
+No explanatory prose ships in any surface. A name stands in
+exactly one place. Separation is structural: each item stands in
+its own row or element; no dot-joined strings; a summary never
+restates its title. Buttons never clip their labels. Icon-only
+buttons carry no border.
+
+The winner's census stands as the discipline's worked record:
+291 nodes and 238 distinct texts at the winner pass, 267 and 206
+after the responsive-row pass, with every survivor a priced keep
+or data.
+
+## Fundamentals
+
+The UI kit stands and is extended, never reimplemented. Its
+foundation record is `docs/UI-KIT-FUNDAMENTALS.md`, a track file
+in place on dev and main; this track points at it and does not
+copy it. Kit additions priced in the master plan: the FoldRow
+member and its adoptions, the Tooltip, the quick-toolbar group
+form with its seven glyphs, and the overlay renderer named at SVG
+zoom form. The scrollbar stands at 5 px in overlay form
+(fundamentals section 9); its perceptibility proof is a
+build-stage obligation.
+
+One state vocabulary stands across every surface. Features are
+added one at a time, in the owner's reorder, each against the
+spec he locks for it. Behavior verification in Playwright is
+deferred until the tablet and desktop view is good enough; unit
+tests and the code gate are not deferred.
