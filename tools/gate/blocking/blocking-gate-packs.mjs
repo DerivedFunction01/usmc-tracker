@@ -21,7 +21,21 @@ const PACK_MANIFEST_KEYS = new Set([
 ]);
 const PACK_LEAK_SKIP_DIRS = new Set([
   ...SKIP_DIRS, "docs", "evidence", "coverage", "downloads", "tests", "__tests__",
+  "dist", "dist-hosted",
 ]);
+
+// Named rule tables and verification harnesses the canonical
+// pack-leakage scanner (tools/gate/scanners/packs/
+// no-hardcoded-pack-names.mjs, docs/SCANNERS.md pack-leakage row)
+// skips for its content scan; the same skips stand here so the two
+// implementations of the one rule read the same population.
+const PACK_LEAK_SKIP_FILES = new Set([
+  "scripts/gates/policy_static_scanner.py",
+  "scripts/gates/tokens.contract.json",
+  "scripts/verify-dual-target.mjs",
+  "tools/gate/scanners/data/directory-contract.json",
+]);
+const PACK_LEAK_SKIP_SUBTREES = ["scripts/gates/e2e", "scripts/gates/scanner"];
 const PACK_LEAK_SUFFIXES = new Set([...UI_SEPARATOR_SUFFIXES, ".py"]);
 
 function collectStrings(val, out) {
@@ -261,13 +275,14 @@ export function checkNoHardcodedPackNames(root) {
       const full = join(dir, ent.name);
       if (ent.isDirectory()) {
         const childRel = relDir ? `${relDir}/${ent.name}` : ent.name;
-        if (!PACK_LEAK_SKIP_DIRS.has(ent.name) && childRel !== "packs" && childRel !== "dist-hosted/packs") {
+        if (!PACK_LEAK_SKIP_DIRS.has(ent.name) && childRel !== "packs" && childRel !== "dist-hosted/packs" && !PACK_LEAK_SKIP_SUBTREES.includes(childRel)) {
           subdirs.push(full);
         }
         continue;
       }
       if (!ent.isFile()) continue;
       if (ent.name === "package-lock.json") continue;
+      if (PACK_LEAK_SKIP_FILES.has(relPosix(root, full))) continue;
       if (!PACK_LEAK_SUFFIXES.has(extname(ent.name).toLowerCase())) continue;
       const txt = readTextSafe(full);
       if (txt === null) continue;

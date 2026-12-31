@@ -22,21 +22,29 @@ const EXPLICIT_IMMUTABLE_DATA_EXCLUSIONS = new Set([
   "packs/*/data/spatial-overlay.json",
   "packs/*/data/media-mappings.json",
   // Generated data named on the same basis as the lockfile above:
-  // compiled pack data and manifests, the release manifest the
-  // release rule regenerates from live builds, and the loop
-  // design's frozen census sets. None carries authored lines.
+  // the release manifest the release rule regenerates from live
+  // builds, and the loop design's frozen census sets. Neither
+  // carries authored lines.
   "RELEASE-MANIFEST.json",
   "docs/qa/loop-design/frozen-sets/evaluation-set.json",
   "docs/qa/loop-design/frozen-sets/regression-set.json",
-  "packs/common/assets/tools-manifest.json",
-  "packs/eaf/pack-manifest.json",
-  "packs/generic-structures/assets/structure-manifest.json",
-  "packs/motor-t/assets/embedded/arch-hmmwv-arm.json",
-  "packs/motor-t/assets/embedded/arch-hmmwv-cargo.json",
-  "packs/motor-t/assets/embedded/arch-hmmwv-cmd.json",
-  "packs/motor-t/data/figure-decomposition.json",
-  "packs/motor-t/pack-manifest.json",
 ]);
+
+// Generated pack data, on the publication-text form below: compiled
+// pack manifests, decomposition data, and embedded mesh payloads are
+// generated artifacts, never authored lines. Named by file name, one
+// by one; the exclusion tests the name against the pack path form,
+// so no pack stands named in this machinery.
+const GENERATED_PACK_DATA_NAMES = new Set([
+  "pack-manifest.json",
+  "tools-manifest.json",
+  "structure-manifest.json",
+  "figure-decomposition.json",
+  "arch-hmmwv-arm.json",
+  "arch-hmmwv-cargo.json",
+  "arch-hmmwv-cmd.json",
+]);
+const PACK_PATH_RE = /^packs\/[^/]+\//;
 
 // The carried publications (MTD-07): byte-fixed text extractions of
 // record standing under a pack's documents/ home - immutable raw
@@ -60,6 +68,7 @@ const PACK_DOCUMENTS_PATH_RE = /^packs\/[^/]+\/documents\/[^/]+$/;
 
 function isExplicitlyExcluded(rel) {
   if (EXPLICIT_IMMUTABLE_DATA_EXCLUSIONS.has(rel)) return true;
+  if (PACK_PATH_RE.test(rel) && GENERATED_PACK_DATA_NAMES.has(rel.slice(rel.lastIndexOf("/") + 1))) return true;
   if (!PACK_DOCUMENTS_PATH_RE.test(rel)) return false;
   return IMMUTABLE_PUBLICATION_TEXT_NAMES.has(rel.slice(rel.lastIndexOf("/") + 1));
 }

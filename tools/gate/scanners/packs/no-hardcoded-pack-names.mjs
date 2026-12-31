@@ -362,7 +362,11 @@ function walkCoreFiles(root, dir, out) {
     if (
       rel === "scripts/gates/policy_static_scanner.py" ||
       rel === "scripts/gates/tokens.contract.json" ||
-      rel === "scripts/verify-dual-target.mjs"
+      rel === "scripts/verify-dual-target.mjs" ||
+      // The density register is a rule table whose keys are directory
+      // paths by design; a band directory under a pack home stands
+      // named there as a path, not as application content.
+      rel === "tools/gate/scanners/data/directory-contract.json"
     ) continue;
 
     let st;
