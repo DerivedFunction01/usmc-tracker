@@ -19,7 +19,10 @@ documents stand unchanged in `archive/` as evidence; they are
 cited, never edited. Where an archived text and this spec
 disagree, this spec governs: it is the challenged and cured
 restatement, and the master plan's conversion record names each
-place the challenged record overrode the map.
+place the challenged record overrode the map. Where surfaces
+differ, the spec text governs behavior, the canonical mockup
+governs the composed look, and a competition winner governs its
+own surface; the archive is evidence only.
 
 The owner's rulings carried into this spec, each stated once in
 its track: the hybrid layout lock; the pack model adoption (form
@@ -61,7 +64,12 @@ Read in this order:
    UI track foundation. The kit's standing members, the qty
    stepper and auto-gap kits, the scrollbar form, and the
    fundamentals record the frontend track points at. It is a
-   track file in place, not copied here.
+   track file in place, not copied here. The kit of record is
+   main's tree at the build's start commit, read fresh at build
+   start; dev is the landing path, not the reference. The
+   fundamentals file and the kit of record stand on main and dev
+   and are read there; this branch's `src/ui` is a stale
+   snapshot and is never built from.
 5. `MASTER-PLAN.md`: the build as numbered units, the backlog,
    the open decisions, and the conversion record.
 
@@ -96,6 +104,6 @@ contract.
 | `spec/frontend.md` | Frontend track: shell, content model, default view, bounded composition, tile contract, saved views, charts, viewer, displays, responsive row, SVG zoom form, input, text discipline, fundamentals |
 | `spec/backend.md` | Backend track: pack model (form B), invariants, contract standing states, data classes, scene contract, toggle layout, obligations |
 | `MASTER-PLAN.md` | The build: numbered units in build order, backlog units, open decisions, standing instructions, conversion record |
-| `COMPETITIONS.md` | The chrome, refinement, and Settings page competitions: candidates, rounds, grades, winners ruled by competition pending the owner's ratification, toggle homes, exclusions |
+| `COMPETITIONS.md` | The chrome, refinement, and Settings page competitions: candidates, rounds, grades, winners ratified 2026-12-31, toggle homes, exclusions |
 | `archive/` | The pre-conversion documents, unchanged: PLAN, SPEC sources (MOCKUP, COVERAGE, CONVERSION), the pack studies, the adoption spec, the scene plan, the SVG study |
-| `mockup-hybrid-final.html` and siblings | The approved form's artifacts, in place, pointed at from the frontend track |
+| `.plans/2026-12-30-ui-rebuild/mockup-hybrid-final.html` | The canonical mockup: normative for the composed look, pointed at from the frontend track. The variants (v1 to v4) and the same-stem derivatives (stress, stress-3d, fold) stand as the graded field and test copies, non-canonical |
