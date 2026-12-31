@@ -18,6 +18,8 @@ The shell takes the VS Code workbench layout:
 
 Settings stand on the Activity Bar's bottom edge. The target is desktop or tablet only; there is no mobile or below-desktop form.
 
+The Settings surface's sections are application preferences, Packs (pack management and intake), and Import/Export: the owner's ruling (2026-12-31). The pack component in the Status Bar carries status only; pack management stands in Settings.
+
 The shell's bars carry one priced edge inset: space-4 (16px) at both ends of the Title Bar and the Status Bar (the edge census and cure: MOCKUP.md section 12.2). A borderless glyph at a smaller inset reads as no inset at the corner; the rule is the shell's, not the element's.
 
 ## Content model

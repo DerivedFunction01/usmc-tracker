@@ -2074,3 +2074,12 @@ the standing app's home, on the basis above) and a
 library surface if the rebuild stands one (no library
 surface stands in the winner or the spec today). Nothing
 was moved in this pass.
+
+Ruled (owner, 2026-12-31): the open choice above is
+closed, and the ruling goes past both candidates. The
+rebuild's Settings surface carries Packs (pack
+management and intake) and the import/export surface
+as sections, alongside application preferences. The
+judgment above stands as the analysis it was; the
+ruling supersedes its disposition. SPEC.md (Shell
+layout) carries the priced form.
