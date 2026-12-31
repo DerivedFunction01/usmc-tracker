@@ -764,3 +764,255 @@ graded field of three, and a cure round on its winner.
   arrangement.
 - Section 17.1: the toggle homes, recorded for the spec doc's
   configuration layout.
+
+## 18. Ratification, and the tile-forms round
+
+The owner ratified sections 14 to 17 entire on 2026-12-31
+(10:14 EST, "It all looks alright"). In the same act he named
+two gaps: the panel design for each named grouping, and what
+the UI looks like on a new window. His direction of 10:16 EST
+added the third item: sheet, table, and dashboard as panels
+or as one display behind a single filter button that does not
+consume a full row; two Lucide panel icons to live elsewhere
+in a common area, the top bar or the bottom bar named; and a
+general charge to shrink and relocate common controls.
+
+This continuation runs the three items: section 19 (the tile
+form of each named grouping), section 20 (the new-window
+face), section 21 (shrink and relocate). Method as before:
+candidates built on the ratified winner bed and fixture, one
+clean-context harsh_ui_critic Challenge round per item,
+convictions cured where the design's thesis stands, room and
+prices measured from the DOM. Mockups in this folder:
+tiles-gallery.html, newwin-a.html, newwin-b.html,
+newwin-c.html, ctrl-filter.html, ctrl-switch.html,
+ctrl-hoist-title.html, ctrl-hoist-bottom.html.
+
+Finding, recorded here because its home does not stand: the
+conversion's spec/frontend.md, spec/backend.md, and
+MASTER-PLAN.md do not stand in the tree at the conversion
+commit or at this round's base (verified by tree listing
+through the ops route); the conversion commit carries the
+SPEC.md index rewrite and the archive moves only, and the
+index's file map points at files that do not stand. This
+round's working basis was the SPEC index, this record,
+archive/COVERAGE.md (portions P1 to P19), and
+archive/MOCKUP.md. The dispositions that would conform
+spec/frontend.md are recorded in sections 19 to 21 instead.
+The conversion's record owes the files or a corrected index.
+
+## 19. Tile forms
+
+The gallery stands each tile at a standard pane size and a
+small pane size, desktop and tablet. The Panel strip is fixed
+chrome, not a tile, and stands excluded. Verdicts are the
+Challenge round's, with cures applied noted.
+
+- Dashboard. Stands. Identity: the frame tab and its own
+  Fleet standing head. Its control is the density segmented
+  (Summary, Detail). Graded levels: Detail carries the stat
+  strip, the readiness bar, and the tables; Summary carries
+  the strip and the bar; at 340 by 250 the tile reduces to
+  the bar and a counts line. Cured: the first build's small
+  face showed the Summary reduction under a Detail-active
+  control (P2); the control's active level now follows the
+  face.
+- Chart, Readiness by state. Stands after cures. A
+  first-class tile; its density control stands in its own
+  control row at both sizes; the small face is the Summary
+  level (one stacked bar and its legend) with the control
+  standing. Cured: the card's title restated the tab's
+  subject and retired; the tab carries the name.
+- Chart, Service due. Stands after cures. Detail is the
+  per-state bars; Summary is one stacked bar and its legend,
+  the same two levels as the readiness chart. The first
+  build's small face rendered the Detail body under a
+  Summary selection and cut the Current row (48 of 60) off
+  the face (P1); the Summary form cures it. Card title
+  retired as above.
+- Table, full-width form. Stands after cure. The priced
+  FilterBar (search filling its row, density segmented,
+  shown-count badge) and the PaginationBar stand at both
+  sizes; the small response is horizontal scroll of the
+  table. The first build's small face wrapped its cells
+  instead (P2); a min-width on the table engages the scroll
+  root, and the form scrolls.
+- Population, frame form. Stands as graded in the fold
+  record: FoldRow states at both sizes, no cell wraps in any
+  state, the Dashboard as its tab mate.
+- Sheet. Stands. Zones, the readiness legend, and the
+  Objects, Status, and Labels display controls stand in the
+  tile; at small size the zones stack full-width and no card
+  squishes.
+- Focus viewer. Stands after cure. The bed's in-context
+  stage carries a 300px floor; carried into a 340 by 250
+  pane the plate cropped to its top banner and the region
+  box stood nowhere in the face (P1). The small form retires
+  the floor: the plate scales to the pane's width whole, the
+  region box stands, the viewer control set stands in icon
+  form. Declared minimum 340 by 330.
+- 3D. Stands at a declared minimum. Standard is the dock
+  form (outliner, stage, labeled dock). At small size the
+  outliner retires, the inspector strip retires, and the
+  dock reduces to icon form carrying Mode and Show; Framing
+  and Reset stand on the stage's ViewCube rail, and the
+  first build's dock duplicated both (P2, cured). The tile
+  does not stand at 340 by 250; its minimum is 340 by 330,
+  enforced by the composition, below which the pane holds at
+  the minimum and the section 15.1 window scroll absorbs the
+  overflow.
+- Deadline queue. Stands after cure. Its rows stand in the
+  queue's own scroll container, the form priced in the
+  window-scroll round; the first build stacked them without
+  a container and clipped them (P2). Its head carries the
+  count badge only; the frame tab carries the name.
+- Places tree. Stands as a tile; its name stands in one
+  place; its counts are data.
+- Absence forms. Stand. The depiction-less viewer's stage
+  carries the item's name alone; the empty table carries its
+  count at zero; the empty queue carries its badge at zero
+  under the same retired head as the populated tile (P3,
+  cured); the empty dashboard stands empty. No invented
+  content in any absence form.
+
+Contract additions priced into the composition leg: a
+declared minimum per tile (Focus 340 by 330, 3D 340 by 330;
+the remaining tiles stand at 340 by 250 or below, as shown),
+and a tile's density control standing in its own control row
+at every size at which the tile stands.
+
+## 20. The new-window face
+
+Three candidates, each with its new, zero, and first-run
+faces, desktop and tablet. B and C fall; A wins outright, no
+composite.
+
+- B, the starter clone, falls. P1: no rail entry stands for
+  the new window; the face is the bed entire plus a layout
+  name in the Title Bar, and a clone indistinguishable from
+  its source has not opened a window by the launcher rule.
+  P1: its zero face is false in both directions, the full
+  population standing in the editor while the side bars, the
+  Panel, and the active mark are deleted; that is an
+  unpriced fourth arrangement, not the default view itself
+  its thesis claims.
+- C, the launcher gallery, falls. P1: the gallery is never
+  pane content (no frame stands in its editor at any face)
+  and it stands at zero with no window open and no rail
+  entry; it is a second navigation outside the launcher
+  model, and confining it to a window collapses its zero
+  face into A's. P2: its preview schematics carry two
+  distinct forms across the field; five cards share one
+  blank box, and the Dashboard, a composition of tiles, is
+  previewed as a single empty pane.
+- A, the empty pane and tile picker, wins. It is the only
+  candidate observably satisfying the launcher rule at every
+  face, at the least machinery: one roster surface rendered
+  from the tile registry, and one rail entry per window. Its
+  faces: new is an empty pane carrying the picker (the nine
+  tiles of section 19); zero is no windows, the side bars
+  retired, the Panel standing empty, the Status Bar keeping
+  the mounted pack's status; first is the picker standing,
+  both side bars standing empty, the title reading Inventory
+  Tracker, the Status Bar reading No pack mounted.
+- Shared conviction, cured in A: every candidate's first
+  face as built carried the mounted sign (a green dot)
+  beside the words No pack mounted (P2). A's dot now stands
+  neutral.
+- A's priced cures, build obligations: the rail entry in
+  kit form (data-act, aria-label, data-tip; its name is the
+  window's name, Window until the view is saved under one);
+  the picker's two chart picks carry distinct glyphs (cured
+  in the mockup: bars for Readiness by state, a clock for
+  Service due); the picker is a kit member rendered from the
+  tile registry with a determined act per pick, the roster
+  being the registry's face and never a second list.
+- The composition challenge's priced limit on this face
+  (its C14) restated against A's price, and closed: the
+  new-window face costs one registry-rendered roster surface
+  and one rail entry per window; the first-run face is the
+  same surface over the unconfigured shell; no new
+  navigation and no new surface class is bought. The
+  Settings page stands outside the tile system (section 16)
+  and the first face composes with it unchanged, the rail's
+  settings gear standing on its bottom edge.
+
+## 21. Shrink and relocate common controls
+
+Census, measured from the DOM on the winner bed: every
+display toolbar row stands at 40; the Table display's
+FilterBar row at 40; the viewer control set (Mode two acts,
+Framing two, Visibility three; seven icon acts) stands at
+two placements, the Focus frame's toolbar row and the
+Secondary viewer's three stacked form rows at 84. Title Bar
+40, Panel 96, Status Bar 26.
+
+### 21.1 The filter: the button wins
+
+One filter button standing on the display's own title line,
+never in frame chrome; the full FilterBar (search, density,
+shown count) stands on demand as an overlay card that does
+not displace the table. Price: the head stack above the
+table goes from 63.4 (head 23.4 plus toolbar 40) to 36, and
+27.4 returns above the table. Cures applied after the
+Challenge round: the surface is a true overlay (the first
+build's card stood in flow and displaced the table, P2); the
+overlay opens at the table's standing density (Compact; the
+first build marked Standard against a compact table, P3);
+the button carries data-tip and aria-label in the bed's form
+(P3). The shown count stands as the FilterBar's priced
+member (section 3's form); the frame form carries no
+pagination foot for it to duplicate. Trap recorded: the
+Table view's head is a column, and a control appended to it
+stacks as a new line and returns nothing (measured 63.4 to
+63.4); the title-line row form is the cure, here and in
+21.2.
+
+### 21.2 Display switching: the standing tabs win
+
+The bed's frame tabs already switch displays on the 39 tabs
+row that stands regardless; the marginal cost of switching
+is zero, and the in-tile switcher returns nothing against
+that baseline. The switcher candidate is a competent form
+and its tab reduction is right (the tab carries the tile's
+name, Population), but its head stack prices at 70 against
+63.4 for the fronted display alone (P2, falls as priced),
+and its title repeats its tab (P3). Not adopted. Sheet,
+Table, and Dashboard stand as separate tiles switched by the
+pane's tabs. An internally switched tile is not barred; on
+this evidence it is unneeded and unpriced.
+
+### 21.3 The viewer set: not a duplication; a priced keep
+
+The Challenge round falsified the census premise. The two
+placements carry divergent standing state (the Focus stage
+stands in 2D plan mode; the Secondary stage in 3D
+perspective), so the sets are two panes' independent
+controls wearing one form, not one control standing twice.
+A single hoisted set holds one active Mode; hoisting does
+not relocate the second pane's acts, it abolishes them, and
+leaves the second stage standing control-less (P1 against
+both hoist candidates). The set stands per pane at its
+measured price: 40 in a frame toolbar row, 84 as the
+Secondary viewer's stacked form rows. The queue's first row
+stands 108 below the viewer's head: the 84 of rows plus 24
+of stack gaps and viewer margins, accounted in the deciding
+measures. The Title Bar hoist also falls on its face: at
+tablet width 85.2 of its 414.3 cluster stands visible inside
+the bar, its target chip truncated mid-ID, with no overflow
+route (P1), and it puts a pane's acts in window chrome whose
+target the face must restate (P2). The bottom-bar hoist
+dominates it (its face stays intact at tablet and its target
+is legible) and falls to the same P1; its price also
+double-counts the Focus return, the Focus frame netting
+about 19 after the bar's 39 tax on every frame in the
+window, and the Sheet frame paying 39 for nothing. The
+owner's named pair, read here as the viewer set's two
+placements, does not relocate. The per-pane form stands as
+the priced keep, and the common-area forms are convicted.
+
+### 21.4 What stands from this round
+
+The filter button (21.1) is the one relocation adopted.
+Every other common control stands where the ratified face
+puts it, at the prices recorded above.
