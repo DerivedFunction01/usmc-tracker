@@ -279,12 +279,18 @@ webkit pseudo-elements, and every scrolling region in the
 rebuild wears it by standing in the kit, not by per-component
 declaration:
 
-- **Width.** Thin: 8px on both axes, against the platform
-  default's 15 to 17px.
-- **Thumb.** The kit's border-strong token on a transparent
-  track; radius `--radius-pill`; the thumb darkens to the ink
-  token on hover and takes the accent token while active. No
-  buttons, no track piece, no corner square of its own.
+- **Width.** Thin: 5px on both axes, against the platform
+  default's 15 to 17px. The bar overlays the content edge and
+  consumes no layout width.
+- **Thumb.** The kit's border token on a transparent track;
+  radius `--radius-pill`; the thumb strengthens to the
+  border-strong token on hover and to the ink token while
+  active. No buttons, no track piece, no corner square of
+  its own.
+- **Presence.** Quiet at rest, present while scrolling or on
+  hover: the border tone against its surface is the standing
+  rest state, readable on every scrolling region, never
+  undiscoverable.
 - **Theme.** Every value is a token, so the form follows the
   polarity (day, dusk, nvg) with no per-theme rule.
 - **Where it serves.** It is the form of the sidebar's
