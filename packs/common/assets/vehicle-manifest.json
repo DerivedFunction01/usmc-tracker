@@ -42,8 +42,8 @@
         },
         "svg_elev": {
           "path": "svg/elev/vehicles/veh-sedan-midsize-elev.svg",
-          "bytes": 1148,
-          "sha256": "b315efbcbc4e15a29021e9d1a30a8b9f75d0b02346f7f855203a21385d942910"
+          "bytes": 1214,
+          "sha256": "527fdd8a882a740d5779f934e35c0525cc32782cd5c43dc3cb3eb742169c2c64"
         },
         "mtl": {
           "path": "materials/vehicles/veh-sedan-midsize.mtl",
@@ -94,8 +94,8 @@
         },
         "svg_elev": {
           "path": "svg/elev/vehicles/veh-hatch-compact-elev.svg",
-          "bytes": 1085,
-          "sha256": "5946e5f07f25de6b4879b90742d4860048a922c668983edf5b95f026aa8a0e8e"
+          "bytes": 1147,
+          "sha256": "513469bacc34bb0fd9e148a300477609662f1492c1b7fe5ab8d766b104ea0868"
         },
         "mtl": {
           "path": "materials/vehicles/veh-hatch-compact.mtl",
@@ -146,8 +146,8 @@
         },
         "svg_elev": {
           "path": "svg/elev/vehicles/veh-pickup-crewcab-elev.svg",
-          "bytes": 1334,
-          "sha256": "220d52e8145444d69c99c85dc573e2d89a2cbf91487c7ed3dbdd6691c37b90f0"
+          "bytes": 1455,
+          "sha256": "c01235d1ec27dd41f8017dfc1041e05ed81fafc96e320229f7c7ad0e897d481b"
         },
         "mtl": {
           "path": "materials/vehicles/veh-pickup-crewcab.mtl",
@@ -198,8 +198,8 @@
         },
         "svg_elev": {
           "path": "svg/elev/vehicles/veh-van-cargo-elev.svg",
-          "bytes": 1413,
-          "sha256": "91e9ac94862a38ea4f0303ba0319bcf3f7163d5dcfccbdb5d7d84747516b75a6"
+          "bytes": 1566,
+          "sha256": "6601686a2df9b58db4be2f6f45bb76a0e7d0dca81c2f3f208e24e51daeb3f1c6"
         },
         "mtl": {
           "path": "materials/vehicles/veh-van-cargo.mtl",
@@ -322,18 +322,18 @@
         },
         "svg_elev": {
           "path": "svg/elev/vehicles/veh-hmmwv-m1151-elev.svg",
-          "bytes": 127105,
-          "sha256": "7247fc1c2046b0cd5e179cce8a6bc8f8a1597a738c8f1b161cf57b736a23525e"
+          "bytes": 153188,
+          "sha256": "5f8076890f6050ea4ed3f771456c12490700ccacfb92e8d3f42fc4431f619067"
         },
         "svg_plan": {
           "path": "svg/plan/vehicles/veh-hmmwv-m1151-top.svg",
-          "bytes": 188445,
-          "sha256": "99e0a77eb4b9575ba891db049a03c5a70d77586a0408edaa2a51beb14059d4a7"
+          "bytes": 227805,
+          "sha256": "6d7631061bd83aa11cb67556234b0ee4b160b55201165699c02eaffee8577225"
         },
         "svg_front": {
           "path": "svg/front/vehicles/veh-hmmwv-m1151-front.svg",
-          "bytes": 127961,
-          "sha256": "dccdd22b5040ff49669a39f5742d50b3365e27caafaf2f395e70bf59f4785dec"
+          "bytes": 154396,
+          "sha256": "ef2406d0aec57e6772d486441f899fee87d76a6ee12562dfe353674b7195455f"
         },
         "mtl": {
           "path": "materials/vehicles/veh-hmmwv-family-materials.mtl",
@@ -386,18 +386,18 @@
         },
         "svg_elev": {
           "path": "svg/elev/vehicles/veh-hmmwv-m1152-elev.svg",
-          "bytes": 117848,
-          "sha256": "ef0f8d4c6f19090b4ef3ec089391ff061614dc5e944b8af1b217f7596a779f06"
+          "bytes": 142011,
+          "sha256": "680501e051a61139ee791159bf218bd8057f2c453fc2e79f4c090f5b456f92bd"
         },
         "svg_plan": {
           "path": "svg/plan/vehicles/veh-hmmwv-m1152-top.svg",
-          "bytes": 154367,
-          "sha256": "ab7b1d45b232b6910e49f56d14dc8240555eb28667f1673b8ae32f1073cce54a"
+          "bytes": 186815,
+          "sha256": "0161bedb1e6d2ef4f2c4484c0f4e0c98008df0ae437483961f19c5d7ff287335"
         },
         "svg_front": {
           "path": "svg/front/vehicles/veh-hmmwv-m1152-front.svg",
-          "bytes": 125305,
-          "sha256": "d2b03a71dd9344d5e439d038b1163e6ab4f4b7d5b0cd8291b71311f4e4f1a17a"
+          "bytes": 151196,
+          "sha256": "9bef563be8051e70877ea57d692339712804a174de40dd4e44470195013e1fab"
         },
         "mtl": {
           "path": "materials/vehicles/veh-hmmwv-family-materials.mtl",
@@ -450,18 +450,18 @@
         },
         "svg_elev": {
           "path": "svg/elev/vehicles/veh-hmmwv-m1165-elev.svg",
-          "bytes": 132717,
-          "sha256": "65eded674c46331ce3b5cd333621cea6e3a354860c87e6ab829ee4ca2b4fbd7b"
+          "bytes": 160016,
+          "sha256": "922006c89d3f886a3b331c79f1dd0dc903f0345eaf2ca284405f5491977129b0"
         },
         "svg_plan": {
           "path": "svg/plan/vehicles/veh-hmmwv-m1165-top.svg",
-          "bytes": 157366,
-          "sha256": "0935cd78b10946014d0f0ae04fe862705b490451603d85d45558bdca23d14ddc"
+          "bytes": 190262,
+          "sha256": "1504b2355488f474df3976de48c6840ad3eedbf5793529b749c4252f3be45cd1"
         },
         "svg_front": {
           "path": "svg/front/vehicles/veh-hmmwv-m1165-front.svg",
-          "bytes": 137173,
-          "sha256": "b904fe9d29417a1b3c14b017e2a60ce8ca13e94c31275ea7133a3b5e2b3481a7"
+          "bytes": 165560,
+          "sha256": "7675432b30002e148bc99a23489740fe8046719fe2eccd501393d1a9c3476c92"
         },
         "mtl": {
           "path": "materials/vehicles/veh-hmmwv-family-materials.mtl",
@@ -514,18 +514,18 @@
         },
         "svg_elev": {
           "path": "svg/elev/vehicles/veh-hmmwv-m998-elev.svg",
-          "bytes": 124499,
-          "sha256": "4e9c8b475cbec1b6e9be6c0fe9297081a33247233a6fbcd49eb999b06fa01c7e"
+          "bytes": 150102,
+          "sha256": "7afe9764adb9330da477f2cbe5a062476507b7bbbf0d8757f975f57d59f8c0a7"
         },
         "svg_plan": {
           "path": "svg/plan/vehicles/veh-hmmwv-m998-top.svg",
-          "bytes": 174448,
-          "sha256": "a98405c7119b0b8167ad2ce6a86db429e90af110d16b6739cb01a6c0e1af0b10"
+          "bytes": 210768,
+          "sha256": "67e1ea6e30b53a1f0f2cdd6cae5dbf717d34650f4d42604ca6e4c5f588212c82"
         },
         "svg_front": {
           "path": "svg/front/vehicles/veh-hmmwv-m998-front.svg",
-          "bytes": 121521,
-          "sha256": "e069b17b80066513628d1ad3b7d7b299324f1ffc381dea894b8ed7b69a493c9a"
+          "bytes": 146676,
+          "sha256": "ac7df15d6beaed4bc2217364799337c65ec08c4e103074f69c49738d276e22f4"
         },
         "mtl": {
           "path": "materials/vehicles/veh-hmmwv-family-materials.mtl",
