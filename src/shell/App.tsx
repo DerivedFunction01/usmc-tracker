@@ -1,4 +1,5 @@
 import { useEffect, type CSSProperties } from "react";
+import { SearchField } from "../ui/primitives/form/SearchField";
 
 /** The blank-slate shell frame, in the owner's locked layout
  * (2026-12-30): a VS Code workbench form. Every region stands
@@ -42,13 +43,9 @@ const commandCenterStyle: CSSProperties = {
   justifyContent: "center",
 };
 
-const searchStyle: CSSProperties = {
+const searchWrapStyle: CSSProperties = {
+  display: "grid",
   width: "min(560px, 100%)",
-  background: "var(--surface-2)",
-  border: "1px solid var(--border)",
-  borderRadius: 6,
-  color: "var(--text)",
-  padding: "4px 10px",
 };
 
 const slotStyle: CSSProperties = {
@@ -166,19 +163,16 @@ export function App() {
   }, []);
 
   return (
-    <div className="ui-frame" style={frameStyle} data-region="frame">
+    <div style={frameStyle} data-region="frame">
       <header style={titleBarStyle} data-region="title-bar">
         <div style={slotStyle} data-region="title-menu" />
         <span style={titleStyle} data-region="title">
           Inventory Tracker
         </span>
         <div style={commandCenterStyle} data-region="command-center">
-          <input
-            type="search"
-            aria-label="Search"
-            placeholder="Search"
-            style={searchStyle}
-          />
+          <div style={searchWrapStyle}>
+            <SearchField label="Search" placeholder="Search" size="compact" />
+          </div>
         </div>
         <div style={slotStyle} data-region="layout-controls" />
         <div style={slotStyle} data-region="window-buttons" />

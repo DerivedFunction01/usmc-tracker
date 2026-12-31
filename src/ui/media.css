@@ -86,10 +86,14 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
 [data-testid="viewer-fullscreen-dialog"] .vc-wrap { display: block; position: absolute; top: 8px; right: 8px; z-index: var(--z-badge-top); }
 [data-testid="viewer-fullscreen-dialog"] .vc-svg { width: 100px; height: 100px; }
 [data-testid="viewer-fullscreen-dialog"] .amv-stage, [data-testid="viewer-fullscreen-dialog"] .amv-canvas { height: 244px; min-height: 224px; max-height: 66vh; }
-.amv-mini-btn { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: var(--radius-xs); border: 1px solid var(--bi-border-strong); background: var(--bi-surface); color: var(--bi-ink); font-size: var(--type-caption-size); font-weight: 600; cursor: pointer; }
-.amv-mini-btn.active { background: var(--bi-accent); color: var(--gc4-c-001); border-color: var(--bi-accent); }
-:root[data-theme="dark"] .amv-mini-btn.active { background: var(--gc4-c-013); color: var(--gc4-c-014); border-color: var(--gc4-c-015); }
-:root[data-theme="nvg"] .amv-mini-btn.active { background: var(--gc4-c-002); color: var(--gc4-c-003); border-color: var(--gc4-c-004); }
+.amv-mini-btn { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: var(--radius-xs); border: 1px solid var(--bi-border-strong); background: var(--bi-surface); color: var(--bi-ink); font-size: var(--ui-font-floor, 11px); font-weight: 600; cursor: pointer; }
+/* Selection form (RP-398): a toggle's pressed state, a segmented
+   segment, and the mini acts' active state read as a selection
+   (accent-soft ground, accent ink), never as the primary fill; the
+   primary fill serves the view's one primary act alone. */
+.amv-mini-btn.active { background: var(--bi-accent-soft); color: var(--bi-accent); border-color: var(--bi-accent); }
+:root[data-theme="dark"] .amv-mini-btn.active { background: var(--bi-accent-soft); color: var(--bi-accent); border-color: var(--bi-accent); }
+:root[data-theme="nvg"] .amv-mini-btn.active { background: var(--bi-accent-soft); color: var(--bi-accent); border-color: var(--bi-accent); }
 .amv-zoom-label { display: inline-flex; align-items: center; gap: 4px; font-size: var(--type-caption-size); color: var(--bi-ink); }
 .amv-zoom-label input[type="range"] { width: 90px; }
 .amv-ortho-card { margin: 0; padding: 6px; border-radius: var(--radius-md-sm); border: 1px solid var(--bi-border-strong); background: var(--bi-surface); display: flex; flex-direction: column; gap: 4px; }
@@ -115,7 +119,7 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
 .cad-tree-row.selected { background: var(--bi-accent-soft); }
 .cad-tree-row.muted .cad-tree-label { opacity: 0.5; text-decoration: line-through; }
 .cad-tree-label { flex: 1; text-align: left; border: none; background: transparent; padding: 3px 4px; color: var(--bi-ink); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--type-caption-size); cursor: pointer; }
-.cad-eye-btn { border: 1px solid var(--bi-border-strong); border-radius: var(--radius-xs); background: var(--bi-surface); color: var(--bi-ink-muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--type-micro-size); padding: 0 4px; cursor: pointer; }
+.cad-eye-btn { border: 0; border-radius: var(--radius-xs); background: var(--bi-surface); color: var(--bi-ink-muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--type-micro-size); padding: 0 4px; cursor: pointer; }
 .cad-inspector > div:last-child { border-right: none; }
 .cad-inspector dt { font-size: var(--type-micro-size); text-transform: uppercase; letter-spacing: 0.04em; color: var(--bi-ink-muted); margin: 0; }
 .cad-inspector dd { margin: 1px 0 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--type-caption-size); font-weight: 700; color: var(--bi-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -248,7 +252,7 @@ dialog.ui-modal:has(.ui-mv-lightbox) { width: min(95vw, 1320px); max-width: 95vw
 
 /* Asset Viewer layout (landed 2026-12-26 from the layout search,
  * act record webapp-loop/asset-viewer-layout-search-2026-12-26.md):
- * the dock form — one head whose groups wrap whole, every action in
+ * the dock form: one head whose groups wrap whole, every action in
  * a single dock bar under the canvas, the ViewCube bare on the
  * canvas top-right. The head wraps as whole groups (no control
  * splits or clips), the segmented groups never wrap inside

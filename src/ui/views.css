@@ -112,16 +112,6 @@ header.bi-header button:not(.ui-toolbar-btn), .bi-header .gc4-util-btn:not(.ui-t
 .ui-btn-primary.bi-nav-btn.active { background: var(--bi-accent); color: var(--bi-surface); border-bottom-color: transparent; }
 .bi-header .gc4-util-btn:not(.active), .gc4-util-btn { border: 0; border-color: transparent; background: transparent; box-shadow: none; }
 .ui-toolbar-btn.active, .ui-toolbar-btn[aria-pressed="true"] { background: var(--bi-accent-soft); color: var(--bi-accent); border: 0; }
-/* Selection form (RP-398): a toggle's pressed state, a segmented
-   segment, and the mini acts' active state read as a selection
-   (accent-soft ground, accent ink), never as the primary fill; the
-   primary fill serves the view's one primary act alone. These rules
-   stand in this sheet because it loads after the media sheet that
-   carries the mini acts' base form. */
-.amv-mini-btn { font-size: var(--ui-font-floor, 11px); }
-.amv-mini-btn.active { background: var(--bi-accent-soft); color: var(--bi-accent); border-color: var(--bi-accent); }
-:root[data-theme="dark"] .amv-mini-btn.active { background: var(--bi-accent-soft); color: var(--bi-accent); border-color: var(--bi-accent); }
-:root[data-theme="nvg"] .amv-mini-btn.active { background: var(--bi-accent-soft); color: var(--bi-accent); border-color: var(--bi-accent); }
 [role="tablist"] .bi-nav-btn:hover, .gc4-subtab-bar .bi-nav-btn:hover, .mmp-sub-tabs .bi-nav-btn:hover { color: var(--bi-ink); }
 [role="tablist"] .bi-nav-btn.active, [role="tablist"] .bi-nav-btn[aria-selected="true"], .gc4-subtab-bar .bi-nav-btn.active, .mmp-sub-tabs .bi-nav-btn.active { border-bottom-color: var(--bi-accent); color: var(--bi-accent); background: transparent; font-weight: 600; }
 .bi-status-tag.ok { color: var(--bi-ok); }
@@ -258,10 +248,9 @@ header.bi-header button:not(.ui-toolbar-btn), .bi-header .gc4-util-btn:not(.ui-t
      act's target stands, the standing's other documents do not
      print. A print act with no target named prints the standing's
      documents and nothing else on the destination. */
-  .wa-no-print { display: none !important; }
-  .ui-pagination { display: none !important; }
-  body[data-print-target="count-sheet"] .io-print-doc:not([data-print-doc="count-sheet"]) { display: none !important; }
-  body[data-print-target="shadow-board"] .io-print-doc:not([data-print-doc="shadow-board"]) { display: none !important; }
+  body .wa-no-print { display: none; }
+  body[data-print-target="count-sheet"] .io-print-doc:not([data-print-doc="count-sheet"]) { display: none; }
+  body[data-print-target="shadow-board"] .io-print-doc:not([data-print-doc="shadow-board"]) { display: none; }
 }
 [data-theme="dark"] .wa-qr-card, [data-polarity="dusk"] .wa-qr-card, [data-theme="dark"] .io-print-surface, [data-polarity="dusk"] .io-print-surface { background: var(--bi-surface-alt); color: var(--bi-ink); border-color: var(--bi-border-strong); }
 [data-theme="nvg"] .wa-qr-card, :root[data-polarity="nvg"] .wa-qr-card, [data-theme="nvg"] .io-print-surface, :root[data-polarity="nvg"] .io-print-surface { background: var(--bi-surface); color: var(--bi-ink); border-color: var(--bi-border-strong); }

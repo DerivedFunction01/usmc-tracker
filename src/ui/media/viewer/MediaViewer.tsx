@@ -20,7 +20,7 @@ import { EmptyStrip } from "../../overlays/EmptyStrip";
 import { Modal } from "../../overlays/Overlay";
 import { MediaStage } from "./MediaStage";
 import { ExpandButton, ZoomCluster, clampViewerZoom } from "../ViewerChrome";
-import { humanLabel } from "../../../core/domain/labels/humanLabels";
+import { humanLabel } from "../../../core/ports/facades/labels";
 import type {
   MediaTextSpan,
   MediaViewerProps,

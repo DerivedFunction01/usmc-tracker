@@ -26,9 +26,12 @@ export interface ServedPayloadDeps {
   sessionBytes: (storageKey: string) => Uint8Array | null;
 }
 
+type ServedIndex = Map<string, { url: string; sha256: string }> | null;
+type ServedIndexLoad = Promise<Map<string, { url: string; sha256: string }>> | null;
+
 export class ServedPayloadResolver {
-  private servedIndex: Map<string, { url: string; sha256: string }> | null = null;
-  private servedIndexLoad: Promise<Map<string, { url: string; sha256: string }>> | null = null;
+  private servedIndex: ServedIndex = null;
+  private servedIndexLoad: ServedIndexLoad = null;
   private payloadFetches = new Map<string, Promise<Uint8Array | null>>();
 
   constructor(private deps: ServedPayloadDeps) {}
