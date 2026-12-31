@@ -17,11 +17,12 @@ The checklist that runs on the design record's artifacts, never on answers about
 
 - The schema names every state, every transition, the identity permitted to move an item, and the evidence each transition requires, with closed vocabularies for state and outcome fields.
 - Every class carries a `work_mode` value beside its temporal mode, the two never conflated; a `parked` class names its debt figure, interest measure, and unparking rule (a class whose only interest measure is age names no debt), a `bounded` class its reopen triggers, a `discovery` class its cadence and per-pass artifact, an `augmentation` class its staleness date and its exclusion from exhaustion and saturation claims.
+- The schema names its selection keys, and each key's population duty stands declared: fully populated, or the populated share and the selection behaviour over unpopulated rows on the schema's face.
 - Judgment stands recorded in the schema: the adequacy ruling and its author, named in the schema's ruling field.
 
 ## Act 4: Dispatch discipline and sizing (recompute)
 
-- Recompute: the scheduling declaration parses (every declared field present and of its declared kind), and its sizing arithmetic recomputes: `checkpoint_interval` equals `checkpoint_fraction` of `horizon_read`, `round_length` is a whole multiple of `checkpoint_interval` covering `task_length_p90` and stands at or under `horizon_read`, and `task_length_p50` stands at or under `task_length_p90`.
+- Recompute: the scheduling declaration parses (every declared field present and of its declared kind), and its sizing arithmetic recomputes: `checkpoint_interval` equals `checkpoint_fraction` of `horizon_read`, `round_length` is a whole multiple of `checkpoint_interval` covering `task_length_p90` and stands at or under `horizon_read`, and `task_length_p50` stands at or under `task_length_p90`. `review_share` recomputes from the role roster: the sum of declared wakes over review-layer roles divided by the sum over all roles.
 - The declaration names its aging function, its axis weights with their derivation, its debt unit, its starvation bound, and its per-item stopping rule.
 
 ## Act 5: Memory tiers (judgment)
@@ -36,13 +37,16 @@ The checklist that runs on the design record's artifacts, never on answers about
 
 ## Act 7: Role separation (judgment)
 
-- The roster names producer, verifier, and chair as distinct identities and records their independence; the judge's rubric visibility stands decided on the roster.
+- The roster names producer, verifier, and chair as distinct identities and records their independence; each role's layer stands recorded beside its identity; the judge's rubric visibility stands decided on the roster.
+- The roster names each role's executed text, and the role's standing cadence and empty-queue act stand in that text; a role whose mandate stands only in config or skill text fails this item.
+- A delivery carrying a role roster stands priced against this roster: every delivered role stands in the roster, every roster role stands delivered or named as not delivered; an undeclared delivered role fails this item and stands on the handoff's face as a defect.
 - Judgment stands recorded in the roster: the independence ruling and its author, named in the roster's ruling field. A roster whose verifier is its producer fails the design entire.
 
 ## Act 8: Observability outputs (recompute)
 
 - Recompute: the telemetry specification's formulas, run over a fixture ledger, produce the stated counts the specification carries (served and unserved per axis, totals, the oldest unserved item's age); a stated count the formulas do not produce leaves the act incomplete.
 - Every count the specification names carries its producing computation and the face it stands on.
+- The performance measure stands declared in the specification: its space, its within-cell quality floor, and its stopping tests, each named in the measure's own form.
 
 ## Act 9: Amendment constitution (judgment)
 
