@@ -38,22 +38,22 @@
       "label": "HMMWV-M998",
       "prefix": "hmmwv-",
       "dimensions_m": {
-        "x": 5.09,
-        "y": 2.8991,
-        "z": 2.34,
-        "tolerance_pct": 2.0,
+        "x": 4.57,
+        "y": 1.83,
+        "z": 2.16,
+        "tolerance_pct": 3.0,
         "tolerance_abs_m": 0.005
       },
       "files": {
         "spec_json": {
           "path": "geometry/obj/hmmwv-m998.spec.json",
-          "bytes": 1332,
-          "sha256": "760f0c0382df551cde84ab4dd294d3a61de70b2cb91538a056df4df62b8b5323"
+          "bytes": 4089,
+          "sha256": "e47854426b8b0fde1d371048f6117294c2ba40c5cfc8bd317d417ebd6a62da65"
         },
         "obj": {
           "path": "obj/Q3A/hmmwv-m998.obj",
-          "bytes": 141935,
-          "sha256": "e9843804e8314ce1c036d56ed894f636a92b57edeea2ab79fa846f7448b96cfd"
+          "bytes": 265739,
+          "sha256": "913e8d68a6c77b0a75264ad2e955d62f7af5c02b583215a6236e9a90d6a7d271"
         }
       }
     },

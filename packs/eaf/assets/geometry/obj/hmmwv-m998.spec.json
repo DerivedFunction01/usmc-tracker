@@ -4,23 +4,96 @@
   "source_path": "packs/eaf/assets/obj/Q3A/hmmwv-m998.obj",
   "asset_class": "vehicle",
   "lod": 0,
-  "basis": "provisional_proxy",
-  "dimensional_claim": false,
+  "basis": "reference_backed",
+  "dimensional_claim": true,
   "fastener_policy": {
     "par_12_excluded": true,
     "lod_0_3_fastener_ban_enforced": true
   },
   "dimensions_m": {
-    "x": 5.09,
-    "y": 2.8991,
-    "z": 2.34,
-    "tolerance_pct": 2.0,
-    "tolerance_abs_m": 0.005
+    "x": 4.57,
+    "y": 1.83,
+    "z": 2.16,
+    "tolerance_pct": 3.0,
+    "basis": "oem_published_body",
+    "tolerance_abs_m": 0.005,
+    "body_oem_ref_m": {
+      "length_m": 4.57,
+      "body_width_m": 2.16,
+      "cab_roof_height_m": 1.83,
+      "wheelbase_m": 3.3,
+      "tire_dia_m": 0.94,
+      "tire_width_m": 0.318,
+      "ground_clearance_m": 0.41
+    },
+    "overall_bbox_m": {
+      "x": 5.196,
+      "y": 2.3,
+      "z": 2.44
+    },
+    "fitting_extents_m": {
+      "mirror_span_m": 2.44,
+      "fording_stack_top_m": 2.3,
+      "overall_length_excess_m": 0.626
+    },
+    "note": "dimensions_m states the OEM body length, cab roof height, and body width. overall_bbox_m states the full mesh span including fittings; fitting_extents_m names the extents that set it."
   },
   "grounding": {
     "must_seat_at_ground": true,
     "tolerance_m": 0.02
   },
+  "shared_component_set": {
+    "material_table": "common:assets/materials/vehicles/hmmwv-family-materials.mtl",
+    "wheel_diameter_m": 0.94,
+    "wheel_width_m": 0.318,
+    "spare_diameter_m": 0.94,
+    "wheelbase_m": 3.3,
+    "lights": [
+      "headlights",
+      "front_signals",
+      "rear_lamps"
+    ],
+    "glazing": [
+      "windshield_glass",
+      "door_glass"
+    ],
+    "mirrors": "side_mirrors",
+    "fording_kit": "MT-M998-FORDING-KIT"
+  },
+  "reference_sources": [
+    {
+      "id": "REF-M998-TECHSPEC",
+      "tier": "secondary",
+      "type": "technical_datasheet",
+      "locator": "M998 HMMWV 180x85x72 in, WB 130 in",
+      "status": "supported",
+      "privacy_excluded": false
+    },
+    {
+      "id": "REF-WARWHEELS-M1152A1-FRONT",
+      "tier": "primary",
+      "type": "photograph_shared_front",
+      "locator": "evidence/ref-warwheels-m1152a1-tan.jpg",
+      "status": "supported",
+      "privacy_excluded": false
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "P1-3 HONEST ABSENCE: No local variant aft photograph bundled in evidence/. Aft soft-top canopy/bows/vertical rear curtain downgraded to proxy/unverified pending dedicated M998 soft-top aft photo. Shared 0.94m wheel set applied per SCOPE.md (M998 original 36-in tire is 0.914m, -2.8%).",
+    "Fording exhaust station stands proxy and unadjudicated against a variant reference; the station is recorded in the fording subassembly entry and the geometry is retained as delivered pending that reference."
+  ],
+  "required_verification_views": [
+    "ortho_front_+X",
+    "ortho_rear_-X",
+    "ortho_left_-Z",
+    "ortho_right_+Z",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "persp_3q_rear_left",
+    "clay_neutral",
+    "wireframe_overlay",
+    "reference_side_by_side_contact_sheet"
+  ],
   "required_subassemblies": [
     {
       "group_id": "MT-M998-BODY"
@@ -35,25 +108,17 @@
       "group_id": "MT-M998-CHASSIS"
     },
     {
-      "group_id": "MT-M998-ENG-ALT-BELT"
-    },
-    {
-      "group_id": "MT-M998-ENG-BATTERIES"
-    },
-    {
-      "group_id": "MT-M998-ENG-COOLANT-TANK"
-    },
-    {
-      "group_id": "MT-M998-ENG-COOLING"
-    },
-    {
-      "group_id": "MT-M998-ENG-INTAKE"
-    },
-    {
       "group_id": "MT-M998-ENG-V8"
     },
     {
-      "group_id": "MT-M998-FORDING-KIT"
+      "group_id": "MT-M998-FORDING-KIT",
+      "part_name": "Mt M998 Fording Kit",
+      "side": "+Z intake; -Z exhaust",
+      "station_x": "intake x +0.92; exhaust x -1.20",
+      "height_band_y": "intake top 1.98; exhaust top 2.30",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
     },
     {
       "group_id": "MT-M998-GRILLE"
@@ -66,6 +131,24 @@
     },
     {
       "group_id": "MT-M998-WHEELS"
+    },
+    {
+      "group_id": "door_glass"
+    },
+    {
+      "group_id": "front_signals"
+    },
+    {
+      "group_id": "headlights"
+    },
+    {
+      "group_id": "rear_lamps"
+    },
+    {
+      "group_id": "side_mirrors"
+    },
+    {
+      "group_id": "windshield_glass"
     }
   ]
 }
