@@ -1317,7 +1317,7 @@ and untriggered there; it triggers where a pair's width
 is capped (the full Panel form's fixed key-value
 columns). The fold study carries the Location pair at
 its natural 169 and folded at 130. Amended by section
-12.7: the pair floor re-derives to 156.1 on natural
+12.7: the pair floor re-derives to 156.11 on natural
 measures, and the study carries the pair's end state. The identity pair is
 not a key-value row: the name is anchor-left and the
 uid fold 1. The badge cluster is a state group, not a
@@ -1761,16 +1761,23 @@ Per-surface choices under the rule:
   shell.
 - Datasheet pairs: the fold at the composition floor,
   with a scroll end state below the standing floor. The
-  floor re-derives on natural measures: label 45.4 plus
-  gap 8 plus value 102.7 gives 156.1 (12.1's 141 priced
-  the value at its min-content and is struck on the
-  same basis as Item). The folded form's margin-drop
-  threshold re-prices from 140 to 156.0: before the cure
-  the band between them folded the pair with the value
-  still right-pushed, against the member's folded form
-  (the folded anchor stands at the left inset); after
-  the cure the folded value stands at the left inset at
-  every folded width. The standing floor is 103, the
+  floor re-derives on natural measures: label 45.38 plus
+  gap 8 plus value 102.73 gives 156.11 (12.1's 141
+  priced the value at its min-content and is struck on
+  the same basis as Item). The folded form's margin-drop
+  threshold re-prices from 140 to 156.11, the unrounded
+  floor itself: before the cure the band between 140
+  and the floor folded the pair with the value still
+  right-pushed, against the member's folded form (the
+  folded anchor stands at the left inset); after the
+  cure the folded value stands at the left inset at
+  every folded width, and at and above the floor the
+  pair stands on one line with the value at its anchor.
+  (The threshold first stood at 156.0, priced from the
+  rounded floor; the round 1 challenge convicted the
+  rounding band, and the cure re-priced it to the
+  unrounded figure. The account stands under Challenge
+  below.) The standing floor is 103, the
   wider element's natural measure; the study carries
   the end state at 100, the root scrolling with the
   pair whole at 103.
@@ -1847,9 +1854,11 @@ except where named):
   in its 48px cell. Stands.
 - Primary Side Bar first head: at its priced padding, 8
   top, 6 left. Stands.
-- Secondary Side Bar first head: 8 and 6 on desktop. At
-  tablet the bar stands retired under the stacked form
-  (its rect reads 0); retired, not flush. Stands.
+- Secondary Side Bar first head: computed padding 8 and
+  6 on desktop; the head's box inset reads 8 and 7, the
+  bar's left border carrying the extra pixel. At tablet
+  the bar stands retired under the stacked form (its
+  rect reads 0); retired, not flush. Stands.
 - Frame tab rows, all three frames: first tab 8 left
   (space-2), about 4 to 5 top inside the tab row's own
   form. Stand.
@@ -1859,7 +1868,9 @@ except where named):
   container's computed padding reads 8 on every edge.
   Stands.
 - Panel strip: first group 12 left at its priced
-  padding (8 vertical, 12 horizontal). Stands.
+  padding (8 vertical, 12 horizontal); its top box
+  inset reads 9 with the strip's top border pixel.
+  Stands.
 
 #### The search field fills
 
@@ -1912,7 +1923,7 @@ This pass:
   sheets outright; no overridden dead rule stands.
 - Queue anchor nowrap: the member's queue-row rule,
   beside its anchor-right margin rule, in both sheets.
-- Pair margin threshold 156.0: the pair's container
+- Pair margin threshold 156.11: the pair's container
   query in the member's block.
 - Frame content inset: the kit's frame content form
   (the padded container, space-2), composed by the
