@@ -96,5 +96,6 @@ contract.
 | `spec/frontend.md` | Frontend track: shell, content model, default view, bounded composition, tile contract, saved views, charts, viewer, displays, responsive row, SVG zoom form, input, text discipline, fundamentals |
 | `spec/backend.md` | Backend track: pack model (form B), invariants, contract standing states, data classes, scene contract, toggle layout, obligations |
 | `MASTER-PLAN.md` | The build: numbered units in build order, backlog units, open decisions, standing instructions, conversion record |
+| `COMPETITIONS.md` | The chrome, refinement, and Settings page competitions: candidates, rounds, grades, winners ruled by competition pending the owner's ratification, toggle homes, exclusions |
 | `archive/` | The pre-conversion documents, unchanged: PLAN, SPEC sources (MOCKUP, COVERAGE, CONVERSION), the pack studies, the adoption spec, the scene plan, the SVG study |
 | `mockup-hybrid-final.html` and siblings | The approved form's artifacts, in place, pointed at from the frontend track |
