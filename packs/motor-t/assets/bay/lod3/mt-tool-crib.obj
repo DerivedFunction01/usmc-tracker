@@ -2,7 +2,7 @@
 # entity_id MT-TOOL-CRIB
 # basis proxy
 # dimensional_claim false
-# reference REF-ULINE-WIRE-PARTITION (Uline wire partition line crib construction with interior shadow boards, bin shelving and an issue counter at the gate)
+# reference REF-SUPPLIER-WIRE-PARTITION (supplier wire partition line crib construction with interior shadow boards, bin shelving and an issue counter at the gate)
 # lod 3
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v -3.63500 2.26000 -2.36940

@@ -2,7 +2,7 @@
 # entity_id MT-BATTERY-HAZMAT
 # basis proxy
 # dimensional_claim false
-# reference REF-ULINE-H-1564M-Y (Hazmat storage installation: flammable cabinets on the Uline H-1564M-Y line form (actual model Justrite 894500), battery rack with charger units, drums on a spill pallet inside a bermed floor edge, louver vent panel)
+# reference REF-SUPPLIER-FLAMMABLE-CABINET (Hazmat storage installation: flammable cabinets on the supplier line form (actual model Justrite 894500), battery rack with charger units, drums on a spill pallet inside a bermed floor edge, louver vent panel)
 # lod 1
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v -3.82500 0.11000 -2.83200

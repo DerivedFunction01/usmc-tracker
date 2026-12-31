@@ -30,10 +30,10 @@
  },
  "reference_sources": [
   {
-   "id": "REF-ULINE-WIRE-PARTITION",
+   "id": "REF-SUPPLIER-WIRE-PARTITION",
    "tier": "primary",
    "type": "supplier_catalog",
-   "locator": "Uline wire partition line: post-and-panel woven wire cage construction, sliding gate panel; interior bin rows on the supplier bin line",
+   "locator": "Supplier wire partition line: post-and-panel woven wire cage construction, sliding gate panel; interior bin rows on the supplier bin line",
    "status": "supported",
    "privacy_excluded": false
   }

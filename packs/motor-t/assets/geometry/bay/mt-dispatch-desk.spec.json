@@ -30,10 +30,10 @@
  },
  "reference_sources": [
   {
-   "id": "REF-ULINE-DESK-LINE",
+   "id": "REF-SUPPLIER-DESK-LINE",
    "tier": "primary",
    "type": "supplier_catalog",
-   "locator": "Dispatch office installation on the Uline desk line form: countertop run with modesty panels and drawer pedestals, upper hutches with task lights, centre table and divider panels",
+   "locator": "Dispatch office installation on the supplier desk line form: countertop run with modesty panels and drawer pedestals, upper hutches with task lights, centre table and divider panels",
    "status": "supported",
    "privacy_excluded": false
   }

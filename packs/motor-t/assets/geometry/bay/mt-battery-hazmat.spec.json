@@ -30,10 +30,10 @@
  },
  "reference_sources": [
   {
-   "id": "REF-ULINE-H-1564M-Y",
+   "id": "REF-SUPPLIER-FLAMMABLE-CABINET",
    "tier": "primary",
    "type": "supplier_catalog",
-   "locator": "Hazmat storage installation: flammable cabinets on the Uline H-1564M-Y line form (actual model Justrite 894500), battery rack with charger units, drums on a spill pallet inside a bermed floor edge, louver vent panel",
+   "locator": "Hazmat storage installation: flammable cabinets on the supplier line form (actual model Justrite 894500), battery rack with charger units, drums on a spill pallet inside a bermed floor edge, louver vent panel",
    "status": "supported",
    "privacy_excluded": false
   }

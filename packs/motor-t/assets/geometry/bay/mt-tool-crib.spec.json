@@ -30,10 +30,10 @@
  },
  "reference_sources": [
   {
-   "id": "REF-ULINE-WIRE-PARTITION",
+   "id": "REF-SUPPLIER-WIRE-PARTITION",
    "tier": "primary",
    "type": "supplier_catalog",
-   "locator": "Uline wire partition line crib construction with interior shadow boards, bin shelving and an issue counter at the gate",
+   "locator": "Supplier wire partition line crib construction with interior shadow boards, bin shelving and an issue counter at the gate",
    "status": "supported",
    "privacy_excluded": false
   }

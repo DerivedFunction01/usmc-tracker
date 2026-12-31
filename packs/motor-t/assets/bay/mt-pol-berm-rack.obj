@@ -2,7 +2,7 @@
 # entity_id MT-POL-BERM-RACK
 # basis proxy
 # dimensional_claim false
-# reference REF-ULINE-H-10508 (Spill containment installation: pallet rack bay on the Uline H-10508 line form holding drums, floor spill berms with drums, absorbent boom bundle on a pallet)
+# reference REF-SUPPLIER-PALLET-RACK (Spill containment installation: pallet rack bay on the supplier line form holding drums, floor spill berms with drums, absorbent boom bundle on a pallet)
 # lod 0
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v -2.11000 2.34500 -2.25700

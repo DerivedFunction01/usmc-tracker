@@ -30,10 +30,10 @@
  },
  "reference_sources": [
   {
-   "id": "REF-ULINE-H-10508",
+   "id": "REF-SUPPLIER-PALLET-RACK",
    "tier": "primary",
    "type": "supplier_catalog",
-   "locator": "Spill containment installation: pallet rack bay on the Uline H-10508 line form holding drums, floor spill berms with drums, absorbent boom bundle on a pallet",
+   "locator": "Spill containment installation: pallet rack bay on the supplier line form holding drums, floor spill berms with drums, absorbent boom bundle on a pallet",
    "status": "supported",
    "privacy_excluded": false
   }

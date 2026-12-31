@@ -2,7 +2,7 @@
 # entity_id MT-DISPATCH-DESK
 # basis proxy
 # dimensional_claim false
-# reference REF-ULINE-DESK-LINE (Dispatch office installation on the Uline desk line form: countertop run with modesty panels and drawer pedestals, upper hutches with task lights, centre table and divider panels)
+# reference REF-SUPPLIER-DESK-LINE (Dispatch office installation on the supplier desk line form: countertop run with modesty panels and drawer pedestals, upper hutches with task lights, centre table and divider panels)
 # lod 1
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v -3.52200 0.76000 -2.10960
