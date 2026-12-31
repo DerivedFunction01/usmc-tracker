@@ -33,13 +33,14 @@ The Editor Area's tabs are displays of the population, each a format of the same
 
 The Panel is the selection strip, in Eos's CIA role: the selected item's datasheet and parameters, persistent across views, standing whichever display is in front. The command and search function does not move into the Panel; it stays in the Title Bar's Command Center.
 
-Density is a display's own control: how much of the population a display shows is set on the display, so a surface never has to show everything at once. Its standing form is an icon dropdown in the display's search row: an icon-only trigger (tooltip naming it) whose glyph's state form shows the standing level, opening the levels as a dropdown; a standalone density row is a defect. A display with no search row prices the placement with the display; the expected form joins the frame's existing control row (MOCKUP.md section 12.5).
+Density is a display's own control: how much of the population a display shows is set on the display, so a surface never has to show everything at once. Its standing form is an icon dropdown in the display's search row: an icon-only trigger (tooltip naming it) whose glyph's state form shows the standing level, opening the levels as a dropdown; a standalone density row is a defect. A display with no search row prices the placement with the display; the expected form joins the frame's existing control row (MOCKUP.md section 12.5). The search row composes as: the row's controls stand at their priced widths and never shrink, and the search field takes the row's remaining width with no standing empty span; the field's floor is priced, the field yields to its floor as the row narrows, and the row wraps between units only below the floor (MOCKUP.md section 12.7).
 
 ## Workspace frames
 
 The Editor Area's interior is a frame workspace, on Eos's workspace model: a workspace divides into frames (Eos allows up to 16), each frame holds tabs with one display per tab, the user edits the frame layout and drags tabs between frames, and a snapshot saves the whole arrangement (frames, fronted tabs, sizes).
 
 - The Editor Area divides into frames the user arranges, splits across and down. Each frame carries its own tab bar and holds any display (dashboard, table, grid, spatial sheet, 3D view, focus view). Displays are assignable to any frame; they are never destinations, and no display stands mutually exclusive with another: what stands together is the arrangement, not a route.
+- A frame's content stands inset from the frame's edges by one form: the frame content padding (space-2) on every frame. No frame content stands flush on a frame edge.
 - The Title Bar's layout controls are where frame layouts and snapshots live: a snapshot saves the full arrangement and recalls it.
 - The fixed chrome stands: Title Bar, Activity Bar, the Panel selection strip, and the Status Bar. Whether the side bars are fixed regions or themselves framable is an open axis, graded in the mockup set, not a settled point.
 
@@ -62,18 +63,37 @@ A chrome component never repeats the standing title's text. The pack component c
 
 ## Responsive row
 
+A narrowing tabular surface chooses: horizontal scroll,
+or the fold. The wrapped compressed middle (text
+breaking inside a squeezed column because neither was
+chosen) is the defect itself, not a third option; a
+surface standing in neither state convicts. Every
+tabular surface carries its choice priced, with its
+transition priced.
+
 Tabular rows are dynamic under resize through one kit
-member (FoldRow, priced in MOCKUP.md section 12.1):
-columns carry roles (anchor-left, anchor-right, foldable
-with a fold priority); as the row container's own width
-tightens past thresholds derived from the columns'
-content floors, foldable columns fold in priority order
-onto a composed second line; below the anchors' floor
-the root scrolls. The frame table takes the fold; the
-full-width table display keeps horizontal scroll past
-its minimum (MOCKUP.md section 11.5's form). Queue rows
-and datasheet pairs carry the member's roles with their
-priced fold sets.
+member (FoldRow, priced in MOCKUP.md sections 12.1 and
+12.7): columns carry roles (anchor-left, anchor-right,
+foldable with a fold priority); a column's floor is its
+natural single-line measure including cell padding; no
+cell wraps in any state; as the row container's own
+width tightens past thresholds derived from the floors,
+foldable columns fold whole in priority order onto a
+composed second line; below the standing floor (the
+widest of the anchors' floor and each folded column's
+floor) the root scrolls. Numeric columns align on their
+right edge with tabular figures, header and values
+sharing the one alignment; in folded states the
+anchor-right value holds line 1's right edge.
+
+Choices on the winner: the frame table folds (its
+standing width stands in a folded state by
+construction); the full-width table display scrolls
+past its minimum (MOCKUP.md section 11.5's form, its
+basis the full-width scanning geometry); queue rows
+scroll at their floor with an empty fold set; datasheet
+pairs fold at their composition floor with a scroll end
+state below their standing floor.
 
 ## Responsiveness invariant
 

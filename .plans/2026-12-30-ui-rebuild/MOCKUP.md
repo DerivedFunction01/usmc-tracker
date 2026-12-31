@@ -1228,7 +1228,8 @@ The member's contract:
 - States. State 0: one line; a foldable column may still
   wrap its own text at word boundaries inside its range
   (section 11.5's behavior, standing in this state
-  only). State k: priorities 1..k stand on line 2, in
+  only). Struck for the Population table by section
+  12.7: no state permits a wrapped cell there. State k: priorities 1..k stand on line 2, in
   declared order, from the row's left inset. An anchor
   that folds (only the datasheet pair's value can) drops
   its auto margin on the folded line and stands at the
@@ -1263,7 +1264,11 @@ minimum width re-prices from 364 to 202). The standing
 frame gives the root 362.9px: state 0 stands there by
 0.2px, with Item wrapping at word boundaries (section
 11.5's form); a narrower split folds Item, which is the
-member working as priced. The stress population derives
+member working as priced. Superseded by section 12.7:
+the floors re-derive on natural measures, T1 stands at
+524.5, the standing face stands in state 1 by
+construction, and the table minimum re-prices to 234.
+The stress population derives
 its own set by the same rule (floors 155.1, 97.4, 105,
 73.4; T1 454.9, T2 349.5, anchors' floor 268.1), carried
 in the fold study file; every state verified uniform
@@ -1298,7 +1303,9 @@ both under the bar's 247px row box; the rows hold one
 line at both (fold study). The end state below the
 floor is the queue's standing internal scroll; the
 bar's fixed 260px width keeps the floor unreachable in
-the standing shell.
+the standing shell. Amended by section 12.7: the end
+state is encoded (the anchor carries nowrap) and the
+floors re-price by rendered measure to 165 and 231.
 
 Datasheet pairs: label anchor-left, value anchor-right
 within the pair; the pair's floor is the label's floor
@@ -1309,7 +1316,9 @@ before any pair is capped, so the fold stands priced
 and untriggered there; it triggers where a pair's width
 is capped (the full Panel form's fixed key-value
 columns). The fold study carries the Location pair at
-its natural 169 and folded at 130. The identity pair is
+its natural 169 and folded at 130. Amended by section
+12.7: the pair floor re-derives to 156.1 on natural
+measures, and the study carries the pair's end state. The identity pair is
 not a key-value row: the name is anchor-left and the
 uid fold 1. The badge cluster is a state group, not a
 row, and carries no roles.
@@ -1562,6 +1571,11 @@ model): density is a display's own control whose
 standing form is the icon dropdown in the display's
 search row.
 
+Superseded in part by section 12.7.4: the SearchField's
+150px cap and the standing-empty remainder are struck;
+the field fills the row's remaining width under the
+toolbar's contract, its floor priced at 110.
+
 ### 12.6 Challenge
 
 Round 1 (independent clean-context critic,
@@ -1634,3 +1648,310 @@ grade for the winner overall stand as section 11
 records them: the pack-owned plate stratum (section 9)
 and the scrollbar perceptibility proof (a build-stage
 obligation, 11.2).
+
+### 12.7 Population fold cure, numeric alignment, frame edges, search fill, form audit
+
+Owner-convicted pass, 2026-12-31. The convicting
+evidence is the owner's screenshot of the standing
+winner at its standing width: in the Population table,
+Item values wrapped at word boundaries over two and
+three lines (one reading AM General M1152A1 / Cargo
+#01, another AM General / M1152A1 Cargo / #13), rows
+stood ragged at unequal heights with Status badges
+riding the tall rows, the Meter or Qty header stood
+right-aligned over values whose right edges shared no
+common line, the frame title Population stood flush on
+the frame's upper edge, and the search field stood
+flush at the frame's left edge. Each conviction is
+cured below at its owning level (12.7.5). Captures
+stand in the lane's capture set; the fold states stand
+in mockup-hybrid-final-fold.html beside the winner.
+Measures are this machine's headless Chromium.
+
+#### The choice rule and the fold cure
+
+The governing rule (owner-stated): a narrowing tabular
+surface chooses, horizontal scroll or the fold. The
+wrapped compressed middle, text breaking inside a
+squeezed column because neither was chosen, is the
+defect itself, not a third option. Every tabular
+surface carries its choice priced, with its transition
+priced; a surface standing in neither state convicts.
+The rule stands in SPEC.md (Responsive row).
+
+FoldRow contract amendments (member level; they
+supersede the parts of 12.1 they name):
+
+- A foldable column's floor is its natural single-line
+  measure including cell padding, measured on the
+  standing population. The min-content basis in 12.1 is
+  struck: a floor priced at the longest word is a wrap
+  permission priced into the derivation.
+- No cell wraps in any state. Anchors, foldable
+  columns, and the header carry nowrap as a member
+  property; a foldable column leaves the line whole or
+  the surface scrolls. The state-0 wrap permission in
+  12.1 is struck for the Population table, and the
+  member carries no wrap permission for any adoption.
+- The standing floor is the widest of the anchors'
+  floor and each folded column's own floor; the table's
+  minimum width stands at the standing floor, and the
+  end state (the root scrolls) begins below it. In
+  state 2 the fold-1 column's flex basis stands at its
+  floor, so header and body compose identically; the
+  earlier basis, computed from the row's remainder, is
+  struck.
+- Fixed bases: the anchor-right and the last foldable
+  carry fixed flex bases at their priced floors in
+  every state (the alignment cure, below).
+
+The Population table's choice is the fold. Winner
+population, re-derived: floors ID 88.9, Item 233.2 (the
+natural measure of the longest standing Item), Meter or
+Qty 105, Status 73.4; T1 524.5, T2 283.3, anchors'
+floor 201.9, standing floor 233.2, minimum width 234.
+The standing frame gives the root 346.9px after the
+edge cure (below): state 1 stands there by
+construction, ID, Status, and Meter or Qty on line 1,
+Item whole on line 2, the owner's example as the
+standing face. Row heights, measured: state 0, 27.3
+(header 27.3); state 1, 52.9 (header 57.6); state 2,
+78.5 (header 87.9); uniform across all rows in each
+state. The tablet face gives the root 510px: state 1,
+the same reads, spread 0. Stress population, re-derived
+by the same rule: Item natural 350.6; T1 708.1, T2
+349.5, anchors' floor 268.1, standing floor 350.6,
+minimum width 351. Its state 2 band is empty by 1.1px:
+no width renders state 2 in that column set, a property
+of the set, recorded; the member's state queries stand
+uniform, and inside the end state's scroll window the
+composition is the state the container width selects,
+every cell whole. The width sweep (both populations,
+widths across every threshold and floor) reads zero
+wrapped cells, zero spill outside the end state, and
+uniform row heights per state after the cure; before
+the cure the same sweep read 52 failures, Item wrapping
+in every state but one.
+
+Per-surface choices under the rule:
+
+- Population frame table: the fold, above.
+- The full-width Table display: scroll. Section 11.5's
+  form stands entire and unchanged by this pass, as a
+  choice under its basis (column scanning at full
+  width), not a default. Its transition stands priced
+  there (horizontal scroll inside the root past the 364
+  minimum).
+- Queue rows: scroll at the floor, the fold set empty
+  by price (12.1 stands). This pass's verify convicted
+  the end state: at widths at and below the priced
+  floors the uid wrapped at its hyphen break
+  opportunities (measured at 171, 170, and 150 on the
+  winner set), so below the floor the row compressed
+  instead of standing whole in the scroll state,
+  against section 11.5's standing rule for the queue
+  (rows never wrap; uid and badge stand whole). Cure at
+  the member level: the queue row's anchor-left carries
+  nowrap. Floors re-priced by rendered measure: 165 at
+  the winner's uids, 231 at the stress uid (the
+  element-naturals derivations read 170.9 and 237.1; the
+  rendered measure governs). Below the floor the row
+  holds whole and the root scrolls; the bar's 247px row
+  box keeps both floors unreachable in the standing
+  shell.
+- Datasheet pairs: the fold at the composition floor,
+  with a scroll end state below the standing floor. The
+  floor re-derives on natural measures: label 45.4 plus
+  gap 8 plus value 102.7 gives 156.1 (12.1's 141 priced
+  the value at its min-content and is struck on the
+  same basis as Item). The folded form's margin-drop
+  threshold re-prices from 140 to 156.0: before the cure
+  the band between them folded the pair with the value
+  still right-pushed, against the member's folded form
+  (the folded anchor stands at the left inset); after
+  the cure the folded value stands at the left inset at
+  every folded width. The standing floor is 103, the
+  wider element's natural measure; the study carries
+  the end state at 100, the root scrolling with the
+  pair whole at 103.
+- Sheet tiles and zone heads: not tabular rows; the
+  choice rule does not reach them. Their forms stand as
+  priced in 11.5.
+
+#### Numeric alignment
+
+Conviction: at the standing width the Meter or Qty
+values' right edges spread over 19.6px, the header's
+edge apart from all of them. Mechanism: in state 0 the
+Status cell stood content-sized over badges of
+differing widths, so Meter's box, and with it every
+value's right edge, shifted row by row; the header's
+Status cell differed again. Cure at the member level
+(the fixed bases above): Meter or Qty stands in a fixed
+105 box and Status in a fixed 73.4 box in every state,
+header and values in the one box, right-aligned with
+tabular figures. In the folded states Meter or Qty is
+rightmost on line 1 and its edge is the row's right
+edge. After the cure the spread reads 0 at every
+measured width in both populations, the standing face
+included.
+
+Census of the winner's other numeric standings, each
+with its verdict:
+
+- Panel strip values (Meter 9,430 mi; Service due 9,310
+  mi; the badge 120 mi over): label and value groups in
+  a flow, not a column; no shared edge is priced or
+  implied. Stands, under the pair form.
+- Datasheet values in the full Panel form: the pair's
+  value side, anchor-right within the pair; the pair
+  form carries them. Stands.
+- Dashboard stat values and sheet zone counts: one
+  value per card or head, no column stands. Not reached
+  by the leg. Stand.
+- Queue severity badges: anchor-right at the row's
+  right edge by the auto margin; the badges share the
+  edge by construction. Stand.
+- The frame table's ID: anchor-left; left edges share
+  by construction. Stands.
+
+#### Frame-internal edge census
+
+Method: the edge-inset measure, inset read against the
+region's own priced padding, never an absolute floor;
+desktop 1440 by 900 and tablet 834 by 1112. The
+Population frame convicted on every edge before the
+cure: its content container stood flush (padding 0), so
+the view title read 0 top and 0 left, the search field
+0 left, and the table root 0 left and 0 right, on both
+faces. Cure at the frame form level: the Population
+frame composes the kit's padded frame content form, and
+the flush content form is struck from the winner and
+the study (no winner surface prices a flush bleed). The
+frame content inset stands priced as one form: space-2
+(8px) on every edge of every frame, the kit's frame
+content padding. After the cure the Population frame
+reads title 8 and 8, search 8 left, table root 8 and 8,
+on both faces; the pagination row, standing inside the
+same content, takes the inset with it. The Population
+root narrows from 362.9 to 346.9, which is the width
+priced above.
+
+Per-region verdicts (desktop; tablet reads the same
+except where named):
+
+- Title Bar: 16 and 16, the space-4 shell rule of 12.2.
+  Stands.
+- Status Bar: 16 and 16. Stands.
+- Activity Bar head glyph: 14 top, 13.5 left, centered
+  in its 48px cell. Stands.
+- Primary Side Bar first head: at its priced padding, 8
+  top, 6 left. Stands.
+- Secondary Side Bar first head: 8 and 6 on desktop. At
+  tablet the bar stands retired under the stacked form
+  (its rect reads 0); retired, not flush. Stands.
+- Frame tab rows, all three frames: first tab 8 left
+  (space-2), about 4 to 5 top inside the tab row's own
+  form. Stand.
+- Sheet frame content: title 8 and 8 at the padded form.
+  Stands.
+- Focus frame content: the same padded form; its
+  container's computed padding reads 8 on every edge.
+  Stands.
+- Panel strip: first group 12 left at its priced
+  padding (8 vertical, 12 horizontal). Stands.
+
+#### The search field fills
+
+Section 12.5's capped price is struck (the supersession
+is recorded there): the search field takes the search
+row's remaining width. The toolbar's contract, at the
+component level: the field is the row's only flexing
+element (flex 1 1 0, min-width 110); the row's controls
+stand at their priced widths and never shrink (the
+density trigger measures 36); no standing empty span
+stands in the row. The floor mechanics: the field yields
+toward 110 as the row narrows and reaches it before the
+row wraps; below floor plus gap plus controls the
+toolbar wraps between units, its standing form. Standing
+measures: the row reads 346.9, the field 302.9, the gap
+8, the trigger 36, the empty span 0. In cloned rows from
+347 down to 156 the field reads 303, 256, 176, 136,
+116, 112 on one line with the trigger constant; the wrap
+fires at 150. The first encoding of this cure (flex 1 1
+auto) failed the contract: its basis priced at the
+field's max-content, so the row wrapped while the field
+still stood wide; the zero basis with the floor carried
+as min-width is the member form, recorded in the audit
+below. The Title Bar's Command Center stands outside
+this cure: a capped centered field by its own shell
+price (min(560px, 100%), section 2), not a display's
+search row; its disposition is unchanged.
+
+#### Form audit
+
+Every cure in this pass, and the cures recorded in
+section 12 that this pass amends, stand at an owning
+level with the mechanism named. A cure standing only as
+a local override in the winner's sheet would be named
+here as an exception; none stands.
+
+This pass:
+
+- Fold floors on natural measures, nowrap in every
+  state, fixed bases, the standing floor, the state-2
+  basis at the floor: FoldRow member properties, carried
+  in the member's block in both sheets. The per-cell
+  inline nowrap styles on the winner's standing cells
+  predate the member and restate its anchor property at
+  the instance; they are the older encoding of the same
+  property, not a second form, and the build derives
+  cells from the member.
+- The struck section 11.5 frame-table rules (the 364
+  minimum, the break-word permission): removed from both
+  sheets outright; no overridden dead rule stands.
+- Queue anchor nowrap: the member's queue-row rule,
+  beside its anchor-right margin rule, in both sheets.
+- Pair margin threshold 156.0: the pair's container
+  query in the member's block.
+- Frame content inset: the kit's frame content form
+  (the padded container, space-2), composed by the
+  Population frame in place of the flush class; the
+  flush form is struck from both sheets. No padding
+  override stands on any frame.
+- Search fill: the toolbar component's rule for its
+  search field (both sheets), with the section 12.5
+  inline style removed from the markup (below).
+- Numeric fixed bases: member properties, in the
+  member's block.
+
+Section 12's cures, audited:
+
+- 12.1 thresholds and floors: member level; the fold
+  study's member block carries them and the record's
+  figures derive by the member's derivation rule.
+  Amended by this pass at the same level.
+- 12.2 shell edge inset: a shell rule on a spacing
+  token (space-4 padding on the Title and Status Bars
+  in the shell section), recorded as a shell rule in
+  SPEC.md.
+- 12.3 sheet-tile meta cure: a content cure (the tiles'
+  meta composition), no style form involved; it stands
+  at the data level it amended.
+- 12.4 Tooltip and quick-toolbar groups: kit members.
+  The Tooltip is a kit member (priced in 12.4); the
+  groups compose borderless icon buttons. One mechanism
+  stands named: the Activity Bar rail's overflow stands
+  visible by a restated rule at the rail's own selector
+  in the icon-form section, the Tooltip member's rail
+  requirement (tooltips escape the rail); the segmented
+  container's overflow stands visible at its own
+  selector in the same section.
+- 12.5 density trigger and menu: the dropdown
+  component's level. Its search cap stood as an inline
+  style on the winner's search field: the audit's one
+  convicted local override, cured by this pass at the
+  toolbar component level (above), the inline style
+  removed.
+
+Exceptions: none outstanding.

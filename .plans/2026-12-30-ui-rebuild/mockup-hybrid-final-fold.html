@@ -190,6 +190,7 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
 .ui-legend-item { display: inline-flex; align-items: center; gap: 4px; font-size: var(--type-body-sm-size); }
 .ui-toolbar { display: flex; align-items: center; gap: 8px; min-height: var(--toolbar-h); flex-wrap: nowrap; }
 .ui-toolbar-main { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
+.ui-toolbar-main .ui-search-field { flex: 1 1 0; min-width: 110px; }
 
 /* Kit media members (src/ui/media.css): MediaViewer + ModelViewer dock form. */
 .ui-mv-root { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
@@ -271,8 +272,6 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
 .mx-queue-row:hover { background: var(--accent-soft); }
 .mx-queue-row.is-active { background: var(--accent-soft); border-color: var(--active-border); }
 .mx-density-compact td { padding-top: 3px; padding-bottom: 3px; }
-.mx-frame-table .ui-data-table { min-width: 364px; }
-.mx-frame-table td { overflow-wrap: break-word; }
 .mx-viewer-side .ui-mv-stage { min-height: 190px; }
 .mx-viewer-side .ui-mv-canvas-wrap svg { display: block; width: 100%; height: auto; }
 .mx-stage-svg { display: block; width: 100%; height: 100%; }
@@ -291,7 +290,6 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
 .mx-frame-tabs .ui-tabs { flex: 1 1 auto; }
 .mx-frame-acts { display: flex; align-items: center; gap: var(--space-1); flex: 0 0 auto; padding-bottom: 2px; }
 .mx-frame-content { flex: 1 1 auto; overflow-y: auto; min-height: 0; padding: 8px; background: var(--bg); }
-.mx-frame-content-flush { flex: 1 1 auto; overflow-y: auto; min-height: 0; padding: 0; background: var(--surface); }
 .mx-frame .amv-stage { min-height: 180px; }
 .mx-frame .ui-view { gap: 8px; }
 .mx-layout-name { font-size: var(--type-caption-size); color: var(--muted); white-space: nowrap; }
@@ -334,15 +332,16 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
 .ui-dropdown-item.is-active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .ui-dropdown-item svg { flex: 0 0 auto; }
 .mx-frame-table { container-type: inline-size; }
-.mx-frame-table .ui-data-table { min-width: 202px; }
+.mx-frame-table .ui-data-table { min-width: 234px; }
 .mx-frame-table .ui-data-table tr.fx-row { display: flex; flex-wrap: nowrap; column-gap: var(--space-2); row-gap: var(--space-1); align-items: center; border-bottom: 1px solid var(--border); }
 .mx-frame-table .ui-data-table thead tr.fx-row { border-bottom-color: var(--border-strong); }
 .mx-frame-table .ui-data-table tr.fx-row > * { border-bottom: 0; }
-.mx-frame-table .fx-a-l { flex: 0 0 auto; }
-.mx-frame-table .fx-f1 { flex: 1 1 auto; min-width: 71px; }
-.mx-frame-table .fx-a-r { flex: 0 0 auto; margin-left: auto; }
-.mx-frame-table .fx-f2 { flex: 0 0 auto; }
-@container (max-width: 362.6px) {
+.mx-frame-table .ui-data-table td, .mx-frame-table .ui-data-table th { overflow-wrap: normal; }
+.mx-frame-table .fx-a-l { flex: 0 0 auto; white-space: nowrap; }
+.mx-frame-table .fx-f1 { flex: 1 1 auto; min-width: 233.2px; white-space: nowrap; }
+.mx-frame-table .fx-a-r { flex: 0 0 105px; margin-left: auto; white-space: nowrap; }
+.mx-frame-table .fx-f2 { flex: 0 0 73.4px; }
+@container (max-width: 524.4px) {
   .mx-frame-table .ui-data-table tr.fx-row { flex-wrap: wrap; }
   .mx-frame-table .fx-f1 { order: 9; flex: 0 0 100%; }
   .mx-frame-table .fx-f2 { order: 1; }
@@ -350,10 +349,11 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
 }
 @container (max-width: 283.2px) {
   .mx-frame-table .ui-data-table tr.fx-row { flex-wrap: wrap; }
-  .mx-frame-table .fx-f1 { order: 7; flex: 1 1 calc(100% - 82px); min-width: 71px; }
+  .mx-frame-table .fx-f1 { order: 7; flex: 0 0 233.2px; }
   .mx-frame-table .fx-f2 { order: 8; }
   .mx-frame-table .fx-a-r { order: 2; }
 }
+.mx-queue-row .fx-a-l { white-space: nowrap; }
 .mx-queue-row .fx-a-r { margin-left: auto; }
 
 /* Fold study compositions (study-only, priced in MOCKUP.md 12.1). */
@@ -364,9 +364,9 @@ body { background: var(--bg); color: var(--text); padding: var(--space-4); }
 .mx-host { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
 .mx-host-cap { font-size: var(--type-caption-size); color: var(--muted); padding: var(--space-1) var(--space-2); border-bottom: 1px solid var(--border); }
 .mx-host-body { padding: var(--space-2); }
-.mx-frame-table-s .ui-data-table { min-width: 268px; }
-.mx-frame-table-s .fx-f1 { min-width: 97px; }
-@container (min-width: 349.5px) and (max-width: 454.8px) {
+.mx-frame-table-s .ui-data-table { min-width: 351px; }
+.mx-frame-table-s .fx-f1 { min-width: 350.6px; }
+@container (min-width: 349.5px) and (max-width: 708.0px) {
   .mx-frame-table-s .ui-data-table tr.fx-row { flex-wrap: wrap; }
   .mx-frame-table-s .fx-f1 { order: 9; flex: 0 0 100%; }
   .mx-frame-table-s .fx-f2 { order: 1; }
@@ -374,13 +374,13 @@ body { background: var(--bg); color: var(--text); padding: var(--space-4); }
 }
 @container (max-width: 349.4px) {
   .mx-frame-table-s .ui-data-table tr.fx-row { flex-wrap: wrap; }
-  .mx-frame-table-s .fx-f1 { order: 7; flex: 1 1 calc(100% - 82px); min-width: 97px; }
+  .mx-frame-table-s .fx-f1 { order: 7; flex: 0 0 350.6px; }
   .mx-frame-table-s .fx-f2 { order: 8; }
   .mx-frame-table-s .fx-a-r { order: 2; }
 }
 .fx-pair { display: flex; flex-wrap: wrap; column-gap: var(--space-2); row-gap: var(--space-1); container-type: inline-size; font-size: var(--type-body-sm-size); }
 .fx-pair .fx-a-r { margin-left: auto; }
-@container (max-width: 140px) { .fx-pair .fx-a-r { margin-left: 0; } }
+@container (max-width: 156.0px) { .fx-pair .fx-a-r { margin-left: 0; } }
 </style>
 </head>
 <body>
@@ -413,7 +413,7 @@ body { background: var(--bg); color: var(--text); padding: var(--space-4); }
 <tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-RTR-455</td><td class="fx-f1">M-31 Retriever Winch Drum</td><td class="ui-ta-right ui-tnum fx-a-r">1</td><td class="fx-f2"><span class="ui-badge ui-badge-warn">COND B</span></td></tr>
 <tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-SLK-461</td><td class="fx-f1">M-31 Pendant Connector Shackle, 1.5 in</td><td class="ui-ta-right ui-tnum fx-a-r">8</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">COND A</span></td></tr>
 <tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-PMP-489</td><td class="fx-f1">M-31 Hydraulic Power Pack Pump Unit</td><td class="ui-ta-right ui-tnum fx-a-r">1</td><td class="fx-f2"><span class="ui-badge ui-badge-bad">COND C</span></td></tr>
-<tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-FLG-492</td><td class="fx-f1">M-31 Anchor Plate Tie-Down Flange</td><td class="ui-ta-right ui-tnum fx-a-r">6</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">COND A</span></td></tr></tbody></table></div></div></div></div></div><div class="mx-host"><div class="mx-host-cap">363px, state 0 (the standing frame width)</div><div class="mx-host-body"><div style="width:363px"><div class="ui-data-table-root mx-density-compact mx-frame-table"><div class="ui-data-table-scroll"><table class="ui-data-table">
+<tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-FLG-492</td><td class="fx-f1">M-31 Anchor Plate Tie-Down Flange</td><td class="ui-ta-right ui-tnum fx-a-r">6</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">COND A</span></td></tr></tbody></table></div></div></div></div></div><div class="mx-host"><div class="mx-host-cap">347px, state 1 (the standing frame width)</div><div class="mx-host-body"><div style="width:347px"><div class="ui-data-table-root mx-density-compact mx-frame-table"><div class="ui-data-table-scroll"><table class="ui-data-table">
     
     <thead><tr class="fx-row"><th class="fx-a-l">ID</th><th class="fx-f1">Item</th><th class="ui-ta-right fx-a-r">Meter or Qty</th><th class="fx-f2">Status</th></tr></thead>
     <tbody><tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">MT-HV-C-001</td><td class="fx-f1">AM General M1152A1 Cargo #01</td><td class="ui-ta-right ui-tnum fx-a-r">4,510 mi</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">FMC</span></td></tr>
@@ -497,7 +497,7 @@ body { background: var(--bg); color: var(--text); padding: var(--space-4); }
 <tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-RTR-455</td><td class="fx-f1">M-31 Retriever Winch Drum</td><td class="ui-ta-right ui-tnum fx-a-r">1</td><td class="fx-f2"><span class="ui-badge ui-badge-warn">COND B</span></td></tr>
 <tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-SLK-461</td><td class="fx-f1">M-31 Pendant Connector Shackle, 1.5 in</td><td class="ui-ta-right ui-tnum fx-a-r">8</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">COND A</span></td></tr>
 <tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-PMP-489</td><td class="fx-f1">M-31 Hydraulic Power Pack Pump Unit</td><td class="ui-ta-right ui-tnum fx-a-r">1</td><td class="fx-f2"><span class="ui-badge ui-badge-bad">COND C</span></td></tr>
-<tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-FLG-492</td><td class="fx-f1">M-31 Anchor Plate Tie-Down Flange</td><td class="ui-ta-right ui-tnum fx-a-r">6</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">COND A</span></td></tr></tbody></table></div></div></div></div></div><div class="mx-host"><div class="mx-host-cap">180px, end state (anchors floor 202, root scrolls)</div><div class="mx-host-body"><div style="width:180px"><div class="ui-data-table-root mx-density-compact mx-frame-table"><div class="ui-data-table-scroll"><table class="ui-data-table">
+<tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-FLG-492</td><td class="fx-f1">M-31 Anchor Plate Tie-Down Flange</td><td class="ui-ta-right ui-tnum fx-a-r">6</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">COND A</span></td></tr></tbody></table></div></div></div></div></div><div class="mx-host"><div class="mx-host-cap">180px, end state (standing floor 234, root scrolls)</div><div class="mx-host-body"><div style="width:180px"><div class="ui-data-table-root mx-density-compact mx-frame-table"><div class="ui-data-table-scroll"><table class="ui-data-table">
     
     <thead><tr class="fx-row"><th class="fx-a-l">ID</th><th class="fx-f1">Item</th><th class="ui-ta-right fx-a-r">Meter or Qty</th><th class="fx-f2">Status</th></tr></thead>
     <tbody><tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">MT-HV-C-001</td><td class="fx-f1">AM General M1152A1 Cargo #01</td><td class="ui-ta-right ui-tnum fx-a-r">4,510 mi</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">FMC</span></td></tr>
@@ -526,7 +526,7 @@ body { background: var(--bg); color: var(--text); padding: var(--space-4); }
 <tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-SLK-461</td><td class="fx-f1">M-31 Pendant Connector Shackle, 1.5 in</td><td class="ui-ta-right ui-tnum fx-a-r">8</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">COND A</span></td></tr>
 <tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-PMP-489</td><td class="fx-f1">M-31 Hydraulic Power Pack Pump Unit</td><td class="ui-ta-right ui-tnum fx-a-r">1</td><td class="fx-f2"><span class="ui-badge ui-badge-bad">COND C</span></td></tr>
 <tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-FLG-492</td><td class="fx-f1">M-31 Anchor Plate Tie-Down Flange</td><td class="ui-ta-right ui-tnum fx-a-r">6</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">COND A</span></td></tr></tbody></table></div></div></div></div></div></div>
-<div class="mx-study-sec"><div class="mx-study-cap">Population table, stress population</div><div class="mx-host"><div class="mx-host-cap">480px, state 0</div><div class="mx-host-body"><div style="width:480px"><div class="ui-data-table-root mx-density-compact mx-frame-table mx-frame-table-s"><div class="ui-data-table-scroll"><table class="ui-data-table">
+<div class="mx-study-sec"><div class="mx-study-cap">Population table, stress population</div><div class="mx-host"><div class="mx-host-cap">740px, state 0</div><div class="mx-host-body"><div style="width:740px"><div class="ui-data-table-root mx-density-compact mx-frame-table mx-frame-table-s"><div class="ui-data-table-scroll"><table class="ui-data-table">
     
     <thead><tr class="fx-row"><th class="fx-a-l">ID</th><th class="fx-f1">Item</th><th class="ui-ta-right fx-a-r">Meter or Qty</th><th class="fx-f2">Status</th></tr></thead>
     <tbody><tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">SL3-MT-HV-K-006-SLAVE</td><td class="fx-f1">Crosby / McKissick 16T Heavy Recovery Snatch Block Set #06</td><td class="ui-ta-right ui-tnum fx-a-r">10,360 mi</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">FMC</span></td></tr>
@@ -554,7 +554,7 @@ body { background: var(--bg); color: var(--text); padding: var(--space-4); }
 <tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-RTR-455</td><td class="fx-f1">M-31 Retriever Winch Drum</td><td class="ui-ta-right ui-tnum fx-a-r">1</td><td class="fx-f2"><span class="ui-badge ui-badge-bad">COND C</span></td></tr>
 <tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-SLK-461</td><td class="fx-f1">M-31 Pendant Connector Shackle, 1.5 in</td><td class="ui-ta-right ui-tnum fx-a-r">8</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">COND A</span></td></tr>
 <tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-PMP-489</td><td class="fx-f1">M-31 Hydraulic Power Pack Pump Unit</td><td class="ui-ta-right ui-tnum fx-a-r">1</td><td class="fx-f2"><span class="ui-badge ui-badge-bad">COND C</span></td></tr>
-<tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-FLG-492</td><td class="fx-f1">M-31 Anchor Plate Tie-Down Flange</td><td class="ui-ta-right ui-tnum fx-a-r">6</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">COND A</span></td></tr></tbody></table></div></div></div></div></div><div class="mx-host"><div class="mx-host-cap">400px, state 1 (Item folded)</div><div class="mx-host-body"><div style="width:400px"><div class="ui-data-table-root mx-density-compact mx-frame-table mx-frame-table-s"><div class="ui-data-table-scroll"><table class="ui-data-table">
+<tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-FLG-492</td><td class="fx-f1">M-31 Anchor Plate Tie-Down Flange</td><td class="ui-ta-right ui-tnum fx-a-r">6</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">COND A</span></td></tr></tbody></table></div></div></div></div></div><div class="mx-host"><div class="mx-host-cap">560px, state 1 (Item folded)</div><div class="mx-host-body"><div style="width:560px"><div class="ui-data-table-root mx-density-compact mx-frame-table mx-frame-table-s"><div class="ui-data-table-scroll"><table class="ui-data-table">
     
     <thead><tr class="fx-row"><th class="fx-a-l">ID</th><th class="fx-f1">Item</th><th class="ui-ta-right fx-a-r">Meter or Qty</th><th class="fx-f2">Status</th></tr></thead>
     <tbody><tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">SL3-MT-HV-K-006-SLAVE</td><td class="fx-f1">Crosby / McKissick 16T Heavy Recovery Snatch Block Set #06</td><td class="ui-ta-right ui-tnum fx-a-r">10,360 mi</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">FMC</span></td></tr>
@@ -582,7 +582,7 @@ body { background: var(--bg); color: var(--text); padding: var(--space-4); }
 <tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-RTR-455</td><td class="fx-f1">M-31 Retriever Winch Drum</td><td class="ui-ta-right ui-tnum fx-a-r">1</td><td class="fx-f2"><span class="ui-badge ui-badge-bad">COND C</span></td></tr>
 <tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-SLK-461</td><td class="fx-f1">M-31 Pendant Connector Shackle, 1.5 in</td><td class="ui-ta-right ui-tnum fx-a-r">8</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">COND A</span></td></tr>
 <tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-PMP-489</td><td class="fx-f1">M-31 Hydraulic Power Pack Pump Unit</td><td class="ui-ta-right ui-tnum fx-a-r">1</td><td class="fx-f2"><span class="ui-badge ui-badge-bad">COND C</span></td></tr>
-<tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-FLG-492</td><td class="fx-f1">M-31 Anchor Plate Tie-Down Flange</td><td class="ui-ta-right ui-tnum fx-a-r">6</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">COND A</span></td></tr></tbody></table></div></div></div></div></div><div class="mx-host"><div class="mx-host-cap">300px, state 2 (Item and Status folded)</div><div class="mx-host-body"><div style="width:300px"><div class="ui-data-table-root mx-density-compact mx-frame-table mx-frame-table-s"><div class="ui-data-table-scroll"><table class="ui-data-table">
+<tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-FLG-492</td><td class="fx-f1">M-31 Anchor Plate Tie-Down Flange</td><td class="ui-ta-right ui-tnum fx-a-r">6</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">COND A</span></td></tr></tbody></table></div></div></div></div></div><div class="mx-host"><div class="mx-host-cap">480px, state 1 (Item folded)</div><div class="mx-host-body"><div style="width:480px"><div class="ui-data-table-root mx-density-compact mx-frame-table mx-frame-table-s"><div class="ui-data-table-scroll"><table class="ui-data-table">
     
     <thead><tr class="fx-row"><th class="fx-a-l">ID</th><th class="fx-f1">Item</th><th class="ui-ta-right fx-a-r">Meter or Qty</th><th class="fx-f2">Status</th></tr></thead>
     <tbody><tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">SL3-MT-HV-K-006-SLAVE</td><td class="fx-f1">Crosby / McKissick 16T Heavy Recovery Snatch Block Set #06</td><td class="ui-ta-right ui-tnum fx-a-r">10,360 mi</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">FMC</span></td></tr>
@@ -610,7 +610,7 @@ body { background: var(--bg); color: var(--text); padding: var(--space-4); }
 <tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-RTR-455</td><td class="fx-f1">M-31 Retriever Winch Drum</td><td class="ui-ta-right ui-tnum fx-a-r">1</td><td class="fx-f2"><span class="ui-badge ui-badge-bad">COND C</span></td></tr>
 <tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-SLK-461</td><td class="fx-f1">M-31 Pendant Connector Shackle, 1.5 in</td><td class="ui-ta-right ui-tnum fx-a-r">8</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">COND A</span></td></tr>
 <tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-PMP-489</td><td class="fx-f1">M-31 Hydraulic Power Pack Pump Unit</td><td class="ui-ta-right ui-tnum fx-a-r">1</td><td class="fx-f2"><span class="ui-badge ui-badge-bad">COND C</span></td></tr>
-<tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-FLG-492</td><td class="fx-f1">M-31 Anchor Plate Tie-Down Flange</td><td class="ui-ta-right ui-tnum fx-a-r">6</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">COND A</span></td></tr></tbody></table></div></div></div></div></div><div class="mx-host"><div class="mx-host-cap">240px, end state (anchors floor 268, root scrolls)</div><div class="mx-host-body"><div style="width:240px"><div class="ui-data-table-root mx-density-compact mx-frame-table mx-frame-table-s"><div class="ui-data-table-scroll"><table class="ui-data-table">
+<tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-FLG-492</td><td class="fx-f1">M-31 Anchor Plate Tie-Down Flange</td><td class="ui-ta-right ui-tnum fx-a-r">6</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">COND A</span></td></tr></tbody></table></div></div></div></div></div><div class="mx-host"><div class="mx-host-cap">320px, end state (standing floor 351, root scrolls)</div><div class="mx-host-body"><div style="width:320px"><div class="ui-data-table-root mx-density-compact mx-frame-table mx-frame-table-s"><div class="ui-data-table-scroll"><table class="ui-data-table">
     
     <thead><tr class="fx-row"><th class="fx-a-l">ID</th><th class="fx-f1">Item</th><th class="ui-ta-right fx-a-r">Meter or Qty</th><th class="fx-f2">Status</th></tr></thead>
     <tbody><tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">SL3-MT-HV-K-006-SLAVE</td><td class="fx-f1">Crosby / McKissick 16T Heavy Recovery Snatch Block Set #06</td><td class="ui-ta-right ui-tnum fx-a-r">10,360 mi</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">FMC</span></td></tr>
@@ -640,7 +640,7 @@ body { background: var(--bg); color: var(--text); padding: var(--space-4); }
 <tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-PMP-489</td><td class="fx-f1">M-31 Hydraulic Power Pack Pump Unit</td><td class="ui-ta-right ui-tnum fx-a-r">1</td><td class="fx-f2"><span class="ui-badge ui-badge-bad">COND C</span></td></tr>
 <tr class="fx-row"><td class="ui-mono fx-a-l" style="white-space:nowrap">M31-FLG-492</td><td class="fx-f1">M-31 Anchor Plate Tie-Down Flange</td><td class="ui-ta-right ui-tnum fx-a-r">6</td><td class="fx-f2"><span class="ui-badge ui-badge-ok">COND A</span></td></tr></tbody></table></div></div></div></div></div></div>
 <div class="mx-study-sec"><div class="mx-study-cap">Deadline queue rows</div><div class="mx-host"><div class="mx-host-cap">247px, winner uids</div><div class="mx-host-body"><div style="width:247px"><div class="ui-stack ui-gap-1"><button class="mx-queue-row fx-row is-active"><span class="fx-lead ui-dot ui-dot-warn ui-dot-8"></span><span class="ui-mono fx-a-l">MT-HV-C-013</span><span class="ui-badge ui-badge-warn fx-a-r">P2 HIGH</span></button><button class="mx-queue-row fx-row"><span class="fx-lead ui-dot ui-dot-bad ui-dot-8"></span><span class="ui-mono fx-a-l">MT-HV-C-014</span><span class="ui-badge ui-badge-bad fx-a-r">P1 CRIT</span></button><button class="mx-queue-row fx-row"><span class="fx-lead ui-dot ui-dot-muted ui-dot-8"></span><span class="ui-mono fx-a-l">MT-HV-A-008</span><span class="ui-badge ui-badge-violet fx-a-r">WAIVED</span></button><button class="mx-queue-row fx-row"><span class="fx-lead ui-dot ui-dot-warn ui-dot-8"></span><span class="ui-mono fx-a-l">MT-HV-K-006</span><span class="ui-badge ui-badge-warn fx-a-r">P2 HIGH</span></button><button class="mx-queue-row fx-row"><span class="fx-lead ui-dot ui-dot-warn ui-dot-8"></span><span class="ui-mono fx-a-l">MT-MV-014</span><span class="ui-badge ui-badge-warn fx-a-r">P2 HIGH</span></button><button class="mx-queue-row fx-row"><span class="fx-lead ui-dot ui-dot-bad ui-dot-8"></span><span class="ui-mono fx-a-l">MT-MV-015</span><span class="ui-badge ui-badge-bad fx-a-r">P1 CRIT</span></button><button class="mx-queue-row fx-row"><span class="fx-lead ui-dot ui-dot-muted ui-dot-8"></span><span class="ui-mono fx-a-l">MT-MV-016</span><span class="ui-badge ui-badge-violet fx-a-r">WAIVED</span></button><button class="mx-queue-row fx-row"><span class="fx-lead ui-dot ui-dot-warn ui-dot-8"></span><span class="ui-mono fx-a-l">MT-JL-008</span><span class="ui-badge ui-badge-warn fx-a-r">P2 HIGH</span></button><button class="mx-queue-row fx-row"><span class="fx-lead ui-dot ui-dot-warn ui-dot-8"></span><span class="ui-mono fx-a-l">MT-WK-002</span><span class="ui-badge ui-badge-bad fx-a-r">P1 CRIT</span></button></div></div></div></div><div class="mx-host"><div class="mx-host-cap">247px, stress uids</div><div class="mx-host-body"><div style="width:247px"><div class="ui-stack ui-gap-1"><button class="mx-queue-row fx-row is-active"><span class="fx-lead ui-dot ui-dot-warn ui-dot-8"></span><span class="ui-mono fx-a-l">SL3-MT-HV-K-006-SLAVE</span><span class="ui-badge ui-badge-warn fx-a-r">P2 HIGH</span></button><button class="mx-queue-row fx-row"><span class="fx-lead ui-dot ui-dot-bad ui-dot-8"></span><span class="ui-mono fx-a-l">MT-HV-C-014</span><span class="ui-badge ui-badge-bad fx-a-r">P1 CRIT</span></button><button class="mx-queue-row fx-row"><span class="fx-lead ui-dot ui-dot-muted ui-dot-8"></span><span class="ui-mono fx-a-l">MT-HV-A-008</span><span class="ui-badge ui-badge-violet fx-a-r">WAIVED</span></button><button class="mx-queue-row fx-row"><span class="fx-lead ui-dot ui-dot-warn ui-dot-8"></span><span class="ui-mono fx-a-l">MT-HV-K-006</span><span class="ui-badge ui-badge-warn fx-a-r">P2 HIGH</span></button><button class="mx-queue-row fx-row"><span class="fx-lead ui-dot ui-dot-warn ui-dot-8"></span><span class="ui-mono fx-a-l">MT-MV-014</span><span class="ui-badge ui-badge-warn fx-a-r">P2 HIGH</span></button><button class="mx-queue-row fx-row"><span class="fx-lead ui-dot ui-dot-bad ui-dot-8"></span><span class="ui-mono fx-a-l">MT-MV-015</span><span class="ui-badge ui-badge-bad fx-a-r">P1 CRIT</span></button><button class="mx-queue-row fx-row"><span class="fx-lead ui-dot ui-dot-muted ui-dot-8"></span><span class="ui-mono fx-a-l">MT-MV-016</span><span class="ui-badge ui-badge-violet fx-a-r">WAIVED</span></button><button class="mx-queue-row fx-row"><span class="fx-lead ui-dot ui-dot-warn ui-dot-8"></span><span class="ui-mono fx-a-l">MT-JL-008</span><span class="ui-badge ui-badge-warn fx-a-r">P2 HIGH</span></button><button class="mx-queue-row fx-row"><span class="fx-lead ui-dot ui-dot-bad ui-dot-8"></span><span class="ui-mono fx-a-l">MT-WK-002</span><span class="ui-badge ui-badge-bad fx-a-r">P1 CRIT</span></button></div></div></div></div></div>
-<div class="mx-study-sec"><div class="mx-study-cap">Datasheet pair, Location</div><div class="mx-host"><div class="mx-host-cap">169px, natural</div><div class="mx-host-body"><div style="width:169px"><div class="fx-pair"><span class="ui-muted fx-a-l">Location</span><span class="fx-a-r">Maintenance Bay 3</span></div></div></div></div><div class="mx-host"><div class="mx-host-cap">130px, folded (pair floor 141)</div><div class="mx-host-body"><div style="width:130px"><div class="fx-pair"><span class="ui-muted fx-a-l">Location</span><span class="fx-a-r">Maintenance Bay 3</span></div></div></div></div></div>
+<div class="mx-study-sec"><div class="mx-study-cap">Datasheet pair, Location</div><div class="mx-host"><div class="mx-host-cap">169px, natural</div><div class="mx-host-body"><div style="width:169px"><div class="fx-pair"><span class="ui-muted fx-a-l">Location</span><span class="fx-a-r">Maintenance Bay 3</span></div></div></div></div><div class="mx-host"><div class="mx-host-cap">130px, folded (pair floor 156.1)</div><div class="mx-host-body"><div style="width:130px"><div class="fx-pair"><span class="ui-muted fx-a-l">Location</span><span class="fx-a-r">Maintenance Bay 3</span></div></div></div></div><div class="mx-host"><div class="mx-host-cap">100px, end state (standing floor 103, root scrolls)</div><div class="mx-host-body"><div style="width:100px;overflow-x:auto"><div class="fx-pair" style="min-width:103px"><span class="ui-muted fx-a-l">Location</span><span class="fx-a-r">Maintenance Bay 3</span></div></div></div></div></div>
 <div class="mx-study-sec"><div class="mx-study-cap">Viewer control groups at control scale</div><div class="mx-host"><div class="mx-host-cap">Focus frame toolbar</div><div class="mx-host-body"><div style="width:560px"><div class="ui-toolbar"><div class="ui-toolbar-main">
     <span class="mx-seg-unit"><div class="ui-segmented ui-seg-icon" role="group" aria-label="Mode" data-seg><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn" aria-label="Mode: 3D perspective" data-tip="Mode: 3D perspective"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /><path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" /></svg></button><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn is-active" aria-label="Mode: 2D plan" data-tip="Mode: 2D plan"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /><rect width="7" height="7" x="8.5" y="8.5" rx="1" /></svg></button></div></span>
     <span class="mx-seg-unit"><div class="ui-segmented ui-seg-icon" role="group" aria-label="Framing" data-seg><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn is-active" aria-label="Framing: Selection" data-tip="Framing: Selection"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /></svg></button><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn" aria-label="Framing: All" data-tip="Framing: All"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /></svg></button></div></span>

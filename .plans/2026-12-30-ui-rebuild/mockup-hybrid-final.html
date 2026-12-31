@@ -190,6 +190,7 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
 .ui-legend-item { display: inline-flex; align-items: center; gap: 4px; font-size: var(--type-body-sm-size); }
 .ui-toolbar { display: flex; align-items: center; gap: 8px; min-height: var(--toolbar-h); flex-wrap: nowrap; }
 .ui-toolbar-main { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
+.ui-toolbar-main .ui-search-field { flex: 1 1 0; min-width: 110px; }
 
 /* Kit media members (src/ui/media.css): MediaViewer + ModelViewer dock form. */
 .ui-mv-root { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
@@ -271,8 +272,6 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
 .mx-queue-row:hover { background: var(--accent-soft); }
 .mx-queue-row.is-active { background: var(--accent-soft); border-color: var(--active-border); }
 .mx-density-compact td { padding-top: 3px; padding-bottom: 3px; }
-.mx-frame-table .ui-data-table { min-width: 364px; }
-.mx-frame-table td { overflow-wrap: break-word; }
 .mx-viewer-side .ui-mv-stage { min-height: 190px; }
 .mx-viewer-side .ui-mv-canvas-wrap svg { display: block; width: 100%; height: auto; }
 .mx-stage-svg { display: block; width: 100%; height: 100%; }
@@ -291,7 +290,6 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
 .mx-frame-tabs .ui-tabs { flex: 1 1 auto; }
 .mx-frame-acts { display: flex; align-items: center; gap: var(--space-1); flex: 0 0 auto; padding-bottom: 2px; }
 .mx-frame-content { flex: 1 1 auto; overflow-y: auto; min-height: 0; padding: 8px; background: var(--bg); }
-.mx-frame-content-flush { flex: 1 1 auto; overflow-y: auto; min-height: 0; padding: 0; background: var(--surface); }
 .mx-frame .amv-stage { min-height: 180px; }
 .mx-frame .ui-view { gap: 8px; }
 .mx-layout-name { font-size: var(--type-caption-size); color: var(--muted); white-space: nowrap; }
@@ -334,15 +332,16 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
 .ui-dropdown-item.is-active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .ui-dropdown-item svg { flex: 0 0 auto; }
 .mx-frame-table { container-type: inline-size; }
-.mx-frame-table .ui-data-table { min-width: 202px; }
+.mx-frame-table .ui-data-table { min-width: 234px; }
 .mx-frame-table .ui-data-table tr.fx-row { display: flex; flex-wrap: nowrap; column-gap: var(--space-2); row-gap: var(--space-1); align-items: center; border-bottom: 1px solid var(--border); }
 .mx-frame-table .ui-data-table thead tr.fx-row { border-bottom-color: var(--border-strong); }
 .mx-frame-table .ui-data-table tr.fx-row > * { border-bottom: 0; }
-.mx-frame-table .fx-a-l { flex: 0 0 auto; }
-.mx-frame-table .fx-f1 { flex: 1 1 auto; min-width: 71px; }
-.mx-frame-table .fx-a-r { flex: 0 0 auto; margin-left: auto; }
-.mx-frame-table .fx-f2 { flex: 0 0 auto; }
-@container (max-width: 362.6px) {
+.mx-frame-table .ui-data-table td, .mx-frame-table .ui-data-table th { overflow-wrap: normal; }
+.mx-frame-table .fx-a-l { flex: 0 0 auto; white-space: nowrap; }
+.mx-frame-table .fx-f1 { flex: 1 1 auto; min-width: 233.2px; white-space: nowrap; }
+.mx-frame-table .fx-a-r { flex: 0 0 105px; margin-left: auto; white-space: nowrap; }
+.mx-frame-table .fx-f2 { flex: 0 0 73.4px; }
+@container (max-width: 524.4px) {
   .mx-frame-table .ui-data-table tr.fx-row { flex-wrap: wrap; }
   .mx-frame-table .fx-f1 { order: 9; flex: 0 0 100%; }
   .mx-frame-table .fx-f2 { order: 1; }
@@ -350,10 +349,11 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
 }
 @container (max-width: 283.2px) {
   .mx-frame-table .ui-data-table tr.fx-row { flex-wrap: wrap; }
-  .mx-frame-table .fx-f1 { order: 7; flex: 1 1 calc(100% - 82px); min-width: 71px; }
+  .mx-frame-table .fx-f1 { order: 7; flex: 0 0 233.2px; }
   .mx-frame-table .fx-f2 { order: 8; }
   .mx-frame-table .fx-a-r { order: 2; }
 }
+.mx-queue-row .fx-a-l { white-space: nowrap; }
 .mx-queue-row .fx-a-r { margin-left: auto; }
 </style>
 </head>
@@ -447,10 +447,10 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
 </svg></button><button class="ui-icon-btn" style="width:28px;height:28px" aria-label="Split down" data-tip="Split down"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <rect width="18" height="18" x="3" y="3" rx="2" />
   <path d="M3 15h18" />
-</svg></button></div></div><div class="mx-frame-content-flush"><div class="ui-view">
+</svg></button></div></div><div class="mx-frame-content"><div class="ui-view">
   <div class="ui-view-head"><h2 class="ui-view-title">Population</h2></div>
   <div class="ui-toolbar"><div class="ui-toolbar-main">
-    <label class="ui-search-field" style="flex:0 1 150px;min-width:110px"><span class="ui-search-field-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <label class="ui-search-field"><span class="ui-search-field-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <path d="m21 21-4.34-4.34" />
   <circle cx="11" cy="11" r="8" />
 </svg></span>
