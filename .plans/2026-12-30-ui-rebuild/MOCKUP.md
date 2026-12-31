@@ -2015,3 +2015,62 @@ stand as section 11 records them: the pack-owned plate
 stratum and the scrollbar perceptibility proof (a
 build-stage obligation, 11.2); neither stands against
 this pass's forms.
+
+## 13. Settings and assist pass
+
+### 13.1 AI assist: ruled deletion
+
+What it was: the CP-33 AI assist seam's one surface, a row
+in the Settings view's Operator scope
+(src/views/Settings.tsx): a standing label ("AI assist
+off", "AI assist ready (own key)", "AI assist ready (copy
+prompt)") beside an On/Off segmented control, driven by
+the useAiAssist port (src/core/ports/waveA/useAiAssist.ts),
+its standing computed in src/core/domain/persistence.ts
+and implemented per build target
+(src/adapters/offline-file/aiAssist.ts,
+src/adapters/hosted-web/aiAssist.ts). Zero-AI by default.
+The Settings row was its only UI consumer.
+
+Census: the winner carries no AI assist surface, control,
+or label (the section 12.3 inventory re-run for the
+class), and SPEC.md carried no record of the portion. It
+stood only in the inherited app tree on this branch.
+
+Removal: the Settings row and its controls are removed
+from src/views/Settings.tsx on this branch, and SPEC.md
+Fundamentals bars any AI assist surface, control, or seam
+from the rebuild. The headless seam (the port, the domain
+standing, the adapter implementations) stands named as
+residue: its only UI consumer is gone, and it drops in
+the rebuild's code phase; the persistence suite's CP-33
+standing tests stand on the seam until then.
+
+### 13.2 Uploads placement: finding
+
+Evidence: no upload act stands in the winner or in
+SPEC.md. The winner's Settings is the Activity Bar gear
+only; no Settings surface is rendered. In the standing
+app, uploads do not stand in Settings: pack intake (the
+.zip records and assets file inputs) stands in the
+shell's packs drawer (src/shell/PacksDrawer.tsx), behind
+the pack chip, and the Settings view's own record states
+the placement (pack management stands behind the pack
+chip's drawer open, never here). Media loads stand in
+the surfaces whose data they change (the media viewer's
+Load Media Pack; the model viewer's Load .zip).
+
+Judgment: Settings carries application preferences; an
+upload is a data act against a pack or against a
+surface's own data. The standing design already places
+uploads on that basis, and nothing stands in Settings to
+move.
+
+Open for the rebuild: the record names no uploads home
+in the new shell (the pack component carries status
+only). The choice stands as the owner's, between the
+pack context (a packs drawer behind the pack component;
+the standing app's home, on the basis above) and a
+library surface if the rebuild stands one (no library
+surface stands in the winner or the spec today). Nothing
+was moved in this pass.

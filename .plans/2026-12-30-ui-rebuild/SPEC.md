@@ -105,6 +105,7 @@ The shell and navigation hold no population state and derive nothing from the wh
 - A layout kit auto-provides gaps between siblings, so the no-gap class cannot recur by construction.
 - Explanatory prose is cut, including prose in SVG renderings and prose that repeats per component. No explanatory prose ships.
 - UI text defaults to cut: text stands only as a priced keep, and a standing string repeated across siblings convicts (MOCKUP.md section 12.3).
+- No AI assist stands in the rebuild: no surface, no control, no seam. The portion is dropped entire on the owner's direction (2026-12-31); what it was and where it stood is recorded at MOCKUP.md section 13.1.
 - The unified UI kit stays and is extended, never reimplemented. The new kits join it.
 
 ## Open items

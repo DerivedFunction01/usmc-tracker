@@ -1,7 +1,6 @@
 import { Field, Input, SegmentedControl } from "../ui";
 import type { ThemePolarity } from "../core/domain/themeTypes";
 import type { SettingsPort } from "../core/ports/settings/useSettings";
-import { useAiAssist } from "../core/ports/waveA/useAiAssist";
 
 export interface SettingsProps {
   settings: SettingsPort;
@@ -31,7 +30,6 @@ function scopeLabel(scope: string): string {
  * through the settings port. Pack management stands behind the
  * pack chip's drawer open, never here. */
 export function Settings({ settings, bare = false }: SettingsProps) {
-  const aiAssist = useAiAssist();
   const { operatorRecord, populationRecord, effective } = settings;
   return (
     <div className="ui-view">
@@ -77,18 +75,6 @@ export function Settings({ settings, bare = false }: SettingsProps) {
           ariaLabel="Operator motion"
           value={operatorRecord.motion ?? (effective.motionEnabled ? "on" : "off")}
           onChange={(v) => settings.edit("operator", { motion: v })}
-          options={[
-            { value: "on", label: "On" },
-            { value: "off", label: "Off" },
-          ]}
-        />
-      </div>
-      <div className="ui-form-row">
-        <span className="ui-muted">{aiAssist.standing.label}</span>
-        <SegmentedControl<"on" | "off">
-          ariaLabel="AI assist"
-          value={aiAssist.standing.state === "ready" ? "on" : "off"}
-          onChange={(v) => aiAssist.setEnabled(v === "on")}
           options={[
             { value: "on", label: "On" },
             { value: "off", label: "Off" },
