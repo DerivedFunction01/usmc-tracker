@@ -349,12 +349,13 @@ hold live views onto the one population of items, not
 destinations. The Editor Area's tabs are displays of the
 population, each a format of the same data: a dashboard display
 carrying the population's standing state at a glance, live;
-table and grid formats; the spatial sheet, items laid out as
+the table format; the spatial sheet, items laid out as
 they physically sit with live status on each object and
 selection made from the sheet; and the 3D view, the population
 and its setting in 3D, live-linked to the same data, a display
 among displays and never a separate picture or a separate data
-path.
+path. The grid does not stand as a display; its re-entry
+conditions stand in the rebuild spec's frontend track.
 
 The Panel's selection strip is the Eos CIA role. The command and
 search function does not move into it: search stays in the Title
