@@ -52,12 +52,12 @@ html, body { margin: 0; padding: 0; }
 body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: var(--type-body-size); line-height: var(--type-body-leading); }
 /* Scrollbar form (fundamentals record S9): 8px, border-strong thumb
    on a transparent track, pill radius, ink on hover, accent active. */
-* { scrollbar-width: thin; scrollbar-color: var(--bi-border-strong) transparent; }
-*::-webkit-scrollbar { width: 8px; height: 8px; }
+* { scrollbar-width: thin; scrollbar-color: var(--bi-border) transparent; }
+*::-webkit-scrollbar { width: 5px; height: 5px; }
 *::-webkit-scrollbar-track { background: transparent; }
-*::-webkit-scrollbar-thumb { background: var(--bi-border-strong); border-radius: var(--radius-pill); }
-*::-webkit-scrollbar-thumb:hover { background: var(--bi-ink); }
-*::-webkit-scrollbar-thumb:active { background: var(--bi-accent); }
+*::-webkit-scrollbar-thumb { background: var(--bi-border); border-radius: var(--radius-pill); }
+*::-webkit-scrollbar-thumb:hover { background: var(--bi-border-strong); }
+*::-webkit-scrollbar-thumb:active { background: var(--bi-ink); }
 *::-webkit-scrollbar-corner { background: transparent; }
 
 /* Frame (metrics from src/shell/App.tsx, classed for the study). */
@@ -258,16 +258,20 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
 .mx-zone-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
 .mx-panel-full { display: grid; grid-template-columns: 250px minmax(0, 1fr) 300px; gap: 16px; padding: 10px 12px; align-items: start; }
 .mx-panel-mid { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; padding: 10px 12px; align-items: start; }
-.mx-panel-strip { display: flex; align-items: center; gap: 16px; padding: 8px 12px; flex-wrap: nowrap; overflow: hidden; }
+.mx-panel-strip { display: flex; align-items: center; gap: var(--space-1) var(--space-4); padding: 8px 12px; flex-wrap: wrap; align-content: center; overflow: hidden; }
+.mx-panel-strip > .ui-flow { flex: none; }
 .mx-panel-id { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .mx-panel-label { font-size: var(--type-strong-size); font-weight: 700; overflow-wrap: anywhere; }
 .mx-kv-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
-.mx-side-head { display: flex; align-items: center; gap: 8px; padding: 4px 8px 2px; }
+.mx-side-head { display: flex; align-items: center; gap: 8px; padding: var(--space-1) var(--space-2); margin: var(--space-2) 0 var(--space-1); }
+.mx-side-head:first-child { margin-top: 0; }
 .mx-side-title { font-size: var(--type-caption-size); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .mx-queue-row { display: flex; align-items: center; gap: 8px; width: 100%; padding: 4px 8px; min-height: var(--row-h-compact); border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; font: inherit; font-size: var(--type-body-sm-size); color: var(--text); cursor: pointer; text-align: left; }
 .mx-queue-row:hover { background: var(--accent-soft); }
 .mx-queue-row.is-active { background: var(--accent-soft); border-color: var(--active-border); }
 .mx-density-compact td { padding-top: 3px; padding-bottom: 3px; }
+.mx-frame-table .ui-data-table { min-width: 364px; }
+.mx-frame-table td { overflow-wrap: break-word; }
 .mx-viewer-side .ui-mv-stage { min-height: 190px; }
 .mx-viewer-side .ui-mv-canvas-wrap svg { display: block; width: 100%; height: auto; }
 .mx-stage-svg { display: block; width: 100%; height: 100%; }
@@ -280,10 +284,11 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
 .mx-frame { display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--surface); overflow: hidden; }
 .mx-frame + .mx-frame { border-left: 1px solid var(--border); }
 .mx-ws-col + .mx-ws-col { border-left: 1px solid var(--border); }
+.mx-frame + .mx-ws-col { border-left: 1px solid var(--border); }
 .mx-ws-col .mx-frame + .mx-frame { border-left: 0; border-top: 1px solid var(--border); }
-.mx-frame-tabs { min-height: 35px; flex: 0 0 auto; display: flex; align-items: flex-end; padding: 0 4px 0 8px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.mx-frame-tabs { min-height: 35px; flex: 0 0 auto; display: flex; align-items: flex-end; gap: var(--space-1); padding: 0 4px 0 8px; border-bottom: 1px solid var(--border); background: var(--surface); }
 .mx-frame-tabs .ui-tabs { flex: 1 1 auto; }
-.mx-frame-acts { display: flex; align-items: center; gap: 0; flex: 0 0 auto; padding-bottom: 2px; }
+.mx-frame-acts { display: flex; align-items: center; gap: var(--space-1); flex: 0 0 auto; padding-bottom: 2px; }
 .mx-frame-content { flex: 1 1 auto; overflow-y: auto; min-height: 0; padding: 8px; background: var(--bg); }
 .mx-frame-content-flush { flex: 1 1 auto; overflow-y: auto; min-height: 0; padding: 0; background: var(--surface); }
 .mx-frame .amv-stage { min-height: 180px; }
@@ -298,6 +303,7 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
   .mx-ws { flex-direction: column; overflow-y: auto; }
   .mx-ws-col { flex: none !important; }
   .mx-ws-col + .mx-ws-col { border-left: 0; }
+  .mx-frame + .mx-ws-col { border-left: 0; border-top: 1px solid var(--border); }
   .mx-frame { flex: none !important; min-height: 320px; }
 }
 
@@ -376,7 +382,7 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
   <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
   <circle cx="12" cy="12" r="3" />
 </svg></button></div></nav>
-    <aside class="fr-sidebar fr-sidebar-primary"><div class="mx-side-head"><span class="mx-side-title">Standing</span></div><div class="ui-stack"><div class="ui-card ui-stat-card"><div class="ui-stat-label">Vehicles</div><div class="ui-stat-value">60</div><div class="ui-stat-badge">7 archetypes</div></div><div class="ui-card ui-stat-card"><div class="ui-stat-label">FMC</div><div class="ui-stat-value ui-stat-ok">51</div><div class="ui-stat-badge">85%</div></div><div class="ui-card ui-stat-card"><div class="ui-stat-label">NMCM</div><div class="ui-stat-value ui-stat-warn">5</div><div class="ui-stat-badge">5 EROs open</div></div><div class="ui-card ui-stat-card"><div class="ui-stat-label">NMCS</div><div class="ui-stat-value ui-stat-crit">2</div><div class="ui-stat-badge">Awaiting parts</div></div><div class="ui-card ui-stat-card"><div class="ui-stat-label">On hold</div><div class="ui-stat-value">2</div><div class="ui-stat-badge">Waivers 2</div></div><span class="ui-legend"><span class="ui-legend-group" style="display:grid;grid-template-columns:1fr 1fr;gap:2px 8px"><span class="ui-legend-name">Readiness</span><span></span><span class="ui-legend-item"><span class="ui-dot ui-dot-8" style="background:var(--bi-ok)"></span>FMC</span><span class="ui-legend-item"><span class="ui-dot ui-dot-8" style="background:var(--bi-warn)"></span>NMCM</span><span class="ui-legend-item"><span class="ui-dot ui-dot-8" style="background:var(--bi-bad)"></span>NMCS</span><span class="ui-legend-item"><span class="ui-dot ui-dot-8" style="background:var(--bi-violet)"></span>Hold</span></span></span></div></aside>
+    <aside class="fr-sidebar fr-sidebar-primary"><div class="mx-side-head"><span class="mx-side-title">Standing</span></div><div class="ui-stack"><div class="ui-card ui-stat-card"><div class="ui-stat-label">Vehicles</div><div class="ui-stat-value">60</div><div class="ui-stat-badge">7 archetypes</div></div><div class="ui-card ui-stat-card"><div class="ui-stat-label">FMC</div><div class="ui-stat-value ui-stat-ok">51</div><div class="ui-stat-badge">85%</div></div><div class="ui-card ui-stat-card"><div class="ui-stat-label">NMCM</div><div class="ui-stat-value ui-stat-warn">5</div><div class="ui-stat-badge">5 EROs open</div></div><div class="ui-card ui-stat-card"><div class="ui-stat-label">NMCS</div><div class="ui-stat-value ui-stat-crit">2</div><div class="ui-stat-badge">Awaiting parts</div></div><div class="ui-card ui-stat-card"><div class="ui-stat-label">Hold</div><div class="ui-stat-value">2</div><div class="ui-stat-badge">Waivers 2</div></div><span class="ui-legend"><span class="ui-legend-group" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-1) var(--space-2)"><span class="ui-legend-name">Readiness</span><span></span><span class="ui-legend-item"><span class="ui-dot ui-dot-8" style="background:var(--bi-ok)"></span>FMC</span><span class="ui-legend-item"><span class="ui-dot ui-dot-8" style="background:var(--bi-warn)"></span>NMCM</span><span class="ui-legend-item"><span class="ui-dot ui-dot-8" style="background:var(--bi-bad)"></span>NMCS</span><span class="ui-legend-item"><span class="ui-dot ui-dot-8" style="background:var(--bi-violet)"></span>Hold</span></span></span></div></aside>
     <div class="fr-center">
       <main class="fr-editor"><div class="mx-ws"><div class="mx-frame" style="flex:1.4"><div class="mx-frame-tabs"><div class="ui-tabs" role="tablist"><button class="ui-tab is-active" role="tab">Sheet</button><button class="ui-tab" role="tab">Table</button></div><div class="mx-frame-acts"><button class="ui-icon-btn" style="width:28px;height:28px" aria-label="Split right"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <rect width="18" height="18" x="3" y="3" rx="2" />
@@ -408,7 +414,8 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
     <input class="ui-search-field-input" type="search" placeholder="Search" aria-label="Search records"></label>
     <span class="mx-seg-unit"><span class="ui-muted" style="font-size:var(--type-caption-size)">Density</span><div class="ui-segmented" role="group" aria-label="Density" data-seg><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn is-active">Compact</button><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn">Standard</button><button class="ui-btn ui-btn-ghost ui-btn-compact ui-segmented-btn">Detailed</button></div></span>
   </div></div>
-  <div class="ui-data-table-root mx-density-compact"><div class="ui-data-table-scroll"><table class="ui-data-table">
+  <div class="ui-data-table-root mx-density-compact mx-frame-table"><div class="ui-data-table-scroll"><table class="ui-data-table">
+    <colgroup><col style="width:108px"><col style="width:96px"><col style="width:84px"><col style="width:76px"></colgroup>
     <thead><tr><th>ID</th><th>Item</th><th class="ui-ta-right">Meter or Qty</th><th>Status</th></tr></thead>
     <tbody><tr><td class="ui-mono" style="white-space:nowrap">MT-HV-C-001</td><td>AM General M1152A1 Cargo #01</td><td class="ui-ta-right ui-tnum">4,510 mi</td><td><span class="ui-badge ui-badge-ok">FMC</span></td></tr>
 <tr><td class="ui-mono" style="white-space:nowrap">MT-HV-C-005</td><td>AM General M1152A1 Cargo #05</td><td class="ui-ta-right ui-tnum">5,750 mi</td><td><span class="ui-badge ui-badge-ok">FMC</span></td></tr>
@@ -436,7 +443,7 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
 <tr><td class="ui-mono" style="white-space:nowrap">M31-SLK-461</td><td>M-31 Pendant Connector Shackle, 1.5 in</td><td class="ui-ta-right ui-tnum">8</td><td><span class="ui-badge ui-badge-ok">COND A</span></td></tr>
 <tr><td class="ui-mono" style="white-space:nowrap">M31-PMP-489</td><td>M-31 Hydraulic Power Pack Pump Unit</td><td class="ui-ta-right ui-tnum">1</td><td><span class="ui-badge ui-badge-bad">COND C</span></td></tr>
 <tr><td class="ui-mono" style="white-space:nowrap">M31-FLG-492</td><td>M-31 Anchor Plate Tie-Down Flange</td><td class="ui-ta-right ui-tnum">6</td><td><span class="ui-badge ui-badge-ok">COND A</span></td></tr></tbody></table></div></div>
-  <div class="ui-pagination"><button class="ui-btn ui-btn-compact">Previous</button><span>Page 1 of 21</span><button class="ui-btn ui-btn-compact">Next</button><span class="ui-muted">Shown 26 of 528 records</span></div>
+  <div class="ui-pagination"><button class="ui-btn ui-btn-compact">Prev</button><span>Page 1 of 21</span><button class="ui-btn ui-btn-compact">Next</button><span class="ui-muted">Shown 26 of 528 records</span></div>
 </div></div></div><div class="mx-frame" style="flex:1.15"><div class="mx-frame-tabs"><div class="ui-tabs" role="tablist"><button class="ui-tab is-active" role="tab">Focus</button><button class="ui-tab" role="tab">3D</button></div><div class="mx-frame-acts"><button class="ui-icon-btn" style="width:28px;height:28px" aria-label="Split right"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <rect width="18" height="18" x="3" y="3" rx="2" />
   <path d="M15 3v18" />

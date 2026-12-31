@@ -804,3 +804,282 @@ inherits three named obligations: the pack plate cure, the
 frame-form forms priced here (frame-form table columns,
 one-row toolbar budgets with the caption-and-control unit,
 the 3D frame-form stack), and the tablet stacked form.
+
+## 10. The pick
+
+The winning form is the composite, mockup-hybrid-final.html.
+The owner delegated the pick to the coordinator seat; the seat
+ratifies the composite on the section 9 grading record (the
+round 1 ranking, the rounds 2 to 7 cures, and the closing
+state). The rebuild reproduces mockup-hybrid-final.html as
+cured in section 11. V1 to V4 stand unchanged as the graded
+field.
+
+## 11. Winner cure record
+
+### 11.1 Text census and discipline
+
+Census of the winner as committed: 291 rendered text nodes,
+238 distinct, across the Title Bar, the Activity Bar (no
+visible text; its acts are icons with aria labels), the
+Primary summary, the three frames, the Panel strip, the
+Secondary viewer and queue, and the Status Bar. Served data
+(item names, uids, values, counts, dates) is never shortened;
+the cut applies to labels and chrome only.
+
+Cuts landed, two:
+
+- Table pagination act "Previous" reads "Prev". The kit's
+  PaginationBar member renders its acts as the text "Prev"
+  and "Next"; the winner now reproduces the member's own
+  labels.
+- Summary stat label "On hold" reads "Hold". One state
+  vocabulary stands across cards, legends, badges, and
+  tiles: FMC, NMCM, NMCS, Hold.
+
+Icon substitution audit: every standing control was checked
+for a form a kit icon carries. The acts an icon carries
+already stand icon-only and borderless (frame split acts,
+layout toggles, window acts, settings, search). Segmented
+options and the pagination acts keep their text: the labels
+are the controls' priced vocabulary, the kit's members render
+them as text, and no kit icon carries Compact, Standard,
+Detailed, or the viewer options unambiguously.
+
+Explanatory prose: none stands in the winner's own surfaces.
+The one standing instance in the set is the pack-owned
+floorplan plate stratum (section 9); its cure is routed to
+the pack.
+
+Priced keeps, with their reasons:
+
+- "Shown 26 of 528 records": the count's role is shown
+  against total; priced in round 4.
+- "Page 1 of 21": pagination state, the kit member's form.
+- "Snapshot 1": names the standing arrangement; the spec
+  places snapshots in the Title Bar layout controls.
+- "Pack mounted": the pack component carries status only;
+  the text is the status.
+- Datasheet pair labels (Location, Meter, Service due,
+  Calibration): the record's own field names. Values stand
+  whole.
+- "Meter or Qty": the priced dual-measure header for the
+  mixed population.
+- Viewer control captions and options (Mode, Framing,
+  Visibility; 3D and 2D; Selection and All; Context,
+  Isolate, Hidden): round 1 priced wording; the options
+  are the meaning.
+- Display and frame tab names (Dashboard, Table, Sheet,
+  3D, Focus): the fixed display vocabulary.
+- Stat badge glosses ("7 archetypes", "85%", "5 EROs open",
+  "Awaiting parts", "Waivers 2"): served summary data at
+  caption size; each names its count's basis.
+- "Data as of 2026-12-20": the served data line; the
+  prefix names what the date is.
+- Tile meta (model, zone): the tile's own record; tiles
+  migrate between zones in the live surface, and the meta
+  is read out of zone context.
+
+Rules the build inherits: one state vocabulary across
+cards, legends, badges, and tiles; a label takes the kit
+member's own text where a member exists; no text stands
+that a kit icon already carries; datasheet values stand
+whole; icon-only acts carry no border.
+
+### 11.2 Scrollbar, re-priced
+
+The designed scrollbar is re-priced, superseding the 8px
+form the fundamentals record priced in its section 9:
+
+- Width 5px.
+- Thumb in the surface's border tone at rest
+  (var(--bi-border) in the study sheet), strengthening one
+  step on hover (border-strong) and to ink on active.
+- Track transparent. No arrows or buttons.
+- The build carries the bar as an overlay on the content
+  edge, consuming no layout width; the study renderer draws
+  native bars, so the captures evidence width and contrast.
+- Present while scrolling or on hover, quiet at rest,
+  never undiscoverable.
+
+One form on every scrolling region: the side bars, the
+frames, the table bodies, the Panel. The fundamentals
+record carries the same form in its section 9.
+
+### 11.3 Gap census and per-variant ledger
+
+Method: DOM border-box measurement of every sibling pair
+on every standing capture (desktop 1440x900, tablet
+1024x768, and the two 3D-fronted captures of the final).
+A pair convicts when its separation falls below the kit
+minimum step (--space-1, 4px) or its borders touch or
+crowd. SVG drawing internals are excluded: drawing
+content, not UI siblings; the plate stratum is pack-owned
+(section 9).
+
+Classes that stand as form on every capture, measured and
+not findings: ruled region divisions (one 1px rule between
+shell regions); table geometry (cell padding is the
+separation); segmented internals (one bordered group);
+outliner internals; inspector and definition internals;
+key-value internals; readiness bar segments; the tabs row
+to content division (the tabs row's own bottom rule);
+colgroup internals.
+
+Convicted classes per variant (separation 0 unless noted;
+cures land on the winner only, section 11.4):
+
+- V1 desktop, 233 pairs under the step: frame split pair
+  (4 frames), tabs row to frame acts (4 frames), nav group
+  label to its list (Primary, 2 pairs), side head to queue
+  stack (Secondary), viewer to queue head (Secondary).
+  Overflow observed: zone grid content 118 against 113
+  (Sheet, 4 pairs); Panel key-value columns 317 against
+  266.
+- V2 desktop, 195 pairs: frame split pair (3 frames), tabs
+  row to frame acts (3 frames), frame to column seam with
+  no rule (Editor), nav group label to its list (Primary,
+  2 pairs), side head to nav (Primary), queue rows flush
+  in the bare sidebar stack (Secondary, 4 pairs).
+- V3 desktop, 183 pairs: frame split pair (3 frames), tabs
+  row to frame acts (3 frames), frame to column seam with
+  no rule (Editor), side head to summary stack (Primary),
+  summary stack to legend (Primary). Overflow observed:
+  Panel key-value columns 290 against 266.
+- V4 desktop, 111 pairs: frame split pair (3 frames), tabs
+  row to frame acts (3 frames), frame to column seam with
+  no rule (Editor), queue rows flush (Secondary, 4 pairs),
+  side head to viewer canvas (Secondary), viewer canvas to
+  control flow (Secondary). One measured pair stands: the
+  dashboard cell internals at 1.6px (uid over name inside
+  one cell; cell leading, not sibling separation).
+- Final desktop pre-cure, 112 pairs; tablet pre-cure, 105
+  pairs: frame split pair (3 frames), tabs row to frame
+  acts (3 frames), frame to column seam with no rule,
+  summary legend grid rows at 2px (3 pairs), side head to
+  summary stack (Primary), queue head to queue stack
+  (Secondary), viewer to queue head (Secondary).
+
+Provenance: the split pair and the tabs-to-acts classes
+stand on all five candidates (the shared frame head); the
+rule-less frame-to-column seam stands on V2, V3, V4, and
+the final; the side-head separations stand on V1, V2, V3,
+and the final in different pairings; the 2px legend grid
+is the composite's own form (the round 7 cure), convicted
+on the composite only.
+
+Activity rail, all five candidates, every capture: entries
+stand at gap 0, borderless, 3 pairs per face. Disposition:
+stands as the frame's own form. The rail reproduces the
+reference workbench's rail; the entries are full-height
+hit rows divided by the active indicator, and no borders
+stand to crowd. The disposition is carried to the section
+11.6 challenge as an open item.
+
+Winner post-cure: desktop 100 pairs under the step, tablet
+95, and the stress captures carry the same profile. Every
+remaining pair is a stands-as-form class or the rail
+disposition. The frame-to-column seam now stands as a
+ruled division.
+
+### 11.4 Winner separation record
+
+Separation as cured, per surface; every value is a step
+of the spacing scale or a ruled division:
+
+- Frame head: tabs row to frame acts, --space-1; the
+  split acts inside the acts group, --space-1.
+- Workspace seam: one 1px rule between a frame and the
+  column beside it (border-left at desktop; border-top in
+  the tablet stack).
+- Side heads: padding --space-1 by --space-2; margin
+  --space-2 above (0 when the head stands first in its
+  bar) and --space-1 below.
+- Summary legend grid: rows --space-1, columns --space-2.
+- Panel strip: row gap --space-1, column gap --space-4.
+- Standing at their steps, unchanged: tabs internal
+  --space-1; queue stack --space-1; stat stack --space-2;
+  badge flows --space-2; viewer control rows --space-2.
+- Measured and standing above the minimum step: the sheet
+  zone grid at 6px and the caption-and-control unit at
+  6px; each is one component's own internal pitch.
+
+### 11.5 Stress audit
+
+The stress copies (mockup-hybrid-final-stress.html and
+mockup-hybrid-final-stress-3d.html) carry the winner's own
+assembly and sheet with adversarial content drawn from the
+packs' real data at its longest and most numerous, mined
+from the packs on 2026-12-30: the 58-character item label,
+the 21-character uid, the 34-character configuration
+string, location names to 29 characters, the longest zone
+names of both packs, a table at the standing page size of
+26 rows, the queue at its standing 9 rows, a 7-item
+summary legend, and a datasheet at 6 badges. Measures on
+all stress captures: no horizontal bleed (document width
+equals viewport width), no clipped or ellipsized element,
+no wrapped button.
+
+Per component class:
+
+- Buttons and segmented controls: no label clips or wraps
+  at stress content. Rule: button labels never wrap and
+  never clip.
+- Tabs: the names are the fixed display vocabulary, so
+  the class is stressed by frame narrowing (the tablet
+  stack and the stress frames); tab rows hold. Rule: a
+  frame's tab row scrolls internally past its width (the
+  kit tabs form).
+- Frame table: convicted pre-cure. With the longest uid
+  standing, the Item column compressed to about 55px and
+  the kit's anywhere wrap broke the longest label mid-word
+  (Crosby, McKissick, Heavy, Recovery each split). Cure:
+  the columns are priced (colgroup 108, 96, 84, 76; table
+  minimum width 364, the priced total) and the frame
+  table's cells wrap at word boundaries (overflow-wrap:
+  break-word, scoped to the frame table; the kit's
+  anywhere form stands for the general table). Rule: the
+  ID column is priced by content and never wraps; Item is
+  the only wrapping column, wraps at word boundaries,
+  floor 96px; past the priced total the table scrolls
+  horizontally inside its root; the full row stands in
+  the Panel on selection.
+- Panel strip: convicted pre-cure at tablet stress. The
+  strip's content measured 817px in a 716px box; the
+  strip grew to 178px over its 96px price, painting over
+  the frame above and under the Status Bar, its badge row
+  lost below the fold. Cure: the strip wraps whole groups
+  (flex-wrap), groups never shrink or split (flex: none),
+  row gap --space-1 and column gap --space-4, rows
+  centered in the priced height. Rule: a pair is one line,
+  label and value together; the strip wraps groups across
+  at most three rows inside 96px at the priced maximum
+  (the longest label and uid, four pairs, six badges);
+  past the priced maximum the full Panel form carries the
+  record, not the strip.
+- Sheet zones and tiles: zone heads wrap to two lines and
+  hold name and count; tile metas wrap inside the tile
+  (three lines at the longest); tiles hold the grid; the
+  sheet scrolls internally. Rule: zone names and tile
+  metas wrap; a tile's name and state never wrap.
+- Legends: the 7-item summary legend wraps by rows in its
+  two-column grid; the sheet legend holds one line at the
+  longest content. Rule: legends wrap by rows; an item
+  never splits.
+- Queue rows: the longest uid stands whole beside its
+  severity badge; rows hold one line. Rule: queue rows
+  never wrap; uid and badge stand whole; the queue
+  scrolls internally past the bar's height.
+- Viewer surfaces: the hotspot line carries the longest
+  uid and zone name whole; control rows wrap between
+  units, never inside one (the round 5 form, verified at
+  stress); the 3D outliner carries the longest group
+  names whole beside their visibility acts and scrolls
+  internally; inspector cells hold. Rule: viewer control
+  units never split; readouts stand whole.
+- Frames and shell: no frame bleeds horizontally on any
+  stress capture; side bars scroll internally only.
+
+### 11.6 Challenge
+
+Verdicts land here as the challenge rounds complete.

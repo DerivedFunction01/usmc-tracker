@@ -2,6 +2,8 @@
 
 Locked specs for the rebuild. Each feature is built against this spec and the further spec the owner locks for it.
 
+The winning mockup form the rebuild reproduces is mockup-hybrid-final.html (the pick: MOCKUP.md section 10).
+
 ## Shell layout
 
 The shell takes the VS Code workbench layout:
