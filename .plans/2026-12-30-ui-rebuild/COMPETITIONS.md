@@ -204,7 +204,7 @@ carries composition or visibility convictions A does not.
 The Composition rule as written (tabs stand inside a pane
 where a pane carries more than one panel in its stack) is the
 winning form. SPEC's chrome item is resolved to the standing
-form, ruled by competition, pending the owner's ratification.
+form, ruled by competition and ratified (section 18).
 
 Carry-forward, priced as a separate act and not part of the
 standing form: a per-pane collapse act. C and D both showed
