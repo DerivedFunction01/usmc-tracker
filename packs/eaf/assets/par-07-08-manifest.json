@@ -22,13 +22,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/par-07-08/par-07-1.spec.json",
-     "bytes": 701,
-     "sha256": "fa88383843c46b11140610595f69d940a953d82fdb4e40e3624e527f79f2b41d"
+     "bytes": 1429,
+     "sha256": "954fddfad1ea279bc204c37af69f2624f440eb0dbb6ca77416695ae0c2d3979c"
     },
     "obj": {
      "path": "q4/par-07-08/par-07-1.obj",
-     "bytes": 7178,
-     "sha256": "8db1e3c81b9f197d9b7663666ff255b02bd4a790d761caccc565ad72d354cd6b"
+     "bytes": 1763,
+     "sha256": "5885f5445e19169730482068ef55a7b92ded7f833e9242b8c46876dd4fff192c"
     }
    }
   },
@@ -47,13 +47,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/par-07-08/par-07-2.spec.json",
-     "bytes": 702,
-     "sha256": "5b5569cc901b0818b30b3129f06d34165d0b03bd306e917512a0b234ee52546b"
+     "bytes": 1430,
+     "sha256": "82fbb2759b83b32bd23e90a33fb0be65af495ecaf6b87734c5b0190e061597ae"
     },
     "obj": {
      "path": "q4/par-07-08/par-07-2.obj",
-     "bytes": 8542,
-     "sha256": "4255a4e5dc2492525486cce1029dfece9cd4c671b56429dcc4d3333838a5a7cb"
+     "bytes": 2413,
+     "sha256": "cf377103a36e3a9091f9b30bbf7e1c41e1024e3888932588ffd8d41eeb86cd93"
     }
    }
   },
@@ -72,13 +72,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/par-07-08/par-07-3.spec.json",
-     "bytes": 702,
-     "sha256": "dc976f2cee3337908f50f82656efb5abe4290ead7134a35d944204147a7c883c"
+     "bytes": 1430,
+     "sha256": "ee9a2d1e2958cb550e119a4d257210c09943c372fbe63e03185eb2a99b432223"
     },
     "obj": {
      "path": "q4/par-07-08/par-07-3.obj",
-     "bytes": 9227,
-     "sha256": "620cc861130141308222b516782e6bece301ec8288db836c136a4f985e208739"
+     "bytes": 2469,
+     "sha256": "f7e427524ff9d4cbe924c29d4d40031a79e347496b4b5354de17e0140ae63527"
     }
    }
   },
@@ -97,13 +97,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/par-07-08/par-08-1.spec.json",
-     "bytes": 741,
-     "sha256": "789f3b53e0e5da753b42e2f75eee6ba7fb91190a051c3568130fede810368075"
+     "bytes": 1450,
+     "sha256": "d92a3fb4e5353e122798ca7b766315f41c4c70d11334f81791668c11cba10b93"
     },
     "obj": {
      "path": "q4/par-07-08/par-08-1.obj",
-     "bytes": 11996,
-     "sha256": "7016938d93945812f2304a400c013484622dee66e436fde94351733a8c7a1e9d"
+     "bytes": 4373,
+     "sha256": "515fc5c50b1a87aebc24239833c0cca2723e9e8dd3872d06a5960888d7fbebe2"
     }
    }
   },
@@ -151,13 +151,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/par-07-08/par-08-3.spec.json",
-     "bytes": 661,
-     "sha256": "47a0da04340631cf3c3ff50fa22908c516edc57f7917d8828ebb57b745e5c94d"
+     "bytes": 1406,
+     "sha256": "a3b6b74577df66a486604b45becc48bf3611b16691fbfa9aac9b9306c3ec8627"
     },
     "obj": {
      "path": "q4/par-07-08/par-08-3.obj",
-     "bytes": 15863,
-     "sha256": "9c0bd9e168a46a542b782be06c8c5b9a20dcedac6c0a75a2dd20f1c54a46d11a"
+     "bytes": 1539,
+     "sha256": "627f187fc5a32d7e5894b6459e843a9e892948ea62955ce2a5ca898214120233"
     }
    }
   }

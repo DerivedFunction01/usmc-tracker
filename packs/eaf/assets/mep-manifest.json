@@ -23,13 +23,13 @@
    "files": {
     "obj": {
      "path": "obj/mep/mep-exit-sign-illuminated.obj",
-     "bytes": 34202,
-     "sha256": "232917adc5e645be8f874c04a1834daaa801bc7db2c390dab6e2c5cc7807e3ea"
+     "bytes": 9736,
+     "sha256": "5bae2f1fa961b912523fa45aa18aac32a014f23ddd08cc077cad5bc18815a97c"
     },
     "spec_json": {
      "path": "geometry/mep/mep-exit-sign-illuminated.spec.json",
-     "bytes": 4134,
-     "sha256": "63691926a1ac8928a9f21f3350aaa3a50d0ad6a32673fea380f74d787aa85891"
+     "bytes": 2175,
+     "sha256": "1d92c5941e5176d818f058b8fe28320aa241681ccbb469638e7d5ed866bdabf8"
     }
    }
   }

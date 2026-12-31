@@ -22,13 +22,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/support-a/sup-01-generator.spec.json",
-     "bytes": 891,
-     "sha256": "70a7c2736c8bbb764411b53b524e350147ec9e6bcaddc90166b2c95adb391c9c"
+     "bytes": 1612,
+     "sha256": "edb6af7ba7391826b831b1e410d3640ec14ac8d00709c0b23bca9babcbc4f263"
     },
     "obj": {
      "path": "q3c/support-a/sup-01-generator.obj",
-     "bytes": 30013,
-     "sha256": "f9353d5e6d1c014a21e39253943363b4dd3ae0a60b38d8d0e35a84ed74070a65"
+     "bytes": 16096,
+     "sha256": "fc555ded1623197402fcb650235a47efcb3c7f78a88c266fe1582da3d72b8c4c"
     }
    }
   },
@@ -47,13 +47,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/support-a/sup-02-fluid-hazmat.spec.json",
-     "bytes": 809,
-     "sha256": "2fe930bd53c9160dd47e9ab59c70f2c2c44379ca93f8b89de2f682c565bb15e0"
+     "bytes": 1553,
+     "sha256": "fdcc712ab65ed0929b8b8d9c2845f0f306b4638f9d89dc37ec44a072e5692ac7"
     },
     "obj": {
      "path": "q3c/support-a/sup-02-fluid-hazmat.obj",
-     "bytes": 16887,
-     "sha256": "d2bbfb565f37804e2f1031e3c6b99d491b8981474ff26d2885bb1d09a353c78b"
+     "bytes": 14276,
+     "sha256": "f5a64dd06e9cd9122f977c865db1e0aebaa3e80b4334b6e866f42edae6e4e710"
     }
    }
   },
@@ -72,13 +72,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/support-a/sup-03-bottle-jack.spec.json",
-     "bytes": 850,
-     "sha256": "794c9e6fa690d0d21dbac0eb715e4cd2399b067d9decb50c5ed03ba4a529fe5e"
+     "bytes": 1542,
+     "sha256": "34ec87d65d7b03faffc47e79b1223777c29bde8f06d5d0d9c31ddb4d37c6120f"
     },
     "obj": {
      "path": "q3c/support-a/sup-03-bottle-jack.obj",
-     "bytes": 35879,
-     "sha256": "31afd1383ae937889aba9cbf3054b6d048879fd174179b7792754e8e46cd2c89"
+     "bytes": 8671,
+     "sha256": "515c2131cfe5cc0eb6013ce4a0e71ff1ae85c40ded29f5282e99291fa34a9a9f"
     }
    }
   }

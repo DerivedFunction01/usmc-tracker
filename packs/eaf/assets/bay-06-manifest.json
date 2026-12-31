@@ -22,13 +22,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/bay-06/bay-06-worktable-cart.spec.json",
-     "bytes": 852,
-     "sha256": "61e7138cca82cc2b6a2696f314ab361fd64cdc8ba6c5a6006cf11741732da1b8"
+     "bytes": 1560,
+     "sha256": "e3a682887867c317cd18d79ae9697736b7d0dc89d1234048e7c4f54c67306326"
     },
     "obj": {
      "path": "clusters/bay-06/bay-06-worktable-cart.obj",
-     "bytes": 70062,
-     "sha256": "011f27645432d47a3e661c6ad24cbf17546be3f5adebc39dd080ee7034b255ae"
+     "bytes": 7733,
+     "sha256": "dc6e5536b8a6a8d8fdaa20ebe1a763d5ce38ca2d5b77bc521c3d2a5a4ab3c322"
     }
    }
   },
@@ -47,13 +47,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/bay-06/bay-06-zone-station.spec.json",
-     "bytes": 866,
-     "sha256": "8a98bd7f555c280ace7252d7f570fbca54ea7a2f5ffc7b3060a50cc6a05ce856"
+     "bytes": 1613,
+     "sha256": "4230d7580c1dafc03b0c7e8e1019d8d5fff27e74b01465182e73db76022a8c6b"
     },
     "obj": {
      "path": "clusters/bay-06/bay-06-zone-station.obj",
-     "bytes": 32301,
-     "sha256": "7bd8047123569f66e6365d4bd736f300320583d4323c148b20446a9872b933c3"
+     "bytes": 8592,
+     "sha256": "7152be99aaf8718695bb2261dfda0f313418438c4218ae45e9035fe6b69ff532"
     }
    }
   }

@@ -23,13 +23,13 @@
    "files": {
     "obj": {
      "path": "obj/exteriors/exterior-stair-loading-dock.obj",
-     "bytes": 31394,
-     "sha256": "1ea14eb04d995f8a4c53ade1703fedd664a27d41615b8d4a705f156ee13ddd6c"
+     "bytes": 17626,
+     "sha256": "187b98183523aa2ae4da02b9f5b4451968342b4a8c8e967456229589444ae01b"
     },
     "spec_json": {
      "path": "geometry/exteriors/exterior-stair-loading-dock.spec.json",
-     "bytes": 5004,
-     "sha256": "309c7cd35298014f13dce4c8b1c027e80c00bf089e4e8ec25ce567ddc7e8c455"
+     "bytes": 2648,
+     "sha256": "d920cac1ca8531d45cf4d4960bee1e82f7cad90f8ea5c8f3f6e4476fe534627a"
     }
    }
   }

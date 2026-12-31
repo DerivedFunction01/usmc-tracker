@@ -22,13 +22,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/par-01/par-01-1.spec.json",
-     "bytes": 703,
-     "sha256": "3a1f2baaef1369abca08523bdb1437952c3ea59248abfb16e58196fea5c137f1"
+     "bytes": 1478,
+     "sha256": "cdfb190e6220fe1a8707c4894e9fa628bd9093a3b915ed45cd85b4dabd1eec2b"
     },
     "obj": {
      "path": "q4/par-01/par-01-1.obj",
-     "bytes": 8244,
-     "sha256": "760ab5e28455d9887e75a812dd2dc3e1bd54130476024e2ff8dbb837d362efd7"
+     "bytes": 4241,
+     "sha256": "f30c68bcfdaa79982131bcd4d94721058f60b6a518bea85b37e2321f9a772b8d"
     }
    }
   },
@@ -47,13 +47,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/par-01/par-01-2.spec.json",
-     "bytes": 705,
-     "sha256": "d17a0bc5d6ff9981c4c0b0c3a6e9252f52f6a6f0fd56540ece8a57380815d376"
+     "bytes": 1478,
+     "sha256": "fb9e6a2649ca47e2667e4f8efd77ee167c77ddeae7850271485d3e82aa9baaaa"
     },
     "obj": {
      "path": "q4/par-01/par-01-2.obj",
-     "bytes": 10559,
-     "sha256": "59902943622a76a707308dd54d19b3f7eda6f7f872a148186fa651b190e02e06"
+     "bytes": 3681,
+     "sha256": "fa8f60df60e94d297f9058ac89d1913b6e4f56e685fc0c03fe2794a33cd11df8"
     }
    }
   },
@@ -72,13 +72,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/par-01/par-01-3.spec.json",
-     "bytes": 797,
-     "sha256": "51949237e964001ef2ac3a84b1cd20c35a325e7f1b7397987f17b3eb57ec4421"
+     "bytes": 1478,
+     "sha256": "a434d722a7f2bff2521bdb29bb140d49797d921185e73d9c0ac127057d152cd4"
     },
     "obj": {
      "path": "q4/par-01/par-01-3.obj",
-     "bytes": 18051,
-     "sha256": "0610ddbd4bfa3c863201d5bd8a52cabbeaa7d416baaf176d76adde41babebc1b"
+     "bytes": 3517,
+     "sha256": "ce0175204d705343a348dacce50700e7ae40bea7c8d99b26cdefbf9ab9a3eb0e"
     }
    }
   },
@@ -97,13 +97,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/par-01/par-01-4.spec.json",
-     "bytes": 796,
-     "sha256": "5480c14974e20b979263368e3f11fac1f0ad82dc9ae84c83b4ec38a34c7aed15"
+     "bytes": 1477,
+     "sha256": "7f356cce8dc8cbe955bb17da4f71d80bba5c0d86609f1f7ff3e8a02f52756587"
     },
     "obj": {
      "path": "q4/par-01/par-01-4.obj",
-     "bytes": 15997,
-     "sha256": "82db91b3673e35489454103e9d9a57da67afa9bfeae73f4c5e85e68081671eb8"
+     "bytes": 4210,
+     "sha256": "eaaf5dbe477d650823910ae84cb3a5a5a400b9baeb77cf97a0d18cdd7f2a304f"
     }
    }
   },
@@ -122,13 +122,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/par-01/par-01-5.spec.json",
-     "bytes": 784,
-     "sha256": "898f7c8eba3595223816b738b271e9dd72eb0fc57e6c25c43b509dda1d82368e"
+     "bytes": 1479,
+     "sha256": "6bbfed9cd53c5452623fe19204da3a8d03040ef2844d8c97f5b53b8c7c0a2826"
     },
     "obj": {
      "path": "q4/par-01/par-01-5.obj",
-     "bytes": 10042,
-     "sha256": "e424d836f6e79d526f3d8ef51ac72ba7c43fd08f75a0065b6fd75a199a19385c"
+     "bytes": 4742,
+     "sha256": "25ba7e9edd009a5d83e44f181113183b07abb7200a9199ef754bad3da8b11f89"
     }
    }
   }

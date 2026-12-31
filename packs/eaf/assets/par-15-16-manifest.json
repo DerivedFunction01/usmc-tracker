@@ -22,13 +22,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/par-15-16/par-15-1.spec.json",
-     "bytes": 787,
-     "sha256": "bc887b0d3b0263fc2c784be4906cb95b46824be90fe7434808f81d988931d583"
+     "bytes": 1507,
+     "sha256": "f0d45ca07010ddddf2d2fbe518839a201d66eb7e419c0d855c97be3322cd5507"
     },
     "obj": {
      "path": "q4/par-15-16/par-15-1.obj",
-     "bytes": 20341,
-     "sha256": "1fea2f870f52a511797a6a928e4627987215a15c72a20ed4f0623a203115be9a"
+     "bytes": 12352,
+     "sha256": "de0a0d25331b2fe230cbf7b32f60808ee2dbc96a556cc21c4aba3b0148ae4f0b"
     }
    }
   },
@@ -47,13 +47,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/par-15-16/par-15-2.spec.json",
-     "bytes": 700,
-     "sha256": "218778a2bdd7881abd0552d3bfdd2484b1a2ad882fb589bfd361fd687a75e942"
+     "bytes": 1502,
+     "sha256": "90816e49e611cf65ece983e8969aa5c29981f862197ea1164a19821a632879fa"
     },
     "obj": {
      "path": "q4/par-15-16/par-15-2.obj",
-     "bytes": 13412,
-     "sha256": "2d906d4ac6c1d47982b217616fe64a3696f4f47f787fb04628e82c5d818aaca6"
+     "bytes": 12711,
+     "sha256": "de94a80b587819bde9aa96e9cf4b2d66a49ab561aa033533819224bc25ed1103"
     }
    }
   },
@@ -72,13 +72,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/par-15-16/par-16-1.spec.json",
-     "bytes": 712,
-     "sha256": "ff39a0cf4db3756ba66122688a22a10dab8938933d26b1fd67f8c1b76c4da733"
+     "bytes": 1478,
+     "sha256": "643512b3bc7e2e0a416d01f3077442ca53282812573d8c9ec292b6a1db5d9210"
     },
     "obj": {
      "path": "q4/par-15-16/par-16-1.obj",
-     "bytes": 10952,
-     "sha256": "405cc78f9556020c0c8844a4b72003f72ec175472201116e4a6b682c8e2a2af3"
+     "bytes": 11582,
+     "sha256": "d6eec7c02efb4347c02f90eca55814f4a5be670c7cf192e197fe48d14a0021c3"
     }
    }
   },
@@ -97,13 +97,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/par-15-16/par-16-2.spec.json",
-     "bytes": 707,
-     "sha256": "dc3f83ea6fb322dfea52ae7244714e475a14d38fb08fe52798eab202151af976"
+     "bytes": 1478,
+     "sha256": "e1fd46da20e0536d3bca844dc1a6ed2878e439b6733eea96f7fefb0cc04a42ae"
     },
     "obj": {
      "path": "q4/par-15-16/par-16-2.obj",
-     "bytes": 5254,
-     "sha256": "3b806e175d24c0a421fcec50470d02febde9d6d4d64a72edcdfc1335f1baaa1d"
+     "bytes": 8806,
+     "sha256": "bc46bbd7cfd7989f88e1140fddc8683b6738a3b8ae73596a3a67b7c73a58176c"
     }
    }
   }

@@ -24,13 +24,13 @@
       "files": {
         "obj": {
           "path": "obj/interiors/int-toilet-urinal-suite.obj",
-          "bytes": 39717,
-          "sha256": "80d9fe92a1f4f04c7473663bafaecef7a547f24435a84f0f720c8f80771026e0"
+          "bytes": 12674,
+          "sha256": "a16fe988ab038e4804206db70eb44b097e04ab4bda4fc3727e5ebd8a3fbdf0ea"
         },
         "spec_json": {
           "path": "geometry/interiors/int-toilet-urinal-suite.spec.json",
-          "bytes": 4051,
-          "sha256": "475814ef3c2224ee522e859c96266fcdfcdd1c41690bcb84eff0720588b6a0fb"
+          "bytes": 2296,
+          "sha256": "64157713c3aa995822ca94c21e047644e7978a506c2788b3f2270b2cddc2014f"
         }
       }
     }

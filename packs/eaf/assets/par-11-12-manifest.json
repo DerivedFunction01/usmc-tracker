@@ -22,13 +22,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/par-11-12/par-11-1.spec.json",
-     "bytes": 756,
-     "sha256": "983d0b4358fb46f7c26b819091cb60db297b358cfdba1a8604867b79c579c471"
+     "bytes": 1519,
+     "sha256": "79bcdfab882920055d3ade08cfc51049617357d2975abfe22bcc4592cc1cb0e0"
     },
     "obj": {
      "path": "q4/par-11-12/par-11-1.obj",
-     "bytes": 11614,
-     "sha256": "4ee3e375adf9580369ba95cad0552e470a866133f350f31c44b7e31cd682cb21"
+     "bytes": 7664,
+     "sha256": "3b64cb7d3330359cbcea7f80a63af9bd8c5e55eeb41812eeaa50a8c5e3ce342f"
     }
    }
   },
@@ -47,13 +47,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/par-11-12/par-11-2.spec.json",
-     "bytes": 703,
-     "sha256": "787a74344e6b15a006cd6224f38967a4b679bf37363ad2d10b4bf83a068b8301"
+     "bytes": 1519,
+     "sha256": "6a2fece7835fa76e63649ec8f8eb4bc85a8897eb65d83b5af5fb51995f05cc54"
     },
     "obj": {
      "path": "q4/par-11-12/par-11-2.obj",
-     "bytes": 8329,
-     "sha256": "d6d5c3ba4c58f11cca12097e1df8db8f7ce196ccb6960fa9ce3e95c11bfae70a"
+     "bytes": 8651,
+     "sha256": "658476c805098d0757154d747aa133fa8e33c48408ed9fe0fcc4f10893d0ac91"
     }
    }
   },
@@ -72,13 +72,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/par-11-12/par-11-3.spec.json",
-     "bytes": 699,
-     "sha256": "e439f292143dce198f4b18fa6fa71ee447970411547bee2ea4eb5ced0b892db0"
+     "bytes": 1520,
+     "sha256": "d02792c9c1e89d3159403bfbf4243c1433d94327ced09cecec41366598bf57b1"
     },
     "obj": {
      "path": "q4/par-11-12/par-11-3.obj",
-     "bytes": 7040,
-     "sha256": "2dc0093c6e65b3cba2820d0dd6d666dc952d602858cb81e71254a24dde9e3511"
+     "bytes": 6859,
+     "sha256": "db42624a5bd2e73f6a1a13e5ca63d8af77485b4492e7b05e796d96128fc737bd"
     }
    }
   }

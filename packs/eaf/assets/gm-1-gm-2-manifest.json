@@ -22,13 +22,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/gm-1-gm-2/gm-1-station-cabinet.spec.json",
-     "bytes": 811,
-     "sha256": "7639c324ffc251a4c79bdd098d21b9544ea745a88922b0e2511402d1e3712160"
+     "bytes": 1554,
+     "sha256": "08b48795f336c84a20f275237614e6a55ac537dd002c3228fcd0df6688cb395f"
     },
     "obj": {
      "path": "clusters/gm-1-gm-2/gm-1-station-cabinet.obj",
-     "bytes": 79454,
-     "sha256": "3161a1c3fe2661a296c71dbfea6347fb742db70ffbfbde9bf171778c1bf409e3"
+     "bytes": 8960,
+     "sha256": "1e5cf17d924e182fd515236b590b4b8b53dd7f60a2172f19f3a81a8569839ef2"
     }
    }
   },
@@ -47,13 +47,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/gm-1-gm-2/gm-2-station-cabinet.spec.json",
-     "bytes": 815,
-     "sha256": "bc858eaa2a589d1816a07eba2785123bd3f372935af234f2a703c638000353da"
+     "bytes": 1541,
+     "sha256": "f168bd64e05c99f885b2d733523a8d3b870e83b034c0cbb88a9f939c21408daf"
     },
     "obj": {
      "path": "clusters/gm-1-gm-2/gm-2-station-cabinet.obj",
-     "bytes": 41131,
-     "sha256": "7a0bc9f0338ccf33fbfdcc4f02f9d5b904cd40cd5cb9ab803476d0be15dcb0c7"
+     "bytes": 8342,
+     "sha256": "babc48569f352d4edfbdcc36e7886ba86fd6ff8f51b69bd10ba84b4d998820b6"
     }
    }
   }
