@@ -1,8 +1,9 @@
 import { useEffect, type CSSProperties } from "react";
 import { SearchField } from "../ui/primitives/form/SearchField";
 
-/** The blank-slate shell frame, in the owner's locked layout
- * (2026-12-30): a VS Code workbench form. Every region stands
+/** The blank-slate shell frame, v3.37.0 (cp048-rc1), in the
+ * owner's locked layout (2026-12-30): a VS Code workbench form.
+ * Every region stands
  * empty; features are added one at a time under the rebuild.
  * The shell holds no data state and no navigation state: the
  * title stands in the Title Bar, the pack component carries
