@@ -317,8 +317,8 @@ ruling amends the spec text it governs and closes the item in
 the same act.
 
 - The view-capture judgment: a saved view captures neither the
-  open pack nor the selection target (flagged to the owner
-  2026-12-31; stands open to his correction). The frontend
+  open pack nor the selection target (flagged to the owner;
+  stands open to his correction). The frontend
   track's Saved views carries the form as it stands.
 - P18 scope: operational surfaces as displays only, or workflows
   as a second surface class with their own placement law.

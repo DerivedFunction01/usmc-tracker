@@ -9,7 +9,7 @@ everything came from. The build sequence stands in
 ## Source and conversion
 
 Mode: conversion. The pre-conversion plan set (nine documents on
-this branch at tip 6e5b25b6) was converted on 2026-12-31 under the
+this branch at tip 6e5b25b6) stands converted under the
 owner's ruling (tracker side chat, by option tap): a spec doc in
 this index-and-tracks form, one master plan, and an archive. The
 conversion map and its derivation stand in `archive/CONVERSION.md`;

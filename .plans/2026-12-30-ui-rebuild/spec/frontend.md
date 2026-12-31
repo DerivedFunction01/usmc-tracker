@@ -123,7 +123,7 @@ the Focus frame fronting the floorplan at Mode 2D and Context);
 the dashboard summary composition in the Primary Side Bar; the
 Context viewer with axonometric depiction over the deadline queue
 in the Secondary Side Bar; the Panel strip at 96. The owner's
-approval of the cured face stands (2026-12-31).
+approval of the cured face stands.
 
 Winner cures carried as spec: the text census discipline (see Text
 discipline); the gap ledger closed per variant; the scrollbar
@@ -133,7 +133,7 @@ captures cannot evidence it.
 
 ## Bounded composition
 
-Adopted in bounded form (owner ruling, 2026-12-31). The model:
+Adopted in bounded form (owner ruling). The model:
 
 - The Activity Bar is a window launcher in the taskbar sense: an
   icon opens a window; each open window carries its rail entry.

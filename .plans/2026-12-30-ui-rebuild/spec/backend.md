@@ -10,7 +10,7 @@ first unit block in executable form.
 
 ## The pack model (adopted Form B)
 
-Adopted (owner ruling, 2026-12-31): Form B, the interim engine,
+Adopted (owner ruling): Form B, the interim engine,
 the per-publication documents split carried. Price 57 to 90 h;
 the legs stand in the master plan, Block 1.
 
