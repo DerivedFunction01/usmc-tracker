@@ -1054,11 +1054,11 @@ Per component class:
   the kit's anywhere form stands for the general table).
   Rule: the columns are content-driven under auto layout.
   The ID column never wraps and takes its content width
-  (97px on the winner's face, 155px at the stress uid).
+  (99px on the winner's face, 155px at the stress uid).
   Item is the only wrapping column; it wraps at word
   boundaries only, and its floor is the longest word the
   population carries (its minimum content under
-  break-word; it renders 87px on the winner's face and
+  break-word; it renders 85px on the winner's face and
   97px at stress). Past the priced minimum the table
   scrolls horizontally inside its root (431px rendered
   against a 363px box at stress). The full row stands in
@@ -1123,7 +1123,7 @@ the record except as noted:
   reproducible counts are 105 and 100. Cured in 11.3.
 - The frame table's colgroup prices did not hold as
   rendered geometry under auto layout, and the Item floor
-  of 96px was not held on the winner's face (87px
+  of 96px was not held on the winner's face (85px
   rendered). Cured in 11.5: the rule is re-priced to the
   rendered, content-driven geometry.
 - Section 11.2 claimed the captures evidence scrollbar
@@ -1136,4 +1136,30 @@ the record except as noted:
   labels). Regenerated from the cured winner; it carries
   Hold and Prev.
 
-Round 2 (the re-challenge) follows.
+Round 2 (clean context, Challenge mode, the
+re-challenge): PASS WITH CONVICTIONS. Four of the five
+round 1 convictions discharged on the critic's fresh
+evidence: the rail class basis holds (F1); the gap counts
+reproduce exactly, every pair accounted (F2); the
+scrollbar sentence stands corrected and the CSS form
+matches the price, with the perceptibility node blocked
+in this environment and its proof obligation standing at
+build (F4); the inventory regenerates identical to the
+census (F5). The regression sweep found no
+cure-introduced defect. One residual conviction: the F3
+cure's winner-face point values (ID 97px, Item 87px, from
+the lane's probe) did not reproduce on the critic's probe
+(ID 99.3px, Item 84.8px); the rule itself, the 364px
+minimum, and both stress values (155px, 97px) stand
+exact. Cured on the critic's measured values: 11.5 now
+reads ID 99px and Item 85px, values the lane's probe also
+reproduces. The critic's one observation, a stale source
+comment over the scrollbar rules describing the
+superseded 8px form, is cured in the winner's sheet
+comment; the face is unchanged.
+
+Closing state: the winner stands cured and challenged.
+Two items bar a fully clean grade: the pack-owned plate
+stratum (section 9, its cure routed to the pack) and the
+scrollbar perceptibility proof, which stands as a
+build-stage obligation in 11.2.
