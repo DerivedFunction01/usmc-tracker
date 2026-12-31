@@ -1447,7 +1447,7 @@ assets):
   where no single glyph separates plan from a plain
   shape.
 - Framing, Selection: Lucide Focus (route 1): the frame
-  corners with the center dot, the selection framed.
+  corners with the center ring, the selection framed.
 - Framing, All: Lucide Scan (route 1): the same corners
   bare, the whole extent. The pair differs by the dot
   only, which is the distinction itself.
@@ -1455,14 +1455,14 @@ assets):
   Grid2x2 (rect and cross) with the near-left cell
   filled: the selection standing among its neighbours.
 - Visibility, Isolated: composite (route 2): one filled
-  rect centered at 10 units, nothing around it: only
+  rect at 14 units, centered, nothing around it: only
   the selection stands.
 - Visibility, Hidden: Lucide EyeOff (route 1).
 
 The three visibility glyphs differ in silhouette (a
 grid with one filled cell, a lone filled square, a
 struck eye); the two framing glyphs differ by the
-center dot; the current state reads from the
+center ring; the current state reads from the
 accent-soft fill with no text standing. Captures at
 control scale and in situ stand in the fold study file
 and the lane's capture set.
@@ -1514,8 +1514,9 @@ Cure: the density control stands in the search row as
 an icon dropdown. The row composes from measured
 widths: the SearchField at its priced cap (150px; it
 does not stretch to fill), gap space-2, the dropdown
-trigger (a 36px icon button carrying the standing
-level's glyph and a 12px ChevronDown), and the row's
+trigger (a 38px icon button carrying the standing
+level's glyph and a 12px ChevronDown, the trigger's
+internal separation space-1), and the row's
 remainder standing empty by price (the table's
 breathing room, not an accident of wrap). The toolbar
 stands one line at the frame's width (verified: search
@@ -1563,5 +1564,44 @@ search row.
 
 ### 12.6 Challenge
 
-Standing open at this section's first commit; the
-rounds record here.
+Round 1 (independent clean-context critic,
+harsh_ui_critic Challenge mode, the across-the-fold
+captures in evidence): PASS WITH CONVICTIONS. Seven of
+nine legs pass clean: fold meaning (no column lost,
+misread, or exiled in either population; headers fold
+in step), thresholds (every state changes on the
+correct side of its priced threshold; the standing
+width stands in state 0 by the priced margin), prose,
+title duplication, standing-text repetition (the 12.3
+tile-meta conviction verified cured on the face; every
+other repeat resolves to data or a priced keep), shell
+edges (the space-4 cure stands at every audited corner,
+desktop and tablet), and tooltip accuracy (all 34 names
+read against the controls' behavior and state names).
+Two convictions, both cured in the winner in this pass:
+
+- Visibility: Isolated misread at standing size: the
+  lone filled rect at 10 units rendered about 7px on a
+  borderless inactive button and read as a separator
+  dot, not a control. Cure: the rect stands at 14 units
+  (section 12.4's recipe updated); at control scale and
+  in situ it now stands as a peer glyph between the
+  grid and the struck eye.
+- The density trigger's internal separation stood at
+  2px, off the spacing scale and priced nowhere. Cure:
+  space-1, priced in 12.5; the trigger re-prices to
+  38px.
+
+Two observations answered, not convicted: the fold end
+states' clipped badges in static captures are the
+priced scroll end state at capture scroll position, not
+column loss (12.1); the badge member's case form stands
+in caps across its vocabulary (HOLD with FMC, NMCM,
+COND A), the section 11.1 vocabulary priced as words.
+The critic also caught the 12.4 recipe naming the
+Framing Selection glyph's center a dot where the Lucide
+glyph carries a ring; the recipe now reads ring.
+
+Round 2 (fresh critic, the cures in evidence): standing
+open at this commit; its verdict records here on
+return.
