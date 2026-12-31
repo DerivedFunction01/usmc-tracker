@@ -1,6 +1,6 @@
 # STR-CAB-FLAM Catalog Rebuild Proxy: Flammable Storage Cabinet
 # Basis: provisional_proxy | dimensional_claim: false | sync_mode: offline-only
-# Reference REF-ULINE-H-1564M-Y: Uline H-1564M-Y flammable storage cabinet, 45 gal: outside 43 x 18 x 65 in, double-wall 18-ga steel, two adjustable shelves, recessed paddle handle, three-point locking, dual vents with flame arresters, leveling feet, yellow (read 2026-12-25); actual model form Justrite Sure-Grip EX 894500, same outside dimensions
+# Reference REF-SUPPLIER-FLAMMABLE-CABINET: Supplier flammable storage cabinet, 45 gal: outside 43 x 18 x 65 in, double-wall 18-ga steel, two adjustable shelves, recessed paddle handle, three-point locking, dual vents with flame arresters, leveling feet, yellow (read 2026-12-25); actual model form Justrite Sure-Grip EX 894500, same outside dimensions
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 o STR-CAB-FLAM
 v -0.44700 0.00000 -0.16000

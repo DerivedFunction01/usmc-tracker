@@ -30,10 +30,10 @@
  },
  "reference_sources": [
   {
-   "id": "REF-GRAINGER-HAZMAT-LOCKER",
+   "id": "REF-SUPPLIER-HAZMAT-LOCKER",
    "tier": "primary",
    "type": "supplier_product_page",
-   "locator": "Grainger outdoor hazmat storage locker line: gabled steel locker enclosure with ribbed walls, double doors with louvers and lever handles, containment floor; form follows the published line construction at the standing installation envelope",
+   "locator": "Supplier outdoor hazmat storage locker line: gabled steel locker enclosure with ribbed walls, double doors with louvers and lever handles, containment floor; form follows the published line construction at the standing installation envelope",
    "status": "supported",
    "privacy_excluded": false
   }
@@ -81,7 +81,7 @@
   }
  ],
  "unverified_or_proxy_notes": [
-  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-HAZMAT-LOCKER); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-SUPPLIER-HAZMAT-LOCKER); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
  ],
  "required_verification_views": [
   "ortho_front_-X",

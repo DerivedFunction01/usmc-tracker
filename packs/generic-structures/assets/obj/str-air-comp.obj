@@ -1,6 +1,6 @@
 # STR-AIR-COMP Catalog Rebuild Proxy: Air Compressor / Hose Reel Station
 # Basis: provisional_proxy | dimensional_claim: false | sync_mode: offline-only
-# Reference REF-GRAINGER-VERT-COMP: Grainger vertical air compressor line: vertical receiver tank on a skid base with top-mounted pump and motor, belt guard, and gauge manifold; form follows the published line construction at the standing envelope
+# Reference REF-SUPPLIER-VERT-COMP: supplier vertical air compressor line: vertical receiver tank on a skid base with top-mounted pump and motor, belt guard, and gauge manifold; form follows the published line construction at the standing envelope
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 o STR-AIR-COMP
 v -0.23000 0.30000 -0.31000

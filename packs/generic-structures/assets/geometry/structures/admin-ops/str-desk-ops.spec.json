@@ -30,10 +30,10 @@
  },
  "reference_sources": [
   {
-   "id": "REF-ULINE-DESK-LINE",
+   "id": "REF-SUPPLIER-DESK-LINE",
    "tier": "primary",
    "type": "supplier_product_page",
-   "locator": "Uline laminate office desk line: rectangular worktop on panel legs with a three-drawer locking pedestal and cable grommet; form follows the published line construction",
+   "locator": "Supplier laminate office desk line: rectangular worktop on panel legs with a three-drawer locking pedestal and cable grommet; form follows the published line construction",
    "status": "supported",
    "privacy_excluded": false
   }
@@ -81,7 +81,7 @@
   }
  ],
  "unverified_or_proxy_notes": [
-  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-ULINE-DESK-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-SUPPLIER-DESK-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
  ],
  "required_verification_views": [
   "ortho_front_-X",

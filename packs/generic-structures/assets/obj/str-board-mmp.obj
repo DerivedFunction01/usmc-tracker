@@ -1,6 +1,6 @@
 # STR-BOARD-MMP Catalog Rebuild Proxy: Whiteboard / Magnetic Status / MMP Board
 # Basis: provisional_proxy | dimensional_claim: false | sync_mode: offline-only
-# Reference REF-ULINE-H-8042: Uline magnetic dry erase board line (H-8042 anchor): steel dry-erase surface in a satin aluminum perimeter frame with marker tray and wall-mount brackets; form follows the published line construction
+# Reference REF-SUPPLIER-DRY-ERASE-BOARD: supplier magnetic dry erase board line: steel dry-erase surface in a satin aluminum perimeter frame with marker tray and wall-mount brackets; form follows the published line construction
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 o STR-BOARD-MMP
 v -1.18000 1.17000 -0.04000

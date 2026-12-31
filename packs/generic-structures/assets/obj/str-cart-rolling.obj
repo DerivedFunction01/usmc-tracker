@@ -1,6 +1,6 @@
 # STR-CART-ROLLING Catalog Rebuild Proxy: Rolling Service Cart / Trolley
 # Basis: provisional_proxy | dimensional_claim: false | sync_mode: offline-only
-# Reference REF-ULINE-H-1602: Uline utility cart line (H-1602 anchor): two lipped trays on four posts, push handle, four swivel casters; form follows the published line construction
+# Reference REF-SUPPLIER-SERVICE-CART: supplier utility cart line: two lipped trays on four posts, push handle, four swivel casters; form follows the published line construction
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 o STR-CART-ROLLING
 v -0.44250 0.89000 -0.22750

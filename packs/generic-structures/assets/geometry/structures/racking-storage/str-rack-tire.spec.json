@@ -30,10 +30,10 @@
  },
  "reference_sources": [
   {
-   "id": "REF-GRAINGER-TIRE-RACK",
+   "id": "REF-SUPPLIER-TIRE-RACK",
    "tier": "primary",
    "type": "supplier_product_page",
-   "locator": "Grainger tire storage rack line: four-post rack with paired tire beams at two levels; form follows the published line construction, shown loaded with tires",
+   "locator": "Supplier tire storage rack line: four-post rack with paired tire beams at two levels; form follows the published line construction, shown loaded with tires",
    "status": "supported",
    "privacy_excluded": false
   }
@@ -81,7 +81,7 @@
   }
  ],
  "unverified_or_proxy_notes": [
-  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-TIRE-RACK); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-SUPPLIER-TIRE-RACK); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
  ],
  "required_verification_views": [
   "ortho_front_-X",

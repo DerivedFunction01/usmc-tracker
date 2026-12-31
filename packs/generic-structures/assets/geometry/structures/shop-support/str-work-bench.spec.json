@@ -7,7 +7,7 @@
   "lod": 0,
   "fidelity_tier": "provisional_proxy",
   "dimensional_claim": false,
-  "owner_determination_notes": "First model authored in the supplier-catalog cures tranche C (2026-12-25) from the family's catalog anchor under the owner's rule that non-military items with a civilian equivalent come from Grainger or Uline; provisional proxy, dimensional_claim false.",
+  "owner_determination_notes": "First model authored in the supplier-catalog cures tranche C (2026-12-25) from the family's catalog anchor under the owner's rule that non-military items with a civilian equivalent come from the supplier; provisional proxy, dimensional_claim false.",
   "coordinate_convention": {
     "units": "meters",
     "up_axis": "+Y",
@@ -30,10 +30,10 @@
   },
   "reference_sources": [
     {
-      "id": "REF-ULINE-WORKBENCH",
+      "id": "REF-SUPPLIER-WORKBENCH",
       "tier": "primary",
       "type": "product_page",
-      "locator": "Uline industrial workbench form: steel top on four legs with a lower shelf, shop variant VAR-BENCH-603034-SHP proportions at the catalog's declared size; the family's catalog anchor.",
+      "locator": "Supplier industrial workbench form: steel top on four legs with a lower shelf, shop variant VAR-BENCH-603034-SHP proportions at the catalog's declared size; the family's catalog anchor.",
       "status": "provisional_proxy",
       "privacy_excluded": false
     }

@@ -1,6 +1,6 @@
 # STR-CAB-FILE Catalog Rebuild Proxy: File Cabinet / Lockable Record Safe
 # Basis: provisional_proxy | dimensional_claim: false | sync_mode: offline-only
-# Reference REF-ULINE-H-6396: Uline lateral file cabinet line (H-6396 anchor): five-drawer 42 x 18 x 65-1/4 in class steel lateral file with recessed drawer pulls, interlock and plinth base; the standing 36 in four-drawer envelope keeps the line construction
+# Reference REF-SUPPLIER-FILE-CABINET: supplier lateral file cabinet line: five-drawer 42 x 18 x 65-1/4 in class steel lateral file with recessed drawer pulls, interlock and plinth base; the standing 36 in four-drawer envelope keeps the line construction
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 o STR-CAB-FILE
 v -0.45500 1.32000 -0.23000

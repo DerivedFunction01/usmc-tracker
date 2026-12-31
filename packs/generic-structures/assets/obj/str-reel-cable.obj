@@ -1,6 +1,6 @@
 # STR-REEL-CABLE Catalog Rebuild Proxy: Cable / Hose / Tape Reel
 # Basis: provisional_proxy | dimensional_claim: false | sync_mode: offline-only
-# Reference REF-GRAINGER-CABLE-REEL: Grainger cable reel line: A-frame stand with a flanged spool, wound cable, and crank; form follows the published line construction
+# Reference REF-SUPPLIER-CABLE-REEL: supplier cable reel line: A-frame stand with a flanged spool, wound cable, and crank; form follows the published line construction
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 o STR-REEL-CABLE
 v -0.20000 0.02000 -0.18400

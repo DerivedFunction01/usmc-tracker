@@ -30,10 +30,10 @@
  },
  "reference_sources": [
   {
-   "id": "REF-GRAINGER-CYL-CAGE",
+   "id": "REF-SUPPLIER-CYL-CAGE",
    "tier": "primary",
    "type": "supplier_product_page",
-   "locator": "Grainger gas cylinder storage cage line: barred steel cage on a skid base with a gated front, shown holding four cylinders; form follows the published line construction",
+   "locator": "Supplier gas cylinder storage cage line: barred steel cage on a skid base with a gated front, shown holding four cylinders; form follows the published line construction",
    "status": "supported",
    "privacy_excluded": false
   }
@@ -91,7 +91,7 @@
   }
  ],
  "unverified_or_proxy_notes": [
-  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-CYL-CAGE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-SUPPLIER-CYL-CAGE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
  ],
  "required_verification_views": [
   "ortho_front_-X",

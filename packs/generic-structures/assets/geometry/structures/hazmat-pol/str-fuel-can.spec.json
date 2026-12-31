@@ -7,7 +7,7 @@
   "lod": 0,
   "fidelity_tier": "provisional_proxy",
   "dimensional_claim": false,
-  "owner_determination_notes": "First model authored in the supplier-catalog cures tranche C (2026-12-25) from the family's catalog anchor under the owner's rule that non-military items with a civilian equivalent come from Grainger or Uline; provisional proxy, dimensional_claim false.",
+  "owner_determination_notes": "First model authored in the supplier-catalog cures tranche C (2026-12-25) from the family's catalog anchor under the owner's rule that non-military items with a civilian equivalent come from the supplier; provisional proxy, dimensional_claim false.",
   "coordinate_convention": {
     "units": "meters",
     "up_axis": "+Y",
@@ -30,10 +30,10 @@
   },
   "reference_sources": [
     {
-      "id": "REF-GRAINGER-SAFETY-CAN",
+      "id": "REF-SUPPLIER-SAFETY-CAN",
       "tier": "primary",
       "type": "product_page",
-      "locator": "Grainger Type I safety can form (Justrite/Eagle class): flat steel fuel can with shoulder, carry handle and capped spout; the family's catalog anchor.",
+      "locator": "Supplier Type I safety can form (Justrite/Eagle class): flat steel fuel can with shoulder, carry handle and capped spout; the family's catalog anchor.",
       "status": "provisional_proxy",
       "privacy_excluded": false
     }

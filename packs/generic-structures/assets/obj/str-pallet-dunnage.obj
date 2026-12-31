@@ -1,6 +1,6 @@
 # STR-PALLET-DUNNAGE Catalog Rebuild Proxy: Dunnage Pallet / Skid
 # Basis: provisional_proxy | dimensional_claim: false | sync_mode: offline-only
-# Reference REF-ULINE-H-1222: Uline wood pallet line (H-1222 anchor): 48 x 40 in nine-block wood pallet with five top deckboards and three bottom boards; form follows the published line construction
+# Reference REF-SUPPLIER-DUNNAGE-PALLET: supplier wood pallet line: 48 x 40 in nine-block wood pallet with five top deckboards and three bottom boards; form follows the published line construction
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 o STR-PALLET-DUNNAGE
 v -0.58000 0.15000 -0.51000

@@ -30,10 +30,10 @@
  },
  "reference_sources": [
   {
-   "id": "REF-ULINE-H-1564M-Y",
+   "id": "REF-SUPPLIER-FLAMMABLE-CABINET",
    "tier": "primary",
    "type": "supplier_product_page",
-   "locator": "Uline H-1564M-Y flammable storage cabinet, 45 gal: outside 43 x 18 x 65 in, double-wall 18-ga steel, two adjustable shelves, recessed paddle handle, three-point locking, dual vents with flame arresters, leveling feet, yellow (read 2026-12-25); actual model form Justrite Sure-Grip EX 894500, same outside dimensions",
+   "locator": "Supplier flammable storage cabinet, 45 gal: outside 43 x 18 x 65 in, double-wall 18-ga steel, two adjustable shelves, recessed paddle handle, three-point locking, dual vents with flame arresters, leveling feet, yellow (read 2026-12-25); actual model form Justrite Sure-Grip EX 894500, same outside dimensions",
    "status": "supported",
    "privacy_excluded": false
   }
@@ -111,7 +111,7 @@
   }
  ],
  "unverified_or_proxy_notes": [
-  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-ULINE-H-1564M-Y); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-SUPPLIER-FLAMMABLE-CABINET); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
  ],
  "required_verification_views": [
   "ortho_front_-X",
