@@ -2,7 +2,7 @@
 # entity_id CNT-02-PALLET-BOX
 # basis proxy
 # dimensional_claim false
-# reference REF-ULINE-PALLET-BOX-LINE: Uline pallet box line (family): framed cargo boxes carried on a pallet deck with latches and tie-down bars; form follows
+# reference REF-SUPPLIER-PALLET-BOX-LINE: supplier pallet box line (family): framed cargo boxes carried on a pallet deck with latches and tie-down bars; form follows
 # lod 0
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v -1.40800 0.03500 -0.50350

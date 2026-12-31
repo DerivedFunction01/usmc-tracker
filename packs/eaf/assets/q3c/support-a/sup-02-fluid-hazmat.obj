@@ -2,7 +2,7 @@
 # entity_id SUP-02-FLUID-HAZMAT
 # basis proxy
 # dimensional_claim false
-# reference REF-GRAINGER-FLUID-HANDLING-LINE: Grainger fluid handling line (family): 55-gal drum, jerry can and nitrogen cylinder with brass valve carried on a drip p
+# reference REF-SUPPLIER-FLUID-HANDLING-LINE: supplier fluid handling line (family): 55-gal drum, jerry can and nitrogen cylinder with brass valve carried on a drip p
 # lod 0
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v -0.85500 0.05000 -0.45600

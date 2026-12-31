@@ -3,7 +3,7 @@
 # tool_name coil cart dispenser
 # basis proxy
 # dimensional_claim false
-# reference Uline H-279 Deluxe Steel Strapping Cart product page (published specs)
+# reference Supplier Deluxe Steel Strapping Cart product page (published specs)
 # lod 0
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v 0.25000 0.52000 -0.03800

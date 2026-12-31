@@ -2,7 +2,7 @@
 # entity_id SUP-03-BOTTLE-JACK
 # basis proxy
 # dimensional_claim false
-# reference REF-ULINE-BOTTLE-JACK-LINE: Uline bottle jack line (family): iron base, cylindrical reservoir body, steel ram with grooved saddle, pump valve and ha
+# reference REF-SUPPLIER-BOTTLE-JACK-LINE: supplier bottle jack line (family): iron base, cylindrical reservoir body, steel ram with grooved saddle, pump valve and ha
 # lod 0
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v -0.08500 0.02000 -0.06650

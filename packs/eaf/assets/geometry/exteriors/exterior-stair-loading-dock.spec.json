@@ -36,10 +36,10 @@
  },
  "reference_sources": [
   {
-   "id": "REF-GRAINGER-DOCK-LINE",
+   "id": "REF-SUPPLIER-DOCK-LINE",
    "tier": "primary",
    "type": "supplier_product_page",
-   "locator": "Grainger loading dock equipment line (family): concrete platform with dock leveler plate, rubber bumpers, steel stair with stringers, treads and handrails, guardrails and yard ramp; the standing installation envelope governs size, the line governs construction",
+   "locator": "Supplier loading dock equipment line (family): concrete platform with dock leveler plate, rubber bumpers, steel stair with stringers, treads and handrails, guardrails and yard ramp; the standing installation envelope governs size, the line governs construction",
    "status": "provisional_proxy",
    "privacy_excluded": false
   }
@@ -71,7 +71,7 @@
   }
  ],
  "unverified_or_proxy_notes": [
-  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-DOCK-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-SUPPLIER-DOCK-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
  ],
  "required_verification_views": [
   "ortho_front_-X",

@@ -2,7 +2,7 @@
 # entity_id SUP-04-ROTARY-HAMMER
 # basis proxy
 # dimensional_claim false
-# reference REF-GRAINGER-ROTARY-HAMMER-LINE: Grainger rotary hammer line (family): SDS rotary hammer with teal body, gear housing, pistol grip, trigger controls, aux
+# reference REF-SUPPLIER-ROTARY-HAMMER-LINE: supplier rotary hammer line (family): SDS rotary hammer with teal body, gear housing, pistol grip, trigger controls, aux
 # lod 0
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v -0.16300 0.15600 -0.04900

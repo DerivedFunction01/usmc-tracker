@@ -2,7 +2,7 @@
 # entity_id GM-2-STATION-CABINET
 # basis proxy
 # dimensional_claim false
-# reference REF-ULINE-H-8421: Uline modular drawer cabinet line, H-8421 anchor (Lyon-built): 30 in W x 28-1/4 in D x 59-1/4 in H frame class; this sta
+# reference REF-SUPPLIER-DRAWER-CABINET: supplier modular drawer cabinet line (Lyon-built): 30 in W x 28-1/4 in D x 59-1/4 in H frame class; this sta
 # lod 0
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v -0.60500 0.09000 -0.32300

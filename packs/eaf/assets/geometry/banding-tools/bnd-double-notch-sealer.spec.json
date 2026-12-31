@@ -45,18 +45,18 @@
   "fidelity_tier": "provisional_proxy",
   "reference_sources": [
     {
-      "id": "REF-ULINE-IH-350",
+      "id": "REF-SUPPLIER-DOUBLE-NOTCH-SEALER",
       "tier": "primary",
       "type": "operating_guide",
-      "locator": "Uline IH-350 Industrial Steel Strapping Sealer quick start guide (H-350 through H-353), ManualsLib copy read 2026-12-25: double-notch joint, four indentations, sealer held vertical, handles squeezed together",
+      "locator": "Supplier Industrial Steel Strapping Sealer quick start guide, ManualsLib copy read 2026-12-25: double-notch joint, four indentations, sealer held vertical, handles squeezed together",
       "status": "provisional_proxy",
       "privacy_excluded": false
     },
     {
-      "id": "REF-ULINE-CATALOG-P283",
+      "id": "REF-SUPPLIER-BANDING-TOOLS",
       "tier": "secondary",
       "type": "catalogue_page",
-      "locator": "Uline catalogue pages 280-283, owner-held photographs (standard manual strapping tools spread)",
+      "locator": "Supplier catalogue pages 280-283, owner-held photographs (standard manual strapping tools spread)",
       "status": "provisional_proxy",
       "privacy_excluded": false
     }

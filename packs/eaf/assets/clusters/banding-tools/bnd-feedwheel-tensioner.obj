@@ -3,7 +3,7 @@
 # tool_name feedwheel tensioner
 # basis proxy
 # dimensional_claim false
-# reference Uline H-242 Industrial Tensioner product page (published specs); Uline catalogue p.283
+# reference Supplier Industrial Tensioner product page (published specs); supplier catalogue p.283
 # lod 0
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v -0.10000 0.00000 -0.02600

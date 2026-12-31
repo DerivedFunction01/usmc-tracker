@@ -2,7 +2,7 @@
 # entity_id BAY-06-WORKTABLE-CART
 # basis proxy
 # dimensional_claim false
-# reference REF-ULINE-WORKTABLE-CART: Uline worktable cart line (family): steel worktop cart with drawer unit, lower shelf, push handle and swivel casters; fo
+# reference REF-SUPPLIER-WORKTABLE-CART: supplier worktable cart line (family): steel worktop cart with drawer unit, lower shelf, push handle and swivel casters; fo
 # lod 0
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v -0.83250 0.96000 -0.40000

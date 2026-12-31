@@ -2,7 +2,7 @@
 # entity_id MEP-EXT-001
 # basis proxy
 # dimensional_claim false
-# reference REF-GRAINGER-EXIT-SIGN-LINE: Grainger exit sign line (family): double-face illuminated EXIT housing with canopy mount and twin emergency heads; form 
+# reference REF-SUPPLIER-EXIT-SIGN-LINE: supplier exit sign line (family): double-face illuminated EXIT housing with canopy mount and twin emergency heads; form 
 # lod 0
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v -0.24800 0.26000 -0.07800

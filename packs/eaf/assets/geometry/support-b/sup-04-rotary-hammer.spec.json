@@ -45,15 +45,15 @@
  "fidelity_tier": "provisional_proxy",
  "reference_sources": [
   {
-   "id": "REF-GRAINGER-ROTARY-HAMMER-LINE",
+   "id": "REF-SUPPLIER-ROTARY-HAMMER-LINE",
    "tier": "primary",
    "type": "supplier_product_page",
-   "locator": "Grainger rotary hammer line (family): SDS rotary hammer with teal body, gear housing, pistol grip, trigger controls, auxiliary side handle and bit; form follows the published line construction",
+   "locator": "Supplier rotary hammer line (family): SDS rotary hammer with teal body, gear housing, pistol grip, trigger controls, auxiliary side handle and bit; form follows the published line construction",
    "status": "provisional_proxy",
    "privacy_excluded": false
   }
  ],
  "unverified_or_proxy_notes": [
-  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-ROTARY-HAMMER-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-SUPPLIER-ROTARY-HAMMER-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
  ]
 }

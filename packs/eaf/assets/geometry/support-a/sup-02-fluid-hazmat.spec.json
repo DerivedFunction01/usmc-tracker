@@ -42,15 +42,15 @@
  "fidelity_tier": "provisional_proxy",
  "reference_sources": [
   {
-   "id": "REF-GRAINGER-FLUID-HANDLING-LINE",
+   "id": "REF-SUPPLIER-FLUID-HANDLING-LINE",
    "tier": "primary",
    "type": "supplier_product_page",
-   "locator": "Grainger fluid handling line (family): 55-gal drum, jerry can and nitrogen cylinder with brass valve carried on a drip pan; forms follow the published line constructions at the standing envelope",
+   "locator": "Supplier fluid handling line (family): 55-gal drum, jerry can and nitrogen cylinder with brass valve carried on a drip pan; forms follow the published line constructions at the standing envelope",
    "status": "provisional_proxy",
    "privacy_excluded": false
   }
  ],
  "unverified_or_proxy_notes": [
-  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-FLUID-HANDLING-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-SUPPLIER-FLUID-HANDLING-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
  ]
 }

@@ -2,7 +2,7 @@
 # entity_id CNT-03-TOOLBOX-CRATE
 # basis proxy
 # dimensional_claim false
-# reference REF-ULINE-H-1404: Uline cargo box line (H-1404 anchor) with tool chest and case forms: a caster deck carrying a slatted crate, a three-dra
+# reference REF-SUPPLIER-CARGO-BOX: supplier cargo box line with tool chest and case forms: a caster deck carrying a slatted crate, a three-dra
 # lod 0
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v -1.46650 0.71000 -0.27850

@@ -2,7 +2,7 @@
 # entity_id EXTERIOR-STAIR-LOADING-DOCK
 # basis proxy
 # dimensional_claim false
-# reference REF-GRAINGER-DOCK-LINE: Grainger loading dock equipment line (family): concrete platform with dock leveler plate, rubber bumpers, steel stair wi
+# reference REF-SUPPLIER-DOCK-LINE: supplier loading dock equipment line (family): concrete platform with dock leveler plate, rubber bumpers, steel stair wi
 # lod 0
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v -2.70000 1.10000 -1.60000

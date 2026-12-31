@@ -2,7 +2,7 @@
 # entity_id GREY-SHELF-RACK-UNIT
 # basis proxy
 # dimensional_claim false
-# reference REF-ULINE-H-5444: Uline heavy-duty steel shelving, H-5444 (read 2026-12-25): 14-ga posts, boltless double-rivet beams, five shelf levels; 
+# reference REF-SUPPLIER-STEEL-SHELVING: supplier heavy-duty steel shelving (read 2026-12-25): 14-ga posts, boltless double-rivet beams, five shelf levels; 
 # lod 0
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v -0.61950 1.96000 -0.30950

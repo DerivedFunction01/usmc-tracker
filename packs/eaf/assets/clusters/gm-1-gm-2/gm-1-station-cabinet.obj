@@ -2,7 +2,7 @@
 # entity_id GM-1-STATION-CABINET
 # basis proxy
 # dimensional_claim false
-# reference REF-ULINE-H-8421: Uline modular drawer cabinet line, H-8421 anchor (Lyon-built): compartmented drawers with pull handles; this station for
+# reference REF-SUPPLIER-DRAWER-CABINET: supplier modular drawer cabinet line (Lyon-built): compartmented drawers with pull handles; this station for
 # lod 0
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v -0.57950 1.10000 -0.32350

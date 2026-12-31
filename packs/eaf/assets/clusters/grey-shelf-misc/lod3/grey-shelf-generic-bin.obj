@@ -2,7 +2,7 @@
 # entity_id GREY-SHELF-GENERIC-BIN
 # basis proxy
 # dimensional_claim false
-# reference REF-ULINE-BIN-LINE: Uline stackable parts bin line (family): hopper-front bin with stacking rim, label holder and reinforcing ribs; form fol
+# reference REF-SUPPLIER-BIN-LINE: supplier stackable parts bin line (family): hopper-front bin with stacking rim, label holder and reinforcing ribs; form fol
 # lod 0
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v -0.23200 0.00000 -0.16350

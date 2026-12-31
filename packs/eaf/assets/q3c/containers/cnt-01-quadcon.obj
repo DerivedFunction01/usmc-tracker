@@ -2,7 +2,7 @@
 # entity_id CNT-01-QUADCON
 # basis proxy
 # dimensional_claim false
-# reference REF-GI-CONTAINER-LINE: Global Industrial / Uline shipping container line (family): corrugated-steel quadcon with corner posts and castings, end
+# reference REF-GI-CONTAINER-LINE: Global Industrial shipping container line (family): corrugated-steel quadcon with corner posts and castings, end
 # lod 0
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v -1.25900 2.08300 -0.72850

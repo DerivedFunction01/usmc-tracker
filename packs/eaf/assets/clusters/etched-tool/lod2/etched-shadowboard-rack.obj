@@ -2,7 +2,7 @@
 # entity_id ETCHED-SHADOWBOARD-RACK
 # basis proxy
 # dimensional_claim false
-# reference REF-ULINE-SHADOW-BOARD-LINE: Uline shadow board line (family): framed rack with twin shadow panels, tool rails and hanging tool silhouettes; form fol
+# reference REF-SUPPLIER-SHADOW-BOARD-LINE: supplier shadow board line (family): framed rack with twin shadow panels, tool rails and hanging tool silhouettes; form fol
 # lod 0
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v -0.77000 1.92000 -0.30500

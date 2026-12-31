@@ -3,7 +3,7 @@
 # tool_name double-notch sealer
 # basis proxy
 # dimensional_claim false
-# reference Uline H-350 Industrial Sealer, IH-350 guide; Uline catalogue p.283
+# reference Supplier Industrial Sealer; supplier catalogue p.283
 # lod 0
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v -0.02800 0.02000 -0.02300

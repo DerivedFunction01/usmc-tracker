@@ -2,7 +2,7 @@
 # entity_id SUP-01-GENERATOR
 # basis proxy
 # dimensional_claim false
-# reference REF-GRAINGER-GENERATOR-LINE: Grainger portable generator line (family): roll-cage frame, engine block, top fuel tank, control panel with outlets, rec
+# reference REF-SUPPLIER-GENERATOR-LINE: supplier portable generator line (family): roll-cage frame, engine block, top fuel tank, control panel with outlets, rec
 # lod 0
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v -0.33000 0.06000 -0.31600

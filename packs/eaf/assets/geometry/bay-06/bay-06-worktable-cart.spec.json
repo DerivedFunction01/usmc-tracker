@@ -45,15 +45,15 @@
  "fidelity_tier": "provisional_proxy",
  "reference_sources": [
   {
-   "id": "REF-ULINE-WORKTABLE-CART",
+   "id": "REF-SUPPLIER-WORKTABLE-CART",
    "tier": "primary",
    "type": "supplier_product_page",
-   "locator": "Uline worktable cart line (family): steel worktop cart with drawer unit, lower shelf, push handle and swivel casters; form follows the published line construction at the standing envelope",
+   "locator": "Supplier worktable cart line (family): steel worktop cart with drawer unit, lower shelf, push handle and swivel casters; form follows the published line construction at the standing envelope",
    "status": "provisional_proxy",
    "privacy_excluded": false
   }
  ],
  "unverified_or_proxy_notes": [
-  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-ULINE-WORKTABLE-CART); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-SUPPLIER-WORKTABLE-CART); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
  ]
 }

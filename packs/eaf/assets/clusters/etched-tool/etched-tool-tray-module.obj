@@ -2,7 +2,7 @@
 # entity_id ETCHED-TOOL-TRAY-MODULE
 # basis proxy
 # dimensional_claim false
-# reference REF-GRAINGER-TOOL-TRAY-LINE: Grainger tool tray / foam insert line (family): lipped tray with foam insert, socket row, wrench row and ratchet driver;
+# reference REF-SUPPLIER-TOOL-TRAY-LINE: supplier tool tray / foam insert line (family): lipped tray with foam insert, socket row, wrench row and ratchet driver;
 # lod 0
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v -0.34800 0.05225 -0.22400
