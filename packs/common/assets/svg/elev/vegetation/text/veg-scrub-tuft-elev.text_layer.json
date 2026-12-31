@@ -1,0 +1,51 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "",
+  "plate_id": "veg-scrub-tuft-elev",
+  "page_num": 1,
+  "width_pt": 240,
+  "height_pt": 140,
+  "has_text_layer": true,
+  "full_text": "scrub_grass_tuft_patch 1.60m x 1.40m x 0.45m H PLAN",
+  "spans": [
+    {
+      "str": "scrub_grass_tuft_patch",
+      "x": 0.05,
+      "y": 0.05,
+      "w": 0.5042,
+      "h": 0.0786,
+      "kind": "label",
+      "size": 11,
+      "weight": "bold",
+      "anchor": "start",
+      "fill": "#323722",
+      "mono": false
+    },
+    {
+      "str": "1.60m x 1.40m x 0.45m H",
+      "x": 0.05,
+      "y": 0.8536,
+      "w": 0.5463,
+      "h": 0.0679,
+      "kind": "label",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#464d33",
+      "mono": true
+    },
+    {
+      "str": "PLAN",
+      "x": 0.7333,
+      "y": 0.8536,
+      "w": 0.095,
+      "h": 0.0679,
+      "kind": "label",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#464d33",
+      "mono": true
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "FST-HEX-BOLT Top-Down Plan",
+  "plate_id": "fst-hex-bolt",
+  "page_num": 1,
+  "width_pt": 460.0,
+  "height_pt": 428.0,
+  "has_text_layer": true,
+  "full_text": "FST-HEX-BOLT TOP-DOWN PLAN Hex Head Bolt (head 13.0 mm) FIN-GALV-STEEL HEAD 13.0 mm",
+  "spans": [
+    {
+      "str": "FST-HEX-BOLT TOP-DOWN PLAN",
+      "x": 0.0522,
+      "y": 0.0467,
+      "w": 0.3674,
+      "h": 0.0304,
+      "kind": "furniture",
+      "size": 13,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    },
+    {
+      "str": "Hex Head Bolt (head 13.0 mm)",
+      "x": 0.0522,
+      "y": 0.09,
+      "w": 0.3196,
+      "h": 0.0245,
+      "kind": "furniture",
+      "size": 10.5,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#334155",
+      "mono": false
+    },
+    {
+      "str": "FIN-GALV-STEEL",
+      "x": 0.7957,
+      "y": 0.0537,
+      "w": 0.1522,
+      "h": 0.0234,
+      "kind": "furniture",
+      "size": 10,
+      "weight": "600",
+      "anchor": "end",
+      "fill": "#475569",
+      "mono": false
+    },
+    {
+      "str": "HEAD 13.0 mm",
+      "x": 0.4348,
+      "y": 0.8773,
+      "w": 0.1304,
+      "h": 0.0234,
+      "kind": "label",
+      "size": 10,
+      "weight": "600",
+      "anchor": "middle",
+      "fill": "#0F172A",
+      "mono": false
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "",
+  "plate_id": "par-12-sym",
+  "page_num": 1,
+  "width_pt": 320,
+  "height_pt": 160,
+  "has_text_layer": true,
+  "full_text": "LOD 0-3 BAN, METADATA ONLY, 0 MESHES PAR-12, PAR-12-sym HELD 246 EAF + 22 MT = 268 BOM / Linework Symbol ONLY (0 Meshes)",
+  "spans": [
+    {
+      "str": "LOD 0-3 BAN, METADATA ONLY, 0 MESHES",
+      "x": 0.2098,
+      "y": 0.6838,
+      "w": 0.5805,
+      "h": 0.0537,
+      "kind": "label",
+      "size": 8.6,
+      "weight": "700",
+      "anchor": "middle",
+      "fill": "#991b1b",
+      "mono": true
+    },
+    {
+      "str": "PAR-12, PAR-12-sym",
+      "x": 0.0437,
+      "y": 0.0375,
+      "w": 0.3375,
+      "h": 0.075,
+      "kind": "label",
+      "size": 12,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0f172a",
+      "mono": false
+    },
+    {
+      "str": "HELD",
+      "x": 0.8812,
+      "y": 0.0375,
+      "w": 0.075,
+      "h": 0.075,
+      "kind": "label",
+      "size": 12,
+      "weight": "400",
+      "anchor": "end",
+      "fill": "#46586b",
+      "mono": false
+    },
+    {
+      "str": "246 EAF + 22 MT = 268",
+      "x": 0.3031,
+      "y": 0.7813,
+      "w": 0.3937,
+      "h": 0.075,
+      "kind": "label",
+      "size": 12,
+      "weight": "600",
+      "anchor": "middle",
+      "fill": "#0f172a",
+      "mono": false
+    },
+    {
+      "str": "BOM / Linework Symbol ONLY (0 Meshes)",
+      "x": 0.2543,
+      "y": 0.8969,
+      "w": 0.4914,
+      "h": 0.0531,
+      "kind": "label",
+      "size": 8.5,
+      "weight": "400",
+      "anchor": "middle",
+      "fill": "#46586b",
+      "mono": false
+    }
+  ]
+}

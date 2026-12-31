@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "Oshkosh JLTV M1279 Top Ortho",
+  "plate_id": "jltv-m1279-top",
+  "page_num": 1,
+  "width_pt": 240,
+  "height_pt": 140,
+  "has_text_layer": true,
+  "full_text": "Oshkosh JLTV M1279 TOP (6.22x2.49m)",
+  "spans": [
+    {
+      "str": "Oshkosh JLTV M1279 TOP (6.22x2.49m)",
+      "x": 0.1536,
+      "y": 0.8893,
+      "w": 0.6927,
+      "h": 0.0679,
+      "kind": "furniture",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "middle",
+      "fill": "#2b3328",
+      "mono": false
+    }
+  ]
+}

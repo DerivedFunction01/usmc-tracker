@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "Generic Full-Size Medium-Roof Fleet Van Side Profile",
+  "plate_id": "veh-van-cargo-elev",
+  "page_num": 1,
+  "width_pt": 240,
+  "height_pt": 140,
+  "has_text_layer": true,
+  "full_text": "Generic Full-Size Medium-Roof Fleet Van (5.53x2.07x2.48m)",
+  "spans": [
+    {
+      "str": "Generic Full-Size Medium-Roof Fleet Van (5.53x2.07x2.48m)",
+      "x": -0.0344,
+      "y": 0.8643,
+      "w": 1.0688,
+      "h": 0.0643,
+      "kind": "furniture",
+      "size": 9,
+      "weight": "400",
+      "anchor": "middle",
+      "fill": "#2b3328",
+      "mono": false
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "GREY-SHELF-GENERIC-BIN Stackable Parts Bin",
+  "plate_id": "grey-shelf-generic-bin-side",
+  "page_num": 1,
+  "width_pt": 320,
+  "height_pt": 240,
+  "has_text_layer": true,
+  "full_text": "GREY-SHELF-GENERIC-BIN Stackable Parts Bin",
+  "spans": [
+    {
+      "str": "GREY-SHELF-GENERIC-BIN Stackable Parts Bin",
+      "x": 0.0375,
+      "y": 0.025,
+      "w": 0.7875,
+      "h": 0.05,
+      "kind": "furniture",
+      "size": 12,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    }
+  ]
+}

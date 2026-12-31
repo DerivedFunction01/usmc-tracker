@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "Generic Transit Shuttle Bus Side Profile",
+  "plate_id": "veh-bus-shuttle-elev",
+  "page_num": 1,
+  "width_pt": 240,
+  "height_pt": 140,
+  "has_text_layer": true,
+  "full_text": "Generic Transit Shuttle Bus (7.60x2.44x2.95m)",
+  "spans": [
+    {
+      "str": "Generic Transit Shuttle Bus (7.60x2.44x2.95m)",
+      "x": 0.0781,
+      "y": 0.8643,
+      "w": 0.8438,
+      "h": 0.0643,
+      "kind": "furniture",
+      "size": 9,
+      "weight": "400",
+      "anchor": "middle",
+      "fill": "#2b3328",
+      "mono": false
+    }
+  ]
+}

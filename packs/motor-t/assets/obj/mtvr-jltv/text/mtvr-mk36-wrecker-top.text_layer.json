@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "Oshkosh MK36 Wrecker Top Ortho",
+  "plate_id": "mtvr-mk36-wrecker-top",
+  "page_num": 1,
+  "width_pt": 240,
+  "height_pt": 140,
+  "has_text_layer": true,
+  "full_text": "Oshkosh MK36 Wrecker TOP (9.40x2.49m)",
+  "spans": [
+    {
+      "str": "Oshkosh MK36 Wrecker TOP (9.40x2.49m)",
+      "x": 0.1339,
+      "y": 0.8893,
+      "w": 0.7323,
+      "h": 0.0679,
+      "kind": "furniture",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "middle",
+      "fill": "#2b3328",
+      "mono": false
+    }
+  ]
+}

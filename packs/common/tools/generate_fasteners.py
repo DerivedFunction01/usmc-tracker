@@ -13,7 +13,7 @@ import os
 import sys
 from collections import Counter, defaultdict
 
-from generate_fasteners_svg import elev_svg, plan_svg, star_polygon
+from generate_fasteners_svg import elev_svg, plan_svg, star_polygon, write_inventory
 
 SEG = 72  # radial segments for round sections (matches hex sampling so
 # rings at the same angles can be strip-joined across sections)
@@ -583,14 +583,20 @@ def main():
             "non_manifold_edges", "inconsistent_winding_edges", "bbox_m")}
         stats_out["bbox_delta_m"] = delta
 
-        top_data = plan_svg(param, slug)
-        elev_data = elev_svg(param, slug)
+        top_data, top_inv = plan_svg(param, slug)
+        elev_data, elev_inv = elev_svg(param, slug)
         top_rel = "svg/plan/%s-top.svg" % slug
         elev_rel = "svg/elev/%s-elev.svg" % slug
         with open(os.path.join(assets, top_rel), "wb") as fh:
             fh.write(top_data)
         with open(os.path.join(assets, elev_rel), "wb") as fh:
             fh.write(elev_data)
+        top_inv_rel = "svg/plan/text/%s-top.text_layer.json" % slug
+        elev_inv_rel = "svg/elev/text/%s-elev.text_layer.json" % slug
+        os.makedirs(os.path.join(assets, "svg/plan/text"), exist_ok=True)
+        os.makedirs(os.path.join(assets, "svg/elev/text"), exist_ok=True)
+        write_inventory(os.path.join(assets, top_inv_rel), top_inv)
+        write_inventory(os.path.join(assets, elev_inv_rel), elev_inv)
 
         param["geometry_ref"] = {
             "obj_path": obj_rel,

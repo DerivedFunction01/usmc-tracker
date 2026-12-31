@@ -8,8 +8,8 @@
   </defs>
   <g id="layer-bg">
     <rect class="svg-bg" x="0" y="0" width="320" height="160" fill="#f4f6f8"/>
-    <path class="svg-grid" d="M0 128H320" stroke="#cbd4de" stroke-width="1"/>
-    <path class="svg-grid" d="M0 84H320" stroke="#dde3e9" stroke-width="1"/>
+    <path class="svg-grid" d="M0 128H320" stroke="#cbd4de" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <path class="svg-grid" d="M0 84H320" stroke="#dde3e9" stroke-width="1" vector-effect="non-scaling-stroke"/>
   </g>
   <g id="layer-hero">
 <rect class="svg-shape" x="25.4" y="124.6" width="64.5" height="3.4" fill="url(#impact-bnd-coil-cart)"/>
@@ -28,9 +28,9 @@
 <polygon class="svg-shape" points="71.6,86.6 75.0,87.9 90.5,119.5 87.4,120.9" fill="url(#metal-bnd-coil-cart)"/>
   </g>
   <g id="layer-callout">
-    <text class="svg-callout" x="10" y="146" font-family="Verdana, sans-serif" font-size="8" fill="#40506a">BND-COIL-CART</text>
-    <text class="svg-callout" x="10" y="156" font-family="Verdana, sans-serif" font-size="7" fill="#71809a">PROVISIONAL PROXY</text>
-    <text class="svg-dim" x="310" y="146" text-anchor="end" font-family="Verdana, sans-serif" font-size="8" fill="#40506a">632mm L</text>
-    <text class="svg-dim" x="310" y="156" text-anchor="end" font-family="Verdana, sans-serif" font-size="7" fill="#71809a">Coil Cart Dispenser</text>
+    
+    
+    
+    
   </g>
 </svg>

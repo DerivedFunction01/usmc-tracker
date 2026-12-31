@@ -1,0 +1,51 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "",
+  "plate_id": "veg-tree-broadleaf-elev",
+  "page_num": 1,
+  "width_pt": 240,
+  "height_pt": 140,
+  "has_text_layer": true,
+  "full_text": "tree_broadleaf_shade ELEV: 7.50m H x 5.20m DIA (Y=0.0) PLAN VIEW",
+  "spans": [
+    {
+      "str": "tree_broadleaf_shade",
+      "x": 0.05,
+      "y": 0.05,
+      "w": 0.4583,
+      "h": 0.0786,
+      "kind": "label",
+      "size": 11,
+      "weight": "bold",
+      "anchor": "start",
+      "fill": "#1e2a1d",
+      "mono": false
+    },
+    {
+      "str": "ELEV: 7.50m H x 5.20m DIA (Y=0.0)",
+      "x": 0.05,
+      "y": 0.8607,
+      "w": 0.7837,
+      "h": 0.0679,
+      "kind": "label",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#3a4738",
+      "mono": true
+    },
+    {
+      "str": "PLAN VIEW",
+      "x": 0.625,
+      "y": 0.8607,
+      "w": 0.2137,
+      "h": 0.0679,
+      "kind": "label",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#3a4738",
+      "mono": true
+    }
+  ]
+}

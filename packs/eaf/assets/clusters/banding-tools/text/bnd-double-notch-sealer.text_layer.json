@@ -1,0 +1,64 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "Double-Notch Sealer",
+  "plate_id": "bnd-double-notch-sealer",
+  "page_num": 1,
+  "width_pt": 320,
+  "height_pt": 160,
+  "has_text_layer": true,
+  "full_text": "BND-DOUBLE-NOTCH-SEALER PROVISIONAL PROXY 458mm L Double-Notch Sealer",
+  "spans": [
+    {
+      "str": "BND-DOUBLE-NOTCH-SEALER",
+      "x": 0.0313,
+      "y": 0.8625,
+      "w": 0.2875,
+      "h": 0.05,
+      "kind": "furniture",
+      "size": 8,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#40506a",
+      "mono": false
+    },
+    {
+      "str": "PROVISIONAL PROXY",
+      "x": 0.0313,
+      "y": 0.9313,
+      "w": 0.1859,
+      "h": 0.0437,
+      "kind": "furniture",
+      "size": 7,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#71809a",
+      "mono": false
+    },
+    {
+      "str": "458mm L",
+      "x": 0.8812,
+      "y": 0.8625,
+      "w": 0.0875,
+      "h": 0.05,
+      "kind": "label",
+      "size": 8,
+      "weight": "400",
+      "anchor": "end",
+      "fill": "#40506a",
+      "mono": false
+    },
+    {
+      "str": "Double-Notch Sealer",
+      "x": 0.7609,
+      "y": 0.9313,
+      "w": 0.2078,
+      "h": 0.0437,
+      "kind": "furniture",
+      "size": 7,
+      "weight": "400",
+      "anchor": "end",
+      "fill": "#71809a",
+      "mono": false
+    }
+  ]
+}

@@ -41,13 +41,13 @@
         },
         "svg_top": {
           "path": "svg/plan/fst-button-torx-top.svg",
-          "bytes": 1677,
-          "sha256": "88ea33fa752dffdd132838b6724c5c5816dae5e19ff804e669b14099e91b989c"
+          "bytes": 940,
+          "sha256": "65e341183d49297287302852fd84e17897db4616361a9fdd113ba1012605a5b2"
         },
         "svg_elev": {
           "path": "svg/elev/fst-button-torx-elev.svg",
-          "bytes": 1834,
-          "sha256": "36a384369a49a97e312403c4af061189a69ef292ec17b72b73aef6e2b1a16edf"
+          "bytes": 1180,
+          "sha256": "ff3ba55712841ab8fc9ff5067a14d7fe6dbcd9e026bf44ef938830b1703b832b"
         }
       },
       "mesh_verification": {
@@ -98,13 +98,13 @@
         },
         "svg_top": {
           "path": "svg/plan/fst-flat-slot-top.svg",
-          "bytes": 1571,
-          "sha256": "b23c7de0b1ce44810f83ca7637957272872fdad6b02b62b1394b4506299b1390"
+          "bytes": 832,
+          "sha256": "a6e4cb353d2e9d78e1d0ed05cde0046e67e8cab88de125f4247217d9ec6492d2"
         },
         "svg_elev": {
           "path": "svg/elev/fst-flat-slot-elev.svg",
-          "bytes": 1790,
-          "sha256": "3882a3cf4f0f670daccb2e2e820011f5e89a1b5b8ade6abc02989037198bac50"
+          "bytes": 1134,
+          "sha256": "f2811a91b895d40b8f95d1bf34b3e24e951cd471ab40e2f16395dea274a180d8"
         }
       },
       "mesh_verification": {
@@ -156,13 +156,13 @@
         },
         "svg_top": {
           "path": "svg/plan/fst-hex-bolt-top.svg",
-          "bytes": 1510,
-          "sha256": "d6074aa8d0537b3c10121787c591517d64cab6cbb775ac59eaf7a0089666eb1c"
+          "bytes": 806,
+          "sha256": "325186826b85adb83d674a264557d9f7a9cadd895b3b20d4ece1916a27ec15ee"
         },
         "svg_elev": {
           "path": "svg/elev/fst-hex-bolt-elev.svg",
-          "bytes": 1774,
-          "sha256": "67253a9cd8ac8d4587195e858b17a49854ef39abc6a72485371ea2a098456bc5"
+          "bytes": 1189,
+          "sha256": "dcf734eb38ab3e87c34139cbcc77e7ffb58b720d9eed29b1411896cba6ac7133"
         }
       },
       "mesh_verification": {
@@ -214,13 +214,13 @@
         },
         "svg_top": {
           "path": "svg/plan/fst-hex-nut-top.svg",
-          "bytes": 1591,
-          "sha256": "543ee7f494220a8e52647d888e5b31e29dd639eaafbe9cbce51a2d8c070e564e"
+          "bytes": 936,
+          "sha256": "9b728832fdf4b4d7bc8df2b803cd23275ef809cdf24a285c86f0ad548262e965"
         },
         "svg_elev": {
           "path": "svg/elev/fst-hex-nut-elev.svg",
-          "bytes": 1648,
-          "sha256": "f98aa6bf7d9810bef34079b598be4a6a55f8632b45e659e590b0d613a5d8d672"
+          "bytes": 1043,
+          "sha256": "adc65a35064503cff714f9ec32592ac23885b1ca24760886b7c9a968cae3f42d"
         }
       },
       "mesh_verification": {
@@ -271,13 +271,13 @@
         },
         "svg_top": {
           "path": "svg/plan/fst-pan-phillips-top.svg",
-          "bytes": 1643,
-          "sha256": "fc8447408d49869a50b9b399300c49b57b224181703bdb52f5c93f17919f8403"
+          "bytes": 905,
+          "sha256": "91b92aa65b0a348a0ab4bf4654d65ea1bf9e5af8fe057dd4729c89875ddddd56"
         },
         "svg_elev": {
           "path": "svg/elev/fst-pan-phillips-elev.svg",
-          "bytes": 1774,
-          "sha256": "05f6bac1f64a77a05e6b135005fdc56761487fb947e1ece462f0b8b3adb32327"
+          "bytes": 1119,
+          "sha256": "80010c8e54b9e107d503a51d75e538c8e8091679c0d4334701df7ab6f611807c"
         }
       },
       "mesh_verification": {
@@ -328,13 +328,13 @@
         },
         "svg_top": {
           "path": "svg/plan/fst-socket-cap-top.svg",
-          "bytes": 1623,
-          "sha256": "6448634835912dcfa8f00b16a6138fc6359b54184f278265272591e7c6fbd555"
+          "bytes": 866,
+          "sha256": "9eb8824d7ac43c519313af5191260d5bbc0cd36a949a209914ff25cb3630b2b2"
         },
         "svg_elev": {
           "path": "svg/elev/fst-socket-cap-elev.svg",
-          "bytes": 1790,
-          "sha256": "e4765a2081cefb8ae119febb3a2719681b44285a23e30f33f17866312b1735ac"
+          "bytes": 1116,
+          "sha256": "40b36728abd04100abc60b26d20b79253fd7b980ce7d7723fc59f3434631061d"
         }
       },
       "mesh_verification": {

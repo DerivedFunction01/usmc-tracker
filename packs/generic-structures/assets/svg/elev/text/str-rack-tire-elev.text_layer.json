@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "STR-RACK-TIRE Front Elevation",
+  "plate_id": "str-rack-tire-elev",
+  "page_num": 1,
+  "width_pt": 460,
+  "height_pt": 384,
+  "has_text_layer": true,
+  "full_text": "STR-RACK-TIRE Front Elevation",
+  "spans": [
+    {
+      "str": "STR-RACK-TIRE Front Elevation",
+      "x": 0.0522,
+      "y": 0.0677,
+      "w": 0.4728,
+      "h": 0.0391,
+      "kind": "furniture",
+      "size": 15,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    }
+  ]
+}

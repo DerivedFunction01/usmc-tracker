@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "Stertil-Koni ST 1075 Lift & Pit Ortho",
+  "plate_id": "mt-bay-lift-pit-top",
+  "page_num": 1,
+  "width_pt": 180,
+  "height_pt": 120,
+  "has_text_layer": true,
+  "full_text": "6.5 x 12.2 x 4.2 m",
+  "spans": [
+    {
+      "str": "6.5 x 12.2 x 4.2 m",
+      "x": 0.2625,
+      "y": 0.8542,
+      "w": 0.475,
+      "h": 0.0792,
+      "kind": "label",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "middle",
+      "fill": "#2b3328",
+      "mono": false
+    }
+  ]
+}

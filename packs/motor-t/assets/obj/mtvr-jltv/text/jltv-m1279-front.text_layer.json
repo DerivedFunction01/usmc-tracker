@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "Oshkosh JLTV M1279 Front Ortho",
+  "plate_id": "jltv-m1279-front",
+  "page_num": 1,
+  "width_pt": 160,
+  "height_pt": 140,
+  "has_text_layer": true,
+  "full_text": "Oshkosh JLTV M1279 FRONT",
+  "spans": [
+    {
+      "str": "Oshkosh JLTV M1279 FRONT",
+      "x": 0.1437,
+      "y": 0.8893,
+      "w": 0.7125,
+      "h": 0.0679,
+      "kind": "furniture",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "middle",
+      "fill": "#2b3328",
+      "mono": false
+    }
+  ]
+}

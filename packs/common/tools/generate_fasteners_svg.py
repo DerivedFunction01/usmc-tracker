@@ -3,9 +3,133 @@
 The plan and elevation renderers for generate_fasteners.py, with the Torx star outline polygon they share with the mesh builders.
 Split into their own module for the line cap; rendering behavior is unchanged.
 The generator's outputs are byte-identical to the single-file form.
+
+Emission carries the SVG zoom form (SPEC.md, section "SVG zoom
+form"): strokes are screen-priced under non-scaling-stroke, and each
+view's texts stand in its text-layer companion (pdf-text-layer-v1),
+returned beside the SVG bytes: the header's three lines as furniture
+spans, the dimension line's text as a label span.
 """
 
+import json
 import math
+import re
+
+CANVAS_W = 460.0
+CANVAS_H = 428.0
+
+
+def _price_width(w):
+    if w >= 5:
+        return None  # drawn mass: geometry, no effect
+    if w >= 3.5:
+        return 2.5
+    if w > 2.25:
+        return 2.0
+    if w > 1.65:
+        return 1.5
+    if w > 1.2:
+        return 1.25
+    return 1.0
+
+
+def _fmt_w(v):
+    return "%g" % v
+
+
+_SHAPE_TAGS = {"rect", "line", "path", "polyline", "polygon", "circle", "ellipse"}
+
+
+def _price_own_width(attrs):
+    wm = re.search(r'stroke-width="([\d.]+)"', attrs)
+    if not wm:
+        return attrs, False
+    priced = _price_width(float(wm.group(1)))
+    if priced is None:
+        return attrs, True
+    return attrs.replace(wm.group(0), 'stroke-width="%s"' % _fmt_w(priced), 1), False
+
+
+def apply_stroke_form(svg_text):
+    # Mirror of packs/motor-t/scripts/svg_zoom_form.mjs applyStrokeForm:
+    # a shape takes the effect when a stroke is in effect for it, its
+    # own or inherited from an ancestor group; a width is priced
+    # wherever it stands; mass widths (>= 5) stand and take no effect.
+    stack = []
+
+    def repl(m):
+        close, tag, attrs, slash = m.group(1), m.group(2), m.group(3), m.group(4)
+        if tag == "g":
+            if close:
+                if stack:
+                    stack.pop()
+                return m.group(0)
+            attrs, _mass = _price_own_width(attrs)
+            if not slash:
+                sm = re.search(r'stroke="([^"]*)"', attrs)
+                stack.append(sm.group(1) if sm else None)
+            return "<g%s%s>" % (attrs, slash)
+        if close or tag not in _SHAPE_TAGS:
+            return m.group(0)
+        sm = re.search(r'stroke="([^"]*)"', attrs)
+        effective = sm.group(1) if sm else None
+        if effective is None:
+            for inherited in reversed(stack):
+                if inherited is not None:
+                    effective = inherited
+                    break
+        if effective is None or effective == "none" or "vector-effect=" in attrs:
+            return m.group(0)
+        attrs, mass = _price_own_width(attrs)
+        if mass:
+            return m.group(0)
+        return '<%s%s vector-effect="non-scaling-stroke"%s>' % (tag, attrs, slash)
+
+    return re.sub(r'<(/?)([a-zA-Z][\w:-]*)\b((?:\s+[^<>]*?)?)(/?)>', repl, svg_text)
+
+
+def _span(text, x, y, size, weight, anchor, fill, kind):
+    est_w = len(text) * size * 0.5
+    if anchor == "middle":
+        x0 = x - est_w / 2.0
+    elif anchor == "end":
+        x0 = x - est_w
+    else:
+        x0 = x
+    return {
+        "str": text,
+        "x": round(x0 / CANVAS_W, 4),
+        "y": round((y - size) / CANVAS_H, 4),
+        "w": round(est_w / CANVAS_W, 4),
+        "h": round(size / CANVAS_H, 4),
+        "kind": kind,
+        "size": size,
+        "weight": weight,
+        "anchor": anchor,
+        "fill": fill,
+        "mono": False,
+    }
+
+
+def finish(lines, spans, doc_id, slug):
+    svg_text = apply_stroke_form("\n".join(lines) + "\n")
+    envelope = {
+        "schema": "pdf-text-layer-v1",
+        "doc_id": doc_id,
+        "plate_id": slug,
+        "page_num": 1,
+        "width_pt": CANVAS_W,
+        "height_pt": CANVAS_H,
+        "has_text_layer": len(spans) > 0,
+        "full_text": " ".join(s["str"] for s in spans),
+        "spans": spans,
+    }
+    return svg_text.encode("utf-8"), envelope
+
+
+def write_inventory(path, envelope):
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(json.dumps(envelope, indent=2) + "\n")
 
 
 def star_polygon(r_out, r_in):
@@ -20,16 +144,19 @@ def star_polygon(r_out, r_in):
 # ---------------------------------------------------------------- svg out
 
 def svg_header(family_id, label, dims_text, finish_id, kind):
-    return [
+    lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460.0 428.0" width="460" height="428" role="img" aria-label="%s %s">' % (family_id, kind),
         '  <title>%s %s</title>' % (family_id, kind),
         '  <rect x="0" y="0" width="460.0" height="428.0" fill="#F8FAFC"/>',
         '  <rect x="12" y="12" width="436.0" height="46" rx="4" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>',
-        '  <text x="24" y="33" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#0F172A">%s %s</text>' % (family_id, kind.upper()),
-        '  <text x="24" y="49" font-family="Arial, sans-serif" font-size="10.5" fill="#334155">%s (%s)</text>' % (label, dims_text),
-        '  <text x="436.0" y="33" text-anchor="end" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#475569">%s</text>' % finish_id,
     ]
+    spans = [
+        _span("%s %s" % (family_id, kind.upper()), 24, 33, 13, "700", "start", "#0F172A", "furniture"),
+        _span("%s (%s)" % (label, dims_text), 24, 49, 10.5, "400", "start", "#334155", "furniture"),
+        _span(finish_id, 436.0, 33, 10, "600", "end", "#475569", "furniture"),
+    ]
+    return lines, spans
 
 
 def poly_pts(pts):
@@ -44,7 +171,7 @@ def plan_svg(param, slug):
     cx, cy, scale = 230.0, 243.0, 17.0  # px per mm; head Ø10mm -> 170px
     head_r = (g.get("head_diameter") or g["head_across_flats"]) / 2.0
     dims_text = "head %.1f mm" % (head_r * 2)
-    out = svg_header(fid, param["label"], dims_text, finish_id, "Top-Down Plan")
+    out, spans = svg_header(fid, param["label"], dims_text, finish_id, "Top-Down Plan")
     out.append('  <g id="layer-hero">')
     drive = param["drive_form"]
     head_form = param["head_form"]
@@ -78,10 +205,10 @@ def plan_svg(param, slug):
     out.append('  <g id="layer-dims">')
     y = cy + scale * head_r + 18
     out.append('    <line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#0F172A" stroke-width="1"/>' % (cx - scale * head_r, y, cx + scale * head_r, y))
-    out.append('    <text x="%.1f" y="%.1f" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#0F172A">HEAD %.1f mm</text>' % (cx, y + 14, head_r * 2))
+    spans.append(_span("HEAD %.1f mm" % (head_r * 2), cx, y + 14, 10, "600", "middle", "#0F172A", "label"))
     out.append('  </g>')
     out.append('</svg>')
-    return ("\n".join(out) + "\n").encode("utf-8")
+    return finish(out, spans, "%s Top-Down Plan" % fid, slug)
 
 
 def elev_svg(param, slug):
@@ -94,7 +221,7 @@ def elev_svg(param, slug):
     cx = 210.0
     total_h = param["dimensions_m"]["h"] * 1000.0
     dims_text = "overall %.1f mm" % total_h
-    out = svg_header(fid, param["label"], dims_text, finish_id, "Front Elevation")
+    out, spans = svg_header(fid, param["label"], dims_text, finish_id, "Front Elevation")
 
     def rect(x_mm, y0_mm, w_mm, h_mm, fill, stroke_w=1.4):
         return ('    <rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s" stroke="%s" stroke-width="%.1f"/>'
@@ -163,8 +290,8 @@ def elev_svg(param, slug):
     out.append('  <g id="layer-dims">')
     x = cx + 120.0
     out.append('    <line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#0F172A" stroke-width="1"/>' % (x, base_y, x, base_y - total_h * scale))
-    out.append('    <text x="%.1f" y="%.1f" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#0F172A">H = %.1f mm</text>' % (x + 5, base_y - total_h * scale / 2.0, total_h))
+    spans.append(_span("H = %.1f mm" % total_h, x + 5, base_y - total_h * scale / 2.0, 10, "600", "start", "#0F172A", "label"))
     out.append('    <line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#0F172A" stroke-width="1"/>' % (cx - 100.0, base_y + 10, cx + 100.0, base_y + 10))
     out.append('  </g>')
     out.append('</svg>')
-    return ("\n".join(out) + "\n").encode("utf-8")
+    return finish(out, spans, "%s Front Elevation" % fid, slug)

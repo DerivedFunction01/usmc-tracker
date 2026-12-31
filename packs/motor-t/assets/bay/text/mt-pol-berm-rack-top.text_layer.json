@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "MT-POL-BERM-RACK POL Berm Rack",
+  "plate_id": "mt-pol-berm-rack-top",
+  "page_num": 1,
+  "width_pt": 640,
+  "height_pt": 480,
+  "has_text_layer": true,
+  "full_text": "MT-POL-BERM-RACK POL Berm Rack",
+  "spans": [
+    {
+      "str": "MT-POL-BERM-RACK POL Berm Rack",
+      "x": 0.0375,
+      "y": 0.0542,
+      "w": 0.3516,
+      "h": 0.0313,
+      "kind": "furniture",
+      "size": 15,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "48-ft Tandem-Axle Flatbed Equipment Trailer",
+  "plate_id": "trk-trailer-flatbed-48-elev",
+  "page_num": 1,
+  "width_pt": 240,
+  "height_pt": 140,
+  "has_text_layer": true,
+  "full_text": "semi_trailer_flatbed_48ft 14.63m L x 2.59m W x 1.52m deck (rack 2.82m)",
+  "spans": [
+    {
+      "str": "semi_trailer_flatbed_48ft",
+      "x": 0.05,
+      "y": 0.05,
+      "w": 0.5729,
+      "h": 0.0786,
+      "kind": "label",
+      "size": 11,
+      "weight": "600",
+      "anchor": "start",
+      "fill": "#1e293b",
+      "mono": false
+    },
+    {
+      "str": "14.63m L x 2.59m W x 1.52m deck (rack 2.82m)",
+      "x": 0.05,
+      "y": 0.8714,
+      "w": 0.99,
+      "h": 0.0643,
+      "kind": "label",
+      "size": 9,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#475569",
+      "mono": true
+    }
+  ]
+}

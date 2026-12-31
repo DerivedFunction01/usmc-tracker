@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "Oshkosh MTVR MK23 Side Ortho",
+  "plate_id": "mtvr-mk23-side",
+  "page_num": 1,
+  "width_pt": 240,
+  "height_pt": 140,
+  "has_text_layer": true,
+  "full_text": "Oshkosh MTVR MK23 SIDE (H=3.59m)",
+  "spans": [
+    {
+      "str": "Oshkosh MTVR MK23 SIDE (H=3.59m)",
+      "x": 0.1833,
+      "y": 0.8893,
+      "w": 0.6333,
+      "h": 0.0679,
+      "kind": "furniture",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "middle",
+      "fill": "#2b3328",
+      "mono": false
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "Socket & Drive Bit Archetype",
+  "plate_id": "q5-fam-01",
+  "page_num": 1,
+  "width_pt": 340,
+  "height_pt": 164,
+  "has_text_layer": true,
+  "full_text": "Socket & Drive Bit Archetype",
+  "spans": [
+    {
+      "str": "Socket & Drive Bit Archetype",
+      "x": 0.0353,
+      "y": 0.0366,
+      "w": 0.4941,
+      "h": 0.0732,
+      "kind": "furniture",
+      "size": 12,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    }
+  ]
+}

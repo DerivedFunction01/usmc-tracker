@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "M1102 Trailer Front Ortho",
+  "plate_id": "m1102-trailer-front",
+  "page_num": 1,
+  "width_pt": 160,
+  "height_pt": 140,
+  "has_text_layer": true,
+  "full_text": "M1102 Trailer FRONT",
+  "spans": [
+    {
+      "str": "M1102 Trailer FRONT",
+      "x": 0.218,
+      "y": 0.8893,
+      "w": 0.5641,
+      "h": 0.0679,
+      "kind": "furniture",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "middle",
+      "fill": "#2b3328",
+      "mono": false
+    }
+  ]
+}

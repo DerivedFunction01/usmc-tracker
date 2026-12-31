@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "MT-PARTS-CAGE Parts Cage",
+  "plate_id": "mt-parts-cage-top",
+  "page_num": 1,
+  "width_pt": 640,
+  "height_pt": 480,
+  "has_text_layer": true,
+  "full_text": "MT-PARTS-CAGE Parts Cage",
+  "spans": [
+    {
+      "str": "MT-PARTS-CAGE Parts Cage",
+      "x": 0.0375,
+      "y": 0.0542,
+      "w": 0.2813,
+      "h": 0.0313,
+      "kind": "furniture",
+      "size": 15,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    }
+  ]
+}

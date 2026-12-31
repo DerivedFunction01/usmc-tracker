@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "Shell Rotella 55-Gal v1",
+  "plate_id": "MT-TOOL-29-DRUM-v1",
+  "page_num": 1,
+  "width_pt": 96,
+  "height_pt": 96,
+  "has_text_layer": true,
+  "full_text": "DRUM v1",
+  "spans": [
+    {
+      "str": "DRUM v1",
+      "x": 0.3268,
+      "y": 0.8385,
+      "w": 0.3464,
+      "h": 0.099,
+      "kind": "label",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "middle",
+      "fill": "#2b3328",
+      "mono": false
+    }
+  ]
+}

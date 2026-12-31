@@ -1,0 +1,64 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "STR-CONT-ISO Top Plan",
+  "plate_id": "str-cont-iso-top",
+  "page_num": 1,
+  "width_pt": 460,
+  "height_pt": 256.7,
+  "has_text_layer": true,
+  "full_text": "STR-CONT-ISO TOP PLAN Shipping Container (ISO 20 ft / QUADCON) (6.06 m W x 2.44 m D, group: Racking & Storage) FIN-CARC-GREEN provisional proxy",
+  "spans": [
+    {
+      "str": "STR-CONT-ISO TOP PLAN",
+      "x": 0.0522,
+      "y": 0.0779,
+      "w": 0.2967,
+      "h": 0.0506,
+      "kind": "furniture",
+      "size": 13,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    },
+    {
+      "str": "Shipping Container (ISO 20 ft / QUADCON) (6.06 m W x 2.44 m D, group: Racking & Storage)",
+      "x": 0.0522,
+      "y": 0.15,
+      "w": 1.0043,
+      "h": 0.0409,
+      "kind": "furniture",
+      "size": 10.5,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#334155",
+      "mono": false
+    },
+    {
+      "str": "FIN-CARC-GREEN",
+      "x": 0.7957,
+      "y": 0.0896,
+      "w": 0.1522,
+      "h": 0.039,
+      "kind": "furniture",
+      "size": 10,
+      "weight": "600",
+      "anchor": "end",
+      "fill": "#475569",
+      "mono": false
+    },
+    {
+      "str": "provisional proxy",
+      "x": 0.7723,
+      "y": 0.1539,
+      "w": 0.1755,
+      "h": 0.037,
+      "kind": "furniture",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "end",
+      "fill": "#64748B",
+      "mono": false
+    }
+  ]
+}

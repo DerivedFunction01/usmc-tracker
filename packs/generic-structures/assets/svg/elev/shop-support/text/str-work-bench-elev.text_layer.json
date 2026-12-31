@@ -1,0 +1,64 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "STR-WORK-BENCH Front Elevation",
+  "plate_id": "str-work-bench-elev",
+  "page_num": 1,
+  "width_pt": 460,
+  "height_pt": 322.6,
+  "has_text_layer": true,
+  "full_text": "STR-WORK-BENCH FRONT ELEVATION Work Table / Bench (1.52 m W x 0.86 m H, group: Shop Support) FIN-GREY-MATTE provisional proxy",
+  "spans": [
+    {
+      "str": "STR-WORK-BENCH FRONT ELEVATION",
+      "x": 0.0522,
+      "y": 0.062,
+      "w": 0.4239,
+      "h": 0.0403,
+      "kind": "furniture",
+      "size": 13,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    },
+    {
+      "str": "Work Table / Bench (1.52 m W x 0.86 m H, group: Shop Support)",
+      "x": 0.0522,
+      "y": 0.1193,
+      "w": 0.6962,
+      "h": 0.0325,
+      "kind": "furniture",
+      "size": 10.5,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#334155",
+      "mono": false
+    },
+    {
+      "str": "FIN-GREY-MATTE",
+      "x": 0.7957,
+      "y": 0.0713,
+      "w": 0.1522,
+      "h": 0.031,
+      "kind": "furniture",
+      "size": 10,
+      "weight": "600",
+      "anchor": "end",
+      "fill": "#475569",
+      "mono": false
+    },
+    {
+      "str": "provisional proxy",
+      "x": 0.7723,
+      "y": 0.1224,
+      "w": 0.1755,
+      "h": 0.0294,
+      "kind": "furniture",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "end",
+      "fill": "#64748B",
+      "mono": false
+    }
+  ]
+}

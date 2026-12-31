@@ -1,0 +1,64 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "FST-BUTN-TORX Front Elevation",
+  "plate_id": "fst-button-torx",
+  "page_num": 1,
+  "width_pt": 460.0,
+  "height_pt": 428.0,
+  "has_text_layer": true,
+  "full_text": "FST-BUTN-TORX FRONT ELEVATION Button Head Screw, Torx Drive (overall 18.6 mm) FIN-BRUSHED-SS H = 18.6 mm",
+  "spans": [
+    {
+      "str": "FST-BUTN-TORX FRONT ELEVATION",
+      "x": 0.0522,
+      "y": 0.0467,
+      "w": 0.4098,
+      "h": 0.0304,
+      "kind": "furniture",
+      "size": 13,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    },
+    {
+      "str": "Button Head Screw, Torx Drive (overall 18.6 mm)",
+      "x": 0.0522,
+      "y": 0.09,
+      "w": 0.5364,
+      "h": 0.0245,
+      "kind": "furniture",
+      "size": 10.5,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#334155",
+      "mono": false
+    },
+    {
+      "str": "FIN-BRUSHED-SS",
+      "x": 0.7957,
+      "y": 0.0537,
+      "w": 0.1522,
+      "h": 0.0234,
+      "kind": "furniture",
+      "size": 10,
+      "weight": "600",
+      "anchor": "end",
+      "fill": "#475569",
+      "mono": false
+    },
+    {
+      "str": "H = 18.6 mm",
+      "x": 0.7283,
+      "y": 0.6502,
+      "w": 0.1196,
+      "h": 0.0234,
+      "kind": "label",
+      "size": 10,
+      "weight": "600",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    }
+  ]
+}

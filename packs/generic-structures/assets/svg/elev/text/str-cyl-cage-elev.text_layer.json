@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "STR-CYL-CAGE Front Elevation",
+  "plate_id": "str-cyl-cage-elev",
+  "page_num": 1,
+  "width_pt": 460,
+  "height_pt": 384,
+  "has_text_layer": true,
+  "full_text": "STR-CYL-CAGE Front Elevation",
+  "spans": [
+    {
+      "str": "STR-CYL-CAGE Front Elevation",
+      "x": 0.0522,
+      "y": 0.0677,
+      "w": 0.4565,
+      "h": 0.0391,
+      "kind": "furniture",
+      "size": 15,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    }
+  ]
+}

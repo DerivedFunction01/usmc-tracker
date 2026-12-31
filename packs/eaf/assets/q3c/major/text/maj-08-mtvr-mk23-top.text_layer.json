@@ -1,0 +1,38 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "",
+  "plate_id": "maj-08-mtvr-mk23-top",
+  "page_num": 1,
+  "width_pt": 360,
+  "height_pt": 240,
+  "has_text_layer": true,
+  "full_text": "MAJ-08-MTVR-MK23, TOP ~8.05 m x ~2.82 m (proxy, dim_claim: false)",
+  "spans": [
+    {
+      "str": "MAJ-08-MTVR-MK23, TOP",
+      "x": 0.0333,
+      "y": 0.0167,
+      "w": 0.35,
+      "h": 0.0417,
+      "kind": "furniture",
+      "size": 10,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#d9e4d8",
+      "mono": true
+    },
+    {
+      "str": "~8.05 m x ~2.82 m (proxy, dim_claim: false)",
+      "x": 0.0333,
+      "y": 0.9292,
+      "w": 0.645,
+      "h": 0.0375,
+      "kind": "label",
+      "size": 9,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#95a899",
+      "mono": true
+    }
+  ]
+}

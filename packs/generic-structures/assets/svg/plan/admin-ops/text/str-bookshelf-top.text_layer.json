@@ -1,0 +1,64 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "STR-BOOKSHELF Top Plan",
+  "plate_id": "str-bookshelf-top",
+  "page_num": 1,
+  "width_pt": 460,
+  "height_pt": 227.2,
+  "has_text_layer": true,
+  "full_text": "STR-BOOKSHELF TOP PLAN Bookshelf / Publications Shelf (0.91 m W x 0.30 m D, group: Admin & Ops) FIN-GREY-MATTE provisional proxy",
+  "spans": [
+    {
+      "str": "STR-BOOKSHELF TOP PLAN",
+      "x": 0.0522,
+      "y": 0.088,
+      "w": 0.3109,
+      "h": 0.0572,
+      "kind": "furniture",
+      "size": 13,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    },
+    {
+      "str": "Bookshelf / Publications Shelf (0.91 m W x 0.30 m D, group: Admin & Ops)",
+      "x": 0.0522,
+      "y": 0.1695,
+      "w": 0.8217,
+      "h": 0.0462,
+      "kind": "label",
+      "size": 10.5,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#334155",
+      "mono": false
+    },
+    {
+      "str": "FIN-GREY-MATTE",
+      "x": 0.7957,
+      "y": 0.1012,
+      "w": 0.1522,
+      "h": 0.044,
+      "kind": "label",
+      "size": 10,
+      "weight": "600",
+      "anchor": "end",
+      "fill": "#475569",
+      "mono": false
+    },
+    {
+      "str": "provisional proxy",
+      "x": 0.7723,
+      "y": 0.1739,
+      "w": 0.1755,
+      "h": 0.0418,
+      "kind": "label",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "end",
+      "fill": "#64748B",
+      "mono": false
+    }
+  ]
+}

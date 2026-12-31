@@ -1,0 +1,38 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "53-ft Tandem-Axle Dry Van Semi-Trailer",
+  "plate_id": "trk-trailer-dryvan-53-elev",
+  "page_num": 1,
+  "width_pt": 240,
+  "height_pt": 140,
+  "has_text_layer": true,
+  "full_text": "semi_trailer_dryvan_53ft 16.15m L x 2.59m W x 4.11m H (kingpin 1.22m)",
+  "spans": [
+    {
+      "str": "semi_trailer_dryvan_53ft",
+      "x": 0.05,
+      "y": 0.05,
+      "w": 0.55,
+      "h": 0.0786,
+      "kind": "label",
+      "size": 11,
+      "weight": "600",
+      "anchor": "start",
+      "fill": "#1e293b",
+      "mono": false
+    },
+    {
+      "str": "16.15m L x 2.59m W x 4.11m H (kingpin 1.22m)",
+      "x": 0.05,
+      "y": 0.8714,
+      "w": 0.99,
+      "h": 0.0643,
+      "kind": "label",
+      "size": 9,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#475569",
+      "mono": true
+    }
+  ]
+}

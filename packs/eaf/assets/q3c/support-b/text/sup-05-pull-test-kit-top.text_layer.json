@@ -1,0 +1,38 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "",
+  "plate_id": "sup-05-pull-test-kit-top",
+  "page_num": 1,
+  "width_pt": 360,
+  "height_pt": 240,
+  "has_text_layer": true,
+  "full_text": "SUP-05-PULL-TEST-KIT, TOP ~0.81 m x ~0.18 m (proxy, dim_claim: false)",
+  "spans": [
+    {
+      "str": "SUP-05-PULL-TEST-KIT, TOP",
+      "x": 0.0333,
+      "y": 0.0167,
+      "w": 0.4167,
+      "h": 0.0417,
+      "kind": "furniture",
+      "size": 10,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#d9e4d8",
+      "mono": true
+    },
+    {
+      "str": "~0.81 m x ~0.18 m (proxy, dim_claim: false)",
+      "x": 0.0333,
+      "y": 0.9292,
+      "w": 0.645,
+      "h": 0.0375,
+      "kind": "label",
+      "size": 9,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#95a899",
+      "mono": true
+    }
+  ]
+}
