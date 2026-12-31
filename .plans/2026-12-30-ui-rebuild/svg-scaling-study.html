@@ -1,0 +1,881 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>SVG scaling study host</title>
+<style>
+body{margin:0;background:#e8ecf1;font-family:ui-monospace,Menlo,monospace;color:#0f172a}
+h1{font-size:14px;margin:14px 14px 4px}
+h2{font-size:12px;margin:16px 14px 6px}
+.row3{display:flex;gap:12px;padding:0 14px}
+.panel{margin:0}
+.panel figcaption{font-size:11px;padding:4px 2px}
+.vp{position:relative;width:600px;height:400px;overflow:hidden;background:#f8fafc;border:1px solid #94a3b8}
+.map{position:absolute}
+.lbl{position:absolute;white-space:nowrap;pointer-events:none;line-height:1}
+.furniture{display:flex;justify-content:space-between;margin:8px 14px 0;padding:5px 8px;background:#0f172a;color:#e2e8f0;font-size:11px}
+</style>
+<h1>plt-mt-garage-floorplan, standing form against recommended form</h1>
+<h2>Dimension row, anchor (200, 140)</h2><div class="row3"><figure class="panel"><figcaption>standing, zoom 1x, scale 0.50 px per unit</figcaption><div class="vp" data-panel="D-standing-1"><div class="map" style="left:0px;top:0px"><svg width="600" height="400" style="display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="53.0 x 22.5 m 8-Bay Motor T Garage Floorplan">
+  <defs>
+    <pattern id="grid_PLT-MT-GARAGE__p1" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dbe2ea" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arr_PLT-MT-GARAGE__p1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="800" fill="#f8fafc"/>
+  <rect x="20" y="20" width="1160" height="760" fill="url(#grid_PLT-MT-GARAGE__p1)" stroke="#334155" stroke-width="2"/>
+  <rect x="20" y="20" width="1160" height="74" fill="#0f172a"/>
+  <text x="42" y="54" fill="#f8fafc" font-family="ui-monospace, Menlo, monospace" font-size="19" font-weight="700">PLT-MT-GARAGE : 53.0 x 22.5 m 8-Bay Motor T Garage Floorplan</text>
+  <text x="42" y="79" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13">1,192.5 m2 (12,836 sq ft) USACE TEMF Rev 6.0 Proxy Mapping (MT-BAY-01..08)</text>
+  <rect x="945" y="34" width="215" height="44" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="1052" y="53" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="11">TEMF Rev 6.0 Proxy</text>
+  <text x="1052" y="70" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="10">BASIS: PROXY (NON-METRIC)</text>
+  <g stroke="#0f172a" stroke-width="1.8">
+    <!-- Outer building 53m x 22.5m scaled 20px/m => 1060 x 450 at x=70, y=155 -->
+    <rect x="70" y="155" width="1060" height="450" fill="#f1f5f9" stroke-width="3"/>
+    <!-- North Core Rooms (6.5m = 130px) -->
+    <rect x="70" y="155" width="240" height="130" fill="#e0e7ff"/>
+    <text x="190" y="218" text-anchor="middle" fill="#1e3a8a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">CORE / ADMIN / QC</text>
+    <rect x="310" y="155" width="220" height="130" fill="#dbeafe"/>
+    <text x="420" y="218" text-anchor="middle" fill="#1e3a8a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">PARTS CAGE (MT-BAY-07)</text>
+    <rect x="530" y="155" width="200" height="130" fill="#dcfce7"/>
+    <text x="630" y="218" text-anchor="middle" fill="#14532d" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">TOOL CRIB (MT-BAY-08)</text>
+    <rect x="730" y="155" width="180" height="130" fill="#fef3c7"/>
+    <text x="820" y="218" text-anchor="middle" fill="#78350f" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">BATTERY ROOM</text>
+    <rect x="910" y="155" width="220" height="130" fill="#fee2e2"/>
+    <text x="1020" y="218" text-anchor="middle" fill="#7f1d1d" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">POL / HAZMAT (MT-BAY-06)</text>
+    <!-- Corridor (3.0m = 60px) -->
+    <rect x="70" y="285" width="1060" height="60" fill="#cbd5e1"/>
+    <text x="600" y="320" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">EAST-WEST CIRCULATION &amp; EGRESS CORRIDOR (3.0 m)</text>
+    <!-- South Bays (13.0m = 260px), widths 120,120,120,120,140,140,160,140 -->
+    <rect x="70" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="130" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-01</text>
+    <text x="130" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">PIT (6m)</text>
+    <rect x="190" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="250" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-02</text>
+    <text x="250" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">LIFT (6m)</text>
+    <rect x="310" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="370" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-03</text>
+    <text x="370" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">HMMWV (6m)</text>
+    <rect x="430" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="490" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-04</text>
+    <text x="490" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">HMMWV (6m)</text>
+    <rect x="550" y="345" width="140" height="260" fill="#e2e8f0"/>
+    <text x="620" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-05</text>
+    <text x="620" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">MTVR (7m)</text>
+    <rect x="690" y="345" width="140" height="260" fill="#e2e8f0"/>
+    <text x="760" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-06</text>
+    <text x="760" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">JLTV (7m)</text>
+    <rect x="830" y="345" width="160" height="260" fill="#e2e8f0"/>
+    <text x="910" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-07</text>
+    <text x="910" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">WRECKER (8m)</text>
+    <rect x="990" y="345" width="140" height="260" fill="#e2e8f0"/>
+    <text x="1060" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-08</text>
+    <text x="1060" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">WELD/TIRE (7m)</text>
+    <!-- Trench drain -->
+    <line x1="70" y1="590" x2="990" y2="590" stroke="#0284c7" stroke-width="4" stroke-dasharray="10,4"/>
+    <text x="530" y="630" text-anchor="middle" fill="#0369a1" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">6 in Trench Drain to Oil/Water Separator (Overhead Doors South)</text>
+    <!-- Overall dimension -->
+    <line x1="70" y1="125" x2="1130" y2="125" stroke="#0f172a" stroke-width="1.5" marker-start="url(#arr_PLT-MT-GARAGE__p1)" marker-end="url(#arr_PLT-MT-GARAGE__p1)"/>
+    <text x="600" y="118" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">53.0 m (174 ft) TOTAL WIDTH</text>
+    <rect x="70" y="655" width="1060" height="58" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/>
+    <text x="90" y="688" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11">All 8 bays exceed 16 ft (4.88 m) TEMF standard module width. Physical dimensions require on-site tape-measure confirmation.</text>
+  </g>
+  <rect x="20" y="738" width="1160" height="42" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+  <text x="40" y="763" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11">Width sum: 6+6+6+6+7+7+8+7 = 53.0 m. Depth sum: 6.5 (core) + 3.0 (corridor) + 13.0 (bays) = 22.5 m. Basis: proxy.</text>
+  <text x="1160" y="763" text-anchor="end" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="11">dimensional_claim: false / zero GPS / zero PII</text>
+</svg>
+</div></div></figure><figure class="panel"><figcaption>standing, zoom 2x, scale 1.00 px per unit</figcaption><div class="vp" data-panel="D-standing-2"><div class="map" style="left:100px;top:60px"><svg width="1200" height="800" style="display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="53.0 x 22.5 m 8-Bay Motor T Garage Floorplan">
+  <defs>
+    <pattern id="grid_PLT-MT-GARAGE__p2" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dbe2ea" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arr_PLT-MT-GARAGE__p2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="800" fill="#f8fafc"/>
+  <rect x="20" y="20" width="1160" height="760" fill="url(#grid_PLT-MT-GARAGE__p2)" stroke="#334155" stroke-width="2"/>
+  <rect x="20" y="20" width="1160" height="74" fill="#0f172a"/>
+  <text x="42" y="54" fill="#f8fafc" font-family="ui-monospace, Menlo, monospace" font-size="19" font-weight="700">PLT-MT-GARAGE : 53.0 x 22.5 m 8-Bay Motor T Garage Floorplan</text>
+  <text x="42" y="79" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13">1,192.5 m2 (12,836 sq ft) USACE TEMF Rev 6.0 Proxy Mapping (MT-BAY-01..08)</text>
+  <rect x="945" y="34" width="215" height="44" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="1052" y="53" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="11">TEMF Rev 6.0 Proxy</text>
+  <text x="1052" y="70" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="10">BASIS: PROXY (NON-METRIC)</text>
+  <g stroke="#0f172a" stroke-width="1.8">
+    <!-- Outer building 53m x 22.5m scaled 20px/m => 1060 x 450 at x=70, y=155 -->
+    <rect x="70" y="155" width="1060" height="450" fill="#f1f5f9" stroke-width="3"/>
+    <!-- North Core Rooms (6.5m = 130px) -->
+    <rect x="70" y="155" width="240" height="130" fill="#e0e7ff"/>
+    <text x="190" y="218" text-anchor="middle" fill="#1e3a8a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">CORE / ADMIN / QC</text>
+    <rect x="310" y="155" width="220" height="130" fill="#dbeafe"/>
+    <text x="420" y="218" text-anchor="middle" fill="#1e3a8a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">PARTS CAGE (MT-BAY-07)</text>
+    <rect x="530" y="155" width="200" height="130" fill="#dcfce7"/>
+    <text x="630" y="218" text-anchor="middle" fill="#14532d" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">TOOL CRIB (MT-BAY-08)</text>
+    <rect x="730" y="155" width="180" height="130" fill="#fef3c7"/>
+    <text x="820" y="218" text-anchor="middle" fill="#78350f" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">BATTERY ROOM</text>
+    <rect x="910" y="155" width="220" height="130" fill="#fee2e2"/>
+    <text x="1020" y="218" text-anchor="middle" fill="#7f1d1d" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">POL / HAZMAT (MT-BAY-06)</text>
+    <!-- Corridor (3.0m = 60px) -->
+    <rect x="70" y="285" width="1060" height="60" fill="#cbd5e1"/>
+    <text x="600" y="320" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">EAST-WEST CIRCULATION &amp; EGRESS CORRIDOR (3.0 m)</text>
+    <!-- South Bays (13.0m = 260px), widths 120,120,120,120,140,140,160,140 -->
+    <rect x="70" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="130" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-01</text>
+    <text x="130" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">PIT (6m)</text>
+    <rect x="190" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="250" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-02</text>
+    <text x="250" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">LIFT (6m)</text>
+    <rect x="310" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="370" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-03</text>
+    <text x="370" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">HMMWV (6m)</text>
+    <rect x="430" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="490" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-04</text>
+    <text x="490" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">HMMWV (6m)</text>
+    <rect x="550" y="345" width="140" height="260" fill="#e2e8f0"/>
+    <text x="620" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-05</text>
+    <text x="620" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">MTVR (7m)</text>
+    <rect x="690" y="345" width="140" height="260" fill="#e2e8f0"/>
+    <text x="760" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-06</text>
+    <text x="760" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">JLTV (7m)</text>
+    <rect x="830" y="345" width="160" height="260" fill="#e2e8f0"/>
+    <text x="910" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-07</text>
+    <text x="910" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">WRECKER (8m)</text>
+    <rect x="990" y="345" width="140" height="260" fill="#e2e8f0"/>
+    <text x="1060" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-08</text>
+    <text x="1060" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">WELD/TIRE (7m)</text>
+    <!-- Trench drain -->
+    <line x1="70" y1="590" x2="990" y2="590" stroke="#0284c7" stroke-width="4" stroke-dasharray="10,4"/>
+    <text x="530" y="630" text-anchor="middle" fill="#0369a1" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">6 in Trench Drain to Oil/Water Separator (Overhead Doors South)</text>
+    <!-- Overall dimension -->
+    <line x1="70" y1="125" x2="1130" y2="125" stroke="#0f172a" stroke-width="1.5" marker-start="url(#arr_PLT-MT-GARAGE__p2)" marker-end="url(#arr_PLT-MT-GARAGE__p2)"/>
+    <text x="600" y="118" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">53.0 m (174 ft) TOTAL WIDTH</text>
+    <rect x="70" y="655" width="1060" height="58" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/>
+    <text x="90" y="688" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11">All 8 bays exceed 16 ft (4.88 m) TEMF standard module width. Physical dimensions require on-site tape-measure confirmation.</text>
+  </g>
+  <rect x="20" y="738" width="1160" height="42" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+  <text x="40" y="763" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11">Width sum: 6+6+6+6+7+7+8+7 = 53.0 m. Depth sum: 6.5 (core) + 3.0 (corridor) + 13.0 (bays) = 22.5 m. Basis: proxy.</text>
+  <text x="1160" y="763" text-anchor="end" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="11">dimensional_claim: false / zero GPS / zero PII</text>
+</svg>
+</div></div></figure><figure class="panel"><figcaption>standing, zoom 4x, scale 2.00 px per unit</figcaption><div class="vp" data-panel="D-standing-4"><div class="map" style="left:-100px;top:-80px"><svg width="2400" height="1600" style="display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="53.0 x 22.5 m 8-Bay Motor T Garage Floorplan">
+  <defs>
+    <pattern id="grid_PLT-MT-GARAGE__p3" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dbe2ea" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arr_PLT-MT-GARAGE__p3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="800" fill="#f8fafc"/>
+  <rect x="20" y="20" width="1160" height="760" fill="url(#grid_PLT-MT-GARAGE__p3)" stroke="#334155" stroke-width="2"/>
+  <rect x="20" y="20" width="1160" height="74" fill="#0f172a"/>
+  <text x="42" y="54" fill="#f8fafc" font-family="ui-monospace, Menlo, monospace" font-size="19" font-weight="700">PLT-MT-GARAGE : 53.0 x 22.5 m 8-Bay Motor T Garage Floorplan</text>
+  <text x="42" y="79" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13">1,192.5 m2 (12,836 sq ft) USACE TEMF Rev 6.0 Proxy Mapping (MT-BAY-01..08)</text>
+  <rect x="945" y="34" width="215" height="44" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="1052" y="53" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="11">TEMF Rev 6.0 Proxy</text>
+  <text x="1052" y="70" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="10">BASIS: PROXY (NON-METRIC)</text>
+  <g stroke="#0f172a" stroke-width="1.8">
+    <!-- Outer building 53m x 22.5m scaled 20px/m => 1060 x 450 at x=70, y=155 -->
+    <rect x="70" y="155" width="1060" height="450" fill="#f1f5f9" stroke-width="3"/>
+    <!-- North Core Rooms (6.5m = 130px) -->
+    <rect x="70" y="155" width="240" height="130" fill="#e0e7ff"/>
+    <text x="190" y="218" text-anchor="middle" fill="#1e3a8a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">CORE / ADMIN / QC</text>
+    <rect x="310" y="155" width="220" height="130" fill="#dbeafe"/>
+    <text x="420" y="218" text-anchor="middle" fill="#1e3a8a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">PARTS CAGE (MT-BAY-07)</text>
+    <rect x="530" y="155" width="200" height="130" fill="#dcfce7"/>
+    <text x="630" y="218" text-anchor="middle" fill="#14532d" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">TOOL CRIB (MT-BAY-08)</text>
+    <rect x="730" y="155" width="180" height="130" fill="#fef3c7"/>
+    <text x="820" y="218" text-anchor="middle" fill="#78350f" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">BATTERY ROOM</text>
+    <rect x="910" y="155" width="220" height="130" fill="#fee2e2"/>
+    <text x="1020" y="218" text-anchor="middle" fill="#7f1d1d" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">POL / HAZMAT (MT-BAY-06)</text>
+    <!-- Corridor (3.0m = 60px) -->
+    <rect x="70" y="285" width="1060" height="60" fill="#cbd5e1"/>
+    <text x="600" y="320" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">EAST-WEST CIRCULATION &amp; EGRESS CORRIDOR (3.0 m)</text>
+    <!-- South Bays (13.0m = 260px), widths 120,120,120,120,140,140,160,140 -->
+    <rect x="70" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="130" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-01</text>
+    <text x="130" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">PIT (6m)</text>
+    <rect x="190" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="250" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-02</text>
+    <text x="250" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">LIFT (6m)</text>
+    <rect x="310" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="370" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-03</text>
+    <text x="370" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">HMMWV (6m)</text>
+    <rect x="430" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="490" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-04</text>
+    <text x="490" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">HMMWV (6m)</text>
+    <rect x="550" y="345" width="140" height="260" fill="#e2e8f0"/>
+    <text x="620" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-05</text>
+    <text x="620" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">MTVR (7m)</text>
+    <rect x="690" y="345" width="140" height="260" fill="#e2e8f0"/>
+    <text x="760" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-06</text>
+    <text x="760" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">JLTV (7m)</text>
+    <rect x="830" y="345" width="160" height="260" fill="#e2e8f0"/>
+    <text x="910" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-07</text>
+    <text x="910" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">WRECKER (8m)</text>
+    <rect x="990" y="345" width="140" height="260" fill="#e2e8f0"/>
+    <text x="1060" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-08</text>
+    <text x="1060" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">WELD/TIRE (7m)</text>
+    <!-- Trench drain -->
+    <line x1="70" y1="590" x2="990" y2="590" stroke="#0284c7" stroke-width="4" stroke-dasharray="10,4"/>
+    <text x="530" y="630" text-anchor="middle" fill="#0369a1" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">6 in Trench Drain to Oil/Water Separator (Overhead Doors South)</text>
+    <!-- Overall dimension -->
+    <line x1="70" y1="125" x2="1130" y2="125" stroke="#0f172a" stroke-width="1.5" marker-start="url(#arr_PLT-MT-GARAGE__p3)" marker-end="url(#arr_PLT-MT-GARAGE__p3)"/>
+    <text x="600" y="118" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">53.0 m (174 ft) TOTAL WIDTH</text>
+    <rect x="70" y="655" width="1060" height="58" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/>
+    <text x="90" y="688" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11">All 8 bays exceed 16 ft (4.88 m) TEMF standard module width. Physical dimensions require on-site tape-measure confirmation.</text>
+  </g>
+  <rect x="20" y="738" width="1160" height="42" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+  <text x="40" y="763" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11">Width sum: 6+6+6+6+7+7+8+7 = 53.0 m. Depth sum: 6.5 (core) + 3.0 (corridor) + 13.0 (bays) = 22.5 m. Basis: proxy.</text>
+  <text x="1160" y="763" text-anchor="end" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="11">dimensional_claim: false / zero GPS / zero PII</text>
+</svg>
+</div></div></figure></div><div class="furniture"><span>PLT-MT-GARAGE : 53.0 x 22.5 m 8-Bay Motor T Garage Floorplan</span><span>TEMF Rev 6.0 Proxy, BASIS: PROXY (NON-METRIC)</span></div><div class="row3"><figure class="panel"><figcaption>recommended, zoom 1x, scale 0.50 px per unit</figcaption><div class="vp" data-panel="D-recommended-1"><div class="map" style="left:0px;top:0px"><svg width="600" height="400" style="display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="53.0 x 22.5 m 8-Bay Motor T Garage Floorplan">
+  <defs>
+    <pattern id="grid_PLT-MT-GARAGE__p4" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dbe2ea" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </pattern>
+    <marker id="arr_PLT-MT-GARAGE__p4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e293b" vector-effect="non-scaling-stroke"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="800" fill="#f8fafc" vector-effect="non-scaling-stroke"/>
+  <rect x="20" y="20" width="1160" height="760" fill="url(#grid_PLT-MT-GARAGE__p4)" stroke="#334155" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+  <rect x="20" y="20" width="1160" height="74" fill="#0f172a" vector-effect="non-scaling-stroke"/>
+  
+  
+  <rect x="945" y="34" width="215" height="44" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  
+  
+  <g stroke="#0f172a" stroke-width="1.5">
+    <!-- Outer building 53m x 22.5m scaled 20px/m => 1060 x 450 at x=70, y=155 -->
+    <rect x="70" y="155" width="1060" height="450" fill="#f1f5f9" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    <!-- North Core Rooms (6.5m = 130px) -->
+    <rect x="70" y="155" width="240" height="130" fill="#e0e7ff" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="310" y="155" width="220" height="130" fill="#dbeafe" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="530" y="155" width="200" height="130" fill="#dcfce7" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="730" y="155" width="180" height="130" fill="#fef3c7" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="910" y="155" width="220" height="130" fill="#fee2e2" vector-effect="non-scaling-stroke"/>
+    
+    <!-- Corridor (3.0m = 60px) -->
+    <rect x="70" y="285" width="1060" height="60" fill="#cbd5e1" vector-effect="non-scaling-stroke"/>
+    
+    <!-- South Bays (13.0m = 260px), widths 120,120,120,120,140,140,160,140 -->
+    <rect x="70" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="190" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="310" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="430" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="550" y="345" width="140" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="690" y="345" width="140" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="830" y="345" width="160" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="990" y="345" width="140" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <!-- Trench drain -->
+    <line x1="70" y1="590" x2="990" y2="590" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="10,4" vector-effect="non-scaling-stroke"/>
+    
+    <!-- Overall dimension -->
+    <line x1="70" y1="125" x2="1130" y2="125" stroke="#0f172a" stroke-width="1.25" marker-start="url(#arr_PLT-MT-GARAGE__p4)" marker-end="url(#arr_PLT-MT-GARAGE__p4)" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="70" y="655" width="1060" height="58" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    
+  </g>
+  <rect x="20" y="738" width="1160" height="42" fill="#e2e8f0" stroke="#334155" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+  
+  
+</svg>
+</div><span class="lbl" style="left:95px;top:109px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#1e3a8a;font-family:ui-monospace, Menlo, monospace">CORE / ADMIN / QC</span><span class="lbl" style="left:210px;top:109px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#1e3a8a;font-family:ui-monospace, Menlo, monospace">PARTS CAGE (MT-BAY-07)</span><span class="lbl" style="left:315px;top:109px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#14532d;font-family:ui-monospace, Menlo, monospace">TOOL CRIB (MT-BAY-08)</span><span class="lbl" style="left:410px;top:109px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#78350f;font-family:ui-monospace, Menlo, monospace">BATTERY ROOM</span><span class="lbl" style="left:510px;top:109px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#7f1d1d;font-family:ui-monospace, Menlo, monospace">POL / HAZMAT (MT-BAY-06)</span><span class="lbl" style="left:300px;top:160px;transform:translate(-50%,-82%);font-size:12px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">EAST-WEST CIRCULATION &amp; EGRESS CORRIDOR (3.0 m)</span><span class="lbl" style="left:65px;top:235px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-01</span><span class="lbl" style="left:65px;top:245px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">PIT (6m)</span><span class="lbl" style="left:125px;top:235px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-02</span><span class="lbl" style="left:125px;top:245px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">LIFT (6m)</span><span class="lbl" style="left:185px;top:235px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-03</span><span class="lbl" style="left:185px;top:245px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">HMMWV (6m)</span><span class="lbl" style="left:245px;top:235px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-04</span><span class="lbl" style="left:245px;top:245px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">HMMWV (6m)</span><span class="lbl" style="left:310px;top:235px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-05</span><span class="lbl" style="left:310px;top:245px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">MTVR (7m)</span><span class="lbl" style="left:380px;top:235px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-06</span><span class="lbl" style="left:380px;top:245px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">JLTV (7m)</span><span class="lbl" style="left:455px;top:235px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-07</span><span class="lbl" style="left:455px;top:245px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">WRECKER (8m)</span><span class="lbl" style="left:530px;top:235px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-08</span><span class="lbl" style="left:530px;top:245px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">WELD/TIRE (7m)</span><span class="lbl" style="left:265px;top:315px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0369a1;font-family:ui-monospace, Menlo, monospace">6 in Trench Drain to Oil/Water Separator (Overhead Doors South)</span><span class="lbl" style="left:300px;top:59px;transform:translate(-50%,-82%);font-size:12px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">53.0 m (174 ft) TOTAL WIDTH</span></div></figure><figure class="panel"><figcaption>recommended, zoom 2x, scale 1.00 px per unit</figcaption><div class="vp" data-panel="D-recommended-2"><div class="map" style="left:100px;top:60px"><svg width="1200" height="800" style="display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="53.0 x 22.5 m 8-Bay Motor T Garage Floorplan">
+  <defs>
+    <pattern id="grid_PLT-MT-GARAGE__p5" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dbe2ea" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </pattern>
+    <marker id="arr_PLT-MT-GARAGE__p5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e293b" vector-effect="non-scaling-stroke"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="800" fill="#f8fafc" vector-effect="non-scaling-stroke"/>
+  <rect x="20" y="20" width="1160" height="760" fill="url(#grid_PLT-MT-GARAGE__p5)" stroke="#334155" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+  <rect x="20" y="20" width="1160" height="74" fill="#0f172a" vector-effect="non-scaling-stroke"/>
+  
+  
+  <rect x="945" y="34" width="215" height="44" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  
+  
+  <g stroke="#0f172a" stroke-width="1.5">
+    <!-- Outer building 53m x 22.5m scaled 20px/m => 1060 x 450 at x=70, y=155 -->
+    <rect x="70" y="155" width="1060" height="450" fill="#f1f5f9" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    <!-- North Core Rooms (6.5m = 130px) -->
+    <rect x="70" y="155" width="240" height="130" fill="#e0e7ff" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="310" y="155" width="220" height="130" fill="#dbeafe" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="530" y="155" width="200" height="130" fill="#dcfce7" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="730" y="155" width="180" height="130" fill="#fef3c7" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="910" y="155" width="220" height="130" fill="#fee2e2" vector-effect="non-scaling-stroke"/>
+    
+    <!-- Corridor (3.0m = 60px) -->
+    <rect x="70" y="285" width="1060" height="60" fill="#cbd5e1" vector-effect="non-scaling-stroke"/>
+    
+    <!-- South Bays (13.0m = 260px), widths 120,120,120,120,140,140,160,140 -->
+    <rect x="70" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="190" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="310" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="430" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="550" y="345" width="140" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="690" y="345" width="140" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="830" y="345" width="160" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="990" y="345" width="140" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <!-- Trench drain -->
+    <line x1="70" y1="590" x2="990" y2="590" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="10,4" vector-effect="non-scaling-stroke"/>
+    
+    <!-- Overall dimension -->
+    <line x1="70" y1="125" x2="1130" y2="125" stroke="#0f172a" stroke-width="1.25" marker-start="url(#arr_PLT-MT-GARAGE__p5)" marker-end="url(#arr_PLT-MT-GARAGE__p5)" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="70" y="655" width="1060" height="58" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    
+  </g>
+  <rect x="20" y="738" width="1160" height="42" fill="#e2e8f0" stroke="#334155" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+  
+  
+</svg>
+</div><span class="lbl" style="left:290px;top:278px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#1e3a8a;font-family:ui-monospace, Menlo, monospace">CORE / ADMIN / QC</span><span class="lbl" style="left:520px;top:278px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#1e3a8a;font-family:ui-monospace, Menlo, monospace">PARTS CAGE (MT-BAY-07)</span><span class="lbl" style="left:730px;top:278px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#14532d;font-family:ui-monospace, Menlo, monospace">TOOL CRIB (MT-BAY-08)</span><span class="lbl" style="left:920px;top:278px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#78350f;font-family:ui-monospace, Menlo, monospace">BATTERY ROOM</span><span class="lbl" style="left:1120px;top:278px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#7f1d1d;font-family:ui-monospace, Menlo, monospace">POL / HAZMAT (MT-BAY-06)</span><span class="lbl" style="left:700px;top:380px;transform:translate(-50%,-82%);font-size:12px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">EAST-WEST CIRCULATION &amp; EGRESS CORRIDOR (3.0 m)</span><span class="lbl" style="left:230px;top:530px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-01</span><span class="lbl" style="left:230px;top:550px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">PIT (6m)</span><span class="lbl" style="left:350px;top:530px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-02</span><span class="lbl" style="left:350px;top:550px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">LIFT (6m)</span><span class="lbl" style="left:470px;top:530px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-03</span><span class="lbl" style="left:470px;top:550px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">HMMWV (6m)</span><span class="lbl" style="left:590px;top:530px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-04</span><span class="lbl" style="left:590px;top:550px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">HMMWV (6m)</span><span class="lbl" style="left:720px;top:530px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-05</span><span class="lbl" style="left:720px;top:550px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">MTVR (7m)</span><span class="lbl" style="left:860px;top:530px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-06</span><span class="lbl" style="left:860px;top:550px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">JLTV (7m)</span><span class="lbl" style="left:1010px;top:530px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-07</span><span class="lbl" style="left:1010px;top:550px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">WRECKER (8m)</span><span class="lbl" style="left:1160px;top:530px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-08</span><span class="lbl" style="left:1160px;top:550px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">WELD/TIRE (7m)</span><span class="lbl" style="left:630px;top:690px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0369a1;font-family:ui-monospace, Menlo, monospace">6 in Trench Drain to Oil/Water Separator (Overhead Doors South)</span><span class="lbl" style="left:700px;top:178px;transform:translate(-50%,-82%);font-size:12px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">53.0 m (174 ft) TOTAL WIDTH</span></div></figure><figure class="panel"><figcaption>recommended, zoom 4x, scale 2.00 px per unit</figcaption><div class="vp" data-panel="D-recommended-4"><div class="map" style="left:-100px;top:-80px"><svg width="2400" height="1600" style="display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="53.0 x 22.5 m 8-Bay Motor T Garage Floorplan">
+  <defs>
+    <pattern id="grid_PLT-MT-GARAGE__p6" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dbe2ea" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </pattern>
+    <marker id="arr_PLT-MT-GARAGE__p6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e293b" vector-effect="non-scaling-stroke"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="800" fill="#f8fafc" vector-effect="non-scaling-stroke"/>
+  <rect x="20" y="20" width="1160" height="760" fill="url(#grid_PLT-MT-GARAGE__p6)" stroke="#334155" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+  <rect x="20" y="20" width="1160" height="74" fill="#0f172a" vector-effect="non-scaling-stroke"/>
+  
+  
+  <rect x="945" y="34" width="215" height="44" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  
+  
+  <g stroke="#0f172a" stroke-width="1.5">
+    <!-- Outer building 53m x 22.5m scaled 20px/m => 1060 x 450 at x=70, y=155 -->
+    <rect x="70" y="155" width="1060" height="450" fill="#f1f5f9" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    <!-- North Core Rooms (6.5m = 130px) -->
+    <rect x="70" y="155" width="240" height="130" fill="#e0e7ff" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="310" y="155" width="220" height="130" fill="#dbeafe" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="530" y="155" width="200" height="130" fill="#dcfce7" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="730" y="155" width="180" height="130" fill="#fef3c7" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="910" y="155" width="220" height="130" fill="#fee2e2" vector-effect="non-scaling-stroke"/>
+    
+    <!-- Corridor (3.0m = 60px) -->
+    <rect x="70" y="285" width="1060" height="60" fill="#cbd5e1" vector-effect="non-scaling-stroke"/>
+    
+    <!-- South Bays (13.0m = 260px), widths 120,120,120,120,140,140,160,140 -->
+    <rect x="70" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="190" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="310" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="430" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="550" y="345" width="140" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="690" y="345" width="140" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="830" y="345" width="160" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="990" y="345" width="140" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <!-- Trench drain -->
+    <line x1="70" y1="590" x2="990" y2="590" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="10,4" vector-effect="non-scaling-stroke"/>
+    
+    <!-- Overall dimension -->
+    <line x1="70" y1="125" x2="1130" y2="125" stroke="#0f172a" stroke-width="1.25" marker-start="url(#arr_PLT-MT-GARAGE__p6)" marker-end="url(#arr_PLT-MT-GARAGE__p6)" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="70" y="655" width="1060" height="58" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    
+  </g>
+  <rect x="20" y="738" width="1160" height="42" fill="#e2e8f0" stroke="#334155" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+  
+  
+</svg>
+</div><span class="lbl" style="left:280px;top:356px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#1e3a8a;font-family:ui-monospace, Menlo, monospace">CORE / ADMIN / QC</span><span class="lbl" style="left:740px;top:356px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#1e3a8a;font-family:ui-monospace, Menlo, monospace">PARTS CAGE (MT-BAY-07)</span><span class="lbl" style="left:1160px;top:356px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#14532d;font-family:ui-monospace, Menlo, monospace">TOOL CRIB (MT-BAY-08)</span><span class="lbl" style="left:1540px;top:356px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#78350f;font-family:ui-monospace, Menlo, monospace">BATTERY ROOM</span><span class="lbl" style="left:1940px;top:356px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#7f1d1d;font-family:ui-monospace, Menlo, monospace">POL / HAZMAT (MT-BAY-06)</span><span class="lbl" style="left:1100px;top:560px;transform:translate(-50%,-82%);font-size:12px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">EAST-WEST CIRCULATION &amp; EGRESS CORRIDOR (3.0 m)</span><span class="lbl" style="left:160px;top:860px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-01</span><span class="lbl" style="left:160px;top:900px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">PIT (6m)</span><span class="lbl" style="left:400px;top:860px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-02</span><span class="lbl" style="left:400px;top:900px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">LIFT (6m)</span><span class="lbl" style="left:640px;top:860px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-03</span><span class="lbl" style="left:640px;top:900px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">HMMWV (6m)</span><span class="lbl" style="left:880px;top:860px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-04</span><span class="lbl" style="left:880px;top:900px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">HMMWV (6m)</span><span class="lbl" style="left:1140px;top:860px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-05</span><span class="lbl" style="left:1140px;top:900px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">MTVR (7m)</span><span class="lbl" style="left:1420px;top:860px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-06</span><span class="lbl" style="left:1420px;top:900px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">JLTV (7m)</span><span class="lbl" style="left:1720px;top:860px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-07</span><span class="lbl" style="left:1720px;top:900px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">WRECKER (8m)</span><span class="lbl" style="left:2020px;top:860px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-08</span><span class="lbl" style="left:2020px;top:900px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">WELD/TIRE (7m)</span><span class="lbl" style="left:960px;top:1180px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0369a1;font-family:ui-monospace, Menlo, monospace">6 in Trench Drain to Oil/Water Separator (Overhead Doors South)</span><span class="lbl" style="left:1100px;top:156px;transform:translate(-50%,-82%);font-size:12px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">53.0 m (174 ft) TOTAL WIDTH</span></div></figure></div><h2>Bay row, anchor (600, 500)</h2><div class="row3"><figure class="panel"><figcaption>standing, zoom 1x, scale 0.50 px per unit</figcaption><div class="vp" data-panel="B-standing-1"><div class="map" style="left:0px;top:0px"><svg width="600" height="400" style="display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="53.0 x 22.5 m 8-Bay Motor T Garage Floorplan">
+  <defs>
+    <pattern id="grid_PLT-MT-GARAGE__p7" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dbe2ea" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arr_PLT-MT-GARAGE__p7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="800" fill="#f8fafc"/>
+  <rect x="20" y="20" width="1160" height="760" fill="url(#grid_PLT-MT-GARAGE__p7)" stroke="#334155" stroke-width="2"/>
+  <rect x="20" y="20" width="1160" height="74" fill="#0f172a"/>
+  <text x="42" y="54" fill="#f8fafc" font-family="ui-monospace, Menlo, monospace" font-size="19" font-weight="700">PLT-MT-GARAGE : 53.0 x 22.5 m 8-Bay Motor T Garage Floorplan</text>
+  <text x="42" y="79" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13">1,192.5 m2 (12,836 sq ft) USACE TEMF Rev 6.0 Proxy Mapping (MT-BAY-01..08)</text>
+  <rect x="945" y="34" width="215" height="44" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="1052" y="53" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="11">TEMF Rev 6.0 Proxy</text>
+  <text x="1052" y="70" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="10">BASIS: PROXY (NON-METRIC)</text>
+  <g stroke="#0f172a" stroke-width="1.8">
+    <!-- Outer building 53m x 22.5m scaled 20px/m => 1060 x 450 at x=70, y=155 -->
+    <rect x="70" y="155" width="1060" height="450" fill="#f1f5f9" stroke-width="3"/>
+    <!-- North Core Rooms (6.5m = 130px) -->
+    <rect x="70" y="155" width="240" height="130" fill="#e0e7ff"/>
+    <text x="190" y="218" text-anchor="middle" fill="#1e3a8a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">CORE / ADMIN / QC</text>
+    <rect x="310" y="155" width="220" height="130" fill="#dbeafe"/>
+    <text x="420" y="218" text-anchor="middle" fill="#1e3a8a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">PARTS CAGE (MT-BAY-07)</text>
+    <rect x="530" y="155" width="200" height="130" fill="#dcfce7"/>
+    <text x="630" y="218" text-anchor="middle" fill="#14532d" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">TOOL CRIB (MT-BAY-08)</text>
+    <rect x="730" y="155" width="180" height="130" fill="#fef3c7"/>
+    <text x="820" y="218" text-anchor="middle" fill="#78350f" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">BATTERY ROOM</text>
+    <rect x="910" y="155" width="220" height="130" fill="#fee2e2"/>
+    <text x="1020" y="218" text-anchor="middle" fill="#7f1d1d" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">POL / HAZMAT (MT-BAY-06)</text>
+    <!-- Corridor (3.0m = 60px) -->
+    <rect x="70" y="285" width="1060" height="60" fill="#cbd5e1"/>
+    <text x="600" y="320" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">EAST-WEST CIRCULATION &amp; EGRESS CORRIDOR (3.0 m)</text>
+    <!-- South Bays (13.0m = 260px), widths 120,120,120,120,140,140,160,140 -->
+    <rect x="70" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="130" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-01</text>
+    <text x="130" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">PIT (6m)</text>
+    <rect x="190" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="250" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-02</text>
+    <text x="250" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">LIFT (6m)</text>
+    <rect x="310" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="370" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-03</text>
+    <text x="370" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">HMMWV (6m)</text>
+    <rect x="430" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="490" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-04</text>
+    <text x="490" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">HMMWV (6m)</text>
+    <rect x="550" y="345" width="140" height="260" fill="#e2e8f0"/>
+    <text x="620" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-05</text>
+    <text x="620" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">MTVR (7m)</text>
+    <rect x="690" y="345" width="140" height="260" fill="#e2e8f0"/>
+    <text x="760" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-06</text>
+    <text x="760" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">JLTV (7m)</text>
+    <rect x="830" y="345" width="160" height="260" fill="#e2e8f0"/>
+    <text x="910" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-07</text>
+    <text x="910" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">WRECKER (8m)</text>
+    <rect x="990" y="345" width="140" height="260" fill="#e2e8f0"/>
+    <text x="1060" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-08</text>
+    <text x="1060" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">WELD/TIRE (7m)</text>
+    <!-- Trench drain -->
+    <line x1="70" y1="590" x2="990" y2="590" stroke="#0284c7" stroke-width="4" stroke-dasharray="10,4"/>
+    <text x="530" y="630" text-anchor="middle" fill="#0369a1" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">6 in Trench Drain to Oil/Water Separator (Overhead Doors South)</text>
+    <!-- Overall dimension -->
+    <line x1="70" y1="125" x2="1130" y2="125" stroke="#0f172a" stroke-width="1.5" marker-start="url(#arr_PLT-MT-GARAGE__p7)" marker-end="url(#arr_PLT-MT-GARAGE__p7)"/>
+    <text x="600" y="118" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">53.0 m (174 ft) TOTAL WIDTH</text>
+    <rect x="70" y="655" width="1060" height="58" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/>
+    <text x="90" y="688" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11">All 8 bays exceed 16 ft (4.88 m) TEMF standard module width. Physical dimensions require on-site tape-measure confirmation.</text>
+  </g>
+  <rect x="20" y="738" width="1160" height="42" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+  <text x="40" y="763" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11">Width sum: 6+6+6+6+7+7+8+7 = 53.0 m. Depth sum: 6.5 (core) + 3.0 (corridor) + 13.0 (bays) = 22.5 m. Basis: proxy.</text>
+  <text x="1160" y="763" text-anchor="end" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="11">dimensional_claim: false / zero GPS / zero PII</text>
+</svg>
+</div></div></figure><figure class="panel"><figcaption>standing, zoom 2x, scale 1.00 px per unit</figcaption><div class="vp" data-panel="B-standing-2"><div class="map" style="left:-300px;top:-300px"><svg width="1200" height="800" style="display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="53.0 x 22.5 m 8-Bay Motor T Garage Floorplan">
+  <defs>
+    <pattern id="grid_PLT-MT-GARAGE__p8" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dbe2ea" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arr_PLT-MT-GARAGE__p8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="800" fill="#f8fafc"/>
+  <rect x="20" y="20" width="1160" height="760" fill="url(#grid_PLT-MT-GARAGE__p8)" stroke="#334155" stroke-width="2"/>
+  <rect x="20" y="20" width="1160" height="74" fill="#0f172a"/>
+  <text x="42" y="54" fill="#f8fafc" font-family="ui-monospace, Menlo, monospace" font-size="19" font-weight="700">PLT-MT-GARAGE : 53.0 x 22.5 m 8-Bay Motor T Garage Floorplan</text>
+  <text x="42" y="79" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13">1,192.5 m2 (12,836 sq ft) USACE TEMF Rev 6.0 Proxy Mapping (MT-BAY-01..08)</text>
+  <rect x="945" y="34" width="215" height="44" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="1052" y="53" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="11">TEMF Rev 6.0 Proxy</text>
+  <text x="1052" y="70" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="10">BASIS: PROXY (NON-METRIC)</text>
+  <g stroke="#0f172a" stroke-width="1.8">
+    <!-- Outer building 53m x 22.5m scaled 20px/m => 1060 x 450 at x=70, y=155 -->
+    <rect x="70" y="155" width="1060" height="450" fill="#f1f5f9" stroke-width="3"/>
+    <!-- North Core Rooms (6.5m = 130px) -->
+    <rect x="70" y="155" width="240" height="130" fill="#e0e7ff"/>
+    <text x="190" y="218" text-anchor="middle" fill="#1e3a8a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">CORE / ADMIN / QC</text>
+    <rect x="310" y="155" width="220" height="130" fill="#dbeafe"/>
+    <text x="420" y="218" text-anchor="middle" fill="#1e3a8a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">PARTS CAGE (MT-BAY-07)</text>
+    <rect x="530" y="155" width="200" height="130" fill="#dcfce7"/>
+    <text x="630" y="218" text-anchor="middle" fill="#14532d" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">TOOL CRIB (MT-BAY-08)</text>
+    <rect x="730" y="155" width="180" height="130" fill="#fef3c7"/>
+    <text x="820" y="218" text-anchor="middle" fill="#78350f" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">BATTERY ROOM</text>
+    <rect x="910" y="155" width="220" height="130" fill="#fee2e2"/>
+    <text x="1020" y="218" text-anchor="middle" fill="#7f1d1d" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">POL / HAZMAT (MT-BAY-06)</text>
+    <!-- Corridor (3.0m = 60px) -->
+    <rect x="70" y="285" width="1060" height="60" fill="#cbd5e1"/>
+    <text x="600" y="320" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">EAST-WEST CIRCULATION &amp; EGRESS CORRIDOR (3.0 m)</text>
+    <!-- South Bays (13.0m = 260px), widths 120,120,120,120,140,140,160,140 -->
+    <rect x="70" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="130" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-01</text>
+    <text x="130" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">PIT (6m)</text>
+    <rect x="190" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="250" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-02</text>
+    <text x="250" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">LIFT (6m)</text>
+    <rect x="310" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="370" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-03</text>
+    <text x="370" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">HMMWV (6m)</text>
+    <rect x="430" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="490" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-04</text>
+    <text x="490" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">HMMWV (6m)</text>
+    <rect x="550" y="345" width="140" height="260" fill="#e2e8f0"/>
+    <text x="620" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-05</text>
+    <text x="620" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">MTVR (7m)</text>
+    <rect x="690" y="345" width="140" height="260" fill="#e2e8f0"/>
+    <text x="760" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-06</text>
+    <text x="760" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">JLTV (7m)</text>
+    <rect x="830" y="345" width="160" height="260" fill="#e2e8f0"/>
+    <text x="910" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-07</text>
+    <text x="910" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">WRECKER (8m)</text>
+    <rect x="990" y="345" width="140" height="260" fill="#e2e8f0"/>
+    <text x="1060" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-08</text>
+    <text x="1060" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">WELD/TIRE (7m)</text>
+    <!-- Trench drain -->
+    <line x1="70" y1="590" x2="990" y2="590" stroke="#0284c7" stroke-width="4" stroke-dasharray="10,4"/>
+    <text x="530" y="630" text-anchor="middle" fill="#0369a1" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">6 in Trench Drain to Oil/Water Separator (Overhead Doors South)</text>
+    <!-- Overall dimension -->
+    <line x1="70" y1="125" x2="1130" y2="125" stroke="#0f172a" stroke-width="1.5" marker-start="url(#arr_PLT-MT-GARAGE__p8)" marker-end="url(#arr_PLT-MT-GARAGE__p8)"/>
+    <text x="600" y="118" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">53.0 m (174 ft) TOTAL WIDTH</text>
+    <rect x="70" y="655" width="1060" height="58" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/>
+    <text x="90" y="688" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11">All 8 bays exceed 16 ft (4.88 m) TEMF standard module width. Physical dimensions require on-site tape-measure confirmation.</text>
+  </g>
+  <rect x="20" y="738" width="1160" height="42" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+  <text x="40" y="763" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11">Width sum: 6+6+6+6+7+7+8+7 = 53.0 m. Depth sum: 6.5 (core) + 3.0 (corridor) + 13.0 (bays) = 22.5 m. Basis: proxy.</text>
+  <text x="1160" y="763" text-anchor="end" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="11">dimensional_claim: false / zero GPS / zero PII</text>
+</svg>
+</div></div></figure><figure class="panel"><figcaption>standing, zoom 4x, scale 2.00 px per unit</figcaption><div class="vp" data-panel="B-standing-4"><div class="map" style="left:-900px;top:-800px"><svg width="2400" height="1600" style="display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="53.0 x 22.5 m 8-Bay Motor T Garage Floorplan">
+  <defs>
+    <pattern id="grid_PLT-MT-GARAGE__p9" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dbe2ea" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arr_PLT-MT-GARAGE__p9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="800" fill="#f8fafc"/>
+  <rect x="20" y="20" width="1160" height="760" fill="url(#grid_PLT-MT-GARAGE__p9)" stroke="#334155" stroke-width="2"/>
+  <rect x="20" y="20" width="1160" height="74" fill="#0f172a"/>
+  <text x="42" y="54" fill="#f8fafc" font-family="ui-monospace, Menlo, monospace" font-size="19" font-weight="700">PLT-MT-GARAGE : 53.0 x 22.5 m 8-Bay Motor T Garage Floorplan</text>
+  <text x="42" y="79" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13">1,192.5 m2 (12,836 sq ft) USACE TEMF Rev 6.0 Proxy Mapping (MT-BAY-01..08)</text>
+  <rect x="945" y="34" width="215" height="44" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+  <text x="1052" y="53" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, Menlo, monospace" font-size="11">TEMF Rev 6.0 Proxy</text>
+  <text x="1052" y="70" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Menlo, monospace" font-size="10">BASIS: PROXY (NON-METRIC)</text>
+  <g stroke="#0f172a" stroke-width="1.8">
+    <!-- Outer building 53m x 22.5m scaled 20px/m => 1060 x 450 at x=70, y=155 -->
+    <rect x="70" y="155" width="1060" height="450" fill="#f1f5f9" stroke-width="3"/>
+    <!-- North Core Rooms (6.5m = 130px) -->
+    <rect x="70" y="155" width="240" height="130" fill="#e0e7ff"/>
+    <text x="190" y="218" text-anchor="middle" fill="#1e3a8a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">CORE / ADMIN / QC</text>
+    <rect x="310" y="155" width="220" height="130" fill="#dbeafe"/>
+    <text x="420" y="218" text-anchor="middle" fill="#1e3a8a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">PARTS CAGE (MT-BAY-07)</text>
+    <rect x="530" y="155" width="200" height="130" fill="#dcfce7"/>
+    <text x="630" y="218" text-anchor="middle" fill="#14532d" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">TOOL CRIB (MT-BAY-08)</text>
+    <rect x="730" y="155" width="180" height="130" fill="#fef3c7"/>
+    <text x="820" y="218" text-anchor="middle" fill="#78350f" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">BATTERY ROOM</text>
+    <rect x="910" y="155" width="220" height="130" fill="#fee2e2"/>
+    <text x="1020" y="218" text-anchor="middle" fill="#7f1d1d" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">POL / HAZMAT (MT-BAY-06)</text>
+    <!-- Corridor (3.0m = 60px) -->
+    <rect x="70" y="285" width="1060" height="60" fill="#cbd5e1"/>
+    <text x="600" y="320" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">EAST-WEST CIRCULATION &amp; EGRESS CORRIDOR (3.0 m)</text>
+    <!-- South Bays (13.0m = 260px), widths 120,120,120,120,140,140,160,140 -->
+    <rect x="70" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="130" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-01</text>
+    <text x="130" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">PIT (6m)</text>
+    <rect x="190" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="250" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-02</text>
+    <text x="250" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">LIFT (6m)</text>
+    <rect x="310" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="370" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-03</text>
+    <text x="370" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">HMMWV (6m)</text>
+    <rect x="430" y="345" width="120" height="260" fill="#e2e8f0"/>
+    <text x="490" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-04</text>
+    <text x="490" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">HMMWV (6m)</text>
+    <rect x="550" y="345" width="140" height="260" fill="#e2e8f0"/>
+    <text x="620" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-05</text>
+    <text x="620" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">MTVR (7m)</text>
+    <rect x="690" y="345" width="140" height="260" fill="#e2e8f0"/>
+    <text x="760" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-06</text>
+    <text x="760" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">JLTV (7m)</text>
+    <rect x="830" y="345" width="160" height="260" fill="#e2e8f0"/>
+    <text x="910" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-07</text>
+    <text x="910" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">WRECKER (8m)</text>
+    <rect x="990" y="345" width="140" height="260" fill="#e2e8f0"/>
+    <text x="1060" y="470" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">MT-BAY-08</text>
+    <text x="1060" y="490" text-anchor="middle" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="10">WELD/TIRE (7m)</text>
+    <!-- Trench drain -->
+    <line x1="70" y1="590" x2="990" y2="590" stroke="#0284c7" stroke-width="4" stroke-dasharray="10,4"/>
+    <text x="530" y="630" text-anchor="middle" fill="#0369a1" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">6 in Trench Drain to Oil/Water Separator (Overhead Doors South)</text>
+    <!-- Overall dimension -->
+    <line x1="70" y1="125" x2="1130" y2="125" stroke="#0f172a" stroke-width="1.5" marker-start="url(#arr_PLT-MT-GARAGE__p9)" marker-end="url(#arr_PLT-MT-GARAGE__p9)"/>
+    <text x="600" y="118" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">53.0 m (174 ft) TOTAL WIDTH</text>
+    <rect x="70" y="655" width="1060" height="58" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1.2"/>
+    <text x="90" y="688" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11">All 8 bays exceed 16 ft (4.88 m) TEMF standard module width. Physical dimensions require on-site tape-measure confirmation.</text>
+  </g>
+  <rect x="20" y="738" width="1160" height="42" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+  <text x="40" y="763" fill="#0f172a" font-family="ui-monospace, Menlo, monospace" font-size="11">Width sum: 6+6+6+6+7+7+8+7 = 53.0 m. Depth sum: 6.5 (core) + 3.0 (corridor) + 13.0 (bays) = 22.5 m. Basis: proxy.</text>
+  <text x="1160" y="763" text-anchor="end" fill="#475569" font-family="ui-monospace, Menlo, monospace" font-size="11">dimensional_claim: false / zero GPS / zero PII</text>
+</svg>
+</div></div></figure></div><div class="furniture"><span>PLT-MT-GARAGE : 53.0 x 22.5 m 8-Bay Motor T Garage Floorplan</span><span>TEMF Rev 6.0 Proxy, BASIS: PROXY (NON-METRIC)</span></div><div class="row3"><figure class="panel"><figcaption>recommended, zoom 1x, scale 0.50 px per unit</figcaption><div class="vp" data-panel="B-recommended-1"><div class="map" style="left:0px;top:0px"><svg width="600" height="400" style="display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="53.0 x 22.5 m 8-Bay Motor T Garage Floorplan">
+  <defs>
+    <pattern id="grid_PLT-MT-GARAGE__p10" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dbe2ea" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </pattern>
+    <marker id="arr_PLT-MT-GARAGE__p10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e293b" vector-effect="non-scaling-stroke"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="800" fill="#f8fafc" vector-effect="non-scaling-stroke"/>
+  <rect x="20" y="20" width="1160" height="760" fill="url(#grid_PLT-MT-GARAGE__p10)" stroke="#334155" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+  <rect x="20" y="20" width="1160" height="74" fill="#0f172a" vector-effect="non-scaling-stroke"/>
+  
+  
+  <rect x="945" y="34" width="215" height="44" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  
+  
+  <g stroke="#0f172a" stroke-width="1.5">
+    <!-- Outer building 53m x 22.5m scaled 20px/m => 1060 x 450 at x=70, y=155 -->
+    <rect x="70" y="155" width="1060" height="450" fill="#f1f5f9" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    <!-- North Core Rooms (6.5m = 130px) -->
+    <rect x="70" y="155" width="240" height="130" fill="#e0e7ff" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="310" y="155" width="220" height="130" fill="#dbeafe" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="530" y="155" width="200" height="130" fill="#dcfce7" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="730" y="155" width="180" height="130" fill="#fef3c7" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="910" y="155" width="220" height="130" fill="#fee2e2" vector-effect="non-scaling-stroke"/>
+    
+    <!-- Corridor (3.0m = 60px) -->
+    <rect x="70" y="285" width="1060" height="60" fill="#cbd5e1" vector-effect="non-scaling-stroke"/>
+    
+    <!-- South Bays (13.0m = 260px), widths 120,120,120,120,140,140,160,140 -->
+    <rect x="70" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="190" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="310" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="430" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="550" y="345" width="140" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="690" y="345" width="140" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="830" y="345" width="160" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="990" y="345" width="140" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <!-- Trench drain -->
+    <line x1="70" y1="590" x2="990" y2="590" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="10,4" vector-effect="non-scaling-stroke"/>
+    
+    <!-- Overall dimension -->
+    <line x1="70" y1="125" x2="1130" y2="125" stroke="#0f172a" stroke-width="1.25" marker-start="url(#arr_PLT-MT-GARAGE__p10)" marker-end="url(#arr_PLT-MT-GARAGE__p10)" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="70" y="655" width="1060" height="58" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    
+  </g>
+  <rect x="20" y="738" width="1160" height="42" fill="#e2e8f0" stroke="#334155" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+  
+  
+</svg>
+</div><span class="lbl" style="left:95px;top:109px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#1e3a8a;font-family:ui-monospace, Menlo, monospace">CORE / ADMIN / QC</span><span class="lbl" style="left:210px;top:109px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#1e3a8a;font-family:ui-monospace, Menlo, monospace">PARTS CAGE (MT-BAY-07)</span><span class="lbl" style="left:315px;top:109px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#14532d;font-family:ui-monospace, Menlo, monospace">TOOL CRIB (MT-BAY-08)</span><span class="lbl" style="left:410px;top:109px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#78350f;font-family:ui-monospace, Menlo, monospace">BATTERY ROOM</span><span class="lbl" style="left:510px;top:109px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#7f1d1d;font-family:ui-monospace, Menlo, monospace">POL / HAZMAT (MT-BAY-06)</span><span class="lbl" style="left:300px;top:160px;transform:translate(-50%,-82%);font-size:12px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">EAST-WEST CIRCULATION &amp; EGRESS CORRIDOR (3.0 m)</span><span class="lbl" style="left:65px;top:235px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-01</span><span class="lbl" style="left:65px;top:245px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">PIT (6m)</span><span class="lbl" style="left:125px;top:235px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-02</span><span class="lbl" style="left:125px;top:245px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">LIFT (6m)</span><span class="lbl" style="left:185px;top:235px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-03</span><span class="lbl" style="left:185px;top:245px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">HMMWV (6m)</span><span class="lbl" style="left:245px;top:235px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-04</span><span class="lbl" style="left:245px;top:245px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">HMMWV (6m)</span><span class="lbl" style="left:310px;top:235px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-05</span><span class="lbl" style="left:310px;top:245px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">MTVR (7m)</span><span class="lbl" style="left:380px;top:235px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-06</span><span class="lbl" style="left:380px;top:245px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">JLTV (7m)</span><span class="lbl" style="left:455px;top:235px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-07</span><span class="lbl" style="left:455px;top:245px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">WRECKER (8m)</span><span class="lbl" style="left:530px;top:235px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-08</span><span class="lbl" style="left:530px;top:245px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">WELD/TIRE (7m)</span><span class="lbl" style="left:265px;top:315px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0369a1;font-family:ui-monospace, Menlo, monospace">6 in Trench Drain to Oil/Water Separator (Overhead Doors South)</span><span class="lbl" style="left:300px;top:59px;transform:translate(-50%,-82%);font-size:12px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">53.0 m (174 ft) TOTAL WIDTH</span></div></figure><figure class="panel"><figcaption>recommended, zoom 2x, scale 1.00 px per unit</figcaption><div class="vp" data-panel="B-recommended-2"><div class="map" style="left:-300px;top:-300px"><svg width="1200" height="800" style="display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="53.0 x 22.5 m 8-Bay Motor T Garage Floorplan">
+  <defs>
+    <pattern id="grid_PLT-MT-GARAGE__p11" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dbe2ea" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </pattern>
+    <marker id="arr_PLT-MT-GARAGE__p11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e293b" vector-effect="non-scaling-stroke"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="800" fill="#f8fafc" vector-effect="non-scaling-stroke"/>
+  <rect x="20" y="20" width="1160" height="760" fill="url(#grid_PLT-MT-GARAGE__p11)" stroke="#334155" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+  <rect x="20" y="20" width="1160" height="74" fill="#0f172a" vector-effect="non-scaling-stroke"/>
+  
+  
+  <rect x="945" y="34" width="215" height="44" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  
+  
+  <g stroke="#0f172a" stroke-width="1.5">
+    <!-- Outer building 53m x 22.5m scaled 20px/m => 1060 x 450 at x=70, y=155 -->
+    <rect x="70" y="155" width="1060" height="450" fill="#f1f5f9" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    <!-- North Core Rooms (6.5m = 130px) -->
+    <rect x="70" y="155" width="240" height="130" fill="#e0e7ff" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="310" y="155" width="220" height="130" fill="#dbeafe" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="530" y="155" width="200" height="130" fill="#dcfce7" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="730" y="155" width="180" height="130" fill="#fef3c7" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="910" y="155" width="220" height="130" fill="#fee2e2" vector-effect="non-scaling-stroke"/>
+    
+    <!-- Corridor (3.0m = 60px) -->
+    <rect x="70" y="285" width="1060" height="60" fill="#cbd5e1" vector-effect="non-scaling-stroke"/>
+    
+    <!-- South Bays (13.0m = 260px), widths 120,120,120,120,140,140,160,140 -->
+    <rect x="70" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="190" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="310" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="430" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="550" y="345" width="140" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="690" y="345" width="140" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="830" y="345" width="160" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="990" y="345" width="140" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <!-- Trench drain -->
+    <line x1="70" y1="590" x2="990" y2="590" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="10,4" vector-effect="non-scaling-stroke"/>
+    
+    <!-- Overall dimension -->
+    <line x1="70" y1="125" x2="1130" y2="125" stroke="#0f172a" stroke-width="1.25" marker-start="url(#arr_PLT-MT-GARAGE__p11)" marker-end="url(#arr_PLT-MT-GARAGE__p11)" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="70" y="655" width="1060" height="58" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    
+  </g>
+  <rect x="20" y="738" width="1160" height="42" fill="#e2e8f0" stroke="#334155" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+  
+  
+</svg>
+</div><span class="lbl" style="left:-110px;top:-82px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#1e3a8a;font-family:ui-monospace, Menlo, monospace">CORE / ADMIN / QC</span><span class="lbl" style="left:120px;top:-82px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#1e3a8a;font-family:ui-monospace, Menlo, monospace">PARTS CAGE (MT-BAY-07)</span><span class="lbl" style="left:330px;top:-82px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#14532d;font-family:ui-monospace, Menlo, monospace">TOOL CRIB (MT-BAY-08)</span><span class="lbl" style="left:520px;top:-82px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#78350f;font-family:ui-monospace, Menlo, monospace">BATTERY ROOM</span><span class="lbl" style="left:720px;top:-82px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#7f1d1d;font-family:ui-monospace, Menlo, monospace">POL / HAZMAT (MT-BAY-06)</span><span class="lbl" style="left:300px;top:20px;transform:translate(-50%,-82%);font-size:12px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">EAST-WEST CIRCULATION &amp; EGRESS CORRIDOR (3.0 m)</span><span class="lbl" style="left:-170px;top:170px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-01</span><span class="lbl" style="left:-170px;top:190px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">PIT (6m)</span><span class="lbl" style="left:-50px;top:170px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-02</span><span class="lbl" style="left:-50px;top:190px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">LIFT (6m)</span><span class="lbl" style="left:70px;top:170px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-03</span><span class="lbl" style="left:70px;top:190px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">HMMWV (6m)</span><span class="lbl" style="left:190px;top:170px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-04</span><span class="lbl" style="left:190px;top:190px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">HMMWV (6m)</span><span class="lbl" style="left:320px;top:170px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-05</span><span class="lbl" style="left:320px;top:190px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">MTVR (7m)</span><span class="lbl" style="left:460px;top:170px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-06</span><span class="lbl" style="left:460px;top:190px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">JLTV (7m)</span><span class="lbl" style="left:610px;top:170px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-07</span><span class="lbl" style="left:610px;top:190px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">WRECKER (8m)</span><span class="lbl" style="left:760px;top:170px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-08</span><span class="lbl" style="left:760px;top:190px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">WELD/TIRE (7m)</span><span class="lbl" style="left:230px;top:330px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0369a1;font-family:ui-monospace, Menlo, monospace">6 in Trench Drain to Oil/Water Separator (Overhead Doors South)</span><span class="lbl" style="left:300px;top:-182px;transform:translate(-50%,-82%);font-size:12px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">53.0 m (174 ft) TOTAL WIDTH</span></div></figure><figure class="panel"><figcaption>recommended, zoom 4x, scale 2.00 px per unit</figcaption><div class="vp" data-panel="B-recommended-4"><div class="map" style="left:-900px;top:-800px"><svg width="2400" height="1600" style="display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="53.0 x 22.5 m 8-Bay Motor T Garage Floorplan">
+  <defs>
+    <pattern id="grid_PLT-MT-GARAGE__p12" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dbe2ea" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </pattern>
+    <marker id="arr_PLT-MT-GARAGE__p12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1e293b" vector-effect="non-scaling-stroke"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="800" fill="#f8fafc" vector-effect="non-scaling-stroke"/>
+  <rect x="20" y="20" width="1160" height="760" fill="url(#grid_PLT-MT-GARAGE__p12)" stroke="#334155" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+  <rect x="20" y="20" width="1160" height="74" fill="#0f172a" vector-effect="non-scaling-stroke"/>
+  
+  
+  <rect x="945" y="34" width="215" height="44" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1" vector-effect="non-scaling-stroke"/>
+  
+  
+  <g stroke="#0f172a" stroke-width="1.5">
+    <!-- Outer building 53m x 22.5m scaled 20px/m => 1060 x 450 at x=70, y=155 -->
+    <rect x="70" y="155" width="1060" height="450" fill="#f1f5f9" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    <!-- North Core Rooms (6.5m = 130px) -->
+    <rect x="70" y="155" width="240" height="130" fill="#e0e7ff" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="310" y="155" width="220" height="130" fill="#dbeafe" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="530" y="155" width="200" height="130" fill="#dcfce7" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="730" y="155" width="180" height="130" fill="#fef3c7" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="910" y="155" width="220" height="130" fill="#fee2e2" vector-effect="non-scaling-stroke"/>
+    
+    <!-- Corridor (3.0m = 60px) -->
+    <rect x="70" y="285" width="1060" height="60" fill="#cbd5e1" vector-effect="non-scaling-stroke"/>
+    
+    <!-- South Bays (13.0m = 260px), widths 120,120,120,120,140,140,160,140 -->
+    <rect x="70" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="190" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="310" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="430" y="345" width="120" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="550" y="345" width="140" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="690" y="345" width="140" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="830" y="345" width="160" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <rect x="990" y="345" width="140" height="260" fill="#e2e8f0" vector-effect="non-scaling-stroke"/>
+    
+    
+    <!-- Trench drain -->
+    <line x1="70" y1="590" x2="990" y2="590" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="10,4" vector-effect="non-scaling-stroke"/>
+    
+    <!-- Overall dimension -->
+    <line x1="70" y1="125" x2="1130" y2="125" stroke="#0f172a" stroke-width="1.25" marker-start="url(#arr_PLT-MT-GARAGE__p12)" marker-end="url(#arr_PLT-MT-GARAGE__p12)" vector-effect="non-scaling-stroke"/>
+    
+    <rect x="70" y="655" width="1060" height="58" rx="4" fill="#f8fafc" stroke="#64748b" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    
+  </g>
+  <rect x="20" y="738" width="1160" height="42" fill="#e2e8f0" stroke="#334155" stroke-width="1.25" vector-effect="non-scaling-stroke"/>
+  
+  
+</svg>
+</div><span class="lbl" style="left:-520px;top:-364px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#1e3a8a;font-family:ui-monospace, Menlo, monospace">CORE / ADMIN / QC</span><span class="lbl" style="left:-60px;top:-364px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#1e3a8a;font-family:ui-monospace, Menlo, monospace">PARTS CAGE (MT-BAY-07)</span><span class="lbl" style="left:360px;top:-364px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#14532d;font-family:ui-monospace, Menlo, monospace">TOOL CRIB (MT-BAY-08)</span><span class="lbl" style="left:740px;top:-364px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#78350f;font-family:ui-monospace, Menlo, monospace">BATTERY ROOM</span><span class="lbl" style="left:1140px;top:-364px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#7f1d1d;font-family:ui-monospace, Menlo, monospace">POL / HAZMAT (MT-BAY-06)</span><span class="lbl" style="left:300px;top:-160px;transform:translate(-50%,-82%);font-size:12px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">EAST-WEST CIRCULATION &amp; EGRESS CORRIDOR (3.0 m)</span><span class="lbl" style="left:-640px;top:140px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-01</span><span class="lbl" style="left:-640px;top:180px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">PIT (6m)</span><span class="lbl" style="left:-400px;top:140px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-02</span><span class="lbl" style="left:-400px;top:180px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">LIFT (6m)</span><span class="lbl" style="left:-160px;top:140px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-03</span><span class="lbl" style="left:-160px;top:180px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">HMMWV (6m)</span><span class="lbl" style="left:80px;top:140px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-04</span><span class="lbl" style="left:80px;top:180px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">HMMWV (6m)</span><span class="lbl" style="left:340px;top:140px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-05</span><span class="lbl" style="left:340px;top:180px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">MTVR (7m)</span><span class="lbl" style="left:620px;top:140px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-06</span><span class="lbl" style="left:620px;top:180px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">JLTV (7m)</span><span class="lbl" style="left:920px;top:140px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-07</span><span class="lbl" style="left:920px;top:180px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">WRECKER (8m)</span><span class="lbl" style="left:1220px;top:140px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">MT-BAY-08</span><span class="lbl" style="left:1220px;top:180px;transform:translate(-50%,-82%);font-size:10px;font-weight:400;color:#475569;font-family:ui-monospace, Menlo, monospace">WELD/TIRE (7m)</span><span class="lbl" style="left:160px;top:460px;transform:translate(-50%,-82%);font-size:11px;font-weight:700;color:#0369a1;font-family:ui-monospace, Menlo, monospace">6 in Trench Drain to Oil/Water Separator (Overhead Doors South)</span><span class="lbl" style="left:300px;top:-564px;transform:translate(-50%,-82%);font-size:12px;font-weight:700;color:#0f172a;font-family:ui-monospace, Menlo, monospace">53.0 m (174 ft) TOTAL WIDTH</span></div></figure></div>

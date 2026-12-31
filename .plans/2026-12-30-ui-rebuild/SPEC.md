@@ -53,6 +53,19 @@ A viewer bound to the standing selection stands in the hybrid, on the pattern th
 - The viewer pairs with the Panel: the Panel carries the item's data, the viewer carries its depiction.
 - The viewer's own control set: Mode (3D perspective, or 2D plan/elevation of the same model; the switch changes depiction dimension, never data); Framing (frame the selection, or frame all: zoom extents); Visibility (the selection shown in context, the selection isolated with only it displayed, or the selection hidden). The groups stand in icon form with tooltips (the quick-toolbar form): glyphs and names priced in MOCKUP.md section 12.4; the standing state reads from the group's state fill with no text standing. Zoom to the selection is the standing focus behavior. Framing keeps the surrounding scene as context by default; isolate is the viewer's own control, not a separate display.
 
+## SVG zoom form
+
+SVG maps and depictions zoom under a priced form (census, mechanism probes, alternatives, and the demonstration stand in SVG-SCALING-STUDY.md). Zooming in shows more map, not heavier map: geometry scales, weight and annotation hold at their screen prices.
+
+1. Zoom mechanism: the viewer zooms by layout scaling (the SVG's rendered size, or its viewBox window for pan and zoom). A CSS transform scale on the SVG or any ancestor is forbidden on a zoom surface: it defeats the stroke compensation below (measured).
+2. Geometry strokes: every stroked element in a plate or depiction carries vector-effect="non-scaling-stroke" with stroke-width priced in screen px by class: wall 2, outline 1.5, dimension 1.25, hairline 1 (grids, hull outlines), utility 2.5. Producers emit the priced form; standing plates take a scripted restyle to it. Shared edges drawn twice (adjacent room rects) price as drawn.
+3. Dash rhythms price in screen px in the dasharray itself; under rule 2's effect the rhythm renders in screen units at every zoom. Line-type meaning never rides a user-unit dash.
+4. Dimension markers keep markerUnits=strokeWidth (the default), so an arrowhead's screen size prices off its line's screen width (markerHeight times the priced width; the garage dimension arrow stands at 7.5 px).
+5. Patterns: tile spacing stays in user units (it is geographic and scales); pattern content strokes take rule 2's form, so the grid's hairline holds at 1 px at every zoom.
+6. Text stands out of the SVG: map text renders in the constant-size overlay label layer, positioned from the plate's text inventory (Motor T plates carry the inventory as text_layer.json companions; scene plates and EAF views gain the same inventory from their own text elements). Plate furniture (title band, basis badge, footer lines) is frame furniture, rendered by the frame outside the zoom surface, never inside the plate.
+7. Symbols standing in a map join the overlay layer at constant size (the viewer's hotspot already stands there). A symbol that is scene geometry scales as geometry, its strokes under rule 2. The scale bar is the named hybrid: its geometry scales (it encodes distance), its stroke takes rule 2, its text takes rule 6. The north arrow is an overlay symbol.
+8. Depiction hulls (projected vehicle and structure views): hull strokes take rule 2 at the 1 px hairline price. At fit the hull reads as silhouette and hairline; at focus zoom the hairline holds instead of thickening.
+
 ## Input and navigation
 
 Keyboard shortcuts are dropped. The search bar (the Command Center) carries finding and navigating. When search is built, its providers pull slices on demand and never build eagerly from the whole population.
