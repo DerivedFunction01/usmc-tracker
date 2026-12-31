@@ -18,7 +18,7 @@ export function scan(root) {
   let checked = 0;
 
   for (const pack of packs) {
-    const rel = `packs/${pack}/manifest.json`;
+    const rel = `packs/${pack}/pack-manifest.json`;
     const mp = path.join(root, rel);
     if (!fs.existsSync(mp)) continue;
     const parsed = readJsonSafe(mp);
@@ -53,7 +53,7 @@ export function scan(root) {
 export function selfTest() {
   return withTempDir("gate_privcnt_", (dir) => {
     writeFile(dir, "packs/alpha/assets/a.svg", "<svg/>");
-    writeFile(dir, "packs/alpha/manifest.json", JSON.stringify({ privacy_exclusions_enforced: ["ex-1"] }));
+    writeFile(dir, "packs/alpha/pack-manifest.json", JSON.stringify({ privacy_exclusions_enforced: ["ex-1"] }));
     assert.equal(scan(dir).verdict, "PASS");
     writeFile(dir, "packs/alpha/assets/empty.svg", "");
     assert.equal(scan(dir).verdict, "FAIL");

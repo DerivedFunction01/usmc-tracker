@@ -19,7 +19,7 @@ export function scan(root) {
   let checked = 0;
 
   for (const pack of packs) {
-    const rel = `packs/${pack}/manifest.json`;
+    const rel = `packs/${pack}/pack-manifest.json`;
     const mp = path.join(root, rel);
     if (!fs.existsSync(mp)) continue;
     const parsed = readJsonSafe(mp);
@@ -55,10 +55,10 @@ export function scan(root) {
 
 export function selfTest() {
   return withTempDir("gate_manid_", (dir) => {
-    writeFile(dir, "packs/a/manifest.json", JSON.stringify({ mos_id: "A", pack_namespace: "ns-a" }));
-    writeFile(dir, "packs/b/manifest.json", JSON.stringify({ mos_id: "B", pack_namespace: "ns-b" }));
+    writeFile(dir, "packs/a/pack-manifest.json", JSON.stringify({ mos_id: "A", pack_namespace: "ns-a" }));
+    writeFile(dir, "packs/b/pack-manifest.json", JSON.stringify({ mos_id: "B", pack_namespace: "ns-b" }));
     assert.equal(scan(dir).verdict, "PASS");
-    writeFile(dir, "packs/b/manifest.json", JSON.stringify({ mos_id: "B", pack_namespace: "ns-a" }));
+    writeFile(dir, "packs/b/pack-manifest.json", JSON.stringify({ mos_id: "B", pack_namespace: "ns-a" }));
     assert.equal(scan(dir).verdict, "FAIL");
     return true;
   });

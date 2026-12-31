@@ -30,6 +30,26 @@
   "figures": 35,
   "callouts": 0
  },
+ "entry_count": 58,
+ "format_counts": {
+  "obj": 13,
+  "json": 7,
+  "svg": 26,
+  "pdf": 1,
+  "txt": 11
+ },
+ "entry_count_convention": "files[] whole: asset entries plus the named data and root records, excluding the pack manifest itself",
+ "privacy_exclusions_enforced": [
+  "#18",
+  "#33",
+  "#36",
+  "zero-gps",
+  "zero-addresses",
+  "zero-maps-labels",
+  "zero-edipi"
+ ],
+ "source_archive": "asset-pack-motor-t.zip",
+ "source_archive_sha256": "ed98fc9fcb8f26dd3f0d1dd2973aa0b42879ff788b6b9dea47d4b8d13e43c38b",
  "files": [
   {
    "path": "archetypes.json",
@@ -43,8 +63,8 @@
   },
   {
    "path": "assets/bay/mt-battery-hazmat-top.svg",
-   "bytes": 94921,
-   "sha256": "a38dbdeccfe489c1cd0508147b300456b72b77f3bb9a1cfccd20800566fda9bc"
+   "bytes": 94849,
+   "sha256": "c768ef1630df2d06c0e73d5ead2fc93b15890de15379b361fdb69f04d9a53f6a"
   },
   {
    "path": "assets/bay/mt-bay-lift-pit.obj",
@@ -63,8 +83,8 @@
   },
   {
    "path": "assets/bay/mt-dispatch-desk-top.svg",
-   "bytes": 35364,
-   "sha256": "4e56bb35790f562e1099b47d2ad6e1ce45d9aaf6395dea6ea28348370dbf5c80"
+   "bytes": 35301,
+   "sha256": "c733b04926e1ff3b0c1c3194bb39cb593ce23087b164c2188b42b11f23368c1f"
   },
   {
    "path": "assets/bay/mt-garage-shell-elev.svg",
@@ -88,8 +108,8 @@
   },
   {
    "path": "assets/bay/mt-parts-cage-top.svg",
-   "bytes": 289109,
-   "sha256": "afe8dcdddcf814f5f9371c3eab0e2fa20ad9429b49e96aa4922730f58d95074e"
+   "bytes": 289049,
+   "sha256": "7c8fe5a3e975a0aab80ea8cc9ebbd58251b11baa3c27396db2b8359df295fea1"
   },
   {
    "path": "assets/bay/mt-pol-berm-rack.obj",
@@ -98,8 +118,8 @@
   },
   {
    "path": "assets/bay/mt-pol-berm-rack-top.svg",
-   "bytes": 250910,
-   "sha256": "e0b034dec93e37a36e2dd598d13a6c2ee8ba402c9d3eb204f0068c5b1783ac99"
+   "bytes": 250847,
+   "sha256": "60eaba82ed174baf8ac33a14832a99724b1c7802fede7862e846a1dfba4bceda"
   },
   {
    "path": "assets/bay/mt-tool-crib.obj",
@@ -108,8 +128,8 @@
   },
   {
    "path": "assets/bay/mt-tool-crib-top.svg",
-   "bytes": 238050,
-   "sha256": "308ddd670ef7cf083cf6e068f0b60f0626318ed7a7d822eeecf9d3bf330bdd73"
+   "bytes": 237991,
+   "sha256": "0352b0d1a823e08d19198fc2a8dc09189bd6ccfc2a54612eda1af8cb63f71140"
   },
   {
    "path": "assets/embedded/embedded-meshes-mt.json",
@@ -303,23 +323,23 @@
   },
   {
    "path": "inventory_seed.json",
-   "bytes": 338879,
-   "sha256": "c9ce9b44ace238dfbddea0e06f81eb81793357d70c9ee2614600e5ed3ee5352f"
+   "bytes": 339925,
+   "sha256": "75ead6732f9c853a1a8c9693564d8bc40d6e3e37000d9021ca9ff6b45d2948b9"
   },
   {
    "path": "mmp_tasks.json",
-   "bytes": 2644,
-   "sha256": "26e4f9c7b4ef7fe3f4e252b029782e54dc980ca57a78e8bcb81628064d69d2d2"
+   "bytes": 2640,
+   "sha256": "b42ef9e1e3bd8ce83662a099a97c4f935dd6a77e996429a87c54977b359846ef"
   },
   {
    "path": "triage_holds.json",
-   "bytes": 4943,
-   "sha256": "202ac7525e6dedde45d7a35bc0904af4a5a4ab53db0e54a927203b89f45757ff"
+   "bytes": 4939,
+   "sha256": "a77e1e64ef4d84c2d13a4627ac464e59085d1d8d01f082c906cc932a754c1679"
   },
   {
    "path": "work_packages.json",
-   "bytes": 80181,
-   "sha256": "936eca1680dc317ebf5ef5944da677e02e516be84db42b0cb0250d55868906aa"
+   "bytes": 80177,
+   "sha256": "600e23fb100b6b5d4b0774ba21810a6d00c403e37214aa5fa3c96a277e3da88b"
   }
  ],
  "source_manuals": [
@@ -3376,13 +3396,6 @@
    "WIX / Baldwin / ACDelco"
   ],
   "default_owner_role": "MT_MAINT_CHIEF",
-  "entry_count": 58,
-  "entry_count_convention": "assets_only_excluding_manifest",
-  "format_counts": {
-   "obj": 16,
-   "svg": 35,
-   "json": 7
-  },
   "honest_absence_notes": {
    "GAP-A": "Exact line-item NSNs inside TM 9-2320-387-10-HR table B-1 and ECV serpentine belt NSN were not extracted verbatim; flagged for owner PDF verification.",
    "GAP-B": "Exact GCSS-MC ECOD/LD hold code definitions and any Motor T-specific 60-day PMCS rule require direct GCSS-MC GPN / MCO 4790.2 lookup.",
@@ -3415,15 +3428,6 @@
    "zero_pii": true,
    "zero_edipi": true
   },
-  "privacy_exclusions_enforced": [
-   "#18",
-   "#33",
-   "#36",
-   "zero-gps",
-   "zero-addresses",
-   "zero-maps-labels",
-   "zero-edipi"
-  ],
   "proxy_references": {
    "basis": "proxy",
    "us_army_equivalents": [
@@ -3437,7 +3441,6 @@
    "cots_commercial_proxy_note": "62 verified commercial/OEM manufacturers modeled as realistic proxy catalog references; zero fabricated NSNs (unverified NSNs left blank).",
    "dimensional_claim": false
   },
-  "source_archive": "motor-t-spatial-assets-v3.1.0.zip",
   "sync_mode": "offline-only"
  }
 }

@@ -254,8 +254,17 @@ export async function scanPackCompleteness(target) {
     }
 
     const totalMediaMappings = dbMediaMappings + overlayMappings;
-    if (totalMediaMappings === 0) {
+    // A pack whose media face is honestly empty declares the absence in
+    // its manifest (media_mappings_absent), the same declared-fact form
+    // as spatial_single_location_exempt below. The declaration is
+    // verified against the measured total: declared over a non-empty
+    // face is a contradiction and convicts.
+    const mediaAbsent = manifest.media_mappings_absent === true;
+    if (totalMediaMappings === 0 && !mediaAbsent) {
       errors.push(`${packId}: 0 media_mappings entries (db=${dbMediaMappings}, overlay=${overlayMappings})`);
+    }
+    if (mediaAbsent && totalMediaMappings !== 0) {
+      errors.push(`${packId}: media_mappings_absent declared but ${totalMediaMappings} media_mappings entries stand (db=${dbMediaMappings}, overlay=${overlayMappings})`);
     }
 
     const exemptSingleLoc = manifest.spatial_single_location_exempt === true;
@@ -271,6 +280,7 @@ export async function scanPackCompleteness(target) {
       db_assets: dbAssets,
       db_media_mappings: dbMediaMappings,
       overlay_media_mappings: overlayMappings,
+      media_mappings_absent: mediaAbsent,
       db_locations: dbLocations,
       status: "CHECKED",
     });
