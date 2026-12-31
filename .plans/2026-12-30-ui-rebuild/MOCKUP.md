@@ -1602,6 +1602,35 @@ The critic also caught the 12.4 recipe naming the
 Framing Selection glyph's center a dot where the Lucide
 glyph carries a ring; the recipe now reads ring.
 
-Round 2 (fresh critic, the cures in evidence): standing
-open at this commit; its verdict records here on
-return.
+Round 2 (fresh critic, clean context, the cures and
+re-taken captures in evidence): PASS on form. Both
+round-1 cures stand, verified independently in source
+and on the face: the Isolated glyph reads as a peer
+control at standing size in both placements, and the
+trigger's space-1 separation stands clear. All nine
+legs pass on form: fold meaning, thresholds, gap,
+prose, title duplication, standing-text repetition,
+icon legibility (all seven glyphs mutually
+distinguishable at standing size; all 34 tooltip names
+accurate against behavior and state names; the density
+level reads from the trigger's glyph form alone),
+density merged row, shell edges. The round's two
+convictions were evidence nodes, not forms: the
+fold-sec-1 capture stood truncated inside its second
+block (an element capture clipped at the viewport; the
+states graded from the fold study's full capture) and
+the density-menu capture showed the closed trigger
+alone (a crop of the closed wrapper overwrote the
+menu-open shot). Both captures re-taken and verified:
+fold-sec-1 now runs through the end state's last row,
+and the menu-open capture shows the three levels with
+Compact active. No form change followed from round 2.
+
+Closing state for the pass: the winner stands with the
+fold, the shell inset, the re-censused text, the icon
+form, and the merged density row cured and challenged
+clean on form. The two items barring a fully clean
+grade for the winner overall stand as section 11
+records them: the pack-owned plate stratum (section 9)
+and the scrollbar perceptibility proof (a build-stage
+obligation, 11.2).
