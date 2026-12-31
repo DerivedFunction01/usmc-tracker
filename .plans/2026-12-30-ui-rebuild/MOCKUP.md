@@ -1888,8 +1888,9 @@ toolbar wraps between units, its standing form. Standing
 measures: the row reads 346.9, the field 302.9, the gap
 8, the trigger 36, the empty span 0. In cloned rows from
 347 down to 156 the field reads 303, 256, 176, 136,
-116, 112 on one line with the trigger constant; the wrap
-fires at 150. The first encoding of this cure (flex 1 1
+116, 112 on one line with the trigger constant; the
+field reaches its 110 floor at row width 154, still on
+one line, and the row wraps between units below it. The first encoding of this cure (flex 1 1
 auto) failed the contract: its basis priced at the
 field's max-content, so the row wrapped while the field
 still stood wide; the zero basis with the floor carried
@@ -1966,3 +1967,51 @@ Section 12's cures, audited:
   removed.
 
 Exceptions: none outstanding.
+
+#### Challenge
+
+Round 1 (independent clean-context critic,
+harsh_ui_critic Challenge mode, its own captures and
+sweeps): PASS WITH CONVICTIONS. Five of six claims stand
+(wrap class, numeric alignment, frame edges, search
+fill, standing legs). The choice rule fell on one
+sub-leg: the pair's margin-drop threshold stood at
+156.0 while the pair's composition floor measures
+156.11 on unrounded naturals, so in the band between
+them the pair stood folded with its value still
+right-pushed, the form this section claims cured at
+every folded width. Cured in this pass: the threshold
+re-priced to the unrounded floor, 156.11 (above). The
+round also corrected two census figures by border
+accounting (Secondary Side Bar first head box inset 7,
+not 6; Panel strip first group top box inset 9, not 8;
+the priced paddings exact), recorded above, and noted
+the two literal 6px gap rules (the zone tile grid, the
+viewer caption-and-control unit) as priced component
+pitches standing in sections 3 and 11.4, not spacing
+tokens. Census gap recorded: the full-width Table
+display stands in neither object, so its scroll choice
+stands on section 11.5's record text only; the leg is
+unattacked, not passed, and a later run needs the
+display fronted in a study host.
+
+Round 2 (fresh independent clean-context critic, the
+cured face): PASS. Six claims standing, none fallen,
+none unattacked at claim level. The pair re-test at
+0.01px steps across the floor: the transition stands
+exact (one line at 156.11 with the value at its anchor;
+folded at 156.10 with the value at the left inset; the
+round 1 band does not reproduce at any step). One
+record figure corrected by measure: the search row's
+wrap transition stands at the 154 boundary, where this
+section's narrative sampled 150; corrected above. The
+Table display gap carries, unchanged, and a second
+minor gap stands named: the study carries no
+scroll-root instance for the queue's end state, which
+stands on this record and on the shell's 247px row box
+keeping both queue floors unreachable. The two items
+barring a fully clean grade for the winner overall
+stand as section 11 records them: the pack-owned plate
+stratum and the scrollbar perceptibility proof (a
+build-stage obligation, 11.2); neither stands against
+this pass's forms.
