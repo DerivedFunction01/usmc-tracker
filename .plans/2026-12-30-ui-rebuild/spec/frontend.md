@@ -41,7 +41,8 @@ no region outside this set is framable, and no new chrome region is
 created by a tile.
 
 Frame prices, standing: Title Bar 40, Panel 96, Status Bar 26,
-every display toolbar row 40, the Table display's FilterBar row 40.
+every display toolbar row 40, the tabs row 39, the Table
+display's FilterBar row 40.
 Pane content inset is space-2 (8 px) on every edge of every pane.
 Title and Status Bar edge inset is `0 var(--space-4)`.
 
@@ -50,8 +51,8 @@ not saved in a view, not a link consumer. Its sections are
 application preferences, Packs (pack management and intake), and
 Import/Export. Its ruled form is the cured original
 (`COMPETITIONS.md` section 16, candidate settings-c): scoped
-preferences in Settings with provenance; pack lifecycle behind the
-chip's status only, with management in the Packs section; uploads
+preferences in Settings with provenance; pack status at the chip;
+the lifecycle in the Packs section; uploads
 as data acts in the surfaces whose data they change, with pack
 intake in Packs; the write credential presented at the write act
 only; apparatus gated on a pack existing; dangerous acts armed
@@ -97,16 +98,24 @@ The population's displays:
   with the roster-reconciliation cure standing.
 - Grid: does not stand. The grid display was decided against
   (`COMPETITIONS.md` section 15.9). Its re-entry condition: the
-  pack's actual depiction thumbnails on the kit session-cell
-  member, ID no-wrap, a bottom-anchored foot, and Detailed adding
-  a field.
+  pack's actual depiction thumbnails on a session-cell kit
+  member, priced in the coverage census and built at re-entry,
+  ID no-wrap, a bottom-anchored foot, and Detailed adding a
+  field.
 
 ## The default view
 
-The winning mockup (`mockup-hybrid-final.html`, cured form) is the
-default view and the reproduced form. Bounded composition changes
-placement law, not this face: the winner's frames and placements
-stand as default placements, not fixed assignments.
+The winning mockup (`.plans/2026-12-30-ui-rebuild/mockup-hybrid-final.html`,
+cured form) is the default view and the reproduced form. The
+canonical form is pinned by blob
+ae4472ff9e6e94d3210472121c1e9f10d66c1384 at commit 432b6170 on
+this branch; the stress, stress-3d, and fold copies of the same
+stem are non-canonical test derivatives. The precedence rule for
+differing surfaces stands in the index (Source and conversion).
+Bounded composition changes placement law, not this face: the
+winner's Editor Area frames and tile placements stand as default
+placements, not fixed assignments; the Panel is fixed chrome and
+stands outside this clause.
 
 The default view, as ratified: three frames in the Editor Area
 (spatial Sheet leading at Labels; a stacked column of Table over
@@ -145,19 +154,22 @@ Adopted in bounded form (owner ruling, 2026-12-31). The model:
 - Window scroll: the window's stacked column scrolls as one region
   with pane minimums enforced (`COMPETITIONS.md` section 15.1,
   scroll-a). Cures standing: a below-fold pane is announced; the
-  scrollbar stands on the column's right edge; Focus and Queue
-  minimums stand repriced to the measured 426 and 321; the queue's
+  scrollbar stands on the column's right edge; the Focus and
+  Queue pane floors stand at the measured heights 426 and 321
+  (the two minimum contexts stand at Tile roster); the queue's
   internal scroll at its floor is carried in. Window scroll is an
   option: a per-window display-state value with a Preferences
   default (see the backend track, Toggle layout).
 - The new-window face (`COMPETITIONS.md` section 20): a new window
   is an empty pane carrying the tile picker, rendered from the
   tile registry. The picker is a kit member rendered from the
-  registry, never a second list. The nine tiles of the tile
-  roster stand in it; the two chart picks carry distinct glyphs
+  registry, never a second list. The tiles of the tile roster
+  stand in it; the two chart picks carry distinct glyphs
   (bars, clock). Zero-window state: no windows stand, the side
   bars retire, the Panel stands empty, the Status Bar keeps the
-  mounted pack's status. First-run state: the picker stands, both
+  mounted pack's status. The rail stands in the zero state
+  carrying the new-window act; the act opens the empty pane and
+  picker of the new-window face. First-run state: the picker stands, both
   side bars stand empty, the title reads "Inventory Tracker", the
   Status Bar reads "No pack mounted" with a neutral dot. The
   priced limit C14 is closed by this face: its cost is one
@@ -218,7 +230,8 @@ never in frame chrome, and never in a row of its own. Its ruled
 forms: dens-a (`COMPETITIONS.md` section 15.4), with sheet toolbar
 unit widths priced so the row holds. A tile's density control
 stands in its own control row at every size at which the tile
-stands.
+stands. The density act scopes to its own display: changing one
+display's density changes no other display's.
 
 Scope clause: the tile contract does not cover the non-tile
 classes. Chrome portions (the shell frame, Title Bar chrome,
@@ -245,10 +258,19 @@ on the receiving tile.
 - Stale-selection rule (priced limit): selection dies with the
   pack. A dead selection clears to the kit's empty form in every
   consumer in the same act.
+- A selection whose target stands in a pack's new version
+  survives the version change; a selection whose target does not
+  stand in the new version dies with the version and clears as
+  above. A selection whose target is removed inside a standing
+  pack (the asset removal act, backlog G15) dies at the removal
+  act and clears to the kit's empty form in every consumer in
+  the same act.
 - The Settings carve-out's outbound contract stands at Shell
   layout. On a pack version change, every tile in a window
   re-pulls against the new handle in one act, or the window
-  stands on the old handle under the held-store form.
+  stands on the old handle under the held-store form. The
+  held-store state carries no face of its own; it stands in the
+  Status Bar's pack component only.
 - Export scope is the whole standing pack out of the database.
   No selection-scoped export stands.
 
@@ -288,8 +310,15 @@ as shown, except where a larger minimum is stated.
   stand at 340 by 250.
 - Deadline queue: stands after cure. Rows stand in their own
   scroll container; the head carries the count badge only.
+  Declared minimum 340 by 250.
 - Places tree: stands as a tile. Its name stands in one place;
-  counts are data.
+  counts are data. The tree's roster reconciles with the sheet's
+  zones one to one, or as aggregates stated as aggregates. The
+  named mismatches stand disposed under that rule: Wash rack,
+  Parking rows, and Holding area stand in the tree as places
+  naming no zone; PMCS lot, Trailer yard, and Deadline lot stand
+  on the sheet as zones and stand in the tree as stated
+  aggregates.
 - Absence forms stand: a depiction-less stage carries the item's
   name alone; an empty table's count is zero; an empty queue's
   badge is zero; an empty dashboard is empty.
@@ -298,11 +327,20 @@ Contract additions priced into the composition leg: a declared
 minimum per tile, and a tile's density control standing in its own
 control row at every size at which the tile stands.
 
+Minimums stand in two contexts. A tile's declared minimum
+governs pane placement generally. In the default window's
+stacked column under window scroll, the Focus and Queue pane
+floors stand at the measured heights 426 and 321; those figures
+are column floors in that context, not the tiles' declared
+minimums.
+
 ## Saved views
 
 A view is a named saved window arrangement: every open window's
 pane tree, the tile in each pane with its stacks, each tile's
-display-state record, window order, and the fronted window.
+display-state record, each window's display-state values (the
+window-scroll option among them), window order, and the fronted
+window.
 
 Home: the StateStore operational surface (backend item B18). The
 view record is its first specified citizen: one record per view,
@@ -312,6 +350,13 @@ not published and not exported.
 Flows stand in the Title Bar's layout controls, in the Views
 control: save under a user-given name (save-over replaces by CAS),
 load, rename, delete, and list.
+
+The Views control's face composes from standing kit members: the
+list stands as a kit menu carrying one row per view, the fronted
+view marked in its row; save stands as a name field and its act
+at the list's head; rename is an inline field in the view's row;
+delete is an armed act in the row, in the armed form of the
+Settings surface. No member is invented for this control.
 
 Load replaces the window set and restores tiles by identity and
 saved display state. An unbuilt portion or uncarried slice stands
@@ -393,10 +438,17 @@ unpriced.
 The filter form (`COMPETITIONS.md` section 21.1, adopted): one
 filter button stands on the display's own title line, never in
 frame chrome. The full FilterBar stands on demand as an overlay
-card that does not displace the table. The head stack above the
+card that does not displace the table. The overlay carries
+search, density, and the shown count, and opens at the table's
+standing density. The head stack above the
 table reads 36, returning 27.4 from the standing 63.4. Cures
 standing: the overlay is a true overlay; it opens at the table's
 standing density; the button carries a data-tip and an aria-label.
+
+The filter clears from the overlay: a clear act stands in the
+overlay, and the filter button carries the standing filter's
+count as its active indication while a filter stands. Clearing
+publishes an empty filter to the window's tiles in the same act.
 The recorded trap stands as a rule: a control appended to the
 Table view's column head stacks as a new line and returns nothing;
 the title-line row form is the cure, here and in every relocation.
@@ -406,16 +458,23 @@ filter button is the one relocation adopted. Every other common
 control stands where the ratified face puts it.
 
 Search (`COMPETITIONS.md` section 15.10): the grouped palette
-(search-a) stands. Cures: counts stand out of the badge slot; item
-rows carry their place; the palette anchors to its field. Shared
-obligation, standing in neither candidate file and owed: palette
-dismissal (Escape and outside click) is specified at build.
+(search-a) stands, carried by the kit CommandPalette member.
+Cures: counts stand out of the badge slot; item
+rows carry their place; the palette anchors to its field.
+Palette dismissal: Escape closes the palette, an outside click
+closes it, focus returns to the search field, and dismissal
+changes no selection.
 
 Datasheet (`COMPETITIONS.md` section 15.11): the Panel strip
 expands from 96 to 190 for the full datasheet (data-a); blocks
 stand as cards. The 94 standing strip tax is priced. Cures: card
 widths follow content; titles stand whole at both widths; the due
 date stands unbroken. Register item R5 closes on this form.
+
+The expansion act: a control on the Panel strip expands it to
+the full datasheet; the same control collapses it. Expansion is
+a property of the strip, not of the selection: it persists
+across selections and across views until collapsed.
 
 Polarity: no switch stands; polarity is served state only
 (`COMPETITIONS.md` section 15.5). Register item R11 closes. The
@@ -435,7 +494,8 @@ competition form as stated there.
 Target forms are desktop and tablet only. There is no mobile form
 and no below-desktop form; the mobile critic does not run.
 
-FoldRow is the kit's fold member: derived from Steam Power's
+FoldRow is the priced kit fold member (master plan U14):
+derived from Steam Power's
 ListRow, generalized to N columns, one uniform state across a
 table's rows, container-driven. Its contract: fold floors are
 derived at natural single-line measure; no cell wraps in any
@@ -480,9 +540,9 @@ rework landed on dev at 3f3e3251, record c56caa0c):
    (8 strokes stand in the estate in this class).
 
 Standing figures: 301 pack SVGs; 72,115 stroked shapes carry the
-form at the ladder; 749 texts stand out in 284 inventories (323
-label spans, 388 furniture spans; 38 prose lines cut). Geometry
-stands byte-preserved under the restyle.
+form at the ladder; 749 texts stand out: 711 in 284 inventories
+(323 label spans, 388 furniture spans), 38 prose lines cut.
+Geometry stands byte-preserved under the restyle.
 
 Build-phase obligations: the client overlay renderer (priced in
 the master plan, unit U18, at the study's price of about 6 h);
@@ -493,9 +553,10 @@ B38).
 
 Search carries navigation. Keyboard shortcuts are dropped entire;
 no shortcut stands in the rebuild. The search bar stands in the
-Title Bar's Command Center. The search route's providers stand
+Title Bar's Command Center; the search field is the kit
+SearchField. The search route's providers stand
 unspecified in the census (portion P3); the grouped palette form
-stands at Displays, and its dismissal obligation stands there.
+stands at Displays, and its dismissal stands there.
 
 Selection is the navigation act between displays: it is global,
 two-way, and framed by the focus viewer (see the link law).
@@ -521,10 +582,15 @@ or data.
 The UI kit stands and is extended, never reimplemented. Its
 foundation record is `docs/UI-KIT-FUNDAMENTALS.md`, a track file
 in place on dev and main; this track points at it and does not
-copy it. Kit additions priced in the master plan: the FoldRow
-member and its adoptions, the Tooltip, the quick-toolbar group
-form with its seven glyphs, and the overlay renderer named at SVG
-zoom form. The scrollbar stands at 5 px in overlay form
+copy it. The kit of record is main's tree at the build's start
+commit, read fresh at build start; dev is the landing path, not
+the reference. Tiles compose from the kit's standing members,
+Stack and Flow and the QtyStepper first among them (fundamentals
+sections 2 and 3). Kit additions priced in the master plan: the
+FoldRow member and its adoptions, the Tooltip's adoption under
+the naming law (the member stands in the kit), the quick-toolbar
+group form with its seven glyphs, and the overlay renderer named
+at SVG zoom form. The scrollbar stands at 5 px in overlay form
 (fundamentals section 9); its perceptibility proof is a
 build-stage obligation.
 
