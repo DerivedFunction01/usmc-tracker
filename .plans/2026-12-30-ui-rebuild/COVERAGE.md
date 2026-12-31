@@ -104,9 +104,9 @@ from the mockup).
 | --- | --- | --- | --- |
 | B20 | The compiler (one artifact per pack: identity and provenance, population and register tables, served slices, assets, media_mappings, geometry, documents, payloads or volumes, derivations, the measured index set, the verification pass) | buildable | Adoption leg 1 (13 to 19 h, acceptance checks named); layout §3, §8.1 |
 | B21 | Per-publication documents volumes | contract | Annex §13.2 (priced 2 to 4 h as a compiler and attach sub-leg; emission detail is the sub-leg's build content); adopted and carried from the start on the owner's ruling (SPEC.md, pack-model item, as folded at 492647dd) |
-| B22 | The range-reading engine (paged SQLite over an HTTP range VFS) | buildable | Adoption leg 2, a named build item inside its 12 to 18 h, byte bars as its contract |
+| B22 | The range-reading engine (paged SQLite over an HTTP range VFS) | buildable | Adoption leg 2 (20 to 32 h as folded), a named build item inside the leg's 12 to 18 h base, byte bars as its contract |
 | B23 | Client open path and the configuration surface (endpoint, path pattern, token, default pack; HF default instance, Blob second, Motor T default pack) | buildable | Adoption leg 2; study §7.4 |
-| B24 | Hosted serving adapter (publish-time derivation, materialization on resolution, loose-slice read paths retired) | buildable | Adoption leg 3 (4 to 6 h); layout §4.4, §8.2 (5 to 8 h under Form B) |
+| B24 | Hosted serving adapter (publish-time derivation, materialization on resolution, loose-slice read paths retired) | buildable | Adoption leg 3 (7 to 12 h as folded: hosted serving 5 to 8 h, source hygiene 2 to 4 h); layout §4.4, §8.2 |
 | B25 | Server-side source configuration (CARRIAGE_BLOB_BASE_URL, DEFAULT_PACK_ID) | buildable | Adoption leg 3 |
 | B26 | Interim offline engine (sql.js under a size ceiling, explicit deferred state over the ceiling) | buildable | Adoption leg 4i (3 to 5 h); layout §8.3 |
 | B27 | Paged offline engine (SQLite WASM over OPFS) | buildable | Adoption leg 4 (16 to 24 h); a triggered leg under the layout form (any volume over 25 MB, or a slice-latency conviction), layout §8.3 |
@@ -772,3 +772,658 @@ are not read as coverage:
   face): the rebuild's surfaces enter its coverage tree when they
   stand; RP-424 to RP-426's analogues re-run under the behavior
   deferral's end condition (PLAN.md §4).
+
+## Part 6: Composition model: review, challenge, and plan-set pass
+
+Basis. The owner ruled the composition model in the tracker side
+chat, 2026-12-31 06:44 to 06:56 EST (the taskbar rail, windows and
+panes, linked panels, saved views; the Eos, Windows desktop, and
+Power BI characterization; charts as a panel class; the
+size-behavior obligation with graded detail and fixed size
+requirements; the Settings lifecycle carve-out), and directed that
+all of it stand a challenge and a review, and the plan set a
+cohesiveness, drift, and duplicates pass. The review and the
+challenge ran as two independent clean-context passes against the
+rulings as stated and the plan set at dc132087. The composition
+lane's record of the rulings landed during this act at b05509c2
+(SPEC.md, Composition, Panel contract, Saved views, and Charts
+sections; COVERAGE.md conformed). Section 6.5 reconciles the two
+passes against that landed record, item by item: what it answers,
+what stands.
+
+Verdicts at the head. Review: the model stands with convictions
+(15 findings; the load-bearing ones block writing the model into
+SPEC as a replacement until cured). Challenge: the model fails as
+a replacement model in its stated form (17 convictions, three
+fatal), and stands as a direction: a default view plus a bounded
+composition leg, priced separately. Plan-set pass: the set stands
+with cures made in this act (Part 6.6) and named findings carried.
+
+### 6.1 Review record (clean-context, against the standing record)
+
+Verdict: stands with convictions. The core is compatible with the
+standing record (live views onto one population, slice pulls, one
+global two-way selection); the rulings as stated silently
+contradict or leave unspecified load-bearing parts of the ratified
+record. Findings, condensed; each carries its disposition.
+
+1. The term Panel collides with the standing Panel, the selection
+strip (SPEC, Shell layout and Content model; MOCKUP section 4;
+P14). The strip is fixed chrome at a priced 96px, persistent
+across views, paired with the focus viewer; the rulings reuse
+panel as the generic class without stating whether the strip is
+placeable, removable, or duplicable. Load-bearing. Cure: state
+the strip as fixed chrome outside the panel system, or strike
+the fixed-chrome sentence and reprice section 4.
+2. The Activity Bar's priced act is a four-entry display palette
+with an active mark (MOCKUP sections 1, 2, 3.6; P4); the launcher
+act changes the act, the mark's meaning, and the bar's population
+(an icon per panel class is unbounded), and the bottom-edge
+Settings entry is an unstated exception to the launch act.
+Load-bearing. Cure: enumerate the rail's entries under the model,
+define the active mark and what a window is in the web form, and
+carve the Settings entry out of the launch act by name.
+3. Windows are a third nesting level over the ruled frame and tab
+workspace (SPEC, Workspace frames; P16; MOCKUP section 3.6), and
+saved view collides with snapshot (SPEC; residue R2) and with the
+sheet's saved views (R18, gap G22): one term, three referents.
+The side-bars-framable axis (R13) is silently closed or silently
+exempted. Load-bearing. Cure: a mapping table in SPEC (window,
+pane, panel against frame, tab, display; snapshot against saved
+view), one term retired or renamed, the R18 item renamed, R13
+closed explicitly.
+4. The model voids the winner's ratification as the form the
+rebuild reproduces (SPEC head; MOCKUP section 10). A fixed,
+seven-round-cured arrangement cannot stand as exact reproduction
+and as one user composition among unboundedly many; the cures of
+MOCKUP sections 11 and 12 priced against the composite's geometry
+lose their referent. Load-bearing. Cure: amend the SPEC head and
+section 10 in the adopting act (the composite demoted to the
+default saved view and the priced fragment library; the
+ratification transfers to the panel forms and the shell), stating
+which section 11 and 12 cures bind panels wherever placed and
+which were arrangement-specific and lapse.
+5. The dashboard as chart composition contradicts the priced
+dashboard, and the kit has no chart member (P7; MOCKUP section 3,
+road not taken: the kit carries no chart member; P6 prices no
+chart member). Most of the priced dashboard is stat cards, two
+tables, and a readiness bar, not charts. Load-bearing. Cure:
+restate the dashboard as a named default saved view composed of
+panels of enumerated classes, and price the chart member in P6 or
+carry the chart class as a named finding priced at its portion.
+6. Density in per-panel state is ambiguous for instances (two
+standings of one panel kind at different densities are
+inexpressible if state keys by panel identity) and unplaced on
+the new no-search-row classes (R10). Cure: state keyed by
+pane-instance in the view record, class identity a separate
+field; R10 extended to the chart, queue, and viewer panels or
+carried explicitly. (The challenge convicts the cure's key at
+6.2 C10 and restates it; the restated form stands at 6.5.)
+7. The size-behavior menu omits two below-minimum responses the
+record already prices: substitution (the 3D display fronts a
+smaller display; it does not front cropped) and form escalation
+(the strip yields to the full Panel form past its priced maximum).
+Enforced pane minima conflict with user splits and with the
+tablet stacked form, and unrestricted composition recreates the
+round 1 convicted condition (four frames, all below floor) as a
+user-reachable state. Cure: add substitution and form escalation
+to the named responses; state what pane minima bind (split acts,
+recall, or design time only); state the tablet rule when minima
+exceed the viewport.
+8. The link contract is incomplete: item selection, predicate
+filter, and highlight are three payloads, conflated. Filter
+ownership is unstated (a shell-held filter state stands against
+fundamentals sections 5 and 6 unless it is a parameter each panel
+composes into its own slice pull); what an incoming cross-filter
+does to a panel's own filter state is unstated; two chart filters
+together are unstated; the selection and filters on target loss
+(pack switch, unload, publish, exclusion by filter) are unstated.
+The characterization names the conflict (Eos links are item
+links, Power BI links are predicate links, Windows windows are
+unlinked) without a precedence rule. Load-bearing. Cure: typed
+payloads (selection as item id; filter as a named predicate set,
+intersected across sources, layered visibly over a panel's own
+state, never overwriting it; highlight transient and
+unpersisted), carried as slice-pull parameters, plus a
+stale-selection rule.
+9. The model's core is behavior, and the behavior deferral
+(PLAN section 4; fundamentals section 11) bars verifying it the
+way the mockup set was verified. Carried as a named finding: at
+adoption, record that the model's behavior stands unverified by
+design until the deferral ends, with unit tests of the view
+record and link contract as the interim gate (the gate is not
+deferred).
+10. Portions walked against the contract. Fit cleanly: P8, P9,
+P11, P15. Strain: P7 (finding 5); P10 (the model does not cure
+R4); P12 (two standing placements over one selection; R15's
+honest-absence form unnamed for panels); P13 (scene scale
+unruled, R14; the scene source does not exist, B37); P14's
+datasheet remainder (if the full datasheet becomes a panel, R5 is
+cured, and the rulings never say so); P8 and P9 (one population
+table at two sizes with two priced narrowing behaviors; the view
+record must not treat them as two panels). Chrome, not views,
+excluded by name: P1, P2, P3 (search does not move into a pane,
+SPEC, Input and navigation), P4, P5. Substrate: P6. Container:
+P16. Workflows, not views: P18 entire, with gaps G1 to G19 and
+G23 to G26; the derived contract has no act verb, no session
+state, and no rule keeping working state out of saved views.
+Load-bearing in aggregate. Cure: a scope clause in the contract
+(panels are population views; chrome, substrate, container,
+lifecycle, and operational workflows are named non-panels, each
+with its governing contract cited), the P8 and P9 mapping stated,
+and the R5 consequence recorded.
+11. The carve-out has no outbound contract (P17; B1 to B4, B12 to
+B16, B23, B31). Pack switch, unload, and open replace every
+panel's population; a publish completing moves the pointer under
+standing panels; the unconfigured state leaves panels with no
+pack to pull from and saved views with no pack binding; display
+preferences emit from a surface ruled not a link consumer; export
+scope (whole pack against selection-scoped) is unstated.
+Load-bearing. Cure: an outbound clause (the surface emits pack
+identity and version, mounted or unconfigured state, publish
+started and completed, source change, preference change, through
+the shell's standing status channel; panels re-pull or mark
+stale; views record the pack id they were saved under, recall
+against a different pack applying the arrangement only, clearing
+selection and filters; export scope stated).
+12. The carve-out is otherwise consistent and silently re-decides
+nothing; it does not cure R6, R7, or R8, whose forms remain
+unruled entire, now under the added constraint that no Settings
+form work may borrow panel machinery. Carried as a named finding
+on the R6 row.
+13. Standing frontend prices assume the fixed arrangement, and
+the composition machinery is priced nowhere (MOCKUP sections
+11.5, 12.7; P6; Part 5). Composition moves every priced given
+(frame widths, the Secondary Bar's 247px row box and its
+floor argument). Load-bearing for any adoption total. Cure: mark
+arrangement-dependent prices as form prices (valid per panel
+where their width basis re-derives; the queue's unreachable-floor
+argument does not re-derive), and price the composition machinery
+as its own leg before any total is quoted. (The landed record
+prices it at 15 to 23 h; the challenge's accounting stands at
+6.2 C17 and the dispute is recorded at 6.5.)
+14. Window is undefined in the web form, and the view record's
+home is a contract-only StateStore (B18; P16: arrangements are
+client state in every document; R12). Browser windows make
+cross-window link sync and the Title Bar window buttons
+load-bearing and unaddressed; the StateStore's semantics for view
+records (CAS conflicts, audit, holds, the demo reset's reach) are
+unspecified, with a namespace collision against P18 work state.
+Load-bearing. Cure: define window as in-app (the frame
+workspace's successor term), browser windows expressly out; keep
+views as client state, or specify the StateStore view namespace
+and price it.
+15. The three-source characterization does no operative work and
+should not enter the record as a rule: its residues (taskbar
+running-app semantics, Power BI's published-artifact defaults)
+are the sources of findings 2 and 8. Carried as a named finding:
+harmless as a mnemonic; if written in, it carries the precedence
+rule of finding 8.
+
+### 6.2 Challenge record (independent adversarial pass)
+
+Verdict: fails as a replacement model in its stated form. Not as
+a direction: it cannot express one entire portion family, its
+link contract has no terminating semantics, its no-squish
+obligation is jointly unsatisfiable with free composition at
+tablet width, its saved-view record has no contract home, and it
+voids the only ratified form in the record while carrying no
+price. The surviving form is a default view plus a bounded
+composition leg priced separately. Convictions, condensed; each
+carries its disposition.
+
+C1. P18 is not a panel family, and the model has no verb for it.
+A count session (G9: blind entry, frozen comparator,
+tolerance-triggered recount as a linked session, role-separated
+sign-off) is a stateful workflow, not a live view. Composition
+either excludes P18 (its scope claim is false) or includes it (a
+panel can stand mid-blind-entry). Fatal. Cure: portion P18
+before composition; panels ruled view-only, workflows a separate
+surface class with their own placement law, or the model restated
+as governing displays only.
+C2. Working state makes saved views dishonest or destructive.
+The view definition enumerates display state only; a panel
+mid-edit or mid-count carries working state (layout section 2.4),
+and recall over it must discard, park, or refuse, none named. The
+standing record already answers working state under version
+change (migrateWork: rebase, hold, or discard as explicit
+dispositions, never an implicit overwrite); the model invents a
+second, weaker regime that does not cite it. Fatal. Cure:
+saved-view recall never touches working state; recall over dirty
+panels is a named disposition act reusing migrateWork semantics.
+C3. Cross-filter cycles have no termination rule. Filter cycles
+under intersection converge by shrinking the set to empty;
+highlight cycles are harmless, filter cycles are not, and nothing
+states hop count or transitivity. Power BI solves this with
+per-visual interaction editing, which the model does not import.
+High. Cure: propagation defaults to highlight; filter propagation
+is one hop, non-transitive, and a panel never receives its own
+selection back as a filter; per-pair interaction controls priced
+if transitivity is wanted.
+C4. Filter ownership across windows is undefined, and the model's
+globality borrows selection's. Selection is global and ruled;
+filter is not selection. Global filter makes the last clicker
+sovereign over every window; window-scoped filter falsifies the
+linked characterization for filters; panel-scoped filter
+re-raises instance divergence. High. Cure, in the challenge's
+words: selection global (as ruled), filter window-scoped,
+highlight global; or drop linked from the characterization.
+C5. Dead selection targets are unhandled in a versioned
+population (tombstone, pack switch, exclusion by filter); a stale
+id resolving against a same-id row in a new pack is a silent
+wrong-item display. High. Priced as a limit, stated: selection is
+pack-scoped and dies with the pack; a dead selection clears to
+the kit's empty form in every consumer in the same act.
+C6. The no-squish obligation is unsatisfiable under free
+composition at tablet width. The record's arithmetic: the table
+floor at 234px and T1 at 524.5 (MOCKUP section 12.7), the 3D
+stack's minimum its whole stack (section 3), the tablet form
+already retiring the Secondary Bar at 1180px with frames stacked
+at 320px minimum (section 3.6). Two composed columns of floored
+panels exceed the viewport, and the model names no arbiter.
+Fatal. Cure: the split act is the arbiter; a split that would
+push a standing pane below its floor is refused at the act, with
+tabbing as the offered alternative.
+C7. The view record has no home, no version, and no pack binding
+(P16: arrangements are client state in every document; B18 at
+contract level only). A view naming a panel whose form changed
+has no schema version to refuse against (contrast
+pack-row-diff-v1, which checks schema first); recall against
+another pack is undefined; sharing a view is a new contract
+operation hiding inside a noun. High. Cure: the view record
+carries panel-schema version and pack id and refuses on mismatch
+in the section 2.4 and 2.5 form; view sharing is a separate
+priced operation or expressly out.
+C8. The model voids the ratification it claims to reproduce
+(SPEC head; mockup approval = exact reproduction). The winner is
+a specific arrangement cured over seven rounds at the level of
+this composition. High. Priced as a limit, at its size: the
+winner stands as the default view and the only graded
+arrangement; all other arrangements are ungraded by construction,
+and the exact-reproduction rule is amended in words, not silently
+voided.
+C9. Charts are a new kit family, not a panel class, and the
+dashboard is mostly not charts (MOCKUP section 3, road not taken;
+fundamentals section 1 census). The chart class requires a
+member, tokens, density and stress forms, none priced; ruling 3
+re-describes a ratified surface as the thing its record declined
+to build. High. Cure: charts portioned as a kit extension with
+their own priced spec before any chart panel is ruled; the
+dashboard stands as priced until that portion lands.
+C10. The same panel twice breaks the state story. State keyed by
+pane (the review's cure) orphans, migrates, or duplicates under
+split, drag, and close, and the orphan store has no garbage rule.
+Medium. Cure: state keyed by a user-visible instance id created
+at placement, listed and deletable in the view record; pane is
+never a key.
+C11. Graded detail is indistinguishable from squish on the only
+evidence the programme accepts (captures and measures, MOCKUP
+sections 9, 11.5, 12.7; FoldRow's distinction is mechanical:
+floors from natural measure, thresholds from floors, zero wrapped
+cells). Graded detail has no equivalent derivation, and a spec
+can grade away priced keeps at standing sizes. High. Cure:
+grading is a density act under density's law (named grades,
+thresholds derived from content floors, a priced keep per grade),
+no grade fires at or above standing size, and user-set density
+wins over size-driven grade; if the last is rejected, density
+leaves per-panel saved state. (The contract text landed in SPEC
+in this act carries the cure's terms.)
+C12. Fixed-size panels contradict any panel in any pane until one
+law names their fate (refuse, rearrange, overflow, or stand wrong;
+recall onto a smaller screen worsens all four). High. Cure:
+placement and recall share one law: an unmeetable requirement
+refuses the act with the panel named, the tab form offered; a
+panel with no priced tab or retirement form may not declare a
+hard requirement. (Carried into SPEC's panel contract in this
+act, in the same terms.)
+C13. The carve-out has no outbound contract, so lifecycle acts
+ambush open panels. A publish or import completing under open
+windows can leave one window half on version N, half on N+1, the
+mixture the pointer discipline forbids across readers (layout
+sections 2.5, 5.3), recreated inside one window. High. Cure:
+version change is a window-level act; every panel in a window
+re-pulls against the new handle in one act, or the window stands
+on the old handle under the held-store form until the user moves
+it; Settings emits a version notice even though it consumes no
+selection.
+C14. First-run and zero-window states are undesigned, and the
+rail makes them reachable. Medium. Priced as a limit: first run
+and zero-window both stand as the winner arrangement; the rail
+never reaches an empty shell; an empty shell, if wanted, is a new
+surface needing its own mockup round.
+C15. The full datasheet has no home under composition; the term
+collision hides the candidate (the datasheet as a display panel),
+which is the retired full form, and its blocks are operational
+content. Medium. Cure: R5 is decided on its own terms before
+composition; composition inherits the decision.
+C16. Size law is unenforceable under the behavior deferral in the
+composed interior: no capture set enumerates unbounded
+arrangements, and no scanner measures legibility. High. Priced as
+a limit, honestly: size law is enforceable at the act boundary
+(C6 and C12 refusal, code-testable) and inside each panel's own
+forms (FoldRow-class members, unit-testable); between those, in
+the composed interior, it is unenforced and is recorded as
+unenforced rather than as an obligation.
+C17. Cost honesty: the machinery is unpriced, and the record's
+own scale prices it as a programme, not a feature (FoldRow 6 h;
+the overlay renderer about 6 h; the pack adoption 57 to 90 h).
+The window manager, the serializer and its StateStore leg, the
+link bus with cycle law, two-axis grade matrices for 18 portions,
+the chart kit family, and placement law sum plausibly to the
+order of the pack adoption, for a benefit no user task in the
+record requests. High. Priced as a limit, at its size: composition
+is not in the rebuild's feature order (PLAN section 4) until a
+need is named and the machinery is priced leg by leg. (The landed
+record prices the machinery at 15 to 23 h; the reconciliation at
+6.5 records what that price does not carry.)
+
+The review's cures, attacked in the same pass. Typed-payload
+intersection is undefined for aggregate payloads (intersect then
+expand differs from expand then intersect across a version
+change; an empty intersection names no source): payloads are
+item-id sets or named derivation keys, never both, and
+empty-intersection is a named state on the receiving panel.
+Per-instance state keyed by pane is convicted at C10. The default
+saved view inherits C7 entire on day one. The fragment library's
+cures are relational (the toolbar-wrap class cured across
+toolbars as one class; the frame-edge inset at frame level; the
+strip's fit against the frame above and the Status Bar), so the
+demotion stands only with C16's honesty clause: fragments carry
+their priced forms; compositions of them are ungraded.
+
+Hunted and not convicted (known costs, standing). Slice pull per
+panel with no shell population state (composition multiplies
+readers, not root state; the composed-slice kind at layout
+section 2.2 names the shared case). The Settings carve-out as a
+placement ruling (convicted only on its missing outbound half,
+C13). Selection both ways, global (convicted only on the model's
+borrowing of its globality for filters, C4). Chart panels as a
+desire (convicted as unpriced and mis-described, C9). Windows in
+web form (unpriced, not impossible; folded into the alternatives'
+net). The Panel term collision (real, cheap, cured by one
+renaming act; recorded so it is not mistaken for a finding of this
+pass, where the review carries it as finding 1).
+
+### 6.3 Main-window scroll: hunted question, recommendation as competition input
+
+The owner's question (2026-12-31): should the main window be
+allowed to scroll, as an option (per-window, global, or never)?
+The question is mockup-decidable and is being run as a candidate
+set by the competition lane in parallel (owner direction,
+2026-12-31 07:01 EST); the recommendation below stands as that
+competition's input, and the item is carried by the competition's
+graded record, not decided here or by the owner from this text.
+
+The standing locks it argues against: a side bar never scrolls
+with the page (SPEC, Input and navigation); the priced root is a
+100vh flex column with overflow hidden and page scroll barred
+(MOCKUP section 1); the Panel strip is persistent across views,
+standing whichever display is in front (SPEC, Content model); and
+the tablet form already scrolls its workspace as one column
+inside a shell whose bars stand, after a region retires (MOCKUP
+section 3.6). The responsiveness invariant is neutral on scroll;
+arguments from it to either side are spurious.
+
+Recommendation (input to the competition): never as page or
+global scroll; yes as a per-window, opt-in workspace scroll, the
+Editor Area of that window scrolling as one column in the tablet
+form generalized, with Title Bar, Activity Bar, Panel strip, and
+Status Bar never moving. Basis: global scroll is convicted by the
+locks directly (it moves the side bars and abolishes the strip's
+persistence, and no benefit named for it survives that); never in
+any form is convicted by the record itself (the tablet scroll form
+exists and is graded); per-window workspace scroll is the only
+below-minimum response that satisfies the size obligation without
+refusing the user's composition (6.2 C6) or clipping content.
+Price: one per-window boolean in the view record (inheriting
+C7's costs); a critic leg on the scrolled state, with the priced
+keeps re-worded to stands in the window's scroll extent, a real
+weakening of C8's keeps, recorded as one; the split and refusal
+law relaxes to scroll-first, weakening C16's one enforceable
+boundary. In the record's scale it is a small leg (FoldRow class,
+single-digit hours) given the pane machinery exists, and not
+small at all as a reason to build that machinery.
+
+The strongest case for the option not recommended (never, in any
+form): scroll is the universal solvent of size law. The moment a
+window may scroll, every minimum, grade, and priced keep becomes
+unenforceable in practice, because any squish can be re-described
+as the user can scroll; linked live views are valuable because
+they are simultaneously visible, and a panel below a fold is a
+tab with extra steps, so the model will have paid window
+machinery (C17) to reinvent the tab bar. The tablet precedent cuts
+the other way on inspection: tablet scroll was accepted because a
+region retired first, compensation by subtraction, not a general
+licence. On this case, C6's refusal at the act is the design
+working: a composition that cannot stand should not stand.
+
+### 6.4 Panel chrome: the hunt, priced, as competition input
+
+The owner's question (2026-12-31): each panel seems to carry a
+collapse control, tabs, and a title within it; see whether that
+has an alternative placement elsewhere, or whether it becomes its
+own panel config, more like Eos than VS Code, so each panel has
+more room. He names the activity bar and a bottom tabs bar as
+candidate carriers. By his direction (2026-12-31 07:00 and 07:01
+EST) the placement is decided by a mockup competition on the
+hybrid pattern, run by the competition lane; this hunt's priced
+analysis of the four forms stands as the competition's input, and
+the item resolves through the competition's graded record, not
+through any lane pick, this one included.
+
+The standing form, priced honestly: in-panel chrome in the VS
+Code manner the winner carries. Each frame carries its own tab
+bar, the Panel strip carries its header, viewers carry their
+heads. Its cost is a fixed tax per pane: a tab-bar row off the top
+of every pane (at the tablet frame minimum of 320px, on the order
+of a tenth of the pane's height), the panel's own head where it
+has one, and the tax is worst exactly where room is scarcest (a
+chart's title standing against a small pane; the queue's tab and
+title row competing inside the Secondary Bar's 247px row box).
+It also strains the chrome title rule: a panel's name can stand
+in the rail entry, the pane tab, and the panel title at once,
+three standings for one name. What it buys: chrome stands where
+the panel acts, per-panel state (a stack's fronted member, a
+collapse) is visible at the panel, and no shell space is spent.
+
+Alternative A: the activity bar carries panel and window
+switching. Complete placement: the rail carries window entries
+(as landed) and, for the fronted window, its panels; tabs leave
+the panes; title stands in the rail entry (active mark and
+tooltip); collapse is the rail act on the panel's entry. It gives
+back the tab row in every pane and takes rail capacity (the
+standing rail is 48px with four display entries and Settings on
+its bottom edge; a per-panel entry set is unbounded in the same
+way finding 2 of the review convicts) and loads the launcher with
+a second act, fronting against launching, the two-act strain the
+review names at finding 2. The link surface loses its per-pane
+visible home: a stack's members and the standing filter state are
+not visible at the pane. Tablet: the rail stands at tablet, so
+the form survives, with the crowding worse.
+
+Alternative B: a bottom tabs bar carries the tabs. Complete
+placement: a shell tabs bar (above the Status Bar, below the
+Panel strip) carries the fronted window's pane stacks as tabs:
+each tab carries its panel's title and its collapse act; the
+fronted tab's panel fronts in its pane; in-panel tab rows and
+panel titles leave the panes. It gives back the per-pane tax in
+full and takes one full-width shell row on every screen, tablet
+included (a flat cost, bounded and priceable, against a per-pane
+cost that grows with pane count: the bar wins as panes multiply
+and loses at one pane). Names stand once, in the bar, curing the
+triple-standing strain. The bar is also the only alternative that
+gives the link surface a standing visible home: the shared filter
+state and the standing selection's name can stand in the bar,
+where every panel's user can see what is filtering them. Costs:
+three stacked shell rows at the bottom (tabs bar, Panel strip
+above it, Status Bar below) is a shell form no mockup has graded;
+the bar is a new kit member; collapse and tab acts sit one step
+farther from the panel they govern.
+
+Alternative C: the Eos form, panel configuration as its own
+surface. Complete placement: the panel's face is content only (no
+title, no tabs, no collapse standing in it); the panel's identity,
+mode, density, and link declaration are set from a configuration
+surface summoned per panel (a config popover or a config panel in
+the Settings pattern); switching between stacked panels rides one
+of the carriers above (the Eos form answers title, config, and
+collapse, not tabs, and must be paired). It gives back the most
+room: all standing chrome leaves the panel. It takes the most:
+a config surface is a new portion, unpriced in the set, and
+discoverability drops (nothing visible names the panel or its
+mode; the link surface's state has no standing home at all, the
+weakest of the four on that axis). It also collides with a
+standing ruling: the focus viewer's controls stand in icon form
+inside the viewer (the owner's ruling, 2026-12-31, MOCKUP section
+12.4), so the Eos form must carve the viewer's ruled controls out
+of itself or move them against that ruling. Against the carve-out
+it cuts both ways: configuration as a surface rhymes with the
+Settings exception's pattern, and a config surface per panel is
+not the lifecycle surface.
+
+Judgment on the model's own terms (room returned, link
+visibility, rail consistency, tablet, kit standing): the bottom
+tabs bar returns the per-pane tax at a bounded flat cost, cures
+the name standing, and is the only form that houses the link
+surface visibly; the Eos form returns more room at an unpriced
+portion and the weakest link visibility; the rail form spends the
+rail's ruled act. Prices, in the record's scale, as the
+competition's input: the standing form stands priced in the
+winner at zero addition; the bottom tabs bar at a kit member plus
+shell wiring, 4 to 7 h by the FoldRow and Tooltip scale; the rail
+form at 2 to 4 h for the rail extension, carrying the two-act
+defect as its cost; the Eos form at a new portion, 6 to 10 h by
+the overlay renderer and quick-toolbar scale, plus its carve-outs.
+The hunt's recommendation, recorded as input: the bottom tabs bar
+for pane-stack tabs, title, and collapse, with per-panel heads
+standing only where a panel's own controls already stand ruled
+(the viewer's quick toolbar), and the Eos form as the runner-up
+whose strongest case is room and the config-as-surface pattern.
+The competition's graded record carries the item from here.
+
+### 6.5 Alternatives, and reconciliation against the landed record
+
+Alternatives priced on the programme's own measures (kit stays
+and is extended; the responsiveness invariant; mockup approval =
+exact reproduction; priced keeps; the behavior deferral), from the
+challenge:
+
+| Alternative | Does better | Loses | Verdict |
+| --- | --- | --- | --- |
+| Editor-group docking, VS Code manner (frames and tabs as already ruled; no window level) | Everything priced survives; one nesting level the record already carries; no new kit family; no link bus beyond ruled global selection | Multi-window simultaneity; the taskbar launcher | Wins on price, fidelity, and enforceability. The null hypothesis the model never beat; the ruled model must name what windows buy that frames do not |
+| Single-window tabbed form (displays as tabs, no composition) | Maximal on every stated measure; cheapest by an order of magnitude | Simultaneous legibility, the thing seven grading rounds bought | Loses on the record's own grading evidence; note it loses to frames, not specifically to windows |
+| Power BI page-and-report taken whole | The only alternative whose cross-filtering is solved (per-visual interaction controls, named filter ownership); dynamic sizing is native; charts are its kit | User composition entire; the Eos live-view character; the offline-file target; the kit replaced, not extended, barred by SPEC Fundamentals | Wins on the chart and link axis outright; a genuine alternative to price if charts first-class is the real priority |
+| Eos magic sheet taken whole | Composition without the machinery; one surface; no pane tree, no minima-sum problem, no window level to define | Tabular density (FoldRow presupposes a ruled row container); the datasheet pairing; free placement re-opens C16 worse | Wins on composition per price for the sheet and dashboard class; loses as a whole-shell model to editor-group docking |
+
+Reconciliation against the composition record as landed
+(b05509c2). The landed record answers, in whole or part: the
+composition price is named as a plan item at 15 to 23 h (review
+finding 13 and challenge C17, in part: the price carries the rail
+launcher, the pane tree, and the view record; it does not carry
+the chart kit family (C9), the two-axis grade matrices (C11), or
+the link bus's cycle and ownership law (C3, C4), and the dispute
+between the landed price and the challenge's accounting stands
+recorded, not resolved); the snapshot terminology resolves into
+saved views with flows in the Title Bar layout controls, and the
+side-bars axis is closed (finding 3, in part); the view record is
+homed in the StateStore as its first specified citizen, views
+record no pack and restore no selection (finding 11, in part;
+C7, in part: the pack-binding hole is answered by the
+pack-agnostic load with an empty selection; the panel-schema
+version of C7 stands unanswered); the Settings exception to the
+launch act is stated (finding 2, in part); the dashboard stands
+as a composition surface with the winner's summary as its default
+composition and candidate inventory (finding 5, in part; the
+chart member's price stands open, C9). Standing unanswered by the
+landed record: finding 1 in its sharpest form (the landed text
+names the Panel selection strip as fixed chrome and, in its tabs
+bullet, names the strip's placement a default placement of its
+panel, movable like any panel: the two sentences contradict, and
+the adopting act must strike one); finding 4 (SPEC's head still
+names the winner as the form the rebuild reproduces, unamended);
+finding 6 (display state in the view record is carried by panel
+id, so two standings of one panel kind at different states stand
+unresolved against C10's restated key); finding 7's substitution
+and form-escalation forms (the graded and fixed forms landed in
+SPEC's contract in this act; substitution and escalation stand
+unnamed); finding 8 and C3, C4 (the landed link surface names the
+shared filter state and per-panel declarations; hop count,
+transitivity, ownership across windows, and the stale-selection
+rule stand unnamed); finding 10's scope clause (the landed
+contract states the Settings exception; P18 is not exempted by
+name, and C1 stands); finding 11's outbound clause and C13 (no
+version notice to open windows stands in the landed record); C2
+(the landed view record excludes working state from what a view
+captures, which answers the capture half; the recall-over-dirty
+disposition stands unnamed); C5, C6, C14, C15, C16 as stated.
+
+### 6.6 Plan-set pass: cohesiveness, drift, duplicates (already-found items)
+
+State of the pass, named honestly (owner direction, 2026-12-31
+07:01 EST): the full audit is entangled with the owner's
+conversion decision, before him now. If he adopts the conversion,
+the audit folds into it as its verification leg and this pass
+stands down into that act with these findings handed over; if he
+keeps the plan set, the audit runs as commissioned. Either way,
+the already-found items stand below, handed into this landing so
+nothing waits on the decision. The pass as it stands is partial:
+the composition-bearing documents and every operative figure were
+checked; a line-by-line duplicate sweep of MOCKUP.md's priced
+sections against SPEC was not completed inside this act.
+
+Cures made in this act (mechanical, landed with this record):
+PLAN.md sections 1 to 3 stood marked in flight for acts that have
+landed (promotion, strip and frame, fundamentals); restated as
+landed, bodies standing as the acts' record. COVERAGE.md B22
+carried adoption leg 2 at its pre-fold figure and B24 carried leg
+3 at 4 to 6 h against the adoption spec's folded table (20 to
+32 h and 7 to 12 h); restated to the folded figures with their
+composition. SPEC's panel contract gained the graded-detail and
+fixed-requirement forms (6.2 C11 and C12 cures, in the owner's
+06:56 terms), and SPEC's Open items gained the two open items at
+6.3 and 6.4 with their recommendations beside them.
+
+Drift found, carried as findings (not cured here, each with its
+home act): SPEC's head sentence names the winner as the form the
+rebuild reproduces, standing unamended over the composition model
+(finding 4 and C8; the adopting act cures it). The landed
+composition record's internal contradiction on the Panel strip
+(6.5). PACK-MODEL-STUDY.md's combined-file totals (57 to 85 h,
+44 to 66 h) stand operative inside that study's own sections;
+judged a record-form exception, not a duplicate: the study is a
+historical record under its own amendment form, SPEC cites its
+sections 6 and 7 by pointer as standing behind the layout record,
+and the operative totals stand in the adoption spec alone. The
+layout study's section 8 carries its supersession chain in its
+own text (the annex's restatement at section 13.7); examined,
+stands. UI-KIT-FUNDAMENTALS.md on dev and SPEC.md on the plan
+branch state the layout lock twice (fundamentals section 12 and
+SPEC, Shell layout): a structural duplicate of the branch form,
+resolved when the plan lands and the two records fold; named here
+so the landing checks it. MOCKUP.md's priced forms restated in
+SPEC with section pointers (density, the search row, the FoldRow
+choices) are the set's standing form (SPEC normative, MOCKUP the
+priced evidence), examined and justified, not duplicates.
+SCENE-3D-PLAN.md's figures agree with every citation of them in
+COVERAGE (P1 2 h, P2 4 h, the shared leg 6 h, motor-t 6.5 h,
+eaf 7.5 h, P3 5 h): checked, clean. Terminology: window, pane, and
+panel against frame, tab, and display is the pass's largest
+cohesiveness item and stands at finding 3 and 6.5, its mapping
+owed by the adopting act.
+
+### 6.7 What rises to the owner
+
+Named singly, with prices, not smoothed over. (1) The composition
+adoption form: the model as a replacement for the frame workspace,
+or as a bounded composition leg over it (the challenge's surviving
+form), priced at the landed record's 15 to 23 h for the machinery
+it names against the challenge's accounting at 6.2 C17, which
+carries the chart kit family, the grade matrices, and the link law
+as further legs at the record's own scale. (2) The datasheet
+decision (R5) on its own terms before composition inherits it
+(C15). (3) P18's portioning and the model's scope over it (C1):
+displays only, or workflows as a second surface class with their
+own placement law. The scroll and chrome items do not rise here:
+both are carried by the competition lane's graded record under
+the owner's direction, with this record's recommendations standing
+as their input (6.3, 6.4).
