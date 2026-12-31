@@ -364,14 +364,6 @@ export function checkAutodiscoveredScanners(root) {
         continue;
       }
       cmd = [nodeBin, sPath, "--target", root];
-      if (sPath.split("/").pop() === "repo-portability-denylist.mjs") {
-        const trackedRules = join(root, "tools", "gate", "scanners", "portability", "repo-portability-denylist.json");
-        cmd.push("--denylist", trackedRules);
-        const envExtra = (process.env.PORTABILITY_DENYLIST_PATH || "").trim();
-        const localExtra = join(root, ".local", "portability-denylist.json");
-        if (envExtra) cmd.push("--extra-denylist", envExtra);
-        else if (existsSync(localExtra)) cmd.push("--extra-denylist", localExtra);
-      }
     } else {
       cmd = ["python3", sPath, "--target", root];
     }

@@ -1,16 +1,17 @@
 {
   "code": {
     "band_register": {
+      "packs/motor-t/scripts": 10,
       "scripts/gates/e2e": 10,
       "src/core": 11,
       "src/core/domain": 11,
+      "src/core/domain/resilience": 15,
       "src/core/ports/facades": 12,
-      "src/shell": 10,
+      "src/core/queries": 12,
+      "src/ui/layout": 10,
       "src/ui/media": 10,
-      "tests/unit/suites": 15,
       "tools": 10,
       "tools/gate": 13,
-      "tools/gate/scanners": 14,
       "tools/gate/scanners/rendered": 13,
       "tools/gate/sds/scanners": 14
     },

@@ -21,6 +21,21 @@ const EXPLICIT_IMMUTABLE_DATA_EXCLUSIONS = new Set([
   "packs/*/work_packages.json",
   "packs/*/data/spatial-overlay.json",
   "packs/*/data/media-mappings.json",
+  // Generated data named on the same basis as the lockfile above:
+  // compiled pack data and manifests, the release manifest the
+  // release rule regenerates from live builds, and the loop
+  // design's frozen census sets. None carries authored lines.
+  "RELEASE-MANIFEST.json",
+  "docs/qa/loop-design/frozen-sets/evaluation-set.json",
+  "docs/qa/loop-design/frozen-sets/regression-set.json",
+  "packs/common/assets/tools-manifest.json",
+  "packs/eaf/pack-manifest.json",
+  "packs/generic-structures/assets/structure-manifest.json",
+  "packs/motor-t/assets/embedded/arch-hmmwv-arm.json",
+  "packs/motor-t/assets/embedded/arch-hmmwv-cargo.json",
+  "packs/motor-t/assets/embedded/arch-hmmwv-cmd.json",
+  "packs/motor-t/data/figure-decomposition.json",
+  "packs/motor-t/pack-manifest.json",
 ]);
 
 // The carried publications (MTD-07): byte-fixed text extractions of

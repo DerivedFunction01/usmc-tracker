@@ -51,7 +51,10 @@ function listMjsRecursive(dir) {
 function jsArgForm(rel) {
   if (rel.endsWith("typographic-separators.mjs")) return "positional";
   if (rel.endsWith("anti-slop-static.mjs")) return "positional";
-  if (rel.endsWith("repo-portability-denylist.mjs")) return "denylist";
+  // repo-portability-denylist takes the plain target form: the leg
+  // self-reads its sibling structural rules and the provisioned
+  // literal surface; its former --denylist/--extra-denylist args
+  // are retired and fail loudly, so no denylist arg form stands.
   return "target-flag";
 }
 
