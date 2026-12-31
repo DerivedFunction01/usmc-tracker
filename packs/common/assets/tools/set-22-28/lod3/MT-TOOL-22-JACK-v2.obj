@@ -1,6 +1,6 @@
 # MT-TOOL-22-JACK-v2 catalog rebuild proxy (LOD 3)
 # basis: provisional_proxy | dimensional_claim: false
-# reference REF-ULINE-BOTTLE-JACK-LINE: Uline bottle jack line (family): rectangular base, cylindrical reservoir, lifting ram with saddle, side pump c
+# reference REF-SUPPLIER-BOTTLE-JACK-LINE: supplier bottle jack line (family): rectangular base, cylindrical reservoir, lifting ram with saddle, side pump c
 o MT-TOOL-22-JACK-v2
 v -0.10305 0.01800 -0.09000
 v -0.10305 0.01800 0.09000

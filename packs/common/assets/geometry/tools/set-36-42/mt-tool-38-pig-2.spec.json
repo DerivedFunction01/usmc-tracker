@@ -29,10 +29,10 @@
  },
  "reference_sources": [
   {
-   "id": "REF-ULINE-SPILL-KIT-LINE",
+   "id": "REF-SUPPLIER-SPILL-KIT-LINE",
    "tier": "primary",
    "type": "supplier_product_page",
-   "locator": "Uline spill kit line (family; the register identity is New Pig): wheeled spill-kit chest with hinged lid, latches and side handles; form follows the published line construction",
+   "locator": "Supplier spill kit line (family; the register identity is New Pig): wheeled spill-kit chest with hinged lid, latches and side handles; form follows the published line construction",
    "status": "supported",
    "privacy_excluded": false
   }
@@ -94,7 +94,7 @@
   }
  ],
  "unverified_or_proxy_notes": [
-  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-ULINE-SPILL-KIT-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-SUPPLIER-SPILL-KIT-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
  ],
  "reuse_check": {
   "existing_repo_candidates_checked": true,

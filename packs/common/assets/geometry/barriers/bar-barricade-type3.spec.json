@@ -27,10 +27,10 @@
  },
  "reference_sources": [
   {
-   "id": "REF-ULINE-BARRICADE-LINE",
+   "id": "REF-SUPPLIER-BARRICADE-LINE",
    "tier": "primary",
    "type": "supplier_product_page",
-   "locator": "Uline Type III barricade line: 8 ft barricade with three striped rails on twin uprights with flanged skid feet; form follows the published line construction at the standing envelope",
+   "locator": "Supplier Type III barricade line: 8 ft barricade with three striped rails on twin uprights with flanged skid feet; form follows the published line construction at the standing envelope",
    "status": "supported",
    "privacy_excluded": false
   },
@@ -116,7 +116,7 @@
   }
  ],
  "unverified_or_proxy_notes": [
-  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-ULINE-BARRICADE-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-SUPPLIER-BARRICADE-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
  ],
  "required_verification_views": [
   "ortho_front_+Z",

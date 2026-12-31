@@ -1,6 +1,6 @@
 # MT-TOOL-03-GMTK-v3 catalog rebuild proxy (LOD 0)
 # basis: provisional_proxy | dimensional_claim: false
-# reference REF-GRAINGER-HARD-CASE-LINE: Grainger hard-case / tool-kit line (family): rotationally molded carry case with lid ribs, latches, hinges and
+# reference REF-SUPPLIER-HARD-CASE-LINE: supplier hard-case / tool-kit line (family): rotationally molded carry case with lid ribs, latches, hinges and
 o MT-TOOL-03-GMTK-v3
 v -0.39750 0.33720 -0.24315
 v -0.39750 0.33720 0.00000

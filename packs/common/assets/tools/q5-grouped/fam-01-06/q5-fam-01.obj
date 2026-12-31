@@ -1,6 +1,6 @@
 # Q5-FAM-01 catalog rebuild proxy: Socket & Drive Bit Archetype
 # basis: provisional_proxy | dimensional_claim: false
-# reference REF-GRAINGER-PROTO-WESTWARD: Grainger Proto/Westward hand-tool line form
+# reference REF-SUPPLIER-PROTO-WESTWARD: supplier Proto/Westward hand-tool line form
 o Q5-FAM-01
 v -0.00900 0.01250 0.01250
 v 0.01100 0.01250 0.01250

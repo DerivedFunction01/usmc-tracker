@@ -1,6 +1,6 @@
 # Q5-FAM-03 catalog rebuild proxy: Ratchet / Extension / Breaker Bar Archetype
 # basis: provisional_proxy | dimensional_claim: false
-# reference REF-GRAINGER-PROTO-WESTWARD: Grainger Proto/Westward hand-tool line form
+# reference REF-SUPPLIER-PROTO-WESTWARD: supplier Proto/Westward hand-tool line form
 o Q5-FAM-03
 v -0.08150 0.00800 0.00000
 v -0.08338 0.00800 0.00824

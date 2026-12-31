@@ -4,7 +4,7 @@
   "display_name": "Heritage Tool Cabinet, 40 in, 7 Full-Width Drawers, No Wheels",
   "asset_class": "structure",
   "fidelity_tier": "provisional_proxy",
-  "owner_determination_notes": "First model authored in the supplier-catalog cures tranche C (2026-12-25) from the family's catalog anchor under the owner's rule that non-military items with a civilian equivalent come from Grainger or Uline. Tolerances follow the grounded form (max of tolerance_abs_m=0.005 and tolerance_pct=1.0).",
+  "owner_determination_notes": "First model authored in the supplier-catalog cures tranche C (2026-12-25) from the family's catalog anchor under the owner's rule that non-military items with a civilian equivalent come from the supplier. Tolerances follow the grounded form (max of tolerance_abs_m=0.005 and tolerance_pct=1.0).",
   "coordinate_convention": {
     "units": "meters",
     "up_axis": "+Y",

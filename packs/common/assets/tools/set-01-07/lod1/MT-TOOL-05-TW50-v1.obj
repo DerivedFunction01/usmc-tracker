@@ -1,6 +1,6 @@
 # MT-TOOL-05-TW50-v1 catalog rebuild proxy (LOD 1)
 # basis: provisional_proxy | dimensional_claim: false
-# reference REF-GRAINGER-CDI-TORQUE: Grainger CDI torque wrench line (family): electronic torque wrench with ratchet head, flex yoke, LCD pod and r
+# reference REF-SUPPLIER-CDI-TORQUE: supplier CDI torque wrench line (family): electronic torque wrench with ratchet head, flex yoke, LCD pod and r
 o MT-TOOL-05-TW50-v1
 v -0.22740 0.01600 0.00000
 v -0.22978 0.01600 0.01041

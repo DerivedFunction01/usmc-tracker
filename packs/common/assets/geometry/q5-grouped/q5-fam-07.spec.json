@@ -29,10 +29,10 @@
  },
  "reference_sources": [
   {
-   "id": "REF-GRAINGER-PROTO-WESTWARD",
+   "id": "REF-SUPPLIER-PROTO-WESTWARD",
    "tier": "primary",
    "type": "supplier_product_page",
-   "locator": "Grainger Proto / Westward hand-tool lines (family archetype): the archetype's representative form follows the published hand-tool line construction; no single model number exists to pin for an archetype",
+   "locator": "Supplier Proto / Westward hand-tool lines (family archetype): the archetype's representative form follows the published hand-tool line construction; no single model number exists to pin for an archetype",
    "status": "supported",
    "privacy_excluded": false
   }
@@ -82,7 +82,7 @@
   }
  ],
  "unverified_or_proxy_notes": [
-  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-PROTO-WESTWARD); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-SUPPLIER-PROTO-WESTWARD); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
  ],
  "reuse_check": {
   "existing_repo_candidates_checked": true,

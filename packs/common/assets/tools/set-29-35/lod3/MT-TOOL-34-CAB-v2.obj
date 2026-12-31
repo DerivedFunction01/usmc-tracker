@@ -1,6 +1,6 @@
 # MT-TOOL-34-CAB-v2 catalog rebuild proxy (LOD 3)
 # basis: provisional_proxy | dimensional_claim: false
-# reference REF-ULINE-H-8421: Uline modular drawer cabinet line, H-8421 anchor (Lyon-built): 30 in W x 28-1/4 in D x 59-1/4 in H frame class
+# reference REF-SUPPLIER-DRAWER-CABINET: supplier modular drawer cabinet line (Lyon-built): 30 in W x 28-1/4 in D x 59-1/4 in H frame class
 o MT-TOOL-34-CAB-v2
 v -0.58460 0.49010 -0.82500
 v -0.58460 0.49010 0.00000

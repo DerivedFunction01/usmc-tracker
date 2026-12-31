@@ -1,6 +1,6 @@
 # Q5-FAM-08 catalog rebuild proxy: Gauge / Caliper / Measuring / Inspection Archetype
 # basis: provisional_proxy | dimensional_claim: false
-# reference REF-GRAINGER-PROTO-WESTWARD: Grainger Proto/Westward hand-tool line form
+# reference REF-SUPPLIER-PROTO-WESTWARD: supplier Proto/Westward hand-tool line form
 o Q5-FAM-08
 v -0.07500 0.00900 -0.00250
 v -0.07500 0.00900 0.00250

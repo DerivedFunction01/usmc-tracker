@@ -29,10 +29,10 @@
  },
  "reference_sources": [
   {
-   "id": "REF-GRAINGER-POWERMIG-210MP",
+   "id": "REF-SUPPLIER-POWERMIG-210MP",
    "tier": "primary",
    "type": "supplier_product_page",
-   "locator": "Lincoln Electric POWER MIG 210 MP (Grainger line; the model named in Segment D): compact MIG welder cabinet with front control panel, display, two control knobs, euro torch socket, top handle and side vents; form follows the manufacturer's published form at the standing envelope",
+   "locator": "Lincoln Electric POWER MIG 210 MP (supplier line; the model named in Segment D): compact MIG welder cabinet with front control panel, display, two control knobs, euro torch socket, top handle and side vents; form follows the manufacturer's published form at the standing envelope",
    "status": "supported",
    "privacy_excluded": false
   }
@@ -100,7 +100,7 @@
   }
  ],
  "unverified_or_proxy_notes": [
-  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-POWERMIG-210MP); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-SUPPLIER-POWERMIG-210MP); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
  ],
  "reuse_check": {
   "existing_repo_candidates_checked": true,

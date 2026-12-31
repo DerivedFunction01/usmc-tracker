@@ -31,10 +31,10 @@
  },
  "reference_sources": [
   {
-   "id": "REF-GRAINGER-CDI-TORQUE",
+   "id": "REF-SUPPLIER-CDI-TORQUE",
    "tier": "primary",
    "type": "supplier_product_page",
-   "locator": "Grainger CDI torque wrench line (family): electronic torque wrench with ratchet head, flex yoke, LCD pod and ribbed grip; the register's own CDI 2503MFRMH stands in Segment D",
+   "locator": "Supplier CDI torque wrench line (family): electronic torque wrench with ratchet head, flex yoke, LCD pod and ribbed grip; the register's own CDI 2503MFRMH stands in Segment D",
    "status": "supported",
    "privacy_excluded": false
   }
@@ -138,7 +138,7 @@
   }
  ],
  "unverified_or_proxy_notes": [
-  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-CDI-TORQUE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-SUPPLIER-CDI-TORQUE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
  ],
  "remediated_in_wave3a": false,
  "remediation_note": "Normalized Z-up to Y-up grounded (y_min=0.0000 m).",

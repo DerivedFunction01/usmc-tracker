@@ -27,10 +27,10 @@
  },
  "reference_sources": [
   {
-   "id": "REF-ULINE-TEMP-FENCE-LINE",
+   "id": "REF-SUPPLIER-TEMP-FENCE-LINE",
    "tier": "primary",
    "type": "supplier_product_page",
-   "locator": "Uline temporary fence panel line: 10 ft chain-link panel in a tubular galvanized frame on weighted block feet with corner clamps; form follows the published line construction at the standing envelope",
+   "locator": "Supplier temporary fence panel line: 10 ft chain-link panel in a tubular galvanized frame on weighted block feet with corner clamps; form follows the published line construction at the standing envelope",
    "status": "supported",
    "privacy_excluded": false
   },
@@ -96,7 +96,7 @@
   }
  ],
  "unverified_or_proxy_notes": [
-  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-ULINE-TEMP-FENCE-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-SUPPLIER-TEMP-FENCE-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
  ],
  "required_verification_views": [
   "ortho_front_+Z",

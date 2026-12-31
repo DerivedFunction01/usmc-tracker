@@ -1,6 +1,6 @@
 # MT-TOOL-47-MIG-v3 catalog rebuild proxy (LOD 2)
 # basis: provisional_proxy | dimensional_claim: false
-# reference REF-GRAINGER-POWERMIG-210MP: Lincoln Electric POWER MIG 210 MP (Grainger line; the model named in Segment D): compact MIG welder cabinet wi
+# reference REF-SUPPLIER-POWERMIG-210MP: Lincoln Electric POWER MIG 210 MP (supplier line; the model named in Segment D): compact MIG welder cabinet wi
 o MT-TOOL-47-MIG-v3
 v -0.15240 0.02000 -0.20945
 v -0.15240 0.02000 0.20945

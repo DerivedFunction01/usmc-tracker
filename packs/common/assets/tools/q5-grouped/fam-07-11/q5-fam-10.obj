@@ -1,6 +1,6 @@
 # Q5-FAM-10 catalog rebuild proxy: Kit Storage Case / Drawer / Tray / Pouch Archetype
 # basis: provisional_proxy | dimensional_claim: false
-# reference REF-GRAINGER-PROTO-WESTWARD: Grainger Proto/Westward hand-tool line form
+# reference REF-SUPPLIER-PROTO-WESTWARD: supplier Proto/Westward hand-tool line form
 o Q5-FAM-10
 v -0.21000 0.17806 -0.06800
 v -0.21000 0.17806 0.06800

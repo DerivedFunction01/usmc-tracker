@@ -31,10 +31,10 @@
  },
  "reference_sources": [
   {
-   "id": "REF-GRAINGER-HARD-CASE-LINE",
+   "id": "REF-SUPPLIER-HARD-CASE-LINE",
    "tier": "primary",
    "type": "supplier_product_page",
-   "locator": "Grainger hard-case / tool-kit line (family): rotationally molded carry case with lid ribs, latches, hinges and drawer faces, the Pelican-case form the census names for the GMTK case",
+   "locator": "Supplier hard-case / tool-kit line (family): rotationally molded carry case with lid ribs, latches, hinges and drawer faces, the Pelican-case form the census names for the GMTK case",
    "status": "supported",
    "privacy_excluded": false
   }
@@ -114,7 +114,7 @@
   }
  ],
  "unverified_or_proxy_notes": [
-  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-HARD-CASE-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-SUPPLIER-HARD-CASE-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
  ],
  "remediated_in_wave3a": false,
  "remediation_note": "Normalized Z-up to Y-up grounded (y_min=0.0000 m).",

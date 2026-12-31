@@ -31,10 +31,10 @@
  },
  "reference_sources": [
   {
-   "id": "REF-GRAINGER-4EB18",
+   "id": "REF-SUPPLIER-MULTIMETER",
    "tier": "primary",
    "type": "supplier_product_page",
-   "locator": "Fluke 87V Industrial Multimeter, Grainger #4EB18 (read 2026-12-25): 201 x 98 x 52 mm with holster, LCD with analog bargraph, central rotary selector dial, four input jacks along the bottom edge, tilt stand; proportions follow Fluke's published mechanical specifications at the standing kit envelope",
+   "locator": "Fluke 87V Industrial Multimeter (read 2026-12-25): 201 x 98 x 52 mm with holster, LCD with analog bargraph, central rotary selector dial, four input jacks along the bottom edge, tilt stand; proportions follow Fluke's published mechanical specifications at the standing kit envelope",
    "status": "supported",
    "privacy_excluded": false
   }
@@ -102,7 +102,7 @@
   }
  ],
  "unverified_or_proxy_notes": [
-  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-4EB18); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-SUPPLIER-MULTIMETER); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
  ],
  "remediated_in_wave3a": false,
  "remediation_note": "Normalized Z-up to Y-up grounded (y_min=0.0000 m).",

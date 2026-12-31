@@ -1,6 +1,6 @@
 # MT-TOOL-09-TW38-v1 catalog rebuild proxy (LOD 1)
 # basis: provisional_proxy | dimensional_claim: false
-# reference REF-GRAINGER-CDI-TORQUE: Grainger CDI torque wrench line (family): 3/8 in drive torque wrench with fixed ratchet head, slim shaft and k
+# reference REF-SUPPLIER-CDI-TORQUE: supplier CDI torque wrench line (family): 3/8 in drive torque wrench with fixed ratchet head, slim shaft and k
 o MT-TOOL-09-TW38-v1
 v -0.16295 0.01200 0.00000
 v -0.16432 0.01200 0.00689

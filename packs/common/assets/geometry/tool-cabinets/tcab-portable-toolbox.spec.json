@@ -4,7 +4,7 @@
   "display_name": "Portable Steel Tool Box, 21 in, Lift-Out Tray Form",
   "asset_class": "structure",
   "fidelity_tier": "provisional_proxy",
-  "owner_determination_notes": "First model authored in the supplier-catalog cures tranche C (2026-12-25) from the family's catalog anchor under the owner's rule that non-military items with a civilian equivalent come from Grainger or Uline. Tolerances follow the grounded form (max of tolerance_abs_m=0.005 and tolerance_pct=1.0).",
+  "owner_determination_notes": "First model authored in the supplier-catalog cures tranche C (2026-12-25) from the family's catalog anchor under the owner's rule that non-military items with a civilian equivalent come from the supplier. Tolerances follow the grounded form (max of tolerance_abs_m=0.005 and tolerance_pct=1.0).",
   "coordinate_convention": {
     "units": "meters",
     "up_axis": "+Y",
@@ -27,10 +27,10 @@
   },
   "reference_sources": [
     {
-      "id": "REF-ULINE-TOOLBOX",
+      "id": "REF-SUPPLIER-TOOLBOX",
       "tier": "primary",
       "type": "supplier_product_page",
-      "locator": "Uline/Grainger portable steel tool box form (21 in hip-roof box: lidded body, two front draw latches, centre carry handle); the form the register's loose toolboxes (ITM-00552, ITM-01223) read against.",
+      "locator": "supplier portable steel tool box form (21 in hip-roof box: lidded body, two front draw latches, centre carry handle); the form the register's loose toolboxes (ITM-00552, ITM-01223) read against.",
       "status": "provisional_proxy",
       "privacy_excluded": false
     }

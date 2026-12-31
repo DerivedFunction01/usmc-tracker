@@ -31,10 +31,10 @@
  },
  "reference_sources": [
   {
-   "id": "REF-ULINE-JACK-STAND-LINE",
+   "id": "REF-SUPPLIER-JACK-STAND-LINE",
    "tier": "primary",
    "type": "supplier_product_page",
-   "locator": "Uline jack stand line (family): tripod base with braces and foot pads, center sleeve, pin-adjusted extension post and saddle; form follows the published line construction",
+   "locator": "Supplier jack stand line (family): tripod base with braces and foot pads, center sleeve, pin-adjusted extension post and saddle; form follows the published line construction",
    "status": "supported",
    "privacy_excluded": false
   }
@@ -102,7 +102,7 @@
   }
  ],
  "unverified_or_proxy_notes": [
-  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-ULINE-JACK-STAND-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-SUPPLIER-JACK-STAND-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
  ],
  "remediated_in_wave3a": true,
  "remediation_note": "Removed visibly floating pin_collar_bosses_t26_l* block; added welded cylindrical retainer collar on lock pin; rotated Z-up to Y-up grounded.",
