@@ -14,9 +14,11 @@ Captures and measures stand in the lane workspace,
 ~/workspace/chrome-competition-lane/ (candidates/ as built,
 captures/, measures-chrome.txt); the candidate files stand in
 this folder beside the hybrid mockups. Every winner below is
-ruled by competition, pending the owner's ratification.
+ruled by competition; the owner's ratification stands recorded
+at section 18.
 
-Test bed for every candidate: mockup-hybrid-final.html, the
+Test bed for every candidate: mockup-hybrid-final.html — the
+canonical mockup, carrying every candidate's cured form; the
 ratified winner composition, byte-identical across the slate
 (SHA-256 verified at the chrome rounds' close). Candidates
 differ from the bed only in their item. Grading: clean-context
@@ -461,8 +463,9 @@ tile member where COVERAGE prices the kit's session cell
 form; the density levels change tile scale but add no field
 at Detailed, a zoom wearing density's form. Re-entry
 condition, named for the record: a future candidate whose
-tiles carry the pack's actual depiction thumbnails, on the
-session cell member, with ID no-wrap and a bottom-anchored
+tiles carry the pack's actual depiction thumbnails, on a
+session-cell kit member, priced in the coverage census and
+built at re-entry, with ID no-wrap and a bottom-anchored
 foot, and a Detailed level that adds a field, is a new claim
 to challenge on dominance alone. Disposition: R4 closes as
 not standing; SPEC's display list is conformed by this record
@@ -909,8 +912,8 @@ composite.
   candidate observably satisfying the launcher rule at every
   face, at the least machinery: one roster surface rendered
   from the tile registry, and one rail entry per window. Its
-  faces: new is an empty pane carrying the picker (the nine
-  tiles of section 19); zero is no windows, the side bars
+  faces: new is an empty pane carrying the picker (the tiles
+  of section 19); zero is no windows, the side bars
   retired, the Panel standing empty, the Status Bar keeping
   the mounted pack's status; first is the picker standing,
   both side bars standing empty, the title reading Inventory

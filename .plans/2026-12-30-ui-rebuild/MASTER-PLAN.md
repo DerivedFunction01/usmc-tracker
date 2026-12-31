@@ -11,6 +11,10 @@ Archived sources stand in `archive/` and are cited, never edited.
 - Features are added one at a time, in the owner's reorder, each
   against the spec he locks for it. A gated-green, self-contained
   delta lands as soon as it is green.
+- The canonical mockup stands at
+  `.plans/2026-12-30-ui-rebuild/mockup-hybrid-final.html`:
+  builders reproduce it as the default view; the frontend track
+  carries its form.
 - The gate is the definition of done: `npm run check` green and
   each unit's named test scripts green, with zero waivers, zero
   allowlist padding, and zero weakened rules.
@@ -182,8 +186,9 @@ Source: the frontend track (Fundamentals, Responsive row) and
   generalized to N columns at the Responsive row contract, and
   its adoption by the three standing tabular surfaces named
   there.
-- U15, Tooltip: 2 h. The kit tooltip member carrying the viewer
-  and icon-control naming law.
+- U15, Tooltip adoption: 2 h. The kit's standing Tooltip member
+  adopted under the viewer and icon-control naming law; the
+  price is the adoption, not the member's creation.
 - U16, Quick-toolbar group form and seven glyphs: 2 h. The group
   form curing the segmented container's overflow defect, with
   its seven glyphs.
@@ -198,7 +203,9 @@ unit price.
 Source: the frontend track (SVG zoom form) and
 `archive/SVG-SCALING-STUDY.md`. The rework stands landed (dev
 3f3e3251): 301 SVGs restyled with geometry byte-preserved, 749
-texts out into 284 inventories, zero text elements standing.
+texts out: 711 into 284 inventories (323 label spans, 388
+furniture spans), 38 prose lines cut, zero text elements
+standing.
 
 - U17, Adoption completion: about 6 h at the study's price for
   alternative A as it applies to remaining surfaces. Carries the
