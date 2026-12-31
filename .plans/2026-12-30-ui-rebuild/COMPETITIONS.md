@@ -223,8 +223,8 @@ Each open item in SPEC and COVERAGE with a form choice in it
 ran as a small candidate set on the same bed and discipline:
 two to three candidates per item, one clean-context Challenge
 critic per item or pair, a winner or a named tie per item.
-Winners are ruled by competition, pending the owner's
-ratification. Cures named under a winner stand as build
+Winners are ruled by competition and ratified (section 18).
+Cures named under a winner stand as build
 obligations on its form.
 
 ### 15.1 The window scroll question (SPEC open item)
