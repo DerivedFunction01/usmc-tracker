@@ -15,7 +15,7 @@ parallel lanes, and arms its successors in the plan so they fire
 on this act's completion without a new commission.
 
 Coordinator todo: follow-on-grouping-act-2026-12-27 (bundle
-2026-12-23-gemini-handoff-master-plan), armed at the 15-minute
+the external-handoff master plan of 2026-12-23), armed at the 15-minute
 progress-checkpoint cadence.
 
 ## Enumeration basis

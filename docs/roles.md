@@ -62,7 +62,7 @@ Checklists it executes: the settled set at `docs/personas.md` (the standpoints i
 
 How its loop turns: at critic rounds over rendered builds, beside the round critic in `docs/loop-flow.md` (The programme loop). Inputs: the rendered face and the persona set. Outputs: case verdicts on the round's record.
 
-## Gemini-critic leg
+## External-critic leg
 
 Charge: the external-side critic carriage: its findings enter this programme as evidence to check, never as verdicts inherited.
 

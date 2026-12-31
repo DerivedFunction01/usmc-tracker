@@ -2,7 +2,7 @@
 # entity_id BAY-06-ZONE-STATION
 # basis proxy
 # dimensional_claim false
-# reference REF-GRAINGER-WORKSTATION-LINE: Grainger workstation canopy line (family): column-framed work station with canopy roof, rear wall, workbench and overhea
+# reference REF-SUPPLIER-CANOPY-STATION-LINE: supplier canopy station line (family): column-framed work station with canopy roof, rear wall, workbench and overhea
 # lod 0
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 v -2.12000 0.05000 -1.62000

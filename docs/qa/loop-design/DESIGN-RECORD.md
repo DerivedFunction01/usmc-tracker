@@ -13,7 +13,7 @@ stood catalog-only at birth under the loop-design plan's Decision D2;
 this programme is the first to take it into carriage. The design is
 run over the standing loop's whole apparatus as the follow-on
 grouping act of 2026-12-27 leaves it: the master plan bundle
-(2026-12-23-gemini-handoff-master-plan), the follow-on grouping plan
+(the external-handoff master plan of 2026-12-23), the follow-on grouping plan
 and its carriages, the instance declarations
 (`docs/instances/harsh_ui_critic.json` and the prose record at
 `docs/qa/harsh-ui-critic/instances/inventory-tracker.md`), the gap
