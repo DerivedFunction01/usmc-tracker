@@ -23,12 +23,12 @@
     "spec_json": {
      "path": "geometry/support-b/sup-04-rotary-hammer.spec.json",
      "bytes": 1593,
-     "sha256": "3ad99acc8ab49447ab3357879da845bd0938950a91ef70afbaf02488d21d6470"
+     "sha256": "929f57f933d796eb01dbc7f6130278445ad754d95f65278767a572816dfc1d87"
     },
     "obj": {
      "path": "q3c/support-b/sup-04-rotary-hammer.obj",
      "bytes": 8861,
-     "sha256": "91eeccece97b22465ffb255e50c939e67e83b38f195d2f52bf3184e70e337df7"
+     "sha256": "abb6601b8ad4b1608be69c5c8155c471ada5591ed72964a143ebb6b13cbe576c"
     }
    }
   },

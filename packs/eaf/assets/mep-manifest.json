@@ -24,12 +24,12 @@
     "obj": {
      "path": "obj/mep/mep-exit-sign-illuminated.obj",
      "bytes": 9736,
-     "sha256": "5bae2f1fa961b912523fa45aa18aac32a014f23ddd08cc077cad5bc18815a97c"
+     "sha256": "042804a37396077299ac7b9381316250d33ee315334524d8ce06becb56dfa3fc"
     },
     "spec_json": {
      "path": "geometry/mep/mep-exit-sign-illuminated.spec.json",
      "bytes": 2175,
-     "sha256": "1d92c5941e5176d818f058b8fe28320aa241681ccbb469638e7d5ed866bdabf8"
+     "sha256": "1cdb5acf192017132465431f4bbfc191cf684c88d907689eaad99c19dc52a3d1"
     }
    }
   }

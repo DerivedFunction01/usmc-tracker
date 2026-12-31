@@ -44,12 +44,12 @@
   {
    "path": "assets/bay-06-manifest.json",
    "bytes": 1482,
-   "sha256": "d4b3a5acb6289a38b8f38f2ef4b4f99d3291982bbce271b9fe53464c6fdcdc62"
+   "sha256": "e542bf5f9999ae7614fdf9088846e85f2759414c58ec2efc7dd7b44ac84e3b0e"
   },
   {
    "path": "assets/clusters/bay-06/bay-06-worktable-cart.obj",
-   "bytes": 7733,
-   "sha256": "dc6e5536b8a6a8d8fdaa20ebe1a763d5ce38ca2d5b77bc521c3d2a5a4ab3c322"
+   "bytes": 7739,
+   "sha256": "2849fd31eb7898c95c000facd2072b72df7b6f97ee2911c551b432f87cb6f5b8"
   },
   {
    "path": "assets/clusters/bay-06/bay-06-zone-station-front.svg",
@@ -68,8 +68,8 @@
   },
   {
    "path": "assets/clusters/bay-06/lod1/bay-06-worktable-cart.obj",
-   "bytes": 10024,
-   "sha256": "d3d3e658102a143d63903183fb679fbe03adbf343b0e6e168d44a368e4bdc1f3"
+   "bytes": 10030,
+   "sha256": "edc5f34a056bad8b8100e20603ce354b0f5d7a96b7bea09c537cb10190c0a8a4"
   },
   {
    "path": "assets/clusters/bay-06/lod1/bay-06-zone-station.obj",
@@ -78,8 +78,8 @@
   },
   {
    "path": "assets/clusters/bay-06/lod2/bay-06-worktable-cart.obj",
-   "bytes": 8734,
-   "sha256": "718514083fad0aa7b88e9167de3e02c474f46b1af6c08ceab2a24a06652e8ae1"
+   "bytes": 8740,
+   "sha256": "fa83fdb9e5212cc81681a645a01c07570825f627a7b59b0fd6e5abbde60cf787"
   },
   {
    "path": "assets/clusters/bay-06/lod2/bay-06-zone-station.obj",
@@ -88,8 +88,8 @@
   },
   {
    "path": "assets/clusters/bay-06/lod3/bay-06-worktable-cart.obj",
-   "bytes": 9529,
-   "sha256": "6cb82f0012e25cf65e4a42606c3fa73ee7fdd7bd39a469b5639cb08b19d88e7b"
+   "bytes": 9535,
+   "sha256": "6ea250167653748e0c93dbc92f3f72ef9c9615016f97632886e3b4c0d2026195"
   },
   {
    "path": "assets/clusters/bay-06/lod3/bay-06-zone-station.obj",
@@ -103,13 +103,13 @@
   },
   {
    "path": "assets/clusters/etched-tool/etched-shadowboard-rack.obj",
-   "bytes": 14251,
-   "sha256": "b05d8e617c891a0dcb605fb470dc6c84d48f59b9fcec401905ac42dfd5c4d0b4"
+   "bytes": 14257,
+   "sha256": "838eae13b33d9c2137e67ae3fa889e491b9995fba85d88d00517797ca9d5174c"
   },
   {
    "path": "assets/clusters/etched-tool/etched-tool-tray-module.obj",
    "bytes": 12180,
-   "sha256": "f2da9b8393bbdda3b97edeb216ac8534a4d068c6fbea8f3fae6d27e979f63a3e"
+   "sha256": "5673a87065e9cd2f673e3f24c9f259b33a939f47a2b166717450e27f5ba62b0e"
   },
   {
    "path": "assets/clusters/etched-tool/etched-tool-tray-module-top.svg",
@@ -118,33 +118,33 @@
   },
   {
    "path": "assets/clusters/etched-tool/lod1/etched-shadowboard-rack.obj",
-   "bytes": 12130,
-   "sha256": "7ec1b5793fdd33637852ec4c8b2c4ad6872c0a97e95b47d84220675679c4dc4b"
+   "bytes": 12136,
+   "sha256": "76467cd005ca13aeb31ce50168227ccd9cbf04ad4b89e628bb52f39bf6b979d7"
   },
   {
    "path": "assets/clusters/etched-tool/lod1/etched-tool-tray-module.obj",
    "bytes": 10823,
-   "sha256": "f00c13dfffc268f9112bd8bda117b725aca5d10e206a961eef7c6e71f122f4bb"
+   "sha256": "17e8c87958fb5aff0f86890954b363fea8d5e2d2a2b40e54d1883b832edd1c30"
   },
   {
    "path": "assets/clusters/etched-tool/lod2/etched-shadowboard-rack.obj",
-   "bytes": 14251,
-   "sha256": "b05d8e617c891a0dcb605fb470dc6c84d48f59b9fcec401905ac42dfd5c4d0b4"
+   "bytes": 14257,
+   "sha256": "838eae13b33d9c2137e67ae3fa889e491b9995fba85d88d00517797ca9d5174c"
   },
   {
    "path": "assets/clusters/etched-tool/lod2/etched-tool-tray-module.obj",
    "bytes": 12385,
-   "sha256": "0f1856d8d3cf4226c92f41216144ec1003d594b3af9a6e647f181b9daec6cbe0"
+   "sha256": "9253ff888b37f8bd657d2171dccf6ddb8637f23a65dd17233be1d8d0ce472be6"
   },
   {
    "path": "assets/clusters/etched-tool/lod3/etched-shadowboard-rack.obj",
-   "bytes": 12130,
-   "sha256": "7ec1b5793fdd33637852ec4c8b2c4ad6872c0a97e95b47d84220675679c4dc4b"
+   "bytes": 12136,
+   "sha256": "76467cd005ca13aeb31ce50168227ccd9cbf04ad4b89e628bb52f39bf6b979d7"
   },
   {
    "path": "assets/clusters/etched-tool/lod3/etched-tool-tray-module.obj",
    "bytes": 10719,
-   "sha256": "362b9f55ce5dc27ddf73d2e5532f0ff640de9fbd815593a57d244224741fc801"
+   "sha256": "5950dc20363081b7fa193b9c16329d70620d1e7ec28514a9dae63b2dbb08018b"
   },
   {
    "path": "assets/clusters/gm-1-gm-2/gm-1-station-cabinet-front.svg",
@@ -153,8 +153,8 @@
   },
   {
    "path": "assets/clusters/gm-1-gm-2/gm-1-station-cabinet.obj",
-   "bytes": 8960,
-   "sha256": "1e5cf17d924e182fd515236b590b4b8b53dd7f60a2172f19f3a81a8569839ef2"
+   "bytes": 8959,
+   "sha256": "5574f6c710dcfb26e4ad6e17d13702c9c2cb99855ea362214765e4cc2716e5a4"
   },
   {
    "path": "assets/clusters/gm-1-gm-2/gm-1-station-cabinet-top.svg",
@@ -168,43 +168,43 @@
   },
   {
    "path": "assets/clusters/gm-1-gm-2/gm-2-station-cabinet.obj",
-   "bytes": 8342,
-   "sha256": "babc48569f352d4edfbdcc36e7886ba86fd6ff8f51b69bd10ba84b4d998820b6"
+   "bytes": 8341,
+   "sha256": "13b6bf702f4622a0290b04df37177ccb17182336a7aec88c4c065a2e4651219a"
   },
   {
    "path": "assets/clusters/gm-1-gm-2/lod1/gm-1-station-cabinet.obj",
-   "bytes": 11410,
-   "sha256": "d3484cb1005e4b6e0eecd752e96b00edd6feadb6d0efe60d7d6ca56fcb6fe674"
+   "bytes": 11409,
+   "sha256": "6086ed214718832f06e07dddd5d9c8a42faa154f8241c803fd338a0ac65bb9fd"
   },
   {
    "path": "assets/clusters/gm-1-gm-2/lod1/gm-2-station-cabinet.obj",
-   "bytes": 11088,
-   "sha256": "4f943772b44b82c76120fd7cd0ac25f6a4081dc6c05f439cd5e69a3c0e8a1fb4"
+   "bytes": 11087,
+   "sha256": "796ed329d5af693cc0a924fedd2d0a358ec1089a8701d67306b26e05ba898d32"
   },
   {
    "path": "assets/clusters/gm-1-gm-2/lod2/gm-1-station-cabinet.obj",
-   "bytes": 10362,
-   "sha256": "de5c8d3aa389b558472860ff72e48f756452bb2c3374c17dec9b05297fbc8486"
+   "bytes": 10361,
+   "sha256": "092164601a75fe5a4f0d624f76e65f5e2fe1598478ca67cbd16a23983a4c7cc8"
   },
   {
    "path": "assets/clusters/gm-1-gm-2/lod2/gm-2-station-cabinet.obj",
-   "bytes": 8342,
-   "sha256": "babc48569f352d4edfbdcc36e7886ba86fd6ff8f51b69bd10ba84b4d998820b6"
+   "bytes": 8341,
+   "sha256": "13b6bf702f4622a0290b04df37177ccb17182336a7aec88c4c065a2e4651219a"
   },
   {
    "path": "assets/clusters/gm-1-gm-2/lod3/gm-1-station-cabinet.obj",
-   "bytes": 10707,
-   "sha256": "6ad269d19e4dfe427495e764968deff40f366a1e8edd3fabe235a8c04e55677a"
+   "bytes": 10706,
+   "sha256": "0f1732555a26429a2ffe65acc08d78d649e6084b565fc1756009d9bf6974ec94"
   },
   {
    "path": "assets/clusters/gm-1-gm-2/lod3/gm-2-station-cabinet.obj",
-   "bytes": 11088,
-   "sha256": "4f943772b44b82c76120fd7cd0ac25f6a4081dc6c05f439cd5e69a3c0e8a1fb4"
+   "bytes": 11087,
+   "sha256": "796ed329d5af693cc0a924fedd2d0a358ec1089a8701d67306b26e05ba898d32"
   },
   {
    "path": "assets/clusters/grey-shelf-misc/grey-shelf-generic-bin.obj",
-   "bytes": 3355,
-   "sha256": "1dfa239638ef014aade8b2d03028fe2f779d0c2ebc07eaa36b7e4c2be14bba3d"
+   "bytes": 3361,
+   "sha256": "6e4e41b0c71694b6f632a82ca7e07d9cb6deb06a75748b241184323c90ee1506"
   },
   {
    "path": "assets/clusters/grey-shelf-misc/grey-shelf-generic-bin-side.svg",
@@ -218,8 +218,8 @@
   },
   {
    "path": "assets/clusters/grey-shelf-misc/grey-shelf-rack-unit.obj",
-   "bytes": 12285,
-   "sha256": "f52537bba4afee056f60f2bb62eb67d15b6d6ad2e8e578bbb84f3787fece6461"
+   "bytes": 12291,
+   "sha256": "9337b2be67814a9b4c6b9561e0edf602dc638b08dcb6f0a8b83508ea95eee251"
   },
   {
    "path": "assets/clusters/grey-shelf-misc/itm-01200-snapon-multimeter-front.svg",
@@ -233,13 +233,13 @@
   },
   {
    "path": "assets/clusters/grey-shelf-misc/lod1/grey-shelf-generic-bin.obj",
-   "bytes": 2465,
-   "sha256": "57928d4b7ea2e7283a9c72ce58abd2789d99b41554fc1f05ad16aaaf26eae6e0"
+   "bytes": 2471,
+   "sha256": "e18471f6d583a613d97d985a34e317153387e326fa4e82a3faa02ae17c956a2b"
   },
   {
    "path": "assets/clusters/grey-shelf-misc/lod1/grey-shelf-rack-unit.obj",
-   "bytes": 16239,
-   "sha256": "279feb0ab065a84090583b42393ec743614c8526990c54cc09f80a474a2dc6bd"
+   "bytes": 16245,
+   "sha256": "ca083affae74a7b45bc5c4d484ade9f471a7aca5d7cd010d346d4e3cd391a22a"
   },
   {
    "path": "assets/clusters/grey-shelf-misc/lod1/itm-01200-snapon-multimeter.obj",
@@ -248,13 +248,13 @@
   },
   {
    "path": "assets/clusters/grey-shelf-misc/lod2/grey-shelf-generic-bin.obj",
-   "bytes": 3355,
-   "sha256": "1dfa239638ef014aade8b2d03028fe2f779d0c2ebc07eaa36b7e4c2be14bba3d"
+   "bytes": 3361,
+   "sha256": "6e4e41b0c71694b6f632a82ca7e07d9cb6deb06a75748b241184323c90ee1506"
   },
   {
    "path": "assets/clusters/grey-shelf-misc/lod2/grey-shelf-rack-unit.obj",
-   "bytes": 12086,
-   "sha256": "4c7703540797a1759b171fc8fc7b5da162299b2c51f4004ecfdfecbafc006aee"
+   "bytes": 12092,
+   "sha256": "db3aaca21b1a73a89841762d4967538f7720e04a1e657e3398db80c3029cb335"
   },
   {
    "path": "assets/clusters/grey-shelf-misc/lod2/itm-01200-snapon-multimeter.obj",
@@ -263,13 +263,13 @@
   },
   {
    "path": "assets/clusters/grey-shelf-misc/lod3/grey-shelf-generic-bin.obj",
-   "bytes": 2465,
-   "sha256": "57928d4b7ea2e7283a9c72ce58abd2789d99b41554fc1f05ad16aaaf26eae6e0"
+   "bytes": 2471,
+   "sha256": "e18471f6d583a613d97d985a34e317153387e326fa4e82a3faa02ae17c956a2b"
   },
   {
    "path": "assets/clusters/grey-shelf-misc/lod3/grey-shelf-rack-unit.obj",
-   "bytes": 16630,
-   "sha256": "0b52eddefd69d3a733d51771a17086cf2188464bac36d05f8771ecf882110410"
+   "bytes": 16636,
+   "sha256": "f74fcb10ff0dd52117b7ec4ccc679aa3cf88a9e4e69d1daa465d2dfa7e80df48"
   },
   {
    "path": "assets/clusters/grey-shelf-misc/lod3/itm-01200-snapon-multimeter.obj",
@@ -279,22 +279,22 @@
   {
    "path": "assets/containers-manifest.json",
    "bytes": 2123,
-   "sha256": "e6218ac3455f76d975cb61a9882dcbdf652a3759afdb6e9ce60a55d88a8cefdc"
+   "sha256": "46a8b9048debb3bd8bb413ee9622e4b5fb74a3be27849b0b323627d5e0a99964"
   },
   {
    "path": "assets/etched-tool-manifest.json",
    "bytes": 1552,
-   "sha256": "788281a0c5205567ef442e08ec9f59a73c0830a7823772095d93599c14d043ff"
+   "sha256": "6e8094cc7f9e7483d6997a13bd8b28ee981c83d53d2b4c7569623351b26c99fc"
   },
   {
    "path": "assets/exteriors-manifest.json",
    "bytes": 985,
-   "sha256": "a014c61fb7994bac6315decd8eb86aae66c2246d9d143c67c8202bffb0684a8b"
+   "sha256": "3a9f873892dd835e238dce1e43659a2eb95ab3f7fa6c470756dcc8b0001529b8"
   },
   {
    "path": "assets/geometry/bay-06/bay-06-worktable-cart.spec.json",
-   "bytes": 1560,
-   "sha256": "e3a682887867c317cd18d79ae9697736b7d0dc89d1234048e7c4f54c67306326"
+   "bytes": 1569,
+   "sha256": "12dacd12d596de62fbdd18f016494e455846b13e7c7460e614bae2f29af2ff0a"
   },
   {
    "path": "assets/geometry/bay-06/bay-06-zone-station.spec.json",
@@ -303,53 +303,53 @@
   },
   {
    "path": "assets/geometry/containers/cnt-01-quadcon.spec.json",
-   "bytes": 1555,
-   "sha256": "fb2b790465bd22260c845c90dd58e3f132219e0fe5ba0ad86f1716ac528731fa"
+   "bytes": 1547,
+   "sha256": "cf9709bc7bab49c81c24dffd59beecbffe3f7ecdbb2ef6339a430c736f193aba"
   },
   {
    "path": "assets/geometry/containers/cnt-02-pallet-box.spec.json",
-   "bytes": 1553,
-   "sha256": "2c408db0f8dd03c639f97718c54f007d9778def4ff4cfb1bd035c8b8b27d5a1d"
+   "bytes": 1562,
+   "sha256": "6e1e15701629e9b8d883411f5f0c015f5e966ee28472ac64c5c7dc3ca938efc9"
   },
   {
    "path": "assets/geometry/containers/cnt-03-toolbox-crate.spec.json",
-   "bytes": 1683,
-   "sha256": "c975b0fa34a38f90376df6f79e51bce74bb3068fcc5746e937e924756e6057da"
+   "bytes": 1682,
+   "sha256": "01c7bf646847c215a013c496239e0b9f5efd93e30d7272a0e573eaa04c537ffe"
   },
   {
    "path": "assets/geometry/etched-tool/etched-shadowboard-rack.spec.json",
-   "bytes": 1546,
-   "sha256": "866897e373f8dbf5e62f8ee0aed0d22611028617d96a3322f4d53becdd7454fe"
+   "bytes": 1555,
+   "sha256": "38846dba79b1715760483319cd96a83a39c01f8a84b5c8f2cb888230349bf927"
   },
   {
    "path": "assets/geometry/etched-tool/etched-tool-tray-module.spec.json",
    "bytes": 1630,
-   "sha256": "f65cd436abe6a77044daa90d2662c52bf9b5d8210b34a2949ca4b776bc9f9973"
+   "sha256": "ef8a85992b2dbb0e72e75f2467130c7064d47a54148c5b568c5f31e9a666c8fc"
   },
   {
    "path": "assets/geometry/exteriors/exterior-stair-loading-dock.spec.json",
    "bytes": 2648,
-   "sha256": "d920cac1ca8531d45cf4d4960bee1e82f7cad90f8ea5c8f3f6e4476fe534627a"
+   "sha256": "1a62e7f89c5d20e0d08e121204b15b511e148ac146af65e160599f668e66b351"
   },
   {
    "path": "assets/geometry/gm-1-gm-2/gm-1-station-cabinet.spec.json",
-   "bytes": 1554,
-   "sha256": "08b48795f336c84a20f275237614e6a55ac537dd002c3228fcd0df6688cb395f"
+   "bytes": 1564,
+   "sha256": "b59d24f665e6e2df03a75d917e21a533fa8b2b67d03fdfd2f05e6635fd04a07c"
   },
   {
    "path": "assets/geometry/gm-1-gm-2/gm-2-station-cabinet.spec.json",
-   "bytes": 1541,
-   "sha256": "f168bd64e05c99f885b2d733523a8d3b870e83b034c0cbb88a9f939c21408daf"
+   "bytes": 1551,
+   "sha256": "3ce800c89b8b9fa85738464ac92cea0b83b0d2c610dda5ac6d443f04a711f95a"
   },
   {
    "path": "assets/geometry/grey-shelf-misc/grey-shelf-generic-bin.spec.json",
-   "bytes": 1478,
-   "sha256": "d0cb1b0f5c8bd92ae424d4fb950b5fb9cfbcaaf512bc1075213a6e86770ec8e3"
+   "bytes": 1487,
+   "sha256": "a5619c34715fac495ccf6589ae268ecc56de945a0372445c50557da8576809c5"
   },
   {
    "path": "assets/geometry/grey-shelf-misc/grey-shelf-rack-unit.spec.json",
-   "bytes": 1489,
-   "sha256": "40859341e585fd7ca445d0bf79b3eaa03449527e03c460e003a7539314a57aff"
+   "bytes": 1506,
+   "sha256": "5f69ac3b65ad229151f2afcf0a346e53958e5a442fd021799ff6e8c11eafcd68"
   },
   {
    "path": "assets/geometry/grey-shelf-misc/itm-01200-snapon-multimeter.spec.json",
@@ -359,7 +359,7 @@
   {
    "path": "assets/geometry/interiors/int-toilet-urinal-suite.spec.json",
    "bytes": 2296,
-   "sha256": "64157713c3aa995822ca94c21e047644e7978a506c2788b3f2270b2cddc2014f"
+   "sha256": "7aa1fbe8299fcca6034bf4d107053565a4b4a605e5814a25b7fac91d93ec52ea"
   },
   {
    "path": "assets/geometry/major/maj-06-vipir-l204.spec.json",
@@ -374,7 +374,7 @@
   {
    "path": "assets/geometry/mep/mep-exit-sign-illuminated.spec.json",
    "bytes": 2175,
-   "sha256": "1d92c5941e5176d818f058b8fe28320aa241681ccbb469638e7d5ed866bdabf8"
+   "sha256": "1cdb5acf192017132465431f4bbfc191cf684c88d907689eaad99c19dc52a3d1"
   },
   {
    "path": "assets/geometry/obj/dcp-f83.spec.json",
@@ -634,22 +634,22 @@
   {
    "path": "assets/geometry/support-a/sup-01-generator.spec.json",
    "bytes": 1612,
-   "sha256": "edb6af7ba7391826b831b1e410d3640ec14ac8d00709c0b23bca9babcbc4f263"
+   "sha256": "995a3157818d389c9b6762fafd2acb4c034ff32722fa887d3cc1422cc95cfd3f"
   },
   {
    "path": "assets/geometry/support-a/sup-02-fluid-hazmat.spec.json",
    "bytes": 1553,
-   "sha256": "fdcc712ab65ed0929b8b8d9c2845f0f306b4638f9d89dc37ec44a072e5692ac7"
+   "sha256": "a7bcb9d93557b87933a17a74deec71933892033c4cf6ac17522a1e6beb04bb16"
   },
   {
    "path": "assets/geometry/support-a/sup-03-bottle-jack.spec.json",
-   "bytes": 1542,
-   "sha256": "34ec87d65d7b03faffc47e79b1223777c29bde8f06d5d0d9c31ddb4d37c6120f"
+   "bytes": 1551,
+   "sha256": "890e03a28ec7d23245cabdd473036193fb14469a0ce267ac72002b48d98032c6"
   },
   {
    "path": "assets/geometry/support-b/sup-04-rotary-hammer.spec.json",
    "bytes": 1593,
-   "sha256": "3ad99acc8ab49447ab3357879da845bd0938950a91ef70afbaf02488d21d6470"
+   "sha256": "929f57f933d796eb01dbc7f6130278445ad754d95f65278767a572816dfc1d87"
   },
   {
    "path": "assets/geometry/support-b/sup-05-pull-test-kit.spec.json",
@@ -659,17 +659,17 @@
   {
    "path": "assets/gm-1-gm-2-manifest.json",
    "bytes": 1503,
-   "sha256": "1cd13141cb14043f28749f2da56287104df8890578b45985d0b3bc07a310ece0"
+   "sha256": "455c2eb836b879ab8bdb3d0552137f3374ab4799686673b0e81ed40f7a01f7ad"
   },
   {
    "path": "assets/grey-shelf-misc-manifest.json",
    "bytes": 2950,
-   "sha256": "5dd856ee2b28360f0f3ce8327fc925303cbe4cdee3b0f9fb2910801b3caab56e"
+   "sha256": "261859cd899df144db99c13bf682a1b9473594024ad73b8ac3d47c0ef7848396"
   },
   {
    "path": "assets/interiors-manifest.json",
    "bytes": 1117,
-   "sha256": "2444a06568880dd4115e3761e24ce36093c9038a3a494787507161d2ed872aff"
+   "sha256": "b1c156f66e9fc439af2464009529b2798c24b40056db3bcb523281f043b5a304"
   },
   {
    "path": "assets/major-manifest.json",
@@ -679,7 +679,7 @@
   {
    "path": "assets/mep-manifest.json",
    "bytes": 935,
-   "sha256": "abda75d154666266ca91474a94f87ef46e40154948aa25561941a94af84eb42a"
+   "sha256": "12ec8b5d7c943d1648b6db8b587ed853992a11c3011d8b3fbbbe6dd52a2ac419"
   },
   {
    "path": "assets/obj/Q1/m31-outer-shell.obj",
@@ -699,17 +699,17 @@
   {
    "path": "assets/obj/exteriors/exterior-stair-loading-dock.obj",
    "bytes": 17626,
-   "sha256": "187b98183523aa2ae4da02b9f5b4451968342b4a8c8e967456229589444ae01b"
+   "sha256": "e9da97679b5fe83423db7b36af9d69db81002c8da2acfc274a4e84f06d2d641f"
   },
   {
    "path": "assets/obj/interiors/int-toilet-urinal-suite.obj",
    "bytes": 12674,
-   "sha256": "a16fe988ab038e4804206db70eb44b097e04ab4bda4fc3727e5ebd8a3fbdf0ea"
+   "sha256": "44336cf4bdd68cf3168a5a48599b5c03b0a26ff5b239dfcfcd5e9dbd50ba9924"
   },
   {
    "path": "assets/obj/mep/mep-exit-sign-illuminated.obj",
    "bytes": 9736,
-   "sha256": "5bae2f1fa961b912523fa45aa18aac32a014f23ddd08cc077cad5bc18815a97c"
+   "sha256": "042804a37396077299ac7b9381316250d33ee315334524d8ce06becb56dfa3fc"
   },
   {
    "path": "assets/obj-manifest.json",
@@ -773,8 +773,8 @@
   },
   {
    "path": "assets/q3c/containers/cnt-01-quadcon.obj",
-   "bytes": 24770,
-   "sha256": "0e769fa01cc8719b716d6f0bc6f03aeba241f2f5749e2ca129e10135070c73b9"
+   "bytes": 24762,
+   "sha256": "3be13613231003a233c02ba3dc7fdc53071a59eef59cee612bfb87de03176557"
   },
   {
    "path": "assets/q3c/containers/cnt-01-quadcon-side.svg",
@@ -793,8 +793,8 @@
   },
   {
    "path": "assets/q3c/containers/cnt-02-pallet-box.obj",
-   "bytes": 5166,
-   "sha256": "0c4dfc49fb9b376327953859e5110446910331c496a3ae2c4be04731ada9832a"
+   "bytes": 5172,
+   "sha256": "5e8e753946240ecfe99faa87c007d2a754f7ae63d88ed94de1c3f96ff061e10c"
   },
   {
    "path": "assets/q3c/containers/cnt-02-pallet-box-side.svg",
@@ -813,8 +813,8 @@
   },
   {
    "path": "assets/q3c/containers/cnt-03-toolbox-crate.obj",
-   "bytes": 11720,
-   "sha256": "792e2c8e0bb421509c198f44dd7020e397b3642607c69afaf3dac7ab0f73cd5b"
+   "bytes": 11713,
+   "sha256": "4350ce886983d3d434c5df0e9a8cdc5b3707485cf653c91e1d5b3ac4e71ca9a3"
   },
   {
    "path": "assets/q3c/containers/cnt-03-toolbox-crate-side.svg",
@@ -828,33 +828,33 @@
   },
   {
    "path": "assets/q3c/containers/lod1/cnt-02-pallet-box.obj",
-   "bytes": 8999,
-   "sha256": "3b382b8b178b5fe2f6c15b0824e9b7866a65f0a7d16e6da64154256bd7fc547c"
+   "bytes": 9005,
+   "sha256": "4c3db7527d89b01b699c05bcd21d269062409fd026b99794cc547734b33b8c8b"
   },
   {
    "path": "assets/q3c/containers/lod1/cnt-03-toolbox-crate.obj",
-   "bytes": 16637,
-   "sha256": "6c3f0cf4a46b9b9afba81a50bf315a5f6c457529e9dcbabefae6916cd0d7e42d"
+   "bytes": 16630,
+   "sha256": "3c101e5d311305471940e32ceb5d0e7ceddc81e0dfc7b2d3ff4995dc7f3e936a"
   },
   {
    "path": "assets/q3c/containers/lod2/cnt-02-pallet-box.obj",
-   "bytes": 5166,
-   "sha256": "0c4dfc49fb9b376327953859e5110446910331c496a3ae2c4be04731ada9832a"
+   "bytes": 5172,
+   "sha256": "5e8e753946240ecfe99faa87c007d2a754f7ae63d88ed94de1c3f96ff061e10c"
   },
   {
    "path": "assets/q3c/containers/lod2/cnt-03-toolbox-crate.obj",
-   "bytes": 13114,
-   "sha256": "e9ae374d1965edde5078ed72ea08a3da345a7133df792ef4d09312de5bbe4afb"
+   "bytes": 13107,
+   "sha256": "a062269d91561aed79753fc6e03bfcf15e4d86acbc6755878bc5e7521ed60ba6"
   },
   {
    "path": "assets/q3c/containers/lod3/cnt-02-pallet-box.obj",
-   "bytes": 8999,
-   "sha256": "3b382b8b178b5fe2f6c15b0824e9b7866a65f0a7d16e6da64154256bd7fc547c"
+   "bytes": 9005,
+   "sha256": "4c3db7527d89b01b699c05bcd21d269062409fd026b99794cc547734b33b8c8b"
   },
   {
    "path": "assets/q3c/containers/lod3/cnt-03-toolbox-crate.obj",
-   "bytes": 15940,
-   "sha256": "5a9879fba302ca996efabecd5c3b8c32bdfd512b24448655cd61d7be50b1e0d3"
+   "bytes": 15933,
+   "sha256": "14234504ad59a7c9bab508807bd63b06706c0bc62eb0ed5e7c036f532375cc09"
   },
   {
    "path": "assets/q3c/major/maj-06-vipir-l204-front.svg",
@@ -898,18 +898,18 @@
   },
   {
    "path": "assets/q3c/support-a/lod1/sup-03-bottle-jack.obj",
-   "bytes": 9141,
-   "sha256": "23ed6bc69fd819478cbc74684240af4b467fc2cf8c26d396a532e1ef29eaa262"
+   "bytes": 9147,
+   "sha256": "a211bd5d863fc3f9fe7070020ecbdc4076a6690948d4818c01e3faae4a94e05f"
   },
   {
    "path": "assets/q3c/support-a/lod2/sup-03-bottle-jack.obj",
-   "bytes": 10399,
-   "sha256": "3536819f17532e8d61a18e60f45b2c0f0747119de01834c5547a211a5ebc05a4"
+   "bytes": 10405,
+   "sha256": "a3bda431e234a08f5b68163cc1f12168e39a324612a3f29eb2f795582cc56cd3"
   },
   {
    "path": "assets/q3c/support-a/lod3/sup-03-bottle-jack.obj",
-   "bytes": 8275,
-   "sha256": "8a781edcc1a65a9f81bf1bbacd4b7e1075ebd180c44b1cd9dbb44c2108132346"
+   "bytes": 8281,
+   "sha256": "dcb691fd483e55a5de3c6fb1d5c78e2e25df79ce4097b7cba9b66a158a398d64"
   },
   {
    "path": "assets/q3c/support-a/sup-01-generator-front.svg",
@@ -919,7 +919,7 @@
   {
    "path": "assets/q3c/support-a/sup-01-generator.obj",
    "bytes": 16096,
-   "sha256": "fc555ded1623197402fcb650235a47efcb3c7f78a88c266fe1582da3d72b8c4c"
+   "sha256": "0dd5ec9dcb1faef1e8060b3f16079897ca63aceca75746b2ba69a548dfb953ba"
   },
   {
    "path": "assets/q3c/support-a/sup-01-generator-side.svg",
@@ -939,7 +939,7 @@
   {
    "path": "assets/q3c/support-a/sup-02-fluid-hazmat.obj",
    "bytes": 14276,
-   "sha256": "f5a64dd06e9cd9122f977c865db1e0aebaa3e80b4334b6e866f42edae6e4e710"
+   "sha256": "ac1021cec8028424ff9067ad316a214e0004c81ebf79ecdaea7270b2cd43da60"
   },
   {
    "path": "assets/q3c/support-a/sup-02-fluid-hazmat-side.svg",
@@ -958,8 +958,8 @@
   },
   {
    "path": "assets/q3c/support-a/sup-03-bottle-jack.obj",
-   "bytes": 8671,
-   "sha256": "515c2131cfe5cc0eb6013ce4a0e71ff1ae85c40ded29f5282e99291fa34a9a9f"
+   "bytes": 8677,
+   "sha256": "2311bd31733af78d7a2dd3910c9b36fc2bf8663cc38d7242d41d4db259ef9734"
   },
   {
    "path": "assets/q3c/support-a/sup-03-bottle-jack-side.svg",
@@ -974,7 +974,7 @@
   {
    "path": "assets/q3c/support-b/lod1/sup-04-rotary-hammer.obj",
    "bytes": 6732,
-   "sha256": "9ea3074b4d52c80c04b867b54045fc56b71c98a6e26067c5fa7398f016fc3c41"
+   "sha256": "648a6505823b9283509f117c06ec3af630b12afd3a815575c10cc82adf3ae181"
   },
   {
    "path": "assets/q3c/support-b/lod1/sup-05-pull-test-kit.obj",
@@ -984,7 +984,7 @@
   {
    "path": "assets/q3c/support-b/lod2/sup-04-rotary-hammer.obj",
    "bytes": 8065,
-   "sha256": "cb16ee6be493ce4071543f1df92faf65c8865fb86942f227addb51fc47d151d2"
+   "sha256": "dd349f67bd1238fc6840f2f96ab2250052db0dfa70b7a9a75ff969e737b7f9be"
   },
   {
    "path": "assets/q3c/support-b/lod2/sup-05-pull-test-kit.obj",
@@ -994,7 +994,7 @@
   {
    "path": "assets/q3c/support-b/lod3/sup-04-rotary-hammer.obj",
    "bytes": 8330,
-   "sha256": "4e217a20a7cae4647c614f92e14585b4964436b0b9a546132dff5a11332e1fbb"
+   "sha256": "5fb82e8e3754297a02fc0ecf5625a57492783618769df1f7a047640cf32d4838"
   },
   {
    "path": "assets/q3c/support-b/lod3/sup-05-pull-test-kit.obj",
@@ -1009,7 +1009,7 @@
   {
    "path": "assets/q3c/support-b/sup-04-rotary-hammer.obj",
    "bytes": 8861,
-   "sha256": "91eeccece97b22465ffb255e50c939e67e83b38f195d2f52bf3184e70e337df7"
+   "sha256": "abb6601b8ad4b1608be69c5c8155c471ada5591ed72964a143ebb6b13cbe576c"
   },
   {
    "path": "assets/q3c/support-b/sup-04-rotary-hammer-side.svg",
@@ -1529,22 +1529,22 @@
   {
    "path": "assets/support-a-manifest.json",
    "bytes": 2118,
-   "sha256": "c16aad72ad1b898a67163273226f8b1655cb58bb15708cc07f74cb7e139fe4db"
+   "sha256": "efed324af74908050188154c053dc7de6d2dda9c6a0a272389352128c6488214"
   },
   {
    "path": "assets/support-b-manifest.json",
    "bytes": 1497,
-   "sha256": "240149a3d67dba22429e5dd6a93890d00b2431aa2a102a3aa7d6da9a558e98e4"
+   "sha256": "0cff34544c6c9dd1a6a81cda4ea1815342f5918e34da3c1eef88367ea978a77e"
   },
   {
    "path": "assets/geometry/banding-tools/bnd-feedwheel-tensioner.spec.json",
-   "bytes": 1935,
-   "sha256": "3d7224b13c5356c6c2b97da61630f6620ef40ef86eb15a481c2c5fe68dff686f"
+   "bytes": 1893,
+   "sha256": "cfdabbc709ffaeae7187c201c9f5dd06380703db5e8a9398789f6622fd354e1f"
   },
   {
    "path": "assets/clusters/banding-tools/bnd-feedwheel-tensioner.obj",
    "bytes": 6829,
-   "sha256": "dadf28c3d3a9263146aeb982b78f1648ceef6e664f64d75e5e67ab4bf1288c19"
+   "sha256": "7dbdb4f946dee287a61dab70416cb3f82258c820cee5ef38c34d70c8945ed23a"
   },
   {
    "path": "assets/clusters/banding-tools/bnd-feedwheel-tensioner.svg",
@@ -1553,13 +1553,13 @@
   },
   {
    "path": "assets/geometry/banding-tools/bnd-double-notch-sealer.spec.json",
-   "bytes": 1913,
-   "sha256": "7271ef202f00893b1f8db43e9270679248a8df1a04b8551ec9ed3f4a5bed25eb"
+   "bytes": 1910,
+   "sha256": "48a41d158023371f08bc9a9c08b8c3b17ef7b3ed68d410586d9d3902376d63e1"
   },
   {
    "path": "assets/clusters/banding-tools/bnd-double-notch-sealer.obj",
-   "bytes": 2431,
-   "sha256": "3942543534e16bd9e7efe9d06d2933f31d503db4da1feb344e63c365ea04e791"
+   "bytes": 2417,
+   "sha256": "35e3593163853af344ee6e54f939e621a4eec8d07075fa1058a6cc8d15709fb7"
   },
   {
    "path": "assets/clusters/banding-tools/bnd-double-notch-sealer.svg",
@@ -1583,13 +1583,13 @@
   },
   {
    "path": "assets/geometry/banding-tools/bnd-coil-cart.spec.json",
-   "bytes": 2175,
-   "sha256": "d3ab8e4b5508ba33f84f9fc0a7bdb646a749cb7ba014b9675098eea2bbc675b6"
+   "bytes": 2128,
+   "sha256": "4f809c911b27989538ee69ae64764bbddd42035fd2399f6993df20680964a986"
   },
   {
    "path": "assets/clusters/banding-tools/bnd-coil-cart.obj",
-   "bytes": 32808,
-   "sha256": "2f2715cbfed51733e4f97dd7b4261cda850ab7005d867f9da1ece6d8dd65b59b"
+   "bytes": 32805,
+   "sha256": "663874c382e8b511d975e7020d5f9280dff7507e834308ff0725521f32d3ec43"
   },
   {
    "path": "assets/clusters/banding-tools/bnd-coil-cart.svg",
@@ -1599,7 +1599,7 @@
   {
    "path": "assets/banding-tools-manifest.json",
    "bytes": 3335,
-   "sha256": "0423bbe95d6b3c750a5c456f344982a092393068da0a41482cd3db98579efb86"
+   "sha256": "515fad61be6c281c77e2d2844c4b6626cc44363342ba9ebc41b4f20cfdd48707"
   },
   {
    "path": "assets/geometry/grey-shelf-misc/itm-leatherman-multitool.spec.json",

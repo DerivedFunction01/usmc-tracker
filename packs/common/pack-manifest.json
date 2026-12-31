@@ -39,18 +39,18 @@
  "files": [
   {
    "path": "assets/geometry/tool-cabinets/tcab-drawer-bank.spec.json",
-   "bytes": 2883,
-   "sha256": "f22de950f5715f94ce00fa40a46fadf8465675f3fe246e75852d43ecb3309d5f"
+   "bytes": 2881,
+   "sha256": "e732f0d8633d8b42a3b751b333e88ff86c59ba320945822cbd3abbfa263a13d0"
   },
   {
    "path": "assets/geometry/tool-cabinets/tcab-portable-toolbox.spec.json",
-   "bytes": 3049,
-   "sha256": "f1cf093961a48ae44cf249e98e7ac4b7f31603571b2296c152574e9796cf22fb"
+   "bytes": 3041,
+   "sha256": "86aeb383dab94a29cfe65ae96c06cd88122e747b4c183fdb951f43badffedefd"
   },
   {
    "path": "assets/geometry/tool-cabinets/tcab-red-950.spec.json",
-   "bytes": 3291,
-   "sha256": "5f0f7e83f6af8c0d061e2b5059b1a69481a8ee246af4b3a8f35164114961a25f"
+   "bytes": 3286,
+   "sha256": "c67315fc3dc80efff202178f8a3adffd770dee666ec479c3987c3b97465f28cf"
   },
   {
    "path": "assets/materials/tool-cabinets/tcab-drawer-bank.mtl",
@@ -100,12 +100,12 @@
   {
    "path": "assets/tool-cabinets-manifest.json",
    "bytes": 4216,
-   "sha256": "c6440f99db44f9aeabb7759372c9473a976d4444cba417bb7156f1ef05d9b288"
+   "sha256": "8a0bd5cc665e1528c386f0d5a8bde8a94095a5b45c5c7f0368d61376a739a970"
   },
   {
    "path": "assets/tools/set-01-07/MT-TOOL-01-GMTK-v1.obj",
    "bytes": 17538,
-   "sha256": "446d7df270c05365d9f6466582e22b41c49b401d6613e36c9f593b671e5a636d"
+   "sha256": "e579524d7277fcf5492b9e3c6d5829025bfcdd2e5ca239bfafebde11bcde0ed1"
   },
   {
    "path": "assets/tools/set-01-07/MT-TOOL-01-GMTK-v1.svg",
@@ -115,7 +115,7 @@
   {
    "path": "assets/tools/set-01-07/MT-TOOL-02-GMTK-v2.obj",
    "bytes": 16189,
-   "sha256": "020d4207b3d759ddcb154e8b102b5ec969d0c3e589c987ac77da3ce6d9eea01c"
+   "sha256": "3ae4cf76840dce499d711b1d27469854e8cd7c4574468853a00aea42df18f845"
   },
   {
    "path": "assets/tools/set-01-07/MT-TOOL-02-GMTK-v2.svg",
@@ -125,7 +125,7 @@
   {
    "path": "assets/tools/set-01-07/MT-TOOL-03-GMTK-v3.obj",
    "bytes": 18138,
-   "sha256": "fedbc2a8316c1317ed59a04cb6abed2479933311a662d15276f6829e9c573694"
+   "sha256": "c0e2a6444619e00355571dcbaf04b8a58b36c5be8e61f0ab4980a37600702141"
   },
   {
    "path": "assets/tools/set-01-07/MT-TOOL-03-GMTK-v3.svg",
@@ -135,7 +135,7 @@
   {
    "path": "assets/tools/set-01-07/MT-TOOL-04-GMTK-v4.obj",
    "bytes": 17605,
-   "sha256": "909e44b049d0fa62c3480e47e0099b66d7b3733ac36b5d3cca772545549eff7b"
+   "sha256": "ca0ef3142873adad71f9ef6ede87171016b4686d6c50bdc0714f4ca50056030f"
   },
   {
    "path": "assets/tools/set-01-07/MT-TOOL-04-GMTK-v4.svg",
@@ -145,7 +145,7 @@
   {
    "path": "assets/tools/set-01-07/MT-TOOL-05-TW50-v1.obj",
    "bytes": 17036,
-   "sha256": "e9fb5a476122eb615451895b9f032588ebe8b10d6b2e22f2f29b21f09d208036"
+   "sha256": "6fec6ff65a6520c56a7a8faea29b955bca8c807739d19d62d956400b1d8e7905"
   },
   {
    "path": "assets/tools/set-01-07/MT-TOOL-05-TW50-v1.svg",
@@ -155,7 +155,7 @@
   {
    "path": "assets/tools/set-01-07/MT-TOOL-06-TW50-v2.obj",
    "bytes": 20260,
-   "sha256": "20ef2c4b13a1312d6bce6cace66de61ce505242ee3803b31f22ba1734a16e1ba"
+   "sha256": "db36b1dfb70240a97f9f4fc986b1575548e550ce61d23857b2033ebdb2001970"
   },
   {
    "path": "assets/tools/set-01-07/MT-TOOL-06-TW50-v2.svg",
@@ -165,7 +165,7 @@
   {
    "path": "assets/tools/set-01-07/MT-TOOL-07-TW50-v3.obj",
    "bytes": 18970,
-   "sha256": "cf074785b386ec399f9cc16893362b4eb0ff66ca2f0afcd607ec36ebb542671b"
+   "sha256": "62d3f65ca7770122ee546ff98f85f5f41ad07d4fc7466557c7bb606d4e4ead63"
   },
   {
    "path": "assets/tools/set-01-07/MT-TOOL-07-TW50-v3.svg",
@@ -175,7 +175,7 @@
   {
    "path": "assets/tools/set-08-14/MT-TOOL-08-TW50-v4.obj",
    "bytes": 20606,
-   "sha256": "85f822637ee6ce78933e3ebfa513ed678cf57d6f17df7e6be127c0ec44fdea5b"
+   "sha256": "bbd37cc493f3a981cc8ad41a9d5d1e020d11924dd4cee54bf49871e3f24774df"
   },
   {
    "path": "assets/tools/set-08-14/MT-TOOL-08-TW50-v4.svg",
@@ -185,7 +185,7 @@
   {
    "path": "assets/tools/set-08-14/MT-TOOL-09-TW38-v1.obj",
    "bytes": 17043,
-   "sha256": "1f30d76b4fb785af47b9f1da05f1f1ef034282ea01655a0c015eb717a1118962"
+   "sha256": "c4cfb55b1711fe32ffee48db2f8c2fb83708cfa6616a5c0d369f4be3592f26a4"
   },
   {
    "path": "assets/tools/set-08-14/MT-TOOL-09-TW38-v1.svg",
@@ -195,7 +195,7 @@
   {
    "path": "assets/tools/set-08-14/MT-TOOL-10-TW38-v2.obj",
    "bytes": 19068,
-   "sha256": "4f2a73a7f5a7526a614295fc0cb9c4e855ba0ca9d2a78c5a7cb389012b796216"
+   "sha256": "89a96abcccb1ee6a014c94bf59acc8ee3bc89bdc1e742bb114dc7fec3434b36f"
   },
   {
    "path": "assets/tools/set-08-14/MT-TOOL-10-TW38-v2.svg",
@@ -205,7 +205,7 @@
   {
    "path": "assets/tools/set-08-14/MT-TOOL-11-TW38-v3.obj",
    "bytes": 15524,
-   "sha256": "de60faca61959b8f525ce12a4a537a4cfd87db72bee2f89ccd679ac296bfe4c2"
+   "sha256": "40d481ba9ce6929dd007574dedd57da82e459366d46aa705cdb3d7a5e229f881"
   },
   {
    "path": "assets/tools/set-08-14/MT-TOOL-11-TW38-v3.svg",
@@ -215,7 +215,7 @@
   {
    "path": "assets/tools/set-08-14/MT-TOOL-12-TW38-v4.obj",
    "bytes": 18530,
-   "sha256": "9554e645728d1fe28931d923f992f79a12ad61fee9f2f2f9643a8fe94b1b206e"
+   "sha256": "ffa377450c95633a84891df5c3e254ae513fc5ef01a73ef32a78372e9cccc2f0"
   },
   {
    "path": "assets/tools/set-08-14/MT-TOOL-12-TW38-v4.svg",
@@ -264,8 +264,8 @@
   },
   {
    "path": "assets/tools/set-15-21/MT-TOOL-17-FLK-v1.obj",
-   "bytes": 13913,
-   "sha256": "91f1029994094f5da1fd0a9d9b44f1473b4bb1c0959b83499e9ac44951507cff"
+   "bytes": 13901,
+   "sha256": "dcf89cfa2d23acd7bf95e8e7066a502ec6d3e5d2758f9b3d98db7937f48c7672"
   },
   {
    "path": "assets/tools/set-15-21/MT-TOOL-17-FLK-v1.svg",
@@ -274,8 +274,8 @@
   },
   {
    "path": "assets/tools/set-15-21/MT-TOOL-18-FLK-v2.obj",
-   "bytes": 15705,
-   "sha256": "26683863bba59f3665ae731e2404e605fb41efaf8c620e33b19421e86ffeb021"
+   "bytes": 15693,
+   "sha256": "5a5a93c958588b48db5e2667aa0618ba1d10eca4b186f3f986c9519e00e93fbe"
   },
   {
    "path": "assets/tools/set-15-21/MT-TOOL-18-FLK-v2.svg",
@@ -284,8 +284,8 @@
   },
   {
    "path": "assets/tools/set-15-21/MT-TOOL-19-FLK-v3.obj",
-   "bytes": 14815,
-   "sha256": "1bc08fd67bd054a204c7f9a976e8208b2a10cb3cd3b5e202010b7c4e657c276c"
+   "bytes": 14803,
+   "sha256": "9de65e15ab189b1b4465466121b8d4e6d52be4ae929549f5e0e90106477713e5"
   },
   {
    "path": "assets/tools/set-15-21/MT-TOOL-19-FLK-v3.svg",
@@ -294,8 +294,8 @@
   },
   {
    "path": "assets/tools/set-15-21/MT-TOOL-20-FLK-v4.obj",
-   "bytes": 16075,
-   "sha256": "48b194a373112b4208f7dd86b8d06dfd667311f54f210ef7b520c7fa2a776e81"
+   "bytes": 16063,
+   "sha256": "a00c578ecb7b82aafce1263a8f6cab3980e37ac8143caa476f39342fe69a1c8c"
   },
   {
    "path": "assets/tools/set-15-21/MT-TOOL-20-FLK-v4.svg",
@@ -304,8 +304,8 @@
   },
   {
    "path": "assets/tools/set-15-21/MT-TOOL-21-JACK-v1.obj",
-   "bytes": 12667,
-   "sha256": "6ef5559ac1e2f3a73aa53e53f9c363290cca9d1583f71b231fb96046b1481878"
+   "bytes": 12673,
+   "sha256": "158d26ea2d4fd0feba5d60402d518823dc403fba50e0be309a6b3a35afbccfaa"
   },
   {
    "path": "assets/tools/set-15-21/MT-TOOL-21-JACK-v1.svg",
@@ -314,8 +314,8 @@
   },
   {
    "path": "assets/tools/set-22-28/MT-TOOL-22-JACK-v2.obj",
-   "bytes": 13060,
-   "sha256": "de6cd4ec57ded045aaec2f3eb949098ce48095570bfc995564491a64cb0eed0a"
+   "bytes": 13066,
+   "sha256": "3f2f126e446fdf3d26addd6d07d7282bb66988cac6c9477cba0de9ac600096d3"
   },
   {
    "path": "assets/tools/set-22-28/MT-TOOL-22-JACK-v2.svg",
@@ -324,8 +324,8 @@
   },
   {
    "path": "assets/tools/set-22-28/MT-TOOL-23-JACK-v3.obj",
-   "bytes": 15114,
-   "sha256": "fd0da10fa47715c6ddec8bb1fabeeec8a57e4554ea3bc78910d804bd739ed272"
+   "bytes": 15120,
+   "sha256": "3233e67c04ec8f5fee3cc9d6bb3231e3f796b32275653460440a6fcc6596709f"
   },
   {
    "path": "assets/tools/set-22-28/MT-TOOL-23-JACK-v3.svg",
@@ -334,8 +334,8 @@
   },
   {
    "path": "assets/tools/set-22-28/MT-TOOL-24-JACK-v4.obj",
-   "bytes": 14580,
-   "sha256": "38380d7a7085907d8b109a55ee956bd6df57a9c9a7ff081864bafac66fa7e85a"
+   "bytes": 14586,
+   "sha256": "d34b241d4f23585d70bafa53f7a6f7599a96280fdceca68eb105362a82446c09"
   },
   {
    "path": "assets/tools/set-22-28/MT-TOOL-24-JACK-v4.svg",
@@ -344,8 +344,8 @@
   },
   {
    "path": "assets/tools/set-22-28/MT-TOOL-25-STND-v1.obj",
-   "bytes": 16642,
-   "sha256": "40b1a31f10518a075fcc35ab0780032ae8d5dc2d97f4167601c88706b32cb655"
+   "bytes": 16648,
+   "sha256": "87a1f3e0709339a7635701d77827a9daf2379382941c83d8e9ca576ed548bf32"
   },
   {
    "path": "assets/tools/set-22-28/MT-TOOL-25-STND-v1.svg",
@@ -354,8 +354,8 @@
   },
   {
    "path": "assets/tools/set-22-28/MT-TOOL-26-STND-v2.obj",
-   "bytes": 13694,
-   "sha256": "2c538d4dd301330214be89131905dbff7b02026d237598711da1f87cc69f005d"
+   "bytes": 13700,
+   "sha256": "97fe83ba0776f1adfb4f85b693bf9d1d6e9dfb533681f59b920e7137b593489d"
   },
   {
    "path": "assets/tools/set-22-28/MT-TOOL-26-STND-v2.svg",
@@ -364,8 +364,8 @@
   },
   {
    "path": "assets/tools/set-22-28/MT-TOOL-27-STND-v3.obj",
-   "bytes": 15345,
-   "sha256": "6c71b816f4b92ea34d91111b7d4f24b7c887a5af027d878ca391dc21f2bf0c80"
+   "bytes": 15351,
+   "sha256": "b82ed952342ccaeca27360933e02abfca3a6bb7c235f41c5140f22274303789b"
   },
   {
    "path": "assets/tools/set-22-28/MT-TOOL-27-STND-v3.svg",
@@ -374,8 +374,8 @@
   },
   {
    "path": "assets/tools/set-22-28/MT-TOOL-28-STND-v4.obj",
-   "bytes": 17356,
-   "sha256": "2d367b5ddf10c097a79d415788983dada3543d21f15d0123b3e77aba6540dbe0"
+   "bytes": 17362,
+   "sha256": "e7ec30cde78dcfeaac78924b5a6e475ddac705a63639a9861a051a4b4a395fdb"
   },
   {
    "path": "assets/tools/set-22-28/MT-TOOL-28-STND-v4.svg",
@@ -424,8 +424,8 @@
   },
   {
    "path": "assets/tools/set-29-35/MT-TOOL-33-CAB-v1.obj",
-   "bytes": 6928,
-   "sha256": "3ba0d0620cbc073d1fa6a1c1b0e7c8e84356e3ee023550d60a4cc118fd371f7f"
+   "bytes": 6927,
+   "sha256": "49c5f8f965f00735007ca56b34d023cd3fb29e6259d2fb39e83d9ff31e6adb6f"
   },
   {
    "path": "assets/tools/set-29-35/MT-TOOL-33-CAB-v1.svg",
@@ -434,8 +434,8 @@
   },
   {
    "path": "assets/tools/set-29-35/MT-TOOL-34-CAB-v2.obj",
-   "bytes": 7934,
-   "sha256": "ce5e78f1c7191b076b2c454889281bf17e81ef87672a8b5f4d8d7bb40d3875e3"
+   "bytes": 7933,
+   "sha256": "dd2f7b24867a9c2f7ad44edc675fcad54cc98cf2508c9402e5da882b6987acaa"
   },
   {
    "path": "assets/tools/set-29-35/MT-TOOL-34-CAB-v2.svg",
@@ -444,8 +444,8 @@
   },
   {
    "path": "assets/tools/set-29-35/MT-TOOL-35-CAB-v3.obj",
-   "bytes": 10537,
-   "sha256": "127d34a6b32b8ab7cb14d32418574c3680b0cbac245dd1d017165ffa1dee552b"
+   "bytes": 10526,
+   "sha256": "e0cd2805c6523eb2fe70f2ac62056ccf82750d60db3477fdf281ad8ee318aac9"
   },
   {
    "path": "assets/tools/set-29-35/MT-TOOL-35-CAB-v3.svg",
@@ -454,8 +454,8 @@
   },
   {
    "path": "assets/tools/set-36-42/MT-TOOL-36-CAB-v4.obj",
-   "bytes": 8848,
-   "sha256": "afe48fb226eecaf36df64a30daacbb116c6af35c91d90a0df4056f2aba8d9376"
+   "bytes": 8837,
+   "sha256": "597f4d0db9034c7751ea87c582cc8df74c6b23090c8be1103bd49be26c02783d"
   },
   {
    "path": "assets/tools/set-36-42/MT-TOOL-36-CAB-v4.svg",
@@ -464,8 +464,8 @@
   },
   {
    "path": "assets/tools/set-36-42/MT-TOOL-37-PIG-v1.obj",
-   "bytes": 7106,
-   "sha256": "c813211a01e46d002f6021d696e10cbc07c5dfd03cba414d6e80210c1852e43b"
+   "bytes": 7112,
+   "sha256": "8c0b2f9ad671b4e28939f20dacdd7aa23340540bac6239f441b82174b230a325"
   },
   {
    "path": "assets/tools/set-36-42/MT-TOOL-37-PIG-v1.svg",
@@ -474,8 +474,8 @@
   },
   {
    "path": "assets/tools/set-36-42/MT-TOOL-38-PIG-v2.obj",
-   "bytes": 13916,
-   "sha256": "c5c747b54bc72ab1074346d4e310e3c4362ed90d893cb1b0049322834fe0dfce"
+   "bytes": 13922,
+   "sha256": "b692aa314a4ca052e061cbbe6cc841c202cea309fc0eb3af42b4f4bdf5900fa5"
   },
   {
    "path": "assets/tools/set-36-42/MT-TOOL-38-PIG-v2.svg",
@@ -484,8 +484,8 @@
   },
   {
    "path": "assets/tools/set-36-42/MT-TOOL-39-PIG-v3.obj",
-   "bytes": 10025,
-   "sha256": "491783fc78351a17cec20193a97e5f0c537f734808159aa10a222d70963999e3"
+   "bytes": 10031,
+   "sha256": "653a2668d49a89d242f761cf295e4209670cbeccc8d028708d04cf72e2cd2f07"
   },
   {
    "path": "assets/tools/set-36-42/MT-TOOL-39-PIG-v3.svg",
@@ -494,8 +494,8 @@
   },
   {
    "path": "assets/tools/set-36-42/MT-TOOL-40-PIG-v4.obj",
-   "bytes": 10012,
-   "sha256": "33fa58aa0711d1cf93a77e1bf4fe5412f174c72cde9c97177c7b5f20af7f14e2"
+   "bytes": 10018,
+   "sha256": "cc7396a0222aac18e1a22234cd725b2a9a0a7f8f795e961b037da5c9b597d58b"
   },
   {
    "path": "assets/tools/set-36-42/MT-TOOL-40-PIG-v4.svg",
@@ -505,7 +505,7 @@
   {
    "path": "assets/tools/set-36-42/MT-TOOL-41-LIFT-v1.obj",
    "bytes": 20828,
-   "sha256": "85e1ffe6049a03135c8a783f1d8debf2a5da3afa230fbaa927ef37487f67bf00"
+   "sha256": "ce6ddcdddfbcfca4a47dcf296b3195c61e1c9121a4e7c148b822e24548cb24cf"
   },
   {
    "path": "assets/tools/set-36-42/MT-TOOL-41-LIFT-v1.svg",
@@ -515,7 +515,7 @@
   {
    "path": "assets/tools/set-36-42/MT-TOOL-42-LIFT-v2.obj",
    "bytes": 23548,
-   "sha256": "601d27676a7d99387ea33421231a23c719c2174ca458a9d88bdc96d828207450"
+   "sha256": "918c3d833d79a585516cff9a978f5223ee569183f6dc2c04265b3b08e7858a50"
   },
   {
    "path": "assets/tools/set-36-42/MT-TOOL-42-LIFT-v2.svg",
@@ -525,7 +525,7 @@
   {
    "path": "assets/tools/set-43-48/MT-TOOL-43-LIFT-v3.obj",
    "bytes": 20067,
-   "sha256": "cfda92eb0d89565978880dc512528542e27bb22bb5477c24686df59165c66c7c"
+   "sha256": "dc9c241fc860c54dd28f5ab6c3c5f3e4994fca3ba5b398e63d4a2fd2eca92a47"
   },
   {
    "path": "assets/tools/set-43-48/MT-TOOL-43-LIFT-v3.svg",
@@ -535,7 +535,7 @@
   {
    "path": "assets/tools/set-43-48/MT-TOOL-44-LIFT-v4.obj",
    "bytes": 18092,
-   "sha256": "6003768232e11aab8b40e7cbd33f6866ffecf96c2cc9cd0c207413652ef82e14"
+   "sha256": "e4b7a5c7926b883c7d42c7cc85a367be531aabb7e812a801cbb6735bb99cd334"
   },
   {
    "path": "assets/tools/set-43-48/MT-TOOL-44-LIFT-v4.svg",
@@ -545,7 +545,7 @@
   {
    "path": "assets/tools/set-43-48/MT-TOOL-45-MIG-v1.obj",
    "bytes": 12413,
-   "sha256": "c64777a08dd503493721219ee24ad228f791bbc60b654cfc27fe66e9e6323165"
+   "sha256": "6334c4736e76ca7fb5a33ba16569781aab947373504c4c472a1f101000051e3e"
   },
   {
    "path": "assets/tools/set-43-48/MT-TOOL-45-MIG-v1.svg",
@@ -555,7 +555,7 @@
   {
    "path": "assets/tools/set-43-48/MT-TOOL-46-MIG-v2.obj",
    "bytes": 14471,
-   "sha256": "83f59a6107a8f808c685daaabd2dbec2f1afa5604559c4eb03ebc2df48f186be"
+   "sha256": "40225191999963444e901d0a41224985eb4c262d97df27676f4136524597efc1"
   },
   {
    "path": "assets/tools/set-43-48/MT-TOOL-46-MIG-v2.svg",
@@ -565,7 +565,7 @@
   {
    "path": "assets/tools/set-43-48/MT-TOOL-47-MIG-v3.obj",
    "bytes": 12499,
-   "sha256": "e3d31418e3f95ccf884df57e13a26a0daa378062621e6556da505dbccda285d2"
+   "sha256": "d39a1eef18019ef135923b0dfce3aa84714d52f7f4f8f50c90dd340020a74507"
   },
   {
    "path": "assets/tools/set-43-48/MT-TOOL-47-MIG-v3.svg",
@@ -575,7 +575,7 @@
   {
    "path": "assets/tools/set-43-48/MT-TOOL-48-MIG-v4.obj",
    "bytes": 11408,
-   "sha256": "778615b15f6133ff864dd8f7dd118cd5487560b45e58f435e19df14c21a1b900"
+   "sha256": "000365614cf34e34bae0d9c076767a1ab862a30ca2a08052325855fb0fdf5fce"
   },
   {
    "path": "assets/tools/set-43-48/MT-TOOL-48-MIG-v4.svg",

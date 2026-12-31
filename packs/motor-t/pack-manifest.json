@@ -58,8 +58,8 @@
   },
   {
    "path": "assets/bay/mt-battery-hazmat.obj",
-   "bytes": 30538,
-   "sha256": "ba648cf0bfdb74ce3469686736a0b4c7c9d50df672877aec31bbc3bc6e4c7431"
+   "bytes": 30542,
+   "sha256": "dc514059c83bdd3bb392e9474998259cebe74cd9227f456394dec2cfb9b44904"
   },
   {
    "path": "assets/bay/mt-battery-hazmat-top.svg",
@@ -78,8 +78,8 @@
   },
   {
    "path": "assets/bay/mt-dispatch-desk.obj",
-   "bytes": 12003,
-   "sha256": "1e79b0521997aadf55019dd3c59f3fc17d7afebf692f170da421aa04dd0b77f4"
+   "bytes": 12009,
+   "sha256": "5d908af006b4db29ed6d17ac2cf787361425348047eede6cb37f766de33338f1"
   },
   {
    "path": "assets/bay/mt-dispatch-desk-top.svg",
@@ -103,8 +103,8 @@
   },
   {
    "path": "assets/bay/mt-parts-cage.obj",
-   "bytes": 102344,
-   "sha256": "54819c4d92b5ea2f715858e0a7c2b264d2b41a4be7e0cc46e968da4af3d075db"
+   "bytes": 102350,
+   "sha256": "ff9541cf75693f0c7fa5c140f56967d6e81aab8cd98ae549247b7bd477f66572"
   },
   {
    "path": "assets/bay/mt-parts-cage-top.svg",
@@ -113,8 +113,8 @@
   },
   {
    "path": "assets/bay/mt-pol-berm-rack.obj",
-   "bytes": 70922,
-   "sha256": "e14439d19996704776e6319b76991333cd11158b5c907c7bd0105a73a0b8dda2"
+   "bytes": 70924,
+   "sha256": "7e8fbb7b76283dd53914df972bb993a7d244ed981e2df6e4810551a2a0e79db3"
   },
   {
    "path": "assets/bay/mt-pol-berm-rack-top.svg",
@@ -123,8 +123,8 @@
   },
   {
    "path": "assets/bay/mt-tool-crib.obj",
-   "bytes": 88230,
-   "sha256": "6272d63f7038f1d919b55c92b4039696a2d51cef4351038d49c09005e476f0c4"
+   "bytes": 88236,
+   "sha256": "e6f8ea8a4b383e5d644a64e7fedec76d339a77f823c114178d22f4fe878ea80c"
   },
   {
    "path": "assets/bay/mt-tool-crib-top.svg",

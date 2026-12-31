@@ -37,8 +37,8 @@
     },
     "spec_json": {
      "path": "geometry/barriers/bar-cone-28in.spec.json",
-     "bytes": 3653,
-     "sha256": "8da24bbd69c443d98974fbccd8893fda27bb6320784013ee615585fa145190e5"
+     "bytes": 3661,
+     "sha256": "9af204a98da3c960ac122895e33fbdbc1fcd84b154154379698a6a96b8ed4659"
     },
     "svg_elev": {
      "path": "svg/elev/barriers/bar-cone-28in-elev.svg",
@@ -89,8 +89,8 @@
     },
     "spec_json": {
      "path": "geometry/barriers/bar-drum.spec.json",
-     "bytes": 3745,
-     "sha256": "07107d0a17c5f065b9d2d129429d030d1ccd54b457adddd6868d89ee4070a67c"
+     "bytes": 3755,
+     "sha256": "4e042ad69b53c928cc24a651c256dfc86ec70df1929920e085e037bf00f9ac3b"
     },
     "svg_elev": {
      "path": "svg/elev/barriers/bar-drum-elev.svg",
@@ -141,8 +141,8 @@
     },
     "spec_json": {
      "path": "geometry/barriers/bar-barricade-type3.spec.json",
-     "bytes": 4272,
-     "sha256": "7306a173985f2e2754cb0983259a771485df03a9e83455fa118794639ad9d8ae"
+     "bytes": 4281,
+     "sha256": "e144e6305dd9172dbed85dabd78274fb792d83271d1f3c17d3563b7aaf6f4e42"
     },
     "svg_elev": {
      "path": "svg/elev/barriers/bar-barricade-type3-elev.svg",
@@ -193,8 +193,8 @@
     },
     "spec_json": {
      "path": "geometry/barriers/bar-jersey.spec.json",
-     "bytes": 4150,
-     "sha256": "25a39a36e37c6ebc3b02bd15060f6b2044c8b555eb9d32e3d4400281b3c67870"
+     "bytes": 4162,
+     "sha256": "b24214b06524e15c92e5133da6691a3a82639d0d7c8e2135ce5cfd0fab9aa734"
     },
     "svg_elev": {
      "path": "svg/elev/barriers/bar-jersey-elev.svg",
@@ -245,8 +245,8 @@
     },
     "spec_json": {
      "path": "geometry/barriers/bar-fence-panel.spec.json",
-     "bytes": 3723,
-     "sha256": "bdaae32982f67443b903e470c850be88e9c58f862a7c1c180ee6fd4500621c58"
+     "bytes": 3732,
+     "sha256": "a59257741a355ed7fc749cf12cad73ce0857142470ccabb6e7d0e4e6706963f7"
     },
     "svg_elev": {
      "path": "svg/elev/barriers/bar-fence-panel-elev.svg",
@@ -297,8 +297,8 @@
     },
     "spec_json": {
      "path": "geometry/barriers/bar-fence-gate.spec.json",
-     "bytes": 4589,
-     "sha256": "07d2aa0f8e0320700637dcabe7c233d1839ac68fe89526551c84ad2bd3f9773b"
+     "bytes": 4598,
+     "sha256": "6b705f80aa77108cc8df7dbdbcc4b5a4588a03d558ff06743f382c0ff76dcdbf"
     },
     "svg_elev": {
      "path": "svg/elev/barriers/bar-fence-gate-elev.svg",

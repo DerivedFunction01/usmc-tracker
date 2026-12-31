@@ -22,13 +22,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/containers/cnt-01-quadcon.spec.json",
-     "bytes": 1555,
-     "sha256": "fb2b790465bd22260c845c90dd58e3f132219e0fe5ba0ad86f1716ac528731fa"
+     "bytes": 1547,
+     "sha256": "cf9709bc7bab49c81c24dffd59beecbffe3f7ecdbb2ef6339a430c736f193aba"
     },
     "obj": {
      "path": "q3c/containers/cnt-01-quadcon.obj",
-     "bytes": 24770,
-     "sha256": "0e769fa01cc8719b716d6f0bc6f03aeba241f2f5749e2ca129e10135070c73b9"
+     "bytes": 24762,
+     "sha256": "3be13613231003a233c02ba3dc7fdc53071a59eef59cee612bfb87de03176557"
     }
    }
   },
@@ -47,13 +47,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/containers/cnt-02-pallet-box.spec.json",
-     "bytes": 1553,
-     "sha256": "2c408db0f8dd03c639f97718c54f007d9778def4ff4cfb1bd035c8b8b27d5a1d"
+     "bytes": 1562,
+     "sha256": "6e1e15701629e9b8d883411f5f0c015f5e966ee28472ac64c5c7dc3ca938efc9"
     },
     "obj": {
      "path": "q3c/containers/cnt-02-pallet-box.obj",
-     "bytes": 5166,
-     "sha256": "0c4dfc49fb9b376327953859e5110446910331c496a3ae2c4be04731ada9832a"
+     "bytes": 5172,
+     "sha256": "5e8e753946240ecfe99faa87c007d2a754f7ae63d88ed94de1c3f96ff061e10c"
     }
    }
   },
@@ -72,13 +72,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/containers/cnt-03-toolbox-crate.spec.json",
-     "bytes": 1683,
-     "sha256": "c975b0fa34a38f90376df6f79e51bce74bb3068fcc5746e937e924756e6057da"
+     "bytes": 1682,
+     "sha256": "01c7bf646847c215a013c496239e0b9f5efd93e30d7272a0e573eaa04c537ffe"
     },
     "obj": {
      "path": "q3c/containers/cnt-03-toolbox-crate.obj",
-     "bytes": 11720,
-     "sha256": "792e2c8e0bb421509c198f44dd7020e397b3642607c69afaf3dac7ab0f73cd5b"
+     "bytes": 11713,
+     "sha256": "4350ce886983d3d434c5df0e9a8cdc5b3707485cf653c91e1d5b3ac4e71ca9a3"
     }
    }
   }

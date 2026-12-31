@@ -24,13 +24,13 @@
       "files": {
         "spec_json": {
           "path": "geometry/banding-tools/bnd-feedwheel-tensioner.spec.json",
-          "bytes": 1935,
-          "sha256": "3d7224b13c5356c6c2b97da61630f6620ef40ef86eb15a481c2c5fe68dff686f"
+          "bytes": 1893,
+          "sha256": "cfdabbc709ffaeae7187c201c9f5dd06380703db5e8a9398789f6622fd354e1f"
         },
         "obj": {
           "path": "clusters/banding-tools/bnd-feedwheel-tensioner.obj",
           "bytes": 6829,
-          "sha256": "dadf28c3d3a9263146aeb982b78f1648ceef6e664f64d75e5e67ab4bf1288c19"
+          "sha256": "7dbdb4f946dee287a61dab70416cb3f82258c820cee5ef38c34d70c8945ed23a"
         }
       },
       "supersedes": {
@@ -53,13 +53,13 @@
       "files": {
         "spec_json": {
           "path": "geometry/banding-tools/bnd-double-notch-sealer.spec.json",
-          "bytes": 1913,
-          "sha256": "7271ef202f00893b1f8db43e9270679248a8df1a04b8551ec9ed3f4a5bed25eb"
+          "bytes": 1910,
+          "sha256": "48a41d158023371f08bc9a9c08b8c3b17ef7b3ed68d410586d9d3902376d63e1"
         },
         "obj": {
           "path": "clusters/banding-tools/bnd-double-notch-sealer.obj",
-          "bytes": 2431,
-          "sha256": "3942543534e16bd9e7efe9d06d2933f31d503db4da1feb344e63c365ea04e791"
+          "bytes": 2417,
+          "sha256": "35e3593163853af344ee6e54f939e621a4eec8d07075fa1058a6cc8d15709fb7"
         }
       }
     },
@@ -103,13 +103,13 @@
       "files": {
         "spec_json": {
           "path": "geometry/banding-tools/bnd-coil-cart.spec.json",
-          "bytes": 2175,
-          "sha256": "d3ab8e4b5508ba33f84f9fc0a7bdb646a749cb7ba014b9675098eea2bbc675b6"
+          "bytes": 2128,
+          "sha256": "4f809c911b27989538ee69ae64764bbddd42035fd2399f6993df20680964a986"
         },
         "obj": {
           "path": "clusters/banding-tools/bnd-coil-cart.obj",
-          "bytes": 32808,
-          "sha256": "2f2715cbfed51733e4f97dd7b4261cda850ab7005d867f9da1ece6d8dd65b59b"
+          "bytes": 32805,
+          "sha256": "663874c382e8b511d975e7020d5f9280dff7507e834308ff0725521f32d3ec43"
         }
       }
     }

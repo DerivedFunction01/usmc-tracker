@@ -22,13 +22,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/etched-tool/etched-shadowboard-rack.spec.json",
-     "bytes": 1546,
-     "sha256": "866897e373f8dbf5e62f8ee0aed0d22611028617d96a3322f4d53becdd7454fe"
+     "bytes": 1555,
+     "sha256": "38846dba79b1715760483319cd96a83a39c01f8a84b5c8f2cb888230349bf927"
     },
     "obj": {
      "path": "clusters/etched-tool/etched-shadowboard-rack.obj",
-     "bytes": 14251,
-     "sha256": "b05d8e617c891a0dcb605fb470dc6c84d48f59b9fcec401905ac42dfd5c4d0b4"
+     "bytes": 14257,
+     "sha256": "838eae13b33d9c2137e67ae3fa889e491b9995fba85d88d00517797ca9d5174c"
     }
    }
   },
@@ -48,12 +48,12 @@
     "spec_json": {
      "path": "geometry/etched-tool/etched-tool-tray-module.spec.json",
      "bytes": 1630,
-     "sha256": "f65cd436abe6a77044daa90d2662c52bf9b5d8210b34a2949ca4b776bc9f9973"
+     "sha256": "ef8a85992b2dbb0e72e75f2467130c7064d47a54148c5b568c5f31e9a666c8fc"
     },
     "obj": {
      "path": "clusters/etched-tool/etched-tool-tray-module.obj",
      "bytes": 12180,
-     "sha256": "f2da9b8393bbdda3b97edeb216ac8534a4d068c6fbea8f3fae6d27e979f63a3e"
+     "sha256": "5673a87065e9cd2f673e3f24c9f259b33a939f47a2b166717450e27f5ba62b0e"
     }
    }
   }

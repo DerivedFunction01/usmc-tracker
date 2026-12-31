@@ -22,13 +22,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/grey-shelf-misc/grey-shelf-generic-bin.spec.json",
-     "bytes": 1478,
-     "sha256": "d0cb1b0f5c8bd92ae424d4fb950b5fb9cfbcaaf512bc1075213a6e86770ec8e3"
+     "bytes": 1487,
+     "sha256": "a5619c34715fac495ccf6589ae268ecc56de945a0372445c50557da8576809c5"
     },
     "obj": {
      "path": "clusters/grey-shelf-misc/grey-shelf-generic-bin.obj",
-     "bytes": 3355,
-     "sha256": "1dfa239638ef014aade8b2d03028fe2f779d0c2ebc07eaa36b7e4c2be14bba3d"
+     "bytes": 3361,
+     "sha256": "6e4e41b0c71694b6f632a82ca7e07d9cb6deb06a75748b241184323c90ee1506"
     }
    }
   },
@@ -47,13 +47,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/grey-shelf-misc/grey-shelf-rack-unit.spec.json",
-     "bytes": 1489,
-     "sha256": "40859341e585fd7ca445d0bf79b3eaa03449527e03c460e003a7539314a57aff"
+     "bytes": 1506,
+     "sha256": "5f69ac3b65ad229151f2afcf0a346e53958e5a442fd021799ff6e8c11eafcd68"
     },
     "obj": {
      "path": "clusters/grey-shelf-misc/grey-shelf-rack-unit.obj",
-     "bytes": 12285,
-     "sha256": "f52537bba4afee056f60f2bb62eb67d15b6d6ad2e8e578bbb84f3787fece6461"
+     "bytes": 12291,
+     "sha256": "9337b2be67814a9b4c6b9561e0edf602dc638b08dcb6f0a8b83508ea95eee251"
     }
    }
   },

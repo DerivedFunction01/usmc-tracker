@@ -26,7 +26,7 @@
     "obj": {
      "path": "tools/set-01-07/MT-TOOL-01-GMTK-v1.obj",
      "bytes": 17538,
-     "sha256": "446d7df270c05365d9f6466582e22b41c49b401d6613e36c9f593b671e5a636d"
+     "sha256": "e579524d7277fcf5492b9e3c6d5829025bfcdd2e5ca239bfafebde11bcde0ed1"
     },
     "svg": {
      "path": "tools/set-01-07/MT-TOOL-01-GMTK-v1.svg",
@@ -36,22 +36,22 @@
     "spec_json": {
      "path": "geometry/tools/set-01-07/mt-tool-01-gmtk-1.spec.json",
      "bytes": 3317,
-     "sha256": "5e87db19712091449976a89497c7c3033022ab89dac4a939f8b3525d4e98c98d"
+     "sha256": "f32240625300d497e01437a8cae53d84ab7587e9c9e70b883e07dd09be522855"
     },
     "obj_lod1": {
      "path": "tools/set-01-07/lod1/MT-TOOL-01-GMTK-v1.obj",
      "bytes": 14594,
-     "sha256": "3a6548c0eb987e80ed4f6e56be604efeb725e9f8ef486836a40f6c358ae823f4"
+     "sha256": "637bd46711b2ed4c8d59ebd2fe8f04071ed9ac18ffe53998c4f06f79217a480a"
     },
     "obj_lod2": {
      "path": "tools/set-01-07/lod2/MT-TOOL-01-GMTK-v1.obj",
      "bytes": 14594,
-     "sha256": "897c7255e4376656a3f470ac2beb89158ef9fc7de34296f85e06f70b9beae014"
+     "sha256": "4fd10ac9f7da25e36df29571d2efb7ade77565f19083aa78ab3be471ed1c67f4"
     },
     "obj_lod3": {
      "path": "tools/set-01-07/lod3/MT-TOOL-01-GMTK-v1.obj",
      "bytes": 14295,
-     "sha256": "1a4d9aa960344520ddbab0bf5c6462f16dc8a5a09dd9564b2beef37f8fa2e16b"
+     "sha256": "cf65f16c7b7234cc0fa7c26c1aefd6123c35291be78e3fa6facffcf81965f251"
     }
    },
    "mesh_verification": {
@@ -80,7 +80,7 @@
     "obj": {
      "path": "tools/set-01-07/MT-TOOL-02-GMTK-v2.obj",
      "bytes": 16189,
-     "sha256": "020d4207b3d759ddcb154e8b102b5ec969d0c3e589c987ac77da3ce6d9eea01c"
+     "sha256": "3ae4cf76840dce499d711b1d27469854e8cd7c4574468853a00aea42df18f845"
     },
     "svg": {
      "path": "tools/set-01-07/MT-TOOL-02-GMTK-v2.svg",
@@ -90,22 +90,22 @@
     "spec_json": {
      "path": "geometry/tools/set-01-07/mt-tool-02-gmtk-2.spec.json",
      "bytes": 3317,
-     "sha256": "591251c56594156f9a18fd6371854754faa1ea07346e7bc4b3cac93939aa86a0"
+     "sha256": "eeff6d270bb73245a384c041fb07b51676e9bfc7585f2e9b8d963ab46fc1cc18"
     },
     "obj_lod1": {
      "path": "tools/set-01-07/lod1/MT-TOOL-02-GMTK-v2.obj",
      "bytes": 13600,
-     "sha256": "6507a5083e47b59c556cb0fcf3a4af5fc557645d606c35c6b43802de1b149d8e"
+     "sha256": "839fdcd65ec256d4d69e31d4b815b17b542e7c8abf4a0771c133281385785dea"
     },
     "obj_lod2": {
      "path": "tools/set-01-07/lod2/MT-TOOL-02-GMTK-v2.obj",
      "bytes": 13600,
-     "sha256": "8851a92da6193dc04fedd70d80ee77b0fd930ffd72e55f1fa9588721529ad7d4"
+     "sha256": "165050731b702bec8a266369b5c81127caa1dca180713f27d8ac7f6d071f81f7"
     },
     "obj_lod3": {
      "path": "tools/set-01-07/lod3/MT-TOOL-02-GMTK-v2.obj",
      "bytes": 13301,
-     "sha256": "d66771917cab9c5b2ca6eeadc38db43a56533b31d520f1ec3ae3fe8e5da27dc9"
+     "sha256": "01a7b4cb59bb13324083d81fbf1251f6dc4c71a8cfd3d1f4ded300ea40a6a536"
     }
    },
    "mesh_verification": {
@@ -134,7 +134,7 @@
     "obj": {
      "path": "tools/set-01-07/MT-TOOL-03-GMTK-v3.obj",
      "bytes": 18138,
-     "sha256": "fedbc2a8316c1317ed59a04cb6abed2479933311a662d15276f6829e9c573694"
+     "sha256": "c0e2a6444619e00355571dcbaf04b8a58b36c5be8e61f0ab4980a37600702141"
     },
     "svg": {
      "path": "tools/set-01-07/MT-TOOL-03-GMTK-v3.svg",
@@ -144,22 +144,22 @@
     "spec_json": {
      "path": "geometry/tools/set-01-07/mt-tool-03-gmtk-3.spec.json",
      "bytes": 3316,
-     "sha256": "58d6dc090af56364306cebf240a6f53b3f0359b897e58b2f14e19cf400483466"
+     "sha256": "d796b6b50f14131d481443ba12bcb19a28033f179cd6874b10161983c491c960"
     },
     "obj_lod1": {
      "path": "tools/set-01-07/lod1/MT-TOOL-03-GMTK-v3.obj",
      "bytes": 14295,
-     "sha256": "94a6f37bfbc8bc08ccff7acfb40efb66f13540b0f32c4b8e677e53b8a9b80b30"
+     "sha256": "ec3cc060e42b004ebfc0cf07e05e90f5c4d01a82db4beb38399d3f45ac258d9a"
     },
     "obj_lod2": {
      "path": "tools/set-01-07/lod2/MT-TOOL-03-GMTK-v3.obj",
      "bytes": 14295,
-     "sha256": "3da9ebed4d22acbc0f28e108f4a87847ee8b903d6d81a6f958b62b8f8c77bb95"
+     "sha256": "6d39be7a72341a7c953ad4fb86f48a15d310315a0bd40f6c21644273275d4cbd"
     },
     "obj_lod3": {
      "path": "tools/set-01-07/lod3/MT-TOOL-03-GMTK-v3.obj",
      "bytes": 14895,
-     "sha256": "8aac9131df73180ffbad22f3660e55dd79fbfeddc7e88e5b2522b8e0a9b40c71"
+     "sha256": "75336d360376cff43e47b704ce9a2e0454ba0ecb01e91accbd1b5d2c63ae0e59"
     }
    },
    "mesh_verification": {
@@ -188,7 +188,7 @@
     "obj": {
      "path": "tools/set-01-07/MT-TOOL-04-GMTK-v4.obj",
      "bytes": 17605,
-     "sha256": "909e44b049d0fa62c3480e47e0099b66d7b3733ac36b5d3cca772545549eff7b"
+     "sha256": "ca0ef3142873adad71f9ef6ede87171016b4686d6c50bdc0714f4ca50056030f"
     },
     "svg": {
      "path": "tools/set-01-07/MT-TOOL-04-GMTK-v4.svg",
@@ -198,22 +198,22 @@
     "spec_json": {
      "path": "geometry/tools/set-01-07/mt-tool-04-gmtk-4.spec.json",
      "bytes": 3317,
-     "sha256": "7189d1ee6aeb1a48459928c7483ffdf9aec18981227ce86ee9f6efc67054dac7"
+     "sha256": "7607aec9e2fb60c1e550c711ddf6aef64a04746363a59b3ec6b1634004140a0d"
     },
     "obj_lod1": {
      "path": "tools/set-01-07/lod1/MT-TOOL-04-GMTK-v4.obj",
      "bytes": 16789,
-     "sha256": "3e37d11a1975111493de636dfb0b5edf8d57eb4ecdfe4b5af959afb08ea23060"
+     "sha256": "30a9d36775e18c3835eda78f4e2a6354c0434f9f884a25ae49ad081d78a344ad"
     },
     "obj_lod2": {
      "path": "tools/set-01-07/lod2/MT-TOOL-04-GMTK-v4.obj",
      "bytes": 16789,
-     "sha256": "a9d9ff81ce49f40dc05caa5f8b25adb72a2e3dd8ae5f4a2753187cbcddaea565"
+     "sha256": "e15acf6e009f587a11595d67c15bf18cbf053309676f746979348ba9ea2d6e00"
     },
     "obj_lod3": {
      "path": "tools/set-01-07/lod3/MT-TOOL-04-GMTK-v4.obj",
      "bytes": 16488,
-     "sha256": "6d26b27c54357731f431328a806559631e4a366601d7efb564c1e6f55e6a5b1f"
+     "sha256": "b495c23902d5198575673c265fdb7dd62b8f7e47acffdc0b5300f8901228e18d"
     }
    },
    "mesh_verification": {
@@ -242,7 +242,7 @@
     "obj": {
      "path": "tools/set-01-07/MT-TOOL-05-TW50-v1.obj",
      "bytes": 17036,
-     "sha256": "e9fb5a476122eb615451895b9f032588ebe8b10d6b2e22f2f29b21f09d208036"
+     "sha256": "6fec6ff65a6520c56a7a8faea29b955bca8c807739d19d62d956400b1d8e7905"
     },
     "svg": {
      "path": "tools/set-01-07/MT-TOOL-05-TW50-v1.svg",
@@ -252,22 +252,22 @@
     "spec_json": {
      "path": "geometry/tools/set-01-07/mt-tool-05-tw50-1.spec.json",
      "bytes": 3745,
-     "sha256": "e1dd39a7ef05ba44d4b101e2b987e1daa038bf635856b868a66d6879b0c59405"
+     "sha256": "16058a2d940b0d8144261c51a24b338f13aad045f555f5f8b9c93f7545b92271"
     },
     "obj_lod1": {
      "path": "tools/set-01-07/lod1/MT-TOOL-05-TW50-v1.obj",
      "bytes": 18822,
-     "sha256": "60df8e555dedd0ac5af8deac1a99566707e1f9a679e0fa503627af73ad5bd6e1"
+     "sha256": "3e838464ea8d01610f23f128d0f701943515579abdc47826db63b5f27a72e018"
     },
     "obj_lod2": {
      "path": "tools/set-01-07/lod2/MT-TOOL-05-TW50-v1.obj",
      "bytes": 18822,
-     "sha256": "3aa2efcb2b8b5f1736acd7624b4cfbf62840bdfbf4680d3c725c72913b8346a8"
+     "sha256": "977f6e2a3ad40d9960bcc59bf3649512ce1e9584f888a3046d60a6f4ced77d42"
     },
     "obj_lod3": {
      "path": "tools/set-01-07/lod3/MT-TOOL-05-TW50-v1.obj",
      "bytes": 17036,
-     "sha256": "ba0851edea8fe477bbcec542e2da0c669bba205168da0d5ab455967d43a6f137"
+     "sha256": "1000158655b70a84fb544e2c177e1ade1f3737a5271d99a960935fc5bb88def4"
     }
    },
    "mesh_verification": {
@@ -296,7 +296,7 @@
     "obj": {
      "path": "tools/set-01-07/MT-TOOL-06-TW50-v2.obj",
      "bytes": 20260,
-     "sha256": "20ef2c4b13a1312d6bce6cace66de61ce505242ee3803b31f22ba1734a16e1ba"
+     "sha256": "db36b1dfb70240a97f9f4fc986b1575548e550ce61d23857b2033ebdb2001970"
     },
     "svg": {
      "path": "tools/set-01-07/MT-TOOL-06-TW50-v2.svg",
@@ -306,22 +306,22 @@
     "spec_json": {
      "path": "geometry/tools/set-01-07/mt-tool-06-tw50-2.spec.json",
      "bytes": 3745,
-     "sha256": "7d8aa4736f31d87660a2fc00000d30ddd42302ad9978a857268c9be4794c86c2"
+     "sha256": "a06d292b7c385c82debe3172bff5cf88f94e6d8448756d7c1660f33fb2997fa1"
     },
     "obj_lod1": {
      "path": "tools/set-01-07/lod1/MT-TOOL-06-TW50-v2.obj",
      "bytes": 22242,
-     "sha256": "7fe0dd6a275806721f230b87274d8ee50c01f0b5336729d461b83ead1fa32010"
+     "sha256": "eda745b064c1e61490cf811ed93235e1f5a3830ce4ef8285dcb2d95b7e21bdfd"
     },
     "obj_lod2": {
      "path": "tools/set-01-07/lod2/MT-TOOL-06-TW50-v2.obj",
      "bytes": 22242,
-     "sha256": "5cc3f61b78a609c8ba82445f8b3d6e60804298eaf15c5dd12d4c9ada9609e02d"
+     "sha256": "a4312c9082f7c73fd6658443a6e72eb3346ec7f2e0f98f5543523a2902cc9eb7"
     },
     "obj_lod3": {
      "path": "tools/set-01-07/lod3/MT-TOOL-06-TW50-v2.obj",
      "bytes": 20260,
-     "sha256": "7551725417e4dc5b6765ec7a3ce809a17da76594db6f74e1c4a9ab2664ea05ad"
+     "sha256": "4b588993de8f150ff7fbd0f4ea9be1265adc7e7d8be17c36046596aa0e76a449"
     }
    },
    "mesh_verification": {
@@ -350,7 +350,7 @@
     "obj": {
      "path": "tools/set-01-07/MT-TOOL-07-TW50-v3.obj",
      "bytes": 18970,
-     "sha256": "cf074785b386ec399f9cc16893362b4eb0ff66ca2f0afcd607ec36ebb542671b"
+     "sha256": "62d3f65ca7770122ee546ff98f85f5f41ad07d4fc7466557c7bb606d4e4ead63"
     },
     "svg": {
      "path": "tools/set-01-07/MT-TOOL-07-TW50-v3.svg",
@@ -360,22 +360,22 @@
     "spec_json": {
      "path": "geometry/tools/set-01-07/mt-tool-07-tw50-3.spec.json",
      "bytes": 3700,
-     "sha256": "ff2be4352d3a7da63d5de73275a49e89151e2174da672ae7ace06fb8a56f4e91"
+     "sha256": "3c85626a4d0d4d6ba30d83c089eaa08f62b7aca3552d30f17ea649bf05dbebc4"
     },
     "obj_lod1": {
      "path": "tools/set-01-07/lod1/MT-TOOL-07-TW50-v3.obj",
      "bytes": 15796,
-     "sha256": "6304a32a94d3d8c448bc08b9053e196a4931e85285888136b936dc16901e8ffe"
+     "sha256": "53695bc9d9dd69b72e721876251bef40935e812f4e05b638034cb6c99115e190"
     },
     "obj_lod2": {
      "path": "tools/set-01-07/lod2/MT-TOOL-07-TW50-v3.obj",
      "bytes": 15796,
-     "sha256": "2c772262ec4b6c5783580acfe88cbc04a39dfcb87ef22c6c47d3dae18f5d4c31"
+     "sha256": "e9f6105829809a47b49a3302898a0adda0dc596e3067feb920be77238a69677f"
     },
     "obj_lod3": {
      "path": "tools/set-01-07/lod3/MT-TOOL-07-TW50-v3.obj",
      "bytes": 18970,
-     "sha256": "ba58de751c2ad77e945b23747b72f59e738650314418bcc2d046e842fd7b3e90"
+     "sha256": "669f9fed031e27a22036333434d3e36511d6b4e5a61b559d85901899b9167eb2"
     }
    },
    "mesh_verification": {
@@ -404,7 +404,7 @@
     "obj": {
      "path": "tools/set-08-14/MT-TOOL-08-TW50-v4.obj",
      "bytes": 20606,
-     "sha256": "85f822637ee6ce78933e3ebfa513ed678cf57d6f17df7e6be127c0ec44fdea5b"
+     "sha256": "bbd37cc493f3a981cc8ad41a9d5d1e020d11924dd4cee54bf49871e3f24774df"
     },
     "svg": {
      "path": "tools/set-08-14/MT-TOOL-08-TW50-v4.svg",
@@ -414,22 +414,22 @@
     "spec_json": {
      "path": "geometry/tools/set-08-14/mt-tool-08-tw50-4.spec.json",
      "bytes": 3700,
-     "sha256": "fb8a003f8ea09d8b3307c1ac47200ee488674614f4eb4b0b2e13381d833dbae0"
+     "sha256": "87a6de5cfcb6b9bb4ba54023bcab12959bc11414ebd95033e3fa4547ece58222"
     },
     "obj_lod1": {
      "path": "tools/set-08-14/lod1/MT-TOOL-08-TW50-v4.obj",
      "bytes": 17036,
-     "sha256": "72e1334803b5934119557ac54ab389e1f154ba7d339f7cac7ca2ca384e58b094"
+     "sha256": "8ac68a01c5c72a85ade488ef72a17cb082808fad67b29d784f42326632de0836"
     },
     "obj_lod2": {
      "path": "tools/set-08-14/lod2/MT-TOOL-08-TW50-v4.obj",
      "bytes": 17036,
-     "sha256": "8dbc5eef921e8edc4660d4ea2f5cb279bdf27a6bdc9630d63c4213b00070cca5"
+     "sha256": "85219b24b6aea03427f55345b3a850e4e6bb6ffba87a56626af9c68cdf575642"
     },
     "obj_lod3": {
      "path": "tools/set-08-14/lod3/MT-TOOL-08-TW50-v4.obj",
      "bytes": 20606,
-     "sha256": "14db21d57e5be1aca480d0755b1f21a22286bcd0d2ba635534c18aa61b996632"
+     "sha256": "0b7802eca0920c36a10314f35f1bf9cd8a921fa462e88c90c38b507518d13aa1"
     }
    },
    "mesh_verification": {
@@ -458,7 +458,7 @@
     "obj": {
      "path": "tools/set-08-14/MT-TOOL-09-TW38-v1.obj",
      "bytes": 17043,
-     "sha256": "1f30d76b4fb785af47b9f1da05f1f1ef034282ea01655a0c015eb717a1118962"
+     "sha256": "c4cfb55b1711fe32ffee48db2f8c2fb83708cfa6616a5c0d369f4be3592f26a4"
     },
     "svg": {
      "path": "tools/set-08-14/MT-TOOL-09-TW38-v1.svg",
@@ -468,22 +468,22 @@
     "spec_json": {
      "path": "geometry/tools/set-08-14/mt-tool-09-tw38-1.spec.json",
      "bytes": 3132,
-     "sha256": "23a89419bbe3c985ec936594b4686858c25feb798ab3b1fb93f7fa5b79b230dd"
+     "sha256": "002f12439b973150a1b0ab5f7ff2f2ae378f7b72c399950de75abb6de9156e58"
     },
     "obj_lod1": {
      "path": "tools/set-08-14/lod1/MT-TOOL-09-TW38-v1.obj",
      "bytes": 18530,
-     "sha256": "1600096ddf0323d001e1691c4c0759e083e51d7bb0725e23668d04edce11ae37"
+     "sha256": "e9a4524eae1662ddf4543d56d04f14f5bcfb6cc9ff5580a7fe66cf305554eb46"
     },
     "obj_lod2": {
      "path": "tools/set-08-14/lod2/MT-TOOL-09-TW38-v1.obj",
      "bytes": 18530,
-     "sha256": "a343cb92881a4aacff0944ad88bc92c718848166ad7b232eda7a26b89f41279f"
+     "sha256": "0263c1f272e88a474d362fe9e4c0fb937b0ef7540bae9608355647ef6d5387bf"
     },
     "obj_lod3": {
      "path": "tools/set-08-14/lod3/MT-TOOL-09-TW38-v1.obj",
      "bytes": 17043,
-     "sha256": "686766c4b0e1bd97b3b7edd68e3af600930fc67390ca2ea799a6b84a61a868dc"
+     "sha256": "62884b0ea70f94e9810a7e982f8b4ce48cbaed5ccf4f8b0f5dd3251aa94e62a7"
     }
    },
    "mesh_verification": {
@@ -512,7 +512,7 @@
     "obj": {
      "path": "tools/set-08-14/MT-TOOL-10-TW38-v2.obj",
      "bytes": 19068,
-     "sha256": "4f2a73a7f5a7526a614295fc0cb9c4e855ba0ca9d2a78c5a7cb389012b796216"
+     "sha256": "89a96abcccb1ee6a014c94bf59acc8ee3bc89bdc1e742bb114dc7fec3434b36f"
     },
     "svg": {
      "path": "tools/set-08-14/MT-TOOL-10-TW38-v2.svg",
@@ -522,22 +522,22 @@
     "spec_json": {
      "path": "geometry/tools/set-08-14/mt-tool-10-tw38-2.spec.json",
      "bytes": 3132,
-     "sha256": "36e4b06a170efcd6df6ed0d101fa399b7a3c0741e03ecead90317411b1681b4c"
+     "sha256": "6fa6ec85695c26a634476e852c12053b88bd202bf6fa871cdda486636b6ba105"
     },
     "obj_lod1": {
      "path": "tools/set-08-14/lod1/MT-TOOL-10-TW38-v2.obj",
      "bytes": 15524,
-     "sha256": "990957ecca99e62e3758b24b962dd9eb63c8e1f2dda319ac4719a21f6411dc12"
+     "sha256": "de2e58bc5de732980b98e571245319462cff6d58a052f57666293ded7226b9f2"
     },
     "obj_lod2": {
      "path": "tools/set-08-14/lod2/MT-TOOL-10-TW38-v2.obj",
      "bytes": 15524,
-     "sha256": "b55cfa7457e8683d987484caa61113b3fe89f2c8accd78bfa202c32d782d177c"
+     "sha256": "f757340c1cc3e7304e76bfd97efb89a151ff1058d1621f6223a02a64cba7ca46"
     },
     "obj_lod3": {
      "path": "tools/set-08-14/lod3/MT-TOOL-10-TW38-v2.obj",
      "bytes": 18530,
-     "sha256": "226cf3fc2ebd21dd5059643876a68847b07bb1bf6006f314471251b8c597605d"
+     "sha256": "d2d91dc5e6055a5767fe21540c8484356d0549316676f00b38facc794aef5896"
     }
    },
    "mesh_verification": {
@@ -566,7 +566,7 @@
     "obj": {
      "path": "tools/set-08-14/MT-TOOL-11-TW38-v3.obj",
      "bytes": 15524,
-     "sha256": "de60faca61959b8f525ce12a4a537a4cfd87db72bee2f89ccd679ac296bfe4c2"
+     "sha256": "40d481ba9ce6929dd007574dedd57da82e459366d46aa705cdb3d7a5e229f881"
     },
     "svg": {
      "path": "tools/set-08-14/MT-TOOL-11-TW38-v3.svg",
@@ -576,22 +576,22 @@
     "spec_json": {
      "path": "geometry/tools/set-08-14/mt-tool-11-tw38-3.spec.json",
      "bytes": 3132,
-     "sha256": "6e9d6911314bc8984f17e807f0e7eff0fc8440351d9c6b83a41f2520f2c5ce25"
+     "sha256": "99fc924fe182a710ff7c2d0f78049914dd37c7195eeb74f22c2a5be41b7be976"
     },
     "obj_lod1": {
      "path": "tools/set-08-14/lod1/MT-TOOL-11-TW38-v3.obj",
      "bytes": 17043,
-     "sha256": "cd82a76a0ed376c1abfdfc1d1c324ae003c9aec45b24c904fcdf84e22d5dec40"
+     "sha256": "3a21cf260989861a183132d1bfdb497539f76d5b2034edd83b711a4f6261f3aa"
     },
     "obj_lod2": {
      "path": "tools/set-08-14/lod2/MT-TOOL-11-TW38-v3.obj",
      "bytes": 17043,
-     "sha256": "cf6ad94a9d3d6f489c2f9eb7c177dad9e930c99df9a50ce51a10b3a775444944"
+     "sha256": "7891b9a204331e847639f2c03df81c9f7350a3142c6e66a7f705d50e2775f696"
     },
     "obj_lod3": {
      "path": "tools/set-08-14/lod3/MT-TOOL-11-TW38-v3.obj",
      "bytes": 15524,
-     "sha256": "a01bae1195a0be3eebf7a9b21cdb57db769386af34a6eff4b6f8d4d66981682b"
+     "sha256": "6c77b8c3311f4eb27c99c5484a3d449fdf766d125021c2fbe033a5de93ce4d69"
     }
    },
    "mesh_verification": {
@@ -620,7 +620,7 @@
     "obj": {
      "path": "tools/set-08-14/MT-TOOL-12-TW38-v4.obj",
      "bytes": 18530,
-     "sha256": "9554e645728d1fe28931d923f992f79a12ad61fee9f2f2f9643a8fe94b1b206e"
+     "sha256": "ffa377450c95633a84891df5c3e254ae513fc5ef01a73ef32a78372e9cccc2f0"
     },
     "svg": {
      "path": "tools/set-08-14/MT-TOOL-12-TW38-v4.svg",
@@ -630,22 +630,22 @@
     "spec_json": {
      "path": "geometry/tools/set-08-14/mt-tool-12-tw38-4.spec.json",
      "bytes": 3131,
-     "sha256": "37337a2b7f7f74423bc840d9e7ea11aa9076b707e37a10efb7db7ee3fe6e4e59"
+     "sha256": "a38da7412eed74bd4cb7e83ea9fb361453092d64c7cfeb6fc58d904b70fedffe"
     },
     "obj_lod1": {
      "path": "tools/set-08-14/lod1/MT-TOOL-12-TW38-v4.obj",
      "bytes": 15524,
-     "sha256": "6eb4818452df9c891107b0ac9ad32e2194c1ac00085007ba1d998b5a58d03334"
+     "sha256": "c3f933b599c405bb3c94bde791bc9e74e1059ea02fb7c09367b30a8c3ac80628"
     },
     "obj_lod2": {
      "path": "tools/set-08-14/lod2/MT-TOOL-12-TW38-v4.obj",
      "bytes": 15524,
-     "sha256": "28335538568e68fb7fc14094df0188385d984e9d5954de49bab1402b73e00ca4"
+     "sha256": "c6a03e5e42b8b9be09364dc2f9ef20bcc18cf1a4fb681100d158ec03d24c8f4c"
     },
     "obj_lod3": {
      "path": "tools/set-08-14/lod3/MT-TOOL-12-TW38-v4.obj",
      "bytes": 18530,
-     "sha256": "7fe51bc6c87e7436cf06d5f7b0c4173426b98dcadf12c8c158dbbf6dd8b4bfd6"
+     "sha256": "f80dc50409b7029e10ac917f273cdb645e724c876b6b16f14ae52754433dfdc1"
     }
    },
    "mesh_verification": {
@@ -889,8 +889,8 @@
    "files": {
     "obj": {
      "path": "tools/set-15-21/MT-TOOL-17-FLK-v1.obj",
-     "bytes": 13913,
-     "sha256": "91f1029994094f5da1fd0a9d9b44f1473b4bb1c0959b83499e9ac44951507cff"
+     "bytes": 13901,
+     "sha256": "dcf89cfa2d23acd7bf95e8e7066a502ec6d3e5d2758f9b3d98db7937f48c7672"
     },
     "svg": {
      "path": "tools/set-15-21/MT-TOOL-17-FLK-v1.svg",
@@ -899,23 +899,23 @@
     },
     "spec_json": {
      "path": "geometry/tools/set-15-21/mt-tool-17-flk-1.spec.json",
-     "bytes": 3117,
-     "sha256": "22075d8e9948f72877a41518747a2c321ad1fb8de73e28ae0e388c7fbd972296"
+     "bytes": 3110,
+     "sha256": "fd3f6680480a531763334469e9ae945e62312e4ce6fe7afd92a3633c26f8d904"
     },
     "obj_lod1": {
      "path": "tools/set-15-21/lod1/MT-TOOL-17-FLK-v1.obj",
-     "bytes": 14811,
-     "sha256": "2a2b854af1883876130e20de5266662a65843ab8f544ce21c6e32c31a8be0916"
+     "bytes": 14799,
+     "sha256": "d1485d5e314e4ffef51e4b2281804c7832306e876f77470dff8a41df910b78c4"
     },
     "obj_lod2": {
      "path": "tools/set-15-21/lod2/MT-TOOL-17-FLK-v1.obj",
-     "bytes": 14811,
-     "sha256": "4724c4ee09fcd723cf33149ef1a7da98de91f88cffaf5fa1f2f019a717e159d5"
+     "bytes": 14799,
+     "sha256": "f0bffe73f7c815220d3057f4e0fb14f866c4e5aa496dc44328acaaaca6f79d0c"
     },
     "obj_lod3": {
      "path": "tools/set-15-21/lod3/MT-TOOL-17-FLK-v1.obj",
-     "bytes": 13913,
-     "sha256": "e5ff6901322e75c48dc992104cfb8bb8b50229d190a9466adcec233d1998fc15"
+     "bytes": 13901,
+     "sha256": "89821a26ddf9a01538944378df3909b49d6364e3fb39810a1c4dafa50482b03f"
     }
    },
    "mesh_verification": {
@@ -943,8 +943,8 @@
    "files": {
     "obj": {
      "path": "tools/set-15-21/MT-TOOL-18-FLK-v2.obj",
-     "bytes": 15705,
-     "sha256": "26683863bba59f3665ae731e2404e605fb41efaf8c620e33b19421e86ffeb021"
+     "bytes": 15693,
+     "sha256": "5a5a93c958588b48db5e2667aa0618ba1d10eca4b186f3f986c9519e00e93fbe"
     },
     "svg": {
      "path": "tools/set-15-21/MT-TOOL-18-FLK-v2.svg",
@@ -953,23 +953,23 @@
     },
     "spec_json": {
      "path": "geometry/tools/set-15-21/mt-tool-18-flk-2.spec.json",
-     "bytes": 3118,
-     "sha256": "9396d0281c26866ebdb18f783eb89df08137e2fcaa0ea35a5a94a16b26e0331a"
+     "bytes": 3111,
+     "sha256": "54876929b6cc6b57b2b1293d56ad721e06174f355188524ec0961eac362dc445"
     },
     "obj_lod1": {
      "path": "tools/set-15-21/lod1/MT-TOOL-18-FLK-v2.obj",
-     "bytes": 13917,
-     "sha256": "b10579724dbbe4acbc6dd6c0a83bbeff5e7c3ebb8b7d325905be9aacafbcfd74"
+     "bytes": 13905,
+     "sha256": "357f8818733f3ce4703076d5fb3e018221b5a3474c590a8c3b141f939acae315"
     },
     "obj_lod2": {
      "path": "tools/set-15-21/lod2/MT-TOOL-18-FLK-v2.obj",
-     "bytes": 13917,
-     "sha256": "d74c641328ff20c8149731ca69e52dfb97a7388750e62234fd82e999e089c118"
+     "bytes": 13905,
+     "sha256": "ed0209169aa2d0205fedab9382f22cd294ae61c11dde1343d517b27b7ec91dda"
     },
     "obj_lod3": {
      "path": "tools/set-15-21/lod3/MT-TOOL-18-FLK-v2.obj",
-     "bytes": 15705,
-     "sha256": "aa54f6cb879f41746d7447016c41a6c22d1198414fa7a0cbe74ecf0e1bed5b99"
+     "bytes": 15693,
+     "sha256": "5fe276b401a10c5239b9c4e56fad5d1a94b32f056e13e6b21aa3c092b7f42dd8"
     }
    },
    "mesh_verification": {
@@ -997,8 +997,8 @@
    "files": {
     "obj": {
      "path": "tools/set-15-21/MT-TOOL-19-FLK-v3.obj",
-     "bytes": 14815,
-     "sha256": "1bc08fd67bd054a204c7f9a976e8208b2a10cb3cd3b5e202010b7c4e657c276c"
+     "bytes": 14803,
+     "sha256": "9de65e15ab189b1b4465466121b8d4e6d52be4ae929549f5e0e90106477713e5"
     },
     "svg": {
      "path": "tools/set-15-21/MT-TOOL-19-FLK-v3.svg",
@@ -1007,23 +1007,23 @@
     },
     "spec_json": {
      "path": "geometry/tools/set-15-21/mt-tool-19-flk-3.spec.json",
-     "bytes": 3118,
-     "sha256": "eba288c72f9343aae5b1c6697914321d1f32cc1c2331a7587cf7a8eab1ba98ce"
+     "bytes": 3111,
+     "sha256": "80f078209aa3574526fdbda70ab16f9578e6b66df69a510b1904f3045fa25930"
     },
     "obj_lod1": {
      "path": "tools/set-15-21/lod1/MT-TOOL-19-FLK-v3.obj",
-     "bytes": 15705,
-     "sha256": "c73c071c07eb2c8c2cf86508f37f40ca553489d702a90dec33e6db4c5b21fe96"
+     "bytes": 15693,
+     "sha256": "4e5d63b9aa8bea722866cf38703ab97c4d592f32b289a6d128654316cda4b4b4"
     },
     "obj_lod2": {
      "path": "tools/set-15-21/lod2/MT-TOOL-19-FLK-v3.obj",
-     "bytes": 15705,
-     "sha256": "791b13d3dab84bbe3353bec3a438df42a8f7f374cfa4f6442abc252f84816a5d"
+     "bytes": 15693,
+     "sha256": "88c8bb826bbd64b971cbcf655cdc763d0fc8ddeeb4f0164b08fab62b122935d9"
     },
     "obj_lod3": {
      "path": "tools/set-15-21/lod3/MT-TOOL-19-FLK-v3.obj",
-     "bytes": 14815,
-     "sha256": "380189bb31531e906890b6cb2a32f7f0867f80f62834da6d236c8ae290f0785d"
+     "bytes": 14803,
+     "sha256": "d99e38fe89df2f21b75510ed50c77d7ea1677a1cfc6bc5ad3e2c365a42551bae"
     }
    },
    "mesh_verification": {
@@ -1051,8 +1051,8 @@
    "files": {
     "obj": {
      "path": "tools/set-15-21/MT-TOOL-20-FLK-v4.obj",
-     "bytes": 16075,
-     "sha256": "48b194a373112b4208f7dd86b8d06dfd667311f54f210ef7b520c7fa2a776e81"
+     "bytes": 16063,
+     "sha256": "a00c578ecb7b82aafce1263a8f6cab3980e37ac8143caa476f39342fe69a1c8c"
     },
     "svg": {
      "path": "tools/set-15-21/MT-TOOL-20-FLK-v4.svg",
@@ -1061,23 +1061,23 @@
     },
     "spec_json": {
      "path": "geometry/tools/set-15-21/mt-tool-20-flk-4.spec.json",
-     "bytes": 3118,
-     "sha256": "0db7f90153e1c8f41c55408b03784403ef54bbed421591b4e2fa210994c10e2c"
+     "bytes": 3111,
+     "sha256": "e4d6dcc7a4f3cc848bdb4deea298b48650da27dbcb24333eb44f8b3d3cb535e5"
     },
     "obj_lod1": {
      "path": "tools/set-15-21/lod1/MT-TOOL-20-FLK-v4.obj",
-     "bytes": 15709,
-     "sha256": "bca6859dd750e6d34e2e5914756b260943451d27563f74f7beabf362d07de7d1"
+     "bytes": 15697,
+     "sha256": "7cbd90e471223af83b5a686d82b36561844e4154e8b518644e79635419e5c43d"
     },
     "obj_lod2": {
      "path": "tools/set-15-21/lod2/MT-TOOL-20-FLK-v4.obj",
-     "bytes": 15709,
-     "sha256": "d3640813128a5a037b1a682d2160aa474cfaf756f85a52b1281bbf8f497ba856"
+     "bytes": 15697,
+     "sha256": "4ed86c8177d964c6739aef86f3bbfe627a3bc209c782ac63f5170d4a6b8ff7f3"
     },
     "obj_lod3": {
      "path": "tools/set-15-21/lod3/MT-TOOL-20-FLK-v4.obj",
-     "bytes": 14819,
-     "sha256": "2404c1e8f2b723e155efa98bbc089a023396d5e2ea08f3b8aabb83e16568e31d"
+     "bytes": 14807,
+     "sha256": "8575d58ffceafb1a111f11c6c020c5a9cfad529d8a556a666025c7a3b3bc3d3e"
     }
    },
    "mesh_verification": {
@@ -1105,8 +1105,8 @@
    "files": {
     "obj": {
      "path": "tools/set-15-21/MT-TOOL-21-JACK-v1.obj",
-     "bytes": 12667,
-     "sha256": "6ef5559ac1e2f3a73aa53e53f9c363290cca9d1583f71b231fb96046b1481878"
+     "bytes": 12673,
+     "sha256": "158d26ea2d4fd0feba5d60402d518823dc403fba50e0be309a6b3a35afbccfaa"
     },
     "svg": {
      "path": "tools/set-15-21/MT-TOOL-21-JACK-v1.svg",
@@ -1115,23 +1115,23 @@
     },
     "spec_json": {
      "path": "geometry/tools/set-15-21/mt-tool-21-jack-1.spec.json",
-     "bytes": 3219,
-     "sha256": "1d59f702c6412612a8c9fcfcc9e83f22c715cd0825d3134f5b847ef098ed7923"
+     "bytes": 3228,
+     "sha256": "30c50abc737718ffe3e5b7a429316d677b169b9cddc196551a0170003ff96ce1"
     },
     "obj_lod1": {
      "path": "tools/set-15-21/lod1/MT-TOOL-21-JACK-v1.obj",
-     "bytes": 14246,
-     "sha256": "0a031144b42d5b6370623b541ac13240784bfc08adededadf4faa0d894350fd9"
+     "bytes": 14252,
+     "sha256": "8b0d4fe6d5be00b3a4fc1cb8ee29a6fb8719dfec1b5fd4ac4e5716cd5bd213b0"
     },
     "obj_lod2": {
      "path": "tools/set-15-21/lod2/MT-TOOL-21-JACK-v1.obj",
-     "bytes": 14246,
-     "sha256": "9bc78f951e90a65c7e84d968ff147d35b5cd53ba32a21bbe3531f67a466e65f2"
+     "bytes": 14252,
+     "sha256": "ff1e69227d0773b6818e2ddcaa3ab2f35040f487d0b9d2e1330e4a9db2e222c9"
     },
     "obj_lod3": {
      "path": "tools/set-15-21/lod3/MT-TOOL-21-JACK-v1.obj",
-     "bytes": 13060,
-     "sha256": "26cf0a7f92e1badacd97b295f4b60379666c602b180500dcbdd512457b6784d7"
+     "bytes": 13066,
+     "sha256": "bd61aafe101b42cd9a73010a61592da83b9e8e53620eb4014c9e726ad30e2a39"
     }
    },
    "mesh_verification": {
@@ -1159,8 +1159,8 @@
    "files": {
     "obj": {
      "path": "tools/set-22-28/MT-TOOL-22-JACK-v2.obj",
-     "bytes": 13060,
-     "sha256": "de6cd4ec57ded045aaec2f3eb949098ce48095570bfc995564491a64cb0eed0a"
+     "bytes": 13066,
+     "sha256": "3f2f126e446fdf3d26addd6d07d7282bb66988cac6c9477cba0de9ac600096d3"
     },
     "svg": {
      "path": "tools/set-22-28/MT-TOOL-22-JACK-v2.svg",
@@ -1169,23 +1169,23 @@
     },
     "spec_json": {
      "path": "geometry/tools/set-22-28/mt-tool-22-jack-2.spec.json",
-     "bytes": 3228,
-     "sha256": "1b01c05e31e6f1c1d04ea9e88b281b4b4027780c8e89ff0c5e9ac6a77190209d"
+     "bytes": 3237,
+     "sha256": "b8440b51fb2ae2b7d00a0f3d49a7067f97ca1dee8b8bd98d2d0344dd7f977d71"
     },
     "obj_lod1": {
      "path": "tools/set-22-28/lod1/MT-TOOL-22-JACK-v2.obj",
-     "bytes": 13841,
-     "sha256": "589bc852bf52d6bfb29b98ccde31242152890ddc4ba4c8538f49feec9f2d5337"
+     "bytes": 13847,
+     "sha256": "277f6d0497b5006ac11cde777b1a223c12a2f9837e2082ae0ab5ce50c37f7d2a"
     },
     "obj_lod2": {
      "path": "tools/set-22-28/lod2/MT-TOOL-22-JACK-v2.obj",
-     "bytes": 13841,
-     "sha256": "05731bc813d5340ca47c95bbbb98eb98c2bccdd5209f4b9ebc8e87900127bbff"
+     "bytes": 13847,
+     "sha256": "8457d66a373043469c478b0cc9435429a46b886c20d006ddf5dd7942fef46c8d"
     },
     "obj_lod3": {
      "path": "tools/set-22-28/lod3/MT-TOOL-22-JACK-v2.obj",
-     "bytes": 12667,
-     "sha256": "a2c2dd695912e0ee51fb2f12c72b65299c41fc4ee9491a78f710bec83bcedd32"
+     "bytes": 12673,
+     "sha256": "877c4a401ac01a4501114f090ba3666b8336fc087e7ff63b5f182daa1f4f48e8"
     }
    },
    "mesh_verification": {
@@ -1213,8 +1213,8 @@
    "files": {
     "obj": {
      "path": "tools/set-22-28/MT-TOOL-23-JACK-v3.obj",
-     "bytes": 15114,
-     "sha256": "fd0da10fa47715c6ddec8bb1fabeeec8a57e4554ea3bc78910d804bd739ed272"
+     "bytes": 15120,
+     "sha256": "3233e67c04ec8f5fee3cc9d6bb3231e3f796b32275653460440a6fcc6596709f"
     },
     "svg": {
      "path": "tools/set-22-28/MT-TOOL-23-JACK-v3.svg",
@@ -1223,23 +1223,23 @@
     },
     "spec_json": {
      "path": "geometry/tools/set-22-28/mt-tool-23-jack-3.spec.json",
-     "bytes": 3227,
-     "sha256": "01147d1473e53fcc8fba3ab3fbe0388e9e1a7c9ca9ff165f27689dd9ce120cc5"
+     "bytes": 3236,
+     "sha256": "3b9cbec8427ebfd71918dd2eb1857fded9ac29c2d68618276ac40d3752ab472b"
     },
     "obj_lod1": {
      "path": "tools/set-22-28/lod1/MT-TOOL-23-JACK-v3.obj",
-     "bytes": 11493,
-     "sha256": "4c042f028f417a06eb8adba64e82c78754408964efc0d58be281b23deba17856"
+     "bytes": 11499,
+     "sha256": "bf461c8949911d3491abbb3b23f6ff076c346bcf850813a0fc49920d29e42497"
     },
     "obj_lod2": {
      "path": "tools/set-22-28/lod2/MT-TOOL-23-JACK-v3.obj",
-     "bytes": 11493,
-     "sha256": "49b2f45411174ce99edd5752faf0d8cad8cc8b5ff357deaaa23a7765f0936b34"
+     "bytes": 11499,
+     "sha256": "abb6073f37bf5dd38d0aebf6970cdb10d652dbe81fa6d792280e72c2be49b784"
     },
     "obj_lod3": {
      "path": "tools/set-22-28/lod3/MT-TOOL-23-JACK-v3.obj",
-     "bytes": 13841,
-     "sha256": "5155710eb86acea03795ef47689751a0adb6df8b7bfacfc6038ddbb8245a2ff5"
+     "bytes": 13847,
+     "sha256": "5cd25e66ea375eb6badbedd17a8bcb735fd57ae183aa6a88deb9aeb39ab60c97"
     }
    },
    "mesh_verification": {
@@ -1267,8 +1267,8 @@
    "files": {
     "obj": {
      "path": "tools/set-22-28/MT-TOOL-24-JACK-v4.obj",
-     "bytes": 14580,
-     "sha256": "38380d7a7085907d8b109a55ee956bd6df57a9c9a7ff081864bafac66fa7e85a"
+     "bytes": 14586,
+     "sha256": "d34b241d4f23585d70bafa53f7a6f7599a96280fdceca68eb105362a82446c09"
     },
     "svg": {
      "path": "tools/set-22-28/MT-TOOL-24-JACK-v4.svg",
@@ -1277,23 +1277,23 @@
     },
     "spec_json": {
      "path": "geometry/tools/set-22-28/mt-tool-24-jack-4.spec.json",
-     "bytes": 3142,
-     "sha256": "ba3a81214c941a121c12c0e082dffd5bb26bc096cd06ded55d18a788a2dad702"
+     "bytes": 3151,
+     "sha256": "5989c65bbe955aa73b38a7ac5c2c8f2703136d1b0526d1517b606e73c5eefbae"
     },
     "obj_lod1": {
      "path": "tools/set-22-28/lod1/MT-TOOL-24-JACK-v4.obj",
-     "bytes": 11888,
-     "sha256": "b5777ece6c2255963fa48502a1b08a1cfabcc0e6561c30ff48b8296fb1d9d93c"
+     "bytes": 11894,
+     "sha256": "6efaa15aa23937c6a584cbd844a31070148eef708e269be2862b5ed8fe1e2310"
     },
     "obj_lod2": {
      "path": "tools/set-22-28/lod2/MT-TOOL-24-JACK-v4.obj",
-     "bytes": 11888,
-     "sha256": "00b09589c015294d3cc81503e4a8a585eaaac8c4287b96fb892c2f21f1890ac7"
+     "bytes": 11894,
+     "sha256": "e488c7b734c6674005cfeee0e2d4a44d0ca8b0aafbddb62ac9150872bfee50c4"
     },
     "obj_lod3": {
      "path": "tools/set-22-28/lod3/MT-TOOL-24-JACK-v4.obj",
-     "bytes": 14246,
-     "sha256": "638070261ef326528c6582fc2273de97d0745217a588642ec56c55d7405c6650"
+     "bytes": 14252,
+     "sha256": "2873c7ff2be4e9836f642b001864fa24de8c8d3f87d8f0569d209ba5aa205a48"
     }
    },
    "mesh_verification": {
@@ -1321,8 +1321,8 @@
    "files": {
     "obj": {
      "path": "tools/set-22-28/MT-TOOL-25-STND-v1.obj",
-     "bytes": 16642,
-     "sha256": "40b1a31f10518a075fcc35ab0780032ae8d5dc2d97f4167601c88706b32cb655"
+     "bytes": 16648,
+     "sha256": "87a1f3e0709339a7635701d77827a9daf2379382941c83d8e9ca576ed548bf32"
     },
     "svg": {
      "path": "tools/set-22-28/MT-TOOL-25-STND-v1.svg",
@@ -1331,23 +1331,23 @@
     },
     "spec_json": {
      "path": "geometry/tools/set-22-28/mt-tool-25-stnd-1.spec.json",
-     "bytes": 3071,
-     "sha256": "b79a766224af285e9f8929382c055710afb078c6d8ca822e9f0c1f829d524d39"
+     "bytes": 3080,
+     "sha256": "66df577a6e15d0f039111f25125a4eb4043cf8fc08635b81125de3a9596ab07b"
     },
     "obj_lod1": {
      "path": "tools/set-22-28/lod1/MT-TOOL-25-STND-v1.obj",
-     "bytes": 13694,
-     "sha256": "f97379a4d360565582c07b400c7c6a5f5730d23b62ad7f1e9984ca27c0b74bba"
+     "bytes": 13700,
+     "sha256": "e4251aab46efc9a4a36a77e299aea19a918d5c4e4644aafbee9f8083cbf88372"
     },
     "obj_lod2": {
      "path": "tools/set-22-28/lod2/MT-TOOL-25-STND-v1.obj",
-     "bytes": 13694,
-     "sha256": "5707a1bcdc74672bce20f8c322c058dc830d93a51b35ea857c285725dbe463cd"
+     "bytes": 13700,
+     "sha256": "5b57d1754d9d8a7b1a5165dd3c3d93c6ce1dfcab2b48b1fce5fc39024c9350ca"
     },
     "obj_lod3": {
      "path": "tools/set-22-28/lod3/MT-TOOL-25-STND-v1.obj",
-     "bytes": 16284,
-     "sha256": "6ad5834481782028e2e2559a6657353d046f67f6ef45f5a2ff36bda5e17b2c0a"
+     "bytes": 16290,
+     "sha256": "0527f971282b2fa4e9d1a9dc125b1ec668b2c9cb804d58ece1ef52174bc87b56"
     }
    },
    "mesh_verification": {
@@ -1375,8 +1375,8 @@
    "files": {
     "obj": {
      "path": "tools/set-22-28/MT-TOOL-26-STND-v2.obj",
-     "bytes": 13694,
-     "sha256": "2c538d4dd301330214be89131905dbff7b02026d237598711da1f87cc69f005d"
+     "bytes": 13700,
+     "sha256": "97fe83ba0776f1adfb4f85b693bf9d1d6e9dfb533681f59b920e7137b593489d"
     },
     "svg": {
      "path": "tools/set-22-28/MT-TOOL-26-STND-v2.svg",
@@ -1385,23 +1385,23 @@
     },
     "spec_json": {
      "path": "geometry/tools/set-22-28/mt-tool-26-stnd-2.spec.json",
-     "bytes": 3074,
-     "sha256": "8599e70238239a5dd902dd367ece5d5d68be0e667762f640a14d5bb0c3b53c7e"
+     "bytes": 3083,
+     "sha256": "45cb2f84a69a164a7465702b28da28d193fb56d3ce3a5d6fbc491b080dbfefd6"
     },
     "obj_lod1": {
      "path": "tools/set-22-28/lod1/MT-TOOL-26-STND-v2.obj",
-     "bytes": 15344,
-     "sha256": "76206bff512bb9e26cc78065e76b4b9ec2ba8b8d5c55fb1afcfbc6aee6e167c1"
+     "bytes": 15350,
+     "sha256": "e9e2642655cffae6f5c93404532ce22462cb5bb34e4826414e50377621da27af"
     },
     "obj_lod2": {
      "path": "tools/set-22-28/lod2/MT-TOOL-26-STND-v2.obj",
-     "bytes": 15344,
-     "sha256": "6bc9e3ca60cccc128f488f18182e9abeb354f3138d38f1f5471238a1309416e1"
+     "bytes": 15350,
+     "sha256": "89207a4f51f23af36afb5a7cac84095441abd5c40b88d1ae0f445eea98adca87"
     },
     "obj_lod3": {
      "path": "tools/set-22-28/lod3/MT-TOOL-26-STND-v2.obj",
-     "bytes": 14052,
-     "sha256": "53ce339b492cc5680c7398ce57f7e2f853cc39fbfe9c877036823b5d232c2e36"
+     "bytes": 14058,
+     "sha256": "10fe5575c80b68d0232692c0598e43df9fb39e5ee067d7042418fe120877dde3"
     }
    },
    "mesh_verification": {
@@ -1429,8 +1429,8 @@
    "files": {
     "obj": {
      "path": "tools/set-22-28/MT-TOOL-27-STND-v3.obj",
-     "bytes": 15345,
-     "sha256": "6c71b816f4b92ea34d91111b7d4f24b7c887a5af027d878ca391dc21f2bf0c80"
+     "bytes": 15351,
+     "sha256": "b82ed952342ccaeca27360933e02abfca3a6bb7c235f41c5140f22274303789b"
     },
     "svg": {
      "path": "tools/set-22-28/MT-TOOL-27-STND-v3.svg",
@@ -1439,23 +1439,23 @@
     },
     "spec_json": {
      "path": "geometry/tools/set-22-28/mt-tool-27-stnd-3.spec.json",
-     "bytes": 3069,
-     "sha256": "b55c8aac67cc0c066855998b8a1b16b470d132a8db95d2edfb47ae1b62e5e3f5"
+     "bytes": 3078,
+     "sha256": "0e6fe3f375fbac32e0d80656f2406158c3ce0f72b512547ecb9b8cee38d0b706"
     },
     "obj_lod1": {
      "path": "tools/set-22-28/lod1/MT-TOOL-27-STND-v3.obj",
-     "bytes": 16284,
-     "sha256": "4978a6a6e9c1cbd0831f08f657163475b9446de47ebc9e65e9b810e42a51cccf"
+     "bytes": 16290,
+     "sha256": "b7570de401b281ff72cf60706271e185d2c7c845d79ef5cb5ddfe2d815eedc07"
     },
     "obj_lod2": {
      "path": "tools/set-22-28/lod2/MT-TOOL-27-STND-v3.obj",
-     "bytes": 16284,
-     "sha256": "c678625948cc84a597c6535cd465139a122e9cbfcec5742ca260c6f5a6a5332a"
+     "bytes": 16290,
+     "sha256": "9e405d0155f2c34d1cfa2dbea637c46c75321f46ba62b7608b3c08b2a249e5b7"
     },
     "obj_lod3": {
      "path": "tools/set-22-28/lod3/MT-TOOL-27-STND-v3.obj",
-     "bytes": 14987,
-     "sha256": "3c8123af95a8e99381cf360e02ae2f5551b29dc30e2c2173e0653250e95abf89"
+     "bytes": 14993,
+     "sha256": "3ef68f04691924f235239dfa37c933f7fc7254c5e8de170e578548d9080d611b"
     }
    },
    "mesh_verification": {
@@ -1483,8 +1483,8 @@
    "files": {
     "obj": {
      "path": "tools/set-22-28/MT-TOOL-28-STND-v4.obj",
-     "bytes": 17356,
-     "sha256": "2d367b5ddf10c097a79d415788983dada3543d21f15d0123b3e77aba6540dbe0"
+     "bytes": 17362,
+     "sha256": "e7ec30cde78dcfeaac78924b5a6e475ddac705a63639a9861a051a4b4a395fdb"
     },
     "svg": {
      "path": "tools/set-22-28/MT-TOOL-28-STND-v4.svg",
@@ -1493,23 +1493,23 @@
     },
     "spec_json": {
      "path": "geometry/tools/set-22-28/mt-tool-28-stnd-4.spec.json",
-     "bytes": 3068,
-     "sha256": "db534b67c2131c6a51b72a9a99ee73ba2fc82f72186ef1f8253eccc8cfe5d34a"
+     "bytes": 3077,
+     "sha256": "aa1c122d49c204c59890938f74dc0e92f1e00cf1ac3b8d670eb9a915942005da"
     },
     "obj_lod1": {
      "path": "tools/set-22-28/lod1/MT-TOOL-28-STND-v4.obj",
-     "bytes": 14052,
-     "sha256": "e2d2d24aa333f8561777a8f3ddb2f2555aff5d29c4e37001ee7aced26184d5a1"
+     "bytes": 14058,
+     "sha256": "c6440a2d10766b6eac7e1d47cabdf958b9f9b74a894ba8eef9ae07f7da6364df"
     },
     "obj_lod2": {
      "path": "tools/set-22-28/lod2/MT-TOOL-28-STND-v4.obj",
-     "bytes": 14052,
-     "sha256": "ebc323d3899782fc2b94fae0be333c07e80f34df780e8541f543a42c7797d454"
+     "bytes": 14058,
+     "sha256": "70abe8325045e32ccbc0e0672c37c477b1eca8278df525afe70e92c229ee3720"
     },
     "obj_lod3": {
      "path": "tools/set-22-28/lod3/MT-TOOL-28-STND-v4.obj",
-     "bytes": 16642,
-     "sha256": "da82ff64c31312cd0e261ad605ab1881333f621e7c17489856dcb9a1c99ff1af"
+     "bytes": 16648,
+     "sha256": "bb0285185cca68372f6cd933357c663e0a4bd6432efcb8bca9a45cd9330158b6"
     }
    },
    "mesh_verification": {
@@ -1753,8 +1753,8 @@
    "files": {
     "obj": {
      "path": "tools/set-29-35/MT-TOOL-33-CAB-v1.obj",
-     "bytes": 6928,
-     "sha256": "3ba0d0620cbc073d1fa6a1c1b0e7c8e84356e3ee023550d60a4cc118fd371f7f"
+     "bytes": 6927,
+     "sha256": "49c5f8f965f00735007ca56b34d023cd3fb29e6259d2fb39e83d9ff31e6adb6f"
     },
     "svg": {
      "path": "tools/set-29-35/MT-TOOL-33-CAB-v1.svg",
@@ -1763,23 +1763,23 @@
     },
     "spec_json": {
      "path": "geometry/tools/set-29-35/mt-tool-33-cab-1.spec.json",
-     "bytes": 2538,
-     "sha256": "67db96f2a15ab61b9798f7c0aecc47f5cccfa47829aed55ce515b41ea0835e45"
+     "bytes": 2548,
+     "sha256": "503ec17af0994da638883338982613943c95e43866930e2a68ddd0da6fcc0aee"
     },
     "obj_lod1": {
      "path": "tools/set-29-35/lod1/MT-TOOL-33-CAB-v1.obj",
-     "bytes": 8677,
-     "sha256": "77ed21d04d3c575a6ae9dbbbca7d018efb9c6ffa11e5736e047bc96c5fa22abc"
+     "bytes": 8676,
+     "sha256": "63f0c5bb79fc3b2f974a17caf1a263ccc70d10d5c9c4e96cbd18c193e05c2915"
     },
     "obj_lod2": {
      "path": "tools/set-29-35/lod2/MT-TOOL-33-CAB-v1.obj",
-     "bytes": 8677,
-     "sha256": "c3799ff9c33f616f9bc1b80012fdb23ecf0bdd20e8dac86c5a017c82f0fcec7a"
+     "bytes": 8676,
+     "sha256": "c907c466e5619076216dc7f3d2de06d89d6c86f6f4866acebf25b7b51f0e2403"
     },
     "obj_lod3": {
      "path": "tools/set-29-35/lod3/MT-TOOL-33-CAB-v1.obj",
-     "bytes": 8579,
-     "sha256": "06bf3fe21101959310e8b7d972a96f9ec755f29aed0c79876e9780f69ec8d888"
+     "bytes": 8578,
+     "sha256": "b13553b9ae9e9476acd5411342d3d044cb2a592898af5d09f5c98d2f40a47bef"
     }
    },
    "mesh_verification": {
@@ -1807,8 +1807,8 @@
    "files": {
     "obj": {
      "path": "tools/set-29-35/MT-TOOL-34-CAB-v2.obj",
-     "bytes": 7934,
-     "sha256": "ce5e78f1c7191b076b2c454889281bf17e81ef87672a8b5f4d8d7bb40d3875e3"
+     "bytes": 7933,
+     "sha256": "dd2f7b24867a9c2f7ad44edc675fcad54cc98cf2508c9402e5da882b6987acaa"
     },
     "svg": {
      "path": "tools/set-29-35/MT-TOOL-34-CAB-v2.svg",
@@ -1817,23 +1817,23 @@
     },
     "spec_json": {
      "path": "geometry/tools/set-29-35/mt-tool-34-cab-2.spec.json",
-     "bytes": 2538,
-     "sha256": "97a6e192ef0d20c277470ac349fc375e8bccac95ef0da3c1798d6b10af02ea96"
+     "bytes": 2548,
+     "sha256": "f2e130af63a75083b6fc73c2970beaf80ffc412f7014ac16d6dc857074adedd2"
     },
     "obj_lod1": {
      "path": "tools/set-29-35/lod1/MT-TOOL-34-CAB-v2.obj",
-     "bytes": 9859,
-     "sha256": "e124e66bd6e4cca67e33c3bc9aa1ab75e4d3f0fb1ab607a68a34c1586c17423a"
+     "bytes": 9858,
+     "sha256": "5d264a789c85c53619bfcc85a1826c5b22ac6191968519b5033093d9a7c80733"
     },
     "obj_lod2": {
      "path": "tools/set-29-35/lod2/MT-TOOL-34-CAB-v2.obj",
-     "bytes": 9859,
-     "sha256": "ebcc02e9ed01e85f00e17ab8a9696ef8a02da077462dbc4f18d127c23693ed0f"
+     "bytes": 9858,
+     "sha256": "0d70350f94e4689f5b77ddba65c0717247c3816241915f9a6fedb8534f8149db"
     },
     "obj_lod3": {
      "path": "tools/set-29-35/lod3/MT-TOOL-34-CAB-v2.obj",
-     "bytes": 9761,
-     "sha256": "c910ae2725aff4d4942924a0fe5125580f0fc3600b6f4d36b479ac7984fbf79d"
+     "bytes": 9760,
+     "sha256": "50809433ab54b85d6d6a78cda8459d398b859cad44b51b125ac8213b3a8cf129"
     }
    },
    "mesh_verification": {
@@ -1861,8 +1861,8 @@
    "files": {
     "obj": {
      "path": "tools/set-29-35/MT-TOOL-35-CAB-v3.obj",
-     "bytes": 10537,
-     "sha256": "127d34a6b32b8ab7cb14d32418574c3680b0cbac245dd1d017165ffa1dee552b"
+     "bytes": 10526,
+     "sha256": "e0cd2805c6523eb2fe70f2ac62056ccf82750d60db3477fdf281ad8ee318aac9"
     },
     "svg": {
      "path": "tools/set-29-35/MT-TOOL-35-CAB-v3.svg",
@@ -1871,23 +1871,23 @@
     },
     "spec_json": {
      "path": "geometry/tools/set-29-35/mt-tool-35-cab-3.spec.json",
-     "bytes": 2435,
-     "sha256": "d8c77d82646f8212098506ba0fcec67456dac56016fa63772df7cd0228135b5e"
+     "bytes": 2432,
+     "sha256": "239f06a85d17627f189ce3cb8f5e09024995570607e42c19ce9ade69e5fbb33a"
     },
     "obj_lod1": {
      "path": "tools/set-29-35/lod1/MT-TOOL-35-CAB-v3.obj",
-     "bytes": 8848,
-     "sha256": "d4d3246adb5b5d8994969513f6e2e72d1cbbec53a3cd159f37e8e26d08378480"
+     "bytes": 8837,
+     "sha256": "fa34fbae4b93c815662b3e09170fa6667f2ac1b13abacd17c9ff83adcf6f4370"
     },
     "obj_lod2": {
      "path": "tools/set-29-35/lod2/MT-TOOL-35-CAB-v3.obj",
-     "bytes": 8848,
-     "sha256": "c0e4057a9ceb8394566246112efe0991c724eb964ba94f3c1e32fd470d8c4569"
+     "bytes": 8837,
+     "sha256": "28546d1414c74350ac0130ad22d5bb96f0a2a9c5a97f9825665104db8ce0ea9f"
     },
     "obj_lod3": {
      "path": "tools/set-29-35/lod3/MT-TOOL-35-CAB-v3.obj",
-     "bytes": 8848,
-     "sha256": "298d756d88becc6a1a17b2f1d6141045c4659012f91ff44b0300e2791c887cff"
+     "bytes": 8837,
+     "sha256": "98e92cfe01489991c9fe51665f279ec970a2c9dfc6fca6289634dec6a46ee954"
     }
    },
    "mesh_verification": {
@@ -1915,8 +1915,8 @@
    "files": {
     "obj": {
      "path": "tools/set-36-42/MT-TOOL-36-CAB-v4.obj",
-     "bytes": 8848,
-     "sha256": "afe48fb226eecaf36df64a30daacbb116c6af35c91d90a0df4056f2aba8d9376"
+     "bytes": 8837,
+     "sha256": "597f4d0db9034c7751ea87c582cc8df74c6b23090c8be1103bd49be26c02783d"
     },
     "svg": {
      "path": "tools/set-36-42/MT-TOOL-36-CAB-v4.svg",
@@ -1925,23 +1925,23 @@
     },
     "spec_json": {
      "path": "geometry/tools/set-36-42/mt-tool-36-cab-4.spec.json",
-     "bytes": 2434,
-     "sha256": "995be154ef1e8d68ac6de51c19fbd6b1f4f3abf8c946ba8a327a07c1ad7eaf3b"
+     "bytes": 2431,
+     "sha256": "ad3ead1cef10ff5ae9d335dd4f320f8c47192bb5ada7e7b1e6e703c1da32eb36"
     },
     "obj_lod1": {
      "path": "tools/set-36-42/lod1/MT-TOOL-36-CAB-v4.obj",
-     "bytes": 10537,
-     "sha256": "37fb19fc9a9698e6c1969ecec26231ac7e543b808a3235ce973ad218e55453b4"
+     "bytes": 10526,
+     "sha256": "b290686862507cba34d7096137fe4980f065426138ab20ca780d5fe6113d4398"
     },
     "obj_lod2": {
      "path": "tools/set-36-42/lod2/MT-TOOL-36-CAB-v4.obj",
-     "bytes": 10537,
-     "sha256": "fedce47b418ccc04ee7c1fcd2d9aa1d46168a6b116087a5c861ef6cd7c560fab"
+     "bytes": 10526,
+     "sha256": "97713bec4e49cce8b726d06eab768e8bec36cd911c8c01cc6bf3f2ba2bd1ab3b"
     },
     "obj_lod3": {
      "path": "tools/set-36-42/lod3/MT-TOOL-36-CAB-v4.obj",
-     "bytes": 10537,
-     "sha256": "122f9232df51bb735dcca06517e17ab5e1f0bd91682edfae5fae4690081c0032"
+     "bytes": 10526,
+     "sha256": "e6141e9ff5b6721caab48c8ecb7020116fa8f104627f05f1992341f886cface2"
     }
    },
    "mesh_verification": {
@@ -1969,8 +1969,8 @@
    "files": {
     "obj": {
      "path": "tools/set-36-42/MT-TOOL-37-PIG-v1.obj",
-     "bytes": 7106,
-     "sha256": "c813211a01e46d002f6021d696e10cbc07c5dfd03cba414d6e80210c1852e43b"
+     "bytes": 7112,
+     "sha256": "8c0b2f9ad671b4e28939f20dacdd7aa23340540bac6239f441b82174b230a325"
     },
     "svg": {
      "path": "tools/set-36-42/MT-TOOL-37-PIG-v1.svg",
@@ -1979,23 +1979,23 @@
     },
     "spec_json": {
      "path": "geometry/tools/set-36-42/mt-tool-37-pig-1.spec.json",
-     "bytes": 2662,
-     "sha256": "a25ac290e0962199abf46277eab8aa9b2623f91c70eccc41d7bd2c18b6408b79"
+     "bytes": 2671,
+     "sha256": "da1f26efca2eee5dd938002dbf99699eec160c8d27007dadb4c78ff3eaa3f35c"
     },
     "obj_lod1": {
      "path": "tools/set-36-42/lod1/MT-TOOL-37-PIG-v1.obj",
-     "bytes": 10429,
-     "sha256": "7c44bd7614fa81c5314d9e13360bbe1e16b78ff8e9665b99fb10d9dd51e24ae6"
+     "bytes": 10435,
+     "sha256": "849df8d50c16b3be75208c2b1848c4ca0c92930b7ae71b41bb874d380c3bba82"
     },
     "obj_lod2": {
      "path": "tools/set-36-42/lod2/MT-TOOL-37-PIG-v1.obj",
-     "bytes": 10429,
-     "sha256": "a61b4b9e5d86f0962fa53d0f68ee421e9bdb35c6246df155c9bcdc7723167c34"
+     "bytes": 10435,
+     "sha256": "c91261db9919c33fc80619c1b4de2be54baebbdd4d42ebda115e2e99beb03879"
     },
     "obj_lod3": {
      "path": "tools/set-36-42/lod3/MT-TOOL-37-PIG-v1.obj",
-     "bytes": 10025,
-     "sha256": "9c23e40bbb7dcd0b90b5d10925603891a5b7d1fa2f573e362b1a7efd4819380f"
+     "bytes": 10031,
+     "sha256": "702f067f910cf5da8240848fc68c607c697ea7266fc53e32a05d076e76e36821"
     }
    },
    "mesh_verification": {
@@ -2023,8 +2023,8 @@
    "files": {
     "obj": {
      "path": "tools/set-36-42/MT-TOOL-38-PIG-v2.obj",
-     "bytes": 13916,
-     "sha256": "c5c747b54bc72ab1074346d4e310e3c4362ed90d893cb1b0049322834fe0dfce"
+     "bytes": 13922,
+     "sha256": "b692aa314a4ca052e061cbbe6cc841c202cea309fc0eb3af42b4f4bdf5900fa5"
     },
     "svg": {
      "path": "tools/set-36-42/MT-TOOL-38-PIG-v2.svg",
@@ -2033,23 +2033,23 @@
     },
     "spec_json": {
      "path": "geometry/tools/set-36-42/mt-tool-38-pig-2.spec.json",
-     "bytes": 2662,
-     "sha256": "0d410f07b824c0a198ea59a210b997404e4c84ff6c0b77f7409f327adb10d642"
+     "bytes": 2671,
+     "sha256": "54f90e3cb43c41d14aa23ae4983caff1b2ebfe18beda310f7c28628159997cbd"
     },
     "obj_lod1": {
      "path": "tools/set-36-42/lod1/MT-TOOL-38-PIG-v2.obj",
-     "bytes": 7898,
-     "sha256": "1b87b2c818944348dc741df6f0d4f949f8d0cf45d2fd50d57b2f8a38156b6630"
+     "bytes": 7904,
+     "sha256": "fa3be3812855b8713ec5b445646ecc6c04147a67cd5b2f7ab6d1c928b2d06926"
     },
     "obj_lod2": {
      "path": "tools/set-36-42/lod2/MT-TOOL-38-PIG-v2.obj",
-     "bytes": 7898,
-     "sha256": "08272d17bacaf6c3cb6fb8d2af6412025527a355b1210f37d3072f16e528af8b"
+     "bytes": 7904,
+     "sha256": "724ab7a0bcf0a042d772747467c76482706efefbae089816cbfd6d3feabc6890"
     },
     "obj_lod3": {
      "path": "tools/set-36-42/lod3/MT-TOOL-38-PIG-v2.obj",
-     "bytes": 7502,
-     "sha256": "10a8726ba46f43f70b86bb75443102d70e95ea1ca485a5897cc082192b7ac360"
+     "bytes": 7508,
+     "sha256": "acdf8e28c7df3ef31385bae106e83ffe50f01c84b765f034bafc7a1f1be2f5fb"
     }
    },
    "mesh_verification": {
@@ -2077,8 +2077,8 @@
    "files": {
     "obj": {
      "path": "tools/set-36-42/MT-TOOL-39-PIG-v3.obj",
-     "bytes": 10025,
-     "sha256": "491783fc78351a17cec20193a97e5f0c537f734808159aa10a222d70963999e3"
+     "bytes": 10031,
+     "sha256": "653a2668d49a89d242f761cf295e4209670cbeccc8d028708d04cf72e2cd2f07"
     },
     "svg": {
      "path": "tools/set-36-42/MT-TOOL-39-PIG-v3.svg",
@@ -2087,23 +2087,23 @@
     },
     "spec_json": {
      "path": "geometry/tools/set-36-42/mt-tool-39-pig-3.spec.json",
-     "bytes": 2662,
-     "sha256": "42acb6985afd76c0364c3f3d45eb98f24a336fe6ee87d2690ff1762766067f51"
+     "bytes": 2671,
+     "sha256": "a38f7110603ac0c1c2b82ed897cc6616e0c8eff29ebbd364535d4cddf8b6129a"
     },
     "obj_lod1": {
      "path": "tools/set-36-42/lod1/MT-TOOL-39-PIG-v3.obj",
-     "bytes": 7502,
-     "sha256": "e7f6343341d25ca393a0898fb70f21448991022d0d97a0bf56fb0253f5146732"
+     "bytes": 7508,
+     "sha256": "32d8a88c8b53e82febc99142c9f454833acb7885a229ae3066f19c8e3ec11efb"
     },
     "obj_lod2": {
      "path": "tools/set-36-42/lod2/MT-TOOL-39-PIG-v3.obj",
-     "bytes": 7502,
-     "sha256": "22f869a08aaefa899a25ca69020e81b909f23b293ce437a9ba9b0724fc7b7d2c"
+     "bytes": 7508,
+     "sha256": "381c6bceac5a05eb847f618a312917a4956146bb0030a298269e015f04e5d305"
     },
     "obj_lod3": {
      "path": "tools/set-36-42/lod3/MT-TOOL-39-PIG-v3.obj",
-     "bytes": 7106,
-     "sha256": "085efec02cb45f5b6a75168ae00512c1e4ca50bc05d8a3b06d2a5f7fc603f9d7"
+     "bytes": 7112,
+     "sha256": "5a6f4a9f5f278e452798065d937fa456b329ee0863793ca0741d5a7ca91f485f"
     }
    },
    "mesh_verification": {
@@ -2131,8 +2131,8 @@
    "files": {
     "obj": {
      "path": "tools/set-36-42/MT-TOOL-40-PIG-v4.obj",
-     "bytes": 10012,
-     "sha256": "33fa58aa0711d1cf93a77e1bf4fe5412f174c72cde9c97177c7b5f20af7f14e2"
+     "bytes": 10018,
+     "sha256": "cc7396a0222aac18e1a22234cd725b2a9a0a7f8f795e961b037da5c9b597d58b"
     },
     "svg": {
      "path": "tools/set-36-42/MT-TOOL-40-PIG-v4.svg",
@@ -2141,23 +2141,23 @@
     },
     "spec_json": {
      "path": "geometry/tools/set-36-42/mt-tool-40-pig-4.spec.json",
-     "bytes": 2662,
-     "sha256": "9796732adfc9f7ed16c90cfedd26005c60f35f324a092a6fa50109709374b040"
+     "bytes": 2671,
+     "sha256": "3adb6bcdbff31fab2d3db36e0e57c12de6bed0f6fe857731a7d4a4a4d2b41841"
     },
     "obj_lod1": {
      "path": "tools/set-36-42/lod1/MT-TOOL-40-PIG-v4.obj",
-     "bytes": 10833,
-     "sha256": "789178c702fffc099a7b03775b5f1e6e0db496b17dacc54dc56319a4e631aea3"
+     "bytes": 10839,
+     "sha256": "d0faf8c03cb938ef7767ef83570eac2cc43fb1aaf6242c27e55bcf14c7730165"
     },
     "obj_lod2": {
      "path": "tools/set-36-42/lod2/MT-TOOL-40-PIG-v4.obj",
-     "bytes": 10833,
-     "sha256": "3274b2f90436b081d53f6b41bb8664e00443e648f1fe5c8b0ab3538dc9f8fb1f"
+     "bytes": 10839,
+     "sha256": "2e3616c105ef0e6005149010332c531148f60ec30e88aa6bab84d648bc34c40e"
     },
     "obj_lod3": {
      "path": "tools/set-36-42/lod3/MT-TOOL-40-PIG-v4.obj",
-     "bytes": 10429,
-     "sha256": "02842f472b7efccc875ba4a44f40127f5e3283a8e523d74bd44965bbb35b98d1"
+     "bytes": 10435,
+     "sha256": "55fe2e623e250f70c6b178cf853e726448d68b7cb0ea65c40e80f18a3a46a99e"
     }
    },
    "mesh_verification": {
@@ -2186,7 +2186,7 @@
     "obj": {
      "path": "tools/set-36-42/MT-TOOL-41-LIFT-v1.obj",
      "bytes": 20828,
-     "sha256": "85e1ffe6049a03135c8a783f1d8debf2a5da3afa230fbaa927ef37487f67bf00"
+     "sha256": "ce6ddcdddfbcfca4a47dcf296b3195c61e1c9121a4e7c148b822e24548cb24cf"
     },
     "svg": {
      "path": "tools/set-36-42/MT-TOOL-41-LIFT-v1.svg",
@@ -2196,22 +2196,22 @@
     "spec_json": {
      "path": "geometry/tools/set-36-42/mt-tool-41-lift-1.spec.json",
      "bytes": 2771,
-     "sha256": "853846f74dc0b06595fa586c9e14daf70ed80ccdfaff0aeebf0547bc8ffc11d5"
+     "sha256": "88a5ce9a87bee299d81eb2e7a4d9aeea541368c9c2636aa7519864ae02b75f55"
     },
     "obj_lod1": {
      "path": "tools/set-36-42/lod1/MT-TOOL-41-LIFT-v1.obj",
      "bytes": 25507,
-     "sha256": "c5881b96ba6249de3c280a236149dc00bc1f6327125924f8c2e3261e475fc96a"
+     "sha256": "18274c7c9b03629e12417c760a3171979c54b861fa0a67c9d7d47ab9d407466d"
     },
     "obj_lod2": {
      "path": "tools/set-36-42/lod2/MT-TOOL-41-LIFT-v1.obj",
      "bytes": 25507,
-     "sha256": "858822f799f1f5686f7d7fa4c6de0d25df2cc4f5631ee67c5be057ed9b82dd8f"
+     "sha256": "3e490967146920e33758c0302830390edc0e28b11c2ed95798cc63c2ab3e9700"
     },
     "obj_lod3": {
      "path": "tools/set-36-42/lod3/MT-TOOL-41-LIFT-v1.obj",
      "bytes": 22787,
-     "sha256": "2502f7c987f52e7545a199378efc8da0b9d44a7241fb2be4b2d3df5f1e57bd8b"
+     "sha256": "44697d2f6cce17c81f6736f8d376e8701004e30d6a9c59e53f49f3f9f8d49c3e"
     }
    },
    "mesh_verification": {
@@ -2240,7 +2240,7 @@
     "obj": {
      "path": "tools/set-36-42/MT-TOOL-42-LIFT-v2.obj",
      "bytes": 23548,
-     "sha256": "601d27676a7d99387ea33421231a23c719c2174ca458a9d88bdc96d828207450"
+     "sha256": "918c3d833d79a585516cff9a978f5223ee569183f6dc2c04265b3b08e7858a50"
     },
     "svg": {
      "path": "tools/set-36-42/MT-TOOL-42-LIFT-v2.svg",
@@ -2250,22 +2250,22 @@
     "spec_json": {
      "path": "geometry/tools/set-36-42/mt-tool-42-lift-2.spec.json",
      "bytes": 2771,
-     "sha256": "bf2ea9f38bdddad106d922994b5af4ffc53acd7ebbd9351dc091bb669a2cb664"
+     "sha256": "db77fb8501b9862116556219ab565965de886971a0be8a13f875f9df4f1b0712"
     },
     "obj_lod1": {
      "path": "tools/set-36-42/lod1/MT-TOOL-42-LIFT-v2.obj",
      "bytes": 20067,
-     "sha256": "d2201b3670299a75b60a196301bde09e9afb44d5f0bd23e0796e039823f99e61"
+     "sha256": "65c8b6493f8d4a428e2bf973075ec586fab3433e7a25211d16923d375b851e5a"
     },
     "obj_lod2": {
      "path": "tools/set-36-42/lod2/MT-TOOL-42-LIFT-v2.obj",
      "bytes": 20067,
-     "sha256": "9c5317bb32220a4895f00d5bec9344387e645fae042be2ad6e4b5627c4e1f4e8"
+     "sha256": "c2e5c89b594571d5547e8633487f9c7e2f05378a17d006566c2bbdd21e593335"
     },
     "obj_lod3": {
      "path": "tools/set-36-42/lod3/MT-TOOL-42-LIFT-v2.obj",
      "bytes": 25507,
-     "sha256": "e8a78689719f90b68b0b701eaffc77ab245c8cc8fed48a3271cf6d6685c97955"
+     "sha256": "70bc3e376c564c7052b865754350d908283bd3f62e38c4a908c303b3a69326d5"
     }
    },
    "mesh_verification": {
@@ -2294,7 +2294,7 @@
     "obj": {
      "path": "tools/set-43-48/MT-TOOL-43-LIFT-v3.obj",
      "bytes": 20067,
-     "sha256": "cfda92eb0d89565978880dc512528542e27bb22bb5477c24686df59165c66c7c"
+     "sha256": "dc9c241fc860c54dd28f5ab6c3c5f3e4994fca3ba5b398e63d4a2fd2eca92a47"
     },
     "svg": {
      "path": "tools/set-43-48/MT-TOOL-43-LIFT-v3.svg",
@@ -2304,22 +2304,22 @@
     "spec_json": {
      "path": "geometry/tools/set-43-48/mt-tool-43-lift-3.spec.json",
      "bytes": 2771,
-     "sha256": "f76b074a97d98f3c371cf1e4fc880f05f4d51f952540cee5a06c44c85b105aad"
+     "sha256": "b549f07f58ca3fba21abf28b9148d127f2ea9fd16e0e1969783a31b538d35854"
     },
     "obj_lod1": {
      "path": "tools/set-43-48/lod1/MT-TOOL-43-LIFT-v3.obj",
      "bytes": 20828,
-     "sha256": "5eceef68c183ed9a14438b363444c968fb1a581f91194eb2de98751ac4c872bc"
+     "sha256": "918c9938afe3b5d2aab22229f7a86c78911ccc17337be61f6596af224cc4d4cb"
     },
     "obj_lod2": {
      "path": "tools/set-43-48/lod2/MT-TOOL-43-LIFT-v3.obj",
      "bytes": 20828,
-     "sha256": "2f5cf016e480db871fb818b6692d5fcde42bd84d05c83c91f51b99cca8c132ea"
+     "sha256": "c4b5294f3e3cd813611c3445b176c23c941057470fe39282aa58a0f3e51a17e6"
     },
     "obj_lod3": {
      "path": "tools/set-43-48/lod3/MT-TOOL-43-LIFT-v3.obj",
      "bytes": 18092,
-     "sha256": "709bdcb14cc70bee77bac66c140c79586f942e8d01ee8c721048aad3bcc8eab2"
+     "sha256": "d59f0e7030ce3d718b8b53b84955f6283ae2a307e2c91fed8f968a14de910a0d"
     }
    },
    "mesh_verification": {
@@ -2348,7 +2348,7 @@
     "obj": {
      "path": "tools/set-43-48/MT-TOOL-44-LIFT-v4.obj",
      "bytes": 18092,
-     "sha256": "6003768232e11aab8b40e7cbd33f6866ffecf96c2cc9cd0c207413652ef82e14"
+     "sha256": "e4b7a5c7926b883c7d42c7cc85a367be531aabb7e812a801cbb6735bb99cd334"
     },
     "svg": {
      "path": "tools/set-43-48/MT-TOOL-44-LIFT-v4.svg",
@@ -2358,22 +2358,22 @@
     "spec_json": {
      "path": "geometry/tools/set-43-48/mt-tool-44-lift-4.spec.json",
      "bytes": 2771,
-     "sha256": "f97d49cf95939823db5488fe7a579e3defaf6da048d042050b204967930d8e45"
+     "sha256": "33388693269136073bc649da0afe1a684ac0eaa1dcbfc1fe7ddbaa9ae2ecbce4"
     },
     "obj_lod1": {
      "path": "tools/set-43-48/lod1/MT-TOOL-44-LIFT-v4.obj",
      "bytes": 22787,
-     "sha256": "dd0f9a6c5a1fa3ed8690763e462cd280595484d4cf9301bda89f777c8dbeed53"
+     "sha256": "e69ade024f48fdb52b66b5bc8a494cf664b310fb7ea5accfaf61ffaaefc48dd0"
     },
     "obj_lod2": {
      "path": "tools/set-43-48/lod2/MT-TOOL-44-LIFT-v4.obj",
      "bytes": 22787,
-     "sha256": "306f9013ea65defa87a99ad86d2271bdf6c15d13219740a96702cea6a62150d2"
+     "sha256": "6696ce3984351314038bc958f9f1e32258c2b5f669410009c673ae832dd66e4d"
     },
     "obj_lod3": {
      "path": "tools/set-43-48/lod3/MT-TOOL-44-LIFT-v4.obj",
      "bytes": 20067,
-     "sha256": "76de67e70a0e0787b60e58a5ffbaff9e02830c26f0b19f05c860df7f153deeb5"
+     "sha256": "61d4334f8925061abd66bcd9df82863c60a479b8d74459c45ce92a098c051b55"
     }
    },
    "mesh_verification": {
@@ -2402,7 +2402,7 @@
     "obj": {
      "path": "tools/set-43-48/MT-TOOL-45-MIG-v1.obj",
      "bytes": 12413,
-     "sha256": "c64777a08dd503493721219ee24ad228f791bbc60b654cfc27fe66e9e6323165"
+     "sha256": "6334c4736e76ca7fb5a33ba16569781aab947373504c4c472a1f101000051e3e"
     },
     "svg": {
      "path": "tools/set-43-48/MT-TOOL-45-MIG-v1.svg",
@@ -2412,22 +2412,22 @@
     "spec_json": {
      "path": "geometry/tools/set-43-48/mt-tool-45-mig-1.spec.json",
      "bytes": 2961,
-     "sha256": "80664fb2c34f212c8130d9c60f13ccebf497c4aae8afbee281018c157d4ca842"
+     "sha256": "27ea437532108da798956ef35992ba474336a0bee2551f17a95eec16ead01ca1"
     },
     "obj_lod1": {
      "path": "tools/set-43-48/lod1/MT-TOOL-45-MIG-v1.obj",
      "bytes": 12499,
-     "sha256": "383142e8262d1466593ecafdf5da988ddee910f164177778201c49b2280b1054"
+     "sha256": "acec477bef764e5d475ab02d175839e3fdbcc5760a0f99770d5ba3a278d4dc66"
     },
     "obj_lod2": {
      "path": "tools/set-43-48/lod2/MT-TOOL-45-MIG-v1.obj",
      "bytes": 12499,
-     "sha256": "26d39ebd99d5beb50a2142f9eb7f1bb4ee9e8ada4d1bc0cc73e5eee24457f1b6"
+     "sha256": "812b0fe9e6aa8e71d4f7eb3ca7a2082ba01ec9d86356657d4374bddae932e4d5"
     },
     "obj_lod3": {
      "path": "tools/set-43-48/lod3/MT-TOOL-45-MIG-v1.obj",
      "bytes": 14471,
-     "sha256": "da2aaa6e9405f8f2fb04bb497147388e112b0bca35639af212deaa3de7995b96"
+     "sha256": "a25dcbe09a5da146acfc303509b42950159330e94cca89f3b95d1619482c7567"
     }
    },
    "mesh_verification": {
@@ -2456,7 +2456,7 @@
     "obj": {
      "path": "tools/set-43-48/MT-TOOL-46-MIG-v2.obj",
      "bytes": 14471,
-     "sha256": "83f59a6107a8f808c685daaabd2dbec2f1afa5604559c4eb03ebc2df48f186be"
+     "sha256": "40225191999963444e901d0a41224985eb4c262d97df27676f4136524597efc1"
     },
     "svg": {
      "path": "tools/set-43-48/MT-TOOL-46-MIG-v2.svg",
@@ -2466,22 +2466,22 @@
     "spec_json": {
      "path": "geometry/tools/set-43-48/mt-tool-46-mig-2.spec.json",
      "bytes": 2961,
-     "sha256": "a8d20c84f9e538beaf6c52297dfb30c7a1c64f5f9c1be188a5f3ba74f55e2332"
+     "sha256": "010afc71d55085b671262a33f59ca969f0ef22983ab1adad5748123fa25787a7"
     },
     "obj_lod1": {
      "path": "tools/set-43-48/lod1/MT-TOOL-46-MIG-v2.obj",
      "bytes": 10425,
-     "sha256": "f90e41b4ba26713100c93fb7f4b5b10462dab2d8c18bbd4190d1444962c65e5f"
+     "sha256": "8445c827a9e33b3c5a1b26c90e53860a7b858dc329b20ce4bc2aa8ff4f8ad34b"
     },
     "obj_lod2": {
      "path": "tools/set-43-48/lod2/MT-TOOL-46-MIG-v2.obj",
      "bytes": 10425,
-     "sha256": "281f39199674900386c9dc6f2a7044292688048abf5b73a86ab3aeb7997f35c8"
+     "sha256": "640af031ab2d7ad2d31c0a819130fc154c47d6ec76d0627ffe425f1c972cffe0"
     },
     "obj_lod3": {
      "path": "tools/set-43-48/lod3/MT-TOOL-46-MIG-v2.obj",
      "bytes": 12413,
-     "sha256": "bd44c6ae02f01084740345ad72513d035f4f8dac28e51e8ddec55483fdc1d902"
+     "sha256": "d3c8a5b8cb34d309ae5bd91770e5148de7291408ef6b858ac7f0d60afb3feb57"
     }
    },
    "mesh_verification": {
@@ -2510,7 +2510,7 @@
     "obj": {
      "path": "tools/set-43-48/MT-TOOL-47-MIG-v3.obj",
      "bytes": 12499,
-     "sha256": "e3d31418e3f95ccf884df57e13a26a0daa378062621e6556da505dbccda285d2"
+     "sha256": "d39a1eef18019ef135923b0dfce3aa84714d52f7f4f8f50c90dd340020a74507"
     },
     "svg": {
      "path": "tools/set-43-48/MT-TOOL-47-MIG-v3.svg",
@@ -2520,22 +2520,22 @@
     "spec_json": {
      "path": "geometry/tools/set-43-48/mt-tool-47-mig-3.spec.json",
      "bytes": 2961,
-     "sha256": "46c85a2f4c0760f338263b97b8a6d32066c758c2bc17c979fb29d9a886fc26e9"
+     "sha256": "f747d33e1a4eecab8e2f533d067697fa23d4eb30eaad0fffdc0cddd09dc9d611"
     },
     "obj_lod1": {
      "path": "tools/set-43-48/lod1/MT-TOOL-47-MIG-v3.obj",
      "bytes": 11408,
-     "sha256": "f62ceaa9a795fcbb4445a65310718883c0a45468b80e115ca283e7d223040b56"
+     "sha256": "646d56e13424c4e5dbbd5595afbdef7da4edbc0d62de6e0063c313bc0487c03a"
     },
     "obj_lod2": {
      "path": "tools/set-43-48/lod2/MT-TOOL-47-MIG-v3.obj",
      "bytes": 11408,
-     "sha256": "a1138fede94e6ed91f8b12a8806210313d83d2fdce2828e337c55901ecf6af57"
+     "sha256": "afc29f7cb2c8bda6aad6d8e38dea47534bd4aef91c9f3bd87484e57113d7fb0e"
     },
     "obj_lod3": {
      "path": "tools/set-43-48/lod3/MT-TOOL-47-MIG-v3.obj",
      "bytes": 10425,
-     "sha256": "e6b2d0878da1d19a026d97cd9d1c5c610eba6cb9b93e63078da19b8019873112"
+     "sha256": "70e8cca8438dcb83460f7369b38e9c3d616688f2bfa283cdc167c7659d12a8e0"
     }
    },
    "mesh_verification": {
@@ -2564,7 +2564,7 @@
     "obj": {
      "path": "tools/set-43-48/MT-TOOL-48-MIG-v4.obj",
      "bytes": 11408,
-     "sha256": "778615b15f6133ff864dd8f7dd118cd5487560b45e58f435e19df14c21a1b900"
+     "sha256": "000365614cf34e34bae0d9c076767a1ab862a30ca2a08052325855fb0fdf5fce"
     },
     "svg": {
      "path": "tools/set-43-48/MT-TOOL-48-MIG-v4.svg",
@@ -2574,22 +2574,22 @@
     "spec_json": {
      "path": "geometry/tools/set-43-48/mt-tool-48-mig-4.spec.json",
      "bytes": 2960,
-     "sha256": "c6c461f9e8606b02413357ff1774f80cd6557b48252b9d5790bedd5f304efc0b"
+     "sha256": "f67a35551cb0203d9673a72a4fd8b918a69bce272aba3a6a53ab21b4d167b826"
     },
     "obj_lod1": {
      "path": "tools/set-43-48/lod1/MT-TOOL-48-MIG-v4.obj",
      "bytes": 14471,
-     "sha256": "f3eebac1d4568609e77aedcd031a1c44bd12877bb97801a8b0a3081742e189a1"
+     "sha256": "c8fcf1870bee16f7979ec9138066d45dd57d74fd1439a7086c820a9d3b0a17c0"
     },
     "obj_lod2": {
      "path": "tools/set-43-48/lod2/MT-TOOL-48-MIG-v4.obj",
      "bytes": 14471,
-     "sha256": "a18be8d14285051c067b97bf0a69c2d43ca6960517a8f90b65f9bc3b59d8864b"
+     "sha256": "eae536d0e67ad1cfa9c6039fe3afeee7d9f1285b14c0d6547fbd236a0865473c"
     },
     "obj_lod3": {
      "path": "tools/set-43-48/lod3/MT-TOOL-48-MIG-v4.obj",
      "bytes": 13486,
-     "sha256": "c7032f09110e2423f7784ce0bdbdbed58afec4dac4b8a6189b33e6b79577ae01"
+     "sha256": "9189f1ea1ebe572105378972c72e4782a753db7003f0c1d986df3b8998dcfc4a"
     }
    },
    "mesh_verification": {

@@ -22,13 +22,13 @@
    "files": {
     "spec_json": {
      "path": "geometry/bay-06/bay-06-worktable-cart.spec.json",
-     "bytes": 1560,
-     "sha256": "e3a682887867c317cd18d79ae9697736b7d0dc89d1234048e7c4f54c67306326"
+     "bytes": 1569,
+     "sha256": "12dacd12d596de62fbdd18f016494e455846b13e7c7460e614bae2f29af2ff0a"
     },
     "obj": {
      "path": "clusters/bay-06/bay-06-worktable-cart.obj",
-     "bytes": 7733,
-     "sha256": "dc6e5536b8a6a8d8fdaa20ebe1a763d5ce38ca2d5b77bc521c3d2a5a4ab3c322"
+     "bytes": 7739,
+     "sha256": "2849fd31eb7898c95c000facd2072b72df7b6f97ee2911c551b432f87cb6f5b8"
     }
    }
   },

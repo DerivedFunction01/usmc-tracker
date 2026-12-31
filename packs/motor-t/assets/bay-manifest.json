@@ -9,7 +9,7 @@
   "spec_json_files": 11,
   "total_vertices": 10616,
   "total_faces": 9464,
-  "total_obj_bytes": 416164
+  "total_obj_bytes": 416188
  },
  "families": [
   {
@@ -28,28 +28,28 @@
    "files": {
     "obj": {
      "path": "bay/mt-battery-hazmat.obj",
-     "bytes": 30538,
-     "sha256": "ba648cf0bfdb74ce3469686736a0b4c7c9d50df672877aec31bbc3bc6e4c7431"
+     "bytes": 30542,
+     "sha256": "dc514059c83bdd3bb392e9474998259cebe74cd9227f456394dec2cfb9b44904"
     },
     "spec_json": {
      "path": "geometry/bay/mt-battery-hazmat.spec.json",
-     "bytes": 3517,
-     "sha256": "948d9a56127b36909ee3d6e957b5f7cc8b9f59ee828c96db6d97b22d4a2475b8"
+     "bytes": 3521,
+     "sha256": "65524ae681e725cbcdb820d375dafc58dfd37948be5a4007b8d56f46160ee943"
     },
     "obj_lod1": {
      "path": "bay/lod1/mt-battery-hazmat.obj",
-     "bytes": 35189,
-     "sha256": "92acf666ec09f8d20e9b6e951275d9d24c71308fde891bd822e54a91d681065b"
+     "bytes": 35193,
+     "sha256": "72b82b054fe0667839b801176dfc6c3cf69e5e24d4295052f8b1c37a234f5564"
     },
     "obj_lod2": {
      "path": "bay/lod2/mt-battery-hazmat.obj",
-     "bytes": 48189,
-     "sha256": "3d04f52f69ecc4b28b5e1dd1c82bab2e9b84d873f6cc2ca287ab8440da924436"
+     "bytes": 48193,
+     "sha256": "88df9fbbb71234dda2ee95432ac959b903d9cee63269c27f61561915f96509aa"
     },
     "obj_lod3": {
      "path": "bay/lod3/mt-battery-hazmat.obj",
-     "bytes": 50103,
-     "sha256": "0c11911dd898f1be402a2a89fc2e09b2e859327e28ab247f20306b333228e4d5"
+     "bytes": 50107,
+     "sha256": "8d1a9b0a68e961fb617c30b5a7ac28381a24bff378bc10f03dcc416a20c83042"
     }
    },
    "mesh_verification": {
@@ -142,28 +142,28 @@
    "files": {
     "obj": {
      "path": "bay/mt-dispatch-desk.obj",
-     "bytes": 12003,
-     "sha256": "1e79b0521997aadf55019dd3c59f3fc17d7afebf692f170da421aa04dd0b77f4"
+     "bytes": 12009,
+     "sha256": "5d908af006b4db29ed6d17ac2cf787361425348047eede6cb37f766de33338f1"
     },
     "spec_json": {
      "path": "geometry/bay/mt-dispatch-desk.spec.json",
-     "bytes": 3486,
-     "sha256": "c7fc4d034c0199be4bbc08d25b02b607b28d9bec1d7d6ca1c56d81c46d48408d"
+     "bytes": 3492,
+     "sha256": "214208d11efa42c4f4462371ca2d15ed931d8ed886fab6f9dcbafc7ea85a40a2"
     },
     "obj_lod1": {
      "path": "bay/lod1/mt-dispatch-desk.obj",
-     "bytes": 26932,
-     "sha256": "24d6a31b491b32ca02e3dd23a59150a317340e4f5255d0070ef4684fb29c01dd"
+     "bytes": 26938,
+     "sha256": "7034c6acfafa32e223c099f27dcb9b6c0ebaf40ef8c3b5b948db4616b8c8e82e"
     },
     "obj_lod2": {
      "path": "bay/lod2/mt-dispatch-desk.obj",
-     "bytes": 24608,
-     "sha256": "e3f08e0b4ba1ba707195db608fdf7ac97f94a87bbc342576e1543eaf118ee083"
+     "bytes": 24614,
+     "sha256": "dc0d9efb8c3128c3930c3c0a2d4bdb3b0bbb27422ef0c14d64121899e36ba7ff"
     },
     "obj_lod3": {
      "path": "bay/lod3/mt-dispatch-desk.obj",
-     "bytes": 42759,
-     "sha256": "36e518bb154c30805cbe3748516342478ab2bed75b55d0d37fdff6d237c0e9d3"
+     "bytes": 42765,
+     "sha256": "78a232aaa0d4b98c3ca503273fd10d43ef78b20add6ee8b33b2ad403356e77a5"
     }
    },
    "mesh_verification": {
@@ -231,28 +231,28 @@
    "files": {
     "obj": {
      "path": "bay/mt-parts-cage.obj",
-     "bytes": 102344,
-     "sha256": "54819c4d92b5ea2f715858e0a7c2b264d2b41a4be7e0cc46e968da4af3d075db"
+     "bytes": 102350,
+     "sha256": "ff9541cf75693f0c7fa5c140f56967d6e81aab8cd98ae549247b7bd477f66572"
     },
     "spec_json": {
      "path": "geometry/bay/mt-parts-cage.spec.json",
-     "bytes": 4022,
-     "sha256": "bc975399fc57343dff2a85716125f6e53cd7cb1fe1204b2e682d3c27ff6744b6"
+     "bytes": 4028,
+     "sha256": "f82d08973f4f4560020d7c7983a17af79c489227d1f633c1e7dd3b2c41edacbf"
     },
     "obj_lod1": {
      "path": "bay/lod1/mt-parts-cage.obj",
-     "bytes": 150318,
-     "sha256": "5af2358ea3ae8f006461d56f3ccfdd9c8ed046f492cc78eb63dbafc7a82e1de9"
+     "bytes": 150324,
+     "sha256": "23906ad7facd3761acbcc657fb43e1fa8f2d7bccdf5f3a6cdd4a81bb400d1794"
     },
     "obj_lod2": {
      "path": "bay/lod2/mt-parts-cage.obj",
-     "bytes": 190155,
-     "sha256": "68c59a1676ddc5833b47bdaf992993f263dd6adef5033b89307ea27481dcfb78"
+     "bytes": 190161,
+     "sha256": "ffd9c7ca0ef83f3ba8f212b0f2c5d85ae15cc241e67690ce99260e4aab962581"
     },
     "obj_lod3": {
      "path": "bay/lod3/mt-parts-cage.obj",
-     "bytes": 240439,
-     "sha256": "8756f74f64c155b2bea0ed88a390ddfdfd65d79649fbb9e46ca3ad929b5da11e"
+     "bytes": 240445,
+     "sha256": "274500ba829fcd9463c5b5d6f07fd561254a67250e81513bbf56e9687f000834"
     },
     "spec_rendition_lod2": {
      "path": "bay/lod2/mt-parts-cage.spec.json",
@@ -293,28 +293,28 @@
    "files": {
     "obj": {
      "path": "bay/mt-pol-berm-rack.obj",
-     "bytes": 70922,
-     "sha256": "e14439d19996704776e6319b76991333cd11158b5c907c7bd0105a73a0b8dda2"
+     "bytes": 70924,
+     "sha256": "7e8fbb7b76283dd53914df972bb993a7d244ed981e2df6e4810551a2a0e79db3"
     },
     "spec_json": {
      "path": "geometry/bay/mt-pol-berm-rack.spec.json",
-     "bytes": 3216,
-     "sha256": "4eb6f78750d174eb9e4911f91f81366df7a470c17519bc108cb07e7b6c1cb977"
+     "bytes": 3218,
+     "sha256": "2e7e94a0e51c57888346867155eb39f281269289a92345e606699f73eca7ddd9"
     },
     "obj_lod1": {
      "path": "bay/lod1/mt-pol-berm-rack.obj",
-     "bytes": 55774,
-     "sha256": "e230df8919b82e58d3074e7637f083399c26958be6ea79570794ba5ac976886f"
+     "bytes": 55776,
+     "sha256": "357165d2c356f04b916a33af0f80f2b97e9f147d0b63ede165e0d5f8693f3ec0"
     },
     "obj_lod2": {
      "path": "bay/lod2/mt-pol-berm-rack.obj",
-     "bytes": 71763,
-     "sha256": "a9dbc4ce206d27c01f284583e5888963a9186f80db856ce30223aa5ea77bfae7"
+     "bytes": 71765,
+     "sha256": "b92904e76b474b201142bf4ad30ea65e9195e7dd70c48f42c6a6b66f0e8494ba"
     },
     "obj_lod3": {
      "path": "bay/lod3/mt-pol-berm-rack.obj",
-     "bytes": 76375,
-     "sha256": "3f9a9c159ae55ff8edf1707fb0374bcbe561a72cdecac0f0905ace7bcd9c9477"
+     "bytes": 76377,
+     "sha256": "84952b261da4cb517ef4c6be7e377f10c3cb14dc7b389672b1f59e30d1cb310d"
     }
    },
    "mesh_verification": {
@@ -345,28 +345,28 @@
    "files": {
     "obj": {
      "path": "bay/mt-tool-crib.obj",
-     "bytes": 88230,
-     "sha256": "6272d63f7038f1d919b55c92b4039696a2d51cef4351038d49c09005e476f0c4"
+     "bytes": 88236,
+     "sha256": "e6f8ea8a4b383e5d644a64e7fedec76d339a77f823c114178d22f4fe878ea80c"
     },
     "spec_json": {
      "path": "geometry/bay/mt-tool-crib.spec.json",
-     "bytes": 3412,
-     "sha256": "9ee50760dba1905779e06837f5a7b206c63d4cf20e5f9cd78d01c3cb728f9ca3"
+     "bytes": 3418,
+     "sha256": "42c1c62e230f7186d6bc9d6851b841048b651d2b0f7f5dc79a20a075536ccd8d"
     },
     "obj_lod1": {
      "path": "bay/lod1/mt-tool-crib.obj",
-     "bytes": 142557,
-     "sha256": "cdca360d750d0e78fbdcecced1837e3062190e73fb6bd7228f7a88f7b3b678e6"
+     "bytes": 142563,
+     "sha256": "1fe455a05a320b90f0a247720539a3d12c72abcf8acb6bec24f03f5ffdd17fe6"
     },
     "obj_lod2": {
      "path": "bay/lod2/mt-tool-crib.obj",
-     "bytes": 176906,
-     "sha256": "9c6b439fef19b027182eacfe7674ecad01cb6c2a92c8dd7afbeb7fd43e0322f3"
+     "bytes": 176912,
+     "sha256": "a9f7a43079a2d48cdf682a006f38c3b6e35f366367653963ce2b7c2dbc10f6bd"
     },
     "obj_lod3": {
      "path": "bay/lod3/mt-tool-crib.obj",
-     "bytes": 236883,
-     "sha256": "40a6fd72f7762734820c825cc2e474798dc437405151e6365c3ce921c144331a"
+     "bytes": 236889,
+     "sha256": "1cb3b2604f5f22f0c5936bcc44872d247604a491c2d94495a1fd064a9d7b9ab5"
     }
    },
    "mesh_verification": {
