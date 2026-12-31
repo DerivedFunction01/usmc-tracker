@@ -271,13 +271,13 @@
     },
     "svg_top": {
      "path": "svg/plan/str-rack-pallet-top.svg",
-     "bytes": 60121,
-     "sha256": "81881864a9dbb0821b7dbd8f32cf350fd0006bb0026190e7be3880f366162976"
+     "bytes": 73705,
+     "sha256": "7b8e9d2535ab08509582664eb28ab19e87975ceb1c95ef606cbbd77c207d474d"
     },
     "svg_elev": {
      "path": "svg/elev/str-rack-pallet-elev.svg",
-     "bytes": 60464,
-     "sha256": "3087bd789432d8ee0fbd41c4df7118814197495850e5c54ef17398be58941a45"
+     "bytes": 74055,
+     "sha256": "a751501c71f8c92f979f808d6f606c85cdb31d82fbb223fa485b25999002d889"
     },
     "spec_json": {
      "path": "geometry/structures/racking-storage/str-rack-pallet.spec.json",
@@ -339,13 +339,13 @@
     },
     "svg_top": {
      "path": "svg/plan/str-pallet-dunnage-top.svg",
-     "bytes": 15206,
-     "sha256": "77af428f4c648f66761a01ee5449391fdfb0bef4c295beb5b9c1fc5c5be26c68"
+     "bytes": 18371,
+     "sha256": "5e380a7e4b77e0840f6faaa80d68570f5851cd14dea0d69b4c57fe04b20bb076"
     },
     "svg_elev": {
      "path": "svg/elev/str-pallet-dunnage-elev.svg",
-     "bytes": 15301,
-     "sha256": "663e785eb6a3bb791285389fde8e262b55353585ed822774bbe0f73170d1d2bd"
+     "bytes": 18473,
+     "sha256": "b4039ce21394480d1282ae02ab27e995a1e9df34dd249e0e195c43d950f12bc7"
     },
     "spec_json": {
      "path": "geometry/structures/racking-storage/str-pallet-dunnage.spec.json",
@@ -407,13 +407,13 @@
     },
     "svg_top": {
      "path": "svg/plan/str-bin-rack-top.svg",
-     "bytes": 61713,
-     "sha256": "1c7a90f0fc6d83e342b465d904507b7ddb2cc2a56722054613575cbe363ddd20"
+     "bytes": 75827,
+     "sha256": "889795121799192f12a49eeada748b3c266a0e07c80e2e1ebf1da252327cca94"
     },
     "svg_elev": {
      "path": "svg/elev/str-bin-rack-elev.svg",
-     "bytes": 61997,
-     "sha256": "bbf736fd7d3128464c41ac1655350ea81c6631c74c8b81116e99a4df70ba30a0"
+     "bytes": 76117,
+     "sha256": "b9f31330413b5989fcf35c4224a34366cac9aa1f183ecaa34ffb5f8941171116"
     },
     "spec_json": {
      "path": "geometry/structures/racking-storage/str-bin-rack.spec.json",
@@ -475,13 +475,13 @@
     },
     "svg_top": {
      "path": "svg/plan/str-rack-tire-top.svg",
-     "bytes": 106043,
-     "sha256": "b355003e02375d93ffc4a74a0a11b4ec8640d5f975fbb07615ccccc4224f40d6"
+     "bytes": 131189,
+     "sha256": "98bf39e4531b6f849dcbb285ae6ce154c7513f3915cc20ba10f70c078792c1c5"
     },
     "svg_elev": {
      "path": "svg/elev/str-rack-tire-elev.svg",
-     "bytes": 105910,
-     "sha256": "c58df3cb6e0ba2ee562b6f2802c05ad586fa02a54551122215c99ff4f5903487"
+     "bytes": 131063,
+     "sha256": "9c9ebc2f03c1e1d7487b387259322e5ba9dcb858fc2a4a5eac8873437ce9628b"
     },
     "spec_json": {
      "path": "geometry/structures/racking-storage/str-rack-tire.spec.json",
@@ -543,13 +543,13 @@
     },
     "svg_top": {
      "path": "svg/plan/str-spill-pallet-top.svg",
-     "bytes": 24533,
-     "sha256": "98afc29d8dc9351c5591ff1840cebf6112dffbc1e4b47a207958d0f798006ab7"
+     "bytes": 29863,
+     "sha256": "3b1aa1151a834b21fc1c984702b38f8f3bb2044813b44baaabc4e391613d8ed6"
     },
     "svg_elev": {
      "path": "svg/elev/str-spill-pallet-elev.svg",
-     "bytes": 24676,
-     "sha256": "ea8050e6788d04beba78cb2d7ff8264ea640ce5ddcf827d835dad1dbea1847a0"
+     "bytes": 30013,
+     "sha256": "de96fb63b580df94b8acd97d0a46fe8a0ca074125637c17cba460c1412c942ad"
     },
     "spec_json": {
      "path": "geometry/structures/hazmat-pol/str-spill-pallet.spec.json",
@@ -611,13 +611,13 @@
     },
     "svg_top": {
      "path": "svg/plan/str-cab-flam-top.svg",
-     "bytes": 41892,
-     "sha256": "79dac517e291ac21e7196755ca131327f4d11963a6fbf24e21bd11443f6d1b9d"
+     "bytes": 51395,
+     "sha256": "341ec4373224b2ab59d3038bf7d3a8845f893e3cd7e17f70d0cc2e787452d66f"
     },
     "svg_elev": {
      "path": "svg/elev/str-cab-flam-elev.svg",
-     "bytes": 42311,
-     "sha256": "8e0ca4b93b2ea5262daa1d5a0dac151234932834e32c326602cb588f9b185d3b"
+     "bytes": 51821,
+     "sha256": "34c68e450dbb74bc0c5fdfd0c0d11b0049b15a562c53e2d0569f96a5e02f85c2"
     },
     "spec_json": {
      "path": "geometry/structures/hazmat-pol/str-cab-flam.spec.json",
@@ -679,13 +679,13 @@
     },
     "svg_top": {
      "path": "svg/plan/str-hazmat-locker-top.svg",
-     "bytes": 26979,
-     "sha256": "6d33c93931af9343472e7902d5d18131df54bdc8c20efeb36ba846063c9d77ca"
+     "bytes": 32810,
+     "sha256": "5c2282ece1990d6f62fd8dd51bcd128421a5445f5be0065d3346eb34778a0fe2"
     },
     "svg_elev": {
      "path": "svg/elev/str-hazmat-locker-elev.svg",
-     "bytes": 26930,
-     "sha256": "a47afdb18df2a9b38053375041ab7e089c31eaf7cb88b6e65abe221a8756dec6"
+     "bytes": 32768,
+     "sha256": "0738521bb5a0d9ec8de4f4cb9e77375f9e36bbe9f6cc0fcfb39456a2cb10c5b9"
     },
     "spec_json": {
      "path": "geometry/structures/hazmat-pol/str-hazmat-locker.spec.json",
@@ -747,13 +747,13 @@
     },
     "svg_top": {
      "path": "svg/plan/str-spill-kit-top.svg",
-     "bytes": 44324,
-     "sha256": "34adc7f9c1cd6650ea724554447a97af6ca52431be53453e91f1af90e64ee4b0"
+     "bytes": 54273,
+     "sha256": "6ed12a44e01506229c4b9a6a13d0df673cfa321dd1dffac7f1bca1f4aa99a2d3"
     },
     "svg_elev": {
      "path": "svg/elev/str-spill-kit-elev.svg",
-     "bytes": 44267,
-     "sha256": "d840a3727a8e43ad6fe5ebfd0e192166c7e38054da88c4d2dbe7e793b400e884"
+     "bytes": 54223,
+     "sha256": "84aea0139d9ab740678ea2a2ab1ab3709bb75a1841bcdbf4bb401dca56ddf2e8"
     },
     "spec_json": {
      "path": "geometry/structures/hazmat-pol/str-spill-kit.spec.json",
@@ -815,13 +815,13 @@
     },
     "svg_top": {
      "path": "svg/plan/str-cart-rolling-top.svg",
-     "bytes": 57220,
-     "sha256": "61f25d4702a4ee445fdd30794337841f803cf6344ffee953c85297337b36d945"
+     "bytes": 70443,
+     "sha256": "3017d8ca8994d0c4fa96d65130a9d49903b37d914038f84f0afd7843fa4b1896"
     },
     "svg_elev": {
      "path": "svg/elev/str-cart-rolling-elev.svg",
-     "bytes": 57057,
-     "sha256": "9ecfd757d5a90f72139f2656baa078bee46af5878662f2ec0e1e5511c475f89b"
+     "bytes": 70287,
+     "sha256": "f1d8302318c4c3e1da83e868af1e0d907cc166fdaa43453ccddcb4a18665da67"
     },
     "spec_json": {
      "path": "geometry/structures/shop-support/str-cart-rolling.spec.json",
@@ -883,13 +883,13 @@
     },
     "svg_top": {
      "path": "svg/plan/str-jack-stand-top.svg",
-     "bytes": 28301,
-     "sha256": "fa8d66b37c313321e761177a512c2d076b8be24480b149474c2935afa380ba30"
+     "bytes": 34627,
+     "sha256": "b1728fa4f4045015bb61b5efa25b1b48053dc9bae9d09d02e342173cf4f68f4f"
     },
     "svg_elev": {
      "path": "svg/elev/str-jack-stand-elev.svg",
-     "bytes": 28333,
-     "sha256": "c8f5915f879abfa935320922e712a4e4a5314ce2eab24da05c40c01cef453e21"
+     "bytes": 34665,
+     "sha256": "9c522ab6848bc5eaac5c30f66db1d8c0536923529497fd9d709929a858772726"
     },
     "spec_json": {
      "path": "geometry/structures/shop-support/str-jack-stand.spec.json",
@@ -951,13 +951,13 @@
     },
     "svg_top": {
      "path": "svg/plan/str-jack-floor-top.svg",
-     "bytes": 45855,
-     "sha256": "b229a8386c3a8172e4be0cf8799a4108c3188cc7af3a451a2720fc1a38254280"
+     "bytes": 56475,
+     "sha256": "393af67c4597024fc2989e0d9c7d8db2f02a0a2dc0b0dc0c65ad31aef3738159"
     },
     "svg_elev": {
      "path": "svg/elev/str-jack-floor-elev.svg",
-     "bytes": 45919,
-     "sha256": "e37be61e11dd03023924beed09b9952731407a72b39d1a4614412c1f03a42d95"
+     "bytes": 56545,
+     "sha256": "721f7a51dc6f6a3f5d5cae8b0e209cc9d68539770fb4cda7c109d1d0af39f718"
     },
     "spec_json": {
      "path": "geometry/structures/shop-support/str-jack-floor.spec.json",
@@ -1019,13 +1019,13 @@
     },
     "svg_top": {
      "path": "svg/plan/str-air-comp-top.svg",
-     "bytes": 71055,
-     "sha256": "ca87cc2873d5a2d65610f6b1ec44da553dbf49af249f2aadf20fc38495e89f2d"
+     "bytes": 87479,
+     "sha256": "ee2444ab3273e265b6d5673b3e96edb4ef73f70ed747c58fd816bcffafb57b59"
     },
     "svg_elev": {
      "path": "svg/elev/str-air-comp-elev.svg",
-     "bytes": 70814,
-     "sha256": "1a49ef6e6f7291ea4b9cc4f29e4540162448ba47975b0f621a965815037da5bd"
+     "bytes": 87245,
+     "sha256": "558e9a2946c2f5f58632d2c27bad11f5662cf3aef135de1fd77f9076426c00cb"
     },
     "spec_json": {
      "path": "geometry/structures/shop-support/str-air-comp.spec.json",
@@ -1087,13 +1087,13 @@
     },
     "svg_top": {
      "path": "svg/plan/str-batt-rack-top.svg",
-     "bytes": 43616,
-     "sha256": "9a858a007b298d347a0f4a961df44ca7779261e6cba79e2c3ebc656678754ef0"
+     "bytes": 53499,
+     "sha256": "3fb3aea1e0e0802ed65dcf4656cb099d4d09ebaef5cc1f351ae612a4d44da7e7"
     },
     "svg_elev": {
      "path": "svg/elev/str-batt-rack-elev.svg",
-     "bytes": 43739,
-     "sha256": "602d11962a848e138c3623025d27387334e99aef1ce69660946a2d0e199e6ad4"
+     "bytes": 53629,
+     "sha256": "4dee370abfe30c34e1e6020de82220c7f6589e989169006648a56a31e624d505"
     },
     "spec_json": {
      "path": "geometry/structures/utilities-power/str-batt-rack.spec.json",
@@ -1155,13 +1155,13 @@
     },
     "svg_top": {
      "path": "svg/plan/str-reel-cable-top.svg",
-     "bytes": 72386,
-     "sha256": "add972b265069c0b9c23e7bbc2530a9935e9a5cd1a696483837e64e8808ebd2a"
+     "bytes": 89511,
+     "sha256": "f54cbb79da2e55066222bb6d45eca93d49315a79ba6f3d82b9154bed3b2c9c2c"
     },
     "svg_elev": {
      "path": "svg/elev/str-reel-cable-elev.svg",
-     "bytes": 72587,
-     "sha256": "dc5fb61d126d7ffb4fb6c49869ddca4c5f6395532d52df72fca70a082c67c0d8"
+     "bytes": 89719,
+     "sha256": "2707634358e6c88dc459cd9ecdbd48265e9725f6b38cf8b402643f837cf2da7e"
     },
     "spec_json": {
      "path": "geometry/structures/utilities-power/str-reel-cable.spec.json",
@@ -1223,13 +1223,13 @@
     },
     "svg_top": {
      "path": "svg/plan/str-cyl-cage-top.svg",
-     "bytes": 146698,
-     "sha256": "2729874467b0f70e0296b5244bf485623fe71fc1be38e465c6394124ba8f5618"
+     "bytes": 180413,
+     "sha256": "8894881d643005ef8695c3f8c140c008aa1623b76ccebb66e8d8290c4017deeb"
     },
     "svg_elev": {
      "path": "svg/elev/str-cyl-cage-elev.svg",
-     "bytes": 147187,
-     "sha256": "3834622091cc242c8e0591eaeae6209480649175e627fce0df1107dbce197110"
+     "bytes": 180909,
+     "sha256": "ca1c3e2c99328f53cddeb8f38a5b5de9a040328a8b8bf793b8b415751f6a1798"
     },
     "spec_json": {
      "path": "geometry/structures/utilities-power/str-cyl-cage.spec.json",
@@ -1291,13 +1291,13 @@
     },
     "svg_top": {
      "path": "svg/plan/str-desk-ops-top.svg",
-     "bytes": 18152,
-     "sha256": "c9bf027be6fe2b652336104898c910539e309846bcda814ec02aa0a25f62e8c7"
+     "bytes": 21967,
+     "sha256": "006276b17fede8ef099054ed614ecacd050360ac46bf6e45316c5f5ab19fbe13"
     },
     "svg_elev": {
      "path": "svg/elev/str-desk-ops-elev.svg",
-     "bytes": 18139,
-     "sha256": "e287da83034c53016ccc231f13887cb3e62b1acc8c4201167a3850219858ef19"
+     "bytes": 21961,
+     "sha256": "be1af4423d10dcf6ddca8d9415c714d1acc844fa945d7886a3646000db0c5c47"
     },
     "spec_json": {
      "path": "geometry/structures/admin-ops/str-desk-ops.spec.json",
@@ -1359,13 +1359,13 @@
     },
     "svg_top": {
      "path": "svg/plan/str-cab-file-top.svg",
-     "bytes": 10150,
-     "sha256": "202b73e0faf754cc74e5af544bea262f3d5180845c41f76df96b73f74126544a"
+     "bytes": 12119,
+     "sha256": "ea58f74b1fdcc4ddb4a81e518318ef754f71d5d1d1cd78c919e560654ecf2379"
     },
     "svg_elev": {
      "path": "svg/elev/str-cab-file-elev.svg",
-     "bytes": 10149,
-     "sha256": "18cbcc27be6fd3727a6f272cee16098c6918b4587f5af9d1751c5a5944074bdc"
+     "bytes": 12125,
+     "sha256": "8c2fec550c65c2f95d11fcbb921bbc9109c572a54997b8eaa1a639007a6a2cf9"
     },
     "spec_json": {
      "path": "geometry/structures/admin-ops/str-cab-file.spec.json",
@@ -1427,13 +1427,13 @@
     },
     "svg_top": {
      "path": "svg/plan/str-board-mmp-top.svg",
-     "bytes": 20477,
-     "sha256": "bcf54f95e41309df332018c7f1fcb9e2a15b7191bc359c9a4c03c93b966c85c2"
+     "bytes": 24817,
+     "sha256": "1ce55be026a1c6fb30581f90c51967171427355af07e43a9d3f050f32287dac5"
     },
     "svg_elev": {
      "path": "svg/elev/str-board-mmp-elev.svg",
-     "bytes": 20465,
-     "sha256": "ea5ac87b3509b44e1931bbbb01ce782c778dee28c9587575ff3ef13afe2f5193"
+     "bytes": 24811,
+     "sha256": "1647ce7dd903a46c434fffacdcefef22ce62bfdffe5b6f6a748303ae40bd4115"
     },
     "spec_json": {
      "path": "geometry/structures/admin-ops/str-board-mmp.spec.json",
@@ -1495,13 +1495,13 @@
     },
     "svg_top": {
      "path": "svg/plan/str-safe-fe-top.svg",
-     "bytes": 58182,
-     "sha256": "dfb582f043dac22297581e253035cf6167421801b9579f9a677bb4ff122f504f"
+     "bytes": 71581,
+     "sha256": "3c8e7dbb10723ee22179065f1fe1b35b84b039afb999965f0ec2dba817da8a52"
     },
     "svg_elev": {
      "path": "svg/elev/str-safe-fe-elev.svg",
-     "bytes": 57998,
-     "sha256": "31b41d204efd1ea7bf0ca18359384744b0209c1aaa087e87c578229cafa77fa3"
+     "bytes": 71403,
+     "sha256": "cee209650bae169995c7b7ecebf7da86a36c2ea2ed5e6d012217ca7041d67ceb"
     },
     "spec_json": {
      "path": "geometry/structures/safety/str-safe-fe.spec.json",
@@ -1569,13 +1569,13 @@
     },
     "svg_top": {
      "path": "svg/plan/str-shelf-light-top.svg",
-     "bytes": 40584,
-     "sha256": "d39ccc57ad13bab021378dc369fca90f9383b9552f8d310e8848ae74619d72de"
+     "bytes": 49593,
+     "sha256": "145938e18f37566ebd3fc5be1bd25e1968ad51647a4b22a9b5435cbd138ce9db"
     },
     "svg_elev": {
      "path": "svg/elev/str-shelf-light-elev.svg",
-     "bytes": 40727,
-     "sha256": "1d2426b4cc81a97835198b5d6acb2076a3d3af9c1ee342ee0b5f2a511f0b5094"
+     "bytes": 49743,
+     "sha256": "66da8cc0fe55d18c23a0bfac1660b4e588b771dada6d12ceccbb40e1684f9083"
     },
     "spec_json": {
      "path": "geometry/structures/racking-storage/str-shelf-light.spec.json",
@@ -1637,13 +1637,13 @@
     },
     "svg_top": {
      "path": "svg/plan/racking-storage/str-locker-top.svg",
-     "bytes": 1393,
-     "sha256": "05e2719588e42330d7061d216ae6e8b663f85660e06a94aa4d222b832feaed5b"
+     "bytes": 829,
+     "sha256": "44117f8680c63d8dd6ade122fedade88f31606f1802d4a3eae4a76d015ecc30e"
     },
     "svg_elev": {
      "path": "svg/elev/racking-storage/str-locker-elev.svg",
-     "bytes": 1940,
-     "sha256": "6f1044bc297c8b08bd54186d4835c2f4d58e1b9113927362a27768a798249dfc"
+     "bytes": 1503,
+     "sha256": "adc5218e62bfe1e6cdeaf9f200964608e65b5617bcea46fb866747ddea124b0b"
     },
     "spec_json": {
      "path": "geometry/structures/racking-storage/str-locker.spec.json",
@@ -1705,13 +1705,13 @@
     },
     "svg_top": {
      "path": "svg/plan/racking-storage/str-shelf-steel-top.svg",
-     "bytes": 1410,
-     "sha256": "576d545e7eb98ff58b90f9a61aa4cf9f3b32d0619682621fd001708dc5194a5b"
+     "bytes": 827,
+     "sha256": "5a6211bd08f534d08ba23275d8f82e615549142bb79a6b760ed9bb2de12eb0d9"
     },
     "svg_elev": {
      "path": "svg/elev/racking-storage/str-shelf-steel-elev.svg",
-     "bytes": 2342,
-     "sha256": "89de0d5f227b84ce0ff3d04f6addcf462442478b843544e47bf660d3df1103ab"
+     "bytes": 1991,
+     "sha256": "4a1a8ed198340813f84dfe6b6108a6d999a00d8527ee097f5d23213f052a3d59"
     },
     "spec_json": {
      "path": "geometry/structures/racking-storage/str-shelf-steel.spec.json",
@@ -1773,13 +1773,13 @@
     },
     "svg_top": {
      "path": "svg/plan/racking-storage/str-cont-iso-top.svg",
-     "bytes": 1451,
-     "sha256": "b9bd519812efe861576f42357e4b870fe1cab48749db0076ebbbdee9d44c079e"
+     "bytes": 833,
+     "sha256": "b00c0b754e42c5d74005f7dda5ba96da76afa2ba78189ccd9bf21c6423c4abad"
     },
     "svg_elev": {
      "path": "svg/elev/racking-storage/str-cont-iso-elev.svg",
-     "bytes": 4780,
-     "sha256": "27a2ac4adcee037ce44ec6f47ce67df86a9e8cdd5dfb0a6b871a869e9c38526a"
+     "bytes": 4919,
+     "sha256": "c4f8b362f3f55854d72bd9cc731f4c5e279c5059dba955c401e8aa93bb394b3b"
     },
     "spec_json": {
      "path": "geometry/structures/racking-storage/str-cont-iso.spec.json",
@@ -1841,13 +1841,13 @@
     },
     "svg_top": {
      "path": "svg/plan/racking-storage/str-crate-top.svg",
-     "bytes": 1525,
-     "sha256": "4c1fdfbe9d90b1067ab4de185c2df146a4b812bc6434c552c1f296bd274e9d01"
+     "bytes": 983,
+     "sha256": "10f18132b7926af9b6274fa753bdb24923ac8a922599bf7948d790c3f30de7e9"
     },
     "svg_elev": {
      "path": "svg/elev/racking-storage/str-crate-elev.svg",
-     "bytes": 2056,
-     "sha256": "db633b1f781edd81e687096ae96b0f65a2d17ff80b0db6d90519e763c54ff797"
+     "bytes": 1641,
+     "sha256": "a19819eef8d27c005c43a141b277529b8e87227a8eeb33a517c28befd77e9e2d"
     },
     "spec_json": {
      "path": "geometry/structures/racking-storage/str-crate.spec.json",
@@ -1909,13 +1909,13 @@
     },
     "svg_top": {
      "path": "svg/plan/racking-storage/str-kit-case-top.svg",
-     "bytes": 1405,
-     "sha256": "e538f4af4ecaadeedf7dc21a82cb3f1c12a939a6ad367da2eb397270bfa4aa79"
+     "bytes": 813,
+     "sha256": "cef7aa8aead0146037fee8cc7c0d9fcb45266f9fe3e2fd4da9172f1b3942507d"
     },
     "svg_elev": {
      "path": "svg/elev/racking-storage/str-kit-case-elev.svg",
-     "bytes": 1949,
-     "sha256": "7b02650f90c599828a8ec70965248184d40052b64e21572fb62aa9206e0a6c91"
+     "bytes": 1484,
+     "sha256": "ea3d7e18ee20f6f92d7145be12fe73ca1491f05e3558baaf55c9612e0784a40a"
     },
     "spec_json": {
      "path": "geometry/structures/racking-storage/str-kit-case.spec.json",
@@ -1977,13 +1977,13 @@
     },
     "svg_top": {
      "path": "svg/plan/racking-storage/str-tool-cab-top.svg",
-     "bytes": 1405,
-     "sha256": "a98e6e4487652e5e3f9fe3f2d931daac5a15bb75d91a1a29806fea11e8017466"
+     "bytes": 813,
+     "sha256": "8eaaf5cdb05d4f2d7ef7d194cfaf4fa6f0b0b41962efe0038bfda0bff17d64f1"
     },
     "svg_elev": {
      "path": "svg/elev/racking-storage/str-tool-cab-elev.svg",
-     "bytes": 4855,
-     "sha256": "8900118bb00eaaef4a5e3848a791108a15694f059674bc9c533e4e11693a36b6"
+     "bytes": 5090,
+     "sha256": "90410f332195ced15c351472f7093bd7b8beccffc9a63002ebcea234c75878da"
     },
     "spec_json": {
      "path": "geometry/structures/racking-storage/str-tool-cab.spec.json",
@@ -2045,13 +2045,13 @@
     },
     "svg_top": {
      "path": "svg/plan/racking-storage/str-shadow-brd-top.svg",
-     "bytes": 1270,
-     "sha256": "15d457d0613d5e2725bc67e5f5d1fc58963549f855c1d4dc84da58724909d645"
+     "bytes": 645,
+     "sha256": "2a9e3526275140fda5ecb639487dd865025353034c13d6f4e507842af44e331f"
     },
     "svg_elev": {
      "path": "svg/elev/racking-storage/str-shadow-brd-elev.svg",
-     "bytes": 2357,
-     "sha256": "5f84fa828c2d8bafb9b3b99b5a964d31dbe8960d8f3237bc0b1a605b84e3eecd"
+     "bytes": 1999,
+     "sha256": "5d6d515320b1cb5706e7da39e4ce52e63b481ac89333b6799bf3040354915678"
     },
     "spec_json": {
      "path": "geometry/structures/racking-storage/str-shadow-brd.spec.json",
@@ -2113,13 +2113,13 @@
     },
     "svg_top": {
      "path": "svg/plan/hazmat-pol/str-drum-55-top.svg",
-     "bytes": 1259,
-     "sha256": "6f35eb29db0bcc4cddefaf8d560b7785689827e9bdf31d6332c68937c8b36dcf"
+     "bytes": 640,
+     "sha256": "f9c013b37f444a87bfcc7407f59baadeaceb9f62aed37f7090897fcbaff492f3"
     },
     "svg_elev": {
      "path": "svg/elev/hazmat-pol/str-drum-55-elev.svg",
-     "bytes": 1786,
-     "sha256": "7c0eddc3d95da90255dae0a34797589e4b0a1557c96e535fad428bb81f8b3f07"
+     "bytes": 1294,
+     "sha256": "c5ba19b75200ba073bb89b4e65a3f8487b73ab45709c54382abf08584fb0aa34"
     },
     "spec_json": {
      "path": "geometry/structures/hazmat-pol/str-drum-55.spec.json",
@@ -2181,13 +2181,13 @@
     },
     "svg_top": {
      "path": "svg/plan/hazmat-pol/str-fuel-can-top.svg",
-     "bytes": 1405,
-     "sha256": "897b2d6c4472f6987f373a422fa8b562e36d1fb733113499f57ba5872da5f3ea"
+     "bytes": 834,
+     "sha256": "91311950057749544ac721c18d14bd2f95300c0de2155e8c5b273df6a5b6a5f7"
     },
     "svg_elev": {
      "path": "svg/elev/hazmat-pol/str-fuel-can-elev.svg",
-     "bytes": 1796,
-     "sha256": "5a81a0d4539eed2dfa83a7d8e066ab5483e5798558e1e7b566b04c40cce32898"
+     "bytes": 1317,
+     "sha256": "559a1dba565d0980475a3839d7fd3e73b4a8c4539b0d6c0e0a395c452718db71"
     },
     "spec_json": {
      "path": "geometry/structures/hazmat-pol/str-fuel-can.spec.json",
@@ -2249,13 +2249,13 @@
     },
     "svg_top": {
      "path": "svg/plan/shop-support/str-work-bench-top.svg",
-     "bytes": 1248,
-     "sha256": "38fd6ecc115b02786a0a1507781d1400dc5381d87e2c59855586567d475e8fd7"
+     "bytes": 646,
+     "sha256": "5a5ca467a72b3e5c441e575ee189f7fcd8d7080edabbe10f34018add796677b0"
     },
     "svg_elev": {
      "path": "svg/elev/shop-support/str-work-bench-elev.svg",
-     "bytes": 1790,
-     "sha256": "a86a5351c06a4744bcd0eea144b83d4b4761c4ffa09bf3e3fdf54bad57f23ae1"
+     "bytes": 1315,
+     "sha256": "ba13a9d2cf654c79bcb67d7366360a85f13cf38e9af27b1533e0bf9ea7f2c6f0"
     },
     "spec_json": {
      "path": "geometry/structures/shop-support/str-work-bench.spec.json",
@@ -2317,13 +2317,13 @@
     },
     "svg_top": {
      "path": "svg/plan/admin-ops/str-bookshelf-top.svg",
-     "bytes": 1428,
-     "sha256": "bf62a96219109820b505e7995e1861e03298785a7bb6bc3c10ca8e0614783042"
+     "bytes": 835,
+     "sha256": "32d78aa6588e63057c9129c29764c6a3eb15abfbbd07ee60903f0eb08ed7726c"
     },
     "svg_elev": {
      "path": "svg/elev/admin-ops/str-bookshelf-elev.svg",
-     "bytes": 2071,
-     "sha256": "5e4ce2cff6d35797834399646331fb8839ad89675da0111cc0b957f11802c48f"
+     "bytes": 1640,
+     "sha256": "d6a76b32f0d12f1e6a0776643855d371794e5f9acc19e442db28148538955e63"
     },
     "spec_json": {
      "path": "geometry/structures/admin-ops/str-bookshelf.spec.json",
@@ -2385,13 +2385,13 @@
     },
     "svg_top": {
      "path": "svg/plan/admin-ops/str-chair-top.svg",
-     "bytes": 1572,
-     "sha256": "c7befbca233fc8e27c64d6e121ed579e722ab81c4b42012a2d4b2c018e7dedf7"
+     "bytes": 1032,
+     "sha256": "4b6375b20126c6747df6751352db0225cf1d2e81867fb37e8a49bed7813514b4"
     },
     "svg_elev": {
      "path": "svg/elev/admin-ops/str-chair-elev.svg",
-     "bytes": 1812,
-     "sha256": "2cb439f741552c6be872db74c45329a0faff6ebc5606d360a96e0427e9058363"
+     "bytes": 1329,
+     "sha256": "3840ba8381697215968da6df00b70c1ea0ce4d85896aa2de1870a6ac2b17b7a9"
     },
     "spec_json": {
      "path": "geometry/structures/admin-ops/str-chair.spec.json",
