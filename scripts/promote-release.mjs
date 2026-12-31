@@ -435,9 +435,11 @@ export function stampManifest(data, args, now, pngCount) {
     data.screenshots.count = pngCount;
     data.screenshots_count = pngCount;
   }
-  // The stamped form carries the artifact table path-keyed, as published.
+  // The stamped form carries the artifact table path-keyed, as
+  // published; each entry also declares its path, as the manifest
+  // entry contract (path, bytes, sha256) requires.
   const stamped = {};
-  for (const a of readArtifacts(data)) stamped[a.path] = { bytes: a.bytes, sha256: a.sha256 };
+  for (const a of readArtifacts(data)) stamped[a.path] = { path: a.path, bytes: a.bytes, sha256: a.sha256 };
   data.artifacts = stamped;
   return data;
 }
