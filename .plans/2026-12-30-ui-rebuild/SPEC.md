@@ -127,5 +127,6 @@ The shell and navigation hold no population state and derive nothing from the wh
 
 - The feature order beyond the fundamentals.
 - UI specs the owner locks as he goes.
+- The pack model: PACK-MODEL-STUDY.md recommends adopting the pack as one SQLite file (the app as its viewer, mounts as sibling files, working state outside the published file) for the owner's ruling; the recommendation text for this spec stands at the study's section 6.
 
 Owner decisions untouched by this programme: checkpoint-046/047 keep-or-delete, and the SN-01 disposition.
