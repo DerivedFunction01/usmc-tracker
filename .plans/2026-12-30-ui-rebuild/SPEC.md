@@ -9,9 +9,9 @@ The winning mockup form the rebuild reproduces is mockup-hybrid-final.html (the 
 The shell takes the VS Code workbench layout:
 
 - Title Bar: menu, Command Center, layout controls, window buttons.
-- Activity Bar down the left.
+- Activity Bar down the left: a window launcher in the taskbar sense (Composition: windows, panes, panels).
 - Primary Side Bar.
-- Editor Area: tabs, breadcrumbs, content.
+- Editor Area: the window workspace (windows, their pane trees, and the panels standing in the panes), breadcrumbs, content.
 - Panel under the editor: the selection strip, carrying the selected item's datasheet and parameters, persistent across views. VS Code carries Problems, Output, and Terminal in this position; the hybrid repurposes it.
 - Secondary Side Bar.
 - Status Bar across the bottom.
@@ -28,7 +28,7 @@ The frame is VS Code's; what the regions hold follows ETC Eos's content model. T
 
 The Editor Area's tabs are displays of the population, each a format of the same data:
 
-- The dashboard display: the population's standing state at a glance, live (the channel summary and playback status analogue).
+- The dashboard display: the population's standing state at a glance, live (the channel summary and playback status analogue). Under the composition model it is a composition surface of chart panels (Charts, below).
 - Table and grid formats of the same population.
 - The spatial sheet: items laid out as they physically sit, live status on each object, selection made from the sheet (the magic sheet analogue).
 - The 3D view: the population and its setting in 3D, live-linked to the same data (the Augment3d analogue). It is a display among displays, never a separate picture or a separate data path.
@@ -37,14 +37,64 @@ The Panel is the selection strip, in Eos's CIA role: the selected item's datashe
 
 Density is a display's own control: how much of the population a display shows is set on the display, so a surface never has to show everything at once. Its standing form is an icon dropdown in the display's search row: an icon-only trigger (tooltip naming it) whose glyph's state form shows the standing level, opening the levels as a dropdown; a standalone density row is a defect. A display with no search row prices the placement with the display; the expected form joins the frame's existing control row (MOCKUP.md section 12.5). The search row composes as: the row's controls stand at their priced widths and never shrink, and the search field takes the row's remaining width with no standing empty span; the field's floor is priced, the field yields to its floor as the row narrows, and the row wraps between units only below the floor (MOCKUP.md section 12.7).
 
-## Workspace frames
+## Composition: windows, panes, panels
 
-The Editor Area's interior is a frame workspace, on Eos's workspace model: a workspace divides into frames (Eos allows up to 16), each frame holds tabs with one display per tab, the user edits the frame layout and drags tabs between frames, and a snapshot saves the whole arrangement (frames, fronted tabs, sizes).
+The composition model is the owner's ruling (2026-12-31), taking ETC Eos's full customizability as its model and restating the workspace-frames form below it. The model has three named sources, each for what it contributes:
 
-- The Editor Area divides into frames the user arranges, splits across and down. Each frame carries its own tab bar and holds any display (dashboard, table, grid, spatial sheet, 3D view, focus view). Displays are assignable to any frame; they are never destinations, and no display stands mutually exclusive with another: what stands together is the arrangement, not a route.
-- A frame's content stands inset from the frame's edges by one form: the frame content padding (space-2) on every frame. No frame content stands flush on a frame edge.
-- The Title Bar's layout controls are where frame layouts and snapshots live: a snapshot saves the full arrangement and recalls it.
-- The fixed chrome stands: Title Bar, Activity Bar, the Panel selection strip, and the Status Bar. Whether the side bars are fixed regions or themselves framable is an open axis, graded in the mockup set, not a settled point.
+- ETC Eos: linked live displays onto one population. Regions and displays are views onto the one population of items, never destinations, and the selection is global across them.
+- The Windows desktop: the taskbar rail and window composition. A rail icon opens a window; a window is the user's own arrangement, split into panes.
+- Power BI: dashboard tiles and cross-filtering. A dashboard is tiles the user composes, and a selection in one tile filters or highlights the others.
+
+The units:
+
+- The Activity Bar is a window launcher in the taskbar sense. An icon on the rail opens a window; it does not switch a standing region to a view. Each open window carries its own rail entry while it stands. Settings stands on the rail's bottom edge, as ruled; it is not a window (the exception below).
+- A window stands in the Editor Area and divides into panes the user arranges, splits across and down. A pane tree is the window's whole structure: a split node (axis, ratio, children) or a leaf pane.
+- A pane holds one panel. A panel is the implementation of one design portion (the portion inventory stands in COVERAGE.md): the table panel, the spatial sheet panel, the focus viewer panel, a chart panel, and their kin. A panel is placeable in any pane of any window, and the same panel kind may stand in more than one pane. Mix and match is the user's composition, not a designed layout: no designed arrangement binds where a panel may stand.
+- Tabs stand inside a pane where a pane carries more than one panel in its stack; the fronted panel is the pane's standing panel. The winner's frames read under this model as one window's pane tree with its default placements, and the winner's side-bar and Panel-strip placements stand as the default placements of their panels, not as fixed assignments.
+- A pane's content stands inset from the pane's edges by one form: the frame content padding (space-2) on every pane. No panel content stands flush on a pane edge.
+- The fixed chrome stands: Title Bar, Activity Bar, the Panel selection strip, and the Status Bar. The side bars are fixed regions holding their default panel placements; they are not themselves framable, and their panels are movable into windows like any panel. The framable axis the earlier text left open is closed on this basis: the window and its pane tree are the composition unit.
+
+The named exception: the Settings surface stands outside the panel system. The pack and source lifecycle entire (application preferences, the source configuration, Packs management and intake, Import/Export) is not a panel: it is not placeable in a pane, not saved in a view, and not a link consumer. It is the surface the lifecycle acts live on (configure source, open, switch, and unload packs, publish, import, export), acting on the composition's inputs rather than composing. No portion design panelizes it; the panel contract states the exception with the rule.
+
+Price (plan item, standing in no earlier price): the composition machinery at 15 to 23 hours: the rail launcher form 3 to 5, the pane tree (split, resize, pane stacks, panel placement and movement between panes and windows) 8 to 12, the view record and its flows 4 to 6 (Saved views, below).
+
+## Panel contract
+
+Panels are linked, not independent. A panel joins the composition by implementing this contract; a portion's spec is incomplete until it states its contract terms, and the portion-design cadence prices them as part of the panel.
+
+Link surface. Three standings are shared across every window and panel:
+
+- The standing selection: one item, global, running both ways as ruled (a selection in any panel frames in the focus viewer and stands in the Panel strip).
+- The open pack and its mounts scope: the population every panel's slices resolve against.
+- The shared filter state: the standing filter and highlight terms. A chart panel publishes filter and highlight onto this surface (the Power BI contribution); every panel consumes the filter state that names its slice, and a panel that cannot honor a filter term says so in its link declaration rather than standing silently unfiltered.
+
+A panel's obligations:
+
+- Identity: a stable panel id and the portion it implements, an icon, and its name in exactly one place. The view record and the rail name panels by this identity.
+- Slice pull: the panel pulls its own data slice on demand, by the named slice, derivation, and payload queries of the pack contract, bounded and scoped to the open pack and mounts. No panel derives from the whole population, and the shell holds no population state (the responsiveness invariant).
+- Selection out and in: selecting in the panel sets the standing selection; the panel consumes the standing selection as framing, highlight, or its honest absence, per its portion spec.
+- Link declaration: the panel states which link fields it publishes and which it consumes (selection, filter terms, highlight), including the chart cross-filter terms where the panel is a chart.
+- Display state: the panel's own display state (density, mode, framing, visibility, and its local control standings) as a serializable record, restorable without data. This record is what a view saves for the panel.
+- Size behavior: a properly specced panel does not try to squish everything into it. The panel states its minimum legible size per axis and its response below that size, per axis, from the standing forms: the fold, horizontal scroll, reduction to its summary form, or a pane minimum the composition enforces (the pane refuses to shrink past the panel's stated minimum on that axis). Compressing content below its natural measure to fit a pane (the squish: text breaking inside a squeezed column, tiles or glyphs scaled under their priced sizes) is a named defect form, barred by this contract in the line of the responsive-row rule and the fold-floor work. A panel spec without its size behavior is incomplete, and the portion-design cadence prices the size behavior as part of the panel.
+- Honest absence: where the open pack carries no slice or no depiction for the panel, the panel stands in its honest-absence form rather than an empty or borrowed face.
+- Kit form: the panel composes from the unified kit only, carries no explanatory prose, and its standing text stands as priced keeps under the text rules.
+
+Exception, restated as contract: the Settings surface does not implement this contract and no panel obligation reaches it (Composition, above).
+
+## Saved views
+
+A view is a named, saved window arrangement: every open window's pane tree, the panel standing in each pane (with its pane stack and fronted panel), each panel's display-state record, the window order, and the fronted window. Views save and load under the owner's ruling (2026-12-31).
+
+- Home: views live in the app's operational state surface, the StateStore (COVERAGE.md B18, specified at contract level in PACK-LAYOUT-STUDY.md section 2.6: get, compare-and-swap put, audit). The view record is that surface's first specified citizen: one record per view, written by CAS put under its audit, read by get. A view is the user's own state on the standing deployment; it is not pack data, not a pack export, and not carried by publish.
+- The record: id, name, the window set as above, and each panel's display-state record by panel id. Panel identity is by the panel contract's stable id, so a view names portions, never data.
+- Flows: the flows live in the Title Bar's layout controls, where layouts stood before them. The standing arrangement's name stands there (the winner's priced "Snapshot 1" text is this name's priced keep). Save writes the standing arrangement under a name the user gives (saving over an existing name replaces that view, by the CAS form). Load replaces the standing window set with the view's, restoring each panel by identity and applying its saved display state; a panel whose portion is not built, or whose slice the open pack does not carry, stands in its honest-absence form and the load completes. Rename changes the name only. Delete removes the record. The view list is the record set read by get, presented in the same layout-controls surface.
+- What a view does not capture: population data and slices (panels re-pull on load), working state and drafts (they stand in the working store under their own acts), the shared filter state (a live query standing, re-entered, not restored), and the standing selection's target (on load the selection stands empty until the user selects; basis: the selection is live link state onto current data, a saved target may stand retired or missing, and restoring it would make load a data act with a fail-closed resolution the view record does not carry). A view does not capture the open pack: panels are pack-agnostic and resolve against the pack open at load.
+
+## Charts
+
+Charts stand as a first-class panel class under the composition model, on the owner's direction (2026-12-31) and the Power BI source above. A chart is a panel: placeable in any pane of any window, saved in views like any panel, implementing the panel contract entire. A selection made in a chart propagates as filter or highlight to the other panels through the shared filter state, and charts consume the standing selection, filter, and scope like every panel.
+
+The dashboard is a composition surface under this model, not a fixed designed summary: its content is chart panels the user composes. The winner's dashboard summary stands as the default composition and the source of the candidate chart inventory (COVERAGE.md, the charts portion): its standing measures are candidates for the owner's portion picks, not designed charts. Individual charts are designed one at a time in the portion cadence, each with its panel contract terms (its slice, its link declaration, its size behavior) priced in its portion.
 
 ## Selection focus viewer
 

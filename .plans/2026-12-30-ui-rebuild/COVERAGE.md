@@ -17,6 +17,27 @@ triggered leg, the per-publication documents split is carried, and
 the adoption totals restate to 57 to 90 h (SPEC.md, pack-model item,
 as folded; PACK-MODEL-ADOPTION.md §6).
 
+Composition amendment (owner ruling, 2026-12-31, landed after the
+census): the composition model stands in SPEC.md (Composition:
+windows, panes, panels; Panel contract; Saved views; Charts). The
+Activity Bar is a window launcher in the taskbar sense; a window is
+a user-arranged pane tree; a pane holds one panel; a panel is the
+implementation of one design portion; panels are linked under the
+panel contract (standing selection, open pack and mounts scope,
+shared filter state, per-panel serializable display state, size
+behavior with the squish barred). The model's sources as the owner
+characterizes them: Eos for linked live displays onto one
+population, the Windows desktop for the taskbar rail and window
+and pane composition, Power BI for dashboard tiles and
+cross-filtering. Charts stand as a first-class panel class (new
+portion P19); the dashboard (P7) is restated as a composition
+surface of chart panels. Saved views stand as a record on the
+StateStore surface (B18), the view record its first specified
+citizen. The Settings surface (P17) is the model's named
+exception: not a panel, not placeable, not saved in a view, not a
+link consumer. Portions and residue conformed below; counts
+restated in the counts section as amended.
+
 ## Counts at the head
 
 Backend ledger (Part 1): 39 items. Specified to buildable precision:
@@ -24,16 +45,23 @@ Backend ledger (Part 1): 39 items. Specified to buildable precision:
 specification yet: 2. Absent from the ledger because no plan names them:
 the 26 gap rows of Part 2.
 
-Frontend (Part 3): 18 portions. Ruled outright on the winner and the
-locked record: 9. Ruled in form with named unruled residue inside: 5.
-Kit substrate, built or priced in part: 1. Unruled: 3. The unruled
-residue stands complete at 19 items in Part 4.
+Frontend (Part 3): 18 portions at the census; 19 as amended by the
+composition ruling (P19, charts, added). Ruled outright on the
+winner and the locked record: 8 as amended (P7 leaves this count
+for ruled-in-form on its restatement as a composition surface).
+Ruled in form with named unruled residue inside: 7 as amended (P7
+restated and P19 added). Kit substrate, built or priced in part: 1.
+Unruled: 3. The unruled residue stands complete at 19 items in
+Part 4; as amended, 2 stand discharged (R2, R13), 2 restated in
+whole or in part (R16, R18), and 15 stand as ledgered.
 
 Gaps (Part 2 and the route flags of Part 3): 26 backend capabilities
 the register carries as rebuild requirements that no plan specifies,
-plus 3 frontend features with no backend route standing behind them
-(search result providers, sheet saved views and lenses, snapshot
-state), named where they stand.
+plus frontend features with no backend route standing behind them
+(search result providers; sheet named lenses, gap G22 in part),
+named where they stand. Snapshot state is no longer among them:
+the view record homes it on the StateStore surface (SPEC.md,
+Saved views).
 
 State vocabulary, backend: **buildable** (specified to buildable
 precision), **contract** (specified at contract level only),
@@ -67,7 +95,7 @@ from the mockup).
 | B15 | share (returns the reference a second reader resolves) | buildable | Layout §2.5 |
 | B16 | retire and the garbage pass (retention and staging protections) | buildable | Layout §2.5, §5.6; source hygiene leg 2 to 4 h at §8.2 |
 | B17 | seed (compiled artifact per form; fail-entire verification) | buildable | Layout §2.7, §7 |
-| B18 | StateStore operational surface (get, CAS put, audit, holds, reset; the wave-a snapshot seam) | contract | Layout §2.6 (the standing server surface named with its semantics; no rebuild leg re-specifies it) |
+| B18 | StateStore operational surface (get, CAS put, audit, holds, reset; the wave-a snapshot seam) | contract | Layout §2.6 (the standing server surface named with its semantics; no rebuild leg re-specifies it). As amended: the view record is its first specified citizen (SPEC.md, Saved views: one record per view, CAS put under audit, read by get) |
 | B19 | Upload-driven seeding and catalog node publication (asset sets and delta overlays, digest-pinned, expected-parent) | buildable | Layout §5.6, §7.4 |
 
 ### 1.2 Compiler, engines, serving, migration, gates
@@ -136,7 +164,7 @@ store, not the acts.
 | G19 | The kit-split derivation | CB-SF9, CP-21, SF9, IO-19 |
 | G20 | Media region data: the mappings carry templated rectangles, not callouts, so a region cannot name the part it depicts; the overlay and plate surfaces inherit the defect | MA-07 (open) |
 | G21 | Citation targeting: citations render as free text; no plan specifies resolving a citation to its document, page, or figure, or opening the source at the cited place (documents rows carry citation fields and anchors; the resolution act stands nowhere) | MA-17 (open) |
-| G22 | Saved views and named map lenses (located-ness, fullness, last-verified age, shortfall presence) | MA-09, IO-32 (saved-views part) |
+| G22 | Saved views and named map lenses (located-ness, fullness, last-verified age, shortfall presence). As amended by the composition ruling: saved views of arrangements are homed (the view record, B18 as amended); the named lenses stand as this gap, their measures carried as chart candidates at P19 | MA-09, IO-32 (saved-views part) |
 | G23 | Capture by scanning (barcode and code capture; the Identify flow's scan entry) | IO-31, CP-14, SN-10 |
 | G24 | The report and print suite: the readiness report suite in-app, the downtime period arc and its packet, the pre-flight and embark pack-out manifest, printing form | IO-29, CP-44, EAFG-B10, EAFG-B08 |
 | G25 | Identity and authorship beyond the publish stamp (act signatures, print fields) | CP-32 (remainder) |
@@ -198,6 +226,14 @@ standing shell's data apparatus reads (/api/inventory,
 /api/vehicle-state) retire as read paths under adoption leg 3 (B24);
 the shell itself takes no population route under any form.
 
+Composition amendment: the frame's regions read under the
+composition model (SPEC.md). The Editor Area is the window
+workspace; the side bars are fixed regions holding their panels'
+default placements, their panels movable into windows; the Panel
+strip and the Status Bar stand as fixed chrome. The winner's
+arrangement is one window's pane tree with default placements, not
+the frame's binding form.
+
 #### P2. Title Bar chrome
 
 Includes: the menu button, the pack title (its one standing place),
@@ -220,6 +256,15 @@ toggles and window buttons are client acts. The snapshot control:
 **none stands**: no plan names where snapshot state lives (local
 arrangement state by silence); named here as an unnamed-state gap,
 minor, because no plan makes a snapshot leave the device.
+
+Composition amendment: the snapshot control's residue discharges.
+The control is the Views control: the save, load, rename, delete,
+and list flows for saved views live in the Title Bar's layout
+controls (SPEC.md, Saved views), the standing arrangement's name
+stands there as the priced keep it already was, and view state
+homes on the StateStore surface (B18 as amended). The unnamed-state
+gap above is closed by that home. The menu content (R1) and the
+window buttons' act (R12) stand as ledgered.
 
 #### P3. Command Center and search
 
@@ -256,6 +301,19 @@ Focus stands as a tab with no activity entry, priced (MOCKUP §2).
 
 Backend routes: none. Display switching is client state over the
 frame; the bar reads no data.
+
+Composition amendment (owner ruling, 2026-12-31): this portion's
+ruled form changes. The bar is a window launcher in the taskbar
+sense, not a view switcher: an icon opens a window (a pane tree
+standing in the Editor Area), each open window carries its rail
+entry while it stands, and the four display entries read as the
+standing window kinds' launchers. What of the old form stands: the
+bar's geometry and icon form, the active mark (now the open
+window's mark), and Settings on the bottom edge, which opens no
+window (the named exception, P17 as amended). The basis is the
+owner's ruling; SPEC.md (Composition) carries the model. The
+composition machinery's price stands at SPEC.md (15 to 23 h,
+the rail launcher form 3 to 5 of it).
 
 #### P5. Status Bar
 
@@ -317,6 +375,16 @@ vehicle state as rows) and slice (B5) for the two tables. Flag:
 **must change**: /api/vehicle-state and /api/inventory retire as
 loose-slice read paths (B24); the derivations are compiler output
 verified at publish (B20).
+
+Composition amendment: this portion is restated. The dashboard is
+a composition surface whose content is chart panels (P19), not a
+fixed designed summary; the winner's summary stands as its default
+composition. Its standing measures pass to the candidate chart
+inventory at P19 as candidates for the owner's portion picks. The
+dashboard panel itself implements the panel contract (its slice is
+the derivations its chart panels consume; its display state is the
+composition it carries). Status as amended: ruled in form, its
+content unruled per chart.
 
 #### P8. Table display (full width)
 
@@ -512,6 +580,69 @@ Named here because the commission asks: a snapshot that must
 survive the device or reach a second reader has no contract home;
 no plan asks for one.
 
+Composition amendment: this portion resolves into the composition
+model and the view record. Frames read as windows and pane trees
+(SPEC.md, Composition); the arrangement ruling stands entire. The
+snapshot item resolves into saved views: a view is the named,
+saved window arrangement (pane trees, the panel in each pane,
+each panel's display-state record), with save, load, rename, and
+delete flows specified at SPEC.md (Saved views) and homed on the
+StateStore surface (B18 as amended), which answers the route
+paragraph above: view state has a contract home, and the flows
+live in the Title Bar's layout controls (P2 as amended). Residue
+R2 discharges on this act. Residue R13 discharges with it: the
+side bars are fixed regions under the model, not framable, their
+panels movable into windows (P1 as amended). The view machinery's
+price stands at SPEC.md (the view record and its flows at 4 to 6 h
+of the composition machinery's 15 to 23 h).
+
+#### P19. Charts
+
+Includes: the chart panel class entire: a chart as a panel
+(placeable in any pane of any window, saved in views like any
+panel), its cross-filter publication onto the shared filter state,
+and the candidate chart inventory below. Depends on: P1, P6, P7
+(the dashboard is the composition surface its panels compose by
+default). Excludes: any individual chart's design (each is its own
+portion pick in the cadence), the dashboard's default composition
+beyond the inventory it sources (P7 as amended).
+
+Status: the class is owner-ruled by the composition direction
+(2026-12-31; SPEC.md, Charts, on the Power BI source: dashboard
+tiles and cross-filtering). The individual charts are **unruled**
+until picked: the inventory names candidates, and a candidate
+becomes a designed panel only on the owner's portion pick, with
+its panel contract terms (slice, link declaration, size behavior)
+priced in its portion.
+
+Candidate chart inventory, from the winner's dashboard summary
+(P7's standing measures) and the register's functions:
+
+- Population by readiness state (FMC, NMCM, NMCS, Hold counts):
+  the stat strip and summary cards' measures as a bar or part-to-
+  whole chart.
+- Readiness rate (the standing 85% gloss): a gauge or rate chart.
+- Archetype counts (7 archetypes): the archetype table's measure
+  as a bar chart.
+- Service due and overdue counts: the service due table's measure
+  as a due-interval chart.
+- EROs open (5) and the deadline queue's severity distribution
+  (P15's served set as a chart).
+- Awaiting parts and waivers (the standing glosses' counts): short-
+  fall and waiver charts.
+- Located-ness, fullness, last-verified age, and shortfall
+  presence (register MA-09, gap G22): the lens measures as charts;
+  their standing as sheet lenses is residue R18's remaining half.
+- Readiness report measures (gap G24's suite): candidates when
+  the suite's backend stands; no chart portion prices them before
+  their backend.
+
+Backend routes: stands on derivation (B6) and slice (B5), the
+same derivations the dashboard consumed. A chart publishes filter
+and highlight onto the shared filter state and consumes the
+standing selection and scope (SPEC.md, Panel contract). Flag:
+**stands** at the contract; no route of its own.
+
 ### Surfaces beyond the winner
 
 #### P17. Settings surface
@@ -527,7 +658,19 @@ Status: the sections are owner-ruled (the owner's ruling,
 SPEC.md, Shell layout; MOCKUP §13.2 Ruled). The surface's form is
 **unruled entire**: no mockup in the set renders a Settings
 surface, and no text prices its controls, its intake acts' forms,
-or the export form (residue R6, R7, R8). The AI assist row that
+or the export form (residue R6, R7, R8).
+
+Composition amendment: this portion is the composition model's
+named exception (owner carve-out, 2026-12-31; SPEC.md,
+Composition). The Settings surface, the pack and source lifecycle
+entire, stands outside the panel system: not a panel, not
+placeable in a pane, not saved in a view, not a link consumer. It
+is the surface the lifecycle acts live on (configure source, open,
+switch, and unload packs, publish, import, export), acting on the
+composition's inputs rather than composing. The portion keeps its
+own design portion in the cadence, marked here as the non-panel
+portion; the panel contract states the exception so no later
+portion design panelizes it. The AI assist row that
 stood in the inherited Settings view is removed and the portion
 barred entire (owner's direction, MOCKUP §13.1; SPEC.md
 Fundamentals).
@@ -584,7 +727,7 @@ read.
 | # | Item | What a ruling decides |
 | --- | --- | --- |
 | R1 | The Title Bar menu's content (the button stands priced; no menu content is specced anywhere, MOCKUP §2) | What the menu holds and does, or that the button stands as the frame's slot with no menu behind it in the rebuild |
-| R2 | The snapshot control's flows (the control and the standing name "Snapshot 1" are priced, MOCKUP §2) | Save, naming, list, recall, and delete: their forms, and whether snapshots are named at all beyond the standing arrangement |
+| R2 | The snapshot control's flows (the control and the standing name "Snapshot 1" are priced, MOCKUP §2) | **Discharged** by the composition ruling (2026-12-31): snapshots resolve into saved views (SPEC.md, Saved views): save under a user-given name, load, rename, delete, and list flows specified, homed on the StateStore surface (B18), the flows living in the Title Bar's layout controls. What a view does not capture stands specified there (data, working state, filter state, the selection's target, the open pack) |
 | R3 | The search results surface (the field is priced; providers are named in SPEC.md with no form) | The results form (dropdown, palette, or list), what a result row carries per object type, and the choose act; with it, the provider set per object type on the backend (P3's flag) |
 | R4 | The grid display (SPEC.md names it; the winner omits it; a cell form is priced only in losing variants) | Whether grid stands as a display in the rebuild; if it stands, its form and its frame placement |
 | R5 | The full datasheet's home (the hold, open-work, and work packages blocks stand in no winner surface; the full and mid Panel forms are graded evidence only) | An expanded Panel form, a datasheet display of its own, or the blocks dropped from the rebuild's face (their backend acts stand in Part 2 either way) |
@@ -595,12 +738,12 @@ read.
 | R10 | Density's placement on displays with no search row (SPEC.md: priced with the display; the expected form joins the frame's existing control row) | The placement on each such display as it is designed (the Secondary viewer's groups stand as their own rows by the §12.5 sweep; no per-display price stands) |
 | R11 | The polarity switch ("Day" stands priced as a status word; dusk and nvg forms stand in the kit's tokens, fundamentals §9) | Whether a switch control stands, and where, or the polarity stands as served state only |
 | R12 | The window buttons' act in the web form (their form is priced from the owner's diagram, MOCKUP §2) | What the three acts do on the hosted face, or that they stand as the frame's form with the host window owning them |
-| R13 | Side bars as framable regions (SPEC.md names the axis open; the pick stands fixed bars; V4's framable form stands rejected in grading, §9 round 1) | Closing the SPEC text to the pick's standing form, or reopening the axis for a later portion |
+| R13 | Side bars as framable regions (SPEC.md names the axis open; the pick stands fixed bars; V4's framable form stands rejected in grading, §9 round 1) | **Discharged** by the composition ruling (2026-12-31): the axis is closed to the pick's standing form. Side bars are fixed regions holding default panel placements; the window and its pane tree are the composition unit, and the bars' panels are movable into windows (SPEC.md, Composition) |
 | R14 | The 3D display at scene scale (single-model form priced; the scene presupposed, SCENE-3D-PLAN.md) | The multi-instance form: outliner over instances, selection among placed instances, the frame-form stack at scene content; sequenced by the feature order with step P3 |
 | R15 | Viewer forms for photo depictions and for items whose pack carries no depiction (the depiction-agnostic rule stands; the winner fronts a plate and an axonometric rendering only) | The photo form's framing and controls, and the honest-absence form for a depiction-less item |
-| R16 | A places tree (V2 priced one in the Primary; the pick took the dashboard summary; the sheet carries zones and no tree stands in the winner) | Whether a location-tree navigation surface stands anywhere in the rebuild, and where |
+| R16 | A places tree (V2 priced one in the Primary; the pick took the dashboard summary; the sheet carries zones and no tree stands in the winner) | **Restated** under the composition model (2026-12-31): its sidebar framing is discharged (the pick's summary no longer forecloses it, and no tree stands as a bar form). If it stands, it stands as a panel like any other (placeable in any pane, linked under the panel contract), a candidate in the panel inventory. Whether it stands at all remains the owner's, at the sheet or dashboard portion design |
 | R17 | Deep links and return (register SN-08: no return form restores a surface's position and state; no rebuild text names one) | The rebuild's link and return forms, or their standing absence |
-| R18 | Saved views and named lenses on the sheet (register MA-09; gap G22: no backend stands either) | Whether they stand; if they stand, their form and their contract home (they are the one residue item that needs a backend decision with the face) |
+| R18 | Saved views and named lenses on the sheet (register MA-09; gap G22: no backend stands either) | **Discharged in part** by the composition ruling (2026-12-31): the saved-views half resolves into the view record, whose contract home is the StateStore surface (SPEC.md, Saved views; B18 as amended), so the backend decision this item waited on stands made for arrangements. The named-lens half stands: whether located-ness, fullness, last-verified age, and shortfall lenses stand on the sheet panel (as its display-state presets), or stand as chart panels (P19's inventory carries their measures as candidates), is the owner's at the sheet portion design |
 | R19 | The QtyStepper's surfaces (the member stands built, fundamentals §2; MOCKUP §8: its home is the count surfaces, a later feature) | Nothing about the member; its surfaces are P18's portioning, recorded here so the kit's standing member is not read as a ruled surface |
 
 ## Part 5: Named obligations standing in the record
