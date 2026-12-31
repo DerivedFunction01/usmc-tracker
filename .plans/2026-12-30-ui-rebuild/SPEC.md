@@ -127,6 +127,6 @@ The shell and navigation hold no population state and derive nothing from the wh
 
 - The feature order beyond the fundamentals.
 - UI specs the owner locks as he goes.
-- The pack model: PACK-MODEL-STUDY.md recommends adopting the pack as one SQLite file (the app as its viewer, mounts as sibling files, working state outside the published file) for the owner's ruling; the recommendation text for this spec stands at the study's section 6.
+- The pack model: PACK-MODEL-STUDY.md recommends adopting the pack as one SQLite file (the app as its viewer, mounts as sibling files, working state outside the published file) for the owner's ruling; the recommendation text for this spec stands at the study's section 6, as verified against the serverless and offline engine constraints at its section 7: serving is range reads from a client-configured source (provider-neutral in form; Hugging Face the default instance, the Vercel Blob store the second; Motor T the default pack), publish-time derivation stands as the hosted bridge, and a function opening the whole file is not a serving form.
 
 Owner decisions untouched by this programme: checkpoint-046/047 keep-or-delete, and the SN-01 disposition.

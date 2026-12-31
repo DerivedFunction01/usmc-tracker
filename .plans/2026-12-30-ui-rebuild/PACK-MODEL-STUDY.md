@@ -95,7 +95,7 @@ Anything the app filters, joins, counts, or pages is a row. Anything the app fet
 
 ### 3.5 Serving, per build target
 
-- Hosted: the server opens the pack file and answers slice queries. Two forms were priced. Open per request costs a connection and a schema touch per call (measured at about 0.2 ms and 0.5 to 4.1 ms native), which is affordable but wasteful; the standing server already caches per process, so the adopted form is a per-process read-only connection cache keyed by pack id and file hash, with open-per-request as its cold path. The file reaches the server as a deployment artifact or as a once-per-instance fetch from the object store into local cache; the cold-instance fetch of a motor-scale file is the form's named cost. Payload delivery moves from per-object store URLs to payload-by-key responses from the pack reader, cacheable by file hash and storage key; the per-payload edge distribution the object store gives today is the loss this trades away, and it is priced in section 5.
+- Hosted: as priced here, the server opens the pack file and answers slice queries, in a per-process read-only connection cache keyed by pack id and file hash. That form assumes a long-lived server process. Production stands on Vercel serverless, and the assumption does not hold there: section 7 verifies the hosted forms against the serverless constraint and supersedes this paragraph. The verified hosted forms are a client reading the file by HTTP ranges from a configured source, with publish-time derivation from the same file as the hosted bridge. Payload delivery under the range form is a byte span of the same file, cacheable by file hash and storage key; the per-payload edge distribution the object store gives today is the loss this trades away, and it is priced in section 5.
 - Offline: the pack file is a companion file the app opens, carried beside the single-file app or downloaded into OPFS on first use. The engine must page: SQLite WASM over an OPFS-held copy is the form that keeps the invariant at motor scale. The interim form, sql.js over the whole byte array, is acceptable only under a size ceiling (eaf and the sample fit at 5,943,296 bytes and under; motor-t at 121,339,904 does not), and adopting it as the general engine would re-import the mount cost the rebuild exists to remove.
 - Postgres is untouched. It holds operational state (pack states, triage holds, audit) with optimistic concurrency; the pack file holds published population. The two never held the same facts, and the model keeps it that way.
 
@@ -126,15 +126,15 @@ Priced from the standing modules' sizes and the prototype compile (a working sin
 
 | Act | Price |
 |---|---|
-| Compiler: `build-packs` extension (payloads, slices, documents, indexes, identity, verification) | 10 to 14 h |
-| Client open path: packio and store rework (open file, switch, sample, working-state split) | 12 to 18 h |
-| Hosted reader: connection cache, router repoint from loose slices, carriage retirement | 12 to 16 h |
+| Compiler: `build-packs` extension (payloads, slices, documents, indexes, identity, verification, derivation output) | 13 to 19 h |
+| Client open path: packio and store rework (open file, switch, sample, working-state split; the serving configuration surface of section 7.4 stands inside this leg at 3 to 5 h) | 12 to 18 h |
+| Hosted serving: router repoint to derived slices, server-side source configuration, carriage retirement (the connection-cache form is struck; section 7.5) | 4 to 6 h |
 | Paged offline engine: SQLite WASM over OPFS | 16 to 24 h |
 | Interim offline engine instead: sql.js under a size ceiling | 3 to 5 h |
 | Migration: four packs compiled and verified, session extraction, dual-carriage release | 6 to 10 h |
 | Gate and scanner restatement: pack layout, carriage form, document weight | 6 to 8 h |
 
-Full adoption: 62 to 90 h. With the interim engine: 49 to 71 h, with motor-scale offline deferred until the paged engine lands. The sample pack's authoring rides inside the compiler and migration acts (2 to 3 h of them).
+Full adoption: 57 to 85 h. With the interim engine: 44 to 66 h, with motor-scale offline deferred until the paged engine lands. The sample pack's authoring rides inside the compiler and migration acts (2 to 3 h of them). These totals restate the study's first pricing (62 to 90 h; 49 to 71 h) after the section 7 verification struck the hosted connection-cache leg.
 
 ## 6. Recommendation for SPEC
 
@@ -143,7 +143,60 @@ Adopt into SPEC.md, as a new section beside the responsiveness invariant:
 - The pack is one SQLite file (`pack-sqlite-v1`), compiled from the loose estate, immutable, opened read-only. The app is its viewer: the shell carries pack identity and status only, and every display reads its slice by indexed query.
 - Mounted packs are sibling files, referenced from `pack_mounts`, never folded into the working pack's file.
 - Working and operational state never stand in the published file: the local working store and hosted Postgres keep their standing jobs.
-- The sample pack is a bundled working pack, opened by the same act as any pack.
+- The sample pack is a bundled working pack, opened by the same act as any pack. Under the default ruling below it is not the default open: it stands as the fallback an offline bundle with no configured source opens, and as the compiler's verification fixture (section 7.4).
 - The offline engine pages (SQLite WASM over OPFS); a whole-file engine stands only under a priced size ceiling.
+- The serving source is client-side configuration: any bucket or CDN endpoint serving HTTPS range reads, with an optional access token, provider-neutral in form. The default source instance is Hugging Face (the owner's pick, on cost); the Vercel Blob store stands as the second configured instance. The default pack is Motor T.
+- Hosted serving reads the file by ranges from the configured source; publish-time derivation from the same file stands as the hosted bridge. A serverless function opening the whole file is not a serving form (section 7.3).
 
 Evidence: this study's measures and prototypes (lane record at `~/workspace/pack-model-study-lane/`: `measure_packs.txt`, `build_prototypes.py`, `bench.py`).
+
+## 7. Engine constraints verification (2026-12-31)
+
+The owner's question: does the engine work under the original constraints, serverless hosted against offline. Section 3.5 priced the hosted leg against a per-process connection cache, which assumes a long-lived server process. Production stands on Vercel serverless. This section verifies each candidate form by measurement and restates the recommendation; where it differs from sections 3.5, 4, 5, and 6, this section governs, and those sections carry the restatement.
+
+### 7.1 The constraints as established
+
+- Hosted, Vercel Functions (Vercel's published limits, read 2026-12-31): instances are ephemeral and hold no durable per-process state; the function bundle is capped at 250 MB uncompressed, with a large-functions beta raising it to 5 GB; memory caps at 2 GB on Hobby and 4 GB on Pro; the filesystem is read-only outside a per-instance /tmp scratch of 500 MB that is discarded with the instance; a non-streamed function response is capped at 4.5 MB. A per-process cache is worth only what opportunistic instance reuse gives it, and every cold instance repays the form's readiness cost in full.
+- Offline: a local app opening the pack file as a companion; the engine's page discipline is the whole question.
+- The serving source is client-side configuration (owner steering, 2026-12-31): any bucket or CDN endpoint serving HTTPS range reads, with an optional access token, provider-neutral in form (AWS S3, Azure Blob, Google Cloud Storage, Hugging Face, or another HTTPS source). The owner's standing instances are two: Hugging Face (the default, on cost) and the Vercel Blob store inventory-tracker-payloads (the programme's store of record). The default pack is Motor T (owner ruling, 2026-12-31).
+
+### 7.2 The page economy, measured
+
+The prototypes were regenerated from the standing pack zips (dev 652e7571) and reproduce the study's files exactly: motor-t with the slice index set at 121,339,904 bytes, eaf at 5,943,296 bytes, 4 KiB pages. Cold reads at the storage layer, page cache evicted before each act, bytes counted at the process's storage counter, motor-t indexed file:
+
+| Act | Storage bytes read |
+|---|---|
+| Open and schema touch | 57,344 |
+| Item page by location (indexed search) | 147,456 |
+| Plate callouts (indexed join) | 192,512 |
+| Media rows for a plate (indexed search) | 122,880 |
+| Part-number substring scan (whole items table) | 663,552 |
+| Median payload by key (83,506 byte payload) | 503,808 |
+| Largest payload by key (21,374,888 byte payload) | 27,987,968 |
+
+A cold open plus one display's slice reads on the order of 0.2 MB against the 121 MB file. Even the unindexed substring scan reads 0.65 MB, because the items table stands at 28 pages and the payload mass stands behind its own key. Local read figures include kernel readahead; an HTTP range reader moves the pages the engine requests and no readahead. The whole-file engine's floor, measured the same day: reading the motor-t file into memory moves all 121,339,904 bytes (3.7 s on this machine) before the engine's own copy, and eaf moves 5,943,296 bytes (0.24 s).
+
+### 7.3 Verdict per candidate
+
+Hosted:
+
+- Range-read client from a configured source: works, measured on both standing instances. The Vercel Blob store serves Accept-Ranges and answers range requests with 206 and exact Content-Range at the head of the object and at deep offsets, on cache miss and cache hit alike. Hugging Face: the standing dataset is private and answers 401 without a token; with the read token, the resolve endpoint redirects to a signed CDN URL that answers ranges identically (206, exact Content-Range, Content-Range exposed to the client). Named limits: the HF signed URL is time-limited, so the client re-resolves through the hub endpoint when a range request fails; the token is sent to the hub endpoint only, never to the CDN. Throughput measured from this machine is bound by its egress proxy and is not an edge figure; the byte counts and the status semantics are the measured facts. This form puts no function in the read path: slices and payload spans are ranges of one file, and the 4.5 MB response cap never binds because no function responds.
+- A function opening the file itself: fails as the general hosted form at motor scale. Bundling the file places a 121 MB static asset inside the 250 MB bundle cap beside the server code, against the platform's own direction, and makes every pack revision a redeployment. Fetching the file into /tmp per cold instance moves 121 MB before the first query, per instance, with the cache worth only opportunistic reuse and the scratch discarded with the instance. Payload-by-key responses from such a reader break the 4.5 MB response cap on the estate's large payloads (the largest is 21 MB) unless every payload response streams. The narrowed sub-form, a function range-reading the published file per query, moves the same measured page bytes as the client form plus an invocation per slice; it earns its place only where a source must stay token-gated away from the client, and it is not the default form. At eaf scale the whole-file fetch is 5.9 MB and the form works; the failure is scale-specific, as with sql.js.
+- Publish-time derivation: works, adopted as the hosted bridge. The file stays canonical; the compiler derives the hosted serving set from it at publish (the slice rows as served data, verified against the file), and the standing server path serves those derivations with its standing per-process bundle cache, whose cold cost is the derived set's size rather than the file's. Derivation also retires the loose slices as a third statement of the population: they become compiler output. It is a bridge and an accelerator for hot surfaces, not the steady-state reader; the range-read client is.
+
+Offline:
+
+- Paged engine (SQLite WASM over OPFS): works at motor scale, on the page economy of section 7.2; the OPFS form reads the same pages through its sync access handle.
+- sql.js whole-file: the ceiling stands as priced. It fits eaf and the sample; motor-t is excluded on the measured floor of section 7.2.
+
+### 7.4 The configuration surface and the defaults
+
+- The client carries a serving configuration: a source endpoint (a bucket or CDN base URL), a pack path pattern, an optional bearer token, and the default pack id. It stands in the Settings surface beside Packs, where the owner's Settings ruling homes pack management; the server face already carries the same facts as deployment configuration (CARRIAGE_BLOB_BASE_URL, DEFAULT_PACK_ID). The token is a read-scope credential held in the app's local configuration store, never in the pack file and never in the bundle; a public source needs none. Priced as a named sub-leg of the client open path at 3 to 5 h: the config record, source resolution and re-resolution on a signed URL's expiry, and the fail-closed states for an unreachable or unauthorized source.
+- Defaults: the default pack is Motor T; the default source instance is Hugging Face; the Vercel Blob store is the second configured instance. Both instances are instances of the neutral form, and a later swap is a configuration change, not a code change.
+- The sample pack's standing under the motorpool default: the owner's default is a real pack, so the sample is no longer the first-run face. It keeps two jobs, the fallback an offline bundle with no configured source opens rather than opening nothing, and the compiler's verification fixture. Its authoring still rides inside the compiler and migration acts.
+
+### 7.5 Price restatement
+
+The hosted reader leg (12 to 16 h) is struck in its connection-cache form. The compiler gains the derivation output and its verification (10 to 14 h becomes 13 to 19 h), and hosted serving becomes a repoint to derived slices plus the server-side source configuration (4 to 6 h). The client open path stands at 12 to 18 h with the configuration surface named inside it. Full adoption: 57 to 85 h. With the interim engine: 44 to 66 h, motor-scale offline still deferred.
+
+Evidence for this section: the verification lane's record at `~/workspace/engine-constraints-lane/` (prototype regeneration, page and storage-read measures, Blob and Hugging Face range captures, the Vercel limits page as read on 2026-12-31).
