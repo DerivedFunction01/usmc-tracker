@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "STR-SPILL-KIT Top-Down Footprint",
+  "plate_id": "str-spill-kit-top",
+  "page_num": 1,
+  "width_pt": 460,
+  "height_pt": 428,
+  "has_text_layer": true,
+  "full_text": "STR-SPILL-KIT Top-Down Footprint",
+  "spans": [
+    {
+      "str": "STR-SPILL-KIT Top-Down Footprint",
+      "x": 0.0522,
+      "y": 0.0607,
+      "w": 0.5217,
+      "h": 0.035,
+      "kind": "furniture",
+      "size": 15,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    }
+  ]
+}

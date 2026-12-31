@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "MT-DISPATCH-DESK Dispatch Desk",
+  "plate_id": "mt-dispatch-desk-top",
+  "page_num": 1,
+  "width_pt": 640,
+  "height_pt": 480,
+  "has_text_layer": true,
+  "full_text": "MT-DISPATCH-DESK Dispatch Desk",
+  "spans": [
+    {
+      "str": "MT-DISPATCH-DESK Dispatch Desk",
+      "x": 0.0375,
+      "y": 0.0542,
+      "w": 0.3516,
+      "h": 0.0313,
+      "kind": "furniture",
+      "size": 15,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    }
+  ]
+}

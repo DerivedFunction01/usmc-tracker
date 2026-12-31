@@ -1,0 +1,64 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "STR-WORK-BENCH Top Plan",
+  "plate_id": "str-work-bench-top",
+  "page_num": 1,
+  "width_pt": 460,
+  "height_pt": 296,
+  "has_text_layer": true,
+  "full_text": "STR-WORK-BENCH TOP PLAN Work Table / Bench (1.52 m W x 0.76 m D, group: Shop Support) FIN-GREY-MATTE provisional proxy",
+  "spans": [
+    {
+      "str": "STR-WORK-BENCH TOP PLAN",
+      "x": 0.0522,
+      "y": 0.0676,
+      "w": 0.325,
+      "h": 0.0439,
+      "kind": "furniture",
+      "size": 13,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    },
+    {
+      "str": "Work Table / Bench (1.52 m W x 0.76 m D, group: Shop Support)",
+      "x": 0.0522,
+      "y": 0.1301,
+      "w": 0.6962,
+      "h": 0.0355,
+      "kind": "furniture",
+      "size": 10.5,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#334155",
+      "mono": false
+    },
+    {
+      "str": "FIN-GREY-MATTE",
+      "x": 0.7957,
+      "y": 0.0777,
+      "w": 0.1522,
+      "h": 0.0338,
+      "kind": "furniture",
+      "size": 10,
+      "weight": "600",
+      "anchor": "end",
+      "fill": "#475569",
+      "mono": false
+    },
+    {
+      "str": "provisional proxy",
+      "x": 0.7723,
+      "y": 0.1334,
+      "w": 0.1755,
+      "h": 0.0321,
+      "kind": "furniture",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "end",
+      "fill": "#64748B",
+      "mono": false
+    }
+  ]
+}

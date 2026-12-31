@@ -1,0 +1,64 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "TCAB-PORTABLE-TOOLBOX Front Elevation",
+  "plate_id": "tcab-portable-toolbox-elev",
+  "page_num": 1,
+  "width_pt": 460,
+  "height_pt": 292.2,
+  "has_text_layer": true,
+  "full_text": "TCAB-PORTABLE-TOOLBOX FRONT ELEVATION Portable Steel Tool Box, 21 in, Lift-Out Tray Form (0.53 m W x 0.26 m H, group: Tool Cabinets) Red enamel provisional proxy",
+  "spans": [
+    {
+      "str": "TCAB-PORTABLE-TOOLBOX FRONT ELEVATION",
+      "x": 0.0522,
+      "y": 0.0684,
+      "w": 0.5228,
+      "h": 0.0445,
+      "kind": "furniture",
+      "size": 13,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    },
+    {
+      "str": "Portable Steel Tool Box, 21 in, Lift-Out Tray Form (0.53 m W x 0.26 m H, group: Tool Cabinets)",
+      "x": 0.0522,
+      "y": 0.1318,
+      "w": 1.0728,
+      "h": 0.0359,
+      "kind": "furniture",
+      "size": 10.5,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#334155",
+      "mono": false
+    },
+    {
+      "str": "Red enamel",
+      "x": 0.8391,
+      "y": 0.0787,
+      "w": 0.1087,
+      "h": 0.0342,
+      "kind": "furniture",
+      "size": 10,
+      "weight": "600",
+      "anchor": "end",
+      "fill": "#475569",
+      "mono": false
+    },
+    {
+      "str": "provisional proxy",
+      "x": 0.7723,
+      "y": 0.1352,
+      "w": 0.1755,
+      "h": 0.0325,
+      "kind": "furniture",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "end",
+      "fill": "#64748B",
+      "mono": false
+    }
+  ]
+}

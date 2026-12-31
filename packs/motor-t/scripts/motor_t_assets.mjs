@@ -1,12 +1,17 @@
 /* Geometry and SVG asset builders for packs/motor-t/ (split from
- * generate-motor-t-pack.mjs). JS port of motor_t_assets.py; output is
- * byte-identical to the Python form (see the port proof record). The
- * Python form validates each SVG with ElementTree before writing; the
- * SVG bodies are built from fixed templates here exactly as there, and
- * the port proof's byte comparison stands in for that parse check. */
+ * generate-motor-t-pack.mjs). JS port of motor_t_assets.py; output was
+ * byte-identical to the Python form until the SVG zoom form landed
+ * (2026-12-31): writeSvg now routes every view through the shared
+ * transform (svg_zoom_form.mjs), so strokes are screen-priced under
+ * non-scaling-stroke and texts stand in text-layer companions. The
+ * port proof record covers the pre-form output. The Python form
+ * validates each SVG with ElementTree before writing; the SVG bodies
+ * are built from fixed templates here exactly as there, and the port
+ * proof's byte comparison stands in for that parse check. */
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { pyDumpsIndent2, pyFixed } from "./pyformat.mjs";
+import { transformSvg, inventoryEnvelope, writeInventory, inventoryPathFor } from "./svg_zoom_form.mjs";
 
 export const ROOT = resolve(process.env.EAF_REPO_ROOT ?? ".");
 export const OUT = join(ROOT, "packs", "motor-t");
@@ -88,13 +93,23 @@ export class ObjBuilder {
 export function writeSvg(path, width, height, body, title, dataAttrs = "") {
   ensureDir(join(path, ".."));
   const extra = dataAttrs ? ` ${dataAttrs}` : "";
-  const svg =
+  const raw =
     '<?xml version="1.0" encoding="UTF-8"?>\n' +
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}"${extra}>\n` +
     `  <title>${xmlEsc(title)}</title>\n` +
     `${body}\n` +
     "</svg>\n";
+  const stem = basename(path, ".svg");
+  const { svg, spans, frame } = transformSvg(raw, { stem });
   writeFileSync(path, svg, "utf8");
+  if (spans.length) {
+    const invPath = inventoryPathFor(path);
+    mkdirSync(dirname(invPath), { recursive: true });
+    writeInventory(
+      invPath,
+      inventoryEnvelope({ doc_id: title, plate_id: stem, stem, title }, spans, frame.W, frame.H)
+    );
+  }
 }
 
 function objSubdir(name) {

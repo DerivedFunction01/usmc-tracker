@@ -1,0 +1,64 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "STR-LOCKER Front Elevation",
+  "plate_id": "str-locker-elev",
+  "page_num": 1,
+  "width_pt": 460,
+  "height_pt": 394,
+  "has_text_layer": true,
+  "full_text": "STR-LOCKER FRONT ELEVATION Custody Locker (0.91 m W x 1.83 m H, group: Racking & Storage) FIN-GREY-MATTE provisional proxy",
+  "spans": [
+    {
+      "str": "STR-LOCKER FRONT ELEVATION",
+      "x": 0.0522,
+      "y": 0.0508,
+      "w": 0.3674,
+      "h": 0.033,
+      "kind": "furniture",
+      "size": 13,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    },
+    {
+      "str": "Custody Locker (0.91 m W x 1.83 m H, group: Racking & Storage)",
+      "x": 0.0522,
+      "y": 0.0977,
+      "w": 0.7076,
+      "h": 0.0266,
+      "kind": "furniture",
+      "size": 10.5,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#334155",
+      "mono": false
+    },
+    {
+      "str": "FIN-GREY-MATTE",
+      "x": 0.7957,
+      "y": 0.0584,
+      "w": 0.1522,
+      "h": 0.0254,
+      "kind": "furniture",
+      "size": 10,
+      "weight": "600",
+      "anchor": "end",
+      "fill": "#475569",
+      "mono": false
+    },
+    {
+      "str": "provisional proxy",
+      "x": 0.7723,
+      "y": 0.1003,
+      "w": 0.1755,
+      "h": 0.0241,
+      "kind": "furniture",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "end",
+      "fill": "#64748B",
+      "mono": false
+    }
+  ]
+}

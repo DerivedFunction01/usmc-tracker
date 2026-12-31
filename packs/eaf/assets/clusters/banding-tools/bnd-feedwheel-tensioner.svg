@@ -8,8 +8,8 @@
   </defs>
   <g id="layer-bg">
     <rect class="svg-bg" x="0" y="0" width="320" height="160" fill="#f4f6f8"/>
-    <path class="svg-grid" d="M0 128H320" stroke="#cbd4de" stroke-width="1"/>
-    <path class="svg-grid" d="M0 84H320" stroke="#dde3e9" stroke-width="1"/>
+    <path class="svg-grid" d="M0 128H320" stroke="#cbd4de" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    <path class="svg-grid" d="M0 84H320" stroke="#dde3e9" stroke-width="1" vector-effect="non-scaling-stroke"/>
   </g>
   <g id="layer-hero">
 <rect class="svg-shape" x="64.4" y="124.1" width="65.6" height="3.9" fill="url(#metal-bnd-feedwheel-tensioner)"/>
@@ -21,9 +21,9 @@
 <polygon class="svg-shape" points="113.3,91.3 133.9,75.6 137.9,80.8 117.2,96.5" fill="url(#impact-bnd-feedwheel-tensioner)"/>
   </g>
   <g id="layer-callout">
-    <text class="svg-callout" x="10" y="146" font-family="Verdana, sans-serif" font-size="8" fill="#40506a">BND-FEEDWHEEL-TENSIONER</text>
-    <text class="svg-callout" x="10" y="156" font-family="Verdana, sans-serif" font-size="7" fill="#71809a">PROVISIONAL PROXY</text>
-    <text class="svg-dim" x="310" y="146" text-anchor="end" font-family="Verdana, sans-serif" font-size="8" fill="#40506a">343mm HANDLE</text>
-    <text class="svg-dim" x="310" y="156" text-anchor="end" font-family="Verdana, sans-serif" font-size="7" fill="#71809a">Feedwheel Tensioner</text>
+    
+    
+    
+    
   </g>
 </svg>

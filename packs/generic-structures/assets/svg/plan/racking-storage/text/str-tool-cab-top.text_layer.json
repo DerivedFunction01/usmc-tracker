@@ -1,0 +1,64 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "STR-TOOL-CAB Top Plan",
+  "plate_id": "str-tool-cab-top",
+  "page_num": 1,
+  "width_pt": 460,
+  "height_pt": 305.4,
+  "has_text_layer": true,
+  "full_text": "STR-TOOL-CAB TOP PLAN Tool Cabinet / Roller Chest (1.07 m W x 0.56 m D, group: Racking & Storage) FIN-SAFETY-RED provisional proxy",
+  "spans": [
+    {
+      "str": "STR-TOOL-CAB TOP PLAN",
+      "x": 0.0522,
+      "y": 0.0655,
+      "w": 0.2967,
+      "h": 0.0426,
+      "kind": "furniture",
+      "size": 13,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    },
+    {
+      "str": "Tool Cabinet / Roller Chest (1.07 m W x 0.56 m D, group: Racking & Storage)",
+      "x": 0.0522,
+      "y": 0.1261,
+      "w": 0.856,
+      "h": 0.0344,
+      "kind": "furniture",
+      "size": 10.5,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#334155",
+      "mono": false
+    },
+    {
+      "str": "FIN-SAFETY-RED",
+      "x": 0.7957,
+      "y": 0.0753,
+      "w": 0.1522,
+      "h": 0.0327,
+      "kind": "furniture",
+      "size": 10,
+      "weight": "600",
+      "anchor": "end",
+      "fill": "#475569",
+      "mono": false
+    },
+    {
+      "str": "provisional proxy",
+      "x": 0.7723,
+      "y": 0.1293,
+      "w": 0.1755,
+      "h": 0.0311,
+      "kind": "furniture",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "end",
+      "fill": "#64748B",
+      "mono": false
+    }
+  ]
+}

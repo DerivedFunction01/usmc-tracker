@@ -1,0 +1,64 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "STR-FUEL-CAN Top Plan",
+  "plate_id": "str-fuel-can-top",
+  "page_num": 1,
+  "width_pt": 460,
+  "height_pt": 290.2,
+  "has_text_layer": true,
+  "full_text": "STR-FUEL-CAN TOP PLAN Fuel Can / Jerrican (0.35 m W x 0.17 m D, group: HAZMAT & POL) FIN-CARC-GREEN provisional proxy",
+  "spans": [
+    {
+      "str": "STR-FUEL-CAN TOP PLAN",
+      "x": 0.0522,
+      "y": 0.0689,
+      "w": 0.2967,
+      "h": 0.0448,
+      "kind": "furniture",
+      "size": 13,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    },
+    {
+      "str": "Fuel Can / Jerrican (0.35 m W x 0.17 m D, group: HAZMAT & POL)",
+      "x": 0.0522,
+      "y": 0.1327,
+      "w": 0.7076,
+      "h": 0.0362,
+      "kind": "furniture",
+      "size": 10.5,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#334155",
+      "mono": false
+    },
+    {
+      "str": "FIN-CARC-GREEN",
+      "x": 0.7957,
+      "y": 0.0793,
+      "w": 0.1522,
+      "h": 0.0345,
+      "kind": "furniture",
+      "size": 10,
+      "weight": "600",
+      "anchor": "end",
+      "fill": "#475569",
+      "mono": false
+    },
+    {
+      "str": "provisional proxy",
+      "x": 0.7723,
+      "y": 0.1361,
+      "w": 0.1755,
+      "h": 0.0327,
+      "kind": "furniture",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "end",
+      "fill": "#64748B",
+      "mono": false
+    }
+  ]
+}

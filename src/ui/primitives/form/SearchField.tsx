@@ -4,8 +4,9 @@ import { Icon } from "../Icon";
 
 export type SearchFieldSize = "default" | "compact";
 
-export interface SearchFieldProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "type" | "aria-label"> {
+type SearchFieldAttrs = Omit<InputHTMLAttributes<HTMLInputElement>, "size" | "type" | "aria-label">;
+
+export interface SearchFieldProps extends SearchFieldAttrs {
   /** Accessible name for the field (the member carries no visible label). */
   label: string;
   size?: SearchFieldSize;

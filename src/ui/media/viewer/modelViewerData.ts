@@ -5,7 +5,7 @@
 import { useMemo } from "react";
 import primaryMeshesRaw from "virtual:embedded-meshes-primary";
 import mtMeshesRaw from "virtual:embedded-meshes-mt";
-import { useLazyPackData } from "../../../core/lazyPackData";
+import { useLazyPackData } from "../../../core/ports/facades/lazyPackData";
 import type { Q5FamilyRecord } from "./zipHydrator";
 import type { EmbeddedMesh, EmbeddedMeshPack } from "../viewerMath";
 

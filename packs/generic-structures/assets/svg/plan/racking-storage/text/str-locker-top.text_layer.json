@@ -1,0 +1,64 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "STR-LOCKER Top Plan",
+  "plate_id": "str-locker-top",
+  "page_num": 1,
+  "width_pt": 460,
+  "height_pt": 298.2,
+  "has_text_layer": true,
+  "full_text": "STR-LOCKER TOP PLAN Custody Locker (0.91 m W x 0.46 m D, group: Racking & Storage) FIN-GREY-MATTE provisional proxy",
+  "spans": [
+    {
+      "str": "STR-LOCKER TOP PLAN",
+      "x": 0.0522,
+      "y": 0.0671,
+      "w": 0.2685,
+      "h": 0.0436,
+      "kind": "furniture",
+      "size": 13,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    },
+    {
+      "str": "Custody Locker (0.91 m W x 0.46 m D, group: Racking & Storage)",
+      "x": 0.0522,
+      "y": 0.1291,
+      "w": 0.7076,
+      "h": 0.0352,
+      "kind": "furniture",
+      "size": 10.5,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#334155",
+      "mono": false
+    },
+    {
+      "str": "FIN-GREY-MATTE",
+      "x": 0.7957,
+      "y": 0.0771,
+      "w": 0.1522,
+      "h": 0.0335,
+      "kind": "furniture",
+      "size": 10,
+      "weight": "600",
+      "anchor": "end",
+      "fill": "#475569",
+      "mono": false
+    },
+    {
+      "str": "provisional proxy",
+      "x": 0.7723,
+      "y": 0.1325,
+      "w": 0.1755,
+      "h": 0.0319,
+      "kind": "furniture",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "end",
+      "fill": "#64748B",
+      "mono": false
+    }
+  ]
+}

@@ -18,11 +18,8 @@ export function scan(root) {
   let checks = 0;
 
   for (const pack of packs) {
-    const rel = `packs/${pack}/manifest.json`;
-    const altRel = `packs/${pack}/pack-manifest.json`;
-    const mp = fs.existsSync(path.join(root, rel))
-      ? path.join(root, rel)
-      : path.join(root, altRel);
+    const rel = `packs/${pack}/pack-manifest.json`;
+    const mp = path.join(root, rel);
     if (!fs.existsSync(mp)) continue;
     const parsed = readJsonSafe(mp);
     if (!parsed.ok || !parsed.data) {
@@ -49,9 +46,9 @@ export function scan(root) {
 
 export function selfTest() {
   return withTempDir("gate_regdrift_", (dir) => {
-    writeFile(dir, "packs/alpha/manifest.json", JSON.stringify({ entry_count: 3, format_counts: { obj: 1, svg: 1, json: 1 } }));
+    writeFile(dir, "packs/alpha/pack-manifest.json", JSON.stringify({ entry_count: 3, format_counts: { obj: 1, svg: 1, json: 1 } }));
     assert.equal(scan(dir).verdict, "PASS");
-    writeFile(dir, "packs/alpha/manifest.json", JSON.stringify({ entry_count: 4, format_counts: { obj: 1, svg: 1, json: 1 } }));
+    writeFile(dir, "packs/alpha/pack-manifest.json", JSON.stringify({ entry_count: 4, format_counts: { obj: 1, svg: 1, json: 1 } }));
     assert.equal(scan(dir).verdict, "FAIL");
     return true;
   });

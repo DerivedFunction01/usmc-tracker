@@ -11,9 +11,14 @@
  * Targets: packs/motor-t vehicle views (front/side/top), bay top views,
  * the wash/fuel yard sheet (projected), the remaining yard sheets
  * (drawn from their stated stall/lane facts), and packs/common tool icons.
+ *
+ * Emission carries the SVG zoom form (svg_zoom_form.mjs): strokes are
+ * screen-priced under non-scaling-stroke, and each view's caption
+ * stands in its text-layer companion, not in the file.
  */
-import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync } from "node:fs";
 import { join, dirname, basename } from "node:path";
+import { transformSvg, inventoryEnvelope, writeInventory, inventoryPathFor } from "./svg_zoom_form.mjs";
 
 const ROOT = process.argv[2] ?? ".";
 const MT = join(ROOT, "packs", "motor-t", "assets");
@@ -128,18 +133,37 @@ function readTitleCaption(svgPath) {
     const t = readFileSync(svgPath, "utf8");
     const title = (t.match(/<title>([^<]*)<\/title>/) || [])[1] ?? "";
     const texts = [...t.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]);
-    return { title, caption: texts.length ? texts[texts.length - 1] : "" };
+    if (texts.length) return { title, caption: texts[texts.length - 1] };
+    // Post-form files carry no <text>: the caption stands in the
+    // text-layer companion as its last label span.
+    const invPath = inventoryPathFor(svgPath);
+    if (existsSync(invPath)) {
+      const inv = JSON.parse(readFileSync(invPath, "utf8"));
+      const labels = (inv.spans ?? []).filter((s) => s.kind === "label");
+      return { title, caption: labels.length ? labels[labels.length - 1].str : "" };
+    }
+    return { title, caption: "" };
   } catch { return { title: "", caption: "" }; }
 }
 
 function writeSvg(path, width, height, body, title, caption, captionY) {
-  const svg =
+  const raw =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">\n` +
     `  <title>${title}</title>\n${body}\n` +
     (caption ? `  <text x="${width / 2}" y="${captionY}" text-anchor="middle" font-family="sans-serif" font-size="9.5" fill="#2b3328">${caption}</text>\n` : "") +
     `</svg>\n`;
+  const stem = basename(path, ".svg");
+  const { svg, spans, frame } = transformSvg(raw, { stem });
   writeFileSync(path, svg, "utf8");
+  if (spans.length) {
+    const invPath = inventoryPathFor(path);
+    mkdirSync(dirname(invPath), { recursive: true });
+    writeInventory(
+      invPath,
+      inventoryEnvelope({ doc_id: title, plate_id: stem, stem, title }, spans, frame.W, frame.H)
+    );
+  }
 }
 
 let written = 0;

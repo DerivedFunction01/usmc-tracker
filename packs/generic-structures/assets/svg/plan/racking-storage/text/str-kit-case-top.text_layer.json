@@ -1,0 +1,64 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "STR-KIT-CASE Top Plan",
+  "plate_id": "str-kit-case-top",
+  "page_num": 1,
+  "width_pt": 460,
+  "height_pt": 356.6,
+  "has_text_layer": true,
+  "full_text": "STR-KIT-CASE TOP PLAN Kit Case / Hard Case / Pack (0.80 m W x 0.52 m D, group: Racking & Storage) FIN-CARC-GREEN provisional proxy",
+  "spans": [
+    {
+      "str": "STR-KIT-CASE TOP PLAN",
+      "x": 0.0522,
+      "y": 0.0561,
+      "w": 0.2967,
+      "h": 0.0365,
+      "kind": "furniture",
+      "size": 13,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    },
+    {
+      "str": "Kit Case / Hard Case / Pack (0.80 m W x 0.52 m D, group: Racking & Storage)",
+      "x": 0.0522,
+      "y": 0.108,
+      "w": 0.856,
+      "h": 0.0294,
+      "kind": "furniture",
+      "size": 10.5,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#334155",
+      "mono": false
+    },
+    {
+      "str": "FIN-CARC-GREEN",
+      "x": 0.7957,
+      "y": 0.0645,
+      "w": 0.1522,
+      "h": 0.028,
+      "kind": "furniture",
+      "size": 10,
+      "weight": "600",
+      "anchor": "end",
+      "fill": "#475569",
+      "mono": false
+    },
+    {
+      "str": "provisional proxy",
+      "x": 0.7723,
+      "y": 0.1108,
+      "w": 0.1755,
+      "h": 0.0266,
+      "kind": "furniture",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "end",
+      "fill": "#64748B",
+      "mono": false
+    }
+  ]
+}

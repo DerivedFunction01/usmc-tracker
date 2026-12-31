@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "Pliers / Cutter / Snips / Utility Blade Archetype",
+  "plate_id": "q5-fam-05",
+  "page_num": 1,
+  "width_pt": 340,
+  "height_pt": 164,
+  "has_text_layer": true,
+  "full_text": "Pliers / Cutter / Snips / Utility Blade Archetype",
+  "spans": [
+    {
+      "str": "Pliers / Cutter / Snips / Utility Blade Archetype",
+      "x": 0.0353,
+      "y": 0.0366,
+      "w": 0.8647,
+      "h": 0.0732,
+      "kind": "furniture",
+      "size": 12,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    }
+  ]
+}

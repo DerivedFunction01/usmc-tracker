@@ -32,8 +32,7 @@
  *     element carrying a visible rest border, and any height
  *     disagreement among the bar's interactive elements — the bar
  *     stands unified and borderless (the owner's 2026-12-26
- *     ruling; Google's pager is the named external reference, and
- *     the corpus's data-grid footer form — bare range text with
+ *     ruling; the corpus's data-grid footer form — bare range text with
  *     chevrons — is the same shape);
  *   - group form mixture: inside a segmented group, sibling acts
  *     disagreeing in border visibility or height;
@@ -62,6 +61,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { createServer, request as httpRequest } from "node:http";
 import { createReadStream, statSync } from "node:fs";
+import { homedir } from "node:os";
 import { dirname, extname, join, normalize, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -282,7 +282,7 @@ async function launchBrowser() {
   // this app's load (the standing drives' measured ground); the
   // full binary is the census apparatus's form.
   const LAUNCH_ARGS = ["--no-sandbox", "--disable-dev-shm-usage", "--renderer-process-limit=2", "--js-flags=--max-old-space-size=1024"];
-  const cache = join(process.env.HOME || "/home/hatch", ".cache", "ms-playwright");
+  const cache = join(process.env.HOME || homedir(), ".cache", "ms-playwright");
   const candidates = [];
   if (existsSync(cache)) {
     for (const d of readdirSync(cache).sort().reverse()) {

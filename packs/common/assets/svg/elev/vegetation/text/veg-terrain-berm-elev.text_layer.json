@@ -1,0 +1,51 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "",
+  "plate_id": "veg-terrain-berm-elev",
+  "page_num": 1,
+  "width_pt": 240,
+  "height_pt": 140,
+  "has_text_layer": true,
+  "full_text": "terrain_berm_mound 6.00m L x 2.60m W x 1.10m H PLAN",
+  "spans": [
+    {
+      "str": "terrain_berm_mound",
+      "x": 0.05,
+      "y": 0.05,
+      "w": 0.4125,
+      "h": 0.0786,
+      "kind": "label",
+      "size": 11,
+      "weight": "bold",
+      "anchor": "start",
+      "fill": "#3b3225",
+      "mono": false
+    },
+    {
+      "str": "6.00m L x 2.60m W x 1.10m H",
+      "x": 0.05,
+      "y": 0.8536,
+      "w": 0.6412,
+      "h": 0.0679,
+      "kind": "label",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#4f4434",
+      "mono": true
+    },
+    {
+      "str": "PLAN",
+      "x": 0.7333,
+      "y": 0.8536,
+      "w": 0.095,
+      "h": 0.0679,
+      "kind": "label",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#4f4434",
+      "mono": true
+    }
+  ]
+}

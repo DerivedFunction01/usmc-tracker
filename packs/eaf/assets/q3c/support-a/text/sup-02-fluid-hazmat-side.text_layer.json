@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "SUP-02-FLUID-HAZMAT Fluid Hazmat Cluster",
+  "plate_id": "sup-02-fluid-hazmat-side",
+  "page_num": 1,
+  "width_pt": 320,
+  "height_pt": 240,
+  "has_text_layer": true,
+  "full_text": "SUP-02-FLUID-HAZMAT Fluid Hazmat Cluster",
+  "spans": [
+    {
+      "str": "SUP-02-FLUID-HAZMAT Fluid Hazmat Cluster",
+      "x": 0.0375,
+      "y": 0.025,
+      "w": 0.75,
+      "h": 0.05,
+      "kind": "furniture",
+      "size": 12,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    }
+  ]
+}

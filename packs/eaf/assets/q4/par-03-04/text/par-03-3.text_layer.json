@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "PAR-03-3 Torque Wrench (Variant 3)",
+  "plate_id": "par-03-3",
+  "page_num": 1,
+  "width_pt": 320,
+  "height_pt": 160,
+  "has_text_layer": true,
+  "full_text": "PAR-03-3 Torque Wrench (Variant 3)",
+  "spans": [
+    {
+      "str": "PAR-03-3 Torque Wrench (Variant 3)",
+      "x": 0.0375,
+      "y": 0.0375,
+      "w": 0.6375,
+      "h": 0.075,
+      "kind": "furniture",
+      "size": 12,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    }
+  ]
+}

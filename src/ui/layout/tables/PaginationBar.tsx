@@ -1,7 +1,7 @@
 /** Single reusable zero-prose pagination bar & hook (G-C4 v2.9.0 / checkpoint-006).
  * Enforces standing anti-scroll rule: Prev / Page X of Y / Next + compact page-size selector.
- * The group is one borderless control family (owner ruling 2026-12-26, Google's
- * pagination the named reference): the acts are the kit's borderless toolbar
+ * The group is one borderless control family (owner ruling 2026-12-26):
+ * the acts are the kit's borderless toolbar
  * form, the current page reads as a state, and the page-size selector stands
  * at the same compact height as the acts. */
 import { useEffect, useMemo, useState } from "react";

@@ -1,0 +1,38 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "Class 8 6x4 Day-Cab Semi Tractor",
+  "plate_id": "trk-tractor-daycab-elev",
+  "page_num": 1,
+  "width_pt": 240,
+  "height_pt": 140,
+  "has_text_layer": true,
+  "full_text": "semi_tractor_daycab 7.35m L x 2.59m W x 3.20m H (5th wheel 1.22m)",
+  "spans": [
+    {
+      "str": "semi_tractor_daycab",
+      "x": 0.05,
+      "y": 0.05,
+      "w": 0.4354,
+      "h": 0.0786,
+      "kind": "label",
+      "size": 11,
+      "weight": "600",
+      "anchor": "start",
+      "fill": "#1e293b",
+      "mono": false
+    },
+    {
+      "str": "7.35m L x 2.59m W x 3.20m H (5th wheel 1.22m)",
+      "x": 0.05,
+      "y": 0.8714,
+      "w": 1.0125,
+      "h": 0.0643,
+      "kind": "label",
+      "size": 9,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#475569",
+      "mono": true
+    }
+  ]
+}

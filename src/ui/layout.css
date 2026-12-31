@@ -167,6 +167,7 @@ body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-se
 @media (max-width: 719px) { .ui-sig-grid { grid-template-columns: 1fr; } }
 @media print {
   .ui-print-only { display: block; }
+  body .ui-pagination { display: none; }
   .ui-app-rail, .ui-app-bar, .ui-app-topbar { display: none; }
   .ui-app-main { overflow: visible; padding: 0; }
   /* EAFG-B08: produced documents print as documents: table headers

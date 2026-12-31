@@ -40,7 +40,7 @@ export function deriveManifestEvidence(repo) {
       .map((e) => e.name)
       .sort();
     for (const packId of packIds) {
-      const mp = join(packsDir, packId, "manifest.json");
+      const mp = join(packsDir, packId, "pack-manifest.json");
       if (existsSync(mp)) {
         const data = JSON.parse(readFileSync(mp, "utf8"));
         packs[packId] = {

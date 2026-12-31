@@ -8,7 +8,7 @@ This place carries the repo's settled persona set, in the schema the `persona_di
   - *Out of Scope:* Live authenticated multi-user conflict resolution, SIPR/NIPR SSO provisioning, and ungrounded ERP/GCSS-MC direct writes.
 - **Population Prevalence & Uncovered Share:** Exact headcount shares across USMC units are **unknown** in the repository record (`RC-01`). Uncovered classes outside this set: contracting/procurement officers, depot-level engineering analysts, and external audit inspectors (`unsupported` until roster data lands).
 - **Naming Reconciliation:** `packs/motor-t/manifest.json` uses `"mos_id": "MOTOR-T"` (covering MOS 3521/3531 fleet showcase). `docs/REPO-LAYOUT.md` is aligned to `"MOTOR-T"`.
-- **Fixture class:** The repo's synthetic-world persons and shapes are data the work runs on, not standpoints it is checked from; they stand in the packs under `packs/` as the single source the fixtures draw from, and are not part of this set.
+- **Fixture class:** The repo's fixture-world persons and shapes are data the work runs on, not standpoints it is checked from; they stand in the packs under `packs/` as the single source the fixtures draw from, and are not part of this set.
 - **Cases:** Cases run from this set are work product; they stand in the repo's QA home (`docs/qa/`) as their own surfaces, pointing at this place.
 
 ## Surface Designations

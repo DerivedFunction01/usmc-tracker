@@ -11,14 +11,17 @@
   "frozen_baseline_ref": "checkpoint-030 (fold-017 main f52cbcfb9ae00f06f4f8e33a570cf3a27ac5f17a)",
   "artifacts": {
     "dist/tracker-app.html": {
+      "path": "dist/tracker-app.html",
       "bytes": 3954190,
       "sha256": "783137bceae768dd56a706b635639e2b1319738062ee668c9b5bef57a9713236"
     },
     "dist-hosted/tracker-app.html": {
+      "path": "dist-hosted/tracker-app.html",
       "bytes": 1940762,
       "sha256": "ffeecd3ef601cafaafc7024bc0b8386810c3dd827562a1b9a346355017e80c42"
     },
     "dist-hosted/index.html": {
+      "path": "dist-hosted/index.html",
       "bytes": 1940762,
       "sha256": "ffeecd3ef601cafaafc7024bc0b8386810c3dd827562a1b9a346355017e80c42"
     }

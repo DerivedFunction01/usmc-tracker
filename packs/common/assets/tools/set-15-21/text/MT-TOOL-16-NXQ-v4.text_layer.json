@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "Nexiq USB-Link 3 v4",
+  "plate_id": "MT-TOOL-16-NXQ-v4",
+  "page_num": 1,
+  "width_pt": 96,
+  "height_pt": 96,
+  "has_text_layer": true,
+  "full_text": "NXQ v4",
+  "spans": [
+    {
+      "str": "NXQ v4",
+      "x": 0.3516,
+      "y": 0.8385,
+      "w": 0.2969,
+      "h": 0.099,
+      "kind": "label",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "middle",
+      "fill": "#2b3328",
+      "mono": false
+    }
+  ]
+}

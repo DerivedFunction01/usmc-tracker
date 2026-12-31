@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "ETCHED-TOOL-TRAY-MODULE Tool Tray Module",
+  "plate_id": "etched-tool-tray-module-top",
+  "page_num": 1,
+  "width_pt": 320,
+  "height_pt": 240,
+  "has_text_layer": true,
+  "full_text": "ETCHED-TOOL-TRAY-MODULE Tool Tray Module",
+  "spans": [
+    {
+      "str": "ETCHED-TOOL-TRAY-MODULE Tool Tray Module",
+      "x": 0.0375,
+      "y": 0.025,
+      "w": 0.75,
+      "h": 0.05,
+      "kind": "furniture",
+      "size": 12,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    }
+  ]
+}

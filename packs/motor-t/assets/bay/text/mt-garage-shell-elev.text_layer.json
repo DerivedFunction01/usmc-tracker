@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "Motor T Garage Elevation",
+  "plate_id": "mt-garage-shell-elev",
+  "page_num": 1,
+  "width_pt": 580,
+  "height_pt": 180,
+  "has_text_layer": true,
+  "full_text": "SOUTH ELEVATION - 7 OH Doors + Weld/Tire Bay, Clear H=7.5 m Proxy",
+  "spans": [
+    {
+      "str": "SOUTH ELEVATION - 7 OH Doors + Weld/Tire Bay, Clear H=7.5 m Proxy",
+      "x": 0.2338,
+      "y": 0.8139,
+      "w": 0.5323,
+      "h": 0.0528,
+      "kind": "label",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "middle",
+      "fill": "#33414e",
+      "mono": false
+    }
+  ]
+}

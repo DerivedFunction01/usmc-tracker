@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "MT-TOOL-43-LIFT-v3",
+  "plate_id": "MT-TOOL-43-LIFT-v3",
+  "page_num": 1,
+  "width_pt": 240,
+  "height_pt": 240,
+  "has_text_layer": true,
+  "full_text": "MT-TOOL-43-LIFT-v3",
+  "spans": [
+    {
+      "str": "MT-TOOL-43-LIFT-v3",
+      "x": 0.05,
+      "y": 0.025,
+      "w": 0.45,
+      "h": 0.05,
+      "kind": "furniture",
+      "size": 12,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    }
+  ]
+}

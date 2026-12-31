@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "Generic Crew-Cab Fleet Pickup Truck Side Profile",
+  "plate_id": "veh-pickup-crewcab-elev",
+  "page_num": 1,
+  "width_pt": 240,
+  "height_pt": 140,
+  "has_text_layer": true,
+  "full_text": "Generic Crew-Cab Fleet Pickup Truck (5.89x2.02x1.92m)",
+  "spans": [
+    {
+      "str": "Generic Crew-Cab Fleet Pickup Truck (5.89x2.02x1.92m)",
+      "x": 0.0031,
+      "y": 0.8643,
+      "w": 0.9938,
+      "h": 0.0643,
+      "kind": "furniture",
+      "size": 9,
+      "weight": "400",
+      "anchor": "middle",
+      "fill": "#2b3328",
+      "mono": false
+    }
+  ]
+}

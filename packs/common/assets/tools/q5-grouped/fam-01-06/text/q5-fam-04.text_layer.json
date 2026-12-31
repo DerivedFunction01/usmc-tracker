@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "Screwdriver / Nut Driver / Bit Driver Archetype",
+  "plate_id": "q5-fam-04",
+  "page_num": 1,
+  "width_pt": 340,
+  "height_pt": 164,
+  "has_text_layer": true,
+  "full_text": "Screwdriver / Nut Driver / Bit Driver Archetype",
+  "spans": [
+    {
+      "str": "Screwdriver / Nut Driver / Bit Driver Archetype",
+      "x": 0.0353,
+      "y": 0.0366,
+      "w": 0.8294,
+      "h": 0.0732,
+      "kind": "furniture",
+      "size": 12,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    }
+  ]
+}

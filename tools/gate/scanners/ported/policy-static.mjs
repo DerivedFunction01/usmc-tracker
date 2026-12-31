@@ -6,6 +6,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { tmpdir } from "node:os";
+import { loadDeclaredPackTerms } from "../packs/no-hardcoded-pack-names.mjs";
 
 const SKIP_DIRS = new Set([
   ".git", "node_modules", "__pycache__", "dist", "dist-hosted",
@@ -36,20 +37,16 @@ function pyReEscape(s) {
 // from its own file location; the port derives it from the scanned
 // target, which is the same tree on every gate run.
 function loadPackIdRe(root) {
-  const ids = [];
-  const packsDir = join(root, "packs");
-  if (existsSync(packsDir)) {
-    for (const name of readdirSync(packsDir).sort()) {
-      const d = join(packsDir, name);
-      if (statSync(d).isDirectory() && existsSync(join(d, "pack-manifest.json"))) {
-        ids.push(pyReEscape(name));
-        ids.push(pyReEscape(name.replace(/-/g, "_")));
-      }
-    }
-  }
+  // The term set is the canonical pack-leakage derivation's surviving
+  // terms (docs/SCANNERS.md, pack-leakage row): variants the
+  // derivation excludes (shared-substrate packs, pre-existing
+  // machinery vocabulary) convict nowhere, in this scanner as in the
+  // canonical one. This scanner's own form stands: quoted literals
+  // only, in its scope prefixes.
+  const { termEntries } = loadDeclaredPackTerms(root);
+  const ids = [...new Set(termEntries.map((t) => pyReEscape(t.variant)))].sort();
   if (ids.length === 0) return /(?!)x/;
-  const uniq = [...new Set(ids)].sort();
-  return new RegExp(`['"](?:${uniq.join("|")})['"]`, "g");
+  return new RegExp(`['"](?:${ids.join("|")})['"]`, "g");
 }
 
 function isVendorToken(name) {
@@ -182,7 +179,10 @@ export function scanRepo(root) {
     }
     const lines = pySplitlines(text);
     const inNpackScope = HARDCODE_SCOPE_PREFIXES.some((p) => rel.startsWith(p))
-      && rel !== "scripts/gates/policy_static_scanner.py";
+      && rel !== "scripts/gates/policy_static_scanner.py"
+      // The e2e harness home stands outside the pack-leakage content
+      // population, as in the canonical scanner's walk.
+      && !rel.startsWith("scripts/gates/e2e/");
     const declRe = ext === ".py" ? PY_DECL_VER_RE : JS_DECL_VER_RE;
 
     lines.forEach((line, i) => {

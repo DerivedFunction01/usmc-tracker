@@ -115,7 +115,7 @@ export function EgoGraph({
     const firstRowY = 92;
     const height = firstRowY + Math.max(0, neighbours.length - 1) * rowStep + 34;
     return (
-      <div className="ui-egograph-wrap" ref={wrapRef}>
+      <div ref={wrapRef}>
         <div className="ui-form-row">
           <Button size="compact" variant="secondary" onClick={() => setYardOpen(true)}>
             Show whole graph
@@ -157,7 +157,7 @@ export function EgoGraph({
   const rx = 235;
   const ry = 100;
   return (
-    <div className="ui-egograph-wrap" ref={wrapRef}>
+    <div ref={wrapRef}>
       {portrait && (
         <div className="ui-form-row">
           <Button size="compact" variant="secondary" onClick={() => setYardOpen(false)}>

@@ -45,15 +45,15 @@
  "fidelity_tier": "provisional_proxy",
  "reference_sources": [
   {
-   "id": "REF-GRAINGER-WORKSTATION-LINE",
+   "id": "REF-SUPPLIER-CANOPY-STATION-LINE",
    "tier": "primary",
    "type": "supplier_product_page",
-   "locator": "Grainger workstation canopy line (family): column-framed work station with canopy roof, rear wall, workbench and overhead light fixtures; the standing installation envelope governs size, the line governs construction",
+   "locator": "Supplier canopy station line (family): column-framed work station with canopy roof, rear wall, workbench and overhead light fixtures; the standing installation envelope governs size, the line governs construction",
    "status": "provisional_proxy",
    "privacy_excluded": false
   }
  ],
  "unverified_or_proxy_notes": [
-  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-GRAINGER-WORKSTATION-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
+  "Rebuilt 2026-12-25 as a dedicated proxy from the supplier catalog reference (REF-SUPPLIER-CANOPY-STATION-LINE); proportions follow the reference's published specifications and form description. Provisional proxy: dimensional_claim stays false and no catalog image was ingested."
  ]
 }

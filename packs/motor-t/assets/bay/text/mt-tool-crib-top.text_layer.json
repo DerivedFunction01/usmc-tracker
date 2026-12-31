@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "MT-TOOL-CRIB Tool Crib",
+  "plate_id": "mt-tool-crib-top",
+  "page_num": 1,
+  "width_pt": 640,
+  "height_pt": 480,
+  "has_text_layer": true,
+  "full_text": "MT-TOOL-CRIB Tool Crib",
+  "spans": [
+    {
+      "str": "MT-TOOL-CRIB Tool Crib",
+      "x": 0.0375,
+      "y": 0.0542,
+      "w": 0.2578,
+      "h": 0.0313,
+      "kind": "furniture",
+      "size": 15,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    }
+  ]
+}

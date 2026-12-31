@@ -1,0 +1,25 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "Modular Double-Leaf Wire Fence Gate with Outrigger Topper",
+  "plate_id": "bar-fence-gate-elev",
+  "page_num": 1,
+  "width_pt": 320,
+  "height_pt": 240,
+  "has_text_layer": true,
+  "full_text": "Modular Double-Leaf Wire Fence Gate with Outrigger Topper",
+  "spans": [
+    {
+      "str": "Modular Double-Leaf Wire Fence Gate with Outrigger Topper",
+      "x": 0.0375,
+      "y": 0.025,
+      "w": 1.0688,
+      "h": 0.05,
+      "kind": "furniture",
+      "size": 12,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    }
+  ]
+}

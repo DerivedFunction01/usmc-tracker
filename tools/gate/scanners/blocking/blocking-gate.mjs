@@ -50,6 +50,7 @@ const SOR_DECOMPOSITION_PATH_RE = /(?:^|\/)packs\/[^/]+\/data\/figure-decomposit
 const SOR_DECOMPOSITION_ENTRY_RE = /^\s*"(?:description|title)"\s*:/;
 const SOR_COMPACT_ENTRY_RE = /(?:^|[,{])"(?:description|title)":"(?:[^"\\]|\\.)*$/;
 const SOR_DUMMY_NOMENCLATURE_RE = /^[,\s]+con(?:nector)?\b/i;
+const SOR_SYNTHETIC_MATERIAL_RE = /^\s+(?:rubber|fiber|fibre|resin|leather|oil|grease|compound)\b/i;
 const SOR_CHECKLIST_PATH_RE = /^src\/(?:.+\/)?checklistTemplates(?:\.ts|\/[^/]+\.ts)$/;
 const SOR_CHECKLIST_ENTRY_RE = /^\s*"body"\s*:/;
 const SOR_SYNTHETIC_WARNING_RE = /^\s+wiping cloths\b/i;
@@ -62,10 +63,11 @@ function sorMatchCovered(rel, line, match) {
   const inQuotedValue = valueQuote >= 0 && match.index > valueQuote;
   if (!inQuotedValue) return false;
   if (SOR_DECOMPOSITION_PATH_RE.test(rel)) {
-    return word === "dummy"
-      && (SOR_DECOMPOSITION_ENTRY_RE.test(line)
-        || SOR_COMPACT_ENTRY_RE.test(line.slice(0, match.index)))
-      && SOR_DUMMY_NOMENCLATURE_RE.test(after);
+    if (!(SOR_DECOMPOSITION_ENTRY_RE.test(line)
+      || SOR_COMPACT_ENTRY_RE.test(line.slice(0, match.index)))) return false;
+    if (word === "dummy") return SOR_DUMMY_NOMENCLATURE_RE.test(after);
+    if (word === "synthetic") return SOR_SYNTHETIC_MATERIAL_RE.test(after);
+    return false;
   }
   if (SOR_CHECKLIST_PATH_RE.test(rel)) {
     return word === "synthetic"

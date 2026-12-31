@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { Box, Eye, Focus, Layers, List, RotateCcw, Compass, ScanEye, Scissors, SlidersHorizontal, Upload } from "lucide-react";
 import primaryMeshesRaw from "virtual:embedded-meshes-primary";
 import mtMeshesRaw from "virtual:embedded-meshes-mt";
-import { useLazyPackData } from "../../core/lazyPackData";
+import { useLazyPackData } from "../../core/ports/facades/lazyPackData";
 import { CadOutliner } from "./CadOutliner";
 import { ViewCube } from "./ViewCube";
 import { HelpPopover } from "../overlays/Overlay";

@@ -1,0 +1,51 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "",
+  "plate_id": "veg-shrub-cluster-elev",
+  "page_num": 1,
+  "width_pt": 240,
+  "height_pt": 140,
+  "has_text_layer": true,
+  "full_text": "shrub_bush_cluster 2.20m W x 1.20m H x 1.30m D PLAN",
+  "spans": [
+    {
+      "str": "shrub_bush_cluster",
+      "x": 0.05,
+      "y": 0.05,
+      "w": 0.4125,
+      "h": 0.0786,
+      "kind": "label",
+      "size": 11,
+      "weight": "bold",
+      "anchor": "start",
+      "fill": "#26311d",
+      "mono": false
+    },
+    {
+      "str": "2.20m W x 1.20m H x 1.30m D",
+      "x": 0.05,
+      "y": 0.8536,
+      "w": 0.6412,
+      "h": 0.0679,
+      "kind": "label",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#3c4a30",
+      "mono": true
+    },
+    {
+      "str": "PLAN",
+      "x": 0.7333,
+      "y": 0.8536,
+      "w": 0.095,
+      "h": 0.0679,
+      "kind": "label",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#3c4a30",
+      "mono": true
+    }
+  ]
+}

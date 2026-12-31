@@ -7,12 +7,12 @@
 // from the standing document file itself, and convicts over the
 // design's ceilings:
 //
-// - Totals: the hosted document (the artifact table's hosted_html
-//   entry, hosted_index naming the same file) stands at most
-//   2,000,000 B; the single-file standalone document (offline_html)
-//   at most 5,000,000 B. A folder-form document entry in the table
-//   (folder_html or folder_index), when one stands, reads under the
-//   hosted budget: its data stands in the layout, not the document.
+// - Totals: the hosted document (the artifact table's
+//   dist-hosted entries, the index naming the same file) stands at
+//   most 2,000,000 B; the single-file standalone document (the
+//   dist/ entry) at most 5,000,000 B. A folder-form document entry
+//   in the table, when one stands, reads under the hosted budget:
+//   its data stands in the layout, not the document.
 // - Families: the build embeds data as base64 payloads in atob("...")
 //   literals; the leg extracts every such payload of 256 chars or
 //   more, decodes it, and classifies it by its decoded shape into
@@ -163,11 +163,16 @@ function documentEntries(manifest) {
     if (!byPath.has(entry.path)) byPath.set(entry.path, { keys: [], path: entry.path, table_bytes: entry.bytes, form, ceiling });
     byPath.get(entry.path).keys.push(key);
   };
-  add("hosted_html", "hosted", HOSTED_DOCUMENT_MAX_BYTES);
-  add("hosted_index", "hosted", HOSTED_DOCUMENT_MAX_BYTES);
-  add("folder_html", "hosted", HOSTED_DOCUMENT_MAX_BYTES);
-  add("folder_index", "hosted", HOSTED_DOCUMENT_MAX_BYTES);
-  add("offline_html", "single-file", SINGLE_FILE_DOCUMENT_MAX_BYTES);
+  // The artifact table stands path-keyed in its published form
+  // (the promote tooling's stamped entries, each declaring path,
+  // bytes, and sha256); the document roles resolve to the paths
+  // the builds publish: the hosted document under dist-hosted/
+  // (its index naming the same file), the single-file standalone
+  // under dist/. A folder-form document entry, when one stands in
+  // the table, reads under the hosted budget.
+  add("dist-hosted/tracker-app.html", "hosted", HOSTED_DOCUMENT_MAX_BYTES);
+  add("dist-hosted/index.html", "hosted", HOSTED_DOCUMENT_MAX_BYTES);
+  add("dist/tracker-app.html", "single-file", SINGLE_FILE_DOCUMENT_MAX_BYTES);
   return [...byPath.values()];
 }
 

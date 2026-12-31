@@ -124,7 +124,7 @@ export async function syncWaveAState(packSha256: string): Promise<SyncResult> {
     snapshotKey(SNAPSHOT_KEY, packSha256),
   );
   if (!env) {
-    return { status: "SYNCED", baseHash: "", message: "no standing wave-a state to sync" };
+    return { status: "SYNCED", baseHash: "", message: "no standing state to sync" };
   }
   return bundle.syncAuth.syncState(
     env as unknown as StateSnapshotEnvelope<Record<string, unknown>>,

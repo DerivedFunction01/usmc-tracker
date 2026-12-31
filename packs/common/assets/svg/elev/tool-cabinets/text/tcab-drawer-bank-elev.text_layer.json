@@ -1,0 +1,64 @@
+{
+  "schema": "pdf-text-layer-v1",
+  "doc_id": "TCAB-DRAWER-BANK Front Elevation",
+  "plate_id": "tcab-drawer-bank-elev",
+  "page_num": 1,
+  "width_pt": 460,
+  "height_pt": 394,
+  "has_text_layer": true,
+  "full_text": "TCAB-DRAWER-BANK FRONT ELEVATION Modular Drawer Cabinet, 29 in, 10-Drawer Mixed-Height Bank (0.74 m W x 1.57 m H, group: Tool Cabinets) Black powder coat provisional proxy",
+  "spans": [
+    {
+      "str": "TCAB-DRAWER-BANK FRONT ELEVATION",
+      "x": 0.0522,
+      "y": 0.0508,
+      "w": 0.4522,
+      "h": 0.033,
+      "kind": "furniture",
+      "size": 13,
+      "weight": "700",
+      "anchor": "start",
+      "fill": "#0F172A",
+      "mono": false
+    },
+    {
+      "str": "Modular Drawer Cabinet, 29 in, 10-Drawer Mixed-Height Bank (0.74 m W x 1.57 m H, group: Tool Cabinets)",
+      "x": 0.0522,
+      "y": 0.0977,
+      "w": 1.1641,
+      "h": 0.0266,
+      "kind": "furniture",
+      "size": 10.5,
+      "weight": "400",
+      "anchor": "start",
+      "fill": "#334155",
+      "mono": false
+    },
+    {
+      "str": "Black powder coat",
+      "x": 0.763,
+      "y": 0.0584,
+      "w": 0.1848,
+      "h": 0.0254,
+      "kind": "furniture",
+      "size": 10,
+      "weight": "600",
+      "anchor": "end",
+      "fill": "#475569",
+      "mono": false
+    },
+    {
+      "str": "provisional proxy",
+      "x": 0.7723,
+      "y": 0.1003,
+      "w": 0.1755,
+      "h": 0.0241,
+      "kind": "furniture",
+      "size": 9.5,
+      "weight": "400",
+      "anchor": "end",
+      "fill": "#64748B",
+      "mono": false
+    }
+  ]
+}
