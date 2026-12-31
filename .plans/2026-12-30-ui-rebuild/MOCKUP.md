@@ -897,8 +897,12 @@ form the fundamentals record priced in its section 9:
   step on hover (border-strong) and to ink on active.
 - Track transparent. No arrows or buttons.
 - The build carries the bar as an overlay on the content
-  edge, consuming no layout width; the study renderer draws
-  native bars, so the captures evidence width and contrast.
+  edge, consuming no layout width. The headless study
+  renderer paints no bar into captures (round 1 challenge
+  finding, section 11.6): width and contrast stand on the
+  CSS form, and perceptibility is discharged at build with
+  a headed capture or an overlay proof on a scrolling
+  region.
 - Present while scrolling or on hover, quiet at rest,
   never undiscoverable.
 
@@ -924,7 +928,11 @@ separation); segmented internals (one bordered group);
 outliner internals; inspector and definition internals;
 key-value internals; readiness bar segments; the tabs row
 to content division (the tabs row's own bottom rule);
-colgroup internals.
+colgroup internals; rail internals (the Activity Bar's
+entries are 48px hit rows of one borderless rail, the
+frame as built in section 1; their separation is the row
+height itself, no borders stand to crowd, and the active
+entry carries the rail's only mark).
 
 Convicted classes per variant (separation 0 unless noted;
 cures land on the winner only, section 11.4):
@@ -970,17 +978,21 @@ on the composite only.
 
 Activity rail, all five candidates, every capture: entries
 stand at gap 0, borderless, 3 pairs per face. Disposition:
-stands as the frame's own form. The rail reproduces the
-reference workbench's rail; the entries are full-height
-hit rows divided by the active indicator, and no borders
-stand to crowd. The disposition is carried to the section
-11.6 challenge as an open item.
+rail internals, a stands-as-form class (named in the
+method above). The rail is the frame as built (section 1:
+the geometry is the standing frame's own); its entries
+are 48px hit rows of one borderless control, divided by
+the active indicator, and no borders stand to crowd. The
+round 1 challenge convicted the disposition as
+unadjudicated (section 11.6); it is adjudicated here on
+the basis stated, and the winner's face is unchanged.
 
-Winner post-cure: desktop 100 pairs under the step, tablet
-95, and the stress captures carry the same profile. Every
-remaining pair is a stands-as-form class or the rail
-disposition. The frame-to-column seam now stands as a
-ruled division.
+Winner post-cure: desktop 105 pairs under the step,
+tablet 100, stress desktop 105, stress tablet 100,
+stress-3d 130 (the lane's measure tool; colgroup pairs
+count inside table geometry). Every remaining pair is a
+stands-as-form class. The frame-to-column seam now stands
+as a ruled division.
 
 ### 11.4 Winner separation record
 
@@ -1034,16 +1046,28 @@ Per component class:
   standing, the Item column compressed to about 55px and
   the kit's anywhere wrap broke the longest label mid-word
   (Crosby, McKissick, Heavy, Recovery each split). Cure:
-  the columns are priced (colgroup 108, 96, 84, 76; table
-  minimum width 364, the priced total) and the frame
-  table's cells wrap at word boundaries (overflow-wrap:
-  break-word, scoped to the frame table; the kit's
-  anywhere form stands for the general table). Rule: the
-  ID column is priced by content and never wraps; Item is
-  the only wrapping column, wraps at word boundaries,
-  floor 96px; past the priced total the table scrolls
-  horizontally inside its root; the full row stands in
-  the Panel on selection.
+  the table's minimum width is priced at 364 and stands
+  on the face; the colgroup (108, 96, 84, 76) stands as
+  preferred widths under the kit's auto layout; and the
+  frame table's cells wrap at word boundaries
+  (overflow-wrap: break-word, scoped to the frame table;
+  the kit's anywhere form stands for the general table).
+  Rule: the columns are content-driven under auto layout.
+  The ID column never wraps and takes its content width
+  (97px on the winner's face, 155px at the stress uid).
+  Item is the only wrapping column; it wraps at word
+  boundaries only, and its floor is the longest word the
+  population carries (its minimum content under
+  break-word; it renders 87px on the winner's face and
+  97px at stress). Past the priced minimum the table
+  scrolls horizontally inside its root (431px rendered
+  against a 363px box at stress). The full row stands in
+  the Panel on selection. The round 1 challenge convicted
+  an earlier pricing of this rule (fixed colgroup widths
+  and a 96px Item floor) as geometry the face does not
+  carry; a CSS floor was tested and does not hold under
+  auto layout, so the rule stands in the content-driven
+  form above.
 - Panel strip: convicted pre-cure at tablet stress. The
   strip's content measured 817px in a 716px box; the
   strip grew to 178px over its 96px price, painting over
@@ -1082,4 +1106,34 @@ Per component class:
 
 ### 11.6 Challenge
 
-Verdicts land here as the challenge rounds complete.
+Round 1 (clean context, Challenge mode, harsh_ui_critic):
+PASS WITH CONVICTIONS. The face stands on the text
+discipline (both cuts verified against a regenerated
+census: 291 nodes, 238 distinct), the icon audit, the
+priced keeps, the title leg, the prose leg (the plate
+stratum carried as recorded in section 9), and every
+stress class except the frame table's priced geometry.
+Four convictions and one stale evidence node, all against
+the record except as noted:
+
+- The activity-rail disposition stood unadjudicated.
+  Cured in 11.3: rail internals named as a stands-as-form
+  class with its basis; the face is unchanged.
+- The post-cure gap counts read 100 and 95; the
+  reproducible counts are 105 and 100. Cured in 11.3.
+- The frame table's colgroup prices did not hold as
+  rendered geometry under auto layout, and the Item floor
+  of 96px was not held on the winner's face (87px
+  rendered). Cured in 11.5: the rule is re-priced to the
+  rendered, content-driven geometry.
+- Section 11.2 claimed the captures evidence scrollbar
+  width and contrast; the headless renderer paints no bar
+  into any capture. Cured in 11.2: the sentence is
+  corrected, and perceptibility stands as a build-stage
+  proof obligation. The critic's perceptibility node is
+  blocked in this environment, not passed.
+- The lane's published text inventory was stale (pre-cure
+  labels). Regenerated from the cured winner; it carries
+  Hold and Prev.
+
+Round 2 (the re-challenge) follows.
