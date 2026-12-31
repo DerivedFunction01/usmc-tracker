@@ -4,7 +4,7 @@
   "class": "obj",
   "generator": "",
   "summary": {
-    "families": 4
+    "families": 3
   },
   "families": [
     {
@@ -29,31 +29,6 @@
           "path": "obj/Q1/m31-outer-shell.obj",
           "bytes": 410236,
           "sha256": "5e2f0b66ca5988cc8b80fef1375702e8974e953375d6bea382d127156f25df85"
-        }
-      }
-    },
-    {
-      "family_id": "HMMWV-M998",
-      "group": "obj",
-      "label": "HMMWV-M998",
-      "prefix": "hmmwv-",
-      "dimensions_m": {
-        "x": 4.57,
-        "y": 1.83,
-        "z": 2.16,
-        "tolerance_pct": 3.0,
-        "tolerance_abs_m": 0.005
-      },
-      "files": {
-        "spec_json": {
-          "path": "geometry/obj/hmmwv-m998.spec.json",
-          "bytes": 4089,
-          "sha256": "e47854426b8b0fde1d371048f6117294c2ba40c5cfc8bd317d417ebd6a62da65"
-        },
-        "obj": {
-          "path": "obj/Q3A/hmmwv-m998.obj",
-          "bytes": 265739,
-          "sha256": "913e8d68a6c77b0a75264ad2e955d62f7af5c02b583215a6236e9a90d6a7d271"
         }
       }
     },

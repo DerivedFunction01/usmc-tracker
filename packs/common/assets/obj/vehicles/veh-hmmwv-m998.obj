@@ -1,6 +1,6 @@
-# hmmwv-m998 (Round 2 scripted rebuild, Iteration 16, hmmwv_family_generator.py)
+# veh-hmmwv-m998 (Round 2 scripted rebuild, Iteration 16, hmmwv_family_generator.py)
 # Convention: +X forward, +Y up, +Z right/operator side, meters, seated Y=0.0000
-
+mtllib ../../materials/vehicles/veh-hmmwv-family-materials.mtl
 v -2.18000 0.41000 -0.58000
 v -2.18000 0.41000 0.58000
 v -2.18000 0.62000 0.58000

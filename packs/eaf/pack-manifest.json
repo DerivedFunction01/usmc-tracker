@@ -6,7 +6,7 @@
  "display_name": "EAF Tracker",
  "short_label": "EAF",
  "pack_namespace": "packs/eaf/",
- "assets_ver": "assets-317-v3.3.3",
+ "assets_ver": "assets-315-v3.3.3",
  "dimensional_claim": false,
  "basis": "proxy",
  "mounts": [
@@ -20,15 +20,15 @@
   "triage_holds": false,
   "work_packages": false
  },
- "entry_count": 317,
+ "entry_count": 315,
  "format_counts": {
-  "obj": 121,
-  "json": 102,
+  "obj": 120,
+  "json": 101,
   "svg": 94
  },
  "entry_count_convention": "assets_only_excluding_manifest",
  "counts": {
-  "assets": 317,
+  "assets": 315,
   "assemblies": 0,
   "parts": 0,
   "manuals": 0,
@@ -382,11 +382,6 @@
    "sha256": "4bbeb32aabce907fe67a1567855da5e433b21e5b74c8ba3f554ee5f5117edf4c"
   },
   {
-   "path": "assets/geometry/obj/hmmwv-m998.spec.json",
-   "bytes": 4089,
-   "sha256": "e47854426b8b0fde1d371048f6117294c2ba40c5cfc8bd317d417ebd6a62da65"
-  },
-  {
    "path": "assets/geometry/obj/m31-outer-shell.spec.json",
    "bytes": 2442,
    "sha256": "2c7abff58a899716feac8d4c55c8312978a02773eb0b7653b146e94a1cda3048"
@@ -687,11 +682,6 @@
    "sha256": "5e2f0b66ca5988cc8b80fef1375702e8974e953375d6bea382d127156f25df85"
   },
   {
-   "path": "assets/obj/Q3A/hmmwv-m998.obj",
-   "bytes": 265739,
-   "sha256": "913e8d68a6c77b0a75264ad2e955d62f7af5c02b583215a6236e9a90d6a7d271"
-  },
-  {
    "path": "assets/obj/Q3B/dcp-f83.obj",
    "bytes": 35266,
    "sha256": "caa2e9c02b0bd10805c093f026be9c8e0124998f6557ac65ee0b74c9eee9f3f9"
@@ -718,8 +708,8 @@
   },
   {
    "path": "assets/obj-manifest.json",
-   "bytes": 3011,
-   "sha256": "71cdac00417e4229a54762ee02d2496aeb7957a93cd77e5d33b1d660ad974f4e"
+   "bytes": 2322,
+   "sha256": "109f359a9070348a5259c99fb225ddb256c4c0dc913d596aa3288d7813743f73"
   },
   {
    "path": "assets/packs/embedded-meshes-v2.1.json",

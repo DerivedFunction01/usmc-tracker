@@ -9,14 +9,14 @@
     "zip_bytes": 922787
   },
   "summary": {
-    "families": 8,
-    "obj_files": 8,
-    "spec_json_files": 8,
-    "svg_files": 14,
+    "families": 9,
+    "obj_files": 9,
+    "spec_json_files": 9,
+    "svg_files": 17,
     "mtl_files": 6,
-    "total_vertices": 29077,
-    "total_faces": 29819,
-    "total_obj_bytes": 1391431
+    "total_vertices": 34313,
+    "total_faces": 36425,
+    "total_obj_bytes": 1657248
   },
   "families": [
     {
@@ -37,8 +37,8 @@
         },
         "spec_json": {
           "path": "geometry/vehicles/veh-sedan-midsize.spec.json",
-          "bytes": 6110,
-          "sha256": "24e5442236c1971261ea3b2b09f414df310ca87f76a481fbeb85b795885f2222"
+          "bytes": 6117,
+          "sha256": "e34e879c0cba7a5a7857d859ad1d552eb011e4df50376cec99807fac93674459"
         },
         "svg_elev": {
           "path": "svg/elev/vehicles/veh-sedan-midsize-elev.svg",
@@ -89,8 +89,8 @@
         },
         "spec_json": {
           "path": "geometry/vehicles/veh-hatch-compact.spec.json",
-          "bytes": 5843,
-          "sha256": "a4dfcf634f3654fe9aff3533c6e8babc5d93d8e453b20ac3ed83c284a3ca2f1b"
+          "bytes": 5850,
+          "sha256": "cde4b8a45ce546afc6b7a577408bda4cfc701a8a11e33c2444dfdc8753f69be0"
         },
         "svg_elev": {
           "path": "svg/elev/vehicles/veh-hatch-compact-elev.svg",
@@ -141,8 +141,8 @@
         },
         "spec_json": {
           "path": "geometry/vehicles/veh-pickup-crewcab.spec.json",
-          "bytes": 6397,
-          "sha256": "ab29e0f3c6e619ebfe8143b72204da5b5fdfc42e7ec42b64af03cc996e312c58"
+          "bytes": 6404,
+          "sha256": "fd771defea19b56218e49c51fac58570ef9dbf602aec170790718560e6ac2ec7"
         },
         "svg_elev": {
           "path": "svg/elev/vehicles/veh-pickup-crewcab-elev.svg",
@@ -193,8 +193,8 @@
         },
         "spec_json": {
           "path": "geometry/vehicles/veh-van-cargo.spec.json",
-          "bytes": 6156,
-          "sha256": "c8177ac6c579c01238d068ca942bc43e7393763bb9f3e6373af55e797149df64"
+          "bytes": 6163,
+          "sha256": "24832ea6063ff6dc4fa476b16487fd44ba1efa5142e264c90d9d638fbe104fed"
         },
         "svg_elev": {
           "path": "svg/elev/vehicles/veh-van-cargo-elev.svg",
@@ -312,13 +312,13 @@
       "files": {
         "obj": {
           "path": "obj/vehicles/veh-hmmwv-m1151.obj",
-          "bytes": 276968,
-          "sha256": "7f8ce357e3e16c5497e1e72aa22d5d802c62c254222ae23c189a02aa2b5a8b0b"
+          "bytes": 276972,
+          "sha256": "369435416b9dc183606dc1d8504c68c258a590c84db3364cea9f27491ae93cf5"
         },
         "spec_json": {
           "path": "geometry/vehicles/veh-hmmwv-m1151.spec.json",
-          "bytes": 9112,
-          "sha256": "754a79ead0ff670a1b40a148a0d9b5512a037ab7ff9c5fcc04655744ee3c3830"
+          "bytes": 9116,
+          "sha256": "bfc70408887e62430fa285a73d0286f2eb77341039dd9f106b89b71120af8c4c"
         },
         "svg_elev": {
           "path": "svg/elev/vehicles/veh-hmmwv-m1151-elev.svg",
@@ -336,7 +336,7 @@
           "sha256": "dccdd22b5040ff49669a39f5742d50b3365e27caafaf2f395e70bf59f4785dec"
         },
         "mtl": {
-          "path": "materials/vehicles/hmmwv-family-materials.mtl",
+          "path": "materials/vehicles/veh-hmmwv-family-materials.mtl",
           "bytes": 1062,
           "sha256": "480560b742a5a3c15cca21ee0663bc9d3eac4cd0f2bc69551ae106fba9bc8b17"
         }
@@ -352,7 +352,7 @@
         },
         "y_min": 0.0
       },
-      "acceptance": "single form accepted per variant (layout specification OQ-1, as answered on adoption); the family material library stands at materials/vehicles/hmmwv-family-materials.mtl and the meshes bind it by mtllib; instance colour is data at the record layer",
+      "acceptance": "single form accepted per variant (layout specification OQ-1, as answered on adoption); the family material library stands at materials/vehicles/veh-hmmwv-family-materials.mtl and the meshes bind it by mtllib; instance colour is data at the record layer",
       "source": {
         "addition": "HUMVEE-HOME-MOVE-2026-12-24",
         "from_pack": "motor-t",
@@ -376,13 +376,13 @@
       "files": {
         "obj": {
           "path": "obj/vehicles/veh-hmmwv-m1152.obj",
-          "bytes": 266389,
-          "sha256": "b62932d92eef1730cea8f0e53ebb5c6246831022b88078b34b5f2e5e5fe7692f"
+          "bytes": 266393,
+          "sha256": "befa49ea0d9e365504240732d0921dbb35386f2ee1c86a2efdd06c6614b51676"
         },
         "spec_json": {
           "path": "geometry/vehicles/veh-hmmwv-m1152.spec.json",
-          "bytes": 8888,
-          "sha256": "f9a4941f91f4b165d0ccfe76aeb3d8620a855eb94e08ddf5dcb2f99641af0e58"
+          "bytes": 8892,
+          "sha256": "3bf9291984b03ead612411f87f3e45fa323038ac2afd825445ced666e49a998d"
         },
         "svg_elev": {
           "path": "svg/elev/vehicles/veh-hmmwv-m1152-elev.svg",
@@ -400,7 +400,7 @@
           "sha256": "d2b03a71dd9344d5e439d038b1163e6ab4f4b7d5b0cd8291b71311f4e4f1a17a"
         },
         "mtl": {
-          "path": "materials/vehicles/hmmwv-family-materials.mtl",
+          "path": "materials/vehicles/veh-hmmwv-family-materials.mtl",
           "bytes": 1062,
           "sha256": "480560b742a5a3c15cca21ee0663bc9d3eac4cd0f2bc69551ae106fba9bc8b17"
         }
@@ -416,7 +416,7 @@
         },
         "y_min": 0.0
       },
-      "acceptance": "single form accepted per variant (layout specification OQ-1, as answered on adoption); the family material library stands at materials/vehicles/hmmwv-family-materials.mtl and the meshes bind it by mtllib; instance colour is data at the record layer",
+      "acceptance": "single form accepted per variant (layout specification OQ-1, as answered on adoption); the family material library stands at materials/vehicles/veh-hmmwv-family-materials.mtl and the meshes bind it by mtllib; instance colour is data at the record layer",
       "source": {
         "addition": "HUMVEE-HOME-MOVE-2026-12-24",
         "from_pack": "motor-t",
@@ -440,13 +440,13 @@
       "files": {
         "obj": {
           "path": "obj/vehicles/veh-hmmwv-m1165.obj",
-          "bytes": 285401,
-          "sha256": "f362cb4492cd979fbfcbb5efaa4e6d95b3b89e8bf44fee9d432202777f622a0a"
+          "bytes": 285405,
+          "sha256": "c140af5a591bbd586644de2f74b84bf104e62c5ea973021f76257615b7dd5b04"
         },
         "spec_json": {
           "path": "geometry/vehicles/veh-hmmwv-m1165.spec.json",
-          "bytes": 9119,
-          "sha256": "cd0bfa37dd3d61ed4c38e3a0bae8af3a9dd056efeb3e5bd32d601d61636238ab"
+          "bytes": 9123,
+          "sha256": "87879eb6ad3497d44fc06e2ebd7e58e18a26318d30037ace9724c1fd599362ec"
         },
         "svg_elev": {
           "path": "svg/elev/vehicles/veh-hmmwv-m1165-elev.svg",
@@ -464,7 +464,7 @@
           "sha256": "b904fe9d29417a1b3c14b017e2a60ce8ca13e94c31275ea7133a3b5e2b3481a7"
         },
         "mtl": {
-          "path": "materials/vehicles/hmmwv-family-materials.mtl",
+          "path": "materials/vehicles/veh-hmmwv-family-materials.mtl",
           "bytes": 1062,
           "sha256": "480560b742a5a3c15cca21ee0663bc9d3eac4cd0f2bc69551ae106fba9bc8b17"
         }
@@ -480,12 +480,76 @@
         },
         "y_min": 0.0
       },
-      "acceptance": "single form accepted per variant (layout specification OQ-1, as answered on adoption); the family material library stands at materials/vehicles/hmmwv-family-materials.mtl and the meshes bind it by mtllib; instance colour is data at the record layer",
+      "acceptance": "single form accepted per variant (layout specification OQ-1, as answered on adoption); the family material library stands at materials/vehicles/veh-hmmwv-family-materials.mtl and the meshes bind it by mtllib; instance colour is data at the record layer",
       "source": {
         "addition": "HUMVEE-HOME-MOVE-2026-12-24",
         "from_pack": "motor-t",
         "from_class": "hmmwv",
         "note": "the three Humvee exteriors homed in the common pack under layout specification section 7; Motor T binds them by mesh_ref"
+      }
+    },
+    {
+      "family_id": "VEH-HMMWV-M998",
+      "group": "Vehicles",
+      "label": "HMMWV M998 Soft-Top Utility",
+      "fidelity_tier": "reference_backed",
+      "dimensions_m": {
+        "x": 4.57,
+        "y": 1.83,
+        "z": 2.16,
+        "tolerance_pct": 3.0,
+        "basis": "oem_published_body",
+        "tolerance_abs_m": 0.005
+      },
+      "files": {
+        "obj": {
+          "path": "obj/vehicles/veh-hmmwv-m998.obj",
+          "bytes": 265805,
+          "sha256": "1181a51c644cb1ba93980c22087ae6ad907b1487aa88692bcc884c58067091c2"
+        },
+        "spec_json": {
+          "path": "geometry/vehicles/veh-hmmwv-m998.spec.json",
+          "bytes": 8650,
+          "sha256": "efc2fa8a09f64c14fc5e9f741994fc49244f8c261e94ea33e3ef87f69e81c1bc"
+        },
+        "svg_elev": {
+          "path": "svg/elev/vehicles/veh-hmmwv-m998-elev.svg",
+          "bytes": 124499,
+          "sha256": "4e9c8b475cbec1b6e9be6c0fe9297081a33247233a6fbcd49eb999b06fa01c7e"
+        },
+        "svg_plan": {
+          "path": "svg/plan/vehicles/veh-hmmwv-m998-top.svg",
+          "bytes": 174448,
+          "sha256": "a98405c7119b0b8167ad2ce6a86db429e90af110d16b6739cb01a6c0e1af0b10"
+        },
+        "svg_front": {
+          "path": "svg/front/vehicles/veh-hmmwv-m998-front.svg",
+          "bytes": 121521,
+          "sha256": "e069b17b80066513628d1ad3b7d7b299324f1ffc381dea894b8ed7b69a493c9a"
+        },
+        "mtl": {
+          "path": "materials/vehicles/veh-hmmwv-family-materials.mtl",
+          "bytes": 1062,
+          "sha256": "480560b742a5a3c15cca21ee0663bc9d3eac4cd0f2bc69551ae106fba9bc8b17"
+        }
+      },
+      "mesh_verification": {
+        "vertices": 5236,
+        "faces": 6606,
+        "groups": 16,
+        "bbox_m": {
+          "x": 5.196,
+          "y": 2.3,
+          "z": 2.44
+        },
+        "y_min": 0.0
+      },
+      "acceptance": "single form accepted per variant (layout specification OQ-1, as answered on adoption); the family material library stands at materials/vehicles/veh-hmmwv-family-materials.mtl and the meshes bind it by mtllib; instance colour is data at the record layer",
+      "source": {
+        "addition": "HUMVEE-CONSOLIDATION-2026-12-31",
+        "from_pack": "eaf",
+        "from_class": "hmmwv",
+        "note": "the M998 homed in the common pack with the rest of the family under the owner's consolidation ruling (2026-12-31); EAF binds it through its mounts closure"
       }
     }
   ]

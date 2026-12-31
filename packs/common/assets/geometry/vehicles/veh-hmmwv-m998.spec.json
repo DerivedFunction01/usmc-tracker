@@ -1,0 +1,271 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "VEH-HMMWV-M998",
+  "display_name": "HMMWV M998 Soft-Top Utility",
+  "source_rel_path": "packs/common/assets/obj/vehicles/veh-hmmwv-m998.obj",
+  "asset_class": "vehicle",
+  "lod": 0,
+  "fidelity_tier": "reference_backed",
+  "aft_evidence_status": "aft_unverified_proxy_no_local_photo",
+  "dimensional_claim": true,
+  "iteration": 16,
+  "owner_determination_notes": "Round 2 cure addressing Critic R1 (3 P1 + 6 P2). Shared front and core component set built once per SCOPE.md rulings (2026-12-31). Forward axis +X. Landing record cure under the clean-context critic round on the r4 delivery: dimensions_m restated to the OEM body figures, with the overall mesh bbox and the fitting extents named separately; tolerance_pct restated to 3.0 under the grounded max form (max of tolerance_abs_m and tolerance_pct), covering the measured roof allowance of up to +2.1 percent and standing inside the audit 5 percent fidelity band; the fording entry tiered proxy, its station unadjudicated against a variant reference. Homed in the common pack with the rest of the HMMWV family under the owner's consolidation ruling (2026-12-31), translated from the EAF pack's spec schema to the common spec schema; EAF binds it through its mounts closure.",
+  "coordinate_convention": {
+    "units": "meters",
+    "up_axis": "+Y",
+    "forward_axis": "+X",
+    "right_operator_side": "+Z",
+    "left_farside": "-Z"
+  },
+  "dimensions_m": {
+    "x": 4.57,
+    "y": 1.83,
+    "z": 2.16,
+    "tolerance_pct": 3.0,
+    "basis": "oem_published_body",
+    "tolerance_abs_m": 0.005,
+    "body_oem_ref_m": {
+      "length_m": 4.57,
+      "body_width_m": 2.16,
+      "cab_roof_height_m": 1.83,
+      "wheelbase_m": 3.3,
+      "tire_dia_m": 0.94,
+      "tire_width_m": 0.318,
+      "ground_clearance_m": 0.41
+    },
+    "overall_bbox_m": {
+      "x": 5.196,
+      "y": 2.3,
+      "z": 2.44
+    },
+    "fitting_extents_m": {
+      "mirror_span_m": 2.44,
+      "fording_stack_top_m": 2.3,
+      "overall_length_excess_m": 0.626
+    },
+    "note": "dimensions_m states the OEM body length, cab roof height, and body width. overall_bbox_m states the full mesh span including fittings; fitting_extents_m names the extents that set it."
+  },
+  "grounding": {
+    "must_seat_at_ground": true,
+    "ground_y_m": 0.0,
+    "tolerance_m": 0.02
+  },
+  "shared_component_set": {
+    "material_table": "assets/materials/vehicles/veh-hmmwv-family-materials.mtl",
+    "wheel_diameter_m": 0.94,
+    "wheel_width_m": 0.318,
+    "spare_diameter_m": 0.94,
+    "wheelbase_m": 3.3,
+    "lights": [
+      "headlights",
+      "front_signals",
+      "rear_lamps"
+    ],
+    "glazing": [
+      "windshield_glass",
+      "door_glass"
+    ],
+    "mirrors": "side_mirrors",
+    "fording_kit": "MT-M998-FORDING-KIT"
+  },
+  "reference_sources": [
+    {
+      "id": "REF-M998-TECHSPEC",
+      "tier": "secondary",
+      "type": "technical_datasheet",
+      "locator": "M998 HMMWV 180x85x72 in, WB 130 in",
+      "status": "supported",
+      "privacy_excluded": false
+    },
+    {
+      "id": "REF-WARWHEELS-M1152A1-FRONT",
+      "tier": "primary",
+      "type": "photograph_shared_front",
+      "locator": "evidence/ref-warwheels-m1152a1-tan.jpg",
+      "status": "supported",
+      "privacy_excluded": false
+    }
+  ],
+  "required_subassemblies": [
+    {
+      "group_id": "MT-M998-BODY",
+      "part_name": "Mt M998 Body",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "MT-M998-BUMPER-SHACKLES",
+      "part_name": "Mt M998 Bumper Shackles",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "primary"
+    },
+    {
+      "group_id": "MT-M998-CAB",
+      "part_name": "Mt M998 Cab",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "MT-M998-CHASSIS",
+      "part_name": "Mt M998 Chassis",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "primary"
+    },
+    {
+      "group_id": "MT-M998-ENG-V8",
+      "part_name": "Mt M998 Eng V8",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "primary"
+    },
+    {
+      "group_id": "MT-M998-FORDING-KIT",
+      "part_name": "Mt M998 Fording Kit",
+      "side": "+Z intake; -Z exhaust",
+      "station_x": "intake x +0.92; exhaust x -1.20",
+      "height_band_y": "intake top 1.98; exhaust top 2.30",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "proxy"
+    },
+    {
+      "group_id": "MT-M998-GRILLE",
+      "part_name": "Mt M998 Grille",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "primary"
+    },
+    {
+      "group_id": "MT-M998-HOOD",
+      "part_name": "Mt M998 Hood",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "primary"
+    },
+    {
+      "group_id": "MT-M998-SPARE-CARRIER",
+      "part_name": "Mt M998 Spare Carrier",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "primary"
+    },
+    {
+      "group_id": "MT-M998-WHEELS",
+      "part_name": "Mt M998 Wheels",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "primary"
+    },
+    {
+      "group_id": "door_glass",
+      "part_name": "Door Glass",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "primary"
+    },
+    {
+      "group_id": "front_signals",
+      "part_name": "Front Signals",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "primary"
+    },
+    {
+      "group_id": "headlights",
+      "part_name": "Headlights",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "primary"
+    },
+    {
+      "group_id": "rear_lamps",
+      "part_name": "Rear Lamps",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "primary"
+    },
+    {
+      "group_id": "side_mirrors",
+      "part_name": "Side Mirrors",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "primary"
+    },
+    {
+      "group_id": "windshield_glass",
+      "part_name": "Windshield Glass",
+      "side": "centerline",
+      "station_x": "mid",
+      "height_band_y": "full",
+      "facing_normal": "symmetric",
+      "parent_mount": "root",
+      "evidence_tier": "primary"
+    }
+  ],
+  "unverified_or_proxy_notes": [
+    "P1-3 HONEST ABSENCE: No local variant aft photograph bundled in evidence/. Aft soft-top canopy/bows/vertical rear curtain downgraded to proxy/unverified pending dedicated M998 soft-top aft photo. Shared 0.94m wheel set applied per SCOPE.md (M998 original 36-in tire is 0.914m, -2.8%).",
+    "Fording exhaust station stands proxy and unadjudicated against a variant reference; the station is recorded in the fording subassembly entry and the geometry is retained as delivered pending that reference."
+  ],
+  "required_verification_views": [
+    "ortho_front_+X",
+    "ortho_rear_-X",
+    "ortho_left_-Z",
+    "ortho_right_+Z",
+    "ortho_top_+Y",
+    "persp_3q_front_right",
+    "persp_3q_rear_left",
+    "clay_neutral",
+    "wireframe_overlay",
+    "reference_side_by_side_contact_sheet"
+  ],
+  "reuse_check": {
+    "existing_repo_candidates_checked": true,
+    "canonical_alias": null
+  }
+}

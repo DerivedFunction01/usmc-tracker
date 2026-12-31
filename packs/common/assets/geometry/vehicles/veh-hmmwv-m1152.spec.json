@@ -51,7 +51,7 @@
     "tolerance_m": 0.02
   },
   "shared_component_set": {
-    "material_table": "assets/materials/vehicles/hmmwv-family-materials.mtl",
+    "material_table": "assets/materials/vehicles/veh-hmmwv-family-materials.mtl",
     "wheel_diameter_m": 0.94,
     "wheel_width_m": 0.318,
     "spare_diameter_m": 0.94,

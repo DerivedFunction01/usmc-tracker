@@ -199,9 +199,10 @@ assert.ok(!subjectManifest.files.some((f) => f.path.includes(classToken)),
   "the subject pack's files[] still binds a moved-class file");
 assert.ok(!existsSync(join(PACKS, SUBJECT, "assets", `${classToken}-manifest.json`)),
   "the subject pack's moved-class manifest still stands");
+const movedFamilyIds = new Set(movedFamilies.map((f) => f.family_id));
 assert.equal(
-  vm.families.filter((f) => f.family_id.split("-")[1]?.toLowerCase() === classToken).length, 3,
-  "the home class manifest does not carry exactly three moved-class families");
+  vm.families.filter((f) => movedFamilyIds.has(f.family_id)).length, 3,
+  "the home class manifest does not carry the three moved-class families");
 
 console.log("HUMVEE MESH-REF RESOLUTION PASS over 3 surfaces: " +
   `${MOVED_UIDS.length} moved archetypes resolve by mesh_ref/svg_ref through the subject pack's mounts closure ` +
