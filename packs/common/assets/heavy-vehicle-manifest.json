@@ -42,8 +42,8 @@
         },
         "svg_elev": {
           "path": "svg/elev/heavy-vehicles/trk-tractor-daycab-elev.svg",
-          "bytes": 1872,
-          "sha256": "3e0a03c14553f1d355e7fc64b22afc8ae86b713ce840e768ddad900ed6a6dc5c"
+          "bytes": 1936,
+          "sha256": "cbc97fd91d8680631d65807d476ccf1cf351ba10c1b8ec39033cd4e896d2c705"
         },
         "mtl": {
           "path": "materials/heavy-vehicles/trk-materials.mtl",
@@ -94,8 +94,8 @@
         },
         "svg_elev": {
           "path": "svg/elev/heavy-vehicles/trk-trailer-dryvan-53-elev.svg",
-          "bytes": 2290,
-          "sha256": "9132badefa27bc1d55ceb6fcdf2de0bf770e799f6bae4d2cfa72492785056f5c"
+          "bytes": 2579,
+          "sha256": "de7cb87c2bdfb217458af3808ba9ff47b3ad6b821ed11d693658c682d2abdd5e"
         },
         "mtl": {
           "path": "materials/heavy-vehicles/trk-materials.mtl",
@@ -146,8 +146,8 @@
         },
         "svg_elev": {
           "path": "svg/elev/heavy-vehicles/trk-trailer-flatbed-48-elev.svg",
-          "bytes": 1541,
-          "sha256": "21590e030b35ce884b368dd975f0ec6439a197b783a2ec199fdab49d5bbb4a25"
+          "bytes": 1500,
+          "sha256": "d02bf40104c224f607af8f88716b9ccff2b045dc2013b0f290ea7cbe4d948d99"
         },
         "mtl": {
           "path": "materials/heavy-vehicles/trk-materials.mtl",

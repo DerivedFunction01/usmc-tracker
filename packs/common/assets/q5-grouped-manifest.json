@@ -31,8 +31,8 @@
     },
     "svg": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-01.svg",
-     "bytes": 15098,
-     "sha256": "33a32e2f6c971b93a60b0c1c6c09f194d033d97e8d5799dda859b9261dda0230"
+     "bytes": 18454,
+     "sha256": "8848ce2ca0c90cc1c9d4674eedd74ecf8ae4e492c38e78c36ad2e5ed41a46811"
     },
     "spec_json": {
      "path": "geometry/q5-grouped/q5-fam-01.spec.json",
@@ -70,8 +70,8 @@
     },
     "svg": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-02.svg",
-     "bytes": 11842,
-     "sha256": "683846fab5b23ec5ebdf462ed4d05d31fc9c760a67379eee7636d84beac1f1f8"
+     "bytes": 14314,
+     "sha256": "147b43aa3b8f31e1f3dac08deb85d7596d40c0d609073ead0a505666bcc4e890"
     },
     "spec_json": {
      "path": "geometry/q5-grouped/q5-fam-02.spec.json",
@@ -109,8 +109,8 @@
     },
     "svg": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-03.svg",
-     "bytes": 15186,
-     "sha256": "4a1195d5f100930dbbf022e3dddb30f8eba5efe16e01c3e68fcf10fe3603300a"
+     "bytes": 18512,
+     "sha256": "e743d0ca35bb475ae09e54191062a25b318548633797a9907682230c55d8348f"
     },
     "spec_json": {
      "path": "geometry/q5-grouped/q5-fam-03.spec.json",
@@ -148,8 +148,8 @@
     },
     "svg": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-04.svg",
-     "bytes": 25523,
-     "sha256": "86adc26c46559724413f34393fea5ae1be27b3bcf37232efe35b53810be846c0"
+     "bytes": 31415,
+     "sha256": "5c46805ee26fb2fd0e8d0410c5573a73368030773bed2eb19836fa401b1607dc"
     },
     "spec_json": {
      "path": "geometry/q5-grouped/q5-fam-04.spec.json",
@@ -187,8 +187,8 @@
     },
     "svg": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-05.svg",
-     "bytes": 17698,
-     "sha256": "3d4f89dddd29e8653b03f97bbb3c6a12efea8eb25d90ee40ea23ef38c4f05678"
+     "bytes": 21606,
+     "sha256": "2bd265c5f206f628cee144774b525c82126112ddfb72fc3a7037d6dfb772529f"
     },
     "spec_json": {
      "path": "geometry/q5-grouped/q5-fam-05.spec.json",
@@ -226,8 +226,8 @@
     },
     "svg": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-06.svg",
-     "bytes": 13527,
-     "sha256": "096c6cac2a8dd66b0b450920fde1feb2d162ac22fafe5e4501d531962640912a"
+     "bytes": 16447,
+     "sha256": "58485122c7783aeb47a32f43dd9ff1a280a4911f40dcdacc966ddd297ace4ec2"
     },
     "spec_json": {
      "path": "geometry/q5-grouped/q5-fam-06.spec.json",
@@ -265,8 +265,8 @@
     },
     "svg": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-07.svg",
-     "bytes": 25576,
-     "sha256": "77a428d0873b74ed9c8ff78a9a6426fb53cf3fd7de23d8feb27a229c212fc446"
+     "bytes": 31482,
+     "sha256": "f7e219cc5f2f18b2ce1f4770dd93e5070a9eee6ce2a19621cc209b43b9c0dc23"
     },
     "spec_json": {
      "path": "geometry/q5-grouped/q5-fam-07.spec.json",
@@ -304,8 +304,8 @@
     },
     "svg": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-08.svg",
-     "bytes": 13066,
-     "sha256": "cf5950d32e4b69fb52b7df2676f73e7abf9d6cc8dd089b7429632a3188a6e9f0"
+     "bytes": 15718,
+     "sha256": "e1f9ab040f83a33cb582e6edf0237d26ebeb51440455f85c21c8598d8c59fb9e"
     },
     "spec_json": {
      "path": "geometry/q5-grouped/q5-fam-08.spec.json",
@@ -343,8 +343,8 @@
     },
     "svg": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-09.svg",
-     "bytes": 22496,
-     "sha256": "bae74f679b2f244fb6fde0a02665b13e7285d36895ff25650ac2da039593b174"
+     "bytes": 27586,
+     "sha256": "dce84398164f8b6bb183357f3fe43016c32a7891ce7ca51542e6053e7dd9f046"
     },
     "spec_json": {
      "path": "geometry/q5-grouped/q5-fam-09.spec.json",
@@ -382,8 +382,8 @@
     },
     "svg": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-10.svg",
-     "bytes": 15759,
-     "sha256": "e38a2d7d8f9cc4b4a0dfee524c7a31ffdbc3a1f784c117c26ccdbe5f333ba087"
+     "bytes": 19170,
+     "sha256": "42e769f1dc6e3add87fde7c283243c2e65baa04e6c118b49da71e3143ee0a00b"
     },
     "spec_json": {
      "path": "geometry/q5-grouped/q5-fam-10.spec.json",
@@ -421,8 +421,8 @@
     },
     "svg": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-11.svg",
-     "bytes": 42133,
-     "sha256": "d1e9cadaf451a5f1b75ee0c3ee41e7785c1dba507040b4e58e9b46c39866083e"
+     "bytes": 52070,
+     "sha256": "f5a2c5d5283f3735e3951b78e23a32c7ced45dc6bebe6716a2d10f838be76502"
     },
     "spec_json": {
      "path": "geometry/q5-grouped/q5-fam-11.spec.json",

@@ -39,8 +39,8 @@
     },
     "svg_elev": {
      "path": "svg/elev/tool-cabinets/tcab-drawer-bank-elev.svg",
-     "bytes": 3807,
-     "sha256": "4ab7e6f5955262f6a9213676c64283d88f5119e0fb7b2de5c5e6e767e804f605"
+     "bytes": 3907,
+     "sha256": "c58b63dc30840b09d740b12760b621cfd3f19773c58dc5f50109cc0b889b0ef8"
     },
     "mtl": {
      "path": "materials/tool-cabinets/tcab-drawer-bank.mtl",
@@ -88,8 +88,8 @@
     },
     "svg_elev": {
      "path": "svg/elev/tool-cabinets/tcab-red-950-elev.svg",
-     "bytes": 3142,
-     "sha256": "afd6ac527afdacbb847a4f54947c8f1660316346c4e2b794ac631779010aa5a9"
+     "bytes": 3037,
+     "sha256": "9a58cbc11f4a49143157b505537305add17d97f46b5bd9754e8f3df3dc13a46a"
     },
     "mtl": {
      "path": "materials/tool-cabinets/tcab-red-950.mtl",
@@ -137,8 +137,8 @@
     },
     "svg_elev": {
      "path": "svg/elev/tool-cabinets/tcab-portable-toolbox-elev.svg",
-     "bytes": 1960,
-     "sha256": "a12c666ccd6320445865eb1b63d468646cd9156e3290b67e6cdacff0b67f99ad"
+     "bytes": 1483,
+     "sha256": "359b97ddf1acaa0a6975a2388bb7f84187e70d1cc6f67c737ef11d6eb71d9dc6"
     },
     "mtl": {
      "path": "materials/tool-cabinets/tcab-portable-toolbox.mtl",

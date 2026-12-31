@@ -42,8 +42,8 @@
     },
     "svg_elev": {
      "path": "svg/elev/barriers/bar-cone-28in-elev.svg",
-     "bytes": 47750,
-     "sha256": "d66914e6acbfe2a8a85ac5e8eb537c3af8570aadec1b15c1809eaee891a61543"
+     "bytes": 58812,
+     "sha256": "4ab13d65a36c79aa54d1d3209054905ea5cffef547863abe19e7f55163974668"
     },
     "mtl": {
      "path": "materials/barriers/bar-cone-28in.mtl",
@@ -94,8 +94,8 @@
     },
     "svg_elev": {
      "path": "svg/elev/barriers/bar-drum-elev.svg",
-     "bytes": 64089,
-     "sha256": "457c4beb92496ae57ca004a2fecf5decc770a7f72c67353714b0973fe6543069"
+     "bytes": 79154,
+     "sha256": "bab59ddd157aa49203766367566c2637c260424faf7fec7f4df1f6e46a84a172"
     },
     "mtl": {
      "path": "materials/barriers/bar-drum.mtl",
@@ -146,8 +146,8 @@
     },
     "svg_elev": {
      "path": "svg/elev/barriers/bar-barricade-type3-elev.svg",
-     "bytes": 30872,
-     "sha256": "34fbedfb8ede7ed32d7d843d5e28efbf912442a1bc404a1657762dafa7994715"
+     "bytes": 37778,
+     "sha256": "47cb3237d0f5d64bf55953153765ac6e3a91d99ad7481df2e5a39b7e3d88f67a"
     },
     "mtl": {
      "path": "materials/barriers/bar-barricade-type3.mtl",
@@ -198,8 +198,8 @@
     },
     "svg_elev": {
      "path": "svg/elev/barriers/bar-jersey-elev.svg",
-     "bytes": 20390,
-     "sha256": "2bad2a72e97f6f3e2f0e8fbe359c6f0f64ffd72781a4dc22235470b6c4ab32cc"
+     "bytes": 24922,
+     "sha256": "9d632d16807c0e7b572fe0815e84b2d21d44e93ae400522227081e309a637f31"
     },
     "mtl": {
      "path": "materials/barriers/bar-jersey.mtl",
@@ -250,8 +250,8 @@
     },
     "svg_elev": {
      "path": "svg/elev/barriers/bar-fence-panel-elev.svg",
-     "bytes": 42862,
-     "sha256": "7c55c11df77787f331ef05b4220d3d8eb7a9418cde5879e897449bf8d27aca17"
+     "bytes": 52452,
+     "sha256": "dd1cbd827a11b81cf90aacaf40e11c0a25a04f9d83ba3e76efab4bed23fdb97d"
     },
     "mtl": {
      "path": "materials/barriers/bar-fence-panel.mtl",
@@ -302,8 +302,8 @@
     },
     "svg_elev": {
      "path": "svg/elev/barriers/bar-fence-gate-elev.svg",
-     "bytes": 78286,
-     "sha256": "7e833ef927181019dcccfa39326722e5228666f3d827f3f8f64f930766d12429"
+     "bytes": 96399,
+     "sha256": "11f250333a8fdc955b1639753a9349c0cc54f014be4c35e10933a523f3695d3f"
     },
     "mtl": {
      "path": "materials/barriers/bar-fence-gate.mtl",
