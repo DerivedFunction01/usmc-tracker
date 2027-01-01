@@ -116,6 +116,288 @@ both where no network source is permitted. Form A prices the
 documents class better at scale; that stands on the record, and
 Form B's exposure closes for the split's 2 to 4 h.
 
+## The sheet model
+
+A sheet is a named, saved slice over the one population,
+standing as one record with a kind, never as three models and
+never as a tag family. Its derivation record is
+`archive/SHEET-MODEL-STUDY.md`; the display form stands in the
+frontend track (Sheet displays; Tile roster). The legs stand
+priced in the master plan, Block 7, at 39 to 59 h in total.
+
+The record (one row per sheet): `sheet_id` (stable, never
+reused), `name` (the sheet's one name, standing in one place),
+`kind` (inventory, shipment, work_package), `pack_scope` (the
+pack it was authored against, with mounts named; provenance),
+`state` (the kind's lifecycle state, below), `definition` (the
+slice definition, below), `display_state` (the serializable
+per-sheet display record: density, sort, grouping, lens),
+`version` (a CAS counter under audit), and `base_hash` (the
+pack row-set hash the sheet last resolved cleanly against).
+
+The slice definition carries one of three membership forms,
+and a sheet moves between them only by an explicit act that
+restates it:
+
+- Derived: a saved predicate over the population (the filter
+  record of the frontend track, The filter facet set, stored
+  whole). Membership is whatever the predicate resolves to at
+  open and at export. This is the inventory sheet's natural
+  form.
+- Explicit: a member list. Each member row carries `item_id`
+  (pack-scoped), `qty_claimed` (the quantity this sheet claims
+  of the item; null where the kind claims no quantity), `role`
+  (the kind's line role), and `line_state`. This is the
+  shipment's natural form.
+- Mixed: a derived base with explicit adds and removes carried
+  as member rows over it. The predicate never silently
+  re-admits a removed item.
+
+The kind extensions ride the same record:
+
+- Inventory carries no extension beyond the definition. Its
+  lines are the resolved members at their standing quantities.
+  It is the count, hand-receipt, and review slice.
+- Shipment carries `destination` (a place id, or a free place
+  name where no place stands) and `ship_date` (nullable until
+  set), with member rows in the allocation role (below). A
+  shipment is an explicit sheet; a derived shipment is not a
+  form.
+- Work package carries requirement lines, not members:
+  `req_uid`, `kind`, `ref_uid`, `qty_req`, `min_status`,
+  `criticality`, and the scale rule, in the standing schema's
+  own fields (`workPackageSchema.ts`), plus the run record
+  (state, verdict, contention flags, the items snapshot with
+  assigned ids) in the standing run form. The package's slice
+  is its run snapshot: the requirements are the definition,
+  the snapshot is the membership a display or an export reads.
+  The standing authoring paths carry over entire (Save
+  Selection, Compose Builder, Clone Variant, Smart Paste
+  Intake through the strict parser). A requirement's source
+  scope may name the whole population, a location subtree, or
+  one or more sheets; standing in a source sheet is an
+  eligibility condition, not a transfer, and a package never
+  edits its source sheets.
+
+Home: sheet records are operational state, not pack data.
+They stand in the StateStore surface (B18) as its second
+specified citizen beside the view record, one CAS put under
+audit per act, with member and requirement rows in the working
+store keyed by the pack's content hash and carried across a
+version change by `migrateWork` semantics: lines whose items
+stand carry over, lines whose items do not stand are held and
+named, and the sheet's `base_hash` restates on the operator's
+disposition. Pack-carried package definitions (the seed files'
+packages) enter as templates: read-only until cloned into an
+operational sheet, the clone being the editable record.
+Hosted, the same records stand in Postgres, which holds no
+pack population. A sheet is never published into a pack and
+never exported as pack data; its export is the derived
+workbook below.
+
+Quantities: membership never moves a quantity by itself. Four
+claim strengths stand, and each kind uses the weakest that
+says what it means:
+
+- Reference: the item stands in the slice. No available
+  effect. Inventory sheets reference.
+- Soft claim: a planned sheet names a quantity it expects to
+  draw. No available effect; contention is computed and shown.
+- Hard allocation: a frozen or assembling sheet holds a
+  quantity. Reduces available.
+- Fulfilment: the quantity left the population (shipped,
+  issued, consumed). Reduces on hand, by a population act,
+  never by the sheet.
+
+Derived quantities, computed at read and never stored:
+`committed(item)` is the sum of hard allocations over active
+sheets; `available(item) = qty_on_hand - committed`;
+`contended(item)` stands where soft claims plus hard
+allocations exceed on hand. Availability is computed per
+pack, never aggregated across packs: member rows are
+pack-scoped, a line may name an item of a mounted pack with
+its pack id standing on the line, and quantity totals stand
+per pack, not summed over unlike populations.
+
+Shipments claim, then allocate, then fulfil. In Planned state
+its lines are soft claims. Entering Assembling hardens them
+to allocations. The Ship act is the fulfilment: it validates
+every line against on hand, decrements on hand by the shipped
+quantity through the standing quantity act (the
+count/adjustment lineage, not a sheet-private write), and
+closes each line fulfilled with its shipped quantity standing
+on the line. A line shipped short ships at its validated
+quantity and carries the shortfall as a named line state; it
+never silently ships the claimed figure. A partial shipment
+closes the sheet as Shipped with its short lines standing on
+the record; a second shipment for the balance is a new sheet,
+cloned from the short lines by the clone act. The pack-out
+manifest's completeness check carries over as the
+Assembling-state line check (packed, short, missing over
+claimed lines).
+
+Hardening is the partial-hardening act: a hardening that
+would exceed on hand fails on the contended lines, naming
+the item and the standing allocations, and hardens its
+uncontended lines only where the operator confirms the
+partial act in the act's own form; otherwise it fails whole.
+The Ship act revalidates regardless of allocation order.
+
+Work packages demand, then reserve, then release. A planning
+run is demand only: it evaluates requirements against the
+catalog and reports contention, drawing nothing. Freezing a
+run reserves its assigned serialized units and quantities (a
+hard allocation in the same ledger, sourced to the run).
+Completing a run releases every reservation; a quantity
+leaves on hand only where a line's disposition is recorded
+as issued or consumed, through the same population act as a
+shipment's fulfilment. Spawning MMP tasks moves no quantity.
+
+Serialized items (qty_on_hand of 1, instance-class) allocate
+by item id: a hard allocation names the unit, and the same
+unit cannot stand hard-allocated to two active sheets. Bulk
+items allocate by quantity against the item's on-hand figure.
+
+Overlap is a backend derivation over the member, requirement,
+and allocation rows, served ready; no display re-derives it.
+It stands in three places: on the item, as one row per sheet
+(sheet name, kind, claim strength, claimed quantity, line
+state), served with the item's slice and standing in the
+item's datasheet (the frontend track, Datasheet: the
+Memberships block) and as a count-and-kinds cell in tabular
+displays; on the sheet, as its header overlap summary (lines
+whose items stand in another active sheet, by kind, with the
+contended lines named) and as per-line badges naming the
+other sheet and kind, each in its own element, never a joined
+string; and across sheets, as the list surface's per-sheet
+overlap count and the membership facet of the filter record,
+which answers the cross questions directly (in this shipment
+and still unallocated elsewhere; in no work package; in two
+or more active sheets). An item standing in an inventory
+sheet, a shipment, and a work package at once is the ordinary
+case: the claims compose under the one available figure.
+
+Lifecycle, by kind. Inventory: Open, Closed; Close is a state
+only, the sheet remains readable and exportable, and reopening
+is an act. Shipment: Planned, Assembling, Shipped, Cancelled;
+Ship fulfils; Cancel releases every allocation and soft
+claim; a shipped sheet is immutable, its lines standing as
+the record of what left. Work package: the standing run
+states (Planned, Spawned, Frozen, Closed); Freeze reserves;
+Close releases reservations and records line dispositions;
+the definition outlives its runs, and a new run is a new
+snapshot over the same definition. State transitions are acts
+on the sheet record under CAS; a transition that fails
+validation fails whole, naming the lines, and changes
+nothing.
+
+Removed items leave tombstoned member rows: where every item
+of a sheet is removed, the sheet stands in its removed-lines
+state, member rows carrying the removal tombstone, current
+counts reading zero; the sheet is not deleted and does not
+vanish from the list, and its export carries the standing
+population (no rows) with the removed count on its Summary.
+Reinstatement of an item does not resurrect its line;
+re-adding is an act. A sheet referencing a pack not mounted
+stands in the list in its unmounted form (name, kind, state,
+the pack it names, its stored line count at last resolution;
+no lines, no further counts); opening it offers the mount
+act through the standing pack surface, and it never falls
+back to another pack's rows, under the fail-closed identity
+invariant.
+
+The named-sheet export: `exportSheet(sheet_id, form)` is the
+spreadsheet form of `exportPack` (B13), specified here at
+buildable precision; the whole-pack export stands as it is,
+and the named-sheet export is its sibling, not its
+replacement. One act, one workbook, derived at the act from
+the database and the sheet record, under schema
+`tracker-sheet-export-v1`, over the standing writer's form
+extended:
+
+- Summary: the sheet's identity block (name, kind, state,
+  pack id and row-set hash, base hash, export timestamp, line
+  count), quantity totals (required, on hand, claimed,
+  committed elsewhere, available) standing per pack,
+  overlap totals by kind, and the contention count. Formulas
+  stand live over the Items tab's actual extent, never a
+  fixed bound. A mid-assembly export states the state and
+  the snapshot's version; the export is a snapshot at a
+  named sheet version and pack hash, taken in one read, and
+  never blocks or is blocked by an edit.
+- Items: one row per line, grouped by pack, then location
+  path, then system, group boundaries as rows in the table's
+  own form. Columns, in order: SHEET_ID, SHEET_NAME,
+  SHEET_KIND, PACK_ID, ITEM_ID, NAME, PART_NUMBER, NSN, CAGE,
+  SYSTEM_OR_KIT, LOCATION_PATH, PLATE, CALLOUT, CONDITION,
+  STATUS, VERIFICATION, QTY_REQUIRED, QTY_ON_HAND,
+  QTY_IN_SHEET, QTY_COMMITTED_OTHER, QTY_AVAILABLE,
+  LINE_STATE, OTHER_SHEETS_COUNT. QTY_IN_SHEET is the line's
+  claimed quantity under the kind's claim strength (for an
+  inventory sheet, the standing on-hand figure restated as
+  the line's quantity; for a shipment, the allocation; for a
+  package assignment, the reserved or drawn quantity);
+  QTY_COMMITTED_OTHER is the item's hard allocations to
+  other active sheets; QTY_AVAILABLE is the derived figure
+  above. An item exported in a shipment workbook still shows
+  its inventory home: LOCATION_PATH is the item's standing
+  place, SYSTEM_OR_KIT its standing system. Identifiers are
+  written as text under the standing formula guard; no
+  identifier is ever a number, a date, or a formula. An
+  uncounted line exports its LINE_STATE, never an empty cell.
+- Memberships: one row per item-and-sheet membership standing
+  on any exported item (item id, sheet id, sheet name, kind,
+  claim strength, claimed quantity, line state). Overlap is
+  data on this tab, not prose on the Items tab.
+- Requirements and Assignments (work-package exports only):
+  one row per requirement line (req_uid, kind, ref_uid,
+  qty_req, min_status, criticality, resolved status), and
+  one row per assigned item per requirement.
+- Lists: the validation lists the workbook's own values draw
+  from, generated from the exported data entire (statuses,
+  kinds, locations, systems), with no truncation.
+- _META (veryHidden, protected): schema id, sheet id, sheet
+  version, pack id, row-set hash, export id, the column
+  schema, and the round-trip key statement.
+
+Scale: every formula, validation, and conditional rule is
+generated over the export's actual row extent. The standing
+writer's fixed bounds (formulas and rules pre-wired to row
+2000, Lists ranges to row 20, zone and category lists
+truncated at 18 and 8, the auto-generated staging diff at 20
+rows) do not carry into this form, and curing them in the
+standing forms is part of the export leg's price where the
+code is shared. A sheet over the whole EAF register (1,727
+lines) is a routine case; slice pulls are paged and indexed,
+and the list surface never hydrates a sheet's lines to count
+them, counts being served derivations.
+
+The round trip: the workbook is a seeding artifact under the
+standing rule (loose sheets are compiler inputs only), with
+the _META block as its key; an import reads schema id, sheet
+id, and pack row-set hash before any row. Three landings
+stand. Same sheet, same base: the workbook re-imported
+against the pack version it was exported from restates the
+same slice; the sheet record is restated from the Items,
+Memberships, and (for packages) Requirements tabs, item
+identity by pack-scoped ITEM_ID, and the import verifies to
+the export's own counts and totals or fails whole. Another
+database, or an edited workbook: the import produces a
+`tracker-staging-diff-v1` over the sheet (per-key before and
+after over definition, members, and requirement lines) and
+applies nothing; the review stands in the Import surface,
+and the apply act, on the operator's confirmation, is a CAS
+put of the restated sheet record under audit, never a
+`pack-row-diff-v1` (that form is population rebase currency,
+and a sheet is not population). Item identity resolves by
+ITEM_ID within the named pack; a row whose id does not
+resolve, or resolves only by part number or NSN, stands in
+the diff as an unmatched row with its candidate matches
+named, and no apply carries it silently. A workbook whose
+_META names a pack the target does not hold is a seeding
+input to the compiler path like any loose sheet, and the
+sheet it carries stands as a template until the pack stands.
+
 ## Adoption invariants
 
 Every adoption leg answers to these (adoption spec section 1):
@@ -163,9 +445,13 @@ hash-refusal and divergence semantics; share as a returned
 reference; retire under retention and staging protections; and
 seed as a contract operation with fail-entire verification.
 
-Contract level only (6): exportPack (B13); the StateStore surface
-(B18, whose first specified citizen is the saved-view record; see
-the frontend track, Saved views); per-publication documents
+Contract level only (6): exportPack (B13; its spreadsheet form,
+the named-sheet export, stands at buildable precision under The
+sheet model, and its remaining forms stand at contract level);
+the StateStore surface
+(B18, whose first specified citizen is the saved-view record and
+whose second is the sheet record; see the frontend track, Saved
+views, and The sheet model above); per-publication documents
 volumes (B21, carried in adoption legs 1 and 2); access grants
 (B31); plate text inventories (B36, standing in the estate under
 the SVG rework); the scene backend's P1 and P2 (B37, priced in

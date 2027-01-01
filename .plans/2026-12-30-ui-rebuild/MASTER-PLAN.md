@@ -42,6 +42,10 @@ Archived sources stand in `archive/` and are cited, never edited.
   over its shared leg. Block 6 is a backlog, staffed per row as
   portions are picked. Serial exceptions: U1a rides legs 1 and 2;
   the migration leg's closing drop waits on Block 1's leg 6.
+  Block 7's backend legs (U24, U25) ride Block 1's StateStore
+  form and the client open path; U26 and U29 ride Block 2's
+  tile contract; U27 rides U24 and U28 rides U27; U24, U26,
+  and U27 are independent of each other once their rides stand.
 
 ## Block 1: Pack model adoption (57 to 90 h)
 
@@ -298,6 +302,8 @@ one.
   printable packet).
 - G11: transcription propose-and-confirm, and back-entry.
 - G12: workbook intake as diff, and the import error file.
+  The sheet instance stands specified and priced as Block 7's
+  U28; the general row stands.
 - G13: blank-sheet intake.
 - G14: register create and edit acts.
 - G15: the asset removal act.
@@ -338,6 +344,75 @@ the AI-assist headless seam drop (the seam and the `/api/ai`
 route deleted together, at the code phase), each at the backend
 track's statement.
 
+## Block 7: Sheet model (39 to 59 h)
+
+Source: the backend track (The sheet model) and the frontend
+track (Sheet displays, The filter facet set). Derivation
+record: `archive/SHEET-MODEL-STUDY.md`; the display form was
+decided by competition (`COMPETITIONS.md` section 22, the tile
+family cured at 88; the page at 48 and the hybrid at 58 stand
+graded in the competition record only). Arithmetic: legs 28 to
+42 h (8 to 12, 6 to 9, 5 to 8, 5 to 7, 4 to 6), plus the
+display leg at 11 to 17 h, for the stated total of 39 to 59 h.
+The legs are separable: the model and the facet set land
+without the export legs; the export legs land against the
+model alone.
+
+- U24, Sheet record and overlap derivations: 8 to 12 h. The
+  sheet record with its kind set; the membership store in its
+  three forms (derived, explicit, mixed) with tombstoned
+  member rows; slice resolution; the overlap derivation
+  served on the item, the sheet, and the facet. The sheet
+  record stands on the StateStore surface as its second
+  specified citizen (CAS put under audit); pack-carried
+  packages enter as templates cloned before edit.
+- U25, Allocation ledger and lifecycle: 6 to 9 h. The four
+  claim strengths and the acts that move them (soft claim,
+  hard allocation, the partial-hardening act, fulfilment
+  through the Ship act only, through the standing quantity
+  act); the per-kind lifecycles under CAS, failing whole with
+  the lines named.
+- U26, Filter facet set: 5 to 8 h. The facet record (the
+  shared facets including the membership family, per-display
+  facets separated into display state), the overlay's growth
+  into facet sections with the overlay bound to its host
+  tile, and the slice support behind every facet. The
+  location dimension unifies on the exact-and-subtree form
+  inside this price.
+- U27, Named-sheet export: 5 to 7 h. One derived workbook per
+  named sheet under `tracker-sheet-export-v1` (Summary,
+  Items, Memberships, Requirements and Assignments for
+  packages, Lists, _META), the identity and quantity columns
+  at the backend track's statement, formulas and validations
+  generated over the actual extent, and the standing
+  writer's fixed bounds cured where the code is shared.
+- U28, Re-import staging: 4 to 6 h. The sheet staging review:
+  a same-base re-import restates the slice; an edited or
+  foreign workbook lands as a `tracker-staging-diff-v1`
+  review applying nothing, its apply a CAS put of the sheet
+  record, with unmatched rows named and never carried
+  silently. The sheet instance of backlog G12 stands here.
+- U29, Sheet display tiles: 11 to 17 h (list tile 4 to 6,
+  display tile 6 to 9, export act wiring 1 to 2). The Sheets
+  tile and the Sheet display tile at the frontend track's
+  forms, with declared minimums (340 by 250, the fold as the
+  list's small response), the facet overlay on the display's
+  title line, density in the display's own control row, and
+  the Panel datasheet's Memberships block.
+
+Named obligation, unpriced as a unit: the kit micro-fix for
+the filter button's data-tip scroll excess (the tooltip
+pseudo standing in the button's scroll box; minutes to an
+hour, priced in the competition record, `COMPETITIONS.md`
+section 22.5), owed by the next kit act under Block 3.
+
+The P18 sheet instance stands recorded here: the hybrid form
+(C) priced its premise as sheet lifecycle acts standing in a
+workflow class; under the ratified tile family the lifecycle
+acts stand as tile acts, and the sheet surface takes no part
+in the P18 question. The general P18 question stands open
+under Open decisions.
+
 ## Open decisions
 
 Owner decisions standing open, each recorded until ruled; a
@@ -350,7 +425,9 @@ the same act.
   track's Saved views carries the form as it stands.
 - P18 scope: operational surfaces as displays only, or workflows
   as a second surface class with their own placement law.
-  Unmade.
+  Unmade. The sheet instance stands closed in Block 7: sheet
+  lifecycle acts stand as tile acts under the ratified tile
+  family, and the sheet surface takes no part in this question.
 - Individual charts (portion P19), one at a time by portion
   pick.
 - R9 create acts, by their own portion round.

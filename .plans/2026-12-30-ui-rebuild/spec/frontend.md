@@ -271,8 +271,11 @@ on the receiving tile.
   stands on the old handle under the held-store form. The
   held-store state carries no face of its own; it stands in the
   Status Bar's pack component only.
-- Export scope is the whole standing pack out of the database.
-  No selection-scoped export stands.
+- Export scope stands in two forms, both derived from the
+  database: the whole standing pack, and one named sheet (see
+  Sheet displays; the workbook form stands in the backend
+  track, The sheet model). No selection-scoped export stands:
+  a sheet is a named record, not a selection.
 
 ## Tile roster and priced forms
 
@@ -311,6 +314,19 @@ as shown, except where a larger minimum is stated.
 - Deadline queue: stands after cure. Rows stand in their own
   scroll container; the head carries the count badge only.
   Declared minimum 340 by 250.
+- Sheets: stands (the sheet surface's ratified form,
+  `COMPETITIONS.md` section 22, cured candidate A). The list
+  of every sheet: the three kinds standing together, kind and
+  state as badges, line counts and overlap counts as data.
+  Declared minimum 340 by 250; the small response is the fold
+  (list rows fold to a second line, never clip). Its form
+  stands at Sheet displays.
+- Sheet display: stands (same ratification). One open sheet:
+  header with state and the overlap summary, its lines in the
+  Table tile's tabular form, or the spatial Sheet form where
+  the sheet is location-grouped; the filter button on its own
+  title line; the export act in its acts cluster. Declared
+  minimum 340 by 250. Its form stands at Sheet displays.
 - Places tree: stands as a tile. Its name stands in one place;
   counts are data. The tree's roster reconciles with the sheet's
   zones one to one, or as aggregates stated as aggregates. The
@@ -333,6 +349,61 @@ stacked column under window scroll, the Focus and Queue pane
 floors stand at the measured heights 426 and 321; those figures
 are column floors in that context, not the tiles' declared
 minimums.
+
+## Sheet displays
+
+The sheet surface stands as a tile family (ratified form:
+`COMPETITIONS.md` section 22, candidate A as cured; the page
+and hybrid forms stand graded in the competition record
+only). The backend form stands in the backend track (The
+sheet model); this section carries the displays.
+
+Two tiles join the roster (see Tile roster): the Sheets tile
+(the list) and the Sheet display tile (one open sheet). Both
+carry the tile contract entire: slice pull by sheet id,
+selection out and in (selecting a line selects the item
+globally), display state keyed by instance, saved in views
+like any tile. Create and lifecycle acts stand as tile acts:
+create, clone, close, cancel, ship, and complete stand in the
+Sheets tile's acts and the display tile's header, under the
+backend track's lifecycle. No sheet act stands on a page or
+in Settings; the Settings exception's enumerated scope (pack
+and source lifecycle acts) does not reach them.
+
+The Sheets tile: every sheet standing together, kinds as one
+list, kind and state as badges on the row, line count and
+overlap count as data values. A sheet whose pack is not
+mounted stands in its unmounted form (name, kind, state, the
+pack it names, its stored line count; no lines). The small
+response is the fold.
+
+The Sheet display tile: the header carries the sheet's name,
+kind, and state, and its overlap summary (lines whose items
+stand in another active sheet, by kind, the contended lines
+named; the derivation stands in the backend track). Each line
+carries its other memberships as badges naming the sheet and
+kind, each badge its own element. The lines stand in the
+Table tile's tabular form; where the sheet is
+location-grouped, they stand in the spatial Sheet form. The
+filter button stands on the display's own title line, never
+in frame chrome, opening the facet overlay of Displays (The
+filter facet set); density stands as a control in the
+display's own control row, as on every display. The export
+act (one named sheet out as the derived workbook) stands in
+the display's acts cluster, naming its sheet; it is the
+tile's one export home.
+
+Movement: the population and a sheet stand one act apart in
+both directions. From any tabular display, the standing
+selection's act "Open in sheet" names the sheets the
+selection's items stand in and opens the picked one. From a
+sheet line, selecting the item frames it in the population's
+displays under the link law. A sheet display's scope chip
+names its sheet; clearing it is the act back to the whole
+population. The sheet scope is the display tile's slice, not
+a window filter, unless the user publishes it as one through
+the filter act; the window's other tiles keep their own
+scopes.
 
 ## Saved views
 
@@ -580,19 +651,66 @@ The filter form (`COMPETITIONS.md` section 21.1, adopted): one
 filter button stands on the display's own title line, never in
 frame chrome. The full FilterBar stands on demand as an overlay
 card that does not displace the table. The overlay carries
-search, density, and the shown count, and opens at the table's
-standing density. The head stack above the
+search, the facet groups of the filter facet set (below) as
+collapsible sections in the same card, density as a control,
+and the shown count, and opens at the table's standing density.
+No facet earns its own row, and no facet stands outside the
+overlay. The overlay stands bound to its host tile: its height
+never exceeds the tile's, its foot (the shown count, the clear
+act) standing one internal scroll away at most, at every width
+(the sheet competition's cure, `COMPETITIONS.md` sections 22.4
+and 22.5). The head stack above the
 table reads 36, returning 27.4 from the standing 63.4. Cures
 standing: the overlay is a true overlay; it opens at the table's
 standing density; the button carries a data-tip and an aria-label.
 
 The filter clears from the overlay: a clear act stands in the
 overlay, and the filter button carries the standing filter's
-count as its active indication while a filter stands. Clearing
+count as its active indication while a filter stands (the count
+counts standing facets). Clearing
 publishes an empty filter to the window's tiles in the same act.
 The recorded trap stands as a rule: a control appended to the
 Table view's column head stacks as a new line and returns nothing;
 the title-line row form is the cure, here and in every relocation.
+
+The filter facet set: one filter record, a set of facet values;
+an empty record is the whole population. The shared facets
+stand in the window-scoped filter record under the link law;
+per-display facets stand in the tile's display state, never in
+the filter record. Every facet is served as an indexed or
+derived slice; none is a whole-population pull. The location
+dimension stands in the exact-and-subtree form; the analytics
+model's root-bay form does not stand.
+
+| Facet | Values | Scope |
+|---|---|---|
+| Text | the standing search fields (id, names, part number, NSN, system or kit, location id), plus CAGE and manufacturer | shared |
+| Location | subtree pick, exact location, unlocated | shared |
+| System / kit | system values; kit membership (in kit, in no kit, named kit) | shared |
+| Category / kind | the item kind and category values the pack serves | shared |
+| FSC group | derived from NSN | shared |
+| Condition | condition code values, plus UNSET | shared |
+| Status / readiness | the served state labels (FMC, NMCM, NMCS, HOLD, and the pack's own vocabulary) | shared |
+| Verification | verification status values | shared |
+| Shortfall | shortfall class; shortfall present; none | shared |
+| Quantity | on hand zero, on hand positive, below required, below reorder point, short quantity present | shared |
+| Dates | calibration due (overdue, due within a window), need date, last verified age | shared |
+| Membership | in or not in a named sheet; in any or none of a kind; in two or more active sheets; claim strength (allocated, soft-claimed, unclaimed) | shared |
+| Depiction | depiction standing, depiction absent | per-display (Sheet, viewer) |
+| Density, lens, sort, grouping | the display's own | per-display, never in the filter record |
+
+The membership facet is the sheet model's own facet family;
+its sheet pick renders from the sheet list inside the overlay,
+never as a second list. A derived sheet's saved predicate is
+a filter record stored on the sheet (backend track, The sheet
+model); it is not the window filter, and neither overwrites
+the other: opening a derived sheet shows its predicate as the
+display's standing scope, the window filter refines within
+it, and the intersection is served as the slice with both
+records named in the header. A filter record is saveable in
+exactly two homes: as a derived sheet's definition, or not at
+all. No preset store stands; the old analytics bookmarks
+re-enter, if they return, as derived inventory sheets.
 
 Control relocation, general (`COMPETITIONS.md` section 21.4): the
 filter button is the one relocation adopted. Every other common
@@ -616,6 +734,14 @@ The expansion act: a control on the Panel strip expands it to
 the full datasheet; the same control collapses it. Expansion is
 a property of the strip, not of the selection: it persists
 across selections and across views until collapsed.
+
+The expanded datasheet carries a Memberships block beside
+Hold, Open work, and Work packages: one row per sheet the
+selected item stands in, each row carrying the sheet's name,
+its kind, the claim strength, the claimed quantity, and the
+line state, served by the backend overlap derivation (backend
+track, The sheet model). Each membership stands in its own
+row; no joined string stands.
 
 Polarity: no switch stands; polarity is served state only
 (`COMPETITIONS.md` section 15.5). Register item R11 closes. The

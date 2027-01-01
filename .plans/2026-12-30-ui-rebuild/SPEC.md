@@ -30,7 +30,11 @@ B, the interim engine, the per-publication documents split
 carried, 57 to 90 h); the composition model in its bounded form
 (the winning mockup as the default view and the reproduced form;
 composition as a bounded leg, priced separately in the master
-plan); and the standing face rules (text defaults to cut, no
+plan); the sheet model (one record with its kind set, three
+membership forms, four claim strengths; its display as the tile
+family, `COMPETITIONS.md` section 22; and the named-sheet
+export standing as a second export scope beside the whole
+pack); and the standing face rules (text defaults to cut, no
 explanatory prose, one state vocabulary, no AI assist).
 
 ## Scope
@@ -52,14 +56,14 @@ Read in this order:
 1. This index.
 2. `spec/frontend.md`: the frontend track. Shell layout, content
    model, the default view, the bounded composition form, the
-   tile contract and link law, saved views, charts, the focus
-   viewer, the displays' priced forms, responsive row, the SVG
-   zoom form, input and navigation, text discipline,
-   fundamentals.
+   tile contract and link law, the sheet displays and the filter
+   facet set, saved views, charts, the focus viewer, the
+   displays' priced forms, responsive row, the SVG zoom form,
+   input and navigation, text discipline, fundamentals.
 3. `spec/backend.md`: the backend track. The pack model in its
-   adopted form, the adoption invariants, the backend contract's
-   standing states, the data classes, the scene contract, named
-   obligations.
+   adopted form, the sheet model, the adoption invariants, the
+   backend contract's standing states, the data classes, the
+   scene contract, named obligations.
 4. `docs/UI-KIT-FUNDAMENTALS.md` (on dev and main, in place): the
    UI track foundation. The kit's standing members, the qty
    stepper and auto-gap kits, the scrollbar form, and the
@@ -101,9 +105,9 @@ contract.
 | File | Contents |
 | --- | --- |
 | `SPEC.md` | This index: source, scope, reading order, amendment rules |
-| `spec/frontend.md` | Frontend track: shell, content model, default view, bounded composition, tile contract, saved views, charts, viewer, displays, responsive row, SVG zoom form, input, text discipline, fundamentals |
-| `spec/backend.md` | Backend track: pack model (form B), invariants, contract standing states, data classes, scene contract, toggle layout, obligations |
+| `spec/frontend.md` | Frontend track: shell, content model, default view, bounded composition, tile contract, sheet displays, filter facet set, saved views, charts, viewer, displays, responsive row, SVG zoom form, input, text discipline, fundamentals |
+| `spec/backend.md` | Backend track: pack model (form B), sheet model, invariants, contract standing states, data classes, scene contract, toggle layout, obligations |
 | `MASTER-PLAN.md` | The build: numbered units in build order, backlog units, open decisions, standing instructions, conversion record |
-| `COMPETITIONS.md` | The chrome, refinement, and Settings page competitions: candidates, rounds, grades, winners ratified, toggle homes, exclusions |
-| `archive/` | The pre-conversion documents, unchanged: PLAN, SPEC sources (MOCKUP, COVERAGE, CONVERSION), the pack studies, the adoption spec, the scene plan, the SVG study |
+| `COMPETITIONS.md` | The chrome, refinement, Settings page, sheet surface, and viewer competitions: candidates, rounds, grades, winners ratified, toggle homes, exclusions |
+| `archive/` | The pre-conversion documents, unchanged: PLAN, SPEC sources (MOCKUP, COVERAGE, CONVERSION), the pack studies, the adoption spec, the scene plan, the SVG study; and the sheet model study, the derivation record for the sheet spec in both tracks |
 | `.plans/2026-12-30-ui-rebuild/mockup-hybrid-final.html` | The canonical mockup: normative for the composed look, pointed at from the frontend track. The variants (v1 to v4) and the same-stem derivatives (stress, stress-3d, fold) stand as the graded field and test copies, non-canonical |
