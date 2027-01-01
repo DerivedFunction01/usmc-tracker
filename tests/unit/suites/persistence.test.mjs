@@ -69,20 +69,16 @@ test("persistence: the AI-assist standing is off by default and ready only when 
   assert.equal(ready.canRequest, true);
 });
 
-test("persistence: wave-a record sets ride the records pack (CP-29)", () => {
+test("persistence: a records pack carries records entries only (RP-416)", () => {
   const manifest = {
     pack_kind: "records", pack_id: "fixture", parent_pack_id: null,
     lineage: ["fixture"], exporter: "Fixture Operator (operator)",
     exported_at: "2026-12-27T00:00:00Z", population: "fixture",
     db_file: "tracker.db", db_sha256: "x", db_bytes: 3,
   };
-  const waveA = { schema: "tracker-wave-a-state-v2", packSha256: "fixture", triageDecisions: [{ id: "TD-1" }] };
-  const bytes = packio.writeRecordsPack(new Uint8Array([1, 2, 3]), manifest, waveA);
+  const bytes = packio.writeRecordsPack(new Uint8Array([1, 2, 3]), manifest);
   const files = packio.readPack(bytes);
-  const carried = packio.readWaveAState(files);
-  assert.equal(carried.triageDecisions[0].id, "TD-1");
-  const bare = packio.writeRecordsPack(new Uint8Array([1, 2, 3]), manifest);
-  assert.equal(packio.readWaveAState(packio.readPack(bare)), null);
+  assert.deepEqual(Object.keys(files).sort(), ["pack-manifest.json", "tracker.db"]);
 });
 
 test("persistence: the staging diff is the sync seam's conflict currency (CP-31)", () => {

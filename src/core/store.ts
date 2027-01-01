@@ -25,7 +25,6 @@ import {
 } from "./packIsolation";
 import {
   readPack, readPackAsync, readManifest, writeRecordsPack, writeAssetPack, PACK_MANIFEST_NAME,
-  readWaveAState,
   type RecordsManifest, type AssetManifest,
 } from "./packio";
 import { ServedPayloadResolver } from "./store/servedPayloads";
@@ -564,12 +563,6 @@ export class TrackerStore {
     this.db = await TrackerDb.open(dbBytes);
     this.manifest = manifest;
     if (this.databaseIdentity !== previousIdentity) this.contentEpoch += 1;
-    // A records pack carrying its wave-a record sets (CP-29)
-    // restores them through the snapshot seam on import.
-    const carriedWaveA = readWaveAState<WaveAState>(files);
-    if (carriedWaveA) {
-      await saveWaveAState(manifest.pack_id, carriedWaveA);
-    }
     this.resetServedIndex();
     await yieldTask();
     await this.restorePackedWaveAState(manifest);
@@ -763,9 +756,7 @@ export class TrackerStore {
       db_sha256: packId,
       db_bytes: dbBytes.length,
     };
-    // The wave-a record sets ride the records pack (CP-29).
-    const waveAState = await loadWaveAState(this.manifest.pack_id).catch(() => null);
-    const bytes = writeRecordsPack(dbBytes, manifest, waveAState);
+    const bytes = writeRecordsPack(dbBytes, manifest);
     this.manifest = manifest;
     if (this.sentinel) {
       this.sentinel = {
