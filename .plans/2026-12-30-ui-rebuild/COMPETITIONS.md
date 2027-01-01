@@ -1019,3 +1019,193 @@ the priced keep, and the common-area forms are convicted.
 The filter button (21.1) is the one relocation adopted.
 Every other common control stands where the ratified face
 puts it, at the prices recorded above.
+
+## 22. The sheet surface
+
+Commissioned under the sheet-model study (SHEET-MODEL-STUDY.md
+sections 2.5 to 2.7): the panel-versus-page question for named
+sheets, shipments, and work packages, decided by this apparatus,
+the winner the owner's to pick. Three candidates, one shared
+fixture and content set: a sheet list with the three kinds
+standing together (kind and state badges, line counts, overlap
+counts); one shipment open (SHIP-1016, Assembling, 98 lines)
+with its overlaps standing (an item also on hand in an
+inventory sheet, one line reserved by a work package, one line
+contended by a second shipment, one short line); the filter
+surface in each candidate's form carrying the study's full
+facet set (search, location, system or kit, category, status,
+condition, verification, shortfall, quantity, membership,
+service due, the shown count, the clear act); and the export
+act (one named sheet out as Excel) in each candidate's form.
+Desktop 1440 by 900 and tablet 768 by 1024, the standing kit
+only, the canonical mockup's chrome as the frame where a
+candidate lives inside it, no explanatory prose. Mockups in
+this folder: sheet-a.html, sheet-b.html, sheet-c.html.
+
+Borrowed mechanisms, stated as mechanisms: from Power BI, the
+filters pane standing beside a report (candidate B) and
+cross-filtering between surfaces (the link law all three
+stand under); from ETC Eos, linked panels under saved
+arrangements (candidate A's tiles in a saved view); from
+VS Code, editor panes and tabs (A and C) and the Settings
+page as the standing-page precedent (B, and C's band).
+
+One clean-context harsh_ui_critic Challenge round, Level 1,
+evidence C/D (captures inspected in the run, DOM measures
+taken from the candidates in the run; behaviour deferred
+programme-wide and ungraded). Eleven claims attacked:
+4 stand, 7 fall. Scores are the round's, on a 100 scale.
+
+### 22.1 Candidate A, the tile family (72)
+
+A Sheets list tile and a Sheet display tile standing as panes
+in the canonical window; the filter button on the display
+tile's own title line with the facet overlay; the export act
+in the display's acts cluster; the Panel strip carrying the
+selected item's memberships.
+
+- The tile claim stands in structure and falls on the
+  minimum leg: both panes stand as frames in the canonical
+  window with the linked-selection face standing (the Panel
+  strip carries BOLT, ROLLER with its SHIP-1016 and Motor
+  Pool Count badges), but the candidate declares no tile
+  minimum in its DOM (computed min-width auto throughout),
+  where the study declares 340 by 250 with the fold as the
+  small response. A minimum that stands only in the study
+  text is not declared by the tile.
+- The filter claim stands at desktop: frame heads measure
+  36, the section 21.1 price exact; the overlay (430 by
+  380) carries the full facet set with Shown 8 of 98 and
+  Clear inside the frame, the table undisplaced beneath it.
+- The tablet claim falls (P1): the frames stack as claimed,
+  but the overlay measures to y925 against a display frame
+  ending at y890; the overlay overflows its own tile by 35
+  and its foot (the shown count, Clear) stands clipped out
+  of the tablet capture.
+- P2: list-tile rows squish at desktop (two rows measure
+  384 and 390 of content in a 380 box; the PMCS row's
+  Planned badge stands cut at the frame's edge).
+- P3, non-differentiating: density stands in the overlay
+  foot as a static label, not a control; the filter icon
+  button's content overflows its box (28 client against 37
+  scroll) with no label clipped; SHIP-1016 stands in three
+  places (list row, display title, Panel strip), charged
+  against all three candidates alike.
+- Not convicted: no explanatory prose; no table cell wraps
+  in any candidate; the overlay's desktop occlusion of the
+  table's right columns is the adopted form's known price.
+
+### 22.2 Candidate B, the page (48)
+
+A Sheets page on the Settings precedent, outside the tile
+system: its own list and detail, a standing filters pane,
+the export act in the page head.
+
+- The reading-order claim stands at desktop and falls at
+  tablet: the desktop face is the slate's best single
+  reading (the pane at 248 by 786 with every facet, the
+  shown count, and Clear standing at once; the Contended
+  and Short badges and both overlap kinds visible
+  simultaneously, which neither overlay candidate achieves
+  with its filter open). At tablet the pane begins below
+  the detail and runs to y1465 in a 1024 viewport; only
+  Search and Location enter the capture. A pane scrolled
+  to is a section, not a standing pane.
+- The precedent claim falls: the Settings exception's scope
+  is enumerated (pack and source lifecycle acts), sheet
+  acts are none of them, and the candidate answers for the
+  exception's scope nowhere on its face. Its standing
+  losses stand priced in the study (not placeable, not
+  saved in a view, no standing beside the population, its
+  table and filter forms second implementations).
+- P1: the page has no section 21.1 filter form at all (no
+  filter button stands anywhere; the adopted form is
+  replaced wholesale by the pane).
+- P1: at tablet the page overflows horizontally (document
+  scroll width 801 against a 768 client); the New sheet
+  button's label stands clipped mid-word and the detail
+  table pushes the Contended badge past the viewport edge.
+  No minimum and no below-minimum response is declared.
+- P2: density is absent entire (no control, label, or
+  value in the DOM). P2: the export act's target is
+  unnamed at its home (the page head names no sheet; the
+  act reads as a page-level export). P3: the page head's
+  kind and state chips restate the badges on every list
+  row beneath them, and the head stack prices at 84 before
+  the first line against the 36 head discipline.
+
+### 22.3 Candidate C, the hybrid (38)
+
+A page band holding the sheet list and the lifecycle acts
+(New, Clone, Ship, Close), a window below carrying the live
+Sheet display tile beside a Population frame, the export act
+in both the band and the tile.
+
+- The distinctness claim stands as composition and falls
+  as justification: the composition is real (the only
+  candidate showing sheet and population in one glance,
+  the Population frame standing at desktop), but the band
+  is not the Settings surface and inherits none of its
+  exception; sheet lifecycle acts on a page band is the
+  open P18 move (workflows as a second surface class), and
+  the candidate carries no ruling for it.
+- The export claim falls (P2): both instances stand on the
+  same face at the same time (two DOM instances, both in
+  the desktop capture). One act, one home is the standing
+  rule; two identically labelled acts for one named sheet
+  is duplication by the face's own evidence.
+- P1: the filter overlay is clipped at both viewports. At
+  desktop it overflows its tile by 124 (the Shortfall and
+  Quantity values, Membership, Service due, and the foot
+  fall outside the frame); at tablet the display frame
+  collapses to 148 high and the overlay renders only its
+  Search field. The shared content requirement (the filter
+  surface carrying the full facet set) is not met at
+  either width.
+- P1: the display tile is squished at tablet with no fold
+  response (148 high, some three table lines standing),
+  the barred form committed against the candidate's own
+  centrepiece; its cause is priced as P2, the band
+  consuming some 378 above the window before the display
+  begins (the display frame stands at 336 high at desktop
+  against A's 714).
+- P3: density as a static label, the filter-button
+  overflow, and the triple-standing name, as in A.
+- Not convicted: the band's lifecycle acts stand complete
+  and unclipped at both widths; the Population frame's
+  content is data; no cell wraps.
+
+### 22.4 Coverage and what stands
+
+Coverage: 18 nodes (3 candidates by list, detail and
+overlaps, filter surface, export home, surface contract,
+tablet form): 7 visited and standing, 11 failed, 0
+unvisited, 0 blocked. Census gap recorded for the family:
+no leg prices an overlay whose height exceeds its host
+tile's height at a stacked viewport; the class was
+convicted here from geometry and is named for the census's
+next module.
+
+The round's evidence supports A, and A's falls are local
+and geometric. Two cure obligations stand priced against A
+inside the study's existing envelopes, named here as build
+obligations, not applied: the tablet overlay containment
+(the overlay bound to its tile, by max-height with internal
+scroll or by the fold as its below-minimum response, so the
+shown count and Clear stand at 768; inside the overlay
+leg's 5 to 8 h in the study's section 2.6), and the
+declared tile minimums with the list row's fold response
+(the study's 340 by 250 declared on the tiles; the list
+row folds instead of clipping). B overtakes A only by
+ceasing to be B (tile carriage, saved-view standing, and
+the 21.1 filter form are a re-implementation, not a cure);
+C rises only by deleting one export home, containing its
+overlay, and restoring its display minimum, and stands even
+then on the unruled P18 question.
+
+**The pick is the owner's.** The slate stands: A at 72
+(the study's recommendation, on the grounds in its
+section 2.5), B at 48, C at 38. His pick closes the sheet
+display portion; the named-sheet export amendment and the
+sheet instance of the P18 question close with it, as the
+study's section 5 records.
