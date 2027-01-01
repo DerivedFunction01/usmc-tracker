@@ -1209,3 +1209,76 @@ section 2.5), B at 48, C at 38. His pick closes the sheet
 display portion; the named-sheet export amendment and the
 sheet instance of the P18 question close with it, as the
 study's section 5 records.
+
+### 22.5 Cure round (round 2 grading)
+
+The candidates were cured against round 1's convictions and
+re-graded by a second clean-context Challenge round (same
+contract, same scale). Eight cure claims attacked: 7 stand,
+1 falls. Revised scores: A 88, C 58, B 48. The order after
+cures is A, C, B.
+
+Cured in A, all standing: the tablet overlay containment
+(the overlay bound to its tile by max-height with internal
+scroll; at tablet its bottom measures 794 against the
+frame's 803, the foot one overlay-scroll away inside the
+tile, where round 1 measured 35 of overflow and the foot
+clipped); the declared tile minimums (both tiles carry
+340 by 250 in the DOM, computed and rendered); the list-row
+fold (every row's scroll equals its client at both widths;
+the two convicted rows stand at 62.6 with their meta folded
+to a second line); density as a control (a Compact,
+Standard, Detailed select in the overlay foot). A's two
+round-1 cure obligations stand discharged entire.
+
+Cured in C, all standing: the export duplication deleted
+(one Export .xlsx instance in the DOM, in the tile's title
+line; the band carries New, Clone, Ship, Close only); the
+overlay containment (the round-1 desktop overflow of 124
+gone, inside the tile at both widths); the display minimum
+restored (the display frame measures exactly its declared
+250 at tablet against round 1's 148; the response is the
+frame stack, not amputation). C passes B on these cures:
+B's tablet face still clips acts and badges at the
+viewport edge, C's cured tablet face is intact. What caps
+C stands untouched by any mechanical cure, and the round
+priced it as observation, not defect: containment in C is
+bought with a 160 standing overlay window (42 percent of
+its 378 of content, against A's 380 at desktop and 249 at
+tablet), the band's 378 head price expressing itself
+inside the overlay; and the band itself, an unruled second
+surface class under the open P18 question, which is an
+owner ruling, not a build act. The gap to A narrows from
+34 to 30, and every recovered point was geometric; every
+point that still separates the two is structural.
+
+The one fallen cure claim, recorded at its price: A's
+filter-button sizing. The explicit 28 sizing with overflow
+hidden conceals the round-1 measure rather than curing it
+(the button still measures 37 of scroll against 28 of
+client, 57 against 28 in height). The excess is the kit's
+own data-tip tooltip signature (the rail buttons measure
+the same class throughout all three candidates), the glyph
+stands whole and centred in every capture, and no label
+exists to clip. Disposition: a kit-level micro-fix (the
+tooltip pseudo out of the button's scroll box), minutes
+to an hour, owed by the next kit act; it does not block
+the pick, and no third round stands against a P3 the
+apparatus itself prices as kit-owed. The triple-standing
+of SHIP-1016 (list row, display title, Panel strip)
+stands unchanged in all three candidates, charged alike
+since round 1, and closes with the owner's pick, not
+with build hours.
+
+B stands uncured at 48, its regression check clean in the
+sense that nothing moved: every round-1 conviction stands
+in its face. Overtaking A still requires ceasing to be B.
+
+**The slate as it stands for the owner's pick: A at 88
+(the tile family; the study's recommendation), C at 58
+(the hybrid, its mechanical convictions cured, its
+standing capped by the unruled P18 question), B at 48
+(the page, uncured).** The pick closes the sheet display
+portion; the named-sheet export amendment and the sheet
+instance of the P18 question close with it, as the
+study's section 5 records.
