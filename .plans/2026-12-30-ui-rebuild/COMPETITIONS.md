@@ -1282,3 +1282,421 @@ standing capped by the unruled P18 question), B at 48
 portion; the named-sheet export amendment and the sheet
 instance of the P18 question close with it, as the
 study's section 5 records.
+
+## 23. The viewer portion
+
+Commissioned under the owner input addenda (frontend track,
+Focus viewer): the viewer portion's mockup round, run in the
+standing apparatus (parallel candidates, clean-context
+harsh_ui_critic Challenge rounds, DOM measurement, cures
+iterated on convictions). Three critic rounds, Level 1,
+evidence B/C (captures inspected in the runs, DOM measures
+taken on this VM's headless Chromium 1248; behaviour deferred
+programme-wide and ungraded). Per the owner's ruling the
+round carries no pick from him: the graded best candidate per
+axis stands as the recommendation. Mockups in this folder:
+viewer-a.html, viewer-b.html, viewer-c.html,
+viewer-states.html, viewer-m31.html, viewer-fallback.html,
+viewer-picking.html. Captures and measures stand in the
+lane workspace (viewer-competition-lane).
+
+Working content: the common pack's cured M1152 depictions
+(the canonical mockup's iso symbol; the elevation rendition's
+titled groups, packs/common/assets/svg/elev) and the M31's
+spec groups (packs/eaf). Borrowed mechanisms, stated as
+mechanisms: from Complete Anatomy, layered systems over one
+body and a selection showcased by isolating it in place; from
+Visible Body's atlas, system layer toggles with
+search-to-structure highlighting; from Car Mechanic
+Simulator's inspection mode, part-level highlight with the
+parts list and the depiction selecting each other; from Eos,
+linked panels under one standing selection; from VS Code,
+the frame and its standing regions.
+
+### 23.1 Arrangement (A 68, B 52, C 58)
+
+- A, the ratified default (68): dashboard summary in the
+  Primary Side Bar, Focus frame over a Locator frame in the
+  editor, Context viewer in the Secondary Side Bar, details
+  in the Panel strip. The only candidate whose Panel strip
+  carries the selection's full datasheet, and the only one
+  whose editor frames hold the declared 340 minimum at both
+  widths (816 desktop, 444 tablet). Falls: the Context frame
+  stands at the Secondary Bar's 300 against the 340 frame
+  minimum, a tension inside the ratified form itself (the
+  bar's standing width against the frame minimum), recorded
+  for the build, not cured by fiat; at tablet the Secondary
+  Bar retires under the canonical responsive rule, so A's
+  context viewer does not stand at tablet; the locator's
+  selected row (Lug bolts) stands below the tree's fold at
+  both widths (cure at build: the tree scrolls its selection
+  into view on selection change; the obligation stands
+  priced against the locator, not applied here).
+- B, the composed window (52): viewer large, details and
+  locator at the right inside the editor, stats along the
+  editor bottom. The best desktop composition on the round.
+  Falls: at tablet the first-read face squished the stage
+  to 144 with no declared minimum (P1); cured in the round
+  by the stacking rule (the right column stacks below the
+  stage at tablet widths) and re-measured at 444. Its
+  selection ring is placed against the frame, not the
+  model's geometry, and detaches from the wheel at tall
+  aspects (P2): the build cure is a highlight computed from
+  the picked group's bounds, never a placed overlay. Its
+  Panel strip carries no datasheet (the datasheet stands in
+  the in-editor details card instead).
+- C, outliner-first (58): the locator with its layer
+  control in the Primary Side Bar, the stage in the editor,
+  details in the Secondary Bar. The cleanest stage and
+  locator of the three, and its stage holds width at
+  tablet. Falls: its first-read layer chips stood in the
+  pill-button form the client record bars (cured in the
+  round: the kit select form); its layer state contradicted
+  its selection (a Cooling layer standing over a Mobility
+  selection; cured in the round: the layer follows the
+  selection's system, Mobility, with the dimming following
+  it); its details column retires at tablet with the
+  Secondary Bar; its Panel strip carries no datasheet.
+
+Best on the axis: A. The recommendation carries A forward
+as the default view's viewer arrangement, with B's composed
+window standing as the priced alternative arrangement a
+saved view may carry (its two falls are a stacking rule,
+landed, and a build-form highlight, priced), and C's
+outliner-first form standing as the locator's priced
+placement variant.
+
+### 23.2 Drill-down, gray forms, hover (states 44 at first read)
+
+The states file carries the sequence on the M1152: full
+shell; the front-left wheel committed under opacity fade;
+the same under desaturation; hover preview of the rim over
+the committed wheel; part depth at the lug bolts.
+
+- First read fell on its two headline mechanisms (44): the
+  two gray frames rendered one identical treatment (a
+  class-form defect in the candidate, both frames unstyled
+  by their gray classes), and at part depth nothing was
+  grayed and the bolts carried no mark. Cured in the round
+  and re-captured: the fade now renders at opacity 0.16
+  (the rest pale, present, the kept wheel opaque and
+  ringed, the rear wheel grayed with the rest), the
+  desaturation renders neutral gray at 0.55 by filter, the
+  two forms visibly distinct on the face; at part depth
+  the tire and rim stand faded and the bolts carry the
+  accent ring; the hover preview's ring is dashed against
+  the committed selection's solid ring, the previewed rim
+  named in the locator's preview row and in no committed
+  surface.
+- Gray-form verdict: opacity fade is the standing form.
+  The first-read critic named it the only honest form of
+  the two as rendered; the cured desaturation now renders
+  truly and stands as the priced alternative under the
+  viewer's visibility preferences (a toggle-class item,
+  default off, per the addendum's toggle discipline).
+- Hover verdict: hover previews, click commits stands.
+  The preview dress is the dashed ring in the depiction and
+  the bordered row in the locator, a channel separate from
+  the selection's solid ring and filled row; the round's
+  first-read collision of the two channels (C's preview
+  washed by system dimming) is cured by holding selection
+  and preview rows out of the layer dimming, in C and as a
+  standing rule for the build.
+
+### 23.3 The locator, the system axis, layers, the fallback
+
+- The locator stands (claims on fit and structure stand in
+  both critic rounds): rows never clip or wrap at either
+  width in any candidate (0 clipped of 23, 29, 19, and 34
+  rows measured), depth reads structurally (indent steps
+  8, 22, 38, 54 measured identical across candidates),
+  part level stands in the tree (Lug bolts at depth 3).
+  Its falls are the selection-visibility and preview legs
+  recorded at 23.1 and 23.2, with their cures named.
+- The system axis stands: on the M31, calling up Cooling
+  from the fan highlights the same set in depiction and
+  locator (system row plus Fan, Torque converter, Hose
+  harness, Radiator; measured set equality in both layer
+  frames), the grayed rest present at 0.16 in the
+  depiction. Recorded defects: the locator's rest is not
+  grayed (highlight only), and depiction members are
+  unnamed shapes (correspondence by position, auditable
+  only through the locator). Both stand as build
+  obligations against the system leg, not as reversals.
+- Layers home: the filter facet wins (76) over the viewer
+  control (54). The facet's state stands permanently (the
+  system rows with their counts, Shown 4 of 16 standing),
+  where the control's state vanishes when its menu closes
+  and its open menu occludes the stage at tablet. The
+  facet's costs stand priced on its face: a standing
+  column (the depiction narrows by about a fifth at
+  desktop) and dead column space below its rows. First
+  read carried the facet in the barred pill-button form;
+  cured in the round to checkbox rows in the facet and
+  the kit select in C's locator head. The layers home is
+  the facet, standing in the display's filter surface
+  beside the other facets, not in the viewer's control
+  set; the viewer keeps mode, framing, visibility, and
+  zoom.
+- The fallback stands: a node with no dedicated depiction
+  (Fording kit) renders its connected media as the view
+  (photo, manual page, blueprint, parts cards with real
+  names and quantities), no fake stage, the Panel strip
+  recording Depiction None. Recorded defect: the cards
+  carry glyphs, not the media themselves (a photo card
+  showing no photo); at build the cards carry the media's
+  own thumbnails, the glyph form standing only where a
+  medium has no thumbnail form. The dedicated frame
+  (wheel diagram) and the fallback frame read as one
+  surface family.
+
+### 23.4 Picking: the census, the model, the face
+
+The owner's question: on the full shell, can you really
+click a screw, and what exactly is clickable per surface
+and per level. The census, measured on the standing
+assets:
+
+- The HMMWV family meshes separate to component level:
+  M1152 OBJ carries 18 groups (M998 15, M1151 and M1165
+  19), among them ENG-BATTERIES as one leaf group and
+  WHEELS as one group for every wheel and the spare. No
+  tire, rim, or bolt group exists in any family mesh.
+  The family's SVG renditions separate fully: 19 to 20
+  titled shapes per view (elevation, front, plan), the
+  same component granularity; the two elevation wheels
+  are separate circles sharing the one WHEELS title.
+- The M31 OBJ carries 34 component groups (among them
+  POWERPACK-FAN and COOL-TORQUE). Its spec bans fasteners
+  at LOD 0 to 3 by policy.
+- The generic vehicles separate in the mesh only to
+  assembly level (bus 16 groups, sedan 15, van 15, hatch
+  14, pickup 16, at forms like wheels_tires and
+  window_bays spanning instances), and their renditions
+  do not separate at all: 7 to 14 shapes per elevation
+  carrying one distinct title, the vehicle's own name.
+- Fasteners stand authored almost nowhere in the estate
+  (three groups estate-wide carry fastener names, none
+  in the HMMWV family or the M31).
+
+The click-semantics research leg (CAD drill-down
+selection in 3DEXPERIENCE and NX, where a first click
+takes the standing level's unit and repeat clicks walk
+the hierarchy; Prevu3D's hover-highlight with click
+select and double-click camera; Complete Anatomy's tap
+taking the smallest authored structure, its name standing
+in the caption, its path in the breadcrumb) decides the
+model:
+
+- P1, frame-level unit. A click takes the authored unit
+  at the standing drill level under the cursor. At shell
+  framing the pickable set is the authored component
+  groups; a screw is not pickable in the depiction,
+  because the assets do not author it there.
+- P2, hover announces. Hover highlights exactly the unit
+  the click would take and the readout names it; hover
+  target and click target are one unit, always.
+- P3, repeat click deepens. A further click on the same
+  point inside the selected unit drills one level and
+  the frame follows; the breadcrumb and the tree step
+  back up.
+- P4, instances. Where the asset authors instances as
+  one group (WHEELS), the depiction click takes the
+  group; an instance is distinguished by its position in
+  the rendition and named individually in the tree,
+  every rendered instance carrying a tree name. Tire,
+  rim, and bolts are pickable only on the level-two
+  surface that authors them (the wheel diagram).
+- P5, threshold. A unit is directly pickable only where
+  the geometry the pointer lands on renders at 24 CSS px
+  or more in its smaller dimension at the standing
+  framing: for a grouped unit, its instances at that
+  framing (the lug bolts measure 17.5 px on the
+  first-read face and fall; at the wheel level's standing
+  framing they measure about 27 px and stand).
+- P6, tree reach and the sanctioned path. The tree
+  reaches every level the depiction cannot pick; a
+  tree-only row at the standing level is marked (muted,
+  eye-off glyph), present and selectable. A sub-threshold
+  authored leaf is reached by tree selection, and
+  zoom-to-selection then brings it to a framing where it
+  is pickable: the path is tree, zoom, pick.
+- P7, occlusion. Hover draws the hovered unit's outline
+  over its occluders, whole; the pick takes the topmost
+  unit whose visible fragment stands under the cursor,
+  and the readout names what the pick took.
+
+His two cases under the model: the battery is a leaf
+group (ENG-BATTERIES), visible in the elevation, it is
+hovered and clicked as the battery itself at shell
+framing; inside the 3D shell it is occluded, and the
+tree reaches it. The wheel at shell framing takes the
+WHEELS group; the instance is taken by position and
+named in the tree; tire, rim, and bolts are taken on
+the wheel's own level-two surface, where they are the
+authored pickable set.
+
+The face (viewer-picking.html) at first read scored 53
+and fell on measurement: bolts at 17.5 px stroked as
+pickable in ink, eight depiction units with no tree
+rows, sub-threshold shell units (alternator belt 10.8,
+grille 12.2, coolant tank 16.6) stroked pickable, the
+hover dress indistinguishable from the pickable dress,
+an unnamed hub inside the bolts group. Cured in the
+round and re-captured: three-state dress (pickable in
+border-strong, hover dashed accent drawn over
+occluders, selection solid accent), the shell pick set
+cut to the units at threshold at that framing with the
+sub-threshold three marked tree-only, the tree completed
+to every depiction unit with both wheel instances named,
+the wheel level reframed so the bolts stand at about
+27 px and marked pickable, the hub named in the tree,
+breadcrumbs standing in both frames. The eye-off mark's
+ambiguity (tree-only against hidden and disabled) stands
+recorded as a priced defect against the mark's form, its
+cure a build-stage pick between the glyph and a
+per-level pick readout in the locator head. The cured
+face was not re-graded by a clean-context round inside
+the bound; its grade stands at the first-read 53 with
+the cures and their re-measures on the record.
+
+### 23.5 Declaration: compiled, with exception tags
+
+The owner's second question: whether the viewer's
+assembly structure needs manual declaration per part.
+Measured derivability from the standing sources:
+
+- The level-one tree (vehicle to its groups) is fully
+  derivable: OBJ groups and the spec's
+  required_subassemblies name the same set (18 of 18 on
+  the M1152), and the spec carries side, station, and
+  height band per group.
+- Nesting is not carried: parent_mount reads root for
+  every sampled subassembly. Name structure recovers
+  part of it (the six ENG- groups under Engine); the
+  M31's flat functional names recover none.
+- Instances are derivable: rendition geometry and mesh
+  positions separate the wheels the one group spans,
+  and the register carries their count.
+- System membership is not carried as data. Name tokens
+  hint it (10 of the M31's 34 groups carry a system
+  token; the ENG- prefix carries the engine system for
+  six HMMWV groups), but membership the geometry and
+  the names do not show (the powerpack fan's belonging
+  to Cooling; the hose harness spanning systems) stands
+  nowhere in the sources.
+- Level-two relations are carried: media mappings stand
+  in every pack, and dedicated depictions stand where
+  authored (the HMMWV ortho sets).
+
+The decided form: the pack compiler emits the viewer
+hierarchy, the per-level pick sets, and the layer
+memberships from the pack sources at build time; the
+declaration cost is paid once by the compiler. What
+inference gets wrong or cannot see is corrected by a
+sparse exception tag carried as pack data per node (a
+node reassigned to another assembly, a system membership
+geometry does not show, a node marked main for its
+level): tags are the exception mechanism, never the
+enumeration mechanism. Priced against the owner's
+arithmetic: full manual enumeration at the standing
+packs' real counts (a complex vehicle at the order of a
+thousand parts, at minutes per declaration) prices at
+tens of hours per vehicle, recurring at every revision;
+full inference with no correction path fails silently
+on exactly the memberships that matter (the fan's
+system) and offers no cure but re-authoring; inference
+plus exception tags prices as the compiler leg inside
+the viewer build (6 to 10 h, once) plus a tag set
+measured in tens of nodes per vehicle, not thousands.
+
+### 23.6 The click-first authoring standard, priced
+
+The owner's authoring consequence, ruled by him: if the
+models have to be redesigned and separated to the
+standard, that work stands; the better model wins over
+the schedule; the re-authoring stands as its own plan
+candidate, not as a blocker on the viewer portion.
+
+The standard: every surface in a level-one depiction is
+owned by exactly one component node; no surface spans
+two components; no component stands without its
+surfaces; in both forms (mesh groups in the object
+model, shape groups in the SVG rendition), so picking,
+hover, gray-out, and the compiled tree all read the
+same separation. Level discipline: level one is the
+separated whole-vehicle model and nothing else; a
+node's level-two depiction is its own model or diagram
+where one exists, its media set where none does (the
+fallback chain, 23.3). The compiled tree's levels and
+the models' levels are the same levels.
+
+The gap, measured per vehicle and surface:
+
+- HMMWV family (M998, M1151, M1152, M1165): the
+  Gemini-authored form measures at the standard for its
+  component surfaces in both forms (mesh groups and
+  titled rendition shapes at component granularity,
+  the family's shared component set). Two gaps: WHEELS
+  stands as one group over five instances in every
+  mesh, and the fastener exclusion stands by the
+  family's authored policy (level-two surfaces carry
+  fasteners; level one does not, and the standard
+  records the exclusion as the family's standing form,
+  not a defect). Re-separation price: the WHEELS split
+  into per-instance groups across the four meshes, one
+  family act: 4 to 6 h.
+- M31: 34 groups at component granularity in the mesh;
+  no rendition stands (its level one is the object
+  model only). At the standard for the mesh form.
+  Price: instance and system tags only, inside 23.5's
+  tag set; a rendition, if one is ever commissioned,
+  is a separate act.
+- Generic vehicles (seven in common): the mesh
+  separates to assembly level with spanning groups
+  (wheels_tires over every instance, window_bays over
+  every bay), and the renditions do not separate (one
+  title per vehicle). Re-separation price, per vehicle:
+  split the spanning mesh groups and author the
+  rendition shape groups at component level across
+  three views: 3 to 5 h per vehicle, 21 to 35 h for
+  the seven.
+- The EAF and Motor T remainder beyond the M31 and the
+  HMMWV family was not censused in this round; the
+  census extension prices at 2 to 3 h and the
+  re-separation price follows its measure.
+
+### 23.7 Coverage and what stands
+
+Coverage: 21 capture nodes (7 candidates by desktop,
+tablet, tall) and the measure set over every candidate
+at both widths: arrangement nodes visited in full by
+the first critic round; locator, M31, and fallback
+nodes in full by the second; picking nodes in full by
+the third. Ungraded at the bound: the cured picking
+face (first-read 53, cures on the record at 23.4, no
+clean-context re-grade ran); the cured states file's
+gray forms (cures verified by capture inspection and
+DOM class measures in this lane, no re-grade); B's
+cured tablet form (re-measured at 444, no re-grade).
+Census gaps recorded by the rounds: no leg prices an
+acts row's scroll overflow latent inside its frame
+(the class convicted systemically here from geometry);
+no leg graded the dimmed locator rows' contrast
+numerically; the painted scrollbar inside the locator
+trees stands seen and unmeasured.
+
+What stands as the recommendation, per axis:
+arrangement A (68) with B's composed window as the
+priced saved-view alternative; opacity fade as the
+gray form, desaturation as its priced toggle; hover
+previews and click commits on separate dress channels;
+the locator as the component tree, its selection
+scrolled into view at build; system layers homed in
+the filter facet, not the viewer's control set; the
+fallback as the media assembly; the picking model
+P1 to P7 with its compiled pick sets; declaration by
+compiler with exception tags; and the click-first
+re-separation standing as its own plan candidate at
+the prices at 23.6, under the owner's ruling that the
+better model wins over the schedule.
