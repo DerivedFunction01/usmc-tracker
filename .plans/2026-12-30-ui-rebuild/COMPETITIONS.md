@@ -1666,6 +1666,20 @@ The gap, measured per vehicle and surface:
   census extension prices at 2 to 3 h and the
   re-separation price follows its measure.
 
+Scope ruling (owner, 2027-01-01): the generic vehicles
+are map assets, scenery for maps, not inventoried gear,
+and stand exempt from the click-first standard. Their
+failure against the standard, measured above, stands as
+a measurement of a class the standard does not bind;
+their assembly-level separation is their standing form,
+not a defect. The standard binds inventoried gear only:
+the HMMWV family, the M31, and whatever the EAF and
+Motor T census finds standing as inventoried equipment.
+The priced gap restates: the WHEELS split (4 to 6 h)
+plus the census extension (2 to 3 h) and whatever
+re-separation that census prices against inventoried
+gear. The generic vehicles' 21 to 35 h comes out.
+
 ### 23.7 Coverage and what stands
 
 Coverage: 21 capture nodes (7 candidates by desktop,
