@@ -9,7 +9,7 @@
   "up_axis": "+Y"
  },
  "dimensions_m": {
-  "basis": "provisional_proxy",
+  "basis": "proxy",
   "tolerance_abs_m": 0.005,
   "tolerance_pct": 1.0,
   "x": 1.2192,

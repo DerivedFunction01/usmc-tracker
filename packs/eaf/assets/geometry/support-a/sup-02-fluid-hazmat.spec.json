@@ -4,7 +4,7 @@
  "source_path": "packs/eaf/assets/q3c/support-a/sup-02-fluid-hazmat.obj",
  "asset_class": "structure",
  "lod": 0,
- "basis": "provisional_proxy",
+ "basis": "proxy",
  "dimensional_claim": false,
  "fastener_policy": {
   "par_12_excluded": true,

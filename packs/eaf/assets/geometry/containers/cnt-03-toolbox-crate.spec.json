@@ -4,7 +4,7 @@
  "source_path": "packs/eaf/assets/q3c/containers/cnt-03-toolbox-crate.obj",
  "asset_class": "tool_case",
  "lod": 0,
- "basis": "provisional_proxy",
+ "basis": "proxy",
  "dimensional_claim": false,
  "fastener_policy": {
   "par_12_excluded": true,

@@ -1,5 +1,5 @@
 # MT-TOOL-36-CAB-v4 catalog rebuild proxy (LOD 1)
-# basis: provisional_proxy | dimensional_claim: false
+# basis: proxy | dimensional_claim: false
 # reference REF-SUPPLIER-BIN-CABINET: supplier bin cabinet line: louvered-door steel cabinet with hopper bins hung on both doors;
 o MT-TOOL-36-CAB-v4
 v -0.62900 0.49010 -0.82500

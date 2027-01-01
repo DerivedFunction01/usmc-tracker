@@ -1,5 +1,5 @@
 # STR-RACK-TIRE Catalog Rebuild Proxy: Heavy Vehicle Tire Rack
-# Basis: provisional_proxy | dimensional_claim: false | sync_mode: offline-only
+# Basis: proxy | dimensional_claim: false | sync_mode: offline-only
 # Reference REF-SUPPLIER-TIRE-RACK: supplier tire storage rack line: four-post rack with paired tire beams at two levels; form follows the published line construction, shown loaded with tires
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 o STR-RACK-TIRE

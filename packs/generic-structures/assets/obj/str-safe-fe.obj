@@ -1,5 +1,5 @@
 # STR-SAFE-FE Catalog Rebuild Proxy: Fire Extinguisher Station
-# Basis: provisional_proxy | dimensional_claim: false | sync_mode: offline-only
+# Basis: proxy | dimensional_claim: false | sync_mode: offline-only
 # Reference REF-SUPPLIER-FE-STAND: supplier portable fire extinguisher and stand line: 20 lb class cylinder with valve assembly, hose and nozzle, carried in a cradle stand; form follows the published line construction
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 o STR-SAFE-FE

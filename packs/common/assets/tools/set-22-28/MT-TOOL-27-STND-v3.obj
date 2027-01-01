@@ -1,5 +1,5 @@
 # MT-TOOL-27-STND-v3 catalog rebuild proxy (LOD 0)
-# basis: provisional_proxy | dimensional_claim: false
+# basis: proxy | dimensional_claim: false
 # reference REF-SUPPLIER-JACK-STAND-LINE: supplier jack stand line (family): tripod base with braces and foot pads, center sleeve, pin-adjusted extension p
 o MT-TOOL-27-STND-v3
 v 0.01807 0.17000 0.02851

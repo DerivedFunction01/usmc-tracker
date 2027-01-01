@@ -1,5 +1,5 @@
 # MT-TOOL-41-LIFT-v1 catalog rebuild proxy (LOD 3)
-# basis: provisional_proxy | dimensional_claim: false
+# basis: proxy | dimensional_claim: false
 # reference REF-SUPPLIER-VEHICLE-LIFT-LINE: supplier two-post vehicle lift line (family): two columns on base plates, overhead crossbar, carriages with tw
 o MT-TOOL-41-LIFT-v1
 v -0.56570 0.02500 -0.30000

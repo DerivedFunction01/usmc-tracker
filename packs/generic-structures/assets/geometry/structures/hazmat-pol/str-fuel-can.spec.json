@@ -20,7 +20,7 @@
     "y": 0.47,
     "z": 0.17,
     "tolerance_pct": 1.0,
-    "basis": "provisional_proxy",
+    "basis": "proxy",
     "tolerance_abs_m": 0.005
   },
   "grounding": {

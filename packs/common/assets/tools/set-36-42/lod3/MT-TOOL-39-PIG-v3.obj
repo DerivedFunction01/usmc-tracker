@@ -1,5 +1,5 @@
 # MT-TOOL-39-PIG-v3 catalog rebuild proxy (LOD 3)
-# basis: provisional_proxy | dimensional_claim: false
+# basis: proxy | dimensional_claim: false
 # reference REF-SUPPLIER-SPILL-KIT-LINE: supplier spill kit line (family; the register identity is New Pig): wheeled spill-kit chest with hinged lid, latc
 o MT-TOOL-39-PIG-v3
 v -0.29270 0.57330 -0.24800

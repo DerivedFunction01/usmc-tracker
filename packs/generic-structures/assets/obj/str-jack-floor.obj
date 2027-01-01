@@ -1,5 +1,5 @@
 # STR-JACK-FLOOR Catalog Rebuild Proxy: Floor Jack / Transmission Jack
-# Basis: provisional_proxy | dimensional_claim: false | sync_mode: offline-only
+# Basis: proxy | dimensional_claim: false | sync_mode: offline-only
 # Reference REF-SUPPLIER-FLOOR-JACK: supplier hydraulic floor jack line: twin side-plate chassis, lifting arm with saddle, hydraulic ram, raised pump handle, steel wheels and rear casters; form follows the published line construction
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 o STR-JACK-FLOOR

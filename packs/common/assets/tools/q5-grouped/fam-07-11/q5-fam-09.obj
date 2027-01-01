@@ -1,5 +1,5 @@
 # Q5-FAM-09 catalog rebuild proxy: File / Saw / Abrasive / Reamer / Tap & Die Archetype
-# basis: provisional_proxy | dimensional_claim: false
+# basis: proxy | dimensional_claim: false
 # reference REF-SUPPLIER-PROTO-WESTWARD: supplier Proto/Westward hand-tool line form
 o Q5-FAM-09
 v -0.12500 0.00800 -0.00180

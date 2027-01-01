@@ -1,5 +1,5 @@
 # STR-CYL-CAGE Catalog Rebuild Proxy: Compressed Gas Cylinder Cage / Rack
-# Basis: provisional_proxy | dimensional_claim: false | sync_mode: offline-only
+# Basis: proxy | dimensional_claim: false | sync_mode: offline-only
 # Reference REF-SUPPLIER-CYL-CAGE: supplier gas cylinder storage cage line: barred steel cage on a skid base with a gated front, shown holding four cylinders; form follows the published line construction
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 o STR-CYL-CAGE

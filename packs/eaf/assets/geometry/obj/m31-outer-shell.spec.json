@@ -4,7 +4,7 @@
   "source_path": "packs/eaf/assets/obj/Q1/m31-outer-shell.obj",
   "asset_class": "major_equipment",
   "lod": 0,
-  "basis": "provisional_proxy",
+  "basis": "proxy",
   "dimensional_claim": false,
   "fastener_policy": {
     "par_12_excluded": true,

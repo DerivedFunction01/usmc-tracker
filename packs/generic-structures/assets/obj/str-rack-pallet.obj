@@ -1,5 +1,5 @@
 # STR-RACK-PALLET Catalog Rebuild Proxy: Pallet Rack, Selective Heavy-Duty
-# Basis: provisional_proxy | dimensional_claim: false | sync_mode: offline-only
+# Basis: proxy | dimensional_claim: false | sync_mode: offline-only
 # Reference REF-SUPPLIER-PALLET-RACK: supplier pallet rack line: selective rack, teardrop upright frames with horizontal and diagonal bracing, orange step beams at three levels, wire decks, beam capacity 5,000 lb per pair (read 2026-12-25); the standing installation envelope governs size, the line governs construction
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 o STR-RACK-PALLET

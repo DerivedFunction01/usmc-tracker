@@ -4,7 +4,7 @@
   "source_path": "packs/eaf/assets/clusters/grey-shelf-misc/itm-01200-snapon-multimeter.obj",
   "asset_class": "hand_tool",
   "lod": 0,
-  "basis": "provisional_proxy",
+  "basis": "proxy",
   "dimensional_claim": false,
   "fastener_policy": {
     "par_12_excluded": true,

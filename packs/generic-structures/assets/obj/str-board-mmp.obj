@@ -1,5 +1,5 @@
 # STR-BOARD-MMP Catalog Rebuild Proxy: Whiteboard / Magnetic Status / MMP Board
-# Basis: provisional_proxy | dimensional_claim: false | sync_mode: offline-only
+# Basis: proxy | dimensional_claim: false | sync_mode: offline-only
 # Reference REF-SUPPLIER-DRY-ERASE-BOARD: supplier magnetic dry erase board line: steel dry-erase surface in a satin aluminum perimeter frame with marker tray and wall-mount brackets; form follows the published line construction
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 o STR-BOARD-MMP

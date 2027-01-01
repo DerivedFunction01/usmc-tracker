@@ -1,5 +1,5 @@
 # STR-BIN-RACK Catalog Rebuild Proxy: Small-Parts Bin Rack / Louver Panel
-# Basis: provisional_proxy | dimensional_claim: false | sync_mode: offline-only
+# Basis: proxy | dimensional_claim: false | sync_mode: offline-only
 # Reference REF-SUPPLIER-BIN-RACK: supplier louvered panel bin rack line: steel louvered panel on a floor frame with hopper-front stackable bins hung in rows; form follows the published line construction
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 o STR-BIN-RACK

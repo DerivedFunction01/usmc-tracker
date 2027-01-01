@@ -1,5 +1,5 @@
 # STR-SPILL-KIT Catalog Rebuild Proxy: Spill Kit Station / Yellow Overpack Drum
-# Basis: provisional_proxy | dimensional_claim: false | sync_mode: offline-only
+# Basis: proxy | dimensional_claim: false | sync_mode: offline-only
 # Reference REF-NEWPIG-PIG213: New Pig PIG overpack salvage drum form (spill kit line): ribbed polyethylene overpack body with screw-on lid and lid lugs; form follows the published overpack construction at the standing envelope
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 o STR-SPILL-KIT

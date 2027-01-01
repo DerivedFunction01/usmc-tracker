@@ -4,7 +4,7 @@
  "source_path": "packs/eaf/assets/q4/par-15-16/par-15-1.obj",
  "asset_class": "hand_tool",
  "lod": 0,
- "basis": "provisional_proxy",
+ "basis": "proxy",
  "dimensional_claim": false,
  "fastener_policy": {
   "par_12_excluded": true,

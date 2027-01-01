@@ -4,7 +4,7 @@
  "source_path": "packs/eaf/assets/clusters/grey-shelf-misc/grey-shelf-generic-bin.obj",
  "asset_class": "tool_case",
  "lod": 0,
- "basis": "provisional_proxy",
+ "basis": "proxy",
  "dimensional_claim": false,
  "fastener_policy": {
   "par_12_excluded": true,

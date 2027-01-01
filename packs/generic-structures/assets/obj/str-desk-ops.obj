@@ -1,5 +1,5 @@
 # STR-DESK-OPS Catalog Rebuild Proxy: Desk / Ops Counter / Dispatch Counter
-# Basis: provisional_proxy | dimensional_claim: false | sync_mode: offline-only
+# Basis: proxy | dimensional_claim: false | sync_mode: offline-only
 # Reference REF-SUPPLIER-DESK-LINE: supplier laminate office desk line: rectangular worktop on panel legs with a three-drawer locking pedestal and cable grommet; form follows the published line construction
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 o STR-DESK-OPS

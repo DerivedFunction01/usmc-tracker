@@ -1,5 +1,5 @@
 # MT-TOOL-21-JACK-v1 catalog rebuild proxy (LOD 0)
-# basis: provisional_proxy | dimensional_claim: false
+# basis: proxy | dimensional_claim: false
 # reference REF-SUPPLIER-BOTTLE-JACK-LINE: supplier bottle jack line (family): rectangular base, cylindrical reservoir, lifting ram with saddle, side pump c
 o MT-TOOL-21-JACK-v1
 v -0.09995 0.01800 -0.09000

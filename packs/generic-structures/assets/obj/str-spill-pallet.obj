@@ -1,5 +1,5 @@
 # STR-SPILL-PALLET Catalog Rebuild Proxy: Secondary Spill Containment Pallet
-# Basis: provisional_proxy | dimensional_claim: false | sync_mode: offline-only
+# Basis: proxy | dimensional_claim: false | sync_mode: offline-only
 # Reference REF-SUPPLIER-SPILL-PALLET: Supplier four-drum spill containment pallet (read 2026-12-25): 49 x 49 x 11 in, fork pocket height 2-3/4 in, pocket width 8-1/2 in, between pockets 15-1/4 in, sump 73 gal, load 6,000 lb, black polyethylene with removable grid deck; published dimensions govern and supersede the standing envelope
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 o STR-SPILL-PALLET

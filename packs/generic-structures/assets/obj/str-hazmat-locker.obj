@@ -1,5 +1,5 @@
 # STR-HAZMAT-LOCKER Catalog Rebuild Proxy: HAZMAT Outdoor Storage Locker
-# Basis: provisional_proxy | dimensional_claim: false | sync_mode: offline-only
+# Basis: proxy | dimensional_claim: false | sync_mode: offline-only
 # Reference REF-SUPPLIER-HAZMAT-LOCKER: supplier outdoor hazmat storage locker line: gabled steel locker enclosure with ribbed walls, double doors with louvers and lever handles, containment floor; form follows the published line construction at the standing installation envelope
 # fastener_policy lod_0_3_fastener_ban: no discrete fasteners modelled
 o STR-HAZMAT-LOCKER

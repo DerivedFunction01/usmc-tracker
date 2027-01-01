@@ -1,5 +1,5 @@
 # MT-TOOL-09-TW38-v1 catalog rebuild proxy (LOD 1)
-# basis: provisional_proxy | dimensional_claim: false
+# basis: proxy | dimensional_claim: false
 # reference REF-SUPPLIER-CDI-TORQUE: supplier CDI torque wrench line (family): 3/8 in drive torque wrench with fixed ratchet head, slim shaft and k
 o MT-TOOL-09-TW38-v1
 v -0.16295 0.01200 0.00000

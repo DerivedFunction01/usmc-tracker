@@ -1,5 +1,5 @@
 # MT-TOOL-17-FLK-v1 catalog rebuild proxy (LOD 1)
-# basis: provisional_proxy | dimensional_claim: false
+# basis: proxy | dimensional_claim: false
 # reference REF-SUPPLIER-MULTIMETER: Fluke 87V Industrial Multimeter (read 2026-12-25): 201 x 98 x 52 mm with holster, LCD with an
 o MT-TOOL-17-FLK-v1
 v -0.09300 0.00000 -0.04500
