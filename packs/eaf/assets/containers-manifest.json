@@ -22,8 +22,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/containers/cnt-01-quadcon.spec.json",
-     "bytes": 1547,
-     "sha256": "cf9709bc7bab49c81c24dffd59beecbffe3f7ecdbb2ef6339a430c736f193aba"
+     "bytes": 1535,
+     "sha256": "948907f72466effd0243ed7b8c8798e8fcf6b296987deb422bf01edb50bad9f9"
     },
     "obj": {
      "path": "q3c/containers/cnt-01-quadcon.obj",
@@ -47,8 +47,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/containers/cnt-02-pallet-box.spec.json",
-     "bytes": 1562,
-     "sha256": "6e1e15701629e9b8d883411f5f0c015f5e966ee28472ac64c5c7dc3ca938efc9"
+     "bytes": 1550,
+     "sha256": "11dc2114e9e0d751f9398f44ce31084f71ad9a37c31f032517876859390b8214"
     },
     "obj": {
      "path": "q3c/containers/cnt-02-pallet-box.obj",
@@ -72,8 +72,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/containers/cnt-03-toolbox-crate.spec.json",
-     "bytes": 1682,
-     "sha256": "01c7bf646847c215a013c496239e0b9f5efd93e30d7272a0e573eaa04c537ffe"
+     "bytes": 1670,
+     "sha256": "831b784e93b33a97de0f30a14b0719ba5e801457bb0445c0857fbd876e717f97"
     },
     "obj": {
      "path": "q3c/containers/cnt-03-toolbox-crate.obj",

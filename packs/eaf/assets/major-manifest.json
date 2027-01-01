@@ -22,8 +22,8 @@
       "files": {
         "spec_json": {
           "path": "geometry/major/maj-06-vipir-l204.spec.json",
-          "bytes": 889,
-          "sha256": "ec84bf7bd4b6a0dd93c988076ffd639091a99a68bda1b47edcda61866012d42c"
+          "bytes": 877,
+          "sha256": "56d31e408f96f2d0b33d3ef8bb99febe14b2e22e72f6a1eb9c374a15db1cc662"
         },
         "obj": {
           "path": "q3c/major/maj-06-vipir-l204.obj",
@@ -47,8 +47,8 @@
       "files": {
         "spec_json": {
           "path": "geometry/major/maj-08-mtvr-mk23.spec.json",
-          "bytes": 1142,
-          "sha256": "f8ebe6f6bf3b4d4b758db04c721636453419a9c8864b37911638a2f0d675e13a"
+          "bytes": 1130,
+          "sha256": "a433fc0784e28382e4c9b63457f1905050ee64563f81696ba6ab4b3715edf9fa"
         },
         "obj": {
           "path": "q3c/major/maj-08-mtvr-mk23.obj",

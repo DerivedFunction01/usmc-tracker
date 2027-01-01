@@ -22,8 +22,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/par-09-10/par-09-1.spec.json",
-     "bytes": 1435,
-     "sha256": "c882b6d65a40135405db8918bf17083e83bbca8ce105b173dde8fa091d4c7225"
+     "bytes": 1423,
+     "sha256": "161b50169130fa2b5d43dab4852f5741b276513d1e1e2575b454a26539f69d24"
     },
     "obj": {
      "path": "q4/par-09-10/par-09-1.obj",
@@ -47,8 +47,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/par-09-10/par-09-2.spec.json",
-     "bytes": 1437,
-     "sha256": "af861ccad60435b39420715c434180f7e211f19f06c3bee4c517f99d9042aa3b"
+     "bytes": 1425,
+     "sha256": "4aafb667fcca6945fe5bdb20679fc3493d4f0ea22744dfb76c49c9a0618dad42"
     },
     "obj": {
      "path": "q4/par-09-10/par-09-2.obj",
@@ -72,8 +72,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/par-09-10/par-09-3.spec.json",
-     "bytes": 1434,
-     "sha256": "e6a31b78c754475a47924f1a5594cce5e2ffa29add1d1191f06844620cb825c8"
+     "bytes": 1422,
+     "sha256": "9b1b743c0408331a10827bb93534ac21fe0a70fbb0af9edf7c33a70706a76de1"
     },
     "obj": {
      "path": "q4/par-09-10/par-09-3.obj",
@@ -97,8 +97,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/par-09-10/par-10-1.spec.json",
-     "bytes": 1486,
-     "sha256": "5a04fdaead050916207b342e2e1966a45d2effbdf55f7276278a19b9b038e33b"
+     "bytes": 1474,
+     "sha256": "0125aa9c5c998cb77f0bdf7963e35b06ff65b662fd7463633b54e9b55f9aa613"
     },
     "obj": {
      "path": "q4/par-09-10/par-10-1.obj",
@@ -122,8 +122,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/par-09-10/par-10-2.spec.json",
-     "bytes": 1483,
-     "sha256": "fa38a19714796c04b48ec9447b75228678031793b73d412622de24d47ac3128d"
+     "bytes": 1471,
+     "sha256": "8ff225000d9c3ab28eb4d086edf8f7b67c6fcce012d6994c2e675af3566f6396"
     },
     "obj": {
      "path": "q4/par-09-10/par-10-2.obj",
@@ -147,8 +147,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/par-09-10/par-10-3.spec.json",
-     "bytes": 1484,
-     "sha256": "883fcb32771bbeb7d98ae807bb87944a7255363b8a612c75e900f1bd3a12c266"
+     "bytes": 1472,
+     "sha256": "56b3fde02bac73346a73d0f6e634d3b55b2cde3d7a5f9643b6bbeb5027dcaa17"
     },
     "obj": {
      "path": "q4/par-09-10/par-10-3.obj",

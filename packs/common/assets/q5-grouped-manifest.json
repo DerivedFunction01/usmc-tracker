@@ -10,7 +10,7 @@
   "svg_files": 11,
   "total_vertices": 1266,
   "total_faces": 1562,
-  "total_obj_bytes": 57602
+  "total_obj_bytes": 57470
  },
  "families": [
   {
@@ -26,8 +26,8 @@
    "files": {
     "obj": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-01.obj",
-     "bytes": 3730,
-     "sha256": "b9aff3f5a1948249b181de7c5c61f296f03ccc5638e219c3322ad238637c9724"
+     "bytes": 3718,
+     "sha256": "f2c4bf2847a03367856c33ec0c04c82ba6bb58ae5a17a8dd2fd0b5d7ac710dd6"
     },
     "svg": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-01.svg",
@@ -65,8 +65,8 @@
    "files": {
     "obj": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-02.obj",
-     "bytes": 3222,
-     "sha256": "55a5303e2ed3e07e48a370739b969ac320f6cb3dac9ccf32a7fcdbc9f6e45a22"
+     "bytes": 3210,
+     "sha256": "80dbe01906be254f41fefc4dd3f5c504f2872043d2a8258f91d9a990c5e89e0a"
     },
     "svg": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-02.svg",
@@ -104,8 +104,8 @@
    "files": {
     "obj": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-03.obj",
-     "bytes": 4222,
-     "sha256": "9e7c4bb1e180200f69f57f47df06adcfaafafee84b012029e7c8fff97691a30c"
+     "bytes": 4210,
+     "sha256": "d50203232c94734cdd78b37a579096c68bffe02ee85432102f43c12caeffb481"
     },
     "svg": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-03.svg",
@@ -143,8 +143,8 @@
    "files": {
     "obj": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-04.obj",
-     "bytes": 6384,
-     "sha256": "3be12568f2c5a22abcb4ba1d58c90335abd3f5d20f39bcb0d645df55c203e356"
+     "bytes": 6372,
+     "sha256": "fb9ee7d6b9bf582b85162985af8e2df0c44961346f51dfabea0ba8583f5833d3"
     },
     "svg": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-04.svg",
@@ -182,8 +182,8 @@
    "files": {
     "obj": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-05.obj",
-     "bytes": 4795,
-     "sha256": "ff308838d3966113f0b57ba4dce2c01740eacdc900875400155dc7786b7789e9"
+     "bytes": 4783,
+     "sha256": "979ccb4b1965f426e32ea3bf3901f649e5f05dac1bad2dee66b3f504189a25bd"
     },
     "svg": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-05.svg",
@@ -221,8 +221,8 @@
    "files": {
     "obj": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-06.obj",
-     "bytes": 3742,
-     "sha256": "a6e6ad9c653d11cac4ae3e0cd213f83c11d5619b87aa2c6bc113971f54f3aaa1"
+     "bytes": 3730,
+     "sha256": "1be624d207e1f5ef4227c99b412d828ef3aabf23eecbdc6864d072c1d3f4aafb"
     },
     "svg": {
      "path": "tools/q5-grouped/fam-01-06/q5-fam-06.svg",
@@ -260,8 +260,8 @@
    "files": {
     "obj": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-07.obj",
-     "bytes": 5959,
-     "sha256": "42884200c14820ac5dbdbc0c51219c1e8648af350a1620819071887f249be501"
+     "bytes": 5947,
+     "sha256": "6e9325d7bb6824069f4338e889243c3db010ca9a17d36997eb7e2a70bd2083db"
     },
     "svg": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-07.svg",
@@ -299,8 +299,8 @@
    "files": {
     "obj": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-08.obj",
-     "bytes": 4029,
-     "sha256": "901c1abee377993a0316f42a3f6c5c4531d9e0ae539b075531029ddc96d43180"
+     "bytes": 4017,
+     "sha256": "a7a9e46f1143a8c89df0039d2efd5fd640a2abd78b13001765b2ab9f8c583d8a"
     },
     "svg": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-08.svg",
@@ -338,8 +338,8 @@
    "files": {
     "obj": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-09.obj",
-     "bytes": 6300,
-     "sha256": "43bfc20da4891abf722600c89c3d104bd686125a4b026f52337c3ffe6c064bd5"
+     "bytes": 6288,
+     "sha256": "cf19af332a721e017af4637af584eddbb30c6c1f8524936fead7f1f70478d02c"
     },
     "svg": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-09.svg",
@@ -377,8 +377,8 @@
    "files": {
     "obj": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-10.obj",
-     "bytes": 4574,
-     "sha256": "92f4ba1c91126579fb0239ecb23b72abb34de8dd87080705e34342feeb5bea4f"
+     "bytes": 4562,
+     "sha256": "bd909e9c39acf20ebdc3e49b5750c79fd90d2f4f9e222e848a8f374f9b243cec"
     },
     "svg": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-10.svg",
@@ -416,8 +416,8 @@
    "files": {
     "obj": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-11.obj",
-     "bytes": 10645,
-     "sha256": "aec4b225adaaa106063eb5891e0517ea415264252551f82d4e150e107743358d"
+     "bytes": 10633,
+     "sha256": "d1aae57bcd70f017cd153d34c48e6d89068a4a802e18dc46afe5608250e6c5f4"
     },
     "svg": {
      "path": "tools/q5-grouped/fam-07-11/q5-fam-11.svg",

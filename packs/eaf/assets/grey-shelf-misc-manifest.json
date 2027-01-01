@@ -22,8 +22,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/grey-shelf-misc/grey-shelf-generic-bin.spec.json",
-     "bytes": 1487,
-     "sha256": "a5619c34715fac495ccf6589ae268ecc56de945a0372445c50557da8576809c5"
+     "bytes": 1475,
+     "sha256": "0b091abce3a65feb7b463fc7a13a4e54b151b1defa12abb13d0e1adcaec53add"
     },
     "obj": {
      "path": "clusters/grey-shelf-misc/grey-shelf-generic-bin.obj",
@@ -47,8 +47,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/grey-shelf-misc/grey-shelf-rack-unit.spec.json",
-     "bytes": 1506,
-     "sha256": "5f69ac3b65ad229151f2afcf0a346e53958e5a442fd021799ff6e8c11eafcd68"
+     "bytes": 1494,
+     "sha256": "37b3acf5147328d969201a6f17265634034858da925075ec700ed29b3a61be5a"
     },
     "obj": {
      "path": "clusters/grey-shelf-misc/grey-shelf-rack-unit.obj",
@@ -72,8 +72,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/grey-shelf-misc/itm-01200-snapon-multimeter.spec.json",
-     "bytes": 971,
-     "sha256": "b55999ed00b671cbb440e9941c27e22af3fb56fae5e6af629a63b2bb67361db1"
+     "bytes": 959,
+     "sha256": "9962655a0c32225c48d754fa4a37e15ed164e097e6e3ee9cde4ae660f8e8e22a"
     },
     "obj": {
      "path": "clusters/grey-shelf-misc/itm-01200-snapon-multimeter.obj",
@@ -97,8 +97,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/grey-shelf-misc/itm-leatherman-multitool.spec.json",
-     "bytes": 882,
-     "sha256": "02240c8bea9951ab71f231cfdcd73bb834ef286a821b9a8712a3abb3f496b004"
+     "bytes": 870,
+     "sha256": "b6bb27dcf1cc3af9fe108880268652eae3d95ab57fc1b43e90f3d1320b8b388a"
     },
     "obj": {
      "path": "clusters/grey-shelf-misc/itm-leatherman-multitool.obj",

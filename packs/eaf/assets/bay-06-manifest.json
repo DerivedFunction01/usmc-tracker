@@ -22,8 +22,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/bay-06/bay-06-worktable-cart.spec.json",
-     "bytes": 1569,
-     "sha256": "12dacd12d596de62fbdd18f016494e455846b13e7c7460e614bae2f29af2ff0a"
+     "bytes": 1557,
+     "sha256": "b5777d5449d432dab4bf07d98e5b3dff6de8fe05e44165465b8b018f59fa82d3"
     },
     "obj": {
      "path": "clusters/bay-06/bay-06-worktable-cart.obj",
@@ -47,8 +47,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/bay-06/bay-06-zone-station.spec.json",
-     "bytes": 1613,
-     "sha256": "4230d7580c1dafc03b0c7e8e1019d8d5fff27e74b01465182e73db76022a8c6b"
+     "bytes": 1601,
+     "sha256": "3770c0e32477e915c988fc450f5522dabbe6bc22b4a31e20fad9d363e549f008"
     },
     "obj": {
      "path": "clusters/bay-06/bay-06-zone-station.obj",

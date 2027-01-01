@@ -22,8 +22,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/gm-1-gm-2/gm-1-station-cabinet.spec.json",
-     "bytes": 1564,
-     "sha256": "b59d24f665e6e2df03a75d917e21a533fa8b2b67d03fdfd2f05e6635fd04a07c"
+     "bytes": 1552,
+     "sha256": "ed3021a87b8e57dcbdba6816aba8500251f176a7903e29aefd63c33404457681"
     },
     "obj": {
      "path": "clusters/gm-1-gm-2/gm-1-station-cabinet.obj",
@@ -47,8 +47,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/gm-1-gm-2/gm-2-station-cabinet.spec.json",
-     "bytes": 1551,
-     "sha256": "3ce800c89b8b9fa85738464ac92cea0b83b0d2c610dda5ac6d443f04a711f95a"
+     "bytes": 1539,
+     "sha256": "c489bfb754d230eaa5e7d4ee7e9ea0ccb4655da7d6d73328cea17f0b00a0f3bb"
     },
     "obj": {
      "path": "clusters/gm-1-gm-2/gm-2-station-cabinet.obj",

@@ -22,8 +22,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/support-a/sup-01-generator.spec.json",
-     "bytes": 1612,
-     "sha256": "995a3157818d389c9b6762fafd2acb4c034ff32722fa887d3cc1422cc95cfd3f"
+     "bytes": 1600,
+     "sha256": "8a7d7c57b2eb297baee88177d4e1524c8c3bb28503e52dc4525d67a9b4fe43c2"
     },
     "obj": {
      "path": "q3c/support-a/sup-01-generator.obj",
@@ -47,8 +47,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/support-a/sup-02-fluid-hazmat.spec.json",
-     "bytes": 1553,
-     "sha256": "a7bcb9d93557b87933a17a74deec71933892033c4cf6ac17522a1e6beb04bb16"
+     "bytes": 1541,
+     "sha256": "6d13bdfe2db07182a3d03bada80e99454f5cb7df7b8368489c4da534c92024fd"
     },
     "obj": {
      "path": "q3c/support-a/sup-02-fluid-hazmat.obj",
@@ -72,8 +72,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/support-a/sup-03-bottle-jack.spec.json",
-     "bytes": 1551,
-     "sha256": "890e03a28ec7d23245cabdd473036193fb14469a0ce267ac72002b48d98032c6"
+     "bytes": 1539,
+     "sha256": "2889d52878eda9c4d98687a8d0ba6d191469f7f075f3707b12e17eabb98ad8bb"
     },
     "obj": {
      "path": "q3c/support-a/sup-03-bottle-jack.obj",

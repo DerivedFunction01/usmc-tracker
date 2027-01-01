@@ -22,8 +22,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/support-b/sup-04-rotary-hammer.spec.json",
-     "bytes": 1593,
-     "sha256": "929f57f933d796eb01dbc7f6130278445ad754d95f65278767a572816dfc1d87"
+     "bytes": 1581,
+     "sha256": "af28f7390073e5f07f823a96954383b6a4ea1c8da9cc45dd6fe6de9e8094f417"
     },
     "obj": {
      "path": "q3c/support-b/sup-04-rotary-hammer.obj",
@@ -47,8 +47,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/support-b/sup-05-pull-test-kit.spec.json",
-     "bytes": 859,
-     "sha256": "6d9ff3934220d94ec2445862b3b659450ff94356ee57f39595055f27c095d7f8"
+     "bytes": 847,
+     "sha256": "326b04993017dddda3d57be8e4927d98143760f91237f0cc1b6520194e377e02"
     },
     "obj": {
      "path": "q3c/support-b/sup-05-pull-test-kit.obj",

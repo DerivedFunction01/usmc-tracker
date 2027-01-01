@@ -28,8 +28,8 @@
     },
     "spec_json": {
      "path": "geometry/mep/mep-exit-sign-illuminated.spec.json",
-     "bytes": 2175,
-     "sha256": "1cdb5acf192017132465431f4bbfc191cf684c88d907689eaad99c19dc52a3d1"
+     "bytes": 2163,
+     "sha256": "d33d9dfdb8aa3b832f32c3f63c38d54febfec4967b0c664f04d3e8e055b87a7d"
     }
    }
   }

@@ -22,8 +22,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/etched-tool/etched-shadowboard-rack.spec.json",
-     "bytes": 1555,
-     "sha256": "38846dba79b1715760483319cd96a83a39c01f8a84b5c8f2cb888230349bf927"
+     "bytes": 1543,
+     "sha256": "2f0365e9576e1d81f04b350491f77d6567242b2cf98004da117f42305a9d01e4"
     },
     "obj": {
      "path": "clusters/etched-tool/etched-shadowboard-rack.obj",
@@ -47,8 +47,8 @@
    "files": {
     "spec_json": {
      "path": "geometry/etched-tool/etched-tool-tray-module.spec.json",
-     "bytes": 1630,
-     "sha256": "ef8a85992b2dbb0e72e75f2467130c7064d47a54148c5b568c5f31e9a666c8fc"
+     "bytes": 1618,
+     "sha256": "0b553e50e9beb3df8390639ecdf4ae07e6128f5b27227bb82a1f1016a3204509"
     },
     "obj": {
      "path": "clusters/etched-tool/etched-tool-tray-module.obj",
