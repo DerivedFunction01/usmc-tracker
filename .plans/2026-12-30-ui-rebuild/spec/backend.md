@@ -123,7 +123,7 @@ standing as one record with a kind, never as three models and
 never as a tag family. Its derivation record is
 `archive/SHEET-MODEL-STUDY.md`; the display form stands in the
 frontend track (Sheet displays; Tile roster). The legs stand
-priced in the master plan, Block 7, at 39 to 59 h in total.
+priced in the master plan, Block 7, at 45 to 69 h in total.
 
 The record (one row per sheet): `sheet_id` (stable, never
 reused), `name` (the sheet's one name, standing in one place),
@@ -377,17 +377,20 @@ standing rule (loose sheets are compiler inputs only), with
 the _META block as its key; an import reads schema id, sheet
 id, and pack row-set hash before any row. Three landings
 stand. Same sheet, same base: the workbook re-imported
-against the pack version it was exported from restates the
-same slice; the sheet record is restated from the Items,
+against the pack version it was exported from carries the
+same slice; it lands through the staging review of Import
+identity and the safe apply (below), the review presenting
+the exact identity and the restated record (from the Items,
 Memberships, and (for packages) Requirements tabs, item
-identity by pack-scoped ITEM_ID, and the import verifies to
-the export's own counts and totals or fails whole. Another
+identity by pack-scoped ITEM_ID), the import verifying to
+the export's own counts and totals or failing whole. Another
 database, or an edited workbook: the import produces a
 `tracker-staging-diff-v1` over the sheet (per-key before and
 after over definition, members, and requirement lines) and
 applies nothing; the review stands in the Import surface,
 and the apply act, on the operator's confirmation, is a CAS
-put of the restated sheet record under audit, never a
+put of the restated sheet record under audit, under the safe
+apply below, never a
 `pack-row-diff-v1` (that form is population rebase currency,
 and a sheet is not population). Item identity resolves by
 ITEM_ID within the named pack; a row whose id does not
@@ -397,6 +400,114 @@ named, and no apply carries it silently. A workbook whose
 _META names a pack the target does not hold is a seeding
 input to the compiler path like any loose sheet, and the
 sheet it carries stands as a template until the pack stands.
+
+Import identity and the safe apply: a workbook's identity is
+its content, never its name. File name, workbook title, and
+sheet name carry no identity and enter no comparison.
+Identity stands in two checks, in order:
+
+- The round-trip key. A workbook whose `_META` stands intact
+  names its sheet id, version, and pack row-set hash (The
+  named-sheet export, above). The key is a claim, checked
+  against the content measurement below; agreement stands as
+  identity, and disagreement stands in the review as a named
+  conflict, neither resolving silently.
+- The content fingerprint. Every import, keyed or not, is
+  fingerprinted from its lines. A line's key is its
+  pack-scoped ITEM_ID where the row resolves to one; where
+  it does not resolve, the line keys on its normalized
+  content tuple (part number, name, NSN where present). A
+  line hash is SHA-256 over the line's normalized tuple
+  (line key, the claimed quantity under the reading the
+  workbook's form gives it, line state, role where the kind
+  carries one), text trimmed and case-folded, quantities read
+  as numbers. The sheet content hash is SHA-256 over the
+  sorted line hashes with the kind and the line count. Row
+  order, file name, and sheet name move nothing in either
+  hash.
+
+The comparison: the fingerprint is compared against every
+standing sheet of the same kind in the same pack scope, each
+standing sheet's content hash and line hashes served as
+derivations over its resolved lines at its standing version.
+Three outcomes stand, and each is a measurement:
+
+- Exact: the content hash equals a standing sheet's content
+  hash. The import is that sheet at that content.
+- Probable: no exact match stands, and a standing sheet
+  scores at or over threshold on either measure, the
+  unchanged-line Jaccard (lines whose key and line hash both
+  stand in both, over the union of line keys) at 0.5, or
+  containment (the share of the smaller line set standing
+  unchanged in the larger) at 0.9. Every sheet over threshold
+  stands as a candidate, ranked by score; two candidates
+  standing together is an ordinary result, and both stand.
+  For each candidate the comparison counts lines unchanged,
+  changed (key in both, line hash differing), added, and
+  removed.
+- No match: every standing sheet of the kind and scope was
+  compared, and the best score on each measure stands under
+  threshold. The review record carries the count of sheets
+  compared and the best scores; the claim that no existing
+  replacement stands is this measurement, never a default.
+  Where no sheet of the kind stands in the scope, the
+  outcome is no match with zero sheets compared, stated as
+  vacuous in the record.
+
+The measures stay honest at register scale (a sheet over the
+whole EAF register, 1,727 lines, is the standing case)
+because line hashes carry quantity and line state: an item
+standing in two sheets at divergent quantities scores as
+changed, not matched, and shared membership alone inflates
+nothing. The comparison is set work over hashed line keys,
+linear in the import's lines per candidate, over candidates
+pre-filtered by kind and pack scope. A probable score is a
+presentation to the operator, never an act: no score
+applies, merges, or creates anything.
+
+The cases the comparison disposes: a renamed file, a renamed
+sheet, and a reordered workbook fingerprint identically to
+their original. An edited subset scores probable against its
+origin sheet, its changed lines counted. A workbook standing
+as a subset or a superset of a standing sheet is caught by
+containment where the Jaccard alone understates it, and the
+review names the direction (lines the import adds to the
+candidate; lines the candidate carries that the import
+lacks).
+
+The safe apply: import never writes. Reading, fingerprinting,
+and comparison produce the staging review record only (a
+`tracker-staging-diff-v1` over the chosen target, or over a
+new sheet where creation stands), and the review is the only
+door to a write, in every landing, the same-base round trip
+included. Three outcomes stand, each an explicit operator
+act recorded under audit with the review's identity result
+attached:
+
+- Update: a CAS put of the restated sheet record against the
+  identified target, carrying the target's version and the
+  base hash the comparison ran against as its expected
+  values. Where the target's version or the pack base moved
+  since the comparison, the put fails whole, nothing applies,
+  and the review restates on a fresh comparison.
+- Create: a CAS put of a new sheet record. Create stands in
+  the review only on a measured no-match, or where every
+  probable candidate stands dismissed by an explicit
+  per-candidate dismissal act recorded in the review with
+  its score. An undismissed probable candidate bars create.
+- Discard: the review record closes; nothing was written.
+
+Reversibility stands stated at each step. Before an apply,
+nothing has been written, and discard reverses everything.
+An apply restates one sheet record, and its reversal is the
+record's retained prior version: the StateStore retains
+each superseded sheet record version (the record with its
+member and requirement rows), at least the two most recent,
+and revert is an act, a new CAS put carrying a retained
+version's content, itself under audit. No import act touches
+the population, another sheet, or the published record; a
+sheet's population effects stand only through its own
+lifecycle acts after it.
 
 ## Adoption invariants
 

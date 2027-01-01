@@ -344,16 +344,17 @@ the AI-assist headless seam drop (the seam and the `/api/ai`
 route deleted together, at the code phase), each at the backend
 track's statement.
 
-## Block 7: Sheet model (39 to 59 h)
+## Block 7: Sheet model (45 to 69 h)
 
 Source: the backend track (The sheet model) and the frontend
 track (Sheet displays, The filter facet set). Derivation
 record: `archive/SHEET-MODEL-STUDY.md`; the display form was
 decided by competition (`COMPETITIONS.md` section 22, the tile
 family cured at 88; the page at 48 and the hybrid at 58 stand
-graded in the competition record only). Arithmetic: legs 28 to
-42 h (8 to 12, 6 to 9, 5 to 8, 5 to 7, 4 to 6), plus the
-display leg at 11 to 17 h, for the stated total of 39 to 59 h.
+graded in the competition record only). Arithmetic: legs 31 to
+47 h (8 to 12, 6 to 9, 5 to 8, 5 to 7, 7 to 11), plus the
+display leg at 11 to 17 h and the import review surface at
+3 to 5 h, for the stated total of 45 to 69 h.
 The legs are separable: the model and the facet set land
 without the export legs; the export legs land against the
 model alone.
@@ -386,12 +387,23 @@ model alone.
   at the backend track's statement, formulas and validations
   generated over the actual extent, and the standing
   writer's fixed bounds cured where the code is shared.
-- U28, Re-import staging: 4 to 6 h. The sheet staging review:
-  a same-base re-import restates the slice; an edited or
-  foreign workbook lands as a `tracker-staging-diff-v1`
-  review applying nothing, its apply a CAS put of the sheet
-  record, with unmatched rows named and never carried
-  silently. The sheet instance of backlog G12 stands here.
+- U28, Re-import staging and import identity: 7 to 11 h. The
+  sheet staging review as the only door to a write: a
+  same-base re-import lands through it, presenting its exact
+  identity; an edited or foreign workbook lands as a
+  `tracker-staging-diff-v1` review applying nothing, its
+  apply a CAS put of the sheet record against the identified
+  target, carrying the target's version and the comparison's
+  base hash as expected values and failing whole on a moved
+  target. The content-identity comparison stands inside this
+  price: the fingerprint over normalized line hashes, the
+  exact, probable, and no-match outcomes as measurements
+  over every standing sheet of the kind and scope, the
+  no-match claim earned by the comparison and carried in the
+  review record. Sheet-record version retention with the
+  revert act stands inside this price. Unmatched rows named
+  and never carried silently. The sheet instance of backlog
+  G12 stands here.
 - U29, Sheet display tiles: 11 to 17 h (list tile 4 to 6,
   display tile 6 to 9, export act wiring 1 to 2). The Sheets
   tile and the Sheet display tile at the frontend track's
@@ -399,6 +411,13 @@ model alone.
   list's small response), the facet overlay on the display's
   title line, density in the display's own control row, and
   the Panel datasheet's Memberships block.
+- U31, Import review surface: 3 to 5 h. The review in the
+  Settings surface's Import/Export section at the frontend
+  track's form: the measured identity at the head, candidates
+  as rows carrying their measures and line counts, one
+  unpreselected act per outcome, Update armed in the Settings
+  form, Create standing on the measured no-match or on
+  recorded per-candidate dismissals.
 
 Named obligation, unpriced as a unit: the kit micro-fix for
 the filter button's data-tip scroll excess (the tooltip

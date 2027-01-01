@@ -67,6 +67,38 @@ or unconfigured state, publish started and completed, source
 change, and preference change through the shell's standing status
 channel.
 
+The import review stands in the Settings surface's Import/Export
+section, in that surface's ruled form; it is the one review a
+workbook import produces, and no import outcome act stands
+anywhere else. The section's file input takes the workbook; the
+review renders the comparison's result (the backend track, The
+sheet model: Import identity and the safe apply) as the section's
+standing content until an outcome act closes it.
+
+The review's head carries the import's measured identity: the
+outcome (exact, probable, no match) as served state, the line
+count, and, on no match, the count of standing sheets compared
+with the best scores. A key-and-content conflict stands in the
+head as a named state, both claims shown.
+
+Candidates stand as rows, one per candidate, ranked by score,
+each row its own elements: the candidate's name, kind, and
+state, its line count, the match measures, and the counts of
+lines unchanged, changed, added, and removed against it, each
+count a separate value. Two candidates standing together both
+stand; no row is marked, expanded, or fronted over another.
+
+One act stands per outcome, and none is preselected. Update
+against a named candidate stands in that candidate's row, armed
+in the Settings surface's armed form. Create new stands at the
+review's foot, standing only where the backend form admits it
+(a measured no-match, or every candidate dismissed), with a
+dismissal act in each candidate's row where candidates stand.
+Discard closes the review. Initial focus stands on the review's
+head, never on an Update act. A stale review (its target or its
+base moved since the comparison) restates in place on a fresh
+comparison, its outcome acts standing down until it does.
+
 No AI assist surface stands in the rebuild. The inherited AI row is
 deleted entire; the headless seam's disposition is a backend
 obligation (see the backend track, Obligations).
