@@ -245,6 +245,25 @@ open questions named there. U23 inherits the round's outcomes;
 its 5 h price covers composition of the standing viewer forms
 and does not price the round itself.
 
+A second owner input extends the same addendum (frontend
+track, Drill-down and the selection as hub): hierarchical
+drill-down as the viewer's core navigation with the locator
+as the inventory list in tree form to part level, system
+membership as a selection axis beside the hierarchy axis,
+the depiction fallback chain (a node's own depiction where
+one exists, otherwise its connected media set in the Panel),
+and the relation model (registers' standing structure
+versus a derived relation index) standing as an open
+question for the portion's study. The study prices the
+relation model's two forms; U23's price does not carry it.
+Placement in the round is a candidate axis throughout:
+no arrangement in either input stands fixed by its text.
+The viewer behaviors the inputs name (auto-rotate,
+zoom-to-selection, hover gray-out, its rendering form)
+stand as Class D preference items with named defaults,
+and the round grades toggle against fixed default for
+each under the priced-keep discipline for settings.
+
 Unpriced, with what prices it (scene plan): common's exact
 spec-to-mesh pairing (a manifest pairing audit, under an hour of
 instrument time); meshes for meshless items (a coverage decision

@@ -485,6 +485,88 @@ Open questions the round decides:
 - The system layers' home: a viewer control, or a filter
   facet on the display.
 
+### Viewer portion: drill-down and the selection as hub
+
+A second owner input extends the addendum on four points.
+The addendum's locator-depth question is settled in one
+direction by it: the tree goes to part level where the
+pack's register carries parts.
+
+Hierarchical drill-down is the viewer's core navigation.
+The depiction stands in nested levels: vehicle shell,
+assembly, sub-assembly, part. Each level's selection is the
+next level's frame: selecting the wheel frames the wheel;
+selecting the tire, the rim, or the bolts inside it frames
+that part. The locator is the inventory list itself in tree
+form, mirroring the hierarchy level for level, and
+selection in the tree and in the depiction are the same act
+at every depth: a tree entry's click zooms the depiction to
+its node, and a depicted node's click stands as its tree
+entry's selection.
+
+System membership is a selection axis alongside the
+hierarchy axis. A part belongs to a system (the fan to the
+cooling system), and a selection can expand along that
+relation: isolating the selected part's system shows the
+system entire, not only the part. The expansion rides the
+viewer's standing visibility form; the system layers above
+are the same relation read as a standing filter, and the
+two forms share one relation, not two lists.
+
+The depiction fallback chain is a rule. Where a specific
+diagram or 3D component exists for the selected node, the
+viewer zooms to that depiction. Where none exists, the
+node's view is its connected media set: the pictures, the
+manual pages, the blueprints, and the parts records that
+relate to that one node, assembled around the selection.
+The selection is the hub: every record and medium relating
+to the selected node is reachable from it. The media set's
+home is the Panel: the details surface carries the set, and
+the viewer stage keeps the absent-a form for a
+depiction-less node (its name alone on an empty stage), so
+the fallback adds the set beside the stage rather than
+filling the stage with it. The set's standing sources are
+the packs' own: media mappings, manual pages, renditions,
+meshes, and specs. A node carrying no media at all stands
+in honest-absence form in the Panel: the datasheet alone,
+with no media section.
+
+The relation model stands as an open question for the
+portion's study, not decided here: how the three relations
+(hierarchy, system membership, node-to-media) are authored
+and stored: as standing structure in the pack registers
+themselves, or as a derived relation index built over the
+registers. The study prices both forms against the
+registers as they stand.
+
+Placement across both inputs is the mockup round's to
+decide, not the record's. Every placement question the
+inputs raise (the composed window's arrangement, the
+locator's side, the stats' home) stands as a candidate
+axis for the round, graded against the seed references'
+arrangements and the ratified default view. The sketched
+arrangement in the first addendum stands as one competing
+candidate on that axis. No placement is fixed by the input
+text.
+
+Viewer behaviors of the kind the inputs name are toggles
+or defaults, not fixed forms. The named behavior set
+stands as preference-class items under the toggle
+classification (Class D application preferences, with
+per-display display state where the composition model
+already puts such values): auto-rotate on or off;
+zoom-to-selection on select on or off; hover gray-out on
+or off; and the gray-out's rendering form where it stands
+as a preference rather than a round decision. Each item
+carries a named default: auto-rotate off, zoom-to-selection
+on, hover gray-out on, the rendering form at the round's
+graded form until a preference stands. The round's charter
+includes grading which behaviors earn a standing toggle
+and which stand as a single fixed default with no toggle,
+under the priced-keep discipline applied to settings
+exactly as to text: a toggle stands only where a user
+plausibly flips it in ordinary use.
+
 ## Displays: priced forms
 
 Display switching: the standing frame tabs win
