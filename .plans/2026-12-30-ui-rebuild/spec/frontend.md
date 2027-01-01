@@ -426,6 +426,65 @@ Viewer forms by depiction kind:
   on an empty stage (absent-a, thinned). Register items R15 and
   R16 close on these forms and the places tree.
 
+### Viewer portion: owner input addendum
+
+Owner input confirms what already stands: the focus viewer
+bound to the standing selection; selecting in any display
+frames the selection's depiction at focus zoom; the control
+set (mode, framing, visibility, zoom-to-selection); and
+selection running both ways, so a locator entry's click
+selects and zooms, and a depicted part's click selects.
+
+The input adds four requirements the viewer portion's mockup
+round carries:
+
+- Hover-preview isolation. Hovering a locator entry or a
+  depicted part transiently highlights that component and
+  grays the rest. The preview is distinct from the standing
+  selection and from the viewer's standing visibility
+  control; it commits nothing. The round decides the
+  gray-out's rendering form and the hover and click
+  relationship: hover previews, click commits.
+- Component locator. A parts and assembly tree for the
+  depicted vehicle or assembly stands as a locator surface,
+  the outliner form applied below the place level. Its
+  entries carry the pointer relationship to the depiction:
+  selecting an entry frames its component, and the
+  depiction's selection highlights its entry.
+- System layers. The depicted vehicle's systems stand as
+  depiction layer filters, on the anatomy explorers' system
+  layer form. A layer selection shows its system's
+  components in the depiction and in the locator together.
+- Composed window candidate. A window arrangement with the
+  viewer large, the details and locator at the right, and
+  stats along the bottom stands as a default-arrangement
+  candidate under the composition model. It is a candidate
+  default view, not a fixed layout; every surface in it
+  stays placeable, and it competes with the ratified default
+  view rather than amending it.
+
+Seed set for the round, mechanisms only, one line each:
+
+- Complete Anatomy: layered systems over one body, pointer
+  cards, and a selection that showcases its structure by
+  isolating it in place.
+- Visible Body Human Anatomy Atlas: system layer toggles and
+  search-to-structure highlighting over the same body.
+- Car Mechanic Simulator, inspection mode: part-level
+  highlight and isolation on a vehicle, with the parts list
+  and the depiction selecting each other.
+
+Open questions the round decides:
+
+- The hover gray-out's rendering form: opacity fade or
+  desaturation.
+- Whether hover isolation applies in 2D plan as in 3D
+  perspective.
+- The locator tree's depth: assembly level only, or part
+  level.
+- The system layers' home: a viewer control, or a filter
+  facet on the display.
+
 ## Displays: priced forms
 
 Display switching: the standing frame tabs win

@@ -236,6 +236,15 @@ rebuild's order reaches the 3D view. Verification form per pack:
 a drawn sample (one place per pack) verified three ways, the
 whole scene inheriting the sample's verdict form.
 
+The viewer portion (P3) carries a mockup round before U23 is
+specified to build precision. The round's requirements stand in
+the frontend track (Focus viewer, owner input addendum):
+hover-preview isolation, the component locator, system layers,
+and the composed window candidate, with the seed set and the
+open questions named there. U23 inherits the round's outcomes;
+its 5 h price covers composition of the standing viewer forms
+and does not price the round itself.
+
 Unpriced, with what prices it (scene plan): common's exact
 spec-to-mesh pairing (a manifest pairing audit, under an hour of
 instrument time); meshes for meshless items (a coverage decision
