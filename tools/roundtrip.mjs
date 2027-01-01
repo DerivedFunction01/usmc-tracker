@@ -202,13 +202,31 @@ async function runPhase(html, name, port) {
         params: { expression, returnByValue: true },
       }));
     });
+    const deliveredBytes = new Set();
     const deadline = Date.now() + 120000;
     while (Date.now() < deadline) {
       const response = await evaluate(
         "(() => { const el = document.getElementById('rt-results'); " +
-        "return el ? el.textContent : null; })()");
+        "return { results: el ? el.textContent : null, " +
+        "requests: (window.__rtByteRequests || []).map((r) => ({ id: r.id, name: r.name })) }; })()");
       const value = response.result?.result?.value;
-      if (value) return JSON.parse(value);
+      if (value && value.results) return JSON.parse(value.results);
+      for (const req of (value && value.requests) || []) {
+        if (deliveredBytes.has(req.id)) continue;
+        deliveredBytes.add(req.id);
+        let b64 = null;
+        let error = null;
+        try {
+          b64 = readFileSync(join(work, req.name)).toString("base64");
+        } catch (err) {
+          error = String((err && err.message) || err);
+        }
+        if (error === null) {
+          await evaluate(`window.__rtDeliverBytes(${req.id}, ${JSON.stringify(b64)})`);
+        } else {
+          await evaluate(`window.__rtFailBytes(${req.id}, ${JSON.stringify(error)})`);
+        }
+      }
       await sleep(300);
     }
     throw new Error(`${name}: no results block after 120 s`);
@@ -218,7 +236,42 @@ async function runPhase(html, name, port) {
 }
 
 const DRIVER_PREAMBLE = `
-const fetchBytes = async (name) => new Uint8Array(await (await fetch(name)).arrayBuffer());
+// Byte delivery rides the driver's debugging channel, not a page fetch:
+// the driver sources each named file on the Node side and resolves the
+// page's pending request with its bytes. A relative fetch under file://
+// is refused by the headless shell the repo's pinned Playwright installs
+// (build 1169, Chromium 136) though the newer build 1260 permits it, so
+// the channel the proofs ride cannot stand on the page's fetch.
+const __rtByteResolvers = new Map();
+let __rtByteSeq = 0;
+window.__rtByteRequests = [];
+const fetchBytes = (name) => new Promise((resolve, reject) => {
+  const id = ++__rtByteSeq;
+  __rtByteResolvers.set(id, { resolve, reject });
+  window.__rtByteRequests.push({ id, name });
+});
+const b64ToBytes = (b64) => {
+  const bin = atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+};
+window.__rtDeliverBytes = (id, b64) => {
+  const entry = __rtByteResolvers.get(id);
+  if (!entry) return false;
+  __rtByteResolvers.delete(id);
+  window.__rtByteRequests = window.__rtByteRequests.filter((r) => r.id !== id);
+  entry.resolve(b64ToBytes(b64));
+  return true;
+};
+window.__rtFailBytes = (id, message) => {
+  const entry = __rtByteResolvers.get(id);
+  if (!entry) return false;
+  __rtByteResolvers.delete(id);
+  window.__rtByteRequests = window.__rtByteRequests.filter((r) => r.id !== id);
+  entry.reject(new Error(message));
+  return true;
+};
 const bytesToB64 = (bytes) => {
   let out = "";
   for (let i = 0; i < bytes.length; i += 0x8000) {
