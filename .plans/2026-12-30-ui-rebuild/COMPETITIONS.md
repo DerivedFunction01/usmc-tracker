@@ -1283,6 +1283,104 @@ portion; the named-sheet export amendment and the sheet
 instance of the P18 question close with it, as the
 study's section 5 records.
 
+### 22.6 Cure round 3: legend, icons, alignment
+
+Owner-commissioned on the winner's face: the badges and
+that class of marking to a legend instead, prose to icons
+for buttons, and a friction check wherever text stands
+thick enough to wrap. The sharpening named the first
+defect exactly: the badges are text, so their widths are
+whatever their words make them, and a column of them
+cannot align. One face cured (A); B and C stand as graded.
+
+The legend form. Two legends stand, each in the frame
+whose marks it keys. The Sheets list frame carries Kind
+(circle Inventory, square Shipment, diamond Work package)
+and State (Planned, Assembling, Shipped, Open, Frozen as
+colored dots). The display frame carries Sheets (the same
+three kind glyphs, re-keyed there because a tile can stand
+alone in a window with no list beside it; the re-keying is
+a priced keep, recorded below) and Line state (Contended,
+Short). Every per-line badge is gone: the DOM carries zero
+ui-badge elements where the graded face carried 30. A line
+carries a mark in a fixed 20px slot, never a sentence; a
+count stands in its own fixed tabular column under a
+column head (Lines, Overlap), never inside a badge.
+
+The alignment measure, the owner's defect priced in DOM:
+before, the list's badge left edges took 18 distinct
+positions across the nine rows and the desktop row heights
+stood at 34.3 and 62.6, the tall row a wrapped one. After,
+at desktop, tablet, and the forced 340 by 250 tile
+minimum, the kind marks' left edges, the Lines and Overlap
+columns' right edges, and the state marks' left edges each
+take exactly one value, and every list row stands 34 high.
+(Desktop: 326, 594, 662, 670. Tablet: 326, 632, 700, 708.
+Minimum: 326, 524, 592, 600.) The table's Sheets column
+carries its marks in two fixed slots (1369 and 1389 at
+desktop), the second slot standing only where a line
+carries two facts.
+
+Prose to icons. The three prose buttons (New, Export
+.xlsx, Clear) stand icon-only, borderless, each tooltip
+naming its act (New sheet, Export .xlsx, Clear). Sources:
+Lucide (plus, funnel, download), Lucide composites (Clear
+as funnel and x; Contended as sheet outline and baseline),
+kit glyph marks (the kind shapes and state dots). No
+svg-graphics-authored glyph was needed and no prose keep
+stands. The filter's standing count stands as a fixed 16px
+tabular figure beside the Filter button, no pill dress.
+
+The critic round and the second cure pass. A clean-context
+Challenge pass graded five claims: four stand (alignment,
+icons, friction, and the section 22 regressions, each
+re-verified, containment at tablet 794 against 803 among
+them), and the legend claim fell, FAIL, on two P1s. The
+conversion had dropped facts the badges carried: the short
+line's per-line Short stood nowhere (its Sheets cell empty,
+reading as merely unshared), and the marks keyed only the
+kind of a line's other sheet, its name (Motor Pool Count,
+Convoy Semiannual, SHIP-1017) standing nowhere on the face;
+one line's two badges (SHIP-1017, Contended) had collapsed
+into a single mark. Both P1s are cured in a second pass on
+the same face, and the cured claims stand on the
+re-measures recorded here, not on a further critic pass:
+the Short mark stands keyed under Line state; the two-fact
+line carries two marks in the column's two fixed slots;
+and every mark whose key does not stand in its own frame
+(the table's marks, the Panel strip's, the display head's
+state dot) carries the kit tooltip naming its fact, sheet
+names included. The list's own marks carry no tooltip:
+their key stands in the same frame, and the tooltip
+pseudo's overhang bought a standing scrollbar in the list
+for no information (the list's scroll box now measures
+equal, 398 against 398 at desktop).
+
+What stands open, at its price. The marks inherit the kit
+tooltip, and the tooltip pseudo stands in its host's scroll
+box: the table's tipped mark cells measure 73 to 80 of
+scroll against 56 of client, and the desktop table
+container 720 against 696. This is the kit's own data-tip
+signature, the same class section 22.5 priced as a
+kit-level micro-fix (the tooltip pseudo out of the scroll
+box); the marks' instance joins that owed act, and it does
+not block. Two P2s stand for the build, not for another
+mockup round: state is carried by dot color alone, and the
+hues do double duty across the two channels (warn is both
+Shipment and Assembling, violet both Work package and
+Frozen, accent both Inventory and Open), so the state
+channel wants a second dimension at build; and the table's
+Sheets column stands at the display frame's right edge,
+scroll-reached at tablet, the adopted form's known price
+from 22.1. At the 340 minimum two long sheet names
+ellipsize in their cell rather than wrap or paint over the
+count columns; the name stands whole in the display title
+and the Panel when the sheet is selected.
+
+**The slate as it stands after round 3: A at 88 with the
+legend, icon, and alignment cures landed on its face; the
+pick itself is unchanged and still the owner's.**
+
 ## 23. The viewer portion
 
 Commissioned under the owner input addenda (frontend track,
