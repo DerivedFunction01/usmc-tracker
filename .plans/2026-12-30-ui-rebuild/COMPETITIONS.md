@@ -1714,3 +1714,188 @@ compiler with exception tags; and the click-first
 re-separation standing as its own plan candidate at
 the prices at 23.6, under the owner's ruling that the
 better model wins over the schedule.
+
+### 23.8 The re-grade round: the three cured faces,
+graded clean
+
+Three clean-context Challenge rounds re-graded the
+faces 23.7 left ungraded, against the claims at 23.2
+and 23.4 and B's tablet claims at 23.1, on fresh
+captures and DOM measures at desktop 1440 by 900 and
+tablet 768 by 1024 (machine: this VM's headless
+Chromium, the slate's scoped local exception). The
+graders held none of the producing lane's reasoning.
+Grades: the states face's gray forms 70; B's cured
+tablet form 46, and B's slate grade revised 52 to 58;
+the picking face 54. Every conviction the round
+sustained is cured in the round, on the faces
+themselves, and re-captured and re-measured; the
+cured claims stand on those re-measures. This section
+discharges 23.7's ungraded list.
+
+The picking face (54; six claims stand, six fall)
+
+Standing: P1, P2, P3, P4, C3, C5.
+
+Fallen, and their cures:
+
+- C2 and P5: the pickable dress was compiled at
+desktop framing and worn at both widths, while the
+threshold reads on rendered size at the standing
+framing. At desktop the coolant tank rendered 30.1
+and wore tree-only dress; at tablet the intake
+rendered 19.9 and wore pickable dress, and the
+batteries 20.6 wore hover dress. The model now
+compiles the pick set per width class: P5's standing
+framing names the width the shell stands at, and the
+face carries both widths' sets. The width-sensitive
+units (intake, coolant tank, grille) change dress at
+the tablet breakpoint. Measured on the cured face:
+desktop pickable 15 of 16 (grille 24.5; the
+alternator belt alone tree only at 21.7); tablet
+pickable 11 of 16 (intake 19.9, alternator belt 8.6,
+batteries 20.6, coolant tank 13.3, grille 9.7). The
+batteries' tablet selection stands, reached by the
+tree; the threshold governs picking, never selection.
+Margins are thin (cooling 25.6 at tablet over the 24
+line; alternator belt 21.7 under it at desktop) and
+stand as measured.
+- C1: solid accent carried two meanings at wheel
+level (selection on the tire, an unlegended thin
+accent on the bolts), and the shell frame showed no
+selection exemplar, the batteries wearing hover dress
+while standing selected in the tree. The exemplars
+are separated: at shell level the hood carries the
+hover (dashed accent, one closed outline), the
+batteries carry the selection (solid accent), and
+the readout names the hood. Dress precedence stands
+recorded: selection over hover over pickable, one
+dress per unit. P7's shell instance stands on the
+hood; hulling a multi-part unit's outline is named a
+build obligation.
+- C4: the wheel level's pickable set is restated as
+tire, rim, lug bolts, and hub (the hub wore pickable
+dress and stood in the tree but outside the claimed
+set). The tire leaves selection dress for pickable
+dress; the lug bolts are the wheel frame's committed
+selection (tree row selected, crumbs stepped to Lug
+bolts) and wear solid accent at the selection
+weight; the bolts measure 26.8.
+- P6: the eye-off mark falls. Eye-off reads hidden
+in the kit's convention and muted reads disabled;
+its only disambiguation was a hover tooltip, absent
+on touch and in every capture. The mark is replaced
+by the record's named alternative: a per-level pick
+readout in the locator head, the level's pickable
+count and its tree-only units by name, stated per
+width. Rows stand unmarked and unmuted, present and
+selectable; the wheel frame's selected lug bolts
+row is itself tree only at shell level, the
+sanctioned tree path shown on the face. Six rows
+carried the mark (the three wheel children among
+them); all six stand unmarked. The front-right
+wheel's children now stand in the shell tree as the
+front-left's do. The depiction's non-pickable dress
+is restated to a visible recessive stroke
+(rgb(70,83,106)); the first-read dark dress
+(rgb(31,41,32) at 1px) read as absence of outline.
+- Census items recorded, not cured in the face: the
+shared bottom panel reflects the shell frame's
+selection only and reads stale beside the wheel
+frame; the shell frame carries a Plan tab with no
+wheel-frame counterpart. Both are study-face
+artifacts of the two stacked states.
+
+The face's grade stands at 54, graded on the
+pre-cure face; its claims as cured stand on the
+re-measures above.
+
+The states face: the gray forms (70)
+
+G1, G3, G4, G5 stand. G3 stands on source ground:
+the tire and rim groups carry the dim class at group
+level under the frame's fade class; the round's
+first evidence node sampled child opacity and missed
+the ancestor group, and stands corrected here. The
+part-depth frame's dress is verified on the round's
+full-height capture (1440 by 4200): tire and rim
+faded as a group, the bolts' accent ring standing,
+no tree row dimmed.
+
+G2 falls on its figure. The desaturated form renders
+at opacity 0.5 with grayscale(1), filter plus
+opacity, not "neutral gray at 0.55 by filter". The
+figure at 23.2 is corrected by this amendment: 0.5,
+filter plus opacity. The cure is the record
+correction; no face change stands behind it. The
+two forms' distinctness stands on the captures, and
+the desaturated form remains the priced toggle. The
+fade form's recorded weakness stands with G1: at
+0.16 the rest is present as a whole, its units not
+separately legible.
+
+One evidence gap the round named: the tall capture
+supplied to it ended inside the hover frame and
+never showed the part-depth frame; the full-height
+capture above closes it in the lane's evidence.
+
+Viewer B: the cured tablet form (46; B revised to 58)
+
+T1 stands as a mechanism: the column stacks. T2
+falls: the 444 figure named the frame and the editor
+row, not the stage (442), and the first cure traded
+the horizontal squish for a vertical one (stage 442
+by 251, frame 292, both under the 340 per-axis
+minimum for the class; the stage frame's inline
+min-width: 0 waived the width floor on the element
+the claim cites). T3 falls: the side column's 300px
+cap cut the locator above its selected row, the
+selection standing only behind an unannounced
+internal scroll; the "0 clipped" measure read
+horizontal clipping per row, not visibility. T4
+stands fallen as recorded at 23.1: the selection
+ring was frame-placed, and the Panel strip carries
+no datasheet in B.
+
+Cured in the round: the stage frame's grow is a
+class the tablet query releases, not an inline
+style; at tablet the editor row sizes to its content
+inside the frames column's standing scroll, the
+stage stands at 442 by 340 and its frame at 444 by
+381 (at or over the minimum on both axes), the
+column cap is removed, and the locator's selected
+row stands in the flow below the details card. The
+selection ring and its clip are recomputed from the
+picked group's measured bounds (the wheel group's
+cluster in the symbol, carried to the stage as the
+ellipse at 341, 267, radii 32 by 36, replacing the
+placed circle at 333, 253, 31); the ring bounds the
+wheel in the captures at desktop and at tall aspect.
+The datasheet's home stands as B's form (the
+in-editor details card), priced in the grade.
+
+Census item recorded against B: on the tablet face
+the selection's name stands four times (details
+card, locator, panel strip, status breadcrumb) and
+On hand twice, unpriced repeated text, carried as a
+build-stage note rather than cured in the face.
+
+B's slate grade is revised from 52 to 58 on the
+cured form's re-measures: the width squish that
+priced the 52 is gone, the vertical minimum and the
+locator's visibility are cured, and the ring is
+bounds-computed; the datasheet's home and the
+repetition stand against it.
+
+What stands, updated
+
+Arrangement A (68) stands as the ratified default;
+B stands at 58 as the priced saved-view alternative.
+The gray forms stand as graded: opacity fade the
+standing form, desaturation the priced toggle at 0.5
+by filter plus opacity. The picking model P1 to P7
+stands with per-width compiled pick sets, dress
+precedence (selection over hover over pickable), the
+locator-head pick readout in place of the eye-off
+mark, and the wheel-level set of four (tire, rim,
+lug bolts, hub).
