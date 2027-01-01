@@ -1,6 +1,6 @@
 /* The round-trip proof (STATIC-DEPLOYMENT.md, MVP proof points */
 import { spawn } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,9 +11,33 @@ import { buildSyntheticRoundtripPacks } from "./roundtrip-fixture.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const STATIC = join(HERE, "..");
-const DEFAULT_SHELL = join(homedir(),
-  ".cache/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell");
-const SHELL = process.env.CHROME_PATH || (existsSync(DEFAULT_SHELL) ? DEFAULT_SHELL : "/usr/bin/chromium");
+// The shell the repo's Playwright installs: its cache directory is
+// revisioned per Playwright build and the binary's inner path differs
+// between builds (chrome-linux/headless_shell in the build the repo's
+// pinned Playwright installs, chrome-headless-shell-linux64/
+// chrome-headless-shell in newer builds), so the fallback scans the
+// cache for either form instead of naming one build's path.
+const PLAYWRIGHT_CACHE = join(homedir(), ".cache", "ms-playwright");
+const SHELL_INNERS = [
+  "chrome-headless-shell-linux64/chrome-headless-shell",
+  "chrome-linux/headless_shell",
+];
+function installedHeadlessShell() {
+  let dirs = [];
+  try {
+    dirs = readdirSync(PLAYWRIGHT_CACHE)
+      .filter((d) => d.startsWith("chromium_headless_shell-"))
+      .sort();
+  } catch { /* no Playwright cache yet */ }
+  for (const dir of dirs.reverse()) {
+    for (const inner of SHELL_INNERS) {
+      const candidate = join(PLAYWRIGHT_CACHE, dir, inner);
+      if (existsSync(candidate)) return candidate;
+    }
+  }
+  return null;
+}
+const SHELL = process.env.CHROME_PATH || installedHeadlessShell() || "/usr/bin/chromium";
 
 const population = process.argv.includes("--population")
   ? process.argv[process.argv.indexOf("--population") + 1]
