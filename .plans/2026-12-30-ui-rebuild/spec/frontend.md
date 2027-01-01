@@ -670,6 +670,62 @@ under the priced-keep discipline applied to settings
 exactly as to text: a toggle stands only where a user
 plausibly flips it in ordinary use.
 
+### Viewer portion: the hybrid arrangement (round 24)
+
+The default arrangement's candidate is the hybrid of
+COMPETITIONS.md section 24, graded 72 against the
+ratified default's 68 on the owner's stated grounds:
+the composed window (viewer large, details and locator
+right, stats bottom) in its cured form, carrying the
+wheel treatment, the media surface, and the mini
+viewer below. The ratified default view of section 14
+stands as the prior ratified form in the record; the
+composition model is untouched, and every surface in
+the hybrid stays placeable under it.
+
+The wheel treatment is the level-two dress discipline
+for any node's own diagram: the parent groups wear
+the fade dim, the selected child stands in accent
+with a dashed preview ring, and the locator carries
+the node's children under the selection with the
+preview row held out of the dimming. The form is
+C's, taken by measure in section 24.2, and it governs
+wherever a level-two diagram stands, not only the
+wheel.
+
+The media set's home is restated. The drill-down
+passage above placed the set's home in the Panel;
+that placement does not stand. For a node with a
+depiction, the set stands in the side column as a
+media surface of additional assets beside the
+depiction: diagrams ahead of photographs, the manual
+page carrying page movement in the column and an
+expand act into the stage, the PDF manual carrying
+the expand act; the depiction standing in the stage
+does not re-stand in the surface. For a node with no
+depiction, the fallback form stands: the set is the
+view, assembled in the stage, and the Panel records
+Depiction: None. The Panel keeps the datasheet and
+the Depiction field and carries no media section. One
+media set, two standings by depiction presence, no
+duplicated home.
+
+The mini viewer stands in the main stage's
+bottom-left corner below shell level. At one level
+deep one mini stands, showing the shell with the
+drill target marked. At two or more levels deep the
+ancestor strip stands: one mini per ancestor, ordered
+outermost first, each showing its own level with the
+descendant on the drill path marked from that
+descendant's bounds, computed in the depiction's own
+coordinate space. Each mini carries one swap act
+exchanging that ancestor's view with the main view;
+selection and drill state survive the swap unchanged.
+No mini stands at shell level, and the mini carries
+no control set beyond the swap act: the viewer's
+mode, framing, visibility, and zoom acts apply to the
+main view.
+
 ## Displays: priced forms
 
 Display switching: the standing frame tabs win

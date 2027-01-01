@@ -1997,3 +1997,353 @@ precedence (selection over hover over pickable), the
 locator-head pick readout in place of the eye-off
 mark, and the wheel-level set of four (tire, rim,
 lug bolts, hub).
+
+## 24. The hybrid round: B's arrangement, C's wheel treatment, the media surface, the multi-level mini viewer
+
+### 24.1 Commission and grounds
+
+Owner ruling on the section 23 collage, 2027-01-01
+17:50 EST, with two refinements the same hour. B looks
+better. A's falls are the grounds: the Humvee in A's
+side Context viewer is too tiny (section 23.1: the
+Context stage at 300 wide against the viewer's 340
+frame minimum, section 23.8) while the side arrangement
+takes a lot of space. B takes the thing C has for the
+wheel. Choosing one form does not bar a mini viewer,
+on the game minimap's form: zoomed in from the shell,
+a mini viewer shows where the zoomed part sits in the
+whole, the big wheel up front in the main view and its
+location visible in the mini, with a swap-views act
+between them. Refinement one (17:51): the standing
+home for the selected node's connected media is
+settled inside B's side column, as additional assets
+on the side. Refinement two (17:51): the mini viewer
+is refined into a multi-level sub-round, because
+drill-down is layered (shell, assembly, component) and
+context exists at several levels at once. Delivery
+(17:52): parallel passes, clean-context grading, no
+leakage credit between passes; the best final version
+plus a big screenshot.
+
+The candidate built is viewer-hybrid.html: B's
+composed window (viewer large, details and locator
+right, stats bottom) in B's cured form of section
+23.8 (stage minimum 340 in force, side column at
+natural height under the scroll discipline), carrying
+four states on one face: S1 shell level, the wheel
+committed at shell framing; S2 the wheel at level
+two under C's treatment, with the shell mini standing;
+S3 a depiction-less node (Fording kit) under the
+fallback standing; S4 a three-level drill (Fan) under
+the sub-round's winning mini form.
+
+### 24.2 What was taken from C for the wheel
+
+Taken, named, with the measures that show identity
+and not resemblance:
+
+- The level-two surface itself: C's parts diagram,
+  viewBox 0 0 240 240, three groups (tire, rim, bolts)
+  where the tire and the bolts wear the fade dim at
+  opacity 0.16 and the rim stands undimmed, carrying
+  an accent stroke and a dashed preview ring at r70,
+  dasharray 6 4; bolts 8 at r7 on a radius of 34, hub
+  r14 under the dim.
+- The locator, transplanted whole: 19 rows, the
+  wheel's children standing under the selection (Tire
+  dimmed 0.42, Rim as the preview row held out of the
+  dimming at opacity 1, Lug bolts dimmed 0.42),
+  non-path rows dimmed 0.42, selection Wheel, front
+  left.
+- C's frame tab order for the drilled state (Plan
+  active over 3D).
+
+Not taken: C's layer select (the layers' home is the
+filter facet, section 23.3) and C's Primary Side Bar
+locator placement (the hybrid's locator stands in B's
+side column).
+
+A clean-context Challenge pass verified the take
+element by element against viewer-c.html: viewBox,
+group opacities, ring radius and dash, and the locator
+row for row measure identical. Two carriage
+divergences stand as P3s: the preview row sits at the
+locator region's fold in the hybrid's column (the
+tree-scrolls-selection-into-view obligation of section
+23.8 carries it at build), and C's Panel named the
+preview where the hybrid's Panel carries the Depiction
+field instead.
+
+### 24.3 The media surface and the two standings
+
+The rule: one media set, two standings by depiction
+presence. For a node WITH a depiction, the set stands
+in B's side column as a media surface of additional
+assets, bound to the standing selection: the node's
+SVG diagram ahead of its photograph (the diagram is
+the authored rendition; the rendition order in the
+pack record governs where it speaks), then the manual
+page, then the PDF manual. The depiction standing in
+the stage does not re-stand as a media row: the
+surface carries the set minus the standing depiction
+(S1, stage at shell, carries the wheel diagram row,
+four rows; S2 and S4, stage at the node's own diagram,
+carry three). For a node with NO depiction, no side
+surface stands: the fallback face's form stands, the
+media assembly is the view in the stage, and the
+Panel records Depiction: None (S3; its Panel also
+carries the media count, the fallback's own standing
+form, byte-identical to viewer-fallback.html).
+
+The manual page is a readable surface, not a card:
+its row carries a page thumbnail and page movement in
+the column (previous, page number, next) and an
+expand act, Open in stage, which is the swap-form the
+mini viewer work prices; the PDF manual carries the
+same expand act. Legibility stands on the expand act,
+not on the column's width. Media items carry their
+real names and kinds (the fallback's discipline); no
+explanatory prose stands anywhere in the surface.
+
+The Panel's media relation: the Panel keeps the
+datasheet and the Depiction field, and no media
+section. The booking-2 passage that placed the media
+set's home in the Panel is restated by this round
+(section 24.8).
+
+Carriage: the side column is a flex stack (datasheet
+card, locator head, the locator tree as the column's
+internal scrolling region, the media surface
+flex-none at the column's foot), so the media surface
+stands on the first-read face in every state that
+carries one, verified by measure at 1440 by 900 (the
+surface's box inside the column's box, unscrolled).
+The price is the tree region's height (about 200
+against B's 450): the column's scroll discipline and
+the selection-into-view obligation carry the rest.
+
+### 24.4 Mini viewer research leg
+
+Mechanisms, one line each, from shipped tools:
+
+- Old School RuneScape: a small overview inset stands
+  beside the main view carrying a target rectangle for
+  the main viewport; clicking the inset moves the
+  view.
+- Guild Wars 2 and World of Warcraft minimaps: marks
+  stay size-constant at every zoom level, and the
+  marker glyph carries the level difference, not size.
+- Essential Anatomy and Complete Anatomy: a breadcrumb
+  trail stands over the depiction, and tapping a
+  parent in the trail selects that parent in place.
+- Web Image Monitor (medical imaging): one standing
+  miniature of the whole series carries the current
+  slice's marker; a single miniature, never a stack.
+- Slice WIM: the miniature carries a position line for
+  the working slice, the same single-miniature form at
+  slice depth.
+- 3DEXPERIENCE assembly navigation: pictorial
+  breadcrumbs stand in the graphics area's lower-left,
+  one per ancestor, each a small depiction of its own
+  level.
+- Siemens NX: the displayed part and the work part are
+  distinct standings; context is the displayed part,
+  work happens in the work part, and the two exchange
+  by act.
+- Leaflet and map insets generally: the overview map
+  is a separate, simpler rendering at its own scale,
+  never a recursive copy of the main map.
+
+Candidate (d), nested insets (a mini inside the
+mini), is named and dropped. The ground first stated
+for the drop, want of shipped precedent, does not
+stand alone: the corpus records the minimap itself as
+divergent across tool families, so precedent-absence
+applied consistently would convict every candidate.
+The drop stands on the measured ground: nesting
+compounds the mini scale factor (0.62 to 0.76 per
+level, measured in the sub-round), so a second inset
+level renders the fan mark at about 40 px and a third
+at 25 to 30 px with its stroke falling toward 1.9 px,
+spending exactly the mark-legibility axis the
+sub-round was scoped to protect. The census gap is
+recorded with it: no corpus entry prices recursive
+picture-in-picture as such.
+
+### 24.5 The single-mini form, as commissioned
+
+The mini viewer is a depiction surface standing in
+the main stage's bottom-left corner (8 px in from the
+stage's left and bottom edges), showing the parent
+level at its own framing with the drill target marked
+from the target's bounds in the depiction's own
+coordinate space. It stands when the main view is
+drilled below the level it shows; at shell level no
+mini stands, under the viewer's visibility control
+family (the mini's standing follows the Context
+standing of that family). One swap act stands on each
+mini: it exchanges the main and mini contents, main
+taking the mini's framing, the mini taking the
+drilled view, and back; selection and drill state
+survive the swap unchanged. The mini carries no
+second control set: mode, framing, visibility and
+zoom acts apply to the main view; the mini carries of
+its own only the swap act and its level name. Its
+size is a priced keep: 208 wide for a landscape
+depiction, 184 for a square one, marks size-constant
+in the minimap form.
+
+The hybrid's S2 carries this form at one level deep:
+the Shell mini, the wheel marked by an ellipse at the
+front-left wheel's bounds (section 24.6 for the
+coordinate-space cure those bounds needed).
+
+### 24.6 The multi-level sub-round
+
+Candidates built as faces on the same drill sequence
+(shell, Powerpack assembly, Fan), viewer-mini-a/b/c
+.html: (a) cascade, one mini showing the immediate
+parent, swap cascading level by level; (b) ancestor
+strip, one mini per ancestor standing at once along
+the stage's bottom, shell first; (c) breadcrumb
+switch, one mini with a segmented control (Shell,
+Powerpack) over which ancestor it shows.
+
+First grading (clean-context Challenge, axes M1
+simultaneous two-level context, M2 mark legibility,
+M3 act cost per level change, M4 standings at shell
+level and one deep, M5 footprint against the stage):
+A 55, B 58, C 61, C the winner. Headline finding: no
+candidate as first built satisfied M1; the standing
+face showed at most one spatial relation in A and C,
+and B, the only simultaneous form, carried a P1: its
+Shell mini's Powerpack rectangle was misregistered
+against the vehicle, the majority of the box enclosing
+empty space.
+
+The P1's class is the frame-placed mark under a
+symbol remap, the defect family of sections 23.1 and
+23.8 in a new form: the mark was drawn in the outer
+cropped viewBox's coordinates over a use of the iso
+symbol whose own viewBox (0 0 720 480) remaps the
+vehicle into that viewport, so mark and depiction
+passed through different transforms. The same class
+was then found in the hybrid's own S2 wheel ellipse:
+the value carried into the build (centre 341, 267,
+radii 32 by 36) stands in viewer-b.html's stage space
+(viewBox 40 90 640 340 over a dimensionless use), not
+in the symbol's space; in symbol space the same
+wheel's bounds are centre 384, 377, radii 36 by 51,
+by the measured transform (720/640, 480/340),
+capture-verified against the symbol at native size.
+
+Cure, at the owning level: every shell depiction
+instantiates the symbol with explicit width 720
+height 480, so the symbol's own space is the rendered
+space, and every mark is computed from its target
+group's bounds in that space (the hood rectangle is
+the HOOD group's measured bounds, 318.7, 210.7,
+282.3, 159.4, to the tenth of a unit). Re-grade
+(clean-context Challenge, B and C; A not re-opened):
+both registration claims stand, the P1 is closed, and
+the grades move to B 66, C 61. Winner: the ancestor
+strip, by 5, winning simultaneity, mark legibility
+(two marked levels against one), act cost, and the
+containment reading, and losing the footprint axis
+heavily.
+
+The composed rule that stands: at shell level no mini
+stands. One level deep, one mini stands (the shell,
+the target marked). Two or more levels deep, the
+ancestor strip stands: one mini per ancestor, ordered
+outermost first along the stage's bottom, each
+showing its own level at its own framing with the
+descendant on the drill path marked from that
+descendant's bounds, each carrying its own swap act
+exchanging that ancestor's view with the main view.
+The strip is the (b) form; the cascade's swap and the
+breadcrumb's segment switch do not stand.
+
+The winner's falls, standing: at tablet (stage 442 by
+340) the strip measures 38.7 percent of the stage's
+area and 77.4 percent of its width and occludes the
+stage diagram's lower half, a P2 and the first cure
+target a later round spends on; the nearer mini is
+narrowed to 150 wide against the shell mini's 184, an
+inverted emphasis, P3 (its mark stays legible at that
+size); the strip's two swap buttons are identical in
+glyph and label, disambiguated only by their heads,
+P3. At desktop the strip prices at 13.7 percent of
+the stage, a payable price for standing context.
+
+Census gaps the sub-round recorded: no leg measures
+mark registration where a symbol viewBox intervenes
+(both P1s were caught by crop inspection, not by an
+enumerated leg); no leg prices a depiction re-standing
+as a media asset at thumbnail size (section 24.3's
+exception rule answers it for this family); the fan
+ring in the Powerpack mini was judged by eye, its
+registration unmeasured, the class named unmeasured
+mark registration beyond the cured pair.
+
+### 24.7 The hybrid grading
+
+Clean-context Challenge over the hybrid against A and
+B on the arrangement axis, scoped to the wheel
+treatment's fidelity to C, the media placement as its
+own axis, and the mini viewer's single form. Claims:
+H1 arrangement stands, grade 72 (A 68, B 58, C 58
+standing): both of A's named falls are disposed of,
+the primary stage measuring 804 by 528 in all three
+depiction states with no Secondary Side Bar anywhere
+on the face, and A's Panel-datasheet virtue surviving
+in the side card's fuller datasheet. H2 wheel fidelity
+stands (section 24.2). H4 the mini viewer's single
+form stands. H3 media placement fell in part at first
+read: the expand act stood on the PDF row only; S1's
+Panel omitted the Depiction field; the media surface
+stood below the side column's fold; S2's first media
+row re-stood the stage depiction at thumbnail size;
+S1's locator tree stood headless. The cure pass
+answered all five in the build (sections 24.2 and
+24.3 carry the cured forms), and a clean-context
+cure-verification pass confirmed all six cure claims
+standing (the five, with the no-duplication claim
+counted across S2 and S4), the stood claims
+unregressed, and no new defect introduced. The S2
+wheel mark's registration defect (section 24.6) was
+found and cured after that verification; its cure
+stands verified in the sub-round's re-grade (R2).
+
+Behaviour beyond static proof (the swap acts'
+dynamics, the expand act's stage exchange, page
+movement) is ungraded under the standing behaviour
+deferral and is named as such.
+
+Falls standing against the hybrid at the round's
+close: the strip's tablet footprint P2 and duplicate
+swap buttons P3 (inherited from the winning form,
+section 24.6); the preview row's fold position P3
+(section 24.2); S3's stage cards carry glyphs, not
+the media themselves, the fallback's recorded defect
+at section 23.3, inherited uncured; S3's side column
+leaves about 125 px of dead space at its foot, the
+only column with no media surface to take the
+remainder, observed in cure verification, cosmetic.
+
+### 24.8 Decision and restatement
+
+The hybrid grades 72, at or above B (58) and above A
+(68): the default arrangement's candidate changes to
+the hybrid, on the owner's stated grounds (section
+24.1). A stands as the prior ratified form in this
+record; its falls are named at section 23.1 and in
+section 24.1. The viewer portion of spec/frontend.md
+is restated accordingly: the default arrangement, the
+wheel treatment as the level-two dress discipline,
+the media set's home (restating the booking-2 passage
+that placed it in the Panel), and the mini viewer rule
+of section 24.6. Faces: viewer-hybrid.html (the
+winner, S4 carrying the strip), viewer-mini-a.html,
+viewer-mini-b.html, viewer-mini-c.html (the sub-round
+candidates, of record).
