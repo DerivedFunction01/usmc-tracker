@@ -789,12 +789,33 @@ mini plus a chip counting and, on its expand act,
 naming the hidden ancestors), with an auto-expand
 preference in the locator head standing OFF by default.
 Expanded, the deeper minis stand outermost first in a
-horizontally scrolling region; the strip never wraps
-and never shrinks a mini below its standing size (208
-wide for a landscape depiction, 184 for a square one,
-184 for every mini at tablet width). Each mini shows
-its own level with the descendant on the drill path
-marked from that descendant's bounds, computed in the
+horizontally scrolling region with the shell mini
+pinned outside it; the strip never wraps and never
+shrinks a mini. Every mini stands at one size, 184 by
+176, the shell mini and the deeper minis alike, at
+desktop and tablet widths alike. A scrolled standing
+is a real scroll position snapped to a mini boundary,
+so the first mini in view stands whole and a partial
+mini stands only at the region's far edge. The strip's
+controls stand in a pinned chip column at the shell
+mini's right: a collapse chip carrying the collapse
+act alone, with no count in the expanded standing; a
+hidden chip, standing only while a mini is hidden by
+its hide act, whose count is the hidden count and
+whose restore act names the hidden minis; and a
+position chip, standing only while the strip is
+scrolled, whose left and right counts are computed
+from the live scroll geometry at the current width.
+At tablet width the chip column leaves the flow and
+overlays the strip's top-right corner, so the track
+keeps a whole mini. Each track mini's head carries
+its swap act and its hide act beside it; a hidden
+mini returns by the hidden chip's restore act, and a
+collapse-hidden ancestor returns by the collapsed
+chip, whose count is the hidden count there
+(`COMPETITIONS.md` section 29). Each mini shows its own
+level with the descendant on the drill path marked
+from that descendant's bounds, computed in the
 depiction's own coordinate space; at place level the
 mark is zone-grained, standing on the zone containing
 the drill target. A mark outside its mini's framing
@@ -802,15 +823,15 @@ stands as an edge indicator at the target's projected
 position, a button whose act frames the target in the
 mini. A level carrying no depiction takes the name
 form: its mini carries the level's name and its count,
-no depiction and no mark. Each mini carries one swap
-act exchanging that ancestor's view with the main view,
+no depiction and no mark. Each mini carries one swap act
+exchanging that ancestor's view with the main view,
 bringing a scrolled-out mini into view as part of the
 act; selection and drill state survive the swap
-unchanged. No mini stands at place level, and the mini
-carries no control set beyond the swap act: the
-viewer's framing, visibility, and zoom acts apply to
-the main view (`COMPETITIONS.md` sections 26.1 to
-26.3 and 28.2).
+unchanged. No mini stands at place level, and a mini
+carries no control set beyond its swap and hide acts:
+the viewer's framing, visibility, and zoom acts apply
+to the main view (`COMPETITIONS.md` sections 26.1 to
+26.3, 28.2, and 29).
 
 The drill-path cascade is one datum with more than one
 display form. The locator tree is its standing text

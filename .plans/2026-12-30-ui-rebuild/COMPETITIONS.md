@@ -3703,3 +3703,204 @@ Faces: viewer-places.html (twelve states, PL1 to PL12).
 Captures: per-state 2x under winner-html/shots-2x
 (viewer-places-pl01 to pl12), the full face at
 winner-html/viewer-places-full.png.
+
+## 29. The strip cure round: one size, the aligned scroll, controls P, the bottom account
+
+The owner's findings on the delivered captures
+commissioned this round: in the overflow capture the
+first mini looks cut off; the minis should all be one
+size; the strip takes up a lot of space and its scrolling
+representation is in question; closing minis reads hard,
+so the controls' placement is open; and a big gap stands
+from the bottom rail down, its reclamation unmeasured.
+The round's first lane ended without a report. Its
+candidate face (variants A to E) and probe measures stood
+in its scratch and were adopted as the round's candidate
+set by the recovery lane; nothing from that lane was
+claimed as done. Two further candidates (F, G) were built
+against the scrolled state the first set had quietly
+dropped. A clean-context Challenge pass graded the whole
+set (verdict at the lane record): five claims stand, two
+fall, and the falls are cured in the shipped form under
+the winning combination's conditions, each condition
+named below with its cure.
+
+### 29.1 The cut-off owns to the face
+
+Standing T1, measured: the scroll region stands at
+clientW 572 with scrollLeft 0, and its track carries a
+transform of minus 150px, so the Powerpack mini stands
+150px left of the region's edge at visible fraction
+0.185, its body passing underneath the pinned Shell mini.
+The delivered capture showed the same sliver the measure
+describes, at both widths, to the pixel. The defect is
+in the face, not the capture: a transform-shifted track
+under a pinned shell, with no aligned rest position. The
+cure is the aligned scroll of section 29.3.
+
+### 29.2 One size
+
+Every mini stands at 184 by 176, the shell mini and the
+deeper minis alike, at desktop and tablet widths alike.
+The standing non-uniformity (Shell 208 by 188.3 against
+track minis 184 by 213, bottoms and tops misaligned) is
+gone in every cured state, DOM-measured identical across
+each strip. The size's basis is the mark-legibility
+floor: at 184 wide the marks are computed in each
+depiction's own space and read at the same size class as
+at 200 (the 200 by 192 variant bought no legibility
+threshold, cost 16px of strip height, dropped the Fan
+mini's visible fraction from 0.714 to 0.417, and did not
+exist at tablet, where its own CSS forced it back to
+184). The stale inline widths on the standing minis are
+deleted; the size stands in one CSS rule. The T2
+comparison face keeps its section 26 form under a scoped
+legacy rule in the face, so the comparison evidence is
+not rewritten; the exemption is a record device, not a
+build form.
+
+### 29.3 The aligned scroll and the scroll signal
+
+A scrolled standing is a real scroll position snapped to
+a mini boundary. In cured T1 the region's scrollLeft is
+192, one mini plus its gap: Powerpack stands wholly out
+at the left, Cooling and Fan stand whole, Blades stands
+partial at the right edge at 0.783, which is the ordinary
+scroll affordance. No mini stands at a sliver fraction
+at either edge at either width; at tablet (768) the same
+scrollLeft leaves Cooling whole in a 224 client, Fan
+partial at the right, Blades out. The transform fake is
+rejected as a build form: the scrollbar thumb agrees
+with the track because the scroll is real, and snap
+alignment makes an unsnapped sliver state unreachable.
+Scroll signal: the priced thin scrollbar stands, and a
+position chip stands while the strip is scrolled, its
+two counts the levels not fully shown at the left and
+the right. The chip's count is computed from the live
+scroll geometry at the current width, never authored:
+the static authored chip fell in grading (truthful at
+desktop, false at tablet, where the same text stood
+against three minis beyond the edge). The faces carry
+the computed value per width class (desktop reads
++1 / +1, tablet +1 / +2, both measured true against the
+cured geometry); live computation is the build
+obligation the chip ships under. The edge fade is
+rejected as a form: it paints over the partial mini's
+depiction, spending the mark area it signals about.
+
+### 29.4 Controls P, with the return paths on the face
+
+Controls P wins over Q. Q hid the collapse act inside the
+shell mini's head, dressed identically to the swap act
+beside it, carrying no count and no extent; it falls on
+naming, dress, and extent. P stands as a pinned chip
+column at the shell mini's right, at the head line, in
+this order: the hidden chip, standing only while a mini
+is hidden by its hide act; the collapse chip; the
+position chip of section 29.3. The collapse chip carries
+the collapse act alone: no count stands in the expanded
+standing, because the first candidate set's counted chip
+read as a hidden count in a state where nothing was
+hidden. The hidden chip's count is the hidden count, and
+its restore act names the hidden minis in its tooltip.
+Each track mini's head carries its swap act and its hide
+act beside it; the partial mini at the region's edge
+carries its hide act under the clip, reachable when the
+mini is scrolled into view, as its swap act already was.
+A new state, T5, renders the hide-hidden standing:
+the Fan mini stands hidden by its hide act, the track
+carries Powerpack, Cooling, and Blades, and the hidden
+chip reads 1 with the restore act naming Fan. The
+collapsed chip of section 26.2 stands unchanged: there
+its count is the hidden count and its act names the
+hidden ancestors. At tablet the chip column leaves the
+flow and overlays the strip's top-right corner, so the
+track keeps a whole mini (section 29.3's 224 client
+against the 143 the in-flow column left in grading,
+where no track mini stood whole). In the hybrid's S5
+the collapse act moves out of the Powerpack mini's head
+into the same chip column, so the act has one home in
+every expanded standing.
+
+### 29.5 Footprint, before and after
+
+One basis throughout: the strip box against the stage
+box (804 by 528.1 desktop). T1 expanded, desktop: 788 by
+225, 41.8 percent of stage area, before; 788 by 188,
+34.9 percent, after. The 37px return is the uniform
+height (176 against the standing 213 track height) plus
+the scrollbar's 12. Tablet, on section 26's basis: 63.7
+percent of stage area before, 53.2 after, the width
+share unchanged at 96.3, the strip spanning the stage by
+design. The collapsed default (T4) drops from 188.3 to
+176 in strip height. The stage itself is unmoved in
+every state.
+
+### 29.6 The bottom account
+
+Measured per state, desktop, both faces, from the bottom
+rail to the frame's foot. The frame stack is tight where
+it was accused: the stage meets the stats frame across
+13px of frame separation, which stands; the stats
+content fills its frame (its 40px head earns its
+standing, carrying the frame's title and acts); the
+middle band meets the Panel flush, and the Panel meets
+the Status Bar flush. Three gaps stood, each disposed:
+
+- The Panel interior: 58.7 to 60.8px dead below the
+  Panel's only row, in every state of both faces.
+  Disposition: assigned, on the critic's conditional
+  standing. The Panel is a 96px shell constant shared
+  with the canonical shell, and at fixed depiction
+  aspect the freed height has no stage to grow into,
+  the stage being width-bound. Its body is the
+  datasheet expansion's home under the data-a form.
+  The premise is load-bearing and named: if the data-a
+  expansion does not home in this Panel body, the
+  assignment collapses and the 60px reverts to unpriced
+  dead space, to be shrunk in these faces.
+- The primary sidebar: its tree ended 519.7px above the
+  region's foot in every state. Disposition: reclaimed.
+  The tree is the sidebar's internal scrolling region
+  and now flexes to the region's foot; the dead measure
+  after is 8px, the region's foot inset. The flexed
+  region paints no scrollbar where its content does not
+  overflow, the guard the critic set on the cure.
+- The fallback side columns: 124.7px dead at the foot in
+  S3 and 113 in S9. Disposition: reclaimed by the same
+  flex, the side column's tree taking the growth; the
+  dead measure after is 0 in both states, and the
+  flexed trees show more rows where they genuinely
+  overflow.
+
+Total reclaimed per state: 511.7px of sidebar height in
+every state, and up to 124.7px of side-column height in
+the fallback states, all of it to the trees' scroll
+regions. No gap survives unnamed.
+
+### 29.7 Grades and falls standing
+
+Variant grades on the round's axes (uniform size, the
+cut-off cure, scroll signal, controls, footprint): VA
+passes at rest and on footprint, its controls falling on
+the return path; VB falls on footprint; VC falls on
+signal (the fade); VD splits (chip truthful at desktop,
+false at tablet as authored); VE falls on controls;
+VF passes as the only honest cure of a scrolled state,
+under the conditions the shipped form meets (real
+scroll, computed chip, chip outside the mini heads, the
+tablet column recovery, the C7 chip cure); VG falls,
+the standing sliver annotated, not cured. Falls standing
+at the round's close: the position chip's live
+computation is a build obligation, the faces carrying
+its per-width computed values; the partial mini's hide
+act stands under the clip until the mini is scrolled
+into view, as its swap act did; behaviour beyond static
+proof (hide and restore dynamics, the collapse
+transition, swap-into-view under the real scroll) stands
+ungraded under the standing deferral. Faces:
+viewer-strip.html (T1 cured, T2 as graded under its
+legacy scope, T3 unchanged, T4 uniform, T5 new),
+viewer-hybrid.html (uniform minis in every state, S4
+and S5 carrying the hide act, S5's collapse in the chip
+column, the tree flexes in every state).
