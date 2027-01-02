@@ -247,7 +247,8 @@ priced in the master plan, Block 7, at 45 to 69 h in total.
 
 The record (one row per sheet): `sheet_id` (stable, never
 reused), `name` (the sheet's one name, standing in one place),
-`kind` (inventory, shipment, work_package), `pack_scope` (the
+`kind` (inventory, shipment, work_package, count, checklist),
+`pack_scope` (the
 pack it was authored against, with mounts named; provenance),
 `state` (the kind's lifecycle state, below), `definition` (the
 slice definition, below), `display_state` (the serializable
@@ -299,6 +300,21 @@ The kind extensions ride the same record:
   eligibility condition, not a transfer, and a package never
   edits its source sheets.
 
+- Count carries member rows in the expected role: each row's
+  `qty_claimed` is the quantity the count expects of the item.
+  A count sheet's lines are an expected set. Its lifecycle is
+  the template's own (Open, Closed as a template); the counting
+  stands in the session record, not on the sheet.
+- Checklist carries member rows in the check role, in standing
+  order, `qty_claimed` null on every row. A checklist sheet is
+  a template, pack-carried or authored; the checking stands in
+  the run record, not on the sheet.
+
+An inventory or shipment sheet is never a count scope: its
+lines are holdings or allocations, not an expected set. Import
+identity is unchanged; a sheet arrives with its kind standing,
+and a session claims the sheet without reclassifying it.
+
 Home: sheet records are operational state, not pack data.
 They stand in the StateStore surface (B18) as its second
 specified citizen beside the view record, one CAS put under
@@ -330,6 +346,33 @@ sheet's export carrying the notes of its standing items is
 a deferred leg, priced 1 to 2 h: a Notes column on the
 sheet export's Items tab fed from the StateStore, marked
 as operational data in _META.
+
+Count sessions and checklist runs: the StateStore surface's
+specified citizens stand: first the saved-view record, second
+the sheet record, third the note record, fourth the count
+session record, fifth the checklist run record.
+
+The session record: `session_id`; the scope (a count sheet id,
+or the pick definition that formed it); `pack_scope` and the
+`base_hash` the expected set froze against at open; the counter
+identity as recorded at open (copied from the operator's stored
+user info by the surface; the stored info itself is client
+convenience state and no served record reads it); `state`
+(Open, Counting, Closed); per-line standings (the counted
+quantity, or uncounted; the coded variance reason standing at
+close); the finds (item id, counted quantity, coded reason);
+the sign-off pair (counter and verifier identities, never
+equal, with timestamps); and `recount_of` where the session is
+a recount, with its parent link standing on the parent as
+`recount_id` once opened. A closed session's lines are
+read-only; no act edits them.
+
+The run record: `run_id`; the checklist sheet id; the target
+(an item id or a place id); the checker identity as recorded at
+start; `state` (Running, Complete); per-line standings
+(checked, failed, unchecked) with failed lines carrying a
+reference to their note record; and the checker's sign with
+its timestamp at completion.
 
 Quantities: membership never moves a quantity by itself. Four
 claim strengths stand, and each kind uses the weakest that
@@ -697,8 +740,9 @@ the named-sheet export, stands at buildable precision under The
 sheet model, and its remaining forms stand at contract level);
 the StateStore surface
 (B18, whose first specified citizen is the saved-view record,
-whose second is the sheet record, and whose third is the note
-record; see the frontend track, Saved views, The sheet model
+whose second is the sheet record, whose third is the note
+record, whose fourth is the count session record, and whose
+fifth is the checklist run record; see the frontend track, Saved views, The sheet model
 above, and Notes above); per-publication documents
 volumes (B21, carried in adoption legs 1 and 2); access grants
 (B31); plate text inventories (B36, standing in the estate under
@@ -871,3 +915,38 @@ does not return); RP-427 (three q5-grouped SVGs failing strict
 XML parse on a raw ampersand); RP-428 (B39 above); SN-01 (held
 open for the owner's ruling). The master plan's backlog carries
 the coverage census's gap rows with their register annotations.
+
+Standing restatements of the count and checklist gap rows:
+
+- G8 (count-session scopes): designed at COMPETITIONS 33.5.
+  Scope formation by sheet, place, zone, type, explicit pick,
+  and the single-item scope; the expected set is a served
+  derivation frozen at open against the base_hash, and the
+  close comparator reads the frozen set. Remaining leg: the
+  session record, the scope derivation, and the frozen
+  comparator, 8 to 12 h.
+- G9 (the count close family): designed at COMPETITIONS 33.5.
+  Blind entry with affirmative zero (a zero entered is a
+  counted line; an empty line is not), the frozen snapshot
+  comparator, coded variance reasons standing on variance
+  lines and finds at close, role-separated sign-off (counter
+  then verifier, identities unequal), lock at close, and
+  tolerance-triggered recount as a linked session over the
+  variance lines only (tolerance zero on an instance line, a
+  tenth of expected rounded up on a quantity line; tolerance
+  stands on the count programme's record). Stands inside the
+  G8 leg's price. The tiered cycle-count programme's cadence
+  surface is not designed; the programme record stands as
+  data the surfaces read.
+- G10 (count outputs): the exception report (the variance and
+  find derivation over closed sessions) and the closing
+  accounting (expected, counted, and variance totals by scope)
+  are served derivations, 4 to 6 h. The disposition
+  certificate and the printable count packet are document
+  legs, 3 to 5 h, named and not designed under the owner's
+  PDF deprioritization.
+- G27 (checklists, new): the checklist kind extension, the
+  run record, and the completion derivation (a run completes
+  when every line stands checked or failed and every failed
+  line carries its note), 5 to 8 h. Designed at COMPETITIONS
+  33.6.

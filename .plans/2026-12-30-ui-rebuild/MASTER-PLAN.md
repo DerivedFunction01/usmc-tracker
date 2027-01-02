@@ -335,6 +335,8 @@ one.
 - G24: the report and print suite.
 - G25: identity print fields.
 - G26: clock skew, and the storage-wipe export reminder.
+- G27: checklists (new; the checklist kind extension, the run
+  record, and the completion derivation).
 
 Residue standing beside the backlog (census Part 4, as amended
 by the competitions record): R1, R3, R4, R5, R10, R11, R15, R16,

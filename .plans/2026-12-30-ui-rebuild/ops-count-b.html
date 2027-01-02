@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candidate B - Count Sessions and Checklists</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; padding:24px; background:#e4e4e7; color:#18181b; font-family:-apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size:13px; line-height:1.35; }
+  .caption { max-width:980px; margin:22px auto 6px auto; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#3f3f46; }
+  .caption:first-child { margin-top:0; }
+  .frame { max-width:980px; margin:0 auto 8px auto; background:#fafafa; border:1px solid #d4d4d8; }
+  .titlebar { height:32px; display:flex; align-items:center; gap:12px; padding:0 10px; background:#f4f4f5; border-bottom:1px solid #d4d4d8; font-size:12px; }
+  .titlebar .app { font-weight:700; }
+  .titlebar .spacer { flex:1; }
+  .win { display:flex; gap:6px; }
+  .win span { width:10px; height:10px; border:1px solid #a1a1aa; display:block; }
+  .shell { display:flex; min-height:200px; }
+  .activity { width:44px; background:#f4f4f5; border-right:1px solid #d4d4d8; display:flex; flex-direction:column; align-items:center; padding:8px 0; gap:14px; }
+  .activity svg { display:block; }
+  .activity .on { outline:2px solid #2563eb; outline-offset:2px; }
+  .main { flex:1; min-width:0; display:flex; flex-direction:column; }
+  .statusbar { height:24px; display:flex; align-items:center; gap:16px; padding:0 10px; background:#e4e4e7; border-top:1px solid #d4d4d8; font-size:12px; }
+  .statusbar .path { display:flex; gap:6px; align-items:center; }
+  .statusbar .sep { color:#71717a; }
+  .shead { display:flex; align-items:flex-start; gap:12px; padding:10px 12px; border-bottom:1px solid #d4d4d8; background:#fff; }
+  .shead h2 { margin:0; font-size:14px; }
+  .shead .sub { display:flex; gap:14px; margin-top:3px; color:#52525b; font-size:12px; flex-wrap:wrap; }
+  .acts { margin-left:auto; display:flex; gap:8px; align-items:flex-start; flex-shrink:0; }
+  button, .btn { font:inherit; font-size:12px; background:#fff; border:1px solid #a1a1aa; padding:5px 10px; cursor:pointer; color:#18181b; }
+  button.primary { background:#18181b; color:#fff; border-color:#18181b; }
+  button:disabled { background:#e4e4e7; color:#71717a; border-color:#d4d4d8; cursor:default; }
+  .badge { display:inline-block; min-width:18px; text-align:center; background:#b91c1c; color:#fff; font-size:11px; font-weight:700; padding:1px 5px; margin-left:6px; }
+  button:disabled .badge { background:#71717a; }
+  .tag { display:inline-block; border:1px solid #a1a1aa; padding:1px 6px; font-size:11px; background:#f4f4f5; }
+  .tag.closed { background:#e4e4e7; color:#52525b; }
+  table { width:100%; border-collapse:collapse; background:#fff; }
+  th, td { border-bottom:1px solid #e4e4e7; padding:5px 8px; text-align:left; vertical-align:middle; height:30px; }
+  th { font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:#52525b; background:#f4f4f5; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; width:110px; }
+  td.counted, th.counted { width:210px; }
+  td.var, th.var { width:120px; text-align:right; font-variant-numeric:tabular-nums; }
+  .muted { color:#a1a1aa; }
+  .stepper { display:inline-flex; align-items:stretch; border:1px solid #a1a1aa; background:#fff; }
+  .stepper button { border:0; width:26px; padding:2px 0; font-size:14px; background:#f4f4f5; }
+  .stepper .val { min-width:34px; text-align:center; padding:3px 4px; font-variant-numeric:tabular-nums; border-left:1px solid #d4d4d8; border-right:1px solid #d4d4d8; }
+  .stepper .val.blank { color:#a1a1aa; }
+  .mini { padding:2px 7px; font-size:12px; }
+  .zero { width:26px; padding:2px 0; text-align:center; }
+  .cellacts { display:flex; gap:6px; align-items:center; }
+  .mark { display:inline-flex; align-items:center; gap:6px; font-size:12px; }
+  .sq { width:14px; height:14px; border:1px solid #71717a; display:inline-flex; align-items:center; justify-content:center; background:#fff; flex-shrink:0; }
+  .findrow td { background:#fffbeb; }
+  .legend { display:flex; gap:16px; padding:6px 12px; border-bottom:1px solid #d4d4d8; background:#fff; font-size:12px; color:#3f3f46; flex-wrap:wrap; }
+  .cols { display:flex; gap:0; }
+  .formcol { flex:1; min-width:0; padding:12px; background:#fff; }
+  .sidecol { width:300px; border-left:1px solid #d4d4d8; background:#fafafa; padding:10px; }
+  .sidecol h3, .formcol h3 { margin:0 0 8px 0; font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:#3f3f46; }
+  .field { margin-bottom:10px; }
+  .field label { display:block; font-size:12px; font-weight:600; margin-bottom:3px; }
+  select, input[type=text] { font:inherit; font-size:13px; width:100%; padding:5px 6px; border:1px solid #a1a1aa; background:#fff; color:#18181b; }
+  .radios { display:flex; flex-direction:column; gap:5px; }
+  .radios label { display:flex; gap:7px; align-items:center; font-weight:400; }
+  .sess { border:1px solid #d4d4d8; background:#fff; padding:8px; margin-bottom:8px; }
+  .sess .t { font-weight:700; display:flex; justify-content:space-between; gap:8px; }
+  .sess .row { display:flex; gap:12px; margin-top:4px; font-size:12px; color:#3f3f46; flex-wrap:wrap; }
+  .sheet { border:1px solid #d4d4d8; background:#fff; padding:8px; margin-bottom:8px; display:flex; gap:10px; align-items:center; }
+  .sheet .grow { flex:1; min-width:0; }
+  .sheet .t { font-weight:700; }
+  .sheet .row { display:flex; gap:12px; margin-top:3px; font-size:12px; color:#3f3f46; }
+  .group { margin-top:14px; }
+  .signoff { display:flex; gap:8px; }
+  .sign { border:1px solid #d4d4d8; background:#f4f4f5; padding:6px 8px; min-width:150px; }
+  .sign .role { font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:#52525b; }
+  .sign .who { display:flex; gap:8px; align-items:center; margin-top:3px; }
+  .signed { font-weight:700; }
+  .subrow td { background:#fef2f2; color:#7f1d1d; padding-left:34px; height:auto; }
+  .failx { color:#b91c1c; font-weight:700; font-size:12px; }
+  .noteicon { border:1px solid #a1a1aa; background:#fff; width:24px; height:22px; display:inline-flex; align-items:center; justify-content:center; }
+  .typeover { display:inline-flex; gap:6px; align-items:center; }
+  .typeover input { width:52px; padding:3px 5px; text-align:right; }
+  .smallform { border:1px solid #d4d4d8; background:#fff; padding:10px 12px; margin:10px 12px; max-width:420px; }
+  .smallform h3 { margin:0 0 8px 0; font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:#3f3f46; }
+  .smallform .field { max-width:200px; }
+</style>
+</head>
+<body>
+
+<!-- B1 -->
+<div class="caption">B1 - Sessions home - Scope-first</div>
+<div class="frame">
+  <div class="titlebar"><span class="app">Inventory</span><span>Count Sessions</span><span class="spacer"></span><span class="win"><span></span><span></span><span></span></span></div>
+  <div class="shell">
+    <div class="activity">
+      <span class="on"><svg width="20" height="20" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" fill="none" stroke="#18181b" stroke-width="1.5"/><path d="M3 8h14" stroke="#18181b"/></svg></span>
+      <svg width="20" height="20" viewBox="0 0 20 20"><rect x="4" y="3" width="12" height="14" fill="none" stroke="#71717a" stroke-width="1.5"/><path d="M7 8h6M7 11h6" stroke="#71717a"/></svg>
+      <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" fill="none" stroke="#71717a" stroke-width="1.5"/></svg>
+    </div>
+    <div class="main">
+      <div class="shead">
+        <div><h2>Sessions</h2><div class="sub"><span>Pack</span><span>Motor Pool</span></div></div>
+        <div class="acts"><button type="button">New checklist run</button></div>
+      </div>
+      <div class="cols">
+        <div class="formcol">
+          <h3>Scope</h3>
+          <form>
+            <div class="field"><label for="b1-place">Place</label><select id="b1-place"><option selected>Ready lot</option><option>Motor pool bay 2</option><option>Cage 4</option></select></div>
+            <div class="field"><label for="b1-zone">Zone</label><select id="b1-zone"><option selected>All zones</option><option>Zone A</option><option>Zone B</option></select></div>
+            <div class="field"><label for="b1-type">Type</label><select id="b1-type"><option selected>Count</option><option>Checklist</option></select></div>
+            <div class="field"><label>Pick</label><div class="radios">
+              <label><input type="radio" name="b1pick" checked> Full scope</label>
+              <label><input type="radio" name="b1pick"> Explicit pick</label>
+              <label><input type="radio" name="b1pick"> Single item</label>
+            </div></div>
+            <div class="field"><label for="b1-item">Item</label><select id="b1-item"><option selected>All items in scope</option><option>M1152A1 Cargo #03</option><option>Battery 6TL</option></select></div>
+            <button class="primary" type="button">Open session</button>
+          </form>
+          <div class="group">
+            <h3>Sheets</h3>
+            <div class="sheet"><div class="grow"><div class="t">Ready lot count sheet</div><div class="row"><span>Kind</span><span>Count</span></div></div><button class="primary" type="button">Open as count</button></div>
+            <div class="sheet"><div class="grow"><div class="t">M1152A1 Cargo pre-op</div><div class="row"><span>Kind</span><span>Checklist</span></div></div><button type="button">Open as checklist</button></div>
+          </div>
+        </div>
+        <aside class="sidecol">
+          <h3>Sessions</h3>
+          <div class="sess"><div class="t"><span>Ready lot count</span><span class="tag">Counting</span></div><div class="row"><span>Scope</span><span>Ready lot</span></div><div class="row"><span>Lines</span><span>8</span></div></div>
+          <div class="sess"><div class="t"><span>Cage 4 count</span><span class="tag">Unstarted</span></div><div class="row"><span>Scope</span><span>Cage 4</span></div><div class="row"><span>Lines</span><span>12</span></div></div>
+          <div class="sess"><div class="t"><span>Bay 2 count</span><span class="tag closed">Closed</span></div><div class="row"><span>Scope</span><span>Motor pool bay 2</span></div><div class="row"><span>Lines</span><span>10</span></div></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+  <div class="statusbar"><span>Pack</span><span>Motor Pool</span><span class="path"><span>Sessions</span><span class="sep">/</span><span>Ready lot</span></span></div>
+</div>
+
+<!-- B2 -->
+<div class="caption">B2 - Count session - Mid-count - Blind entry - Stepper-first</div>
+<div class="frame">
+  <div class="titlebar"><span class="app">Inventory</span><span>Ready lot count</span><span class="spacer"></span><span class="win"><span></span><span></span><span></span></span></div>
+  <div class="shell">
+    <div class="activity">
+      <span class="on"><svg width="20" height="20" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" fill="none" stroke="#18181b" stroke-width="1.5"/><path d="M3 8h14" stroke="#18181b"/></svg></span>
+      <svg width="20" height="20" viewBox="0 0 20 20"><rect x="4" y="3" width="12" height="14" fill="none" stroke="#71717a" stroke-width="1.5"/><path d="M7 8h6M7 11h6" stroke="#71717a"/></svg>
+      <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" fill="none" stroke="#71717a" stroke-width="1.5"/></svg>
+    </div>
+    <div class="main">
+      <div class="shead">
+        <div><h2>Ready lot count</h2><div class="sub"><span>Scope</span><span>Ready lot</span><span class="tag">Counting</span><span>Counted</span><span>5 of 8</span></div></div>
+        <div class="acts"><button type="button">Close<span class="badge">4 unmet</span></button></div>
+      </div>
+      <div class="legend"><span class="mark"><span class="sq"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 5l3 3 5-6" fill="none" stroke="#15803d" stroke-width="1.6"/></svg></span> Counted</span><span class="mark"><span class="sq"></span> Uncounted</span><span class="mark"><span class="sq" style="background:#fef3c7"></span> Unlisted find</span></div>
+      <table>
+        <thead><tr><th>Item</th><th class="num">Expected</th><th class="counted">Counted</th><th class="var">Variance</th><th style="width:130px">Mark</th></tr></thead>
+        <tbody>
+          <tr><td>Tire assembly 37 in</td><td class="num muted">-</td><td><span class="cellacts"><button class="zero" type="button" title="Set zero">0</button><span class="stepper"><button type="button">-</button><span class="val">1</span><button type="button">+</button></span><button class="mini" type="button">Edit</button></span></td><td class="var muted">-</td><td><span class="mark"><span class="sq"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 5l3 3 5-6" fill="none" stroke="#15803d" stroke-width="1.6"/></svg></span> Counted</span></td></tr>
+          <tr><td>Hydraulic jack 5 ton</td><td class="num muted">-</td><td><span class="cellacts"><button class="zero" type="button" title="Set zero">0</button><span class="stepper"><button type="button">-</button><span class="val">1</span><button type="button">+</button></span><button class="mini" type="button">Edit</button></span></td><td class="var muted">-</td><td><span class="mark"><span class="sq"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 5l3 3 5-6" fill="none" stroke="#15803d" stroke-width="1.6"/></svg></span> Counted</span></td></tr>
+          <tr><td>Tow strap</td><td class="num muted">-</td><td><span class="cellacts"><button class="zero" type="button" title="Set zero">0</button><span class="stepper"><button type="button">-</button><span class="val">2</span><button type="button">+</button></span><button class="mini" type="button">Edit</button></span></td><td class="var muted">-</td><td><span class="mark"><span class="sq"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 5l3 3 5-6" fill="none" stroke="#15803d" stroke-width="1.6"/></svg></span> Counted</span></td></tr>
+          <tr><td>Fire extinguisher 5 lb</td><td class="num muted">-</td><td><span class="cellacts"><button class="zero" type="button" title="Set zero">0</button><span class="stepper"><button type="button">-</button><span class="val">1</span><button type="button">+</button></span><button class="mini" type="button">Edit</button></span></td><td class="var muted">-</td><td><span class="mark"><span class="sq"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 5l3 3 5-6" fill="none" stroke="#15803d" stroke-width="1.6"/></svg></span> Counted</span></td></tr>
+          <tr><td>Battery 6TL</td><td class="num muted">-</td><td><span class="cellacts"><button class="zero" type="button" title="Set zero">0</button><span class="stepper"><button type="button">-</button><span class="val">3</span><button type="button">+</button></span><span class="typeover"><input type="text" value="3" aria-label="Battery 6TL counted value"><button class="mini" type="button">Commit</button></span></span></td><td class="var muted">-</td><td><span class="mark"><span class="sq"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 5l3 3 5-6" fill="none" stroke="#15803d" stroke-width="1.6"/></svg></span> Counted</span></td></tr>
+          <tr><td>Fuel can 5 gal</td><td class="num muted">-</td><td><span class="cellacts"><button class="zero" type="button" title="Set zero">0</button><span class="stepper"><button type="button">-</button><span class="val blank">-</span><button type="button">+</button></span><button class="mini" type="button">Edit</button></span></td><td class="var muted">-</td><td><span class="mark"><span class="sq"></span> Uncounted</span></td></tr>
+          <tr><td>Camo net set</td><td class="num muted">-</td><td><span class="cellacts"><button class="zero" type="button" title="Set zero">0</button><span class="stepper"><button type="button">-</button><span class="val blank">-</span><button type="button">+</button></span><button class="mini" type="button">Edit</button></span></td><td class="var muted">-</td><td><span class="mark"><span class="sq"></span> Uncounted</span></td></tr>
+          <tr><td>First aid kit</td><td class="num muted">-</td><td><span class="cellacts"><button class="zero" type="button" title="Set zero">0</button><span class="stepper"><button type="button">-</button><span class="val blank">-</span><button type="button">+</button></span><button class="mini" type="button">Edit</button></span></td><td class="var muted">-</td><td><span class="mark"><span class="sq"></span> Uncounted</span></td></tr>
+          <tr class="findrow"><td>Slave cable</td><td class="num muted">-</td><td><span class="cellacts"><button class="zero" type="button" title="Set zero">0</button><span class="stepper"><button type="button">-</button><span class="val">1</span><button type="button">+</button></span><button class="mini" type="button">Edit</button></span></td><td class="var muted">-</td><td><span class="mark"><span class="sq" style="background:#fef3c7"></span> Find</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="statusbar"><span>Pack</span><span>Motor Pool</span><span class="path"><span>Sessions</span><span class="sep">/</span><span>Ready lot count</span></span></div>
+</div>
+
+<!-- B3 -->
+<div class="caption">B3 - Count session - Close standing - Comparison revealed</div>
+<div class="frame">
+  <div class="titlebar"><span class="app">Inventory</span><span>Ready lot count</span><span class="spacer"></span><span class="win"><span></span><span></span><span></span></span></div>
+  <div class="shell">
+    <div class="activity">
+      <span class="on"><svg width="20" height="20" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" fill="none" stroke="#18181b" stroke-width="1.5"/><path d="M3 8h14" stroke="#18181b"/></svg></span>
+      <svg width="20" height="20" viewBox="0 0 20 20"><rect x="4" y="3" width="12" height="14" fill="none" stroke="#71717a" stroke-width="1.5"/><path d="M7 8h6M7 11h6" stroke="#71717a"/></svg>
+      <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" fill="none" stroke="#71717a" stroke-width="1.5"/></svg>
+    </div>
+    <div class="main">
+      <div class="shead">
+        <div><h2>Ready lot count</h2><div class="sub"><span>Scope</span><span>Ready lot</span><span class="tag">Closing</span></div>
+          <div class="signoff" style="margin-top:8px">
+            <div class="sign"><div class="role">Counter</div><div class="who"><span class="signed">DL</span><span class="signed">Signed</span></div></div>
+            <div class="sign"><div class="role">Verifier</div><div class="who"><button type="button">Sign as verifier</button></div></div>
+          </div>
+        </div>
+        <div class="acts"><button class="primary" type="button">Close<span class="badge">2 unmet</span></button></div>
+      </div>
+      <table>
+        <thead><tr><th>Item</th><th class="num">Expected</th><th class="counted">Counted</th><th class="var">Variance</th><th style="width:190px">Reason</th></tr></thead>
+        <tbody>
+          <tr><td>Tire assembly 37 in</td><td class="num">1</td><td><span class="cellacts"><button class="zero" type="button">0</button><span class="stepper"><button type="button">-</button><span class="val">1</span><button type="button">+</button></span><button class="mini" type="button">Edit</button></span></td><td class="var">0</td><td></td></tr>
+          <tr><td>Battery 6TL</td><td class="num">5</td><td><span class="cellacts"><button class="zero" type="button">0</button><span class="stepper"><button type="button">-</button><span class="val">3</span><button type="button">+</button></span><button class="mini" type="button">Edit</button></span></td><td class="var">-2</td><td><select aria-label="Battery 6TL variance reason"><option selected value="">Select reason</option><option>Damaged</option><option>In transit</option><option>Miscount</option></select></td></tr>
+          <tr><td>Tow strap</td><td class="num">1</td><td><span class="cellacts"><button class="zero" type="button">0</button><span class="stepper"><button type="button">-</button><span class="val">2</span><button type="button">+</button></span><button class="mini" type="button">Edit</button></span></td><td class="var">+1</td><td><select aria-label="Tow strap variance reason"><option>Damaged</option><option>In transit</option><option selected>Miscount</option></select></td></tr>
+          <tr><td>Fuel can 5 gal</td><td class="num">4</td><td><span class="cellacts"><button class="zero" type="button">0</button><span class="stepper"><button type="button">-</button><span class="val blank">-</span><button type="button">+</button></span><button class="mini" type="button">Edit</button></span></td><td class="var muted">-</td><td><span class="mark"><span class="sq"></span> Uncounted</span></td></tr>
+          <tr><td>Fire extinguisher 5 lb</td><td class="num">1</td><td><span class="cellacts"><button class="zero" type="button">0</button><span class="stepper"><button type="button">-</button><span class="val">1</span><button type="button">+</button></span><button class="mini" type="button">Edit</button></span></td><td class="var">0</td><td></td></tr>
+        </tbody>
+      </table>
+      <div class="smallform">
+        <h3>First run - Operator identity</h3>
+        <div class="field"><label for="b3-ident">Initials</label><input id="b3-ident" type="text" value=""></div>
+        <button class="primary" type="button">Remember</button>
+      </div>
+    </div>
+  </div>
+  <div class="statusbar"><span>Pack</span><span>Motor Pool</span><span class="path"><span>Sessions</span><span class="sep">/</span><span>Ready lot count</span></span></div>
+</div>
+
+<!-- B4 -->
+<div class="caption">B4 - Checklist run - M1152A1 Cargo pre-op</div>
+<div class="frame">
+  <div class="titlebar"><span class="app">Inventory</span><span>M1152A1 Cargo pre-op</span><span class="spacer"></span><span class="win"><span></span><span></span><span></span></span></div>
+  <div class="shell">
+    <div class="activity">
+      <svg width="20" height="20" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" fill="none" stroke="#71717a" stroke-width="1.5"/><path d="M3 8h14" stroke="#71717a"/></svg>
+      <span class="on"><svg width="20" height="20" viewBox="0 0 20 20"><rect x="4" y="3" width="12" height="14" fill="none" stroke="#18181b" stroke-width="1.5"/><path d="M7 8h6M7 11h6" stroke="#18181b"/></svg></span>
+      <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" fill="none" stroke="#71717a" stroke-width="1.5"/></svg>
+    </div>
+    <div class="main">
+      <div class="shead">
+        <div><h2>M1152A1 Cargo pre-op</h2><div class="sub"><span>Item</span><span>M1152A1 Cargo #03</span><span class="tag">In progress</span><span>Checked</span><span>5 of 7</span></div></div>
+        <div class="acts"><button type="button" disabled>Complete<span class="badge">2 unmet</span></button></div>
+      </div>
+      <table>
+        <thead><tr><th style="width:52px">Check</th><th>Line</th><th style="width:90px">Result</th><th style="width:52px">Note</th></tr></thead>
+        <tbody>
+          <tr><td><span class="sq"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 5l3 3 5-6" fill="none" stroke="#15803d" stroke-width="1.6"/></svg></span></td><td>Engine oil level</td><td>Pass</td><td></td></tr>
+          <tr><td><span class="sq"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 5l3 3 5-6" fill="none" stroke="#15803d" stroke-width="1.6"/></svg></span></td><td>Coolant level</td><td>Pass</td><td></td></tr>
+          <tr><td><span class="sq"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 5l3 3 5-6" fill="none" stroke="#15803d" stroke-width="1.6"/></svg></span></td><td>Tire pressure and condition</td><td>Pass</td><td></td></tr>
+          <tr><td><span class="sq"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 5l3 3 5-6" fill="none" stroke="#15803d" stroke-width="1.6"/></svg></span></td><td>Lights and signals</td><td>Pass</td><td></td></tr>
+          <tr><td><span class="sq"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 5l3 3 5-6" fill="none" stroke="#15803d" stroke-width="1.6"/></svg></span></td><td>Brake function</td><td>Pass</td><td></td></tr>
+          <tr><td><span class="sq"><span class="failx">X</span></span></td><td>Fire extinguisher charge</td><td>Fail</td><td><span class="noteicon"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 2h8v8H2z" fill="none" stroke="#18181b"/><path d="M4 5h4M4 7h4" stroke="#18181b"/></svg></span></td></tr>
+          <tr class="subrow"><td colspan="4">Gauge in red zone</td></tr>
+          <tr><td><span class="sq"></span></td><td>Cargo tiedown</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="statusbar"><span>Pack</span><span>Motor Pool</span><span class="path"><span>Checklists</span><span class="sep">/</span><span>M1152A1 Cargo #03</span></span></div>
+</div>
+
+</body>
+</html>

@@ -483,6 +483,87 @@ a window filter, unless the user publishes it as one through
 the filter act; the window's other tiles keep their own
 scopes.
 
+## Operational surfaces: count sessions and checklists
+
+Count sessions and checklists are one working-surface skeleton
+with two standings: a scoped header (what is being counted or
+checked, against which standing record, by whom), the working
+grid (lines against the record, entry in place), variance or
+completion surfacing as the work proceeds, and the close as a
+named act in a standing footer bar whose requirements stand as
+facts. The skeleton's departures are named in its instances,
+never smoothed.
+
+The start. A count or a checklist run opens in one act from its
+standing context: the imported sheet that prompted it (Open as
+count on the sheet's row), the open place (Open count on the
+place's start card), the standing selection as a checklist run's
+target (Start run). The counter's identity comes from stored
+user info and is never a field; the date is served and is never
+a field; the scope defaults from the context that prompted the
+start. A scope the context cannot supply stands as the surface's
+own pick form (the places tree for a count's scope, the register
+pick for a run's target), never a stack of dropdowns and never a
+wizard. Where a count and a checklist both stand open from one
+source, the choice stands as the two starts' own acts.
+
+Stored user info. The browser's local storage carries the
+operator's name and initials and the surface's convenience
+preferences, and nothing else: no inventory data, no session
+data, no line standings. First run asks the name once (one
+field, one act; initials derive from the name); every later
+surface carries the identity standing, and the sign-off is
+prefilled from it. Session state never stands in local storage;
+its home is the StateStore (backend track, B18).
+
+The counting grid. Columns: Item, Expected, Counted, Variance,
+and the line acts. The counted value stands once per line in
+one control, the kit QtyStepper whose centre is the entry field.
+The quick acts: As expected (one act, counted = expected),
+Count as zero (one act; an affirmative zero is a counted line),
+and Mark all as expected over the uncounted run, its extent
+named on its face. An uncounted line stands visible as
+uncounted, its field empty; it never reads as a zero. Variance
+is a served derivation standing as the work proceeds. An
+unlisted find is a first-class line with its own mark and row
+dress, added by the grid's Add find act (pick the item, enter
+the count). The blind standing drops the Expected and Variance
+columns and the As expected and mark-all acts entire: field,
+stepper, and the zero act only, and comparison stands at close.
+
+The close. The footer bar carries the requirements as facts:
+all lines counted, variances coded, the counter's sign, the
+verifier's sign. Close requires all four; the verifier is never
+the counter. Close locks the session's lines in every standing;
+correction is a recount session linked to its parent, opened at
+close over the variance lines past tolerance (zero on an
+instance line, a tenth of expected rounded up on a quantity
+line), never an edit of the closed session. Session states, as
+dressed: Open, Counting, Closed, Recount. No state is a mode.
+
+The checklist run. A run stands against an item or a place,
+named in its head; its start takes the standing selection as
+target, or the register pick where no selection stands. One
+check cell per line: one act to check, one act to fail. A failed
+line carries its note on the face (the note form of the media
+passage: one field, in place; the note text stands in the
+line's sub-row with author and date served). Mark all stands
+over the unchecked run with its extent named. Completion: a run
+completes when every line stands checked or failed and every
+failed line carries its note; a failed line travels as a
+finding against the target and does not block completion. The
+Complete act stands disabled while a line stands unchecked.
+Sign-off is the checker's single sign. Run states, as dressed:
+Open, Running, Complete.
+
+Templates. A checklist template is a sheet of kind checklist
+(backend track, The sheet model), pack-carried or authored.
+The authored template's editor is a pane standing beside the
+template list: one field per line, the order handle on each
+row, Add line and Remove line on the rows, Save template in
+the head. The template list distinguishes Pack and Authored in
+its dress.
+
 ## Saved views
 
 A view is a named saved window arrangement: every open window's

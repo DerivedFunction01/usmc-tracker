@@ -5007,3 +5007,303 @@ byte-identical to the landed faces. The candidate
 face viewer-rail.html lands with this section as
 the round's evidence, its fallen candidates (R2,
 R5, R8) retained uncured in it.
+
+## 33. Count sessions and checklists: the combined working surface
+
+### 33.1 The commission and the skeleton
+
+The first act-carrying round. One skeleton, two standings: a
+scoped header (what is being counted or checked, against which
+standing record, by whom), the working grid (lines against the
+record, entry in place), variance or completion surfacing as the
+work proceeds, and the close as a named act in a standing footer
+bar whose requirements stand as facts. Count sessions and
+checklists are the skeleton's two instances. Departures are named
+at 33.5 and 33.6, not smoothed.
+
+Owner inputs carried into the round, all graded on the faces:
+imported sheets can be count checklists (33.3); stored user info
+carries the operator's identity (33.3); line-level quick acts and
+lifecycle simplicity are first-class measures (33.4, 33.7); the
+start is a graded surface of its own (33.3). The printable packet
+and report document faces are not designed this round under the
+owner's PDF deprioritization; their legs are named and priced at
+33.8.
+
+### 33.2 Candidates
+
+Candidate A (ops-count.html, winner): list-first session home,
+context-default start, field-first grid with quick acts, footer
+close. Candidate B (ops-count-b.html, retained as graded
+evidence): scope-first start, stepper-first blind grid, header
+close. Clean-context Challenge critic: A 78, B 49. Axis scores
+(A/B, of 10): start simplicity 9/3, line quick acts 9/4, blind
+entry 9/6, lifecycle 7/5, entry friction 7/5, fact census 6/7,
+close completeness 7/3, checklists 7/5, skeleton unity 9/6. B's
+one axis win is the fact census; A's census falls were curable
+form, B's wins were structural (a settings-first start, a stepper
+that prices every clean line at its quantity, a close act that
+performs two different steps under one label, sign-off editable
+after signing). Falls of the winner cured at 33.9; falls standing
+at close at 33.10.
+
+### 33.3 The start, the imported sheet, and stored identity
+
+The start account, counted on the faces (one act is one click,
+one field entry, one stepper press, or one select choice):
+
+| Start | Fields | Dropdowns | Acts to first line ready |
+|---|---|---|---|
+| From an imported sheet (Open as count) | 0 | 0 | 1 |
+| From the open place (Open count) | 0 | 0 | 1 |
+| From a checklist template, selection standing (Start run) | 0 | 0 | 1 |
+| From a checklist template, no selection standing | 0 | 0 | 2 (the register pick, then Start run) |
+
+Defaults do the work. The counter's identity comes from stored
+user info and stands on the face (head, sign-off, Status Bar);
+the date is served as a value; the scope defaults from the
+standing context: the open place, the current selection, or the
+imported sheet that prompted the start. A scope the context
+cannot supply stands as the surface's own pick form (the places
+tree at A9 for a new count; the register pick at A9 for a run
+target), never a dropdown stack. Where count and checklist both
+stand open from one source (A2), the choice stands as the two
+cards' own acts, one act each; it could not be derived because
+the place carries both standings and the record names no
+precedence between them.
+
+The kind rule: the sheet record's kind set gains count and
+checklist. Kind is what a sheet's lines are for, and it travels
+with the record through import identity; the session claims the
+sheet, it does not reclassify it. A count sheet's lines are an
+expected set (member rows in the expected role, qty_claimed the
+expected quantity). A checklist sheet's lines are checks in
+order (qty null). An inventory or shipment sheet is not offered
+as a count: its lines are holdings or allocations, not an
+expected set. A checklist template is a checklist sheet, whether
+pack-carried or authored on the surface (A7); the template list
+distinguishes the two standings in its dress (Pack, Authored).
+
+Stored user info: the browser's local storage carries the
+operator's name and initials and the surface's convenience
+preferences. Nothing else stands there: no inventory data, no
+session data, no line standings. Session state lives in the
+StateStore (33.8). First run asks the name once (A0: one field,
+one act; the initials are derived from the name on the face,
+never a second field). Every later face carries the identity
+standing with no entry act, and the sign-off is prefilled from
+it. What stands when the stored identity is absent after first
+run is the first-run form again; the surface never opens a
+session under an unnamed counter.
+
+### 33.4 Line acts and the grid
+
+The counting grid (A3): Item, Expected, Counted, Variance, and
+the line acts. The counted value stands once per line, in one
+control: the kit QtyStepper whose centre is the entry field
+(step it or type in it; one standing, two ways to move it). The
+quick acts, counted on the faces:
+
+| Case | Acts per line |
+|---|---|
+| Clean (counted = expected), As expected act | 1 |
+| Clean run of uncounted lines, Mark all as expected | 1 for the run |
+| Short or over, field entry | 1 entry |
+| Short or over, stepper from expected | 1 press per unit |
+| Zero, Count as zero act | 1 |
+| Unlisted find | 3 (Add find, pick item, entry), then as counted lines |
+
+Mark all names its extent on its face (the uncounted run it will
+mark). Variance is a served derivation standing as the work
+proceeds; an uncounted line stands visible as uncounted (its
+mark, its empty field), never as a zero. A find is a first-class
+line (its own mark, its own row dress), not an error state; at
+close it carries a coded reason like any variance.
+
+Blind standing (A5): a blind session carries no Expected column
+and no Variance column; the As expected act and mark-all do not
+stand, because both would leak the expected quantity. Field,
+stepper, and the zero act stand; uncounted steppers stand empty
+(the critic verified neither candidate leaks an expected
+quantity: A's blind face removes the columns outright, and its
+open face's stepper centres stand empty on uncounted lines after
+cure). Comparison stands at close as a footer requirement fact.
+
+### 33.5 The count session
+
+Session home (A1): the session list first (state chip, progress
+as counted of lines, counter, the Open act on each row), the
+imported count sheets offered under it, the checklist templates
+under that. States, as dressed: Open, Counting, Closed, and
+Recount standing as a chip where a closed session's variance has
+spawned one. No state is a mode; every state is reached by its
+own act (Open as count, Open, the footer close, the recount's
+automatic standing at close).
+
+Scope formation: by sheet (a count sheet's lines), by place (the
+places pick, A9), by zone or type (the pick form's own tree
+standings), by explicit pick, and the single-item scope (G8's
+named case: a count of one item, opened from the item's own
+standing). The expected set freezes at open against the pack's
+base_hash; the comparator at close reads the frozen set, never
+the live population.
+
+The close rule (G9 restated): close requires every scope line
+counted (an affirmative zero is a counted line; an empty field
+is not), every variance line and find carrying a coded reason,
+the counter's sign, then the verifier's sign, the verifier never
+the counter (the two identities are the stored identities of two
+operators; a face that offers the counter the verifier's act is
+convicted, as B3 was). The requirements stand as facts in the
+footer bar (A4); the Close act stands disabled until they stand
+met, each requirement readable from its own dress. Close locks
+the lines: a closed session's lines are read-only in every
+standing, and correction is a recount, never an edit. A variance
+past tolerance opens a recount session at close, linked to its
+parent, its scope the variance lines only (A8). Tolerance: zero
+on an instance line (expected 1), a tenth of expected rounded up
+on a quantity line; tolerance stands on the count programme's
+record, never as a start control.
+
+Departure from the skeleton, named: the blind standing drops the
+Expected and Variance columns the open grid carries. Ground: the
+blind form's contract (G9) is that the expected set stands
+nowhere on the counting face; a column standing empty is still
+the record's shape leaking, so the columns do not stand.
+
+### 33.6 The checklist
+
+A run stands against an item or a place, named in its head
+(A6: Against M1152A1 Cargo #03, the standing selection as the
+link). Start from the template list takes the standing selection
+as target; with no selection standing, the register pick (A9)
+supplies it, one added act, counted at 33.3. The run grid: one
+check cell per line, one act to check, one act to fail; mark-all
+stands over the unchecked run with its extent named. A line that
+cannot pass carries its note on the face: the fail act opens the
+note in the section 27 note form (one field, in place), and the
+note text stands in the line's sub-row with its author and date
+served, never as fields.
+
+Completion rule, readable from the footer: a run completes when
+every line stands checked or failed, and every failed line
+carries its note. A failed line does not block completion; it
+travels as a finding against the run's target. The Complete act
+stands disabled while a line stands unchecked (A6 after cure).
+Sign-off is the checker's single sign (no verifier stands on a
+checklist run; role separation is the count close's rule, and
+its absence here is the skeleton's named departure, on the
+ground that a run records one operator's checks against a
+standing record, where the count close moves quantities).
+
+The authored template (A7) is a write surface in a pane: lines
+as one field each, order by the drag handle standing on each
+row, Add line and Remove line as the rows' own acts, Save
+template as the head act. Its placement follows section 27's
+pane form (the MMP disposition): the template list reads on
+while the editor stands.
+
+### 33.7 Lifecycle account
+
+The named case, counted on the winner's faces: open a session
+from an imported sheet (1 act), mark ten clean lines (10 acts by
+the As expected act, or 1 by mark-all where the run stands
+uncounted), close with one variance (code the variance 1,
+Counter Sign 1, Verifier Sign 1, Close 1) = 15 acts in the
+per-line form, 6 in the mark-all form, independent of quantity.
+Candidate B's same case: 16 acts at quantity 1 per line only,
+its stepper pricing every clean line at its quantity. States
+across both instances: Open, Counting, Closed, Recount (count);
+Open, Running, Complete (checklist). Seven state names, each
+dressed on its face, none reachable only through a mode or a
+menu.
+
+### 33.8 Backend standings and legs
+
+Every act stands on a served record:
+
+- The session record is the StateStore's fourth specified
+  citizen (B18): session id, the scope (sheet id or the pick
+  definition), the pack scope and base_hash the expected set
+  froze against, the counter identity as recorded at open, the
+  state, per-line standings (counted quantity or uncounted,
+  the coded reason at close), the finds, the sign-off pair with
+  its timestamps, and the recount link where one stands. The
+  checklist run record is the fifth citizen: run id, the
+  checklist sheet id, the target (item id or place id), the
+  checker, the state, per-line standings (checked, failed,
+  unchecked) with note references into the note records.
+- The sheet kinds gain count and checklist as kind extensions
+  on the one record (33.3). Pack-carried checklist sheets are
+  pack data read at open; authored sheets are sheet records.
+- G8 restated: scope formation as at 33.5, the expected set a
+  served derivation frozen at open. Leg: the session record,
+  scope derivation, and frozen comparator, 8 to 12 h.
+- G9 restated: the close rule as at 33.5 (affirmative zero,
+  coded reasons, role-separated sign-off with identity
+  inequality, lock at close, tolerance-triggered linked
+  recount). Stands inside the G8 leg's price.
+- G10 restated: the exception report (the variance and find
+  derivation over closed sessions) and the closing accounting
+  (expected, counted, variance totals by scope) are served
+  derivations, 4 to 6 h. The disposition certificate and the
+  printable count packet are document legs, named and priced
+  at 3 to 5 h, not designed this round under the PDF
+  deprioritization.
+- Checklist legs, newly registered as G27: the checklist kind
+  extension, the run record, and the completion derivation,
+  5 to 8 h.
+- Stored user info carries no backend contract: it is the
+  browser's local storage, user info and convenience
+  preferences only, and no served record reads it. The identity
+  a session carries is the identity recorded on the session
+  record at open, copied from the stored info by the surface.
+
+### 33.9 The verdict's falls, cured
+
+Cured on the winner's faces in the section 23.8 form
+(re-measures, no second pass):
+
+1. The counted value stood twice per line (field and stepper
+   value, 10 of 10 rows on A3, 5 of 5 on A5). Cure: one control
+   per line, the QtyStepper whose centre is the entry field;
+   re-measured 15 of 15 line controls carrying one standing
+   value each.
+2. Uncounted stepper centres stood at 0, 1, and 4, two of them
+   equal to the line's expected. Cure: uncounted centres stand
+   empty on every face (A3, A5, A8); re-measured uniform.
+3. The uncounted count stood three times on A3 (head progress,
+   mark-all bar, footer). Cure: the footer requirement names
+   the requirement (All lines counted) without the numeral,
+   and the mark-all bar's own span dropped; the count stands in
+   the head's progress and in the mark-all act's named extent.
+4. A6's footer claimed Every line checked or failed as met
+   while one line stood unchecked, with Complete enabled.
+   Cure: the requirement stands unmet in its dress and the
+   Complete act stands disabled; the completion rule at 33.6
+   is the face's own statement.
+5. The recount stood in the measures but on no face, with no
+   tolerance stated. Cure: A8 dresses the closed session
+   (Lines locked standing), the linked recount row with its
+   ground (Variance +1 on 2, past tolerance), and its one-line
+   scope grid; tolerance is stated at 33.5.
+6. A1's New count act had no dressed destination. Cure: A9
+   dresses the places pick it opens, and the register pick for
+   a run target with no selection standing.
+7. A0 asked the identity as two fields. Cure: one name field;
+   the initials stand derived beside it.
+
+### 33.10 Falls standing at close
+
+- B's fact-census win stands on the record: A's first build
+  carried the denser duplication set, cured at 33.9 items 1
+  and 3. The census leg's standing on workflow faces is the
+  round's own evidence for 32.8.
+- Behaviour stands ungraded under the standing deferral: the
+  stepper's motion, the sign acts' effect, view save and load
+  over a standing session (working state is never captured by
+  a view; recall over a dirty surface is the migrateWork
+  disposition, as the composition record already rules).
+- The count programme's cadence (the tiered cycle-count
+  programme of G9's source set) stands as a programme record
+  the surfaces read; no cadence surface is designed this round.
