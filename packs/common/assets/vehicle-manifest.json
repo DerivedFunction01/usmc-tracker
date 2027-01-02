@@ -16,7 +16,7 @@
     "mtl_files": 6,
     "total_vertices": 34313,
     "total_faces": 36425,
-    "total_obj_bytes": 1657248
+    "total_obj_bytes": 1658761
   },
   "families": [
     {
@@ -252,13 +252,13 @@
             },
             "spec_json": {
               "path": "geometry/vehicles/veh-bus-shuttle.spec.json",
-              "bytes": 6426,
-              "sha256": "04d78ed73ab30379eeead8ed7302abfce4515b28f49a4e4b2569609fb56a6c88"
+              "bytes": 6433,
+              "sha256": "035c52f25128e96ad03e472ba92bc1a351fbff73d882c0a9dd26c2eb3053cad7"
             },
             "svg_elev": {
               "path": "svg/elev/vehicles/veh-bus-shuttle-elev.svg",
-              "bytes": 1638,
-              "sha256": "708a7b18f59e8a50e283f3163f6fd8130adf267bd70830e2985503311ea85104"
+              "bytes": 1846,
+              "sha256": "21bd3a63f88f8bc048b374556121a95af97ac9251631d472f44f01bd6f624e5d"
             },
             "mtl": {
               "path": "materials/vehicles/veh-bus-shuttle.mtl",
@@ -312,28 +312,28 @@
       "files": {
         "obj": {
           "path": "obj/vehicles/veh-hmmwv-m1151.obj",
-          "bytes": 276972,
-          "sha256": "369435416b9dc183606dc1d8504c68c258a590c84db3364cea9f27491ae93cf5"
+          "bytes": 277357,
+          "sha256": "c953ce4b7120ac8775fa03a9b9caa238c005e2754e636c83d3a81ade9bf687ef"
         },
         "spec_json": {
           "path": "geometry/vehicles/veh-hmmwv-m1151.spec.json",
-          "bytes": 9116,
-          "sha256": "bfc70408887e62430fa285a73d0286f2eb77341039dd9f106b89b71120af8c4c"
+          "bytes": 20247,
+          "sha256": "03e41ce93b37f0b7208698809098311f300863f8594d4465b2933af3f34a3844"
         },
         "svg_elev": {
           "path": "svg/elev/vehicles/veh-hmmwv-m1151-elev.svg",
-          "bytes": 153188,
-          "sha256": "5f8076890f6050ea4ed3f771456c12490700ccacfb92e8d3f42fc4431f619067"
+          "bytes": 154235,
+          "sha256": "380d08633a3deb5215af12a8e7e3f1fa36538efeb0aaaf5112ed480e67aec2d4"
         },
         "svg_plan": {
           "path": "svg/plan/vehicles/veh-hmmwv-m1151-top.svg",
-          "bytes": 227805,
-          "sha256": "6d7631061bd83aa11cb67556234b0ee4b160b55201165699c02eaffee8577225"
+          "bytes": 254274,
+          "sha256": "d17402df6fd359c30cebd2107110bb89f641a7cd174c2059dcbd45c52920b105"
         },
         "svg_front": {
           "path": "svg/front/vehicles/veh-hmmwv-m1151-front.svg",
-          "bytes": 154396,
-          "sha256": "ef2406d0aec57e6772d486441f899fee87d76a6ee12562dfe353674b7195455f"
+          "bytes": 155478,
+          "sha256": "db19d9e0eb5e7097d35153473d0cd1afb62893728df45bfa9d4635608b623759"
         },
         "mtl": {
           "path": "materials/vehicles/veh-hmmwv-family-materials.mtl",
@@ -344,7 +344,7 @@
       "mesh_verification": {
         "vertices": 5448,
         "faces": 6879,
-        "groups": 19,
+        "groups": 36,
         "bbox_m": {
           "x": 5.216,
           "y": 2.65,
@@ -376,28 +376,28 @@
       "files": {
         "obj": {
           "path": "obj/vehicles/veh-hmmwv-m1152.obj",
-          "bytes": 266393,
-          "sha256": "befa49ea0d9e365504240732d0921dbb35386f2ee1c86a2efdd06c6614b51676"
+          "bytes": 266747,
+          "sha256": "13aa290e9dedc710df91d7d8d34fd535d47b82ee396adc3c0bfdf97673de3e01"
         },
         "spec_json": {
           "path": "geometry/vehicles/veh-hmmwv-m1152.spec.json",
-          "bytes": 8892,
-          "sha256": "3bf9291984b03ead612411f87f3e45fa323038ac2afd825445ced666e49a998d"
+          "bytes": 18968,
+          "sha256": "c0223937e319238f80b18b97da0c2b82465f0fd435ce167f5631c55bc959ddd4"
         },
         "svg_elev": {
           "path": "svg/elev/vehicles/veh-hmmwv-m1152-elev.svg",
-          "bytes": 142011,
-          "sha256": "680501e051a61139ee791159bf218bd8057f2c453fc2e79f4c090f5b456f92bd"
+          "bytes": 142966,
+          "sha256": "34c17c97fda6ca28aee26af7d56cdfb07c82177c13da14810e3b636d4a5e8635"
         },
         "svg_plan": {
           "path": "svg/plan/vehicles/veh-hmmwv-m1152-top.svg",
-          "bytes": 186815,
-          "sha256": "0161bedb1e6d2ef4f2c4484c0f4e0c98008df0ae437483961f19c5d7ff287335"
+          "bytes": 212969,
+          "sha256": "c19ad2d8557ee919660f9be55d65c71c96223d67a4692e2b5a62086c008c2da1"
         },
         "svg_front": {
           "path": "svg/front/vehicles/veh-hmmwv-m1152-front.svg",
-          "bytes": 151196,
-          "sha256": "9bef563be8051e70877ea57d692339712804a174de40dd4e44470195013e1fab"
+          "bytes": 152261,
+          "sha256": "c50bf44403e3b7d196fb1758e25b7064a167e52a71c46171cde11d0cbfb2d5db"
         },
         "mtl": {
           "path": "materials/vehicles/veh-hmmwv-family-materials.mtl",
@@ -408,7 +408,7 @@
       "mesh_verification": {
         "vertices": 5244,
         "faces": 6622,
-        "groups": 18,
+        "groups": 33,
         "bbox_m": {
           "x": 5.216,
           "y": 2.4,
@@ -440,28 +440,28 @@
       "files": {
         "obj": {
           "path": "obj/vehicles/veh-hmmwv-m1165.obj",
-          "bytes": 285405,
-          "sha256": "c140af5a591bbd586644de2f74b84bf104e62c5ea973021f76257615b7dd5b04"
+          "bytes": 285790,
+          "sha256": "ee90b32b0c972461c4c5b11a99ba6499a28dff41a8df72a8a0265503d36ac005"
         },
         "spec_json": {
           "path": "geometry/vehicles/veh-hmmwv-m1165.spec.json",
-          "bytes": 9123,
-          "sha256": "87879eb6ad3497d44fc06e2ebd7e58e18a26318d30037ace9724c1fd599362ec"
+          "bytes": 20254,
+          "sha256": "89b4787d16cdfa50b09f378c62fa40b93bca7a861b47b21cca92886656579024"
         },
         "svg_elev": {
           "path": "svg/elev/vehicles/veh-hmmwv-m1165-elev.svg",
-          "bytes": 160016,
-          "sha256": "922006c89d3f886a3b331c79f1dd0dc903f0345eaf2ca284405f5491977129b0"
+          "bytes": 161101,
+          "sha256": "07c64b8cf3c7e870393a05fd3acbde6d612b4583f0c93a13bca8135c864c98be"
         },
         "svg_plan": {
           "path": "svg/plan/vehicles/veh-hmmwv-m1165-top.svg",
-          "bytes": 190262,
-          "sha256": "1504b2355488f474df3976de48c6840ad3eedbf5793529b749c4252f3be45cd1"
+          "bytes": 216430,
+          "sha256": "8c91fe627c83e7a05ac1067872ec3e0f1523d56a702172cb25170d849e70e970"
         },
         "svg_front": {
           "path": "svg/front/vehicles/veh-hmmwv-m1165-front.svg",
-          "bytes": 165560,
-          "sha256": "7675432b30002e148bc99a23489740fe8046719fe2eccd501393d1a9c3476c92"
+          "bytes": 166703,
+          "sha256": "c02d989e1dd1f5f93f4d7658d0e09a817d0d16b4e7e6fc378fae1d8e5c981ed4"
         },
         "mtl": {
           "path": "materials/vehicles/veh-hmmwv-family-materials.mtl",
@@ -472,7 +472,7 @@
       "mesh_verification": {
         "vertices": 5608,
         "faces": 7084,
-        "groups": 19,
+        "groups": 36,
         "bbox_m": {
           "x": 5.216,
           "y": 3.04,
@@ -504,28 +504,28 @@
       "files": {
         "obj": {
           "path": "obj/vehicles/veh-hmmwv-m998.obj",
-          "bytes": 265805,
-          "sha256": "1181a51c644cb1ba93980c22087ae6ad907b1487aa88692bcc884c58067091c2"
+          "bytes": 266194,
+          "sha256": "ef7c3fdb8530cab0fa317e396e9a9626ce6eb7d13303b572beb4c575647dc4fc"
         },
         "spec_json": {
           "path": "geometry/vehicles/veh-hmmwv-m998.spec.json",
-          "bytes": 8650,
-          "sha256": "efc2fa8a09f64c14fc5e9f741994fc49244f8c261e94ea33e3ef87f69e81c1bc"
+          "bytes": 19435,
+          "sha256": "69eb56b37655d3fc3eb06824db2a4f67844c17c18dc713f1266f4310a28d3a58"
         },
         "svg_elev": {
           "path": "svg/elev/vehicles/veh-hmmwv-m998-elev.svg",
-          "bytes": 150102,
-          "sha256": "7afe9764adb9330da477f2cbe5a062476507b7bbbf0d8757f975f57d59f8c0a7"
+          "bytes": 151134,
+          "sha256": "83819992921ac53c61606792c759f30dc4e764924b62783239e2e383f2da5355"
         },
         "svg_plan": {
           "path": "svg/plan/vehicles/veh-hmmwv-m998-top.svg",
-          "bytes": 210768,
-          "sha256": "67e1ea6e30b53a1f0f2cdd6cae5dbf717d34650f4d42604ca6e4c5f588212c82"
+          "bytes": 212482,
+          "sha256": "c8954170a805e0138499b1d4d050f5a9abfbd81f0941225c84fe375f220e1ea9"
         },
         "svg_front": {
           "path": "svg/front/vehicles/veh-hmmwv-m998-front.svg",
-          "bytes": 146676,
-          "sha256": "ac7df15d6beaed4bc2217364799337c65ec08c4e103074f69c49738d276e22f4"
+          "bytes": 147718,
+          "sha256": "c88709f3355b9c0d5558b4ce72383f8664131362718b2d361bde2e603cf8420b"
         },
         "mtl": {
           "path": "materials/vehicles/veh-hmmwv-family-materials.mtl",
@@ -536,7 +536,7 @@
       "mesh_verification": {
         "vertices": 5236,
         "faces": 6606,
-        "groups": 16,
+        "groups": 33,
         "bbox_m": {
           "x": 5.196,
           "y": 2.3,
