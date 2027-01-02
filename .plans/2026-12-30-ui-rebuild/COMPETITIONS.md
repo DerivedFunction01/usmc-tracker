@@ -2631,3 +2631,381 @@ landed (the Population density form on
 tiles-gallery, with the chart label uniformity
 beside it), and no composition change on any
 ratified face.**
+
+## 26. The strip refinement round: expansion, overflow, cascade forms, the mode switch
+
+The hybrid of section 24 goes for refinement rounds on the
+owner's direction: the main shell mini should basically
+always exist, the deeper minis stand as an optional part
+that can expand, with a toggle to auto-expand, and if there
+are too many of them the strip scrolls horizontally; edge
+cases are refined out so no weird behaviour stands. Two
+axes were folded in during the round: the cascade as one
+datum with more than one display form, and the Plan versus
+3D mode switch questioned on evidence. Faces:
+viewer-hybrid.html states S5 to S12 appended to the
+standing S1 to S4 (unregressed, byte-verified after every
+cure), and viewer-strip.html, a new face carrying the deep
+drill's overflow standings T1 and T2, the elided text path
+T3, and the deep drill collapsed T4. Measures are DOM
+measures by the lane's measure script on this machine's
+headless Chromium at desktop 1440 by 900 and tablet 768 by
+1024; section 24's figures are on the section 24 face's own
+basis and are cited on that basis where they stand. Four
+clean-context Challenge passes graded the round (expansion
+and overflow; the display forms; the mode switch; the
+edge-case census), a cure pass answered the convictions,
+a clean-context cure-verification pass verified nine cure
+claims (eight standing, one fallen in part), and a second
+cure on that fall was verified whole by a further
+clean-context pass. One census attempt ended with no
+report and was re-run fresh; the re-run's verdict is the
+one recorded.
+
+### 26.1 The refined composed mini rule
+
+Below shell level, the shell mini is a permanent standing
+element of the stage: it stands in every cascade form that
+carries minis, it is pinned at the strip's head outside the
+scrolling region, and no scroll position, collapse, or
+overflow removes it. At shell level no mini stands: the
+stage is the shell, and no mini duplicates the main view.
+The deeper ancestors are the variable part, standing under
+the expansion form of section 26.2, the overflow form of
+section 26.3, and the display forms of section 26.4. Each
+mini carries its own swap act as section 24.6 rules; a
+swap targeting a mini scrolled out of view brings it into
+view as part of the act (dynamics ungraded, section 26.7).
+Marks are computed from the target's bounds in the
+depiction's own coordinate space, as section 24.6 cured;
+a mark that falls outside its mini's framing stands as an
+edge indicator under section 26.6.
+
+### 26.2 Expansion: the collapsed default, auto-expand off
+
+The strip's deeper minis stand under an expansion state.
+Collapsed, the strip is the shell mini plus one chip: the
+chip carries the layers glyph, a mono count of the hidden
+ancestors, and an expand act whose tooltip and label name
+the hidden ancestors (S6: "Show 1 hidden level:
+Powerpack"; T4: "Show 4 hidden levels: Powerpack, Cooling,
+Fan, Blades"). Expanded, the deeper minis stand in the
+scroll region beside the pinned shell mini, the deepest
+mini carrying a collapse act in its head. An auto-expand
+toggle stands in the locator head as a Class D preference,
+default OFF: the drill greets collapsed, and expansion is
+the operator's act. The grading ruled the default on the
+faces: every refined face stands the toggle OFF, the
+expanded face S5 stands expanded with its toggle OFF
+(expansion reachable as a manual act independent of the
+preference), and the collapsed face S6 stands as a complete
+greeting state. Expansion state is per-window display
+state over the drill path: it survives selection change,
+drill-level change, and cascade-form change, and it never
+silently resets; selecting a node whose ancestor stands
+collapsed expands the strip in the same act, so no state
+strands a hidden selected ancestor (the survival and the
+same-act expansion are rules; their dynamics stand
+ungraded under the behaviour deferral, section 26.7).
+Expansion is independent display state, proved on the
+faces: S5 and S6 share one selection, one Panel, one
+locator tree, one pick readout, and differ only in the
+strip.
+
+The price, stated plainly. The collapsed default standing
+measures, desktop: strip 295 by 188, 13.1 percent of stage
+area and 36.7 percent of width, against the section 24
+strip's 14.4 and 42.5 on the same script's basis. Tablet:
+271 by 170, 31.4 percent of area and 62.8 percent of
+width, against the section 24 strip's 41.7 and 79.2 on
+this script's basis (section 24 recorded 38.7 and 77.4 on
+its own face basis; the direction agrees on both bases).
+The section 24 tablet P2 is cured on the default standing,
+and the cure is the default: the expanded standing at
+tablet measures 376 by 215, 55.0 percent of area and 87.0
+percent of width, worse than the face it refines, because
+the refined form stands every mini at its full priced size
+where section 24 narrowed the nearer mini to 150. If a
+build ever greets expanded, the P2 reopens in worse form;
+the cure and the default are one fact. The desktop margin
+of the collapsed cure is thin (13.1 against 14.4) and is
+not claimed as a desktop win; the cure is a tablet and
+width cure. The deep drill's collapsed standing stands on
+T4 with the same geometry as S6 at both viewports (13.1
+percent desktop, 31.4 percent tablet), against its
+expanded standing at 41.8 and 63.7.
+
+### 26.3 Overflow: scroll only, the shell pinned
+
+When the standing minis exceed the strip's width, the
+strip scrolls horizontally. It never wraps and it never
+shrinks a mini below its standing size; scroll is the
+assigned response under the standing scroll-or-fold rule,
+and the scroll follows the priced thin scrollbar. Minis
+stand at 208 wide for a landscape depiction and 184 for a
+square one at desktop width; at tablet width every mini
+stands at 184, the size step section 24's own tablet strip
+already carried. The step is a viewport size step priced
+in the keep, not overflow shrink: the overflow arithmetic
+stays exact at unshrunk sizes (T1 desktop scroll client
+572 against scroll width 760; T2 desktop 788 against 976;
+T1 tablet 224 against 760). The shell mini stands pinned
+outside the scrolling region: T1 (pinned) was graded
+against T2 (the shell first inside the region, rendered
+scrolled out of view) and pinning won on the owner's
+ground, that the main shell basically always exists. T2
+stands in the record as the comparison face; adopted, it
+would be a defect, since its scrolled standing drops the
+shell and one more ancestor off the face with no
+hidden-ancestor signal of any kind. A mini cut mid-scroll
+at the region's edge (T1's stood position) is the scroll
+form's nature; the region's scrollbar is its signal, and
+no snap behaviour is specified or graded.
+
+### 26.4 The cascade's display forms: one datum, text by default
+
+The drill-path cascade is one datum with more than one
+display form. The locator tree is its standing text form
+and stands in every state; the stage's cascade rendering
+is display state over the same path, in three forms. The
+text form: a breadcrumb bar at the stage's head, one
+crumb per level, every ancestor crumb a return act (a
+button named "Return to" its level), the current level a
+non-act standing name. The diagram form: the ancestor
+strip of sections 26.1 to 26.3. The hybrid form: the
+breadcrumb bar plus the shell mini alone, the deeper
+levels carried by the text path. The forms render the
+same path state: across S5 (diagram), S7 (text), and S8
+(hybrid) the locator tree subtree is byte-identical, the
+selection, drill level, pick readout, and Panel are
+identical, and only the stage's cascade rendering differs.
+Switching forms changes nothing but the rendering: drill
+state, selection, and expansion state survive a form
+switch (stated as a rule; the switch's dynamics stand
+ungraded, section 26.7). The switch stands in the locator
+head, in one cluster with the auto-expand toggle: a
+three-icon segmented control (diagram, text, hybrid), each
+icon named by its tooltip. What the switch switches is
+the stage's cascade rendering, never the locator's
+existence.
+
+The default form is TEXT, ruled on the grading's grounds.
+The locator already carries the full path simultaneously
+in every form, so the diagram default would pay 20.3
+percent of the stage at desktop and 55.0 expanded at
+tablet for a second copy of what the tree already shows;
+the diagram form also degrades worst exactly at depth,
+where it scrolls and loses the simultaneity that is its
+claim, while the text form degrades to counted elision
+with the elided names standing on the elision's tooltip
+and its expand act (section 26.6). The hybrid's shell
+mini is spatial context the text cannot carry, priced as
+a chosen form for spatial work, not as the standing form.
+The consequence for the shell mini's permanence is stated
+plainly: the permanence of section 26.1 binds inside the
+diagram and hybrid forms; in the default text form the
+path stands as text, and the diagram and hybrid forms are
+one act away in the locator head. The text form's bar
+costs a 26px row at the stage's head and does not scroll
+or wrap at either width (scroll width equals client width
+in every crumb measure).
+
+One glyph fell in grading and was cured: the text form's
+switch glyph as first built was a bulleted vertical list,
+the locator tree's own form, convicted under the standing
+rule that a glyph that misleads convicts. The cured glyph
+is a horizontal path, dot, segment, dot, segment, verified
+in the cure pass; the diagram glyph (a frame with two
+minis along its bottom) and the hybrid glyph (a frame, a
+text line, one mini) stood as accurate.
+
+### 26.5 The mode switch: demoted to the stage, conditional
+
+The census, measured from the pack tree and section 23's
+asset census and re-measured in grading. Shell level: ten
+whole-vehicle models in the vehicle classes. A full choice
+(3D mesh plus plan, front, and elevation renditions)
+stands at 3, the HMMWV variants. A degenerate choice (mesh
+plus exactly one elevation rendition, unseparated) stands
+at 5, the generic vehicles. No choice at 2: the M998 and
+the M31 are mesh only. Rendition only: none. At the
+assembly and component level of the HMMWV family the
+choice stands in full but is derivative: mesh groups and
+titled rendition shapes coincide exactly (19, 18, 19), and
+neither form is a standalone asset, the 3D form a group
+inside the shell mesh, the 2D form a titled shape inside
+the shell rendition; a switch there re-renders a
+derivation. The M31 below the shell: 34 mesh groups, no
+renditions, no choice. The generic vehicles below the
+shell: neither form addressable, and the class is exempt
+scenery. The part level (level three and deeper): no pack
+asset in either form for any fleet; the surface is
+authored at build or the media set stands. A standing,
+asset-backed choice exists at exactly one place, the
+HMMWV shell, and derivatively at its component level;
+everywhere else the fleet and the level determine the
+form uniquely, or there is no form. The heavy-vehicle
+class (three models, mesh plus single elevation each)
+stands outside the census's stated scope and falls in the
+degenerate bucket by the same rule if surfaced.
+
+Candidates graded: (a) the switch stands in the frame
+header as the Plan and 3D tab pair, as in the standing
+faces; (b) no switch, mode follows the depiction the drill
+lands on; (c) the switch leaves the header and stands on
+the stage's own surface, only where both forms exist for
+the standing node. (a) falls: it charges every depiction
+frame a standing 39px row and a roughly 90px pair, and it
+occupies the tab slot, evicting the node's own name from
+the one header element whose job is identity, in exchange
+for a choice live at a minority of nodes. (b) falls: it
+strands the HMMWV shell's plan form, a full separated
+carried asset, with no route to it, since the drill
+descends and the tree selects nodes, never forms, and the
+media set does not carry the shell rendition. (c) stands
+and is the rule: the mode switch stands on the stage's
+top-right corner cluster, if and only if the standing node
+carries both forms at the standing level, and is absent
+otherwise, under the honest-absence law the fallback faces
+already carry (no switch and no fake stage where no
+depiction stands). Its presence reads as a property of the
+depiction at the depiction; the header form is stable
+across nodes (the node's name as the frame tab, the
+standing acts cluster), so the conditional standing does
+not read as flicker. Faces: S11 (shell level, node tab in
+the header, the switch on the stage with 3D active) and
+S12 (an M31 fan drill, no switch anywhere on the face).
+The viewer control set is restated: the standing controls
+are framing, visibility, and zoom-to-selection. Mode
+leaves the standing enumeration and is carried as a
+node-conditional stage control, never as header chrome.
+Two costs of (c) stand as build obligations, not as
+grounds to return the switch to the header: the stage
+pair is glyph-only where the header form carried text
+names, so its tooltips ("2D plan", "3D perspective") carry
+the naming; and a corner cluster can sit over depiction
+geometry on a rendition whose drawing reaches the corner,
+where the 3D stage happens to stand empty.
+
+The control census (section 25) censused the viewer
+faces read-only and handed its viewer findings to this
+round at 25.5; this round disposes of them. The Mode
+conditional of 25.3 is the verdict this round's own
+census and grading reached independently as form (c);
+26.5 states its home, and the stage control as built in
+S11 is a two-icon segmented pair where the clusters'
+standing form is a single toggle naming the form it
+would take, the same verdict in two forms. The cascade
+segmented of viewer-mini-c is disposed at 26.4: the
+switch stands in the locator head over the three forms.
+viewer-c's system select stands disposed since 24.2
+(not taken; the layers' home is the filter facet, 23.3).
+Auto-rotate stands as the Class D preference of the
+section 23 booking, its default off, and does not stand
+as a per-cluster toggle in the refined control set. The
+System layers button is an act opening the facet
+overlay and takes no verdict, as the census recorded.
+
+### 26.6 The edge-case census, disposed
+
+Drill four or more levels deep: T1, T2, and T4 stand a
+five-ancestor drill (Hub bolts). Every ancestor stands
+exactly once, outermost first, each mini's mark on the
+drill-path descendant; the expanded standing scrolls
+(section 26.3), the collapsed standing is the default
+(section 26.2). An ancestor whose depiction is a 2D
+diagram: the Powerpack and Cooling minis carry diagrams,
+not thinned 3D copies, and the strip's form holds (level
+heads, marks, swap acts all standing); the mini form is
+depiction-agnostic. The drill target being the shell
+itself from deep in the tree: in the diagram form the
+shell mini's swap act is the return; in the text form the
+head crumb is the return, and grading convicted its first
+form (an unadorned span, indistinguishable from the tail
+crumbs) before the cure made every ancestor crumb a
+button with a "Return to" naming, the elision itself a
+button whose expand act opens the full path, and its
+hover and focus dress visible (the first cure's hover
+rule turned the labels white on white and fell in
+verification; the second cure stands verified whole).
+Rapid level changes stranding expansion state: disposed
+by the rule of section 26.2 (expansion is per-window
+display state, never reset by drill or selection, and
+selection of a collapsed ancestor expands in the same
+act); its dynamics stand ungraded under the behaviour
+deferral, and no face pretends to settle them. A mini
+whose target mark falls outside its level's framing: the
+mark clamps to the frame's edge as an indicator at the
+target's projected position along that edge, a button
+whose act frames the target in the mini, its tooltip
+naming the target and its direction (S10: the wheel at
+26.7 percent of the mini's width, the disc centred on the
+projection, verified arithmetically and in capture). The
+stood instance is the below case; the form generalizes to
+the four edges with the chevron pointing the way, and no
+leg yet grades off-frame direction coverage beyond the
+stood case, recorded as a census gap. The strip standing
+over the fallback state: the shell mini stands over the
+media assembly (S9), because the drill path exists
+independently of the stage's depiction and the mini is
+context for the path; its mark denotes the depiction-less
+node's stowage bounds on the shell, the node's physical
+place on its parent. Grading found the S9 mark itself
+clipped 11.2 percent by the mini's crop, the very class
+S10 cures; the cure reframes the S9 mini (viewBox 56 116
+470 300) so the mark stands whole, verified arithmetically
+and in capture. Over the fallback, the shell mini's swap
+act exchanges the stage with the shell depiction, and the
+media assembly returns to the side surface form; the
+exchange's dynamics stand ungraded. The strip at the
+stage's minimum size: at tablet the stage stands at its
+432 by 340 minimum in every refined state, no tree row
+clips anywhere in the measures, and the collapsed default
+is the standing form at minimum sizes (31.4 percent of
+stage area). The fallback frame carries no stage element
+of its own form, so the measure script reads its
+stageframe; that measure covers the frame's outer box
+only and is not like-for-like with the stage measures,
+recorded as the measure's stated limit. Two further
+convictions from grading stand cured on the faces: the
+deep faces' locator tree first made Powerpack and Cooling
+siblings while the strip and the Panel path made them
+parent and child (the tree now nests Engine, Powerpack,
+Cooling, Fan, Blades, Hub bolts as a strict chain matching
+the Panel path verbatim), and the collapsed chip first
+counted its hidden ancestors without naming them (the
+expand act now names them, section 26.2).
+
+### 26.7 Grades and falls standing
+
+Expansion and overflow: stands with convictions (the
+expanded form's price and the size step's wording carried
+above). Display forms: partial as graded (one glyph),
+cured and verified. Mode switch: PASS for (c); (a) and (b)
+fall on the grounds of section 26.5. Edge-case census:
+partial as graded (the text return and the unpinned
+standing fell in part, the census missed the clipped S9
+mark and the chain inconsistency), cures landed and
+verified: nine cure claims verified, eight standing at
+first verification, the ninth (the crumb return) cured
+again and verified whole. Falls standing at the round's
+close: the expanded strip's tablet price (55.0 percent of
+stage area) stands as an operator standing under the
+collapsed default, not cured away; the two swap buttons'
+identical glyph and label, disambiguated only by their
+heads (carried from section 24.6, still standing); the
+preview row's fold position in the drilled locator
+(carried from section 24.2); the locator-head cascade
+cluster stands in the round's new states, and in the build
+it stands in the locator head universally, the standing
+states' heads predate it; the fallback frame's own crumb
+bar stands in span form in the standing states and takes
+the act form at build with the rest of the text form.
+Behaviour beyond static proof stands ungraded under the
+standing deferral, named: swap dynamics including
+swap-into-view, the expand and collapse acts' transitions,
+form-switch state carry-over at runtime, the auto-expand
+preference's actuation on drill, and the edge indicator's
+reframing act. Faces: viewer-hybrid.html (the winner,
+twelve states, S5 to S12 the round's), viewer-strip.html
+(the overflow face, T1 to T4).

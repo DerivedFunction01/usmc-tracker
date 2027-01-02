@@ -504,9 +504,13 @@ anywhere frames the selection's depiction at focus zoom. It is
 depiction-agnostic and stands in-context by default; isolate is
 the viewer's own control. Panel is data; the viewer is depiction.
 
-Control set, icon form with tooltips: mode (3D perspective, 2D
-plan-elevation), framing (selection, all), visibility (context,
-isolated, hidden), and zoom-to-selection. Selection runs both
+Control set, icon form with tooltips: framing (selection, all),
+visibility (context, isolated, hidden), and zoom-to-selection.
+Mode is not a standing control: it stands on the stage's own
+surface as a node-conditional control, present only where the
+standing node carries both a 3D mesh and a 2D diagram at the
+standing level, absent where the choice does not exist
+(`COMPETITIONS.md` section 26.5). Selection runs both
 ways. Viewer controls are Lucide icons, composites, or
 svg-graphics glyphs; a glyph that misleads convicts, and an
 unfamiliar glyph accurately named by its tooltip passes.
@@ -711,20 +715,49 @@ media set, two standings by depiction presence, no
 duplicated home.
 
 The mini viewer stands in the main stage's
-bottom-left corner below shell level. At one level
-deep one mini stands, showing the shell with the
-drill target marked. At two or more levels deep the
-ancestor strip stands: one mini per ancestor, ordered
-outermost first, each showing its own level with the
-descendant on the drill path marked from that
-descendant's bounds, computed in the depiction's own
-coordinate space. Each mini carries one swap act
-exchanging that ancestor's view with the main view;
-selection and drill state survive the swap unchanged.
-No mini stands at shell level, and the mini carries
-no control set beyond the swap act: the viewer's
-mode, framing, visibility, and zoom acts apply to the
-main view.
+bottom-left corner below shell level. The shell mini
+is a permanent standing element there: at one level
+deep it stands alone, showing the shell with the
+drill target marked; at two or more levels deep the
+deeper ancestors are the variable part, standing under
+an expansion state whose default standing is collapsed
+(the shell mini plus a chip counting and, on its expand
+act, naming the hidden ancestors), with an auto-expand
+preference in the locator head standing OFF by default.
+Expanded, the deeper minis stand outermost first in a
+horizontally scrolling region with the shell mini
+pinned outside it; the strip never wraps and never
+shrinks a mini below its standing size (208 wide for a
+landscape depiction, 184 for a square one, 184 for
+every mini at tablet width). Each mini shows its own
+level with the descendant on the drill path marked
+from that descendant's bounds, computed in the
+depiction's own coordinate space; a mark outside its
+mini's framing stands as an edge indicator at the
+target's projected position, a button whose act frames
+the target in the mini. Each mini carries one swap act
+exchanging that ancestor's view with the main view,
+bringing a scrolled-out mini into view as part of the
+act; selection and drill state survive the swap
+unchanged. No mini stands at shell level, and the mini
+carries no control set beyond the swap act: the
+viewer's framing, visibility, and zoom acts apply to
+the main view (`COMPETITIONS.md` sections 26.1 to
+26.3).
+
+The drill-path cascade is one datum with more than one
+display form. The locator tree is its standing text
+form and stands in every state; the stage's cascade
+rendering is display state over the same path in three
+forms: the text form (a breadcrumb bar at the stage's
+head, every ancestor crumb a return act, a long path
+eliding its middle under a counted expand act), the
+diagram form (the ancestor strip above), and the
+hybrid form (the breadcrumb bar plus the shell mini
+alone). The default form is text; the form switch
+stands in the locator head beside the auto-expand
+toggle, and switching forms changes nothing but the
+rendering (`COMPETITIONS.md` section 26.4).
 
 ## Displays: priced forms
 
