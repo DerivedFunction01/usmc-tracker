@@ -27,20 +27,36 @@ model. Regions, in standing order:
 - The Panel: the selection strip only. A fixed strip under the
   editor, 96 tall, carrying the standing selection's datasheet and
   parameters. It is chrome, not a tile, and never a composition
-  target.
+  target. In the viewer window the strip stands retired
+  (`COMPETITIONS.md` section 32): the selection's headline facts
+  stand in the Status Bar's selection segment, and the datasheet
+  stands in the side column's card. The band stands where a
+  window's own summary stands in it.
 - Secondary Side Bar: a window region standing beside the editor;
   in the default view it carries the context viewer over the
   deadline queue.
 - Status Bar: 26 tall. The pack component carries pack status only
   ("No pack mounted" when none stands). Pack management stands in
-  Settings, never behind the chip.
+  Settings, never behind the chip. The bar carries the selection
+  path, and, when a selection stands, a selection segment after
+  the path: the selection's headline facts (Location, Depiction,
+  On hand, Readiness, as the selection carries them), each its own
+  labeled element; the identity is not re-added, the path carries
+  it. The path stands as an ancestry element and a leaf element;
+  the ancestry is the bar's one shrinkable element and yields
+  first, ellipsized; the pack component, the leaf, and the right
+  element never shrink or wrap. Further yields, for
+  below-standing widths and longer data: Location, then Depiction
+  where a mode switch fronts it; On hand and Readiness never
+  yield, having no other home.
 
 Side bars are fixed regions; they never scroll with the page, and
 their content scrolls internally only. The framable axis is closed:
 no region outside this set is framable, and no new chrome region is
 created by a tile.
 
-Frame prices, standing: Title Bar 40, Panel 96, Status Bar 26,
+Frame prices, standing: Title Bar 40, Panel 96 where the band
+stands (the viewer window omits it), Status Bar 26,
 every display toolbar row 40, the tabs row 39, the Table
 display's FilterBar row 40.
 Pane content inset is space-2 (8 px) on every edge of every pane.
@@ -806,9 +822,10 @@ expand act into the stage, the PDF manual carrying
 the expand act; the depiction standing in the stage
 does not re-stand in the surface. For a node with no
 depiction, the fallback form stands: the set is the
-view, assembled in the stage, and the Panel records
-Depiction: None. The Panel keeps the datasheet and
-the Depiction field and carries no media section. One
+view, assembled in the stage, and the rail's selection
+segment records Depiction: None. The datasheet stands
+in the side column's card, and no media section stands
+in the card or the rail. One
 media set, two standings by depiction presence, no
 duplicated home.
 
@@ -967,11 +984,12 @@ standing (`COMPETITIONS.md` section 28.3):
   cascade passage states.
 - 3D only: the scene stands carried for the place and
   no 2D projection stands carried. The scene stands in
-  the stage; no mode control stands; the Panel records
-  Plan: None.
+  the stage; no mode control stands; no text records
+  the absence, the missing switch is the record.
 - 2D only: an authored plate stands for the place and
   no scene stands. The plate is the stage; no mode
-  control stands; the Panel records Scene: None.
+  control stands; no text records the absence, the missing
+  switch is the record.
 - None: no scene and no plate stands. The gallery
   stands (below).
 
@@ -1023,12 +1041,13 @@ resting form.
 The resting state: with no selection, the viewer
 stands at the place level of the open place, in the
 standing form of that place's availability. The
-selection stands empty; the Panel stands at its
-no-selection form; the datasheet carries Selection:
-None; the locator stands at the place's tree. Roster
+selection stands empty; no Panel stands; the datasheet
+card stands reduced to its Selection: None pair; the
+rail carries no selection segment; the locator stands
+at the place's tree. Roster
 tiles stand in their own pane or window, never inside
 the viewer's stage; a selection dresses the viewer
-pane and the Panel, and the tiles pane stands.
+pane and the rail's selection segment, and the tiles pane stands.
 
 ## Displays: priced forms
 
@@ -1226,7 +1245,11 @@ Text defaults to cut. A standing text stands only as a priced
 keep. Any standing text repeated across siblings convicts at bar
 zero; a value that varies with its record is data and is exempt.
 No explanatory prose ships in any surface. A name stands in
-exactly one place. Separation is structural: each item stands in
+exactly one place. A face's grading carries a face-wide fact
+census: every displayed fact counted across all of the face's
+regions, and a fact standing in two regions is tabled with its
+two homes and a disposition for one of them; a fact standing in
+shortened form counts as not standing. Separation is structural: each item stands in
 its own row or element; no dot-joined strings; a summary never
 restates its title. Buttons never clip their labels. Icon-only
 buttons carry no border.

@@ -4585,3 +4585,425 @@ propagation, form persistence across a view save,
 the board's status moves) is ungraded under the
 standing deferral. The losing faces stand in the
 plan folder as graded evidence, uncured.
+## 32. The rail dedupe and the face-wide fact census
+
+### 32.1 The finding and the miss's mechanism
+
+The owner's finding, with his capture of the PL11
+standing (2027-01-01 22:17 EST): the Panel's
+datasheet row, the selected item's name with its
+fact pairs (Location, Depiction, On hand,
+Readiness), repeats text the face already carries,
+the Status Bar stands at the bottom rail regardless,
+and the row itself clips at the right in his
+capture. His direction: most of that row goes to
+the bottom rail, freeing the space. A second
+direction the same evening extends the cure
+estate-wide: no standing reference face keeps the
+pattern.
+
+The miss's mechanism, stated plainly: no round ever
+ran a face-wide fact census. The critics graded
+within surfaces, one surface's claims at a time, so
+a fact standing in two surfaces' regions stood
+outside every claim set. The control census (25)
+counted controls, not facts. The composition rounds
+assembled two winning forms, the Panel row from the
+selection-strip line and the path-bearing Status
+Bar from the frame line, and graded the assembly as
+arrangement; each part was honest in its own round
+and the duplication lived between them. The cure
+below carries the census that was missing, and 32.8
+stands it as a grading leg.
+
+### 32.2 The Panel-row census
+
+DOM-measured on the standing faces, every state of
+viewer-hybrid, viewer-strip, viewer-places,
+viewer-depict, and the notes states of
+notes-write: the Panel row's facts, each against
+every other region of its face (the Status Bar, the
+locator trees, the cascade crumbs, the side column's
+datasheet card, the stats band, the frame tabs).
+Three classes:
+
+- Duplicated: the identity. The Panel's label
+  restates the Status Bar path's last segment in
+  every selection state, and the name stands again
+  as the locator's selected row and the frame tab.
+  The path, the crumbs, the tree rows, and the tabs
+  are structural namings (32.5 narrows the exemption
+  and prices what it covers); the label is a
+  restatement and drops. The Part of pair drops on
+  the same ground: the parent it names is the path's
+  second-to-last segment.
+- Movers: Location, the Depiction form, On hand,
+  and Readiness. As fact pairs about the selection
+  they stand in the Panel and, in the places and
+  depict faces, again in the side column's datasheet
+  card (Location, Readiness) and the stats band
+  (Readiness, as a per-selection card at PL11); in
+  the hybrid and strip faces On hand stands again in
+  the parameters card. No other region states them
+  as the selection's headline. They move once, to
+  the rail (32.4), and every other fact standing of
+  them is dropped in the same act.
+- Panel-only: the record pairs. Systems, the ERO
+  reference, the Media count, the Kit kind. They
+  stand nowhere else on their faces. The line and
+  its ground: the rail carries the selection's
+  headline, the facts that say what is selected,
+  where it stands, in what form it is shown, and its
+  readiness; the datasheet card carries the record,
+  the pairs that describe the thing itself. The
+  record pairs move to the side column's datasheet
+  card, the datasheet's standing home in this family
+  (the data-a form), and stand there once.
+
+Two source disagreements the census exposed, named
+rather than silently resolved: the strip face's
+parameters card carries On hand 3 for Hub bolts
+against the Panel row's 2, and the hybrid S12 card
+carries On hand 1 against its row's 2. The rail
+takes the row's value in both cases (the selection
+strip is the selection's headline statement; the
+card pair drops either way), and the disagreement
+stands on this record as study-data debt in the
+faces' source data, not as a design question.
+
+Place selections carry a different row, and the
+census reads it separately: the place's identity
+(duplicated, as above); Population and the FMC
+aggregate, which the stats band already carries
+(Vehicles, FMC) and the datasheet card repeats as
+its Population pair; the Depiction availability
+pair, which the stage fronts (the mode switch where
+both forms stand, the stage's own form where one
+stands); the Display pair (Gallery, Membership
+sheet), which the stage's standing itself states;
+and the Frame pair at PL4, which the stats band's
+Bays card already carries as its badge. Every place
+fact in the row is carried elsewhere on its face;
+no place fact needs the rail.
+
+### 32.3 Candidates and grading
+
+Candidates stand in viewer-rail.html: R1 (PL11
+under the full dedupe), R8 (PL11, facts-first rail
+order), R3 (the hybrid wheel under the dedupe), R2
+(the wheel under a shrunk Panel, the band at 44
+carrying the record pairs), R4 (PL1 with no rail
+segment), R5 (PL1 with a Depiction segment and the
+card kept in part), R7 (PL9 resting). Clean-context
+Challenge grading (harsh_ui_critic, Level 1, the
+critic's own DOM probes at both widths; the verdict
+stands at the lane's critic-verdict.md): nine claim
+families, none standing clean, two standing with
+conditions (rail capacity, findability), seven
+fallen as first built. The falls that shaped the
+cure:
+
+- The shrunk Panel (R2) falls on duplication on its
+  own face: its strip restates Depiction and the
+  NMCM badge the rail also carries, and R3 dominates
+  it on the same specimen (the card carries Systems
+  and ERO without a band, the full 96 frees, nothing
+  overlaps). R2 is dropped.
+- Facts-first (R8) falls on positional instability:
+  the bar path stands at x=69 in every state under
+  path-first; under facts-first the segment (370
+  wide) displaces it to x=451 in selected states
+  only, for no measured gain in fit or findability.
+  Path-first stands.
+- R5 falls twice: its kept card carries zero unique
+  pairs (32.4's line, misapplied), and its rail
+  value joins two forms in one segment string under
+  a label that names the current form elsewhere.
+  Its one earning part, a place availability
+  segment, is not adopted: the stage fronts
+  availability, and a rail text would be that fact's
+  second standing in text form.
+- The card-retirement line as first applied falls
+  three times (32.5, cures 1 and 2).
+- The space claim falls on its tablet leg as first
+  stated (32.6).
+- The resting candidate (R7) falls as first built
+  (32.5, cure 2).
+
+### 32.4 The winning disposition
+
+One disposition, applied per selection kind:
+
+- The Panel band retires on the viewer faces. No
+  selection state in viewer-hybrid, viewer-strip,
+  viewer-places, viewer-depict, or the notes states
+  of notes-write carries the band; its 96 goes to
+  the middle band (32.6).
+- The Status Bar gains a selection segment when a
+  selection stands: the headline facts as labeled
+  segments after the path, in the row's standing
+  order (Location, Depiction, On hand, Readiness;
+  the segment carries the facts the selection's row
+  carried, so a state whose row had no Readiness
+  carries three). Each fact is its own element with
+  its label; no string joins facts. The identity is
+  not re-added: the path carries it. At no selection
+  the bar stands exactly as before.
+- The bar's path splits into an ancestry element
+  and a leaf element. The ancestry is the rail's one
+  shrinkable element (min-width 0, ellipsis); the
+  leaf, the pack span, and the right element never
+  shrink or wrap. This is the yield order's first
+  step, built (32.5, cure 5).
+- Item selections (shell level): the datasheet card
+  stands reduced to its Item pair in full form,
+  where the card's other pairs all discharge (the
+  PL11 and depict form). Where the card carries a
+  further unique pair it keeps it (PL6 keeps Type;
+  PL12 keeps System, its Part of, Location, and
+  Depiction pairs discharged to the path and the
+  rail).
+- Component selections (the hybrid and strip
+  drills): the parameters card drops its On hand
+  pair and gains the record pairs the Panel held
+  (Systems; the ERO reference as a pair, its badge
+  form retired with the band; Media and the Kit kind
+  as pairs on the fording states).
+- Place selections: no rail segment stands. The
+  datasheet card retires (every pair discharges:
+  subject and pack to the bar, Population to the
+  stats band, availability to the stage, Display to
+  the stage's standing, Frame to the stats badge).
+  Negative availability (PL3's Plan: None, PL4's
+  Scene: None) stands as the matrix already rules
+  it: no mode control stands in a single-form cell,
+  and the missing switch is the record; no text
+  restates it.
+- The stats band drops its per-selection Readiness
+  card where the rail takes Readiness (PL11, PL6,
+  the depict drills); its population cards stand
+  untouched.
+- Resting: the datasheet card stands reduced to its
+  Selection: None pair (32.5, cure 2); the rail
+  carries no segment; rest reads from a place
+  selection by that pair, where a selected place's
+  card does not stand at all.
+- The notes faces (W1 to W6) take the same form:
+  the band retires, the rail segment stands, and
+  the face's own data card drops its On hand and
+  Location rows, gaining the Media row on the
+  fallback states. On the MMP states the band
+  stands (its content is the board's summary, not a
+  selection datasheet) and only its label drops on
+  W11 and W12, where the label restated the board
+  name the bar's path already carries.
+
+### 32.5 The verdict's falls, cured
+
+1. The Item pair (C2, C7). The PL11 card was
+   retired on the ground that its pairs all stand
+   elsewhere; its Item pair stands elsewhere only
+   shortened (the make, AM General, appears nowhere
+   on the first candidate). A pair stands only in
+   its standing form; a shortened standing is not a
+   standing. Cure: the card stands reduced to the
+   Item pair (32.4). The rule the cure adopts is
+   stated for the census leg: form is part of the
+   fact.
+2. Selection: None (C8, C7). The first resting
+   candidate retired PL9's card entire, losing the
+   Selection: None pair and leaving the resting rail
+   indistinguishable from a place selection's. Cure:
+   the card stands reduced to the Selection pair.
+   The other leg of the fall, the Panel's
+   no-selection label, retires with the band: the
+   resting rule at 28.6 is restated to the cured
+   form (the datasheet carries Selection: None; no
+   Panel stands; the rail carries no segment), and
+   the spec's resting passage is restated with it.
+3. The structural exemption, narrowed and priced
+   (C1). The exemption as claimed covered the
+   crumb's lot segment and the places tree's
+   selected row, which restate the rail's Location
+   value verbatim. The exemption stands narrowed:
+   it covers names borne by navigation elements as
+   their own identity (tree rows, crumb acts, path
+   segments, frame tabs), because a navigation
+   element's text is its act label or its node's
+   name, not a statement about the selection. Under
+   the narrowed exemption the crumb segment and the
+   tree row stand as priced restatements, named
+   here: the price is one repeated place name per
+   selected state, paid for the path's and the
+   tree's navigability. Fact pairs (a label and a
+   value presented about the selection) are never
+   exempt, and after the cure no fact pair stands in
+   two regions on any cured face.
+4. The tablet space leg (C3). As first stated the
+   claim read on both widths and falls at tablet:
+   the stage measures 340 high standing and cured,
+   0 of the 96 reaching it. The claim is narrowed to
+   what the measures support (32.6): at desktop the
+   96 lands on the stage entire; at tablet it lands
+   as editor column length, the tablet stage's
+   height being its own standing rule. No stage rule
+   was changed to buy the claim.
+5. The yield order (C4). As first built, nothing in
+   the candidate yielded; the specimen merely fit,
+   and at 768 the fit was bought by the path and the
+   pack span wrapping, growing the bar to 32. Cure:
+   the ancestry yield is built (32.4), the pack span
+   and leaf and right element are fixed against
+   shrink and wrap, and the bar now holds 26 at 768
+   in every cured state, the wheel ancestry
+   ellipsizing 107 to 68 to pay for it. The claim is
+   narrowed to the measured form: at the standing
+   widths the fullest cured state (the wheel: pack,
+   four-segment path, four headline segments, Day)
+   fits with the ancestry yield as its only
+   expenditure. The further yield steps (Location,
+   then Depiction, where a mode switch fronts it;
+   On hand and Readiness never yield, having no
+   other home) stand as the build obligation for
+   below-standing widths and longer data, stated as
+   obligation, not as face behavior.
+6. The R5 segment (C9). Not adopted (32.3). The
+   availability label and the current-form label are
+   never shared: the rail's Depiction segment names
+   the current form only, and availability stands at
+   the stage.
+
+### 32.6 The space account (29.6 restated)
+
+Section 29.6 assigned the Panel interior's 58.7 to
+60.8 dead pixels to the datasheet expansion's home
+in the Panel, on the named premise that if the
+expansion did not home there, the assignment
+collapsed. It collapses: the datasheet's home in
+this family is the side column's card, and this
+round retires the band entire. The assignment is
+restated: the whole 96 (the row's height and the
+interior together) is freed to the middle band.
+
+Measured, cured faces against standing, desktop
+(1440 by 900): the editor column grows 738 to 834
+in every full-retirement state, and the stage takes
+the whole gain (PL11 804 by 506 to 804 by 602; the
+wheel 804 by 528 to 804 by 624; PL1 and PL9 804 by
+506 to 804 by 602; the depiction rect equals the
+stage rect in the measured states). Tablet (768 by
+1024): the editor column grows the same 738 to 834;
+the stage stands at 340 before and after, its
+height rule untouched, and the freed length lands
+in the column (the side column's tree and card
+column take it). The Status Bar holds 26 at both
+widths in every cured state (32.5, cure 5).
+
+### 32.7 The face-wide fact census
+
+Every standing face censused (region-tagged leaf
+census, DOM-measured; duplicates judged by
+referent, not by string). The Panel-row class is
+32.2. The remaining convicted classes, each with
+its disposition:
+
+- Population (place states): the Panel pair and the
+  datasheet card's Population pair drop; the stats
+  band keeps the fact. The gallery head's count at
+  PL5 stands: it is the display's scope line under
+  the place's head, ruled at 28 as the gallery's
+  count form, a ruled standing and not a
+  restatement. Marked kept, with its ground.
+- The Frame pair (PL4): drops from the Panel; the
+  stats band's Bays badge keeps it.
+- Pack identity: the titlebar badge and the bar's
+  pack span both stand (the window's pack chip and
+  the bar's pack component, distinct elements by
+  role); the datasheet cards' Pack pairs drop with
+  the retiring cards.
+- The readiness token collision: NMCM stands in the
+  rail as the selection's readiness and in the stats
+  band as a population category label. Different
+  facts, one code, no qualifier on either standing.
+  Named finding, not cured: each standing is
+  qualified by its own region's form (the rail's
+  Readiness label; the band's card set, which is
+  counts throughout), and a distinguishing form is a
+  design decision for a later round. Marked
+  design-decision.
+- The notes MMP states (W7, W8): the Panel
+  summarizes the write pane (its label restates the
+  pane's head; its pairs restate the pane's fields).
+  Not this round's pattern (the bar carries the
+  board, not the task, so the row's precondition
+  fails), and the pair is the MMP write surface's
+  own form from 27. Named finding with its proposed
+  home (the pane head keeps the task identity; the
+  Panel label is the frame's statement of the task
+  standing in the pane), marked design-decision for
+  the MMP line.
+- The sheet faces: the frame head's summary figures
+  (Lines, Allocated, Short, Overlap) stand once;
+  the body's rows are those figures' substance, not
+  restatements. Clean.
+- The dashboard tiles face: no cross-region
+  duplicate convicted; tile heads name their own
+  tiles. Clean.
+
+Per-face marks (cured, clean, named-gap):
+
+| Face | Mark | Basis |
+| --- | --- | --- |
+| viewer-hybrid | cured | 12 states under 32.4 |
+| viewer-strip | cured | T1, T3, T4, T5 cured; T2 named-gap |
+| viewer-places | cured | PL1 to PL6, PL8 to PL12 cured; PL7 named-gap |
+| viewer-depict | cured | D1, D2, D7 cured; D3 to D6, D8 named-gap |
+| notes-write | cured | W1 to W6 cured; W11, W12 label cured; W7, W8 design-decision; W9, W10 named-gap |
+| sheet-a, sheet-b, sheet-c | clean | no Panel or Status Bar stands; head figures stand once |
+| tiles-gallery | clean | no Panel or Status Bar stands in its frame; no convicted pair |
+| mockup-hybrid-final | named-gap | the frozen canonical face; its bar carries no selection path and its Panel is the full datasheet of 15.11, not a summary row, so the disposition does not mechanically cover it |
+| viewer-fallback | named-gap | a section 23 slate study face; its row's record pairs (Media, Kit) have no datasheet-card home on the face; the standing fallback form lives in the cured hybrid states S3 and S9 |
+| viewer-states, viewer-m31, viewer-picking | named-gap | section 23 slate study faces; their rows carry record pairs (Torque, Members) with no card home on the face, so the row cannot retire without losing facts; not build references for the Panel |
+| strip T2 | named-gap | record device under the legacy rule of 29; its graded evidence is not rewritten |
+| places PL7 | named-gap | fallen candidate (named absence), retained as graded evidence |
+| depict D3 to D6, D8 | named-gap | fallen candidates, retained as graded evidence |
+| notes W9, W10 | named-gap | fallen candidates, retained as graded evidence; W10's Panel already stands empty |
+| charts, dashboard, mmp-board, readiness, print | clean | checked on the winner copies: no Panel or Status Bar pair stands on any of them; the faces had not landed in the plan tree at census time, so no cure act stands in this landing for them |
+
+### 32.8 The standing leg
+
+A face-wide fact census is part of a face's grading
+from this round on. Every displayed fact is counted
+across all regions of the face, and a fact standing
+in two regions is tabled with its two homes and a
+disposition for one of them (a region keeps it, a
+region drops it, or the standing is named priced
+with its ground). Form is part of the fact: a pair
+standing elsewhere in shortened form counts as not
+standing. The leg stands in the spec's Text
+discipline passage, whose form carries standing
+method, and in this record.
+
+### 32.9 Cure verification
+
+Re-measured on the cured faces after landing the
+disposition (the 23.8 form: cures stand on
+re-measures, not on a second critic pass). No Panel
+stands in any cured state (30 of 37 viewer-family
+states carry no Panel; the 7 remaining are the
+named-gap states of 32.7). Per cured state, the
+headline values stand once as fact pairs, in the
+rail; the Item pair stands in full form in the
+reduced card; Selection: None stands in the resting
+cards; the stats band's Readiness card is gone
+where the rail took the fact. Geometry: 32.6's
+measures, re-read on the cured faces at both
+widths; the bar holds 26 at 768 in every cured
+state with scrollWidth equal to clientWidth.
+Captures re-shot at 2x for every cured state,
+including the owner's PL11 state before (standing)
+and after (cured) and PL11 at tablet; winner copies
+byte-identical to the landed faces. The candidate
+face viewer-rail.html lands with this section as
+the round's evidence, its fallen candidates (R2,
+R5, R8) retained uncured in it.
