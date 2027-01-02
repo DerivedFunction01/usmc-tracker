@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Inventory Tracker</title>
+<style>
+/* Hybrid mockup shared sheet. Every rule is the unified kit's own:
+   tokens from src/ui/tokens.css (day polarity), members from the five
+   family sheets, frame metrics from src/shell/App.tsx. Study-only
+   composition classes carry the mx- prefix and are priced in
+   MOCKUP.md. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+:root {
+  --bi-bg: #f3f5f8; --bi-surface: #ffffff; --bi-surface-alt: #edf1f6;
+  --bi-border: #b8c4d4; --bi-border-strong: #7b8ca3;
+  --bi-ink: #17202b; --bi-ink-muted: #465366;
+  --bi-accent: #0f5ea8; --bi-accent-soft: #e6f0fa; --bi-accent-ink: #ffffff;
+  --bi-active-bg: #0f5ea8; --bi-active-ink: #ffffff; --bi-active-border: #0f5ea8;
+  --bi-ok: #0b6b4d; --bi-ok-soft: #e6f4ef;
+  --bi-warn: #8a4b00; --bi-warn-soft: #fef3e2;
+  --bi-bad: #b42318; --bi-bad-soft: #fdecea;
+  --bi-violet: #5b3ea6; --bi-violet-soft: #f0ebf9;
+  --bi-bar-1: #0f5ea8; --bi-bar-2: #b42318; --bi-bar-3: #8a4b00; --bi-bar-4: #5b3ea6;
+  --bi-line: #0b6b4d; --bi-grid: #dce2ec;
+  --bi-shadow: 0 1px 2px rgba(23, 32, 43, 0.06);
+  --bg: var(--bi-bg); --surface: var(--bi-surface); --surface-alt: var(--bi-surface-alt);
+  --surface-2: var(--bi-surface-alt); --text: var(--bi-ink); --text-muted: var(--bi-ink-muted);
+  --muted: var(--bi-ink-muted); --accent: var(--bi-accent); --accent-soft: var(--bi-accent-soft);
+  --accent-ink: var(--bi-accent-ink); --active-bg: var(--bi-active-bg); --active-ink: var(--bi-active-ink);
+  --active-border: var(--bi-active-border); --border: var(--bi-border); --border-strong: var(--bi-border-strong);
+  --ok: var(--bi-ok); --ok-soft: var(--bi-ok-soft); --warn: var(--bi-warn); --warn-soft: var(--bi-warn-soft);
+  --bad: var(--bi-bad); --bad-soft: var(--bi-bad-soft);
+  --radius-xs: 2px; --radius-sm: 4px; --radius-md-sm: 6px; --radius-md: 8px; --radius-lg: 10px; --radius-pill: 999px;
+  --type-micro-size: 10px; --type-micro-leading: 1.3;
+  --type-caption-size: 11px; --type-caption-leading: 1.3;
+  --type-body-sm-size: 12px; --type-body-sm-leading: 1.25;
+  --type-control-size: 12px; --type-control-leading: 1;
+  --type-body-size: 13px; --type-body-leading: 1.3;
+  --type-strong-size: 14px; --type-strong-leading: 1.4;
+  --type-title-sm-size: 15px; --type-title-size: 18px; --type-title-leading: 1.25;
+  --type-display-size: 22px; --type-display-leading: 1.15;
+  --space-0: 0; --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
+  --content-measure: 1280px; --header-h: 56px; --toolbar-h: 40px;
+  --row-h-compact: 28px; --row-h: 36px; --row-h-default: 36px; --row-h-touch: 44px;
+  --ui-focus-ring: 2px solid var(--bi-accent);
+  --z-sticky: 200; --z-dock: 6; --z-badge-top: 4; --z-panel: 1;
+  --motion-viewer-transform: 0.08s ease-out; --motion-viewer-region: 0.12s ease;
+  color-scheme: light;
+}
+body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: var(--type-body-size); line-height: var(--type-body-leading); }
+/* Scrollbar form (fundamentals record S9, re-priced in MOCKUP.md
+   11.2): 5px, border thumb on a transparent track, pill radius,
+   border-strong on hover, ink while active. */
+* { scrollbar-width: thin; scrollbar-color: var(--bi-border) transparent; }
+*::-webkit-scrollbar { width: 5px; height: 5px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: var(--bi-border); border-radius: var(--radius-pill); }
+*::-webkit-scrollbar-thumb:hover { background: var(--bi-border-strong); }
+*::-webkit-scrollbar-thumb:active { background: var(--bi-ink); }
+*::-webkit-scrollbar-corner { background: transparent; }
+
+/* Frame (metrics from src/shell/App.tsx, classed for the study). */
+.fr-root { display: flex; flex-direction: column; height: 100vh; overflow: hidden; background: var(--bg); color: var(--text); }
+.fr-titlebar { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 var(--space-4); background: var(--surface); border-bottom: 1px solid var(--border); flex: 0 0 auto; }
+.fr-title { font-weight: 600; white-space: nowrap; font-size: var(--type-body-size); }
+.fr-command { flex: 1 1 auto; display: flex; justify-content: center; }
+.fr-command .ui-search-field { width: min(560px, 100%); }
+.fr-slot { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.fr-middle { display: flex; flex: 1 1 auto; min-height: 0; }
+.fr-activity { display: flex; flex-direction: column; width: 48px; flex: 0 0 auto; background: var(--surface); border-right: 1px solid var(--border); overflow: hidden; }
+.fr-activity-main { flex: 1 1 auto; overflow-y: auto; display: flex; flex-direction: column; align-items: stretch; }
+.fr-activity-settings { flex: 0 0 auto; min-height: 48px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
+.fr-act { position: relative; display: flex; align-items: center; justify-content: center; height: 48px; color: var(--muted); background: transparent; border: 0; cursor: pointer; }
+.fr-act:hover { color: var(--text); }
+.fr-act.is-active { color: var(--accent); }
+.fr-act.is-active::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; background: var(--accent); }
+.fr-sidebar { width: 260px; flex: 0 0 auto; background: var(--surface); overflow-y: auto; min-height: 0; padding: 8px 6px; }
+.fr-sidebar-primary { border-right: 1px solid var(--border); }
+.fr-sidebar-secondary { border-left: 1px solid var(--border); }
+.fr-center { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; min-height: 0; }
+.fr-editor { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.fr-tabs { min-height: 35px; flex: 0 0 auto; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: flex-end; padding: 0 8px; }
+.fr-crumbs { min-height: 26px; flex: 0 0 auto; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 4px; padding: 0 12px; font-size: var(--type-body-sm-size); color: var(--muted); background: var(--surface); }
+.fr-crumbs .fr-crumb-current { color: var(--text); font-weight: 600; }
+.fr-content { flex: 1 1 auto; overflow-y: auto; min-height: 0; padding: 12px; background: var(--bg); }
+.fr-panel { flex: 0 0 auto; background: var(--surface); border-top: 1px solid var(--border); overflow-y: auto; }
+.fr-statusbar { display: flex; align-items: center; gap: 12px; min-height: 26px; padding: 0 var(--space-4); flex: 0 0 auto; background: var(--surface); border-top: 1px solid var(--border); color: var(--text-muted); font-size: var(--type-body-sm-size); }
+.fr-statusbar-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+
+/* Kit primitives (src/ui/primitives.css). */
+.ui-tnum { font-variant-numeric: tabular-nums; }
+.ui-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; min-height: var(--row-h-default); padding: 0 10px; border: 1px solid var(--bi-border-strong); border-radius: var(--radius-sm); background: var(--bi-surface); color: var(--bi-ink); font: 600 var(--type-control-size)/var(--type-control-leading) inherit; cursor: pointer; }
+.ui-btn:hover:not(:disabled) { border-color: var(--bi-accent); }
+.ui-btn-primary { background: var(--bi-active-bg); border-color: var(--bi-active-border); color: var(--bi-active-ink); }
+.ui-btn-ghost { background: transparent; border-color: transparent; }
+.ui-btn-compact { min-height: var(--row-h-compact); padding: 0 8px; font-size: var(--type-caption-size); }
+.ui-icon-btn { display: inline-flex; align-items: center; justify-content: center; min-width: var(--row-h-default); min-height: var(--row-h-default); padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--bi-ink); cursor: pointer; }
+.ui-icon-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--bi-ink) 10%, transparent); }
+.ui-icon-btn-compact { min-width: var(--row-h-compact); min-height: var(--row-h-compact); }
+.ui-input, .ui-select { height: var(--row-h-default); min-height: var(--row-h-default); padding: 4px 8px; border: 1px solid var(--bi-border-strong); border-radius: var(--radius-sm); background: var(--bi-surface); color: var(--bi-ink); font: 400 var(--type-body-size)/var(--type-body-leading) inherit; }
+.ui-select-compact { height: var(--row-h-compact); min-height: var(--row-h-compact); font-size: var(--type-caption-size); }
+.ui-search-field { display: inline-flex; align-items: center; gap: 8px; min-height: var(--row-h-default); padding: 0 8px; border: 1px solid var(--bi-border-strong); border-radius: var(--radius-sm); background: var(--bi-surface); color: var(--bi-ink); }
+.ui-search-field-icon { color: var(--muted); flex: 0 0 auto; display: inline-flex; }
+.ui-search-field-input { flex: 1 1 auto; min-width: 0; border: 0; padding: 4px 0; background: transparent; color: inherit; font: 400 var(--type-body-size)/var(--type-body-leading) inherit; outline: none; }
+.ui-badge { display: inline-flex; align-items: center; white-space: nowrap; padding: 2px 6px; border: 1px solid var(--bi-border); border-radius: var(--radius-sm); font-size: var(--type-caption-size); font-weight: 700; font-variant-numeric: tabular-nums; background: var(--bi-surface-alt); color: var(--bi-ink); }
+.ui-badge-ok { background: var(--bi-ok-soft); color: var(--bi-ok); border-color: var(--bi-ok); }
+.ui-badge-warn { background: var(--bi-warn-soft); color: var(--bi-warn); border-color: var(--bi-warn); }
+.ui-badge-bad { background: var(--bi-bad-soft); color: var(--bi-bad); border-color: var(--bi-bad); }
+.ui-badge-accent { background: var(--bi-accent-soft); color: var(--bi-accent); border-color: var(--bi-accent); }
+.ui-badge-violet { background: var(--bi-violet-soft); color: var(--bi-violet); border-color: var(--bi-violet); }
+.ui-badge-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.ui-dot-wrap { display: inline-flex; align-items: center; gap: 4px; font-size: var(--type-caption-size); color: var(--bi-ink); }
+.ui-dot { display: inline-block; border-radius: 50%; flex: 0 0 auto; }
+.ui-dot-ok { background: var(--bi-ok); } .ui-dot-warn { background: var(--bi-warn); }
+.ui-dot-bad { background: var(--bi-bad); } .ui-dot-accent { background: var(--bi-accent); }
+.ui-dot-muted { background: var(--bi-ink-muted); }
+.ui-dot-6 { width: 6px; height: 6px; } .ui-dot-8 { width: 8px; height: 8px; }
+.ui-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--type-caption-size); }
+.ui-muted { color: var(--muted); }
+
+/* Kit layout members (src/ui/layout.css). */
+.ui-stack { display: flex; flex-direction: column; gap: var(--space-2); }
+.ui-flow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.ui-gap-1 { gap: var(--space-1); } .ui-gap-3 { gap: var(--space-3); } .ui-gap-4 { gap: var(--space-4); }
+.ui-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 4px; scrollbar-width: none; }
+.ui-tabs::-webkit-scrollbar { display: none; }
+.ui-tab { appearance: none; background: transparent; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 8px 10px; font: 600 var(--type-control-size)/var(--type-control-leading) inherit; color: var(--bi-ink-muted); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; white-space: nowrap; }
+.ui-tab:hover { color: var(--bi-ink); }
+.ui-tab.is-active { color: var(--bi-accent); border-bottom-color: var(--bi-accent); }
+.ui-card { background: var(--bi-surface); border: 1px solid var(--bi-border); border-radius: var(--radius-sm); padding: 10px 12px; min-width: 0; }
+.ui-stat-card { display: flex; flex-direction: column; gap: 4px; }
+.ui-stat-label { font-size: var(--type-caption-size); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.ui-stat-value { font-size: var(--type-display-size); font-weight: 700; line-height: var(--type-display-leading); }
+.ui-stat-ok { color: var(--ok); } .ui-stat-warn { color: var(--warn); } .ui-stat-crit { color: var(--bad); }
+.ui-stat-badge { font-size: var(--type-caption-size); color: var(--muted); }
+.ui-stat-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.ui-view { display: flex; flex-direction: column; gap: 12px; min-width: 0; max-width: var(--content-measure); }
+.ui-view-head { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.ui-view-title { font-size: var(--type-title-size); font-weight: 700; margin: 0; }
+.ui-data-table-root { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ui-data-table-scroll { overflow-x: auto; max-width: 100%; }
+.ui-data-table { border-collapse: collapse; width: 100%; font-size: var(--type-body-sm-size); }
+.ui-data-table th { text-align: left; font-size: var(--type-caption-size); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border-strong); padding: 6px 8px; white-space: nowrap; }
+.ui-data-table td { border-bottom: 1px solid var(--border); padding: 6px 8px; vertical-align: top; overflow-wrap: anywhere; }
+.ui-data-table td .ui-mono { white-space: nowrap; }
+.ui-data-table td.ui-cell-nowrap { white-space: nowrap; }
+.ui-data-table tbody tr.is-selected { background: var(--accent-soft); }
+.ui-data-table tbody tr:hover { background: var(--accent-soft); }
+.ui-ta-right { text-align: right; }
+.ui-kv-table { border-collapse: collapse; width: 100%; font-size: var(--type-body-sm-size); }
+.ui-kv-table th { text-align: left; color: var(--muted); font-weight: 600; padding: 4px 8px 4px 0; vertical-align: top; white-space: nowrap; }
+.ui-kv-table td { padding: 4px 0; vertical-align: top; }
+.ui-kv-table-compact th { padding: 2px 6px 2px 0; }
+.ui-kv-table-compact td { padding: 2px 0; }
+.ui-segmented { display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+.ui-segmented-btn { border-radius: 0; border: 0; }
+.ui-segmented-btn.is-active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.ui-pagination { display: flex; align-items: center; gap: 8px; font-size: var(--type-body-sm-size); flex-wrap: wrap; }
+.ui-destnav { display: flex; flex-direction: column; min-width: 0; }
+.ui-destnav-group { margin-bottom: 10px; }
+.ui-destnav-group-label { font-size: var(--type-caption-size); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 4px 8px 2px; }
+.ui-destnav-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.ui-destnav-item { display: flex; align-items: center; gap: 8px; width: 100%; min-height: var(--row-h); padding: 4px 8px; font: inherit; font-size: var(--type-body-size); text-align: left; color: var(--text); background: transparent; border: 1px solid transparent; border-radius: var(--radius-sm); cursor: pointer; }
+.ui-destnav-item:hover { background: var(--accent-soft); }
+.ui-destnav-item.is-active { background: var(--active-bg); color: var(--active-ink); border-color: var(--active-border); font-weight: 600; }
+.ui-destnav-value { margin-left: auto; font-size: var(--type-body-sm-size); color: var(--muted); }
+.ui-destnav-item.is-active .ui-destnav-value { color: inherit; }
+.ui-tree-row { align-items: center; }
+.ui-tree-depth-0 { padding-left: 0; } .ui-tree-depth-1 { padding-left: 16px; } .ui-tree-depth-2 { padding-left: 32px; }
+.ui-tree-toggle-slot { width: var(--row-h-compact); flex: 0 0 var(--row-h-compact); }
+.ui-tree-row .ui-btn.is-selected { background: var(--accent-soft); color: var(--accent); }
+.ui-form-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ui-session-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.ui-session-cell { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); font: inherit; font-size: var(--type-body-sm-size); cursor: pointer; text-align: left; min-height: var(--row-h-touch); }
+.ui-session-cell.is-selected { border-color: var(--active-border); background: var(--accent-soft); }
+.ui-session-cell .ui-session-cell-state { font-size: var(--type-caption-size); color: var(--muted); }
+.ui-map-tile { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); font: inherit; cursor: pointer; text-align: left; min-height: var(--row-h-touch); }
+.ui-map-tile.is-selected { border-color: var(--active-border); outline: 2px solid var(--active-border); }
+.ui-map-tile-name { font-size: var(--type-body-sm-size); font-weight: 600; overflow-wrap: anywhere; }
+.ui-map-tile-count { font-size: var(--type-title-size); font-weight: 700; }
+.ui-map-tile-meta { font-size: var(--type-caption-size); color: var(--muted); }
+.ui-map-tile.t2 { background: var(--warn-soft); }
+.ui-map-tile.t3 { background: var(--warn-soft); border-color: var(--warn); }
+.ui-map-tile.fault { border-color: var(--bad); background: var(--bad-soft); }
+.ui-legend { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; }
+.ui-legend-group { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.ui-legend-name { font-size: var(--type-caption-size); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.ui-legend-item { display: inline-flex; align-items: center; gap: 4px; font-size: var(--type-body-sm-size); }
+.ui-toolbar { display: flex; align-items: center; gap: 8px; min-height: var(--toolbar-h); flex-wrap: nowrap; }
+.ui-toolbar-main { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0; flex-wrap: wrap; }
+.ui-toolbar-main .ui-search-field { flex: 1 1 0; min-width: 110px; }
+
+/* Kit media members (src/ui/media.css): MediaViewer + ModelViewer dock form. */
+.ui-mv-root { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ui-mv-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.ui-mv-meta-badges, .ui-mv-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.ui-mv-zoom-readout { font-size: var(--type-caption-size); font-weight: 700; min-width: 40px; text-align: center; color: var(--bi-ink-muted); }
+.ui-mv-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
+.ui-mv-body.has-rail { grid-template-columns: 92px minmax(0, 1fr); }
+.ui-mv-rail { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; padding-right: 2px; }
+.ui-mv-thumb { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px; border: 1px solid var(--bi-border); border-radius: var(--radius-sm); background: var(--bi-surface-alt); color: var(--bi-ink); cursor: pointer; font-size: var(--type-caption-size); }
+.ui-mv-thumb.active { border-color: var(--bi-accent); background: var(--bi-accent-soft); }
+.ui-mv-thumb-caption { font-size: var(--type-caption-size); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 80px; }
+.ui-mv-canvas-wrap { min-width: 0; overflow: hidden; border: 1px solid var(--bi-border-strong); border-radius: var(--radius-sm); background: var(--bi-surface-alt); }
+.ui-mv-stage { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 8px; background: var(--bi-surface); }
+.ui-mv-region-box { position: absolute; border: 1.5px solid var(--bi-accent); background: var(--bi-accent-soft); opacity: 0.72; border-radius: var(--radius-xs); }
+.ui-mv-region-idx { position: absolute; top: 3px; left: 3px; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; font-size: var(--type-caption-size); font-weight: 700; border-radius: 999px; background: var(--bi-surface); color: var(--bi-accent); border: 1px solid var(--bi-accent); }
+.ui-mv-hotspot-label { display: inline-flex; align-items: center; gap: 8px; padding: 3px 8px; font-size: var(--type-caption-size); font-weight: 600; background: var(--bi-surface-alt); color: var(--bi-ink); border: 1px solid var(--bi-border-strong); border-radius: 999px; white-space: nowrap; }
+.ui-mv-legend-num { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 3px; font-size: var(--type-caption-size); font-weight: 700; border-radius: 999px; background: var(--bi-surface); color: var(--bi-accent); border: 1px solid var(--bi-accent); }
+.amv-wrap { display: flex; flex-direction: column; border: 1px solid var(--bi-border-strong); background: var(--bi-surface-alt); padding: 8px; margin: 0; border-radius: var(--radius-md); gap: 8px; }
+.amv-head { display: flex; flex-direction: row; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; min-height: 0; padding: 0; }
+.amv-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.amv-title-row h3 { margin: 0; font-size: var(--type-strong-size); font-weight: 700; color: var(--bi-ink); display: inline-flex; align-items: center; gap: 8px; }
+.amv-controls-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.amv-seg { display: inline-flex; flex-wrap: nowrap; gap: 0; border: 1px solid var(--bi-border-strong); border-radius: var(--radius-xs); overflow: hidden; }
+.amv-seg .amv-mini-btn { border: none; border-right: 1px solid var(--bi-border-strong); border-radius: 0; }
+.amv-seg .amv-mini-btn:last-child { border-right: none; }
+.amv-mini-btn { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: var(--radius-xs); border: 1px solid var(--bi-border-strong); background: var(--bi-surface); color: var(--bi-ink); font-size: var(--type-caption-size); font-weight: 600; cursor: pointer; min-height: 36px; }
+.amv-mini-btn.active { background: var(--bi-accent); color: var(--bi-accent-ink); border-color: var(--bi-accent); }
+.amv-stage-layout { display: flex; width: 100%; min-width: 0; flex-direction: row; align-items: stretch; gap: 8px; position: relative; flex: 1 1 auto; min-height: 0; }
+.amv-stage { margin: 0; border-radius: var(--radius-md); border: 1px solid var(--bi-border-strong); width: 100%; background: var(--bi-surface); overflow: hidden; position: relative; flex: 1 1 auto; min-height: 320px; display: flex; align-items: center; justify-content: center; }
+.amv-hud-top { position: absolute; left: 10px; top: 8px; pointer-events: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; font-weight: 700; font-size: var(--type-caption-size); color: var(--bi-ink); padding: 2px 6px; border-radius: var(--radius-xs); background: color-mix(in srgb, var(--bi-surface) 92%, transparent); border: 1px solid var(--bi-border); white-space: nowrap; z-index: var(--z-dock); }
+.amv-proxy-badge { position: absolute; left: 10px; bottom: 10px; z-index: 2; font-size: var(--type-micro-size); padding: 1px 6px; border-radius: 3px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.amv-vc-rail { position: absolute; top: 8px; right: 8px; z-index: var(--z-dock); }
+.vc-wrap { display: flex; flex-direction: column; align-items: center; box-sizing: border-box; gap: 4px; padding: 0; }
+.vc-svg { width: 84px; height: 64px; display: block; }
+.vc-label { font: 700 var(--type-caption-size)/var(--type-caption-leading) ui-monospace, SFMono-Regular, Menlo, monospace; fill: var(--bi-ink); }
+.vc-action-btn { flex: 1 1 0; min-height: 36px; height: 36px; padding: 0 4px; font: 700 var(--type-caption-size)/var(--type-caption-leading) ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--bi-ink); background: transparent; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.vc-action-btn.active { background: var(--bi-accent-soft); }
+.vc-action-row { display: flex; flex-direction: row; gap: 4px; width: 100%; }
+.cad-outliner { border: 1px solid var(--bi-border-strong); border-radius: var(--radius-xs); background: var(--bi-surface); font-size: var(--type-caption-size); }
+.cad-outliner-head { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px; border-bottom: 1px solid var(--bi-border-strong); background: var(--bi-surface-alt); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--type-micro-size); font-weight: 700; color: var(--bi-ink-muted); letter-spacing: 0.04em; }
+.cad-tree-row { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--bi-border); padding: 0 6px; }
+.cad-tree-row:last-child { border-bottom: none; }
+.cad-tree-row.child { padding-left: 18px; }
+.cad-tree-row.selected { background: var(--bi-accent-soft); }
+.cad-tree-label { flex: 1; text-align: left; border: none; background: transparent; padding: 3px 4px; color: var(--bi-ink); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--type-caption-size); cursor: pointer; }
+.cad-eye-btn { border: 1px solid var(--bi-border-strong); border-radius: var(--radius-xs); background: var(--bi-surface); color: var(--bi-ink-muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--type-micro-size); padding: 0 4px; cursor: pointer; }
+.cad-inspector { display: grid; gap: 0; margin: 0; border: 1px solid var(--bi-border-strong); border-radius: var(--radius-xs); background: var(--bi-surface); overflow: hidden; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cad-inspector > div { padding: 4px 8px; border-right: 1px solid var(--bi-border-strong); min-width: 0; border-bottom: 0; }
+.cad-inspector > div:last-child { border-right: none; }
+.cad-inspector dt { font-size: var(--type-micro-size); text-transform: uppercase; letter-spacing: 0.04em; color: var(--bi-ink-muted); margin: 0; }
+.cad-inspector dd { margin: 1px 0 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--type-caption-size); font-weight: 700; color: var(--bi-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.amv-toolbar-compact { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 4px 2px; border-top: 1px solid var(--bi-border); }
+.amv-slice-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 4px 8px; border: 1px solid var(--bi-border-strong); border-radius: var(--radius-xs); background: var(--bi-surface-alt); }
+.amv-slice-tag, .amv-slice-val { font: 700 var(--type-caption-size)/var(--type-caption-leading) ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--bi-ink); }
+.amv-zoom-label { display: inline-flex; align-items: center; gap: 4px; font-size: var(--type-caption-size); color: var(--bi-ink); }
+.amv-zoom-label input[type="range"] { width: 90px; accent-color: var(--bi-accent); }
+
+/* Study compositions over kit tokens (priced in MOCKUP.md). */
+.mx-readiness-bar { display: flex; height: 12px; border-radius: var(--radius-xs); overflow: hidden; border: 1px solid var(--border); }
+.mx-readiness-bar > span { display: block; height: 100%; }
+.mx-sheet { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px; }
+.mx-zone { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); padding: 8px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.mx-zone-head { display: flex; align-items: baseline; gap: 8px; }
+.mx-zone-name { font-size: var(--type-caption-size); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.mx-zone-count { font-size: var(--type-caption-size); color: var(--muted); margin-left: auto; }
+.mx-zone-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
+.mx-panel-full { display: grid; grid-template-columns: 250px minmax(0, 1fr) 300px; gap: 16px; padding: 10px 12px; align-items: start; }
+.mx-panel-mid { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; padding: 10px 12px; align-items: start; }
+.mx-panel-strip { display: flex; align-items: center; gap: var(--space-1) var(--space-4); padding: 8px 12px; flex-wrap: wrap; align-content: center; overflow: hidden; }
+.mx-panel-strip > .ui-flow { flex: none; }
+.mx-panel-id { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.mx-panel-label { font-size: var(--type-strong-size); font-weight: 700; overflow-wrap: anywhere; }
+.mx-kv-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+.mx-side-head { display: flex; align-items: center; gap: 8px; padding: var(--space-1) var(--space-2); margin: var(--space-2) 0 var(--space-1); }
+.mx-side-head:first-child { margin-top: 0; }
+.mx-side-title { font-size: var(--type-caption-size); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.mx-queue-row { display: flex; align-items: center; gap: 8px; width: 100%; padding: 4px 8px; min-height: var(--row-h-compact); border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; font: inherit; font-size: var(--type-body-sm-size); color: var(--text); cursor: pointer; text-align: left; }
+.mx-queue-row:hover { background: var(--accent-soft); }
+.mx-queue-row.is-active { background: var(--accent-soft); border-color: var(--active-border); }
+.mx-density-compact td { padding-top: 3px; padding-bottom: 3px; }
+.mx-viewer-side .ui-mv-stage { min-height: 190px; }
+.mx-viewer-side .ui-mv-canvas-wrap svg { display: block; width: 100%; height: auto; }
+.mx-stage-svg { display: block; width: 100%; height: 100%; }
+.mx-stage-svg svg { width: 100%; height: 100%; }
+
+/* Workspace frames (study compositions over kit tokens, priced in
+   MOCKUP.md): the Editor Area interior as an Eos frame workspace. */
+.mx-ws { display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; background: var(--bg); }
+.mx-ws-col { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.mx-frame { display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--surface); overflow: hidden; }
+.mx-frame + .mx-frame { border-left: 1px solid var(--border); }
+.mx-ws-col + .mx-ws-col { border-left: 1px solid var(--border); }
+.mx-frame + .mx-ws-col { border-left: 1px solid var(--border); }
+.mx-ws-col .mx-frame + .mx-frame { border-left: 0; border-top: 1px solid var(--border); }
+.mx-frame-tabs { min-height: 35px; flex: 0 0 auto; display: flex; align-items: flex-end; gap: var(--space-1); padding: 0 4px 0 8px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.mx-frame-tabs .ui-tabs { flex: 1 1 auto; }
+.mx-frame-acts { display: flex; align-items: center; gap: var(--space-1); flex: 0 0 auto; padding-bottom: 2px; }
+.mx-frame-content { flex: 1 1 auto; overflow-y: auto; min-height: 0; padding: 8px; background: var(--bg); }
+.mx-frame .amv-stage { min-height: 180px; }
+.mx-frame .ui-view { gap: 8px; }
+.mx-layout-name { font-size: var(--type-caption-size); color: var(--muted); white-space: nowrap; }
+
+/* Round 1 cures (composite): strip identity never wraps; tablet
+   form stacks the workspace and retires the Secondary Bar. */
+.mx-panel-label { white-space: nowrap; }
+@media (max-width: 1180px) {
+  .fr-sidebar-secondary { display: none; }
+  .mx-ws { flex-direction: column; overflow-y: auto; }
+  .mx-ws-col { flex: none !important; }
+  .mx-ws-col + .mx-ws-col { border-left: 0; }
+  .mx-frame + .mx-ws-col { border-left: 0; border-top: 1px solid var(--border); }
+  .mx-frame { flex: none !important; min-height: 320px; }
+}
+
+/* Round 5 wrap-class cure: a caption and its segmented control
+   stand as one non-wrapping unit; frame toolbars wrap only
+   between units, never inside one. */
+.mx-seg-unit { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+
+
+/* FoldRow, Tooltip, icon segmented form, and the density dropdown
+   (kit members priced in MOCKUP.md section 12); the shell edge
+   inset cure stands in the frame rules above (space-4). */
+[data-tip] { position: relative; }
+[data-tip]::after { content: attr(data-tip); position: absolute; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); z-index: 300; padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); background: var(--bi-ink); color: var(--bi-surface); font: 600 var(--type-caption-size)/var(--type-caption-leading) inherit; white-space: nowrap; box-shadow: var(--bi-shadow); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.12s ease 0.6s, visibility 0s linear 0.6s; }
+[data-tip]:hover::after, [data-tip]:focus-visible::after { opacity: 1; visibility: visible; transition: opacity 0.12s ease 0.6s, visibility 0s; }
+[data-tip-pos="r"]::after { top: 50%; left: calc(100% + 6px); transform: translateY(-50%); }
+.fr-activity { overflow: visible; }
+.ui-segmented.ui-seg-icon { border: 0; overflow: visible; gap: var(--space-1); }
+.ui-seg-icon .ui-segmented-btn { width: 34px; padding: 0; justify-content: center; border-radius: var(--radius-sm); }
+.ui-seg-icon .ui-segmented-btn svg { flex: 0 0 auto; }
+.ui-dropdown { position: relative; display: inline-flex; }
+.ui-dropdown-trigger { gap: var(--space-1); }
+.ui-dropdown-menu { position: absolute; top: calc(100% + var(--space-1)); left: 0; z-index: 300; min-width: 168px; padding: var(--space-1); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); box-shadow: var(--bi-shadow); }
+.ui-dropdown-menu[hidden] { display: none; }
+.ui-dropdown-item { display: flex; align-items: center; gap: var(--space-2); width: 100%; padding: var(--space-1) var(--space-2); border: 0; border-radius: var(--radius-xs); background: transparent; color: var(--text); font: 400 var(--type-body-sm-size)/var(--type-body-leading) inherit; text-align: left; cursor: pointer; }
+.ui-dropdown-item:hover { background: var(--accent-soft); }
+.ui-dropdown-item.is-active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.ui-dropdown-item svg { flex: 0 0 auto; }
+.mx-frame-table { container-type: inline-size; }
+.mx-frame-table .ui-data-table { min-width: 234px; }
+.mx-frame-table .ui-data-table tr.fx-row { display: flex; flex-wrap: nowrap; column-gap: var(--space-2); row-gap: var(--space-1); align-items: center; border-bottom: 1px solid var(--border); }
+.mx-frame-table .ui-data-table thead tr.fx-row { border-bottom-color: var(--border-strong); }
+.mx-frame-table .ui-data-table tr.fx-row > * { border-bottom: 0; }
+.mx-frame-table .ui-data-table td, .mx-frame-table .ui-data-table th { overflow-wrap: normal; }
+.mx-frame-table .fx-a-l { flex: 0 0 auto; white-space: nowrap; }
+.mx-frame-table .fx-f1 { flex: 1 1 auto; min-width: 233.2px; white-space: nowrap; }
+.mx-frame-table .fx-a-r { flex: 0 0 105px; margin-left: auto; white-space: nowrap; }
+.mx-frame-table .fx-f2 { flex: 0 0 73.4px; }
+@container (max-width: 524.4px) {
+  .mx-frame-table .ui-data-table tr.fx-row { flex-wrap: wrap; }
+  .mx-frame-table .fx-f1 { order: 9; flex: 0 0 100%; }
+  .mx-frame-table .fx-f2 { order: 1; }
+  .mx-frame-table .fx-a-r { order: 2; }
+}
+@container (max-width: 283.2px) {
+  .mx-frame-table .ui-data-table tr.fx-row { flex-wrap: wrap; }
+  .mx-frame-table .fx-f1 { order: 7; flex: 0 0 233.2px; }
+  .mx-frame-table .fx-f2 { order: 8; }
+  .mx-frame-table .fx-a-r { order: 2; }
+}
+.mx-queue-row .fx-a-l { white-space: nowrap; }
+.mx-queue-row .fx-a-r { margin-left: auto; }
+
+
+.gal-root{display:block;height:auto;min-height:100vh}
+.gal{display:flex;flex-direction:column;gap:26px;padding:26px}
+.gal-row{display:flex;gap:22px;align-items:flex-start;flex-wrap:nowrap}
+.gal-frame{display:flex;flex-direction:column;flex:none}
+.gal-frame .mx-frame-content{flex:1;min-height:0;overflow:hidden;position:relative}
+#sec-table .ui-view{display:flex;flex-direction:column;height:100%}
+#sec-table .ui-data-table-root{flex:1;min-height:0}
+#sec-table .ui-data-table{min-width:600px}
+#sec-queue .mx-frame-content{display:flex;flex-direction:column}
+.mx-queue-scroll{flex:1;min-height:0;overflow-y:auto}
+#sec-3d .gal-frame:nth-child(2) .amv-stage{overflow:hidden}
+</style>
+
+<style>
+.mx-mmp-board{display:flex;gap:var(--space-2);flex:1 1 auto;min-height:0}
+.mx-mmp-board-scroll{overflow-x:auto}
+.mx-mmp-col{display:flex;flex-direction:column;gap:var(--space-2);flex:1 1 0;min-width:0;background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:var(--space-2);min-height:0}
+.mx-mmp-board-scroll .mx-mmp-col{flex:0 0 232px}
+.mx-mmp-board-scroll .mx-mmp-card-title{white-space:nowrap}
+.mx-mmp-board-scroll .mx-mmp-card-meta{flex-wrap:nowrap}
+.mx-mmp-board-scroll .ui-mono{white-space:nowrap}
+.mx-mmp-col-head{display:flex;align-items:center;gap:var(--space-2);flex:0 0 auto}
+.mx-mmp-col-name{font-size:var(--type-body-sm-size);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mx-mmp-col-head .ui-badge{margin-left:auto}
+.mx-mmp-col-scroll{display:flex;flex-direction:column;gap:var(--space-2);overflow-y:auto;flex:1 1 auto;min-height:0;padding-right:2px}
+.mx-mmp-card{display:flex;flex-direction:column;gap:6px}
+.mx-mmp-card-top{display:flex;align-items:flex-start;gap:var(--space-2)}
+.mx-mmp-card-title{font-size:var(--type-body-sm-size);font-weight:600;line-height:1.3;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.mx-mmp-dot-slot{display:inline-flex;align-items:center;justify-content:center;width:8px;height:8px;flex:0 0 8px;margin-top:3px}
+.mx-mmp-card-meta{display:flex;align-items:center;gap:var(--space-2)}
+.mx-mmp-due{margin-left:auto;font-size:var(--type-caption-size);color:var(--muted);white-space:nowrap}
+.mx-mmp-head{display:flex;flex-direction:column;gap:var(--space-2);flex:0 0 auto}
+.mx-mmp-acts{margin-left:auto;display:flex;align-items:center;gap:var(--space-1);flex:0 0 auto}
+.mx-mmp-count{font-size:var(--type-body-sm-size);color:var(--muted);white-space:nowrap}
+.mx-mmp-month{font-size:var(--type-strong-size);font-weight:700;white-space:nowrap}
+.mx-mmp-cal{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;background:var(--surface)}
+.mx-mmp-cal-dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));flex:0 0 auto;background:var(--surface-alt);border-bottom:1px solid var(--border)}
+.mx-mmp-cal-dow span{padding:4px 8px;font-size:var(--type-caption-size);font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--muted)}
+.mx-mmp-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));flex:1 1 auto;min-height:0}
+.mx-mmp-day{border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:4px 6px;display:flex;flex-direction:column;gap:4px;min-width:0;min-height:0;overflow:hidden}
+.mx-mmp-day:nth-child(7n){border-right:0}
+.mx-mmp-cal-grid .mx-mmp-day:nth-last-child(-n+7){border-bottom:0}
+.mx-mmp-day.is-out{color:var(--muted);background:var(--surface-alt)}
+.mx-mmp-day.is-today{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
+.mx-mmp-day-num{font-size:var(--type-caption-size);font-weight:700;font-variant-numeric:tabular-nums}
+.mx-mmp-chip{display:flex;align-items:flex-start;gap:5px;font-size:var(--type-caption-size);line-height:1.25;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xs);padding:2px 5px;min-width:0}
+.mx-mmp-chip span:last-child{white-space:normal;overflow:visible;flex:1 1 auto;text-align:left}
+.mx-mmp-chip .mx-mmp-dot-slot{margin-top:2px}
+</style>
+
+</head>
+<body>
+<div class="gal-root"><div class="gal">
+<div class="gal-row"><div class="mx-frame gal-frame" style="width:1180px;height:700px"><div class="mx-frame-tabs"><div class="ui-tabs"><button class="ui-tab is-active">MMP board</button></div></div><div class="mx-frame-content"><div class="ui-view" style="height:100%;max-width:none"><div class="mx-mmp-head"><div class="ui-toolbar"><div class="ui-toolbar-main"><div class="ui-segmented"><button class="ui-btn ui-segmented-btn is-active">Board</button><button class="ui-btn ui-segmented-btn">Calendar</button></div><span class="mx-mmp-count"><span class="ui-tnum">12</span> tasks</span></div><div class="mx-mmp-acts"><button class="ui-icon-btn" aria-label="Add task" data-tip="Add task"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="ui-icon-btn" aria-label="Import tasks" data-tip="Import tasks"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></button><button class="ui-icon-btn" aria-label="Export tasks" data-tip="Export tasks"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></button></div></div><div class="ui-legend"><span class="ui-legend-group"><span class="ui-legend-name">Health</span><span class="ui-legend-item"><span class="ui-dot ui-dot-8 ui-dot-bad"></span>Overdue</span><span class="ui-legend-item"><span class="ui-dot ui-dot-8 ui-dot-warn"></span>Hold or high priority</span><span class="ui-legend-item"><span class="ui-dot ui-dot-8 ui-dot-ok"></span>Done</span></span></div></div><div class="mx-mmp-board"><section class="mx-mmp-col"><div class="mx-mmp-col-head"><span class="mx-mmp-col-name">Backlog</span><span class="ui-badge">3</span></div><div class="mx-mmp-col-scroll"><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Quarterly inventory, Bay 03</span><span class="mx-mmp-dot-slot"></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1046</span><span class="mx-mmp-due ui-tnum">2027-01-22</span></div></div><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Alternator test set</span><span class="mx-mmp-dot-slot"></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1047</span><span class="mx-mmp-due ui-tnum">2027-01-15</span></div></div><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Hydraulic line inspection</span><span class="mx-mmp-dot-slot"><span class="ui-dot ui-dot-8 ui-dot-warn"></span></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1051</span><span class="mx-mmp-due ui-tnum">2027-01-06</span></div></div></div></section><section class="mx-mmp-col"><div class="mx-mmp-col-head"><span class="mx-mmp-col-name">This drill</span><span class="ui-badge">3</span></div><div class="mx-mmp-col-scroll"><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Radiator flush, M998</span><span class="mx-mmp-dot-slot"></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1044</span><span class="mx-mmp-due ui-tnum">2027-01-09</span></div></div><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Brake service, MTVR</span><span class="mx-mmp-dot-slot"><span class="ui-dot ui-dot-8 ui-dot-warn"></span></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1045</span><span class="mx-mmp-due ui-tnum">2027-01-09</span></div></div><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Pre-drill safety brief pack</span><span class="mx-mmp-dot-slot"></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1053</span><span class="mx-mmp-due ui-tnum">2027-01-08</span></div></div></div></section><section class="mx-mmp-col"><div class="mx-mmp-col-head"><span class="mx-mmp-col-name">In progress</span><span class="ui-badge">2</span></div><div class="mx-mmp-col-scroll"><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Replace M1152 fan belt</span><span class="mx-mmp-dot-slot"><span class="ui-dot ui-dot-8 ui-dot-warn"></span></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1042</span><span class="mx-mmp-due ui-tnum">2027-01-03</span></div></div><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Wheel torque check, M1151</span><span class="mx-mmp-dot-slot"></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1048</span><span class="mx-mmp-due ui-tnum">2027-01-02</span></div></div></div></section><section class="mx-mmp-col"><div class="mx-mmp-col-head"><span class="mx-mmp-col-name">Hold parts</span><span class="ui-badge">2</span></div><div class="mx-mmp-col-scroll"><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Torque converter inspection</span><span class="mx-mmp-dot-slot"><span class="ui-dot ui-dot-8 ui-dot-bad"></span></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1043</span><span class="mx-mmp-due ui-tnum">2026-12-30</span></div></div><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Coolant hose harness</span><span class="mx-mmp-dot-slot"><span class="ui-dot ui-dot-8 ui-dot-warn"></span></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1052</span><span class="mx-mmp-due ui-tnum">2027-01-11</span></div></div></div></section><section class="mx-mmp-col"><div class="mx-mmp-col-head"><span class="mx-mmp-col-name">Done verified</span><span class="ui-badge">2</span></div><div class="mx-mmp-col-scroll"><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Fuel filter change</span><span class="mx-mmp-dot-slot"><span class="ui-dot ui-dot-8 ui-dot-ok"></span></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1049</span><span class="mx-mmp-due ui-tnum">2026-12-28</span></div></div><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Battery load test</span><span class="mx-mmp-dot-slot"><span class="ui-dot ui-dot-8 ui-dot-ok"></span></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1050</span><span class="mx-mmp-due ui-tnum">2026-12-27</span></div></div></div></section></div></div></div></div></div>
+<div class="gal-row"><div class="mx-frame gal-frame" style="width:1180px;height:700px"><div class="mx-frame-tabs"><div class="ui-tabs"><button class="ui-tab is-active">MMP board</button></div></div><div class="mx-frame-content"><div class="ui-view" style="height:100%;max-width:none"><div class="mx-mmp-head"><div class="ui-toolbar"><div class="ui-toolbar-main"><div class="ui-segmented"><button class="ui-btn ui-segmented-btn">Board</button><button class="ui-btn ui-segmented-btn is-active">Calendar</button></div><span class="mx-mmp-month">January 2027</span><span class="mx-mmp-count"><span class="ui-tnum">12</span> tasks</span></div><div class="mx-mmp-acts"><button class="ui-icon-btn" aria-label="Add task" data-tip="Add task"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="ui-icon-btn" aria-label="Import tasks" data-tip="Import tasks"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></button><button class="ui-icon-btn" aria-label="Export tasks" data-tip="Export tasks"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></button></div></div><div class="ui-legend"><span class="ui-legend-group"><span class="ui-legend-name">Health</span><span class="ui-legend-item"><span class="ui-dot ui-dot-8 ui-dot-bad"></span>Overdue</span><span class="ui-legend-item"><span class="ui-dot ui-dot-8 ui-dot-warn"></span>Hold or high priority</span><span class="ui-legend-item"><span class="ui-dot ui-dot-8 ui-dot-ok"></span>Done</span></span></div></div><div class="mx-mmp-cal"><div class="mx-mmp-cal-dow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="mx-mmp-cal-grid"><div class="mx-mmp-day is-out"><span class="mx-mmp-day-num">27</span><span class="mx-mmp-chip"><span class="mx-mmp-dot-slot"><span class="ui-dot ui-dot-8 ui-dot-ok"></span></span><span>Battery load test</span></span></div><div class="mx-mmp-day is-out"><span class="mx-mmp-day-num">28</span><span class="mx-mmp-chip"><span class="mx-mmp-dot-slot"><span class="ui-dot ui-dot-8 ui-dot-ok"></span></span><span>Fuel filter change</span></span></div><div class="mx-mmp-day is-out"><span class="mx-mmp-day-num">29</span></div><div class="mx-mmp-day is-out"><span class="mx-mmp-day-num">30</span><span class="mx-mmp-chip"><span class="mx-mmp-dot-slot"><span class="ui-dot ui-dot-8 ui-dot-bad"></span></span><span>Torque converter inspection</span></span></div><div class="mx-mmp-day is-out"><span class="mx-mmp-day-num">31</span></div><div class="mx-mmp-day is-today"><span class="mx-mmp-day-num">1</span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">2</span><span class="mx-mmp-chip"><span class="mx-mmp-dot-slot"></span><span>Wheel torque check, M1151</span></span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">3</span><span class="mx-mmp-chip"><span class="mx-mmp-dot-slot"><span class="ui-dot ui-dot-8 ui-dot-warn"></span></span><span>Replace M1152 fan belt</span></span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">4</span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">5</span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">6</span><span class="mx-mmp-chip"><span class="mx-mmp-dot-slot"><span class="ui-dot ui-dot-8 ui-dot-warn"></span></span><span>Hydraulic line inspection</span></span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">7</span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">8</span><span class="mx-mmp-chip"><span class="mx-mmp-dot-slot"></span><span>Pre-drill safety brief pack</span></span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">9</span><span class="mx-mmp-chip"><span class="mx-mmp-dot-slot"></span><span>Radiator flush, M998</span></span><span class="mx-mmp-chip"><span class="mx-mmp-dot-slot"><span class="ui-dot ui-dot-8 ui-dot-warn"></span></span><span>Brake service, MTVR</span></span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">10</span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">11</span><span class="mx-mmp-chip"><span class="mx-mmp-dot-slot"><span class="ui-dot ui-dot-8 ui-dot-warn"></span></span><span>Coolant hose harness</span></span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">12</span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">13</span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">14</span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">15</span><span class="mx-mmp-chip"><span class="mx-mmp-dot-slot"></span><span>Alternator test set</span></span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">16</span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">17</span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">18</span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">19</span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">20</span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">21</span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">22</span><span class="mx-mmp-chip"><span class="mx-mmp-dot-slot"></span><span>Quarterly inventory, Bay 03</span></span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">23</span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">24</span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">25</span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">26</span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">27</span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">28</span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">29</span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">30</span></div><div class="mx-mmp-day"><span class="mx-mmp-day-num">31</span></div><div class="mx-mmp-day is-out"><span class="mx-mmp-day-num">1</span></div><div class="mx-mmp-day is-out"><span class="mx-mmp-day-num">2</span></div><div class="mx-mmp-day is-out"><span class="mx-mmp-day-num">3</span></div><div class="mx-mmp-day is-out"><span class="mx-mmp-day-num">4</span></div><div class="mx-mmp-day is-out"><span class="mx-mmp-day-num">5</span></div><div class="mx-mmp-day is-out"><span class="mx-mmp-day-num">6</span></div></div></div></div></div></div></div>
+<div class="gal-row"><div class="mx-frame gal-frame" style="width:800px;height:560px"><div class="mx-frame-tabs"><div class="ui-tabs"><button class="ui-tab is-active">MMP board</button></div></div><div class="mx-frame-content"><div class="ui-view" style="height:100%;max-width:none"><div class="mx-mmp-head"><div class="ui-toolbar"><div class="ui-toolbar-main"><div class="ui-segmented"><button class="ui-btn ui-segmented-btn is-active">Board</button><button class="ui-btn ui-segmented-btn">Calendar</button></div><span class="mx-mmp-count"><span class="ui-tnum">12</span> tasks</span></div><div class="mx-mmp-acts"><button class="ui-icon-btn" aria-label="Add task" data-tip="Add task"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="ui-icon-btn" aria-label="Import tasks" data-tip="Import tasks"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></button><button class="ui-icon-btn" aria-label="Export tasks" data-tip="Export tasks"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></button></div></div><div class="ui-legend"><span class="ui-legend-group"><span class="ui-legend-name">Health</span><span class="ui-legend-item"><span class="ui-dot ui-dot-8 ui-dot-bad"></span>Overdue</span><span class="ui-legend-item"><span class="ui-dot ui-dot-8 ui-dot-warn"></span>Hold or high priority</span><span class="ui-legend-item"><span class="ui-dot ui-dot-8 ui-dot-ok"></span>Done</span></span></div></div><div class="mx-mmp-board mx-mmp-board-scroll"><section class="mx-mmp-col"><div class="mx-mmp-col-head"><span class="mx-mmp-col-name">Backlog</span><span class="ui-badge">3</span></div><div class="mx-mmp-col-scroll"><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Quarterly inventory, Bay 03</span><span class="mx-mmp-dot-slot"></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1046</span><span class="mx-mmp-due ui-tnum">2027-01-22</span></div></div><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Alternator test set</span><span class="mx-mmp-dot-slot"></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1047</span><span class="mx-mmp-due ui-tnum">2027-01-15</span></div></div><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Hydraulic line inspection</span><span class="mx-mmp-dot-slot"><span class="ui-dot ui-dot-8 ui-dot-warn"></span></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1051</span><span class="mx-mmp-due ui-tnum">2027-01-06</span></div></div></div></section><section class="mx-mmp-col"><div class="mx-mmp-col-head"><span class="mx-mmp-col-name">This drill</span><span class="ui-badge">3</span></div><div class="mx-mmp-col-scroll"><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Radiator flush, M998</span><span class="mx-mmp-dot-slot"></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1044</span><span class="mx-mmp-due ui-tnum">2027-01-09</span></div></div><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Brake service, MTVR</span><span class="mx-mmp-dot-slot"><span class="ui-dot ui-dot-8 ui-dot-warn"></span></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1045</span><span class="mx-mmp-due ui-tnum">2027-01-09</span></div></div><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Pre-drill safety brief pack</span><span class="mx-mmp-dot-slot"></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1053</span><span class="mx-mmp-due ui-tnum">2027-01-08</span></div></div></div></section><section class="mx-mmp-col"><div class="mx-mmp-col-head"><span class="mx-mmp-col-name">In progress</span><span class="ui-badge">2</span></div><div class="mx-mmp-col-scroll"><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Replace M1152 fan belt</span><span class="mx-mmp-dot-slot"><span class="ui-dot ui-dot-8 ui-dot-warn"></span></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1042</span><span class="mx-mmp-due ui-tnum">2027-01-03</span></div></div><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Wheel torque check, M1151</span><span class="mx-mmp-dot-slot"></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1048</span><span class="mx-mmp-due ui-tnum">2027-01-02</span></div></div></div></section><section class="mx-mmp-col"><div class="mx-mmp-col-head"><span class="mx-mmp-col-name">Hold parts</span><span class="ui-badge">2</span></div><div class="mx-mmp-col-scroll"><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Torque converter inspection</span><span class="mx-mmp-dot-slot"><span class="ui-dot ui-dot-8 ui-dot-bad"></span></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1043</span><span class="mx-mmp-due ui-tnum">2026-12-30</span></div></div><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Coolant hose harness</span><span class="mx-mmp-dot-slot"><span class="ui-dot ui-dot-8 ui-dot-warn"></span></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1052</span><span class="mx-mmp-due ui-tnum">2027-01-11</span></div></div></div></section><section class="mx-mmp-col"><div class="mx-mmp-col-head"><span class="mx-mmp-col-name">Done verified</span><span class="ui-badge">2</span></div><div class="mx-mmp-col-scroll"><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Fuel filter change</span><span class="mx-mmp-dot-slot"><span class="ui-dot ui-dot-8 ui-dot-ok"></span></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1049</span><span class="mx-mmp-due ui-tnum">2026-12-28</span></div></div><div class="ui-card mx-mmp-card"><div class="mx-mmp-card-top"><span class="mx-mmp-card-title">Battery load test</span><span class="mx-mmp-dot-slot"><span class="ui-dot ui-dot-8 ui-dot-ok"></span></span></div><div class="mx-mmp-card-meta"><span class="ui-mono">MMP-1050</span><span class="mx-mmp-due ui-tnum">2026-12-27</span></div></div></div></section></div></div></div></div></div>
+</div></div>
+</body></html>

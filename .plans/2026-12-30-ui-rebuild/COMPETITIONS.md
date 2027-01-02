@@ -4317,3 +4317,271 @@ stands at 214 client against 376 content, as before
 the cure. Captures re-shot at 2x for PL11 and PL12;
 the winner copy is byte-identical to the cured face
 and the full-face capture is re-shot.
+
+## 31. The read-only display slate: charts, the dashboard, readiness, the MMP board, print
+
+The slate ran as one round over five surfaces, each
+with parallel candidates and clean-context Challenge
+grading. The first slate lane's five ungraded faces
+(charts-a, dash-a, readiness-a, mmp-a, print-a) were
+adopted as candidates with no incumbency credit; a
+competing candidate per surface was built against
+each (charts-b, dash-b, readiness-b, mmp-b, print-b),
+and the slate graded the pairs. Grades are the
+critic's; cures landed on the winning faces in the
+section 23.8 form and stand on re-measures stated
+here, not on a second critic pass. Landing basis:
+direct local reads and git-over-SSH.
+
+### 31.1 The feasibility ledger (shared)
+
+Every charted measure was cross-checked across the
+slate's faces. Readiness by state 51/5/2/2 sums to
+the fleet 60 and to the archetype sum; service due
+4/3/5/48 sums to 60; ERO deadline severity 1/2/2
+sums to the 5 EROs open; awaiting parts by system
+sums to 9, the readiness strip's awaiting order;
+shortfalls by class 9/6/5/3 sums to 23, the
+readiness matrix's grand total with every row and
+column sum exact; population by FSC group and
+condition by status each sum to 528, the readiness
+strip's total items. Located-ness by place stands
+as served rates (96/91/88/93/84/77 percent) with no
+denominators served; it contradicts nothing on the
+faces and reconciles against nothing, stated as
+its standing. Last verified by place carries its
+age buckets consistently on every row. No measure
+was dropped for a missing derivation; the two
+inventory gaps are tiles, not data (31.2).
+
+### 31.2 Charts: B wins (A 74, B 82)
+
+The inventory stands at ten charts on both faces:
+readiness by state, service due, archetypes, ERO
+deadline severity, shortfalls by class, population
+by FSC group, awaiting parts by system,
+located-ness by place, last verified by place,
+condition by status. Two inventory gaps stand
+against both faces (P2): readiness rate and waivers
+stand nowhere as chart tiles, only as strip
+figures. The rate is frontend arithmetic over served
+counts and needs no backend leg; a waivers tile
+stands on the served count. Both are open design
+items carried in the spec's Charts passage.
+
+A carried the customization axis: a form switch on
+every tile (bar, pie, stacked as icon standings)
+with honest form sets, measured across all 26
+frames. Pie stands on exactly the eight
+part-to-whole datasets, located-ness carries bar
+and stacked only, last verified carries no form
+group; inadmissible forms are absent, not greyed,
+and no disabled control stands anywhere on the
+face. That leg stands for A. A falls on control
+standing: in every standing the active form is
+implied by density (Detail reads bar, stacked on
+readiness; Summary reads stacked), so bar and
+stacked are the section 19 density forms restated
+as a second control, and under the section 25 test
+only pie is an independent choice, priced nowhere
+in the spec for these datasets. B carries exactly
+the ratified forms, its Detail and Summary bodies
+matching the dashboard's tile forms chart for
+chart, and wins. The deciding condition stands in
+the spec: if a pie form is priced for part-to-whole
+fleet data, A overtakes, because B cannot reach pie
+at all.
+
+Shared falls and their dispositions. Summary does
+not reduce on located-ness and last verified (the
+Summary body is the Detail body narrower): stands
+as a fall on the winner, a build obligation named
+in the spec. The advanced layer (group by,
+stacking, sort) stood open in flow on both faces,
+cutting the chart legend at the tile's bottom edge,
+with no opener act in any closed standing: the
+layer frame is removed from the winning face, and
+the layer returns only in the spec's stated form
+(opener act, closed default, legend never cut).
+Frame 22 was byte-identical to frame 0 on both
+faces: removed from the winner. The selection
+standing restates its bar values in a legend on the
+same tile (P3): stands on the winner as a named
+fall. The stacked form's glyph is a list icon named
+only by its tooltip (P3): stands.
+
+The winner is charts-b, cured as above: 24 tiles
+standing. Winner copy charts.html; captures
+charts-s1 to charts-s13 at 2x.
+
+### 31.3 The dashboard: A wins (A 78, B 58)
+
+One P1 stood against both faces on a shared
+fixture: at Desktop Detail, service due plotted
+0/0/1/1 and ERO severity 1/1/0, contradicting the
+same faces' tablet standings (4/3/5/48; 1/2/2), the
+strip (60 vehicles, 5 EROs open), and the charts
+faces, with no standing scope to explain a
+two-vehicle subset. Cured on the winner from the
+face's own tablet standings: Desktop Detail now
+plots 4/3/5/48 with bar widths 7/5/8/80 percent of
+the fleet scale, and 1/2/2 with widths 20/40/40,
+re-measured on the cured face.
+
+A stands on composition: the stat strip over the
+uniform tile grid is the section 19 ratified form,
+at desktop, tablet, and empty standings. A falls
+(P2): the empty standing is a zeroed strip and grid,
+not the roster's absence form, and its tiles carry
+density segmenteds the populated standings' tiles
+lack; both stand as named falls with the absence
+form owed at build. A falls (P3): the NMCS strip
+card's sublabel names awaiting parts with no count,
+where every sibling sublabel carries its number
+(the count 9 is served on the slate); stands.
+
+B falls on fact loss (P2): removing the strip
+removes waivers, EROs open, vehicles, and awaiting
+parts entire, facts no legend on the face carries;
+the composition idea (facts only in tile legends)
+is not met by its own face, because four served
+facts have no tile to live in. B falls on coverage
+(P2): one standing of the commissioned three. B
+stands where claimed: readiness full width, no
+strip tax. The winner is dash-a, cured of the P1.
+Winner copy dashboard.html; captures dashboard-s1
+to dashboard-s3 at 2x. The 340 reduction standing
+stands on neither face; section 19 prices it and
+the slate does not stand it, recorded as a coverage
+gap.
+
+### 31.4 Readiness: A wins (A 80, B 62)
+
+The matrix reconciles entire on both faces and the
+strip reconciles with the slate (31.1). A stands on
+coverage: desktop Detail with the full matrix,
+tablet Summary with the matrix collapsed to class
+and total, and the empty standing. A fell (P2) at
+tablet, where the strip silently dropped missing
+status and damaged, four cards at 800 where six
+stand at 1180: cured on the winner, the tablet
+strip now carries all six cards in the desktop
+order, re-measured.
+
+B stands on the ordering axis at its one standing
+(matrix first, strip demoted below), and falls on
+coverage (P2): one standing of three, its claim
+exercised at exactly one state. The critic's
+condition is recorded: B's ordering with A's state
+set and the strip intact below the matrix would
+overtake; as stood, the win goes to the face that
+evidences its claims at every commissioned state.
+The ordering itself is not adopted: the strip-first
+form stands, and B's matrix-first form stands as
+the priced alternative on this record.
+
+Shared falls. The class, bay, and FSC facets stand
+as native selects in a standing row on both faces,
+against the adopted filter form (one filter act on
+the display's title line, facets in the overlay):
+they front real choices and fall on form (P2); the
+overlay form is a build cure owed, stated in the
+spec. Shortfalls 23 stands three times on one face
+(strip card, shown badge, matrix total; P3): the
+shown badge is the priced filter member, and the
+spec carries the one-home obligation for the strip
+card and the matrix total. The winner is
+readiness-a, cured as above. Winner copy
+readiness.html; captures readiness-s1 to
+readiness-s3 at 2x.
+
+### 31.5 The MMP board: A wins (A 84, B 55)
+
+The task set is identical on both faces: the same
+12 tasks, ids, titles, and due dates. The bar acts
+stand on both (add task, import, export, icon form
+with labels), composing with section 27's
+disposition; the board's write side is the pane
+designed there, and status moves stand as simple
+entry in place under the behaviour deferral.
+
+B falls (P1): its overdue column mislabels its
+contents on the face's own evidence. At the
+standing date 2027-01-01, three of its four overdue
+cards are due 2027-01-02, 2027-01-03, and
+2027-01-06, not yet due; only MMP-1043 is past due,
+and the face's own marks agree against the column
+(only MMP-1043 carries the overdue dot inside it).
+B falls (P2): status, the board's primary workflow
+fact, stands nowhere as text; in progress and hold
+parts are indistinguishable except through the warn
+dot whose legend entry names two facts. B falls on
+coverage (P2): one standing, its calendar switch
+fronting a calendar standing the face never shows.
+
+A stands: status groups are the board's native
+statuses with counts 3/3/2/2/2 summing to the bar's
+12; the one past-due task carries its overdue dot
+inside hold parts, the mark doing cross-group work;
+board, calendar (January 2027, today marked, all 12
+tasks placed by date), and tablet standings stand.
+Shared fall (P2): the health legend's warn entry
+keys one mark to two facts (hold, high priority) on
+both faces; the spec carries the mark split as a
+build obligation. Done cards carry the ok dot
+inside the done column, the mark restating its
+grouping (P3): stands. At tablet the board scrolls
+horizontally with columns fixed; the painted
+scrollbar's perceptibility is unmeasurable in
+headless captures and stands as a build-stage
+obligation, not a conviction. The winner is mmp-a,
+uncured (no P1 stood against it). Winner copy
+mmp-board.html; captures mmp-board-s1 to
+mmp-board-s3 at 2x.
+
+### 31.6 Print: B wins (A 70, B 84)
+
+Content is identical on both faces and reconciles
+with the slate (records 528, assets 301, vehicles
+60, FMC 51, readiness 85 percent, shortfalls
+computed 9/6/5/3). The damaged row's computed 6
+against imported 5 is a labelled two-source
+difference inside the packet's own discrepancy
+subject, not a face contradiction.
+
+B stands on composition: a packet index first, then
+each document on its own ground (five grounds in
+the DOM), so each document is taken out of the
+packet whole. A carries all four documents inside
+one ground; the sheets render as separate cards but
+the ground is continuous, and no document leaves
+the packet without cutting it. B fell (P2): the
+index's four summaries each closed with the
+standing tail "as served", standing text repeated
+across siblings at bar zero: cured on the winner,
+the four tails removed, re-measured (zero
+occurrences stand). B's price is recorded: the
+index is a full ground carrying four short entries
+and nothing else, paid once per packet. Shared
+fall (P3): table heads do not sit over their
+right-aligned values in the shared document
+template; no value is clipped or ambiguous, and
+the form stands as a named fall on the winner. The
+winner is print-b, cured as above. Winner copy
+print.html; captures print-s1 to print-s5 at 2x.
+
+### 31.7 Falls standing at close
+
+The advanced layer and the pie form (31.2, the
+spec's stated return conditions); Summary reduction
+on located-ness and last verified; the readiness
+rate and waivers chart tiles; the dashboard's
+absence-form empty standing and its 340 reduction;
+the readiness filter overlay cure and the shortfalls
+one-home obligation; the MMP health mark split;
+table heads over values on the print template and
+the readiness matrix. Behaviour (chart selection
+propagation, form persistence across a view save,
+the board's status moves) is ungraded under the
+standing deferral. The losing faces stand in the
+plan folder as graded evidence, uncured.

@@ -519,13 +519,81 @@ located-ness, fullness, last-verified age, shortfall presence.
 Readiness-report measures (register item G24) are candidates only
 when their backend stands.
 
-Individual charts are designed one at a time on the owner's
-portion picks. The chart kit family is priced in the master plan
-(unit U12); no chart member stands in the kit today.
+The designed chart set stands at ten tiles: readiness by state,
+service due, archetypes, ERO deadline severity, shortfalls by
+class, population by FSC group, awaiting parts by system,
+located-ness by place, last verified by place, and condition by
+status. Every measure is a served derivation or frontend
+arithmetic over served counts; located-ness stands as a served
+rate with no denominator on the face. Readiness rate and waivers
+stand as strip figures only; no chart tile carries them, and a
+tile for either is an open design item, not a standing form.
+
+A chart's form is its graded form, fixed: the Detail standing
+carries per-category bars (the stacked bar on readiness by
+state), the Summary standing the stacked reduction, and density
+is the control that moves between them. No form switch stands
+on a chart tile: the bar and stacked forms are the density
+standings restated, and a switch over them fronts no choice
+density does not already make. A pie form stands nowhere; if a
+pie form is priced for part-to-whole data, the form switch
+returns with it as the switch's one independent choice. The
+advanced layer (group by, stacking, sort) stands nowhere as
+built: it returns only with an opener act on the tile, a closed
+default standing, and a body that never cuts the tile's legend.
+Summary reduction is owed on located-ness and last verified:
+their Summary standings carry the Detail body today, and the
+reduction is a build obligation, not a standing form. The chart
+kit family is priced in the master plan (unit U12); no chart
+member stands in the kit today.
 
 Named lenses are sheet display-state presets (lens-a,
 `COMPETITIONS.md` section 15.2). Register item R18 closes on the
 lenses half.
+
+## The display slate
+
+The dashboard's default composition is the stat strip over the
+uniform chart-tile grid: five strip cards (vehicles, FMC, NMCM,
+NMCS, hold) carrying the fleet's headline facts, the chart tiles
+below in their graded forms. The composition stands at desktop,
+tablet, and empty; the empty standing owes the roster's absence
+form, and a zeroed strip and grid do not satisfy it. A tile's
+facts stand in its legend and bar values; a fact with no tile
+(waivers, EROs open, awaiting parts) stands on the strip, and
+removing the strip removes the fact's only home.
+
+The readiness surface is the strip over the shortfall matrix:
+six strip cards (total items, unlocated, shortfalls, awaiting
+order, missing status, damaged) and the class-by-place matrix
+under class, bay, and FSC facets. The strip carries all six
+cards at every width; a card that falls at tablet is a defect,
+not a fold. The facets stand in the adopted filter form (one
+filter act on the display's own title line, the facets in its
+overlay); the standing select row is a build cure owed, not a
+standing form. Shortfalls stands once as a fact: the strip card
+and the matrix total are two homes for it, and the build carries
+one.
+
+The MMP board's read face groups its tasks by status (backlog,
+this drill, in progress, hold parts, done verified), counts
+summing to the bar's task count, with the calendar standing
+beside the board under the board/calendar switch. The bar
+carries add task, import, and export as icon acts; the write
+side is the pane (section 27). A task's status is the column it
+stands in, stated as text by the column head; no grouping by due
+window stands, because a due column mislabels tasks the
+standing date has not reached and states no status anywhere.
+The health legend keys one mark to one fact; the hold and
+high-priority facts carry separate marks at build, the shared
+warn mark a named defect until then.
+
+A print packet opens with its index, then stands one document
+per ground: the inspector packet, the downtime packet, the
+shadow board, the labels. Each document is taken out of the
+packet whole; no two documents share a ground. A document names
+the derivation it prints in its head fields, and its figures
+reconcile with the surfaces that serve them.
 
 ## Focus viewer
 
