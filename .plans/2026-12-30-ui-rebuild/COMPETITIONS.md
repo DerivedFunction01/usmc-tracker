@@ -2347,3 +2347,287 @@ of section 24.6. Faces: viewer-hybrid.html (the
 winner, S4 carrying the strip), viewer-mini-a.html,
 viewer-mini-b.html, viewer-mini-c.html (the sub-round
 candidates, of record).
+
+## 25. The control census
+
+### 25.1 Commission and method
+
+Owner direction, 2027-01-01 18:44 EST, generalizing
+his viewer question of the same hour (is the Plan
+versus 3D mode switch in the header even needed?):
+the same with switches and other in the other
+markups. Every switch, toggle, segmented control,
+and dropdown on the standing faces must justify its
+standing: what choice it carries, whether that
+choice exists on the face's standing data, whether
+standing state already implies the choice, and what
+its standing costs. Verdicts under four forms:
+stands, demoted, conditional, cut.
+
+Faces censused: the canonical
+mockup-hybrid-final.html, sheet-a.html as cured at
+22.6, tiles-gallery.html, and the round-2 faces
+(ctrl-filter, ctrl-hoist-bottom, ctrl-hoist-title,
+ctrl-switch, newwin-a, newwin-b, newwin-c) where
+they still stand as record. The viewer faces are
+censused read-only: a refinement round owns them
+this hour, and their findings stand at 25.5 as that
+lane's hand-off. The viewer set is the eleven
+standing faces: viewer-a, viewer-b, viewer-c,
+viewer-hybrid, viewer-mini-a, viewer-mini-b,
+viewer-mini-c, viewer-fallback, viewer-m31,
+viewer-picking, viewer-states. Costs are DOM measures on this
+machine's headless Chromium at 1440 desktop and at
+800, the tablet read. Acts (split, zoom, search,
+export) are not controls and are not censused; the
+System layers button is noted at 25.5 for
+completeness as the act it is.
+
+### 25.2 The census
+
+| Control | Faces and instances | Choice it carries | Exists on the standing data | Implied by state | Standing cost | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Sheet lens segmented (Status, Labels) | canonical 1, tiles 2, round-2 record faces 6 | What the sheet's tiles carry: the status word or the name | Always: every sheet population carries both | No | 100 by 30 in the display toolbar | Stands |
+| Density, icon dropdown | canonical 1, ctrl-hoist-bottom 1, ctrl-hoist-title 1, ctrl-switch 1, newwin-b 2 | The display's density level (Compact, Standard, Detailed) | Always: every tabular display carries all three levels | No | 36 by 36 trigger in the search row; the menu stands only when open | Stands |
+| Density, text segmented | tiles 3, ctrl-filter 1 | The same density choice in text segmented form | Always | No | 182 by 30 in the toolbar row | Cut as a form; cured on tiles (25.4), the record face unedited |
+| Density, native select | sheet-a 1 | The sheet display's density level | Always | No | 83 by 28 in the filter overlay's foot | Stands |
+| Facet selects (Location, System and Kit, Category, Status, Condition, Verification, Shortfall, Quantity, Membership, Service due) | sheet-a 10 | One filter dimension each, of the unified facet set | Always: every dimension stands on any standing population; the Membership facet's named-sheet options are data-driven and stand when sheets stand | No | 195 by 28 each, in the overlay's two-column grid; no chrome cost, the overlay is the standing form | Stand |
+| Chart detail segmented (Summary, Detail) | tiles 6 | The chart tile's detail level | Always: every chart tile carries both standings | No | 111 to 112 by 30 in the tile head | Stands |
+| Viewer Mode segmented (3D perspective, 2D plan) | canonical 2, tiles 2, round-2 record faces 11 | The depiction form of the standing node | Sometimes: at shell level the vehicle carries both forms (the mesh and the family's renditions); at the drilled level the node carries one form, its own diagram or model or media set (23.5, 23.6) | Yes, at the drilled level: the level carries its form with it | 72 by 28 per cluster unit | Conditional (25.3) |
+| Viewer Framing segmented (Selection, All) | canonical 2, tiles 2, round-2 record faces 11 | Frame the selection or the whole depiction | Always, wherever a depiction stands | No: a selection's existence does not frame it | 72 by 28 per cluster unit | Stands |
+| Viewer Visibility segmented (In context, Isolated, Hidden) | canonical 2, tiles 2, round-2 record faces 11 | The standing depiction's visibility state | Always, wherever a depiction stands | No: distinct from the transient hover preview (23.2) | 110 by 28 per cluster unit | Stands |
+| ModelViewer segmented set (Mode 3D and 2D, Frame Selection and All, Show Context, Isolate, Hidden) | tiles 3 units | The same three viewer choices in the ModelViewer component's text form | As the viewer rows above | As the viewer rows above | 63, 98, and 165 wide, 38 high; the set 326 against the icon set's 254 at 28 | Choices stand under the viewer verdicts; the form is a kit-level finding, no mockup cure (25.4) |
+| Display switcher segmented (Sheet, Table, Dashboard) | ctrl-switch 1 | Switch one surface among the three displays | Never on a standing surface: the displays are separate tiles (21.2, the switcher not adopted) | n/a | 161 by 30 on its record face | Cut; stands on no winning face, the record face unedited |
+| Title Bar layout toggles (Primary side bar, Panel, Secondary side bar) | canonical 3 | Region visibility in the frame | Always | No | Three icon buttons in the Title Bar's layout cluster | Stand |
+| Viewer control clusters (vx-ctl: mode, frame selection, zoom, visibility, auto-rotate icon toggles) | viewer faces: 20 clusters (a 2, b 1, c 1, hybrid 3, mini-a 1, mini-b 1, mini-c 1, fallback 1, m31 2, picking 2, states 5) | The viewer control set in single-button toggle form | As the viewer rows above; auto-rotate is a Class D preference with its default off (23, booking 2) | Mode: as the viewer Mode row | 196 by 36 per cluster; the hybrid's main-stage cluster 236 by 36 with the System layers act | Findings, handed to the refinement lane (25.5) |
+| System select (All systems, Powertrain, Cooling, Electrical, Mobility) | viewer-c 1 | The system layer over the locator | Sometimes: the layers stand where the pack carries system membership | No | 243 by 28 in the locator head | Finding: demoted candidate, handed to the refinement lane (25.5) |
+| Cascade segmented (Shell, Powerpack) | viewer-mini-c 1 | Which cascade level the mini shows, the text form of the cascade | Always below shell level | No | 110 by 20 in the mini head | Finding, handed to the refinement lane (25.5) |
+
+Counts: 88 control instances on the shell-derived
+faces (canonical, sheet-a, tiles, round-2 record
+faces), 20 control clusters and 2 standalone
+controls on the viewer faces. By verdict: stands
+65, conditional 15 (the Mode units), cut 5
+instances in 2 forms (the density text segmented,
+cured where it stood on a winning face; the
+display switcher, standing nowhere else), and the
+ModelViewer set's 3 units carried as a kit-level
+finding with the viewer findings as hand-offs.
+
+### 25.3 The Mode verdict and its grounds
+
+The originating question, answered on the census
+evidence. The Mode switch fronts a real choice
+exactly where the standing node carries both
+depiction forms. At shell level it does: the
+HMMWV carries its mesh and the family's three
+renditions, and the canonical exercises the choice
+over one selection (the Focus frame at 2D plan, the
+Context frame at 3D perspective, both standing).
+At the drilled level it does not: a component's own
+surface is its diagram or its model or its media
+set, one form, and the drill level carries that
+form with it, so the switch restates what the
+level already says (23.3, 23.5). The verdict is conditional:
+Mode stands where the standing node carries both
+forms and stands down where it carries one. The
+flicker question answers itself out of the drill's
+structure: the switch's standing can change only
+at a drill act, never inside a level, so its
+appearance and disappearance read as the level's
+own change, not as flicker.
+
+Two standing facts price the conditional on the
+canonical. In the Context frame the three viewer
+units stack to three rows inside the 300 bar (one
+x at 1187 for all three at desktop), so the set
+costs the side viewer three rows where the Focus
+frame pays one. And at tablet the Context frame
+retires entire under the canonical rule: its
+control set measures 0 by 0 at 800, standing
+nowhere. Section 24's hybrid already disposes of
+the side viewer on the owner's grounds; the
+conditional's application to the viewer control
+set's standing enumeration (mode, framing,
+visibility, zoom) belongs to the refinement round
+that owns the viewer faces this hour, and 25.5
+hands it there. No cure is landed on the canonical
+or the tiles' viewer clusters in this round: the
+canonical's composition is ratified, and a control
+cure that moves the viewer set is that lane's
+composition act, not this census's.
+
+### 25.4 Cures landed, and dispositions without a cure
+
+One cure lands. The Population tiles in
+tiles-gallery carried density as a 182 by 30 text
+segmented in the toolbar row, a second form of the
+choice the canonical carries for the identical
+surface as the 36 by 36 icon dropdown in the
+search row (15.4, dens-a: density joins the
+display's own control row as an icon dropdown, and
+it has no row of its own). All three instances are
+cured to the canonical's dropdown form at the same
+row position, the standing value carried over
+(Standard active, its glyph standing, the table's
+density class untouched). DOM re-measure: three
+36 by 36 Density triggers stand where the
+segmenteds stood; every other control on the face
+measures as before. The Population tile's section
+19 claim (a density control standing in its own
+control row at every size the tile stands) stands
+in the ruled form. One pre-existing mismatch the
+cure carried over untouched, named here: the third
+Population tile's table stands at the compact
+density class against its Standard control, on the
+base face as in the cured one; the cure asserted
+the classes untouched, and they are.
+
+A second, smaller cure lands on the same face from
+the critic's observation (25.6): the chart tiles'
+Summary and Detail segmented is the tile head's
+own Density control, and two of its six instances
+carried the group label (aria-label Density) while
+four carried none. The four unlabelled instances
+now carry the same group label, so the set of six
+is uniform; no button, value, or position changed.
+
+Dispositions without a cure, named:
+
+- The ModelViewer segmented set in tiles-gallery
+  is the standing ModelViewer component's own
+  markup family (its amv form, bi tokens), not an
+  ad-hoc duplicate of the frame clusters. Its
+  choices stand under the viewer verdicts; its
+  form is a second kit form of one control set,
+  and unifying the two kit forms is a kit-level
+  act at build. Restyling one gallery face out of
+  its component family would be a style hack, the
+  barred cure form, so no mockup cure lands and
+  the finding stands here for the build.
+- The round-2 record faces (ctrl-filter,
+  ctrl-hoist-bottom, ctrl-hoist-title, ctrl-switch,
+  newwin-a, newwin-b, newwin-c) are graded evidence.
+  Their controls take the census verdicts in the
+  table (the density text segmented on ctrl-filter
+  under the cut form; the display switcher on
+  ctrl-switch under the cut), and no edit lands on
+  them: graded evidence is not cured.
+- sheet-a is uncured entire. Its eleven selects
+  stand under their verdicts, and the section 22.6
+  measures stand on an untouched face.
+- The canonical is uncured entire. Its composition
+  is ratified; the one verdict that touches its
+  contents (Mode, conditional) is handed to the
+  refinement lane at 25.5 with its grounds, and no
+  composition change is landed silently here.
+
+### 25.5 Viewer findings handed to the refinement lane
+
+For the lane refining the viewer faces this hour,
+from the read-only census:
+
+- Mode in every vx-ctl cluster is a single toggle
+  button (its tooltip names the form it would take:
+  2D plan on the 3D faces, 3D perspective on the
+  plan faces). The conditional at 25.3 applies with
+  the same grounds: the toggle stands where the
+  standing node carries both forms, and stands down
+  where the level carries its form with it.
+- Auto-rotate stands as a toggle in every cluster.
+  It is a Class D preference with its default off
+  under the viewer booking; its standing in every
+  cluster, at every level, is the lane's to price
+  against the preference's home.
+- viewer-c's system select stands 243 wide in the
+  locator head, fronting the system-layer choice
+  whose home section 23.3 ruled to the filter
+  facet (the facet won 76 over the viewer control's
+  54). As a locator-head select it is a demoted
+  candidate: the choice's home is ruled elsewhere,
+  and the lane disposes of C's instance as it
+  disposes of C.
+- viewer-mini-c's cascade segmented is the display
+  form switch over the cascade (the text form
+  against the strip's diagram form), the lane's own
+  sub-round subject under its owner's direction;
+  the census records it as a real choice, not
+  implied by state, standing in the mini head.
+- The System layers button in viewer-b and
+  viewer-hybrid is an act opening the facet
+  overlay, not a switch; it is recorded so the
+  census is complete, and no verdict attaches.
+- Framing and Visibility in the clusters take the
+  stands verdicts of the table's viewer rows, in
+  their single-button forms (Frame selection,
+  Visibility: isolated) as in their segmented
+  forms.
+- The section 23 state faces carry the same
+  clusters, censused here so the viewer set is
+  complete: viewer-fallback one cluster (the full
+  five toggles), viewer-m31 two (the first carrying
+  the System layers act, its second frame standing
+  beside the system facet's own rows, the facet
+  form of 23.3 standing in the face), viewer-picking
+  two (each with the split acts of its frame),
+  viewer-states five (one per state frame, four
+  toggles each, no auto-rotate: the states face
+  varies depiction state, and the preference toggle
+  stands in none of its frames). No select, no
+  segmented, and no chip stands on these four
+  faces; their clusters take the verdicts above,
+  and the lane disposes of them with the rest.
+
+### 25.6 Critic verdict and the cure pass
+
+A clean-context Challenge pass graded five claims:
+completeness, verdict discipline, the cure, no
+silent composition change, and record form. Four
+claims stand. The verdict is FAIL on completeness,
+on two convictions, both arithmetic and scope, and
+both cured in this pass on the re-extraction
+recorded here, not on a further critic pass (the
+22.6 and 23.8 form).
+
+Conviction one: newwin-b carries three complete
+viewer segmented sets, not two (two in its tabbed
+viewer tiles and one in its standalone Viewer
+panel; three Mode groups stand in its markup
+against the two its shell copies suggested). The
+Mode, Framing, and Visibility rows each undercount
+the round-2 faces by one. Cured: the rows read 11,
+and the counts restate to 88 instances on the
+shell-derived faces, 65 stands, 15 conditional.
+
+Conviction two: four viewer faces stood outside
+the census with no exclusion ground stated
+(viewer-fallback, viewer-m31, viewer-picking,
+viewer-states, carrying 10 vx-ctl clusters among
+them). Cured: the viewer set at 25.1 is the eleven
+standing faces, the cluster row reads 20, and 25.5
+carries the four faces' findings. Their extraction
+stands in this pass's working record: the same
+toggle set throughout, no select, segmented, or
+chip on any of the four.
+
+The pass also recorded two observations short of
+convictions, both answered in this pass: 25.3's
+grounds citation was loose (the operative support
+sits in 23.3 and 23.5; the text now cites them),
+and the chart segmenteds' partial group labelling
+(the cure at 25.4). The cure claim itself stood
+under the pass's own diff read, including its note
+that the third Population tile's compact table
+class against its Standard control is pre-existing
+on the base face; 25.4 now names it.
+
+**The census as it stands after the cure pass:
+88 instances on the shell-derived faces (stands
+65, conditional 15, cut 5, the ModelViewer set's 3
+units a kit-level finding), 20 clusters and 2
+standalone controls on the viewer faces as
+findings handed to the refinement lane, one cure
+landed (the Population density form on
+tiles-gallery, with the chart label uniformity
+beside it), and no composition change on any
+ratified face.**
