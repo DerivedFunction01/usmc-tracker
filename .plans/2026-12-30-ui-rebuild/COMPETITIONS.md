@@ -3904,3 +3904,370 @@ legacy scope, T3 unchanged, T4 uniform, T5 new),
 viewer-hybrid.html (uniform minis in every state, S4
 and S5 carrying the hide act, S5's collapse in the chip
 column, the tree flexes in every state).
+
+## 30. Depiction-form toggleability: the census, the place mini's own switch, the column and gallery dispositions
+
+Owner direction (2027-01-01 21:06 and 21:07 EST): the
+mapping and minimap depictions should be toggleable
+displays for the same layer, at the place level and on
+the main shell alike; at the place level, when not
+inside a specific vehicle, the map is 3D or 2D; on the
+main shell of the vehicle there is a little minimap,
+2D or 3D; clicking on the parts is when it goes to the
+vehicle shell. The round censused every depiction
+standing against the forms its level actually carries,
+graded the contested standings as parallel candidates
+(faces D1 to D8 in viewer-depict.html), and lands the
+rule at 30.3. The drill semantics stand as the owner
+confirmed them, in the record's words at 28.2 already:
+picking an instance in the place's depiction takes its
+shell, and the shell's own drill begins at its parts;
+no face in this round draws otherwise, and the critic
+verified the match (30.4, C9).
+
+### 30.1 The census
+
+DOM-verified against the standing faces this round
+(viewer-places.html PL1 to PL12, viewer-hybrid.html
+S1 to S12, viewer-strip.html T1 to T5) and the pack
+record, media mappings probed per pack this round.
+The critic spot-verified every cell (30.4, C1).
+
+- Stage, place level, both cell: scene and projection
+  both carried. Toggleable today: exactly one mode
+  switch on the stage's corner in each both-forms
+  state (PL1 3D active, PL2 plan active, PL9, PL10,
+  PL11), none in any other state, no second copy in
+  any frame's acts row.
+- Stage, place level, 3D only: the scene, fixed (PL3);
+  the Panel records Plan: None. 2D only: the authored
+  plate, fixed (PL4); the Panel records Scene: None.
+  None: the gallery stands (PL5, PL6), the membership
+  sheet a switchable display of the cell (PL8).
+- Stage, node level, HMMWV shell: mesh and the plan,
+  front, and elevation renditions. Toggleable today:
+  the switch stands on the stage (hybrid S11, 3D
+  active); the full choice stands at the 3 HMMWV
+  variants (26.5).
+- Stage, node level, the generic vehicles (5) and the
+  heavy class (3): mesh and one unseparated elevation
+  each. Degenerate: the level determines the form; no
+  switch stands. The M998 and the M31 shell: mesh
+  only, fixed (hybrid S12).
+- Stage, drilled levels: the HMMWV family's mesh
+  groups and titled rendition shapes coincide exactly,
+  a derivative pair with nothing to choose between
+  (25.3), so the drilled surface is one form and no
+  switch stands on any drilled face; the M31 below
+  the shell carries mesh groups only; the part level
+  carries no pack asset in either form, and the media
+  set stands, or the surface is authored at build.
+- The place mini, at shell level and outermost below
+  it: carries the place's own depiction (PL11, the
+  plan) or the name form (PL12). Fixed today: no mode
+  seg in any mini head on any standing face (places 4
+  heads, hybrid 9, strip 15, DOM-counted); the head
+  carries the swap act, and hide on the strip faces'
+  track minis.
+- The shell mini and the deeper minis: thumbnail
+  derivations of their levels' depictions. Fixed
+  today: swap and hide acts (29), no switch.
+- The media column, for a node with a depiction: the
+  set minus the standing depiction, in the pack
+  record's order (diagram, photograph, manual page,
+  PDF, then notes, 27.1). Fixed order today; the
+  manual page carries page movement in the column and
+  the manual page and PDF rows carry the expand act;
+  the diagram and photograph rows carry no expand act.
+  No form switch stands on any standing face.
+- The fallback assembly, for a node without a
+  depiction: the set as cards in the stage, fixed as
+  an assembly; a card opens into the stage by its
+  expand act (hybrid S3 and S9 standings).
+- The gallery cell: the type's rendition, fixed (all
+  21 cells of PL5 and PL6 carry an SVG rendition, no
+  image element). A photograph stands in a cell only
+  where media mappings carry one for the type; none
+  do, per the carriage probe below.
+- The Panel stands in no cell: it records Depiction
+  as data and carries no depiction.
+
+Pack carriage, probed this round: motor-t's media
+mappings carry 914 assets, manual_page 913 and pdf 1,
+no photograph asset of any kind (photo_stand_in false
+on every asset and mapping); eaf carries 22 assets,
+diagram 12 and plate_raster 10, its evidences
+relations resolving to plate_raster documents;
+common's assets and mappings stand empty;
+generic-structures carries no media-mappings file.
+No pack carries a photograph as mapped media for any
+vehicle, item, or gallery type. Meshes and renditions
+stand as sections 26.5 and 28.1 censused them (422
+OBJ over 212 unique models; every motor-t archetype
+carries a mesh reference and an SVG rendition into
+common).
+
+### 30.2 The contested standings, graded
+
+(a) The place mini's form. Four candidates over the
+shell-level standing over a both-forms place (the
+motor pool as designed; faces D1 to D5, D8):
+
+- Independent, the mini's own switch (D1, D2): the
+  mini carries the mode switch in its head, in the
+  kit's seg slot the standing CSS already prices
+  (.vx-mini-head .vx-seg, margin-left auto), present
+  only where the place carries both forms. D1 stands
+  the mini at plan (2D on) while the stage's switch
+  stands at 3D over the shell; D2 flips the mini alone
+  to the scene (3D on), the stage unmoved. Stands, and
+  is the rule (30.3). The independence attack fails on
+  the faces' own naming: each switch stands on its
+  subject's surface with its subject named beside it
+  (the place in the mini's head, the shell in the
+  stage's tab), which is section 26.5's presence
+  principle applied one level up; the Panel in D1
+  records both forms (Depiction: Scene, Plan). The
+  default is the plan: it is PL11's standing form, and
+  the form whose zone ring carries the mark legibly
+  at mini scale (the scene miniature drops the stage
+  drawing's label layer; D2's caption owns it).
+- Slaved to the stage's mode (D3): falls on three
+  grounds, all verified. Subject mismatch: at shell
+  level the stage's mode is the shell's, the mini's
+  subject is the place; slavery couples two subjects'
+  display states with no shared datum. Incompleteness:
+  at the drilled levels no stage mode stands over the
+  place at all (D5's stage at the wheel carries zero
+  stage-mode elements, measured), so the rule has no
+  referent exactly where the place mini does most of
+  its standing. Standing-face incoherence: PL11 stands
+  today with its stage at 3D and its mini carrying the
+  plan projection, which slavery would have to call a
+  defect in a face the record already ratified.
+- Fixed to the primary form (D4): falls. A both-forms
+  place's scene form stands carried and no act on the
+  mini reaches it while the mini remains the mini;
+  this is section 26.5's candidate (b) fall one level
+  down. The swap act is a route to the place's stage
+  form only at the price of the stage's subject, and a
+  route that surrenders the stage is not a mini-scale
+  route (the qualifier C5's grounds carry, applied
+  here on the critic's P3 note).
+- A switch on every depiction mini (D5): falls, on
+  more evidence than its commission offered. Grammar:
+  D5 stands the place mini at plan beside the shell
+  mini at 3D inside one diagram-form strip; the strip
+  reads as one cascade rendering and the mixed forms
+  break that reading in the candidate's own drawing.
+  Budget, demonstrated on the candidate's face (the
+  critic's P2 beyond the offered grounds): D5's shell
+  mini head carries its name, the seg at 54, and a
+  swap shrunk to 24 against 28 everywhere else in the
+  round, its head compressed to 29 against 33, and no
+  hide act at all, although standing track minis carry
+  swap and hide both; with a longer track name (the
+  Powerpack class) the seg, both acts, the name, and
+  the gaps exceed the 182 inner width. The candidate
+  pays for its switch out of standing acts. Dead
+  switches: most levels carry one form (30.1), where a
+  per-mini switch stands dead under the section 25
+  law. The deeper minis' standing under the rule is at
+  30.3: they render their level's standing mode state,
+  and the swap act is their route to the stage's
+  switch.
+- The corner overlay (D8): the stage's corner form
+  transplanted onto the mini's depiction. Falls on
+  measure: the switch (62 by 28.9, 1,791 px2) stands
+  wholly inside the depiction box (182 by 141 after
+  the box cure, 25,662 px2), an overlap of 7.0 percent
+  covering the plan's lower-right zone blocks. The
+  asymmetry ground holds: the stage's corner
+  frequently stands over empty drawing, while the
+  mini's depiction is data to its edges at 184 wide.
+  The head home covers nothing.
+
+The winner's priced condition (the critic's P2 on
+C10) and its cure: as first built, the mini's height
+followed its form's aspect (plan 174.9, scene 156.3
+at 184 wide, a delta of 18.6), departing from the
+one-size rule of 29.2 and risking the top-edge
+misalignment that rule cured. The cure takes the
+condition's second branch: the place mini stands in
+the fixed 184 by 176 box in both forms, the depiction
+meet-fitting entire inside it (the plan at 182 by
+139.9 natural, the scene at 182 by 121.3, neither
+cropped), and the flip moves nothing but the drawing.
+Re-measured on the cured faces: every mini in
+viewer-depict.html measures 184 by 176, D1 and D2
+identical boxes, D5's two minis top-aligned. The
+one-size passage in the spec stands unamended.
+
+Form unity, stated at the level the evidence supports
+(the critic's P3 on C10): one switch form, the
+two-icon segmented pair, the same icon order (3D
+perspective, then 2D plan), the same tooltips, the
+same is-on dress, at the stage corner, the mini head,
+and conditionally the gallery head. Unity is at pair,
+glyph, tooltip, and dress level, not box level: the
+stage pair measures 62 by 28.9 in its corner chrome;
+the mini-head pair measures 54 by 20 under the kit's
+own head sizing (.vx-mini-head .vx-seg button,
+padding 2px 6px). Each home carries the pair at its
+own surface's sizing.
+
+(b) The shell face's media column. One contrary
+candidate (D6): a kind switch in the column's head
+promoting the photograph to a lead slot at display
+size, the diagram demoted to a row. It falls on
+structural grounds, and no part of it survives:
+
+- The column's order is the pack record's authority
+  order (24.3, 27.1), not user state; a lead toggle
+  re-orders the set by display state, against the
+  rule the notes round just restated for the same
+  surface.
+- The lead slot makes the column a second stage in
+  miniature: a set member stands at display size in a
+  surface whose standing is the set as rows, beside a
+  stage already holding the node's primary depiction.
+- The switch's scope misstates the set: its two
+  positions cover the two depiction kinds, while the
+  column's document kinds (the manual page, the PDF)
+  can never take the lead the switch implies; they
+  are not depiction forms.
+- The form choice the operator actually has over a
+  node's depictions already stands where it belongs:
+  at the stage, by the mode switch where the node
+  carries both forms (26.5). The column is not a
+  second home for it.
+
+One ground offered for the standing disposition fell
+in grading and is corrected here (the critic's P2 on
+C7): the claim that every row already carries its
+route to the stage is false as drawn. Only the
+manual-page and PDF rows carry an Open in stage act
+(18 instances in viewer-hybrid, two per state, both
+on those kinds); the diagram and photograph rows
+carry no expand act, and the photograph row, the very
+form D6 promotes, has no stage route on the standing
+faces at all. The disposition does not depend on the
+struck ground: the diagram's route is its standing as
+the node's own depiction form at the stage, and the
+column's document rows carry the expand act the set
+needs. Two drawing defects on the candidate's own
+face were cured before this grading closed (the
+critic's second P2 on C7, and a duplication): as
+first built, D6's stage stood at the shell in 3D
+with no corner switch, silently spending the section
+26.5 control, and the photograph stood twice, in the
+lead slot and again as the first row. Cured on the
+face and re-measured: the stage carries its corner
+switch (3D on, in stage), the photograph stands once
+(the lead slot), the rows read SVG diagram, Manual
+page, PDF manual. The candidate falls on the
+structural grounds above, not on its drawing.
+
+(c) The gallery cell. The rendition-versus-photograph
+question is dormant for every standing pack: the live
+set is empty (30.1's carriage probe), so no face draws
+it, and drawing one would front a switch with no live
+cell, against the section 25 law this round applies
+everywhere else. The conditional form stands as a
+rule for the carriage that would wake it (30.3),
+graded on its consistency: one switch in the gallery
+head beside the density control, the display-state
+home the density control already establishes;
+flipping every both-form cell together does not break
+a grammar, because gallery cells are independent
+per-type cells whose depictions already differ per
+type, unlike the strip's one cascade rendering (the
+C5 distinction, and it holds). The trigger is stated
+per place, computed over the place's types at the
+place's pack (the critic's P3 on C8).
+
+### 30.3 The rule that lands
+
+Restated into spec/frontend.md (the cascade passage,
+the media passage, the gallery passage, the place
+level passage):
+
+- The place mini carries the mode switch in its head
+  where the place carries both depiction forms, and
+  nowhere else: a 3D-only place's mini stands in the
+  scene form with no switch (D7), a 2D-only place's in
+  the plate, a depiction-less place's in the name
+  form. The switch is the stage's own two-icon
+  segmented pair at the head's sizing, tooltips naming
+  the forms. Its default standing is the plan form.
+- The mini's form is the viewer pane's display state,
+  the mini's own value: it is not the stage's mode,
+  it is not written by the stage's switch, and
+  flipping it moves nothing on the stage. The stage's
+  mode over the shell and the mini's form over the
+  place are two subjects under two switches (D1).
+- The mini stands in the fixed 184 by 176 box in both
+  forms; the depiction meet-fits entire inside the
+  box. Below shell level the place mini keeps its
+  switch (it remains the place's only standing
+  surface through the drill); the deeper minis carry
+  no switch: each renders its level's standing mode
+  state, the form the level stood in when it was the
+  stage's subject, and the swap act is the route that
+  brings a level to the stage, where its switch
+  stands.
+- The media column carries no form switch, at the
+  shell or any other node. Its order is the pack
+  record's authority order. A node's depiction-form
+  choice is exercised at the stage alone.
+- The gallery: where a type carries both a rendition
+  and a photograph in media mappings, the gallery
+  head carries the form switch beside its density
+  control, standing only when at least one of the
+  place's types carries both forms, and every
+  both-form cell flips together; single-form cells
+  are unaffected; the value is the gallery display's
+  own display state. No standing pack carries the
+  pair for any type, so the switch stands nowhere
+  today.
+- The place-level stage switch stands confirmed as
+  section 28.3 built it (one switch in each both-forms
+  state, none elsewhere); this round's census
+  re-verified the count independently, and the mini
+  work contradicts none of it.
+
+### 30.4 Grades and falls standing
+
+Clean-context Challenge critic, claim families C1 to
+C10: 8 standing, 2 standing with a convicted ground
+or a priced condition (C7's expand-act ground, struck
+and corrected at 30.2(b); C10's one-size condition,
+cured by the fixed box at 30.2(a)), 0 fallen, 0
+unattacked. Falls standing at the round's close: D3
+(slaved), D4 (fixed primary), D5 (per-mini switches),
+D6 (the column lead toggle), D8 (the corner overlay),
+each retained on the face as graded evidence, uncured
+in the respects that convicted them; D6's two drawing
+defects stand cured and re-measured, its fall resting
+on the structural grounds. Behaviour beyond static
+proof (the flip itself, display-state persistence
+across a view save) stands ungraded under the
+standing deferral. Faces: viewer-depict.html (D1 and
+D2 the winner standings; D3 to D8 the graded
+candidates).
+
+### 30.5 Findings for the coordinator (named, not cured in this round)
+
+The places face's minis lag the standing mini rule on
+two counts, measured this round on viewer-places.html
+itself: PL11's place mini measures 208 by 193.4 and
+PL12's three minis 208 wide, against the one-size
+rule's 184 by 176 that section 29 cured on the strip
+faces; and PL12's deeper minis carry the swap act
+alone, no hide act, against the mini rule's swap and
+hide (the strip faces carry both since 29.4). The
+critic recorded the same lag as a census gap against
+this round's coverage. Both are the places record's
+own cure to make; the depict faces carry the minis at
+the ruled size and are not evidence either way about
+the places face.

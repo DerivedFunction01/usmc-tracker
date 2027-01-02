@@ -744,6 +744,17 @@ the Depiction field and carries no media section. One
 media set, two standings by depiction presence, no
 duplicated home.
 
+No form switch stands in the media column, at the
+shell or at any other node. The column's order is the
+pack record's authority order and is not display
+state. A node's depiction-form choice is exercised
+at the stage alone, by the mode switch where the
+node carries both forms; a column form reaches the
+stage by its row's expand act where the row carries
+one (the manual page and the PDF manual); the diagram
+and photograph rows carry no expand act
+(`COMPETITIONS.md` section 30.2).
+
 Notes stand in the media set as its last kind. The
 pack-carried kinds stand in pack order (diagram,
 photograph, manual page, PDF); the notes group stands
@@ -828,10 +839,35 @@ exchanging that ancestor's view with the main view,
 bringing a scrolled-out mini into view as part of the
 act; selection and drill state survive the swap
 unchanged. No mini stands at place level, and a mini
-carries no control set beyond its swap and hide acts:
+carries no control set beyond its swap and hide acts,
+with the one exception the next paragraph states:
 the viewer's framing, visibility, and zoom acts apply
 to the main view (`COMPETITIONS.md` sections 26.1 to
 26.3, 28.2, and 29).
+
+The place mini carries the mode switch in its head
+where the place carries both depiction forms, and
+nowhere else: a place carrying one form stands in
+that form with no switch, and a depiction-less place
+stands in the name form. The switch is the stage's
+own two-icon segmented pair at the head's sizing,
+its tooltips naming the forms (3D perspective, 2D
+plan); its default standing is the plan form. The
+mini's form is the viewer pane's display state, the
+mini's own value: no stage switch writes it, and
+flipping it moves nothing on the stage; the stage's
+mode over the standing node and the mini's form over
+the place are two subjects under two switches. The
+mini stands in the fixed 184 by 176 box in both
+forms, the depiction meet-fitting entire inside the
+box, so a flip changes the drawing alone. Below
+shell level the place mini keeps its switch; the
+deeper minis carry no switch: each renders its
+level's standing mode state, the form the level
+stood in when it was the stage's subject, and the
+swap act is the route that brings a level to the
+stage, where its switch stands (`COMPETITIONS.md`
+section 30.3).
 
 The drill-path cascade is one datum with more than one
 display form. The locator tree is its standing text
@@ -857,7 +893,10 @@ standing (`COMPETITIONS.md` section 28.3):
   stand carried for the place. The place's depiction
   stands in the stage, the scene or the projection as
   the standing form; the mode switch stands on the
-  stage's corner under the mode law.
+  stage's corner under the mode law. Below place
+  level the same choice stands again on the place
+  mini's own switch, in the mini's head, as the
+  cascade passage states.
 - 3D only: the scene stands carried for the place and
   no 2D projection stands carried. The scene stands in
   the stage; no mode control stands; the Panel records
@@ -892,7 +931,16 @@ type's rendition, its name, its ID in no-wrap form,
 and its count, the foot bottom-anchored with the count
 in its own fixed position. A photograph stands in a
 cell only where the place's items carry one in media
-mappings; the rendition stands otherwise. A rendition's
+mappings; the rendition stands otherwise. Where a
+type carries both a rendition and a photograph, the
+gallery head carries the form switch beside its
+density control, standing only when at least one of
+the place's types carries both forms, and every
+both-form cell flips together; single-form cells are
+unaffected, and the value is the gallery display's
+own display state. No standing pack carries the pair
+for any type, so the switch stands nowhere today
+(`COMPETITIONS.md` section 30.2). A rendition's
 own caption band does not stand in the cell; the foot
 carries the name. The gallery carries the display's
 density control in its head row; the Detailed standing
