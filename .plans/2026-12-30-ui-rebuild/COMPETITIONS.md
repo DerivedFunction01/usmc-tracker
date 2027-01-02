@@ -5668,3 +5668,297 @@ folder as ops-count-hb.html, uncaptured. spec/frontend.md's
 operational passage is restated to this outcome. Round commissioned
 2027-01-02 00:33 EST, landed the same night inside the one-hour
 target.
+
+## 35. The visual cure: badges to marks, measured geometry, search and filter (2027-01-02)
+
+The owner found the §34 pick face on its capture (2027-01-02):
+badges non-aligned, slop, "all that stuff that the critics should
+spot." He was right on the standing law and on the facts. The pick
+face carried its kind and match standings as text badges (pill
+chips of varying width standing in flow, no fixed column), the
+defect §22.6 cured on the sheet faces and the owner's ruling of
+2027-01-01 states flatly: text badges cannot align. §34's record
+even claimed the standings stood "as marks" while the face shipped
+chips. The §34 critic graded claims and censuses and never measured
+the face's geometry; that miss is this round's second cure (35.3).
+Three owner additions ride the round: the edge states (35.4), the
+search and filter audit and standings (35.5), and the viewer audit
+(35.6, record only). The shipped face is ops-count.html, states
+A0-A20; §33's and §34's standings stand entire except where this
+section restates them.
+
+### 35.1 The pick face rebuilt to the badge law
+
+Every list row on the ops faces (the pick face A10, the sessions
+home A1, the closed-and-recount face A8) now stands in one grid
+template: mark column 20px, name column (the only flexible
+column), count column 128px right-aligned tabular, sections
+column 88px right-aligned tabular, source column 168px, match
+column 20px, act column 124px with the act at full column width.
+A8's rows carry a fact variant (a 232px fact column and a 152px
+source column) for the recount's ground. A cell a row does not
+carry stands empty; the columns hold regardless.
+
+Standings are marks, never badges. Kind marks extend the sheet
+faces' approved legend vocabulary (12px-stroke SVG forms at
+14px): Count is the tally (three bars and a slash, accent),
+Checklist the list (two squares and two rules, ok), Inventory
+the circle (accent), Shipment the square (warn), Work package
+the diamond (violet, the kit token at the sheet faces' value).
+Match marks: Exact a filled circle (ok), Probable a half-filled
+circle (warn), No match a crossed circle (bad). Session standings
+on A1 and A8 take the same form: Open a hollow circle, Counting
+a half-filled circle (accent), Closed a filled circle with a
+check (ok), Recount a return arrow (warn). Each face carrying
+marks carries its legend at the card foot, keyed by group (Kind,
+Match, State), the §22.6 form; a filtered face's legend keys only
+the marks standing on it (A17). The classes oa-chip and oa-match
+stand nowhere in the file; their CSS is retired.
+
+Before and after, measured on the rendered faces. Before: the
+kind chip's left edge was a function of the sheet name's width
+and the match chip's position a function of every preceding
+element; no column existed to measure. After (A10, and identical
+on A13 and A17): mark left 80, name left 109, count right 963,
+sections right 1063, source left 1075, match left 1258, act left
+1287, act right 1411, every edge at 0.0px variance across the
+card's rows. Row height: before, rows carrying an act stood 43px
+and rows without stood 38px in the same card; after, every list
+row stands 43px (the row min-height takes the act's height).
+
+### 35.2 The measured visual census
+
+The census runs over all 21 states from the rendered faces
+(headless Chromium, bounding rects collected per state), with
+its bounds stated before its table:
+
+- Within any card, each list column's edges vary by at most 1px.
+- List rows in one card stand at one height, at most 1px apart.
+- In each grid table: line-mark left edges and stepper widths
+  vary by at most 1px; data rows of one content form (signature:
+  an instance sub-line standing, a reason select standing) stand
+  at one height within 1px; group rows stand at one height
+  within 1px; note rows are their own form.
+- Flex bars: sibling gaps equal a spacing token (8, 12, 16, or
+  24) within 1px, spacer-driven separations excluded.
+- No element overflows its card's right edge by more than 1px
+  (the filter pop is a named overlay exception); no page-level
+  horizontal overflow on any state.
+- Every state's frame markup balances (div depth zero): a frame
+  defect is a geometry defect.
+
+Convictions on the first run, and their cures:
+
+- List rows stood at two heights in one card (43 against 38,
+  every list face). Cure: the 43px row min-height (35.1).
+- Group rows stood at two heights (41 against 36.5-37) wherever
+  some groups carried the group act and some did not. Cure: the
+  group bar takes a 30px min-height, the act's height, so a
+  group row stands at one height with or without its act.
+  Re-measure: group-row height variance at most 0.5px on every
+  grid state.
+- Two apparent convictions discharged as measure defects, with
+  the forms named rather than the bound loosened silently: the
+  close face's rows carry two content forms (an instance row's
+  sub-line is its ID; a variance row carries the reason select),
+  each uniform within itself (42.19, 27.89, 40, 41.69 by form);
+  the checklist face's note row is its own form and is counted
+  as one.
+
+Final run: all 21 states pass every bound. The worst measured
+values in the set: column edges 0.0px everywhere; data-row
+heights within form at most 0.5px; group rows at most 0.5px;
+bar gaps all on token; overflow zero on every state.
+
+### 35.3 The critic leg
+
+The §34 miss mechanism, recorded plainly: the round's critic
+graded the claim families and the censuses (facts, words,
+explainers, colors) and no leg of its pass measured the rendered
+geometry, so a face whose standings stood in no fixed column
+passed on prose. The cure is a standing leg, stated here and in
+spec/frontend.md's Text discipline passage: every face grading
+carries a rendered-geometry pass. The measures of 35.2 run on
+the shipped captures by the critic, bounds stated before the
+table, and convictions grade as falls like any claim. Geometry
+is measured, not eyeballed; a face whose marks stand in no
+fixed column fails on that measure alone.
+
+This round's clean-context critic ran the harness independently
+and graded FAIL on one bound, on two states: the ellipsis bound
+of 35.4 (its falls F1 and F2 below). Every other bound passed on
+its own numbers, and both honesty checks (35.5) verified
+arithmetically. The producer's own visual check of the captures
+caught one further defect the harness passed (F3).
+
+### 35.4 Edge states: long names, many groups
+
+Two dressed states carry the edges, measured under 35.2's
+bounds.
+
+Long names (A13, A14). The name rule: a name ellipsizes, never
+wraps, and no other standing moves. On the pick face a sheet
+name ellipsizes in the name column (the full name stands as the
+row's title). A13 dresses three sheets at the export's realistic
+worst length (141-148 characters, full location paths as names):
+measured name scroll widths 900, 860, and 872 against the
+714px column, ellipsis standing on all three, and every other
+column edge identical to A10's short-name rows. In the group
+header the name stands in a column capped at 480px and the line
+count stands in a fixed 64px column after it; at the cap the
+name ellipsizes and the counted progress stands at a fixed left
+edge. A14 dresses four groups at full-path length (91-101
+characters, natural widths 540-618): all four ellipsize at the
+cap, and the progress left edge measures at 0px variance across
+the four headers. Below the cap the standings follow the name in
+§34's flow form, unchanged. In the footer an incomplete group's
+name ellipsizes inside its own requirement element (320px cap;
+A14's three footer names measure 372-402 of scroll against
+307-308 standing). Buttons never clip and no header grows: the
+group row height is unchanged by a name at any length (35.2's
+group-row measure covers A14).
+
+Many groups (A15). The state dresses 14 groups and 168 lines,
+past the grid's standing height: the grid scrolls, and the
+capture stands scrolled mid-set (three groups above the fold,
+the matched groups standing open below it). Folding stands as
+§34 ruled (display state only). The footer's rule under many
+incomplete groups: incomplete groups are named individually
+while the names fit the bar (A11 names four); beyond that the
+first three stand by name and the remainder compacts to a count
+requirement. A15 dresses nine incomplete groups: Safety
+equipment, Hand tools, and Running gear by name, then "6 more
+groups" (3 named + 6 counted = 9; the five complete groups are
+Vehicles, Wheels and tires, Electrical, Hydraulics, and
+Recovery gear). Names never stand dot-joined. The all-level
+act's extent names the whole set's uncounted lines (107)
+whether or not a search stands.
+
+### 35.5 Search and filter: the audit, then the standings
+
+The audit ran first, over the approved faces, before anything
+was designed. Its findings:
+
+| Form | Face | Standing |
+|---|---|---|
+| Search field (.ui-search-field: magnifier icon, search input) | canonical mockup and every winner face's frame command slot; the sheet faces' filter pop, first facet | the estate's one search form |
+| Filter popover (Filter icon act; labelled facet selects, "All ..." first; foot with Shown count, Clear act, density select) | sheet faces (winner A; the form stands on A and C) | the estate's one filter form |
+| Facet select standing alone in a pane head | viewer candidate C's locator ("System layer") | dressed on a non-winning candidate; did not carry into the hybrid winner |
+| Legend as filter (marks toggling the list) | no approved face | stands approved nowhere; every approved legend is a static key |
+| Viewer-local search or filter | viewer family (35.6) | absent |
+
+Both ops surfaces therefore take the audited forms, and no
+legend on them acts as a filter. The pick face's head carries
+the search field (placeholder "Search name or ID") and the
+Filter act; the working grid's head carries the same pair.
+Filtering stands in the sheet faces' pop form: the pick face's
+pop carries a search facet, a Kind facet, and a Match facet
+(A16, dressed open, foot "Shown 9 of 9" with the Clear act);
+the grid's pop carries a Standing facet (Uncounted, Counted,
+Variance, Finds). A filtered standing dresses as the pop form's
+own foot count carried in the head (A17: "Shown 3 of 9", the
+Filter act in its active dress, the list reduced to the three
+count sheets). Search stands across groups on the grid: a match
+inside a folded group surfaces with its group standing shown
+(A18: "tow" opens Recovery gear on its Tow chain line, the
+group's other lines not shown, the other groups standing
+folded). Search and filter are display state: counted state,
+selection, and the close rule's facts are untouched, and head
+and group progress state the whole set under any standing
+(A15's head reads 61 of 168 under its search; A18's reads 6 of
+9; A20's empty standing leaves it at 6 of 9). The pop's Shown
+count is the filter form's own fact and stands only in the pop
+foot and the filtered head, never as progress.
+
+A search with no matches stands as the fact in three words:
+"No sheets match" on the pick face (A19), "No lines match" on
+the grid (A20), each a named explainer exception with its words
+counted (three), the search text standing in its field to be
+cleared. No other prose stands on either empty face.
+
+### 35.6 The viewer audit, and the follow-on
+
+The viewer family (§§23-32: viewer-hybrid, viewer-depict,
+viewer-places, viewer-strip, viewer-fallback, viewer-states,
+viewer-m31, viewer-picking, viewer-rail, and the §23 candidates)
+audits as follows. Every viewer face carries the frame command
+slot's search field; that is the shell's global search and no
+viewer face carries a search of its own over the locator, the
+tree, the strip, or the gallery. No viewer face carries a
+filter standing in any form (the filter words on viewer-m31
+are item names, data). No viewer face carries a legend at all,
+so no viewer legend acts as a filter. One §23 candidate dressed
+a locator facet select (35.5); it did not carry into the winner.
+
+The gap is a named follow-on, not this round's work: a
+viewer search and filter round on this round's pattern (audit
+already stands at 35.5-35.6; the forms decided against the
+sheet pop form and the locator select precedent; the locator
+and tree, the strip, the gallery, and the places faces each
+taking the standing the audit prices), at the standing round
+bound. It stands next to the viewer's own open items, the
+frozen canonical mockup and the §23 faces' datasheet-card gap,
+and is not built inside this round's bound.
+
+### 35.7 The censuses, re-run
+
+Word census: marks carry no words, and the pick face's word
+count falls from 207 to 165; the legend's key words stand once
+per group per face. Role words stand once per face in the sign
+blocks on every face that carries them, the new states
+included. The repeated place words on A14 (Motor pool standing
+in four group names and again in the footer) are data: the
+group names are the export's location paths, and the footer
+names are the incompleteness reference, §34's priced keep.
+Explainer census: zero standing, with the exception set now
+four (the two of §34.7 and the two empty standings of 35.5, at
+three words each). Color: the rail and the close bar are
+untouched by this round and stand as §34.8 sampled them.
+§34's remaining standings (the grouping source rule, the three
+levels, the close and blind rules, the kind rule, the preview)
+stand entire.
+
+### 35.8 Falls and cures
+
+- F1 (critic) - A13's first dress did not ellipsize: the names
+  stood at 79-91 characters and fit the 714px column whole, so
+  the state's caption claimed a standing the face did not
+  carry. Cure: the names redressed at the export's realistic
+  worst length (35.4). Re-measure: ellipsis standing on all
+  three rows, column edges unchanged.
+- F2 (critic) - A14's group names grew the header instead of
+  truncating (the name flex item took its content width; the
+  progress left edges spread 32.3px across the four headers).
+  Cure: the 480px name column cap and the fixed 64px line-count
+  column (35.4). Re-measure: all four names ellipsize at the
+  cap; progress left edge at 0px variance.
+- F3 (producer, on the captures) - the eight new states each
+  carried a duplicated frame root (the frame furniture already
+  carried one), which pushed the status bar inside the middle
+  row on A16's capture; the geometry harness passed the states
+  because its measures run within cards. Cure: the duplicate
+  removed, one missing close in A16 restored, and frame balance
+  added to the census bounds (35.2). Re-measure: div depth zero
+  on all 21 states; the status bar stands at the foot of every
+  new state's capture.
+- F4 (producer, on the captures) - A16's filter pop stood
+  anchored to the body and rendered below the fold, invisible
+  on its own capture: the state claimed a standing the capture
+  did not show. Cure: the pop anchors to the head it opens
+  from, in the sheet form's placement. Re-measure: A16 passes
+  the census and its capture shows the pop standing open over
+  the list, foot and facets legible.
+
+### 35.9 The landing
+
+The winner is the shipped face: ops-count.html in this folder
+and the byte-identical copy at ~/workspace/winner-html/
+ops-count.html, with 2x captures of every state (A0-A20) in
+~/workspace/winner-html/shots-2x/ (ops-count-a10.png the
+headline capture). spec/frontend.md's Text discipline passage
+carries the geometry leg (35.3), and its operational passage
+carries the list-row, search, and filter standings (35.1,
+35.5). No loser stands this round: the cure had one candidate
+form, the standing winner's own geometry corrected. Round
+commissioned 2027-01-02 01:10 EST under the two-hour bound,
+landed the same night.

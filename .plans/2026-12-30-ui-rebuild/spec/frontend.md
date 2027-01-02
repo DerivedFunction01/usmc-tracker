@@ -521,6 +521,37 @@ as itself; a Probable sheet stands pickable, and its pick opens
 the staging review; a No match file stands by its file name
 only, kindless, and is never offered as a count.
 
+List rows and standings. Every list row on these surfaces
+stands in one grid template: a mark column, the name column
+(the only flexible column), the count column right-aligned
+tabular, the sections column right-aligned tabular, the source
+column, a match column, and an act column with the act at full
+column width; a cell a row does not carry stands empty.
+Standings stand as fixed-geometry marks keyed to a legend at
+the card foot, never as text badges: kind marks in the sheet
+faces' legend vocabulary (Count the tally, Checklist the list,
+Inventory the circle, Shipment the square, Work package the
+diamond), match marks (Exact filled, Probable half-filled, No
+match crossed), session standings (Open hollow, Counting
+half-filled, Closed filled with a check, Recount the return
+arrow). A name ellipsizes in its column, never wraps; the full
+name stands as the row's title.
+
+Search and filter. Both surfaces carry the estate's forms and
+no others: the search field (the kit SearchField) and the
+Filter act in the surface's head, and filtering in the sheet
+faces' facet pop (labelled facet selects, "All ..." first; the
+foot's Shown count and Clear act). The pick face's facets are
+Kind and Match; the grid's facet is the lines' counted
+standing. No legend acts as a filter. Search and filter are
+display state: counted state, selection, and the close rule's
+facts are untouched, and head and group progress state the
+whole set under any standing; the Shown count stands only in
+the pop foot and the filtered head. A match inside a folded
+group surfaces with its group standing shown. A search with
+no matches stands as the empty fact ("No sheets match", "No
+lines match"), the search text standing in its field.
+
 Stored user info. The browser's local storage carries the
 operator's name and initials and the surface's convenience
 preferences, and nothing else: no inventory data, no session
@@ -539,7 +570,15 @@ scope groups by the scope's own structure: by zone where the
 place carries zones, else by item type. Finds stand as their
 own group. A group header carries the fold, the group's name,
 its line count, and its counted progress (counted of total);
-folding is display state and touches no line's standing.
+folding is display state and touches no line's standing. The
+group name stands in a column capped at 480px and the line
+count in a fixed 64px column: at the cap the name ellipsizes
+and the counted progress stands at a fixed left edge, so a
+name at any length moves no other standing. In the close bar
+an incomplete group's name ellipsizes inside its own
+requirement element; incomplete groups are named individually
+while the names fit the bar, beyond which the first three
+stand by name and the remainder compacts to a count.
 
 Selection and counted state are distinct standings. Selection
 is the checkbox dress, held for the next act; counted state is
@@ -1394,7 +1433,14 @@ exactly one place. A face's grading carries a face-wide fact
 census: every displayed fact counted across all of the face's
 regions, and a fact standing in two regions is tabled with its
 two homes and a disposition for one of them; a fact standing in
-shortened form counts as not standing. Separation is structural: each item stands in
+shortened form counts as not standing. A face's grading also
+carries a rendered-geometry pass: column edges, row heights,
+and sibling gaps are measured on the shipped captures against
+bounds stated before the table, and convictions grade as
+falls like any claim. Geometry is measured, not eyeballed; a
+face whose marks stand in no fixed column fails on that
+measure alone, and standings stand as fixed-geometry marks in
+fixed columns, never as text badges. Separation is structural: each item stands in
 its own row or element; no dot-joined strings; a summary never
 restates its title. Buttons never clip their labels. Icon-only
 buttons carry no border.
