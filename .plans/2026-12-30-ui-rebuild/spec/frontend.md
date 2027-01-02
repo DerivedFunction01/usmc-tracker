@@ -773,36 +773,44 @@ row sideways. Note storage and travel stand in the
 backend track (the StateStore's third specified
 citizen); notes never enter the published pack.
 
-The mini viewer stands in the main stage's
-bottom-left corner below shell level. The shell mini
-is a permanent standing element there: at one level
-deep it stands alone, showing the shell with the
-drill target marked; at two or more levels deep the
-deeper ancestors are the variable part, standing under
-an expansion state whose default standing is collapsed
-(the shell mini plus a chip counting and, on its expand
-act, naming the hidden ancestors), with an auto-expand
+The cascade's root is the place: the drill path runs
+place, shell, assembly, component. The mini viewer
+stands in the main stage's bottom-left corner below
+place level, and permanence attaches to the root: the
+place mini is a permanent standing element there,
+pinned at the strip's head outside the scrolling
+region. At shell level the place mini stands alone,
+showing the place with the drill target marked; below
+shell level the shell mini stands inside the scrolling
+region as the next ancestor, and the deeper ancestors
+are the variable part, standing under an expansion
+state whose default standing is collapsed (the pinned
+mini plus a chip counting and, on its expand act,
+naming the hidden ancestors), with an auto-expand
 preference in the locator head standing OFF by default.
 Expanded, the deeper minis stand outermost first in a
-horizontally scrolling region with the shell mini
-pinned outside it; the strip never wraps and never
-shrinks a mini below its standing size (208 wide for a
-landscape depiction, 184 for a square one, 184 for
-every mini at tablet width). Each mini shows its own
-level with the descendant on the drill path marked
-from that descendant's bounds, computed in the
-depiction's own coordinate space; a mark outside its
-mini's framing stands as an edge indicator at the
-target's projected position, a button whose act frames
-the target in the mini. Each mini carries one swap act
-exchanging that ancestor's view with the main view,
+horizontally scrolling region; the strip never wraps
+and never shrinks a mini below its standing size (208
+wide for a landscape depiction, 184 for a square one,
+184 for every mini at tablet width). Each mini shows
+its own level with the descendant on the drill path
+marked from that descendant's bounds, computed in the
+depiction's own coordinate space; at place level the
+mark is zone-grained, standing on the zone containing
+the drill target. A mark outside its mini's framing
+stands as an edge indicator at the target's projected
+position, a button whose act frames the target in the
+mini. A level carrying no depiction takes the name
+form: its mini carries the level's name and its count,
+no depiction and no mark. Each mini carries one swap
+act exchanging that ancestor's view with the main view,
 bringing a scrolled-out mini into view as part of the
 act; selection and drill state survive the swap
-unchanged. No mini stands at shell level, and the mini
+unchanged. No mini stands at place level, and the mini
 carries no control set beyond the swap act: the
 viewer's framing, visibility, and zoom acts apply to
 the main view (`COMPETITIONS.md` sections 26.1 to
-26.3).
+26.3 and 28.2).
 
 The drill-path cascade is one datum with more than one
 display form. The locator tree is its standing text
@@ -812,11 +820,78 @@ forms: the text form (a breadcrumb bar at the stage's
 head, every ancestor crumb a return act, a long path
 eliding its middle under a counted expand act), the
 diagram form (the ancestor strip above), and the
-hybrid form (the breadcrumb bar plus the shell mini
+hybrid form (the breadcrumb bar plus the root mini
 alone). The default form is text; the form switch
 stands in the locator head beside the auto-expand
 toggle, and switching forms changes nothing but the
 rendering (`COMPETITIONS.md` section 26.4).
+
+### The place level
+
+A place's depiction availability is one of four
+standings, and the place level's form follows the
+standing (`COMPETITIONS.md` section 28.3):
+
+- Both: a scene source and its 2D projection both
+  stand carried for the place. The place's depiction
+  stands in the stage, the scene or the projection as
+  the standing form; the mode switch stands on the
+  stage's corner under the mode law.
+- 3D only: the scene stands carried for the place and
+  no 2D projection stands carried. The scene stands in
+  the stage; no mode control stands; the Panel records
+  Plan: None.
+- 2D only: an authored plate stands for the place and
+  no scene stands. The plate is the stage; no mode
+  control stands; the Panel records Scene: None.
+- None: no scene and no plate stands. The gallery
+  stands (below).
+
+The places tree and the locator carry one hierarchy:
+the site, its child places, zones under their place,
+types under zones, instances under types. The places
+tree's root and the stage's place framing are one
+selection, two ways. The scene source is per pack
+(`spec/backend.md`, the scene contract); carriage of
+its forms is per place.
+
+Instances and types at the place level: in a
+depiction, the place's instances stand at their
+placements, and no type form stands in a depiction. In
+the locator and the gallery, a type node carries a
+count and expands to its instances, named individually;
+the type is a grouping, never a pick target, and
+picking takes the instance at every level. A count
+reads against its containing head: gallery counts are
+the place's, locator counts are their parent row's.
+
+The gallery: in the none standing, the place's
+population stands as session cells, one per type: the
+type's rendition, its name, its ID in no-wrap form,
+and its count, the foot bottom-anchored with the count
+in its own fixed position. A photograph stands in a
+cell only where the place's items carry one in media
+mappings; the rendition stands otherwise. A rendition's
+own caption band does not stand in the cell; the foot
+carries the name. The gallery carries the display's
+density control in its head row; the Detailed standing
+adds the type's readiness field to each cell. A type
+cell opens to its instance cells, each carrying the
+instance's name, its uid, and its zone; an instance
+cell takes the instance into the drill. The membership
+sheet (zones by types, counts only) stands as a
+switchable display of the none standing, not its
+resting form.
+
+The resting state: with no selection, the viewer
+stands at the place level of the open place, in the
+standing form of that place's availability. The
+selection stands empty; the Panel stands at its
+no-selection form; the datasheet carries Selection:
+None; the locator stands at the place's tree. Roster
+tiles stand in their own pane or window, never inside
+the viewer's stage; a selection dresses the viewer
+pane and the Panel, and the tiles pane stands.
 
 ## Displays: priced forms
 

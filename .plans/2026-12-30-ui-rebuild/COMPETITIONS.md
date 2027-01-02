@@ -3317,3 +3317,389 @@ shots-2x discipline. Spec restated: spec/frontend.md
 (the media passage gains notes; the tile contract
 gains Write surfaces) and spec/backend.md (Notes; the
 B18 citizen enumeration gains the third citizen).
+## 28. The places level: the cascade's root, the availability matrix, the gallery, the resting state
+
+Owner direction, 2027-01-01 19:52 to 19:54 EST: Places is
+one level above the shell, the place itself, into the
+actual 3D map; core equipment at a place deduplicates
+(ten HMMWVs, one shown or ten, to be figured out); when
+nothing is selected the viewer does not stand empty. The
+place's depiction availability is a matrix (none, 2D
+only, 3D only, both) and the design stands in every cell;
+where no map stands, the place can present as a shop
+shows its products, a gallery. Binding constraint: no
+display candidate stands on data the backend does not
+carry; feasibility is a gate, not an axis. Faces:
+viewer-places.html, twelve states PL1 to PL12, extending
+the hybrid family; standing faces unregressed. Three
+clean-context Challenge passes graded the round (place
+level and matrix; none cell and population; resting
+states and deep drill), and two clean-context
+cure-verification rounds verified the cures on
+re-measurement.
+
+### 28.1 The feasibility census (the gate)
+
+Measured from spec/backend.md (the scene contract, Data
+classes) and the pack record, per pack:
+
+- scene.json stands for no pack. The scene backend is
+  contract only (item B37): U19 schema and validator
+  2 h, U20 projection and carriage 4 h, U21 motor-t
+  scene leg 6.5 h, U22 EAF leg 7.5 h, U23 viewer
+  composition 5 h; Block 5, 25 h, priced, uncommissioned.
+- Motor-t stands today: a scene contract (garage
+  53.0 x 22.5 m, clear height 7.5 m; yard 95.0 x 55.0 m,
+  seven named zones) and zone membership for its 60
+  vehicles. Zone geometry does not stand. Per-instance
+  placements do not stand.
+- The garage carries an authored top plate
+  (mt-garage-shell-top.svg) today. It is a genuine
+  2D-only standing.
+- EAF stands today: an 8-node location tree and item
+  membership over 1,727 items. No EAF frame exists. Its
+  94 SVGs are authored item renditions, not projections.
+- Media: motor-t carries 17,352 mappings over 914
+  assets, predominantly manual pages and plates; no
+  vehicle photographs stand as mapped media. Common's
+  media mappings stand empty (assets and mappings both
+  empty). Generic-structures carries no mappings file.
+- Renditions and meshes: every motor-t archetype
+  carries a mesh reference and an SVG rendition into
+  common (7 archetypes); pack-wide, meshes stand at
+  422 OBJ over 212 unique models (generic-structures
+  51 of 52, str-shelf-light without one).
+- Gallery serving: a gallery item's image is the type's
+  standing rendition bytes (an asset object, all four
+  packs); a vector rendition scales with no derivation.
+  A thumbnail derivation does not stand; a mesh-derived
+  thumbnail is carriage content under U20. A photograph
+  stands only where media mappings carry one.
+
+Dispositions under the gate: every face in this round
+names the legs or standings it rests on, in its caption
+line and in the matrix at 28.3. No candidate was dropped
+for needing a carried leg; the legs are priced and homed
+in Block 5. Two faces already in the record contradict
+the backend's standing and are named as findings at
+28.8, not cured in this round.
+
+### 28.2 The place level and the restated cascade rule
+
+The drill path gains a level above the shell: place,
+shell, assembly, component. The places tree and the
+stage's place framing are one selection, two ways, per
+the standing places and viewer binding: the locator in
+every state of this round is rooted at the place, and
+the tree's structure is one hierarchy everywhere (the
+site, its child places, the yard's zones under the yard,
+types under zones, instances under types), in the
+locator and in the Places sidebar alike. The first
+build of the round's faces carried three different
+hierarchies across PL1, PL2, PL3 and the sidebar; the
+cure restated one hierarchy on every face, verified by
+census.
+
+The composed mini rule of section 26.1 is restated with
+the root extended:
+
+- Permanence attaches to the path's root, the place.
+  Below place level, the place mini is a permanent
+  standing element of the stage, pinned at the strip's
+  head outside the scrolling region; no scroll position,
+  collapse, or overflow removes it.
+- At place level no mini stands: the stage is the
+  place, and no mini duplicates the main view.
+- At shell level the place mini stands alone. Below
+  shell level the section 26 rule applies unchanged
+  with the place mini as the outermost ancestor: the
+  shell mini stands inside the scrolling region as the
+  next ancestor, and the deeper ancestors are the
+  variable part under section 26.2 and 26.3.
+- A mini carries its level's own depiction. Where the
+  level carries no depiction, the mini takes the name
+  form (the level's name and its count, no depiction,
+  no mark). The mark obligation binds depiction-carrying
+  minis; a name-form mini carries no mark, there is no
+  coordinate space to mark in. This exception is priced
+  here, as a standing term of the rule.
+- At place level the mark is zone-grained: the place
+  mini's mark stands on the zone containing the drill
+  target, from the zone's bounds in the place's own
+  depiction. Instance placements are U21's output; a
+  finer mark stands when they land.
+
+PL11 stands the drill from the place: an instance
+picked in the scene takes its shell; the place mini
+stands pinned, carrying the place's plan (the same zone
+geometry as PL2), its ring inside the Ready lot's
+rectangle; the cascade stands in hybrid form (the crumb
+bar plus the place mini alone) and the locator-head
+switch reads Hybrid. PL12 stands the deep drill under a
+depiction-less root (EAF site, M31, Powerpack, Fan):
+the place mini in name form (EAF site, 1,727 items),
+the deeper minis as thumbnail derivations of their
+levels' own depictions at build, the strip in diagram
+form with no crumb bar over it, stood in the expanded
+standing; the greeting default remains the collapsed
+chip and the text form, per section 26.
+
+### 28.3 The availability matrix
+
+The rule, per availability cell. A place's cell is a
+property of what the pack carries for that place.
+
+- Both (a scene source and its 2D projection both
+  carried for the place): the place's depiction stands
+  in the stage, the 3D scene or the projection as the
+  standing form; the mode switch stands on the stage's
+  corner under section 26.5 (the node carries both
+  forms). Faces PL1 (3D) and PL2 (plan), one locator
+  subtree, only the stage rendering differing. Backend
+  standing: U20 (projection) over U21 (scene: frames,
+  zones, placements), composed by U23; priced,
+  uncommissioned. Per-instance placements and zone
+  geometry are those legs' output, not standing data;
+  PL1's instance positions are the composition's study,
+  and PL2's drawing is the projection's form.
+- 3D only (the scene carried for the place, no 2D
+  projection carried): the scene stands; no mode
+  control stands anywhere; the Panel records Plan:
+  None. Face PL3 (the Yard, framed on the yard, its own
+  figures throughout: 55 vehicles, FMC 51 of 55).
+  Backend standing: U21 and U23, as the both cell minus
+  the projection's carriage.
+- 2D only (an authored plate stands for the place, no
+  scene): the plate is the stage; no mode control
+  stands; the Panel records Scene: None. Face PL4 (the
+  Garage, the pack's authored top plate, bay chips
+  standing on the plate's own bay columns, measured
+  against the plate file's coordinates). Backend
+  standing: the plate stands today; no leg.
+- None (no scene, no plate): the gallery stands (28.5).
+  Face PL5, with PL6 its expanded standing and PL8 a
+  switchable display of the same cell. Backend
+  standing: rendition bytes as asset objects, standing
+  today; no leg.
+
+Per pack today: the motor pool site stands in the none
+cell (its gallery is PL5) and takes the both cell when
+U21 and U23 land; the garage stands in the 2D-only cell
+today; the yard stands in the none cell today and takes
+the 3D-only cell as the carried form this round
+designed; EAF's places stand in the none cell, their
+galleries on the same serving as motor-t's (item
+renditions stand; place-level type grouping is the same
+derivation). The mode switch's census, verified by DOM
+count: exactly one switch in each both-forms state
+(PL1, PL2, PL9, PL10, PL11), none in any other state,
+and no second copy in any frame's acts row.
+
+### 28.4 Instances versus types
+
+Verdict: the depiction takes instances; grouping lives
+in the tree and gallery forms only.
+
+- In a depiction the place's instances stand at their
+  placements: a map is spatial, and ten HMMWVs at ten
+  spots are ten depictions. PL2 draws the whole
+  population (60 vehicles at their zone and type
+  positions) as the projection's form. No type form
+  stands in a depiction anywhere; the census of the
+  standing placements argues none (placements are
+  per-instance in the scene contract's own form).
+- In the locator, a type node carries a count and
+  expands to its instances, named individually (section
+  23.4 extended upward: instances take the group in the
+  depiction and are named individually in the tree; at
+  place level the instance is taken the same way, in
+  the scene, in the plan, and in the gallery alike).
+- The type is a grouping, never a pick target: no act
+  on a type node selects anything but its expansion.
+  Picking takes the instance at every level.
+- Count scope is structural: a count reads against its
+  containing head. Gallery counts are the place's
+  (under the place's head); locator counts are their
+  parent row's (a type's count under its zone is the
+  zone's count of that type). The two forms' counts for
+  one type differ by scope, by design, and each stands
+  under its scope's head on the faces.
+
+The locator form was convicted once in the round: the
+first build's PL6 locator dropped five of the Ready
+lot's six type rows (28 of its 38 vehicles absent with
+no marker). The cured locator carries all six type rows
+summing to the zone's 38, the expanded type's instances
+under it, verified by DOM census. Expansion wears no
+selection dress anywhere (the first build dressed the
+expanded type as selected in PL1 and PL2); exactly one
+row per locator carries the selection.
+
+### 28.5 The gallery (the none cell)
+
+Head-to-head in the none cell, graded on what fills the
+stage truthfully, the pick path into the drill, and the
+resting composition: the gallery (PL5) wins; the named
+absence (PL7) falls; the sheet without geometry (PL8)
+stands as a switchable display of the cell, not its
+standing form.
+
+- PL7 falls on dominance: the stage stands void, the
+  place's name repeats across the face, and the only
+  pick path runs through the locator.
+- PL8's figures are exact (nine zone rows, Ready, PMCS,
+  Deadline, Trailer, Bays 3 to 7, reconciling to 60 by
+  row and by column) and its stage is pick-dead: its
+  cells are counts, and no cell takes an instance into
+  the drill. It stands as a display the none cell can
+  switch to, under the display forms, not as the form
+  the cell rests in.
+- The gallery fills the stage with the place's own
+  population, is itself the pick path (type cell,
+  instance cell, the instance selected: two acts to a
+  selected instance, whose own depiction then stands in
+  the drill per PL11's path), and rests complete.
+
+Gallery form: the kit's session cell (coverage P10, the
+section 15.9 re-entry condition), one cell per type:
+the type's actual rendition (the re-entry condition's
+first term, answering the grid's fall on schematic
+silhouettes), the type's name, its ID in no-wrap form
+(the archetypes' tamcn_syn: D1158A, D1158B, D1158C,
+D0198, D0033, D0880, D0210), and its count, the foot
+bottom-anchored with the count in its own fixed
+position. The re-entry condition's remaining term, a
+Detailed level that adds a field, stands as build
+content: the gallery's own density control stands in
+its head row on the faces (icon form, tooltip, Standard
+standing), and its Detailed standing adds the type's
+readiness field to each cell. Expanded (PL6), the type
+cell opens to its instance cells, each carrying the
+instance's name, its uid, and its zone; one act on a
+cell takes the instance.
+
+Two honesty terms stand on the faces. The renditions
+carry an embedded caption line in their own bytes (one
+text element per file, the type's name and height); the
+cell's composition crops the caption band (the cell's
+foot carries the name), and the caption's height datum
+is pack content the cell does not carry, named as a
+finding at 28.8. And no photograph stands in the
+gallery: motor-t's mappings carry no vehicle
+photographs, so no photo cells are drawn; a photograph
+stands in a cell only where a place's items carry one
+in media mappings, the rendition standing otherwise.
+
+### 28.6 The resting state
+
+Rule: when nothing is selected, the viewer stands at
+the place level of the open place, in the standing form
+of that place's cell (the scene or plan in the both
+cell, the scene in the 3D-only cell, the plate in the
+2D-only cell, the gallery in the none cell). The
+selection stands empty; the Panel stands at its
+no-selection form (its label, no datasheet pairs); the
+datasheet carries Selection: None; the locator stands
+at the place's tree. One act on any depicted instance,
+tree row, or gallery cell takes a selection from rest.
+
+The tiles alternative (the owner's second candidate)
+stands beside the viewer, never inside it: roster tiles
+stand in their own pane of the window (PL10's
+composition: an Overview pane holding Readiness by
+state, the Deadline queue, and Population by type,
+beside the resting viewer pane), and a selection
+dresses the viewer pane and the Panel while the tiles
+pane stands. Tiles inside the viewer's stage, under
+the viewer's chrome, fell on the composition model.
+
+Both resting faces fell as first built and stand
+cured. PL9's Panel strip was word for word the selected
+state's Panel (a selection in disguise, P1) and its
+caption claimed no selection dress anywhere against its
+own sidebar; the cured PL9 stands the no-selection
+Panel, and the sidebar's dress is the window's standing
+place, stated as such. PL10 as first built rendered
+raw record dictionaries in its queue tile (P0), clipped
+its queue rows' names (P1), and stood its tiles in the
+viewer's stage (P1); the cured PL10 carries the queue
+in the record's own words (reason_class read as data:
+Awaiting parts, Sl3 shortage), stacked rows with no
+clipping, and the tiles in their own pane. The resting
+winner as graded is the place level itself under the
+rule above; PL10's composition is the tiles' home, not
+a rival resting form.
+
+### 28.7 Grades and falls standing
+
+Grades as first graded, before cures: pass A (place
+level, matrix, feasibility): PL1 38, PL2 32, PL3 36,
+PL4 62, PL11 55; both and 3D-only cells won by no face
+at first grading (the feasibility gate fell both on
+caption and presentation grounds), the 2D-only cell won
+by PL4 with cure obligations. Pass B (none cell,
+population): PL1 B+, PL2 B, PL5 B, PL6 C+ (capped by
+the P1 locator fall), PL7 C- as a candidate, PL8 B- as
+a data face; the gallery won the none cell. Pass C
+(resting, deep drill): PL9 58, PL10 34, PL12 52; the
+resting axis taken by PL10 conditionally at first
+grading, the rule at 28.6 standing on the cured faces.
+
+Cures: seventeen cure claims across the three passes,
+verified by two clean-context cure-verification rounds
+on re-measurement: thirteen standing at first
+verification, the remaining four (the mode census as
+corrected, PL3's figures, PL3's caption, PL4's chips)
+cured again and verified whole, five of five, with two
+further record-figure defects found by the verification
+itself (PL3's Panel figure, PL4's FMC card) cured in
+the same pass. The cured set stands closed. One
+compliance cure stands outside the graded set: the
+matrix's zero cells carried an em dash glyph in the
+first build; they carry the numeral, under the repo's
+UI separator ban.
+
+Falls standing at the round's close: the expanded
+strip's tablet price stands as an operator standing
+(PL12 stands the expanded standing as a state; the
+greeting default is collapsed, and a build that greets
+expanded reopens section 24's tablet P2 in worse form);
+PL10's tiles stand at content height in a taller pane,
+leaving dead space under them at desktop width; PL1's
+scene instance positions are the composition's study
+until U21 lands (a stated term of the face, not a
+defect). Behaviour beyond static proof stands ungraded
+under the standing deferral, named: the pick acts'
+dynamics at place level, the place mini's swap, the
+gallery's expansion acts, cascade form switching at
+runtime, and the resting state's replacement dynamics.
+
+### 28.8 Findings for the coordinator (named, not cured in this round)
+
+- The standing Sheet faces draw zone geometry no pack
+  carries. Only the scene legs (U20 projection, U21 and
+  U22 placements) produce zone geometry; the sheet
+  display's zone assumptions stand against that, on the
+  record since the feasibility census.
+- The authored garage plate's own bay labels collide at
+  stage scale (the plate file's label for one bay runs
+  into its neighbour's in the file's own drawing), and
+  its title line stands truncated in its own canvas.
+  Pack content; the round's chips were measured against
+  the plate's coordinates and stand on their bays.
+- The packs' rendition files carry an embedded caption
+  line each (one text element per file), against the
+  SVG rework record's zero-text standing for the
+  estate. Pack content; the gallery cell crops the band
+  in composition (28.5).
+- The round's own first build wrote four gallery IDs
+  from pattern (D0997A, D1160A, D1133A, D1002A) against
+  the archetypes' record (D0198, D0033, D0880, D0210).
+  The lane's error, cured on the faces and verified
+  against archetypes.json; it stands here as the
+  round's identifier lesson, not as a face defect.
+
+Faces: viewer-places.html (twelve states, PL1 to PL12).
+Captures: per-state 2x under winner-html/shots-2x
+(viewer-places-pl01 to pl12), the full face at
+winner-html/viewer-places-full.png.
