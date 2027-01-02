@@ -473,6 +473,25 @@ act (one named sheet out as the derived workbook) stands in
 the display's acts cluster, naming its sheet; it is the
 tile's one export home.
 
+Search. The Sheets tile's head carries the surface's search
+field (the kit SearchField); the facet overlay's search
+facet is the same field's standing inside the overlay, not
+a second field. The field's scope derives from the list's
+selection. With no sheet selected, the scope is the sheet
+set: the field filters the list by name, kind, and
+standing, and every count on the tile states the whole set.
+With a sheet selected, the scope is that sheet: the display
+tile's scope chip names the sheet in the display head,
+results stand in the display as the sheet's matching lines
+with their location and membership marks standing, and the
+display head's counts state the whole sheet. Clearing the
+chip (one act) or clearing the selection returns the scope
+to the set; the query text survives both acts, and picking
+a sheet while a query stands re-scopes the query to the
+picked sheet. Search is display state: it moves no counted
+state, no selection beyond the acts named, and no count on
+either tile.
+
 Movement: the population and a sheet stand one act apart in
 both directions. From any tabular display, the standing
 selection's act "Open in sheet" names the sheets the

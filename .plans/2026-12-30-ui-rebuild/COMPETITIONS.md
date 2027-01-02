@@ -5996,3 +5996,93 @@ carrying no export act of its own. Until it is ruled, the
 export act stands dressed on the sheet faces as graded
 evidence and no build leg prices against it. The U27 row in
 the plan's Block 7 carries the same statement.
+
+### 36.2 The selection-aware search
+
+The owner's second sentence in the ruling act: search needs
+to be intelligent if a sheet is already selected. The rule,
+stated operatively in the spec's Sheet displays passage: the
+sheet surface carries one search field (the kit SearchField,
+standing in the Sheets tile's head; the facet overlay's
+search facet is the same field's standing inside the
+overlay), and its scope derives from the list's selection.
+No selection: the scope is the sheet set, filtered by name,
+kind, and standing. A selection standing: the scope is the
+selected sheet, named by the display tile's scope chip in
+the display head (the chip the Movement passage already
+carries), and results stand in the display as the sheet's
+matching lines. Clearing the chip or the selection returns
+the scope to the set, the query text surviving both acts;
+picking a sheet under a standing query re-scopes the query.
+The intelligence is the scope derivation; the form never
+changes. Counts on both tiles state the whole set or the
+whole sheet under every standing (section 35.5's
+discipline, carried).
+
+Dressed on the sheet A composition in sheet-search.html
+(states SS0 to SS4b; the byte-identical winner copy and 2x
+captures stand in ~/workspace/winner-html/ and its
+shots-2x/):
+
+- SS0, no selection, query "count": the set reduces to the
+  two count sheets as rows; the display tile stands in its
+  empty standing ("No sheet selected", three words, a named
+  explainer exception in the section 35.5 form).
+- SS1, SHIP-1016 selected, query "pouch": the chip stands
+  in the display head (SHIP-1016, with its clear act); the
+  two pouch lines stand in the display with their locations
+  (Bay 3, Bay 5) and membership marks; the head counts state
+  the whole sheet (Lines 98, Allocated 61, Short 3,
+  Overlap 23). The Panel keeps the standing selection's
+  item: search moves no selection.
+- SS2, SHIP-1016 selected, query "winch": "No lines match"
+  stands in the display, the chip standing, the head counts
+  unaltered.
+- SS3, the selection cleared mid-search (query "pouch"):
+  the chip is gone, the query survives in the field, the
+  list restates over the set at its empty fact ("No sheets
+  match"), the display stands empty as in SS0.
+- SS4a and SS4b, query "101" standing at set level (three
+  rows), then SHIP-1017 picked: the chip names SHIP-1017,
+  the query's text survives, and the re-scoped search stands
+  in SHIP-1017's display on its matching line (ROLLER, GUIDE,
+  B3596AS101-4); the head counts state SHIP-1017 whole
+  (Lines 99, Allocated 58, Short 1, Overlap 23).
+
+Geometry, measured on the rendered states under section
+35.2's bounds: every list column edge at 0.0px variance on
+every state; list rows uniform at 34 (the section 22.6
+measure); the scope chip at one geometry on the three
+states carrying it; no page overflow on any state. The
+display table's two row heights (31.6 with a membership
+mark standing, 26.6 without) are the base face's own
+content-form signature, measured identical on sheet-a.html
+itself: two forms, each uniform within itself, inherited
+unchanged. Word census: the states add the chip's sheet
+name (a served fact, standing once per face) and the two
+empty facts at three words each, both already in the
+exception set's form; no other new words stand. Fact
+census: no fact stands twice; the chip's name is the
+scope's standing, the display head's title is the open
+sheet's, and the two are one fact in its two homes (the
+title names the sheet the tile displays; the chip names
+the search's scope, which the clear act acts on) - the
+distinction is the act standing on the chip and nowhere
+else.
+
+The ops conformity check (sections 33 to 35). The working
+grid conforms by construction: its search field stands in
+the session surface's head, the head names the session and
+its scope, and no set-level standing exists on that surface
+for a scope to follow; sections 35.5's states (A18, A20)
+already dress its search scoped to the open session with
+whole-set progress. The pick face carries no selection
+standing for a scope to follow: measured on the shipped
+face, no pick row on A10, A16, or A17 carries a selection
+class (the only is-active standings are the frame's
+activity act and A17's Filter act); the pick act is the
+face's only selection act, and it opens the session and
+moves the operator to the session-scoped grid. Its search
+therefore scopes to the sheet set, which is what its head
+and facets state. Both surfaces recorded as conforming on
+those measures; no ops face is re-dressed.
