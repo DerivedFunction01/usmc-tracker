@@ -4271,3 +4271,49 @@ this round's coverage. Both are the places record's
 own cure to make; the depict faces carry the minis at
 the ruled size and are not evidence either way about
 the places face.
+
+### 30.6 Cure of the places face's mini lag (the 30.5 finding, cured)
+
+The 30.5 finding is cured on viewer-places.html, in
+place: geometry and head form only, and no section 28
+verdict moves (the availability matrix, the gallery,
+the resting rule, and the drill standings stand as
+graded). The defect as measured on the standing face:
+PL11's place mini 208 by 193.4; PL12's three minis
+208 wide, at 121 (the name form) and 153.8 high,
+against the one-size rule's 184 by 176 (29.2); PL12's
+deeper minis carrying the swap act alone, against the
+track mini head form of swap and hide (29.4); and no
+mini head on the face carrying the mode switch that
+30.3 stands in the place mini's head where the place
+carries both forms.
+
+The cure: the size stands in the one base rule, 184
+by 176 as a flex column (the head takes its own
+height, the depiction body the remaining 141), and
+the tablet width override is deleted as spent, the
+size now standing in the one rule at both widths.
+PL11's place mini head carries the mode switch in
+the seg slot, the stage's own two-icon pair at the
+head's sizing, plan on as the mini's standing form,
+beside the swap act. PL12's M31 and Powerpack heads
+carry the hide act beside swap. PL12's place mini
+keeps the swap act alone: its place carries no
+depiction form to switch, and the hide act stands on
+track minis only. The name form fills the fixed
+box's body in place of its standing 86.
+
+Cured measures, DOM-verified at desktop (1440 by
+900) and tablet (768 by 1024): every mini on the face
+measures 184 by 176 at both widths, heads 33,
+depiction bodies 182 by 141, each depiction
+meet-fitted entire inside its box (the PL11 plan at
+182 by 139.9 natural; the PL12 thumbnail derivations
+at 182 by 105; neither cropped). PL12's strip
+recomposes at the cured size: 568 wide at desktop,
+both track minis whole, no scroll standing (client
+and content both 376); at tablet the scroll region
+stands at 214 client against 376 content, as before
+the cure. Captures re-shot at 2x for PL11 and PL12;
+the winner copy is byte-identical to the cured face
+and the full-face capture is re-shot.
