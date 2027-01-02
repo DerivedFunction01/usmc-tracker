@@ -5307,3 +5307,364 @@ Cured on the winner's faces in the section 23.8 form
 - The count programme's cadence (the tiered cycle-count
   programme of G9's source set) stands as a programme record
   the surfaces read; no cadence surface is designed this round.
+
+## 34. The hierarchy cure: groups on the count and checklist faces (2027-01-02)
+
+The §33 winner stood flat: its lines carried no grouping, and marking
+stood at two levels, the line and the whole set. The owner found the
+flattening on the shipped face (2027-01-02): with his import volume the
+hierarchy has to stand and work — select all, select a group, and
+selected, three levels. This round cures the §33 winner's faces; the
+winner below is the shipped ops-count.html (states A0–A12), the loser
+stands as graded evidence (ops-count-hb.html, uncaptured, on the
+ops-count-b precedent). Round bound two hours, one hour the target; the
+round landed inside the target (elapsed at 34.9). Five added legs ride
+the round under owner instruction: the sheet pick face (A10), the
+prose-cut pass, the word-frequency census, the explainer census, the
+color-standing leg, and the preview standing.
+
+### 34.1 Grouping source rule
+
+A session's lines stand grouped by the structure the set already
+carries:
+
+- An imported sheet's groups are the sheet's own sections. A file
+  arriving through import is matched against the export signature
+  (34.5); the match admits it to the pick list under its kind. An
+  imported count sheet's sections are the export's Items-tab group
+  boundaries (the sheet model's Items grouping: by pack, then location
+  path, then system, group boundaries as rows); the session's groups
+  are those sections, names and membership as exported, never
+  re-derived on the client. A sheet carrying no sections arrives as
+  one group, named as the sheet's single group, never silently flat.
+- A pack-derived scope groups by the scope's own structure: by zone
+  where the place carries zones (the blind standing's Ready lot and
+  Bay 2 groups are the motor pool's zones; zone membership is served
+  data, zone geometry stands nowhere, per the motor-t record), else by
+  type (A3's Vehicles, Running gear, Recovery and support are the
+  Ready lot scope's item types).
+- Finds stand as their own group: a find has no expected and takes no
+  bulk act; its group header carries the fold and the progress only.
+
+A group header carries the fold, the group's name, its line count, and
+its counted progress (counted of total, served facts). Folding is
+display state; the lines' counted state and any selection on them stand
+untouched (A11's Hand tools stands folded with its 4 of 12 counted
+intact).
+
+### 34.2 Three levels, and selection apart from counted
+
+Selection and counted state are distinct standings, and every face
+keeps them distinct: selection is the checkbox dress, held for the next
+act; counted state is the line's mark. A line can stand counted and
+unselected, selected and uncounted, or both; selecting a group selects
+its lines for the next act, counted or not (A11's Wheels and tires
+group stands wholly selected with 7 of its 12 lines counted; A3 facets
+counted-and-selected, counted-unselected, and selected-uncounted on one
+face).
+
+Each level carries the act set it honestly supports, every extent named
+on its face:
+
+- Line: the stepper, As expected, Count as zero, as §33 ruled.
+- Group: the header's tri-state select box (none, some, all of the
+  group's lines selected; the partial standing is dressed as a dash,
+  F1's cure) and Mark group as expected (n), standing only where the
+  group's selected-uncounted extent is nonzero, n that extent; the act
+  marks the group's uncounted lines at their expected quantities and
+  touches no other group. Count as zero and Clear marks stand at the
+  selection level, not per group: a group's zero or clear is a
+  selection act (select the group, then the selection's act), one dress
+  for one act.
+- Selection: the selection bar stands when a selection stands,
+  carrying the selected count, Mark selected as expected (n) and Count
+  selected as zero (n) with n the selected-uncounted extent, and Clear
+  selection.
+- All: Mark all as expected (n) at the bar's right, n the set's
+  uncounted extent, as §33 ruled; the head's counted progress is the
+  all-level standing, and the group headers partition it (the fact
+  census at 34.9).
+
+Act counts, re-measured on the shipped faces: mark one clean group
+(A11's Safety equipment, 12 uncounted) — select the group (1), Mark
+selected as expected (1): 2 acts, against the flat winner's 12 line
+acts. Mark all clean — 1 act (Mark all as expected), as §33. Mark A3's
+standing selection — already selected on the face; Mark selected as
+expected (2) is 1 act. Find the one unfinished group at close — 0
+acts, one look at the footer (34.3).
+
+### 34.3 Close and blind under hierarchy
+
+The close rule is §33's, unchanged in substance. Progress toward it
+reads per group: the footer's requirement dress names each group
+standing incomplete as an unmet fact (the group's name, no numerals —
+the group's progress stands once, in its header; the footer's name is
+the reference carrying the incompleteness). A4's footer carries no
+group facts: every group stands complete, and the requirements read
+All lines counted, Variances coded, Sign-off — the role words stand
+once on the face, in the sign blocks (34.7).
+
+The blind standing bars by level: at line level, the Expected and
+Variance columns and the As expected act, as §33; at group level, Mark
+group as expected and the group select box; at all level, Mark all as
+expected and the selection bar entire. What stands: the groups
+themselves (names, line counts), counted progress per group and at the
+head, the stepper, Count as zero per line, folding, the find act, and
+the footer's uncounted fact with the incomplete group's name. No
+selection control stands in the blind form: selection exists to feed
+bulk acts, and every bulk act is barred, so a standing selection would
+dress an act that cannot be taken. Group structure leaks no quantity:
+a group's name and line count are the sheet's own record.
+
+### 34.4 Checklists
+
+Sections group a checklist run's lines; a section header carries the
+fold, the section's name, its line count, and its standing progress.
+Check group (n) stands in the section header where unchecked lines
+stand in the section, n the unchecked extent, and checks the section's
+unchecked lines; a line checked wrong is unchecked per line in one act.
+The transfer stands on §33's own ground: §33 stands the same act at the
+all level (Mark all checked, extent named), and the group act is that
+act at group level over a named subset, standing only where its extent
+is nonzero (on A6 it stands on Brakes and bed alone of five sections).
+The card candidate's refusal fell as incoherent: it kept Mark all
+checked while denying Check group, over a face where the all-level
+act's entire extent was the one section's unchecked line — the act
+performed at one level and denied at the other over the identical line
+set. The failed line's per-line dress (its note standing on the face)
+is untouched by the group act.
+
+### 34.5 The pick face (A10) and the import rule
+
+A10 is the round's headline state. The pick face stands as its own
+state: every sheet a counter faces, each with its kind standing on it.
+Count sheets take Open as count; checklist sheets take Start run;
+inventory, shipment, and work-package sheets carry no act — not
+offered, per §33's kind rule, their absence of an act the whole dress.
+Imported sheets carry their match standing as a chip mark: Exact,
+Probable, or No match. A No match file stands by its file name with no
+kind and no act, and is never offered as a count. A Probable count
+sheet stands pickable; the staging review stands at its pick (the
+sheet model's per-candidate review), so the pick face carries no
+review prose. Pack and authored sheets carry their provenance (Pack,
+Authored) in place of a match chip: no fingerprint exists to match.
+
+The import rule, operatively: a file arriving through import is
+matched against the export signature — the tracker-sheet-export-v1
+contract and its content fingerprint, computed over the sheet's
+content per the sheet model's identity rule, never its name. Exact
+admits the sheet as itself. Probable (Jaccard ≥ 0.5 or containment
+≥ 0.9 against a known sheet) admits it standing as Probable, its pick
+opening the staging review. No match is an earned claim (the
+comparison ran and found nothing at threshold): the file stands in
+the list by name only, kindless, offered for nothing. An imported
+count sheet's groups come from the export's Items-tab group
+boundaries (34.1).
+
+### 34.6 The preview standing
+
+The preview is the kit's media form at small size — the media order
+(diagram ahead of photograph, manual page, PDF) rendered by the same
+media component the viewer faces use, standing in a side column on the
+working surface at 232px wide, the depiction meet-fitted entire in a
+200×118 frame. It stands on the kit's form without reimplementation:
+the media form's small standing is the mini's own meet-fit discipline,
+no new component. It follows the current line at zero added acts: the
+current line is the line the counter stands on, and the preview shows
+that line's item (A3: the M1152A1 diagram; A11: the hub-bolts
+diagram). At a group header the preview shows the group's first line's
+item — the rule stands as ruled and graded; no shipped face facets a
+group-current standing, and that absence is recorded here rather than
+dressed. The card candidate's rule (the preview does not stand at
+group-current) fell: its own A3 dresses the group head as the current
+standing, and its preview abandons exactly that standing. Presence is
+the media passage's discipline: a line whose item carries no depiction
+shows no preview — the panel does not stand, and the grid takes the
+width back. The caption carries the item's name and ID only, served
+facts (a quantity line has no instance ID and its caption carries the
+name alone — honest absence, not a cut failure). Width price: at 1440
+the column takes 232px of the card row and every grid column, entry
+included, stands entire; at 768 the side column would cost the grid
+its entry column, so the preview stands as a collapsible bar over the
+grid (A12: the depiction at 104×48, the caption beside it, the grid
+below entire, the bars wrapping inside the frame).
+
+### 34.7 Prose-cut account, word census, explainer census
+
+The cut pass ran over every shipped face. Cuts, by face: A0 — the
+identity note "From the name" (the initials derivation is §33's served
+behaviour; the sentence explained it). A1 — the "Sessions" card title
+(the face title carries the word once; the census below). A3 — the
+mark-all explanation sentence the §33 bar carried ("Marks each
+uncounted line counted at its expected quantity"); the head's
+"Counter DL" pair (the role stands in the sign block); every line
+sub's repeated place name (the census below). A4 — the footer's
+"Counter signed" and "Verifier unsigned" requirements, cured to the
+single fact "Sign-off" (the role words stand in the sign blocks; the
+restated pair is the owner's named fall). A5 — the head's "Counter DL"
+pair; the line subs' place names. A6 — the mark-all bar's "1 line
+unchecked" span (the act's own extent carries the count); the head's
+"Checker DL" pair. A8 — the "Sessions" card title; the recount line's
+place sub. A9 — the start head's "Pick the scope" (the tree and the
+register are the pick; the sentence named the act the face itself is).
+
+Visible-word counts per face, before (§33 face) and after, measured by
+the census script (captions are record furniture and stand outside the
+census): A0 47→43; A1 172→170; A2 90→90; A3 388→459; A4 181→290; A5
+168→186; A6 181→265; A7 120→120; A8 132→127; A9 106→102; A10 new at
+166; A11 new at 1414; A12 new at 464 (A3's census plus the preview
+bar's caption). A3–A6 and A11 rise on standings the cure itself
+commissions (group headers with their counts, the selection bar, group
+names in the footer, the preview caption); every rise is a
+commissioned standing, and the cut pass's own cuts are enumerated
+above. No face ships text the pass did not challenge.
+
+Word census (standing words standing more than once on a face, after
+cures; the critic re-ran the census on the shipped faces and
+reproduced every count):
+
+- Role words stand once per face everywhere: Counter, Verifier,
+  Checker each stand a single time, in the sign block, on A3, A4, A5
+  (Counter), A6 (Checker), A11. Falls cured: the head role pairs on
+  A3, A5, A6; the footer role requirements on A4.
+- A1: Counter stands twice, once per session row. Priced keep: each
+  row's counter is that session's served fact, and the rows are
+  independent records; no sign block stands on the face to carry the
+  word instead. Place names on A1 stand inside session and sheet
+  names — served names, data, exempt.
+- Group names stand twice where a group stands incomplete: header and
+  footer. Priced keep: the header carries the group's progress; the
+  footer carries its incompleteness (34.3's commissioned standing);
+  the name is the reference between the two facts, not a restatement
+  of either.
+- A2: Ready lot stands in the face title, the start card's Scope
+  value, a served template name, and the rail path. The title is the
+  place's one standing; the Scope value is the start act's own fact
+  (the card is a self-contained start form naming what it opens); the
+  rail path is the frame's standing form (§32); the template name is
+  data.
+- Line subs carry the differing part only: an instance line's sub is
+  its ID; a quantity line inside the scope place carries no sub. The
+  scope place stands in the head and the rail, nowhere down the grid.
+  A find's sub ("Found in Ready lot, not in scope") is a served fact
+  about the find, data.
+- A9 and A10: place and sheet names stand inside tree rows, register
+  rows, and sheet names — served names and locations, data; the rail
+  carries the place once more in its path, the frame's form.
+
+Explainer census: zero standing explainer sentences on every shipped
+face. Two named exceptions, each a fact in the fewest words that carry
+it: the blind footer's "Comparison at close" (3 words — the bar's
+ground as a name; the blind standing's comparison point is a session
+fact no mark carries), and the status bar's "No pack prompt standing"
+(4 words — the pack prompt's absence as the bar's standing fact, §33's
+form). No other state on any face is carried by words.
+
+### 34.8 Color standing
+
+The rail keeps the frame's status color: the Status Bar's ground is
+the accent #0f5ea8, one value across faces and states, and it shares
+that value with no content region. The footer close bar is a content
+bar, not the rail: its ground is the card white, and the rail below it
+keeps the accent, so the close standing and the frame's status never
+read as one region. Bar-family regions (the selection bar, group
+headers) take the surface-alt ground #edf1f6; content grounds are the
+card white #ffffff and the stage ground #f3f5f8; the current line and
+the current group head take the accent-soft #e6f0fa, a selection
+dress, never a region ground.
+
+Sampled computed backgrounds (headless Chromium, getComputedStyle on
+the shipped faces; the critic re-sampled independently and reproduced
+the table):
+
+| Region | A3 | A4 | A5 | A6 | A10 | A11 |
+|---|---|---|---|---|---|---|
+| Status Bar (rail) | #0f5ea8 | #0f5ea8 | #0f5ea8 | #0f5ea8 | #0f5ea8 | #0f5ea8 |
+| Footer close bar | #ffffff | #ffffff | #ffffff | #ffffff | — | #ffffff |
+| Stage ground | #f3f5f8 | #f3f5f8 | #f3f5f8 | #f3f5f8 | #f3f5f8 | #f3f5f8 |
+| Card | #ffffff | #ffffff | #ffffff | #ffffff | #ffffff | #ffffff |
+| Group header | #edf1f6 | #edf1f6 | #edf1f6 | #edf1f6 | — | #edf1f6 |
+| Selection bar | #edf1f6 | — | — | #edf1f6 | — | #edf1f6 |
+| Preview panel | #ffffff | — | — | — | — | #ffffff |
+
+No conflict stands: the rail's value appears in no content region on
+any face; no two adjacent regions share a ground while their boundary
+is load-bearing (group headers stand inside the white card, never
+against the stage ground; the selection bar and a group header are
+separated by the column-head row); the rail's value does not shift
+between states. The card candidate's one tight pair (its current head
+at #e6f0fa against its selection bar at #edf1f6) is recorded as
+marginal in its own grading and does not stand on the winner.
+
+### 34.9 Grades, falls, and the landing
+
+Two candidates stood: H-A, group header rows inside the one grid
+table; H-B, a card per group on the standing card-head form, carrying
+the contested states only (A3, A5, A6, A11). Clean-context Challenge
+grading (harsh_ui_critic), scores of 10 per axis:
+
+| Axis | H-A | H-B |
+|---|---|---|
+| Hierarchy legibility | 8 | 7 |
+| Three-level acts | 7 | 5 |
+| Close legibility | 9 | 9 |
+| Blind integrity | 8 | 9 |
+| Checklist coherence | 9 | 4 |
+| Pick face | 9 | 9 |
+| Preview | 8 | 5 |
+| Prose discipline | 8 | 7 |
+| Color discipline | 8 | 7 |
+| §33 preservation | 9 | 8 |
+| Overall | 82 | 70 |
+
+H-B fell on three structural legs: its A3 selection bar read "2
+selected" over a face with 4 line boxes checked (the selected-uncounted
+count dressed as the selection); its checklist refusal was refuted by
+its own all-level act (34.4); its preview abandoned the group-current
+standing its A3 exists to facet (34.6). It was also heavier on every
+shared face with no added fact (A11 1438 words against 1414: the
+per-card column-header rows restated per group).
+
+Falls on the winner, cured on the faces and standing on re-measure:
+
+- F1 — the tri-state partial standing did not render: partial group
+  boxes carried the indeterminate mark in data with no dress, so a
+  partial group painted as an empty box. Cure: the dash dress on the
+  select box (accent ground, white dash). Re-measure: the A3 and A11
+  captures show three visually distinct box states (checked, dash,
+  empty) at capture size; the indeterminate counts are unchanged (A3
+  ×2, A11 ×1).
+- F2 — H-A's A5 first group header stood nameless (an empty name span;
+  the group's served name is its zone, Ready lot). Cure: the name
+  stands. Re-measure: the census shows Ready lot standing once on A5;
+  the A5 capture shows the named header.
+- F3 — A4's group headers carried selection boxes feeding nothing (no
+  selection bar and no selection act stands on the close face — the
+  class 34.3 bars on the blind face). Cure: the boxes are removed from
+  A4's group headers. Re-measure: selection inputs on A4 count zero;
+  footer and sign blocks unchanged.
+- F6 — the grading capture set predated the final build and showed
+  pre-cure faces. Cure: every state re-captured from the shipped file.
+  Re-measure: per-state shot text matches the shipped source (the
+  capture set at 34.10).
+
+The fact census (§32's leg) stood on both candidates: head progress
+and group progress partition (A11's groups sum to the head, 12+7+3+0+4
+= 26 of 60); selection extents and group extents name different sets
+even where their values coincide (A11's selected-uncounted 5 is the
+Wheels group's uncounted set; the Recovery group's two selected lines
+are both counted and stand outside it); the mark-all extent against
+head progress is §33's ruled form. §33's standings stand entire: the
+one-act starts, the stepper form, the blind column bars, the close
+rule, the kind rule, the stored identity.
+
+### 34.10 The landing
+
+The winner is the shipped face: ops-count.html in this folder and the
+byte-identical copy at ~/workspace/winner-html/ops-count.html, with 2×
+captures of every state (A0–A12) in ~/workspace/winner-html/shots-2x/
+(ops-count-a10.png the headline capture). The loser stands in this
+folder as ops-count-hb.html, uncaptured. spec/frontend.md's
+operational passage is restated to this outcome. Round commissioned
+2027-01-02 00:33 EST, landed the same night inside the one-hour
+target.

@@ -507,6 +507,20 @@ pick for a run's target), never a stack of dropdowns and never a
 wizard. Where a count and a checklist both stand open from one
 source, the choice stands as the two starts' own acts.
 
+The sheet pick. The sheets stand on their own face, each with
+its kind standing on it. A count sheet takes Open as count; a
+checklist sheet takes Start run; sheets of kind inventory,
+shipment, and work package carry no act and are not offered.
+A file arriving through import is matched against the export
+signature (the tracker-sheet-export-v1 contract and its content
+fingerprint, computed over the sheet's content, never its
+name). The match standing stands on the sheet's row as a mark:
+Exact, Probable (Jaccard at least 0.5 or containment at least
+0.9 against a known sheet), or No match. An Exact sheet stands
+as itself; a Probable sheet stands pickable, and its pick opens
+the staging review; a No match file stands by its file name
+only, kindless, and is never offered as a count.
+
 Stored user info. The browser's local storage carries the
 operator's name and initials and the surface's convenience
 preferences, and nothing else: no inventory data, no session
@@ -517,24 +531,68 @@ prefilled from it. Session state never stands in local storage;
 its home is the StateStore (backend track, B18).
 
 The counting grid. Columns: Item, Expected, Counted, Variance,
-and the line acts. The counted value stands once per line in
-one control, the kit QtyStepper whose centre is the entry field.
-The quick acts: As expected (one act, counted = expected),
-Count as zero (one act; an affirmative zero is a counted line),
-and Mark all as expected over the uncounted run, its extent
-named on its face. An uncounted line stands visible as
-uncounted, its field empty; it never reads as a zero. Variance
+and the line acts. The lines stand grouped. An imported sheet's
+groups are its own sections: the export's Items-tab group
+boundaries, names and membership as exported. A sheet carrying
+no sections arrives as one group, named as such. A pack-derived
+scope groups by the scope's own structure: by zone where the
+place carries zones, else by item type. Finds stand as their
+own group. A group header carries the fold, the group's name,
+its line count, and its counted progress (counted of total);
+folding is display state and touches no line's standing.
+
+Selection and counted state are distinct standings. Selection
+is the checkbox dress, held for the next act; counted state is
+the line's mark. Marking stands at three levels, each level's
+extent named on its face. The line level: the stepper, As
+expected, Count as zero. The group level: the header's
+tri-state select box (none, some, all of the group's lines
+selected, the partial standing dressed as a dash) and Mark
+group as expected (n), standing only where the group's
+selected-uncounted extent is nonzero and acting on that group's
+lines only. The selection level: a selection bar standing while
+a selection stands, carrying the selected count, Mark selected
+as expected (n) and Count selected as zero (n) with n the
+selected-uncounted extent, and Clear selection. The all level:
+Mark all as expected (n) over the set's uncounted run. The
+counted value stands once per line in one control, the kit
+QtyStepper whose centre is the entry field. An affirmative zero
+is a counted line; an uncounted line stands visible as
+uncounted, its field empty, and never reads as a zero. Variance
 is a served derivation standing as the work proceeds. An
 unlisted find is a first-class line with its own mark and row
 dress, added by the grid's Add find act (pick the item, enter
-the count). The blind standing drops the Expected and Variance
-columns and the As expected and mark-all acts entire: field,
-stepper, and the zero act only, and comparison stands at close.
+the count); a find has no expected and takes no bulk act. The
+blind standing drops the Expected and Variance columns and
+bars expected-revealing and bulk acts at every level (As
+expected, Mark group as expected, Mark all as expected, the
+selection bar entire, and every selection control): the
+groups stand (names, line counts, counted progress, the fold),
+and per line the field, the stepper, and the zero act only;
+comparison stands at close.
+
+The preview. The kit's media form stands at small size in a
+preview panel on the working surface, showing the current
+line's item depiction in the media passage's order (diagram
+ahead of photograph, manual page, PDF), meet-fitted entire.
+The preview follows the current line at no added act; at a
+group header it shows the group's first line's item. A line
+whose item carries no depiction shows no preview: the panel
+does not stand. Its caption carries the item's name and ID
+only. At desktop widths the panel stands as a side column
+(232px); at tablet widths it stands as a collapsible bar over
+the grid, and the grid keeps every column, the entry column
+included, at both widths.
 
 The close. The footer bar carries the requirements as facts:
 all lines counted, variances coded, the counter's sign, the
-verifier's sign. Close requires all four; the verifier is never
-the counter. Close locks the session's lines in every standing;
+verifier's sign. Progress toward the close reads per group: a
+group standing incomplete stands named in the footer as an
+unmet fact (its name; its progress stands once, in its header).
+Close requires all four; the verifier is never the counter.
+The footer bar is a content bar on the card ground; the frame's
+status rail below it keeps the frame's accent, one value across
+faces and states, shared with no content region. Close locks the session's lines in every standing;
 correction is a recount session linked to its parent, opened at
 close over the variance lines past tolerance (zero on an
 instance line, a tenth of expected rounded up on a quantity
@@ -543,8 +601,14 @@ dressed: Open, Counting, Closed, Recount. No state is a mode.
 
 The checklist run. A run stands against an item or a place,
 named in its head; its start takes the standing selection as
-target, or the register pick where no selection stands. One
-check cell per line: one act to check, one act to fail. A failed
+target, or the register pick where no selection stands. The
+template's sections group the run's lines; a section header
+carries the fold, the section's name, its line count, and its
+standing progress. One check cell per line: one act to check,
+one act to fail. Check group (n) stands in the section header
+where unchecked lines stand in the section, n the unchecked
+extent, and checks the section's unchecked lines; a line
+checked wrong is unchecked per line in one act. A failed
 line carries its note on the face (the note form of the media
 passage: one field, in place; the note text stands in the
 line's sub-row with author and date served). Mark all stands
