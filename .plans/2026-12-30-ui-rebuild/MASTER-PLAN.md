@@ -56,7 +56,11 @@ stands; this seat reviews each leg's delta at the leg's gate.
 
 Arithmetic: legs 55 to 86 h (13 to 19, 20 to 32, 7 to 12, 3 to 5,
 6 to 10, 6 to 8), plus the per-publication sub-leg U1a at 2 to
-4 h, for the stated total of 57 to 90 h.
+4 h, for the stated total of 57 to 90 h. The catalog integration
+sub-item stands inside legs 1 and 2 at 1 to 2 h (the package's
+conformance vector run against the pin, and the refusal cases
+against tracker-shaped fixtures); it stands inside the legs'
+prices, and the total does not move.
 
 - U1, leg 1, Compiler: 13 to 19 h. The bundle builder gains the
   production compiler: one compile emits the volume set under
@@ -66,7 +70,11 @@ Arithmetic: legs 55 to 86 h (13 to 19, 20 to 32, 7 to 12, 3 to 5,
   index, derives the hosted serving set, emits the seed artifact,
   and runs the verification pass (row counts and asset hashes
   against the standing manifests; every volume's size reported
-  against the 25 MB ceiling). The FTS options stand inside this
+  against the 25 MB ceiling). The compiler consumes the
+  dag-catalog package (Python, pinned at git tag v0.2.0; the
+  backend track, The catalog package) and emits each version as
+  a checkpoint entry over the volume set and the asset objects.
+  The FTS options stand inside this
   price (documents FTS taken at adoption for motor-t; items
   trigram at its 2,000-item trigger). Acceptance stands in the
   adoption spec, leg 1: all four packs compile green; volume
@@ -88,9 +96,12 @@ Arithmetic: legs 55 to 86 h (13 to 19, 20 to 32, 7 to 12, 3 to 5,
   the version's full volume hash set pinned in the handle; the
   range-reading engine as a named build item inside the base
   price; bounded slice reads; `pack-row-diff-v1` at the layout
-  study's completed specification; publish (compile, upload,
-  completion check, pointer move) under each instance's
-  discipline, idempotent by row-set hash; `migrateWork` with its
+  study's completed specification; publish through the
+  dag-catalog package where a Node runtime stands (npm
+  dag-catalog@0.2.0; the backend track, The catalog package):
+  compile, upload, completion check, and the head move as the
+  pointer move, under each instance's discipline, idempotent
+  by row-set hash; `migrateWork` with its
   explicit disposition and the held-material age surface; the
   configuration surface in Settings beside Packs (endpoint, path
   pattern, optional read token in the local configuration store,
@@ -123,9 +134,11 @@ Arithmetic: legs 55 to 86 h (13 to 19, 20 to 32, 7 to 12, 3 to 5,
   scanners. Two review points stand: at the dual-carriage
   release and at the drop; the leg closes at the drop. The
   overlay delta form stands here: a rows-only overlay plus new
-  asset objects, resolved as a pinned set, fail-closed on a
-  broken parent link. The sample pack's authoring (2 to 3 h)
-  rides inside U1 and U5; the sample pack's standing stands in
+  asset objects, published as a delta entry (exactly one parent)
+  over the standing version through the catalog package, resolved
+  as a pinned lineage set, fail-closed on a broken parent link.
+  The sample pack's authoring (2 to 3 h) rides inside U1 and U5;
+  the sample pack's standing stands in
   the backend track.
 - U6, leg 6, Gate and scanner restatement: 6 to 8 h. The pack
   layout scanner restated to the volume-set form; the

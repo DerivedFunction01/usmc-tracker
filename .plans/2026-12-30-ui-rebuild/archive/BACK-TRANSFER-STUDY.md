@@ -1,5 +1,7 @@
 # Backend Transfer Study: The Tracker Backend Against the DAG Catalog
 
+Operative form: `spec/backend.md`, The catalog package.
+
 ## Verdict
 
 The two backends already share one publish-and-resolution

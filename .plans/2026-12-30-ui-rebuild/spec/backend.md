@@ -8,11 +8,11 @@ the study for the contract's full specification. The adoption
 spec (`archive/PACK-MODEL-ADOPTION.md`) is the master plan's
 first unit block in executable form.
 
-## The pack model (adopted Form B)
+## The pack model (Form B)
 
-Adopted (owner ruling): Form B, the interim engine,
-the per-publication documents split carried. Price 57 to 90 h;
-the legs stand in the master plan, Block 1.
+Form B, the interim engine, the per-publication documents
+split carried. Price 57 to 90 h; the legs stand in the
+master plan, Block 1.
 
 One pack is one logical SQLite record in named physical volumes
 at a client-configured source, under schema `pack-sqlite-v1`:
@@ -76,9 +76,8 @@ The loose sheets are initial seeding only, as compiler inputs.
 
 Seeding: the seed artifact is the compiled database; the zip is
 its transport (motor-t's set measures 4,839,751 bytes).
-Upload-driven seeding for asset sets and delta overlays follows
-the DAG catalog form: digest-pinned manifests, expected-parent
-publication, pinned resolution, fail-closed on a broken link.
+Upload-driven seeding for asset sets and delta overlays runs
+through the catalog package, under The catalog package below.
 Backups are seeding and recovery only, never the mechanism
 tracking quantity changes. A database backup never tracks
 frequent on-hand changes.
@@ -113,8 +112,129 @@ displaces Form B only if concurrent multi-writer row editing
 becomes the standing need, or a client class appears that cannot
 run the range engine. Form C (fully self-contained) displaces
 both where no network source is permitted. Form A prices the
-documents class better at scale; that stands on the record, and
-Form B's exposure closes for the split's 2 to 4 h.
+documents class better at scale; the per-publication split is
+Form B's carried answer to that exposure, at 2 to 4 h inside
+the adoption legs.
+
+## The catalog package
+
+The published version's catalog form (entries, heads, lineage)
+runs through the dag-catalog package. The contract is the
+package's specification, `docs/DAG-CATALOG-SPEC.md` in the
+dag-catalog repo; the package is the implementation of it the
+build consumes. Pins: npm `dag-catalog@0.2.0` where a Node
+runtime stands (dependency-free ESM, Node 18 or later, no
+build step); the git tag `v0.2.0` is the equivalent pin; the
+Python package at the same tag serves the compiler lane.
+
+The catalog form of a published version:
+
+- An entry is `checkpoint` (no parents) or `delta` (exactly
+  one parent). The entry id is `manifest_sha256`, the SHA-256
+  of the canonical-JSON preimage over exactly five fields:
+  kind, parents, relations, logical fingerprint, schema
+  versions. The pack's row-set hash stands as the population
+  relation's logical fingerprint content. Republication of
+  identical content yields the same entry id and is a no-op.
+- Layout at the source: parts at consumer-declared paths;
+  entries at `entries/<entry_id>.json`; one head per name at
+  `heads/<name>.json`, default head `main`. The head is the
+  pointer of The pack model above: moving the pointer is
+  moving the head, under the fail-closed resolution below.
+- A part descriptor carries `path`, `sha256`, `byte_size`,
+  and the consumer-supplied `row_count`, `key_min`, `key_max`.
+  The core stores and returns the three optional fields; it
+  never computes them. The compiler emits descriptors from
+  the assets rows, which carry the facts.
+
+The surface, as the build calls it:
+
+- A provider is an object with a `name` and four verbs by
+  relative path: `fetch(path)` returning the object's bytes
+  (a `FetchError` on absence), `put(path, bytes)`,
+  `list(prefix)` returning paths, `exists(path)` returning a
+  boolean. `LocalDirectoryProvider(root)` ships in the
+  package. A remote source in a Node runtime is reached
+  through a provider object implementing the four verbs
+  against that source; the protocol is the whole surface.
+- `new FileCatalog(provider)` carries the operations.
+  Publish: `publishNew({kind, parts_by_relation, head,
+  created_at, metadata, schema_versions})` returns the entry
+  id, where `parts_by_relation` maps each relation name to
+  its `[path, bytes]` pairs; `publish(entry, payloads,
+  {head, expected_parent_id})` records an entry and advances
+  the head by expected-parent compare-and-swap, raising
+  `StaleParentError` on a mismatch; `recordEntry(entry,
+  payloads)` writes parts and the entry without moving a
+  head; `buildManifest({kind, parent, parts_by_relation,
+  schema_versions, logical_fingerprint})` returns the
+  manifest and its payloads.
+- Read: `readHead(head)` returns the entry id the head names
+  or null; `getEntry(entryId)` returns the entry, raising
+  `EntryNotVisibleError` where the entry cannot be fetched
+  and `PartIntegrityError` where it hashes to another id;
+  `resolveLineage(head)` returns the lineage's manifests,
+  checkpoint first and tip last, failing closed on a head
+  naming an unfetchable entry, with no fallback to a parent;
+  `lineageParts(head)` returns the lineage's part sets in
+  lineage order; `fetchPart(descriptor)` returns the part's
+  bytes hash-verified against its descriptor, raising
+  `PartIntegrityError` on a mismatch. Which part wins where
+  two parts of one relation shadow each other is the
+  consumer's relation layer, not the core's.
+- Publish order is a provider obligation: every part, then
+  the entry, then the head, so a partial publish never
+  displaces the last good head. `recordEntry` discharges the
+  completion check of The pack model for the catalog form:
+  each part's hash is verified before its put, and a part
+  already stored with other bytes is refused. The publishing
+  deployment is the sole writer of a head; readers never
+  write.
+
+Wiring, by Block 1 leg:
+
+- Leg 1, the compiler lane, consumes the Python package at
+  the git tag and emits each published version as a
+  checkpoint entry over its volume set and asset objects.
+  The seed bundle is a checkpoint whose parts arrive as one
+  bundle; the zip is transport, as The pack model states.
+- Leg 2, the client open path, consumes the npm pin where a
+  Node runtime stands (the server face, the publish
+  machinery): publish is `publishNew` or `publish` against
+  the configured source's provider, and the pointer move is
+  the head move. On Hugging Face, the provider's publish act
+  is the version-defining commit created on the expected
+  parent, and the head names the entry that commit carries.
+  The browser client takes no package import: it implements
+  its read slice against the specification (resolve the
+  head, walk the lineage, range-read the parts) under the
+  open path of The pack model.
+- Leg 5, the overlay: the overlay is a delta entry over the
+  standing version, naming the rows-only overlay volumes and
+  the new asset objects as its parts; resolution pins the
+  lineage set, fail-closed on a broken parent link.
+
+Providers and the default source: the Hugging Face bucket
+provider (the Python package's `provider_huggingface` module,
+extra `dag-catalog[huggingface]`) is the verified provider
+form for the default source instance, Hugging Face. The
+Vercel Blob instance stands under its publish discipline in
+The pack model (the publish lease, or one named publisher).
+
+Conformance: the vector stands at `node/test/fixtures/
+vector.json` in the dag-catalog repo, generated from the
+Python implementation. It fixes a checkpoint and a delta:
+their inputs, entry ids, entry file bytes, and head file
+bytes. Wiring the pin runs the package's own suite against
+it (`node --test` in the package's `node/` directory). The
+tracker's integration checks run the refusal cases against
+tracker-shaped fixtures: a publish against a moved head
+(`StaleParentError`); a head naming an unfetchable entry
+(`EntryNotVisibleError`, no parent fallback); a part whose
+bytes differ from its descriptor (`PartIntegrityError`); a
+delta as a head's first entry (refused). The integration
+price stands in the master plan, Block 1, inside legs 1
+and 2.
 
 ## The sheet model
 
