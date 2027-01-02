@@ -393,18 +393,19 @@ as shown, except where a larger minimum is stated.
   scroll container; the head carries the count badge only.
   Declared minimum 340 by 250.
 - Sheets: stands (the sheet surface's ratified form,
-  `COMPETITIONS.md` section 22, cured candidate A). The list
-  of every sheet: the three kinds standing together, kind and
-  state as badges, line counts and overlap counts as data.
-  Declared minimum 340 by 250; the small response is the fold
-  (list rows fold to a second line, never clip). Its form
-  stands at Sheet displays.
-- Sheet display: stands (same ratification). One open sheet:
-  header with state and the overlap summary, its lines in the
-  Table tile's tabular form, or the spatial Sheet form where
-  the sheet is location-grouped; the filter button on its own
-  title line; the export act in its acts cluster. Declared
-  minimum 340 by 250. Its form stands at Sheet displays.
+  `COMPETITIONS.md` section 22, cured candidate A; the home
+  rearranged under section 37). The list of every sheet: the
+  three kinds standing together, kind and state as badges,
+  line counts and overlap counts as data. It stands as the
+  sheet home's strip and, expanded, as the full list over the
+  stage. Its form stands at Sheet displays.
+- Sheet display: stands (same ratification). One open sheet
+  in the home's stage: header with state and the overlap
+  summary, its lines in the Table tile's tabular form, or
+  the spatial Sheet form where the sheet is
+  location-grouped; the filter button on its own title line;
+  the export act in its acts cluster. Its form stands at
+  Sheet displays.
 - Places tree: stands as a tile. Its name stands in one place;
   counts are data. The tree's roster reconciles with the sheet's
   zones one to one, or as aggregates stated as aggregates. The
@@ -436,27 +437,36 @@ and hybrid forms stand graded in the competition record
 only). The backend form stands in the backend track (The
 sheet model); this section carries the displays.
 
-Two tiles join the roster (see Tile roster): the Sheets tile
-(the list) and the Sheet display tile (one open sheet). Both
-carry the tile contract entire: slice pull by sheet id,
-selection out and in (selecting a line selects the item
-globally), display state keyed by instance, saved in views
-like any tile. Create and lifecycle acts stand as tile acts:
-create, clone, close, cancel, ship, and complete stand in the
-Sheets tile's acts and the display tile's header, under the
-backend track's lifecycle. No sheet act stands on a page or
-in Settings; the Settings exception's enumerated scope (pack
-and source lifecycle acts) does not reach them.
+The home stands as a stage and a strip (section 37's
+rearrangement). The stage takes the surface's full width and
+carries one standing at a time: a sheet's display, or a
+session's working surface. The strip stands at the foot in
+the kit's tab form: one tab per sheet, carrying its kind
+mark, name, line count, and session and state marks, the
+strip scrolling its length; a tab is the display act for its
+sheet. The strip's expansion (one act) stands the Sheets
+list over the stage at the list's tile width: the list
+entire, with its search field, its legend, and its rows.
+Both standings carry the tile contract entire: slice pull
+by sheet id, selection out and in (selecting a line selects
+the item globally), display state keyed by instance, saved
+in views like any tile. Create and lifecycle acts stand as
+the home's acts: create and import stand in the strip,
+clone, close, cancel, ship, and complete in the stage head,
+under the backend track's lifecycle. No sheet act stands on
+a page or in Settings; the Settings exception's enumerated
+scope (pack and source lifecycle acts) does not reach them.
 
-The Sheets tile: every sheet standing together, kinds as one
+The Sheets list: every sheet standing together, kinds as one
 list, kind and state as legend-keyed marks standing in fixed
 columns on the row (the section 22.6 form; no text badge stands
 on the surface), line count and overlap count as data values. A sheet whose pack is not
 mounted stands in its unmounted form (name, kind, state, the
-pack it names, its stored line count; no lines). The small
-response is the fold.
+pack it names, its stored line count; no lines). The strip
+is the list's compact standing; the expansion is its full
+standing, and no third standing of the list exists.
 
-The Sheet display tile: the header carries the sheet's name,
+The display: the stage head carries the sheet's name,
 kind, and state, and its overlap summary (lines whose items
 stand in another active sheet, by kind, the contended lines
 named; the derivation stands in the backend track). Each line
@@ -471,33 +481,34 @@ filter facet set); density stands as a control in the
 display's own control row, as on every display. The export
 act (one named sheet out as the derived workbook) stands in
 the display's acts cluster, naming its sheet; it is the
-tile's one export home.
+display's one export home.
 
 The count standings. The Sheets list is also the count
 surface's home: the kind set the list carries includes count
 and checklist (section 33's kind rule), their rows carry the
 pick acts of the operational surfaces (Open as count, Start
 run, Resume where a session stands), and a sheet with a
-session standing carries its session mark in the row. The
-sessions home of the operational surfaces stands retired:
-its rows are the list's session-marked rows, and a closed
-session's recount standing opens from its row. A session
-opened from the list stands in the display tile's place
-with the list at its fold, in the same window (Operational
-surfaces, The sheet pick).
+session standing carries its session mark in the row and on
+its strip tab. The sessions home of the operational surfaces
+stands retired: its rows are the list's session-marked rows,
+and a closed session's recount standing opens from its row.
+A session opened from the list stands in the stage with
+the strip standing at the foot, in the same window
+(Operational surfaces, The sheet pick); no fold stands
+beside the work.
 
-Search. The Sheets tile's head carries the surface's search
-field (the kit SearchField); the facet overlay's search
-facet is the same field's standing inside the overlay, not
-a second field. The field's scope derives from the list's
-selection. With no sheet selected, the scope is the sheet
-set: the field filters the list by name, kind, and
-standing, and every count on the tile states the whole set.
-With a sheet selected, the scope is that sheet: the display
-tile's scope chip names the sheet in the display head,
-results stand in the display as the sheet's matching lines
+Search. The list's head in its expansion carries the
+surface's search field (the kit SearchField); the facet
+overlay's search facet is the same field's standing inside
+the overlay, not a second field. The field's scope derives
+from the list's selection. With no sheet selected, the
+scope is the sheet set: the field filters the list by name,
+kind, and standing, and every count on the home states the
+whole set. With a sheet selected, the scope is that sheet:
+the stage's scope chip names the sheet in the stage head,
+results stand in the stage as the sheet's matching lines
 with their location and membership marks standing, and the
-display head's counts state the whole sheet. Clearing the
+stage head's counts state the whole sheet. Clearing the
 chip (one act) or clearing the selection returns the scope
 to the set; the query text survives both acts, and picking
 a sheet while a query stands re-scopes the query to the
@@ -508,9 +519,9 @@ sheet and the list keeps its filtered standing; a query
 entered or changed while a selection stands scopes to the
 sheet and does not filter the list; when the scope returns
 to the set, the surviving query takes the set as its scope
-and the list restates under it. Search is display state: it moves no counted
-state, no selection beyond the acts named, and no count on
-either tile.
+and the list restates under it. Search is display state: it
+moves no counted state, no selection beyond the acts named,
+and no count on the home.
 
 Movement: the population and a sheet stand one act apart in
 both directions. From any tabular display, the standing
@@ -519,7 +530,7 @@ selection's items stand in and opens the picked one. From a
 sheet line, selecting the item frames it in the population's
 displays under the link law. A sheet display's scope chip
 names its sheet; clearing it is the act back to the whole
-population. The sheet scope is the display tile's slice, not
+population. The sheet scope is the stage's slice, not
 a window filter, unless the user publishes it as one through
 the filter act; the window's other tiles keep their own
 scopes.
@@ -549,14 +560,25 @@ wizard. Where a count and a checklist both stand open from one
 source, the choice stands as the two starts' own acts.
 
 The sheet pick. The sheets stand on the sheet home (Sheet
-displays): one list over every kind in the Sheets tile, each
-sheet with its kind standing on it. There is no separate pick
-face. A count sheet's row takes Open as count; a checklist
-sheet's row takes Start run; the act's label follows the
-sheet's session standing (a sheet with a session counting
-takes Resume; a closed session's row opens its recount
-standing). Sheets of kind inventory, shipment, and work
-package carry no pick act and are not offered. A file
+displays): one list over every kind, standing as the strip
+and its expansion, each sheet with its kind standing on it.
+There is no separate pick face. Open has two purposes and
+the act names which. The display entrance (a sheet's strip
+tab, or its row in the expansion) is read standing: it
+admits the sheet's lines, memberships, and overlap, claims
+no session, and carries no entry act; counting from a
+display is a further named act standing in the display's
+head, never a mode the display grows. The counting entrance
+claims the session: a count sheet's act takes Open as
+count; a checklist sheet's takes Start run; the act's label
+follows the sheet's session standing (a sheet with a session
+counting takes Resume; a closed session's row opens its
+recount standing). The counting acts stand on the
+expansion's rows and, for the displayed sheet, in the stage
+head; counting a sheet not currently displayed takes the
+expansion act first, one act more than counting the
+displayed sheet. Sheets of kind inventory, shipment, and
+work package carry no pick act and are not offered. A file
 arriving through import is matched against the export
 signature (the tracker-sheet-export-v1 contract and its content
 fingerprint, computed over the sheet's content, never its
@@ -566,11 +588,29 @@ Exact, Probable (Jaccard at least 0.5 or containment at least
 as itself; a Probable sheet stands pickable, and its pick opens
 the staging review; a No match file stands by its file name
 only, kindless, and is never offered as a count. Picking a
-count or checklist sheet opens its session in the display
-tile's place in the same window: the list takes its fold and
-the working surface stands beside it (its preview in the bar
-form at that width, section 34's narrow standing); the
-session's own acts return to the home.
+count or checklist sheet opens its session in the stage in
+the same window: the working surface takes the stage (its
+preview in the bar form at that width, section 34's narrow
+standing) and the strip stands at the foot; the session's
+own acts return to the home.
+
+The open act's standings. With no sheet selected and a
+population standing, the stage head stands with the
+lifecycle and display acts disabled, never absent, over the
+stage's empty fact; the counting act stands absent, its
+name being the selected sheet's kind-derived purpose. With
+no sheets standing, the open acts stand absent and the
+intake acts (Import, New) stand in the strip.
+
+Navigation. The session is a StateStore record and its line
+acts commit in place per act; the one unstaged residue the
+model admits, a typed-but-uncommitted stepper value (and,
+on a checklist run, a failed line's note), commits on the
+act that leaves its field, so navigation away from a session
+in progress is a non-event and no guard stands. The session
+record carries the working position (group and current
+line); Resume restores that standing exactly. Display
+navigation is free: the display entrance carries no work.
 
 List rows and standings. Every list row on the session
 surfaces stands in one grid template: a mark column, the name
