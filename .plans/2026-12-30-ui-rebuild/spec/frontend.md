@@ -473,6 +473,19 @@ act (one named sheet out as the derived workbook) stands in
 the display's acts cluster, naming its sheet; it is the
 tile's one export home.
 
+The count standings. The Sheets list is also the count
+surface's home: the kind set the list carries includes count
+and checklist (section 33's kind rule), their rows carry the
+pick acts of the operational surfaces (Open as count, Start
+run, Resume where a session stands), and a sheet with a
+session standing carries its session mark in the row. The
+sessions home of the operational surfaces stands retired:
+its rows are the list's session-marked rows, and a closed
+session's recount standing opens from its row. A session
+opened from the list stands in the display tile's place
+with the list at its fold, in the same window (Operational
+surfaces, The sheet pick).
+
 Search. The Sheets tile's head carries the surface's search
 field (the kit SearchField); the facet overlay's search
 facet is the same field's standing inside the overlay, not
@@ -488,7 +501,14 @@ display head's counts state the whole sheet. Clearing the
 chip (one act) or clearing the selection returns the scope
 to the set; the query text survives both acts, and picking
 a sheet while a query stands re-scopes the query to the
-picked sheet. Search is display state: it moves no counted
+picked sheet. The list's standing is the set-level query's
+product: a query entered with no selection standing filters
+the list; picking a sheet re-scopes that query into the
+sheet and the list keeps its filtered standing; a query
+entered or changed while a selection stands scopes to the
+sheet and does not filter the list; when the scope returns
+to the set, the surviving query takes the set as its scope
+and the list restates under it. Search is display state: it moves no counted
 state, no selection beyond the acts named, and no count on
 either tile.
 
@@ -528,26 +548,42 @@ pick for a run's target), never a stack of dropdowns and never a
 wizard. Where a count and a checklist both stand open from one
 source, the choice stands as the two starts' own acts.
 
-The sheet pick. The sheets stand on their own face, each with
-its kind standing on it. A count sheet takes Open as count; a
-checklist sheet takes Start run; sheets of kind inventory,
-shipment, and work package carry no act and are not offered.
-A file arriving through import is matched against the export
+The sheet pick. The sheets stand on the sheet home (Sheet
+displays): one list over every kind in the Sheets tile, each
+sheet with its kind standing on it. There is no separate pick
+face. A count sheet's row takes Open as count; a checklist
+sheet's row takes Start run; the act's label follows the
+sheet's session standing (a sheet with a session counting
+takes Resume; a closed session's row opens its recount
+standing). Sheets of kind inventory, shipment, and work
+package carry no pick act and are not offered. A file
+arriving through import is matched against the export
 signature (the tracker-sheet-export-v1 contract and its content
 fingerprint, computed over the sheet's content, never its
-name). The match standing stands on the sheet's row as a mark:
+name). The match standing stands on the file's row as a mark:
 Exact, Probable (Jaccard at least 0.5 or containment at least
 0.9 against a known sheet), or No match. An Exact sheet stands
 as itself; a Probable sheet stands pickable, and its pick opens
 the staging review; a No match file stands by its file name
-only, kindless, and is never offered as a count.
+only, kindless, and is never offered as a count. Picking a
+count or checklist sheet opens its session in the display
+tile's place in the same window: the list takes its fold and
+the working surface stands beside it (its preview in the bar
+form at that width, section 34's narrow standing); the
+session's own acts return to the home.
 
-List rows and standings. Every list row on these surfaces
-stands in one grid template: a mark column, the name column
-(the only flexible column), the count column right-aligned
-tabular, the sections column right-aligned tabular, the source
-column, a match column, and an act column with the act at full
-column width; a cell a row does not carry stands empty.
+List rows and standings. Every list row on the session
+surfaces stands in one grid template: a mark column, the name
+column (the only flexible column), the count column
+right-aligned tabular, the sections column right-aligned
+tabular, the source column, a match column, and an act column
+with the act at full column width; a cell a row does not carry
+stands empty. The merged sheet list carries its own tile-width
+template (the full template's fixed columns total more than a
+tile carries): kind mark, name, line count and overlap count
+in fixed tabular columns, the session mark, the state mark,
+and the act column, at one row height; the source standing
+stands on the sheet's display, not on its row.
 Standings stand as fixed-geometry marks keyed to a legend at
 the card foot, never as text badges: kind marks in the sheet
 faces' legend vocabulary (Count the tally, Checklist the list,
@@ -558,13 +594,15 @@ half-filled, Closed filled with a check, Recount the return
 arrow). A name ellipsizes in its column, never wraps; the full
 name stands as the row's title.
 
-Search and filter. Both surfaces carry the estate's forms and
-no others: the search field (the kit SearchField) and the
-Filter act in the surface's head, and filtering in the sheet
-faces' facet pop (labelled facet selects, "All ..." first; the
-foot's Shown count and Clear act). The pick face's facets are
-Kind and Match; the grid's facet is the lines' counted
-standing. No legend acts as a filter. Search and filter are
+Search and filter. Both surfaces (the merged sheet home and
+the working grid) carry the estate's forms and no others: the
+search field (the kit SearchField) and the Filter act in the
+surface's head, and filtering in the sheet faces' facet pop
+(labelled facet selects, "All ..." first; the foot's Shown
+count and Clear act). The home's facets are Kind and Match;
+the grid's facet is the lines' counted standing, and the
+home's search follows the selection-aware rule of Sheet
+displays. No legend acts as a filter. Search and filter are
 display state: counted state, selection, and the close rule's
 facts are untouched, and head and group progress state the
 whole set under any standing; the Shown count stands only in
