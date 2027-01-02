@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en" data-polarity="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes and write surfaces: media notes, MMP write placements</title>
+<style>
+/* Shared sheet: the unified kit's tokens and members, as in the standing
+   faces. Study-only composition classes carry the nw- prefix. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+:root {
+  --bi-bg: #f3f5f8; --bi-surface: #ffffff; --bi-surface-alt: #edf1f6;
+  --bi-border: #b8c4d4; --bi-border-strong: #7b8ca3;
+  --bi-ink: #17202b; --bi-ink-muted: #465366;
+  --bi-accent: #0f5ea8; --bi-accent-soft: #e6f0fa; --bi-accent-ink: #ffffff;
+  --bi-ok: #0b6b4d; --bi-ok-soft: #e6f4ef;
+  --bi-warn: #8a4b00; --bi-warn-soft: #fef3e2;
+  --bi-bad: #b42318; --bi-bad-soft: #fdecea;
+  --bg: var(--bi-bg); --surface: var(--bi-surface); --surface-alt: var(--bi-surface-alt);
+  --text: var(--bi-ink); --text-muted: var(--bi-ink-muted); --muted: var(--bi-ink-muted);
+  --accent: var(--bi-accent); --accent-soft: var(--bi-accent-soft); --accent-ink: var(--bi-accent-ink);
+  --border: var(--bi-border); --border-strong: var(--bi-border-strong);
+  --ok: var(--bi-ok); --warn: var(--bi-warn); --bad: var(--bi-bad); --bad-soft: var(--bi-bad-soft);
+  --radius-xs: 2px; --radius-sm: 4px; --radius-md: 8px; --radius-pill: 999px;
+  --type-micro-size: 10px; --type-caption-size: 11px; --type-body-sm-size: 12px;
+  --type-control-size: 12px; --type-body-size: 13px; --type-strong-size: 14px; --type-title-size: 18px;
+  --space-0: 0; --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px; --space-6: 32px;
+  --row-h: 36px;
+  color-scheme: light;
+}
+body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: var(--type-body-size); line-height: 1.3; background: #dfe4ec; }
+* { scrollbar-width: thin; scrollbar-color: var(--bi-border) transparent; }
+*::-webkit-scrollbar { width: 5px; height: 5px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: var(--bi-border); border-radius: var(--radius-pill); }
+*::-webkit-scrollbar-thumb:hover { background: var(--bi-border-strong); }
+*::-webkit-scrollbar-thumb:active { background: var(--bi-ink); }
+.ui-mono { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.ui-muted { color: var(--muted); }
+.ui-icon-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 28px; min-height: 28px; padding: 0; background: transparent; border: 0; border-radius: var(--radius-sm); color: var(--muted); cursor: pointer; }
+.ui-icon-btn:hover { color: var(--text); background: var(--surface-alt); }
+.ui-icon-btn[data-tip]::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); background: var(--bi-ink); color: #fff; font-size: var(--type-caption-size); font-weight: 600; padding: 3px 7px; border-radius: var(--radius-sm); white-space: nowrap; opacity: 0; pointer-events: none; z-index: 50; }
+.ui-icon-btn[data-tip]:hover::after { opacity: 1; }
+.ui-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: var(--type-control-size); font-weight: 600; color: var(--text); cursor: pointer; }
+.ui-btn:hover { border-color: var(--border-strong); }
+.ui-btn.is-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.ui-btn.is-danger { color: var(--bad); border-color: var(--border); background: var(--surface); }
+.ui-btn.is-danger:hover { background: var(--bad-soft); border-color: var(--bad); }
+.ui-input, .ui-select, .ui-textarea { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); font: inherit; font-size: var(--type-body-size); color: var(--text); padding: 6px 8px; }
+.ui-input:focus, .ui-select:focus, .ui-textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
+.ui-textarea { resize: none; line-height: 1.35; }
+/* Frame */
+.fr-root { display: flex; flex-direction: column; height: 900px; overflow: hidden; background: var(--bg); color: var(--text); border-bottom: 8px solid #dfe4ec; }
+.fr-titlebar { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 var(--space-4); background: var(--surface); border-bottom: 1px solid var(--border); flex: 0 0 auto; }
+.fr-title { font-weight: 600; white-space: nowrap; font-size: var(--type-body-size); }
+.fr-command { flex: 1 1 auto; display: flex; justify-content: center; }
+.fr-search { width: min(560px, 100%); display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 4px 10px; color: var(--muted); background: var(--surface); font-size: var(--type-body-sm-size); }
+.fr-slot { display: flex; align-items: center; gap: 8px; }
+.fr-middle { display: flex; flex: 1 1 auto; min-height: 0; }
+.fr-activity { display: flex; flex-direction: column; width: 48px; flex: 0 0 auto; background: var(--surface); border-right: 1px solid var(--border); }
+.fr-activity-main { flex: 1 1 auto; display: flex; flex-direction: column; }
+.fr-activity-settings { flex: 0 0 auto; min-height: 48px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: center; }
+.fr-act { position: relative; display: flex; align-items: center; justify-content: center; height: 48px; color: var(--muted); background: transparent; border: 0; cursor: pointer; }
+.fr-act.is-active { color: var(--accent); }
+.fr-act.is-active::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; background: var(--accent); }
+.fr-sidebar { width: 240px; flex: 0 0 auto; background: var(--surface); border-right: 1px solid var(--border); overflow-y: auto; padding: 8px 6px; }
+.mx-side-head { display: flex; align-items: center; padding: 2px 6px 6px; }
+.mx-side-title { font-size: var(--type-caption-size); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.fr-center { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
+.fr-panel { flex: 0 0 auto; background: var(--surface); border-top: 1px solid var(--border); padding: var(--space-2) var(--space-4); }
+.mx-panel-strip { display: flex; align-items: center; gap: var(--space-5); }
+.mx-panel-label { font-weight: 700; font-size: var(--type-strong-size); }
+.vx-kv { display: inline-flex; gap: 6px; align-items: baseline; font-size: var(--type-body-sm-size); }
+.fr-statusbar { flex: 0 0 auto; display: flex; align-items: center; gap: var(--space-4); min-height: 24px; padding: 0 var(--space-4); background: var(--accent); color: var(--accent-ink); font-size: var(--type-caption-size); }
+.fr-statusbar-right { margin-left: auto; }
+/* Editor row: stage + side column (the hybrid arrangement) */
+.nw-editorrow { flex: 1 1 auto; display: flex; min-height: 0; }
+.nw-stageframe { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; background: var(--surface-alt); }
+.nw-frametabs { display: flex; align-items: center; gap: var(--space-2); min-height: 36px; padding: 0 var(--space-2); background: var(--surface); border-bottom: 1px solid var(--border); }
+.ui-tab { padding: 5px 10px; font-size: var(--type-control-size); font-weight: 600; color: var(--muted); background: transparent; border: 0; border-bottom: 2px solid transparent; cursor: pointer; }
+.ui-tab.is-active { color: var(--text); border-bottom-color: var(--accent); }
+.nw-stage { flex: 1 1 auto; position: relative; display: flex; align-items: center; justify-content: center; min-height: 340px; }
+.nw-sidecol { width: 300px; flex: 0 0 auto; background: var(--surface); border-left: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
+.nw-datacard { flex: 0 0 auto; padding: var(--space-2); border-bottom: 1px solid var(--border); }
+.nw-datatitle { font-size: var(--type-strong-size); font-weight: 700; margin-bottom: 2px; }
+.nw-datarow { display: flex; gap: 8px; font-size: var(--type-body-sm-size); padding: 1px 0; }
+.nw-datarow .k { color: var(--muted); width: 64px; flex: 0 0 auto; }
+.nw-lochead { flex: 0 0 auto; display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-2) var(--space-1); }
+.nw-lochead .t { font-size: var(--type-caption-size); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.nw-tree { flex: 1 1 auto; overflow-y: auto; padding: 0 var(--space-1); min-height: 60px; }
+.nw-trow { display: flex; align-items: center; gap: 4px; min-height: 26px; padding: 0 6px; border-radius: var(--radius-sm); font-size: var(--type-body-sm-size); white-space: nowrap; }
+.nw-trow .nm { overflow: hidden; text-overflow: ellipsis; }
+.nw-trow .cnt { margin-left: auto; color: var(--muted); font-size: var(--type-caption-size); }
+.nw-trow.is-sel { background: var(--accent-soft); font-weight: 600; }
+.nw-trow.is-prev { color: var(--accent); font-weight: 600; }
+.nw-trow.is-dim { opacity: .42; }
+.nw-d1 { padding-left: 18px; } .nw-d2 { padding-left: 32px; }
+/* Media surface (standing forms from the hybrid face) */
+.vx-media-side { flex: 0 0 auto; border-top: 1px solid var(--border); padding: 0 var(--space-2) var(--space-2); max-height: 46%; overflow-y: auto; scrollbar-gutter: stable; }
+.vx-mrow { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1); border-radius: var(--radius-sm); overflow: hidden; }
+.vx-mthumb-s { width: 40px; height: 40px; flex: 0 0 auto; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-alt); display: flex; align-items: center; justify-content: center; color: var(--muted); overflow: hidden; }
+.vx-mmeta { min-width: 0; flex: 1 1 auto; }
+.vx-mname { font-size: var(--type-body-sm-size); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vx-mkind { font-size: var(--type-caption-size); color: var(--muted); display: flex; gap: 8px; }
+.vx-macts { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; }
+.vx-macts .ui-icon-btn { min-width: 24px; min-height: 24px; }
+.vx-page { display: inline-flex; align-items: center; gap: 2px; }
+.vx-page .n { font-size: var(--type-caption-size); color: var(--muted); min-width: 30px; text-align: center; }
+/* Notes on the media surface */
+.nw-note-row { align-items: flex-start; cursor: pointer; }
+.nw-note-row:hover { background: var(--surface-alt); }
+.nw-note-text { font-size: var(--type-body-sm-size); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word; cursor: pointer; }
+.nw-note-text.is-open { -webkit-line-clamp: unset; }
+.nw-addnote.is-disabled { opacity: .45; pointer-events: none; }
+.nw-derived { padding: 6px 2px; font-size: var(--type-body-size); }
+.nw-acard.is-note { grid-column: span 2; }
+.nw-acard .kd span { white-space: nowrap; }
+.nw-acard .nt.is-open { -webkit-line-clamp: unset; }
+.nw-note-meta { font-size: var(--type-caption-size); color: var(--muted); display: flex; gap: 8px; margin-top: 1px; }
+.nw-notes-head { display: flex; align-items: center; gap: 6px; padding: var(--space-2) var(--space-1) 0; margin-top: var(--space-1); border-top: 1px solid var(--border); font-size: var(--type-caption-size); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.nw-addnote { display: flex; align-items: center; gap: 6px; margin: var(--space-1); padding: 5px 8px; background: transparent; border: 0; border-radius: var(--radius-sm); color: var(--accent); font-size: var(--type-control-size); font-weight: 600; cursor: pointer; }
+.nw-addnote:hover { background: var(--accent-soft); }
+.nw-editor { margin: var(--space-1); padding: var(--space-2); border: 1px solid var(--accent); border-radius: var(--radius-sm); background: var(--surface); }
+.nw-editor .ui-textarea { max-height: 110px; overflow-y: auto; }
+.nw-editor-acts { display: flex; align-items: center; gap: 6px; margin-top: var(--space-2); }
+.nw-editor-acts .sp { flex: 1 1 auto; }
+/* Fallback assembly */
+.nw-assembly { flex: 1 1 auto; overflow-y: auto; padding: var(--space-3); }
+.nw-assembly-head { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); }
+.nw-assembly-title { font-size: var(--type-strong-size); font-weight: 700; }
+.nw-acards { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--space-2); }
+.nw-acard { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--space-2); }
+.nw-acard .th { height: 84px; background: var(--surface-alt); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; color: var(--muted); margin-bottom: var(--space-2); }
+.nw-acard .nm { font-size: var(--type-body-sm-size); font-weight: 600; }
+.nw-acard .kd { font-size: var(--type-caption-size); color: var(--muted); }
+.nw-acard .nt { font-size: var(--type-body-sm-size); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: break-word; cursor: pointer; }
+/* MMP board */
+.nw-boardwrap { flex: 1 1 auto; display: flex; min-height: 0; }
+.nw-boardmain { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
+.nw-boardbar { flex: 0 0 auto; display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: 0 var(--space-3); background: var(--surface); border-bottom: 1px solid var(--border); }
+.nw-boardtitle { font-size: var(--type-strong-size); font-weight: 700; }
+.nw-boardbar .sp { flex: 1 1 auto; }
+.nw-menu { position: relative; }
+.nw-menu-card { position: absolute; top: calc(100% + 4px); right: 0; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); box-shadow: 0 4px 14px rgba(23,32,43,.14); padding: 4px; min-width: 168px; z-index: 40; }
+.nw-menu-row { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px; background: transparent; border: 0; border-radius: var(--radius-sm); font-size: var(--type-body-sm-size); color: var(--text); cursor: pointer; text-align: left; }
+.nw-menu-row:hover { background: var(--surface-alt); }
+.nw-board { flex: 1 1 auto; display: flex; gap: var(--space-2); padding: var(--space-2); overflow-x: auto; overflow-y: hidden; background: var(--bg); }
+.nw-col { flex: 1 1 0; min-width: 168px; display: flex; flex-direction: column; background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+.nw-colhead { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; padding: 6px 8px; font-size: var(--type-caption-size); font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); }
+.nw-colhead .cnt { margin-left: auto; font-weight: 600; }
+.nw-colhead .ui-icon-btn { min-width: 22px; min-height: 22px; margin-left: auto; }
+.nw-colhead .ui-icon-btn + .cnt { margin-left: 0; }
+.nw-cards { flex: 1 1 auto; overflow-y: auto; padding: 0 6px 6px; display: flex; flex-direction: column; gap: 6px; }
+.nw-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 7px 8px; cursor: pointer; }
+.nw-card.is-sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.nw-card .tt { font-size: var(--type-body-sm-size); font-weight: 600; line-height: 1.3; }
+.nw-card .mt { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: var(--type-caption-size); color: var(--muted); }
+.nw-pri { font-weight: 700; color: var(--text); min-width: 18px; }
+.nw-pri.p1 { color: var(--bad); }
+/* Write pane and forms */
+.nw-pane { width: 320px; flex: 0 0 auto; background: var(--surface); border-left: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
+.nw-panehead { flex: 0 0 auto; display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border); }
+.nw-panetitle { font-size: var(--type-strong-size); font-weight: 700; }
+.nw-panehead .ui-icon-btn { margin-left: auto; }
+.nw-form { flex: 1 1 auto; overflow-y: auto; padding: var(--space-3); display: flex; flex-direction: column; gap: var(--space-3); }
+.nw-field { display: flex; flex-direction: column; gap: 4px; }
+.nw-field label { font-size: var(--type-caption-size); font-weight: 700; color: var(--muted); letter-spacing: .03em; text-transform: uppercase; }
+.nw-field .hint { font-size: var(--type-caption-size); color: var(--muted); }
+.nw-panefoot { flex: 0 0 auto; display: flex; gap: 6px; padding: var(--space-2) var(--space-3); border-top: 1px solid var(--border); }
+.nw-review { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: var(--space-2); display: flex; flex-direction: column; gap: 4px; font-size: var(--type-body-sm-size); }
+.nw-review .err { color: var(--bad); }
+/* In-board composer */
+.nw-composer { margin: 0 6px 6px; background: var(--surface); border: 1px solid var(--accent); border-radius: var(--radius-sm); padding: var(--space-2); display: flex; flex-direction: column; gap: var(--space-2); }
+.nw-composer .row { display: flex; gap: 6px; }
+.nw-composer .row > * { flex: 1 1 0; min-width: 0; }
+/* Two-window comparison */
+.nw-twowin { flex: 1 1 auto; display: flex; gap: var(--space-4); padding: var(--space-4); background: #cfd7e2; min-height: 0; }
+.nw-win { flex: 1 1 0; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--border-strong); border-radius: var(--radius-md); overflow: hidden; min-width: 0; }
+.nw-winbar { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 var(--space-3); background: var(--surface); border-bottom: 1px solid var(--border); font-size: var(--type-body-sm-size); font-weight: 600; }
+.state-label { padding: 10px 16px 2px; font-size: var(--type-strong-size); font-weight: 700; color: var(--bi-ink); background: #dfe4ec; }
+.state-sub { padding: 0 16px 8px; font-size: var(--type-body-sm-size); color: var(--bi-ink-muted); background: #dfe4ec; }
+</style>
+</head>
+<body>
+
+<div class="state-label">W1. Notes standing on the media surface</div>
+<div class="state-sub">Wheel, front left selected. The media set stands in pack order (photograph, manual page, PDF manual); the notes group stands after it, kind-marked, with the add act at the surface foot. Each note row carries its expand and edit acts. This is the standing the W3 add commits to: three notes.</div>
+<div class="fr-root">
+<header class="fr-titlebar">
+<button class="ui-icon-btn" aria-label="Menu" data-tip="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+<span class="fr-title">Inventory Tracker</span>
+<div class="fr-command"><div class="fr-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Search or command</span></div></div>
+<div class="fr-slot"><button class="ui-icon-btn" aria-label="Views" data-tip="Views"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M10 10v10"/></svg></button></div>
+</header>
+<div class="fr-middle">
+<nav class="fr-activity"><div class="fr-activity-main">
+<button class="fr-act" aria-label="Dashboard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></button>
+<button class="fr-act" aria-label="Table"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="16"/><path d="M3 10h18M9 10v10"/></svg></button>
+<button class="fr-act" aria-label="Sheet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 20 20 4"/><circle cx="8" cy="8" r="2"/><circle cx="16" cy="16" r="2"/></svg></button>
+<button class="fr-act is-active" aria-label="Viewer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></button>
+</div><div class="fr-activity-settings"><button class="ui-icon-btn" aria-label="Settings" data-tip="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></button></div></nav>
+<aside class="fr-sidebar"><div class="mx-side-head"><span class="mx-side-title">Places</span></div>
+<div class="nw-trow"><span class="nm">Motor pool</span></div>
+<div class="nw-trow nw-d1 is-sel"><span class="nm">Maintenance Bay 3</span><span class="cnt ui-mono">13</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Maintenance Bay 1</span><span class="cnt ui-mono">18</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Wash rack</span><span class="cnt ui-mono">4</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Parts cage</span></div>
+<div class="nw-trow"><span class="nm">EAF site</span></div>
+</aside>
+<div class="fr-center">
+<div class="nw-editorrow">
+<div class="nw-stageframe">
+<div class="nw-frametabs"><button class="ui-tab is-active">M1152A1</button><span style="flex:1"></span>
+<button class="ui-icon-btn" aria-label="Zoom to selection" data-tip="Zoom to selection"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></button>
+<button class="ui-icon-btn" aria-label="Visibility" data-tip="Visibility: in context"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
+</div>
+<div class="nw-stage">
+<svg width="360" height="360" viewBox="0 0 240 240" role="img" aria-label="Wheel, front left, level two diagram">
+<circle cx="120" cy="120" r="88" fill="none" stroke="#465366" stroke-width="16"/>
+<circle cx="120" cy="120" r="88" fill="none" stroke="#2b2e2b" stroke-width="16" opacity="0.16"/>
+<circle cx="120" cy="120" r="54" fill="none" stroke="#0f5ea8" stroke-width="3"/>
+<circle cx="120" cy="120" r="70" fill="none" stroke="#0f5ea8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<g fill="#465366"><circle cx="154" cy="120" r="6"/><circle cx="144" cy="144" r="6"/><circle cx="120" cy="154" r="6"/><circle cx="96" cy="144" r="6"/><circle cx="86" cy="120" r="6"/><circle cx="96" cy="96" r="6"/><circle cx="120" cy="86" r="6"/><circle cx="144" cy="96" r="6"/></g>
+<circle cx="120" cy="120" r="14" fill="#edf1f6" stroke="#465366" stroke-width="2"/>
+</svg>
+</div>
+</div>
+<aside class="nw-sidecol">
+<div class="nw-datacard"><div class="nw-datatitle">Wheel, front left</div>
+<div class="nw-datarow"><span class="k">Item</span><span>Wheel assembly</span></div>
+<div class="nw-datarow"><span class="k">On hand</span><span class="ui-mono">4</span></div>
+<div class="nw-datarow"><span class="k">Location</span><span>Maintenance Bay 3</span></div>
+</div>
+<div class="nw-lochead"><span class="t">Components</span></div>
+<div class="nw-tree">
+<div class="nw-trow"><span class="nm">M1152A1</span></div>
+<div class="nw-trow nw-d1 is-dim"><span class="nm">Powerpack</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Wheels</span></div>
+<div class="nw-trow nw-d2 is-sel"><span class="nm">Wheel, front left</span></div>
+<div class="nw-trow nw-d2 is-dim"><span class="nm">Tire</span></div>
+<div class="nw-trow nw-d2 is-prev"><span class="nm">Rim</span></div>
+<div class="nw-trow nw-d2 is-dim"><span class="nm">Lug bolts</span></div>
+<div class="nw-trow nw-d1 is-dim"><span class="nm">Suspension</span></div>
+</div>
+<div class="vx-media-side">
+<div class="vx-mrow"><div class="vx-mthumb-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div><div class="vx-mmeta"><div class="vx-mname">Wheel, front left, mounted</div><div class="vx-mkind"><span>Photograph</span></div></div><div class="vx-macts"><button class="ui-icon-btn" aria-label="Open in stage" data-tip="Open in stage"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button></div></div>
+<div class="vx-mrow"><div class="vx-mthumb-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></div><div class="vx-mmeta"><div class="vx-mname">TM 9-2320-387-24-1, wheel removal</div><div class="vx-mkind"><span>Manual page</span></div></div><div class="vx-macts"><span class="vx-page"><button class="ui-icon-btn" aria-label="Previous page" data-tip="Previous page"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="n ui-mono">214 / 812</span><button class="ui-icon-btn" aria-label="Next page" data-tip="Next page"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></span><button class="ui-icon-btn" aria-label="Open in stage" data-tip="Open in stage"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button></div></div>
+<div class="vx-mrow"><div class="vx-mthumb-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 13h6M9 17h6"/></svg></div><div class="vx-mmeta"><div class="vx-mname">TM 9-2320-387-24-1</div><div class="vx-mkind"><span>PDF manual</span></div></div><div class="vx-macts"><button class="ui-icon-btn" aria-label="Open in stage" data-tip="Open in stage"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button></div></div>
+<div class="nw-notes-head"><span>Notes</span><span class="ui-mono" style="letter-spacing:0">3</span></div>
+<div class="vx-mrow nw-note-row" data-note-row><div class="vx-mthumb-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8"/><path d="M8 12h5"/></svg></div><div class="vx-mmeta"><div class="nw-note-text">Valve stem cap missing on this wheel. Replacement in parts cage, bin 14.</div><div class="nw-note-meta"><span>Dec 30, 2026</span><span>Maintenance Chief</span></div></div><div class="vx-macts"><button class="ui-icon-btn" aria-label="Expand note" data-tip="Expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><button class="ui-icon-btn" aria-label="Edit note" data-tip="Edit note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></button></div></div>
+<div class="vx-mrow nw-note-row" data-note-row><div class="vx-mthumb-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8"/><path d="M8 12h5"/></svg></div><div class="vx-mmeta"><div class="nw-note-text">Torque checked at 190 Nm on all eight lugs after the wash rack rotation. The outer rim shows a scuff along the bead that was not there at the last drill; no crack felt. Recheck after the next road march and compare against the spare, which carries the same scuff pattern from the summer rotation.</div><div class="nw-note-meta"><span>Dec 28, 2026</span><span>Motor T Chief</span></div></div><div class="vx-macts"><button class="ui-icon-btn" aria-label="Expand note" data-tip="Expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><button class="ui-icon-btn" aria-label="Edit note" data-tip="Edit note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></button></div></div>
+<div class="vx-mrow nw-note-row" data-note-row><div class="vx-mthumb-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8"/><path d="M8 12h5"/></svg></div><div class="vx-mmeta"><div class="nw-note-text">Inner dual valve is hard to reach with the standard chuck. The long-stem chuck in the roadside kit reaches it.</div><div class="nw-note-meta"><span>Jan 1, 2027</span><span>Maintenance Chief</span></div></div><div class="vx-macts"><button class="ui-icon-btn" aria-label="Expand note" data-tip="Expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><button class="ui-icon-btn" aria-label="Edit note" data-tip="Edit note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></button></div></div>
+<button class="nw-addnote"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v6M9 10h6"/></svg><span>Add note</span></button>
+</div>
+</aside>
+</div>
+<section class="fr-panel"><div class="mx-panel-strip"><span class="mx-panel-label">Wheel, front left</span><span class="vx-kv"><span class="ui-muted">Location</span><span>Maintenance Bay 3</span></span><span class="vx-kv"><span class="ui-muted">On hand</span><span class="ui-mono">4</span></span><span class="vx-kv"><span class="ui-muted">Depiction</span><span>Diagram</span></span></div></section>
+</div>
+</div>
+<footer class="fr-statusbar"><span>Motor T</span><span>M1152A1 / Wheels / Wheel, front left</span><div class="fr-statusbar-right"><span>Day</span></div></footer>
+</div>
+
+<div class="state-label">W2. A note expanded in its row</div>
+<div class="state-sub">The expand act opens the note's full text in its own row, a read standing: no editor opens, nothing else moves. The row's acts become collapse and edit. Reading a note entire never requires the write path.</div>
+<div class="fr-root">
+<header class="fr-titlebar">
+<button class="ui-icon-btn" aria-label="Menu" data-tip="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+<span class="fr-title">Inventory Tracker</span>
+<div class="fr-command"><div class="fr-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Search or command</span></div></div>
+<div class="fr-slot"><button class="ui-icon-btn" aria-label="Views" data-tip="Views"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M10 10v10"/></svg></button></div>
+</header>
+<div class="fr-middle">
+<nav class="fr-activity"><div class="fr-activity-main">
+<button class="fr-act" aria-label="Dashboard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></button>
+<button class="fr-act" aria-label="Table"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="16"/><path d="M3 10h18M9 10v10"/></svg></button>
+<button class="fr-act" aria-label="Sheet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 20 20 4"/><circle cx="8" cy="8" r="2"/><circle cx="16" cy="16" r="2"/></svg></button>
+<button class="fr-act is-active" aria-label="Viewer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></button>
+</div><div class="fr-activity-settings"><button class="ui-icon-btn" aria-label="Settings" data-tip="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></button></div></nav>
+<aside class="fr-sidebar"><div class="mx-side-head"><span class="mx-side-title">Places</span></div>
+<div class="nw-trow"><span class="nm">Motor pool</span></div>
+<div class="nw-trow nw-d1 is-sel"><span class="nm">Maintenance Bay 3</span><span class="cnt ui-mono">13</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Maintenance Bay 1</span><span class="cnt ui-mono">18</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Wash rack</span><span class="cnt ui-mono">4</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Parts cage</span></div>
+<div class="nw-trow"><span class="nm">EAF site</span></div>
+</aside>
+<div class="fr-center">
+<div class="nw-editorrow">
+<div class="nw-stageframe">
+<div class="nw-frametabs"><button class="ui-tab is-active">M1152A1</button><span style="flex:1"></span>
+<button class="ui-icon-btn" aria-label="Zoom to selection" data-tip="Zoom to selection"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></button>
+<button class="ui-icon-btn" aria-label="Visibility" data-tip="Visibility: in context"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
+</div>
+<div class="nw-stage">
+<svg width="360" height="360" viewBox="0 0 240 240" role="img" aria-label="Wheel, front left, level two diagram">
+<circle cx="120" cy="120" r="88" fill="none" stroke="#2b2e2b" stroke-width="16" opacity="0.16"/>
+<circle cx="120" cy="120" r="54" fill="none" stroke="#0f5ea8" stroke-width="3"/>
+<circle cx="120" cy="120" r="70" fill="none" stroke="#0f5ea8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<g fill="#465366"><circle cx="154" cy="120" r="6"/><circle cx="144" cy="144" r="6"/><circle cx="120" cy="154" r="6"/><circle cx="96" cy="144" r="6"/><circle cx="86" cy="120" r="6"/><circle cx="96" cy="96" r="6"/><circle cx="120" cy="86" r="6"/><circle cx="144" cy="96" r="6"/></g>
+<circle cx="120" cy="120" r="14" fill="#edf1f6" stroke="#465366" stroke-width="2"/>
+</svg>
+</div>
+</div>
+<aside class="nw-sidecol">
+<div class="nw-datacard"><div class="nw-datatitle">Wheel, front left</div>
+<div class="nw-datarow"><span class="k">Item</span><span>Wheel assembly</span></div>
+<div class="nw-datarow"><span class="k">On hand</span><span class="ui-mono">4</span></div>
+<div class="nw-datarow"><span class="k">Location</span><span>Maintenance Bay 3</span></div>
+</div>
+<div class="nw-lochead"><span class="t">Components</span></div>
+<div class="nw-tree">
+<div class="nw-trow"><span class="nm">M1152A1</span></div>
+<div class="nw-trow nw-d1 is-dim"><span class="nm">Powerpack</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Wheels</span></div>
+<div class="nw-trow nw-d2 is-sel"><span class="nm">Wheel, front left</span></div>
+<div class="nw-trow nw-d2 is-dim"><span class="nm">Tire</span></div>
+<div class="nw-trow nw-d2 is-prev"><span class="nm">Rim</span></div>
+<div class="nw-trow nw-d2 is-dim"><span class="nm">Lug bolts</span></div>
+<div class="nw-trow nw-d1 is-dim"><span class="nm">Suspension</span></div>
+</div>
+<div class="vx-media-side">
+<div class="vx-mrow"><div class="vx-mthumb-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div><div class="vx-mmeta"><div class="vx-mname">Wheel, front left, mounted</div><div class="vx-mkind"><span>Photograph</span></div></div><div class="vx-macts"><button class="ui-icon-btn" aria-label="Open in stage" data-tip="Open in stage"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button></div></div>
+<div class="vx-mrow"><div class="vx-mthumb-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></div><div class="vx-mmeta"><div class="vx-mname">TM 9-2320-387-24-1, wheel removal</div><div class="vx-mkind"><span>Manual page</span></div></div><div class="vx-macts"><span class="vx-page"><button class="ui-icon-btn" aria-label="Previous page" data-tip="Previous page"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="n ui-mono">214 / 812</span><button class="ui-icon-btn" aria-label="Next page" data-tip="Next page"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></span><button class="ui-icon-btn" aria-label="Open in stage" data-tip="Open in stage"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button></div></div>
+<div class="vx-mrow"><div class="vx-mthumb-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 13h6M9 17h6"/></svg></div><div class="vx-mmeta"><div class="vx-mname">TM 9-2320-387-24-1</div><div class="vx-mkind"><span>PDF manual</span></div></div><div class="vx-macts"><button class="ui-icon-btn" aria-label="Open in stage" data-tip="Open in stage"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button></div></div>
+<div class="nw-notes-head"><span>Notes</span><span class="ui-mono" style="letter-spacing:0">3</span></div>
+<div class="vx-mrow nw-note-row" data-note-row><div class="vx-mthumb-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8"/><path d="M8 12h5"/></svg></div><div class="vx-mmeta"><div class="nw-note-text">Valve stem cap missing on this wheel. Replacement in parts cage, bin 14.</div><div class="nw-note-meta"><span>Dec 30, 2026</span><span>Maintenance Chief</span></div></div><div class="vx-macts"><button class="ui-icon-btn" aria-label="Expand note" data-tip="Expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><button class="ui-icon-btn" aria-label="Edit note" data-tip="Edit note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></button></div></div>
+<div class="vx-mrow nw-note-row" data-note-row><div class="vx-mthumb-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8"/><path d="M8 12h5"/></svg></div><div class="vx-mmeta"><div class="nw-note-text is-open">Torque checked at 190 Nm on all eight lugs after the wash rack rotation. The outer rim shows a scuff along the bead that was not there at the last drill; no crack felt. Recheck after the next road march and compare against the spare, which carries the same scuff pattern from the summer rotation.</div><div class="nw-note-meta"><span>Dec 28, 2026</span><span>Motor T Chief</span></div></div><div class="vx-macts"><button class="ui-icon-btn" aria-label="Collapse note" data-tip="Collapse"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button><button class="ui-icon-btn" aria-label="Edit note" data-tip="Edit note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></button></div></div>
+<div class="vx-mrow nw-note-row" data-note-row><div class="vx-mthumb-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8"/><path d="M8 12h5"/></svg></div><div class="vx-mmeta"><div class="nw-note-text">Inner dual valve is hard to reach with the standard chuck. The long-stem chuck in the roadside kit reaches it.</div><div class="nw-note-meta"><span>Jan 1, 2027</span><span>Maintenance Chief</span></div></div><div class="vx-macts"><button class="ui-icon-btn" aria-label="Expand note" data-tip="Expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><button class="ui-icon-btn" aria-label="Edit note" data-tip="Edit note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></button></div></div>
+<button class="nw-addnote"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v6M9 10h6"/></svg><span>Add note</span></button>
+</div>
+</aside>
+</div>
+<section class="fr-panel"><div class="mx-panel-strip"><span class="mx-panel-label">Wheel, front left</span><span class="vx-kv"><span class="ui-muted">Location</span><span>Maintenance Bay 3</span></span><span class="vx-kv"><span class="ui-muted">On hand</span><span class="ui-mono">4</span></span><span class="vx-kv"><span class="ui-muted">Depiction</span><span>Diagram</span></span></div></section>
+</div>
+</div>
+<footer class="fr-statusbar"><span>Motor T</span><span>M1152A1 / Wheels / Wheel, front left</span><div class="fr-statusbar-right"><span>Day</span></div></footer>
+</div>
+
+<div class="state-label">W3. New note: the entry form open in place</div>
+<div class="state-sub">The add act opens the editor at the foot of the media surface, where the act stood. Every row above it stands undisturbed and keeps its width (the surface reserves its scrollbar gutter); the locator tree yields height to its own scroll. One field: the note text. Saving commits the note to the standing in W1.</div>
+<div class="fr-root">
+<header class="fr-titlebar">
+<button class="ui-icon-btn" aria-label="Menu" data-tip="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+<span class="fr-title">Inventory Tracker</span>
+<div class="fr-command"><div class="fr-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Search or command</span></div></div>
+<div class="fr-slot"><button class="ui-icon-btn" aria-label="Views" data-tip="Views"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M10 10v10"/></svg></button></div>
+</header>
+<div class="fr-middle">
+<nav class="fr-activity"><div class="fr-activity-main">
+<button class="fr-act" aria-label="Dashboard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></button>
+<button class="fr-act" aria-label="Table"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="16"/><path d="M3 10h18M9 10v10"/></svg></button>
+<button class="fr-act" aria-label="Sheet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 20 20 4"/><circle cx="8" cy="8" r="2"/><circle cx="16" cy="16" r="2"/></svg></button>
+<button class="fr-act is-active" aria-label="Viewer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></button>
+</div><div class="fr-activity-settings"><button class="ui-icon-btn" aria-label="Settings" data-tip="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></button></div></nav>
+<aside class="fr-sidebar"><div class="mx-side-head"><span class="mx-side-title">Places</span></div>
+<div class="nw-trow"><span class="nm">Motor pool</span></div>
+<div class="nw-trow nw-d1 is-sel"><span class="nm">Maintenance Bay 3</span><span class="cnt ui-mono">13</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Maintenance Bay 1</span><span class="cnt ui-mono">18</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Wash rack</span><span class="cnt ui-mono">4</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Parts cage</span></div>
+<div class="nw-trow"><span class="nm">EAF site</span></div>
+</aside>
+<div class="fr-center">
+<div class="nw-editorrow">
+<div class="nw-stageframe">
+<div class="nw-frametabs"><button class="ui-tab is-active">M1152A1</button><span style="flex:1"></span>
+<button class="ui-icon-btn" aria-label="Zoom to selection" data-tip="Zoom to selection"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></button>
+<button class="ui-icon-btn" aria-label="Visibility" data-tip="Visibility: in context"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
+</div>
+<div class="nw-stage">
+<svg width="360" height="360" viewBox="0 0 240 240" role="img" aria-label="Wheel, front left, level two diagram">
+<circle cx="120" cy="120" r="88" fill="none" stroke="#2b2e2b" stroke-width="16" opacity="0.16"/>
+<circle cx="120" cy="120" r="54" fill="none" stroke="#0f5ea8" stroke-width="3"/>
+<circle cx="120" cy="120" r="70" fill="none" stroke="#0f5ea8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<g fill="#465366"><circle cx="154" cy="120" r="6"/><circle cx="144" cy="144" r="6"/><circle cx="120" cy="154" r="6"/><circle cx="96" cy="144" r="6"/><circle cx="86" cy="120" r="6"/><circle cx="96" cy="96" r="6"/><circle cx="120" cy="86" r="6"/><circle cx="144" cy="96" r="6"/></g>
+<circle cx="120" cy="120" r="14" fill="#edf1f6" stroke="#465366" stroke-width="2"/>
+</svg>
+</div>
+</div>
+<aside class="nw-sidecol">
+<div class="nw-datacard"><div class="nw-datatitle">Wheel, front left</div>
+<div class="nw-datarow"><span class="k">Item</span><span>Wheel assembly</span></div>
+<div class="nw-datarow"><span class="k">On hand</span><span class="ui-mono">4</span></div>
+<div class="nw-datarow"><span class="k">Location</span><span>Maintenance Bay 3</span></div>
+</div>
+<div class="nw-lochead"><span class="t">Components</span></div>
+<div class="nw-tree">
+<div class="nw-trow"><span class="nm">M1152A1</span></div>
+<div class="nw-trow nw-d1 is-dim"><span class="nm">Powerpack</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Wheels</span></div>
+<div class="nw-trow nw-d2 is-sel"><span class="nm">Wheel, front left</span></div>
+<div class="nw-trow nw-d2 is-dim"><span class="nm">Tire</span></div>
+<div class="nw-trow nw-d2 is-prev"><span class="nm">Rim</span></div>
+<div class="nw-trow nw-d2 is-dim"><span class="nm">Lug bolts</span></div>
+<div class="nw-trow nw-d1 is-dim"><span class="nm">Suspension</span></div>
+</div>
+<div class="vx-media-side">
+<div class="vx-mrow"><div class="vx-mthumb-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div><div class="vx-mmeta"><div class="vx-mname">Wheel, front left, mounted</div><div class="vx-mkind"><span>Photograph</span></div></div><div class="vx-macts"><button class="ui-icon-btn" aria-label="Open in stage" data-tip="Open in stage"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button></div></div>
+<div class="vx-mrow"><div class="vx-mthumb-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></div><div class="vx-mmeta"><div class="vx-mname">TM 9-2320-387-24-1, wheel removal</div><div class="vx-mkind"><span>Manual page</span></div></div><div class="vx-macts"><span class="vx-page"><button class="ui-icon-btn" aria-label="Previous page" data-tip="Previous page"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="n ui-mono">214 / 812</span><button class="ui-icon-btn" aria-label="Next page" data-tip="Next page"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></span><button class="ui-icon-btn" aria-label="Open in stage" data-tip="Open in stage"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button></div></div>
+<div class="vx-mrow"><div class="vx-mthumb-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 13h6M9 17h6"/></svg></div><div class="vx-mmeta"><div class="vx-mname">TM 9-2320-387-24-1</div><div class="vx-mkind"><span>PDF manual</span></div></div><div class="vx-macts"><button class="ui-icon-btn" aria-label="Open in stage" data-tip="Open in stage"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button></div></div>
+<div class="nw-notes-head"><span>Notes</span><span class="ui-mono" style="letter-spacing:0">2</span></div>
+<div class="vx-mrow nw-note-row" data-note-row><div class="vx-mthumb-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8"/><path d="M8 12h5"/></svg></div><div class="vx-mmeta"><div class="nw-note-text">Valve stem cap missing on this wheel. Replacement in parts cage, bin 14.</div><div class="nw-note-meta"><span>Dec 30, 2026</span><span>Maintenance Chief</span></div></div><div class="vx-macts"><button class="ui-icon-btn" aria-label="Expand note" data-tip="Expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><button class="ui-icon-btn" aria-label="Edit note" data-tip="Edit note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></button></div></div>
+<div class="vx-mrow nw-note-row" data-note-row><div class="vx-mthumb-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8"/><path d="M8 12h5"/></svg></div><div class="vx-mmeta"><div class="nw-note-text">Torque checked at 190 Nm on all eight lugs after the wash rack rotation. The outer rim shows a scuff along the bead that was not there at the last drill; no crack felt. Recheck after the next road march and compare against the spare, which carries the same scuff pattern from the summer rotation.</div><div class="nw-note-meta"><span>Dec 28, 2026</span><span>Motor T Chief</span></div></div><div class="vx-macts"><button class="ui-icon-btn" aria-label="Expand note" data-tip="Expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><button class="ui-icon-btn" aria-label="Edit note" data-tip="Edit note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></button></div></div>
+<div class="nw-editor" data-editor>
+<textarea class="ui-textarea" rows="3" aria-label="Note text">Inner dual valve is hard to reach with the standard chuck. The long-stem chuck in the roadside kit reaches it.</textarea>
+<div class="nw-editor-acts"><button class="ui-btn is-primary">Save note</button><button class="ui-btn">Cancel</button></div>
+</div>
+</div>
+</aside>
+</div>
+<section class="fr-panel"><div class="mx-panel-strip"><span class="mx-panel-label">Wheel, front left</span><span class="vx-kv"><span class="ui-muted">Location</span><span>Maintenance Bay 3</span></span><span class="vx-kv"><span class="ui-muted">On hand</span><span class="ui-mono">4</span></span><span class="vx-kv"><span class="ui-muted">Depiction</span><span>Diagram</span></span></div></section>
+</div>
+</div>
+<footer class="fr-statusbar"><span>Motor T</span><span>M1152A1 / Wheels / Wheel, front left</span><div class="fr-statusbar-right"><span>Day</span></div></footer>
+</div>
+
+<div class="state-label">W4. Editing a long note in place</div>
+<div class="state-sub">The row's edit act, or clicking its text, opens the editor in the row's own place, carrying the note's text entire. Past the field's cap the text scrolls inside it, and the surface does not grow sideways. Remove stands in the editor, nowhere else. While the editor stands, the add act stands disabled at the foot.</div>
+<div class="fr-root">
+<header class="fr-titlebar">
+<button class="ui-icon-btn" aria-label="Menu" data-tip="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+<span class="fr-title">Inventory Tracker</span>
+<div class="fr-command"><div class="fr-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Search or command</span></div></div>
+<div class="fr-slot"><button class="ui-icon-btn" aria-label="Views" data-tip="Views"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M10 10v10"/></svg></button></div>
+</header>
+<div class="fr-middle">
+<nav class="fr-activity"><div class="fr-activity-main">
+<button class="fr-act" aria-label="Dashboard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></button>
+<button class="fr-act" aria-label="Table"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="16"/><path d="M3 10h18M9 10v10"/></svg></button>
+<button class="fr-act" aria-label="Sheet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 20 20 4"/><circle cx="8" cy="8" r="2"/><circle cx="16" cy="16" r="2"/></svg></button>
+<button class="fr-act is-active" aria-label="Viewer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></button>
+</div><div class="fr-activity-settings"><button class="ui-icon-btn" aria-label="Settings" data-tip="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></button></div></nav>
+<aside class="fr-sidebar"><div class="mx-side-head"><span class="mx-side-title">Places</span></div>
+<div class="nw-trow"><span class="nm">Motor pool</span></div>
+<div class="nw-trow nw-d1 is-sel"><span class="nm">Maintenance Bay 3</span><span class="cnt ui-mono">13</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Maintenance Bay 1</span><span class="cnt ui-mono">18</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Wash rack</span><span class="cnt ui-mono">4</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Parts cage</span></div>
+<div class="nw-trow"><span class="nm">EAF site</span></div>
+</aside>
+<div class="fr-center">
+<div class="nw-editorrow">
+<div class="nw-stageframe">
+<div class="nw-frametabs"><button class="ui-tab is-active">M1152A1</button><span style="flex:1"></span>
+<button class="ui-icon-btn" aria-label="Zoom to selection" data-tip="Zoom to selection"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></button>
+<button class="ui-icon-btn" aria-label="Visibility" data-tip="Visibility: in context"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
+</div>
+<div class="nw-stage">
+<svg width="360" height="360" viewBox="0 0 240 240" role="img" aria-label="Wheel, front left, level two diagram">
+<circle cx="120" cy="120" r="88" fill="none" stroke="#2b2e2b" stroke-width="16" opacity="0.16"/>
+<circle cx="120" cy="120" r="54" fill="none" stroke="#0f5ea8" stroke-width="3"/>
+<circle cx="120" cy="120" r="70" fill="none" stroke="#0f5ea8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<g fill="#465366"><circle cx="154" cy="120" r="6"/><circle cx="144" cy="144" r="6"/><circle cx="120" cy="154" r="6"/><circle cx="96" cy="144" r="6"/><circle cx="86" cy="120" r="6"/><circle cx="96" cy="96" r="6"/><circle cx="120" cy="86" r="6"/><circle cx="144" cy="96" r="6"/></g>
+<circle cx="120" cy="120" r="14" fill="#edf1f6" stroke="#465366" stroke-width="2"/>
+</svg>
+</div>
+</div>
+<aside class="nw-sidecol">
+<div class="nw-datacard"><div class="nw-datatitle">Wheel, front left</div>
+<div class="nw-datarow"><span class="k">Item</span><span>Wheel assembly</span></div>
+<div class="nw-datarow"><span class="k">On hand</span><span class="ui-mono">4</span></div>
+<div class="nw-datarow"><span class="k">Location</span><span>Maintenance Bay 3</span></div>
+</div>
+<div class="nw-lochead"><span class="t">Components</span></div>
+<div class="nw-tree">
+<div class="nw-trow"><span class="nm">M1152A1</span></div>
+<div class="nw-trow nw-d1 is-dim"><span class="nm">Powerpack</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Wheels</span></div>
+<div class="nw-trow nw-d2 is-sel"><span class="nm">Wheel, front left</span></div>
+<div class="nw-trow nw-d2 is-dim"><span class="nm">Tire</span></div>
+<div class="nw-trow nw-d2 is-prev"><span class="nm">Rim</span></div>
+<div class="nw-trow nw-d2 is-dim"><span class="nm">Lug bolts</span></div>
+<div class="nw-trow nw-d1 is-dim"><span class="nm">Suspension</span></div>
+</div>
+<div class="vx-media-side">
+<div class="vx-mrow"><div class="vx-mthumb-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div><div class="vx-mmeta"><div class="vx-mname">Wheel, front left, mounted</div><div class="vx-mkind"><span>Photograph</span></div></div><div class="vx-macts"><button class="ui-icon-btn" aria-label="Open in stage" data-tip="Open in stage"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button></div></div>
+<div class="vx-mrow"><div class="vx-mthumb-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></div><div class="vx-mmeta"><div class="vx-mname">TM 9-2320-387-24-1, wheel removal</div><div class="vx-mkind"><span>Manual page</span></div></div><div class="vx-macts"><span class="vx-page"><button class="ui-icon-btn" aria-label="Previous page" data-tip="Previous page"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><span class="n ui-mono">214 / 812</span><button class="ui-icon-btn" aria-label="Next page" data-tip="Next page"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></span><button class="ui-icon-btn" aria-label="Open in stage" data-tip="Open in stage"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button></div></div>
+<div class="vx-mrow"><div class="vx-mthumb-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 13h6M9 17h6"/></svg></div><div class="vx-mmeta"><div class="vx-mname">TM 9-2320-387-24-1</div><div class="vx-mkind"><span>PDF manual</span></div></div><div class="vx-macts"><button class="ui-icon-btn" aria-label="Open in stage" data-tip="Open in stage"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></button></div></div>
+<div class="nw-notes-head"><span>Notes</span><span class="ui-mono" style="letter-spacing:0">2</span></div>
+<div class="vx-mrow nw-note-row" data-note-row><div class="vx-mthumb-s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8"/><path d="M8 12h5"/></svg></div><div class="vx-mmeta"><div class="nw-note-text">Valve stem cap missing on this wheel. Replacement in parts cage, bin 14.</div><div class="nw-note-meta"><span>Dec 30, 2026</span><span>Maintenance Chief</span></div></div><div class="vx-macts"><button class="ui-icon-btn" aria-label="Expand note" data-tip="Expand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><button class="ui-icon-btn" aria-label="Edit note" data-tip="Edit note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></button></div></div>
+<div class="nw-editor" data-editor>
+<textarea class="ui-textarea" rows="8" aria-label="Note text">Torque checked at 190 Nm on all eight lugs after the wash rack rotation. The outer rim shows a scuff along the bead that was not there at the last drill; no crack felt. Recheck after the next road march and compare against the spare, which carries the same scuff pattern from the summer rotation.</textarea>
+<div class="nw-editor-acts"><button class="ui-btn is-primary">Save note</button><button class="ui-btn">Cancel</button><span class="sp"></span><button class="ui-btn is-danger">Remove note</button></div>
+</div>
+<button class="nw-addnote is-disabled" aria-disabled="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8"/><path d="M8 12h5"/><path d="M12 11v6M9 14h6"/></svg><span>Add note</span></button>
+</div>
+</aside>
+</div>
+<section class="fr-panel"><div class="mx-panel-strip"><span class="mx-panel-label">Wheel, front left</span><span class="vx-kv"><span class="ui-muted">Location</span><span>Maintenance Bay 3</span></span><span class="vx-kv"><span class="ui-muted">On hand</span><span class="ui-mono">4</span></span><span class="vx-kv"><span class="ui-muted">Depiction</span><span>Diagram</span></span></div></section>
+</div>
+</div>
+<footer class="fr-statusbar"><span>Motor T</span><span>M1152A1 / Wheels / Wheel, front left</span><div class="fr-statusbar-right"><span>Day</span></div></footer>
+</div>
+
+<div class="state-label">W5. Notes in the fallback standing</div>
+<div class="state-sub">Fording kit carries no depiction: the media set is the view, assembled in the stage, and the note stands in the set, last, as a wide card carrying its full text and its edit act. The add act stands in the assembly head. The Panel records Depiction: None and the set's count, notes included.</div>
+<div class="fr-root">
+<header class="fr-titlebar">
+<button class="ui-icon-btn" aria-label="Menu" data-tip="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+<span class="fr-title">Inventory Tracker</span>
+<div class="fr-command"><div class="fr-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Search or command</span></div></div>
+<div class="fr-slot"><button class="ui-icon-btn" aria-label="Views" data-tip="Views"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M10 10v10"/></svg></button></div>
+</header>
+<div class="fr-middle">
+<nav class="fr-activity"><div class="fr-activity-main">
+<button class="fr-act" aria-label="Dashboard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></button>
+<button class="fr-act" aria-label="Table"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="16"/><path d="M3 10h18M9 10v10"/></svg></button>
+<button class="fr-act" aria-label="Sheet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 20 20 4"/><circle cx="8" cy="8" r="2"/><circle cx="16" cy="16" r="2"/></svg></button>
+<button class="fr-act is-active" aria-label="Viewer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></button>
+</div><div class="fr-activity-settings"><button class="ui-icon-btn" aria-label="Settings" data-tip="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></button></div></nav>
+<aside class="fr-sidebar"><div class="mx-side-head"><span class="mx-side-title">Places</span></div>
+<div class="nw-trow"><span class="nm">Motor pool</span></div>
+<div class="nw-trow nw-d1 is-sel"><span class="nm">Maintenance Bay 3</span><span class="cnt ui-mono">13</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Maintenance Bay 1</span><span class="cnt ui-mono">18</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Wash rack</span><span class="cnt ui-mono">4</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Parts cage</span></div>
+<div class="nw-trow"><span class="nm">EAF site</span></div>
+</aside>
+<div class="fr-center">
+<div class="nw-editorrow">
+<div class="nw-stageframe">
+<div class="nw-frametabs"><button class="ui-tab is-active">M1152A1</button></div>
+<div class="nw-assembly">
+<div class="nw-assembly-head"><span class="nw-assembly-title">Fording kit</span><span style="flex:1"></span>
+<button class="nw-addnote" style="margin:0"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v6M9 10h6"/></svg><span>Add note</span></button>
+</div>
+<div class="nw-acards">
+<div class="nw-acard"><div class="th"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div><div class="nm">Fording kit, stowed</div><div class="kd">Photograph</div></div>
+<div class="nw-acard"><div class="th"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></div><div class="nm">TM 9-2320-387-10, fording</div><div class="kd">Manual page</div></div>
+<div class="nw-acard"><div class="th"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg></div><div class="nm">Fording kit, layout</div><div class="kd">Diagram</div></div>
+<div class="nw-acard"><div class="th"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><div class="nm">Kit contents, 6 lines</div><div class="kd">Parts</div></div>
+<div class="nw-acard is-note"><div class="th" style="height:auto;padding:6px;justify-content:space-between"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 8h8"/><path d="M8 12h5"/></svg><button class="ui-icon-btn" aria-label="Edit note" data-tip="Edit note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></svg></button></div><div class="nt is-open" data-note-row>Intake stack height is 24 in, not the 30 in the TM figure shows. Measure clearance against the exhaust stack before staging the kit on the vehicle.</div><div class="kd" style="margin-top:4px;display:flex;gap:8px"><span>Dec 12, 2026</span><span>Maintenance Chief</span></div></div>
+</div>
+</div>
+</div>
+<aside class="nw-sidecol">
+<div class="nw-datacard"><div class="nw-datatitle">Fording kit</div>
+<div class="nw-datarow"><span class="k">Item</span><span>Kit, fording, HMMWV</span></div>
+<div class="nw-datarow"><span class="k">On hand</span><span class="ui-mono">1</span></div>
+<div class="nw-datarow"><span class="k">Location</span><span>Maintenance Bay 3</span></div>
+</div>
+<div class="nw-lochead"><span class="t">Components</span></div>
+<div class="nw-tree">
+<div class="nw-trow"><span class="nm">M1152A1</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Kits</span></div>
+<div class="nw-trow nw-d2 is-sel"><span class="nm">Fording kit</span></div>
+<div class="nw-trow nw-d2 is-dim"><span class="nm">Snorkel</span></div>
+<div class="nw-trow nw-d2 is-dim"><span class="nm">Exhaust extension</span></div>
+</div>
+</aside>
+</div>
+<section class="fr-panel"><div class="mx-panel-strip"><span class="mx-panel-label">Fording kit</span><span class="vx-kv"><span class="ui-muted">Depiction</span><span>None</span></span><span class="vx-kv"><span class="ui-muted">Media</span><span class="ui-mono">5</span></span><span class="vx-kv"><span class="ui-muted">On hand</span><span class="ui-mono">1</span></span></div></section>
+</div>
+</div>
+<footer class="fr-statusbar"><span>Motor T</span><span>M1152A1 / Kits / Fording kit</span><div class="fr-statusbar-right"><span>Day</span></div></footer>
+</div>
+
+<div class="state-label">W6. Editing a note in the fallback standing</div>
+<div class="state-sub">The note card's edit act opens the editor in the card's own place in the assembly. The other cards stand; the Panel's count does not move. Remove stands in the editor.</div>
+<div class="fr-root">
+<header class="fr-titlebar">
+<button class="ui-icon-btn" aria-label="Menu" data-tip="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+<span class="fr-title">Inventory Tracker</span>
+<div class="fr-command"><div class="fr-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Search or command</span></div></div>
+<div class="fr-slot"><button class="ui-icon-btn" aria-label="Views" data-tip="Views"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M10 10v10"/></svg></button></div>
+</header>
+<div class="fr-middle">
+<nav class="fr-activity"><div class="fr-activity-main">
+<button class="fr-act" aria-label="Dashboard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></button>
+<button class="fr-act" aria-label="Table"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="16"/><path d="M3 10h18M9 10v10"/></svg></button>
+<button class="fr-act" aria-label="Sheet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 20 20 4"/><circle cx="8" cy="8" r="2"/><circle cx="16" cy="16" r="2"/></svg></button>
+<button class="fr-act is-active" aria-label="Viewer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></button>
+</div><div class="fr-activity-settings"><button class="ui-icon-btn" aria-label="Settings" data-tip="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></button></div></nav>
+<aside class="fr-sidebar"><div class="mx-side-head"><span class="mx-side-title">Places</span></div>
+<div class="nw-trow"><span class="nm">Motor pool</span></div>
+<div class="nw-trow nw-d1 is-sel"><span class="nm">Maintenance Bay 3</span><span class="cnt ui-mono">13</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Maintenance Bay 1</span><span class="cnt ui-mono">18</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Wash rack</span><span class="cnt ui-mono">4</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Parts cage</span></div>
+<div class="nw-trow"><span class="nm">EAF site</span></div>
+</aside>
+<div class="fr-center">
+<div class="nw-editorrow">
+<div class="nw-stageframe">
+<div class="nw-frametabs"><button class="ui-tab is-active">M1152A1</button></div>
+<div class="nw-assembly">
+<div class="nw-assembly-head"><span class="nw-assembly-title">Fording kit</span><span style="flex:1"></span>
+<button class="nw-addnote is-disabled" style="margin:0" aria-disabled="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v6M9 10h6"/></svg><span>Add note</span></button>
+</div>
+<div class="nw-acards">
+<div class="nw-acard"><div class="th"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div><div class="nm">Fording kit, stowed</div><div class="kd">Photograph</div></div>
+<div class="nw-acard"><div class="th"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></div><div class="nm">TM 9-2320-387-10, fording</div><div class="kd">Manual page</div></div>
+<div class="nw-acard"><div class="th"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-7 4 14 2-7h6"/></svg></div><div class="nm">Fording kit, layout</div><div class="kd">Diagram</div></div>
+<div class="nw-acard"><div class="th"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><div class="nm">Kit contents, 6 lines</div><div class="kd">Parts</div></div>
+<div class="nw-acard is-note" style="padding:0;border:0;background:transparent"><div class="nw-editor" data-editor style="margin:0">
+<textarea class="ui-textarea" rows="3" aria-label="Note text">Intake stack height is 24 in, not the 30 in the TM figure shows. Measure clearance against the exhaust stack before staging the kit on the vehicle.</textarea>
+<div class="nw-editor-acts"><button class="ui-btn is-primary">Save note</button><button class="ui-btn">Cancel</button><span class="sp"></span><button class="ui-btn is-danger">Remove note</button></div>
+</div></div>
+</div>
+</div>
+</div>
+<aside class="nw-sidecol">
+<div class="nw-datacard"><div class="nw-datatitle">Fording kit</div>
+<div class="nw-datarow"><span class="k">Item</span><span>Kit, fording, HMMWV</span></div>
+<div class="nw-datarow"><span class="k">On hand</span><span class="ui-mono">1</span></div>
+<div class="nw-datarow"><span class="k">Location</span><span>Maintenance Bay 3</span></div>
+</div>
+<div class="nw-lochead"><span class="t">Components</span></div>
+<div class="nw-tree">
+<div class="nw-trow"><span class="nm">M1152A1</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Kits</span></div>
+<div class="nw-trow nw-d2 is-sel"><span class="nm">Fording kit</span></div>
+<div class="nw-trow nw-d2 is-dim"><span class="nm">Snorkel</span></div>
+<div class="nw-trow nw-d2 is-dim"><span class="nm">Exhaust extension</span></div>
+</div>
+</aside>
+</div>
+<section class="fr-panel"><div class="mx-panel-strip"><span class="mx-panel-label">Fording kit</span><span class="vx-kv"><span class="ui-muted">Depiction</span><span>None</span></span><span class="vx-kv"><span class="ui-muted">Media</span><span class="ui-mono">5</span></span><span class="vx-kv"><span class="ui-muted">On hand</span><span class="ui-mono">1</span></span></div></section>
+</div>
+</div>
+<footer class="fr-statusbar"><span>Motor T</span><span>M1152A1 / Kits / Fording kit</span><div class="fr-statusbar-right"><span>Day</span></div></footer>
+</div>
+
+<div class="state-label">W7. MMP board: the write pane beside the board</div>
+<div class="state-sub">Placement candidate B. The board's content stands entire; its columns compress uniformly to their floor while the pane stands, and return when it closes (W12). The pane carries the selected task's form, selection-linked. Status is not a form field: it stands derived, and moves on the board. The bar carries the board's own acts: add, import, export.</div>
+<div class="fr-root">
+<header class="fr-titlebar">
+<button class="ui-icon-btn" aria-label="Menu" data-tip="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+<span class="fr-title">Inventory Tracker</span>
+<div class="fr-command"><div class="fr-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Search or command</span></div></div>
+<div class="fr-slot"><button class="ui-icon-btn" aria-label="Views" data-tip="Views"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M10 10v10"/></svg></button></div>
+</header>
+<div class="fr-middle">
+<nav class="fr-activity"><div class="fr-activity-main">
+<button class="fr-act" aria-label="Dashboard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></button>
+<button class="fr-act" aria-label="Table"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="16"/><path d="M3 10h18M9 10v10"/></svg></button>
+<button class="fr-act is-active" aria-label="MMP board"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="5" height="15" rx="1"/></svg></button>
+<button class="fr-act" aria-label="Viewer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></button>
+</div><div class="fr-activity-settings"><button class="ui-icon-btn" aria-label="Settings" data-tip="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></button></div></nav>
+<aside class="fr-sidebar"><div class="mx-side-head"><span class="mx-side-title">Places</span></div>
+<div class="nw-trow"><span class="nm">Motor pool</span></div>
+<div class="nw-trow nw-d1 is-sel"><span class="nm">Maintenance Bay 3</span><span class="cnt ui-mono">13</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Maintenance Bay 1</span><span class="cnt ui-mono">18</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Wash rack</span><span class="cnt ui-mono">4</span></div>
+<div class="nw-trow"><span class="nm">EAF site</span></div>
+</aside>
+<div class="fr-center">
+<div class="nw-boardwrap">
+<div class="nw-boardmain">
+<div class="nw-boardbar"><span class="nw-boardtitle">MMP tasks</span><span class="sp"></span>
+<button class="ui-btn is-primary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Add task</span></button>
+<button class="ui-icon-btn" aria-label="Import tasks" data-tip="Import tasks (CSV)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg></button>
+<button class="ui-icon-btn" aria-label="Export" data-tip="Export"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M4 21h16"/></svg></button>
+</div>
+<div class="nw-board" data-board>
+<div class="nw-col"><div class="nw-colhead"><span>Backlog</span><span class="cnt ui-mono">3</span></div><div class="nw-cards">
+<div class="nw-card"><div class="tt">Calibrate torque wrenches</div><div class="mt"><span class="nw-pri p1">P1</span><span>Calibration</span><span>Jan 16</span></div></div>
+<div class="nw-card"><div class="tt">Turn in unserviceable batteries</div><div class="mt"><span class="nw-pri">P2</span><span>Turn-in</span><span>Jan 10</span></div></div>
+<div class="nw-card"><div class="tt">Replace bay door seal, Bay 1</div><div class="mt"><span class="nw-pri">P3</span><span>Facility</span><span>Jan 9</span></div></div>
+</div></div>
+<div class="nw-col"><div class="nw-colhead"><span>This drill</span><span class="cnt ui-mono">2</span></div><div class="nw-cards">
+<div class="nw-card is-sel" data-card-sel><div class="tt">PMCS, M1152A1 fleet</div><div class="mt"><span class="nw-pri">P2</span><span>PMCS</span><span>Jan 9</span></div></div>
+<div class="nw-card"><div class="tt">Inventory, parts cage</div><div class="mt"><span class="nw-pri">P3</span><span>Inventory</span><span>Jan 10</span></div></div>
+</div></div>
+<div class="nw-col"><div class="nw-colhead"><span>In progress</span><span class="cnt ui-mono">2</span></div><div class="nw-cards">
+<div class="nw-card"><div class="tt">Forklift annual inspection</div><div class="mt"><span class="nw-pri">P2</span><span>Safety</span><span>Jan 9</span></div></div>
+<div class="nw-card"><div class="tt">M31 fan belt replacement</div><div class="mt"><span class="nw-pri p1">P1</span><span>PMCS</span><span>Jan 9</span></div></div>
+</div></div>
+<div class="nw-col"><div class="nw-colhead"><span>Hold parts</span><span class="cnt ui-mono">1</span></div><div class="nw-cards">
+<div class="nw-card"><div class="tt">Generator load bank test</div><div class="mt"><span class="nw-pri">P2</span><span>PMCS</span><span>Jan 23</span></div></div>
+</div></div>
+<div class="nw-col"><div class="nw-colhead"><span>Done verified</span><span class="cnt ui-mono">1</span></div><div class="nw-cards">
+<div class="nw-card"><div class="tt">Wash rack pump winterized</div><div class="mt"><span class="nw-pri">P4</span><span>Facility</span><span>Dec 19</span></div></div>
+</div></div>
+</div>
+</div>
+<aside class="nw-pane" data-pane>
+<div class="nw-panehead"><span class="nw-panetitle">Edit task</span><button class="ui-icon-btn" aria-label="Close pane" data-tip="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+<form class="nw-form">
+<div class="nw-field"><label for="w5-title">Title</label><input class="ui-input" id="w5-title" value="PMCS, M1152A1 fleet"></div>
+<div class="nw-field"><label for="w5-cat">Category</label><select class="ui-select" id="w5-cat"><option selected>PMCS</option><option>Calibration</option><option>FSMAO</option><option>Inventory</option><option>Turn-in</option><option>Safety</option><option>Facility</option></select></div>
+<div class="nw-field"><label for="w5-cad">Cadence</label><select class="ui-select" id="w5-cad"><option>Once</option><option>Daily</option><option>Weekly</option><option>Drill</option><option selected>Monthly</option><option>Quarterly</option><option>Semiannual</option><option>Annual</option></select></div>
+<div class="nw-field"><label for="w5-due">Due date</label><input class="ui-input" id="w5-due" type="date" value="2027-01-09"></div>
+<div class="nw-field"><label for="w5-own">Owner role</label><input class="ui-input" id="w5-own" value="Motor T Chief"></div>
+<div class="nw-field"><label for="w5-pri">Priority</label><select class="ui-select" id="w5-pri"><option>P1 Critical</option><option selected>P2 High</option><option>P3 Normal</option><option>P4 Low</option></select></div>
+<div class="nw-field"><label>Status</label><div class="nw-derived">This drill</div></div>
+<div class="nw-field"><label for="w5-link">Linked asset</label><select class="ui-select" id="w5-link"><option>None</option><option selected>M1152A1</option><option>M998</option><option>M31</option><option>Generator, 10 kW</option><option>Forklift</option><option>Maintenance Bay 3</option></select></div>
+<div class="nw-field"><label for="w5-notes">Notes</label><textarea class="ui-textarea" id="w5-notes" rows="3">Pre-op checks for the drill weekend fleet.</textarea></div>
+</form>
+<div class="nw-panefoot"><button class="ui-btn is-primary">Save</button><button class="ui-btn">Cancel</button></div>
+</aside>
+</div>
+<section class="fr-panel"><div class="mx-panel-strip"><span class="mx-panel-label">PMCS, M1152A1 fleet</span><span class="vx-kv"><span class="ui-muted">Status</span><span>This drill</span></span><span class="vx-kv"><span class="ui-muted">Priority</span><span>P2 High</span></span><span class="vx-kv"><span class="ui-muted">Due</span><span>Jan 9, 2027</span></span></div></section>
+</div>
+</div>
+<footer class="fr-statusbar"><span>Motor T</span><span>MMP tasks</span><div class="fr-statusbar-right"><span>Day</span></div></footer>
+</div>
+
+<div class="state-label">W8. MMP board: a new task in the write pane</div>
+<div class="state-sub">The bar's add act opens the same pane in its new-task form: blank, with the board's defaults standing (Cadence Once, Priority P3 Normal) and Status derived as Backlog. Saving lands the card in the Backlog column and the pane stands ready for the next entry.</div>
+<div class="fr-root">
+<header class="fr-titlebar">
+<button class="ui-icon-btn" aria-label="Menu" data-tip="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+<span class="fr-title">Inventory Tracker</span>
+<div class="fr-command"><div class="fr-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Search or command</span></div></div>
+<div class="fr-slot"><button class="ui-icon-btn" aria-label="Views" data-tip="Views"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M10 10v10"/></svg></button></div>
+</header>
+<div class="fr-middle">
+<nav class="fr-activity"><div class="fr-activity-main">
+<button class="fr-act" aria-label="Dashboard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></button>
+<button class="fr-act" aria-label="Table"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="16"/><path d="M3 10h18M9 10v10"/></svg></button>
+<button class="fr-act" aria-label="Sheet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 20 20 4"/><circle cx="8" cy="8" r="2"/><circle cx="16" cy="16" r="2"/></svg></button>
+<button class="fr-act is-active" aria-label="Board"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="5" height="9" rx="1"/></svg></button>
+</div><div class="fr-activity-settings"><button class="ui-icon-btn" aria-label="Settings" data-tip="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></button></div></nav>
+<aside class="fr-sidebar"><div class="mx-side-head"><span class="mx-side-title">Boards</span></div>
+<div class="nw-trow is-sel"><span class="nm">Maintenance priorities</span><span class="cnt ui-mono">9</span></div>
+<div class="nw-trow"><span class="nm">Facilities</span><span class="cnt ui-mono">4</span></div>
+<div class="nw-trow"><span class="nm">Turn-in</span><span class="cnt ui-mono">3</span></div>
+</aside>
+<div class="fr-center">
+<div class="nw-boardwrap">
+<div class="nw-boardmain">
+<div class="nw-boardbar">
+<span class="nw-boardtitle">Maintenance priorities</span>
+<span class="nw-boardmeta ui-mono">9 tasks</span>
+<span style="flex:1"></span>
+<button class="ui-btn is-primary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Add task</span></button>
+<button class="ui-icon-btn" aria-label="Import tasks" data-tip="Import tasks (CSV)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></button>
+<button class="ui-icon-btn" aria-label="Export" data-tip="Export"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></button>
+</div>
+<div class="nw-board">
+<div class="nw-col"><div class="nw-colhead"><span>Backlog</span><span class="cnt ui-mono">3</span></div>
+<div class="nw-card"><div class="t">Quarterly services, M31</div><div class="m"><span class="ui-tag">PMCS</span><span>P3</span></div></div>
+<div class="nw-card"><div class="t">Wash rack pump repair</div><div class="m"><span class="ui-tag">Facility</span><span>P2</span><span>Jan 23</span></div></div>
+<div class="nw-card"><div class="t">Turn in expired batteries</div><div class="m"><span class="ui-tag">Turn-in</span><span>P4</span></div></div>
+</div>
+<div class="nw-col"><div class="nw-colhead"><span>This drill</span><span class="cnt ui-mono">2</span></div>
+<div class="nw-card is-sel"><div class="t">PMCS, M1152A1 fleet</div><div class="m"><span class="ui-tag">PMCS</span><span>P1</span><span>Jan 10</span></div></div>
+<div class="nw-card"><div class="t">Inventory, parts cage</div><div class="m"><span class="ui-tag">Inventory</span><span>P2</span><span>Jan 10</span></div></div>
+</div>
+<div class="nw-col"><div class="nw-colhead"><span>In progress</span><span class="cnt ui-mono">2</span></div>
+<div class="nw-card"><div class="t">Alternator, M998</div><div class="m"><span class="ui-tag">PMCS</span><span>P2</span><span>Jan 9</span></div></div>
+<div class="nw-card"><div class="t">Safety stand-down prep</div><div class="m"><span class="ui-tag">Safety</span><span>P3</span></div></div>
+</div>
+<div class="nw-col"><div class="nw-colhead"><span>Hold, parts</span><span class="cnt ui-mono">1</span></div>
+<div class="nw-card"><div class="t">Brake lines, M1152A1</div><div class="m"><span class="ui-tag">PMCS</span><span>P1</span><span>Jan 16</span></div></div>
+</div>
+<div class="nw-col"><div class="nw-colhead"><span>Done, verified</span><span class="cnt ui-mono">1</span></div>
+<div class="nw-card"><div class="t">PMCS, generator fleet</div><div class="m"><span class="ui-tag">PMCS</span><span>P3</span><span>Dec 13</span></div></div>
+</div>
+</div>
+</div>
+<aside class="nw-pane" data-pane>
+<div class="nw-panehead"><span class="nw-panetitle">New task</span><button class="ui-icon-btn" aria-label="Close pane" data-tip="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+<form class="nw-form">
+<div class="nw-field"><label for="w8-title">Title</label><input class="ui-input" id="w8-title" value=""></div>
+<div class="nw-field"><label for="w8-cat">Category</label><select class="ui-select" id="w8-cat"><option selected>PMCS</option><option>Calibration</option><option>FSMAO</option><option>Inventory</option><option>Turn-in</option><option>Safety</option><option>Facility</option></select></div>
+<div class="nw-field"><label for="w8-cad">Cadence</label><select class="ui-select" id="w8-cad"><option selected>Once</option><option>Daily</option><option>Weekly</option><option>Drill</option><option>Monthly</option><option>Quarterly</option><option>Semiannual</option><option>Annual</option></select></div>
+<div class="nw-field"><label for="w8-due">Due date</label><input class="ui-input" id="w8-due" type="date" value=""></div>
+<div class="nw-field"><label for="w8-owner">Owner role</label><input class="ui-input" id="w8-owner" value=""></div>
+<div class="nw-field"><label for="w8-pri">Priority</label><select class="ui-select" id="w8-pri"><option>P1 Critical</option><option>P2 High</option><option selected>P3 Normal</option><option>P4 Low</option></select></div>
+<div class="nw-field"><label>Status</label><div class="nw-derived">Backlog</div></div>
+<div class="nw-field"><label for="w8-link">Linked asset</label><select class="ui-select" id="w8-link"><option>None</option><option selected>M1152A1</option><option>M998</option><option>M31</option><option>Generator, 10 kW</option><option>Forklift</option><option>Maintenance Bay 3</option></select></div>
+<div class="nw-field"><label for="w8-notes">Notes</label><textarea class="ui-textarea" id="w8-notes" rows="3"></textarea></div>
+</form>
+<div class="nw-panefoot"><button class="ui-btn is-primary">Add task</button><button class="ui-btn">Cancel</button></div>
+</aside>
+</div>
+<section class="fr-panel"><div class="mx-panel-strip"><span class="mx-panel-label">New task</span><span class="vx-kv"><span class="ui-muted">Board</span><span>Maintenance priorities</span></span><span class="vx-kv"><span class="ui-muted">Status</span><span>Backlog</span></span></div></section>
+</div>
+</div>
+<footer class="fr-statusbar"><span>Motor T</span><span>Boards / Maintenance priorities</span><div class="fr-statusbar-right"><span>Day</span></div></footer>
+</div>
+
+<div class="state-label">W9. MMP board: the in-board composer (comparison)</div>
+<div class="state-sub">Placement candidate A. The add form stands at the head of the Backlog column, the column it enters. The board narrows around it. The export act's menu stands open: the board's own two export forms.</div>
+<div class="fr-root">
+<header class="fr-titlebar">
+<button class="ui-icon-btn" aria-label="Menu" data-tip="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+<span class="fr-title">Inventory Tracker</span>
+<div class="fr-command"><div class="fr-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Search or command</span></div></div>
+<div class="fr-slot"><button class="ui-icon-btn" aria-label="Views" data-tip="Views"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M10 10v10"/></svg></button></div>
+</header>
+<div class="fr-middle">
+<nav class="fr-activity"><div class="fr-activity-main">
+<button class="fr-act" aria-label="Dashboard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></button>
+<button class="fr-act" aria-label="Table"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="16"/><path d="M3 10h18M9 10v10"/></svg></button>
+<button class="fr-act is-active" aria-label="MMP board"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="5" height="15" rx="1"/></svg></button>
+<button class="fr-act" aria-label="Viewer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></button>
+</div><div class="fr-activity-settings"><button class="ui-icon-btn" aria-label="Settings" data-tip="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></button></div></nav>
+<aside class="fr-sidebar"><div class="mx-side-head"><span class="mx-side-title">Places</span></div>
+<div class="nw-trow"><span class="nm">Motor pool</span></div>
+<div class="nw-trow nw-d1 is-sel"><span class="nm">Maintenance Bay 3</span><span class="cnt ui-mono">13</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Maintenance Bay 1</span><span class="cnt ui-mono">18</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Wash rack</span><span class="cnt ui-mono">4</span></div>
+<div class="nw-trow"><span class="nm">EAF site</span></div>
+</aside>
+<div class="fr-center">
+<div class="nw-boardwrap">
+<div class="nw-boardmain">
+<div class="nw-boardbar"><span class="nw-boardtitle">MMP tasks</span><span class="sp"></span>
+<button class="ui-btn is-primary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Add task</span></button>
+<button class="ui-icon-btn" aria-label="Import tasks" data-tip="Import tasks (CSV)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg></button>
+<span class="nw-menu"><button class="ui-icon-btn" aria-label="Export" data-tip="Export"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M4 21h16"/></svg></button>
+<span class="nw-menu-card"><button class="nw-menu-row">Tasks, CSV</button><button class="nw-menu-row">Calendar, ICS</button></span></span>
+</div>
+<div class="nw-board" data-board>
+<div class="nw-col"><div class="nw-colhead"><span>Backlog</span><button class="ui-icon-btn" aria-label="Add task to Backlog" data-tip="Add task"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><span class="cnt ui-mono">3</span></div>
+<div class="nw-composer" data-composer>
+<input class="ui-input" placeholder="Task title" aria-label="Task title">
+<div class="row"><select class="ui-select" aria-label="Category"><option>PMCS</option><option>Calibration</option><option>FSMAO</option><option>Inventory</option><option>Turn-in</option><option>Safety</option><option>Facility</option></select><select class="ui-select" aria-label="Cadence"><option selected>Once</option><option>Daily</option><option>Weekly</option><option>Drill</option><option>Monthly</option><option>Quarterly</option><option>Semiannual</option><option>Annual</option></select></div>
+<div class="row"><select class="ui-select" aria-label="Priority"><option>P1 Critical</option><option>P2 High</option><option selected>P3 Normal</option><option>P4 Low</option></select><input class="ui-input" type="date" aria-label="Due date"></div>
+<div class="row"><button class="ui-btn is-primary" style="justify-content:center">Add task</button><button class="ui-btn" style="justify-content:center">Cancel</button></div>
+</div>
+<div class="nw-cards">
+<div class="nw-card"><div class="tt">Calibrate torque wrenches</div><div class="mt"><span class="nw-pri p1">P1</span><span>Calibration</span><span>Jan 16</span></div></div>
+<div class="nw-card"><div class="tt">Turn in unserviceable batteries</div><div class="mt"><span class="nw-pri">P2</span><span>Turn-in</span><span>Jan 10</span></div></div>
+<div class="nw-card"><div class="tt">Replace bay door seal, Bay 1</div><div class="mt"><span class="nw-pri">P3</span><span>Facility</span><span>Jan 9</span></div></div>
+</div></div>
+<div class="nw-col"><div class="nw-colhead"><span>This drill</span><span class="cnt ui-mono">2</span></div><div class="nw-cards">
+<div class="nw-card"><div class="tt">PMCS, M1152A1 fleet</div><div class="mt"><span class="nw-pri">P2</span><span>PMCS</span><span>Jan 9</span></div></div>
+<div class="nw-card"><div class="tt">Inventory, parts cage</div><div class="mt"><span class="nw-pri">P3</span><span>Inventory</span><span>Jan 10</span></div></div>
+</div></div>
+<div class="nw-col"><div class="nw-colhead"><span>In progress</span><span class="cnt ui-mono">2</span></div><div class="nw-cards">
+<div class="nw-card"><div class="tt">Forklift annual inspection</div><div class="mt"><span class="nw-pri">P2</span><span>Safety</span><span>Jan 9</span></div></div>
+<div class="nw-card"><div class="tt">M31 fan belt replacement</div><div class="mt"><span class="nw-pri p1">P1</span><span>PMCS</span><span>Jan 9</span></div></div>
+</div></div>
+<div class="nw-col"><div class="nw-colhead"><span>Hold parts</span><span class="cnt ui-mono">1</span></div><div class="nw-cards">
+<div class="nw-card"><div class="tt">Generator load bank test</div><div class="mt"><span class="nw-pri">P2</span><span>PMCS</span><span>Jan 23</span></div></div>
+</div></div>
+<div class="nw-col"><div class="nw-colhead"><span>Done verified</span><span class="cnt ui-mono">1</span></div><div class="nw-cards">
+<div class="nw-card"><div class="tt">Wash rack pump winterized</div><div class="mt"><span class="nw-pri">P4</span><span>Facility</span><span>Dec 19</span></div></div>
+</div></div>
+</div>
+</div>
+</div>
+<section class="fr-panel"><div class="mx-panel-strip"><span class="mx-panel-label">MMP tasks</span><span class="vx-kv"><span class="ui-muted">Tasks</span><span class="ui-mono">9</span></span><span class="vx-kv"><span class="ui-muted">Overdue</span><span class="ui-mono">0</span></span></div></section>
+</div>
+</div>
+<footer class="fr-statusbar"><span>Motor T</span><span>MMP tasks</span><div class="fr-statusbar-right"><span>Day</span></div></footer>
+</div>
+
+<div class="state-label">W10. MMP board: the separate write window (comparison)</div>
+<div class="state-sub">Placement candidate C. The board reads on in its own window; the writing surface stands in a second window under the bounded composition model, linked by the standing selection.</div>
+<div class="fr-root">
+<div class="nw-twowin">
+<div class="nw-win">
+<div class="nw-winbar"><span>MMP tasks</span><span style="flex:1"></span><button class="ui-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Add task</span></button></div>
+<div class="nw-board" data-board>
+<div class="nw-col"><div class="nw-colhead"><span>Backlog</span><span class="cnt ui-mono">3</span></div><div class="nw-cards">
+<div class="nw-card"><div class="tt">Calibrate torque wrenches</div><div class="mt"><span class="nw-pri p1">P1</span><span>Calibration</span></div></div>
+<div class="nw-card"><div class="tt">Turn in unserviceable batteries</div><div class="mt"><span class="nw-pri">P2</span><span>Turn-in</span></div></div>
+</div></div>
+<div class="nw-col"><div class="nw-colhead"><span>This drill</span><span class="cnt ui-mono">2</span></div><div class="nw-cards">
+<div class="nw-card is-sel"><div class="tt">PMCS, M1152A1 fleet</div><div class="mt"><span class="nw-pri">P2</span><span>PMCS</span></div></div>
+<div class="nw-card"><div class="tt">Inventory, parts cage</div><div class="mt"><span class="nw-pri">P3</span><span>Inventory</span></div></div>
+</div></div>
+<div class="nw-col"><div class="nw-colhead"><span>In progress</span><span class="cnt ui-mono">2</span></div><div class="nw-cards">
+<div class="nw-card"><div class="tt">Forklift annual inspection</div><div class="mt"><span class="nw-pri">P2</span><span>Safety</span></div></div>
+<div class="nw-card"><div class="tt">M31 fan belt replacement</div><div class="mt"><span class="nw-pri p1">P1</span><span>PMCS</span></div></div>
+</div></div>
+</div>
+</div>
+<div class="nw-win">
+<div class="nw-winbar"><span>New task</span></div>
+<form class="nw-form">
+<div class="nw-field"><label>Title</label><input class="ui-input"></div>
+<div class="nw-field"><label>Category</label><select class="ui-select"><option>PMCS</option><option>Calibration</option><option>FSMAO</option><option>Inventory</option><option>Turn-in</option><option>Safety</option><option>Facility</option></select></div>
+<div class="nw-field"><label>Cadence</label><select class="ui-select"><option selected>Once</option><option>Daily</option><option>Weekly</option><option>Drill</option><option>Monthly</option><option>Quarterly</option><option>Semiannual</option><option>Annual</option></select></div>
+<div class="nw-field"><label>Due date</label><input class="ui-input" type="date"></div>
+<div class="nw-field"><label>Owner role</label><input class="ui-input"></div>
+<div class="nw-field"><label>Priority</label><select class="ui-select"><option>P1 Critical</option><option>P2 High</option><option selected>P3 Normal</option><option>P4 Low</option></select></div>
+<div class="nw-field"><label>Status</label><div class="ui-input" aria-readonly="true" style="background:var(--surface-alt)">Backlog</div></div>
+<div class="nw-field"><label>Linked asset</label><input class="ui-input" value="M1152A1"><span class="hint">Standing selection, from the board window</span></div>
+<div class="nw-field"><label>Notes</label><textarea class="ui-textarea" rows="3"></textarea></div>
+</form>
+<div class="nw-panefoot"><button class="ui-btn is-primary">Add task</button><button class="ui-btn">Cancel</button></div>
+</div>
+</div>
+<footer class="fr-statusbar"><span>Motor T</span><span>MMP tasks / New task</span><div class="fr-statusbar-right"><span>Day</span></div></footer>
+</div>
+
+<div class="state-label">W11. MMP import: the review in the write pane</div>
+<div class="state-sub">The intake edge. A CSV file parsed against the board's own schema (ops-mmp-tasks-v1) stands in review in the write pane: rows counted, the schema error named on its row, nothing applied. Apply commits the clean rows; the error row does not land.</div>
+<div class="fr-root">
+<header class="fr-titlebar">
+<button class="ui-icon-btn" aria-label="Menu" data-tip="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+<span class="fr-title">Inventory Tracker</span>
+<div class="fr-command"><div class="fr-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Search or command</span></div></div>
+<div class="fr-slot"><button class="ui-icon-btn" aria-label="Views" data-tip="Views"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M10 10v10"/></svg></button></div>
+</header>
+<div class="fr-middle">
+<nav class="fr-activity"><div class="fr-activity-main">
+<button class="fr-act" aria-label="Dashboard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></button>
+<button class="fr-act" aria-label="Table"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="16"/><path d="M3 10h18M9 10v10"/></svg></button>
+<button class="fr-act is-active" aria-label="MMP board"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="5" height="15" rx="1"/></svg></button>
+<button class="fr-act" aria-label="Viewer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></button>
+</div><div class="fr-activity-settings"><button class="ui-icon-btn" aria-label="Settings" data-tip="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></button></div></nav>
+<aside class="fr-sidebar"><div class="mx-side-head"><span class="mx-side-title">Places</span></div>
+<div class="nw-trow"><span class="nm">Motor pool</span></div>
+<div class="nw-trow nw-d1 is-sel"><span class="nm">Maintenance Bay 3</span><span class="cnt ui-mono">13</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Maintenance Bay 1</span><span class="cnt ui-mono">18</span></div>
+<div class="nw-trow nw-d1"><span class="nm">Wash rack</span><span class="cnt ui-mono">4</span></div>
+<div class="nw-trow"><span class="nm">EAF site</span></div>
+</aside>
+<div class="fr-center">
+<div class="nw-boardwrap">
+<div class="nw-boardmain">
+<div class="nw-boardbar"><span class="nw-boardtitle">MMP tasks</span><span class="sp"></span>
+<button class="ui-btn is-primary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Add task</span></button>
+<button class="ui-icon-btn" aria-label="Import tasks" data-tip="Import tasks (CSV)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg></button>
+<button class="ui-icon-btn" aria-label="Export" data-tip="Export"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M4 21h16"/></svg></button>
+</div>
+<div class="nw-board" data-board>
+<div class="nw-col"><div class="nw-colhead"><span>Backlog</span><span class="cnt ui-mono">3</span></div><div class="nw-cards">
+<div class="nw-card"><div class="tt">Calibrate torque wrenches</div><div class="mt"><span class="nw-pri p1">P1</span><span>Calibration</span><span>Jan 16</span></div></div>
+<div class="nw-card"><div class="tt">Turn in unserviceable batteries</div><div class="mt"><span class="nw-pri">P2</span><span>Turn-in</span><span>Jan 10</span></div></div>
+<div class="nw-card"><div class="tt">Replace bay door seal, Bay 1</div><div class="mt"><span class="nw-pri">P3</span><span>Facility</span><span>Jan 9</span></div></div>
+</div></div>
+<div class="nw-col"><div class="nw-colhead"><span>This drill</span><span class="cnt ui-mono">2</span></div><div class="nw-cards">
+<div class="nw-card"><div class="tt">PMCS, M1152A1 fleet</div><div class="mt"><span class="nw-pri">P2</span><span>PMCS</span><span>Jan 9</span></div></div>
+<div class="nw-card"><div class="tt">Inventory, parts cage</div><div class="mt"><span class="nw-pri">P3</span><span>Inventory</span><span>Jan 10</span></div></div>
+</div></div>
+<div class="nw-col"><div class="nw-colhead"><span>In progress</span><span class="cnt ui-mono">2</span></div><div class="nw-cards">
+<div class="nw-card"><div class="tt">Forklift annual inspection</div><div class="mt"><span class="nw-pri">P2</span><span>Safety</span><span>Jan 9</span></div></div>
+<div class="nw-card"><div class="tt">M31 fan belt replacement</div><div class="mt"><span class="nw-pri p1">P1</span><span>PMCS</span><span>Jan 9</span></div></div>
+</div></div>
+<div class="nw-col"><div class="nw-colhead"><span>Hold parts</span><span class="cnt ui-mono">1</span></div><div class="nw-cards">
+<div class="nw-card"><div class="tt">Generator load bank test</div><div class="mt"><span class="nw-pri">P2</span><span>PMCS</span><span>Jan 23</span></div></div>
+</div></div>
+<div class="nw-col"><div class="nw-colhead"><span>Done verified</span><span class="cnt ui-mono">1</span></div><div class="nw-cards">
+<div class="nw-card"><div class="tt">Wash rack pump winterized</div><div class="mt"><span class="nw-pri">P4</span><span>Facility</span><span>Dec 19</span></div></div>
+</div></div>
+</div>
+</div>
+<aside class="nw-pane" data-pane>
+<div class="nw-panehead"><span class="nw-panetitle">Import tasks</span><button class="ui-icon-btn" aria-label="Close pane" data-tip="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+<div class="nw-form">
+<div class="nw-field"><label>File</label><div class="ui-input" aria-readonly="true">mmp-tasks-jan.csv</div><span class="hint">Schema ops-mmp-tasks-v1</span></div>
+<div class="nw-review" data-review>
+<div><span class="ui-mono">14</span> rows read</div>
+<div><span class="ui-mono">13</span> rows ready</div>
+<div class="err">Row 9: status WEEKLY is not a board status</div>
+<div><span class="ui-mono">1</span> row held out</div>
+</div>
+<div class="nw-field"><span class="hint">Nothing is applied until Apply. The held-out row does not land.</span></div>
+</div>
+<div class="nw-panefoot"><button class="ui-btn is-primary">Apply import</button><button class="ui-btn">Cancel</button></div>
+</aside>
+</div>
+<section class="fr-panel"><div class="mx-panel-strip"><span class="mx-panel-label">MMP tasks</span><span class="vx-kv"><span class="ui-muted">Tasks</span><span class="ui-mono">9</span></span><span class="vx-kv"><span class="ui-muted">Import</span><span>In review</span></span></div></section>
+</div>
+</div>
+<footer class="fr-statusbar"><span>Motor T</span><span>MMP tasks</span><div class="fr-statusbar-right"><span>Day</span></div></footer>
+</div>
+
+<div class="state-label">W12. MMP board: the import applied</div>
+<div class="state-sub">Apply closes the review; the pane closes with it and the board stands at its full width again, the 13 clean rows landed in their columns. The held-out row stands nowhere on the board.</div>
+<div class="fr-root">
+<header class="fr-titlebar">
+<button class="ui-icon-btn" aria-label="Menu" data-tip="Menu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+<span class="fr-title">Inventory Tracker</span>
+<div class="fr-command"><div class="fr-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Search or command</span></div></div>
+<div class="fr-slot"><button class="ui-icon-btn" aria-label="Views" data-tip="Views"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M10 10v10"/></svg></button></div>
+</header>
+<div class="fr-middle">
+<nav class="fr-activity"><div class="fr-activity-main">
+<button class="fr-act" aria-label="Dashboard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></button>
+<button class="fr-act" aria-label="Table"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="4" width="18" height="16"/><path d="M3 10h18M9 10v10"/></svg></button>
+<button class="fr-act" aria-label="Sheet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 20 20 4"/><circle cx="8" cy="8" r="2"/><circle cx="16" cy="16" r="2"/></svg></button>
+<button class="fr-act is-active" aria-label="Board"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="5" height="9" rx="1"/></svg></button>
+</div><div class="fr-activity-settings"><button class="ui-icon-btn" aria-label="Settings" data-tip="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg></button></div></nav>
+<aside class="fr-sidebar"><div class="mx-side-head"><span class="mx-side-title">Boards</span></div>
+<div class="nw-trow is-sel"><span class="nm">Maintenance priorities</span><span class="cnt ui-mono">22</span></div>
+<div class="nw-trow"><span class="nm">Facilities</span><span class="cnt ui-mono">4</span></div>
+<div class="nw-trow"><span class="nm">Turn-in</span><span class="cnt ui-mono">3</span></div>
+</aside>
+<div class="fr-center">
+<div class="nw-boardbar">
+<span class="nw-boardtitle">Maintenance priorities</span>
+<span class="nw-boardmeta ui-mono">22 tasks</span>
+<span style="flex:1"></span>
+<button class="ui-btn is-primary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Add task</span></button>
+<button class="ui-icon-btn" aria-label="Import tasks" data-tip="Import tasks (CSV)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></button>
+<button class="ui-icon-btn" aria-label="Export" data-tip="Export"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg></button>
+</div>
+<div class="nw-board">
+<div class="nw-col"><div class="nw-colhead"><span>Backlog</span><span class="cnt ui-mono">8</span></div>
+<div class="nw-card"><div class="t">Quarterly services, M31</div><div class="m"><span class="ui-tag">PMCS</span><span>P3</span></div></div>
+<div class="nw-card"><div class="t">Wash rack pump repair</div><div class="m"><span class="ui-tag">Facility</span><span>P2</span><span>Jan 23</span></div></div>
+<div class="nw-card"><div class="t">Turn in expired batteries</div><div class="m"><span class="ui-tag">Turn-in</span><span>P4</span></div></div>
+<div class="nw-card"><div class="t">Calibrate torque wrenches</div><div class="m"><span class="ui-tag">Calibration</span><span>P3</span><span>Feb 6</span></div></div>
+<div class="nw-card"><div class="t">Turn in DRMO pallets</div><div class="m"><span class="ui-tag">Turn-in</span><span>P4</span></div></div>
+</div>
+<div class="nw-col"><div class="nw-colhead"><span>This drill</span><span class="cnt ui-mono">5</span></div>
+<div class="nw-card"><div class="t">PMCS, M1152A1 fleet</div><div class="m"><span class="ui-tag">PMCS</span><span>P1</span><span>Jan 10</span></div></div>
+<div class="nw-card"><div class="t">Inventory, parts cage</div><div class="m"><span class="ui-tag">Inventory</span><span>P2</span><span>Jan 10</span></div></div>
+<div class="nw-card"><div class="t">PMCS, forklift</div><div class="m"><span class="ui-tag">PMCS</span><span>P2</span><span>Jan 10</span></div></div>
+<div class="nw-card"><div class="t">FSMAO prep, tool room</div><div class="m"><span class="ui-tag">FSMAO</span><span>P3</span><span>Jan 11</span></div></div>
+</div>
+<div class="nw-col"><div class="nw-colhead"><span>In progress</span><span class="cnt ui-mono">5</span></div>
+<div class="nw-card"><div class="t">Alternator, M998</div><div class="m"><span class="ui-tag">PMCS</span><span>P2</span><span>Jan 9</span></div></div>
+<div class="nw-card"><div class="t">Safety stand-down prep</div><div class="m"><span class="ui-tag">Safety</span><span>P3</span></div></div>
+<div class="nw-card"><div class="t">Inventory, hazmat locker</div><div class="m"><span class="ui-tag">Inventory</span><span>P3</span><span>Jan 9</span></div></div>
+<div class="nw-card"><div class="t">PMCS, M31 air system</div><div class="m"><span class="ui-tag">PMCS</span><span>P2</span><span>Jan 10</span></div></div>
+</div>
+<div class="nw-col"><div class="nw-colhead"><span>Hold, parts</span><span class="cnt ui-mono">2</span></div>
+<div class="nw-card"><div class="t">Brake lines, M1152A1</div><div class="m"><span class="ui-tag">PMCS</span><span>P1</span><span>Jan 16</span></div></div>
+<div class="nw-card"><div class="t">Starter, generator 2</div><div class="m"><span class="ui-tag">PMCS</span><span>P2</span><span>Jan 20</span></div></div>
+</div>
+<div class="nw-col"><div class="nw-colhead"><span>Done, verified</span><span class="cnt ui-mono">2</span></div>
+<div class="nw-card"><div class="t">PMCS, generator fleet</div><div class="m"><span class="ui-tag">PMCS</span><span>P3</span><span>Dec 13</span></div></div>
+<div class="nw-card"><div class="t">Inventory, COMSEC cage</div><div class="m"><span class="ui-tag">Inventory</span><span>P3</span><span>Dec 12</span></div></div>
+</div>
+</div>
+<section class="fr-panel"><div class="mx-panel-strip"><span class="mx-panel-label">Maintenance priorities</span><span class="vx-kv"><span class="ui-muted">Tasks</span><span class="ui-mono">22</span></span><span class="vx-kv"><span class="ui-muted">Import</span><span>Applied, 13 rows</span></span></div></section>
+</div>
+</div>
+<footer class="fr-statusbar"><span>Motor T</span><span>Boards / Maintenance priorities</span><div class="fr-statusbar-right"><span>Day</span></div></footer>
+</div>
+</body>
+</html>

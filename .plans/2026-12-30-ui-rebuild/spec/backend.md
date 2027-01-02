@@ -315,6 +315,22 @@ pack population. A sheet is never published into a pack and
 never exported as pack data; its export is the derived
 workbook below.
 
+Notes: a note is a StateStore record, the surface's third
+specified citizen beside the view record and the sheet
+record. A note record carries its text, its author, and its
+date, keyed by (pack id, item id) to the item it annotates;
+it is operational state and never enters a published pack.
+Across a pack version change a note stands while its item
+stands; when the item no longer stands in the loaded pack,
+the note detaches: it leaves the media surface and stands
+in the state export's orphaned set, naming its last target,
+and reattaches if the item identity returns. The state
+export carries notes entire, standing and orphaned. A
+sheet's export carrying the notes of its standing items is
+a deferred leg, priced 1 to 2 h: a Notes column on the
+sheet export's Items tab fed from the StateStore, marked
+as operational data in _META.
+
 Quantities: membership never moves a quantity by itself. Four
 claim strengths stand, and each kind uses the weakest that
 says what it means:
@@ -680,9 +696,10 @@ Contract level only (6): exportPack (B13; its spreadsheet form,
 the named-sheet export, stands at buildable precision under The
 sheet model, and its remaining forms stand at contract level);
 the StateStore surface
-(B18, whose first specified citizen is the saved-view record and
-whose second is the sheet record; see the frontend track, Saved
-views, and The sheet model above); per-publication documents
+(B18, whose first specified citizen is the saved-view record,
+whose second is the sheet record, and whose third is the note
+record; see the frontend track, Saved views, The sheet model
+above, and Notes above); per-publication documents
 volumes (B21, carried in adoption legs 1 and 2); access grants
 (B31); plate text inventories (B36, standing in the estate under
 the SVG rework); the scene backend's P1 and P2 (B37, priced in

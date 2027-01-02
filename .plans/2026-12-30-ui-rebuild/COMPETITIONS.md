@@ -3009,3 +3009,311 @@ preference's actuation on drill, and the edge indicator's
 reframing act. Faces: viewer-hybrid.html (the winner,
 twelve states, S5 to S12 the round's), viewer-strip.html
 (the overflow face, T1 to T4).
+
+## 27. Simple write surfaces: notes, the quick-entry census, the MMP edges
+
+Owner direction (2027-01-01): media is not only images
+and PDFs; a local note tied to a part, added in the
+browser, folds into the media work; the MMP board
+carries add and import/export edges; and the app's
+writes are sorted into simple entry, form entry, and
+workflow acts. Two steers bind the round: a surface
+carries read components, write components, and
+import/export edges, each write component's placement a
+per-surface graded decision; and the read-to-write link
+is a representation, graded as composed pairs with the
+placement. Faces: notes-write.html, twelve states.
+W1 to W6: notes on the media surface and in the
+fallback standing. W7 to W12: the MMP board's write
+placements, its intake review, and its applied
+standing. The clean-context Challenge critic fell all
+seven claim families at first pass; the cures below
+landed on the faces and stand on re-measures (the
+section 23.8 form), not on a second critic pass.
+
+### 27.1 Notes on the media surface
+
+A note stands in the node's media set as its last
+kind, after the PDF. The surface's order is the pack
+record's authority order (diagram, photograph, manual
+page, PDF); a note annotates the record and does not
+outrank it, so the notes group stands last, with the
+add act at the group's foot. The add act carries its
+text label as a priced keep: it creates a kind that
+stands nowhere else on the surface, and an icon alone
+names nothing until hovered.
+
+The note carries one field, its text. Date and author
+are store-served record data, shown as caption on the
+row, never fields. Each note row carries two acts:
+expand, which opens the note's full text in its row as
+a read standing (W2; the expanded row measures
+scrollHeight 178 against clientHeight 178, the whole
+text standing), and edit. The standing row folds at
+two lines; reading a note entire never requires the
+write path. The first-pass face fell here: the fold
+hid the record behind the editor, and click-to-edit
+announced nothing (no glyph, no label; cursor and
+hover only). Both cured as above; the note kind glyph
+is its own (a comment form, distinct from the PDF
+row's file glyph), and the kind word stands once, in
+the group head, not on every row.
+
+The editor opens in place: in the row's own place for
+an edit (W4), at the foot where the add act stood for
+a new note (W3). One editor stands at a time; while
+one stands, the add act stands disabled, never absent
+(W4 measures the disabled act standing; in W3 the
+editor is the act's own, standing in its place).
+Remove stands only inside the editor and commits in
+one act from it; no confirmation state stands, at the
+simple-entry class's friction price. The media surface
+reserves its scrollbar gutter: media rows measure 273
+in W1 through W4 alike (the first-pass faces shifted
+283 to 273 when the editor summoned the scrollbar;
+cured at the surface, not the row). The locator tree
+stands at eight rows in every viewer state; the tree
+region yields height to its own scroll and no row
+leaves the face. W1 is the return standing: it is the
+face the W3 add commits to, three notes standing, the
+new note's text verbatim from the W3 editor, and the
+W4 editor's text is W1's long note verbatim.
+
+In the fallback standing the note stands as a wide
+card in the assembly, last, carrying its full text
+standing (no fold) and its edit act on the card (W5);
+the editor opens in the card's place (W6), the other
+cards undisturbed, the Panel's media count unmoved.
+The Panel keeps its section 24.3 form: Depiction:
+None, the datasheet, the count.
+
+Storage and travel (spec/backend.md, Notes): a note
+is a StateStore record, the surface's third specified
+citizen beside the view record and the sheet record,
+keyed by (pack id, item id), carrying text, author,
+and date. It never enters the published pack. Across
+a pack version change a note stands while its item
+stands; when the item falls, the note detaches to the
+state export's orphaned set, naming its last target,
+and reattaches if the item identity returns; authored
+content is never silently dropped. The state export
+carries notes entire, standing and orphaned. A
+sheet's export carrying its standing items' notes is
+deferred, priced 1 to 2 h (a Notes column on the
+Items tab fed from the StateStore, marked as
+operational data in _META).
+
+### 27.2 Placement and the link representation: the inherited rules
+
+Placements graded per surface among five forms: in
+place; an overlay on the host; a pane in the same
+window; a separate window; a page, reserved to the
+lifecycle class. The winning composed pairs, stated
+as rules in spec/frontend.md (Write surfaces):
+
+- In place pairs with click-to-edit plus an explicit
+  edit act per record. Click-to-edit alone fell on
+  discoverability; the act announces what the datum's
+  cursor does not. A read expansion stands as its own
+  act beside the edit act, never as the edit path.
+- A pane pairs with an acts-cluster act on the read
+  face, selection-linked where the surface carries a
+  selection. A window placement's opening act must
+  name its destination in its tooltip; the MMP window
+  candidate's act did not, and fell on it.
+- A mode standing (the face toggling read/edit as one
+  state) stands nowhere.
+- The affordance stands exactly where editing exists;
+  a surface signalling editing it does not honour is a
+  defect (the first-pass fallback card carried the
+  click cursor with no editor standing anywhere).
+- Committing or closing the write face restores the
+  read face with the change standing in place; the
+  return standing is faced, not asserted (W1 for the
+  note add, W12 for the MMP import).
+
+### 27.3 The MMP board's placements
+
+The board's schema is its own (ops-mmp-tasks-v1, from
+the standing code): task_uid, title, category,
+cadence, due date, owner role, status, linked asset
+or location, linked item, priority, notes. Form
+discipline on every candidate: task_uid is never a
+field; status is never a field (it is derived from
+the column a card stands in and moves on the board,
+never in a form, and stands in the form as plain
+derived text, not dressed as an input); one field is
+required (Title); the link is a picker over standing
+assets and locations, pre-set from the standing
+selection as a chosen value, not a derivation wearing
+a field's dress.
+
+The pane (W7 edit, W8 new task, W11 import review)
+stands. It is the only placement carrying add, edit,
+and intake at full schema. The first-pass claim that
+the board keeps its full standing fell on measure and
+stands corrected: the board's content stands entire
+(all five columns, all nine cards), and its columns
+compress uniformly from 219 to 168 (board 1142 to
+822) while the pane stands, identically across the
+pane's three standings, and return to 219 and 1142
+when the pane closes (W12). The compression is the
+placement's priced cost, stated, not cured away.
+Acts to committed: add, two (the bar act, the pane's
+Add task); edit, two (select the card, Save). The
+first-pass face showed no new-task pane; W8 is that
+face, blank with the board's defaults standing
+(Cadence Once, Priority P3 Normal, Status derived
+Backlog), its geometry measured identical to W7's.
+
+The in-board composer (W9) falls, dominated. It is
+add-only (no edit path stands anywhere in it), it
+carries five of the board's nine form fields (no
+owner role, no linked asset, no notes: a task
+committed from it can never carry an owner), its
+selects stand unlabelled with their values clipped,
+three same-named add acts stand on the one face, and
+its composer displaces its own column's first card by
+178.5 against every other column. It wins one axis,
+the board's full width, and loses every other. The
+face stands as graded evidence, uncured.
+
+The separate write window (W10) falls, dominated.
+Its board window shows three of five columns and six
+of nine cards, its cards stripped of the due-date
+meta the other faces carry; its add act names no
+destination; its write window contradicts the
+standing selection by presenting a blank New task
+while a card stands selected; its status is dressed
+as a field; neither window carries import or export;
+and the cross-window return, the placement's whole
+risk, is the one state not shown. The pane beats it
+on every measured axis, board integrity included.
+The face stands as graded evidence, uncured.
+
+Intake is the board's own leg, not the sheet staging
+review. The staging review's identity model is
+sheet-shaped (a content fingerprint over item-keyed
+lines, a CAS put of a sheet record); tasks are
+uid-keyed operational records under their own strict
+schema, so the leg stands on the ops-mmp-tasks-v1
+contract and inherits the review's discipline entire:
+parse, errors named per row, nothing applied until
+confirmed, held-out rows do not land. The review
+stands in the write pane (W11): mmp-tasks-jan.csv, 14
+rows read, 13 ready, row 9's error named on its row
+(a status value that is not a board status), one held
+out. Apply closes the review and the pane; W12 is
+the standing after: 22 tasks, the 13 clean rows
+landed in their columns (Backlog 8, This drill 5, In
+progress 5, Hold parts 2, Done verified 2), the
+held-out row nowhere on the board. Export stands on
+the board as one act opening two forms: Tasks CSV
+and Calendar ICS (the standing code's RFC 5545
+builder). The status move is simple entry, in place
+on the board; its drag-or-menu mechanics are build
+content under the behaviour deferral.
+
+Disposition for the read-only slate's record: the
+board's read face takes the bar acts (Add task,
+Import, Export) and the selection strip as designed
+there; its write side is this round's pane, and the
+slate's MMP face is incomplete without them.
+
+### 27.4 The quick-entry census
+
+Classes: S simple entry (one surface, one or two
+fields, no lifecycle); F form entry (a small field
+set on one record); W workflow act (lifecycle,
+sign-off, allocation); I intake (a batch landing
+under review); X export act; D display state (not a
+data write). Counts: S 5, F 12, W 10, I 3, X 2, D one
+family, excluded 1. Surfaces carrying a designed
+simple entry today: the media surface (notes) and the
+Views control. Every other simple form stands inside
+a workflow surface or a gap row.
+
+| Surface | Write | Class | Read face | Write face and placement | Import path | Export act | Standing |
+|---|---|---|---|---|---|---|---|
+| Viewer media surface | Note add, edit, remove | S | Media surface | In place: add act at the foot, editor in the row's place | None (notes ride the state export) | State export carries notes entire | This round |
+| Views | Save a view (name) | S | Any window | In place, the Views control | n/a | n/a | Designed (StateStore citizen 1) |
+| Displays (charts, viewer, tiles) | Chart form, density, cascade form, toggles | D | The display | In place, per-panel display state | n/a | n/a | Designed (sections 19, 25, 26, slate) |
+| Register | Create, edit (G14) | F | Table display | Undesigned | Workbook intake (G12) | None standing | Gap row, P18 portion |
+| Register | Remove (G15) | W | Table display | Undesigned | n/a | n/a | Gap row |
+| Register | Bulk actions (G16) | W | Table display | Undesigned | n/a | n/a | Gap row |
+| Register | Scan capture (G23) | F | Register, Identify | Undesigned | The scan sheet | n/a | Gap row |
+| Register | Min/max thresholds (G17) | F | Register | Undesigned | n/a | n/a | Gap row |
+| Register | Identity print fields (G25) | F | Register record | Undesigned | n/a | Print suite (G24) | Gap row |
+| Sheets list | Sheet create, clone | F | Sheets tile | In place, tile acts | Sheet import (below) | exportSheet | Designed (Block 7) |
+| Sheet display | Member line add | F | Sheet display tile | In place, the display's own act | Sheet import | exportSheet | Designed at model level (U24, U29); entry form at build |
+| Sheets | Lifecycle acts: plan, harden, partial harden, ship | W | Sheet display | The display's acts; faces are the operational line | n/a | n/a | Designed, backend (Block 7) |
+| Sheets | Import a sheet | I | Settings Import/Export | Page (lifecycle class); the staging review (U31) | The staging review itself | n/a | Designed (U28, U31) |
+| Sheets | Export a sheet | X | Sheets tile, sheet display | n/a | n/a | exportSheet, on the surface | Designed (U27) |
+| Count sessions | Open a session (scope) | F | Sessions surface | Undesigned | n/a | Count outputs (G10) | Gap row G8 |
+| Count sessions | Count line entry | S (form), inside a workflow surface | Session grid | In place, the grid's own entry | Back-entry dual timestamps (G11) | n/a | Gap rows G8, G9 |
+| Count sessions | Close family: recount, sign-off, variance reasons | W | Session grid | Undesigned | n/a | Exception report, closing accounting (G10) | Gap rows G9, G10 |
+| Checklists | Line check | S (form), inside a workflow surface | Checklist surface | In place | n/a | n/a | P18; no gap row names it |
+| Checklists | Close, sign | W | Checklist surface | Undesigned | n/a | n/a | P18 |
+| Triage | Resolution acts (G2) | W | Triage queues | Undesigned | n/a | n/a | Gap row |
+| Custody | Checkout, return (G3) | W | Custody surface | Undesigned | n/a | n/a | Gap row |
+| Turnover | Record entry (G7) | F, inside a workflow surface | Turnover surface | Undesigned | n/a | Change-of-command packet (G7) | Gap row |
+| Transcription | Propose (G11) | F | Intake surface | Undesigned | The propose form itself | Import error file (G12) | Gap row |
+| Transcription | Confirm (G11) | W | Intake surface | Undesigned | n/a | n/a | Gap row |
+| MMP board | Task add | F | MMP board | Write pane beside the board (W8) | CSV import (below) | CSV, ICS (below) | This round |
+| MMP board | Task edit | F | MMP board | Write pane, selection-linked (W7) | n/a | n/a | This round |
+| MMP board | Status move | S | MMP board | In place, on the board | n/a | n/a | This round |
+| MMP board | Import tasks, CSV | I | MMP board | Review in the write pane (W11) | Its own leg: ops-mmp-tasks-v1, review before apply | n/a | This round |
+| MMP board | Export | X | MMP board | n/a | n/a | Tasks CSV; Calendar ICS, acts on the board | This round |
+| Work packages | Run freeze, complete; pull acts | W | WP surfaces | Undesigned faces; backend designed | n/a | Pull sheet (designed) | Backend (sheet model) |
+| Datasheet | Decision acts, requisition (G1) | W | Panel datasheet | Undesigned | n/a | n/a | Gap row |
+| Settings, Packs | Source configuration, pack add | F | Settings page | The page (lifecycle class) | Pack intake | n/a | Designed (section 16, Block 1) |
+| Settings, Import/Export | Pack import lifecycle | I | Settings page | The page (lifecycle class) | The lifecycle itself | Pack export forms (B13) | Designed |
+| Places | Placement authoring | Not operator entry | n/a | Build content (scene authoring) | n/a | n/a | Excluded, with ground |
+
+### 27.5 Grades and falls standing
+
+Critic, first pass: seven of seven families fell.
+Entry friction fell on the untraceable paths (the
+pane's add, the composer's and the window's edit);
+all three stand traced now, the pane's on W8, the
+other two as their placements' falls. Field
+discipline fell on the composer's dropped fields, the
+window's field-dressed status, and the link field's
+contradiction with its own hint; the pane's form
+carries the link as a picker and status as derived
+text, and the prose hint under the status stands
+struck. Discoverability fell on click-to-edit's
+silence; cured by the per-row acts. Disturbance fell
+on the pane's compression (claim corrected, section
+27.3), the editor's sideways shift (gutter cure), the
+vanished tree rows (restored, eight standing), and
+the composer's displaced column (its fall, standing).
+Honesty fell on the window's unnamed destination, the
+composers' and fallback's signalled-but-absent
+editing; the fallback editor stands at W6. Return
+path fell as unshown for every flow; W1 and W12 face
+the two returns the round's claims rest on, and the
+pane's add/edit returns stand as the pane keeping the
+record with the board's card standing (edit) and the
+pane clearing to its new-task form (add), stated here
+where they are not separately faced. Text discipline
+fell on the fold hiding the record (cured by the
+expansion act) and the kind text carried three times
+(head, row meta, glyph); the meta now carries date
+and author only.
+
+Falls standing at the round's close: the in-board
+composer and the separate write window as placements
+(dominated, faces retained as evidence); the pane's
+board compression, priced and stated; removal's
+single-act form with no confirmation state, stated at
+27.1. Behaviour beyond static proof stands ungraded
+under the standing deferral, named: the status move's
+drag-or-menu mechanics, editor focus and caret
+behaviour, the pane's open and close transitions, the
+expansion act's transition. Faces: notes-write.html
+(twelve states, W1 to W12); captures at 2x under the
+shots-2x discipline. Spec restated: spec/frontend.md
+(the media passage gains notes; the tile contract
+gains Write surfaces) and spec/backend.md (Notes; the
+B18 citizen enumeration gains the third citizen).

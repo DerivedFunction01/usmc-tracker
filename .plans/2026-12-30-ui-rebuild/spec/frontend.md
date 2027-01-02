@@ -223,7 +223,37 @@ pane. The composition class is a tile; the Panel is not one.
 Link surface: the standing selection (global, both ways), the open
 pack and its mounts as scope, and shared filter state.
 
-Every tile implements:
+Write surfaces: a surface carries read components, write
+components, and import/export edges; no surface is read-only
+or write-only as a whole. Each write component's placement
+is a per-surface decision among five forms: in place on the
+read face; an overlay on the host surface; a pane in the
+same window beside the read face; a separate window; a
+page. The page is reserved to the lifecycle class (pack
+management, the import/export lifecycle); a surface's own
+write face takes the page only if it is that class. A
+surface's own export act stands on the surface. An import
+lands through a staging review standing wherever the
+surface's write face stands, unless the surface's intake
+carries its own schema leg, in which case the leg inherits
+the review's discipline: parse, errors named per row,
+nothing applied until confirmed, held-out rows do not land.
+
+The read-to-write link is a representation, graded as
+composed pairs with the placement. For an in-place write,
+the datum itself carries the edit (click-to-edit) and each
+editable record also carries an explicit edit act in its
+own acts cluster, because click-to-edit alone announces
+nothing; a read expansion stands as its own act beside the
+edit act, distinct from it. For a pane or window placement,
+an acts-cluster act on the read face opens the write face,
+and where the write face stands elsewhere than the surface,
+the act's tooltip names the destination. A mode standing
+(the face toggling read/edit as one state) stands nowhere.
+The affordance stands exactly where editing exists: a
+surface that signals editing it does not honour is a
+defect. Committing or closing the write face restores the
+read face with the change standing in place.
 
 - Stable identity: tile id, portion, icon, and name, each in one
   place.
@@ -713,6 +743,35 @@ Depiction: None. The Panel keeps the datasheet and
 the Depiction field and carries no media section. One
 media set, two standings by depiction presence, no
 duplicated home.
+
+Notes stand in the media set as its last kind. The
+pack-carried kinds stand in pack order (diagram,
+photograph, manual page, PDF); the notes group stands
+after them, because the surface's order is the pack
+record's authority order and a note annotates the
+record rather than standing in it. A note carries one
+field, its text; its date and author are store-served
+record data, shown as caption, never fields. The
+note's write face stands in place on the media surface
+in both standings. In the side column, the add act
+stands at the foot of the notes group carrying its
+text label as a priced keep (it creates a kind that
+stands nowhere else on the surface), the editor opens
+in the note row's own place, and for a new note at the
+foot where the act stood; removal stands only inside
+the editor. In the fallback assembly the note stands
+as a wide card carrying its full text, and its editor
+opens in the card's place. A note row carries two
+acts: expand, which opens the note's full text in its
+row as a read standing, and edit. The standing row
+folds its text at two lines; reading a note entire
+never requires the write path. One editor stands at a
+time on a surface; while one stands, the add act
+stands disabled, never absent. The surface reserves
+its scrollbar gutter, so an editor opening moves no
+row sideways. Note storage and travel stand in the
+backend track (the StateStore's third specified
+citizen); notes never enter the published pack.
 
 The mini viewer stands in the main stage's
 bottom-left corner below shell level. The shell mini
