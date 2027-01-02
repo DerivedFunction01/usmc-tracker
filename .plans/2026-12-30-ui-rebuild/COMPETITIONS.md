@@ -5962,3 +5962,37 @@ carries the list-row, search, and filter standings (35.1,
 form, the standing winner's own geometry corrected. Round
 commissioned 2027-01-02 01:10 EST under the two-hour bound,
 landed the same night.
+
+## 36. The sheet display ruling, the selection-aware search, and the merge with the count surfaces (2027-01-02)
+
+### 36.1 The ruling
+
+The owner ruled on the ruling packet (2027-01-02): Pick A.
+The tile family is the sheet display form. The spec's Sheet
+displays passage stands in the decided form (the tile family,
+candidate A as cured at section 22.6); this round's spec
+carriage restates its two badge sentences to the cured form
+(kind and state as legend-keyed marks in fixed columns on the
+list row; a line's other memberships as marks in the Sheets
+column, each naming its sheet and kind in its tooltip), the
+form the shipped face already carries. The plan's unit set
+carries the ruling's commissions: U29 (the sheet display
+tiles, 11 to 17 h) builds the form, riding U24 to U28 and
+U31; U25 (allocation ledger and lifecycle, 6 to 9 h) carries
+the lifecycle acts as tile acts; the P18 sheet instance
+closes as tile acts. The page (B) and hybrid (C) forms stand
+graded in section 22 as evidence and build nothing.
+
+Rider 2, the named-sheet export amendment, was not ruled.
+It stands as an open item with its specifics, not as a hold:
+ruled in, U27 (named-sheet export, 5 to 7 h, one derived
+workbook per act under tracker-sheet-export-v1) commissions
+with the sheet build and the frontend track's export
+sentence (export scope in two forms: the whole standing
+pack, and one named sheet) stands as written; ruled out,
+U27 is struck from the unit set and that sentence is
+amended to the whole standing pack alone, the sheet surface
+carrying no export act of its own. Until it is ruled, the
+export act stands dressed on the sheet faces as graded
+evidence and no build leg prices against it. The U27 row in
+the plan's Block 7 carries the same statement.

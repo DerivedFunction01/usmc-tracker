@@ -373,6 +373,16 @@ display leg at 11 to 17 h and the import review surface at
 The legs are separable: the model and the facet set land
 without the export legs; the export legs land against the
 model alone.
+Commissioned under the owner's ruling of 2027-01-02
+(`COMPETITIONS.md` section 36): U29 builds the sheet display
+tiles in the tile form, and U25 carries the sheet lifecycle
+acts as tile acts; the P18 sheet instance closes as tile
+acts. U27 stands uncommissioned: the named-sheet export
+amendment is an open item with its directions stated in
+section 36.1 (ruled in, U27 commissions at its price and the
+frontend track's export sentence stands as written; ruled
+out, U27 is struck and that sentence is amended to the whole
+standing pack alone).
 
 - U24, Sheet record and overlap derivations: 8 to 12 h. The
   sheet record with its kind set; the membership store in its

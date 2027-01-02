@@ -449,8 +449,9 @@ in Settings; the Settings exception's enumerated scope (pack
 and source lifecycle acts) does not reach them.
 
 The Sheets tile: every sheet standing together, kinds as one
-list, kind and state as badges on the row, line count and
-overlap count as data values. A sheet whose pack is not
+list, kind and state as legend-keyed marks standing in fixed
+columns on the row (the section 22.6 form; no text badge stands
+on the surface), line count and overlap count as data values. A sheet whose pack is not
 mounted stands in its unmounted form (name, kind, state, the
 pack it names, its stored line count; no lines). The small
 response is the fold.
@@ -459,8 +460,9 @@ The Sheet display tile: the header carries the sheet's name,
 kind, and state, and its overlap summary (lines whose items
 stand in another active sheet, by kind, the contended lines
 named; the derivation stands in the backend track). Each line
-carries its other memberships as badges naming the sheet and
-kind, each badge its own element. The lines stand in the
+carries its other memberships as marks in the line's Sheets
+column, each mark keyed to the display's legend and naming
+its sheet and kind in its tooltip. The lines stand in the
 Table tile's tabular form; where the sheet is
 location-grouped, they stand in the spatial Sheet form. The
 filter button stands on the display's own title line, never
